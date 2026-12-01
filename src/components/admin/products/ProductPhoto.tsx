@@ -146,7 +146,7 @@ export function ProductPhoto({
               disabled={pending}
               onClick={() => chooser.current?.click()}
             >
-              {pending ? "Working…" : image ? "Replace the photograph" : "Add a photograph"}
+              {image ? "Replace the photograph" : "Add a photograph"}
             </Button>
 
             {image && (

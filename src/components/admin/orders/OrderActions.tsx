@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useTransition, useRef, type ReactNode } from "react";
+import { useEffect, useState, useTransition, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { AdminNotice } from "../AdminState";
 import { useRouter } from "next/navigation";
 import { Button, Field, PrimaryAction, Sheet, useSheetPresence, inputClass } from "@/components/admin/ui";
 import { Icon } from "@/components/ui/Icon";
@@ -60,6 +61,7 @@ export function OrderActions({
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const inFlight = useRef(false);
+  const [workingKey, setWorkingKey] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [cancelOpen, setCancelOpen] = useState(false);
   const [failedOpen, setFailedOpen] = useState(false);
@@ -69,7 +71,12 @@ export function OrderActions({
   const failedPresent = useSheetPresence(failedOpen);
   const payPresent = useSheetPresence(payOpen);
   const amendPresent = useSheetPresence(amendOpen);
-  const [toast, setToast] = useState<{ text: string; bad: boolean } | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 6000);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
 
   // The stage comes from the server on every render. Keeping a local copy would
   // mean the screen could disagree with the database about what happened, which
@@ -81,25 +88,22 @@ export function OrderActions({
   const mayFailDelivery = stage === "out_for_delivery";
   const mayAmend = AMENDABLE.includes(stage) && can(role, "orders.advance");
 
-  function announce(message: string, bad = false) {
-    setToast({ text: message, bad });
-    window.setTimeout(() => setToast(null), 4200);
-  }
-
   /**
    * Every operation goes the same way: ask the server, show what it said, and
    * refresh so the page redraws from the database rather than from a guess.
    * The database decides whether the move was legal — this never asks twice.
    */
-  function run(operation: () => Promise<ActionResult>, onDone?: () => void) {
+  function run(operation: () => Promise<ActionResult>, onDone?: () => void, key = "advance") {
     if (inFlight.current) return;
     inFlight.current = true;
     setError(null);
+    setToast(null);
+    setWorkingKey(key);
     startTransition(async () => {
       try {
         const result = await operation();
-        if (result.ok) { announce(result.message); onDone?.(); router.refresh(); }
-        else { setError(result.message); announce(result.message, true); }
+        if (result.ok) { setToast(result.message); onDone?.(); router.refresh(); }
+        else { setError(result.message); }
       } catch { setError("Could not save the change. Check your connection and try again."); }
       finally { inFlight.current = false; }
     });
@@ -124,8 +128,8 @@ export function OrderActions({
           {next && can(role, "orders.advance") && <section className="admin-card admin-next-step">
             <p className="admin-eyebrow">NEXT STEP</p>
             <div><p>{stage === "new" || stage === "awaiting_confirmation" ? "Contact the customer and confirm the items, address and total before proceeding." : stage === "confirmed" ? "Pick the items and check the quantities before packing the order." : stage === "preparing" ? "Check the packed items and delivery address, then hand the order to the rider." : "Confirm delivery and record the payment actually collected."}</p>
-            <PrimaryAction busy={pending} onClick={advance} disabled={pending}>{pending ? "Working…" : next.label}</PrimaryAction></div>
-            {error && !payOpen && !amendOpen && !cancelOpen && !failedOpen && <p role="alert" className="mt-3 text-sm text-rose-700">{error}</p>}
+            <PrimaryAction busy={pending && workingKey === "advance"} onClick={advance} disabled={pending}>{next.label}</PrimaryAction></div>
+            {error && !payOpen && !amendOpen && !cancelOpen && !failedOpen && <div className="mt-4"><AdminNotice>{error}</AdminNotice></div>}
           </section>}
           {writtenOff && <p className="admin-exception">The items were written off. Cancel this order before arranging a replacement.</p>}
           {details}
@@ -133,7 +137,7 @@ export function OrderActions({
         <div className="admin-stack">
           {sidebar}
           {(mayAmend || mayCancel || mayFailDelivery) && <section className="admin-card p-4"><p className="admin-eyebrow">OTHER ACTIONS</p><div className="flex flex-col gap-2">
-            {stage === "new" && can(role,"orders.advance") && <Button busy={pending} variant="quiet" icon="clock" disabled={pending} onClick={()=>run(()=>advanceOrderAction(order.id,"awaiting_confirmation"))}>Await customer confirmation</Button>}
+            {stage === "new" && can(role,"orders.advance") && <Button busy={pending && workingKey === "awaiting"} variant="quiet" icon="clock" disabled={pending} onClick={()=>run(()=>advanceOrderAction(order.id,"awaiting_confirmation"), undefined, "awaiting")}>Await customer confirmation</Button>}
             {mayAmend && <Button variant="quiet" icon="pencil" disabled={pending} onClick={()=>{setError(null);setAmendOpen(true);}}>Amend items</Button>}
             {mayCancel && can(role,"orders.cancel") && <Button variant="danger" icon="close" disabled={pending} onClick={()=>{setError(null);setCancelOpen(true);}}>Cancel order</Button>}
             {mayFailDelivery && can(role,"orders.cancel") && <Button variant="danger" icon="truck" disabled={pending} onClick={()=>{setError(null);setFailedOpen(true);}}>Delivery failed</Button>}
@@ -141,23 +145,14 @@ export function OrderActions({
         </div>
       </div>
 
-      {toast && createPortal(
-        <div
-          role="status"
-          className={`fixed inset-x-4 bottom-24 z-70 mx-auto max-w-sm rounded-2xl px-4 py-3 text-center text-sm font-bold text-white shadow-xl lg:bottom-6 ${
-            toast.bad ? "bg-rose-700" : "bg-slate-900"
-          }`}
-        >
-          {toast.text}
-        </div>, document.body
-      )}
+      {toast && createPortal(<div className="admin-feedback-toast"><AdminNotice tone="success" onDismiss={() => setToast(null)}>{toast}</AdminNotice></div>, document.body)}
 
       {cancelPresent && <CancelSheet
         open={cancelOpen}
         pending={pending}
         error={error}
         onClose={() => setCancelOpen(false)}
-        onConfirm={(reason) => run(() => cancelOrderAction(order.id, reason), () => setCancelOpen(false))}
+        onConfirm={(reason) => run(() => cancelOrderAction(order.id, reason), () => setCancelOpen(false), "cancel")}
       />}
 
       {failedPresent && <DeliveryFailedSheet
@@ -166,7 +161,7 @@ export function OrderActions({
         error={error}
         onClose={() => setFailedOpen(false)}
         onConfirm={(reason, returned) =>
-          run(() => failDeliveryAction(order.id, returned, reason), () => setFailedOpen(false))
+          run(() => failDeliveryAction(order.id, returned, reason), () => setFailedOpen(false), "failed")
         }
       />}
 
@@ -184,7 +179,7 @@ export function OrderActions({
           error={error}
           onClose={() => setAmendOpen(false)}
           onConfirm={(lines, reason) =>
-            run(() => amendOrderAction(order.id, lines, reason), () => setAmendOpen(false))
+            run(() => amendOrderAction(order.id, lines, reason), () => setAmendOpen(false), "amend")
           }
         />
       )}
@@ -198,7 +193,7 @@ export function OrderActions({
         onConfirm={(method, reference) =>
           run(
             () => completeOrderAction(order.id, method === "Digital" ? "digital" : "cash", reference),
-            () => setPayOpen(false),
+            () => setPayOpen(false), "payment",
           )
         }
       />}

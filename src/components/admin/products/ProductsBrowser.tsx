@@ -5,7 +5,7 @@ import Link from "@/components/ui/LoadingLink";
 import { FilterTabs } from "@/components/ui/FilterTabs";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { useMemo, useState } from "react";
-import { Badge, Card, EmptyState, inputClass } from "@/components/admin/ui";
+import { Badge, Button, Card, EmptyState, inputClass } from "@/components/admin/ui";
 import { formatTsh } from "@/lib/admin/format";
 import { Icon } from "@/components/ui/Icon";
 
@@ -110,15 +110,16 @@ export function ProductsBrowser({
         items={FILTERS.map(item => ({value:item.key,label:item.label,count:products.filter(product => matchesFilter(product,item.key)).length}))}/>
 
 
-      <p className="mb-3 text-xs font-bold text-slate-400">
+      <p className="admin-result-count" role="status">
         {visible.length} {visible.length === 1 ? "product" : "products"}
       </p>
 
       {visible.length === 0 ? (
         <EmptyState
-          title="No products here"
-          body="Nothing matches this filter or search. Try another filter, or clear the search box."
-          icon="cart"
+          title={products.length ? "No products match" : "Your catalogue is empty"}
+          body={products.length ? "Try another filter or clear your search to see the rest of your catalogue." : "Products will appear here once your catalogue has been connected."}
+          icon={products.length ? "search" : "package"}
+          action={products.length ? <Button variant="secondary" onClick={() => {setTerm("");setFilter("all");}}>Clear filters</Button> : undefined}
         />
       ) : (
         <Card><AnimatedList className="divide-y divide-slate-100" resetKey={`${filter}:${term}`}>

@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminNotice } from "../AdminState";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Badge, Card, Field, SaveState, SectionTitle, inputClass } from "@/components/admin/ui";
@@ -88,9 +89,7 @@ export function ShopSettingsEditor({
       )}
 
       {problem && (
-        <Card className="mb-4 border-amber-200 bg-amber-50 p-4">
-          <p role="alert" className="text-sm font-bold text-amber-900">{problem}</p>
-        </Card>
+        <div className="mb-4"><AdminNotice>{problem}</AdminNotice></div>
       )}
 
       <SectionTitle action={<SaveState state={save} />}>How customers reach you</SectionTitle>

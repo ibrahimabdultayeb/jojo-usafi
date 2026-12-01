@@ -330,8 +330,8 @@ export async function getRecentActivity(limit = 8): Promise<ActivityEntry[]> {
     .order("occurred_at", { ascending: false })
     .limit(limit);
 
-  // An empty feed is a fine answer; a broken home page is not.
-  if (error) return [];
+  // Failed reads must reach the recovery state, never masquerade as no activity.
+  if (error) throw new Error("Could not load recent activity.");
 
   type ActivityRow = EventRow & {
     order_id: string | null;
@@ -365,7 +365,7 @@ export interface AdminCustomerRow {
 export async function getAdminCustomers(): Promise<AdminCustomerRow[]> {
   const supabase = await getServerSupabase();
 
-  const [{ data: customers, error }, { data: orders }] = await Promise.all([
+  const [{ data: customers, error }, { data: orders, error: ordersError }] = await Promise.all([
     supabase
       .from("customers")
       .select("id, full_name, phone_e164, phone_display, email, last_ordered_at")
@@ -374,6 +374,8 @@ export async function getAdminCustomers(): Promise<AdminCustomerRow[]> {
   ]);
 
   if (error) throw new Error(`Could not read the customers: ${error.message}`);
+
+  if (ordersError) throw new Error("Could not load customer order totals.");
 
   const byCustomer = new Map<string, { orders: number; spend: number }>();
   for (const order of orders ?? []) {

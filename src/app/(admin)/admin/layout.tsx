@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
+import { cookies } from "next/headers";
 import localFont from "next/font/local";
 import "../../globals.css";
 import "./admin.css";
 import { getNewOrderCount } from "@/lib/admin/orders";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { AdminLoadingState } from "@/components/admin/AdminState";
 import { currentStaff } from "@/lib/admin/authorize";
 
 /**
@@ -40,14 +43,20 @@ export const viewport: Viewport = {
   themeColor: "#0f172a",
 };
 
-export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+async function AdminFrame({ children }: { children: React.ReactNode }) {
   const staff = await currentStaff();
   const newOrders = staff ? await getNewOrderCount() : 0;
+  const initialCollapsed = (await cookies()).get("jojo_admin_sidebar_collapsed")?.value === "true";
+  return <AdminShell staff={staff && { name: staff.name, role: staff.role }} newOrders={newOrders} initialCollapsed={initialCollapsed}>{children}</AdminShell>;
+}
 
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body className="admin-root font-sans antialiased">
-        <AdminShell staff={staff && { name: staff.name, role: staff.role }} newOrders={newOrders}>{children}</AdminShell>
+        <Suspense fallback={<div className="admin-boot-state"><AdminLoadingState label="Opening workspace"/></div>}>
+          <AdminFrame>{children}</AdminFrame>
+        </Suspense>
       </body>
     </html>
   );

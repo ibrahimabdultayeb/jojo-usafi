@@ -5,11 +5,18 @@ import { useRouter } from "next/navigation";
 import Link from "@/components/ui/LoadingLink";
 import { Icon } from "./Icon";
 import { Spinner } from "./Spinner";
+import { AdminState } from "@/components/admin/AdminState";
+import { Button } from "@/components/admin/ui";
 
 /** A retry path for data-loading errors, without exposing the server exception. */
 export function PageRecovery({ reset, admin = false, sw = false }: { reset: () => void; admin?: boolean; sw?: boolean }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const retry = () => startTransition(() => { router.refresh(); reset(); });
+  if (admin) return <AdminState heading="h1" icon="sync" tone="error" title="We couldn’t load this page" body="Your workspace is still here. Try again to reconnect and load the latest information." action={<>
+    <Button busy={pending} onClick={retry}>Try again</Button>
+    <Link href="/admin" className="admin-link-button admin-link-secondary">Back to overview</Link>
+  </>}/>;
   return <section className={`flex min-h-[70dvh] flex-col items-center justify-center gap-5 px-5 py-12 text-center ${admin ? "text-slate-200" : "text-slate-900"}`}>
     <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-current/15"><Icon name="sync" className="h-7 w-7"/></span>
     <h1 className="font-display text-3xl font-bold">{sw ? "Ukurasa haujapakia" : "This page couldn’t load"}</h1>

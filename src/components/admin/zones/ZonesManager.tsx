@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminState } from "../AdminState";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -118,6 +119,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
         </p>
       )}
 
+      {!zones.length && <AdminState icon="mapPin" title="No delivery zones yet" body="Add the areas you deliver to and set a delivery fee for each one." action={mayEdit ? <Button onClick={() => edit(newZone())}>Add a zone</Button> : undefined}/>}
       <AnimatedList as="ul" className="grid gap-2.5">
         {zones.map((zone, index) => (
           <li key={zone.id}>
@@ -282,7 +284,7 @@ function ZoneEditor({
             disabled={draft.name.trim().length < 2 || !!fieldProblem || pending}
             full
           >
-            {pending ? "Saving…" : isNew ? "Add zone" : "Save changes"}
+            {isNew ? "Add zone" : "Save changes"}
           </Button>
         </div>
       </div>

@@ -4,7 +4,7 @@ import GlideSelect from "@/components/ui/GlideSelect";
 import { FilterTabs } from "@/components/ui/FilterTabs";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { useMemo, useState } from "react";
-import { Badge, Card, EmptyState } from "@/components/admin/ui";
+import { Badge, Button, Card, EmptyState } from "@/components/admin/ui";
 import { formatTsh, whenExactly } from "@/lib/admin/format";
 import { formatPhoneE164 } from "@/lib/domain/phone";
 import { Icon } from "@/components/ui/Icon";
@@ -55,6 +55,7 @@ export function OrdersBrowser({orders,initialStage}: {orders:AdminOrder[];initia
   },[orders,filter,term,zone,sort]);
   const count = (stages:OrderStage[])=>stages.length?orders.filter(o=>stages.includes(o.stage)).length:orders.length;
   const hasFilters = filter!=="all"||term||zone||sort!=="newest";
+  const clearFilters = () => {setFilter("all");setTerm("");setZone("");setSort("newest");};
   return <>
     <FilterTabs className="admin-order-status-tabs" label="Filter orders by status" value={filter} onChange={setFilter} items={tabs.map(tab=>({value:tab.key,label:tab.label,count:count(tab.stages)}))}/>
     <div className="admin-order-filters">
@@ -62,10 +63,10 @@ export function OrdersBrowser({orders,initialStage}: {orders:AdminOrder[];initia
       <label className="admin-order-search"><Icon name="search"/><input type="search" value={term} onChange={e=>setTerm(e.target.value)} placeholder="Order number, customer or phone" aria-label="Search orders"/></label>
       <GlideSelect ariaLabel="Delivery zone" value={zone} onChange={setZone} options={[{value:"",label:"All zones"},...zones.map(value=>({value,label:value}))]}/>
       <GlideSelect ariaLabel="Sort orders" value={sort} onChange={setSort} options={[{value:"newest",label:"Newest first"},{value:"oldest",label:"Oldest first"},{value:"total",label:"Highest total"}]}/>
-      {hasFilters && <button type="button" onClick={()=>{setFilter("all");setTerm("");setZone("");setSort("newest");}}>Clear filters</button>}
+      {hasFilters && <button type="button" onClick={clearFilters}>Clear filters</button>}
     </div>
     <p className="admin-result-count" role="status">{visible.length} of {orders.length} orders</p>
-    {!visible.length?<EmptyState fillPage title="No orders match" body="Try another status, zone or search term."/>:<>
+    {!visible.length?<EmptyState fillPage icon={orders.length ? "search" : "bag"} title={orders.length ? "No orders match" : "Your first order starts here"} body={orders.length ? "Try a different status, delivery zone or search. Your other orders are still available." : "New customer orders will appear here, ready for you to review and prepare."} action={hasFilters ? <Button variant="secondary" onClick={clearFilters}>Clear filters</Button> : <Link className="admin-link-button admin-link-secondary" href="/">View store</Link>}/>:<>
       <Card className="admin-orders-table-wrap">
         <table className="admin-orders-table">
           <caption className="sr-only">Orders with customer contact details, delivery zones, totals and next steps</caption>

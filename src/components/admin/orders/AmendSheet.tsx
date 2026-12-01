@@ -285,7 +285,7 @@ export function AmendSheet({
             )
           }
         >
-          {pending ? "Saving…" : "Save the change"}
+          Save the change
         </Button>
       </div>
     </Sheet>

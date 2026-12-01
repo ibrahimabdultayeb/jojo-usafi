@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal, useFormStatus } from "react-dom";
 import { Spinner } from "@/components/ui/Spinner";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { AdminState, AdminNotice } from "./AdminState";
 
 /**
  * The admin's small design system.
@@ -119,8 +120,8 @@ export function Button({
         BUTTONS[variant]
       } ${full ? "w-full" : ""} ${className}`}
     >
-      {busy ? <Spinner /> : icon && <Icon name={icon} className="h-4 w-4 shrink-0" />}
-      {children}
+      <span className="admin-button-content">{icon && <Icon name={icon} className="h-4 w-4 shrink-0" />}{children}</span>
+      {busy && <span className="admin-button-progress"><Spinner size="medium" /></span>}
     </button>
   );
 }
@@ -129,7 +130,7 @@ export function Button({
 export function PrimaryAction({
   children,
   onClick,
-  icon = "arrowRight",
+  icon,
   disabled,
   busy,
 }: {
@@ -147,8 +148,8 @@ export function PrimaryAction({
       aria-busy={busy}
       className="admin-primary-action flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 px-5 font-display text-base font-bold text-white shadow-sm transition-colors hover:bg-brand-700 disabled:pointer-events-none disabled:opacity-40"
     >
-      {children}
-      {busy ? <Spinner /> : <Icon name={icon} className="h-5 w-5" />}
+      <span className="admin-button-content">{icon && <Icon name={icon} className="h-5 w-5" />}{children}</span>
+      {busy && <span className="admin-button-progress"><Spinner size="medium" /></span>}
     </button>
   );
 }
@@ -216,13 +217,13 @@ export function Toggle({
         <span className="block text-sm font-bold text-slate-900">{label}</span>
         {hint && <span className="block text-xs font-medium text-slate-500">{hint}</span>}
       </span>
-      {busy ? <Spinner/> : <span
+      <span className="admin-toggle-control">{busy ? <Spinner size="medium"/> : <span
         className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${checked ? "bg-brand-600" : "bg-slate-300"}`}
       >
         <span
           className={`admin-switch-thumb absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${checked ? "left-6" : "left-1"}`}
         />
-      </span>}
+      </span>}</span>
     </button>
   );
 }
@@ -250,6 +251,7 @@ export function Sheet({
   title,
   children,
   busy = false,
+  keepMounted = false,
   error,
 }: {
   open: boolean;
@@ -257,13 +259,25 @@ export function Sheet({
   title: string;
   children: ReactNode;
   busy?: boolean;
+  keepMounted?: boolean;
   error?: string | null;
 }) {
   const present = useSheetPresence(open);
+  const [hasOpened, setHasOpened] = useState(open);
+  useEffect(() => { if (open) setHasOpened(true); }, [open]);
   const dialog = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
   const working = useRef(busy);
+  const focusedControl = useRef<HTMLElement | null>(null);
+  const wasBusy = useRef(false);
   useEffect(() => { close.current = onClose; working.current = busy; }, [onClose, busy]);
+  useEffect(() => {
+    if (!present) return;
+    // Disabling a focused submit button otherwise sends focus to the document.
+    if (busy) dialog.current?.focus({ preventScroll: true });
+    else if (wasBusy.current) focusedControl.current?.focus({ preventScroll: true });
+    wasBusy.current = busy;
+  }, [busy, present]);
   useEffect(() => {
     if (!present) return;
     const previous = document.body.style.overflow;
@@ -276,8 +290,8 @@ export function Sheet({
       if (e.key === "Tab") {
         const nodes = focusable(), first = nodes[0], last = nodes.at(-1);
         if (!first) { e.preventDefault(); dialog.current?.focus(); }
-        else if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog.current)) { e.preventDefault(); last?.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        else if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog.current || !dialog.current?.contains(document.activeElement))) { e.preventDefault(); last?.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !dialog.current?.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
       }
     };
     window.addEventListener("keydown", onKey);
@@ -288,10 +302,10 @@ export function Sheet({
     };
   }, [present]);
 
-  if (!present || typeof document === "undefined") return null;
+  if ((!present && !(keepMounted && hasOpened)) || typeof document === "undefined") return null;
 
   return createPortal(
-    <div data-state={open ? "open" : "closing"} className="admin-workspace admin-dialog-overlay fixed inset-0 z-60 flex items-end justify-center sm:items-center">
+    <div data-state={open ? "open" : "closing"} style={!present ? { display: "none" } : undefined} inert={!present || undefined} className="admin-workspace admin-dialog-overlay fixed inset-0 z-60 flex items-end justify-center sm:items-center">
       <button
         type="button"
         aria-label="Close"
@@ -306,6 +320,8 @@ export function Sheet({
         role="dialog"
         aria-modal="true"
         aria-label={title}
+        aria-busy={busy || undefined}
+        onFocusCapture={event => { if (event.target !== event.currentTarget) focusedControl.current = event.target as HTMLElement; }}
         className="admin-dialog relative max-h-[90svh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:max-w-[520px] sm:rounded-3xl sm:pb-5"
       >
         <div className="mb-4 flex items-start justify-between gap-3">
@@ -321,7 +337,7 @@ export function Sheet({
           </button>
         </div>
         <fieldset disabled={busy} className="min-w-0">{children}</fieldset>
-        {error && <p role="alert" className="mt-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
+        {error && <div className="mt-4"><AdminNotice>{error}</AdminNotice></div>}
       </div>
     </div>, document.body
   );
@@ -329,18 +345,8 @@ export function Sheet({
 
 /* --------------------------------------------------------------- states */
 
-export function EmptyState({ title, body, icon = "package", fillPage = false }: { title: string; body: string; icon?: IconName; fillPage?: boolean }) {
-  return (
-    <Card className={`flex flex-col items-center gap-3 px-6 py-12 text-center${fillPage ? " admin-empty-fill" : ""}`}>
-      <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
-        <Icon name={icon} className="h-6 w-6" />
-      </span>
-      <div>
-        <p className="font-display text-base font-bold text-slate-900">{title}</p>
-        <p className="mt-1 max-w-sm text-sm font-medium text-slate-500">{body}</p>
-      </div>
-    </Card>
-  );
+export function EmptyState({ title, body, icon = "package", fillPage = true, action }: { title: string; body: string; icon?: IconName; fillPage?: boolean; action?: ReactNode }) {
+  return <AdminState title={title} body={body} icon={icon} fillPage={fillPage} action={action}/>;
 }
 
 /**
@@ -355,18 +361,19 @@ export function SaveState({
 }: {
   state: "idle" | "saving" | "saved" | "pending" | "failed";
 }) {
-  if (state === "idle") return null;
   const map = {
     saving: { tone: "info" as const, icon: "clock" as const, text: "Saving…" },
     saved: { tone: "good" as const, icon: "check" as const, text: "Saved" },
     pending: { tone: "warn" as const, icon: "clock" as const, text: "Sync pending" },
     failed: { tone: "bad" as const, icon: "close" as const, text: "Not saved" },
   };
-  const { tone, icon, text } = map[state];
+  const { tone, icon, text } = map[state === "idle" ? "saved" : state];
   return (
-    <Badge tone={tone}>
+    <span className="admin-save-state" role="status" aria-live="polite" data-state={state}>
+    {state !== "idle" && <Badge tone={tone}>
       {state === "saving" ? <Spinner className="mr-1" /> : <Icon name={icon} className="mr-1 h-3 w-3" />}
       {text}
-    </Badge>
+    </Badge>}
+    </span>
   );
 }

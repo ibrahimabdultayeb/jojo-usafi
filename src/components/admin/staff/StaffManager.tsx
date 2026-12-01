@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminState, AdminNotice } from "../AdminState";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import GlideSelect from "@/components/ui/GlideSelect";
 import { useRef, useState, useTransition } from "react";
@@ -64,15 +65,7 @@ export function StaffManager({
   }
 
   if (!isOwner) {
-    return (
-      <Card className="p-4">
-        <p className="text-sm font-bold text-slate-900">Only the Owner manages staff</p>
-        <p className="mt-1 text-sm font-medium text-slate-500">
-          Adding people, changing what they can do and switching accounts off are the Owner&rsquo;s
-          to decide. Ask them if somebody needs access.
-        </p>
-      </Card>
-    );
+    return <AdminState icon="shield" title="Owner access required" body="Only the Owner can add staff or change permissions. Ask your Owner if you need access to this page."/>;
   }
 
   const active = staff.filter((person) => person.active);
@@ -90,13 +83,10 @@ export function StaffManager({
       </div>
 
       {result && !inviteOpen && (
-        <Card className={`mb-4 p-4 ${result.ok ? "" : "border-amber-200 bg-amber-50"}`}>
-          <p role={result.ok ? "status" : "alert"} className={`text-sm font-bold ${result.ok ? "text-slate-900" : "text-amber-900"}`}>
-            {result.message}
-          </p>
-        </Card>
+        <div className="mb-4"><AdminNotice tone={result.ok ? "success" : "error"}>{result.message}</AdminNotice></div>
       )}
 
+      {!staff.length && <AdminState icon="users" title="No staff members to display" body="Add a team member to give them access to the workspace." action={<Button onClick={() => {setResult(null);setInviteOpen(true);}}>Add someone</Button>}/>}
       <AnimatedList as="ul" className="mb-5 grid gap-2.5">
         {active.map((person) => (
           <li key={person.id}>
@@ -318,7 +308,7 @@ function InviteSheet({
             disabled={pending || name.trim().length < 2 || email.trim() === ""}
             onClick={() => onInvite(name, email, role)}
           >
-            {pending ? "Adding…" : "Add them"}
+            Add them
           </Button>
         </div>
       </div>

@@ -11,6 +11,8 @@ import { can, ROLE_LABELS, type Role, type Capability } from "@/lib/admin/permis
 import { signOutAction } from "@/app/(admin)/admin/sign-in/actions";
 import { BranchedMenu, adminPathActive as isActive } from "./BranchedMenu";
 import { Sheet } from "./ui";
+import { NavigationFeedbackProvider, useNavigationFeedback } from "@/components/ui/NavigationFeedback";
+import { AdminLoadingState } from "./AdminState";
 
 interface NavItem { href: string; label: string; icon: IconName; capability?: Capability }
 const OPERATIONS: NavItem[] = [
@@ -37,12 +39,30 @@ function SignOutButton() {
   const { pending } = useFormStatus();
   return <button className="admin-signout" type="submit" aria-label="Sign out" disabled={pending} aria-busy={pending}>{pending ? <Spinner /> : <Icon name="logout" />}</button>;
 }
-export function AdminShell({ children, staff, newOrders = 0 }: { children: ReactNode; staff?: ShellStaff | null; newOrders?: number }) {
+export function AdminShell({ children, staff, newOrders = 0, initialCollapsed = false }: { children: ReactNode; staff?: ShellStaff | null; newOrders?: number; initialCollapsed?: boolean }) {
   const pathname = usePathname();
-  const [collapsed, setCollapsed] = useState(false);
+  if (BARE_ROUTES.some(route => pathname === route || pathname.startsWith(`${route}/`))) return <>{children}</>;
+  return <NavigationFeedbackProvider><WorkspaceShell staff={staff} newOrders={newOrders} initialCollapsed={initialCollapsed}>{children}</WorkspaceShell></NavigationFeedbackProvider>;
+}
+function WorkspaceShell({ children, staff, newOrders, initialCollapsed }: { children: ReactNode; staff?: ShellStaff | null; newOrders: number; initialCollapsed: boolean }) {
+  const navigation = useNavigationFeedback();
+  const pathname = usePathname();
+  const [collapsed, setCollapsed] = useState(initialCollapsed);
+  const [sidebarReady, setSidebarReady] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   useEffect(() => {
-    try { setCollapsed(localStorage.getItem("jojo.admin.sidebar.collapsed") === "true"); } catch { /* Storage can be disabled. Navigation still works. */ }
+    // Migrate the older local preference once. Subsequent server renders read
+    // the cookie, so a collapsed sidebar doesn't first expand on every reload.
+    if (!document.cookie.split("; ").some(cookie => cookie.startsWith("jojo_admin_sidebar_collapsed="))) {
+      try {
+        const saved = localStorage.getItem("jojo.admin.sidebar.collapsed") === "true";
+        setCollapsed(saved);
+        document.cookie = `jojo_admin_sidebar_collapsed=${saved}; Path=/admin; SameSite=Lax; Max-Age=31536000`;
+      } catch { /* Navigation still works with storage disabled. */ }
+    }
+    let second = 0;
+    const first = requestAnimationFrame(() => { second = requestAnimationFrame(() => setSidebarReady(true)); });
+    return () => { cancelAnimationFrame(first); cancelAnimationFrame(second); };
   }, []);
   const role = staff?.role ?? "order_staff";
   const allowed = (items: NavItem[]) => items.filter(item => !item.capability || can(role, item.capability));
@@ -50,16 +70,16 @@ export function AdminShell({ children, staff, newOrders = 0 }: { children: React
     {label:"Operations",items:OPERATIONS.filter(item => item.href !== "/admin")},
     {label:"Management",items:MANAGEMENT},
   ].map(section => ({...section,items:section.items.filter(item => !item.capability || can(role,item.capability)).map(item => ({...item,count:item.href === "/admin/orders" ? newOrders : undefined}))})).filter(section => section.items.length), [role,newOrders]);
-  if (BARE_ROUTES.some(route => pathname === route || pathname.startsWith(`${route}/`))) return <>{children}</>;
   const mobile = [...allowed(OPERATIONS).filter(item => !["/admin/inventory", "/admin/more/analytics"].includes(item.href)), {href:"/admin/more",label:"More",icon:"menu" as const}];
   const title = [...OPERATIONS, ...MANAGEMENT].filter(item => isActive(pathname, item.href)).at(-1)?.label ?? "More";
   const toggleSidebar = () => {
     const next = !collapsed;
     setCollapsed(next);
     try { localStorage.setItem("jojo.admin.sidebar.collapsed", String(next)); } catch { /* Keep the in-memory preference. */ }
+    document.cookie = `jojo_admin_sidebar_collapsed=${next}; Path=/admin; SameSite=Lax; Max-Age=31536000`;
   };
   const overview = <Link href="/admin" className="admin-nav-overview" aria-current={pathname === "/admin" ? "page" : undefined} onClick={() => setMobileOpen(false)}><Icon name="dashboard"/><span>Overview</span></Link>;
-  return <div className="admin-workspace" data-sidebar-collapsed={collapsed}>
+  return <div className="admin-workspace" data-sidebar-collapsed={collapsed} data-sidebar-ready={sidebarReady}>
     <a className="admin-skip" href="#admin-content">Skip to content</a>
     <aside className="admin-sidebar" aria-label="Workspace sidebar">
       <div className="admin-sidebar-top">
@@ -73,11 +93,15 @@ export function AdminShell({ children, staff, newOrders = 0 }: { children: React
       {staff && <div className="admin-staff"><Link href="/admin/more" className="admin-staff-profile" title={`${staff.name} · ${ROLE_LABELS[staff.role]}`} aria-label={`Account: ${staff.name}`}><span className="admin-avatar">{initialsOf(staff.name)}</span><span className="admin-staff-details"><strong>{staff.name}</strong><small>{ROLE_LABELS[staff.role]}</small></span></Link><form action={signOutAction}><SignOutButton/></form></div>}
     </aside>
     <div className="admin-main-column">
+      <header className="admin-desktop-header"><nav aria-label="Breadcrumb"><span>Workspace</span><Icon name="chevronRight"/><strong>{title}</strong></nav><Link href="/" className="admin-store-link"><Icon name="store"/>View store</Link></header>
       <header className="admin-mobile-header"><button className="admin-mobile-menu" type="button" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><Icon name="menu"/></button><strong>{title}</strong>{staff && <Link href="/admin/more" className="admin-avatar" aria-label={`Account: ${staff.name}`}>{initialsOf(staff.name)}</Link>}</header>
-      <main id="admin-content" className="admin-content">{children}</main>
+      <main id="admin-content" className="admin-content" aria-busy={navigation?.pending || undefined}><div className="admin-route-content" inert={navigation?.pending || undefined}>{children}</div></main>
     </div>
+    {navigation?.pending && <AdminLoadingState overlay label="Opening page"/>}
     <nav className="admin-bottom-nav" aria-label="Mobile admin navigation">{mobile.map(item=><Link key={item.href} href={item.href} aria-current={isActive(pathname,item.href)?"page":undefined}><span><Icon name={item.icon}/>{item.href==="/admin/orders" && newOrders>0 && <b>{newOrders}</b>}</span>{item.label==="Overview"?"Home":item.label}</Link>)}</nav>
-    <Sheet open={mobileOpen} title="Navigation" onClose={() => setMobileOpen(false)}><nav aria-label="All admin pages">{overview}<BranchedMenu sections={sections} pathname={pathname} onNavigate={() => setMobileOpen(false)}/></nav></Sheet>
+    {/* Preserve hidden links until Next finishes navigating, so closing the menu
+        doesn't clear the shared loading state before the destination is ready. */}
+    <Sheet open={mobileOpen} keepMounted title="Navigation" onClose={() => setMobileOpen(false)}><nav aria-label="All admin pages">{overview}<BranchedMenu sections={sections} pathname={pathname} onNavigate={() => setMobileOpen(false)}/></nav></Sheet>
   </div>;
 }
 export function AdminPage({title,subtitle,back,action,children}: {title:string;subtitle?:string;back?:{href:string;label:string};action?:ReactNode;children:ReactNode}) {

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { AdminNotice } from "../AdminState";
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -207,9 +208,7 @@ export function ProductEditor({ product, role }: { product: AdminProduct; role: 
       <SectionTitle action={<SaveState state={save} />}>Everyday settings</SectionTitle>
       <Card className="mb-5 space-y-4 p-4">
         {problem && (
-          <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800">
-            {problem}
-          </p>
+          <AdminNotice>{problem}</AdminNotice>
         )}
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -363,7 +362,7 @@ export function ProductEditor({ product, role }: { product: AdminProduct; role: 
                   Cancel
                 </Button>
                 <Button busy={pending && workingKey === "stock"} variant="accent" onClick={applyStock} disabled={!canApplyStock} full>
-                  {pending ? "Working…" : stockMode === "add" ? "Add to stock" : "Save count"}
+                  {stockMode === "add" ? "Add to stock" : "Save count"}
                 </Button>
               </div>
             </div>

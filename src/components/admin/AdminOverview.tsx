@@ -1,11 +1,12 @@
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import Link from "@/components/ui/LoadingLink";
 import type { CSSProperties } from "react";
+import { AdminState } from "./AdminState";
 import { Badge, Card } from "./ui";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { can, type Role } from "@/lib/admin/permissions";
 import { formatTsh, whenExactly } from "@/lib/admin/format";
-import { STAGE_LABEL, STAGE_TONE } from "@/lib/admin/model";
+import { STAGE_LABEL, STAGE_TONE, orderTotals } from "@/lib/admin/model";
 import type { AdminSnapshot, StockActivityEntry } from "@/lib/admin/orders";
 
 export interface OverviewProps {
@@ -41,12 +42,12 @@ export function AdminOverview({name,role,snapshot,lowStock,outOfStock,missingIma
     <div className="admin-summary">{summary.map(item=><Link key={item.label} href={item.href} style={{"--stat-accent":item.color} as CSSProperties}><span className="admin-summary-label"><span className="admin-summary-icon"><Icon name={item.icon}/></span>{item.label}</span><strong>{item.value}</strong></Link>)}</div>
     <div className="admin-overview-grid">
       <div className="admin-overview-column">
-      <Card className="admin-attention-card"><div className="admin-card-heading"><h2>Needs your attention</h2><span>{attention.length} {attention.length===1?"area":"areas"}</span></div>{attention.length?<AnimatedList>{attention.map(item=><div className="admin-attention-row" key={item.title}><span className="admin-attention-icon"><Icon name={item.icon}/></span><div><strong>{item.count} · {item.title}</strong><p>{item.detail}</p></div><Link href={item.href}>{item.cta}</Link></div>)}</AnimatedList>:<p className="admin-empty-copy">All clear. No orders need attention right now.</p>}</Card>
-        <Card className="admin-recent-card"><div className="admin-card-heading"><h2>Recent orders</h2><Link href="/admin/orders">All orders</Link></div>{snapshot.recent.length?<AnimatedList>{snapshot.recent.map(order=><Link className="admin-recent-row" key={order.id} href={`/admin/orders/${order.id}`}><strong>{order.number}</strong><span>{order.customer.name}</span><Badge tone={STAGE_TONE[order.stage]}>{STAGE_LABEL[order.stage]}</Badge></Link>)}</AnimatedList>:<p className="admin-empty-copy">Orders will appear here when customers place them.</p>}</Card>
+      <Card className="admin-attention-card"><div className="admin-card-heading"><h2>Needs your attention</h2><span>{attention.length} {attention.length===1?"area":"areas"}</span></div>{attention.length?<AnimatedList>{attention.map(item=><div className="admin-attention-row" key={item.title}><span className="admin-attention-icon"><Icon name={item.icon}/></span><div><strong>{item.count} · {item.title}</strong><p>{item.detail}</p></div><Link href={item.href}>{item.cta}</Link></div>)}</AnimatedList>:<AdminState compact fillPage={false} tone="good" icon="check" title="You’re all caught up" body="There are no order or stock issues to review right now."/>}</Card>
+        <Card className="admin-recent-card"><div className="admin-card-heading"><h2>Recent orders</h2><Link href="/admin/orders">All orders</Link></div>{snapshot.recent.length?<AnimatedList>{snapshot.recent.map(order=><Link className="admin-recent-row" key={order.id} href={`/admin/orders/${order.id}`}><span className="admin-recent-identity"><strong>{order.number}</strong><span>{order.customer.name}</span></span><span className="admin-recent-detail"><strong>{formatTsh(orderTotals(order).total)}</strong><Badge tone={STAGE_TONE[order.stage]}>{STAGE_LABEL[order.stage]}</Badge></span></Link>)}</AnimatedList>:<AdminState compact fillPage={false} icon="bag" title="Ready for your first order" body="New customer orders will appear here with their latest status."/>}</Card>
       </div>
       <div className="admin-overview-column">
         {can(role,"analytics.view") && <Card className="admin-sales"><h2>Collected today</h2><strong>{formatTsh(snapshot.todaySalesTzs)}</strong><p>Payments collected today in Dar es Salaam. Excludes unpaid and cancelled orders.</p><div><span>Cash · {formatTsh(snapshot.cashTzs)}</span><span>Digital · {formatTsh(snapshot.digitalTzs)}</span></div></Card>}
-        {showProducts && <Card className="admin-stock-card"><div className="admin-card-heading"><h2>Recent stock activity</h2><Link href="/admin/inventory">View stock</Link></div>{stockActivity.length?<AnimatedList>{stockActivity.map(entry=><div className="admin-stock-row" key={entry.id}><strong className={entry.delta>0?"text-lime-700":"text-slate-600"}>{entry.delta===0?`${entry.reservedDelta>0?"+":""}${entry.reservedDelta} reserved`:`${entry.delta>0?"+":""}${entry.delta}`}</strong><span>{entry.name}<small>{entry.reason} · {entry.by}</small><small>{whenExactly(entry.at)}</small></span></div>)}</AnimatedList>:<p className="admin-empty-copy">No stock movements recorded yet.</p>}</Card>}
+        {showProducts && <Card className="admin-stock-card"><div className="admin-card-heading"><h2>Recent stock activity</h2><Link href="/admin/inventory">View stock</Link></div>{stockActivity.length?<AnimatedList>{stockActivity.map(entry=><div className="admin-stock-row" key={entry.id}><strong className={entry.delta>0?"text-lime-700":"text-slate-600"}>{entry.delta===0?`${entry.reservedDelta>0?"+":""}${entry.reservedDelta} reserved`:`${entry.delta>0?"+":""}${entry.delta}`}</strong><span>{entry.name}<small>{entry.reason} · {entry.by}</small><small>{whenExactly(entry.at)}</small></span></div>)}</AnimatedList>:<AdminState compact fillPage={false} icon="store" title="No stock activity yet" body="Stock received, reservations and adjustments will appear here."/>}</Card>}
       </div>
     </div>
   </div>;

@@ -108,7 +108,7 @@ export function SyncManager({
       {maySync ? (
         <div className="mb-5 space-y-2.5">
           <PrimaryAction busy={pending && workingKey === "sync"} icon="sparkle" onClick={() => run(() => runSyncAction(false), "sync")} disabled={pending}>
-            {pending && workingKey === "sync" ? "Working…" : "Sync now"}
+            Sync now
           </PrimaryAction>
           <Button busy={pending && workingKey === "check"} variant="secondary" full disabled={pending} onClick={() => run(() => runSyncAction(true), "check")}>
             Check first, change nothing

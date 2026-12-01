@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "@/components/ui/LoadingLink";
 import { useMemo, useState } from "react";
 import type { AdminCatalogueProduct } from "@/lib/catalogue/admin";
-import { Badge, EmptyState } from "./ui";
+import { Badge, Button, EmptyState } from "./ui";
 import { Icon } from "@/components/ui/Icon";
 import GlideSelect from "@/components/ui/GlideSelect";
 import { FilterTabs } from "@/components/ui/FilterTabs";
@@ -32,6 +32,7 @@ export function CatalogueWorkspace({ products, mode }: { products: AdminCatalogu
   const rows = products.filter(product => matches(product, filter) && (!brand || product.brandName === brand) &&
     `${product.sku} ${product.name} ${product.brandName} ${product.packSize} ${product.ean ?? ""} ${product.itf14 ?? ""}`.toLowerCase().includes(term.trim().toLowerCase()))
     .sort((a,b) => sort === "available" ? a.available - b.available || a.name.localeCompare(b.name) : sort === "reserved" ? b.reserved - a.reserved || a.name.localeCompare(b.name) : a.name.localeCompare(b.name) || a.packSize.localeCompare(b.packSize));
+  const clearFilters = () => {setTerm("");setBrand("");setFilter("all");setSort("name");};
   const resetKey = `${term}:${filter}:${brand}:${sort}`;
   return <>
     <FilterTabs label={media ? "Filter photographs" : "Filter inventory"} value={filter} onChange={setFilter} items={tabs.map(tab => ({...tab,count:products.filter(product => matches(product,tab.value)).length}))}/>
@@ -39,10 +40,10 @@ export function CatalogueWorkspace({ products, mode }: { products: AdminCatalogu
       <label className="admin-order-search"><Icon name="search"/><input aria-label="Search products" type="search" placeholder="Search by product, size, brand, SKU or barcode" value={term} onChange={event => setTerm(event.target.value)}/></label>
       <GlideSelect ariaLabel="Filter by brand" value={brand} onChange={setBrand} options={[{value:"",label:"All brands"},...brands.map(value=>({value,label:value}))]}/>
       {!media && <GlideSelect ariaLabel="Sort inventory" value={sort} onChange={setSort} options={[{value:"name",label:"Product name"},{value:"available",label:"Lowest stock first"},{value:"reserved",label:"Most reserved first"}]}/>}
-      {(term || brand || filter !== "all" || sort !== "name") && <button type="button" onClick={() => {setTerm("");setBrand("");setFilter("all");setSort("name");}}>Clear filters</button>}
+      {(term || brand || filter !== "all" || sort !== "name") && <button type="button" onClick={clearFilters}>Clear filters</button>}
     </div>
-    <div className="inventory-results"><p className="admin-result-count" role="status">{rows.length} of {products.length} products</p>{!media && <span><span className="inventory-dot"/> Current stock · quantities in units</span>}</div>
-    {!rows.length ? <EmptyState title="No products match" body="Try another search, brand or stock filter."/> :
+    <div className="inventory-results"><p className="admin-result-count" role="status">{rows.length} of {products.length} products</p>{!media && <span>Stock quantities in units</span>}</div>
+    {!rows.length ? <EmptyState icon="search" title={products.length ? "No products match" : "Your inventory is empty"} body={products.length ? "Try another search, brand or stock filter. Your other products are still available." : "Products and their available quantities will appear once your catalogue is connected."} action={products.length ? <Button variant="secondary" onClick={clearFilters}>Clear filters</Button> : undefined}/> :
       <AnimatedList as="ul" className="inventory-grid" resetKey={resetKey} label={media ? "Product photographs" : "Product inventory"}>
         {rows.map(product => {
           const empty = product.available <= 0;
@@ -57,7 +58,7 @@ export function CatalogueWorkspace({ products, mode }: { products: AdminCatalogu
               <div className="inventory-identity"><Link href={href}><h2>{product.name}</h2></Link><span className="inventory-size">{product.packSize}</span><p>{product.sku}</p>{product.categoryName && <small>{product.categoryName}</small>}</div>
             </div>
             {!media && <dl className="inventory-quantities"><div><dt>On hand</dt><dd>{product.stock.toLocaleString("en-GB")}</dd></div><div><dt>Reserved</dt><dd>{product.reserved.toLocaleString("en-GB")}</dd></div><div className="inventory-available"><dt>Available</dt><dd>{product.available.toLocaleString("en-GB")}</dd></div></dl>}
-            <div className="inventory-card-footer"><span>{media ? product.imageUrl ? "Approved photo" : "No approved photo" : `Low stock at ${product.lowStockThreshold} units`}</span><Link href={href} className="inventory-manage">{media ? product.imageUrl ? "Manage photo" : "Add photo" : "Manage stock"}<Icon name="arrowRight"/></Link></div>
+            <div className="inventory-card-footer"><span>{media ? product.imageUrl ? "Approved photo" : "No approved photo" : `Low stock at ${product.lowStockThreshold} units`}</span><Link href={href} className="inventory-manage">{media ? product.imageUrl ? "Manage photo" : "Add photo" : "Manage stock"}</Link></div>
           </li>;
         })}
       </AnimatedList>}
