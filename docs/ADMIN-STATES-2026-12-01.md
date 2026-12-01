@@ -5,6 +5,7 @@ The previous dashboard mixed fixed page loaders, small link badges and different
 ## Changes
 
 - Page loading is cardless and centered in the available workspace, accounting for the expanded or collapsed sidebar and mobile navigation. The initial server layout also has a loading fallback. After twelve seconds, a slow-response message offers a deliberate page reload.
+- Signed-out routes use the full viewport for their loading fallback, even before the sign-in panel appears; workspace routes retain the sidebar-aware height.
 - Link navigation uses one workspace overlay. The old page becomes inert while it is pending. A mobile navigation link remains mounted invisibly after its menu closes, so feedback does not disappear before the destination is ready.
 - Button loaders sit exactly in the button center while the original label preserves its width and accessible name. Toggle and save-status slots have stable dimensions. Only the active order operation spins.
 - Empty results fill the remaining page and explain how to recover. First-use empty screens, filtered results, unavailable pages, missing pages and access restrictions have distinct messages. Compact overview states fit their own panels.
