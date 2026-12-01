@@ -4,6 +4,7 @@ import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Card, PrimaryAction, SectionTitle, StatTile } from "@/components/admin/ui";
 import { Spinner } from "@/components/ui/Spinner";
+import { AdminNotice } from "../AdminState";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { Icon } from "@/components/ui/Icon";
 import { whenExactly } from "@/lib/admin/format";
@@ -98,10 +99,10 @@ export function SyncManager({
       </div>
 
       {overview.lastRun?.error && (
-        <Card className="mb-5 border-amber-200 bg-amber-50 p-4">
-          <p className="text-sm font-bold text-amber-900">The last sync did not finish</p>
-          <p className="mt-1 text-sm font-medium text-amber-800">{overview.lastRun.error}</p>
-        </Card>
+        <div className="mb-5"><AdminNotice>
+          <p className="font-bold">The last sync did not finish</p>
+          <p className="mt-1">{overview.lastRun.error}</p>
+        </AdminNotice></div>
       )}
 
       {/* The action */}
@@ -123,21 +124,18 @@ export function SyncManager({
       )}
 
       {result && (
-        <Card className={`mb-5 p-4 ${result.ok ? "" : "border-amber-200 bg-amber-50"}`}>
-          <p className={`text-sm font-bold ${result.ok ? "text-slate-900" : "text-amber-900"}`}>
+        <div className="mb-5"><AdminNotice tone={result.ok ? "success" : "error"}>
+          <p className="font-bold">
             {result.headline}
           </p>
           {result.detail.length > 0 && (
             <AnimatedList as="ul" className="mt-2 space-y-1">
               {result.detail.map((line) => (
-                <li key={line} className="flex gap-2 text-sm font-medium text-slate-600">
-                  <Icon name="chevronRight" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-300" />
-                  {line}
-                </li>
+                <li key={line}>{line}</li>
               ))}
             </AnimatedList>
           )}
-        </Card>
+        </AdminNotice></div>
       )}
 
       {/* Conflicts */}
@@ -219,11 +217,14 @@ function ConflictChoice({
       onClick={onChoose}
       disabled={disabled}
       aria-busy={busy}
-      className="flex min-h-16 flex-col items-start justify-center rounded-xl border-2 border-slate-200 bg-white px-4 py-2 text-left transition-colors hover:border-brand-400 hover:bg-brand-50 disabled:pointer-events-none disabled:opacity-40"
+      className="admin-conflict-choice relative flex min-h-16 flex-col items-start justify-center rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-left transition-colors hover:border-brand-400 hover:bg-brand-50 disabled:pointer-events-none disabled:opacity-40"
     >
-      <span className="text-[11px] font-bold tracking-wide text-slate-400 uppercase">{who}</span>
-      <span className="font-display text-base font-bold text-slate-900">{value}</span>
-      <span className="mt-0.5 text-[11px] font-semibold text-brand-700">{busy ? <><Spinner/> Saving…</> : "Use this one"}</span>
+      <span className="admin-conflict-content flex flex-col items-start gap-1">
+        <span className="text-sm font-bold tracking-wide text-slate-400 uppercase">{who}</span>
+        <span className="font-display text-base font-bold text-slate-900">{value}</span>
+        <span className="text-sm font-semibold text-brand-700">Use this one</span>
+      </span>
+      {busy && <span className="admin-button-progress"><Spinner size="medium"/></span>}
     </button>
   );
 }

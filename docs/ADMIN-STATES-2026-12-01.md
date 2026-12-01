@@ -26,6 +26,8 @@ The previous dashboard mixed fixed page loaders, small link badges and different
 | Empty orders | Card filled the area below filters with a 32px bottom gutter at the desktop check size |
 | Failed dialog save | Entered text survived; focus stayed in the dialog during save and returned to its submit button after failure |
 | Successful action | Notification was attached to the document body and stayed 24px above the viewport bottom on a scrolled order page |
+| Delivery zones | Exactly one first-use empty state; no duplicate legacy card |
+| Catalogue decisions | Selected choice alone showed a centered loader, with zero horizontal or vertical center offset; failed decisions kept both choices available |
 | Responsive reflow | Orders and inventory checked down to 340 CSS pixels and orders up to 2726 CSS pixels; no horizontal overflow or clipped order names/actions observed |
 
 Visual checks imported the real source components into an isolated local fixture. Orders, contacts and action responses were synthetic; no real order, payment, staff or stock record was changed. The navigation fixture simulated delayed Next link status. Width checks used ordinary browser zoom, not a physical mobile device or device emulation.

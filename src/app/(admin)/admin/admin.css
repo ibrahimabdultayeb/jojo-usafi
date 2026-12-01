@@ -436,6 +436,7 @@
 .admin-button-progress { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; }
 .admin-button[aria-busy=true],.admin-primary-action[aria-busy=true] { opacity:1; }
 .admin-button[aria-busy=true] .admin-button-content,.admin-primary-action[aria-busy=true] .admin-button-content { opacity:0; }
+.admin-conflict-choice[aria-busy=true] .admin-conflict-content { opacity:0; }
 .admin-workspace .action-spinner { width:20px; height:20px; min-width:20px; }
 .admin-toggle-control { display:flex; align-items:center; justify-content:center; width:48px; height:28px; flex:none; }
 .admin-save-state { display:inline-flex; align-items:center; justify-content:flex-end; min-width:96px; min-height:30px; }

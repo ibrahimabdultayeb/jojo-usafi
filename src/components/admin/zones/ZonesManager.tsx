@@ -1,6 +1,6 @@
 "use client";
 
-import { AdminState } from "../AdminState";
+import { AdminState, AdminNotice } from "../AdminState";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -114,9 +114,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
       </div>
 
       {problem && !editorOpen && (
-        <p role="alert" className="mb-3 rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800">
-          {problem}
-        </p>
+        <div className="mb-3"><AdminNotice>{problem}</AdminNotice></div>
       )}
 
       {!zones.length && <AdminState icon="mapPin" title="No delivery zones yet" body="Add the areas you deliver to and set a delivery fee for each one." action={mayEdit ? <Button onClick={() => edit(newZone())}>Add a zone</Button> : undefined}/>}
@@ -153,15 +151,6 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
           </li>
         ))}
       </AnimatedList>
-
-      {zones.length === 0 && (
-        <Card className="p-6 text-center">
-          <p className="text-sm font-bold text-slate-900">No delivery areas yet</p>
-          <p className="mt-1 text-sm font-medium text-slate-500">
-            Add the first one and customers will be able to choose it at checkout.
-          </p>
-        </Card>
-      )}
 
       <p className="mt-4 flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
         <Icon name="truck" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
