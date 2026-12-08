@@ -1,0 +1,4 @@
+# A small project default, loaded only for a trusted checkout.
+# Granular's selected model/effort can override it. Account selection and billing
+# remain in Granular; this file supplies no credentials or permission overrides.
+model_reasoning_effort = "medium"

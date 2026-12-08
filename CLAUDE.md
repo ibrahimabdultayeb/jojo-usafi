@@ -1,5 +1,9 @@
 ﻿# JOJO USAFI — PERMANENT CLAUDE CODE INSTRUCTIONS
 
+Read `AGENTS.md` and `brain/BRAIN.md` first. They contain the shared Granular
+workflow and current design direction for both Claude and Codex. Open only the
+linked notes needed for the task; preserve the standing business rules below.
+
 ## PROJECT IDENTITY
 
 Jojo Usafi is a scalable ecommerce RETAIL STORE.
@@ -30,7 +34,10 @@ TZS.
 
 # AUTONOMY
 
-You are the primary implementation agent for this repository.
+Follow the role assigned for the current task. In the Granular workspace Codex
+is the implementation lead and Claude is the on-demand design/code reviewer.
+Claude may implement when explicitly assigned a task in its own branch/worktree.
+Do not edit concurrently with another agent in the same checkout.
 
 For ordinary TECHNICAL decisions:
 
@@ -169,35 +176,15 @@ The admin experience should feel closer to a polished small-business ecommerce p
 
 # VISUAL REFERENCE
 
-Canonical storefront reference:
+Current requirements: `brain/DESIGN.md`, the user's latest approved Jojo Usafi
+screenshots, and the existing staging implementation. The user explicitly
+replaced the old design direction. The EcoPlus corporate website is no longer
+the canonical visual reference; do not revert the current storefront or dark
+admin to it. Reuse historical patterns only when they fit the current design.
 
-https://ecoplusbrands.com/
-
-The user previously built this website and wants Jojo Usafi to reproduce its visual experience extremely closely.
-
-Do not redesign it simply because another visual style is fashionable.
-
-Use the live EcoPlus website as the visual reference for:
-
-- layout
-- navigation
-- spacing
-- section structure
-- typography feel
-- product cards
-- category presentation
-- responsive behaviour
-- proportions
-- visual hierarchy
-- transitions
-- motion
-- polish
-
-Jojo Usafi branding and retailer-specific copy will replace EcoPlus corporate/factory wording where necessary.
-
-If historical EcoPlus source code becomes available, inspect it and use useful implementation patterns from it.
-
-The live website remains the visual reference when historical source differs from the current live version.
+Retain the approved composition and improve responsiveness, readability,
+alignment, complete states and purposeful motion. Inspect the shared component
+and reproduce the issue before adding page-specific fixes.
 
 ---
 
@@ -213,7 +200,7 @@ Use it for:
 - UI QA
 - polish
 
-It must NOT redesign the EcoPlus visual reference unless explicitly requested.
+It must preserve the current Jojo Usafi direction in `brain/DESIGN.md`.
 
 ---
 
