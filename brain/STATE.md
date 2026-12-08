@@ -12,8 +12,9 @@ Prepared 9 December 2026 (Africa/Nairobi). Read [[WORKFLOW]] before changing cod
 - Staging URL recorded by the project:
   https://jojo-usafi-git-release-storefront-staging-mushus.vercel.app
 - Hosted development Supabase ref: `dyjhacbbedytcstxxjzl`.
-- Previously recorded Windows folder: `C:\Users\User\Documents\Jojo-Usafi`.
-  It is a location hint, not evidence that this PC has that exact checkout.
+- User-selected Windows folder: `C:\Users\ADMIN\Jojo-Usafi`, directly inside
+  the ADMIN user folder. This supersedes earlier Documents/JARVIS path suggestions.
+  This is the requested destination; its creation on the PC remains unverified.
 - Stack at the base: Next.js 15, React 19, TypeScript, Tailwind 4, Motion, Supabase
   Auth/PostgreSQL/Storage, Vercel, Google Sheets catalogue sync, Vitest/Playwright.
 - User owns Granular Pro, ChatGPT Pro ($200/month) and Claude Max ($100/month).

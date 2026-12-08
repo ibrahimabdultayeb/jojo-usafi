@@ -23,15 +23,24 @@ Granular's selected options can override it.
 
 ## 2. Open the correct checkout without losing local work
 
-Previously used folder: `C:\Users\User\Documents\Jojo-Usafi`. Inspect before using
-it: confirm its origin is `ibrahimabdultayeb/jojo-usafi`, inspect `git status` and
-the branch/log. Preserve uncommitted work and divergent commits. Do not reset,
-clean, overwrite `.env.local` or silently stash anything.
+Use exactly **`C:\Users\ADMIN\Jojo-Usafi`**, directly inside the ADMIN user
+folder. The user clarified this location; do not put the project inside JARVIS
+or add unnecessary directory nesting.
 
-Fetch `setup/granular-workspace-2026-12-09` from that repository. Open that branch
-in a **new sibling git worktree** rather than switching a dirty or busy checkout.
-Granular can open the resulting folder as a project. If there is no existing
-checkout, clone this branch into a new empty folder. Use the existing GitHub login.
+Inspect the destination first. If absent or empty, clone
+`https://github.com/ibrahimabdultayeb/jojo-usafi` at branch
+`setup/granular-workspace-2026-12-09` directly into that destination. Use the
+existing GitHub login. If it already contains a checkout, confirm the repository,
+Git root, status and history before updating. Preserve all uncommitted work,
+divergent commits and ignored environment files; no reset, clean or silent stash.
+
+If an existing checkout elsewhere has work to preserve, leave it intact; use the
+requested empty destination for the prepared checkout/worktree. If the requested
+folder itself contains conflicting work, report the concrete conflict instead of
+overwriting it or silently choosing a different path.
+
+Open `C:\Users\ADMIN\Jojo-Usafi` as the Jojo Usafi project in Granular. The
+existing JARVIS project and its files remain separate.
 
 This branch was prepared from staging commit
 `83a5ca5f2b4c99d6804ba84213a300d8b71065bf`. It includes the latest documented

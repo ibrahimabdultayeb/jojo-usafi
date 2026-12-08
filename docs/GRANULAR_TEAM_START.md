@@ -4,8 +4,9 @@ Prepared 9 December 2026. These are instructions for Granular's native boss and
 worker features, not an auto-loaded agent configuration file. The roles and
 backlog are ready; their native sessions still need activation on your PC.
 
-1. Open the updated `setup/granular-workspace-2026-12-09` checkout as described in
-   [the setup guide](GRANULAR_SETUP.md), preserving any local work.
+1. Use `C:\Users\ADMIN\Jojo-Usafi` as the project folder, directly inside ADMIN.
+   Load the prepared branch as described in [the setup guide](GRANULAR_SETUP.md),
+   preserving any existing work. Open that folder in Granular.
 2. In the Codex lead session, use **… → Make this the boss** and choose
    **Autopilot on** for automatic worker-report handoffs.
 3. Paste the whole block below. The boss should create/reuse the workers through
@@ -13,6 +14,11 @@ backlog are ready; their native sessions still need activation on your PC.
    the app requires step 2; a text file cannot enable that setting itself.
 
 ```text
+Use C:\Users\ADMIN\Jojo-Usafi as the main project folder, directly inside ADMIN.
+Do not nest it inside JARVIS. Preserve existing files. If the destination is empty,
+clone https://github.com/ibrahimabdultayeb/jojo-usafi there using branch
+setup/granular-workspace-2026-12-09; otherwise inspect the existing checkout first.
+
 Continue the existing Jojo Usafi project. Read AGENTS.md, brain/BRAIN.md,
 brain/TEAM.md, brain/TASKS.md and docs/GRANULAR_SETUP.md. Use the role briefs
 linked by TEAM; do not start another generic website or repeat the full audit.
