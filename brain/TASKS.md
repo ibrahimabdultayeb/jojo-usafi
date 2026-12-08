@@ -1,0 +1,137 @@
+# Task queue
+
+Created 9 December 2026. These tasks are assigned to roles but **not yet claimed by
+native Granular sessions**. Source reviews have finished; implementation and
+runtime acceptance remain pending. Lead updates status/ownership as work starts.
+
+Evidence: [specialist source audit](../docs/TEAM_AUDIT_2026-12-09.md).
+P1 = integrity/workflow or release gate; P2 = quality/improvement. Priority does
+not claim a live incident. Independent P2 work may proceed while P1 work is active.
+
+## Queue and dependencies
+
+| ID | Priority | Owner | Deliverable | Status / dependency |
+| --- | --- | --- | --- | --- |
+| QA-01 | P1 | QA | Safe target-bound fixtures, cleanup and strict coverage reporting | Ready for isolated implementation; prerequisite to old shared-data mutation gates |
+| BE-01 | P1 | Backend | Close direct order/payment/inventory lifecycle bypasses | Ready for source/isolated work; live checks after QA-01 |
+| UI-01 | P1 | Frontend | Correct catalogue identity errors and denied admin states | Ready for isolated implementation |
+| UX-01 | P2 | Design | Current orders/products/inventory state and visual acceptance baseline | Ready; runtime evidence depends on Preview |
+| SEO-01 | P2 | SEO | EN/SW production/staging route-indexing contract | Ready; reserve metadata/robots/sitemap paths |
+| AP-01 | P1 | Accessibility & Performance | Keyboard-safe language chooser | Ready for isolated implementation |
+| CONTENT-01 | P2 | Content | Honest homepage section/selection controls | Ready for contract and fixtures; coordinate subsequent UI ownership |
+| BE-02 | P1 | Backend | Checkout attempt idempotency and ambiguous-response recovery | After BE-01 ownership; coordinate Frontend checkout contract |
+| BE-03 | P1 | Backend | Atomic expiry eligibility/confirmation handling | Before enabling expiry; coordinate migration sequence |
+| BE-04 | P1 | Backend | Accurate sync agreement and partial-failure recovery | After current Backend task; no live Sheet operation by default |
+| BE-05 | P1 | Backend | Verified abuse controls across public entry points | Deployment inspection pending; before public launch |
+| CAT-01 | P1 | Backend | Displayed/payable sale-price parity | Coordinate catalogue/checkout paths; before SEO-02 schema |
+| UI-02 | P2 | Frontend | Continuous logo loop with correct motion preferences | After UI-01; include temporal assertions |
+| SEO-02 | P2 | SEO + Content | Approved product descriptions and Product/Offer pilot | After CAT-01; one catalogue-query owner |
+| CONTENT-02 | P2 | Content | EN/SW active labels, kitchen availability and media mapping | Coordinate queries with SEO-02; no overlapping edits |
+| AP-02 | P2 | Accessibility & Performance | Upload-to-display image budget measurement/fix | After AP-01; local fixtures first |
+| AP-03 | P2 | Accessibility & Performance | Order-history scaling measurement and bounded rendering | Coordinate OrdersBrowser ownership; measure before changing |
+| AP-04 | P2 | Accessibility & Performance | Cart quantity announcements and removal focus | Coordinate cart paths with Frontend |
+| QA-02 | P1 | QA | Authenticated orders/inventory and UI-state acceptance pack | After QA-01 plus relevant fixes; designated accounts required |
+| RELEASE-01 | P1 | Lead | Integrated release evidence and unresolved business inputs | After required fixes/gates; no automatic production promotion |
+
+## Observable acceptance
+
+**QA-01 (Q1–Q3):** Wrong API/app/CLI target or wrong fixture account fails before
+any write. A second shared-data runner cannot start. Run-owned fixtures/cleanup
+leave unrelated updates intact. Required missing credentials/dialogs fail or
+block release mode. Report actual scenario/capture counts. Prove safeguards with
+isolated tests before any authorised development mutation run.
+
+**BE-01 (B1):** Direct REST changes to lifecycle/payment/inventory are refused for
+the relevant staff callers; legitimate RPCs still work with matching ledger/events.
+Preserve intentionally supported note/timestamp edits. Include role regressions.
+
+**UI-01 (U2–U3):** Identity-query failure cannot appear as successful zero/partial
+stock. Inventory/media forbidden, empty, filtered-empty and unavailable states are
+distinct, useful and recoverable. Existing loading/slow/retry layout stays centred.
+
+**UX-01 (U4):** Provide a current reference for each relevant dashboard state and
+sidebar width, with readable complete information and usable action targets. Mark
+source-only proposals separately from actual preview captures. Review UI-01's diff.
+
+**SEO-01 (S3–S5):** Route matrix covers both languages, canonical production origin,
+self/reciprocal alternates, utility noindex, invalid products and sitemap failures.
+Staging stays closed. Do not publish a healthy partial sitemap on upstream failure.
+Document any category-indexing recommendation with evidence, not invented demand.
+
+**AP-01 (A1):** Tab/Shift+Tab stay inside the modal, background is inert, Escape and
+choice preserve locale behaviour, and focus lands logically after dismissal.
+Verify EN/SW at 390 and 1440 actual CSS pixels with keyboard assertions.
+
+**CONTENT-01 (C1):** Each visible staff switch controls an identifiable section;
+disabling it works with default settings. Product selection agrees with its label.
+Exercise flags, empty selections and non-curated products in fixtures. If a genuine
+merchandising decision is missing, ask once while fixing unambiguous dead controls.
+
+**BE-02 (B2):** Same-key concurrent/retried submissions and lost responses yield one
+order/reservation/event. Different payload under the same key is rejected. A fresh
+attempt can place another order. UI retries preserve the key until outcome is known.
+
+**BE-03 (B3):** Concurrent confirmation and expiry cannot cancel a confirmed order
+as unconfirmed; two expiry workers release each reservation only once. Preserve
+approved durations, test boundary conditions and verify actual scheduling separately.
+
+**BE-04 (B4):** Failed product/description writes never enter the agreed baseline;
+partial success is reported truthfully, and retry does not reverse the intended
+edit. Use controlled failure injection with no real Sheet write for reproduction.
+
+**BE-05 (B5):** Record deployed protection and test bounded attempts at every actual
+public entry point, including direct RPC access. Legitimate retries still work;
+no reliance on disabled buttons as the security boundary.
+
+**CAT-01 (S6):** Base/offer/out-of-stock fixtures have consistent displayed,
+cart/quote/payable and structured-data prices. No live price is guessed or altered.
+
+**UI-02 (U1):** Normal motion continuously loops with hover/focus pause and correct
+resume; no visible scrollbar/seam. Reduced motion disables autoplay while all
+brands remain reachable. No unnecessary control UI or forced motion override.
+
+**SEO-02 (S1–S2):** Approved descriptions reach visible content and metadata with
+explicit EN/SW fallback. Product/Offer markup matches SKU/image/availability/payable
+price, validates without critical errors and handles missing content/sale prices.
+Validate code while staging stays noindex; rich-result display is not guaranteed.
+
+**CONTENT-02 (C2–C4):** Approved presentation labels follow locale; intentional
+catalogue-name fallback remains. Checks include active showroom copy. An absent
+Kitchen collection is not advertised. Each homepage cutout has a verified
+SKU/pack/source mapping and an explicit replacement process.
+
+**AP-02 (A3):** Record bytes/dimensions and image selection for thumbnail/card/detail
+using representative local fixtures. Correct the smallest proven delivery mismatch
+without distorting products or making labels illegible; report measured impact.
+
+**AP-03 (A4):** Profile realistic local order histories with repeatable conditions.
+If needed, bound fetch/render size while preserving correct search/filter/sort/count
+semantics. Demonstrate before/after measurements, not a speculative speed claim.
+
+**AP-04 (A2):** Quantity/removal/empty transitions provide appropriate accessible
+feedback and logical focus for first/middle/final item removal. Record actual
+browser/assistive technology tested; retain drawer Escape and scroll restoration.
+
+**QA-02 (Q4):** Designated Manager/Order staff, run-owned SKU and deterministic
+order states cover lifecycle, payment, amendment, stock receipt/count and denials.
+Inject slow/rejected/ambiguous responses and assert retained input, retry, no
+duplicates and persisted ledger/actor values. Cover affected views at
+390/430/768/1024/1440/1920/3440 with normal/reduced motion and keyboard operation.
+
+**RELEASE-01 (Q5/C5):** Required offline CI/checks and serialized authenticated gates
+are recorded for one integrated candidate, with traceable PASS/FAIL/BLOCKED/SKIPPED.
+Business contacts, delivery fees/areas, opening stock and return/refund wording use
+approved current input. No unresolved integrity gate is hidden behind a design score.
+
+## Active claims — Lead maintains this
+
+No native Granular task is claimed yet. On dispatch record:
+
+```text
+Task ID | worker/account | base commit | branch/worktree | owned paths
+Runtime dependencies / test lease | status | result commit / evidence
+```
+
+Workers return reports; Lead alone edits this queue. Move completed work into a
+short dated checkpoint with its evidence link. Do not leave a task marked running
+when it is blocked, or label a source finding fixed before its acceptance passes.

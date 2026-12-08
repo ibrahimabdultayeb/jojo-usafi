@@ -24,13 +24,15 @@ The user's current request takes precedence over historical reference documents.
 
 ## Work ownership and efficient context
 
-- In the Granular setup, Codex is the implementation lead; Claude is the focused
-  design/code reviewer. This is a starting allocation, not a claim that one model
-  always performs better. A task may explicitly assign a different owner.
-- Use one active implementer by default. A reviewer reads the implementer's exact
-  commit/diff and evidence. No simultaneous edits in the same working directory.
-- Only delegate independent, bounded tasks when the user has authorised workers.
-  Any worker that edits code needs its own branch/worktree and an explicit scope.
+- The user has authorised a specialist team and parallel work. Use the eight
+  roles in `brain/TEAM.md`; there is no two-agent ceiling or single-implementer
+  default. Expand the team when an independent outcome warrants another owner.
+- Run independent research, implementation and verification concurrently. Every
+  editing worker uses its own branch/worktree and an explicit file scope. Assign
+  one owner for a shared component or interface; integrate changes sequentially.
+- The lead coordinates and integrates; it need not implement everything. Review
+  the exact commit/diff and evidence. Reuse specialists rather than repeating
+  whole-site audits. Never edit concurrently in the same working directory.
 - Prefer the connected subscription accounts. Never silently switch to an API key,
   hosted credits, paid acceleration or another account. Respect reported limits.
 - Start with ordinary reasoning effort; increase it for a difficult task. Avoid
@@ -51,6 +53,11 @@ The user's current request takes precedence over historical reference documents.
 - Run checks appropriate to the change. `npm run typecheck`, `npm run lint`,
   `npm test` and `npm run build` exist; build requires Supabase configuration.
   Read a script before invoking it: database/QA scripts may create or change data.
+- Follow the current gate policy at the top of `docs/TESTING_REQUIREMENTS.md`.
+  The source audit found unsafe shared-data cleanup and false-pass QA paths;
+  complete QA-01 before running existing shared-data mutation scripts, including
+  `test:db`, browser QA and QA-account resets. Manual serialization alone does not
+  fix target/cleanup defects. Worktrees do not isolate a shared database/account.
 - Browser screenshots, browser assertions and authenticated end-to-end checks are
   different evidence. State which actually ran. Never label a fixture as a live
   authenticated test or an old test result as a new result.
@@ -61,8 +68,11 @@ The user's current request takes precedence over historical reference documents.
 - Check status, branch and remote before changing anything. Preserve the user's
   uncommitted work and divergent commits; no hard reset, clean, silent stash,
   force push or switch to an older checkout.
-- Start from `release/storefront-staging` unless the task names another base.
-  Use a feature branch, checkpoint verified milestones and review before merging.
+- For the initial Granular wave, all workers branch from the same verified HEAD
+  of `setup/granular-workspace-2026-12-09`, containing these team instructions. Lead
+  records/passes that exact SHA; do not branch from older staging without the setup.
+  After setup is integrated, use current staging unless the task names another
+  base. Use feature branches, checkpoints and review before integration.
 - Do not deploy to production as part of workspace setup.
 - Keep tokens, passwords, cookies and service credentials out of Git, screenshots
   and chat. Use the existing local secret store or Granular's project-scoped Vault.

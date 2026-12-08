@@ -1,5 +1,32 @@
 # Testing Requirements
 
+## Current gate policy — 9 December 2026
+
+This policy supersedes the historical "every gate before a commit" wording below.
+The older sections document how the scripts work; their prior test counts and
+passes are not evidence for a new commit. Use `brain/WORKFLOW.md` and
+`brain/TASKS.md` for the current team plan.
+
+- **Documentation/setup changes:** check diffs, referenced paths, configuration
+  syntax and any changed diagnostic. Do not mutate a database to commit docs.
+- **Application changes:** run relevant offline checks and focused regression
+  tests, then typecheck/lint and build where the change warrants them. Record the
+  exact command, commit and result. A local checkpoint can preserve incomplete
+  work if clearly labelled; it is not a release pass.
+- **Shared-data gates:** QA-01 must first address target binding, fixture ownership,
+  unsafe snapshot restoration and coverage accounting identified in
+  [the source audit](TEAM_AUDIT_2026-12-09.md). Until then, do not run the existing
+  shared-data mutation scripts, including `test:db`, browser QA and QA-account
+  resets. Use source review and isolated tests while hardening them. A manual
+  single-runner rule does not fix unsafe target binding or snapshot cleanup. Separate worktrees do not isolate shared data.
+- **Authenticated integration/release:** after QA-01, run one mutation suite at a
+  time against the verified development project with designated run-owned fixtures
+  and a project-wide runner lease. Missing required credentials, fixtures or
+  scenarios mean BLOCKED or FAIL, never PASS. Inspect every operational script.
+- **Release:** require current offline, rendered/browser, authenticated workflow
+  and business-readiness evidence on the integrated candidate. Report passed,
+  failed, blocked and skipped checks separately. No automatic production promotion.
+
 ## The gate today
 
 Every one of these must pass before a commit:

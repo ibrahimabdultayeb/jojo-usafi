@@ -1,81 +1,109 @@
 # Workflow
 
-## Subscription roles
+## Team and subscriptions
 
-Starting allocation, to be adjusted from actual task quality and account usage:
+The user has authorised parallel specialists. Use [[TEAM]] and [[TASKS]]; there
+is no arbitrary two-agent ceiling. Start independent work together and expand
+for another useful, non-overlapping deliverable. Multiple implementers are
+welcome in separate worktrees. The lead coordinates and integrates their results.
 
-| Role | Account | Work |
-| --- | --- | --- |
-| Jojo — Lead | Codex using ChatGPT Pro sign-in | Inspect, implement, run checks, maintain checkpoints and integrate reviewed changes |
-| Jojo — Review | Claude using Claude Max sign-in | Focused UX/design judgement and independent review of a named diff and screenshots |
-| Temporary specialist | Either verified subscription | Only a bounded independent task that benefits from delegation |
+Granular Pro supplies workspace/orchestration capacity. Its unlimited worker count
+does not expand or pool the separate provider allowances. Each worker must show
+the intended connected subscription account. A model name alone is not evidence
+of its billing route. See the [official worker documentation](https://granular.build/docs/boss-and-worker-agents/).
 
-Granular Pro provides the workspace and orchestration. It does not combine or
-expand the separate OpenAI and Anthropic usage allowances. Account labels in
-Granular, not a model's name alone, determine the billing route.
+Starting allocation: Codex for Lead, Frontend, Backend, QA and Accessibility &
+Performance; Claude for Design, SEO and Content. These are adjustable assignments,
+not claims that one provider is universally better. Specialists can review,
+research or implement within their assigned scopes.
 
-Use the latest **available and verified** Sol for routine Codex work, Medium
-effort initially; use an available Astra/High for hard cross-system problems.
-For Claude, use an available Sonnet for straightforward reviews and an available
-Opus for difficult design, architecture or reasoning reviews. These are starting
-choices, not quality guarantees. Granular's catalogue may lag provider model
-releases: record the actual working picker entry rather than inventing a model ID.
+Use an available verified Sol with Medium effort for routine Codex work, raising
+capability/effort for a hard problem. For Claude, begin with available Sonnet for
+routine tasks and use available Opus for difficult design/architecture/reasoning.
+Use the working model picker; do not invent unavailable model IDs. Review task
+quality and actual provider usage after a work wave, then rebalance.
 
-No automatic API/Hosted fallback, purchased credits, plan upgrades or paid speed
-modes. Prefer the ordinary/Standard speed if offered. Record a limit and resume
-later or explicitly hand off a bounded task to the other already-connected
-subscription. Never create more accounts or sessions to evade a provider limit.
+No automatic API/Hosted fallback, purchased credits, upgrades or paid acceleration.
+When an account reaches its allowance, checkpoint and wait for reset, or assign
+an independent task to the other already-connected subscription within its own
+allowance. Do not retry repeatedly or create extra accounts to evade limits.
 
-## Task loop
+## Task and ownership loop
 
-1. Lead reads `AGENTS.md`, [[STATE]] and only the task-relevant files. Check branch,
-   clean/dirty state and existing work. Agree an observable acceptance condition.
-2. Reproduce and record the defect. Implement the smallest coherent fix in the
-   shared component or responsible layer; preserve business rules and real data.
-3. Run proportionate checks and capture relevant browser evidence. Read operational
-   scripts before running them. A missing login is a pending test, not a pass.
-4. For a meaningful milestone, give Review the exact commit or patch, target
-   behaviour and evidence paths. Review returns prioritised findings with file
-   locations/reproduction steps and distinguishes observations from hypotheses.
-5. Lead addresses supported findings, reruns affected checks, saves a checkpoint
-   and updates [[STATE]]. Avoid endless review loops; after two passes, summarise
-   unresolved issues and make a concrete next task.
+1. Lead reads `AGENTS.md`, [[STATE]] and relevant queue entries; checks branch,
+   local work and current commit. For the first wave, record the verified setup
+   checkout HEAD and pass that exact SHA as every worker's common base. Do not
+   branch them from staging that lacks the team setup. Each task has an observable
+   acceptance condition.
+2. Claim the task in [[TASKS]] with worker, branch/worktree, starting commit,
+   allowed paths/interfaces, and dependencies. Lead alone edits this queue.
+3. Give a self-contained brief: role prompt, issue/evidence, allowed changes, test
+   constraints, output and stop condition. Send only relevant files.
+4. Run independent tasks in parallel. Give shared CSS, data contracts, migrations
+   and translations one owner per task. Other workers can research or verify
+   meanwhile; they do not race to edit the same files.
+5. Reproduce before fixing. Implement in the responsible shared component or
+   layer; preserve business rules. Checkpoint each coherent step.
+6. Run proportionate checks. Give the exact commit/diff and evidence to a relevant
+   reviewer: Design for layout, QA for workflows, Backend for SQL. Review the
+   changed outcome and likely regressions, not the whole website again.
+7. Lead integrates one change at a time, checks the combined result, updates the
+   queue/state and assigns the next ready task without routine permission requests.
+   Resolve ordinary merge conflicts using the task contract. Never discard
+   unmerged work or silently overwrite another worker's changes.
 
-Use one active implementation and an on-demand reviewer. If workers are authorised,
-each editing worker uses its own worktree/branch with explicit path ownership.
-Never let two workers rewrite a shared stylesheet or shared component concurrently.
-The lead integrates one change at a time and checks the combined result.
+No shared mutable checkout for concurrent editors. Assign separate development
+server ports; do not terminate another worker's server. Worktrees need their own
+dependencies/ignored environment, supplied securely rather than committed.
 
-## Context budget
+## Testing and release
 
-- Keep one outcome per task; follow-on tasks read a short handoff rather than a
-  growing transcript. Compact at a milestone, preserving key details in files.
-- Disable irrelevant connectors for the current task. GitHub is normally useful;
-  enable Vercel/Supabase/design sources only when needed. Avoid importing all of
-  the user's business email, Drive files or unrelated projects into website work.
-- Share focused diffs, small relevant files and evidence. Do not reread the entire
-  repository, lockfile, screenshots and full build logs on every step.
-- Check the provider's actual usage display after several representative tasks.
-  There is no promised hours-per-day figure or fixed ratio between the two plans.
-- Idle sessions need no artificial keep-alive task. Stop when the requested
-  outcome and checks are complete; do not spend quota just to use every plan.
+Follow the current policy at the top of [testing requirements](../docs/TESTING_REQUIREMENTS.md).
+QA-01 is a prerequisite for existing shared-data mutation scripts: the
+source review found snapshot cleanup that can overwrite another writer and a
+PASS path that skips authenticated scenarios. This restriction includes `test:db`,
+QA-account resets and browser QA; the DB suite also has a target-binding gap. Do not exercise those routines on
+shared data before they are hardened.
 
-## Autonomy and boundaries
+Independent source/offline checks and isolated browser fixtures can run in
+parallel. Database, QA-account and Sheet mutations need a verified target,
+run-owned fixtures and one project-wide mutation lease. Until that mechanism
+exists, Lead explicitly serializes authorised safe runs; documentation alone
+does not make an unsafe cleanup routine safe.
 
-Routine local edits, tests, reversible technical fixes and checkpoints are within
-scope. Keep normal tool protections; do not enable blanket full-machine access.
-If the user enables Granular Boss Autopilot, it can process worker reports; that
-does not approve new spending, business-rule changes or production actions.
+Missing accounts or required scenarios are BLOCKED, not PASS. Distinguish source
+analysis, synthetic rendered tests, current authenticated runs and historical
+results. Follow [[DESIGN]], including actual CSS viewport widths, keyboard use,
+normal/reduced motion and relevant EN/SW content. Still images cannot prove
+animation, focus behaviour or successful persistence.
 
-Use only the development database for test mutations and pre-authorised fixture
-identities. Do not reset the database, change real orders/payments or send customer
-messages while testing. Keep deployment and production promotion explicit.
+Use new migrations; preserve migration history. Production promotion, business
+values and new spending remain explicit decisions. Never run a hosted database
+reset or use real customer orders as disposable fixtures.
 
-## Evidence to include at handoff
+## Useful ongoing work
 
-Task/outcome; commit and branch; changed paths; commands and results; browser
-viewport/state coverage; screenshots/traces; unresolved limitations; next action.
-No passwords, tokens, cookies, full environment dumps or sensitive test receipts.
+Wake specialists when a change affects them: SEO for routes/content; Design and
+Accessibility for UI; Backend and QA for state/transactions; Content for language
+and catalogue copy. At a release candidate, combine their evidence into one
+readiness record. Add each new finding once, with an owner and acceptance test.
 
-Granular account checks and UI settings are verified on the user's PC. A commit
-containing these notes is not proof that the app settings were applied.
+Granular Boss Autopilot can advance assigned work while the app/provider permit
+it; it does not guarantee unlimited unattended runtime. These files configure no
+recurring monitoring schedule. Idle roles await a useful trigger instead of
+producing keep-alive reports or repeated arbitrary ratings.
+
+## Context and handoff
+
+Keep one outcome per task. Use concise handoffs rather than the full transcript.
+Read relevant files, not the whole repo every time. Use task-relevant connectors:
+GitHub normally, Vercel/Supabase/design sources when needed. Keep unrelated email,
+finance and Drive material outside this website's context.
+
+Reports include task ID, status, base/result commit, changed paths, evidence level,
+commands/results, viewport/state coverage, limitations and next action. Use
+`done`, `needs-review`, `blocked` or `failed` honestly. Include no credentials or
+real customer details. Put larger evidence in `docs/qa/`; Lead consolidates it.
+
+Account settings, native workers and Preview must be verified inside Granular.
+Repository instructions alone do not create or activate those sessions.

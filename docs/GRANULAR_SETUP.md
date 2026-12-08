@@ -14,7 +14,8 @@ working account. Do not choose an API-key or Granular Hosted account by mistake.
 Set Codex as default for the **Jojo Usafi** project. This affects new sessions;
 check the account on an existing session separately. Select an available Sol with
 Medium effort for routine implementation. Increase capability/effort for a hard
-problem. Select the matching Claude account for the review session.
+problem. Select the matching Claude subscription account explicitly for the
+Design, SEO and Content workers. Check each worker rather than relying on inheritance.
 
 The repository's `.codex/config.toml` sets only a modest reasoning default. It
 does not configure authentication, project trust, app permissions or a paid tier;
@@ -69,27 +70,40 @@ another port for this server without terminating that process. Admin testing
 needs a designated development login; preserve the user's real Owner account.
 Do not troubleshoot Docker/WSL: this project uses hosted development Supabase.
 
-## 4. Use two clear roles
+## 4. Activate the specialist team
 
-| Session | Connection | Responsibility |
-| --- | --- | --- |
-| Jojo — Lead | Codex / ChatGPT Pro | Implementation, checks, checkpoints and integration |
-| Jojo — Review | Claude / Claude Max | Focused design and code review with evidence |
+The user has authorised a broader team. Use [the eight-role roster](../brain/TEAM.md):
+Lead, Frontend, Backend, QA, Design, SEO, Accessibility & Performance, and Content.
+The roster links a separate role brief for every session. This is a starting team,
+not a two-agent ceiling; add another owner for a distinct useful outcome.
 
-Start with Lead. Use Review only at a meaningful milestone. Keep the reviewer
-read-only for the review. If it is assigned implementation later, create a separate
-branch/worktree and explicit ownership for that task.
+Use Codex/ChatGPT Pro for Lead, Frontend, Backend, QA and Accessibility & Performance.
+Use Claude/Claude Max for Design, SEO and Content. These are adjustable assignments.
+Explicitly select each account: workers otherwise inherit the boss's connection.
+Prefer ordinary/default effort for routine tasks, stronger reasoning for a hard
+problem, and rebalance using actual task quality and provider usage.
 
-For automatic handoffs, make Lead the boss using its **… → Make this the boss**
-menu. Choose **Autopilot on** if you want it to process worker reports while idle.
-Then ask it to use the connected Claude account for the reviewer; workers otherwise
-inherit the boss's account. Do not create a standing fleet or parallel duplicate
-audits. The prompt below requests at most one reviewer for this project.
+Make Lead the boss using **… → Make this the boss**, then choose **Autopilot on**
+for automatic worker-report handoffs. Paste the
+[team activation prompt](GRANULAR_TEAM_START.md). It asks the boss to create or
+reuse the seven specialists and start separate first-wave outcomes concurrently.
+Native worker sessions are created by Granular, not merely by these Markdown files.
 
-`brain/BRAIN.md` is the shared project entry point. The files already contain
-current requirements, source references and pending checks. Do not overwrite them
-with a generic starter brain. Other businesses/projects should have separate
-folders, brains and connector scopes.
+Lead records the verified HEAD of this setup checkout and uses that exact commit
+as every first-wave worker's base, so their worktrees retain the team instructions.
+Every editing worker gets a separate branch/worktree and explicit file ownership.
+Lead integrates changes sequentially and checks the combined result. Independent
+research and isolated tests can continue while another role implements. Shared
+database/account mutations remain serialized and need the QA safeguards below.
+
+The first source audit is already complete; use
+[its findings](TEAM_AUDIT_2026-12-09.md) and [the assigned queue](../brain/TASKS.md)
+instead of rediscovering the same problems. Keep the shared brain and approved
+requirements. Other businesses/projects get separate folders and connector scopes.
+
+Granular's worker capacity does not make provider usage unlimited. No automatic
+API/Hosted fallback, extra credit purchase or paid acceleration. Idle specialists
+wait for a relevant task rather than consuming allowance on duplicate reports.
 
 ## 5. Connect only services needed for the task
 
@@ -105,45 +119,35 @@ Start with read access for service inspection and enable only the writes require
 by an authorised task. Leave unrelated mail, finance and Drive connectors out of
 this website session.
 
-## 6. First bounded task and acceptance
+## 6. First work wave and acceptance
 
-After setup is verified, reproduce dashboard state problems on orders, products
-and inventory, then fix only demonstrated defects. Follow `brain/DESIGN.md`.
-Verify affected states at relevant mobile/desktop/ultrawide widths, run appropriate
-checks and ask the Claude reviewer to inspect the exact diff and screenshots.
+After the local preflight, start QA-01, BE-01, UI-01, UX-01, SEO-01, AP-01 and
+CONTENT-01 as described in [TEAM](../brain/TEAM.md). The roles have distinct outputs
+and file scopes. The queue specifies dependencies and observable acceptance.
 
-Check the repository's scripts before invoking them. In particular `test:db`,
-`qa:staff create`, `dev:orders`, `dev:zones`, cache and commerce verification may
-create or change development data. They are not setup diagnostics.
+The source audit found unsafe snapshot restoration, independent test targets and
+false PASS paths in existing QA scripts. **Complete QA-01 before running existing
+shared-data mutation scripts.** Do useful source/isolated work meanwhile.
+Check every script before invoking it. `test:db`, `qa:staff create`, `dev:orders`,
+`dev:zones`, cache and commerce verification can change development data and are
+not setup diagnostics. Follow the current [testing policy](TESTING_REQUIREMENTS.md).
+
+Use the user's [design requirements](../brain/DESIGN.md) for dashboard work:
+reproduce supported issues, fix shared causes, verify relevant states and actual
+viewport widths, and obtain a focused review of the exact diff/evidence.
 
 Setup is complete only when:
 
 - Both subscription account checks pass on this PC.
-- The correct checkout is open; shared instructions and brain can be read.
-- Local dependencies/configuration support the local preview.
-- Lead and reviewer use the intended accounts; a short review handoff works.
-- The first task has a checkpoint and honestly recorded test evidence.
+- The correct checkout and shared notes are open, preserving existing changes.
+- Local dependencies/configuration support Preview.
+- The boss and seven specialist sessions use their intended accounts; a real
+  handoff works and active tasks have separate ownership/worktrees.
+- At least one useful task has a reviewed checkpoint with truthful test evidence.
 
-## Paste into the Codex lead session once this branch is open
-
-```text
-Read AGENTS.md and brain/BRAIN.md, then docs/GRANULAR_SETUP.md. Continue the
-existing Jojo Usafi project. Use my connected Codex subscription as Lead and
-my connected Claude subscription as an on-demand reviewer. I authorise one
-review worker for this project; keep review read-only and use a separate
-worktree for any later code edits. No duplicate parallel audits or paid fallback.
-
-First verify the checkout, shared notes, local tools, environment-variable
-presence without printing values, and preview. Preserve existing local work
-and secrets. Tell me which Granular UI checks still need my action rather
-than claiming you changed settings you cannot access.
-
-Then work on the bounded dashboard states task described in the setup guide.
-Reproduce issues, fix the responsible shared components, check relevant
-states and viewport widths, obtain a focused review, and save a checkpoint.
-Do not alter business rules/data or promote to production. Continue ordinary
-technical work autonomously and report evidence plus genuine blockers.
-```
+Prepared files and audit findings are complete; these native activation checks
+remain pending until observed in Granular. Use the
+[copy-paste team start prompt](GRANULAR_TEAM_START.md) to activate the setup.
 
 ## Documentation used for this setup
 

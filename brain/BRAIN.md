@@ -8,8 +8,12 @@ Read [shared instructions](../AGENTS.md), then only the relevant note:
 - [[STATE]] — verified source checkpoint, limitations and remaining launch work.
 - [[DESIGN]] — the user's visual and interaction requirements.
 - [[WORKFLOW]] — subscriptions, agent ownership, verification and handoffs.
+- [[TEAM]] — eight specialist roles, their prompts and coordination contract.
+- [[TASKS]] — assigned work, dependencies, acceptance and current status.
 
-Setup and first task: [Granular setup](../docs/GRANULAR_SETUP.md).
-Current task: **configure this workspace and run the readiness checks**. Website
-changes begin only after the checkout, accounts and development environment are
-understood. Update [[STATE]] at a verified milestone; keep this index short.
+Setup: [Granular setup](../docs/GRANULAR_SETUP.md). Activation:
+[team start prompt](../docs/GRANULAR_TEAM_START.md).
+Current task: **activate the specialist team and execute the prioritised queue**.
+The source audit is complete; do not spend another wave rediscovering it. Verify
+the checkout and relevant environment before implementation or runtime checks.
+Update [[STATE]] at a verified milestone; keep this index short.

@@ -33,13 +33,39 @@ admin session was signed out. Real authenticated end-to-end workflows and Next
 navigation latency remained unverified. Do not convert those observations into
 an assertion that the current live application is production-ready.
 
+## Specialist team checkpoint — 9 December 2026
+
+The user explicitly requested useful specialists and concurrent work. The former
+two-session setup is superseded by [[TEAM]]: one coordinator and seven specialists,
+with separate implementation worktrees and shared-data test serialization.
+Role prompts, a Granular activation prompt and [[TASKS]] are prepared in this branch.
+
+Six parallel read-only specialists reviewed SEO, UX/states, backend integrity,
+QA/release coverage, accessibility/performance, and content/localisation. Findings
+and exact source locations are recorded in the
+[team audit](../docs/TEAM_AUDIT_2026-12-09.md). This was a source review, not a live
+site audit. No application fixes, database changes or authenticated browser test
+results are claimed by this setup checkpoint. The read-only translation-key check
+passed (275 keys); its coverage limitation is recorded in the audit. Specialists
+ran in the preparation session, not in the user's native Granular app.
+
+A separate QA review checked team instructions. Its two findings were addressed:
+all first-wave workers use one exact setup commit, and the safety restriction
+explicitly includes database suites and account resets as well as browser gates.
+Documentation links/task references and configuration syntax passed validation.
+
+Highest-priority leads: QA cleanup/target binding and false-pass reporting,
+direct lifecycle-write permissions, checkout replay and expiry races, and admin
+error/denied states. SEO has concrete product-content and indexing work; it does
+not yet have Search Console evidence or verified search-demand estimates.
+
 ## Work that remains
 
 1. Verify the local checkout and both subscription accounts; get a local preview.
-2. Run one bounded dashboard states task using [[DESIGN]]: loading, slow response,
-   empty/filtered-empty, error/retry, success and unauthorised. Reproduce defects
-   before changing anything; do not rewrite already working components.
-3. Test admin orders, inventory and permissions with designated development data
+2. Activate the roles in [[TEAM]] and claim the first independent tasks in [[TASKS]].
+   Fix the QA harness before using its existing shared-data mutation gates.
+3. Reproduce and fix the scoped dashboard, backend, SEO and content findings.
+   Test admin orders, inventory and permissions with designated development data
    and authorised test accounts. Keep real Owner credentials out of agent output.
 4. Complete the current [launch checklist](../docs/LAUNCH_CHECKLIST.md), including
    real business contacts, delivery areas/fees, approved prices and stock counts,
@@ -56,6 +82,8 @@ Never repair a suspected business value by guessing.
 - [Launch gates](../docs/LAUNCH_CHECKLIST.md)
 - [Business rules](../docs/BUSINESS_RULES.md)
 - [Testing requirements](../docs/TESTING_REQUIREMENTS.md)
+- [Specialist source audit](../docs/TEAM_AUDIT_2026-12-09.md)
+- [Task queue](TASKS.md)
 
 ## Handoff format
 

@@ -34,10 +34,12 @@ TZS.
 
 # AUTONOMY
 
-Follow the role assigned for the current task. In the Granular workspace Codex
-is the implementation lead and Claude is the on-demand design/code reviewer.
-Claude may implement when explicitly assigned a task in its own branch/worktree.
-Do not edit concurrently with another agent in the same checkout.
+Follow the role and task assigned under `brain/TEAM.md`. The user has authorised
+parallel specialists using both connected subscriptions. Claude owns the initial
+Design, SEO and Content roles and may implement scoped changes in its own
+branch/worktree. Codex coordinates the team and owns other initial workstreams.
+These are starting assignments, not model capability limits. Do not edit
+concurrently with another agent in the same checkout or overlap file ownership.
 
 For ordinary TECHNICAL decisions:
 

@@ -1,6 +1,6 @@
 # Jojo Usafi
 
-**Current continuation setup:** [Granular workspace guide](docs/GRANULAR_SETUP.md)
+**Current continuation setup:** [Granular workspace guide](docs/GRANULAR_SETUP.md), [specialist team](brain/TEAM.md), [team start prompt](docs/GRANULAR_TEAM_START.md)
 and [project state](brain/STATE.md). Read those first when resuming work. Some
 feature lists and test counts below describe earlier milestones; they are not a
 fresh verification of the live application or production readiness.
