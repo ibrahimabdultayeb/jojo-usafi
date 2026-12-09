@@ -1,0 +1,72 @@
+[
+  {
+    "path": "/this-does-not-exist",
+    "status": 404,
+    "title": "Jojo Usafi — Household essentials, delivered in Dar",
+    "noindex": true,
+    "productJsonLd": false
+  },
+  {
+    "path": "/sw/haipo",
+    "status": 404,
+    "title": "Jojo Usafi — Bidhaa za nyumbani, zinaletwa Dar",
+    "noindex": true,
+    "productJsonLd": false
+  },
+  {
+    "path": "/a/b/c",
+    "status": 404,
+    "title": "Jojo Usafi — Household essentials, delivered in Dar",
+    "noindex": true,
+    "productJsonLd": false
+  },
+  {
+    "path": "/product/",
+    "status": 404,
+    "title": "Jojo Usafi — Household essentials, delivered in Dar",
+    "noindex": true,
+    "productJsonLd": false
+  },
+  {
+    "path": "/product/no-such-thing",
+    "status": 404,
+    "title": "Jojo Usafi — Household essentials, delivered in Dar",
+    "noindex": true,
+    "productJsonLd": false
+  },
+  {
+    "path": "/sw/product/no-such-thing",
+    "status": 404,
+    "title": "Jojo Usafi — Bidhaa za nyumbani, zinaletwa Dar",
+    "noindex": true,
+    "productJsonLd": false
+  },
+  {
+    "path": "/",
+    "status": 200,
+    "title": "Jojo Usafi — Household essentials, delivered in Dar",
+    "noindex": true,
+    "productJsonLd": false
+  },
+  {
+    "path": "/sw",
+    "status": 200,
+    "title": "Jojo Usafi — Bidhaa za nyumbani, zinaletwa Dar",
+    "noindex": true,
+    "productJsonLd": false
+  },
+  {
+    "path": "/shop",
+    "status": 200,
+    "title": "Shop all products · Jojo Usafi",
+    "noindex": true,
+    "productJsonLd": false
+  },
+  {
+    "path": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+    "status": 200,
+    "title": "Multix Multipurpose Detergent Lemon Fresh 5LT · Jojo Usafi",
+    "noindex": true,
+    "productJsonLd": true
+  }
+]
