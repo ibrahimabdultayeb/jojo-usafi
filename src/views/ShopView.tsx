@@ -9,6 +9,7 @@ import {
   sortProducts,
   type SortKey,
 } from "@/lib/catalogue/queries";
+import { kitchenProducts } from "@/lib/catalogue/collections";
 import { fill, getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { showroomCopy } from "@/components/home/showroom-copy";
 
@@ -39,10 +40,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
   let list = allProducts;
   if (category) list = list.filter((p) => p.categoryId === category.id);
   if (brand) list = list.filter((p) => p.brandId === brand.id);
-  if (kitchen) {
-    const kitchenBrands = new Set(brands.filter((item) => ["chap-chap", "greez-off", "multix"].includes(item.slug)).map((item) => item.id));
-    list = list.filter((product) => kitchenBrands.has(product.brandId));
-  }
+  if (kitchen) list = kitchenProducts(list, brands);
   list = sortProducts(searchProducts(list, query, new Map(brands.map((b) => [b.id, b]))), sort);
 
   const heading = category?.name ?? brand?.name ?? (kitchen ? showroomCopy(locale).categories[1][0] : t.shop.allProducts);
