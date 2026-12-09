@@ -255,7 +255,7 @@ async function run(width,locale) {
   } else result.actions.push({locale,width,flow:'track order',action:'tracking submission',status:'BLOCKED SOURCE REVIEW',expected:'Source allowlist must match'});
   await visit('/contact');
   await visit('/qa02-nonexistent','404');
-  await action('404','404 recovery link','Branded localized recovery link returns to shop',()=>page.locator('a[href="'+path('/shop')+'"]').first().click(),s=>s.url===path('/shop'),{scrollExpected:true});
+  await action('404','404 recovery link','Branded localized recovery link returns to shop',()=>page.locator('main a:visible:not([aria-hidden=true]):not([inert] a)[href="'+path('/shop')+'"]').first().click(),s=>s.url===path('/shop'),{scrollExpected:true});
   await visit('/shop?q=soap&sort=price-asc');
   await action('add to cart','add before language switch','A real product remains in local cart',()=>page.getByRole('button',{name:/^(Add .* to cart|Weka .* kikapuni)$/}).first().click(),s=>JSON.parse(s.cart||'[]').length>0,{scrollExpected:true});
   const other=locale==='en'?'sw':'en';
