@@ -524,6 +524,9 @@
   .showroom-tile-copy { display: contents; }
   .showroom-tile-copy > span, .showroom-tile-copy h3 { grid-column: 1 / -1; }
   .showroom-tile-copy h3 { margin-top: 0; font-size: 18px; }
+  /* Reserve two eyebrow and three heading lines so paired mobile tiles align. */
+  .showroom-need-tile:not(.showroom-need-laundry) .showroom-tile-copy > span { min-height: 2lh; }
+  .showroom-need-tile:not(.showroom-need-laundry) .showroom-tile-copy h3 { min-height: 3lh; }
   .showroom-tile-copy p { grid-column: 1; grid-row: 3; max-width: 100%; margin-top: 0; font-size: 11px; }
   .showroom-tile-art { position: static; grid-column: 2; grid-row: 3; height: 110px; width: 100%; }
   .showroom-tile-link { grid-column: 1 / -1; font-size: 11px; }
