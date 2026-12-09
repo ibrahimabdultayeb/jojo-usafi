@@ -1,5 +1,5 @@
 -- AUTHOR ONLY / UNRUN. Lead read-only inspection on VERIFIED DEVELOPMENT only.
--- Apply 00, then 01, then 02, then 03 separately BEFORE this verification.
+-- Apply 00, then 01, then 02, then 03, then 04 separately BEFORE this verification.
 begin read only;
 -- Expected: marker_valid=true, then exactly one row with the exact values.
 -- Missing schema/table is an error; missing/wrong/extra rows must STOP review.
@@ -43,6 +43,8 @@ select t.tgname,t.tgenabled,pg_get_triggerdef(t.oid) as definition
 from pg_catalog.pg_trigger t where t.tgname like 'qa_%' order by t.tgname;
 select count(*) as runs_expected_zero from jojo_qa.runs;
 select count(*) as receipts_expected_zero from jojo_qa.receipts;
+-- After 04, supplied four media policies: proven, numeric zeros, candidates 1/3,
+-- four excluded evidence entries. Unknown expressions remain BLOCKED.
 -- Read-only proof only. unprovable is BLOCKED, never convert it to zero.
 select public.qa_inspect_lease_policies();
 rollback;

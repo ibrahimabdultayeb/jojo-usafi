@@ -13,8 +13,8 @@ test("both in-memory checker modes include all dev SQL and leave inputs unchange
      fileURLToPath(new URL("./sql-check.mjs",import.meta.url)),...args],
      {cwd:fileURLToPath(root),encoding:"utf8"});
    assert.equal(result.status,0,result.stdout+result.stderr);
-   assert.match(result.stdout,/including 4 unapplied dev-only files/);
-   assert.match(result.stdout,/28 migrations, 506 statements/);
+   assert.match(result.stdout,/including 5 unapplied dev-only files/);
+   assert.match(result.stdout,/29 migrations, 513 statements/);
    assert.match(result.stdout,/STATIC ONLY/);
  }
  paths.forEach((p,i)=>assert.deepEqual(readFileSync(new URL(p,root)),before[i]));
