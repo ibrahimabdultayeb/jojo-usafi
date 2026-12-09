@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { refuseLegacyGate } from "./lib/gate-session.mjs";
+await refuseLegacyGate("catalogue:import");
 /**
  * Import the real Jojo Usafi catalogue into Supabase.
  *

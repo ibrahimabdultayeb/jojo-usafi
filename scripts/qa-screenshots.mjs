@@ -1,6 +1,6 @@
-import { assertGateReady } from "./lib/gate-policy.mjs";
+import { refuseLegacyGate } from "./lib/gate-session.mjs";
 import { RequiredScenarios } from "./lib/required-scenarios.mjs";
-assertGateReady("qa:screenshots");
+await refuseLegacyGate("qa:screenshots");
 /**
  * Visual and behavioural QA for the Jojo Usafi storefront.
  *
@@ -25,7 +25,6 @@ assertGateReady("qa:screenshots");
 
 import fs from "node:fs";
 import { mkdir } from "node:fs/promises";
-import { randomBytes } from "node:crypto";
 import path from "node:path";
 import { chromium, devices } from "playwright";
 
@@ -486,7 +485,6 @@ async function adminPass(browser) {
  * with a loud note rather than failing the gate: it is a missing fixture, not a
  * defect in the shop.
  */
-const STAFF_MANIFEST = ".qa-staff.local.json";
 
 const staffPages = [
   { name: "admin-home", path: "/admin", full: true },
@@ -500,39 +498,8 @@ const staffPages = [
 ];
 
 /** Reset a QA account's password to a fresh one and hand it back. */
-async function qaStaffCredentials(accountKey = "manager") {
-  if (!fs.existsSync(STAFF_MANIFEST)) return null;
-
-  let manifest;
-  try {
-    manifest = JSON.parse(fs.readFileSync(STAFF_MANIFEST, "utf8"));
-  } catch {
-    return null;
-  }
-
-  const manager = (manifest.accounts ?? []).find((account) => account.key === accountKey);
-  if (!manager) return null;
-
-  try {
-    process.loadEnvFile(".env.local");
-  } catch {
-    /* already loaded, or absent */
-  }
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key || !url.includes("dyjhacbbedytcstxxjzl")) return null;
-
-  const { createClient } = await import("@supabase/supabase-js");
-  const db = createClient(url, key, { auth: { persistSession: false } });
-
-  const password = `Qa!${randomBytes(18).toString("base64url")}`;
-  const { error } = await db.auth.admin.updateUserById(manager.authUserId, {
-    password,
-    email_confirm: true,
-  });
-  if (error) return null;
-
-  return { email: manager.email, password };
+async function qaStaffCredentials() {
+  throw new Error("BLOCKED: verified staff/session adapter required; no password reset attempted");
 }
 
 async function signInAsStaff(tab, credentials) {

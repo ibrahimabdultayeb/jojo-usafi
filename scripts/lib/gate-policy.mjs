@@ -1,17 +1,20 @@
 /**
- * A deliberate quarantine, not a claim that legacy implementations are safe.
- * No environment switch bypasses it. Lift entries only with reviewed adapters
- * and isolated proofs. This keeps npm wiring reviewable within QA ownership.
+ * No environment variable bypasses a blocked gate. Live adapters must be
+ * explicitly reviewed and registered; blocked paths never load old code.
  */
 export const BLOCKED_GATES = Object.freeze({
-  "test:db": "exact-ID fixture/teardown integration and shared-settings scenarios need Backend review",
-  "verify:commerce": "run-owned commerce fixtures and exact-ID cleanup are not integrated",
-  "verify:cache": "unowned implementation changes a real SKU and restores its price",
-  "verify:website": "unowned implementation restores shared shop settings",
-  "verify:password-link": "unowned implementation lacks verified targets and checked cleanup",
-  "qa:staff": "account lifecycle needs independently designated identity and no credential output",
-  "qa:deployed": "job endpoint probes need verified server binding",
-  "qa:screenshots": "server target attestation and deterministic run-owned order states are pending",
+  "test:db": "Backend scenarios 02, 13 and 14 need safe SQL/settings execution; fixture journal integration pending",
+  "verify:commerce": "run-owned commerce/browser adapter and exact ledger cleanup pending",
+  "verify:cache": "no run-owned public SKU cache adapter; real-price restore removed",
+  "verify:website": "singleton settings have no run-owned path; shared-settings restore removed",
+  "verify:password-link": "run-owned Auth adapter and checked cleanup pending",
+  "qa:staff": "independently designated staff lifecycle adapter pending; legacy resets removed",
+  "qa:deployed": "job probes require reviewed target-bound adapter",
+  "qa:screenshots": "deterministic run-owned order-state adapter pending",
+  "dev:orders": "run-owned SKU/customer/order adapter pending; real-SKU seed removed",
+  "dev:zones": "persistent demo-zone seeding retired; use a run-owned fixture adapter",
+  "catalogue:import": "business-data import is not a disposable QA fixture operation",
+  "owner:claim": "real Owner bootstrap is not a disposable QA fixture operation",
 });
 export function assertGateReady(name) {
   throw new Error("BLOCKED: " + (BLOCKED_GATES[name] ?? "unknown shared-data gate"));

@@ -13,7 +13,7 @@
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { createHash } from "node:crypto";
-import { assertGateReady } from "../../scripts/lib/gate-policy.mjs";
+import { assertMutationSession } from "../../scripts/lib/gate-session.mjs";
 import { DEV_PROJECT_REF as VERIFIED_DEV_PROJECT_REF } from "../../scripts/lib/target-verify.mjs";
 import type { Database } from "@/lib/supabase/types";
 
@@ -59,7 +59,7 @@ export const DEV_PROJECT_REF = VERIFIED_DEV_PROJECT_REF;
 
 export function assertDevelopmentProject(): void {
   // Direct client invocation must not bypass the npm quarantine.
-  assertGateReady("test:db");
+  assertMutationSession(undefined);
 }
 
 /* ---------------------------------------------------------------- clients */

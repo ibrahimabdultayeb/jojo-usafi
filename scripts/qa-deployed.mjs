@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import { assertGateReady } from "./lib/gate-policy.mjs";
-assertGateReady("qa:deployed");
+import { refuseLegacyGate } from "./lib/gate-session.mjs";
+await refuseLegacyGate("qa:deployed");
 /**
  * The checks that only mean something against a REAL deployment.
  *
