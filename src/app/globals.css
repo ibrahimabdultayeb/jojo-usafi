@@ -204,10 +204,7 @@
 .action-spinner { display: inline-flex; align-items: center; justify-content: center; min-width: 15px; height: 1.1em; flex: 0 0 auto; vertical-align: middle; }
 .loading-link { position: relative; }
 .loading-link.product-card-title-link { position: static; }
-.link-status:empty { display: none; }
-.link-status-indicator { position: absolute; z-index: 4; top: 3px; right: 3px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #fff; color: #1e5fd0; box-shadow: 0 1px 8px rgb(10 27 61 / 18%); pointer-events: none; }
-.loading-link:has(.link-status-indicator) { cursor: progress; }
-:root[data-showroom-reduced] *, :root[data-showroom-reduced] *::before, :root[data-showroom-reduced] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+.loading-link:has(:root[data-showroom-reduced] *, :root[data-showroom-reduced] *::before, :root[data-showroom-reduced] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 
 /* Shared modal presence: the page stays inert until the exit has finished. */
 .slide-over { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: transparent; color: #0f172a; }
@@ -243,3 +240,9 @@
 .section-loader > .action-spinner { width:35px; height:35px; }
 .section-loader-label { position:absolute; top:calc(50% + 38px); left:0; width:100%; text-align:center; font-size:14px; color:inherit; }
 .glide-select__trigger > .pending-content > .pending-content-label { width:100%; justify-content:space-between; }
+
+.workspace-loader-route { position:relative; display:grid; width:100%; }
+.workspace-loader-route > .section-loader { min-height:100%; }
+.workspace-loader-overlay { position:fixed; inset-inline:0; z-index:39; display:grid; background:rgb(255 255 255 / 96%); }
+.workspace-loader-overlay > .section-loader { min-height:0; }
+body:has(.workspace-loader-route) .workspace-loader-overlay { display:none; }

@@ -5,6 +5,7 @@ import "./showroom.css";
 
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
+import { StorefrontNavigation } from "@/components/ui/StorefrontNavigation";
 import { Header } from "@/components/layout/Header";
 import { LanguageGate } from "@/components/layout/LanguageGate";
 import { MobileDock } from "@/components/layout/MobileDock";
@@ -81,7 +82,7 @@ export async function StorefrontLayout({
         <ShowroomMotion>
           <CatalogueProvider catalogue={catalogue}>
           <ContactProvider contact={contact}>
-          <CartProvider>
+          <CartProvider><StorefrontNavigation>
             <a
               href="#main"
               className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-70 focus:rounded-full focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-slate-900 focus:shadow-xl"
@@ -100,7 +101,7 @@ export async function StorefrontLayout({
             {!contact.placeholder.whatsapp && <SupportButton />}
             <CartDrawer />
             <LanguageGate />
-          </CartProvider>
+          </StorefrontNavigation></CartProvider>
           </ContactProvider>
           </CatalogueProvider>
         </ShowroomMotion>
