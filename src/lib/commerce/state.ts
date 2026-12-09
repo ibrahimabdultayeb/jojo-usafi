@@ -2,7 +2,7 @@
  * The shapes the checkout and track-order forms hand back and forth.
  *
  * These live apart from `actions.ts` because a `"use server"` module may only
- * export async functions — everything in it becomes a callable endpoint. A
+ * export async functions - everything in it becomes a callable endpoint. A
  * constant exported from there is a build error, and a type exported from there
  * would be an endpoint that does nothing. So the values and types sit here,
  * where a client component can import them without importing the server.
@@ -30,13 +30,23 @@ export interface PlacedOrderSummary {
   }[];
 }
 
+export type CheckoutErrorCode =
+  | "VALIDATION_ERROR"
+  | "ATTEMPT_KEY_INVALID"
+  | "ATTEMPT_CONFLICT"
+  | "CHECKOUT_REJECTED"
+  | "CHECKOUT_UNCERTAIN";
+
 export interface CheckoutState {
+  readonly code: CheckoutErrorCode | null;
+  readonly attemptKey: string | null;
+  readonly replayed: boolean;
   readonly error: string | null;
   readonly problems: CheckoutProblem[];
   readonly placed: PlacedOrderSummary | null;
 }
 
-export const emptyCheckoutState: CheckoutState = { error: null, problems: [], placed: null };
+export const emptyCheckoutState: CheckoutState = { error: null, code: null, attemptKey: null, replayed: false, problems: [], placed: null };
 
 export interface TrackedOrder {
   order_number: string;

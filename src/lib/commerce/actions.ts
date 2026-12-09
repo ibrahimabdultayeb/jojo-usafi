@@ -4,6 +4,7 @@ import { checkoutLinesSchema, checkoutSchema, placeOrder, quoteCart, type CartLi
 import { getPublicSupabase } from "@/lib/supabase/public";
 import type { CheckoutState, TrackState, TrackedOrder } from "./state";
 import { emptyCheckoutState } from "./state";
+import { attemptKeySchema } from "./attempt";
 import { getDictionary } from "@/lib/i18n";
 import { parseTanzanianPhone } from "@/lib/domain/phone";
 
@@ -17,7 +18,7 @@ import { parseTanzanianPhone } from "@/lib/domain/phone";
  */
 
 
-/** Read the cart the browser posted. Shape only — never its opinion of price. */
+/** Read the cart the browser posted. Shape only - never its opinion of price. */
 function readLines(formData: FormData) {
   try {
     const raw = JSON.parse(String(formData.get("cart") ?? "[]")) as unknown;
@@ -40,12 +41,18 @@ export async function placeOrderAction(
   _previous: CheckoutState,
   formData: FormData,
 ): Promise<CheckoutState> {
+  const key = attemptKeySchema.safeParse(formData.get("attemptKey"));
+  if (!key.success) {
+    return { ...emptyCheckoutState, code: "ATTEMPT_KEY_INVALID",
+      error: "A valid checkout attempt is required. Please reload checkout." };
+  }
+  const initial = { ...emptyCheckoutState, attemptKey: key.data, code: "VALIDATION_ERROR" as const };
   const cart = readLines(formData);
   if (cart.status === "empty") {
-    return { ...emptyCheckoutState, error: "Your basket is empty." };
+    return { ...initial, error: "Your basket is empty." };
   }
   if (cart.status === "invalid") {
-    return { ...emptyCheckoutState, error: "Review the items and quantities in your basket before trying again." };
+    return { ...initial, error: "Review the items and quantities in your basket before trying again." };
   }
   const { lines } = cart;
 
@@ -64,52 +71,36 @@ export async function placeOrderAction(
 
   if (!parsed.success) {
     return {
-      ...emptyCheckoutState,
+      ...initial,
       error: parsed.error.issues[0]?.message ?? "Please check the form and try again.",
     };
   }
 
   const phone = parseTanzanianPhone(parsed.data.phone);
-  if (!phone.ok) return { ...emptyCheckoutState, error: phone.reason };
+  if (!phone.ok) return { ...initial, error: phone.reason };
 
-  // Quoted first so the summary shown on the confirmation screen is the same
-  // set of figures the database is about to write, and so a basket problem is
-  // reported as a list rather than as one raised exception.
-  const quote = await quoteCart(lines, parsed.data.zoneSlug).catch(() => null);
-  if (!quote) {
-    return { ...emptyCheckoutState, error: "We couldn’t check your basket right now. Please try again." };
-  }
-  if (!quote.ok) {
-    return {
-      ...emptyCheckoutState,
-      error: "We could not complete that order.",
-      problems: quote.problems.map((p) => ({ kind: p.kind, message: p.message })),
-    };
-  }
-
-  const result = await placeOrder(lines, parsed.data);
+  // The placement transaction checks a new basket under lock. Do not re-quote
+  // here: current availability must never prevent recovery of a committed order.
+  const result = await placeOrder(lines, parsed.data, key.data);
   if (!result.ok) {
-    return { ...emptyCheckoutState, error: result.message };
+    return { ...emptyCheckoutState, attemptKey: key.data, code: result.code, error: result.message };
   }
 
   return {
     error: null,
+    code: null,
+    attemptKey: key.data,
+    replayed: result.order.replayed,
     problems: [],
     placed: {
       orderNumber: result.order.order_number,
       totalTzs: result.order.total_tzs,
       subtotalTzs: result.order.subtotal_tzs,
       deliveryFeeTzs: result.order.delivery_fee_tzs,
-      zoneName: quote.zone?.name ?? "",
-      address: parsed.data.address,
-      paymentPreference: parsed.data.paymentPreference,
-      items: quote.items.map((item) => ({
-        sku: item.sku,
-        name: item.product_name,
-        packSize: item.pack_size,
-        quantity: item.quantity,
-        lineTotal: item.line_total,
-      })),
+      zoneName: result.order.zone_name,
+      address: result.order.address,
+      paymentPreference: result.order.payment_preference,
+      items: result.order.items,
     },
   };
 }
@@ -119,14 +110,14 @@ export async function placeOrderAction(
 
 /**
  * Both the order number AND the phone that placed it are required, and a
- * mismatch is indistinguishable from a wrong number — otherwise knowing that
+ * mismatch is indistinguishable from a wrong number - otherwise knowing that
  * JU-000128 exists would be enough to read it, and every order could be read
  * by counting upward.
  *
  * NOT YET HARDENED: there is no rate limit here. Guessing a six-digit number
  * and a nine-digit phone together is not a realistic attack, but a determined
  * script should still be slowed down. That belongs with the deployment that
- * gives us a shared store to count attempts in — recorded in
+ * gives us a shared store to count attempts in - recorded in
  * docs/TESTING_REQUIREMENTS.md.
  */
 export async function trackOrderAction(
