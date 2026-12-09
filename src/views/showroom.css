@@ -76,7 +76,7 @@
 
 .showroom-nav-link[aria-current="page"]::after, .showroom-nav-link:hover::after, .showroom-nav-link:focus-visible::after { transform: translateX(-50%) scaleX(1); }
 
-.showroom-header-search { width: clamp(126px, 15vw, 214px); border-bottom: 1px solid rgb(10 27 61 / 20%); }
+.showroom-header-search { width: clamp(126px, 15vw, 214px); min-width: 150px; border-bottom: 1px solid rgb(10 27 61 / 20%); }
 .showroom-header-search:focus-within { border-color: var(--showroom-blue); }
 .showroom-header-actions { gap: 12px; }
 .showroom-language { border-radius: 8px; background: rgb(10 27 61 / 5%); }
@@ -85,7 +85,9 @@
 .showroom-cart-button:hover { background: var(--showroom-blue); }
 
 .showroom-home {
+  /* Three-step heading scale (UX-06 F8): display (closing, 43-68) > section > compact. */
   --showroom-heading: clamp(34px, 3.4vw, 48px);
+  --showroom-heading-compact: clamp(28px, 2.6vw, 38px);
   --showroom-spacing: clamp(58px, 7vw, 104px);
   background: #f6fbfe;
 }
@@ -202,6 +204,8 @@
 }
 
 .showroom-stand-product img { width: 100%; height: 100%; object-fit: contain; }
+/* Invisible 44x44 minimum hit area for small cut-outs on phones (UX-06 F5); no visual change. */
+.showroom-stand-product::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
 .showroom-stand-multix { left: 62.5%; top: 64.15%; width: 7.83%; height: 37.6%; }
 .showroom-stand-ozone { left: 74.85%; top: 70.4%; width: 4.45%; height: 30.9%; }
 .showroom-stand-softi { left: 52.05%; top: 76.1%; width: 3.24%; height: 22.9%; }
@@ -363,7 +367,7 @@
 .showroom-surfex[data-scroll-video] { height: calc(100svh - var(--showroom-nav-height) + 230px); }
 .showroom-surfex[data-scroll-video] .showroom-surfex-stage { position: sticky; top: var(--showroom-nav-height); height: calc(100svh - var(--showroom-nav-height)); padding-block: 20px; }
 .showroom-surfex-layout { display: grid; width: min(100%, 1180px); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(28px, 3.4vw, 54px); margin-inline: auto; }
-.showroom-surfex h2 { margin-top: 14px; font-size: clamp(28px, 3vw, 42px); }
+.showroom-surfex h2 { margin-top: 14px; font-size: var(--showroom-heading-compact); }
 .showroom-surfex-layout > div > p:not(.showroom-label) { margin-top: 13px; color: #c9dbf2; font-size: 14.5px; line-height: 1.62; }
 .showroom-surfex .showroom-actions { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / 14%); }
 .showroom-surfex .showroom-text-link, .showroom-closing .showroom-text-link { color: #fff; border-color: rgb(255 255 255 / 34%); }
@@ -381,7 +385,7 @@
 
 .showroom-proof { background: radial-gradient(76% 56% at 80% 6%, #17539f, transparent 62%), linear-gradient(#0b2148, #081733); color: #fff; }
 .showroom-proof-layout { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 64px; align-items: start; padding-block: clamp(58px, 6.5vw, 92px) var(--showroom-spacing); }
-.showroom-proof h2 { font-size: clamp(30px, 3vw, 36px); }
+.showroom-proof h2 { font-size: var(--showroom-heading-compact); }
 .showroom-proof-cards { display: grid; gap: 22px; min-width: 0; }
 .showroom-proof-cards article { position: relative; padding: 24px; border-radius: 18px; background: #fff; color: var(--showroom-ink); box-shadow: 0 20px 44px -26px rgb(0 0 0 / 70%); }
 .showroom-proof-cards article:nth-child(2) { margin-left: min(4vw, 44px); }
@@ -563,7 +567,7 @@
   .showroom-step-line { display: none; }
   .showroom-footer-grid { gap: 26px 16px; padding-block: 44px 32px; }
   .showroom-footer-brand { grid-column: 1 / -1; }
-  .showroom-footer li, .showroom-footer li a { min-height: 42px; }
+  .showroom-footer li, .showroom-footer li a { min-height: 44px; }
 }
 
 /* Keep catalogue, cart and checkout aligned to the same bounded page grid. */
@@ -571,7 +575,7 @@
 @media (min-width: 1024px) and (max-width: 1199px) {
   .showroom-header-row { gap: 12px; }
   .showroom-header-nav { gap: 4px; }
-  .showroom-header-search { width: 130px; }
+  .showroom-header-search { width: clamp(170px, 18vw, 210px); }
   .showroom-logo > span { font-size: 18px; }
 }
 @media (max-width: 359px) {
