@@ -204,7 +204,7 @@
 .action-spinner { display: inline-flex; align-items: center; justify-content: center; min-width: 15px; height: 1.1em; flex: 0 0 auto; vertical-align: middle; }
 .loading-link { position: relative; }
 .loading-link.product-card-title-link { position: static; }
-.loading-link:has(:root[data-showroom-reduced] *, :root[data-showroom-reduced] *::before, :root[data-showroom-reduced] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+:root[data-showroom-reduced] *, :root[data-showroom-reduced] *::before, :root[data-showroom-reduced] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 
 /* Shared modal presence: the page stays inert until the exit has finished. */
 .slide-over { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: transparent; color: #0f172a; }
@@ -246,3 +246,6 @@
 .workspace-loader-overlay { position:fixed; inset-inline:0; z-index:39; display:grid; background:rgb(255 255 255 / 96%); }
 .workspace-loader-overlay > .section-loader { min-height:0; }
 body:has(.workspace-loader-route) .workspace-loader-overlay { display:none; }
+
+.workspace-loader-recovery { position:absolute; top:calc(50% + 86px); inset-inline:16px; display:grid; justify-items:center; gap:12px; font-size:14px; text-align:center; color:#334155; }
+.workspace-loader-recovery button { min-height:44px; padding:8px 20px; border:1px solid #cbd5e1; border-radius:10px; color:#1e5fd0; font-weight:600; }

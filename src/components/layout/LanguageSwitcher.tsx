@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Spinner } from "@/components/ui/Spinner";
+import { PendingContent } from "@/components/ui/Loader";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/lib/i18n/client";
 import {
@@ -84,7 +84,7 @@ export function LanguageSwitcher({
                 : "text-slate-500 hover:text-slate-900"
             }`}
           >
-            {changing === option ? <Spinner /> : localeShortName[option]}
+            <PendingContent pending={changing === option}>{localeShortName[option]}</PendingContent>
           </button>
         );
       })}

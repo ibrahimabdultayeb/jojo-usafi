@@ -1,9 +1,16 @@
 "use client";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLocale } from "@/lib/i18n/client";
 import { SectionLoader } from "./Loader";
 
 /** Use the actual visible workspace, including responsive chrome and scroll. */
 export function WorkspaceLoader({ label, overlay = false }: { label: string; overlay?: boolean }) {
+  const { t } = useLocale();
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSlow(true), 12000);
+    return () => window.clearTimeout(timer);
+  }, []);
   const marker = useRef<HTMLDivElement>(null);
   const [bounds, setBounds] = useState({ top: 0, bottom: 0 });
   useLayoutEffect(() => {
@@ -25,5 +32,9 @@ export function WorkspaceLoader({ label, overlay = false }: { label: string; ove
   return <div ref={marker} className={overlay ? "workspace-loader-overlay" : "workspace-loader-route"}
     style={overlay ? { top: bounds.top, bottom: bounds.bottom } : { minHeight: `calc(100dvh - ${bounds.top + bounds.bottom}px)` }}>
     <SectionLoader label={label} />
+    {slow && <div className="workspace-loader-recovery">
+      <p role="status">{t.adminCatalogue.slow}</p>
+      <button type="button" onClick={() => window.location.reload()}>{t.adminCatalogue.reload}</button>
+    </div>}
   </div>;
 }

@@ -4,7 +4,6 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import Link from "@/components/ui/LoadingLink";
 import { PendingContent } from "@/components/ui/Loader";
-import { Icon } from "@/components/ui/Icon";
 import { signInAction, type SignInState } from "./actions";
 
 function SubmitButton() {
