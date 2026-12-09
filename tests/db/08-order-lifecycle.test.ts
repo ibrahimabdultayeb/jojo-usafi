@@ -1,3 +1,4 @@
+import { placeScenarioOrder } from "./order-placement";
 /**
  * An order's whole life, and what it does to the stock at each step.
  *
@@ -38,7 +39,7 @@ async function stock() {
 }
 
 async function place(quantity = 2): Promise<{ order_id: string; order_number: string }> {
-  const { data, error } = await db.rpc("jojo_place_order", {
+  const { data, error } = await placeScenarioOrder(db, {
     p_items: [{ sku: SKU.public, quantity }],
     p_customer_name: "Fixture Journey",
     p_customer_phone_e164: TEST_PHONE,

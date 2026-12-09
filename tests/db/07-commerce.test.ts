@@ -1,3 +1,4 @@
+import { placeScenarioOrder } from "./order-placement";
 /**
  * The commerce engine: quoting, reserving, ordering, cancelling.
  *
@@ -164,7 +165,7 @@ describe("placing an order reserves stock, all of it or none", () => {
   it("creates the order, its lines, its history and the reservation", async () => {
     const before = await availability();
 
-    const { data, error } = await db.rpc("jojo_place_order", order(2));
+    const { data, error } = await placeScenarioOrder(db, order(2));
     expect(error).toBeNull();
 
     const placed = data as { order_id: string; order_number: string; total_tzs: number; state: string };
@@ -193,7 +194,7 @@ describe("placing an order reserves stock, all of it or none", () => {
   });
 
   it("gives every order its own number, and never reuses one", async () => {
-    const results = await Promise.all([db.rpc("jojo_place_order", order(1)), db.rpc("jojo_place_order", order(1))]);
+    const results = await Promise.all([placeScenarioOrder(db, order(1)), placeScenarioOrder(db, order(1))]);
     const numbers = results.map((r) => (r.data as { order_number: string }).order_number);
     expect(new Set(numbers).size).toBe(2);
     for (const number of numbers) expect(number).toMatch(/^JU-\d{6,}$/);
@@ -203,7 +204,7 @@ describe("placing an order reserves stock, all of it or none", () => {
     await setStock(1, 0);
     const ordersBefore = await orderCount();
 
-    const { error } = await db.rpc("jojo_place_order", order(5));
+    const { error } = await placeScenarioOrder(db, order(5));
     expect(error).not.toBeNull();
     expect(error!.message).toContain("left");
 
@@ -214,7 +215,7 @@ describe("placing an order reserves stock, all of it or none", () => {
 
   it("reserves nothing at all when one line of several fails", async () => {
     await setStock(10, 0);
-    const { error } = await db.rpc("jojo_place_order", {
+    const { error } = await placeScenarioOrder(db, {
       ...customer,
       p_items: [
         { sku: SKU.public, quantity: 1 },
@@ -227,7 +228,7 @@ describe("placing an order reserves stock, all of it or none", () => {
   });
 
   it("reuses the customer record that phone number already has", async () => {
-    await db.rpc("jojo_place_order", { ...order(1), p_customer_name: "Fixture Shopper Renamed" });
+    await placeScenarioOrder(db, { ...order(1), p_customer_name: "Fixture Shopper Renamed" });
 
     const { data } = await db.from("customers").select("id, full_name").eq("phone_e164", TEST_PHONE);
     expect(data, "phone is the identity — one row, not two").toHaveLength(1);
@@ -235,7 +236,7 @@ describe("placing an order reserves stock, all of it or none", () => {
   });
 
   it("keeps the order's own snapshot when the customer record later changes", async () => {
-    const { data } = await db.rpc("jojo_place_order", { ...order(1), p_customer_name: "Name At Order Time" });
+    const { data } = await placeScenarioOrder(db, { ...order(1), p_customer_name: "Name At Order Time" });
     const placed = data as { order_id: string };
 
     await db.from("customers").update({ full_name: "Changed Afterwards" }).eq("phone_e164", TEST_PHONE);
@@ -256,8 +257,8 @@ describe("the last unit cannot be sold twice", () => {
 
     // Two independent clients, two independent transactions, sent together.
     const [first, second] = await Promise.all([
-      serviceClient().rpc("jojo_place_order", order(1)),
-      serviceClient().rpc("jojo_place_order", order(1)),
+      placeScenarioOrder(serviceClient(), order(1)),
+      placeScenarioOrder(serviceClient(), order(1)),
     ]);
 
     const succeeded = [first, second].filter((r) => r.error === null);
@@ -281,7 +282,7 @@ describe("the last unit cannot be sold twice", () => {
     const before = await orderCount();
 
     const attempts = await Promise.all(
-      Array.from({ length: 5 }, () => serviceClient().rpc("jojo_place_order", order(1))),
+      Array.from({ length: 5 }, () => placeScenarioOrder(serviceClient(), order(1))),
     );
 
     const ok = attempts.filter((a) => a.error === null);
@@ -299,7 +300,7 @@ describe("the last unit cannot be sold twice", () => {
 describe("cancelling gives the stock back, once", () => {
   it("releases the reservation and records why", async () => {
     await setStock(5, 0);
-    const { data } = await db.rpc("jojo_place_order", order(2));
+    const { data } = await placeScenarioOrder(db, order(2));
     const placed = data as { order_id: string };
 
     expect(await availability()).toMatchObject({ reserved: 2, available: 3 });
@@ -320,7 +321,7 @@ describe("cancelling gives the stock back, once", () => {
 
   it("is idempotent — a retry does not give the stock back twice", async () => {
     await setStock(5, 0);
-    const { data } = await db.rpc("jojo_place_order", order(2));
+    const { data } = await placeScenarioOrder(db, order(2));
     const placed = data as { order_id: string };
 
     await db.rpc("jojo_cancel_order", { p_order_id: placed.order_id, p_reason: "First call" });
@@ -333,7 +334,7 @@ describe("cancelling gives the stock back, once", () => {
 
   it("refuses to cancel without a reason", async () => {
     await setStock(5, 0);
-    const { data } = await db.rpc("jojo_place_order", order(1));
+    const { data } = await placeScenarioOrder(db, order(1));
     const placed = data as { order_id: string };
 
     const { error } = await db.rpc("jojo_cancel_order", { p_order_id: placed.order_id, p_reason: "  " });
@@ -343,7 +344,7 @@ describe("cancelling gives the stock back, once", () => {
 
 describe("tracking an order needs the number AND the phone", () => {
   it("returns the customer's own order", async () => {
-    const { data } = await db.rpc("jojo_place_order", order(1));
+    const { data } = await placeScenarioOrder(db, order(1));
     const placed = data as { order_number: string };
 
     const { data: tracked, error } = await anon.rpc("jojo_track_order", {
@@ -364,7 +365,7 @@ describe("tracking an order needs the number AND the phone", () => {
   });
 
   it("tells a stranger with the right number and the wrong phone nothing", async () => {
-    const { data } = await db.rpc("jojo_place_order", order(1));
+    const { data } = await placeScenarioOrder(db, order(1));
     const placed = data as { order_number: string };
 
     const { data: tracked } = await anon.rpc("jojo_track_order", {
@@ -377,7 +378,7 @@ describe("tracking an order needs the number AND the phone", () => {
 
 describe("the commerce path is closed to the browser", () => {
   it("refuses an anonymous caller the order function outright", async () => {
-    const { error } = await anon.rpc("jojo_place_order", order(1));
+    const { error } = await placeScenarioOrder(anon, order(1));
     expect(error?.code).toBe("42501");
   });
 

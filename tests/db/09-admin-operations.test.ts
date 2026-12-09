@@ -1,3 +1,4 @@
+import { placeScenarioOrder } from "./order-placement";
 /**
  * The admin dashboard's operations, run as the people who use it.
  *
@@ -57,7 +58,7 @@ async function setStock(onHand: number): Promise<void> {
 }
 
 async function place(quantity = 2) {
-  const { data, error } = await db.rpc("jojo_place_order", {
+  const { data, error } = await placeScenarioOrder(db, {
     p_items: [{ sku: SKU.public, quantity }],
     p_customer_name: "Fixture Operations",
     p_customer_phone_e164: TEST_PHONE,
