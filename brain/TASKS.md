@@ -125,7 +125,21 @@ approved current input. No unresolved integrity gate is hidden behind a design s
 
 ## Active claims — Lead maintains this
 
-No native Granular task is claimed yet. On dispatch record:
+Dispatched 9 December 2026 by Lead (the Granular boss session, Claude Max). Every
+first-wave worker branches from setup commit `dd96ea9` in its own Granular copy
+(separate branch and folder). Lead integrates one branch at a time.
+
+| Task | Worker / account | Base | Branch | Owned paths | Runtime / lease | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| UI-01 | Jojo — Frontend / Codex | dd96ea9 | granular/jojo-frontend-c4b3e9 | admin inventory + media routes, `src/lib/catalogue/admin.ts`, shared admin state components, new dictionary keys | port 3001; no live DB; isolated fixtures | running |
+| BE-01 | Jojo — Backend / Codex | dd96ea9 | granular/jojo-backend-a8abb4 | new `supabase/migrations`, `tests/db/*.test.ts` (not support/global-setup), server write paths in `src/lib/admin`, `src/lib/commerce` | port 3002; live tests PENDING QA-01 + lease | running |
+| QA-01 | Jojo — QA / Codex | dd96ea9 | granular/jojo-qa-902893 | `scripts/verify-deployed-commerce.mjs`, `scripts/qa-*.mjs`, `scripts/lib/**`, `tests/db/support.ts`, `tests/db/global-setup.ts`, `tests/qa/**` | port 3003; isolated only; no mutation run | running |
+| AP-01 | Jojo — Accessibility & Performance / Codex | dd96ea9 | granular/jojo-accessibility-performance-8d8c55 | `src/components/layout/LanguageGate.tsx` + tests, `src/lib/a11y/**` (new) | port 3004; isolated Playwright | running |
+| UX-01 | Jojo — Design Critic / Claude Max | dd96ea9 | granular/jojo-design-critic-a108f3 | `docs/qa/UX-01/**` only | port 3005; signed-out captures; admin BLOCKED (no staff account) | running |
+| SEO-01 | Jojo — SEO Researcher / Claude Max | dd96ea9 | granular/jojo-seo-researcher-8d507a | `src/app/robots.ts`, `src/app/sitemap.ts`, utility-page metadata exports, `src/lib/seo/**` (new), locale-code helper in `src/lib/i18n/config.ts` | port 3006; rendered-HTML checks | running |
+| CONTENT-01 | Jojo — Content & Localisation / Claude Max | dd96ea9 | granular/jojo-content-localisation-3dce0b | `docs/qa/CONTENT-01/**` only | port 3007; read-only i18n check | running |
+
+Record format for later claims:
 
 ```text
 Task ID | worker/account | base commit | branch/worktree | owned paths

@@ -115,7 +115,20 @@ Recorded by a Granular Claude session that is not the workspace boss. Observed:
   session could not be promoted. Team activation (`docs/GRANULAR_TEAM_START.md`)
   must be pasted into that boss session.
 
-Still pending on the PC: AI-account verification in Settings → AI accounts and
-native worker sessions (team activation from the existing boss session). This
-setup branch changes guidance and adds a read-only diagnostic; it does not change
-the website or its database.
+## Team activation — 9 December 2026
+
+Lead is this Granular boss session on Claude Max (the user reassigned Lead from
+Codex). Seven native worker sessions were created with explicit engines, as
+reported by Granular at creation — Codex: Jojo — Frontend, Jojo — Backend,
+Jojo — QA, Jojo — Accessibility & Performance; Claude Max: Jojo — Design Critic,
+Jojo — SEO Researcher, Jojo — Content & Localisation. Each works in its own
+branch/folder from `dd96ea9`; first-wave claims, branches and owned paths are in
+[[TASKS]]. Git identity for this repository is set locally to the user's GitHub
+noreply address (no global change). The main checkout keeps `npm run dev` on
+port 3000 for Preview; workers use 3001–3007.
+
+Still pending on the PC: the user's own confirmation of both AI-account cards in
+Settings → AI accounts, live database gates (after QA-01 merges and Lead grants a
+serialized run), and a designated development staff account for authenticated
+admin evidence. This setup branch changes guidance and adds a read-only
+diagnostic; it does not change the website or its database.
