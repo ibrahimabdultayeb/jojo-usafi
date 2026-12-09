@@ -1,8 +1,27 @@
 -- AUTHOR ONLY / UNRUN. Lead read-only inspection on VERIFIED DEVELOPMENT only.
--- Apply 01, then 02, then 03 separately BEFORE this verification.
+-- Apply 00, then 01, then 02, then 03 separately BEFORE this verification.
 begin read only;
-select current_setting('app.settings.jojo_qa_project_ref',true) as project_ref,
-       current_setting('app.settings.jojo_qa_environment',true) as environment;
+-- Expected: marker_valid=true, then exactly one row with the exact values.
+-- Missing schema/table is an error; missing/wrong/extra rows must STOP review.
+select count(*) = 1 and coalesce(bool_and(singleton
+       and project_ref = 'dyjhacbbedytcstxxjzl'
+       and environment = 'development'), false) as marker_valid
+from jojo_qa.installation;
+select singleton, project_ref, environment from jojo_qa.installation;
+-- Expected: zero policies and zero PUBLIC/browser/service schema/table ACL rows.
+select * from pg_catalog.pg_policies where schemaname='jojo_qa'
+  and tablename='installation';
+select 'schema' as object_kind, a.grantee, a.privilege_type
+from pg_catalog.pg_namespace n
+cross join lateral aclexplode(coalesce(n.nspacl,acldefault('n',n.nspowner))) a
+where n.nspname='jojo_qa' and (a.grantee=0 or a.grantee in
+  (select oid from pg_catalog.pg_roles where rolname in ('anon','authenticated','service_role')))
+union all
+select 'table', a.grantee, a.privilege_type
+from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace
+cross join lateral aclexplode(coalesce(c.relacl,acldefault('r',c.relowner))) a
+where n.nspname='jojo_qa' and c.relname='installation' and (a.grantee=0 or a.grantee in
+  (select oid from pg_catalog.pg_roles where rolname in ('anon','authenticated','service_role')));
 select n.nspname,c.relname,c.relrowsecurity,c.relacl
 from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace
 where n.nspname='jojo_qa' order by c.relname;

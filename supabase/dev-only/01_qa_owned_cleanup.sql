@@ -1,24 +1,15 @@
 -- BE-09 / UNAPPLIED. DEVELOPMENT ONLY. Never place in migrations or production.
--- Lead must independently verify the Dashboard project before setting DB markers.
+-- Requires owner-installed 00 marker after independent Dashboard target verification.
 begin;
 do $$
 begin
-  if current_setting('app.settings.jojo_qa_environment', true) is distinct from 'development'
-     or current_setting('app.settings.jojo_qa_project_ref', true) is distinct from 'dyjhacbbedytcstxxjzl' then
+  if (select count(*) from jojo_qa.installation) <> 1
+     or not exists (select 1 from jojo_qa.installation where singleton
+       and project_ref = 'dyjhacbbedytcstxxjzl' and environment = 'development') then
     raise exception 'BLOCKED: qa.development-installation-required';
   end if;
 end;
 $$;
-
-create schema jojo_qa;
-revoke all on schema jojo_qa from public, anon, authenticated, service_role;
-
-create table jojo_qa.installation (
-  singleton boolean primary key check (singleton),
-  project_ref text not null check (project_ref = 'dyjhacbbedytcstxxjzl'),
-  environment text not null check (environment = 'development')
-);
-insert into jojo_qa.installation values (true, 'dyjhacbbedytcstxxjzl', 'development');
 
 create table jojo_qa.runs (
   run_id uuid primary key,
@@ -42,7 +33,6 @@ create table jojo_qa.receipts (
   primary key (table_name, row_id),
   check ((table_name = 'orders') = (attempt_key is not null))
 );
-alter table jojo_qa.installation enable row level security;
 alter table jojo_qa.runs enable row level security;
 alter table jojo_qa.receipts enable row level security;
 revoke all on all tables in schema jojo_qa from public, anon, authenticated, service_role;
@@ -50,8 +40,7 @@ revoke all on all tables in schema jojo_qa from public, anon, authenticated, ser
 create function jojo_qa.assert_dev() returns void
 language plpgsql security definer set search_path = '' as $$
 begin
-  if current_setting('app.settings.jojo_qa_environment', true) is distinct from 'development'
-     or current_setting('app.settings.jojo_qa_project_ref', true) is distinct from 'dyjhacbbedytcstxxjzl'
+  if (select count(*) from jojo_qa.installation) <> 1
      or not exists (select 1 from jojo_qa.installation where singleton
        and project_ref = 'dyjhacbbedytcstxxjzl' and environment = 'development') then
     raise exception 'BLOCKED: qa.development-installation-required';

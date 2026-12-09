@@ -14,16 +14,17 @@ mutations. QA-01e, QA-01f and QA-01g performed none of these live steps.
    dyjhacbbedytcstxxjzl and compare its API origin with the recorded DEV_PROJECT_REF
    in scripts/lib/target-verify.mjs and the intended app server configuration.
    Expected: exact development identity. STOP on any mismatch or uncertainty.
-   Database marker settings alone are not proof of project identity.
+   Database markers alone are not proof of project identity.
 
-3. **Set development-only administrative markers.** Only in that verified
-   project's SQL Editor, as database owner, follow BE-09 design.md:
-   `ALTER DATABASE postgres SET app.settings.jojo_qa_environment = 'development';`
-   and
-   `ALTER DATABASE postgres SET app.settings.jojo_qa_project_ref = 'dyjhacbbedytcstxxjzl';`
-   Reconnect; verify current_setting for both names returns those exact values.
-   Expected: both defaults visible in refreshed connections. STOP otherwise.
-   Never set these markers or install dev-only objects in production.
+3. **Install the development-only administrative marker.** Only in that verified
+   project's SQL Editor, as database owner, run
+   `supabase/dev-only/00_qa_dev_marker.sql` once.
+   Expected: successful transaction; private `jojo_qa.installation` contains exactly
+   one row: singleton=true, environment=development, project_ref=dyjhacbbedytcstxxjzl.
+   RLS is enabled; PUBLIC, anon, authenticated and service_role have no schema/table
+   grants. Duplicate installation must fail; STOP, never drop/adopt/overwrite it.
+   No superuser, ALTER DATABASE SET, reconnect or connection defaults are required.
+   Never install this marker or any dev-only objects in production.
 
 4. **Apply the reviewed BE-02 expansion first**, via the separately authorised
    migration workflow: supabase/migrations/20261209121000_checkout_attempts.sql,
@@ -42,7 +43,8 @@ mutations. QA-01e, QA-01f and QA-01g performed none of these live steps.
    must remain outside normal migration/deployment discovery and production.
 
 6. **Run docs/qa/BE-09/verify-installation.sql read-only** in the same verified
-   SQL Editor. Expected: exact markers; private tables with RLS and no direct
+   SQL Editor. Expected: marker_valid=true and exactly one matching installation row;
+   private tables with RLS and no direct
    service/browser grants; public qa_* RPC execution only for service_role/owner;
    no PUBLIC execution; private functions not callable by service/browser roles;
    five enabled triggers; zero runs/receipts on a fresh installation.
@@ -51,10 +53,10 @@ mutations. QA-01e, QA-01f and QA-01g performed none of these live steps.
    Check privileges using has_function_privilege/ACLs, never canary writes.
    Existing media policies may make proof unprovable: do not weaken them.
 
-7. **Reload the PostgREST schema cache through the approved workflow and refresh
-   pooled connections.** Expected: installed RPCs visible, development defaults
-   present in service connections. STOP on a missing RPC, stale connection or
-   absent marker; no fallback RPC, bypass or automatic install.
+7. **Reload the PostgREST schema cache through the approved workflow.**
+   Expected: installed RPCs visible; the owner-installed marker was verified in
+   step 6. No per-connection defaults are required. STOP on missing RPCs or marker;
+   no fallback RPC, bypass or automatic install.
 
 8. **Configure Granular's project-scoped Vault.** Required names:
    SUPABASE_SERVICE_ROLE_KEY, NEXT_PUBLIC_SUPABASE_URL,

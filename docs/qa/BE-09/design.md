@@ -5,7 +5,7 @@ Status: AUTHOR ONLY / UNAPPLIED. No shared-data gate is cleared.
 ## Cleanup design
 
 01_qa_owned_cleanup.sql lives in supabase/dev-only, never migrations. It installs
-a private jojo_qa schema, insertion receipts, server-side run binding and three
+insertion receipts in the private jojo_qa schema created by 00, server-side run binding and three
 service-only RPCs: qa_bind_lease(p jsonb), qa_owned_cleanup(p jsonb), qa_end_lease(p jsonb).
 All definer functions have search_path=''. No direct browser/service table grants.
 
@@ -58,18 +58,22 @@ production, or production restore inputs. No automatic installation is provided.
 Lead must independently select and verify development project dyjhacbbedytcstxxjzl
 in the Supabase Dashboard (compare the existing target-verify constant and URL),
 with all runners stopped and no held lease. Only in that verified project's SQL
-Editor, as the database owner, set these database defaults:
+Editor, as the database owner, run supabase/dev-only/00_qa_dev_marker.sql once.
+BE-13 replaces the unsupported ALTER DATABASE SET route with the existing
+jojo_qa.installation table, created in 00 before 01. No superuser is needed.
+Expected: one row (singleton=true, environment=development,
+project_ref=dyjhacbbedytcstxxjzl), RLS enabled, no PUBLIC/anon/authenticated/service_role
+schema or table grants, no policies or callable marker functions. Plain CREATE
+and INSERT in one transaction refuse duplicate installation without adopting data.
+No reconnect or connection defaults are needed.
 
-ALTER DATABASE postgres SET app.settings.jojo_qa_environment = 'development';
-ALTER DATABASE postgres SET app.settings.jojo_qa_project_ref = 'dyjhacbbedytcstxxjzl';
-
-Reconnect before installation. Verify current_setting for both names returns those
-exact values. The installer and every runtime entry point require them AND a
-private development installation row. These settings are administrative markers,
-not independent cryptographic project identity: privileged operators can copy or
-forge them. The primary production exclusion is dev-only placement, explicit
-Dashboard target verification, and production release checks for absence. Never
-copy these settings/private schema/triggers/public qa_* functions in a restore.
+The owner-only installer and SECURITY DEFINER runtime guard require exactly one
+matching row. Missing schema/table raises an error; missing/wrong/extra rows refuse.
+Constraints reject null/wrong values and a second row. Marker values are
+administrative assertions, not independent project identity: privileged operators
+can copy or forge them. Dev-only placement, independent Dashboard verification
+and production absence checks remain mandatory. Never copy the private schema,
+triggers or public qa_* functions into a production restore.
 
 Apply reviewed BE-02 expansion first; cutover stays deferred. Then paste the exact
 reviewed 01_qa_owned_cleanup.sql into that development SQL Editor and execute once.
@@ -90,7 +94,7 @@ side after ambiguity. No automatic recovery/lease deletion endpoint is supplied.
 
 Production verification (read-only by Lead in its normal release workflow):
 to_regnamespace('jojo_qa') must be NULL; no public qa_* functions or qa_*
-triggers may exist; both development GUCs must be absent; no dev-only files in
+triggers may exist; the development marker table must be absent; no dev-only files in
 the deployment SQL list. Any presence blocks release and requires reviewed removal.
 
 ## Contracts and evidence

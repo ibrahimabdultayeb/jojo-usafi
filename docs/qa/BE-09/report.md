@@ -56,7 +56,7 @@ rolls back the preceding customer upsert in the SAME transaction. Works for both
 placement entry points; ordinary notes return immediately. No checkout rewrite.
 Preexisting run-marked orders block installation to avoid grandfathered replay.
 
-All THREE files are DEVELOPMENT ONLY and must NEVER reach production. Customer
+All FOUR files (including BE-13's 00 marker installer) are DEVELOPMENT ONLY and must NEVER reach production. Customer
 binding also stays dev-only because it depends on the private development
 lease/receipt registry. No production migration is proposed.
 
@@ -70,14 +70,15 @@ Lead execution, not actions performed by BE-09.
 1. Stop runners and verify no held lease. Independently select development
    dyjhacbbedytcstxxjzl in the Dashboard, cross-check URL and target-verify constant.
    Never select production. Verify BE-02 expansion is applied; cutover stays deferred.
-2. In that verified development SQL Editor, as owner, set database defaults:
-   ALTER DATABASE postgres SET app.settings.jojo_qa_environment = 'development';
-   ALTER DATABASE postgres SET app.settings.jojo_qa_project_ref = 'dyjhacbbedytcstxxjzl';
-   Reconnect and verify the two current_setting values. Runtime pools must also
-   pick up these defaults; absent settings refuse rather than bypass.
+2. In that verified development SQL Editor, as owner, run
+   supabase/dev-only/00_qa_dev_marker.sql once. Expect exactly one constrained
+   development/project row in private jojo_qa.installation, RLS enabled and no
+   PUBLIC/anon/authenticated/service_role grants. Duplicate install refuses.
+   BE-13 replaces ALTER DATABASE SET, refused by hosted Supabase (42501);
+   no connection defaults or reconnect are required.
 3. Apply the exact reviewed files 01, 02, 03 in that order through the same
    development SQL Editor. No auto-installer or migration-discovery change exists.
-   Each guards installation/runtime using the administrative markers and private
+   Each guards installation/runtime using the private administrative
    installation row. These markers are not cryptographic project attestation:
    a privileged operator could copy them. Dev-only placement, target verification,
    restore exclusions and production absence checks are the primary boundary.
@@ -89,8 +90,8 @@ Lead execution, not actions performed by BE-09.
    metadata/bind/end, keyed placement, journal matching and policy adapters before
    removing only resolved refusals. Exact edits are listed in qa-integration.md.
 6. In the normal production release verification, jojo_qa schema, public qa_*
-   functions, qa_* triggers and both development GUCs must be absent; dev-only
-   files/schema/settings must be excluded from deployment and restore inputs.
+   functions, qa_* triggers and the development marker table must be absent; dev-only
+   files/schema must be excluded from deployment and restore inputs.
    Any presence blocks release. This task does not connect to production.
 
 ## Checks actually run
@@ -159,3 +160,10 @@ or push. The unconditional isolated-harness blocker remains intact.
 
 Next: Lead reviews this commit; BE-12 can follow. Runtime/cutover gates remain
 separate and are not satisfied by these source checks.
+
+## BE-13 follow-up - 10 December 2026
+
+00 now owns the existing private installation table; 01 reads it at install and
+runtime instead of database settings. Missing/wrong markers fail closed. Other
+lease, receipt, cleanup and permission safeguards are unchanged. See
+[BE-13 report](../BE-13/REPORT.md) for fresh offline evidence; SQL remains UNAPPLIED.

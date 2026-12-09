@@ -58,11 +58,12 @@ Do not register the full database suite merely because these functions exist.
 Use the exact independently verified development project and administrative
 marker procedure in design.md; no service key or SQL is used during BE-09 authoring.
 BE-02 expansion must already be applied, cutover must remain deferred. Apply:
+0. supabase/dev-only/00_qa_dev_marker.sql
 1. supabase/dev-only/01_qa_owned_cleanup.sql
 2. supabase/dev-only/02_qa_storage_policy_inspector.sql
 3. supabase/dev-only/03_qa_customer_binding.sql
 
-All THREE must NEVER reach production. Then run the read-only
+All FOUR must NEVER reach production. Then run the read-only
 docs/qa/BE-09/verify-installation.sql in that verified development SQL Editor.
 Expected: exact development markers; private tables with RLS and no direct
 service/browser grants; public RPCs executable by service_role only; private
@@ -71,9 +72,7 @@ enabled; zero runs/receipts on a fresh installation. Check ACLs for PUBLIC too.
 Inspector status may be unprovable: record BLOCKED rather than changing policies.
 Validate anon/authenticated inability via has_function_privilege, not canary writes.
 
-Reload the PostgREST schema cache through the approved workflow. Existing pooled
-connections may not have new database GUC defaults: ensure the verified dev
-connections have refreshed before runtime testing; absent settings must refuse.
+Reload the PostgREST schema cache through the approved workflow. BE-13 uses the private installation table; no connection defaults or reconnect are needed. Missing or wrong markers must refuse.
 No CLI command or credential setup is invented here. Lead's explicit manual
 SQL Editor application is separate from normal migration deployment.
 
