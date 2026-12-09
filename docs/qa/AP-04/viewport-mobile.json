@@ -1,0 +1,3040 @@
+{
+  "phase": "viewport",
+  "profile": "mobile",
+  "revision": "7b82e1825424166c0536b8059ddfab1c0d0c51e7",
+  "chromium": "153.0.8010.12",
+  "preset": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "deviceScaleFactor": 3,
+    "isMobile": true,
+    "hasTouch": true
+  },
+  "network": {
+    "offline": false,
+    "latency": 150,
+    "downloadThroughput": 200000,
+    "uploadThroughput": 93750
+  },
+  "cpu": 4,
+  "webVitals": "5.1.0",
+  "cases": [
+    {
+      "run": 1,
+      "locale": "en",
+      "name": "cart",
+      "url": "/cart",
+      "status": 200,
+      "loadEnd": 4712.100000008941,
+      "lcp": 2288,
+      "cls": 0.000025205644275331897,
+      "inp": 96,
+      "blocking": 194,
+      "headerReady": 2891.800000011921,
+      "jsBytes": 250906,
+      "imageBytes": 71088,
+      "initialJsBytes": 239533,
+      "initialImageBytes": 71088,
+      "scrollLongTasks": 0,
+      "scrollBlocking": 0,
+      "frameP95": 16.800000000000182,
+      "errors": [],
+      "forbidden": [],
+      "resources": [
+        {
+          "url": "/cart",
+          "type": "Document",
+          "mime": "text/html",
+          "status": 200,
+          "bytes": 21795
+        },
+        {
+          "url": "/_next/static/css/d55975e719811649.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2249
+        },
+        {
+          "url": "/_next/static/css/76a8eea20a58864d.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 8438
+        },
+        {
+          "url": "/_next/static/css/63393be6bfc1e3ad.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 16548
+        },
+        {
+          "url": "/_next/static/chunks/webpack-a5229b607e2aeea1.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 3013
+        },
+        {
+          "url": "/_next/static/chunks/main-app-2845cbfdbe4f6e7d.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1650
+        },
+        {
+          "url": "/_next/static/chunks/2619-04bc32f026a0d946.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 4578
+        },
+        {
+          "url": "/_next/static/chunks/1356-eace4b7614bdb664.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 6394
+        },
+        {
+          "url": "/_next/static/chunks/4240-4fd93344c69ab855.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 5210
+        },
+        {
+          "url": "/_next/static/chunks/6395-8445be8b68f4fc16.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 4838
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/cart/page-267aa591e2ba4e52.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1277
+        },
+        {
+          "url": "/_next/static/chunks/3220-77ab0bd9c317300b.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 12981
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/loading-9628d8517b191441.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 2950
+        },
+        {
+          "url": "/_next/static/chunks/1255-623a1bc706ecd6cc.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 47414
+        },
+        {
+          "url": "/_next/static/chunks/app/global-error-f7199b69062e22d9.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 7123
+        },
+        {
+          "url": "/showroom/jojo-usafi.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 9967
+        },
+        {
+          "url": "/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 55577
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/layout-4a7f492b9b671224.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1287
+        },
+        {
+          "url": "/_next/static/chunks/4473-a12f1028c55451c0.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 11574
+        },
+        {
+          "url": "/showroom/manrope.woff2",
+          "type": "Font",
+          "mime": "font/woff2",
+          "status": 200,
+          "bytes": 25894
+        },
+        {
+          "url": "/_next/static/chunks/4000-aa2dac6c6127c945.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 6819
+        },
+        {
+          "url": "/_next/static/chunks/8826-8e855740c8ddf42a.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 5509
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/error-e35a4fbc7d82dd7a.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1484
+        },
+        {
+          "url": "/showroom/archivo.woff2",
+          "type": "Font",
+          "mime": "font/woff2",
+          "status": 200,
+          "bytes": 35986
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/not-found-d0bd0579dac6fa52.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1631
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/page-aa2b96263e0dd6bd.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1281
+        },
+        {
+          "url": "/_next/static/chunks/9437-95d4af502a942525.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 15848
+        },
+        {
+          "url": "/",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 31202
+        },
+        {
+          "url": "/shop",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 1297
+        },
+        {
+          "url": "/checkout",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 17413
+        },
+        {
+          "url": "/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20675
+        },
+        {
+          "url": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20421
+        },
+        {
+          "url": "/_next/static/css/c4233c8397bd3879.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2306
+        },
+        {
+          "url": "/storage/v1/object/public/product-media/EP05-A03/ep05-a03-primary-65676acd.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 26792
+        },
+        {
+          "url": "/storage/v1/object/public/product-media/EP01-A02/ep01-a02-primary-bd34f20b.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 34329
+        },
+        {
+          "url": "/_next/static/css/5be482936fdd2cf6.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2322
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/product/%5Bslug%5D/page-66569911bd596011.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 3151
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/checkout/page-b6ceb5eb632c6bce.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1280
+        },
+        {
+          "url": "/_next/static/chunks/4087-630cf23990f0c051.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 12242
+        },
+        {
+          "url": "/_next/static/chunks/9191-3fd45317c722f8ed.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 24422
+        },
+        {
+          "url": "/track-order",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 17281
+        },
+        {
+          "url": "/contact",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 18102
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/track-order/page-a311892a120694af.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1266
+        },
+        {
+          "url": "/_next/static/chunks/8643-498f1a4befe58092.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 7923
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/contact/page-1dc0e4189fc0da8c.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 2184
+        }
+      ],
+      "diagnostics": {
+        "metrics": {
+          "vitals": {
+            "FCP": {
+              "value": 1956,
+              "rating": "needs-improvement",
+              "element": null,
+              "url": null
+            },
+            "LCP": {
+              "value": 2288,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "CLS": {
+              "value": 0.000025205644275331897,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "INP": {
+              "value": 96,
+              "rating": "good",
+              "element": "svg.h-5.w-5",
+              "url": null
+            }
+          },
+          "longTasks": [
+            {
+              "start": 1767.2000000029802,
+              "duration": 168
+            },
+            {
+              "start": 2507.2000000029802,
+              "duration": 236
+            },
+            {
+              "start": 4166.9000000059605,
+              "duration": 58
+            },
+            {
+              "start": 4755.4000000059605,
+              "duration": 81
+            }
+          ],
+          "shifts": [
+            {
+              "start": 2880.5,
+              "value": 0.000025205644275331897,
+              "sources": [
+                {
+                  "previous": {
+                    "x": 57,
+                    "y": 59,
+                    "width": 91.90625,
+                    "height": 17,
+                    "top": 59,
+                    "right": 148.90625,
+                    "bottom": 76,
+                    "left": 57
+                  },
+                  "current": {
+                    "x": 58,
+                    "y": 59,
+                    "width": 97.109375,
+                    "height": 17,
+                    "top": 59,
+                    "right": 155.109375,
+                    "bottom": 76,
+                    "left": 58
+                  }
+                }
+              ]
+            }
+          ],
+          "headerReady": 2891.800000011921
+        },
+        "images": [
+          {
+            "src": "/showroom/jojo-usafi.webp",
+            "natural": [
+              170,
+              170
+            ],
+            "box": [
+              35,
+              35
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/storage/v1/object/public/product-media/EP01-A02/ep01-a02-primary-bd34f20b.webp",
+            "natural": [
+              800,
+              800
+            ],
+            "box": [
+              62,
+              62
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/storage/v1/object/public/product-media/EP05-A03/ep05-a03-primary-65676acd.webp",
+            "natural": [
+              800,
+              800
+            ],
+            "box": [
+              62,
+              62
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/jojo-usafi.webp",
+            "natural": [
+              170,
+              170
+            ],
+            "box": [
+              35,
+              35
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          }
+        ],
+        "animated": [
+          {
+            "target": "fade-in text-center text-[11px] font-bold tracking-wide sm:hidden",
+            "properties": [
+              "opacity"
+            ]
+          }
+        ],
+        "paints": [
+          {
+            "name": "first-paint",
+            "start": 1956
+          },
+          {
+            "name": "first-contentful-paint",
+            "start": 1956
+          }
+        ],
+        "fonts": [
+          {
+            "name": "/showroom/manrope.woff2",
+            "start": 1789.9000000059605,
+            "end": 2764.300000011921
+          },
+          {
+            "name": "/showroom/archivo.woff2",
+            "start": 1790.6000000089407,
+            "end": 2857.300000011921
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "run": 1,
+      "locale": "sw",
+      "name": "cart",
+      "url": "/cart",
+      "status": 200,
+      "loadEnd": 3728.7000000029802,
+      "lcp": 1104,
+      "cls": 0.000025205644275331897,
+      "inp": 88,
+      "blocking": 129,
+      "headerReady": 2178.5,
+      "jsBytes": 250913,
+      "imageBytes": 71081,
+      "initialJsBytes": 239539,
+      "initialImageBytes": 71081,
+      "scrollLongTasks": 0,
+      "scrollBlocking": 0,
+      "frameP95": 16.700000000000728,
+      "errors": [],
+      "forbidden": [],
+      "resources": [
+        {
+          "url": "/sw/cart",
+          "type": "Document",
+          "mime": "text/html",
+          "status": 200,
+          "bytes": 22274
+        },
+        {
+          "url": "/_next/static/css/d55975e719811649.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2249
+        },
+        {
+          "url": "/_next/static/css/76a8eea20a58864d.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 8438
+        },
+        {
+          "url": "/_next/static/css/63393be6bfc1e3ad.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 16548
+        },
+        {
+          "url": "/_next/static/chunks/webpack-a5229b607e2aeea1.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 3013
+        },
+        {
+          "url": "/_next/static/chunks/main-app-2845cbfdbe4f6e7d.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1650
+        },
+        {
+          "url": "/_next/static/chunks/2619-04bc32f026a0d946.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 4578
+        },
+        {
+          "url": "/_next/static/chunks/1356-eace4b7614bdb664.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 6394
+        },
+        {
+          "url": "/_next/static/chunks/4000-aa2dac6c6127c945.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 6819
+        },
+        {
+          "url": "/_next/static/chunks/3220-77ab0bd9c317300b.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 12981
+        },
+        {
+          "url": "/showroom/jojo-usafi.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 9967
+        },
+        {
+          "url": "/showroom/manrope.woff2",
+          "type": "Font",
+          "mime": "font/woff2",
+          "status": 200,
+          "bytes": 25894
+        },
+        {
+          "url": "/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 55577
+        },
+        {
+          "url": "/_next/static/chunks/1255-623a1bc706ecd6cc.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 47414
+        },
+        {
+          "url": "/showroom/archivo.woff2",
+          "type": "Font",
+          "mime": "font/woff2",
+          "status": 200,
+          "bytes": 35986
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/error-2fd9ac9b6f1d8bb3.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1489
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/not-found-d0bd0579dac6fa52.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1631
+        },
+        {
+          "url": "/_next/static/chunks/8826-8e855740c8ddf42a.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 5509
+        },
+        {
+          "url": "/_next/static/chunks/app/global-error-f7199b69062e22d9.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 7123
+        },
+        {
+          "url": "/_next/static/chunks/4240-4fd93344c69ab855.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 5210
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/page-8f90f333685bc190.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1282
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/cart/page-7afde61ed3490659.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1277
+        },
+        {
+          "url": "/_next/static/chunks/6395-8445be8b68f4fc16.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 4838
+        },
+        {
+          "url": "/_next/static/chunks/9437-95d4af502a942525.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 15848
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/loading-9628d8517b191441.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 2950
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/layout-4a7f492b9b671224.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1287
+        },
+        {
+          "url": "/_next/static/chunks/4473-a12f1028c55451c0.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 11574
+        },
+        {
+          "url": "/sw",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 31334
+        },
+        {
+          "url": "/sw/shop",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 1303
+        },
+        {
+          "url": "/sw/checkout",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 17868
+        },
+        {
+          "url": "/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20949
+        },
+        {
+          "url": "/sw/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20911
+        },
+        {
+          "url": "/_next/static/css/c4233c8397bd3879.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2306
+        },
+        {
+          "url": "/storage/v1/object/public/product-media/EP05-A03/ep05-a03-primary-65676acd.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 26789
+        },
+        {
+          "url": "/storage/v1/object/public/product-media/EP01-A02/ep01-a02-primary-bd34f20b.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 34325
+        },
+        {
+          "url": "/_next/static/css/5be482936fdd2cf6.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2322
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/product/%5Bslug%5D/page-66569911bd596011.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 3151
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/checkout/page-5c529ad5ba54a666.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1280
+        },
+        {
+          "url": "/_next/static/chunks/4087-630cf23990f0c051.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 12242
+        },
+        {
+          "url": "/_next/static/chunks/9191-3fd45317c722f8ed.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 24422
+        },
+        {
+          "url": "/sw/track-order",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 17735
+        },
+        {
+          "url": "/sw/contact",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 18624
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/track-order/page-e1bb03fecf9e4b94.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1267
+        },
+        {
+          "url": "/_next/static/chunks/8643-498f1a4befe58092.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 7923
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/contact/page-1dc0e4189fc0da8c.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 2184
+        }
+      ],
+      "diagnostics": {
+        "metrics": {
+          "vitals": {
+            "FCP": {
+              "value": 764,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "LCP": {
+              "value": 1104,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "CLS": {
+              "value": 0.000025205644275331897,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "INP": {
+              "value": 88,
+              "rating": "good",
+              "element": "svg.h-5.w-5",
+              "url": null
+            }
+          },
+          "longTasks": [
+            {
+              "start": 544,
+              "duration": 211
+            },
+            {
+              "start": 1647.2000000029802,
+              "duration": 178
+            },
+            {
+              "start": 1970,
+              "duration": 51
+            },
+            {
+              "start": 3767.0999999940395,
+              "duration": 73
+            }
+          ],
+          "shifts": [
+            {
+              "start": 1836.3999999910593,
+              "value": 0.000025205644275331897,
+              "sources": [
+                {
+                  "previous": {
+                    "x": 57,
+                    "y": 59,
+                    "width": 91.90625,
+                    "height": 17,
+                    "top": 59,
+                    "right": 148.90625,
+                    "bottom": 76,
+                    "left": 57
+                  },
+                  "current": {
+                    "x": 58,
+                    "y": 59,
+                    "width": 97.109375,
+                    "height": 17,
+                    "top": 59,
+                    "right": 155.109375,
+                    "bottom": 76,
+                    "left": 58
+                  }
+                }
+              ]
+            }
+          ],
+          "headerReady": 2178.5
+        },
+        "images": [
+          {
+            "src": "/showroom/jojo-usafi.webp",
+            "natural": [
+              170,
+              170
+            ],
+            "box": [
+              35,
+              35
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/storage/v1/object/public/product-media/EP01-A02/ep01-a02-primary-bd34f20b.webp",
+            "natural": [
+              800,
+              800
+            ],
+            "box": [
+              62,
+              62
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/storage/v1/object/public/product-media/EP05-A03/ep05-a03-primary-65676acd.webp",
+            "natural": [
+              800,
+              800
+            ],
+            "box": [
+              62,
+              62
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/jojo-usafi.webp",
+            "natural": [
+              170,
+              170
+            ],
+            "box": [
+              35,
+              35
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          }
+        ],
+        "animated": [
+          {
+            "target": "fade-in text-center text-[11px] font-bold tracking-wide sm:hidden",
+            "properties": [
+              "opacity"
+            ]
+          }
+        ],
+        "paints": [
+          {
+            "name": "first-paint",
+            "start": 764
+          },
+          {
+            "name": "first-contentful-paint",
+            "start": 764
+          }
+        ],
+        "fonts": [
+          {
+            "name": "/showroom/manrope.woff2",
+            "start": 577.7000000029802,
+            "end": 1553.3999999910593
+          },
+          {
+            "name": "/showroom/archivo.woff2",
+            "start": 578.3999999910593,
+            "end": 1675.0999999940395
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "run": 2,
+      "locale": "en",
+      "name": "cart",
+      "url": "/cart",
+      "status": 200,
+      "loadEnd": 4320.899999991059,
+      "lcp": 1272,
+      "cls": 0.000025205644275331897,
+      "inp": 184,
+      "blocking": 663,
+      "headerReady": 2726.2000000029802,
+      "jsBytes": 250906,
+      "imageBytes": 71089,
+      "initialJsBytes": 239533,
+      "initialImageBytes": 71089,
+      "scrollLongTasks": 0,
+      "scrollBlocking": 0,
+      "frameP95": 16.700000000000728,
+      "errors": [],
+      "forbidden": [],
+      "resources": [
+        {
+          "url": "/cart",
+          "type": "Document",
+          "mime": "text/html",
+          "status": 200,
+          "bytes": 21795
+        },
+        {
+          "url": "/_next/static/css/d55975e719811649.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2249
+        },
+        {
+          "url": "/_next/static/css/76a8eea20a58864d.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 8438
+        },
+        {
+          "url": "/_next/static/css/63393be6bfc1e3ad.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 16548
+        },
+        {
+          "url": "/_next/static/chunks/webpack-a5229b607e2aeea1.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 3013
+        },
+        {
+          "url": "/_next/static/chunks/main-app-2845cbfdbe4f6e7d.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1650
+        },
+        {
+          "url": "/_next/static/chunks/2619-04bc32f026a0d946.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 4578
+        },
+        {
+          "url": "/_next/static/chunks/1356-eace4b7614bdb664.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 6394
+        },
+        {
+          "url": "/_next/static/chunks/4240-4fd93344c69ab855.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 5210
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/cart/page-267aa591e2ba4e52.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1277
+        },
+        {
+          "url": "/_next/static/chunks/6395-8445be8b68f4fc16.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 4838
+        },
+        {
+          "url": "/_next/static/chunks/3220-77ab0bd9c317300b.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 12981
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/loading-9628d8517b191441.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 2950
+        },
+        {
+          "url": "/_next/static/chunks/1255-623a1bc706ecd6cc.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 47414
+        },
+        {
+          "url": "/_next/static/chunks/app/global-error-f7199b69062e22d9.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 7123
+        },
+        {
+          "url": "/showroom/jojo-usafi.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 9967
+        },
+        {
+          "url": "/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 55577
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/layout-4a7f492b9b671224.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1287
+        },
+        {
+          "url": "/_next/static/chunks/4473-a12f1028c55451c0.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 11574
+        },
+        {
+          "url": "/_next/static/chunks/4000-aa2dac6c6127c945.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 6819
+        },
+        {
+          "url": "/_next/static/chunks/8826-8e855740c8ddf42a.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 5509
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/error-e35a4fbc7d82dd7a.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1484
+        },
+        {
+          "url": "/showroom/manrope.woff2",
+          "type": "Font",
+          "mime": "font/woff2",
+          "status": 200,
+          "bytes": 25894
+        },
+        {
+          "url": "/showroom/archivo.woff2",
+          "type": "Font",
+          "mime": "font/woff2",
+          "status": 200,
+          "bytes": 35986
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/not-found-d0bd0579dac6fa52.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1631
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/page-aa2b96263e0dd6bd.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1281
+        },
+        {
+          "url": "/_next/static/chunks/9437-95d4af502a942525.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 15848
+        },
+        {
+          "url": "/",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 31202
+        },
+        {
+          "url": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20421
+        },
+        {
+          "url": "/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20675
+        },
+        {
+          "url": "/checkout",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 17413
+        },
+        {
+          "url": "/shop",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 1297
+        },
+        {
+          "url": "/_next/static/css/c4233c8397bd3879.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2306
+        },
+        {
+          "url": "/storage/v1/object/public/product-media/EP05-A03/ep05-a03-primary-65676acd.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 26793
+        },
+        {
+          "url": "/storage/v1/object/public/product-media/EP01-A02/ep01-a02-primary-bd34f20b.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 34329
+        },
+        {
+          "url": "/_next/static/css/5be482936fdd2cf6.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2322
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/product/%5Bslug%5D/page-66569911bd596011.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 3151
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/checkout/page-b6ceb5eb632c6bce.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1280
+        },
+        {
+          "url": "/_next/static/chunks/4087-630cf23990f0c051.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 12242
+        },
+        {
+          "url": "/_next/static/chunks/9191-3fd45317c722f8ed.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 24422
+        },
+        {
+          "url": "/track-order",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 17281
+        },
+        {
+          "url": "/contact",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 18102
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/track-order/page-a311892a120694af.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1266
+        },
+        {
+          "url": "/_next/static/chunks/8643-498f1a4befe58092.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 7923
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/contact/page-1dc0e4189fc0da8c.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 2184
+        }
+      ],
+      "diagnostics": {
+        "metrics": {
+          "vitals": {
+            "FCP": {
+              "value": 924,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "LCP": {
+              "value": 1272,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "CLS": {
+              "value": 0.000025205644275331897,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "INP": {
+              "value": 184,
+              "rating": "good",
+              "element": "svg.h-5.w-5",
+              "url": null
+            }
+          },
+          "longTasks": [
+            {
+              "start": 756.8999999910593,
+              "duration": 148
+            },
+            {
+              "start": 1482.8999999910593,
+              "duration": 553
+            },
+            {
+              "start": 2116.0999999940395,
+              "duration": 210
+            },
+            {
+              "start": 4371.399999991059,
+              "duration": 167
+            }
+          ],
+          "shifts": [
+            {
+              "start": 2310.5999999940395,
+              "value": 0.000025205644275331897,
+              "sources": [
+                {
+                  "previous": {
+                    "x": 57,
+                    "y": 59,
+                    "width": 91.90625,
+                    "height": 17,
+                    "top": 59,
+                    "right": 148.90625,
+                    "bottom": 76,
+                    "left": 57
+                  },
+                  "current": {
+                    "x": 58,
+                    "y": 59,
+                    "width": 97.109375,
+                    "height": 17,
+                    "top": 59,
+                    "right": 155.109375,
+                    "bottom": 76,
+                    "left": 58
+                  }
+                }
+              ]
+            }
+          ],
+          "headerReady": 2726.2000000029802
+        },
+        "images": [
+          {
+            "src": "/showroom/jojo-usafi.webp",
+            "natural": [
+              170,
+              170
+            ],
+            "box": [
+              35,
+              35
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/storage/v1/object/public/product-media/EP01-A02/ep01-a02-primary-bd34f20b.webp",
+            "natural": [
+              800,
+              800
+            ],
+            "box": [
+              62,
+              62
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/storage/v1/object/public/product-media/EP05-A03/ep05-a03-primary-65676acd.webp",
+            "natural": [
+              800,
+              800
+            ],
+            "box": [
+              62,
+              62
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/jojo-usafi.webp",
+            "natural": [
+              170,
+              170
+            ],
+            "box": [
+              35,
+              35
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          }
+        ],
+        "animated": [
+          {
+            "target": "fade-in text-center text-[11px] font-bold tracking-wide sm:hidden",
+            "properties": [
+              "opacity"
+            ]
+          }
+        ],
+        "paints": [
+          {
+            "name": "first-paint",
+            "start": 924
+          },
+          {
+            "name": "first-contentful-paint",
+            "start": 924
+          }
+        ],
+        "fonts": [
+          {
+            "name": "/showroom/manrope.woff2",
+            "start": 778.8999999910593,
+            "end": 1726.2999999970198
+          },
+          {
+            "name": "/showroom/archivo.woff2",
+            "start": 779.0999999940395,
+            "end": 1853.2999999970198
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "run": 2,
+      "locale": "sw",
+      "name": "cart",
+      "url": "/cart",
+      "status": 200,
+      "loadEnd": 3651.0999999940395,
+      "lcp": 1312,
+      "cls": 0.000025205644275331897,
+      "inp": 72,
+      "blocking": 167,
+      "headerReady": 2087.7999999970198,
+      "jsBytes": 250913,
+      "imageBytes": 71085,
+      "initialJsBytes": 239539,
+      "initialImageBytes": 71085,
+      "scrollLongTasks": 0,
+      "scrollBlocking": 0,
+      "frameP95": 16.700000000000728,
+      "errors": [],
+      "forbidden": [],
+      "resources": [
+        {
+          "url": "/sw/cart",
+          "type": "Document",
+          "mime": "text/html",
+          "status": 200,
+          "bytes": 22274
+        },
+        {
+          "url": "/_next/static/css/d55975e719811649.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2249
+        },
+        {
+          "url": "/_next/static/css/76a8eea20a58864d.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 8438
+        },
+        {
+          "url": "/_next/static/css/63393be6bfc1e3ad.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 16548
+        },
+        {
+          "url": "/_next/static/chunks/webpack-a5229b607e2aeea1.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 3013
+        },
+        {
+          "url": "/_next/static/chunks/main-app-2845cbfdbe4f6e7d.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1650
+        },
+        {
+          "url": "/_next/static/chunks/2619-04bc32f026a0d946.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 4578
+        },
+        {
+          "url": "/_next/static/chunks/1356-eace4b7614bdb664.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 6394
+        },
+        {
+          "url": "/_next/static/chunks/8826-8e855740c8ddf42a.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 5509
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/error-2fd9ac9b6f1d8bb3.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1489
+        },
+        {
+          "url": "/_next/static/chunks/3220-77ab0bd9c317300b.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 12981
+        },
+        {
+          "url": "/_next/static/chunks/4000-aa2dac6c6127c945.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 6819
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/not-found-d0bd0579dac6fa52.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1631
+        },
+        {
+          "url": "/_next/static/chunks/1255-623a1bc706ecd6cc.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 47414
+        },
+        {
+          "url": "/_next/static/chunks/app/global-error-f7199b69062e22d9.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 7123
+        },
+        {
+          "url": "/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 55577
+        },
+        {
+          "url": "/showroom/jojo-usafi.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 9967
+        },
+        {
+          "url": "/_next/static/chunks/4240-4fd93344c69ab855.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 5210
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/page-8f90f333685bc190.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1282
+        },
+        {
+          "url": "/showroom/manrope.woff2",
+          "type": "Font",
+          "mime": "font/woff2",
+          "status": 200,
+          "bytes": 25894
+        },
+        {
+          "url": "/_next/static/chunks/6395-8445be8b68f4fc16.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 4838
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/cart/page-7afde61ed3490659.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1277
+        },
+        {
+          "url": "/_next/static/chunks/9437-95d4af502a942525.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 15848
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/loading-9628d8517b191441.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 2950
+        },
+        {
+          "url": "/showroom/archivo.woff2",
+          "type": "Font",
+          "mime": "font/woff2",
+          "status": 200,
+          "bytes": 35986
+        },
+        {
+          "url": "/_next/static/chunks/4473-a12f1028c55451c0.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 11574
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/layout-4a7f492b9b671224.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1287
+        },
+        {
+          "url": "/sw",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 31334
+        },
+        {
+          "url": "/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20949
+        },
+        {
+          "url": "/sw/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20911
+        },
+        {
+          "url": "/sw/checkout",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 17868
+        },
+        {
+          "url": "/sw/shop",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 1303
+        },
+        {
+          "url": "/storage/v1/object/public/product-media/EP05-A03/ep05-a03-primary-65676acd.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 26791
+        },
+        {
+          "url": "/storage/v1/object/public/product-media/EP01-A02/ep01-a02-primary-bd34f20b.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 34327
+        },
+        {
+          "url": "/_next/static/css/c4233c8397bd3879.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2306
+        },
+        {
+          "url": "/_next/static/css/5be482936fdd2cf6.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2322
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/product/%5Bslug%5D/page-66569911bd596011.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 3151
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/checkout/page-5c529ad5ba54a666.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1280
+        },
+        {
+          "url": "/_next/static/chunks/4087-630cf23990f0c051.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 12242
+        },
+        {
+          "url": "/_next/static/chunks/9191-3fd45317c722f8ed.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 24422
+        },
+        {
+          "url": "/sw/track-order",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 17735
+        },
+        {
+          "url": "/sw/contact",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 18624
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/track-order/page-e1bb03fecf9e4b94.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1267
+        },
+        {
+          "url": "/_next/static/chunks/8643-498f1a4befe58092.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 7923
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/contact/page-1dc0e4189fc0da8c.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 2184
+        }
+      ],
+      "diagnostics": {
+        "metrics": {
+          "vitals": {
+            "FCP": {
+              "value": 968,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "LCP": {
+              "value": 1312,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "CLS": {
+              "value": 0.000025205644275331897,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "INP": {
+              "value": 72,
+              "rating": "good",
+              "element": "svg.h-5.w-5",
+              "url": null
+            }
+          },
+          "longTasks": [
+            {
+              "start": 763.3999999910593,
+              "duration": 197
+            },
+            {
+              "start": 1471.3999999910593,
+              "duration": 200
+            },
+            {
+              "start": 1831.7000000029802,
+              "duration": 53
+            },
+            {
+              "start": 3358.5999999940395,
+              "duration": 64
+            },
+            {
+              "start": 3685.5999999940395,
+              "duration": 62
+            }
+          ],
+          "shifts": [
+            {
+              "start": 1921.3999999910593,
+              "value": 0.000025205644275331897,
+              "sources": [
+                {
+                  "previous": {
+                    "x": 57,
+                    "y": 59,
+                    "width": 91.90625,
+                    "height": 17,
+                    "top": 59,
+                    "right": 148.90625,
+                    "bottom": 76,
+                    "left": 57
+                  },
+                  "current": {
+                    "x": 58,
+                    "y": 59,
+                    "width": 97.109375,
+                    "height": 17,
+                    "top": 59,
+                    "right": 155.109375,
+                    "bottom": 76,
+                    "left": 58
+                  }
+                }
+              ]
+            }
+          ],
+          "headerReady": 2087.7999999970198
+        },
+        "images": [
+          {
+            "src": "/showroom/jojo-usafi.webp",
+            "natural": [
+              170,
+              170
+            ],
+            "box": [
+              35,
+              35
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/storage/v1/object/public/product-media/EP01-A02/ep01-a02-primary-bd34f20b.webp",
+            "natural": [
+              800,
+              800
+            ],
+            "box": [
+              62,
+              62
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/storage/v1/object/public/product-media/EP05-A03/ep05-a03-primary-65676acd.webp",
+            "natural": [
+              800,
+              800
+            ],
+            "box": [
+              62,
+              62
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/jojo-usafi.webp",
+            "natural": [
+              170,
+              170
+            ],
+            "box": [
+              35,
+              35
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          }
+        ],
+        "animated": [
+          {
+            "target": "fade-in text-center text-[11px] font-bold tracking-wide sm:hidden",
+            "properties": [
+              "opacity"
+            ]
+          }
+        ],
+        "paints": [
+          {
+            "name": "first-paint",
+            "start": 968
+          },
+          {
+            "name": "first-contentful-paint",
+            "start": 968
+          }
+        ],
+        "fonts": [
+          {
+            "name": "/showroom/manrope.woff2",
+            "start": 793.8999999910593,
+            "end": 1746.2999999970198
+          },
+          {
+            "name": "/showroom/archivo.woff2",
+            "start": 794.5,
+            "end": 1901.5
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "run": 3,
+      "locale": "en",
+      "name": "cart",
+      "url": "/cart",
+      "status": 200,
+      "loadEnd": 3732.699999988079,
+      "lcp": 1228,
+      "cls": 0.000025205644275331897,
+      "inp": 72,
+      "blocking": 195,
+      "headerReady": 1927.7999999970198,
+      "jsBytes": 250906,
+      "imageBytes": 71088,
+      "initialJsBytes": 239533,
+      "initialImageBytes": 71088,
+      "scrollLongTasks": 0,
+      "scrollBlocking": 0,
+      "frameP95": 16.799999999999272,
+      "errors": [],
+      "forbidden": [],
+      "resources": [
+        {
+          "url": "/cart",
+          "type": "Document",
+          "mime": "text/html",
+          "status": 200,
+          "bytes": 21795
+        },
+        {
+          "url": "/_next/static/css/d55975e719811649.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2249
+        },
+        {
+          "url": "/_next/static/css/76a8eea20a58864d.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 8438
+        },
+        {
+          "url": "/_next/static/css/63393be6bfc1e3ad.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 16548
+        },
+        {
+          "url": "/_next/static/chunks/webpack-a5229b607e2aeea1.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 3013
+        },
+        {
+          "url": "/_next/static/chunks/main-app-2845cbfdbe4f6e7d.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1650
+        },
+        {
+          "url": "/_next/static/chunks/2619-04bc32f026a0d946.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 4578
+        },
+        {
+          "url": "/_next/static/chunks/1356-eace4b7614bdb664.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 6394
+        },
+        {
+          "url": "/_next/static/chunks/4240-4fd93344c69ab855.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 5210
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/cart/page-267aa591e2ba4e52.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1277
+        },
+        {
+          "url": "/_next/static/chunks/6395-8445be8b68f4fc16.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 4838
+        },
+        {
+          "url": "/_next/static/chunks/3220-77ab0bd9c317300b.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 12981
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/loading-9628d8517b191441.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 2950
+        },
+        {
+          "url": "/_next/static/chunks/1255-623a1bc706ecd6cc.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 47414
+        },
+        {
+          "url": "/_next/static/chunks/app/global-error-f7199b69062e22d9.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 7123
+        },
+        {
+          "url": "/showroom/jojo-usafi.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 9967
+        },
+        {
+          "url": "/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 55577
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/layout-4a7f492b9b671224.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1287
+        },
+        {
+          "url": "/showroom/manrope.woff2",
+          "type": "Font",
+          "mime": "font/woff2",
+          "status": 200,
+          "bytes": 25894
+        },
+        {
+          "url": "/_next/static/chunks/4473-a12f1028c55451c0.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 11574
+        },
+        {
+          "url": "/_next/static/chunks/4000-aa2dac6c6127c945.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 6819
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/error-e35a4fbc7d82dd7a.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1484
+        },
+        {
+          "url": "/_next/static/chunks/8826-8e855740c8ddf42a.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 5509
+        },
+        {
+          "url": "/showroom/archivo.woff2",
+          "type": "Font",
+          "mime": "font/woff2",
+          "status": 200,
+          "bytes": 35986
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/not-found-d0bd0579dac6fa52.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1631
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/page-aa2b96263e0dd6bd.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1281
+        },
+        {
+          "url": "/_next/static/chunks/9437-95d4af502a942525.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 15848
+        },
+        {
+          "url": "/",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 31202
+        },
+        {
+          "url": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20421
+        },
+        {
+          "url": "/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20675
+        },
+        {
+          "url": "/checkout",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 17413
+        },
+        {
+          "url": "/shop",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 1297
+        },
+        {
+          "url": "/_next/static/css/c4233c8397bd3879.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2306
+        },
+        {
+          "url": "/storage/v1/object/public/product-media/EP05-A03/ep05-a03-primary-65676acd.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 26794
+        },
+        {
+          "url": "/storage/v1/object/public/product-media/EP01-A02/ep01-a02-primary-bd34f20b.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 34327
+        },
+        {
+          "url": "/_next/static/css/5be482936fdd2cf6.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2322
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/product/%5Bslug%5D/page-66569911bd596011.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 3151
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/checkout/page-b6ceb5eb632c6bce.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1280
+        },
+        {
+          "url": "/_next/static/chunks/4087-630cf23990f0c051.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 12242
+        },
+        {
+          "url": "/_next/static/chunks/9191-3fd45317c722f8ed.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 24422
+        },
+        {
+          "url": "/track-order",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 17281
+        },
+        {
+          "url": "/contact",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 18102
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/track-order/page-a311892a120694af.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1266
+        },
+        {
+          "url": "/_next/static/chunks/8643-498f1a4befe58092.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 7923
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/contact/page-1dc0e4189fc0da8c.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 2184
+        }
+      ],
+      "diagnostics": {
+        "metrics": {
+          "vitals": {
+            "FCP": {
+              "value": 892,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "LCP": {
+              "value": 1228,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "CLS": {
+              "value": 0.000025205644275331897,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "INP": {
+              "value": 72,
+              "rating": "good",
+              "element": "svg.h-5.w-5",
+              "url": null
+            }
+          },
+          "longTasks": [
+            {
+              "start": 727.0999999940395,
+              "duration": 146
+            },
+            {
+              "start": 1473.199999988079,
+              "duration": 245
+            },
+            {
+              "start": 3765.5,
+              "duration": 61
+            }
+          ],
+          "shifts": [
+            {
+              "start": 1853.2999999970198,
+              "value": 0.000025205644275331897,
+              "sources": [
+                {
+                  "previous": {
+                    "x": 57,
+                    "y": 59,
+                    "width": 91.90625,
+                    "height": 17,
+                    "top": 59,
+                    "right": 148.90625,
+                    "bottom": 76,
+                    "left": 57
+                  },
+                  "current": {
+                    "x": 58,
+                    "y": 59,
+                    "width": 97.109375,
+                    "height": 17,
+                    "top": 59,
+                    "right": 155.109375,
+                    "bottom": 76,
+                    "left": 58
+                  }
+                }
+              ]
+            }
+          ],
+          "headerReady": 1927.7999999970198
+        },
+        "images": [
+          {
+            "src": "/showroom/jojo-usafi.webp",
+            "natural": [
+              170,
+              170
+            ],
+            "box": [
+              35,
+              35
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/storage/v1/object/public/product-media/EP01-A02/ep01-a02-primary-bd34f20b.webp",
+            "natural": [
+              800,
+              800
+            ],
+            "box": [
+              62,
+              62
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/storage/v1/object/public/product-media/EP05-A03/ep05-a03-primary-65676acd.webp",
+            "natural": [
+              800,
+              800
+            ],
+            "box": [
+              62,
+              62
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/jojo-usafi.webp",
+            "natural": [
+              170,
+              170
+            ],
+            "box": [
+              35,
+              35
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          }
+        ],
+        "animated": [
+          {
+            "target": "fade-in text-center text-[11px] font-bold tracking-wide sm:hidden",
+            "properties": [
+              "opacity"
+            ]
+          }
+        ],
+        "paints": [
+          {
+            "name": "first-paint",
+            "start": 892
+          },
+          {
+            "name": "first-contentful-paint",
+            "start": 892
+          }
+        ],
+        "fonts": [
+          {
+            "name": "/showroom/manrope.woff2",
+            "start": 746.1999999880791,
+            "end": 1712.3999999910593
+          },
+          {
+            "name": "/showroom/archivo.woff2",
+            "start": 747.2999999970198,
+            "end": 1834.3999999910593
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "run": 3,
+      "locale": "sw",
+      "name": "cart",
+      "url": "/cart",
+      "status": 200,
+      "loadEnd": 3630.7999999970198,
+      "lcp": 1228,
+      "cls": 0.000025205644275331897,
+      "inp": 64,
+      "blocking": 92,
+      "headerReady": 2062.5999999940395,
+      "jsBytes": 250913,
+      "imageBytes": 71086,
+      "initialJsBytes": 239539,
+      "initialImageBytes": 71086,
+      "scrollLongTasks": 0,
+      "scrollBlocking": 0,
+      "frameP95": 16.799999999999272,
+      "errors": [],
+      "forbidden": [],
+      "resources": [
+        {
+          "url": "/sw/cart",
+          "type": "Document",
+          "mime": "text/html",
+          "status": 200,
+          "bytes": 22274
+        },
+        {
+          "url": "/_next/static/css/76a8eea20a58864d.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 8438
+        },
+        {
+          "url": "/_next/static/css/d55975e719811649.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2249
+        },
+        {
+          "url": "/_next/static/css/63393be6bfc1e3ad.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 16548
+        },
+        {
+          "url": "/_next/static/chunks/webpack-a5229b607e2aeea1.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 3013
+        },
+        {
+          "url": "/_next/static/chunks/main-app-2845cbfdbe4f6e7d.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1650
+        },
+        {
+          "url": "/_next/static/chunks/2619-04bc32f026a0d946.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 4578
+        },
+        {
+          "url": "/_next/static/chunks/1356-eace4b7614bdb664.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 6394
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/error-2fd9ac9b6f1d8bb3.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1489
+        },
+        {
+          "url": "/_next/static/chunks/4000-aa2dac6c6127c945.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 6819
+        },
+        {
+          "url": "/_next/static/chunks/8826-8e855740c8ddf42a.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 5509
+        },
+        {
+          "url": "/_next/static/chunks/3220-77ab0bd9c317300b.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 12981
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/not-found-d0bd0579dac6fa52.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1631
+        },
+        {
+          "url": "/_next/static/chunks/1255-623a1bc706ecd6cc.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 47414
+        },
+        {
+          "url": "/_next/static/chunks/app/global-error-f7199b69062e22d9.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 7123
+        },
+        {
+          "url": "/showroom/jojo-usafi.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 9967
+        },
+        {
+          "url": "/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 55577
+        },
+        {
+          "url": "/_next/static/chunks/4240-4fd93344c69ab855.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 5210
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/page-8f90f333685bc190.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1282
+        },
+        {
+          "url": "/showroom/manrope.woff2",
+          "type": "Font",
+          "mime": "font/woff2",
+          "status": 200,
+          "bytes": 25894
+        },
+        {
+          "url": "/_next/static/chunks/9437-95d4af502a942525.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 15848
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/cart/page-7afde61ed3490659.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1277
+        },
+        {
+          "url": "/showroom/archivo.woff2",
+          "type": "Font",
+          "mime": "font/woff2",
+          "status": 200,
+          "bytes": 35986
+        },
+        {
+          "url": "/_next/static/chunks/6395-8445be8b68f4fc16.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 4838
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/loading-9628d8517b191441.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 2950
+        },
+        {
+          "url": "/_next/static/chunks/4473-a12f1028c55451c0.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 11574
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/layout-4a7f492b9b671224.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1287
+        },
+        {
+          "url": "/sw",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 31334
+        },
+        {
+          "url": "/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20949
+        },
+        {
+          "url": "/sw/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20911
+        },
+        {
+          "url": "/sw/checkout",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 17868
+        },
+        {
+          "url": "/sw/shop",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 1303
+        },
+        {
+          "url": "/storage/v1/object/public/product-media/EP01-A02/ep01-a02-primary-bd34f20b.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 34568
+        },
+        {
+          "url": "/storage/v1/object/public/product-media/EP05-A03/ep05-a03-primary-65676acd.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 26551
+        },
+        {
+          "url": "/_next/static/css/c4233c8397bd3879.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2306
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/product/%5Bslug%5D/page-66569911bd596011.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 3151
+        },
+        {
+          "url": "/_next/static/css/5be482936fdd2cf6.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2322
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/checkout/page-5c529ad5ba54a666.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1280
+        },
+        {
+          "url": "/_next/static/chunks/4087-630cf23990f0c051.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 12242
+        },
+        {
+          "url": "/_next/static/chunks/9191-3fd45317c722f8ed.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 24422
+        },
+        {
+          "url": "/sw/track-order",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 17735
+        },
+        {
+          "url": "/sw/contact",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 18624
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/track-order/page-e1bb03fecf9e4b94.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1267
+        },
+        {
+          "url": "/_next/static/chunks/8643-498f1a4befe58092.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 7923
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/contact/page-1dc0e4189fc0da8c.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 2184
+        }
+      ],
+      "diagnostics": {
+        "metrics": {
+          "vitals": {
+            "FCP": {
+              "value": 896,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "LCP": {
+              "value": 1228,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "CLS": {
+              "value": 0.000025205644275331897,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "INP": {
+              "value": 64,
+              "rating": "good",
+              "element": "svg.h-5.w-5",
+              "url": null
+            }
+          },
+          "longTasks": [
+            {
+              "start": 754.2999999970198,
+              "duration": 122
+            },
+            {
+              "start": 1506.8999999910593,
+              "duration": 142
+            },
+            {
+              "start": 3666.7999999970198,
+              "duration": 52
+            }
+          ],
+          "shifts": [
+            {
+              "start": 1882.699999988079,
+              "value": 0.000025205644275331897,
+              "sources": [
+                {
+                  "previous": {
+                    "x": 57,
+                    "y": 59,
+                    "width": 91.90625,
+                    "height": 17,
+                    "top": 59,
+                    "right": 148.90625,
+                    "bottom": 76,
+                    "left": 57
+                  },
+                  "current": {
+                    "x": 58,
+                    "y": 59,
+                    "width": 97.109375,
+                    "height": 17,
+                    "top": 59,
+                    "right": 155.109375,
+                    "bottom": 76,
+                    "left": 58
+                  }
+                }
+              ]
+            }
+          ],
+          "headerReady": 2062.5999999940395
+        },
+        "images": [
+          {
+            "src": "/showroom/jojo-usafi.webp",
+            "natural": [
+              170,
+              170
+            ],
+            "box": [
+              35,
+              35
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/storage/v1/object/public/product-media/EP01-A02/ep01-a02-primary-bd34f20b.webp",
+            "natural": [
+              800,
+              800
+            ],
+            "box": [
+              62,
+              62
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/storage/v1/object/public/product-media/EP05-A03/ep05-a03-primary-65676acd.webp",
+            "natural": [
+              800,
+              800
+            ],
+            "box": [
+              62,
+              62
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/jojo-usafi.webp",
+            "natural": [
+              170,
+              170
+            ],
+            "box": [
+              35,
+              35
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          }
+        ],
+        "animated": [
+          {
+            "target": "fade-in text-center text-[11px] font-bold tracking-wide sm:hidden",
+            "properties": [
+              "opacity"
+            ]
+          }
+        ],
+        "paints": [
+          {
+            "name": "first-paint",
+            "start": 896
+          },
+          {
+            "name": "first-contentful-paint",
+            "start": 896
+          }
+        ],
+        "fonts": [
+          {
+            "name": "/showroom/manrope.woff2",
+            "start": 770.5,
+            "end": 1719.199999988079
+          },
+          {
+            "name": "/showroom/archivo.woff2",
+            "start": 770.7999999970198,
+            "end": 1857.3999999910593
+          }
+        ],
+        "overflow": false
+      }
+    }
+  ],
+  "complete": true
+}
