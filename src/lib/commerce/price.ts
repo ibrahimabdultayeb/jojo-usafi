@@ -15,7 +15,7 @@ export interface ResolvedPrice {
  */
 export function resolvePayablePrice(basePriceTzs: number, offerPriceTzs?: number | null): ResolvedPrice {
   const result = effectivePriceTzs(basePriceTzs, offerPriceTzs ?? null);
-  if (!result.ok) throw new Error(result.message);
+  if (!result.ok) throw new Error(result.reason);
   return { payable: result.value, base: basePriceTzs, onOffer: offerPriceTzs != null };
 }
 
