@@ -1,0 +1,12 @@
+{
+  "base": "https://jojo-usafi-git-release-storefront-staging-mushus.vercel.app",
+  "staging": true,
+  "rows": [],
+  "errors": [],
+  "skipped": {
+    "reason": "deployment protection or sign-in required",
+    "status": 200,
+    "host": "vercel.com",
+    "title": "Login – Vercel"
+  }
+}

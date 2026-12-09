@@ -1,0 +1,90 @@
+[
+  {
+    "locale": "en",
+    "width": 390,
+    "query": "category=housekeeping",
+    "status": 200,
+    "main": 1,
+    "controls": 1,
+    "pendingButtons": 0,
+    "visibleLoaders": 0,
+    "errors": []
+  },
+  {
+    "locale": "en",
+    "width": 390,
+    "query": "brand=multix",
+    "status": 200,
+    "main": 1,
+    "controls": 1,
+    "pendingButtons": 0,
+    "visibleLoaders": 0,
+    "errors": []
+  },
+  {
+    "locale": "en",
+    "width": 1440,
+    "query": "category=housekeeping",
+    "status": 200,
+    "main": 1,
+    "controls": 1,
+    "pendingButtons": 0,
+    "visibleLoaders": 0,
+    "errors": []
+  },
+  {
+    "locale": "en",
+    "width": 1440,
+    "query": "brand=multix",
+    "status": 200,
+    "main": 1,
+    "controls": 1,
+    "pendingButtons": 0,
+    "visibleLoaders": 0,
+    "errors": []
+  },
+  {
+    "locale": "sw",
+    "width": 390,
+    "query": "category=housekeeping",
+    "status": 200,
+    "main": 1,
+    "controls": 1,
+    "pendingButtons": 0,
+    "visibleLoaders": 0,
+    "errors": []
+  },
+  {
+    "locale": "sw",
+    "width": 390,
+    "query": "brand=multix",
+    "status": 200,
+    "main": 1,
+    "controls": 1,
+    "pendingButtons": 0,
+    "visibleLoaders": 0,
+    "errors": []
+  },
+  {
+    "locale": "sw",
+    "width": 1440,
+    "query": "category=housekeeping",
+    "status": 200,
+    "main": 1,
+    "controls": 1,
+    "pendingButtons": 0,
+    "visibleLoaders": 0,
+    "errors": []
+  },
+  {
+    "locale": "sw",
+    "width": 1440,
+    "query": "brand=multix",
+    "status": 200,
+    "main": 1,
+    "controls": 1,
+    "pendingButtons": 0,
+    "visibleLoaders": 0,
+    "errors": []
+  }
+]
