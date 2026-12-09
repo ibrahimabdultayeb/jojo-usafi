@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { CartView } from "@/views/CartView";
-import { getDictionary, localeAlternates } from "@/lib/i18n";
+import { utilityPageMetadata } from "@/lib/seo/route-metadata";
 
 const locale = "sw" as const;
 
-export const metadata: Metadata = {
-  title: getDictionary(locale).meta.cartTitle,
-  alternates: localeAlternates(locale, "/cart"),
-};
+/** Title, canonical/hreflang and an explicit noindex (SEO-01). */
+export const metadata: Metadata = utilityPageMetadata(locale, "/cart");
 
 export default function Page() {
   return <CartView />;
