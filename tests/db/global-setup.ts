@@ -32,4 +32,3 @@ export async function setup(project: TestProject): Promise<() => Promise<void>> 
 async function prepareFixtures(): Promise<void> {
   throw new Error("BLOCKED: DB fixture/journal adapter is not registered");
 }
-

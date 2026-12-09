@@ -69,4 +69,3 @@ export function verifyFixtureAccount({ target, manifest, entry, designation, use
       profile?.email !== email || profile?.role !== designation.role || profile?.active !== true) blocked("account.identity");
   return Object.freeze({ authUserId: user.id, adminProfileId: profile.id, email, role: profile.role });
 }
-

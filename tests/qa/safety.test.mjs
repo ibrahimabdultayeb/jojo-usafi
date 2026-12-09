@@ -175,4 +175,3 @@ test("width and required-dialog instrumentation exists without launching a brows
   assert.ok(source.includes("REQUIRED DIALOG DID NOT OPEN"));
   assert.ok(source.includes("coverage.summary(problems.length)"));
 });
-
