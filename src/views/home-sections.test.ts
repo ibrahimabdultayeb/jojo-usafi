@@ -1,3 +1,4 @@
+import { categoryLabel } from "@/lib/catalogue/category-labels";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
@@ -24,6 +25,7 @@ function loadSource(path: string, modules: Record<string, unknown>): Record<stri
 }
 const leaf = (tag: string): Component => function FixtureLeaf({ children, ...props }) { return React.createElement(tag, props, children as React.ReactNode); };
 const common = {
+  "@/lib/catalogue/category-labels": { categoryLabel },
   react: React,
   "next/image": { default: ({ src, alt }: { src: string; alt: string }) => React.createElement("img", { src, alt }) },
   "@/components/ui/LoadingLink": { default: leaf("a") },
@@ -98,7 +100,8 @@ describe.each(["en", "sw"] as const)("homepage contract %s", locale => {
 describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
   function controls() {
     return loadSource("src/components/shop/ShopControls.tsx", {
-      react: React,
+      "@/lib/catalogue/category-labels": { categoryLabel },
+  react: React,
       "next/navigation": {
         useRouter: () => ({ push: () => { throw new Error("Unexpected navigation"); } }),
         usePathname: () => localePath(locale, "/shop"),

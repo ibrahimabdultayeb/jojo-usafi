@@ -1,5 +1,6 @@
 "use client";
 
+import { categoryLabel } from "@/lib/catalogue/category-labels";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useOptimistic, useTransition } from "react";
 import GlideSelect from "@/components/ui/GlideSelect";
@@ -19,16 +20,7 @@ interface ShopControlsProps {
   activeSort: string;
 }
 
-/**
- * LANGUAGE STABILITY
- *   The category chips carry catalogue names, which are English on both sides
- *   of the site and so never move. The two controls that *are* translated are
- *   the leading "All" chip — which would shift every chip after it — and the
- *   sort menu, whose width a browser takes from its widest option. Both reserve
- *   the longest translation so the filter row is the same row in both
- *   languages.
- */
-
+// All-products and sort labels reserve their widest translation; categories use canonical localized names.
 export function ShopControls({ categories, activeCategory, activeBrand, kitchen, kitchenAvailable, activeSort }: ShopControlsProps) {
   const router = useRouter();
   const [sorting, startSort] = useTransition();
@@ -72,7 +64,7 @@ export function ShopControls({ categories, activeCategory, activeBrand, kitchen,
 
   const filters = [
     {value:"all",label:<StableText pick={d=>d.shop.filterAll}>{t.shop.filterAll}</StableText>},
-    ...categories.map(category=>({value:`category:${category.slug}`,label:category.name})),
+    ...categories.map(category=>({value:`category:${category.slug}`,label:categoryLabel(category, locale)})),
     ...(kitchenAvailable ? [{value:"need:kitchen",label:showroomCopy(locale).categories[1][0]}] : []),
     ...(activeBrand ? [{value:`brand:${activeBrand}`,label:activeBrand}] : []),
   ];

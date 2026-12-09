@@ -1,3 +1,4 @@
+import { categoryLabel } from "@/lib/catalogue/category-labels";
 import Link from "@/components/ui/LoadingLink";
 import { Suspense } from "react";
 import { ProductGrid } from "@/components/product/ProductGrid";
@@ -43,7 +44,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
   if (kitchen) list = kitchenProducts(list, brands);
   list = sortProducts(searchProducts(list, query, new Map(brands.map((b) => [b.id, b]))), sort);
 
-  const heading = category?.name ?? brand?.name ?? (kitchen ? showroomCopy(locale).categories[1][0] : t.shop.allProducts);
+  const heading = (category ? categoryLabel(category, locale) : undefined) ?? brand?.name ?? (kitchen ? showroomCopy(locale).categories[1][0] : t.shop.allProducts);
   const blurb =
     category?.blurb ??
     (brand ? fill(t.shop.brandBlurb, { brand: brand.name }) : kitchen ? showroomCopy(locale).categories[1][1] : t.shop.allBlurb);

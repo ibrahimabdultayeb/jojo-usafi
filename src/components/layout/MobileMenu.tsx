@@ -1,5 +1,6 @@
 "use client";
 
+import { categoryLabel } from "@/lib/catalogue/category-labels";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 
 
@@ -22,7 +23,7 @@ interface MobileMenuProps {
 
 /** Floating layer: `z-60` — a modal surface, above the header and the dock. */
 export function MobileMenu({ open, onClose }: MobileMenuProps) {
-  const { t, path } = useLocale();
+  const { locale, t, path } = useLocale();
   const helpHref = useWhatsAppLink(t.support.orderHelpMessage);
 
   const categories = useCategories();
@@ -93,7 +94,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                         <path d={category.icon} />
                       </svg>
                     </span>
-                    {category.name}
+                    {categoryLabel(category, locale)}
                   </Link>
                 </li>
               );
