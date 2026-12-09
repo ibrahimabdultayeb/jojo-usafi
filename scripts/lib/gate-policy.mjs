@@ -3,6 +3,7 @@
  * explicitly reviewed and registered; blocked paths never load old code.
  */
 export const BLOCKED_GATES = Object.freeze({
+  // LEAD REGISTRATION: remove only the following entry after checklist step 12 review.
   "qa:leaf-smoke": "BE-09 is unapplied; Lead runtime review and isolated leaf scenario registration required",
   "test:db": "Backend scenarios 02, 13 and 14 need safe SQL/settings execution; fixture journal integration pending",
   "verify:commerce": "run-owned commerce/browser adapter and exact ledger cleanup pending",
@@ -18,5 +19,7 @@ export const BLOCKED_GATES = Object.freeze({
   "owner:claim": "real Owner bootstrap is not a disposable QA fixture operation",
 });
 export function assertGateReady(name) {
-  throw new Error("BLOCKED: " + (BLOCKED_GATES[name] ?? "unknown shared-data gate"));
+  if (Object.hasOwn(BLOCKED_GATES, name)) throw new Error("BLOCKED: " + BLOCKED_GATES[name]);
+  if (name === "qa:leaf-smoke") return;
+  throw new Error("BLOCKED: unknown shared-data gate");
 }
