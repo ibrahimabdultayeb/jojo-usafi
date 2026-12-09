@@ -10,7 +10,7 @@ const port=await new Promise(r=>{const s=net.createServer();s.listen(0,"127.0.0.
 const base="http://localhost:"+port;
 const result={label,mode,revision:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),at:new Date().toISOString(),runs:[],serverStopped:false};
 const output="docs/qa/AP-03/"+label+".json";
-const server=spawn(process.execPath,["node_modules/next/dist/bin/next",mode,"-p",String(port)],{windowsHide:true,stdio:"ignore"});
+const server=spawn(process.execPath,[process.cwd()+"/node_modules/next/dist/bin/next",mode,"-p",String(port)],{windowsHide:true,stdio:"ignore",cwd:process.env.AP03_APP_DIR||process.cwd()});
 const stopped=new Promise(r=>server.once("exit",r));
 let browser;
 const save=()=>fs.writeFile(output,JSON.stringify(result)+"\n");
