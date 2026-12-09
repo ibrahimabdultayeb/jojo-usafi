@@ -14,12 +14,12 @@ function origin(value, code) {
 }
 
 /** Pure validation. Never include supplied values in errors. */
-export function verifyTarget({ apiUrl, appUrl, expectedAppOrigin, cliRef, appEnv, attestation }) {
+export function verifyTarget({ apiUrl, appUrl, expectedAppOrigin, cliRef, appEnv, attestation, requireCli = true }) {
   if (appEnv !== "staging") blocked("target.environment");
   if (origin(apiUrl, "target.api") !== `https://${DEV_PROJECT_REF}.supabase.co`) blocked("target.api");
   const appOrigin = origin(appUrl, "target.app");
   if (appOrigin !== origin(expectedAppOrigin, "target.expected-app")) blocked("target.app");
-  if (cliRef !== DEV_PROJECT_REF) blocked("target.cli");
+  if (requireCli && cliRef !== DEV_PROJECT_REF) blocked("target.cli");
   if (!attestation || attestation.projectRef !== DEV_PROJECT_REF ||
       attestation.appOrigin !== appOrigin || attestation.appEnv !== "staging") blocked("target.server-binding");
   return Object.freeze({ projectRef: DEV_PROJECT_REF, appOrigin });
@@ -28,9 +28,9 @@ export function verifyTarget({ apiUrl, appUrl, expectedAppOrigin, cliRef, appEnv
 /**
  * Requires a server-derived, no-store attestation. An operator-supplied BASE_URL
  * or public bundle alone does NOT prove the server's database target.
- * Endpoint integration is deliberately blocked pending Backend ownership.
+ * HTTP gates need no CLI link; CLI operations explicitly opt in.
  */
-export async function verifyConfiguredTarget({ env = process.env, cwd = process.cwd(), request = fetch } = {}) {
+export async function verifyConfiguredTarget({ env = process.env, cwd = process.cwd(), request = fetch, requireCli = false } = {}) {
   const apiUrl = env.NEXT_PUBLIC_SUPABASE_URL;
   const appOrigin = origin(env.BASE_URL, "target.app");
   const expectedAppOrigin = origin(env.QA_APP_ORIGIN, "target.expected-app");
@@ -38,9 +38,11 @@ export async function verifyConfiguredTarget({ env = process.env, cwd = process.
   if (origin(apiUrl, "target.api") !== `https://${DEV_PROJECT_REF}.supabase.co`) blocked("target.api");
   if (env.APP_ENV !== "staging") blocked("target.environment");
   let cliRef;
+  if (requireCli) {
   try { cliRef = readFileSync(join(cwd, "supabase", ".temp", "project-ref"), "utf8").trim(); }
   catch { blocked("target.cli-unavailable"); }
   if (cliRef !== DEV_PROJECT_REF) blocked("target.cli");
+  }
   let attestation;
   try {
     const response = await request(appOrigin + "/api/qa/target", {
@@ -49,7 +51,7 @@ export async function verifyConfiguredTarget({ env = process.env, cwd = process.
     if (!response.ok || response.url !== appOrigin + "/api/qa/target") blocked("target.server-binding");
     attestation = await response.json();
   } catch { blocked("target.server-binding"); }
-  return verifyTarget({ apiUrl, appUrl: appOrigin, expectedAppOrigin, cliRef, appEnv: env.APP_ENV, attestation });
+  return verifyTarget({ apiUrl, appUrl: appOrigin, expectedAppOrigin, cliRef, appEnv: env.APP_ENV, attestation, requireCli });
 }
 
 /** Validate BOTH Auth and staff rows against an independent designation before any reset. */
@@ -67,3 +69,4 @@ export function verifyFixtureAccount({ target, manifest, entry, designation, use
       profile?.email !== email || profile?.role !== designation.role || profile?.active !== true) blocked("account.identity");
   return Object.freeze({ authUserId: user.id, adminProfileId: profile.id, email, role: profile.role });
 }
+
