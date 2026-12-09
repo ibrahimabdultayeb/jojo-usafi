@@ -1,0 +1,2448 @@
+{
+  "phase": "without-reservation",
+  "commit": "a7e5d5abe6a24df6d54ae44db58df15cf315edc2",
+  "cases": [
+    {
+      "run": 1,
+      "width": 390,
+      "locale": "en",
+      "journey": "shop",
+      "route": "/shop?category=vehicle-care",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 107.59999999403954,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000022166528173472617,
+      "qaSum": 0.000022166528173472617,
+      "overflow": false,
+      "gutter": "stable",
+      "mainMinHeight": "0px",
+      "heading": "Vehicle care"
+    },
+    {
+      "run": 1,
+      "width": 390,
+      "locale": "en",
+      "journey": "shop",
+      "route": "/shop",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 100.6000000089407,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000022166528173472617,
+      "qaSum": 0.000022166528173472617,
+      "overflow": false,
+      "gutter": "stable",
+      "mainMinHeight": "0px",
+      "heading": "All products"
+    },
+    {
+      "run": 1,
+      "width": 390,
+      "locale": "en",
+      "journey": "checkout",
+      "route": "/cart",
+      "shifts": [
+        {
+          "value": 0.000044333056346945234,
+          "time": 92.40000000596046,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 495,
+                "width": 91.90625,
+                "height": 17,
+                "top": 495,
+                "right": 148.90625,
+                "bottom": 512,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 495,
+                "width": 97.109375,
+                "height": 17,
+                "top": 495,
+                "right": 155.109375,
+                "bottom": 512,
+                "left": 58
+              }
+            }
+          ]
+        },
+        {
+          "value": 0.10200854700854702,
+          "time": 107,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "classes": "showroom-footer",
+              "text": "JOJO USAFIHousehold cleaning and personal care essentials, delivered across selected Dar es Salaam areas. Order online, pay when it arrives.",
+              "previous": {
+                "x": 0,
+                "y": 438,
+                "width": 375,
+                "height": 462,
+                "top": 438,
+                "right": 375,
+                "bottom": 900,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 624,
+                "width": 375,
+                "height": 276,
+                "top": 624,
+                "right": 375,
+                "bottom": 900,
+                "left": 0
+              }
+            },
+            {
+              "tag": "A",
+              "classes": "loading-link ",
+              "text": "How ordering works",
+              "previous": {
+                "x": 195.5,
+                "y": 809.875,
+                "width": 121.953125,
+                "height": 42,
+                "top": 809.875,
+                "right": 317.453125,
+                "bottom": 851.875,
+                "left": 195.5
+              },
+              "current": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            },
+            {
+              "tag": "A",
+              "classes": "loading-link ",
+              "text": "Housekeeping",
+              "previous": {
+                "x": 17,
+                "y": 851.875,
+                "width": 89.53125,
+                "height": 42,
+                "top": 851.875,
+                "right": 106.53125,
+                "bottom": 893.875,
+                "left": 17
+              },
+              "current": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            },
+            {
+              "tag": "A",
+              "classes": "loading-link ",
+              "text": "Delivery areas",
+              "previous": {
+                "x": 195.5,
+                "y": 767.875,
+                "width": 86.921875,
+                "height": 42,
+                "top": 767.875,
+                "right": 282.421875,
+                "bottom": 809.875,
+                "left": 195.5
+              },
+              "current": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            },
+            {
+              "tag": "A",
+              "classes": "loading-link ",
+              "text": "Laundry care",
+              "previous": {
+                "x": 17,
+                "y": 725.875,
+                "width": 81,
+                "height": 42,
+                "top": 725.875,
+                "right": 98,
+                "bottom": 767.875,
+                "left": 17
+              },
+              "current": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.10205288006489396,
+      "qaSum": 0.10205288006489396,
+      "overflow": false,
+      "gutter": "stable",
+      "mainMinHeight": "0px",
+      "heading": "Your cart"
+    },
+    {
+      "run": 1,
+      "width": 390,
+      "locale": "en",
+      "journey": "checkout",
+      "route": "/checkout",
+      "shifts": [
+        {
+          "value": 0.0002406471589110478,
+          "time": 69.70000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": " ",
+              "previous": {
+                "x": 37,
+                "y": 591,
+                "width": 301,
+                "height": 19,
+                "top": 591,
+                "right": 338,
+                "bottom": 610,
+                "left": 37
+              },
+              "current": {
+                "x": 37,
+                "y": 591,
+                "width": 301,
+                "height": 19,
+                "top": 591,
+                "right": 338,
+                "bottom": 610,
+                "left": 37
+              }
+            },
+            {
+              "text": " ",
+              "previous": {
+                "x": 37,
+                "y": 891,
+                "width": 301,
+                "height": 9,
+                "top": 891,
+                "right": 338,
+                "bottom": 900,
+                "left": 37
+              },
+              "current": {
+                "x": 37,
+                "y": 891,
+                "width": 301,
+                "height": 9,
+                "top": 891,
+                "right": 338,
+                "bottom": 900,
+                "left": 37
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        },
+        {
+          "value": 0.42334472934472933,
+          "time": 92.5,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "classes": "showroom-footer",
+              "text": "JOJO USAFIHousehold cleaning and personal care essentials, delivered across selected Dar es Salaam areas. Order online, pay when it arrives.",
+              "previous": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 638,
+                "width": 375,
+                "height": 262,
+                "top": 638,
+                "right": 375,
+                "bottom": 900,
+                "left": 0
+              }
+            },
+            {
+              "tag": "P",
+              "classes": "max-w-sm text-slate-600",
+              "text": "Add a few essentials and they will show up here.",
+              "previous": {
+                "x": 15,
+                "y": 228,
+                "width": 344,
+                "height": 40,
+                "top": 228,
+                "right": 359,
+                "bottom": 268,
+                "left": 15
+              },
+              "current": {
+                "x": 16,
+                "y": 366,
+                "width": 343,
+                "height": 48,
+                "top": 366,
+                "right": 359,
+                "bottom": 414,
+                "left": 16
+              }
+            },
+            {
+              "tag": "H1",
+              "classes": "font-display text-3xl font-bold text-slate-900",
+              "text": "Your cart is empty",
+              "previous": {
+                "x": 16,
+                "y": 190,
+                "width": 343,
+                "height": 32,
+                "top": 190,
+                "right": 359,
+                "bottom": 222,
+                "left": 16
+              },
+              "current": {
+                "x": 61.0625,
+                "y": 314,
+                "width": 254,
+                "height": 36,
+                "top": 314,
+                "right": 315.0625,
+                "bottom": 350,
+                "left": 61.0625
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.42358537650364037,
+      "qaSum": 0.42358537650364037,
+      "overflow": false,
+      "gutter": "stable",
+      "mainMinHeight": "0px",
+      "heading": "Your cart is empty"
+    },
+    {
+      "run": 1,
+      "width": 390,
+      "locale": "sw",
+      "journey": "shop",
+      "route": "/shop?category=vehicle-care",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 105.09999999403954,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000022166528173472617,
+      "qaSum": 0.000022166528173472617,
+      "overflow": false,
+      "gutter": "stable",
+      "mainMinHeight": "0px",
+      "heading": "Usafi wa magari"
+    },
+    {
+      "run": 1,
+      "width": 390,
+      "locale": "sw",
+      "journey": "shop",
+      "route": "/shop",
+      "shifts": [
+        {
+          "value": 0.03965966445077556,
+          "time": 200.70000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "DIV",
+              "classes": "animated-list grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6 xl:grid-cols-5 ",
+              "text": "Inayouzwa zaidiMultix750MLMultipurpose Detergent Lemon FreshTSh 11,400Inayouzwa zaidiMultix5LTMultipurpose Detergent Lime FreshTSh 41,600Ina",
+              "previous": {
+                "x": 16,
+                "y": 524,
+                "width": 343,
+                "height": 376,
+                "top": 524,
+                "right": 359,
+                "bottom": 900,
+                "left": 16
+              },
+              "current": {
+                "x": 16,
+                "y": 544,
+                "width": 343,
+                "height": 356,
+                "top": 544,
+                "right": 359,
+                "bottom": 900,
+                "left": 16
+              }
+            },
+            {
+              "tag": "ARTICLE",
+              "classes": "group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-white shadow-[0_8px_30px_rgb(0_0_0/0.08)] transition-shadow duration-300 hover:shadow-2xl",
+              "text": "Inayouzwa zaidiMultix750MLMultipurpose Detergent Lemon FreshTSh 11,400",
+              "previous": {
+                "x": 0,
+                "y": 487,
+                "width": 226.5,
+                "height": 413,
+                "top": 487,
+                "right": 226.5,
+                "bottom": 900,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 507,
+                "width": 226.5,
+                "height": 393,
+                "top": 507,
+                "right": 226.5,
+                "bottom": 900,
+                "left": 0
+              }
+            },
+            {
+              "tag": "ARTICLE",
+              "classes": "group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-white shadow-[0_8px_30px_rgb(0_0_0/0.08)] transition-shadow duration-300 hover:shadow-2xl",
+              "text": "Inayouzwa zaidiMultix5LTMultipurpose Detergent Lime FreshTSh 41,600",
+              "previous": {
+                "x": 148.5,
+                "y": 487,
+                "width": 226.5,
+                "height": 413,
+                "top": 487,
+                "right": 375,
+                "bottom": 900,
+                "left": 148.5
+              },
+              "current": {
+                "x": 148.5,
+                "y": 507,
+                "width": 226.5,
+                "height": 393,
+                "top": 507,
+                "right": 375,
+                "bottom": 900,
+                "left": 148.5
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "mb-8 flex flex-col gap-4 border-y border-slate-100 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6",
+              "text": "Bidhaa zoteAll productsKufuliaJikoniBafuniUsafi wa nyumbaKujitunzaUsafi wa magariBidhaa zoteAll productsKufuliaJikoniBafuniUsafi wa nyumbaKu",
+              "previous": {
+                "x": 16,
+                "y": 282,
+                "width": 343,
+                "height": 174,
+                "top": 282,
+                "right": 359,
+                "bottom": 456,
+                "left": 16
+              },
+              "current": {
+                "x": 16,
+                "y": 302,
+                "width": 343,
+                "height": 174,
+                "top": 302,
+                "right": 359,
+                "bottom": 476,
+                "left": 16
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "filter-tabs-scroll no-scrollbar",
+              "text": "Bidhaa zoteAll productsKufuliaJikoniBafuniUsafi wa nyumbaKujitunzaUsafi wa magariBidhaa zoteAll productsKufuliaJikoniBafuniUsafi wa nyumbaKu",
+              "previous": {
+                "x": 12,
+                "y": 299,
+                "width": 351,
+                "height": 60,
+                "top": 299,
+                "right": 363,
+                "bottom": 359,
+                "left": 12
+              },
+              "current": {
+                "x": 12,
+                "y": 319,
+                "width": 351,
+                "height": 60,
+                "top": 319,
+                "right": 363,
+                "bottom": 379,
+                "left": 12
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.03965966445077556,
+      "qaSum": 0.03965966445077556,
+      "overflow": false,
+      "gutter": "stable",
+      "mainMinHeight": "0px",
+      "heading": "Bidhaa zote"
+    },
+    {
+      "run": 1,
+      "width": 390,
+      "locale": "sw",
+      "journey": "checkout",
+      "route": "/cart",
+      "shifts": [
+        {
+          "value": 0.0061820055792972456,
+          "time": 95.6000000089407,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "DIV",
+              "classes": "",
+              "text": "TaarifaFuatilia Agizo LakoWasiliana NasiMaeneo ya usafirishajiJinsi ya kuagiza",
+              "previous": {
+                "x": 194.5,
+                "y": 632.78125,
+                "width": 163.5,
+                "height": 267.21875,
+                "top": 632.78125,
+                "right": 358,
+                "bottom": 900,
+                "left": 194.5
+              },
+              "current": {
+                "x": 194.5,
+                "y": 654.375,
+                "width": 163.5,
+                "height": 245.625,
+                "top": 654.375,
+                "right": 358,
+                "bottom": 900,
+                "left": 194.5
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "",
+              "text": "NunuaBidhaa ZoteKufuliaJikoniBafuniUsafi wa nyumbaKujitunzaUsafi wa magari",
+              "previous": {
+                "x": 17,
+                "y": 632.78125,
+                "width": 162.5,
+                "height": 267.21875,
+                "top": 632.78125,
+                "right": 179.5,
+                "bottom": 900,
+                "left": 17
+              },
+              "current": {
+                "x": 17,
+                "y": 654.375,
+                "width": 162.5,
+                "height": 245.625,
+                "top": 654.375,
+                "right": 179.5,
+                "bottom": 900,
+                "left": 17
+              }
+            },
+            {
+              "tag": "A",
+              "classes": "loading-link ",
+              "text": "Jikoni",
+              "previous": {
+                "x": 16,
+                "y": 746.28125,
+                "width": 35,
+                "height": 42,
+                "top": 746.28125,
+                "right": 51,
+                "bottom": 788.28125,
+                "left": 16
+              },
+              "current": {
+                "x": 16,
+                "y": 767.875,
+                "width": 37,
+                "height": 42,
+                "top": 767.875,
+                "right": 53,
+                "bottom": 809.875,
+                "left": 16
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 495,
+                "width": 91.90625,
+                "height": 17,
+                "top": 495,
+                "right": 148.90625,
+                "bottom": 512,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 495,
+                "width": 97.109375,
+                "height": 17,
+                "top": 495,
+                "right": 155.109375,
+                "bottom": 512,
+                "left": 58
+              }
+            }
+          ]
+        },
+        {
+          "value": 0.10200854700854702,
+          "time": 107.40000000596046,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "classes": "showroom-footer",
+              "text": "JOJO USAFIBidhaa za usafi wa nyumbani na utunzaji wa mwili, zinaletwa katika maeneo teule ya Dar es Salaam. Agiza mtandaoni, lipa zinapowasi",
+              "previous": {
+                "x": 0,
+                "y": 438,
+                "width": 375,
+                "height": 462,
+                "top": 438,
+                "right": 375,
+                "bottom": 900,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 624,
+                "width": 375,
+                "height": 276,
+                "top": 624,
+                "right": 375,
+                "bottom": 900,
+                "left": 0
+              }
+            },
+            {
+              "tag": "A",
+              "classes": "loading-link ",
+              "text": "Maeneo ya usafirishaji",
+              "previous": {
+                "x": 195.5,
+                "y": 767.875,
+                "width": 138.046875,
+                "height": 42,
+                "top": 767.875,
+                "right": 333.546875,
+                "bottom": 809.875,
+                "left": 195.5
+              },
+              "current": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            },
+            {
+              "tag": "A",
+              "classes": "loading-link ",
+              "text": "Usafi wa nyumba",
+              "previous": {
+                "x": 17,
+                "y": 851.875,
+                "width": 104.890625,
+                "height": 42,
+                "top": 851.875,
+                "right": 121.890625,
+                "bottom": 893.875,
+                "left": 17
+              },
+              "current": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            },
+            {
+              "tag": "A",
+              "classes": "loading-link ",
+              "text": "Jinsi ya kuagiza",
+              "previous": {
+                "x": 194.5,
+                "y": 809.875,
+                "width": 97,
+                "height": 42,
+                "top": 809.875,
+                "right": 291.5,
+                "bottom": 851.875,
+                "left": 194.5
+              },
+              "current": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            },
+            {
+              "tag": "A",
+              "classes": "loading-link ",
+              "text": "Wasiliana Nasi",
+              "previous": {
+                "x": 194.5,
+                "y": 725.875,
+                "width": 90,
+                "height": 42,
+                "top": 725.875,
+                "right": 284.5,
+                "bottom": 767.875,
+                "left": 194.5
+              },
+              "current": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.10819055258784425,
+      "qaSum": 0.10819055258784425,
+      "overflow": false,
+      "gutter": "stable",
+      "mainMinHeight": "0px",
+      "heading": "Kikapu chako"
+    },
+    {
+      "run": 1,
+      "width": 390,
+      "locale": "sw",
+      "journey": "checkout",
+      "route": "/checkout",
+      "shifts": [
+        {
+          "value": 0.43021652421652423,
+          "time": 74.70000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "classes": "showroom-footer",
+              "text": "JOJO USAFIBidhaa za usafi wa nyumbani na utunzaji wa mwili, zinaletwa katika maeneo teule ya Dar es Salaam. Agiza mtandaoni, lipa zinapowasi",
+              "previous": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 638,
+                "width": 375,
+                "height": 262,
+                "top": 638,
+                "right": 375,
+                "bottom": 900,
+                "left": 0
+              }
+            },
+            {
+              "tag": "P",
+              "classes": "max-w-sm text-slate-600",
+              "text": "Ongeza bidhaa chache nazo zitaonekana hapa.",
+              "previous": {
+                "x": 15,
+                "y": 228,
+                "width": 344,
+                "height": 40,
+                "top": 228,
+                "right": 359,
+                "bottom": 268,
+                "left": 15
+              },
+              "current": {
+                "x": 16,
+                "y": 366,
+                "width": 343,
+                "height": 48,
+                "top": 366,
+                "right": 359,
+                "bottom": 414,
+                "left": 16
+              }
+            },
+            {
+              "tag": "H1",
+              "classes": "font-display text-3xl font-bold text-slate-900",
+              "text": "Kikapu chako ni kitupu",
+              "previous": {
+                "x": 16,
+                "y": 190,
+                "width": 343,
+                "height": 32,
+                "top": 190,
+                "right": 359,
+                "bottom": 222,
+                "left": 16
+              },
+              "current": {
+                "x": 27.328125,
+                "y": 314,
+                "width": 320.328125,
+                "height": 36,
+                "top": 314,
+                "right": 347.65625,
+                "bottom": 350,
+                "left": 27.328125
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.43021652421652423,
+      "qaSum": 0.43021652421652423,
+      "overflow": false,
+      "gutter": "stable",
+      "mainMinHeight": "0px",
+      "heading": "Kikapu chako ni kitupu"
+    },
+    {
+      "run": 1,
+      "width": 1440,
+      "locale": "en",
+      "journey": "shop",
+      "route": "/shop?category=vehicle-care",
+      "shifts": [
+        {
+          "value": 0.0002607094344778807,
+          "time": 109.20000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "HomeMwanzoShop AllBidhaa ZoteTrack OrderFuatilia AgizoContactWasiliana",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "hidden items-center gap-3 text-[11px] font-bold tracking-wide sm:flex md:gap-5 md:text-xs",
+              "text": "Delivery across selected Dar es Salaam areasLipa ukipokea — pay when your order arrivesOrder in a few simple steps",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 774.34375,
+                "height": 16,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 27,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 783.671875,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Delivery across selected Dar es Salaam areas",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 263,
+                "height": 17,
+                "top": 11,
+                "right": 588.765625,
+                "bottom": 28,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 274,
+                "height": 17,
+                "top": 10,
+                "right": 594.828125,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Lipa ukipokea — pay when your order arrives",
+              "previous": {
+                "x": 629.171875,
+                "y": 11,
+                "width": 269,
+                "height": 17,
+                "top": 11,
+                "right": 898.171875,
+                "bottom": 28,
+                "left": 629.171875
+              },
+              "current": {
+                "x": 634.875,
+                "y": 10,
+                "width": 266,
+                "height": 17,
+                "top": 10,
+                "right": 900.875,
+                "bottom": 27,
+                "left": 634.875
+              }
+            },
+            {
+              "text": "Order in a few simple steps",
+              "previous": {
+                "x": 938.109375,
+                "y": 11,
+                "width": 162,
+                "height": 17,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 28,
+                "left": 938.109375
+              },
+              "current": {
+                "x": 941.5,
+                "y": 10,
+                "width": 163,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 941.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.0002607094344778807,
+      "qaSum": 0.0002607094344778807,
+      "overflow": false,
+      "gutter": "stable",
+      "mainMinHeight": "0px",
+      "heading": "Vehicle care"
+    },
+    {
+      "run": 1,
+      "width": 1440,
+      "locale": "en",
+      "journey": "shop",
+      "route": "/shop",
+      "shifts": [
+        {
+          "value": 0.0004863943678197874,
+          "time": 206.70000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "HomeMwanzoShop AllBidhaa ZoteTrack OrderFuatilia AgizoContactWasiliana",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "hidden items-center gap-3 text-[11px] font-bold tracking-wide sm:flex md:gap-5 md:text-xs",
+              "text": "Delivery across selected Dar es Salaam areasLipa ukipokea — pay when your order arrivesOrder in a few simple steps",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 774.34375,
+                "height": 16,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 27,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 783.671875,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Housekeeping",
+              "previous": {
+                "x": 457.8125,
+                "y": 357,
+                "width": 130.0625,
+                "height": 44,
+                "top": 357,
+                "right": 587.875,
+                "bottom": 401,
+                "left": 457.8125
+              },
+              "current": {
+                "x": 464.078125,
+                "y": 357,
+                "width": 132.75,
+                "height": 44,
+                "top": 357,
+                "right": 596.828125,
+                "bottom": 401,
+                "left": 464.078125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Personal care",
+              "previous": {
+                "x": 587.875,
+                "y": 357,
+                "width": 123.328125,
+                "height": 44,
+                "top": 357,
+                "right": 711.203125,
+                "bottom": 401,
+                "left": 587.875
+              },
+              "current": {
+                "x": 596.828125,
+                "y": 357,
+                "width": 127.53125,
+                "height": 44,
+                "top": 357,
+                "right": 724.359375,
+                "bottom": 401,
+                "left": 596.828125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Vehicle care",
+              "previous": {
+                "x": 711.203125,
+                "y": 357,
+                "width": 113.890625,
+                "height": 44,
+                "top": 357,
+                "right": 825.09375,
+                "bottom": 401,
+                "left": 711.203125
+              },
+              "current": {
+                "x": 724.359375,
+                "y": 357,
+                "width": 117.4375,
+                "height": 44,
+                "top": 357,
+                "right": 841.796875,
+                "bottom": 401,
+                "left": 724.359375
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.0004863943678197874,
+      "qaSum": 0.0004863943678197874,
+      "overflow": false,
+      "gutter": "stable",
+      "mainMinHeight": "0px",
+      "heading": "All products"
+    },
+    {
+      "run": 1,
+      "width": 1440,
+      "locale": "en",
+      "journey": "checkout",
+      "route": "/cart",
+      "shifts": [
+        {
+          "value": 0.0003188647695366083,
+          "time": 94.20000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "HomeMwanzoShop AllBidhaa ZoteTrack OrderFuatilia AgizoContactWasiliana",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "hidden items-center gap-3 text-[11px] font-bold tracking-wide sm:flex md:gap-5 md:text-xs",
+              "text": "Delivery across selected Dar es Salaam areasLipa ukipokea — pay when your order arrivesOrder in a few simple steps",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 774.34375,
+                "height": 16,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 27,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 783.671875,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Delivery across selected Dar es Salaam areas",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 263,
+                "height": 17,
+                "top": 11,
+                "right": 588.765625,
+                "bottom": 28,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 274,
+                "height": 17,
+                "top": 10,
+                "right": 594.828125,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Lipa ukipokea — pay when your order arrives",
+              "previous": {
+                "x": 629.171875,
+                "y": 11,
+                "width": 269,
+                "height": 17,
+                "top": 11,
+                "right": 898.171875,
+                "bottom": 28,
+                "left": 629.171875
+              },
+              "current": {
+                "x": 634.875,
+                "y": 10,
+                "width": 266,
+                "height": 17,
+                "top": 10,
+                "right": 900.875,
+                "bottom": 27,
+                "left": 634.875
+              }
+            },
+            {
+              "text": "Order in a few simple steps",
+              "previous": {
+                "x": 938.109375,
+                "y": 11,
+                "width": 162,
+                "height": 17,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 28,
+                "left": 938.109375
+              },
+              "current": {
+                "x": 941.5,
+                "y": 10,
+                "width": 163,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 941.5
+              }
+            }
+          ]
+        },
+        {
+          "value": 0.05272890946502058,
+          "time": 124.29999999701977,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "classes": "showroom-footer",
+              "text": "JOJO USAFIHousehold cleaning and personal care essentials, delivered across selected Dar es Salaam areas. Order online, pay when it arrives.",
+              "previous": {
+                "x": 0,
+                "y": 484,
+                "width": 1425,
+                "height": 416,
+                "top": 484,
+                "right": 1425,
+                "bottom": 900,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 650,
+                "width": 1425,
+                "height": 250,
+                "top": 650,
+                "right": 1425,
+                "bottom": 900,
+                "left": 0
+              }
+            },
+            {
+              "tag": "A",
+              "classes": "loading-link ",
+              "text": "Personal care",
+              "previous": {
+                "x": 480.90625,
+                "y": 753.5,
+                "width": 85,
+                "height": 34,
+                "top": 753.5,
+                "right": 565.90625,
+                "bottom": 787.5,
+                "left": 480.90625
+              },
+              "current": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            },
+            {
+              "tag": "A",
+              "classes": "loading-link ",
+              "text": "Vehicle care",
+              "previous": {
+                "x": 479.90625,
+                "y": 787.5,
+                "width": 77,
+                "height": 34,
+                "top": 787.5,
+                "right": 556.90625,
+                "bottom": 821.5,
+                "left": 479.90625
+              },
+              "current": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.05304777423455719,
+      "qaSum": 0.05304777423455719,
+      "overflow": false,
+      "gutter": "stable",
+      "mainMinHeight": "0px",
+      "heading": "Your cart"
+    },
+    {
+      "run": 1,
+      "width": 1440,
+      "locale": "en",
+      "journey": "checkout",
+      "route": "/checkout",
+      "shifts": [
+        {
+          "value": 0.00009853280359171381,
+          "time": 69.20000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": " ",
+              "previous": {
+                "x": 45,
+                "y": 601,
+                "width": 959,
+                "height": 19,
+                "top": 601,
+                "right": 1004,
+                "bottom": 620,
+                "left": 45
+              },
+              "current": {
+                "x": 45,
+                "y": 601,
+                "width": 959,
+                "height": 19,
+                "top": 601,
+                "right": 1004,
+                "bottom": 620,
+                "left": 45
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "hidden items-center gap-3 text-[11px] font-bold tracking-wide sm:flex md:gap-5 md:text-xs",
+              "text": "Delivery across selected Dar es Salaam areasLipa ukipokea — pay when your order arrivesOrder in a few simple steps",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 774.34375,
+                "height": 16,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 27,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 783.671875,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Delivery across selected Dar es Salaam areas",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 263,
+                "height": 17,
+                "top": 11,
+                "right": 588.765625,
+                "bottom": 28,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 274,
+                "height": 17,
+                "top": 10,
+                "right": 594.828125,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Lipa ukipokea — pay when your order arrives",
+              "previous": {
+                "x": 629.171875,
+                "y": 11,
+                "width": 269,
+                "height": 17,
+                "top": 11,
+                "right": 898.171875,
+                "bottom": 28,
+                "left": 629.171875
+              },
+              "current": {
+                "x": 634.875,
+                "y": 10,
+                "width": 266,
+                "height": 17,
+                "top": 10,
+                "right": 900.875,
+                "bottom": 27,
+                "left": 634.875
+              }
+            },
+            {
+              "text": "Order in a few simple steps",
+              "previous": {
+                "x": 938.109375,
+                "y": 11,
+                "width": 162,
+                "height": 17,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 28,
+                "left": 938.109375
+              },
+              "current": {
+                "x": 941.5,
+                "y": 10,
+                "width": 163,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 941.5
+              }
+            }
+          ]
+        },
+        {
+          "value": 0.21769135802469136,
+          "time": 87.6000000089407,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "classes": "showroom-footer",
+              "text": "JOJO USAFIHousehold cleaning and personal care essentials, delivered across selected Dar es Salaam areas. Order online, pay when it arrives.",
+              "previous": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 656,
+                "width": 1425,
+                "height": 244,
+                "top": 656,
+                "right": 1425,
+                "bottom": 900,
+                "left": 0
+              }
+            },
+            {
+              "tag": "H1",
+              "classes": "font-display text-3xl font-bold text-slate-900",
+              "text": "Your cart is empty",
+              "previous": {
+                "x": 24,
+                "y": 224,
+                "width": 1377,
+                "height": 40,
+                "top": 224,
+                "right": 1401,
+                "bottom": 264,
+                "left": 24
+              },
+              "current": {
+                "x": 586.0625,
+                "y": 344,
+                "width": 254,
+                "height": 36,
+                "top": 344,
+                "right": 840.0625,
+                "bottom": 380,
+                "left": 586.0625
+              }
+            },
+            {
+              "tag": "P",
+              "classes": "max-w-sm text-slate-600",
+              "text": "Add a few essentials and they will show up here.",
+              "previous": {
+                "x": 23,
+                "y": 270,
+                "width": 1378,
+                "height": 24,
+                "top": 270,
+                "right": 1401,
+                "bottom": 294,
+                "left": 23
+              },
+              "current": {
+                "x": 537.453125,
+                "y": 396,
+                "width": 350.09375,
+                "height": 24,
+                "top": 396,
+                "right": 887.546875,
+                "bottom": 420,
+                "left": 537.453125
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.21778989082828307,
+      "qaSum": 0.21778989082828307,
+      "overflow": false,
+      "gutter": "stable",
+      "mainMinHeight": "0px",
+      "heading": "Your cart is empty"
+    },
+    {
+      "run": 1,
+      "width": 1440,
+      "locale": "sw",
+      "journey": "shop",
+      "route": "/shop?category=vehicle-care",
+      "shifts": [
+        {
+          "value": 0.00020718903718171296,
+          "time": 109.59999999403954,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "MwanzoHomeBidhaa ZoteShop AllFuatilia AgizoTrack OrderWasilianaContact",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "flex items-center gap-3 md:gap-5",
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 637.234375,
+                "y": 11,
+                "width": 283,
+                "height": 16,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 27,
+                "left": 637.234375
+              },
+              "current": {
+                "x": 640.296875,
+                "y": 10,
+                "width": 279.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 640.296875
+              }
+            },
+            {
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 658.234375,
+                "y": 11,
+                "width": 262,
+                "height": 17,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 28,
+                "left": 658.234375
+              },
+              "current": {
+                "x": 661.296875,
+                "y": 10,
+                "width": 258.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 661.296875
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 147.5,
+                "y": 66,
+                "width": 113.625,
+                "height": 22,
+                "top": 66,
+                "right": 261.125,
+                "bottom": 88,
+                "left": 147.5
+              },
+              "current": {
+                "x": 148.5,
+                "y": 66,
+                "width": 120.3125,
+                "height": 22,
+                "top": 66,
+                "right": 268.8125,
+                "bottom": 88,
+                "left": 148.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.00020718903718171296,
+      "qaSum": 0.00020718903718171296,
+      "overflow": false,
+      "gutter": "stable",
+      "mainMinHeight": "0px",
+      "heading": "Usafi wa magari"
+    },
+    {
+      "run": 1,
+      "width": 1440,
+      "locale": "sw",
+      "journey": "shop",
+      "route": "/shop",
+      "shifts": [
+        {
+          "value": 0.00020718903718171296,
+          "time": 103.79999999701977,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "MwanzoHomeBidhaa ZoteShop AllFuatilia AgizoTrack OrderWasilianaContact",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "flex items-center gap-3 md:gap-5",
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 637.234375,
+                "y": 11,
+                "width": 283,
+                "height": 16,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 27,
+                "left": 637.234375
+              },
+              "current": {
+                "x": 640.296875,
+                "y": 10,
+                "width": 279.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 640.296875
+              }
+            },
+            {
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 658.234375,
+                "y": 11,
+                "width": 262,
+                "height": 17,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 28,
+                "left": 658.234375
+              },
+              "current": {
+                "x": 661.296875,
+                "y": 10,
+                "width": 258.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 661.296875
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 147.5,
+                "y": 66,
+                "width": 113.625,
+                "height": 22,
+                "top": 66,
+                "right": 261.125,
+                "bottom": 88,
+                "left": 147.5
+              },
+              "current": {
+                "x": 148.5,
+                "y": 66,
+                "width": 120.3125,
+                "height": 22,
+                "top": 66,
+                "right": 268.8125,
+                "bottom": 88,
+                "left": 148.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.00020718903718171296,
+      "qaSum": 0.00020718903718171296,
+      "overflow": false,
+      "gutter": "stable",
+      "mainMinHeight": "0px",
+      "heading": "Bidhaa zote"
+    },
+    {
+      "run": 1,
+      "width": 1440,
+      "locale": "sw",
+      "journey": "checkout",
+      "route": "/cart",
+      "shifts": [
+        {
+          "value": 0.00022185887466242286,
+          "time": 95.70000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "MwanzoHomeBidhaa ZoteShop AllFuatilia AgizoTrack OrderWasilianaContact",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "flex items-center gap-3 md:gap-5",
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 637.234375,
+                "y": 11,
+                "width": 283,
+                "height": 16,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 27,
+                "left": 637.234375
+              },
+              "current": {
+                "x": 640.296875,
+                "y": 10,
+                "width": 279.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 640.296875
+              }
+            },
+            {
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 658.234375,
+                "y": 11,
+                "width": 262,
+                "height": 17,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 28,
+                "left": 658.234375
+              },
+              "current": {
+                "x": 661.296875,
+                "y": 10,
+                "width": 258.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 661.296875
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 147.5,
+                "y": 66,
+                "width": 113.625,
+                "height": 22,
+                "top": 66,
+                "right": 261.125,
+                "bottom": 88,
+                "left": 147.5
+              },
+              "current": {
+                "x": 148.5,
+                "y": 66,
+                "width": 120.3125,
+                "height": 22,
+                "top": 66,
+                "right": 268.8125,
+                "bottom": 88,
+                "left": 148.5
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 147.5,
+                "y": 566,
+                "width": 102.265625,
+                "height": 20,
+                "top": 566,
+                "right": 249.765625,
+                "bottom": 586,
+                "left": 147.5
+              },
+              "current": {
+                "x": 148.5,
+                "y": 566,
+                "width": 108.28125,
+                "height": 20,
+                "top": 566,
+                "right": 256.78125,
+                "bottom": 586,
+                "left": 148.5
+              }
+            }
+          ]
+        },
+        {
+          "value": 0.05272890946502058,
+          "time": 107.09999999403954,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "classes": "showroom-footer",
+              "text": "JOJO USAFIBidhaa za usafi wa nyumbani na utunzaji wa mwili, zinaletwa katika maeneo teule ya Dar es Salaam. Agiza mtandaoni, lipa zinapowasi",
+              "previous": {
+                "x": 0,
+                "y": 484,
+                "width": 1425,
+                "height": 416,
+                "top": 484,
+                "right": 1425,
+                "bottom": 900,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 650,
+                "width": 1425,
+                "height": 250,
+                "top": 650,
+                "right": 1425,
+                "bottom": 900,
+                "left": 0
+              }
+            },
+            {
+              "tag": "A",
+              "classes": "loading-link ",
+              "text": "Usafi wa magari",
+              "previous": {
+                "x": 480.90625,
+                "y": 787.5,
+                "width": 97.53125,
+                "height": 34,
+                "top": 787.5,
+                "right": 578.4375,
+                "bottom": 821.5,
+                "left": 480.90625
+              },
+              "current": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            },
+            {
+              "tag": "A",
+              "classes": "loading-link ",
+              "text": "Kujitunza",
+              "previous": {
+                "x": 480.90625,
+                "y": 753.5,
+                "width": 57.78125,
+                "height": 34,
+                "top": 753.5,
+                "right": 538.6875,
+                "bottom": 787.5,
+                "left": 480.90625
+              },
+              "current": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.052950768339683006,
+      "qaSum": 0.052950768339683006,
+      "overflow": false,
+      "gutter": "stable",
+      "mainMinHeight": "0px",
+      "heading": "Kikapu chako"
+    },
+    {
+      "run": 1,
+      "width": 1440,
+      "locale": "sw",
+      "journey": "checkout",
+      "route": "/checkout",
+      "shifts": [
+        {
+          "value": 0.00031611287937242797,
+          "time": 79.5,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "MwanzoHomeBidhaa ZoteShop AllFuatilia AgizoTrack OrderWasilianaContact",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "text": " ",
+              "previous": {
+                "x": 45,
+                "y": 815,
+                "width": 959,
+                "height": 19,
+                "top": 815,
+                "right": 1004,
+                "bottom": 834,
+                "left": 45
+              },
+              "current": {
+                "x": 45,
+                "y": 815,
+                "width": 959,
+                "height": 19,
+                "top": 815,
+                "right": 1004,
+                "bottom": 834,
+                "left": 45
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "flex items-center gap-3 md:gap-5",
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 637.234375,
+                "y": 11,
+                "width": 283,
+                "height": 16,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 27,
+                "left": 637.234375
+              },
+              "current": {
+                "x": 640.296875,
+                "y": 10,
+                "width": 279.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 640.296875
+              }
+            },
+            {
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 658.234375,
+                "y": 11,
+                "width": 262,
+                "height": 17,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 28,
+                "left": 658.234375
+              },
+              "current": {
+                "x": 661.296875,
+                "y": 10,
+                "width": 258.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 661.296875
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 147.5,
+                "y": 66,
+                "width": 113.625,
+                "height": 22,
+                "top": 66,
+                "right": 261.125,
+                "bottom": 88,
+                "left": 147.5
+              },
+              "current": {
+                "x": 148.5,
+                "y": 66,
+                "width": 120.3125,
+                "height": 22,
+                "top": 66,
+                "right": 268.8125,
+                "bottom": 88,
+                "left": 148.5
+              }
+            }
+          ]
+        },
+        {
+          "value": 0.21878024691358025,
+          "time": 116.19999998807907,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "classes": "showroom-footer",
+              "text": "JOJO USAFIBidhaa za usafi wa nyumbani na utunzaji wa mwili, zinaletwa katika maeneo teule ya Dar es Salaam. Agiza mtandaoni, lipa zinapowasi",
+              "previous": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 656,
+                "width": 1425,
+                "height": 244,
+                "top": 656,
+                "right": 1425,
+                "bottom": 900,
+                "left": 0
+              }
+            },
+            {
+              "tag": "H1",
+              "classes": "font-display text-3xl font-bold text-slate-900",
+              "text": "Kikapu chako ni kitupu",
+              "previous": {
+                "x": 24,
+                "y": 224,
+                "width": 1377,
+                "height": 40,
+                "top": 224,
+                "right": 1401,
+                "bottom": 264,
+                "left": 24
+              },
+              "current": {
+                "x": 552.328125,
+                "y": 344,
+                "width": 320.328125,
+                "height": 36,
+                "top": 344,
+                "right": 872.65625,
+                "bottom": 380,
+                "left": 552.328125
+              }
+            },
+            {
+              "tag": "P",
+              "classes": "max-w-sm text-slate-600",
+              "text": "Ongeza bidhaa chache nazo zitaonekana hapa.",
+              "previous": {
+                "x": 23,
+                "y": 270,
+                "width": 1378,
+                "height": 24,
+                "top": 270,
+                "right": 1401,
+                "bottom": 294,
+                "left": 23
+              },
+              "current": {
+                "x": 539.890625,
+                "y": 396,
+                "width": 345.203125,
+                "height": 24,
+                "top": 396,
+                "right": 885.09375,
+                "bottom": 420,
+                "left": 539.890625
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.21909635979295267,
+      "qaSum": 0.21909635979295267,
+      "overflow": false,
+      "gutter": "stable",
+      "mainMinHeight": "0px",
+      "heading": "Kikapu chako ni kitupu"
+    }
+  ],
+  "complete": true
+}

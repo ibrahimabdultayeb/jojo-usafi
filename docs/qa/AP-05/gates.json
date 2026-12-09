@@ -1,0 +1,22 @@
+[
+  {
+    "command": "npm run lint",
+    "status": 0,
+    "output": "\n> jojo-usafi@0.1.0 lint\n> eslint .\n\n"
+  },
+  {
+    "command": "npx tsc --noEmit -p .",
+    "status": 0,
+    "output": ""
+  },
+  {
+    "command": "npx vitest run",
+    "status": 0,
+    "output": "\n RUN  v5.0.0 C:/Users/ADMIN/Granular Worktrees/Jojo-Usafi/granular-jojo-accessibility-performance-8d8c55\n\n ✓ src/lib/admin/media.test.ts (18 tests) 9ms\n ✓ src/lib/images/config.test.ts (11 tests) 117ms\n ✓ src/lib/admin/format.test.ts (3 tests) 16ms\n ✓ src/lib/commerce/keyed-callers.test.ts (2 tests) 188ms\n ✓ src/lib/admin/media.fixtures.test.ts (11 tests) 68ms\n ✓ src/app/(admin)/admin/sign-in/actions.test.ts (4 tests) 18ms\n ✓ src/lib/i18n/accessibility.test.ts (7 tests) 71ms\n ✓ src/lib/seo/seo.test.ts (29 tests) 82ms\n ✓ src/lib/domain/sync.test.ts (35 tests) 11ms\n ✓ src/lib/domain/inventory.test.ts (26 tests) 6ms\n ✓ src/lib/commerce/attempt.test.ts (19 tests) 18ms\n ✓ src/lib/seo/product-schema.test.ts (14 tests) 10ms\n ✓ src/lib/commerce/scenario-order.test.ts (4 tests) 12ms\n ✓ src/lib/domain/orders.test.ts (39 tests) 13ms\n ✓ src/lib/commerce/attempt-client.test.ts (44 tests) 39ms\n ✓ src/lib/sheets/plan.test.ts (31 tests) 18ms\n ✓ src/lib/seo/route-loading.test.ts (4 tests) 8ms\n ✓ src/lib/sheets/descriptions.test.ts (24 tests) 21ms\n ✓ src/lib/seo/product-page.test.ts (10 tests) 100ms\n ✓ src/lib/admin/orders.query.test.ts (3 tests) 8ms\n ✓ src/lib/catalogue/admin.test.ts (15 tests) 7ms\n ✓ src/components/home/cutouts.test.ts (5 tests) 6ms\n ✓ src/lib/commerce/checkout.test.ts (14 tests) 18ms\n ✓ src/lib/commerce/actions.test.ts (13 tests) 29ms\n ✓ src/lib/catalogue/category-labels.test.ts (7 tests) 5ms\n ✓ src/lib/commerce/price.test.ts (20 tests) 14ms\n ✓ src/components/admin/catalogue-routes.test.ts (22 tests) 18ms\n ✓ src/lib/admin/permissions.test.ts (6 tests) 3ms\n ✓ src/components/admin/website/WebsiteSettings.test.ts (8 tests) 341ms\n ✓ src/lib/admin/recovery.query.test.ts (3 tests) 6ms\n ✓ src/lib/qa/target-attestation.test.ts (8 tests) 4ms\n ✓ src/lib/domain/customers.test.ts (12 tests) 7ms\n ✓ src/lib/admin/staff.query.test.ts (2 tests) 4ms\n ✓ src/lib/domain/delivery.test.ts (12 tests) 9ms\n ✓ src/lib/environment.test.ts (4 tests) 3ms\n ✓ src/lib/catalogue/collections.test.ts (7 tests) 4ms\n ✓ src/lib/catalogue/category-order.test.ts (5 tests) 3ms\n ✓ src/lib/cart-lines.test.ts (4 tests) 3ms\n ✓ src/lib/domain/money.test.ts (12 tests) 4ms\n ✓ src/lib/domain/phone.test.ts (10 tests) 6ms\n ✓ src/lib/catalogue/labels.test.ts (4 tests) 3ms\n ✓ src/lib/commerce/price-mapping.test.ts (5 tests) 6ms\n ✓ src/lib/contact-links.test.ts (2 tests) 2ms\n ✓ src/lib/admin/zones.actions.test.ts (6 tests) 6ms\n ✓ src/lib/i18n/content.test.ts (11 tests) 4ms\n ✓ src/components/admin/catalogue-consumers.test.ts (6 tests) 5ms\n ✓ src/lib/domain/sku.test.ts (9 tests) 3ms\n ✓ src/lib/site-content.test.ts (10 tests) 3ms\n ✓ src/views/home-sections.test.ts (66 tests) 389ms\n\n Test Files  49 passed (49)\n      Tests  646 passed (646)\n   Start at  02:31:30\n   Duration  1.45s (import 50%, transform 34%, tests 13%, worker 2%)\n\n  Transform  transforming modules took 4.60s · 34% of tracked time, re-done on every run\n             persist transforms across runs with fsModuleCache: true\n             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns\n\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n"
+  },
+  {
+    "command": "git diff --check",
+    "status": 0,
+    "output": "warning: in the working copy of 'docs/qa/AP-05/REPORT.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/qa/AP-05/check.mjs', LF will be replaced by CRLF the next time Git touches it\n"
+  }
+]

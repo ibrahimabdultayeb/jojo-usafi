@@ -14,7 +14,7 @@ for(let run=1;run<=(phase==="without-reservation"?1:3);run++)for(const width of 
  await context.route("**/*",r=>["GET","HEAD"].includes(r.request().method())?r.continue():(blocked.push(r.request().method()+" "+new URL(r.request().url()).pathname),r.abort()));
  await context.addInitScript(({locale,phase})=>{
   localStorage.setItem("jojo-usafi.locale.v1",locale);localStorage.removeItem("jojo-usafi.cart.v1");
-  if(phase==="without-reservation"){const style=document.createElement("style");style.textContent="#main { min-height: 0 !important; }";document.documentElement.append(style);} window.ap05={shifts:[]};
+  if(phase==="without-reservation"){const style=document.createElement("style");style.textContent="#main { min-height: 0 !important; }";if(document.documentElement)document.documentElement.append(style);else{const observer=new MutationObserver(()=>{if(document.documentElement){document.documentElement.append(style);observer.disconnect();}});observer.observe(document,{childList:true});}} window.ap05={shifts:[]};
   new PerformanceObserver(list=>{for(const e of list.getEntries())window.ap05.shifts.push({
    value:e.value,time:e.startTime,recentInput:e.hadRecentInput,
    sources:e.sources.map(s=>({tag:s.node?.tagName,classes:s.node?.className,text:s.node?.textContent?.slice(0,140),previous:s.previousRect.toJSON(),current:s.currentRect.toJSON()}))
@@ -28,7 +28,7 @@ for(let run=1;run<=(phase==="without-reservation"?1:3);run++)for(const width of 
   const data=await page.evaluate(()=>{
    const entries=window.ap05.shifts.filter(e=>!e.recentInput);let max=0,sum=0,start=0,last=-Infinity;
    for(const e of entries){if(e.time-last>1000||e.time-start>5000){sum=0;start=e.time;}sum+=e.value;max=Math.max(max,sum);last=e.time;}
-   return {...window.ap05,cls:max,qaSum:entries.reduce((s,e)=>s+e.value,0),overflow:document.documentElement.scrollWidth>innerWidth,gutter:getComputedStyle(document.documentElement).scrollbarGutter,heading:document.querySelector("main h1")?.textContent};
+   return {...window.ap05,cls:max,qaSum:entries.reduce((s,e)=>s+e.value,0),overflow:document.documentElement.scrollWidth>innerWidth,gutter:getComputedStyle(document.documentElement).scrollbarGutter,mainMinHeight:getComputedStyle(document.querySelector("main")).minHeight,heading:document.querySelector("main h1")?.textContent};
   });
   result.cases.push({run,width,locale,journey,route,...data});save();
   console.log(phase,run,width,locale,route,data.cls.toFixed(5));
