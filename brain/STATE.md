@@ -188,12 +188,16 @@ diff; combined gates green after every merge (typecheck, lint, `npm test`,
 - Supabase connector signed in on claude.ai — loads in a NEW chat session.
 - Vault (9 Dec, Lead verified names only): `APP_ENV`=staging, `NEXT_PUBLIC_SUPABASE_URL`
   (dev ref `dyjhacbbedytcstxxjzl`), `NEXT_PUBLIC_SUPABASE_ANON_KEY` (new `sb_publishable_`,
-  works: 95 public shelf products), `SUPABASE_SERVICE_ROLE_KEY` present BUT it is a legacy
-  service_role JWT → 401 "Legacy API keys are disabled" (disabled in Supabase on
-  2026-09-09). Needs the NEW secret key (`sb_secret_…`); supabase-js 2.116 supports it.
-  RISK: Vercel preview `SUPABASE_SERVICE_ROLE_KEY` may also be legacy (value not
-  readable) → staging checkout/admin service-role calls would fail; no runtime errors
-  in last 7d (likely no traffic). Owner to update Vercel's value too.
+  works: 95 public shelf products), `SUPABASE_SERVICE_ROLE_KEY` = NEW secret key
+  (`sb_secret_…`, replaced the disabled legacy JWT; Lead verified 10 Dec with one
+  read-only count → 200-range reply, 201 products in `products`).
+  GOTCHA: Supabase refuses secret keys (401, empty body) when the caller looks like a
+  browser. PowerShell's Invoke-WebRequest/RestMethod default User-Agent starts with
+  "Mozilla" → ALWAYS pass `-UserAgent '<label>'` with the secret key. Node/supabase-js
+  calls are unaffected.
+  RISK (still open): Vercel preview `SUPABASE_SERVICE_ROLE_KEY` may also be legacy (value
+  not readable) → staging checkout/admin service-role calls would fail; no runtime
+  errors in last 7d (likely no traffic). Owner to paste the same `sb_secret_` key there.
 
 **DEPLOY GATE (from `f1ee53d`):** main's checkout action now REFUSES keyless forms
 and calls an RPC that does not exist until `20261209121000` is applied. Do NOT push
@@ -205,7 +209,7 @@ Website behaviour visible to customers is unchanged except the keyboard-safe
 language chooser; admin error/denied screens are improved. Nothing is deployed.
 
 Inputs the first serialized database run still needs (bundle, asked once):
-`SUPABASE_SERVICE_ROLE_KEY` in the project Vault; a private Storage bucket
+`SUPABASE_SERVICE_ROLE_KEY` in the project Vault (DONE 10 Dec, verified); a private Storage bucket
 `qa-mutation-leases` (Lead provisions via QA's script once the key exists);
 possibly a Supabase CLI link for SQL cleanup (QA-01c decides); designated
 development Manager/Order-staff QA identities (run-created by the harness where
