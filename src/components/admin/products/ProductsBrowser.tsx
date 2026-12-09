@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { CatalogueEmpty } from "../CatalogueStates";
 import Link from "@/components/ui/LoadingLink";
 import { FilterTabs } from "@/components/ui/FilterTabs";
 import { AnimatedList } from "@/components/ui/AnimatedList";

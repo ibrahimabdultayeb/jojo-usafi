@@ -15,6 +15,7 @@ export const en = {
     loading: "Loading…",
   },
   adminCatalogue: {
+  "viewCatalogue": "View catalogue",
   "signedOutBody": "Sign in again to view the catalogue.",
   "signedOutTitle": "You’re signed out",
   "forbiddenTitle": "You don’t have access to the catalogue",

@@ -113,14 +113,12 @@ for (const locale of ["en", "sw"] as const) {
     expect(html).toContain(copy.forbiddenBody);
     expect(html).not.toContain(copy.signedOutTitle);
   });
-  for (const mode of ["inventory", "media"]) it(locale + " returns empty " + mode + " to overview", () => {
+  for (const mode of ["inventory", "media", "products"]) it(locale + " returns empty " + mode + " to catalogue", () => {
     const html = render("CatalogueEmpty", { mode, filtered: false, clear: () => {} });
-    expect(html).toContain(mode === "inventory" ? copy.inventoryEmpty : getDictionary(locale).adminCatalogue.mediaEmpty);
+    expect(html).toContain(mode !== "media" ? copy.inventoryEmpty : getDictionary(locale).adminCatalogue.mediaEmpty);
     expect(html).toContain(copy.emptyBody);
-    expect(html).toContain('href="/admin"');
-    expect(html).toContain(getDictionary(locale).adminCatalogue.back);
-    expect(html).not.toContain("/admin/products");
-    expect(html).not.toContain("/admin/more/catalogue-sync");
+    expect(html).toContain('href="' + (mode === "products" ? "/admin/more/catalogue-sync" : "/admin/products") + '"');
+    expect(html).toContain(getDictionary(locale).adminCatalogue.viewCatalogue);
   });
   it(locale + " renders reviewed filtered copy", () => {
     const html = render("CatalogueEmpty", { mode: "inventory", filtered: true, clear: () => {} });
