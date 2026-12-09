@@ -1,0 +1,384 @@
+{
+ "task": "UX-02b",
+ "server": "next start (production build) :3005, CSP enforced (bypassCSP=false)",
+ "capturedAt": "2026-12-09T18:41:55.528Z",
+ "soldOutClass": "rounded-full whitespace-nowrap bg-white/90 px-2.5 py-1 text-[10px] font-black tracking-widest text-slate-500 uppercase ring-1 ring-slate-200",
+ "K2": {
+  "pass": true,
+  "rows": [
+   {
+    "key": "sw-390",
+    "badge": "Inayouzwa zaidi 124x23 L1",
+    "pill": "Imeisha 68x23 L1",
+    "pillRightVsCard": -85,
+    "badgeRightVsCard": -30,
+    "pillOnSecondRow": true,
+    "overlap": false,
+    "liveBadges": {
+     "count": 19,
+     "oneLine": 19,
+     "clipped": 0
+    },
+    "pass": true
+   },
+   {
+    "key": "sw-430",
+    "badge": "Inayouzwa zaidi 124x23 L1",
+    "pill": "Imeisha 68x23 L1",
+    "pillRightVsCard": -105,
+    "badgeRightVsCard": -50,
+    "pillOnSecondRow": true,
+    "overlap": false,
+    "liveBadges": {
+     "count": 19,
+     "oneLine": 19,
+     "clipped": 0
+    },
+    "pass": true
+   },
+   {
+    "key": "sw-768",
+    "badge": "Inayouzwa zaidi 124x23 L1",
+    "pill": "Imeisha 68x23 L1",
+    "pillRightVsCard": -140,
+    "badgeRightVsCard": -85,
+    "pillOnSecondRow": true,
+    "overlap": false,
+    "liveBadges": {
+     "count": 19,
+     "oneLine": 19,
+     "clipped": 0
+    },
+    "pass": true
+   },
+   {
+    "key": "en-390",
+    "badge": "Best Seller 94x23 L1",
+    "pill": "Sold out 78x23 L1",
+    "pillRightVsCard": -76,
+    "badgeRightVsCard": -60,
+    "pillOnSecondRow": true,
+    "overlap": false,
+    "liveBadges": {
+     "count": 19,
+     "oneLine": 19,
+     "clipped": 0
+    },
+    "pass": true
+   },
+   {
+    "key": "en-430",
+    "badge": "Best Seller 94x23 L1",
+    "pill": "Sold out 78x23 L1",
+    "pillRightVsCard": -96,
+    "badgeRightVsCard": -80,
+    "pillOnSecondRow": true,
+    "overlap": false,
+    "liveBadges": {
+     "count": 19,
+     "oneLine": 19,
+     "clipped": 0
+    },
+    "pass": true
+   },
+   {
+    "key": "en-768",
+    "badge": "Best Seller 94x23 L1",
+    "pill": "Sold out 78x23 L1",
+    "pillRightVsCard": -16,
+    "badgeRightVsCard": -115,
+    "pillOnSecondRow": false,
+    "overlap": false,
+    "liveBadges": {
+     "count": 19,
+     "oneLine": 19,
+     "clipped": 0
+    },
+    "pass": true
+   }
+  ],
+  "featuredSimulated": [
+   {
+    "key": "sw-390",
+    "text": "Imechaguliwa",
+    "w": 110,
+    "lines": 1,
+    "pctOfCard": 66
+   },
+   {
+    "key": "sw-430",
+    "text": "Imechaguliwa",
+    "w": 110,
+    "lines": 1,
+    "pctOfCard": 59
+   },
+   {
+    "key": "sw-768",
+    "text": "Imechaguliwa",
+    "w": 110,
+    "lines": 1,
+    "pctOfCard": 49
+   },
+   {
+    "key": "sw-1440",
+    "text": "Imechaguliwa",
+    "w": 110,
+    "lines": 1,
+    "pctOfCard": 43
+   },
+   {
+    "key": "en-390",
+    "text": "Featured",
+    "w": 79,
+    "lines": 1,
+    "pctOfCard": 47
+   },
+   {
+    "key": "en-430",
+    "text": "Featured",
+    "w": 79,
+    "lines": 1,
+    "pctOfCard": 42
+   },
+   {
+    "key": "en-768",
+    "text": "Featured",
+    "w": 79,
+    "lines": 1,
+    "pctOfCard": 35
+   },
+   {
+    "key": "en-1440",
+    "text": "Featured",
+    "w": 79,
+    "lines": 1,
+    "pctOfCard": 31
+   }
+  ]
+ },
+ "K3": {
+  "pass": true,
+  "rows": [
+   {
+    "key": "sw-390",
+    "tiles": 5,
+    "headingLines": [
+     2,
+     3,
+     3,
+     2,
+     2
+    ],
+    "overlaps": [],
+    "pass": true
+   },
+   {
+    "key": "sw-430",
+    "tiles": 5,
+    "headingLines": [
+     2,
+     2,
+     3,
+     2,
+     2
+    ],
+    "overlaps": [],
+    "pass": true
+   },
+   {
+    "key": "sw-768",
+    "tiles": 5,
+    "headingLines": [
+     1,
+     2,
+     2,
+     1,
+     2
+    ],
+    "overlaps": [],
+    "pass": true
+   },
+   {
+    "key": "sw-1440",
+    "tiles": 5,
+    "headingLines": [
+     2,
+     3,
+     3,
+     2,
+     2
+    ],
+    "overlaps": [],
+    "pass": true
+   },
+   {
+    "key": "en-390",
+    "tiles": 5,
+    "headingLines": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "overlaps": [],
+    "pass": true
+   },
+   {
+    "key": "en-430",
+    "tiles": 5,
+    "headingLines": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "overlaps": [],
+    "pass": true
+   },
+   {
+    "key": "en-768",
+    "tiles": 5,
+    "headingLines": [
+     2,
+     2,
+     2,
+     2,
+     1
+    ],
+    "overlaps": [],
+    "pass": true
+   },
+   {
+    "key": "en-1440",
+    "tiles": 5,
+    "headingLines": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "overlaps": [],
+    "pass": true
+   }
+  ]
+ },
+ "K4": {
+  "filters": [
+   "?category=housekeeping",
+   "?category=laundry-care",
+   "?category=personal-care",
+   "?category=vehicle-care",
+   "?category=washroom-and-surface-care",
+   "?need=kitchen"
+  ],
+  "normal": {
+   "cases": 24,
+   "settledVisible": 24,
+   "visibleInFirstStripFrame": 24
+  },
+  "throttled": {
+   "cases": 4,
+   "settledVisible": 4,
+   "visibleInFirstStripFrame": 4,
+   "stripAfterFcpMs": [
+    42,
+    40,
+    5,
+    74
+   ]
+  },
+  "pageScrolled": 0,
+  "examples": [
+   {
+    "case": "en-390 /shop?need=kitchen",
+    "active": "Kitchen",
+    "activeSpan": "262-350 of 351",
+    "scrollLeft": 581
+   },
+   {
+    "case": "en-430 /shop?need=kitchen",
+    "active": "Kitchen",
+    "activeSpan": "302-390 of 391",
+    "scrollLeft": 541
+   },
+   {
+    "case": "sw-390 /sw/shop?need=kitchen",
+    "active": "Jikoni",
+    "activeSpan": "275-350 of 351",
+    "scrollLeft": 568
+   },
+   {
+    "case": "sw-430 /sw/shop?need=kitchen",
+    "active": "Jikoni",
+    "activeSpan": "315-390 of 391",
+    "scrollLeft": 528
+   }
+  ],
+  "pass": true
+ },
+ "homeRegressionScan": [
+  {
+   "key": "sw-390",
+   "overflowX": false,
+   "unexpectedClipped": [],
+   "changes": []
+  },
+  {
+   "key": "sw-430",
+   "overflowX": false,
+   "unexpectedClipped": [],
+   "changes": "no UX-02 baseline"
+  },
+  {
+   "key": "sw-768",
+   "overflowX": false,
+   "unexpectedClipped": [],
+   "changes": []
+  },
+  {
+   "key": "sw-1440",
+   "overflowX": false,
+   "unexpectedClipped": [],
+   "changes": []
+  },
+  {
+   "key": "en-390",
+   "overflowX": false,
+   "unexpectedClipped": [],
+   "changes": []
+  },
+  {
+   "key": "en-430",
+   "overflowX": false,
+   "unexpectedClipped": [],
+   "changes": "no UX-02 baseline"
+  },
+  {
+   "key": "en-768",
+   "overflowX": false,
+   "unexpectedClipped": [],
+   "changes": "no UX-02 baseline"
+  },
+  {
+   "key": "en-1440",
+   "overflowX": false,
+   "unexpectedClipped": [],
+   "changes": []
+  }
+ ],
+ "errors": {
+  "capture": {},
+  "extra": {},
+  "tabs": {}
+ },
+ "react418Mentions": 0,
+ "images": [
+  "img/sw-390-home-needs.jpg 43KB",
+  "img/sw-390-SIMULATED-badge-soldout.jpg 6KB",
+  "img/sw-390-shop-kitchen.jpg 38KB",
+  "img/en-390-home-needs.jpg 42KB"
+ ]
+}

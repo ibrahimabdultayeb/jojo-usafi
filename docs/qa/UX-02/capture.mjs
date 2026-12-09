@@ -6,23 +6,37 @@
 import { chromium } from "playwright";
 import sharp from "sharp";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+// UX-02b opt-in settings (defaults reproduce the UX-02 run):
+//   UX02_OUT=<folder>        write measurements.json and img/ there instead of docs/qa/UX-02/
+//   UX02_PLAN="sw:390,430,768;en:390,430"   locales and widths
+//   UX02_SHOTS=a.jpg,b.jpg   only write these image names (all measurements still taken)
+//   UX02_BYPASS_CSP=0        enforce the app CSP (production server; dev needs the bypass)
+const HERE = dirname(fileURLToPath(import.meta.url));
 const BASE = process.env.UX02_BASE ?? "http://localhost:3005";
-const OUT = dirname(fileURLToPath(import.meta.url));
+const OUT = process.env.UX02_OUT ? resolve(process.env.UX02_OUT) : HERE;
 const IMG = join(OUT, "img");
 mkdirSync(IMG, { recursive: true });
 const MAX_IMG = 300 * 1024;
-const H = { 390: 844, 768: 1024, 1440: 900 };
-const PLAN = { sw: [390, 768, 1440], en: [390, 1440] };
+const H = { 390: 844, 430: 932, 768: 1024, 1440: 900 };
+const PLAN = process.env.UX02_PLAN
+  ? Object.fromEntries(process.env.UX02_PLAN.split(";").map((p) => { const [loc, ws] = p.split(":"); return [loc.trim(), ws.split(",").map(Number)]; }))
+  : { sw: [390, 768, 1440], en: [390, 1440] };
+const SHOTS = process.env.UX02_SHOTS ? new Set(process.env.UX02_SHOTS.split(",").filter(Boolean)) : null;
+const BYPASS = process.env.UX02_BYPASS_CSP !== "0";
+// The sold-out pill's real class string, read from source so the simulation tracks the component.
+const SOLD_OUT_CLASS = readFileSync(join(HERE, "..", "..", "..", "src", "components", "product", "ProductCard.tsx"), "utf8")
+  .match(/!product\.inStock && \(\s*<span className="([^"]+)"/)?.[1];
 const pre = (loc) => (loc === "sw" ? "/sw" : "");
 // UX02_ONLY=sw-768 re-captures one locale/width and merges it into the existing measurements.json.
 const ONLY = process.env.UX02_ONLY ?? "";
-const out = { base: BASE, capturedAt: new Date().toISOString(), bypassCSP: true, images: [], pages: {} };
+const out = { base: BASE, capturedAt: new Date().toISOString(), bypassCSP: BYPASS, soldOutClass: SOLD_OUT_CLASS, images: [], pages: {} };
 
 /** Element/region screenshot -> JPEG q72 (mozjpeg), shortened until it is under 300 KB. */
 async function shot(page, name, { selector, maxScreens = 1.5 } = {}) {
+  if (SHOTS && !SHOTS.has(name)) return null;
   const vw = page.viewportSize();
   let box;
   if (selector) {
@@ -32,6 +46,8 @@ async function shot(page, name, { selector, maxScreens = 1.5 } = {}) {
     await page.waitForTimeout(500);
     const b = await el.evaluate((e) => { const r = e.getBoundingClientRect(); return { y: r.top + scrollY, h: r.height }; });
     box = { x: 0, y: Math.max(0, Math.round(b.y)), width: vw.width, height: Math.round(b.h) };
+    // At scroll 0 the sticky header sits at the page top, not over this region (UX-02 artefact).
+    await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(250);
   } else box = { x: 0, y: 0, width: vw.width, height: Math.round(vw.height * maxScreens) };
   box.height = Math.min(box.height, Math.round(vw.height * maxScreens));
   let buf;
@@ -135,7 +151,7 @@ const badges = (page) => page.evaluate(() => {
  * (ProductCard.tsx:50-53 classes, dictionary product.soldOut), measure, then swap the badge
  * text to the Featured label (labels.ts) and measure. Restores the card afterwards.
  */
-const simulateBadges = (page, labels) => page.evaluate(({ soldOut, featured }) => {
+const simulateBadges = (page, labels) => page.evaluate(({ soldOut, featured, cls }) => {
   const lines = (el) => { const r = document.createRange(); r.selectNodeContents(el); return new Set([...r.getClientRects()].filter((q) => q.width > 1).map((q) => Math.round(q.top))).size; };
   const art = [...document.querySelectorAll("main article")].find((a) => a.querySelector(":scope > div.pointer-events-none > span")?.textContent.trim());
   if (!art) return null;
@@ -143,12 +159,15 @@ const simulateBadges = (page, labels) => page.evaluate(({ soldOut, featured }) =
   const row = art.querySelector(":scope > div.pointer-events-none"), badge = row.querySelector(":scope > span");
   const original = badge.textContent;
   const pill = document.createElement("span");
-  pill.className = "rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-black tracking-widest text-slate-500 uppercase ring-1 ring-slate-200";
+  pill.className = cls ?? "rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-black tracking-widest text-slate-500 uppercase ring-1 ring-slate-200";
   pill.textContent = soldOut;
   row.appendChild(pill);
   const ab = art.getBoundingClientRect(), bb = badge.getBoundingClientRect(), pb = pill.getBoundingClientRect(), rb = row.getBoundingClientRect();
   const withSoldOut = { badge: { text: original, w: Math.round(bb.width), h: Math.round(bb.height), lines: lines(badge) }, pill: { text: soldOut, w: Math.round(pb.width), h: Math.round(pb.height), lines: lines(pill) },
-    rowW: Math.round(rb.width), pillRightPastCard: Math.round(pb.right - ab.right), pillPastRow: Math.round(pb.right - rb.right), overlap: pb.left < bb.right - 0.5 };
+    rowW: Math.round(rb.width), pillRightPastCard: Math.round(pb.right - ab.right), pillPastRow: Math.round(pb.right - rb.right),
+    // Overlap needs both axes: with flex-wrap the pill may sit on a second row.
+    overlap: pb.left < bb.right - 0.5 && pb.right > bb.left + 0.5 && pb.top < bb.bottom - 0.5 && pb.bottom > bb.top + 0.5,
+    pillWrappedToSecondRow: pb.top >= bb.bottom - 0.5, badgeRightPastCard: Math.round(bb.right - ab.right) };
   const result = { simulated: true, withSoldOut }; // the pill stays for the card screenshot; the page is reloaded next
   badge.textContent = featured;
   const fb = badge.getBoundingClientRect();
@@ -169,15 +188,17 @@ const kitchen = (page) => page.evaluate(() => {
 const browser = await chromium.launch();
 try {
   // Warm the dev compiler.
-  { const p = await (await browser.newContext({ bypassCSP: true })).newPage(); for (const r of ["/", "/sw", "/shop", "/sw/shop"]) await p.goto(BASE + r, { timeout: 180_000 }).catch(() => {}); await p.close(); }
+  { const p = await (await browser.newContext({ bypassCSP: BYPASS })).newPage(); for (const r of ["/", "/sw", "/shop", "/sw/shop"]) await p.goto(BASE + r, { timeout: 180_000 }).catch(() => {}); await p.close(); }
   let slug = null;
   for (const loc of ["sw", "en"]) for (const w of PLAN[loc]) {
     if (ONLY && ONLY !== `${loc}-${w}`) continue;
     if (ONLY && !slug) slug = JSON.parse(readFileSync(join(OUT, "measurements.json"), "utf8")).pages["sw-390"]?.productSlug ?? null;
-    const ctx = await browser.newContext({ viewport: { width: w, height: H[w] }, deviceScaleFactor: 1, bypassCSP: true });
+    const ctx = await browser.newContext({ viewport: { width: w, height: H[w] }, deviceScaleFactor: 1, bypassCSP: BYPASS });
     await ctx.addInitScript((l) => { try { localStorage.setItem("jojo-usafi.locale.v1", l); } catch {} }, loc);
     const page = await ctx.newPage();
-    const errors = []; page.on("pageerror", (e) => errors.push(`${new URL(page.url()).pathname}: ${String(e).slice(0, 140)}`));
+    const errors = []; page.on("pageerror", (e) => errors.push(`${new URL(page.url()).pathname}${new URL(page.url()).search}: ${String(e).slice(0, 140)}`));
+    // React hydration mismatch (#418) may surface as a console error rather than a pageerror.
+    page.on("console", (m) => { if (m.type() === "error" && /#418|hydrat/i.test(m.text())) errors.push(`console ${new URL(page.url()).pathname}${new URL(page.url()).search}: ${m.text().slice(0, 140)}`); });
     const key = `${loc}-${w}`, rec = (out.pages[key] = { errors });
     const go = async (path) => { await page.goto(BASE + pre(loc) + path, { waitUntil: "domcontentloaded", timeout: 120_000 }); await settle(page); };
 
@@ -189,8 +210,8 @@ try {
     await go("/shop"); await revealAll(page);
     rec.shop = { layout: await layout(page), kitchen: await kitchen(page), badges: await badges(page), texts: await texts(page), shots: [await shot(page, `${key}-shop.jpg`)] };
     // Simulation runs after the real capture; the page is reloaded before anything else is measured.
-    rec.badgeSimulation = await simulateBadges(page, loc === "sw" ? { soldOut: "Imeisha", featured: "Imechaguliwa" } : { soldOut: "Sold out", featured: "Featured" });
-    if (rec.badgeSimulation && w === 390) {
+    rec.badgeSimulation = await simulateBadges(page, { ...(loc === "sw" ? { soldOut: "Imeisha", featured: "Imechaguliwa" } : { soldOut: "Sold out", featured: "Featured" }), cls: SOLD_OUT_CLASS });
+    if (rec.badgeSimulation && w === 390 && (!SHOTS || SHOTS.has(`${key}-SIMULATED-badge-soldout.jpg`))) {
       const card = page.locator("[data-ux02-sim]");
       await card.scrollIntoViewIfNeeded(); await page.waitForTimeout(300);
       const png = await card.screenshot();
