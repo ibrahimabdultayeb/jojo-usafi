@@ -12,10 +12,14 @@ import type { ProductBadge } from "./types";
  * Product names are NOT here and are never translated: they are Product Master
  * data, shown as written (docs/I18N.md).
  *
- * KISWAHILI WORDING — FOR REVIEW (CONTENT-02). Both are singular forms derived
- * from wording already approved elsewhere, because a badge sits on ONE product:
- *   bestSeller  "Inayouzwa zaidi" ← plural "Zinazouzwa zaidi" (dictionary home.bestSellers)
+ * KISWAHILI WORDING — REVIEWED IN CONTENT-08, at the Owner's request, as a
+ * TEAM review in place of an external native speaker (not a native sign-off).
+ * Both kept unchanged. They are singular forms, because a badge sits on ONE
+ * product, and match the site's other wording for the same concept:
+ *   bestSeller  "Inayouzwa zaidi" ← plural "Zinazouzwa zaidi" (home.bestSellers,
+ *                                   and since CONTENT-08 the sort shop.sortFeatured)
  *   featured    "Imechaguliwa"    ← "Bidhaa zilizochaguliwa" (showroom-copy featured)
+ * Glossary and reasons: docs/qa/CONTENT-08/kiswahili-review.md.
  * Change them here only; `npm run i18n:check` covers this module.
  */
 
