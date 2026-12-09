@@ -9,7 +9,7 @@ import { Button } from "./ui";
 export function CatalogueForbidden({ signedOut = false }: { signedOut?: boolean }) {
   const { t } = useLocale();
   const copy = t.adminCatalogue;
-  return <AdminState icon="package" title={signedOut ? copy.signedOutTitle : copy.forbiddenTitle} body={signedOut ? copy.signedOutBody : copy.forbiddenBody}
+  return <AdminState icon="shield" title={signedOut ? copy.signedOutTitle : copy.forbiddenTitle} body={signedOut ? copy.signedOutBody : copy.forbiddenBody}
     action={<Link href={signedOut ? "/admin/sign-in" : "/admin"} className="admin-link-button admin-link-secondary">{signedOut ? copy.signIn : copy.back}</Link>}/>;
 }
 
