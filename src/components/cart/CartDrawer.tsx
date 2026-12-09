@@ -29,7 +29,7 @@ export function CartDrawer() {
             type="button"
             onClick={closeCart}
             aria-label={t.cart.closeCart}
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200"
+            className="instant-action flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200"
           >
             <Icon name="close" className="h-5 w-5" />
           </button>
@@ -91,7 +91,7 @@ export function CartDrawer() {
                           type="button"
                           onClick={() => setQuantity(product.sku, quantity - 1)}
                           aria-label={fill(t.product.reduceAria, { name })}
-                          className="flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                          className="instant-action flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <Icon name={quantity === 1 ? "trash" : "minus"} className="h-3.5 w-3.5" />
                         </button>
@@ -103,7 +103,7 @@ export function CartDrawer() {
                           onClick={() => add(product.sku)}
                           disabled={quantity >= cartQuantityLimit(product)}
                           aria-label={fill(t.product.increaseAria, { name })}
-                          className="flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                          className="instant-action flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <Icon name="plus" className="h-3.5 w-3.5" />
                         </button>
@@ -118,7 +118,7 @@ export function CartDrawer() {
                     type="button"
                     onClick={() => remove(product.sku)}
                     aria-label={fill(t.product.removeAria, { name })}
-                    className="absolute right-0 top-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-600"
+                    className="instant-action absolute right-0 top-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-600"
                   >
                     <Icon name="close" className="h-4 w-4" />
                   </button>

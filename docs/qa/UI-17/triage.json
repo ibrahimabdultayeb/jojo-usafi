@@ -1,0 +1,26 @@
+[
+  {
+    "locale": "en",
+    "recoveryPassed": true,
+    "qaFirstMatchHidden": true
+  },
+  {
+    "locale": "en",
+    "quantity": {
+      "inputToFeedback": 13.299999997019768,
+      "automationToFeedback": 946.4000000059605
+    }
+  },
+  {
+    "locale": "sw",
+    "recoveryPassed": true,
+    "qaFirstMatchHidden": true
+  },
+  {
+    "locale": "sw",
+    "quantity": {
+      "inputToFeedback": 14.5,
+      "automationToFeedback": 931.3999999910593
+    }
+  }
+]

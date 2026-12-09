@@ -38,7 +38,7 @@ export function AddToCartControl({ product }: { product: Product }) {
         onClick={() => add(product.sku)}
         disabled={!hydrated || quantity >= cartQuantityLimit(product)} aria-busy={!hydrated}
         aria-label={fill(t.product.addAria, { name })}
-        className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white shadow-sm transition-colors hover:bg-brand-600"
+        className="instant-action ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white shadow-sm transition-colors hover:bg-brand-600"
       >
         {!hydrated ? <Spinner /> : <Icon name="plus" className="h-4 w-4" />}
       </button>
@@ -51,7 +51,7 @@ export function AddToCartControl({ product }: { product: Product }) {
         type="button"
         onClick={() => setQuantity(product.sku, quantity - 1)}
         aria-label={fill(t.product.reduceAria, { name })}
-        className="flex h-full w-11 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
+        className="instant-action flex h-full w-11 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
       >
         <Icon name={quantity === 1 ? "trash" : "minus"} className="h-3.5 w-3.5" />
       </button>
@@ -63,7 +63,7 @@ export function AddToCartControl({ product }: { product: Product }) {
         onClick={() => add(product.sku)}
         disabled={!hydrated || quantity >= cartQuantityLimit(product)} aria-busy={!hydrated}
         aria-label={fill(t.product.increaseAria, { name })}
-        className="flex h-full w-11 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
+        className="instant-action flex h-full w-11 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
       >
         <Icon name="plus" className="h-3.5 w-3.5" />
       </button>
@@ -93,7 +93,7 @@ export function AddToCartButton({ product }: { product: Product }) {
         type="button"
         onClick={() => add(product.sku)}
         disabled={!hydrated || quantity >= cartQuantityLimit(product)} aria-busy={!hydrated}
-        className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 font-display text-base font-bold text-white shadow-lg transition-colors hover:bg-brand-600"
+        className="instant-action flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 font-display text-base font-bold text-white shadow-lg transition-colors hover:bg-brand-600"
       >
         <PendingContent pending={!hydrated}><Icon name="cart" className="h-5 w-5" />{t.product.addToCart}</PendingContent>
       </button>
@@ -107,7 +107,7 @@ export function AddToCartButton({ product }: { product: Product }) {
           type="button"
           onClick={() => setQuantity(product.sku, quantity - 1)}
           aria-label={fill(t.product.reduceAria, { name })}
-          className="flex h-full w-14 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
+          className="instant-action flex h-full w-14 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Icon name={quantity === 1 ? "trash" : "minus"} className="h-4 w-4" />
         </button>
@@ -122,7 +122,7 @@ export function AddToCartButton({ product }: { product: Product }) {
           onClick={() => add(product.sku)}
         disabled={!hydrated || quantity >= cartQuantityLimit(product)} aria-busy={!hydrated}
           aria-label={fill(t.product.increaseAria, { name })}
-          className="flex h-full w-14 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
+          className="instant-action flex h-full w-14 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {!hydrated ? <Spinner /> : <Icon name="plus" className="h-4 w-4" />}
         </button>
@@ -130,7 +130,7 @@ export function AddToCartButton({ product }: { product: Product }) {
       <button
         type="button"
         onClick={openCart}
-        className="flex h-14 shrink-0 items-center justify-center gap-2 rounded-full bg-slate-900 px-6 font-display text-base font-bold text-white transition-colors hover:bg-brand-600"
+        className="instant-action flex h-14 shrink-0 items-center justify-center gap-2 rounded-full bg-slate-900 px-6 font-display text-base font-bold text-white transition-colors hover:bg-brand-600"
       >
         {t.product.viewCart}
       </button>

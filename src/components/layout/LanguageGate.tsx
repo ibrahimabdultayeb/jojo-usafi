@@ -132,7 +132,7 @@ export function LanguageGate() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="language-chooser-title"
-        className="rise relative w-full max-w-md rounded-[2rem] bg-white p-6 shadow-2xl sm:p-8"
+        className="fade-in relative w-full max-w-md rounded-[2rem] bg-white p-6 shadow-2xl sm:p-8"
       >
         <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 font-display text-xl font-black text-brand-700">
           J
@@ -157,7 +157,7 @@ export function LanguageGate() {
               lang={option}
               onClick={() => choose(option)}
               disabled={Boolean(changing)} aria-busy={changing === option}
-              className="flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border-2 border-slate-200 px-5 text-left transition-colors hover:border-brand-500 hover:bg-brand-50"
+              className="instant-action flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border-2 border-slate-200 px-5 text-left transition-colors hover:border-brand-500 hover:bg-brand-50"
             >
               <PendingContent pending={changing === option} spread><span>
                 <span className="block font-display text-base font-bold text-slate-900">
