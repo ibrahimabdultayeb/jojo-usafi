@@ -15,7 +15,8 @@ const result = { schema: 1, timestamp: new Date().toISOString(), commit: execFil
   methodology: '50ms snapshots; completion = expected assertion plus 500ms request/semantic quiet, max 12s; loaders resampled 3.1s later. Timing is browser automation observation, not paint instrumentation. CLS excludes recent input; raw shift also retained. Repeated product cards inventoried, representative controls exercised.',
   actions: [], inventory: [], links: [], blocked: [], ratings: [], fatal: [] };
 await mkdir(out,{recursive:true});
-const persist = () => writeFile(resolve(out,'results.json'), JSON.stringify(result,null,2)+'\n');
+let saving=Promise.resolve();
+const persist = () => { const data=JSON.stringify(result,null,2)+'\n'; saving=saving.then(()=>writeFile(resolve(out,'results.json'),data));return saving; };
 // Allow only the reviewed, STABLE quote RPC through its exact generated action ID.
 // Source changes fail closed until this audit allowlist is reviewed again.
 const reviewed = {
@@ -47,7 +48,7 @@ function snapshot() {
       contentOffset:{x:Math.round(r.x+r.width/2-p.x-p.width/2),y:Math.round(r.y+r.height/2-p.y-p.height/2)},
       hostTag:parent.tagName, animating:el.getAnimations({subtree:true}).some(a=>a.playState==='running')};
   });
-  return {url:location.pathname+location.search,text:document.body.innerText.slice(0,18000),
+  return {timeOrigin:performance.timeOrigin,motion:[...document.querySelectorAll('dialog,.slide-over-panel')].map(el=>[el.getAttribute('data-entered'),getComputedStyle(el).transform]),url:location.pathname+location.search,text:document.body.innerText.slice(0,18000),
     fields:[...document.querySelectorAll('input:not([type=hidden]),textarea,select')].map(el=>({name:el.name,value:el.value,checked:el.checked})),
     states:[...document.querySelectorAll('[aria-expanded],[aria-checked],[aria-selected],[aria-busy]')].map(el=>[brief(el),el.getAttribute('aria-expanded'),el.getAttribute('aria-checked'),el.getAttribute('aria-selected'),el.getAttribute('aria-busy')]),
     cart:localStorage.getItem('jojo-usafi.cart.v1'),focus:brief(document.activeElement),focusTag:document.activeElement?.tagName,
@@ -56,9 +57,8 @@ function snapshot() {
     horizontalOverflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),loaders,
     heading:[...document.querySelectorAll('h1')].map(brief)};
 }
-const fingerprint = s => JSON.stringify([s.url,s.text,s.fields,s.states,s.cart,s.dialog,s.focus]);
-try {
-for (const width of widths) for (const locale of locales) {
+const fingerprint = s => JSON.stringify([s.url,s.text,s.fields,s.states,s.cart,s.dialog,s.focus,s.motion]);
+async function run(width,locale) {
   const context = await browser.newContext({viewport:{width,height:900},reducedMotion:'no-preference',serviceWorkers:'block'});
   await context.addInitScript(monitor);
   const page = await context.newPage();
@@ -107,27 +107,31 @@ for (const width of widths) for (const locale of locales) {
     await page.waitForTimeout(3100);
     actual=await snap().catch(()=>actual);
     const flags=[];
+    const offCentre=loaderSamples.flatMap(s=>s.loaders).filter(l=>l.hostTag==='BUTTON' && Math.hypot(l.contentOffset.x,l.contentOffset.y)>12);
+    if(offCentre.length) flags.push('P2 button loader off-centre -> UI-15');
     if(exception || !asserted) flags.push('P1 expected reaction failed');
     const stuck=actual?.loaders.filter(l=>l.animating)||[];
     if(stuck.length) flags.push('P1 loader animating 3s after settle -> UI-15');
     if(first===null || first>300) flags.push('P2 feedback absent or over 300ms');
-    if(actual && initial && actual.cls-initial.cls>0.1) flags.push('P2 CLS > 0.1');
+    const clsDelta=Math.max(0,(actual?.cls||0)-(actual?.timeOrigin===initial?.timeOrigin?initial?.cls||0:0));
+    if(clsDelta>0.1) flags.push('P2 CLS > 0.1');
     if(actual?.horizontalOverflow>1) flags.push('P2 horizontal overflow');
     if(actual?.dialog && !actual.focusInDialog) flags.push('P2 focus outside modal');
     if(actual && initial && !scrollExpected && Math.abs(actual.scroll.y-initial.scroll.y)>150) flags.push('P2 scroll moved >150px (review auto-scroll)');
     const row={id:result.actions.length+1,locale,width,flow,action:name,expected,passed:asserted&&!exception,
       firstFeedbackMs:first,completionMs:complete,completionTimedOut:complete===null,exception,
       before:initial?{url:initial.url,cart:initial.cart,focus:initial.focus,scroll:initial.scroll}:null,
-      actual,loaderSamples,loaderClears:!actual?.loaders.length,stuckLoaders:stuck,cls:Math.max(0,(actual?.cls||0)-(initial?.cls||0)),
+      actual,loaderSamples,loaderClears:!actual?.loaders.length,stuckLoaders:stuck,cls:clsDelta,
       rawLayoutShift:Math.max(0,(actual?.rawShift||0)-(initial?.rawShift||0)),
       consoleErrors:errors.slice(e0),failedRequests:failed.slice(f0),httpErrors:http.slice(h0),blockedRequests:result.blocked.slice(b0),
       rapidDoubleActivation:double?'Two pointer activations; compare before/actual cart and reaction':'not exercised for this action',flags};
     result.actions.push(row);
     console.log(JSON.stringify({id:row.id,locale,width,action:name,passed:row.passed,flags}));
     if(flags.some(f=>f.startsWith('P1')) && pictures<6) {
+      const shotNumber=++pictures;
       let buffer=await page.screenshot({type:'jpeg',quality:40,fullPage:false});
       if(buffer.length>150000) buffer=await page.screenshot({type:'jpeg',quality:20,fullPage:false});
-      if(buffer.length<150000){const name='finding-'+String(++pictures)+'.jpg';await writeFile(resolve(out,name),buffer);row.screenshot=name;}
+      if(buffer.length<150000){const name='finding-'+String(shotNumber)+'.jpg';await writeFile(resolve(out,name),buffer);row.screenshot=name;}
     }
     await persist();
     return row;
@@ -143,6 +147,7 @@ for (const width of widths) for (const locale of locales) {
       const u=new URL(el.href,page.url());
       if(u.origin!==base.origin || !/^\/(sw\/?)?(shop|product\/[^/]+|cart|checkout|contact|track-order)?$/.test(u.pathname)) continue;
       if(!checkedLinks.has(u.href)) {
+        checkedLinks.set(u.href,null);
         const response=await context.request.get(u.href,{timeout:15000,maxRedirects:0}).catch(()=>null);
         const record={url:safeURL(u.href),status:response?.status()||0};
         checkedLinks.set(u.href,record);result.links.push(record);
@@ -236,8 +241,10 @@ for (const width of widths) for (const locale of locales) {
   await action('navigation and back','keyboard Tab reduced motion','Keyboard focus reaches an interactive control',()=>page.keyboard.press('Tab'),s=>['A','BUTTON','INPUT'].includes(s.focusTag));
   await context.close();
 }
-} catch(error) { result.fatal.push(error.message); process.exitCode=1; }
-finally {
+try {
+ const runs=await Promise.allSettled(widths.flatMap(width=>locales.map(locale=>run(width,locale))));
+ for(const r of runs) if(r.status==='rejected'){result.fatal.push(r.reason.message);process.exitCode=1;}
+} finally {
   await browser.close();
   const flows=['browse','product','add to cart','cart edit','checkout form','language switch','navigation and back','search/filter/sort','404','track order'];
   result.ratings=flows.map(flow=>{
@@ -249,5 +256,6 @@ finally {
   });
   result.overall=Number((result.ratings.filter(r=>r.score!==null).reduce((n,r)=>n+r.score,0)/result.ratings.filter(r=>r.score!==null).length).toFixed(1));
   await persist();
+  await (await import('./report.mjs')).writeReport(result,out);
   console.log(JSON.stringify({overall:result.overall,ratings:result.ratings,fatal:result.fatal}));
 }
