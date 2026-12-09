@@ -2,6 +2,7 @@ import { unstable_cache } from "next/cache";
 import { getPublicSupabase, publicStorageUrl } from "@/lib/supabase/public";
 import type { Brand, Catalogue, Category, Product, ProductBadge, Tone } from "./types";
 import { productName } from "./format";
+import { cataloguePriceFields } from "@/lib/commerce/price";
 
 export { productName, sortProducts, searchProducts, type SortKey } from "./format";
 
@@ -110,7 +111,7 @@ const loadCatalogue = unstable_cache(
       packSize: row.pack_size_label ?? "",
       packType: (row.pack_type ?? "bottle") as Product["packType"],
       sizeRank: row.size_rank ?? 0,
-      price: row.price_tzs!,
+      ...cataloguePriceFields(row),
       offerPrice: row.offer_price_tzs,
       ean: null,
       itf14: null,
