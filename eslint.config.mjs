@@ -14,6 +14,11 @@ const eslintConfig = [
     ignores: [".next/**", "node_modules/**", "preview/**", ".claude/**", "next-env.d.ts"],
   },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  {
+    // Standalone Vite QA fixtures do not mount a Next router.
+    files: ["docs/qa/**/fixture.tsx"],
+    rules: { "@next/next/no-html-link-for-pages": "off" },
+  },
 ];
 
 export default eslintConfig;

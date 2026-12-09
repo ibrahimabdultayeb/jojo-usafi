@@ -397,10 +397,24 @@ export const sw: Dictionary = {
   },
 
   notFound: {
-    title: "Ukurasa haukupatikana",
-    body: "Ukurasa huo umehamishwa au haujawahi kuwepo. Lakini rafu bado ipo.",
-    cta: "Vinjari bidhaa zote",
-  },
+  "title": "Ukurasa haukupatikana",
+  "body": "Huenda kiungo kimebadilika. Tafuta unachohitaji hapa.",
+  "cta": "Rudi dukani"
+},
+  recovery: {
+  "pause": "Subiri kidogo",
+  "title": "Ukurasa haujapakia",
+  "body": "Jaribu tena, au rudi mwanzo kuendelea kununua.",
+  "retry": "Jaribu tena",
+  "home": "Rudi mwanzo",
+  "contact": "Unahitaji msaada? Wasiliana nasi",
+  "browse": "Tafuta bidhaa unazohitaji",
+  "adminTitle": "Ukurasa haujapakia",
+  "adminBody": "Jaribu tena kupakia taarifa za sasa.",
+  "adminMissingTitle": "Ukurasa haukupatikana",
+  "adminMissingBody": "Huenda kiungo kimepitwa na wakati au taarifa hizi hazipo tena.",
+  "adminHome": "Rudi muhtasari"
+},
 
   support: {
     ariaLabel: "Ongea na huduma kwa wateja ya Jojo Usafi kwenye WhatsApp",

@@ -1,6 +1,6 @@
 // Read-only initial-HTML checks against a local production server; no database writes.
 import assert from "node:assert/strict";
-const base = "http://localhost:3014";
+const base = process.env.SEO03_BASE ?? "http://localhost:3014";
 const slug = "multix-multipurpose-detergent-lemon-fresh-5lt";
 const nonce = Date.now();
 for (const [agent, ua] of [["browser", "Mozilla/5.0 Chrome/131.0.0.0 Safari/537.36"], ["Googlebot", "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"]]) {

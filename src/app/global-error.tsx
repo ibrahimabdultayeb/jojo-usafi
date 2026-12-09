@@ -1,17 +1,39 @@
 "use client";
-
-import { useState } from "react";
+import Link from "next/link";
+import { useSyncExternalStore, useTransition } from "react";
 import LatticeLoader from "@/components/ui/LatticeLoader";
+import { RecoverySurface } from "@/components/ui/RecoverySurface";
+import { getDictionary } from "@/lib/i18n";
+import "./globals.css";
+import "@/views/showroom.css";
 
-/** Root-layout failures cannot use the catalogue, session or their providers. */
-export default function GlobalError() {
-  const [reloading, setReloading] = useState(false);
-  return <html lang="en"><body style={{ margin:0,background:"#0c1727",color:"#e8eef8",fontFamily:"system-ui,sans-serif" }}>
-    <main style={{minHeight:"100dvh",boxSizing:"border-box",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:24,textAlign:"center",gap:20}}>
-      <strong style={{fontSize:18,color:"#8abaff"}}>JOJO USAFI</strong>
-      <h1 style={{fontSize:32,margin:0}}>We couldn’t load this page</h1>
-      <p role="alert" style={{maxWidth:440,lineHeight:1.7,color:"#afbed1",margin:0}}>The service may be temporarily unavailable. Reload to try again.</p>
-      <button disabled={reloading} aria-busy={reloading} onClick={() => { setReloading(true); window.location.reload(); }} style={{display:"inline-flex",alignItems:"center",gap:10,minHeight:48,padding:"12px 28px",border:0,borderRadius:12,background:"#276bce",color:"white",fontSize:16,fontWeight:700,cursor:"pointer"}}>{reloading && <LatticeLoader decorative showTimer={false} cellSize={4} gap={1.5} shape="square" pattern="orbit"/>}{reloading ? "Reloading…" : "Reload page"}</button>
-    </main>
-  </body></html>;
+const subscribe = () => () => {};
+const readPath = () => window.location.pathname;
+const serverPath = () => "/";
+
+/** Root failures cannot depend on the catalogue, router or locale providers. */
+export default function GlobalError({ reset }: { reset: () => void }) {
+  const pathname = useSyncExternalStore(subscribe, readPath, serverPath);
+  const admin = pathname === "/admin" || pathname.startsWith("/admin/");
+  const locale = pathname === "/sw" || pathname.startsWith("/sw/") ? "sw" : "en";
+  const t = getDictionary(locale);
+  const [pending, startTransition] = useTransition();
+  const retry = <button className="recovery-primary" disabled={pending} aria-busy={pending} onClick={() => startTransition(reset)}>
+    {pending && <LatticeLoader decorative showTimer={false} cellSize={4} gap={1.5} shape="square" pattern="orbit"/>}
+    {pending ? t.common.loading : t.recovery.retry}
+  </button>;
+  return <html lang={locale}><head><title>{t.recovery.title} · Jojo Usafi</title><meta name="robots" content="noindex"/></head>
+    <body className="jojo-storefront" style={{ margin: 0, background: admin ? "#0c1727" : "#0a1b3d" }}>
+      <main style={{ minHeight: "100dvh" }}>
+        {admin ? <section className="recovery" style={{ background: "#0c1727" }} aria-labelledby="global-error-title">
+          <div className="recovery-wrap">
+            <p className="recovery-eyebrow">JOJO USAFI</p>
+            <h1 id="global-error-title">{t.recovery.adminTitle}</h1>
+            <p role="alert" className="recovery-body">{t.recovery.adminBody}</p>
+            <div className="recovery-actions">{retry}<Link className="recovery-secondary" href="/admin">{t.recovery.adminHome}</Link></div>
+          </div>
+        </section> : <RecoverySurface locale={locale} error action={retry}/>}
+      </main>
+    </body>
+  </html>;
 }
