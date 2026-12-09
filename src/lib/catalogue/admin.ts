@@ -3,21 +3,7 @@ import "server-only";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { publicStorageUrl } from "@/lib/supabase/public";
 
-/**
- * The catalogue as the admin dashboard needs to see it: real, and including the
- * products a shopper never sees.
- *
- * READ THROUGH THE CALLER'S OWN SESSION, deliberately — not the service role.
- * The ten dashboard screens are not yet behind a sign-in guard, so a privileged
- * read here would hand the shop's full price and stock list to anyone who typed
- * `/admin`. With the session client, Row Level Security answers: staff see all
- * 201 products, and anybody else sees the 95 that are already public. The page
- * says which of those happened rather than pretending.
- *
- * Stock, visibility, offer price and the blocked reasons are now REAL columns.
- * Until Build 07 they were invented in `src/mocks/admin/data.ts` because the
- * Product Master had nowhere to put them; the database does.
- */
+/** Staff-only catalogue, read through the caller session and database RLS. */
 
 export interface AdminCatalogueProduct {
   id: string;
@@ -63,19 +49,19 @@ export interface AdminCatalogue {
   totals: { all: number; visible: number; missingImage: number; suspicious: number };
 }
 
+export class CatalogueForbiddenError extends Error {
+  constructor() { super("Staff catalogue access required"); this.name = "CatalogueForbiddenError"; }
+}
+
 export async function getAdminCatalogue(): Promise<AdminCatalogue> {
   const supabase = await getServerSupabase();
 
-  // Asked first, because the answer decides which COLUMNS may even be named.
-  // `anon` holds a column-limited grant on `inventory` — product, location and
-  // `available`, never `on_hand` or `reserved` — so a query that asks for the
-  // shop's stock breakdown as a stranger is refused by PostgreSQL before any
-  // row is considered. Selecting them anyway would turn the boundary working
-  // correctly into a 500 page.
-  const { data: staffFlag } = await supabase.rpc("jojo_is_staff");
-  const isStaff = staffFlag === true;
-
-  const stockColumns = isStaff ? "on_hand, reserved, available" : "available";
+  const { data: staffFlag, error: identityError } = await supabase.rpc("jojo_is_staff");
+  if (identityError || (staffFlag !== true && staffFlag !== false)) {
+    throw new Error("Could not verify catalogue access");
+  }
+  if (!staffFlag) throw new CatalogueForbiddenError();
+  const stockColumns = "on_hand, reserved, available";
 
   const products = await supabase
     .from("products")
@@ -119,8 +105,8 @@ export async function getAdminCatalogue(): Promise<AdminCatalogue> {
       packSize: row.pack_size_label ?? "",
       price: row.price_tzs,
       offerPrice: row.offer_price_tzs,
-      // A non-staff reader is shown availability, which is all they may see.
-      stock: stockRow?.on_hand ?? stockRow?.available ?? 0,
+      // Only verified staff reach this mapping; no public availability fallback.
+      stock: stockRow?.on_hand ?? 0,
       reserved: stockRow?.reserved ?? 0,
       available: stockRow?.available ?? 0,
       lowStockThreshold: row.low_stock_threshold,
@@ -145,7 +131,7 @@ export async function getAdminCatalogue(): Promise<AdminCatalogue> {
 
   return {
     products: rows,
-    complete: isStaff,
+    complete: true,
     totals: {
       all: rows.length,
       visible: rows.filter((p) => p.visible).length,

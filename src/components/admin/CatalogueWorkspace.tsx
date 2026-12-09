@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "@/components/ui/LoadingLink";
 import { useMemo, useState } from "react";
 import type { AdminCatalogueProduct } from "@/lib/catalogue/admin";
-import { Badge, Button, EmptyState } from "./ui";
+import { Badge } from "./ui";
+import { CatalogueEmpty } from "./CatalogueStates";
 import { Icon } from "@/components/ui/Icon";
 import GlideSelect from "@/components/ui/GlideSelect";
 import { FilterTabs } from "@/components/ui/FilterTabs";
@@ -43,7 +44,7 @@ export function CatalogueWorkspace({ products, mode }: { products: AdminCatalogu
       {(term || brand || filter !== "all" || sort !== "name") && <button type="button" onClick={clearFilters}>Clear filters</button>}
     </div>
     <div className="inventory-results"><p className="admin-result-count" role="status">{rows.length} of {products.length} products</p>{!media && <span>Stock quantities in units</span>}</div>
-    {!rows.length ? <EmptyState icon="search" title={products.length ? "No products match" : "Your inventory is empty"} body={products.length ? "Try another search, brand or stock filter. Your other products are still available." : "Products and their available quantities will appear once your catalogue is connected."} action={products.length ? <Button variant="secondary" onClick={clearFilters}>Clear filters</Button> : undefined}/> :
+    {!rows.length ? <CatalogueEmpty mode={mode} filtered={products.length > 0} clear={clearFilters}/> :
       <AnimatedList as="ul" className="inventory-grid" resetKey={resetKey} label={media ? "Product photographs" : "Product inventory"}>
         {rows.map(product => {
           const empty = product.available <= 0;
