@@ -1,0 +1,102 @@
+{
+  "server": "http://localhost:3012",
+  "capturedAt": "2026-12-09T19:00:17.184Z",
+  "bypassCSP": false,
+  "rows": [
+    {
+      "key": "sw-390",
+      "K2": true,
+      "K3": true,
+      "badgeHeight": 19,
+      "pillHeight": 19,
+      "liveBadges": 19,
+      "tiles": 5
+    },
+    {
+      "key": "sw-430",
+      "K2": true,
+      "K3": true,
+      "badgeHeight": 19,
+      "pillHeight": 19,
+      "liveBadges": 19,
+      "tiles": 5
+    },
+    {
+      "key": "sw-768",
+      "K2": true,
+      "K3": true,
+      "badgeHeight": 23,
+      "pillHeight": 23,
+      "liveBadges": 19,
+      "tiles": 5
+    },
+    {
+      "key": "sw-1440",
+      "K2": true,
+      "K3": true,
+      "badgeHeight": 23,
+      "pillHeight": 23,
+      "liveBadges": 19,
+      "tiles": 5
+    },
+    {
+      "key": "en-390",
+      "K2": true,
+      "K3": true,
+      "badgeHeight": 19,
+      "pillHeight": 19,
+      "liveBadges": 19,
+      "tiles": 5
+    },
+    {
+      "key": "en-430",
+      "K2": true,
+      "K3": true,
+      "badgeHeight": 19,
+      "pillHeight": 19,
+      "liveBadges": 19,
+      "tiles": 5
+    },
+    {
+      "key": "en-768",
+      "K2": true,
+      "K3": true,
+      "badgeHeight": 23,
+      "pillHeight": 23,
+      "liveBadges": 19,
+      "tiles": 5
+    },
+    {
+      "key": "en-1440",
+      "K2": true,
+      "K3": true,
+      "badgeHeight": 23,
+      "pillHeight": 23,
+      "liveBadges": 19,
+      "tiles": 5
+    }
+  ],
+  "phoneAlignmentCases": 4,
+  "images": [
+    {
+      "file": "img/sw-390-home-needs.jpg",
+      "bytes": 43408,
+      "quality": 72
+    },
+    {
+      "file": "img/sw-390-SIMULATED-badge-soldout.jpg",
+      "bytes": 6349,
+      "quality": 72
+    },
+    {
+      "file": "img/en-390-home-needs.jpg",
+      "bytes": 43401,
+      "quality": 72
+    },
+    {
+      "file": "img/en-390-SIMULATED-badge-soldout.jpg",
+      "bytes": 6152,
+      "quality": 72
+    }
+  ]
+}

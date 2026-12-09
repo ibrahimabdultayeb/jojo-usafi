@@ -1,0 +1,446 @@
+[
+  {
+    "locale": "en",
+    "width": 390,
+    "rows": [
+      {
+        "title": "Wash, soften, hang, done.",
+        "tileTop": 1372.71875,
+        "height": 215,
+        "eyebrow": {
+          "top": 26,
+          "height": 14
+        },
+        "heading": {
+          "top": 55,
+          "height": 52.78125
+        },
+        "image": {
+          "top": 41.203125,
+          "height": 154.796875
+        },
+        "cta": {
+          "top": 179.5,
+          "height": 16.5
+        }
+      },
+      {
+        "title": "Dishwashing & degreasing",
+        "tileTop": 1599.71875,
+        "height": 272.890625,
+        "eyebrow": {
+          "top": 16,
+          "height": 25
+        },
+        "heading": {
+          "top": 51,
+          "height": 59.390625
+        },
+        "image": {
+          "top": 120.390625,
+          "height": 110
+        },
+        "cta": {
+          "top": 240.390625,
+          "height": 16.5
+        }
+      },
+      {
+        "title": "Toilets, tiles & surfaces",
+        "tileTop": 1599.71875,
+        "height": 272.890625,
+        "eyebrow": {
+          "top": 16,
+          "height": 25
+        },
+        "heading": {
+          "top": 51,
+          "height": 59.390625
+        },
+        "image": {
+          "top": 120.390625,
+          "height": 110
+        },
+        "cta": {
+          "top": 240.390625,
+          "height": 16.5
+        }
+      },
+      {
+        "title": "Floors, walls, everything",
+        "tileTop": 1884.609375,
+        "height": 272.890625,
+        "eyebrow": {
+          "top": 16,
+          "height": 25
+        },
+        "heading": {
+          "top": 51,
+          "height": 59.390625
+        },
+        "image": {
+          "top": 120.390625,
+          "height": 110
+        },
+        "cta": {
+          "top": 240.390625,
+          "height": 16.5
+        }
+      },
+      {
+        "title": "Handwash & hygiene",
+        "tileTop": 1884.609375,
+        "height": 272.890625,
+        "eyebrow": {
+          "top": 16,
+          "height": 25
+        },
+        "heading": {
+          "top": 51,
+          "height": 59.390625
+        },
+        "image": {
+          "top": 120.390625,
+          "height": 110
+        },
+        "cta": {
+          "top": 240.390625,
+          "height": 16.5
+        }
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "width": 430,
+    "rows": [
+      {
+        "title": "Wash, soften, hang, done.",
+        "tileTop": 1324.046875,
+        "height": 215,
+        "eyebrow": {
+          "top": 26,
+          "height": 14
+        },
+        "heading": {
+          "top": 55,
+          "height": 52.78125
+        },
+        "image": {
+          "top": 41.203125,
+          "height": 154.796875
+        },
+        "cta": {
+          "top": 179.5,
+          "height": 16.5
+        }
+      },
+      {
+        "title": "Dishwashing & degreasing",
+        "tileTop": 1551.046875,
+        "height": 272.890625,
+        "eyebrow": {
+          "top": 16,
+          "height": 25
+        },
+        "heading": {
+          "top": 51,
+          "height": 59.390625
+        },
+        "image": {
+          "top": 120.390625,
+          "height": 110
+        },
+        "cta": {
+          "top": 240.390625,
+          "height": 16.5
+        }
+      },
+      {
+        "title": "Toilets, tiles & surfaces",
+        "tileTop": 1551.046875,
+        "height": 272.890625,
+        "eyebrow": {
+          "top": 16,
+          "height": 25
+        },
+        "heading": {
+          "top": 51,
+          "height": 59.390625
+        },
+        "image": {
+          "top": 120.390625,
+          "height": 110
+        },
+        "cta": {
+          "top": 240.390625,
+          "height": 16.5
+        }
+      },
+      {
+        "title": "Floors, walls, everything",
+        "tileTop": 1835.9375,
+        "height": 272.890625,
+        "eyebrow": {
+          "top": 16,
+          "height": 25
+        },
+        "heading": {
+          "top": 51,
+          "height": 59.390625
+        },
+        "image": {
+          "top": 120.390625,
+          "height": 110
+        },
+        "cta": {
+          "top": 240.390625,
+          "height": 16.5
+        }
+      },
+      {
+        "title": "Handwash & hygiene",
+        "tileTop": 1835.9375,
+        "height": 272.890625,
+        "eyebrow": {
+          "top": 16,
+          "height": 25
+        },
+        "heading": {
+          "top": 51,
+          "height": 59.390625
+        },
+        "image": {
+          "top": 120.390625,
+          "height": 110
+        },
+        "cta": {
+          "top": 240.390625,
+          "height": 16.5
+        }
+      }
+    ]
+  },
+  {
+    "locale": "sw",
+    "width": 390,
+    "rows": [
+      {
+        "title": "Fua, lainisha, anika.",
+        "tileTop": 1314.71875,
+        "height": 215,
+        "eyebrow": {
+          "top": 26,
+          "height": 14
+        },
+        "heading": {
+          "top": 55,
+          "height": 52.78125
+        },
+        "image": {
+          "top": 41.203125,
+          "height": 154.796875
+        },
+        "cta": {
+          "top": 179.5,
+          "height": 16.5
+        }
+      },
+      {
+        "title": "Kuosha vyombo na kuondoa mafuta",
+        "tileTop": 1541.71875,
+        "height": 272.890625,
+        "eyebrow": {
+          "top": 16,
+          "height": 25
+        },
+        "heading": {
+          "top": 51,
+          "height": 59.390625
+        },
+        "image": {
+          "top": 120.390625,
+          "height": 110
+        },
+        "cta": {
+          "top": 240.390625,
+          "height": 16.5
+        }
+      },
+      {
+        "title": "Vyoo, vigae na sehemu mbalimbali",
+        "tileTop": 1541.71875,
+        "height": 272.890625,
+        "eyebrow": {
+          "top": 16,
+          "height": 25
+        },
+        "heading": {
+          "top": 51,
+          "height": 59.390625
+        },
+        "image": {
+          "top": 120.390625,
+          "height": 110
+        },
+        "cta": {
+          "top": 240.390625,
+          "height": 16.5
+        }
+      },
+      {
+        "title": "Sakafu, kuta na zaidi",
+        "tileTop": 1826.609375,
+        "height": 272.890625,
+        "eyebrow": {
+          "top": 16,
+          "height": 25
+        },
+        "heading": {
+          "top": 51,
+          "height": 59.390625
+        },
+        "image": {
+          "top": 120.390625,
+          "height": 110
+        },
+        "cta": {
+          "top": 240.390625,
+          "height": 16.5
+        }
+      },
+      {
+        "title": "Kunawa mikono na kujisitiri",
+        "tileTop": 1826.609375,
+        "height": 272.890625,
+        "eyebrow": {
+          "top": 16,
+          "height": 25
+        },
+        "heading": {
+          "top": 51,
+          "height": 59.390625
+        },
+        "image": {
+          "top": 120.390625,
+          "height": 110
+        },
+        "cta": {
+          "top": 240.390625,
+          "height": 16.5
+        }
+      }
+    ]
+  },
+  {
+    "locale": "sw",
+    "width": 430,
+    "rows": [
+      {
+        "title": "Fua, lainisha, anika.",
+        "tileTop": 1324.046875,
+        "height": 215,
+        "eyebrow": {
+          "top": 26,
+          "height": 14
+        },
+        "heading": {
+          "top": 55,
+          "height": 52.78125
+        },
+        "image": {
+          "top": 41.203125,
+          "height": 154.796875
+        },
+        "cta": {
+          "top": 179.5,
+          "height": 16.5
+        }
+      },
+      {
+        "title": "Kuosha vyombo na kuondoa mafuta",
+        "tileTop": 1551.046875,
+        "height": 272.890625,
+        "eyebrow": {
+          "top": 16,
+          "height": 25
+        },
+        "heading": {
+          "top": 51,
+          "height": 59.390625
+        },
+        "image": {
+          "top": 120.390625,
+          "height": 110
+        },
+        "cta": {
+          "top": 240.390625,
+          "height": 16.5
+        }
+      },
+      {
+        "title": "Vyoo, vigae na sehemu mbalimbali",
+        "tileTop": 1551.046875,
+        "height": 272.890625,
+        "eyebrow": {
+          "top": 16,
+          "height": 25
+        },
+        "heading": {
+          "top": 51,
+          "height": 59.390625
+        },
+        "image": {
+          "top": 120.390625,
+          "height": 110
+        },
+        "cta": {
+          "top": 240.390625,
+          "height": 16.5
+        }
+      },
+      {
+        "title": "Sakafu, kuta na zaidi",
+        "tileTop": 1835.9375,
+        "height": 272.890625,
+        "eyebrow": {
+          "top": 16,
+          "height": 25
+        },
+        "heading": {
+          "top": 51,
+          "height": 59.390625
+        },
+        "image": {
+          "top": 120.390625,
+          "height": 110
+        },
+        "cta": {
+          "top": 240.390625,
+          "height": 16.5
+        }
+      },
+      {
+        "title": "Kunawa mikono na kujisitiri",
+        "tileTop": 1835.9375,
+        "height": 272.890625,
+        "eyebrow": {
+          "top": 16,
+          "height": 25
+        },
+        "heading": {
+          "top": 51,
+          "height": 59.390625
+        },
+        "image": {
+          "top": 120.390625,
+          "height": 110
+        },
+        "cta": {
+          "top": 240.390625,
+          "height": 16.5
+        }
+      }
+    ]
+  }
+]

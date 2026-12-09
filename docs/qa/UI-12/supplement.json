@@ -1,0 +1,1149 @@
+[
+  {
+    "locale": "en",
+    "width": 390,
+    "reducedMotion": true,
+    "tiles": [
+      {
+        "title": "Wash, soften, hang, done.",
+        "tileW": 341,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Dishwashing & degreasing",
+        "tileW": 165,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Toilets, tiles & surfaces",
+        "tileW": 165,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Floors, walls, everything",
+        "tileW": 165,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Handwash & hygiene",
+        "tileW": 165,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      }
+    ],
+    "keyboard": true,
+    "overflow": false,
+    "overlaps": [],
+    "overlapPass": true,
+    "errors": []
+  },
+  {
+    "locale": "en",
+    "width": 430,
+    "reducedMotion": true,
+    "tiles": [
+      {
+        "title": "Wash, soften, hang, done.",
+        "tileW": 381,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Dishwashing & degreasing",
+        "tileW": 185,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Toilets, tiles & surfaces",
+        "tileW": 185,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Floors, walls, everything",
+        "tileW": 185,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Handwash & hygiene",
+        "tileW": 185,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      }
+    ],
+    "keyboard": true,
+    "overflow": false,
+    "overlaps": [],
+    "overlapPass": true,
+    "errors": []
+  },
+  {
+    "locale": "en",
+    "width": 1024,
+    "reducedMotion": true,
+    "tiles": [
+      {
+        "title": "Wash, soften, hang, done.",
+        "tileW": 518,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Dishwashing & degreasing",
+        "tileW": 248,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 3,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Toilets, tiles & surfaces",
+        "tileW": 248,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Floors, walls, everything",
+        "tileW": 248,
+        "eyebrow": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 3,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": "16x16px"
+        }
+      },
+      {
+        "title": "Handwash & hygiene",
+        "tileW": 248,
+        "eyebrow": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": "16x16px"
+        }
+      }
+    ],
+    "keyboard": true,
+    "overflow": false,
+    "overlaps": [
+      {
+        "title": "Floors, walls, everything",
+        "part": "cta",
+        "overlap": "16x16px"
+      },
+      {
+        "title": "Handwash & hygiene",
+        "part": "cta",
+        "overlap": "16x16px"
+      }
+    ],
+    "overlapPass": false,
+    "errors": []
+  },
+  {
+    "locale": "en",
+    "width": 1920,
+    "reducedMotion": true,
+    "tiles": [
+      {
+        "title": "Wash, soften, hang, done.",
+        "tileW": 768,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 2,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Dishwashing & degreasing",
+        "tileW": 373,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 2,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Toilets, tiles & surfaces",
+        "tileW": 373,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 2,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Floors, walls, everything",
+        "tileW": 373,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Handwash & hygiene",
+        "tileW": 373,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      }
+    ],
+    "keyboard": true,
+    "overflow": false,
+    "overlaps": [],
+    "overlapPass": true,
+    "errors": []
+  },
+  {
+    "locale": "en",
+    "width": 3440,
+    "reducedMotion": true,
+    "tiles": [
+      {
+        "title": "Wash, soften, hang, done.",
+        "tileW": 768,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 2,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Dishwashing & degreasing",
+        "tileW": 373,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 2,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Toilets, tiles & surfaces",
+        "tileW": 373,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 2,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Floors, walls, everything",
+        "tileW": 373,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Handwash & hygiene",
+        "tileW": 373,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      }
+    ],
+    "keyboard": true,
+    "overflow": false,
+    "overlaps": [],
+    "overlapPass": true,
+    "errors": []
+  },
+  {
+    "locale": "sw",
+    "width": 390,
+    "reducedMotion": true,
+    "tiles": [
+      {
+        "title": "Fua, lainisha, anika.",
+        "tileW": 341,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Kuosha vyombo na kuondoa mafuta",
+        "tileW": 165,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 3,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Vyoo, vigae na sehemu mbalimbali",
+        "tileW": 165,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 3,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Sakafu, kuta na zaidi",
+        "tileW": 165,
+        "eyebrow": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Kunawa mikono na kujisitiri",
+        "tileW": 165,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      }
+    ],
+    "keyboard": true,
+    "overflow": false,
+    "overlaps": [],
+    "overlapPass": true,
+    "errors": []
+  },
+  {
+    "locale": "sw",
+    "width": 430,
+    "reducedMotion": true,
+    "tiles": [
+      {
+        "title": "Fua, lainisha, anika.",
+        "tileW": 381,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Kuosha vyombo na kuondoa mafuta",
+        "tileW": 185,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Vyoo, vigae na sehemu mbalimbali",
+        "tileW": 185,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 3,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Sakafu, kuta na zaidi",
+        "tileW": 185,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Kunawa mikono na kujisitiri",
+        "tileW": 185,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      }
+    ],
+    "keyboard": true,
+    "overflow": false,
+    "overlaps": [],
+    "overlapPass": true,
+    "errors": []
+  },
+  {
+    "locale": "sw",
+    "width": 1024,
+    "reducedMotion": true,
+    "tiles": [
+      {
+        "title": "Fua, lainisha, anika.",
+        "tileW": 518,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Kuosha vyombo na kuondoa mafuta",
+        "tileW": 248,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 4,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Vyoo, vigae na sehemu mbalimbali",
+        "tileW": 248,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 3,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Sakafu, kuta na zaidi",
+        "tileW": 248,
+        "eyebrow": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": "13x22px"
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": "7x16px"
+        }
+      },
+      {
+        "title": "Kunawa mikono na kujisitiri",
+        "tileW": 248,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 3,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": "13x16px"
+        }
+      }
+    ],
+    "keyboard": true,
+    "overflow": false,
+    "overlaps": [
+      {
+        "title": "Sakafu, kuta na zaidi",
+        "part": "heading",
+        "overlap": "13x22px"
+      },
+      {
+        "title": "Sakafu, kuta na zaidi",
+        "part": "cta",
+        "overlap": "7x16px"
+      },
+      {
+        "title": "Kunawa mikono na kujisitiri",
+        "part": "cta",
+        "overlap": "13x16px"
+      }
+    ],
+    "overlapPass": false,
+    "errors": []
+  },
+  {
+    "locale": "sw",
+    "width": 1920,
+    "reducedMotion": true,
+    "tiles": [
+      {
+        "title": "Fua, lainisha, anika.",
+        "tileW": 768,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 2,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Kuosha vyombo na kuondoa mafuta",
+        "tileW": 373,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 3,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Vyoo, vigae na sehemu mbalimbali",
+        "tileW": 373,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 3,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Sakafu, kuta na zaidi",
+        "tileW": 373,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Kunawa mikono na kujisitiri",
+        "tileW": 373,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      }
+    ],
+    "keyboard": true,
+    "overflow": false,
+    "overlaps": [],
+    "overlapPass": true,
+    "errors": []
+  },
+  {
+    "locale": "sw",
+    "width": 3440,
+    "reducedMotion": true,
+    "tiles": [
+      {
+        "title": "Fua, lainisha, anika.",
+        "tileW": 768,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 2,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Kuosha vyombo na kuondoa mafuta",
+        "tileW": 373,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 3,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Vyoo, vigae na sehemu mbalimbali",
+        "tileW": 373,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 3,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Sakafu, kuta na zaidi",
+        "tileW": 373,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      },
+      {
+        "title": "Kunawa mikono na kujisitiri",
+        "tileW": 373,
+        "eyebrow": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "lines": 2,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "lines": 1,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "lines": 1,
+          "overlapsImageBox": null
+        }
+      }
+    ],
+    "keyboard": true,
+    "overflow": false,
+    "overlaps": [],
+    "overlapPass": true,
+    "errors": []
+  }
+]

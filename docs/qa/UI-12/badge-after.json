@@ -1,0 +1,68 @@
+[
+  {
+    "loc": "en",
+    "simulation": {
+      "simulated": true,
+      "withSoldOut": {
+        "badge": {
+          "text": "Best Seller",
+          "w": 94,
+          "h": 19,
+          "lines": 1
+        },
+        "pill": {
+          "text": "Sold out",
+          "w": 78,
+          "h": 19,
+          "lines": 1
+        },
+        "rowW": 142,
+        "pillRightPastCard": -76,
+        "pillPastRow": -64,
+        "overlap": false,
+        "pillWrappedToSecondRow": true,
+        "badgeRightPastCard": -60
+      },
+      "featured": {
+        "text": "Featured",
+        "w": 79,
+        "lines": 1,
+        "pctOfCard": 47
+      }
+    },
+    "rowHeight": 40
+  },
+  {
+    "loc": "sw",
+    "simulation": {
+      "simulated": true,
+      "withSoldOut": {
+        "badge": {
+          "text": "Inayouzwa zaidi",
+          "w": 124,
+          "h": 19,
+          "lines": 1
+        },
+        "pill": {
+          "text": "Imeisha",
+          "w": 68,
+          "h": 19,
+          "lines": 1
+        },
+        "rowW": 142,
+        "pillRightPastCard": -85,
+        "pillPastRow": -73,
+        "overlap": false,
+        "pillWrappedToSecondRow": true,
+        "badgeRightPastCard": -30
+      },
+      "featured": {
+        "text": "Imechaguliwa",
+        "w": 110,
+        "lines": 1,
+        "pctOfCard": 66
+      }
+    },
+    "rowHeight": 40
+  }
+]
