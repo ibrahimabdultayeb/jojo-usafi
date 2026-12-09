@@ -1,3 +1,4 @@
+import { placeScenarioOrder } from "./order-placement";
 /**
  * The Google Sheet sync, against the real database and a fake spreadsheet.
  *
@@ -426,7 +427,7 @@ describe("Google Sheets is unavailable", () => {
 
     // And an order can still be placed and cancelled — the checkout path does
     // not import the sync at all, but proving it beats assuming it.
-    const { data: placed, error: placeError } = await db.rpc("jojo_place_order", {
+    const { data: placed, error: placeError } = await placeScenarioOrder(db, {
       p_items: [{ sku: SKU.public, quantity: 1 }],
       p_customer_name: "Fixture During Outage",
       p_customer_phone_e164: NAMES.phone,

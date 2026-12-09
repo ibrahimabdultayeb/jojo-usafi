@@ -1,3 +1,4 @@
+import { placeScenarioOrder } from "./order-placement";
 /**
  * BE-01. Authenticated runtime tests, NOT executed during implementation.
  * Run only after QA-01 and the forward migration, under the shared DB lease.
@@ -51,7 +52,7 @@ async function events(orderId: string) {
 }
 
 async function place(quantity = 1) {
-  const result = await db.rpc("jojo_place_order", {
+  const result = await placeScenarioOrder(db, {
     p_items: [{ sku, quantity }],
     p_customer_name: "BE-01 isolated fixture",
     p_customer_phone_e164: TEST_PHONE,
