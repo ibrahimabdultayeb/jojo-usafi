@@ -1,0 +1,431 @@
+{
+  "base": "http://localhost:3006",
+  "capturedAt": "2026-12-09T15:58:11.739Z",
+  "appEnvNote": "APP_ENV injected by the Vault; value not recorded",
+  "routes": [
+    {
+      "route": "/",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "en",
+      "title": "Jojo Usafi — Household essentials, delivered in Dar",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000\"/>"
+      ]
+    },
+    {
+      "route": "/sw",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "sw-TZ",
+      "title": "Jojo Usafi — Bidhaa za nyumbani, zinaletwa Dar",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000/sw\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000\"/>"
+      ]
+    },
+    {
+      "route": "/shop",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "en",
+      "title": "Shop all products · Jojo Usafi",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000/shop\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000/shop\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw/shop\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000/shop\"/>"
+      ]
+    },
+    {
+      "route": "/sw/shop",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "sw-TZ",
+      "title": "Bidhaa zote · Jojo Usafi",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000/sw/shop\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000/shop\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw/shop\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000/shop\"/>"
+      ]
+    },
+    {
+      "route": "/shop?category=laundry-care",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "en",
+      "title": "Shop all products · Jojo Usafi",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000/shop\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000/shop\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw/shop\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000/shop\"/>"
+      ]
+    },
+    {
+      "route": "/sw/shop?category=laundry-care",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "sw-TZ",
+      "title": "Bidhaa zote · Jojo Usafi",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000/sw/shop\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000/shop\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw/shop\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000/shop\"/>"
+      ]
+    },
+    {
+      "route": "/contact",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "en",
+      "title": "Contact us · Jojo Usafi",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000/contact\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000/contact\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw/contact\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000/contact\"/>"
+      ]
+    },
+    {
+      "route": "/sw/contact",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "sw-TZ",
+      "title": "Wasiliana nasi · Jojo Usafi",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000/sw/contact\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000/contact\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw/contact\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000/contact\"/>"
+      ]
+    },
+    {
+      "route": "/cart",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "en",
+      "title": "Your cart · Jojo Usafi",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000/cart\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000/cart\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw/cart\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000/cart\"/>"
+      ]
+    },
+    {
+      "route": "/sw/cart",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "sw-TZ",
+      "title": "Kikapu chako · Jojo Usafi",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000/sw/cart\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000/cart\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw/cart\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000/cart\"/>"
+      ]
+    },
+    {
+      "route": "/checkout",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "en",
+      "title": "Checkout · Jojo Usafi",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000/checkout\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000/checkout\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw/checkout\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000/checkout\"/>"
+      ]
+    },
+    {
+      "route": "/sw/checkout",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "sw-TZ",
+      "title": "Kamilisha Agizo · Jojo Usafi",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000/sw/checkout\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000/checkout\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw/checkout\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000/checkout\"/>"
+      ]
+    },
+    {
+      "route": "/track-order",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "en",
+      "title": "Track your order · Jojo Usafi",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000/track-order\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000/track-order\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw/track-order\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000/track-order\"/>"
+      ]
+    },
+    {
+      "route": "/sw/track-order",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "sw-TZ",
+      "title": "Fuatilia agizo lako · Jojo Usafi",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000/sw/track-order\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000/track-order\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw/track-order\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000/track-order\"/>"
+      ]
+    },
+    {
+      "route": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "en",
+      "title": "Multix Multipurpose Detergent Lemon Fresh 5LT · Jojo Usafi",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000/product/multix-multipurpose-detergent-lemon-fresh-5lt\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000/product/multix-multipurpose-detergent-lemon-fresh-5lt\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000/product/multix-multipurpose-detergent-lemon-fresh-5lt\"/>"
+      ]
+    },
+    {
+      "route": "/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "sw-TZ",
+      "title": "Multix Multipurpose Detergent Lemon Fresh 5LT · Jojo Usafi",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000/product/multix-multipurpose-detergent-lemon-fresh-5lt\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000/product/multix-multipurpose-detergent-lemon-fresh-5lt\"/>"
+      ]
+    },
+    {
+      "route": "/product/seo-01-no-such-product",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "en",
+      "title": "Product not found · Jojo Usafi",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "<meta name=\"robots\" content=\"noindex\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000\"/>"
+      ]
+    },
+    {
+      "route": "/sw/product/seo-01-no-such-product",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": null,
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "sw-TZ",
+      "title": "Product not found · Jojo Usafi",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "<meta name=\"robots\" content=\"noindex\"/>"
+      ],
+      "canonical": [
+        "<link rel=\"canonical\" href=\"http://localhost:3000/sw\"/>"
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"http://localhost:3000\"/>",
+        "<link rel=\"alternate\" hrefLang=\"sw-TZ\" href=\"http://localhost:3000/sw\"/>",
+        "<link rel=\"alternate\" hrefLang=\"x-default\" href=\"http://localhost:3000\"/>"
+      ]
+    },
+    {
+      "route": "/admin/sign-in",
+      "status": 200,
+      "headers": {
+        "x-robots-tag": "noindex, nofollow",
+        "location": null,
+        "content-type": "text/html; charset=utf-8"
+      },
+      "htmlLang": "en",
+      "title": "Sign in · Jojo Usafi admin",
+      "robots": [
+        "<meta name=\"robots\" content=\"noindex, nofollow\"/>"
+      ],
+      "canonical": [],
+      "alternates": []
+    }
+  ],
+  "robots.txt": {
+    "status": 200,
+    "contentType": "text/plain",
+    "bytes": 27
+  },
+  "sitemap.xml": {
+    "status": 200,
+    "contentType": "application/xml",
+    "bytes": 110
+  }
+}
