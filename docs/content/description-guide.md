@@ -44,7 +44,7 @@ A description is **1 to 3 short sentences** under the product photo. It tells a 
 
 ## Kiswahili
 
-- **A fluent Kiswahili speaker writes or checks it.** It must be a person, never a translation tool or AI. Write their name in the review log.
+- **A fluent Kiswahili speaker writes or checks it.** It must be a person, never a translation tool or AI. Write their initials in the review log.
 - **The same facts as the English,** with nothing added and nothing missing. **English comes first:** no Kiswahili without an approved English text.
 - **Keep brand names, product names and pack sizes exactly as printed,** for example "Bubbles" and "Chap Chap".
 - **Use everyday Tanzanian Kiswahili, not word-for-word translation.** Use the shop's agreed words: *Kikapu* (cart), *Agizo* (order).
@@ -54,7 +54,7 @@ A description is **1 to 3 short sentences** under the product photo. It tells a 
 ## Before it goes on the website
 
 1. **Draft it somewhere else,** in your own document, not in the Sheet. Anything in the Sheet's **DESCRIPTION** column counts as finished and will appear on the website.
-2. **Someone other than the writer checks it** against this page. For Kiswahili, this is always required.
+2. **Someone other than the writer checks it** against this page, every time. For Kiswahili, the checker is the fluent speaker.
 3. **Paste it into the DESCRIPTION column** only after it passes.
 4. **Add a line to the review log** (`docs/content/description-log.md`), or send the details to Content to add.
 
