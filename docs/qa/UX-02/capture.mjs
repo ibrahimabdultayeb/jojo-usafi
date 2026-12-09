@@ -5,7 +5,7 @@
 // bypassCSP: `next dev` needs eval, which the app CSP blocks (UX-01 DEF-1).
 import { chromium } from "playwright";
 import sharp from "sharp";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -17,6 +17,8 @@ const MAX_IMG = 300 * 1024;
 const H = { 390: 844, 768: 1024, 1440: 900 };
 const PLAN = { sw: [390, 768, 1440], en: [390, 1440] };
 const pre = (loc) => (loc === "sw" ? "/sw" : "");
+// UX02_ONLY=sw-768 re-captures one locale/width and merges it into the existing measurements.json.
+const ONLY = process.env.UX02_ONLY ?? "";
 const out = { base: BASE, capturedAt: new Date().toISOString(), bypassCSP: true, images: [], pages: {} };
 
 /** Element/region screenshot -> JPEG q72 (mozjpeg), shortened until it is under 300 KB. */
@@ -170,6 +172,8 @@ try {
   { const p = await (await browser.newContext({ bypassCSP: true })).newPage(); for (const r of ["/", "/sw", "/shop", "/sw/shop"]) await p.goto(BASE + r, { timeout: 180_000 }).catch(() => {}); await p.close(); }
   let slug = null;
   for (const loc of ["sw", "en"]) for (const w of PLAN[loc]) {
+    if (ONLY && ONLY !== `${loc}-${w}`) continue;
+    if (ONLY && !slug) slug = JSON.parse(readFileSync(join(OUT, "measurements.json"), "utf8")).pages["sw-390"]?.productSlug ?? null;
     const ctx = await browser.newContext({ viewport: { width: w, height: H[w] }, deviceScaleFactor: 1, bypassCSP: true });
     await ctx.addInitScript((l) => { try { localStorage.setItem("jojo-usafi.locale.v1", l); } catch {} }, loc);
     const page = await ctx.newPage();
@@ -226,6 +230,16 @@ try {
   }
 } finally {
   await browser.close();
+  if (ONLY) {
+    const prev = JSON.parse(readFileSync(join(OUT, "measurements.json"), "utf8"));
+    for (const r of Object.values(out.pages[ONLY] ?? {})) if (r && typeof r === "object" && r.texts) r.texts = { count: r.texts.all.length };
+    prev.pages[ONLY] = { ...out.pages[ONLY], retakenAt: out.capturedAt };
+    prev.images = prev.images.filter((i) => !i.file.startsWith(`img/${ONLY}-`)).concat(out.images);
+    prev.totalKb = prev.images.reduce((s, i) => s + i.kb, 0);
+    writeFileSync(join(OUT, "measurements.json"), JSON.stringify(prev, null, 1));
+    console.log(`merged ${ONLY}: images now ${prev.images.length}, total KB ${prev.totalKb}`);
+    process.exit(0);
+  }
   // Compact EN/SW text comparison: strings on a /sw page that are identical on its /en counterpart.
   out.sharedWithEn = {};
   for (const w of [390, 1440]) for (const route of ["home", "shop", "kitchenShop", "product", "cart"]) {

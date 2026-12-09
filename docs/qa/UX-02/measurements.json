@@ -72,48 +72,6 @@
    "y": 0
   },
   {
-   "file": "img/sw-768-home-hero.jpg",
-   "kb": 14,
-   "w": 768,
-   "h": 1024,
-   "y": 0
-  },
-  {
-   "file": "img/sw-768-shop.jpg",
-   "kb": 82,
-   "w": 768,
-   "h": 1536,
-   "y": 0
-  },
-  {
-   "file": "img/sw-768-shop-kitchen.jpg",
-   "kb": 76,
-   "w": 768,
-   "h": 1536,
-   "y": 0
-  },
-  {
-   "file": "img/sw-768-product.jpg",
-   "kb": 50,
-   "w": 768,
-   "h": 1536,
-   "y": 0
-  },
-  {
-   "file": "img/sw-768-product-related.jpg",
-   "kb": 29,
-   "w": 768,
-   "h": 564,
-   "y": 1916
-  },
-  {
-   "file": "img/sw-768-cart-drawer.jpg",
-   "kb": 26,
-   "w": 768,
-   "h": 1024,
-   "y": 0
-  },
-  {
    "file": "img/sw-1440-home-hero.jpg",
    "kb": 100,
    "w": 1440,
@@ -305,6 +263,69 @@
    "kb": 32,
    "w": 1440,
    "h": 900,
+   "y": 0
+  },
+  {
+   "file": "img/sw-768-home-hero.jpg",
+   "kb": 57,
+   "w": 768,
+   "h": 1024,
+   "y": 0
+  },
+  {
+   "file": "img/sw-768-home-needs.jpg",
+   "kb": 63,
+   "w": 768,
+   "h": 1068,
+   "y": 1329
+  },
+  {
+   "file": "img/sw-768-home-shelf.jpg",
+   "kb": 28,
+   "w": 768,
+   "h": 602,
+   "y": 2365
+  },
+  {
+   "file": "img/sw-768-home-footer.jpg",
+   "kb": 20,
+   "w": 768,
+   "h": 616,
+   "y": 5910
+  },
+  {
+   "file": "img/sw-768-shop.jpg",
+   "kb": 82,
+   "w": 768,
+   "h": 1536,
+   "y": 0
+  },
+  {
+   "file": "img/sw-768-shop-kitchen.jpg",
+   "kb": 76,
+   "w": 768,
+   "h": 1536,
+   "y": 0
+  },
+  {
+   "file": "img/sw-768-product.jpg",
+   "kb": 50,
+   "w": 768,
+   "h": 1536,
+   "y": 0
+  },
+  {
+   "file": "img/sw-768-product-related.jpg",
+   "kb": 29,
+   "w": 768,
+   "h": 564,
+   "y": 1916
+  },
+  {
+   "file": "img/sw-768-cart-drawer.jpg",
+   "kb": 26,
+   "w": 768,
+   "h": 1024,
    "y": 0
   }
  ],
@@ -1298,39 +1319,194 @@
    }
   },
   "sw-768": {
-   "errors": [
-    "/sw: SyntaxError: Unexpected end of JSON input"
-   ],
+   "errors": [],
    "home": {
     "layout": {
-     "lang": "",
+     "lang": "sw-TZ",
      "overflowX": false,
      "nav": [],
-     "h1": [],
-     "heroActions": [],
-     "needsTiles": [],
-     "needsCtas": [],
-     "sectionHeadings": [],
-     "buttons": [],
+     "h1": [
+      {
+       "text": "Usafi wa kila siku, kwa urahisi.",
+       "w": 530,
+       "h": 194,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "heroActions": [
+      {
+       "text": "Nunua bidhaa zote",
+       "w": 213,
+       "h": 54,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Tazama makundi",
+       "w": 139,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "needsTiles": [
+      {
+       "text": "Fua, lainisha, anika.",
+       "w": 240,
+       "h": 26,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Kuosha vyombo na kuondoa mafuta",
+       "w": 186,
+       "h": 42,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Vyoo, vigae na sehemu mbalimbali",
+       "w": 186,
+       "h": 42,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Sakafu, kuta na zaidi",
+       "w": 186,
+       "h": 21,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Kunawa mikono na kujisitiri",
+       "w": 186,
+       "h": 42,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "needsCtas": [
+      {
+       "text": "01 · Kufulia",
+       "w": 78,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Nunua za kufulia",
+       "w": 663,
+       "h": 18,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "02 · Jikoni",
+       "w": 68,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Nunua za jikoni",
+       "w": 300,
+       "h": 18,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "03 · Bafuni",
+       "w": 72,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Nunua za bafuni",
+       "w": 300,
+       "h": 18,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "sectionHeadings": [
+      {
+       "text": "Anza na kazi unayotaka kufanya.",
+       "w": 705,
+       "h": 71,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Bidhaa tulizokuchagulia.",
+       "w": 380,
+       "h": 35,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Kutoka kikapuni hadi mlangoni kwako.",
+       "w": 366,
+       "h": 71,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "buttons": [
+      {
+       "text": "Nunua bidhaa zote",
+       "w": 213,
+       "h": 54,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Tazama Surfex",
+       "w": 183,
+       "h": 54,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Nunua bidhaa zote",
+       "w": 213,
+       "h": 54,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
      "filterTabs": [],
      "sortTrigger": [],
-     "clippedAnywhere": []
+     "clippedAnywhere": [
+      "Rukia kwenda kwenye maudhui",
+      "Tazama bidhaa",
+      "Tazama bidhaa",
+      "Tazama bidhaa"
+     ]
     },
     "kitchen": {
-     "tile": null,
-     "footer": null,
+     "tile": {
+      "text": "Kuosha vyombo na kuondoa mafuta",
+      "href": "/sw/shop?need=kitchen"
+     },
+     "footer": {
+      "text": "Jikoni",
+      "href": "/sw/shop?need=kitchen"
+     },
      "filterTabs": [],
-     "h1": null,
-     "productCards": 0
+     "h1": "Usafi wa kila siku,kwa urahisi.",
+     "productCards": 3
     },
     "texts": {
-     "count": 0
+     "count": 187
     },
     "shots": [
      "sw-768-home-hero.jpg",
-     null,
-     null,
-     null
+     "sw-768-home-needs.jpg",
+     "sw-768-home-shelf.jpg",
+     "sw-768-home-footer.jpg"
     ]
    },
    "shop": {
@@ -2131,7 +2307,8 @@
     "shots": [
      "sw-768-cart-drawer.jpg"
     ]
-   }
+   },
+   "retakenAt": "2026-12-09T17:49:07.638Z"
   },
   "sw-1440": {
    "errors": [],
@@ -5652,5 +5829,5 @@
    "@alt: Multipurpose Detergent Lemon Fresh, 750ML"
   ]
  },
- "totalKb": 2129
+ "totalKb": 2283
 }
