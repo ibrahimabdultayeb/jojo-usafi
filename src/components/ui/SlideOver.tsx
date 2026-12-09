@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { containModal } from "@/lib/a11y/modal-focus";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 
 /** Keeps the modal mounted through its exit. Native dialog provides focus trapping
@@ -14,6 +15,8 @@ export function SlideOver({ open, onClose, label, closeLabel, narrow = false, ch
   children: ReactNode;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const backdropPress = useRef(false);
   const [mounted, setMounted] = useState(open);
   const [entered, setEntered] = useState(false);
   const { reduced } = useShowroomMotion();
@@ -28,9 +31,10 @@ export function SlideOver({ open, onClose, label, closeLabel, narrow = false, ch
     document.body.style.overflow = "hidden";
     dialog.showModal();
     // Focus the visible close control, rather than the non-tabbable backdrop.
-    dialog.querySelector<HTMLButtonElement>(".slide-over-panel button")?.focus({ preventScroll: true });
+    const restoreFocus = containModal(dialog, dialog.querySelector<HTMLButtonElement>(".slide-over-panel button"));
     return () => {
       dialog.close();
+      restoreFocus();
       document.body.style.overflow = previous;
       // React removes the dialog before this dependency cleanup runs, so the
       // browser may already have cleared its native focus restoration target.
@@ -67,8 +71,21 @@ export function SlideOver({ open, onClose, label, closeLabel, narrow = false, ch
     <dialog ref={dialogRef} className="slide-over" aria-label={label}
       data-entered={entered || undefined}
       onCancel={(event) => { event.preventDefault(); onClose(); }}>
-      <button type="button" tabIndex={-1} className="slide-over-backdrop" aria-label={closeLabel} onClick={onClose} />
-      <div className={`slide-over-panel${narrow ? " slide-over-panel-narrow" : ""}`}
+      <button type="button" tabIndex={-1} className="slide-over-backdrop" aria-label={closeLabel}
+        onPointerDown={(event) => {
+          // The second press on the opener can hit the newly mounted backdrop.
+          // Dismiss only a gesture that began here after the panel finished opening.
+          backdropPress.current = event.button === 0 && event.target === event.currentTarget && open && entered
+            && !panelRef.current?.getAnimations().some(animation => animation.playState === "running");
+        }}
+        onPointerCancel={() => { backdropPress.current = false; }}
+        onClick={(event) => {
+          const deliberate = backdropPress.current || (event.detail === 0 && open && entered
+            && !panelRef.current?.getAnimations().some(animation => animation.playState === "running"));
+          backdropPress.current = false;
+          if (deliberate) onClose();
+        }} />
+      <div ref={panelRef} className={`slide-over-panel${narrow ? " slide-over-panel-narrow" : ""}`}
         onTransitionEnd={(event) => {
           if (event.target === event.currentTarget && event.propertyName === "transform" && !open) setMounted(false);
         }}>

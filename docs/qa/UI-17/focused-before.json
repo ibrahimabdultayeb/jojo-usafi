@@ -1,0 +1,126 @@
+{
+  "baseline": true,
+  "double": [
+    {
+      "iteration": 1,
+      "open": false
+    },
+    {
+      "iteration": 2,
+      "open": false
+    },
+    {
+      "iteration": 3,
+      "open": true
+    },
+    {
+      "iteration": 4,
+      "open": false
+    },
+    {
+      "iteration": 5,
+      "open": false
+    }
+  ],
+  "timings": [
+    {
+      "name": "language gate en 390",
+      "automationToFeedback": 934.1000000089407,
+      "inputToFeedback": 10.300000011920929
+    },
+    {
+      "name": "language gate en 1440",
+      "automationToFeedback": 1096.5,
+      "inputToFeedback": 28.599999994039536
+    },
+    {
+      "name": "language gate sw 390",
+      "automationToFeedback": 935.7999999970198,
+      "inputToFeedback": 11.200000002980232
+    },
+    {
+      "name": "language gate sw 1440",
+      "automationToFeedback": 611.2000000029802,
+      "inputToFeedback": 32.5
+    },
+    {
+      "name": "Escape sw 390 no-preference",
+      "automationToFeedback": 23.600000008940697,
+      "inputToFeedback": 23.100000008940697
+    },
+    {
+      "name": "reduce to zero sw 390 no-preference",
+      "automationToFeedback": 939.0999999940395,
+      "inputToFeedback": 13.599999994039536
+    },
+    {
+      "name": "Escape sw 1440 no-preference",
+      "automationToFeedback": 62.3999999910593,
+      "inputToFeedback": 61.69999998807907
+    },
+    {
+      "name": "reduce to zero sw 1440 no-preference",
+      "automationToFeedback": 54.599999994039536,
+      "inputToFeedback": 12.799999997019768
+    },
+    {
+      "name": "Escape sw 390 reduce",
+      "automationToFeedback": 26.200000002980232,
+      "inputToFeedback": 25.700000002980232
+    },
+    {
+      "name": "reduce to zero sw 390 reduce",
+      "automationToFeedback": 136.8999999910593,
+      "inputToFeedback": 13.5
+    },
+    {
+      "name": "Escape sw 1440 reduce",
+      "automationToFeedback": 57.79999999701977,
+      "inputToFeedback": 57.400000005960464
+    },
+    {
+      "name": "reduce to zero sw 1440 reduce",
+      "automationToFeedback": 53.29999999701977,
+      "inputToFeedback": 10.700000002980232
+    }
+  ],
+  "close": [
+    {
+      "width": 390,
+      "motion": "no-preference",
+      "escape": true,
+      "button": true,
+      "backdrop": true,
+      "focusTrap": true,
+      "focusReturn": true
+    },
+    {
+      "width": 1440,
+      "motion": "no-preference",
+      "escape": true,
+      "button": true,
+      "backdrop": true,
+      "focusTrap": true,
+      "focusReturn": true
+    },
+    {
+      "width": 390,
+      "motion": "reduce",
+      "escape": true,
+      "button": true,
+      "backdrop": true,
+      "focusTrap": true,
+      "focusReturn": true
+    },
+    {
+      "width": 1440,
+      "motion": "reduce",
+      "escape": true,
+      "button": true,
+      "backdrop": true,
+      "focusTrap": true,
+      "focusReturn": true
+    }
+  ],
+  "errors": []
+}
