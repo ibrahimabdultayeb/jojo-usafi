@@ -135,9 +135,9 @@ export function CartView() {
                   {formatPrice(subtotal)}
                 </dd>
               </div>
-              <div className="flex justify-between gap-3 font-semibold text-slate-600">
+              <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 font-semibold text-slate-600">
                 <dt>{t.cart.deliveryRow}</dt>
-                <dd className="text-right text-xs font-bold text-slate-500">
+                <dd className="text-right text-xs font-bold text-slate-500 max-[400px]:basis-full max-[400px]:text-left">
                   {t.cart.deliveryCalculated}
                 </dd>
               </div>
