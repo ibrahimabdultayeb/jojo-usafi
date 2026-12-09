@@ -15,6 +15,7 @@ import { fill } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 import { placeOrderAction, quoteAction } from "@/lib/commerce/actions";
 import { attemptOutcome, saveAttempt, loadAttempt, probeStorage, prepareAttempt, readIntent, dispatchAttempt, clearAttempt, type CheckoutAttempt } from "@/lib/commerce/attempt-client";
+import { checkoutAttemptFeedback } from "@/lib/commerce/attempt-presentation";
 import { emptyCheckoutState } from "@/lib/commerce/state";
 import type { CartLine, CheckoutZone, Quote } from "@/lib/commerce/checkout";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
@@ -194,6 +195,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     "h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-base font-semibold placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:outline-none";
   const label = "mb-1.5 block text-sm font-bold text-slate-900";
 
+  const feedback = checkoutAttemptFeedback(state.code, t.checkout);
   const canOrder = storageReady && (!attempt || attempt.status === "correctable") && hydrated && count > 0 && Boolean(zoneSlug && quote?.ok && quote.zone?.slug === zoneSlug);
 
   return (
@@ -263,10 +265,10 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
           {state.code && (
             <div
-              role="alert" ref={errorRef} tabIndex={-1}
-              className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-900"
+              role={feedback.role} ref={errorRef} tabIndex={-1}
+              className={`rounded-2xl border p-4 text-sm font-semibold ${feedback.rejected ? "border-red-200 bg-red-50 text-red-900" : "border-brand-200 bg-brand-50 text-brand-900"}`}
             >
-              <p className="font-bold">{t.checkout.basketProblem}</p>
+              <p className="font-bold">{feedback.title}</p>
               <p className="mt-1">{state.code ? t.checkout.attempt[state.code] : ""}</p>
               {state.problems.length > 0 && (
                 <AnimatedList as="ul" className="mt-2 list-disc space-y-1 pl-5">

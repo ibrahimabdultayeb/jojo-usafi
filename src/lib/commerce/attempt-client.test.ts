@@ -153,3 +153,33 @@ it("does not store prices or an injected fingerprint in an intent",()=>{
   data.set("fingerprint","injected");data.set("totalTzs","5");
   expect(readIntent(data)).toEqual(intent);
 });
+
+import { checkoutAttemptFeedback } from "./attempt-presentation";
+import { getDictionary } from "@/lib/i18n";
+
+describe("UI-15 truthful checkout feedback", () => {
+  for (const locale of ["en", "sw"] as const) {
+    const copy = getDictionary(locale).checkout;
+    for (const code of ["CHECKOUT_UNCERTAIN", "ATTEMPT_KEY_INVALID", "ATTEMPT_CONFLICT", "VALIDATION_ERROR", "CHECKOUT_REJECTED"] as const) {
+      it(locale + " heading and role for " + code, () => {
+        const result = checkoutAttemptFeedback(code, copy);
+        const uncertain = !["VALIDATION_ERROR", "CHECKOUT_REJECTED"].includes(code);
+        expect(result.title).toBe(uncertain
+          ? locale === "en" ? "Your order needs checking" : "Agizo lako linahitaji kukaguliwa"
+          : copy.basketProblem);
+        expect(result.role).toBe(uncertain ? "status" : "alert");
+        if (uncertain) expect(result.title).not.toBe(copy.basketProblem);
+      });
+    }
+  }
+});
+
+it("UI-15 saved-attempt recovery does not assert an order exists", () => {
+  expect(getDictionary("en").checkout.attempt.recoveryBody).toBe("Your earlier order may still be waiting for confirmation. Check it using the details you submitted, even if your cart or delivery options have changed.");
+  expect(getDictionary("sw").checkout.attempt.recoveryBody).toBe("Agizo lako la awali huenda bado linasubiri uthibitisho. Likague kwa kutumia taarifa ulizotuma, hata kama kikapu chako au machaguo ya usafirishaji yamebadilika.");
+});
+it("UI-15 English copy consistently uses cart", () => {
+  const strings = (value: unknown): string[] => typeof value === "string" ? [value] :
+    value && typeof value === "object" ? Object.values(value).flatMap(strings) : [];
+  expect(strings(getDictionary("en")).filter(value => /\bbasket\b/i.test(value))).toEqual([]);
+});

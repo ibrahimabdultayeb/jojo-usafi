@@ -1,0 +1,152 @@
+[
+  {
+    "name": "truthful heading and role: CHECKOUT_UNCERTAIN",
+    "locale": "en",
+    "passed": true
+  },
+  {
+    "name": "truthful heading and role: ATTEMPT_KEY_INVALID",
+    "locale": "en",
+    "passed": true
+  },
+  {
+    "name": "truthful heading and role: ATTEMPT_CONFLICT",
+    "locale": "en",
+    "passed": true
+  },
+  {
+    "name": "truthful heading and role: VALIDATION_ERROR",
+    "locale": "en",
+    "passed": true
+  },
+  {
+    "name": "truthful heading and role: CHECKOUT_REJECTED",
+    "locale": "en",
+    "passed": true
+  },
+  {
+    "name": "refresh/double-click/empty-cart recovery",
+    "locale": "en",
+    "passed": true
+  },
+  {
+    "name": "network loss/locale change/zero-stock replay",
+    "locale": "en",
+    "passed": true
+  },
+  {
+    "name": "same-key correction/conflict/original recovery",
+    "locale": "en",
+    "passed": true
+  },
+  {
+    "name": "explicit new-order choice",
+    "locale": "en",
+    "passed": true
+  },
+  {
+    "name": "unavailable sessionStorage blocks submit",
+    "locale": "en",
+    "passed": true
+  },
+  {
+    "name": "failed-quote keyboard recovery",
+    "locale": "en",
+    "passed": true
+  },
+  {
+    "name": "write failure before dispatch",
+    "locale": "en",
+    "passed": true
+  },
+  {
+    "name": "timeout after commit",
+    "locale": "en",
+    "passed": true
+  },
+  {
+    "name": "invalid key preserves saved identity",
+    "locale": "en",
+    "passed": true
+  },
+  {
+    "name": "recovery choices fit seven widths and accept keyboard focus",
+    "locale": "en",
+    "passed": true
+  },
+  {
+    "name": "truthful heading and role: CHECKOUT_UNCERTAIN",
+    "locale": "sw",
+    "passed": true
+  },
+  {
+    "name": "truthful heading and role: ATTEMPT_KEY_INVALID",
+    "locale": "sw",
+    "passed": true
+  },
+  {
+    "name": "truthful heading and role: ATTEMPT_CONFLICT",
+    "locale": "sw",
+    "passed": true
+  },
+  {
+    "name": "truthful heading and role: VALIDATION_ERROR",
+    "locale": "sw",
+    "passed": true
+  },
+  {
+    "name": "truthful heading and role: CHECKOUT_REJECTED",
+    "locale": "sw",
+    "passed": true
+  },
+  {
+    "name": "refresh/double-click/empty-cart recovery",
+    "locale": "sw",
+    "passed": true
+  },
+  {
+    "name": "network loss/locale change/zero-stock replay",
+    "locale": "sw",
+    "passed": true
+  },
+  {
+    "name": "same-key correction/conflict/original recovery",
+    "locale": "sw",
+    "passed": true
+  },
+  {
+    "name": "explicit new-order choice",
+    "locale": "sw",
+    "passed": true
+  },
+  {
+    "name": "unavailable sessionStorage blocks submit",
+    "locale": "sw",
+    "passed": true
+  },
+  {
+    "name": "failed-quote keyboard recovery",
+    "locale": "sw",
+    "passed": true
+  },
+  {
+    "name": "write failure before dispatch",
+    "locale": "sw",
+    "passed": true
+  },
+  {
+    "name": "timeout after commit",
+    "locale": "sw",
+    "passed": true
+  },
+  {
+    "name": "invalid key preserves saved identity",
+    "locale": "sw",
+    "passed": true
+  },
+  {
+    "name": "recovery choices fit seven widths and accept keyboard focus",
+    "locale": "sw",
+    "passed": true
+  }
+]

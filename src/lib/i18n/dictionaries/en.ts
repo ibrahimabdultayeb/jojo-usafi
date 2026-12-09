@@ -233,14 +233,15 @@ export const en = {
 
   checkout: {
     attempt: {
+  "needsCheckingTitle": "Your order needs checking",
   "VALIDATION_ERROR": "Please check your details and try again. Keep this order open while you make corrections.",
-  "CHECKOUT_REJECTED": "This request did not place an order. Review your basket and delivery details, then try again.",
+  "CHECKOUT_REJECTED": "This request did not place an order. Review your cart and delivery details, then try again.",
   "ATTEMPT_CONFLICT": "These details do not match your original order. Recover that order, or choose to place a separate new order.",
   "ATTEMPT_KEY_INVALID": "We couldn’t identify this request. Check your saved order again; we’ll keep it safe while you do.",
   "CHECKOUT_UNCERTAIN": "We’re not sure your order went through. Check again using your saved details; this won’t create a duplicate order.",
   "storageUnavailable": "Order recovery is unavailable in this browser. Allow session storage and reload before placing or checking an order. We can’t safely send another request until recovery is available.",
   "recoveryTitle": "Check your earlier order",
-  "recoveryBody": "You have an order waiting for confirmation. Check it using the details you submitted, even if your basket or delivery options have changed.",
+  "recoveryBody": "Your earlier order may still be waiting for confirmation. Check it using the details you submitted, even if your cart or delivery options have changed.",
   "recover": "Recover my original order",
   "newOrder": "Place a new order",
   "newOrderWarning": "Your earlier order may already exist. Choosing a new order means placing a separate order, not retrying the earlier one.",
@@ -296,10 +297,10 @@ export const en = {
     placeOrderWithTotal: "Place order — {total}",
     placing: "Placing your order…",
     checkingPrices: "Checking prices and stock…",
-    pricesUnavailable: "We couldn’t check your basket right now.",
+    pricesUnavailable: "We couldn’t check your cart right now.",
     priceUpdated: "Prices below are today's, taken from the shop just now.",
     basketProblem: "We could not complete that order",
-    fixBasket: "Change my basket",
+    fixBasket: "Change my cart",
     tryAgain: "Try again",
   },
   confirmation: {
