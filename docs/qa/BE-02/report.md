@@ -11,7 +11,7 @@ Observed problem and resulting behaviour: Every keyless placement previously cre
 Changed paths:
 
 - `supabase/migrations/20261209121000_checkout_attempts.sql`
-- `supabase/migrations/20261209122000_checkout_attempt_cutover.sql`
+- `supabase/deferred/checkout_attempt_cutover.sql`
 - `src/lib/commerce/attempt.ts`, `attempt-rpc.ts`, `attempt.test.ts`
 - `src/lib/commerce/checkout.ts`, `checkout.test.ts`
 - `src/lib/commerce/actions.ts`, `actions.test.ts`, `state.ts`
@@ -38,7 +38,7 @@ Screenshots/traces (paths under docs/qa/BE-02/): None. There was no browser/serv
 
 Remaining limitations or missing input:
 
-- Both migrations remain unapplied. The 10 new database scenarios are authored/typechecked, not executed; live verification PENDING QA-01, credentials, verified target and the project-wide lease.
+- Expansion and deferred cutover remain unapplied. Cutover is outside automatic migration discovery; see supabase/deferred/README.md. The 10 new database scenarios are authored/typechecked, not executed; live verification PENDING QA-01, credentials, verified target and the project-wide lease.
 - Frontend must implement persisted key/payload and recovery UI. Current `src/views/CheckoutView.tsx` still omits attemptKey and requires a successful quote to submit; deploying this server change alone would refuse that old form. Do not deploy until Frontend is coordinated.
 - Cutover must wait for every active legacy caller, including old deployments, DB suites and operational scripts, to migrate. Exact call sites are listed below and in the client contract.
 - Generated database types were not edited or fetched. `attempt-rpc.ts` provides a narrow local forward-migration type overlay until the authorized types regeneration.
@@ -84,7 +84,7 @@ Known business validation failures return CHECKOUT_REJECTED. Transport failures,
 7. Different key intentionally creates another order; each has one creation event and reservation.
 8. Price/name/count changes on the scenario-owned SKU do not change replay; a fresh key still fails against unavailable stock.
 9. Anonymous and all authenticated roles cannot call the keyed RPC, even with the key and full intent.
-10. Legacy public function is absent after cutover.
+10. BLOCKED / explicitly skipped with reason until deferred cutover promotion and application: legacy public function is absent. Enable the preserved assertions in the promotion change; a skip is not a pass.
 
 Each scenario creates a new run-token SKU, links run-owned catalogue/media and receives opening stock via the stock RPC. It asserts order count, reservation/event count and summed ledger deltas against current on_hand/reserved. The dedicated delivery zone is also run-owned. All requested changes stay on fixture rows and cleanup follows the existing run's identifiers; no global support/setup files changed.
 
@@ -92,14 +92,14 @@ The lost-response scenario discards a completed response; it is not real packet 
 
 ## Migration sequence and integration preconditions
 
-Timestamps are unchanged:
+BE-08 supersedes the original two-pending-migration plan; the cutover timestamp is retired:
 
 1. BE-01 `20261209120000_lifecycle_write_boundary.sql` already integrated by Lead at source level.
 2. BE-02 expansion `20261209121000_checkout_attempts.sql`.
 3. Coordinated keyed Frontend/server deployment and migration of remaining service callers.
-4. BE-02 cutover `20261209122000_checkout_attempt_cutover.sql`.
+4. Promote `supabase/deferred/checkout_attempt_cutover.sql` with a NEW timestamp later than every applied migration and every currently queued migration, only after client-contract steps 2-3. No tool applies it while deferred.
 5. BE-03 reserved `20261209123000_expiry_lock_recheck.sql`, not authored here.
 
-The two migrations must not be blindly batch-applied to an active keyless app. Before cutover, migrate `tests/db/07-commerce.test.ts`, `08-order-lifecycle.test.ts`, `09-admin-operations.test.ts`, `10-sheet-sync.test.ts`, `13-operations.test.ts`, `17-lifecycle-bypass.test.ts`, `scripts/seed-dev-orders.mjs` and `scripts/verify-deployed-commerce.mjs`. These are outside this task's scope. Otherwise the old whole DB suite and seed/verification scripts will fail after cutover. A full production rehearsal using its current SQL-source parser also needs the owning agent's review of private-schema/function-move support before running.
+The cutover is deliberately absent from supabase/migrations so an ordinary batch push cannot apply it early. Before cutover, migrate `tests/db/07-commerce.test.ts`, `08-order-lifecycle.test.ts`, `09-admin-operations.test.ts`, `10-sheet-sync.test.ts`, `13-operations.test.ts`, `17-lifecycle-bypass.test.ts`, `scripts/seed-dev-orders.mjs` and `scripts/verify-deployed-commerce.mjs`. These are outside this task's scope. Otherwise the old whole DB suite and seed/verification scripts will fail after cutover. A full production rehearsal using its current SQL-source parser also needs the owning agent's review of private-schema/function-move support before running.
 
 No attempt-expiry/retention duration is invented. A later retention decision must not silently reopen duplicate placement. Do not roll back by returning the new caller to keyless placement: retain committed attempt bindings and use a reviewed forward fix.
