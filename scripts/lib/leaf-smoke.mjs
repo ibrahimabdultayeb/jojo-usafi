@@ -27,6 +27,10 @@ export async function leafSmoke(session, { plan = "zone-only", env = process.env
       ["delivery_zones", {
         slug: session.run.marker.toLowerCase().replace(":", "-"),
         name: "QA TEST ONLY " + session.run.marker,
+        // Schema 20260909090300_customers_and_delivery.sql:68-76:
+        // unique slug/name, active at :74; omit fee/free_delivery/sort defaults.
+        // Checkout filters active at src/lib/commerce/checkout.ts:180;
+        // public RLS :476 and commerce quote/order :225/:303 reject inactive.
         active: false,
       }],
     ];
@@ -36,9 +40,13 @@ export async function leafSmoke(session, { plan = "zone-only", env = process.env
     }
     for (const [table, values] of fixturePlan) {
       const row = await fixtures.create(table, values);
+      const zoneMatches = data => table !== "delivery_zones" ||
+        (data?.active === false && data.slug === values.slug && data.name === values.name);
+      if (!zoneMatches(row)) throw new Error("BLOCKED: leaf.zone-insert-unconfirmed");
       session.report("leaf: " + table + " exact insert receipt confirmed");
-      const read = await session.client.from(table).select("id,notes").eq("id", row.id).single();
-      if (read?.error || read?.data?.id !== row.id || read.data.notes !== session.run.marker) {
+      const columns = table === "delivery_zones" ? "id,notes,active,slug,name" : "id,notes";
+      const read = await session.client.from(table).select(columns).eq("id", row.id).single();
+      if (read?.error || read?.data?.id !== row.id || read.data.notes !== session.run.marker || !zoneMatches(read.data)) {
         throw new Error("BLOCKED: leaf.reread-unconfirmed");
       }
       session.report("leaf: " + table + " exact ID/marker reread verified");
