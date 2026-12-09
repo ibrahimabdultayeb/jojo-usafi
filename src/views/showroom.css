@@ -595,3 +595,10 @@
 .showroom-hero-copy > h1 { animation: rise 600ms ease-out both; }
 .showroom-hero-copy > .showroom-hero-lede { animation: rise 600ms 70ms ease-out both; }
 .showroom-hero-copy > .showroom-actions { animation: rise 600ms 120ms ease-out both; }
+
+/* Keep frequently repeated choices stationary and acknowledge the press at once. */
+.jojo-storefront button.instant-action:active:not(:disabled) {
+  scale:1;
+  transition:none;
+  box-shadow:inset 0 0 0 2px currentColor;
+}

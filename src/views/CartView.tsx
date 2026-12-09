@@ -86,7 +86,7 @@ export function CartView() {
                         type="button"
                         onClick={() => remove(product.sku)}
                         aria-label={fill(t.product.removeAria, { name })}
-                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-slate-100 hover:text-slate-600"
+                        className="instant-action flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-slate-100 hover:text-slate-600"
                       >
                         <Icon name="close" className="h-4 w-4" />
                       </button>
@@ -98,7 +98,7 @@ export function CartView() {
                           type="button"
                           onClick={() => setQuantity(product.sku, quantity - 1)}
                           aria-label={fill(t.product.reduceAria, { name })}
-                          className="flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                          className="instant-action flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <Icon name={quantity === 1 ? "trash" : "minus"} className="h-4 w-4" />
                         </button>
@@ -110,7 +110,7 @@ export function CartView() {
                           onClick={() => add(product.sku)}
                           disabled={quantity >= cartQuantityLimit(product)}
                           aria-label={fill(t.product.increaseAria, { name })}
-                          className="flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                          className="instant-action flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <Icon name="plus" className="h-4 w-4" />
                         </button>

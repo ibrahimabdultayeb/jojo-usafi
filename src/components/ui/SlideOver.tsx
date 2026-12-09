@@ -69,7 +69,7 @@ export function SlideOver({ open, onClose, label, closeLabel, narrow = false, ch
   if (!present) return null;
   return (
     <dialog ref={dialogRef} className="slide-over" aria-label={label}
-      data-entered={entered || undefined}
+      data-entered={(open && entered) || undefined}
       onCancel={(event) => { event.preventDefault(); onClose(); }}>
       <button type="button" tabIndex={-1} className="slide-over-backdrop" aria-label={closeLabel}
         onPointerDown={(event) => {

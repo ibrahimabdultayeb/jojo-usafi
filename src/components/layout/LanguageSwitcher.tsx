@@ -78,7 +78,7 @@ export function LanguageSwitcher({
             aria-busy={changing === option}
             aria-label={localeShortName[option]}
             aria-pressed={active}
-            className={`min-h-11 min-w-11 rounded-full px-3 text-xs font-black tracking-wide transition-colors ${
+            className={`instant-action min-h-11 min-w-11 rounded-full px-3 text-xs font-black tracking-wide transition-colors ${
               active
                 ? "bg-white text-slate-900 shadow-sm"
                 : "text-slate-500 hover:text-slate-900"
