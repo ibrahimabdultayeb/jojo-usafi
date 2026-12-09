@@ -172,8 +172,8 @@ diff; combined gates green after every merge (typecheck, lint, `npm test`,
 
 **DEPLOY GATE (from `f1ee53d`):** main's checkout action now REFUSES keyless forms
 and calls an RPC that does not exist until `20261209121000` is applied. Do NOT push
-or deploy main until (1) Frontend's keyed client UI-07 is merged and (2) the
-expansion migration is applied in the authorised workflow. Cutover only after every
+or deploy main until (1) Frontend's keyed client UI-07 is merged — DONE 9 Dec — and
+(2) the expansion migration is applied in the authorised workflow — STILL PENDING. Cutover only after every
 legacy caller is migrated (list in `supabase/deferred/README.md`).
 
 Website behaviour visible to customers is unchanged except the keyboard-safe
