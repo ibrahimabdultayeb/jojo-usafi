@@ -1,5 +1,15 @@
 .filter-tabs { position:relative; min-width:0; max-width:100%; margin-bottom:16px; }
 .filter-tabs-scroll { overflow-x:auto; overflow-y:hidden; padding:4px; margin:-4px; scroll-padding-inline:12px; }
 .filter-tabs-scroll > .rubber-segment { min-width:max-content; }
+/* Edge fades show only on the side that still has hidden tabs (UX-06 F7). Driven by the strip's own
+   horizontal scroll position, so no script is needed; browsers without scroll timelines show no fade. */
+@property --tabs-fade-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --tabs-fade-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes filter-tabs-fade { 0% { --tabs-fade-l: 0px; --tabs-fade-r: 32px; } 3% { --tabs-fade-l: 32px; } 97% { --tabs-fade-r: 32px; } 100% { --tabs-fade-l: 32px; --tabs-fade-r: 0px; } }
+@supports (animation-timeline: scroll(x)) {
+  .filter-tabs-scroll { animation: filter-tabs-fade linear both; animation-timeline: scroll(self x);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--tabs-fade-l), #000 calc(100% - var(--tabs-fade-r)), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 var(--tabs-fade-l), #000 calc(100% - var(--tabs-fade-r)), transparent 100%); }
+}
 .filter-tabs-pending { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; }
 .filter-tabs[aria-busy=true] .filter-tabs-scroll { opacity:.2; }
