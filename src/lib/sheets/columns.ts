@@ -44,6 +44,8 @@ export interface ColumnRule {
   /** The catalogue field this maps to, or null when it maps to nothing. */
   readonly field: string | null;
   readonly authority: FieldAuthority;
+  /** Optional headers are recognised but never required or appended by sync. */
+  readonly optional?: boolean;
   /** Why it is classified this way, in one sentence. Rendered into the docs. */
   readonly note: string;
 }
@@ -118,7 +120,7 @@ export const FIELD_LABELS: Record<keyof CatalogueFields, string> = {
 /* ------------------------------------------------------------ the matrix */
 
 /**
- * All 39 columns of the real Product Master, in the order they appear in it.
+ * The 39 original Product Master columns plus the optional DESCRIPTION SW.
  *
  * Read against `imports/jojo-usafi-product-master.csv`. The order below is the
  * order in the file, and `assertHeadersKnown()` refuses a sheet whose headers
@@ -139,6 +141,7 @@ export const COLUMNS: readonly ColumnRule[] = [
   { header: "SYSTEM NAME", field: null, authority: "ignore", note: "The operator's own internal label. Not a catalogue field." },
   { header: "SHORT NAME", field: null, authority: "ignore", note: "Unused by the storefront, which shows the full descriptive name." },
   { header: "DESCRIPTION", field: "description", authority: "both", note: "Storefront copy, stored in product_content for the English locale." },
+  { header: "DESCRIPTION SW", field: "descriptionSw", authority: "sheet", optional: true, note: "Kiswahili description only. Missing or blank leaves existing content untouched; names stay English." },
   { header: "CATEGORY", field: "categoryName", authority: "both", note: "Resolves to an existing category by name. An unknown category is a sync issue." },
   { header: "SUBCATEGORY", field: null, authority: "ignore", note: "The schema has one level of category today. Modelling a second is a schema decision, not a sync one." },
   { header: "TAGS", field: null, authority: "ignore", note: "No tag model exists. Importing free text into nothing would lose it silently." },
@@ -225,7 +228,7 @@ export interface HeaderCheck {
 export function checkHeaders(headers: readonly string[]): HeaderCheck {
   const present = new Set(headers.map(norm));
   const unknown = headers.filter((h) => h.trim() !== "" && !BY_HEADER.has(norm(h)));
-  const missing = COLUMNS.filter((c) => !present.has(norm(c.header))).map((c) => c.header);
+  const missing = COLUMNS.filter((c) => !c.optional && !present.has(norm(c.header))).map((c) => c.header);
   const toAppend = REPORT_COLUMNS.filter((c) => !present.has(norm(c.header))).map((c) => c.header);
 
   return { ok: unknown.length === 0 && missing.length === 0, unknown, missing, toAppend };

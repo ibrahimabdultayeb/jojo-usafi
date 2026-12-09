@@ -31,6 +31,7 @@ export type ParsedRow =
 export interface ReferenceFields {
   readonly familyCode: string | null;
   readonly supplierName: string | null;
+  readonly descriptionSw?: string | null;
 }
 
 /* ------------------------------------------------------------- primitives */
@@ -227,6 +228,8 @@ export function parseRow(
     reference: {
       familyCode: text(get("FAMILY CODE")) || null,
       supplierName: text(get("SUPPLIER")) || null,
+      ...(Object.hasOwn(cells, "DESCRIPTION SW")
+        ? { descriptionSw: text(get("DESCRIPTION SW")) || null } : {}),
     },
   };
 }
