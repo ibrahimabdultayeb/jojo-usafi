@@ -49,7 +49,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto overscroll-contain px-4 py-5" aria-label="Mobile">
+        <nav className="flex-1 overflow-y-auto overscroll-contain px-4 py-5" aria-label={t.a11y.mainNav}>
           <AnimatedList as="ul" className="space-y-1">
             {nav.map((item) => (
               <li key={item.href}>

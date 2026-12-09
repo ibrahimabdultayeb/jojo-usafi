@@ -49,7 +49,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
     <>
       <div className="shell py-6 md:py-10">
         <nav
-          aria-label="Breadcrumb"
+          aria-label={t.a11y.breadcrumb}
           className="mb-5 flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-400"
         >
           <Link href={localePath(locale, "/")} className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700">

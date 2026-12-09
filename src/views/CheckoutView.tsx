@@ -199,7 +199,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   return (
     <div className="shell py-8 md:py-12">
       <nav
-        aria-label="Breadcrumb"
+        aria-label={t.a11y.breadcrumb}
         className="mb-4 flex items-center gap-1.5 text-xs font-bold text-slate-400"
       >
         <Link
