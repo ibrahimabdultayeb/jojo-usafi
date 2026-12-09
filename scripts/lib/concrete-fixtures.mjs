@@ -2,6 +2,7 @@ import { randomUUID, randomBytes } from "node:crypto";
 import { assertMutationSession } from "./gate-session.mjs";
 import { serviceClientFor } from "./service-client.mjs";
 import { newFixtureRun } from "./run-fixtures.mjs";
+import { fixtureCheckoutIntent, fixturePlacedOrderSchema } from "./checkout-attempt-contract.mjs";
 import { ownedCleanupExecutor } from "./cleanup-executor.mjs";
 const fail = code => { throw new Error("BLOCKED: fixture." + code); };
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -9,13 +10,16 @@ const columns = { products: "sku", customers: "notes", delivery_zones: "notes" }
 /** Concrete HTTP adapters. Not registered by any live gate until Backend review. */
 export function concreteFixtures(session, {
   env = process.env, client = serviceClientFor(session.target, env),
-  run = newFixtureRun(), cleanup = ownedCleanupExecutor(session),
+  run = newFixtureRun(), orderJournal,
+  cleanup = ownedCleanupExecutor(session),
 } = {}) {
   assertMutationSession(session);
   const receipts = [];
   const rows = new Map();
   const authIds = new Set();
   let uncertain = false;
+  let conflict = false;
+  const pendingOrders = new Set();
   const checked = async operation => {
     await session.beforeWrite();
     try { return await operation(); }
@@ -43,23 +47,57 @@ export function concreteFixtures(session, {
       if (response.data?.id !== id) { uncertain = true; fail("receipt-unconfirmed"); }
       return record(table, response.data, column, marker);
     },
-    async placeOrder(values) {
-      // Placement RPC upserts customers by phone. Require an already-confirmed
-      // run-owned customer and never infer ownership from a phone prefix.
+    async placeOrder(values, orderName) {
+      if (conflict) fail("ATTEMPT_CONFLICT; retain lease");
       const customer = [...rows.entries()].find(([key, row]) => key.startsWith("customers:") && row.phone_e164 === values.p_customer_phone_e164)?.[1];
       const zone = [...rows.entries()].find(([key, row]) => key.startsWith("delivery_zones:") && row.slug === values.p_zone_slug)?.[1];
       const products = [...rows.entries()].filter(([key]) => key.startsWith("products:")).map(([, row]) => row);
       if (!customer || !zone || !Array.isArray(values.p_items) || !values.p_items.length ||
-          values.p_items.some(item => !products.some(p => p.sku === item.sku))) fail("order.dependencies");
-      // Re-read the exact customer before RPC to refuse ownership drift.
+          values.p_items.some(item => !products.some(p => p.sku === item.sku.trim().toUpperCase()))) fail("order.dependencies");
+      if (!orderJournal) fail("order-journal-required");
+      let attempt;
+      try {
+        attempt = orderJournal.prepare(orderName, fixtureCheckoutIntent(values, run.marker));
+      } catch (error) {
+        if (error.message.includes("ATTEMPT_CONFLICT")) conflict = true;
+        throw error;
+      }
+      pendingOrders.add(attempt.attemptKey);
+      // The saved intent/key is reused on every retry, never today's quote.
+      // BE-09 owns atomic customer binding; gates remain quarantined meanwhile.
       const current = await client.from("customers").select("*").eq("id", customer.id).single();
       if (current.error || current.data?.notes !== run.marker || current.data.phone_e164 !== customer.phone_e164) fail("customer.changed");
-      const placed = await checked(() => client.rpc("jojo_place_order", { ...values, p_customer_note: run.marker }));
-      if (placed.error) fail("order-refused");
-      if (!uuid.test(placed.data?.order_id ?? "")) { uncertain = true; fail("order-unconfirmed"); }
-      const result = await client.from("orders").select("*").eq("id", placed.data.order_id).single();
-      if (result.error || result.data?.customer_id !== customer.id) { uncertain = true; fail("order-unconfirmed"); }
-      return record("orders", result.data, "customer_note", run.marker);
+      await session.beforeWrite();
+      let placed;
+      try {
+        placed = await client.rpc("jojo_place_order_attempt", {
+          p_attempt_key: attempt.attemptKey, p_intent: attempt.intent,
+        });
+      } catch { fail("order-uncertain; retry saved attempt; retain lease"); }
+      if (placed.error?.code === "JC001" || placed.error?.code === "ATTEMPT_CONFLICT") {
+        conflict = true;
+        fail("ATTEMPT_CONFLICT; retain lease");
+      }
+      if (placed.error) fail("order-uncertain; retry saved attempt; retain lease");
+      const parsed = fixturePlacedOrderSchema.safeParse(placed.data);
+      if (!parsed.success) fail("order-unconfirmed; retain lease");
+      const data = parsed.data;
+      const creation = { attemptKey: attempt.attemptKey, order_id: data.order_id, order_number: data.order_number };
+      orderJournal.confirm(attempt, creation);
+      const previous = receipts.find(row => row.attemptKey === attempt.attemptKey);
+      if (previous && (previous.id !== data.order_id || previous.order_number !== data.order_number)) {
+        conflict = true; fail("ATTEMPT_CONFLICT; retain lease");
+      }
+      if (!previous) {
+        receipts.push(Object.freeze({
+          table: "orders", id: data.order_id, column: "customer_note", marker: run.marker,
+          ...creation,
+        }));
+      }
+      const order = { ...data, id: data.order_id, customer_id: customer.id, customer_note: run.marker };
+      rows.set("orders:" + data.order_id, order);
+      pendingOrders.delete(attempt.attemptKey);
+      return structuredClone(order);
     },
     async childReceipts(orderId) {
       if (!rows.has("orders:" + orderId)) fail("child.parent");
@@ -106,7 +144,7 @@ export function concreteFixtures(session, {
       authIds.delete(id);
     },
     async cleanup() {
-      if (uncertain) fail("recovery-required");
+      if (uncertain || conflict || pendingOrders.size) fail("recovery-required");
       if (authIds.size) fail("auth.cleanup-required");
       if (receipts.length) await cleanup(run, structuredClone(receipts));
       receipts.length = 0;
