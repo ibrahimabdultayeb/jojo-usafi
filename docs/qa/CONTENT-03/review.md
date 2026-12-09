@@ -1,6 +1,6 @@
 # CONTENT-03 — copy review of the 17 `adminCatalogue.*` keys
 
-Status: in progress. Owner: Jojo — Content & Localisation.
+Status: complete (review only; no dictionary or component edits). Owner: Jojo — Content & Localisation.
 
 ## Scope and evidence
 
@@ -63,12 +63,36 @@ Verdicts: **OK** means keep the text as it is. **CHANGE** means apply the propos
 
 ## Changes for Frontend to apply
 
-_Pending: the prioritised change list._
+In priority order. Items 1–4 fix wording that is **untrue** in a real state, and the English versions reach staff today. Items 5–7 are clarity and tone fixes. Add each change to both `en.ts` and `sw.ts`. `npm run i18n:check` will enforce that the two dictionaries have the same keys.
+
+1. **Give the signed-out state its own words (T1).** Add two keys and branch on `signedOut` in `CatalogueForbidden` (`CatalogueStates.tsx` line 12):
+   - `adminCatalogue.signedOutTitle`: EN "You’re signed out" · SW "Hujaingia kwenye akaunti" 🗣
+   - `adminCatalogue.signedOutBody`: EN "Sign in again to view the catalogue." · SW "Ingia tena ili kuona katalogi." 🗣
+   - Keep `signIn` as the button. Today a signed-out person is told to ask for access they already have.
+2. **`forbiddenBody`:** change to "Your account can’t view the catalogue. Ask the Owner for access." / "Akaunti yako haiwezi kuona katalogi. Omba ruhusa kwa Mmiliki." The current text tells staff to ask a Manager, who cannot grant access.
+3. **`inventoryEmpty`:** change to "No products yet" / "Bado hakuna bidhaa". The current text reads as "zero stock" when there are actually zero product records.
+4. **`filteredBody`:** change to "Try a different search or filter. All your products are still here." / "Jaribu utafutaji au kichujio kingine. Bidhaa zako zote bado zipo." This removes the stock word "available" / "zinapatikana".
+5. **`errorBody`:** use the proposed text in the table. It keeps the "no figures shown" guarantee, adds an escalation route and fixes the SW grammar.
+6. **`emptyBody`:** use the proposed text in the table. It adds "If you expected to see products, tell the Owner."
+7. **`forbiddenTitle`** → "You don’t have access to the catalogue". **`errorTitle`** → "We couldn’t load the catalogue". English only; keep the SW.
+8. **`products` (blocked on OWNER-REVIEW):** until the Owner or Lead decides, point the empty-state button at `/admin` and reuse `back`. If they confirm Catalogue sync is live, use "Open catalogue sync" with `/admin/more/catalogue-sync` instead. Either way, stop sending staff to the empty Products page.
+
+**Re-check after applying:** run `npm run i18n:check`. Recapture only `inventory-{en,sw}-{forbidden,empty,filtered,error}-390` plus one signed-out capture, which the UI-01 pack does not include.
 
 ## Observations outside the 17 keys
 
-_Pending._
+These are not part of this review's verdicts. They are noted so the right owner can pick them up.
+
+- **The Kiswahili admin can't be reached.** There is no `LocaleProvider` in the admin layout, so all of the SW above is dormant. If a Kiswahili admin is ever switched on, the surrounding page is still hard-coded English: page titles and subtitles, filter tabs, the search placeholder, "N of M products", "Stock quantities in units", the filter-bar "Clear filters", card badges, and the loading labels "Opening workspace", "Loading workspace" and "Opening page". `inventory-sw-filtered-390` already shows that language mix. This is a Lead scope decision, as UI-01 itself noted.
+- **Namespace.** `slow` and `reload` live under `adminCatalogue` but appear on every admin loading state. They should eventually move to a shared admin namespace, so a future catalogue-only edit can't change the wording everywhere by accident. This is not urgent, and the current wording is generic enough.
+- **Two clear-filter controls.** In the filtered-empty state, the filter-bar "Clear filters" link and the empty-state button are both visible (`inventory-sw-filtered-390`). Design Critic should decide whether that is intended.
+- **T4 edge case.** If the database says an app-approved Owner is not staff, the forbidden text tells the Owner to "Ask the Owner". This is rare and signals a data fault, so no copy change is proposed, but QA-02 should note it.
 
 ## Limitations
 
-_Pending._
+- **Source plus screenshots only.** There was no authenticated runtime, no live sign-out, role switch or outage, and no database access of any kind.
+- **Fit is estimated.** Fit for the proposed text is estimated from line lengths in the existing 390 px captures, not rendered. Frontend's recapture after applying the changes is the real check.
+- **Kiswahili needs a native speaker.** The SW judgements are mine, not a native speaker's. Every 🗣 string needs native sign-off, especially `errorBody`, `signedOutTitle` and the Catalogue sync term "usawazishaji".
+- **No screen-reader check.** Screen-reader announcements (`role="alert"` on the error body, `role="status"` on slow) were not audited.
+
+Status: **complete, awaiting Frontend changes and Owner decision on `products`.**
