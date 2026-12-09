@@ -1,0 +1,5899 @@
+{
+ "base": "http://localhost:3005",
+ "capturedAt": "2026-12-09T17:28:21.109Z",
+ "bypassCSP": true,
+ "images": [
+  {
+   "file": "img/sw-390-home-hero.jpg",
+   "kb": 35,
+   "w": 390,
+   "h": 844,
+   "y": 0
+  },
+  {
+   "file": "img/sw-390-home-needs.jpg",
+   "kb": 43,
+   "w": 390,
+   "h": 1006,
+   "y": 1058
+  },
+  {
+   "file": "img/sw-390-home-shelf.jpg",
+   "kb": 19,
+   "w": 390,
+   "h": 700,
+   "y": 2032
+  },
+  {
+   "file": "img/sw-390-home-footer.jpg",
+   "kb": 18,
+   "w": 390,
+   "h": 810,
+   "y": 6335
+  },
+  {
+   "file": "img/sw-390-shop.jpg",
+   "kb": 39,
+   "w": 390,
+   "h": 1266,
+   "y": 0
+  },
+  {
+   "file": "img/sw-390-shop-kitchen.jpg",
+   "kb": 37,
+   "w": 390,
+   "h": 1266,
+   "y": 0
+  },
+  {
+   "file": "img/sw-390-product.jpg",
+   "kb": 32,
+   "w": 390,
+   "h": 1266,
+   "y": 0
+  },
+  {
+   "file": "img/sw-390-product-related.jpg",
+   "kb": 29,
+   "w": 390,
+   "h": 844,
+   "y": 1409
+  },
+  {
+   "file": "img/sw-390-cart-drawer.jpg",
+   "kb": 19,
+   "w": 390,
+   "h": 844,
+   "y": 0
+  },
+  {
+   "file": "img/sw-768-home-hero.jpg",
+   "kb": 57,
+   "w": 768,
+   "h": 1024,
+   "y": 0
+  },
+  {
+   "file": "img/sw-768-home-needs.jpg",
+   "kb": 63,
+   "w": 768,
+   "h": 1068,
+   "y": 1329
+  },
+  {
+   "file": "img/sw-768-home-shelf.jpg",
+   "kb": 28,
+   "w": 768,
+   "h": 602,
+   "y": 2365
+  },
+  {
+   "file": "img/sw-768-home-footer.jpg",
+   "kb": 20,
+   "w": 768,
+   "h": 616,
+   "y": 5910
+  },
+  {
+   "file": "img/sw-768-shop.jpg",
+   "kb": 82,
+   "w": 768,
+   "h": 1536,
+   "y": 0
+  },
+  {
+   "file": "img/sw-768-shop-kitchen.jpg",
+   "kb": 76,
+   "w": 768,
+   "h": 1536,
+   "y": 0
+  },
+  {
+   "file": "img/sw-768-product.jpg",
+   "kb": 50,
+   "w": 768,
+   "h": 1536,
+   "y": 0
+  },
+  {
+   "file": "img/sw-768-product-related.jpg",
+   "kb": 29,
+   "w": 768,
+   "h": 564,
+   "y": 1916
+  },
+  {
+   "file": "img/sw-768-cart-drawer.jpg",
+   "kb": 26,
+   "w": 768,
+   "h": 1024,
+   "y": 0
+  },
+  {
+   "file": "img/sw-1440-home-hero.jpg",
+   "kb": 100,
+   "w": 1440,
+   "h": 900,
+   "y": 0
+  },
+  {
+   "file": "img/sw-1440-home-needs.jpg",
+   "kb": 80,
+   "w": 1440,
+   "h": 997,
+   "y": 1043
+  },
+  {
+   "file": "img/sw-1440-home-shelf.jpg",
+   "kb": 52,
+   "w": 1440,
+   "h": 731,
+   "y": 2009
+  },
+  {
+   "file": "img/sw-1440-home-footer.jpg",
+   "kb": 21,
+   "w": 1440,
+   "h": 421,
+   "y": 6167
+  },
+  {
+   "file": "img/sw-1440-shop.jpg",
+   "kb": 121,
+   "w": 1440,
+   "h": 1350,
+   "y": 0
+  },
+  {
+   "file": "img/sw-1440-shop-kitchen.jpg",
+   "kb": 114,
+   "w": 1440,
+   "h": 1350,
+   "y": 0
+  },
+  {
+   "file": "img/sw-1440-product.jpg",
+   "kb": 87,
+   "w": 1440,
+   "h": 1350,
+   "y": 0
+  },
+  {
+   "file": "img/sw-1440-product-related.jpg",
+   "kb": 54,
+   "w": 1440,
+   "h": 601,
+   "y": 1096
+  },
+  {
+   "file": "img/sw-1440-cart-drawer.jpg",
+   "kb": 48,
+   "w": 1440,
+   "h": 900,
+   "y": 0
+  },
+  {
+   "file": "img/en-390-home-hero.jpg",
+   "kb": 32,
+   "w": 390,
+   "h": 844,
+   "y": 0
+  },
+  {
+   "file": "img/en-390-home-needs.jpg",
+   "kb": 43,
+   "w": 390,
+   "h": 990,
+   "y": 1116
+  },
+  {
+   "file": "img/en-390-home-shelf.jpg",
+   "kb": 18,
+   "w": 390,
+   "h": 665,
+   "y": 2075
+  },
+  {
+   "file": "img/en-390-home-footer.jpg",
+   "kb": 18,
+   "w": 390,
+   "h": 810,
+   "y": 6279
+  },
+  {
+   "file": "img/en-390-shop.jpg",
+   "kb": 38,
+   "w": 390,
+   "h": 1266,
+   "y": 0
+  },
+  {
+   "file": "img/en-390-shop-kitchen.jpg",
+   "kb": 38,
+   "w": 390,
+   "h": 1266,
+   "y": 0
+  },
+  {
+   "file": "img/en-390-product.jpg",
+   "kb": 32,
+   "w": 390,
+   "h": 1266,
+   "y": 0
+  },
+  {
+   "file": "img/en-390-product-related.jpg",
+   "kb": 28,
+   "w": 390,
+   "h": 844,
+   "y": 1409
+  },
+  {
+   "file": "img/en-390-cart-drawer.jpg",
+   "kb": 15,
+   "w": 390,
+   "h": 844,
+   "y": 0
+  },
+  {
+   "file": "img/en-1440-home-hero.jpg",
+   "kb": 100,
+   "w": 1440,
+   "h": 900,
+   "y": 0
+  },
+  {
+   "file": "img/en-1440-home-needs.jpg",
+   "kb": 76,
+   "w": 1440,
+   "h": 982,
+   "y": 1043
+  },
+  {
+   "file": "img/en-1440-home-shelf.jpg",
+   "kb": 51,
+   "w": 1440,
+   "h": 731,
+   "y": 1991
+  },
+  {
+   "file": "img/en-1440-home-footer.jpg",
+   "kb": 21,
+   "w": 1440,
+   "h": 421,
+   "y": 6149
+  },
+  {
+   "file": "img/en-1440-shop.jpg",
+   "kb": 118,
+   "w": 1440,
+   "h": 1350,
+   "y": 0
+  },
+  {
+   "file": "img/en-1440-shop-kitchen.jpg",
+   "kb": 113,
+   "w": 1440,
+   "h": 1350,
+   "y": 0
+  },
+  {
+   "file": "img/en-1440-product.jpg",
+   "kb": 86,
+   "w": 1440,
+   "h": 1350,
+   "y": 0
+  },
+  {
+   "file": "img/en-1440-product-related.jpg",
+   "kb": 53,
+   "w": 1440,
+   "h": 601,
+   "y": 1096
+  },
+  {
+   "file": "img/en-1440-cart-drawer.jpg",
+   "kb": 32,
+   "w": 1440,
+   "h": 900,
+   "y": 0
+  }
+ ],
+ "pages": {
+  "sw-390": {
+   "errors": [],
+   "home": {
+    "layout": {
+     "lang": "sw-TZ",
+     "overflowX": false,
+     "nav": [],
+     "h1": [
+      {
+       "text": "Usafi wa kila siku,kwa urahisi.",
+       "w": 341,
+       "h": 114,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "heroActions": [
+      {
+       "text": "Nunua bidhaa zote",
+       "w": 179,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Tazama makundi",
+       "w": 131,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "needsTiles": [
+      {
+       "text": "Fua, lainisha, anika.",
+       "w": 240,
+       "h": 26,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Kuosha vyombo na kuondoa mafuta",
+       "w": 114,
+       "h": 79,
+       "lines": 4,
+       "clipped": false
+      },
+      {
+       "text": "Vyoo, vigae na sehemu mbalimbali",
+       "w": 114,
+       "h": 59,
+       "lines": 3,
+       "clipped": false
+      },
+      {
+       "text": "Sakafu, kuta na zaidi",
+       "w": 114,
+       "h": 40,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Kunawa mikono na kujisitiri",
+       "w": 114,
+       "h": 59,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "needsCtas": [
+      {
+       "text": "01 · Kufulia",
+       "w": 78,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Nunua za kufulia",
+       "w": 309,
+       "h": 17,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "02 · Jikoni",
+       "w": 68,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Nunua za jikoni",
+       "w": 139,
+       "h": 17,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "03 · Bafuni",
+       "w": 72,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Nunua za bafuni",
+       "w": 139,
+       "h": 17,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "sectionHeadings": [
+      {
+       "text": "Anza na kaziunayotaka kufanya.",
+       "w": 341,
+       "h": 71,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Bidhaa tulizokuchagulia.",
+       "w": 341,
+       "h": 71,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Kutoka kikapuni hadi mlangoni kwako.",
+       "w": 341,
+       "h": 71,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "buttons": [
+      {
+       "text": "Nunua bidhaa zote",
+       "w": 179,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Tazama Surfex",
+       "w": 153,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Nunua bidhaa zote",
+       "w": 179,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [],
+     "sortTrigger": [],
+     "clippedAnywhere": [
+      "Rukia kwenda kwenye maudhui"
+     ]
+    },
+    "kitchen": {
+     "tile": {
+      "text": "Kuosha vyombo na kuondoa mafuta",
+      "href": "/sw/shop?need=kitchen"
+     },
+     "footer": {
+      "text": "Jikoni",
+      "href": "/sw/shop?need=kitchen"
+     },
+     "filterTabs": [],
+     "h1": "Usafi wa kila siku,kwa urahisi.",
+     "productCards": 3
+    },
+    "texts": {
+     "count": 186
+    },
+    "shots": [
+     "sw-390-home-hero.jpg",
+     "sw-390-home-needs.jpg",
+     "sw-390-home-shelf.jpg",
+     "sw-390-home-footer.jpg"
+    ]
+   },
+   "shop": {
+    "layout": {
+     "lang": "sw-TZ",
+     "overflowX": false,
+     "nav": [],
+     "h1": [
+      {
+       "text": "Bidhaa zote",
+       "w": 343,
+       "h": 36,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "Bidhaa zoteAll products",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Jikoni",
+       "w": 75,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Maarufu kwanza",
+       "w": 343,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [
+      {
+       "text": "Bidhaa zoteAll products",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Jikoni",
+       "w": 75,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      }
+     ],
+     "sortTrigger": [
+      {
+       "text": "Maarufu kwanza",
+       "w": 343,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "clippedAnywhere": [
+      "Rukia kwenda kwenye maudhui"
+     ]
+    },
+    "kitchen": {
+     "tile": null,
+     "footer": {
+      "text": "Jikoni",
+      "href": "/sw/shop?need=kitchen"
+     },
+     "filterTabs": [
+      "Bidhaa zoteAll products",
+      "Housekeeping",
+      "Laundry Care",
+      "Personal Care",
+      "Vehicle Care",
+      "Washroom & Surface Care",
+      "Jikoni"
+     ],
+     "h1": "Bidhaa zote",
+     "productCards": 95
+    },
+    "badges": {
+     "card": [
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      }
+     ],
+     "pdp": []
+    },
+    "texts": {
+     "count": 389
+    },
+    "shots": [
+     "sw-390-shop.jpg"
+    ]
+   },
+   "kitchenShop": {
+    "layout": {
+     "lang": "sw-TZ",
+     "overflowX": false,
+     "nav": [],
+     "h1": [
+      {
+       "text": "Jikoni",
+       "w": 343,
+       "h": 36,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "Bidhaa zoteAll products",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Jikoni",
+       "w": 75,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Maarufu kwanza",
+       "w": 343,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [
+      {
+       "text": "Bidhaa zoteAll products",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Jikoni",
+       "w": 75,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      }
+     ],
+     "sortTrigger": [
+      {
+       "text": "Maarufu kwanza",
+       "w": 343,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "clippedAnywhere": [
+      "Rukia kwenda kwenye maudhui"
+     ]
+    },
+    "kitchen": {
+     "tile": null,
+     "footer": {
+      "text": "Jikoni",
+      "href": "/sw/shop?need=kitchen"
+     },
+     "filterTabs": [
+      "Bidhaa zoteAll products",
+      "Housekeeping",
+      "Laundry Care",
+      "Personal Care",
+      "Vehicle Care",
+      "Washroom & Surface Care",
+      "Jikoni"
+     ],
+     "h1": "Jikoni",
+     "productCards": 18
+    },
+    "badges": {
+     "card": [
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      }
+     ],
+     "pdp": []
+    },
+    "texts": {
+     "count": 124
+    },
+    "shots": [
+     "sw-390-shop-kitchen.jpg"
+    ]
+   },
+   "productSlug": "multix-multipurpose-detergent-lemon-fresh-750ml",
+   "product": {
+    "layout": {
+     "lang": "sw-TZ",
+     "overflowX": false,
+     "nav": [],
+     "h1": [
+      {
+       "text": "Multipurpose Detergent Lemon Fresh",
+       "w": 343,
+       "h": 75,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "Weka kikapuni",
+       "w": 343,
+       "h": 56,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [],
+     "sortTrigger": [],
+     "clippedAnywhere": [
+      "Rukia kwenda kwenye maudhui"
+     ]
+    },
+    "badges": {
+     "card": [
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 75,
+       "clipped": false,
+       "secondPill": null
+      }
+     ],
+     "pdp": [
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "containerW": 343,
+       "clipped": false
+      }
+     ]
+    },
+    "texts": {
+     "count": 76
+    },
+    "shots": [
+     "sw-390-product.jpg",
+     "sw-390-product-related.jpg"
+    ]
+   },
+   "cart": {
+    "layout": {
+     "lang": "sw-TZ",
+     "overflowX": false,
+     "nav": [],
+     "h1": [
+      {
+       "text": "Multipurpose Detergent Lemon Fresh",
+       "w": 343,
+       "h": 75,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "Weka kikapuni",
+       "w": 343,
+       "h": 56,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "",
+       "w": 44,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Anza kununua",
+       "w": 143,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [],
+     "sortTrigger": [],
+     "clippedAnywhere": [
+      "Rukia kwenda kwenye maudhui"
+     ]
+    },
+    "texts": {
+     "count": 81
+    },
+    "shots": [
+     "sw-390-cart-drawer.jpg"
+    ]
+   }
+  },
+  "sw-768": {
+   "errors": [],
+   "home": {
+    "layout": {
+     "lang": "sw-TZ",
+     "overflowX": false,
+     "nav": [],
+     "h1": [
+      {
+       "text": "Usafi wa kila siku,kwa urahisi.",
+       "w": 530,
+       "h": 194,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "heroActions": [
+      {
+       "text": "Nunua bidhaa zote",
+       "w": 213,
+       "h": 54,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Tazama makundi",
+       "w": 139,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "needsTiles": [
+      {
+       "text": "Fua, lainisha, anika.",
+       "w": 240,
+       "h": 26,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Kuosha vyombo na kuondoa mafuta",
+       "w": 186,
+       "h": 42,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Vyoo, vigae na sehemu mbalimbali",
+       "w": 186,
+       "h": 42,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Sakafu, kuta na zaidi",
+       "w": 186,
+       "h": 21,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Kunawa mikono na kujisitiri",
+       "w": 186,
+       "h": 42,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "needsCtas": [
+      {
+       "text": "01 · Kufulia",
+       "w": 78,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Nunua za kufulia",
+       "w": 663,
+       "h": 18,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "02 · Jikoni",
+       "w": 68,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Nunua za jikoni",
+       "w": 300,
+       "h": 18,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "03 · Bafuni",
+       "w": 72,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Nunua za bafuni",
+       "w": 300,
+       "h": 18,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "sectionHeadings": [
+      {
+       "text": "Anza na kaziunayotaka kufanya.",
+       "w": 705,
+       "h": 71,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Bidhaa tulizokuchagulia.",
+       "w": 380,
+       "h": 35,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Kutoka kikapuni hadi mlangoni kwako.",
+       "w": 366,
+       "h": 71,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "buttons": [
+      {
+       "text": "Nunua bidhaa zote",
+       "w": 213,
+       "h": 54,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Tazama Surfex",
+       "w": 183,
+       "h": 54,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Nunua bidhaa zote",
+       "w": 213,
+       "h": 54,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [],
+     "sortTrigger": [],
+     "clippedAnywhere": [
+      "Rukia kwenda kwenye maudhui",
+      "Tazama bidhaa",
+      "Tazama bidhaa",
+      "Tazama bidhaa"
+     ]
+    },
+    "kitchen": {
+     "tile": {
+      "text": "Kuosha vyombo na kuondoa mafuta",
+      "href": "/sw/shop?need=kitchen"
+     },
+     "footer": {
+      "text": "Jikoni",
+      "href": "/sw/shop?need=kitchen"
+     },
+     "filterTabs": [],
+     "h1": "Usafi wa kila siku,kwa urahisi.",
+     "productCards": 3
+    },
+    "texts": {
+     "count": 187
+    },
+    "shots": [
+     "sw-768-home-hero.jpg",
+     "sw-768-home-needs.jpg",
+     "sw-768-home-shelf.jpg",
+     "sw-768-home-footer.jpg"
+    ]
+   },
+   "shop": {
+    "layout": {
+     "lang": "sw-TZ",
+     "overflowX": false,
+     "nav": [],
+     "h1": [
+      {
+       "text": "Bidhaa zote",
+       "w": 705,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "Bidhaa zoteAll products",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Jikoni",
+       "w": 75,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Maarufu kwanza",
+       "w": 705,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [
+      {
+       "text": "Bidhaa zoteAll products",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Jikoni",
+       "w": 75,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      }
+     ],
+     "sortTrigger": [
+      {
+       "text": "Maarufu kwanza",
+       "w": 705,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "clippedAnywhere": [
+      "Rukia kwenda kwenye maudhui"
+     ]
+    },
+    "kitchen": {
+     "tile": null,
+     "footer": {
+      "text": "Jikoni",
+      "href": "/sw/shop?need=kitchen"
+     },
+     "filterTabs": [
+      "Bidhaa zoteAll products",
+      "Housekeeping",
+      "Laundry Care",
+      "Personal Care",
+      "Vehicle Care",
+      "Washroom & Surface Care",
+      "Jikoni"
+     ],
+     "h1": "Bidhaa zote",
+     "productCards": 95
+    },
+    "badges": {
+     "card": [
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      }
+     ],
+     "pdp": []
+    },
+    "texts": {
+     "count": 391
+    },
+    "shots": [
+     "sw-768-shop.jpg"
+    ]
+   },
+   "kitchenShop": {
+    "layout": {
+     "lang": "sw-TZ",
+     "overflowX": false,
+     "nav": [],
+     "h1": [
+      {
+       "text": "Jikoni",
+       "w": 705,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "Bidhaa zoteAll products",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Jikoni",
+       "w": 75,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Maarufu kwanza",
+       "w": 705,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [
+      {
+       "text": "Bidhaa zoteAll products",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Jikoni",
+       "w": 75,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      }
+     ],
+     "sortTrigger": [
+      {
+       "text": "Maarufu kwanza",
+       "w": 705,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "clippedAnywhere": [
+      "Rukia kwenda kwenye maudhui"
+     ]
+    },
+    "kitchen": {
+     "tile": null,
+     "footer": {
+      "text": "Jikoni",
+      "href": "/sw/shop?need=kitchen"
+     },
+     "filterTabs": [
+      "Bidhaa zoteAll products",
+      "Housekeeping",
+      "Laundry Care",
+      "Personal Care",
+      "Vehicle Care",
+      "Washroom & Surface Care",
+      "Jikoni"
+     ],
+     "h1": "Jikoni",
+     "productCards": 18
+    },
+    "badges": {
+     "card": [
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      }
+     ],
+     "pdp": []
+    },
+    "texts": {
+     "count": 125
+    },
+    "shots": [
+     "sw-768-shop-kitchen.jpg"
+    ]
+   },
+   "productSlug": "multix-multipurpose-detergent-lemon-fresh-750ml",
+   "product": {
+    "layout": {
+     "lang": "sw-TZ",
+     "overflowX": false,
+     "nav": [],
+     "h1": [
+      {
+       "text": "Multipurpose Detergent Lemon Fresh",
+       "w": 705,
+       "h": 120,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "Weka kikapuni",
+       "w": 705,
+       "h": 56,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [],
+     "sortTrigger": [],
+     "clippedAnywhere": [
+      "Rukia kwenda kwenye maudhui"
+     ]
+    },
+    "badges": {
+     "card": [
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 224,
+       "rowW": 192,
+       "pctOfCard": 55,
+       "clipped": false,
+       "secondPill": null
+      }
+     ],
+     "pdp": [
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "containerW": 705,
+       "clipped": false
+      }
+     ]
+    },
+    "texts": {
+     "count": 74
+    },
+    "shots": [
+     "sw-768-product.jpg",
+     "sw-768-product-related.jpg"
+    ]
+   },
+   "cart": {
+    "layout": {
+     "lang": "sw-TZ",
+     "overflowX": false,
+     "nav": [],
+     "h1": [
+      {
+       "text": "Multipurpose Detergent Lemon Fresh",
+       "w": 705,
+       "h": 120,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "Weka kikapuni",
+       "w": 705,
+       "h": 56,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "",
+       "w": 44,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Anza kununua",
+       "w": 143,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [],
+     "sortTrigger": [],
+     "clippedAnywhere": [
+      "Rukia kwenda kwenye maudhui"
+     ]
+    },
+    "texts": {
+     "count": 79
+    },
+    "shots": [
+     "sw-768-cart-drawer.jpg"
+    ]
+   }
+  },
+  "sw-1440": {
+   "errors": [],
+   "home": {
+    "layout": {
+     "lang": "sw-TZ",
+     "overflowX": false,
+     "nav": [
+      {
+       "text": "MwanzoHome",
+       "w": 71,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Bidhaa ZoteShop All",
+       "w": 97,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Fuatilia AgizoTrack Order",
+       "w": 106,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "WasilianaContact",
+       "w": 81,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "h1": [
+      {
+       "text": "Usafi wa kila siku,kwa urahisi.",
+       "w": 490,
+       "h": 222,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "heroActions": [
+      {
+       "text": "Nunua bidhaa zote",
+       "w": 213,
+       "h": 54,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Tazama makundi",
+       "w": 139,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "needsTiles": [
+      {
+       "text": "Fua, lainisha, anika.",
+       "w": 240,
+       "h": 75,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Kuosha vyombo na kuondoa mafuta",
+       "w": 197,
+       "h": 86,
+       "lines": 3,
+       "clipped": false
+      },
+      {
+       "text": "Vyoo, vigae na sehemu mbalimbali",
+       "w": 197,
+       "h": 86,
+       "lines": 3,
+       "clipped": false
+      },
+      {
+       "text": "Sakafu, kuta na zaidi",
+       "w": 197,
+       "h": 57,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Kunawa mikono na kujisitiri",
+       "w": 197,
+       "h": 57,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "needsCtas": [
+      {
+       "text": "01 · Kufulia",
+       "w": 78,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Nunua za kufulia",
+       "w": 700,
+       "h": 18,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "02 · Jikoni",
+       "w": 68,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Nunua za jikoni",
+       "w": 317,
+       "h": 18,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "03 · Bafuni",
+       "w": 72,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Nunua za bafuni",
+       "w": 317,
+       "h": 18,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "sectionHeadings": [
+      {
+       "text": "Anza na kaziunayotaka kufanya.",
+       "w": 392,
+       "h": 150,
+       "lines": 3,
+       "clipped": false
+      },
+      {
+       "text": "Bidhaa tulizokuchagulia.",
+       "w": 536,
+       "h": 50,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Kutoka kikapuni hadi mlangoni kwako.",
+       "w": 830,
+       "h": 50,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "buttons": [
+      {
+       "text": "Nunua bidhaa zote",
+       "w": 213,
+       "h": 54,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Tazama Surfex",
+       "w": 183,
+       "h": 54,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Nunua bidhaa zote",
+       "w": 213,
+       "h": 54,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [],
+     "sortTrigger": [],
+     "clippedAnywhere": [
+      "Rukia kwenda kwenye maudhui",
+      "Tazama bidhaa",
+      "Tazama bidhaa",
+      "Tazama bidhaa"
+     ]
+    },
+    "kitchen": {
+     "tile": {
+      "text": "Kuosha vyombo na kuondoa mafuta",
+      "href": "/sw/shop?need=kitchen"
+     },
+     "footer": {
+      "text": "Jikoni",
+      "href": "/sw/shop?need=kitchen"
+     },
+     "filterTabs": [],
+     "h1": "Usafi wa kila siku,kwa urahisi.",
+     "productCards": 3
+    },
+    "texts": {
+     "count": 197
+    },
+    "shots": [
+     "sw-1440-home-hero.jpg",
+     "sw-1440-home-needs.jpg",
+     "sw-1440-home-shelf.jpg",
+     "sw-1440-home-footer.jpg"
+    ]
+   },
+   "shop": {
+    "layout": {
+     "lang": "sw-TZ",
+     "overflowX": false,
+     "nav": [
+      {
+       "text": "MwanzoHome",
+       "w": 71,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Bidhaa ZoteShop All",
+       "w": 97,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Fuatilia AgizoTrack Order",
+       "w": 106,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "WasilianaContact",
+       "w": 81,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "h1": [
+      {
+       "text": "Bidhaa zote",
+       "w": 1377,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "Bidhaa zoteAll products",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Jikoni",
+       "w": 75,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Maarufu kwanza",
+       "w": 207,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [
+      {
+       "text": "Bidhaa zoteAll products",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Jikoni",
+       "w": 75,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "sortTrigger": [
+      {
+       "text": "Maarufu kwanza",
+       "w": 207,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "clippedAnywhere": [
+      "Rukia kwenda kwenye maudhui"
+     ]
+    },
+    "kitchen": {
+     "tile": null,
+     "footer": {
+      "text": "Jikoni",
+      "href": "/sw/shop?need=kitchen"
+     },
+     "filterTabs": [
+      "Bidhaa zoteAll products",
+      "Housekeeping",
+      "Laundry Care",
+      "Personal Care",
+      "Vehicle Care",
+      "Washroom & Surface Care",
+      "Jikoni"
+     ],
+     "h1": "Bidhaa zote",
+     "productCards": 95
+    },
+    "badges": {
+     "card": [
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      }
+     ],
+     "pdp": []
+    },
+    "texts": {
+     "count": 399
+    },
+    "shots": [
+     "sw-1440-shop.jpg"
+    ]
+   },
+   "kitchenShop": {
+    "layout": {
+     "lang": "sw-TZ",
+     "overflowX": false,
+     "nav": [
+      {
+       "text": "MwanzoHome",
+       "w": 71,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Bidhaa ZoteShop All",
+       "w": 97,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Fuatilia AgizoTrack Order",
+       "w": 106,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "WasilianaContact",
+       "w": 81,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "h1": [
+      {
+       "text": "Jikoni",
+       "w": 1377,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "Bidhaa zoteAll products",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Jikoni",
+       "w": 75,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Maarufu kwanza",
+       "w": 207,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [
+      {
+       "text": "Bidhaa zoteAll products",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Jikoni",
+       "w": 75,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "sortTrigger": [
+      {
+       "text": "Maarufu kwanza",
+       "w": 207,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "clippedAnywhere": [
+      "Rukia kwenda kwenye maudhui"
+     ]
+    },
+    "kitchen": {
+     "tile": null,
+     "footer": {
+      "text": "Jikoni",
+      "href": "/sw/shop?need=kitchen"
+     },
+     "filterTabs": [
+      "Bidhaa zoteAll products",
+      "Housekeeping",
+      "Laundry Care",
+      "Personal Care",
+      "Vehicle Care",
+      "Washroom & Surface Care",
+      "Jikoni"
+     ],
+     "h1": "Jikoni",
+     "productCards": 18
+    },
+    "badges": {
+     "card": [
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      }
+     ],
+     "pdp": []
+    },
+    "texts": {
+     "count": 133
+    },
+    "shots": [
+     "sw-1440-shop-kitchen.jpg"
+    ]
+   },
+   "productSlug": "multix-multipurpose-detergent-lemon-fresh-750ml",
+   "product": {
+    "layout": {
+     "lang": "sw-TZ",
+     "overflowX": false,
+     "nav": [
+      {
+       "text": "MwanzoHome",
+       "w": 71,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Bidhaa ZoteShop All",
+       "w": 97,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Fuatilia AgizoTrack Order",
+       "w": 106,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "WasilianaContact",
+       "w": 81,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "h1": [
+      {
+       "text": "Multipurpose Detergent Lemon Fresh",
+       "w": 661,
+       "h": 120,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "Weka kikapuni",
+       "w": 661,
+       "h": 56,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [],
+     "sortTrigger": [],
+     "clippedAnywhere": [
+      "Rukia kwenda kwenye maudhui"
+     ]
+    },
+    "badges": {
+     "card": [
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 48,
+       "clipped": false,
+       "secondPill": null
+      }
+     ],
+     "pdp": [
+      {
+       "text": "Inayouzwa zaidi",
+       "badgeW": 124,
+       "badgeH": 23,
+       "lines": 1,
+       "containerW": 661,
+       "clipped": false
+      }
+     ]
+    },
+    "texts": {
+     "count": 87
+    },
+    "shots": [
+     "sw-1440-product.jpg",
+     "sw-1440-product-related.jpg"
+    ]
+   },
+   "cart": {
+    "layout": {
+     "lang": "sw-TZ",
+     "overflowX": false,
+     "nav": [
+      {
+       "text": "MwanzoHome",
+       "w": 71,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Bidhaa ZoteShop All",
+       "w": 97,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Fuatilia AgizoTrack Order",
+       "w": 106,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "WasilianaContact",
+       "w": 81,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "h1": [
+      {
+       "text": "Multipurpose Detergent Lemon Fresh",
+       "w": 661,
+       "h": 120,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "Weka kikapuni",
+       "w": 661,
+       "h": 56,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "",
+       "w": 44,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Anza kununua",
+       "w": 143,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [],
+     "sortTrigger": [],
+     "clippedAnywhere": [
+      "Rukia kwenda kwenye maudhui"
+     ]
+    },
+    "texts": {
+     "count": 92
+    },
+    "shots": [
+     "sw-1440-cart-drawer.jpg"
+    ]
+   }
+  },
+  "en-390": {
+   "errors": [
+    "SyntaxError: Invalid or unexpected token"
+   ],
+   "home": {
+    "layout": {
+     "lang": "en",
+     "overflowX": false,
+     "nav": [],
+     "h1": [
+      {
+       "text": "Everyday cleaning,made easy.",
+       "w": 341,
+       "h": 114,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "heroActions": [
+      {
+       "text": "Shop all products",
+       "w": 172,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Browse categories",
+       "w": 143,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "needsTiles": [
+      {
+       "text": "Wash, soften, hang, done.",
+       "w": 240,
+       "h": 53,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Dishwashing & degreasing",
+       "w": 114,
+       "h": 40,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Toilets, tiles & surfaces",
+       "w": 114,
+       "h": 40,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Floors, walls, everything",
+       "w": 114,
+       "h": 40,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Handwash & hygiene",
+       "w": 114,
+       "h": 40,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "needsCtas": [
+      {
+       "text": "01 · Laundry care",
+       "w": 118,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Shop laundry",
+       "w": 309,
+       "h": 17,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "02 · Kitchen",
+       "w": 81,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Shop kitchen",
+       "w": 139,
+       "h": 17,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "03 · Washroom",
+       "w": 99,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Shop washroom",
+       "w": 139,
+       "h": 17,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "sectionHeadings": [
+      {
+       "text": "Start with the job,not the aisle.",
+       "w": 341,
+       "h": 71,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "A curated shelf.",
+       "w": 238,
+       "h": 35,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "From your cart to your doorstep.",
+       "w": 341,
+       "h": 71,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "buttons": [
+      {
+       "text": "Shop all products",
+       "w": 172,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "View Surfex",
+       "w": 135,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Shop all products",
+       "w": 172,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [],
+     "sortTrigger": [],
+     "clippedAnywhere": [
+      "Skip to content"
+     ]
+    },
+    "kitchen": {
+     "tile": {
+      "text": "Dishwashing & degreasing",
+      "href": "/shop?need=kitchen"
+     },
+     "footer": {
+      "text": "Kitchen",
+      "href": "/shop?need=kitchen"
+     },
+     "filterTabs": [],
+     "h1": "Everyday cleaning,made easy.",
+     "productCards": 3
+    },
+    "texts": {
+     "count": 188
+    },
+    "shots": [
+     "en-390-home-hero.jpg",
+     "en-390-home-needs.jpg",
+     "en-390-home-shelf.jpg",
+     "en-390-home-footer.jpg"
+    ]
+   },
+   "shop": {
+    "layout": {
+     "lang": "en",
+     "overflowX": false,
+     "nav": [],
+     "h1": [
+      {
+       "text": "All products",
+       "w": 343,
+       "h": 36,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "All productsBidhaa zote",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Kitchen",
+       "w": 88,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Best sellers first",
+       "w": 343,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [
+      {
+       "text": "All productsBidhaa zote",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Kitchen",
+       "w": 88,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      }
+     ],
+     "sortTrigger": [
+      {
+       "text": "Best sellers first",
+       "w": 343,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "clippedAnywhere": [
+      "Skip to content"
+     ]
+    },
+    "kitchen": {
+     "tile": null,
+     "footer": {
+      "text": "Kitchen",
+      "href": "/shop?need=kitchen"
+     },
+     "filterTabs": [
+      "All productsBidhaa zote",
+      "Housekeeping",
+      "Laundry Care",
+      "Personal Care",
+      "Vehicle Care",
+      "Washroom & Surface Care",
+      "Kitchen"
+     ],
+     "h1": "All products",
+     "productCards": 95
+    },
+    "badges": {
+     "card": [
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      }
+     ],
+     "pdp": []
+    },
+    "texts": {
+     "count": 388
+    },
+    "shots": [
+     "en-390-shop.jpg"
+    ]
+   },
+   "kitchenShop": {
+    "layout": {
+     "lang": "en",
+     "overflowX": false,
+     "nav": [],
+     "h1": [
+      {
+       "text": "Kitchen",
+       "w": 343,
+       "h": 36,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "All productsBidhaa zote",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Kitchen",
+       "w": 88,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Best sellers first",
+       "w": 343,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [
+      {
+       "text": "All productsBidhaa zote",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      },
+      {
+       "text": "Kitchen",
+       "w": 88,
+       "h": 44,
+       "lines": 1,
+       "clipped": true
+      }
+     ],
+     "sortTrigger": [
+      {
+       "text": "Best sellers first",
+       "w": 343,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "clippedAnywhere": [
+      "Skip to content"
+     ]
+    },
+    "kitchen": {
+     "tile": null,
+     "footer": {
+      "text": "Kitchen",
+      "href": "/shop?need=kitchen"
+     },
+     "filterTabs": [
+      "All productsBidhaa zote",
+      "Housekeeping",
+      "Laundry Care",
+      "Personal Care",
+      "Vehicle Care",
+      "Washroom & Surface Care",
+      "Kitchen"
+     ],
+     "h1": "Kitchen",
+     "productCards": 18
+    },
+    "badges": {
+     "card": [
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      }
+     ],
+     "pdp": []
+    },
+    "texts": {
+     "count": 122
+    },
+    "shots": [
+     "en-390-shop-kitchen.jpg"
+    ]
+   },
+   "productSlug": "multix-multipurpose-detergent-lemon-fresh-750ml",
+   "product": {
+    "layout": {
+     "lang": "en",
+     "overflowX": false,
+     "nav": [],
+     "h1": [
+      {
+       "text": "Multipurpose Detergent Lemon Fresh",
+       "w": 343,
+       "h": 75,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "Add to cart",
+       "w": 343,
+       "h": 56,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [],
+     "sortTrigger": [],
+     "clippedAnywhere": [
+      "Skip to content"
+     ]
+    },
+    "badges": {
+     "card": [
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 166,
+       "rowW": 142,
+       "pctOfCard": 57,
+       "clipped": false,
+       "secondPill": null
+      }
+     ],
+     "pdp": [
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "containerW": 343,
+       "clipped": false
+      }
+     ]
+    },
+    "texts": {
+     "count": 74
+    },
+    "shots": [
+     "en-390-product.jpg",
+     "en-390-product-related.jpg"
+    ]
+   },
+   "cart": {
+    "layout": {
+     "lang": "en",
+     "overflowX": false,
+     "nav": [],
+     "h1": [
+      {
+       "text": "Multipurpose Detergent Lemon Fresh",
+       "w": 343,
+       "h": 75,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "",
+       "w": 44,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "",
+       "w": 64,
+       "h": 64,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Multipurpose Detergent Lemon Fresh",
+       "w": 227,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "",
+       "w": 44,
+       "h": 46,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "",
+       "w": 44,
+       "h": 46,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "",
+       "w": 44,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Checkout",
+       "w": 343,
+       "h": 56,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "View full cart",
+       "w": 343,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [],
+     "sortTrigger": [],
+     "clippedAnywhere": [
+      "Skip to content"
+     ]
+    },
+    "texts": {
+     "count": 89
+    },
+    "shots": [
+     "en-390-cart-drawer.jpg"
+    ]
+   }
+  },
+  "en-1440": {
+   "errors": [],
+   "home": {
+    "layout": {
+     "lang": "en",
+     "overflowX": false,
+     "nav": [
+      {
+       "text": "HomeMwanzo",
+       "w": 71,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Shop AllBidhaa Zote",
+       "w": 97,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Track OrderFuatilia Agizo",
+       "w": 106,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "ContactWasiliana",
+       "w": 81,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "h1": [
+      {
+       "text": "Everyday cleaning,made easy.",
+       "w": 490,
+       "h": 222,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "heroActions": [
+      {
+       "text": "Shop all products",
+       "w": 205,
+       "h": 54,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Browse categories",
+       "w": 152,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "needsTiles": [
+      {
+       "text": "Wash, soften, hang, done.",
+       "w": 240,
+       "h": 75,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Dishwashing & degreasing",
+       "w": 197,
+       "h": 57,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Toilets, tiles & surfaces",
+       "w": 197,
+       "h": 57,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Floors, walls, everything",
+       "w": 197,
+       "h": 57,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Handwash & hygiene",
+       "w": 197,
+       "h": 57,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "needsCtas": [
+      {
+       "text": "01 · Laundry care",
+       "w": 118,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Shop laundry",
+       "w": 700,
+       "h": 18,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "02 · Kitchen",
+       "w": 81,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Shop kitchen",
+       "w": 317,
+       "h": 18,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "03 · Washroom",
+       "w": 99,
+       "h": 14,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Shop washroom",
+       "w": 317,
+       "h": 18,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "sectionHeadings": [
+      {
+       "text": "Start with the job,not the aisle.",
+       "w": 392,
+       "h": 100,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "A curated shelf.",
+       "w": 336,
+       "h": 50,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "From your cart to your doorstep.",
+       "w": 691,
+       "h": 50,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "buttons": [
+      {
+       "text": "Shop all products",
+       "w": 205,
+       "h": 54,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "View Surfex",
+       "w": 163,
+       "h": 54,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Shop all products",
+       "w": 205,
+       "h": 54,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [],
+     "sortTrigger": [],
+     "clippedAnywhere": [
+      "Skip to content",
+      "View product",
+      "View product",
+      "View product"
+     ]
+    },
+    "kitchen": {
+     "tile": {
+      "text": "Dishwashing & degreasing",
+      "href": "/shop?need=kitchen"
+     },
+     "footer": {
+      "text": "Kitchen",
+      "href": "/shop?need=kitchen"
+     },
+     "filterTabs": [],
+     "h1": "Everyday cleaning,made easy.",
+     "productCards": 3
+    },
+    "texts": {
+     "count": 202
+    },
+    "shots": [
+     "en-1440-home-hero.jpg",
+     "en-1440-home-needs.jpg",
+     "en-1440-home-shelf.jpg",
+     "en-1440-home-footer.jpg"
+    ]
+   },
+   "shop": {
+    "layout": {
+     "lang": "en",
+     "overflowX": false,
+     "nav": [
+      {
+       "text": "HomeMwanzo",
+       "w": 71,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Shop AllBidhaa Zote",
+       "w": 97,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Track OrderFuatilia Agizo",
+       "w": 106,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "ContactWasiliana",
+       "w": 81,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "h1": [
+      {
+       "text": "All products",
+       "w": 1377,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "All productsBidhaa zote",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Kitchen",
+       "w": 88,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Best sellers first",
+       "w": 207,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [
+      {
+       "text": "All productsBidhaa zote",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Kitchen",
+       "w": 88,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "sortTrigger": [
+      {
+       "text": "Best sellers first",
+       "w": 207,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "clippedAnywhere": [
+      "Skip to content"
+     ]
+    },
+    "kitchen": {
+     "tile": null,
+     "footer": {
+      "text": "Kitchen",
+      "href": "/shop?need=kitchen"
+     },
+     "filterTabs": [
+      "All productsBidhaa zote",
+      "Housekeeping",
+      "Laundry Care",
+      "Personal Care",
+      "Vehicle Care",
+      "Washroom & Surface Care",
+      "Kitchen"
+     ],
+     "h1": "All products",
+     "productCards": 95
+    },
+    "badges": {
+     "card": [
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      }
+     ],
+     "pdp": []
+    },
+    "texts": {
+     "count": 399
+    },
+    "shots": [
+     "en-1440-shop.jpg"
+    ]
+   },
+   "kitchenShop": {
+    "layout": {
+     "lang": "en",
+     "overflowX": false,
+     "nav": [
+      {
+       "text": "HomeMwanzo",
+       "w": 71,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Shop AllBidhaa Zote",
+       "w": 97,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Track OrderFuatilia Agizo",
+       "w": 106,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "ContactWasiliana",
+       "w": 81,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "h1": [
+      {
+       "text": "Kitchen",
+       "w": 1377,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "All productsBidhaa zote",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Kitchen",
+       "w": 88,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Best sellers first",
+       "w": 207,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [
+      {
+       "text": "All productsBidhaa zote",
+       "w": 117,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Housekeeping",
+       "w": 133,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Laundry Care",
+       "w": 125,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Personal Care",
+       "w": 130,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Vehicle Care",
+       "w": 120,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Washroom & Surface Care",
+       "w": 211,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Kitchen",
+       "w": 88,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "sortTrigger": [
+      {
+       "text": "Best sellers first",
+       "w": 207,
+       "h": 44,
+       "lines": 3,
+       "clipped": false
+      }
+     ],
+     "clippedAnywhere": [
+      "Skip to content"
+     ]
+    },
+    "kitchen": {
+     "tile": null,
+     "footer": {
+      "text": "Kitchen",
+      "href": "/shop?need=kitchen"
+     },
+     "filterTabs": [
+      "All productsBidhaa zote",
+      "Housekeeping",
+      "Laundry Care",
+      "Personal Care",
+      "Vehicle Care",
+      "Washroom & Surface Care",
+      "Kitchen"
+     ],
+     "h1": "Kitchen",
+     "productCards": 18
+    },
+    "badges": {
+     "card": [
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      }
+     ],
+     "pdp": []
+    },
+    "texts": {
+     "count": 133
+    },
+    "shots": [
+     "en-1440-shop-kitchen.jpg"
+    ]
+   },
+   "productSlug": "multix-multipurpose-detergent-lemon-fresh-750ml",
+   "product": {
+    "layout": {
+     "lang": "en",
+     "overflowX": false,
+     "nav": [
+      {
+       "text": "HomeMwanzo",
+       "w": 71,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Shop AllBidhaa Zote",
+       "w": 97,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Track OrderFuatilia Agizo",
+       "w": 106,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "ContactWasiliana",
+       "w": 81,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "h1": [
+      {
+       "text": "Multipurpose Detergent Lemon Fresh",
+       "w": 661,
+       "h": 120,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "Add to cart",
+       "w": 661,
+       "h": 56,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [],
+     "sortTrigger": [],
+     "clippedAnywhere": [
+      "Skip to content"
+     ]
+    },
+    "badges": {
+     "card": [
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      },
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "cardW": 256,
+       "rowW": 224,
+       "pctOfCard": 37,
+       "clipped": false,
+       "secondPill": null
+      }
+     ],
+     "pdp": [
+      {
+       "text": "Best Seller",
+       "badgeW": 94,
+       "badgeH": 23,
+       "lines": 1,
+       "containerW": 661,
+       "clipped": false
+      }
+     ]
+    },
+    "texts": {
+     "count": 87
+    },
+    "shots": [
+     "en-1440-product.jpg",
+     "en-1440-product-related.jpg"
+    ]
+   },
+   "cart": {
+    "layout": {
+     "lang": "en",
+     "overflowX": false,
+     "nav": [
+      {
+       "text": "HomeMwanzo",
+       "w": 71,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Shop AllBidhaa Zote",
+       "w": 97,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "Track OrderFuatilia Agizo",
+       "w": 106,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "ContactWasiliana",
+       "w": 81,
+       "h": 44,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "h1": [
+      {
+       "text": "Multipurpose Detergent Lemon Fresh",
+       "w": 661,
+       "h": 120,
+       "lines": 2,
+       "clipped": false
+      }
+     ],
+     "heroActions": [],
+     "needsTiles": [],
+     "needsCtas": [],
+     "sectionHeadings": [],
+     "buttons": [
+      {
+       "text": "",
+       "w": 44,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "",
+       "w": 64,
+       "h": 64,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Multipurpose Detergent Lemon Fresh",
+       "w": 292,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "",
+       "w": 44,
+       "h": 46,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "",
+       "w": 44,
+       "h": 46,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "",
+       "w": 44,
+       "h": 44,
+       "lines": 1,
+       "clipped": false
+      },
+      {
+       "text": "Checkout",
+       "w": 408,
+       "h": 56,
+       "lines": 2,
+       "clipped": false
+      },
+      {
+       "text": "View full cart",
+       "w": 408,
+       "h": 48,
+       "lines": 1,
+       "clipped": false
+      }
+     ],
+     "filterTabs": [],
+     "sortTrigger": [],
+     "clippedAnywhere": [
+      "Skip to content"
+     ]
+    },
+    "texts": {
+     "count": 101
+    },
+    "shots": [
+     "en-1440-cart-drawer.jpg"
+    ]
+   }
+  }
+ },
+ "sharedWithEn": {
+  "home-390": [
+   "JOJO",
+   "USAFI",
+   "Ozone · Tashu",
+   "Chap Chap · Multix",
+   "Quack · Zero Stain",
+   "Multix · Flax",
+   "Softi · Bubbles",
+   "Surfex Surface Cleaner & Sanitizer",
+   "Lipa ukipokea",
+   "Jojo Usafi",
+   "Dar es Salaam, Tanzania",
+   "@aria-label: Main",
+   "@aria-label: EN",
+   "@aria-label: SW",
+   "@aria-label: Multix",
+   "@aria-label: Chap Chap",
+   "@aria-label: Ozone",
+   "@aria-label: Tashu",
+   "@aria-label: Quack",
+   "@aria-label: Softi",
+   "@aria-label: Win",
+   "@aria-label: Oxy",
+   "@aria-label: Krystal",
+   "@aria-label: Greez Off",
+   "@aria-label: Zero Stain",
+   "@aria-label: Drainex",
+   "@aria-label: Flax",
+   "@aria-label: Surfex",
+   "@aria-label: Zaptic",
+   "@aria-label: Simba",
+   "@aria-label: Soapy Soaker",
+   "@aria-label: Bubbles",
+   "@aria-label: Lumira"
+  ],
+  "shop-390": [
+   "JOJO",
+   "USAFI",
+   "Housekeeping",
+   "Laundry Care",
+   "Personal Care",
+   "Vehicle Care",
+   "Washroom & Surface Care",
+   "Maarufu kwanza",
+   "Best sellers first",
+   "Price: low to high",
+   "Bei: chini kwenda juu",
+   "Price: high to low",
+   "Bei: juu kwenda chini",
+   "Alphabetical (A–Z)",
+   "Kialfabeti (A–Z)",
+   "Multix",
+   "Quack",
+   "Ozone",
+   "Simba",
+   "Bubbles",
+   "Chap Chap",
+   "Flax",
+   "Tashu",
+   "Win",
+   "Oxy",
+   "Softi",
+   "Krystal",
+   "Drainex",
+   "Zero Stain",
+   "Soapy Soaker",
+   "Greez Off",
+   "Surfex",
+   "Satixa",
+   "Zaptic",
+   "Lumira",
+   "Jojo Usafi",
+   "Dar es Salaam, Tanzania",
+   "@aria-label: Main",
+   "@aria-label: EN",
+   "@aria-label: SW",
+   "@aria-label: Breadcrumb",
+   "@alt: Multix Multipurpose Detergent Lemon Fresh, 750ML",
+   "@alt: Multix Multipurpose Detergent Lime Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Lime Fresh, 750ML",
+   "@alt: Multix Multipurpose Detergent Orange Fresh, 5LT",
+   "@alt: Quack Toilet Cleaner Pine Blast, 5LT",
+   "@alt: Ozone Liquid Laundry Detergent Ocean Breeze, 1500ML",
+   "@alt: Ozone Liquid Laundry Detergent White Breeze, 5LT",
+   "@alt: Ozone Liquid Laundry Detergent White Breeze, 1500ML",
+   "@alt: Simba Car Wash Shampoo, 5LT",
+   "@alt: Bubbles Shower Gel Limette & Aloevera, 5LT",
+   "@alt: Bubbles Shower Gel Aqua Splash, 5LT",
+   "@alt: Bubbles Shower Gel Bubblegum, 5LT",
+   "@alt: Bubbles Shower Gel Romantic, 5LT",
+   "@alt: Bubbles Shower Gel Limette & Aloevera, 800ML",
+   "@alt: Bubbles Shower Gel Bubblegum, 800ML",
+   "@alt: Multix Multipurpose Detergent Lemon Fresh, 5LT",
+   "@alt: Ozone Liquid Laundry Detergent Ocean Breeze, 5LT",
+   "@alt: Bubbles Shower Gel Romantic, 800ML",
+   "@alt: Bubbles Shower Gel Aqua Splash, 800ML",
+   "@alt: Multix Multipurpose Detergent Orange Fresh, 750ML",
+   "@alt: Multix Multipurpose Detergent Blue Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Blue Fresh, 750ML",
+   "@alt: Chap Chap Dishwashing Liquid Lemon Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Lemon Fresh, 750ML",
+   "@alt: Chap Chap Dishwashing Liquid Lime Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Lime Fresh, 750ML",
+   "@alt: Chap Chap Dishwashing Liquid Orange Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Orange Fresh, 750ML",
+   "@alt: Chap Chap Dishwashing Liquid Blue Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Blue Fresh, 750ML",
+   "@alt: Flax Floor Disinfectant Lavender, 5LT",
+   "@alt: Flax Floor Disinfectant Lavender, 1LT",
+   "@alt: Flax Floor Disinfectant Pine, 5LT",
+   "@alt: Flax Floor Disinfectant Pine, 1LT",
+   "@alt: Flax Floor Disinfectant Rose, 5LT",
+   "@alt: Flax Floor Disinfectant Rose, 1LT",
+   "@alt: Flax Floor Disinfectant Eucalyptus, 5LT",
+   "@alt: Flax Floor Disinfectant Eucalyptus, 1LT",
+   "@alt: Quack Toilet Cleaner Ocean Bliss, 5LT",
+   "@alt: Quack Toilet Cleaner Ocean Bliss, 750ML",
+   "@alt: Quack Toilet Cleaner Lavender Breeze, 5LT",
+   "@alt: Quack Toilet Cleaner Lavender Breeze, 750ML",
+   "@alt: Quack Toilet Cleaner Lemon Burst, 5LT",
+   "@alt: Quack Toilet Cleaner Lemon Burst, 750ML",
+   "@alt: Quack Toilet Cleaner Pine Blast, 750ML",
+   "@alt: Ozone Liquid Laundry Detergent Pink Breeze, 5LT",
+   "@alt: Ozone Liquid Laundry Detergent Pink Breeze, 1500ML",
+   "@alt: Tashu Fabric Softener Floral Fantasy, 5LT",
+   "@alt: Tashu Fabric Softener Floral Fantasy, 1500ML",
+   "@alt: Tashu Fabric Softener Lavender Dream, 5LT",
+   "@alt: Tashu Fabric Softener Lavender Dream, 1500ML",
+   "@alt: Tashu Fabric Softener Ocean Paradise, 5LT",
+   "@alt: Tashu Fabric Softener Ocean Paradise, 1500ML",
+   "@alt: Tashu Fabric Softener Enchanted Rose, 5LT",
+   "@alt: Tashu Fabric Softener Enchanted Rose, 1500ML",
+   "@alt: Win Bleach Regular, 5LT",
+   "@alt: Win Bleach Regular, 750ML",
+   "@alt: Oxy Bleach Colors, 5LT",
+   "@alt: Oxy Bleach Colors, 750ML",
+   "@alt: Softi Handwash Aloevera, 5LT",
+   "@alt: Softi Handwash Aloevera, 500ML",
+   "@alt: Softi Handwash Strawberry, 5LT",
+   "@alt: Softi Handwash Strawberry, 500ML",
+   "@alt: Softi Handwash Rose, 5LT",
+   "@alt: Softi Handwash Rose, 500ML",
+   "@alt: Softi Handwash Lavender, 5LT",
+   "@alt: Softi Handwash Lavender, 500ML",
+   "@alt: Softi Handwash Apple, 5LT",
+   "@alt: Softi Handwash Apple, 500ML",
+   "@alt: Softi Handwash Orange, 5LT",
+   "@alt: Softi Handwash Orange, 500ML",
+   "@alt: Softi Handwash Lemon, 5LT",
+   "@alt: Softi Handwash Lemon, 500ML",
+   "@alt: Softi Handwash Oud, 5LT",
+   "@alt: Softi Handwash Oud, 500ML",
+   "@alt: Krystal Window & Glass Cleaner, 5LT",
+   "@alt: Krystal Window & Glass Cleaner, 500ML",
+   "@alt: Drainex Drain Flow Liquid, 5LT",
+   "@alt: Drainex Drain Flow Liquid, 1LT",
+   "@alt: Zero Stain Acidic Tile & Grout Cleaner, 5LT",
+   "@alt: Zero Stain Acidic Tile & Grout Cleaner, 1LT",
+   "@alt: Soapy Soaker Carpet Shampoo, 5LT",
+   "@alt: Soapy Soaker Carpet Shampoo, 1LT",
+   "@alt: Greez Off Degreaser, 5LT",
+   "@alt: Greez Off Degreaser, 500ML",
+   "@alt: Surfex Surface Sanitizer, 5LT",
+   "@alt: Surfex Surface Sanitizer, 500ML",
+   "@alt: Satixa Hand Sanitizer Original Gel, 5LT",
+   "@alt: Satixa Hand Sanitizer Original Gel, 500ML",
+   "@alt: Satixa Hand Sanitizer Original Liquid, 5LT",
+   "@alt: Zaptic Antiseptic, 5LT",
+   "@alt: Zaptic Antiseptic, 250ML",
+   "@alt: Zaptic Antiseptic, 100ML",
+   "@alt: Lumira Body Lotion, 5LT",
+   "@alt: Lumira Body Lotion, 500ML"
+  ],
+  "kitchenShop-390": [
+   "JOJO",
+   "USAFI",
+   "Bidhaa zote",
+   "All products",
+   "Housekeeping",
+   "Laundry Care",
+   "Personal Care",
+   "Vehicle Care",
+   "Washroom & Surface Care",
+   "Maarufu kwanza",
+   "Best sellers first",
+   "Price: low to high",
+   "Bei: chini kwenda juu",
+   "Price: high to low",
+   "Bei: juu kwenda chini",
+   "Alphabetical (A–Z)",
+   "Kialfabeti (A–Z)",
+   "Multix",
+   "Chap Chap",
+   "Greez Off",
+   "Jojo Usafi",
+   "Dar es Salaam, Tanzania",
+   "@aria-label: Main",
+   "@aria-label: EN",
+   "@aria-label: SW",
+   "@aria-label: Breadcrumb",
+   "@alt: Multix Multipurpose Detergent Lemon Fresh, 750ML",
+   "@alt: Multix Multipurpose Detergent Lime Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Lime Fresh, 750ML",
+   "@alt: Multix Multipurpose Detergent Orange Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Lemon Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Orange Fresh, 750ML",
+   "@alt: Multix Multipurpose Detergent Blue Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Blue Fresh, 750ML",
+   "@alt: Chap Chap Dishwashing Liquid Lemon Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Lemon Fresh, 750ML",
+   "@alt: Chap Chap Dishwashing Liquid Lime Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Lime Fresh, 750ML",
+   "@alt: Chap Chap Dishwashing Liquid Orange Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Orange Fresh, 750ML",
+   "@alt: Chap Chap Dishwashing Liquid Blue Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Blue Fresh, 750ML",
+   "@alt: Greez Off Degreaser, 5LT",
+   "@alt: Greez Off Degreaser, 500ML"
+  ],
+  "product-390": [
+   "JOJO",
+   "USAFI",
+   "Housekeeping",
+   "Multix",
+   "EP01-A06",
+   "Chap Chap",
+   "Jojo Usafi",
+   "Dar es Salaam, Tanzania",
+   "@aria-label: Main",
+   "@aria-label: EN",
+   "@aria-label: SW",
+   "@aria-label: Breadcrumb",
+   "@alt: Multix Multipurpose Detergent Lemon Fresh, 750ML",
+   "@aria-label: 750ML — Multix Multipurpose Detergent Lemon Fresh, 750ML",
+   "@aria-label: 5LT — Multix Multipurpose Detergent Lemon Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Lime Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Orange Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Blue Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Lemon Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Lime Fresh, 5LT"
+  ],
+  "cart-390": [
+   "JOJO",
+   "USAFI",
+   "Housekeeping",
+   "Multix",
+   "EP01-A06",
+   "Chap Chap",
+   "Jojo Usafi",
+   "Dar es Salaam, Tanzania",
+   "@aria-label: Main",
+   "@aria-label: EN",
+   "@aria-label: SW",
+   "@aria-label: Breadcrumb",
+   "@alt: Multix Multipurpose Detergent Lemon Fresh, 750ML",
+   "@aria-label: 750ML — Multix Multipurpose Detergent Lemon Fresh, 750ML",
+   "@aria-label: 5LT — Multix Multipurpose Detergent Lemon Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Lime Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Orange Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Blue Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Lemon Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Lime Fresh, 5LT"
+  ],
+  "home-1440": [
+   "JOJO",
+   "USAFI",
+   "Mwanzo",
+   "Home",
+   "Bidhaa Zote",
+   "Shop All",
+   "Fuatilia Agizo",
+   "Track Order",
+   "Wasiliana",
+   "Contact",
+   "EN",
+   "SW",
+   "Ozone · Tashu",
+   "Chap Chap · Multix",
+   "Quack · Zero Stain",
+   "Multix · Flax",
+   "Softi · Bubbles",
+   "Surfex Surface Cleaner & Sanitizer",
+   "Lipa ukipokea",
+   "Jojo Usafi",
+   "Dar es Salaam, Tanzania",
+   "@aria-label: Main",
+   "@aria-label: EN",
+   "@aria-label: SW",
+   "@aria-label: Multix",
+   "@aria-label: Chap Chap",
+   "@aria-label: Ozone",
+   "@aria-label: Tashu",
+   "@aria-label: Quack",
+   "@aria-label: Softi",
+   "@aria-label: Win",
+   "@aria-label: Oxy",
+   "@aria-label: Krystal",
+   "@aria-label: Greez Off",
+   "@aria-label: Zero Stain",
+   "@aria-label: Drainex",
+   "@aria-label: Flax",
+   "@aria-label: Surfex",
+   "@aria-label: Zaptic",
+   "@aria-label: Simba",
+   "@aria-label: Soapy Soaker",
+   "@aria-label: Bubbles",
+   "@aria-label: Lumira"
+  ],
+  "shop-1440": [
+   "JOJO",
+   "USAFI",
+   "Mwanzo",
+   "Home",
+   "Bidhaa Zote",
+   "Shop All",
+   "Fuatilia Agizo",
+   "Track Order",
+   "Wasiliana",
+   "Contact",
+   "EN",
+   "SW",
+   "Housekeeping",
+   "Laundry Care",
+   "Personal Care",
+   "Vehicle Care",
+   "Washroom & Surface Care",
+   "Maarufu kwanza",
+   "Best sellers first",
+   "Price: low to high",
+   "Bei: chini kwenda juu",
+   "Price: high to low",
+   "Bei: juu kwenda chini",
+   "Alphabetical (A–Z)",
+   "Kialfabeti (A–Z)",
+   "Multix",
+   "Quack",
+   "Ozone",
+   "Simba",
+   "Bubbles",
+   "Chap Chap",
+   "Flax",
+   "Tashu",
+   "Win",
+   "Oxy",
+   "Softi",
+   "Krystal",
+   "Drainex",
+   "Zero Stain",
+   "Soapy Soaker",
+   "Greez Off",
+   "Surfex",
+   "Satixa",
+   "Zaptic",
+   "Lumira",
+   "Jojo Usafi",
+   "Dar es Salaam, Tanzania",
+   "@aria-label: Main",
+   "@aria-label: EN",
+   "@aria-label: SW",
+   "@aria-label: Breadcrumb",
+   "@alt: Multix Multipurpose Detergent Lemon Fresh, 750ML",
+   "@alt: Multix Multipurpose Detergent Lime Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Lime Fresh, 750ML",
+   "@alt: Multix Multipurpose Detergent Orange Fresh, 5LT",
+   "@alt: Quack Toilet Cleaner Pine Blast, 5LT",
+   "@alt: Ozone Liquid Laundry Detergent Ocean Breeze, 1500ML",
+   "@alt: Ozone Liquid Laundry Detergent White Breeze, 5LT",
+   "@alt: Ozone Liquid Laundry Detergent White Breeze, 1500ML",
+   "@alt: Simba Car Wash Shampoo, 5LT",
+   "@alt: Bubbles Shower Gel Limette & Aloevera, 5LT",
+   "@alt: Bubbles Shower Gel Aqua Splash, 5LT",
+   "@alt: Bubbles Shower Gel Bubblegum, 5LT",
+   "@alt: Bubbles Shower Gel Romantic, 5LT",
+   "@alt: Bubbles Shower Gel Limette & Aloevera, 800ML",
+   "@alt: Bubbles Shower Gel Bubblegum, 800ML",
+   "@alt: Multix Multipurpose Detergent Lemon Fresh, 5LT",
+   "@alt: Ozone Liquid Laundry Detergent Ocean Breeze, 5LT",
+   "@alt: Bubbles Shower Gel Romantic, 800ML",
+   "@alt: Bubbles Shower Gel Aqua Splash, 800ML",
+   "@alt: Multix Multipurpose Detergent Orange Fresh, 750ML",
+   "@alt: Multix Multipurpose Detergent Blue Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Blue Fresh, 750ML",
+   "@alt: Chap Chap Dishwashing Liquid Lemon Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Lemon Fresh, 750ML",
+   "@alt: Chap Chap Dishwashing Liquid Lime Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Lime Fresh, 750ML",
+   "@alt: Chap Chap Dishwashing Liquid Orange Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Orange Fresh, 750ML",
+   "@alt: Chap Chap Dishwashing Liquid Blue Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Blue Fresh, 750ML",
+   "@alt: Flax Floor Disinfectant Lavender, 5LT",
+   "@alt: Flax Floor Disinfectant Lavender, 1LT",
+   "@alt: Flax Floor Disinfectant Pine, 5LT",
+   "@alt: Flax Floor Disinfectant Pine, 1LT",
+   "@alt: Flax Floor Disinfectant Rose, 5LT",
+   "@alt: Flax Floor Disinfectant Rose, 1LT",
+   "@alt: Flax Floor Disinfectant Eucalyptus, 5LT",
+   "@alt: Flax Floor Disinfectant Eucalyptus, 1LT",
+   "@alt: Quack Toilet Cleaner Ocean Bliss, 5LT",
+   "@alt: Quack Toilet Cleaner Ocean Bliss, 750ML",
+   "@alt: Quack Toilet Cleaner Lavender Breeze, 5LT",
+   "@alt: Quack Toilet Cleaner Lavender Breeze, 750ML",
+   "@alt: Quack Toilet Cleaner Lemon Burst, 5LT",
+   "@alt: Quack Toilet Cleaner Lemon Burst, 750ML",
+   "@alt: Quack Toilet Cleaner Pine Blast, 750ML",
+   "@alt: Ozone Liquid Laundry Detergent Pink Breeze, 5LT",
+   "@alt: Ozone Liquid Laundry Detergent Pink Breeze, 1500ML",
+   "@alt: Tashu Fabric Softener Floral Fantasy, 5LT",
+   "@alt: Tashu Fabric Softener Floral Fantasy, 1500ML",
+   "@alt: Tashu Fabric Softener Lavender Dream, 5LT",
+   "@alt: Tashu Fabric Softener Lavender Dream, 1500ML",
+   "@alt: Tashu Fabric Softener Ocean Paradise, 5LT",
+   "@alt: Tashu Fabric Softener Ocean Paradise, 1500ML",
+   "@alt: Tashu Fabric Softener Enchanted Rose, 5LT",
+   "@alt: Tashu Fabric Softener Enchanted Rose, 1500ML",
+   "@alt: Win Bleach Regular, 5LT",
+   "@alt: Win Bleach Regular, 750ML",
+   "@alt: Oxy Bleach Colors, 5LT",
+   "@alt: Oxy Bleach Colors, 750ML",
+   "@alt: Softi Handwash Aloevera, 5LT",
+   "@alt: Softi Handwash Aloevera, 500ML",
+   "@alt: Softi Handwash Strawberry, 5LT",
+   "@alt: Softi Handwash Strawberry, 500ML",
+   "@alt: Softi Handwash Rose, 5LT",
+   "@alt: Softi Handwash Rose, 500ML",
+   "@alt: Softi Handwash Lavender, 5LT",
+   "@alt: Softi Handwash Lavender, 500ML",
+   "@alt: Softi Handwash Apple, 5LT",
+   "@alt: Softi Handwash Apple, 500ML",
+   "@alt: Softi Handwash Orange, 5LT",
+   "@alt: Softi Handwash Orange, 500ML",
+   "@alt: Softi Handwash Lemon, 5LT",
+   "@alt: Softi Handwash Lemon, 500ML",
+   "@alt: Softi Handwash Oud, 5LT",
+   "@alt: Softi Handwash Oud, 500ML",
+   "@alt: Krystal Window & Glass Cleaner, 5LT",
+   "@alt: Krystal Window & Glass Cleaner, 500ML",
+   "@alt: Drainex Drain Flow Liquid, 5LT",
+   "@alt: Drainex Drain Flow Liquid, 1LT",
+   "@alt: Zero Stain Acidic Tile & Grout Cleaner, 5LT",
+   "@alt: Zero Stain Acidic Tile & Grout Cleaner, 1LT",
+   "@alt: Soapy Soaker Carpet Shampoo, 5LT",
+   "@alt: Soapy Soaker Carpet Shampoo, 1LT",
+   "@alt: Greez Off Degreaser, 5LT",
+   "@alt: Greez Off Degreaser, 500ML",
+   "@alt: Surfex Surface Sanitizer, 5LT",
+   "@alt: Surfex Surface Sanitizer, 500ML",
+   "@alt: Satixa Hand Sanitizer Original Gel, 5LT",
+   "@alt: Satixa Hand Sanitizer Original Gel, 500ML",
+   "@alt: Satixa Hand Sanitizer Original Liquid, 5LT",
+   "@alt: Zaptic Antiseptic, 5LT",
+   "@alt: Zaptic Antiseptic, 250ML",
+   "@alt: Zaptic Antiseptic, 100ML",
+   "@alt: Lumira Body Lotion, 5LT",
+   "@alt: Lumira Body Lotion, 500ML"
+  ],
+  "kitchenShop-1440": [
+   "JOJO",
+   "USAFI",
+   "Mwanzo",
+   "Home",
+   "Bidhaa Zote",
+   "Shop All",
+   "Fuatilia Agizo",
+   "Track Order",
+   "Wasiliana",
+   "Contact",
+   "EN",
+   "SW",
+   "Bidhaa zote",
+   "All products",
+   "Housekeeping",
+   "Laundry Care",
+   "Personal Care",
+   "Vehicle Care",
+   "Washroom & Surface Care",
+   "Maarufu kwanza",
+   "Best sellers first",
+   "Price: low to high",
+   "Bei: chini kwenda juu",
+   "Price: high to low",
+   "Bei: juu kwenda chini",
+   "Alphabetical (A–Z)",
+   "Kialfabeti (A–Z)",
+   "Multix",
+   "Chap Chap",
+   "Greez Off",
+   "Jojo Usafi",
+   "Dar es Salaam, Tanzania",
+   "@aria-label: Main",
+   "@aria-label: EN",
+   "@aria-label: SW",
+   "@aria-label: Breadcrumb",
+   "@alt: Multix Multipurpose Detergent Lemon Fresh, 750ML",
+   "@alt: Multix Multipurpose Detergent Lime Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Lime Fresh, 750ML",
+   "@alt: Multix Multipurpose Detergent Orange Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Lemon Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Orange Fresh, 750ML",
+   "@alt: Multix Multipurpose Detergent Blue Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Blue Fresh, 750ML",
+   "@alt: Chap Chap Dishwashing Liquid Lemon Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Lemon Fresh, 750ML",
+   "@alt: Chap Chap Dishwashing Liquid Lime Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Lime Fresh, 750ML",
+   "@alt: Chap Chap Dishwashing Liquid Orange Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Orange Fresh, 750ML",
+   "@alt: Chap Chap Dishwashing Liquid Blue Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Blue Fresh, 750ML",
+   "@alt: Greez Off Degreaser, 5LT",
+   "@alt: Greez Off Degreaser, 500ML"
+  ],
+  "product-1440": [
+   "JOJO",
+   "USAFI",
+   "Mwanzo",
+   "Home",
+   "Bidhaa Zote",
+   "Shop All",
+   "Fuatilia Agizo",
+   "Track Order",
+   "Wasiliana",
+   "Contact",
+   "EN",
+   "SW",
+   "Housekeeping",
+   "Multix",
+   "EP01-A06",
+   "Chap Chap",
+   "Jojo Usafi",
+   "Dar es Salaam, Tanzania",
+   "@aria-label: Main",
+   "@aria-label: EN",
+   "@aria-label: SW",
+   "@aria-label: Breadcrumb",
+   "@alt: Multix Multipurpose Detergent Lemon Fresh, 750ML",
+   "@aria-label: 750ML — Multix Multipurpose Detergent Lemon Fresh, 750ML",
+   "@aria-label: 5LT — Multix Multipurpose Detergent Lemon Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Lime Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Orange Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Blue Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Lemon Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Lime Fresh, 5LT"
+  ],
+  "cart-1440": [
+   "JOJO",
+   "USAFI",
+   "Mwanzo",
+   "Home",
+   "Bidhaa Zote",
+   "Shop All",
+   "Fuatilia Agizo",
+   "Track Order",
+   "Wasiliana",
+   "Contact",
+   "EN",
+   "SW",
+   "Housekeeping",
+   "Multix",
+   "EP01-A06",
+   "Chap Chap",
+   "Jojo Usafi",
+   "Dar es Salaam, Tanzania",
+   "@aria-label: Main",
+   "@aria-label: EN",
+   "@aria-label: SW",
+   "@aria-label: Breadcrumb",
+   "@alt: Multix Multipurpose Detergent Lemon Fresh, 750ML",
+   "@aria-label: 750ML — Multix Multipurpose Detergent Lemon Fresh, 750ML",
+   "@aria-label: 5LT — Multix Multipurpose Detergent Lemon Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Lime Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Orange Fresh, 5LT",
+   "@alt: Multix Multipurpose Detergent Blue Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Lemon Fresh, 5LT",
+   "@alt: Chap Chap Dishwashing Liquid Lime Fresh, 5LT"
+  ]
+ },
+ "totalKb": 2291
+}
