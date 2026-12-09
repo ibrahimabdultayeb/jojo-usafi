@@ -519,15 +519,19 @@
   .showroom-section-heading { align-items: start; flex-direction: column; }
   .showroom-shelf-nav { width: 100%; justify-content: space-between; }
   .showroom-need-tiles { gap: 12px; }
-  .showroom-need-tile { min-height: 205px; padding: 16px 13px; border-radius: 14px; }
-  .showroom-need-laundry { min-height: 215px; padding: 19px 16px; }
-  .showroom-tile-copy { max-width: 58%; overflow-wrap: anywhere; hyphens: auto; }
-  .showroom-tile-copy h3 { font-size: 18px; }
-  .showroom-need-laundry h3 { font-size: 24px; }
-  .showroom-tile-copy p { max-width: 100%; font-size: 11px; }
-  .showroom-tile-art { right: 10px; bottom: 39px; height: 52%; width: 32%; }
-  .showroom-need-laundry .showroom-tile-art { right: 15px; bottom: 19px; height: 72%; width: 38%; gap: 5px; }
-  .showroom-tile-link { font-size: 11px; }
+  /* Keep mobile headings above cut-outs; brand copy and art share separate columns. */
+  .showroom-need-tile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 110px auto; gap: 10px; min-height: 205px; padding: 16px 13px; border-radius: 14px; }
+  .showroom-tile-copy { display: contents; }
+  .showroom-tile-copy > span, .showroom-tile-copy h3 { grid-column: 1 / -1; }
+  .showroom-tile-copy h3 { margin-top: 0; font-size: 18px; }
+  .showroom-tile-copy p { grid-column: 1; grid-row: 3; max-width: 100%; margin-top: 0; font-size: 11px; }
+  .showroom-tile-art { position: static; grid-column: 2; grid-row: 3; height: 110px; width: 100%; }
+  .showroom-tile-link { grid-column: 1 / -1; font-size: 11px; }
+  .showroom-need-laundry { display: flex; min-height: 215px; padding: 19px 16px; }
+  .showroom-need-laundry .showroom-tile-copy { display: block; max-width: 58%; }
+  .showroom-need-laundry h3 { margin-top: 12px; font-size: 24px; }
+  .showroom-need-laundry .showroom-tile-copy p { margin-top: 10px; }
+  .showroom-need-laundry .showroom-tile-art { position: absolute; right: 15px; bottom: 19px; height: 72%; width: 38%; gap: 5px; }
   .showroom-why-layout { grid-template-columns: 1fr; gap: 24px; }
   .showroom-proof-cards article { padding: 16px; }
   .showroom-proof-cards article:nth-child(n) { margin-left: 0; }
