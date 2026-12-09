@@ -7,6 +7,25 @@
  */
 
 export const en = {
+  adminCatalogue: {
+  "forbiddenTitle": "Catalogue access unavailable for this account",
+  "forbiddenBody": "Your account cannot view this catalogue. Ask the Owner or a Manager for access.",
+  "back": "Back to overview",
+  "signIn": "Sign in again",
+  "errorTitle": "We could not load the catalogue",
+  "errorBody": "We could not verify access or load the latest information. Try again; no stock quantities are shown until loading succeeds.",
+  "retry": "Try again",
+  "loading": "Loading catalogue",
+  "slow": "This is taking longer than usual.",
+  "reload": "Reload page",
+  "inventoryEmpty": "Your inventory is empty",
+  "mediaEmpty": "No products in the media library",
+  "emptyBody": "Products will appear here when they are added to the catalogue.",
+  "products": "View products",
+  "filteredTitle": "No products match",
+  "filteredBody": "Try another search or filter. Your other products are still available.",
+  "clear": "Clear filters"
+},
   serviceArea: "selected Dar es Salaam areas",
 
   meta: {

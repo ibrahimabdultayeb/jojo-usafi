@@ -1,0 +1,5 @@
+
+> jojo-usafi@0.1.0 i18n:check
+> node scripts/i18n-check.mjs
+
+i18n check passed — 292 keys, en + sw in sync.

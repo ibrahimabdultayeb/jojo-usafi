@@ -15,6 +15,25 @@ import type { Dictionary } from "./en";
  */
 
 export const sw: Dictionary = {
+  adminCatalogue: {
+  "forbiddenTitle": "Akaunti hii haina ruhusa ya kufungua katalogi",
+  "forbiddenBody": "Akaunti yako haina ruhusa ya kuona katalogi hii. Omba ruhusa kwa Mmiliki au Meneja.",
+  "back": "Rudi kwenye muhtasari",
+  "signIn": "Ingia tena",
+  "errorTitle": "Hatukuweza kupakia katalogi",
+  "errorBody": "Hatukuweza kuthibitisha ruhusa au kupakia taarifa za karibuni. Jaribu tena; kiasi cha bidhaa hakitaonyeshwa hadi taarifa zipakie.",
+  "retry": "Jaribu tena",
+  "loading": "Inapakia katalogi",
+  "slow": "Inachukua muda mrefu kuliko kawaida.",
+  "reload": "Pakia ukurasa tena",
+  "inventoryEmpty": "Hakuna bidhaa kwenye orodha ya stoo",
+  "mediaEmpty": "Hakuna bidhaa kwenye maktaba ya picha",
+  "emptyBody": "Bidhaa zitaonekana hapa zikiongezwa kwenye katalogi.",
+  "products": "Angalia bidhaa",
+  "filteredTitle": "Hakuna bidhaa zinazolingana",
+  "filteredBody": "Jaribu utafutaji au kichujio kingine. Bidhaa zako nyingine bado zinapatikana.",
+  "clear": "Ondoa vichujio"
+},
   serviceArea: "maeneo teule ya Dar es Salaam",
 
   meta: {
