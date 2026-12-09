@@ -165,6 +165,10 @@ diff; combined gates green after every merge (typecheck, lint, `npm test`,
   gone; product shelf follows the Featured switch alone; "Best sellers first" sort
   label (EN). Public homepage order verified unchanged in EN+SW.
 - From 9 Dec evening all worker tasks run on Opus (Owner's instruction).
+- Repo-local `git config core.editor true` (Lead, 9 Dec): a `git merge` without
+  `--no-edit` had opened vim in Frontend's terminal at 20:51 and silently blocked
+  every later command. With a no-op editor git can never wait for typing again;
+  workers still use `--no-edit` / `-m`. Revert with `git config --local --unset core.editor`.
 - BE-02 + CAT-01 + BE-07 (`f1ee53d`) — cards/cart now show the payable (offer)
   price checkout charges; keyed, service-only `jojo_place_order_attempt` with a
   private saved-confirmation store (migration `20261209121000`, UNAPPLIED);
