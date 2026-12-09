@@ -1,17 +1,61 @@
 # Deferred SQL
 
-Files here are NOT applied by any tool. Do not add this directory to migration discovery, rehearsal, or deployment scripts. The active migration directory is supabase/migrations.
+Files here are NOT applied by any tool. Do not add this directory to migration
+discovery, rehearsal or deployment scripts. Active migrations live in
+supabase/migrations.
 
-## Checkout attempt cutover preconditions
+## Checkout cutover: caller migration complete at source level (BE-10)
 
-Expansion 20261209121000_checkout_attempts.sql must be applied first. Complete BE-02 client-contract steps 2-3 before promotion:
+| Former legacy caller | Migrated commit | Status |
+| --- | --- | --- |
+| tests/db/07-commerce.test.ts | 0e97ba9 | Shared keyed helper, fresh UUID per intended order |
+| tests/db/08-order-lifecycle.test.ts | 0e97ba9 | Shared keyed helper |
+| tests/db/09-admin-operations.test.ts | 0e97ba9 | Shared keyed helper |
+| tests/db/10-sheet-sync.test.ts | 12e1069 | Shared keyed helper |
+| tests/db/13-operations.test.ts | 12e1069 | Shared keyed helper; existing BE-07 refusals retained |
+| tests/db/17-lifecycle-bypass.test.ts | 12e1069 | Shared keyed helper |
+| tests/db/18-checkout-attempts.test.ts scenario 10 | 12e1069 | Legacy invocation removed; explicit BLOCKED placeholder and documented catalog probe |
+| scripts/lib/concrete-fixtures.mjs | 46d25e4 | Keyed RPC with canonical intent and durable attempt journal |
+| scripts/seed-dev-orders.mjs | 26ff998 | Keyed-only contract; no legacy path; live adapter remains refused |
+| scripts/verify-deployed-commerce.mjs | 403ec58 | Keyed-only contract; no legacy path; live adapter remains refused |
 
-- Ship the keyed Frontend and server together, including persisted key/payload, refresh recovery and retry despite a failed fresh quote. Never fall back to keyless placement.
-- Migrate every legacy service caller; drain old deployments and in-flight requests. Regenerate database types in the authorized workflow and retire the forward-type overlay.
-- Known legacy callers: tests/db/07-commerce.test.ts, tests/db/08-order-lifecycle.test.ts, tests/db/09-admin-operations.test.ts, tests/db/10-sheet-sync.test.ts, tests/db/13-operations.test.ts, tests/db/17-lifecycle-bypass.test.ts, scripts/seed-dev-orders.mjs, scripts/verify-deployed-commerce.mjs. Recheck callers at promotion; this list is not an exemption for new callers.
+The frontend keyed recovery source is merged (UI-07, including verification
+commit 9e78bf4); deployment is not claimed here. The unit guard
+src/lib/commerce/keyed-callers.test.ts scans ALL files in tests/, scripts/ and src/
+for legacy calls/quoted names, with no per-file exemption. Generated unquoted
+schema type declarations are not callers and were not manually rewritten.
+Guard commits: 58c8eba and 38a6beb (equivalent QA regex compatibility fix).
 
-## Promotion
+## What still blocks promotion
 
-Only after the prerequisites are evidenced, promote checkout_attempt_cutover.sql into supabase/migrations with a NEW timestamp later than every applied migration and every currently queued migration. Never reuse 20261209122000. Review and apply through the authorized database workflow, then refresh the PostgREST schema cache.
+1. **Deployment and drain:** ship the reviewed keyed frontend/server and keyed
+   service callers; drain every older deployment, scheduled process and in-flight
+   request. No keyless fallback. Source migration does not establish deployment.
+2. **Lead runtime verification:** verify expansion
+   20261209121000_checkout_attempts.sql is applied on the authorized target;
+   complete the required serialized keyed-placement/recovery/permissions evidence
+   under the target/lease/QA safety rules. The database scenarios are authored and
+   typechecked, NOT executed. Existing fixture cleanup and BE-07 gates remain
+   runtime verification prerequisites, not unresolved legacy caller code.
+   Regenerate types/retire the forward overlay in that authorized workflow.
 
-Scenario 10 in tests/db/18-checkout-attempts.test.ts remains explicitly skipped as BLOCKED until promotion/application. Enable its preserved legacy-function-absence assertions in the promotion change. A skip is never a pass. Runtime verification requires QA-01 clearance, verified development target and the project-wide lease.
+No remaining executable legacy caller migration is outstanding in the guarded
+trees. Neither blocker is waived by passing offline tests.
+
+## Promotion and post-cutover verification
+
+Only after the prerequisites are evidenced, promote checkout_attempt_cutover.sql
+with a NEW timestamp later than every applied migration AND every currently queued
+migration. Never reuse 20261209122000. Review and apply through the authorized
+workflow, then refresh the PostgREST schema cache.
+
+Scenario 10 stays explicitly skipped as BLOCKED until promotion and Lead evidence.
+Its old RPC invocation was removed to enforce the no-legacy-caller invariant;
+docs/qa/BE-10/cutover-verification.sql is the authored, UNRUN read-only replacement.
+It refuses ANY public legacy placement overload and requires the keyed signature.
+Lead must also verify PostgREST cache freshness and keyed runtime behavior; a
+catalog assertion alone is insufficient. Replace the BLOCKED placeholder only
+with a reviewed runtime catalog-verification adapter/evidence path, never a no-op
+or a dynamically assembled legacy call to evade the guard.
+
+No SQL execution, deployment or production promotion occurred in BE-10.
