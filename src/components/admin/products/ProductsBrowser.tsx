@@ -90,6 +90,8 @@ export function ProductsBrowser({
     });
   }, [products, filter, term]);
 
+  if (products.length === 0) return <CatalogueEmpty mode="products" filtered={false} clear={() => {}}/>;
+
   return (
     <>
       <div className="relative mb-3">
