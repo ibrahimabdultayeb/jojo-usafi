@@ -5,13 +5,20 @@
 import { chromium } from "playwright";
 import sharp from "sharp";
 import { readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+// UX-02b opt-in settings (defaults reproduce the UX-02 run):
+//   UX02_OUT=<folder>   read/merge measurements.json there
+//   UX02_EXTRA_KEYS=sw-390,sw-430,en-390,...  measure these, without cart screenshots
+//   UX02_BYPASS_CSP=0   enforce the app CSP (production server)
 const BASE = process.env.UX02_BASE ?? "http://localhost:3005";
-const OUT = dirname(fileURLToPath(import.meta.url));
-const H = { 390: 844, 768: 1024, 1440: 900 };
-const KEYS = [["sw", 390, true], ["sw", 768, true], ["sw", 1440, true], ["en", 390, true], ["en", 768, false], ["en", 1440, true]];
+const OUT = process.env.UX02_OUT ? resolve(process.env.UX02_OUT) : dirname(fileURLToPath(import.meta.url));
+const BYPASS = process.env.UX02_BYPASS_CSP !== "0";
+const H = { 390: 844, 430: 932, 768: 1024, 1440: 900 };
+const KEYS = process.env.UX02_EXTRA_KEYS
+  ? process.env.UX02_EXTRA_KEYS.split(",").filter(Boolean).map((k) => { const [loc, w] = k.split("-"); return [loc, Number(w), false]; })
+  : [["sw", 390, true], ["sw", 768, true], ["sw", 1440, true], ["en", 390, true], ["en", 768, false], ["en", 1440, true]];
 const data = JSON.parse(readFileSync(join(OUT, "measurements.json"), "utf8"));
 const slug = data.pages["sw-390"].productSlug;
 const pre = (loc) => (loc === "sw" ? "/sw" : "");
@@ -37,7 +44,8 @@ const tiles = (page) => page.evaluate(() => {
   return [...document.querySelectorAll("#shop-by-need .showroom-need-tile")].map((tile) => {
     const imgs = [...tile.querySelectorAll(".showroom-tile-art img")].map((i) => i.getBoundingClientRect());
     const parts = { eyebrow: tile.querySelector(".showroom-tile-copy > span"), heading: tile.querySelector("h3"), brands: tile.querySelector(".showroom-tile-copy > p"), cta: tile.querySelector(".showroom-tile-link") };
-    const out = { heading: parts.heading.textContent.trim() };
+    // `title` keeps the heading text; `heading` below holds its measurements (UX-02 overwrote the text).
+    const out = { title: parts.heading.textContent.trim(), tileW: Math.round(tile.getBoundingClientRect().width) };
     for (const [k, el] of Object.entries(parts)) {
       if (!el) continue;
       let worst = { w: 0, h: 0 };
@@ -70,10 +78,11 @@ try {
   for (const [loc, w, shoot] of KEYS) {
     const key = `${loc}-${w}`;
     if (only.length && !only.includes(key)) continue;
-    const ctx = await browser.newContext({ viewport: { width: w, height: H[w] }, deviceScaleFactor: 1, bypassCSP: true });
+    const ctx = await browser.newContext({ viewport: { width: w, height: H[w] }, deviceScaleFactor: 1, bypassCSP: BYPASS });
     await ctx.addInitScript((l) => { try { localStorage.setItem("jojo-usafi.locale.v1", l); } catch {} }, loc);
     const page = await ctx.newPage();
     const errors = []; page.on("pageerror", (e) => errors.push(`${new URL(page.url()).pathname}: ${String(e).slice(0, 140)}`));
+    page.on("console", (m) => { if (m.type() === "error" && /#418|hydrat/i.test(m.text())) errors.push(`console ${new URL(page.url()).pathname}: ${m.text().slice(0, 140)}`); });
     const rec = (data.pages[key] ??= { measurementOnly: true });
     await page.goto(BASE + pre(loc) + "/", { waitUntil: "domcontentloaded", timeout: 120_000 }); await settle(page);
     rec.announcement = await announcement(page);

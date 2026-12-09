@@ -1,0 +1,679 @@
+{
+ "base": "http://localhost:3005",
+ "capturedAt": "2026-12-09T18:39:18.453Z",
+ "bypassCSP": false,
+ "filters": [
+  {
+   "label": "Housekeeping",
+   "query": "?category=housekeeping"
+  },
+  {
+   "label": "Laundry Care",
+   "query": "?category=laundry-care"
+  },
+  {
+   "label": "Personal Care",
+   "query": "?category=personal-care"
+  },
+  {
+   "label": "Vehicle Care",
+   "query": "?category=vehicle-care"
+  },
+  {
+   "label": "Washroom & Surface Care",
+   "query": "?category=washroom-and-surface-care"
+  },
+  {
+   "label": "Kitchen",
+   "query": "?need=kitchen"
+  }
+ ],
+ "cases": [
+  {
+   "loc": "en",
+   "w": 390,
+   "url": "/shop?category=housekeeping",
+   "filter": "Housekeeping",
+   "throttled": false,
+   "stripAtMs": 68,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 68,
+   "fcpMs": 68,
+   "dclMs": 69,
+   "settled": {
+    "visible": true,
+    "text": "Housekeeping",
+    "activeLeft": 125,
+    "activeRight": 258,
+    "stripW": 351,
+    "scrollLeft": 0,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "en",
+   "w": 390,
+   "url": "/shop?category=laundry-care",
+   "filter": "Laundry Care",
+   "throttled": false,
+   "stripAtMs": 70,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 70,
+   "fcpMs": 116,
+   "dclMs": 38,
+   "settled": {
+    "visible": true,
+    "text": "Laundry Care",
+    "activeLeft": 225,
+    "activeRight": 350,
+    "stripW": 351,
+    "scrollLeft": 33,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "en",
+   "w": 390,
+   "url": "/shop?category=personal-care",
+   "filter": "Personal Care",
+   "throttled": false,
+   "stripAtMs": 94,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 94,
+   "fcpMs": 144,
+   "dclMs": 35,
+   "settled": {
+    "visible": true,
+    "text": "Personal Care",
+    "activeLeft": 221,
+    "activeRight": 351,
+    "stripW": 351,
+    "scrollLeft": 162,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "en",
+   "w": 390,
+   "url": "/shop?category=vehicle-care",
+   "filter": "Vehicle Care",
+   "throttled": false,
+   "stripAtMs": 54,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 54,
+   "fcpMs": 56,
+   "dclMs": 55,
+   "settled": {
+    "visible": true,
+    "text": "Vehicle Care",
+    "activeLeft": 231,
+    "activeRight": 351,
+    "stripW": 351,
+    "scrollLeft": 282,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "en",
+   "w": 390,
+   "url": "/shop?category=washroom-and-surface-care",
+   "filter": "Washroom & Surface Care",
+   "throttled": false,
+   "stripAtMs": 59,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 59,
+   "fcpMs": 60,
+   "dclMs": 60,
+   "settled": {
+    "visible": true,
+    "text": "Washroom & Surface Care",
+    "activeLeft": 140,
+    "activeRight": 350,
+    "stripW": 351,
+    "scrollLeft": 493,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "en",
+   "w": 390,
+   "url": "/shop?need=kitchen",
+   "filter": "Kitchen",
+   "throttled": false,
+   "stripAtMs": 59,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 59,
+   "fcpMs": 60,
+   "dclMs": 60,
+   "settled": {
+    "visible": true,
+    "text": "Kitchen",
+    "activeLeft": 262,
+    "activeRight": 350,
+    "stripW": 351,
+    "scrollLeft": 581,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "en",
+   "w": 430,
+   "url": "/shop?category=housekeeping",
+   "filter": "Housekeeping",
+   "throttled": false,
+   "stripAtMs": 61,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 61,
+   "fcpMs": 60,
+   "dclMs": 62,
+   "settled": {
+    "visible": true,
+    "text": "Housekeeping",
+    "activeLeft": 125,
+    "activeRight": 258,
+    "stripW": 391,
+    "scrollLeft": 0,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "en",
+   "w": 430,
+   "url": "/shop?category=laundry-care",
+   "filter": "Laundry Care",
+   "throttled": false,
+   "stripAtMs": 63,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 63,
+   "fcpMs": 64,
+   "dclMs": 64,
+   "settled": {
+    "visible": true,
+    "text": "Laundry Care",
+    "activeLeft": 258,
+    "activeRight": 383,
+    "stripW": 391,
+    "scrollLeft": 0,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "en",
+   "w": 430,
+   "url": "/shop?category=personal-care",
+   "filter": "Personal Care",
+   "throttled": false,
+   "stripAtMs": 63,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 63,
+   "fcpMs": 64,
+   "dclMs": 64,
+   "settled": {
+    "visible": true,
+    "text": "Personal Care",
+    "activeLeft": 261,
+    "activeRight": 391,
+    "stripW": 391,
+    "scrollLeft": 122,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "en",
+   "w": 430,
+   "url": "/shop?category=vehicle-care",
+   "filter": "Vehicle Care",
+   "throttled": false,
+   "stripAtMs": 54,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 54,
+   "fcpMs": 56,
+   "dclMs": 54,
+   "settled": {
+    "visible": true,
+    "text": "Vehicle Care",
+    "activeLeft": 271,
+    "activeRight": 391,
+    "stripW": 391,
+    "scrollLeft": 242,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "en",
+   "w": 430,
+   "url": "/shop?category=washroom-and-surface-care",
+   "filter": "Washroom & Surface Care",
+   "throttled": false,
+   "stripAtMs": 55,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 55,
+   "fcpMs": 56,
+   "dclMs": 56,
+   "settled": {
+    "visible": true,
+    "text": "Washroom & Surface Care",
+    "activeLeft": 180,
+    "activeRight": 390,
+    "stripW": 391,
+    "scrollLeft": 453,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "en",
+   "w": 430,
+   "url": "/shop?need=kitchen",
+   "filter": "Kitchen",
+   "throttled": false,
+   "stripAtMs": 68,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 68,
+   "fcpMs": 68,
+   "dclMs": 69,
+   "settled": {
+    "visible": true,
+    "text": "Kitchen",
+    "activeLeft": 302,
+    "activeRight": 390,
+    "stripW": 391,
+    "scrollLeft": 541,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "sw",
+   "w": 390,
+   "url": "/sw/shop?category=housekeeping",
+   "filter": "Housekeeping",
+   "throttled": false,
+   "stripAtMs": 106,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 106,
+   "fcpMs": 156,
+   "dclMs": 43,
+   "settled": {
+    "visible": true,
+    "text": "Housekeeping",
+    "activeLeft": 125,
+    "activeRight": 258,
+    "stripW": 351,
+    "scrollLeft": 0,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "sw",
+   "w": 390,
+   "url": "/sw/shop?category=laundry-care",
+   "filter": "Laundry Care",
+   "throttled": false,
+   "stripAtMs": 65,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 65,
+   "fcpMs": 64,
+   "dclMs": 66,
+   "settled": {
+    "visible": true,
+    "text": "Laundry Care",
+    "activeLeft": 225,
+    "activeRight": 350,
+    "stripW": 351,
+    "scrollLeft": 33,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "sw",
+   "w": 390,
+   "url": "/sw/shop?category=personal-care",
+   "filter": "Personal Care",
+   "throttled": false,
+   "stripAtMs": 63,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 63,
+   "fcpMs": 64,
+   "dclMs": 64,
+   "settled": {
+    "visible": true,
+    "text": "Personal Care",
+    "activeLeft": 221,
+    "activeRight": 351,
+    "stripW": 351,
+    "scrollLeft": 162,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "sw",
+   "w": 390,
+   "url": "/sw/shop?category=vehicle-care",
+   "filter": "Vehicle Care",
+   "throttled": false,
+   "stripAtMs": 58,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 58,
+   "fcpMs": 60,
+   "dclMs": 59,
+   "settled": {
+    "visible": true,
+    "text": "Vehicle Care",
+    "activeLeft": 231,
+    "activeRight": 351,
+    "stripW": 351,
+    "scrollLeft": 282,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "sw",
+   "w": 390,
+   "url": "/sw/shop?category=washroom-and-surface-care",
+   "filter": "Washroom & Surface Care",
+   "throttled": false,
+   "stripAtMs": 59,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 59,
+   "fcpMs": 60,
+   "dclMs": 59,
+   "settled": {
+    "visible": true,
+    "text": "Washroom & Surface Care",
+    "activeLeft": 140,
+    "activeRight": 350,
+    "stripW": 351,
+    "scrollLeft": 493,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "sw",
+   "w": 390,
+   "url": "/sw/shop?need=kitchen",
+   "filter": "Kitchen",
+   "throttled": false,
+   "stripAtMs": 69,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 69,
+   "fcpMs": 68,
+   "dclMs": 70,
+   "settled": {
+    "visible": true,
+    "text": "Jikoni",
+    "activeLeft": 275,
+    "activeRight": 350,
+    "stripW": 351,
+    "scrollLeft": 568,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "sw",
+   "w": 430,
+   "url": "/sw/shop?category=housekeeping",
+   "filter": "Housekeeping",
+   "throttled": false,
+   "stripAtMs": 105,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 105,
+   "fcpMs": 152,
+   "dclMs": 39,
+   "settled": {
+    "visible": true,
+    "text": "Housekeeping",
+    "activeLeft": 125,
+    "activeRight": 258,
+    "stripW": 391,
+    "scrollLeft": 0,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "sw",
+   "w": 430,
+   "url": "/sw/shop?category=laundry-care",
+   "filter": "Laundry Care",
+   "throttled": false,
+   "stripAtMs": 75,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 75,
+   "fcpMs": 76,
+   "dclMs": 76,
+   "settled": {
+    "visible": true,
+    "text": "Laundry Care",
+    "activeLeft": 258,
+    "activeRight": 383,
+    "stripW": 391,
+    "scrollLeft": 0,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "sw",
+   "w": 430,
+   "url": "/sw/shop?category=personal-care",
+   "filter": "Personal Care",
+   "throttled": false,
+   "stripAtMs": 74,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 74,
+   "fcpMs": 76,
+   "dclMs": 75,
+   "settled": {
+    "visible": true,
+    "text": "Personal Care",
+    "activeLeft": 261,
+    "activeRight": 391,
+    "stripW": 391,
+    "scrollLeft": 122,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "sw",
+   "w": 430,
+   "url": "/sw/shop?category=vehicle-care",
+   "filter": "Vehicle Care",
+   "throttled": false,
+   "stripAtMs": 79,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 79,
+   "fcpMs": 108,
+   "dclMs": 25,
+   "settled": {
+    "visible": true,
+    "text": "Vehicle Care",
+    "activeLeft": 271,
+    "activeRight": 391,
+    "stripW": 391,
+    "scrollLeft": 242,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "sw",
+   "w": 430,
+   "url": "/sw/shop?category=washroom-and-surface-care",
+   "filter": "Washroom & Surface Care",
+   "throttled": false,
+   "stripAtMs": 66,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 66,
+   "fcpMs": 112,
+   "dclMs": 35,
+   "settled": {
+    "visible": true,
+    "text": "Washroom & Surface Care",
+    "activeLeft": 180,
+    "activeRight": 390,
+    "stripW": 391,
+    "scrollLeft": 453,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "sw",
+   "w": 430,
+   "url": "/sw/shop?need=kitchen",
+   "filter": "Kitchen",
+   "throttled": false,
+   "stripAtMs": 105,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 105,
+   "fcpMs": 156,
+   "dclMs": 42,
+   "settled": {
+    "visible": true,
+    "text": "Jikoni",
+    "activeLeft": 315,
+    "activeRight": 390,
+    "stripW": 391,
+    "scrollLeft": 528,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "en",
+   "w": 390,
+   "url": "/shop?category=washroom-and-surface-care",
+   "filter": "Washroom & Surface Care",
+   "throttled": true,
+   "stripAtMs": 1682,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 1682,
+   "fcpMs": 1640,
+   "dclMs": 1683,
+   "settled": {
+    "visible": true,
+    "text": "Washroom & Surface Care",
+    "activeLeft": 140,
+    "activeRight": 350,
+    "stripW": 351,
+    "scrollLeft": 493,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "en",
+   "w": 390,
+   "url": "/shop?need=kitchen",
+   "filter": "Kitchen",
+   "throttled": true,
+   "stripAtMs": 1260,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 1260,
+   "fcpMs": 1220,
+   "dclMs": 1272,
+   "settled": {
+    "visible": true,
+    "text": "Kitchen",
+    "activeLeft": 262,
+    "activeRight": 350,
+    "stripW": 351,
+    "scrollLeft": 581,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "sw",
+   "w": 390,
+   "url": "/sw/shop?category=washroom-and-surface-care",
+   "filter": "Washroom & Surface Care",
+   "throttled": true,
+   "stripAtMs": 1193,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 1193,
+   "fcpMs": 1188,
+   "dclMs": 1205,
+   "settled": {
+    "visible": true,
+    "text": "Washroom & Surface Care",
+    "activeLeft": 140,
+    "activeRight": 350,
+    "stripW": 351,
+    "scrollLeft": 493,
+    "pageScrollY": 0
+   }
+  },
+  {
+   "loc": "sw",
+   "w": 390,
+   "url": "/sw/shop?need=kitchen",
+   "filter": "Kitchen",
+   "throttled": true,
+   "stripAtMs": 1374,
+   "visibleAtFirstStripFrame": true,
+   "visibleAtMs": 1374,
+   "fcpMs": 1300,
+   "dclMs": 1396,
+   "settled": {
+    "visible": true,
+    "text": "Jikoni",
+    "activeLeft": 275,
+    "activeRight": 350,
+    "stripW": 351,
+    "scrollLeft": 568,
+    "pageScrollY": 0
+   }
+  }
+ ],
+ "errors": {},
+ "summary": {
+  "filters": [
+   "?category=housekeeping",
+   "?category=laundry-care",
+   "?category=personal-care",
+   "?category=vehicle-care",
+   "?category=washroom-and-surface-care",
+   "?need=kitchen"
+  ],
+  "normal": {
+   "cases": 24,
+   "visibleSettled": 24,
+   "visibleInFirstStripFrame": 24,
+   "noTiming": [],
+   "pageScrolled": 0,
+   "visibleMinusFcpMs": [
+    0,
+    -46,
+    -50,
+    -2,
+    -1,
+    -1,
+    1,
+    -1,
+    -1,
+    -2,
+    -1,
+    0,
+    -50,
+    1,
+    -1,
+    -2,
+    -1,
+    1,
+    -47,
+    -1,
+    -2,
+    -29,
+    -46,
+    -51
+   ]
+  },
+  "throttled": {
+   "cases": 4,
+   "visibleSettled": 4,
+   "visibleInFirstStripFrame": 4,
+   "noTiming": [],
+   "pageScrolled": 0,
+   "visibleMinusFcpMs": [
+    42,
+    40,
+    5,
+    74
+   ]
+  },
+  "errorUrls": []
+ }
+}
