@@ -12,9 +12,9 @@ export function InlineLoader({ size = "small", className = "" }: {
 }
 
 /** Label stays in layout and in the accessible name while progress overlays it. */
-export function PendingContent({ pending, children }: { pending: boolean; children: ReactNode }) {
+export function PendingContent({ pending, children, spread = false }: { pending: boolean; children: ReactNode; spread?: boolean }) {
   return <span className="pending-content" data-pending={pending || undefined}>
-    <span className="pending-content-label">{children}</span>
+    <span className="pending-content-label" style={spread ? { width: "100%", justifyContent: "space-between" } : undefined}>{children}</span>
     {pending && <span className="pending-content-indicator"><InlineLoader /></span>}
   </span>;
 }

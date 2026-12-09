@@ -159,7 +159,7 @@ export function LanguageGate() {
               disabled={Boolean(changing)} aria-busy={changing === option}
               className="flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border-2 border-slate-200 px-5 text-left transition-colors hover:border-brand-500 hover:bg-brand-50"
             >
-              <PendingContent pending={changing === option}><span>
+              <PendingContent pending={changing === option} spread><span>
                 <span className="block font-display text-base font-bold text-slate-900">
                   {localeName[option]}
                 </span>

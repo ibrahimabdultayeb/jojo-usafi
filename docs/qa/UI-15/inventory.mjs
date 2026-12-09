@@ -1,0 +1,10 @@
+import fs from "node:fs";
+import {execFileSync} from "node:child_process";
+const pattern="Spinner|LatticeLoader|SectionLoader|WorkspaceLoader|PendingContent|animate-spin|animate-pulse|loading-skeleton|aria-busy|useTransition|useFormStatus|useLinkStatus|setLoading|setPending";
+const before=execFileSync("git",["grep","-n","-E",pattern,"dbebb94","--","src/**/*.tsx"],{encoding:"utf8"}).trim().split("\n");
+const after=execFileSync("rg",["-n",pattern,"src","--glob","*.tsx"],{encoding:"utf8"}).trim().split("\n");
+const links=execFileSync("rg",["-l","components/ui/LoadingLink|./LoadingLink","src","--glob","*.tsx"],{encoding:"utf8"}).trim().split("\n");
+const alternate=after.filter(x=>/animate-spin|loading-skeleton|animate-pulse/.test(x));
+fs.writeFileSync("docs/qa/UI-15/inventory.json",JSON.stringify({base:"dbebb94",before,after,links,alternate,exceptions:["Hero animate-pulse is a scroll cue, not loading.","global-error.tsx retains its direct Lattice orbit import by explicit protected-file constraint."]},null,2));
+fs.writeFileSync("docs/qa/UI-15/changed-files.txt",execFileSync("git",["diff","--name-only","dbebb94","--","src","docs/qa/SEO-03"],{encoding:"utf8"}));
+console.log("inventory",before.length,"before occurrences,",after.length,"after occurrences,",links.length,"LoadingLink consumers; alternate loader styles:",alternate.length,"(Hero scroll cue)");

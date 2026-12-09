@@ -16,3 +16,5 @@ await build({
  build:{outDir:out,emptyOutDir:false,lib:{entry:path.join(dir,"fixture.tsx"),name:"UI15Fixture",formats:["iife"],fileName:()=>"fixture.js"},minify:false}
 });
 fs.writeFileSync(path.join(out,"index.html"),'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="jojo-usafi.css"></head><body class="admin-root"><div id="root"></div><script src="fixture.js"></script></body></html>');
+
+const bundle=path.join(out,"fixture.js");fs.writeFileSync(bundle,"/* eslint-disable */\n"+fs.readFileSync(bundle,"utf8"));
