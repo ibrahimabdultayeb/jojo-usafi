@@ -174,6 +174,20 @@ diff; combined gates green after every merge (typecheck, lint, `npm test`,
   private saved-confirmation store (migration `20261209121000`, UNAPPLIED);
   cutover parked in `supabase/deferred/`.
 
+**Owner decisions — 9 Dec 2026 (evening):**
+- Descriptions: pilot = Chap Chap Dishwashing Liquid Lemon Fresh (5LT, 750ML); the team
+  drafts EN+SW, the Owner approves before anything goes live (CONTENT-09); add a
+  "DESCRIPTION SW" Sheet column (code support BE-12); rewrite EP10-A02 Bubbles Shower
+  Gel text without health claims.
+- Image resizing ON: Vercel `jojo-usafi` env `NEXT_IMAGE_OPTIMIZATION=on` (preview +
+  production) set by Lead; takes effect on the next deploy of the AP-02 code.
+- Admin catalogue must show the catalogue, never a false empty state; empty-state
+  button → the catalogue (UI-14).
+- Kiswahili review: done by the team at the Owner's request (CONTENT-08), not an
+  external native speaker.
+- Supabase connector signed in on claude.ai — loads in a NEW chat session.
+  Vault still lacks `SUPABASE_SERVICE_ROLE_KEY` (and `NEXT_PUBLIC_SUPABASE_URL`).
+
 **DEPLOY GATE (from `f1ee53d`):** main's checkout action now REFUSES keyless forms
 and calls an RPC that does not exist until `20261209121000` is applied. Do NOT push
 or deploy main until (1) Frontend's keyed client UI-07 is merged — DONE 9 Dec — and
