@@ -15,7 +15,7 @@ test("scripts contain no unkeyed placement name (including comments or fallback 
     return entry.isDirectory() ? walk(path) : entry.isFile() ? [path] : [];
   });
   const offenders = walk(fileURLToPath(new URL("../../scripts", import.meta.url)))
-    .filter(file => /jojo_place_order(?!_attempt)\b/.test(readFileSync(file, "utf8")));
+    .filter(file => /jojo_place_order\b/.test(readFileSync(file, "utf8")));
   assert.deepEqual(offenders, []);
 });
 function tsModule(path, imports = {}) {
