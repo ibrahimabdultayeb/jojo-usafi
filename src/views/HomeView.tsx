@@ -2,6 +2,7 @@ import { HomeMotion } from "@/components/home/HomeMotion";
 import { FeaturedShelf } from "@/components/home/FeaturedShelf";
 import { BrandMarquee, ClosingShowroom, OrderingJourney, ShopByNeed, ShowroomHero, WhyJojo } from "@/components/home/Showroom";
 import { SurfexStory } from "@/components/home/SurfexStory";
+import { hasKitchenCollection } from "@/lib/catalogue/collections";
 import { getCatalogue } from "@/lib/catalogue/queries";
 import type { Locale } from "@/lib/i18n";
 import { getSiteContent } from "@/lib/site-content";
@@ -17,9 +18,9 @@ export async function HomeView({ locale }: { locale: Locale }) {
       {content.showPromo && content.promo && <p className="showroom-promo">{content.promo}</p>}
       {content.sections.brands && <BrandMarquee locale={locale} brands={brands} />}
       {content.sections.categories && (
-        <ShopByNeed locale={locale} categories={categories} order={content.categoryOrder} />
+        <ShopByNeed locale={locale} categories={categories} order={content.categoryOrder} kitchenAvailable={hasKitchenCollection({ products, brands })} />
       )}
-      {(content.sections.featured || content.sections.bestSellers) && (
+      {content.sections.featured && (
         <FeaturedShelf locale={locale} products={products} />
       )}
       {content.sections.featured && surfex && <SurfexStory locale={locale} slug={surfex.slug} />}

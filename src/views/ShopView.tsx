@@ -9,6 +9,7 @@ import {
   sortProducts,
   type SortKey,
 } from "@/lib/catalogue/queries";
+import { hasKitchenCollection, kitchenProducts } from "@/lib/catalogue/collections";
 import { fill, getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { showroomCopy } from "@/components/home/showroom-copy";
 
@@ -39,10 +40,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
   let list = allProducts;
   if (category) list = list.filter((p) => p.categoryId === category.id);
   if (brand) list = list.filter((p) => p.brandId === brand.id);
-  if (kitchen) {
-    const kitchenBrands = new Set(brands.filter((item) => ["chap-chap", "greez-off", "multix"].includes(item.slug)).map((item) => item.id));
-    list = list.filter((product) => kitchenBrands.has(product.brandId));
-  }
+  if (kitchen) list = kitchenProducts(list, brands);
   list = sortProducts(searchProducts(list, query, new Map(brands.map((b) => [b.id, b]))), sort);
 
   const heading = category?.name ?? brand?.name ?? (kitchen ? showroomCopy(locale).categories[1][0] : t.shop.allProducts);
@@ -80,7 +78,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
       </header>
 
       <Suspense fallback={<div className="mb-8 h-24 border-y border-slate-100" />}>
-        <ShopControls categories={categories} activeCategory={categorySlug} activeBrand={brandSlug} kitchen={kitchen} activeSort={sort} />
+        <ShopControls categories={categories} activeCategory={categorySlug} activeBrand={brandSlug} kitchen={kitchen} kitchenAvailable={hasKitchenCollection({ products: allProducts, brands })} activeSort={sort} />
       </Suspense>
 
       <p className="mb-5 text-xs font-bold text-slate-400">

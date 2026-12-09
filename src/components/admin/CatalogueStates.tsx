@@ -9,7 +9,7 @@ import { Button } from "./ui";
 export function CatalogueForbidden({ signedOut = false }: { signedOut?: boolean }) {
   const { t } = useLocale();
   const copy = t.adminCatalogue;
-  return <AdminState icon="package" title={copy.forbiddenTitle} body={copy.forbiddenBody}
+  return <AdminState icon="shield" title={signedOut ? copy.signedOutTitle : copy.forbiddenTitle} body={signedOut ? copy.signedOutBody : copy.forbiddenBody}
     action={<Link href={signedOut ? "/admin/sign-in" : "/admin"} className="admin-link-button admin-link-secondary">{signedOut ? copy.signIn : copy.back}</Link>}/>;
 }
 
@@ -35,5 +35,5 @@ export function CatalogueEmpty({ mode, filtered, clear }: { mode: "inventory" | 
     title={filtered ? copy.filteredTitle : mode === "media" ? copy.mediaEmpty : copy.inventoryEmpty}
     body={filtered ? copy.filteredBody : copy.emptyBody}
     action={filtered ? <Button variant="secondary" onClick={clear}>{copy.clear}</Button>
-      : <Link href="/admin/products" className="admin-link-button admin-link-secondary">{copy.products}</Link>}/>;
+      : <Link href="/admin" className="admin-link-button admin-link-secondary">{copy.back}</Link>}/>;
 }

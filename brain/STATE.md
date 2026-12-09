@@ -132,3 +132,46 @@ Settings → AI accounts, live database gates (after QA-01 merges and Lead grant
 serialized run), and a designated development staff account for authenticated
 admin evidence. This setup branch changes guidance and adds a read-only
 diagnostic; it does not change the website or its database.
+
+## Integration checkpoint — 9 December 2026 (first wave)
+
+Merged into `setup/granular-workspace-2026-12-09` after Lead reviewed each exact
+diff; combined gates green after every merge (typecheck, lint, `npm test`,
+`i18n:check`, `schema:check`; `node --test tests/qa/*.test.mjs` for QA):
+
+- BE-01 — forward migration `20261209120000_lifecycle_write_boundary.sql`
+  (direct order state/payment/stock writes revoked for staff; annotations kept),
+  24 role scenarios authored in `tests/db/17-lifecycle-bypass.test.ts`. UNAPPLIED;
+  live run pending QA-01. Follow-up BE-06 (ledger/history inserts) queued.
+- AP-01 — `LanguageGate` focus containment/inertness via `src/lib/a11y/modal-focus.ts`;
+  8/8 isolated Playwright matrix (EN/SW × 390/1440 × motion). No AT testing yet.
+- QA-01 (two checkpoints) — see [[TASKS]]: every shared-data gate and direct script
+  entry point now exits BLOCKED before any write; safety primitives in place.
+  Lead added the staging-only `GET /api/qa/target` attestation route.
+- CONTENT-01 — homepage control contract, fixtures, Owner questions Q1–Q4
+  (`docs/qa/CONTENT-01/questions.md`), implementation brief → Frontend (UI-03).
+- UI-01 — catalogue identity failures fail closed; inventory/media forbidden,
+  empty, filtered-empty, unavailable, loading and slow states on the shared
+  cardless system, EN+SW, 7 widths in an isolated harness; build passes.
+- SEO-01 — staging closed; utility pages `noindex` (and fetchable); sitemap never
+  publishes a healthy-looking partial list; `sw-TZ` single locale-code policy.
+- Lead — Windows CRLF fix in `scripts/schema-check.mjs`; repo-local Git identity.
+- CONTENT-02 (`77b6023`) — product badges follow the page language (Kiswahili
+  "Inayouzwa zaidi" / "Imechaguliwa" await native review); Kitchen footer link and
+  shop filter appear only when a Kitchen-brand product is public; showroom copy now
+  in `i18n:check` (342 keys in sync).
+- UI-03 (`c7bedb1`) — Website settings show six switches that each control a real
+  homepage section; the dead "Best sellers" / "Category product rows" switches are
+  gone; product shelf follows the Featured switch alone; "Best sellers first" sort
+  label (EN). Public homepage order verified unchanged in EN+SW.
+- From 9 Dec evening all worker tasks run on Opus (Owner's instruction).
+
+Website behaviour visible to customers is unchanged except the keyboard-safe
+language chooser; admin error/denied screens are improved. Nothing is deployed.
+
+Inputs the first serialized database run still needs (bundle, asked once):
+`SUPABASE_SERVICE_ROLE_KEY` in the project Vault; a private Storage bucket
+`qa-mutation-leases` (Lead provisions via QA's script once the key exists);
+possibly a Supabase CLI link for SQL cleanup (QA-01c decides); designated
+development Manager/Order-staff QA identities (run-created by the harness where
+possible). Owner decisions Q1–Q4 from CONTENT-01 remain open.

@@ -1,0 +1,447 @@
+{
+  "base": "http://localhost:3005",
+  "capturedAt": "2026-12-09T16:09:17.981Z",
+  "widths": {
+    "390": {
+      "home": {
+        "overflow": {
+          "scrollWidth": 375,
+          "clientWidth": 390,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 375,
+          "h": 60
+        },
+        "headerNav": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "hero": {
+          "x": 0,
+          "y": 98,
+          "w": 375,
+          "h": 877
+        },
+        "heroCanvas": {
+          "x": -336,
+          "y": 718,
+          "w": 825,
+          "h": 275
+        },
+        "heroBackdrop": {
+          "x": -336,
+          "y": 718,
+          "w": 825,
+          "h": 275
+        },
+        "heroCopy": {
+          "x": 17,
+          "y": 98,
+          "w": 341,
+          "h": 637
+        },
+        "heroH1": {
+          "x": 17,
+          "y": 176,
+          "w": 341,
+          "h": 114
+        },
+        "heroActions": {
+          "x": 17,
+          "y": 400,
+          "w": 341,
+          "h": 106
+        },
+        "stands": [
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-multix",
+            "x": 147,
+            "y": 791,
+            "w": 65,
+            "h": 103
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-ozone",
+            "x": 263,
+            "y": 826,
+            "w": 37,
+            "h": 85
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-softi",
+            "x": 80,
+            "y": 864,
+            "w": 27,
+            "h": 63
+          }
+        ],
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        },
+        "heroCopyOverlapsStand": false,
+        "logoStrip": {
+          "box": [
+            0,
+            1023,
+            375,
+            93
+          ],
+          "userScrollableDescendants": 0,
+          "elementsWithHorizontalScrollbarGutter": 0,
+          "standaloneEcoPlusLogo": false,
+          "logoAlts": [
+            "Multix",
+            "Chap Chap",
+            "Ozone",
+            "Tashu",
+            "Quack",
+            "Softi",
+            "Win",
+            "Oxy",
+            "Krystal",
+            "Greez Off",
+            "Zero Stain",
+            "Drainex",
+            "Flax",
+            "Surfex",
+            "Zaptic",
+            "Simba",
+            "Soapy Soaker",
+            "Bubbles",
+            "Lumira"
+          ]
+        },
+        "logoMotion": {
+          "idleDeltaPx1s": -78.7,
+          "hoverDeltaPx1s": -1.1,
+          "resumedDeltaPx1s": -79
+        }
+      },
+      "shop": {
+        "overflow": {
+          "scrollWidth": 375,
+          "clientWidth": 390,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 375,
+          "h": 60
+        },
+        "firstProductHref": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "product": {
+        "href": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "devErrorOverlay": false,
+        "overflow": {
+          "scrollWidth": 375,
+          "clientWidth": 390,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 375,
+          "h": 60
+        },
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "cartDrawer": {
+        "addButtonFound": true,
+        "openerVisible": true,
+        "open": {
+          "dialogOpen": true,
+          "entered": true,
+          "panel": [
+            0,
+            0,
+            375,
+            844
+          ],
+          "focused": "button[aria-label=Close cart]",
+          "focusInsideDialog": true,
+          "bodyOverflow": "hidden",
+          "clientWidth": 390,
+          "headerX": 0
+        },
+        "midExit": {
+          "present": true,
+          "transform": "matrix(1, 0, 0, 1, 336.331, 0)"
+        },
+        "closed": {
+          "dialogPresent": false,
+          "focusedIsCartButton": true,
+          "scrollY": 500,
+          "bodyOverflow": "",
+          "clientWidth": 390,
+          "headerX": 0
+        },
+        "before": {
+          "scrollY": 500,
+          "clientWidth": 390,
+          "headerX": 0,
+          "bodyOverflow": ""
+        },
+        "headerShiftWhileOpenPx": 0,
+        "scrollRestored": true
+      },
+      "signIn": {
+        "overflow": false,
+        "viewport": [
+          390,
+          844
+        ],
+        "scrollHeight": 844,
+        "panelClass": "admin-auth-body",
+        "panel": [
+          45,
+          341,
+          285,
+          397
+        ],
+        "panelCentreOffsetX": -7,
+        "globeMotif": false
+      },
+      "pageErrors": []
+    },
+    "430": {
+      "home": {
+        "overflow": {
+          "scrollWidth": 415,
+          "clientWidth": 430,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 415,
+          "h": 60
+        },
+        "headerNav": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "hero": {
+          "x": 0,
+          "y": 98,
+          "w": 415,
+          "h": 829
+        },
+        "heroCanvas": {
+          "x": -372,
+          "y": 654,
+          "w": 913,
+          "h": 304
+        },
+        "heroBackdrop": {
+          "x": -372,
+          "y": 654,
+          "w": 913,
+          "h": 304
+        },
+        "heroCopy": {
+          "x": 17,
+          "y": 98,
+          "w": 381,
+          "h": 588
+        },
+        "heroH1": {
+          "x": 17,
+          "y": 176,
+          "w": 381,
+          "h": 123
+        },
+        "heroActions": {
+          "x": 17,
+          "y": 408,
+          "w": 381,
+          "h": 48
+        },
+        "stands": [
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-multix",
+            "x": 163,
+            "y": 735,
+            "w": 71,
+            "h": 114
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-ozone",
+            "x": 291,
+            "y": 774,
+            "w": 41,
+            "h": 94
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-softi",
+            "x": 88,
+            "y": 816,
+            "w": 30,
+            "h": 70
+          }
+        ],
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        },
+        "heroCopyOverlapsStand": false,
+        "logoStrip": {
+          "box": [
+            0,
+            975,
+            415,
+            93
+          ],
+          "userScrollableDescendants": 0,
+          "elementsWithHorizontalScrollbarGutter": 0,
+          "standaloneEcoPlusLogo": false,
+          "logoAlts": [
+            "Multix",
+            "Chap Chap",
+            "Ozone",
+            "Tashu",
+            "Quack",
+            "Softi",
+            "Win",
+            "Oxy",
+            "Krystal",
+            "Greez Off",
+            "Zero Stain",
+            "Drainex",
+            "Flax",
+            "Surfex",
+            "Zaptic",
+            "Simba",
+            "Soapy Soaker",
+            "Bubbles",
+            "Lumira"
+          ]
+        },
+        "logoMotion": {
+          "idleDeltaPx1s": -78.6,
+          "hoverDeltaPx1s": -1.1,
+          "resumedDeltaPx1s": 110.5
+        }
+      },
+      "shop": {
+        "overflow": {
+          "scrollWidth": 415,
+          "clientWidth": 430,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 415,
+          "h": 60
+        },
+        "firstProductHref": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "product": {
+        "href": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "devErrorOverlay": false,
+        "overflow": {
+          "scrollWidth": 415,
+          "clientWidth": 430,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 415,
+          "h": 60
+        },
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "cartDrawer": {
+        "addButtonFound": true,
+        "openerVisible": true,
+        "open": {
+          "dialogOpen": true,
+          "entered": true,
+          "panel": [
+            0,
+            0,
+            415,
+            932
+          ],
+          "focused": "button[aria-label=Close cart]",
+          "focusInsideDialog": true,
+          "bodyOverflow": "hidden",
+          "clientWidth": 430,
+          "headerX": 0
+        },
+        "midExit": {
+          "present": true,
+          "transform": "matrix(1, 0, 0, 1, 372.176, 0)"
+        },
+        "closed": {
+          "dialogPresent": false,
+          "focusedIsCartButton": true,
+          "scrollY": 500,
+          "bodyOverflow": "",
+          "clientWidth": 430,
+          "headerX": 0
+        },
+        "before": {
+          "scrollY": 500,
+          "clientWidth": 430,
+          "headerX": 0,
+          "bodyOverflow": ""
+        },
+        "headerShiftWhileOpenPx": 0,
+        "scrollRestored": true
+      },
+      "signIn": {
+        "overflow": false,
+        "viewport": [
+          430,
+          932
+        ],
+        "scrollHeight": 932,
+        "panelClass": "admin-auth-body",
+        "panel": [
+          45,
+          395,
+          325,
+          376
+        ],
+        "panelCentreOffsetX": -7,
+        "globeMotif": false
+      },
+      "pageErrors": []
+    }
+  },
+  "bypassCSP": true,
+  "reducedMotion1440": {
+    "logoDeltaPx1_5s": 136.2
+  },
+  "adminRedirects": {
+    "/admin/orders": "/admin/sign-in",
+    "/admin/products": "/admin/sign-in",
+    "/admin/inventory": "/admin/sign-in"
+  }
+}
