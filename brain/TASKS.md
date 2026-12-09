@@ -23,6 +23,7 @@ not claim a live incident. Independent P2 work may proceed while P1 work is acti
 | BE-03 | P1 | Backend | Atomic expiry eligibility/confirmation handling | Before enabling expiry; coordinate migration sequence |
 | BE-04 | P1 | Backend | Accurate sync agreement and partial-failure recovery | After current Backend task; no live Sheet operation by default |
 | BE-05 | P1 | Backend | Verified abuse controls across public entry points | Deployment inspection pending; before public launch |
+| BE-06 | P1 | Backend | Direct `inventory_movements` inserts and the broad self-attributed `order_events` insert policy constrained to transactional paths | Found during BE-01 (9 Dec); after BE-02; role regressions required |
 | CAT-01 | P1 | Backend | Displayed/payable sale-price parity | Coordinate catalogue/checkout paths; before SEO-02 schema |
 | UI-02 | P2 | Frontend | Continuous logo loop with correct motion preferences | After UI-01; include temporal assertions |
 | SEO-02 | P2 | SEO + Content | Approved product descriptions and Product/Offer pilot | After CAT-01; one catalogue-query owner |
@@ -132,7 +133,8 @@ first-wave worker branches from setup commit `dd96ea9` in its own Granular copy
 | Task | Worker / account | Base | Branch | Owned paths | Runtime / lease | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | UI-01 | Jojo — Frontend / Codex | dd96ea9 | granular/jojo-frontend-c4b3e9 | admin inventory + media routes, `src/lib/catalogue/admin.ts`, shared admin state components, new dictionary keys | port 3001; no live DB; isolated fixtures | running |
-| BE-01 | Jojo — Backend / Codex | dd96ea9 | granular/jojo-backend-a8abb4 | new `supabase/migrations`, `tests/db/*.test.ts` (not support/global-setup), server write paths in `src/lib/admin`, `src/lib/commerce` | port 3002; live tests PENDING QA-01 + lease | running |
+| BE-01 | Jojo — Backend / Codex | dd96ea9 | granular/jojo-backend-a8abb4 | `supabase/migrations/20261209120000_lifecycle_write_boundary.sql`, `tests/db/03-rls.test.ts`, `tests/db/17-lifecycle-bypass.test.ts`, `docs/qa/BE-01/**` | migration unapplied; live run PENDING QA-01 + lease | merged to main 9 Dec (source + offline evidence; Lead reviewed diff) |
+| BE-02 | Jojo — Backend / Codex | BE-01 head | granular/jojo-backend-a8abb4 | new `supabase/migrations` (reserved 20261209121000, 20261209122000), `src/lib/commerce/**`, `tests/db/18-*.test.ts`, `docs/qa/BE-02/**` (client contract for Frontend) | port 3002; authenticated tests PENDING QA-01 | running |
 | QA-01 | Jojo — QA / Codex | dd96ea9 | granular/jojo-qa-902893 | `scripts/verify-deployed-commerce.mjs`, `scripts/qa-*.mjs`, `scripts/lib/**`, `tests/db/support.ts`, `tests/db/global-setup.ts`, `tests/qa/**` | port 3003; isolated only; no mutation run | running |
 | AP-01 | Jojo — Accessibility & Performance / Codex | dd96ea9 | granular/jojo-accessibility-performance-8d8c55 | `src/components/layout/LanguageGate.tsx` + tests, `src/lib/a11y/**` (new) | port 3004; isolated Playwright | running |
 | UX-01 | Jojo — Design Critic / Claude Max | dd96ea9 | granular/jojo-design-critic-a108f3 | `docs/qa/UX-01/**` only | port 3005; signed-out captures; admin BLOCKED (no staff account) | running |
