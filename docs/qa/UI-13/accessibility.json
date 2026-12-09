@@ -1,0 +1,34 @@
+[
+  {
+    "locale": "en",
+    "width": 390,
+    "reducedMotion": true,
+    "keyboardOrder": true,
+    "enterDestination": "/shop?category=laundry-care",
+    "passed": true
+  },
+  {
+    "locale": "en",
+    "width": 1024,
+    "reducedMotion": true,
+    "keyboardOrder": true,
+    "enterDestination": "/shop?category=laundry-care",
+    "passed": true
+  },
+  {
+    "locale": "sw",
+    "width": 390,
+    "reducedMotion": true,
+    "keyboardOrder": true,
+    "enterDestination": "/sw/shop?category=laundry-care",
+    "passed": true
+  },
+  {
+    "locale": "sw",
+    "width": 1024,
+    "reducedMotion": true,
+    "keyboardOrder": true,
+    "enterDestination": "/sw/shop?category=laundry-care",
+    "passed": true
+  }
+]

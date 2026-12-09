@@ -1,0 +1,1716 @@
+{
+  "sw-390": {
+    "tiles": [
+      {
+        "theme": "laundry",
+        "tileW": 341,
+        "tileH": 215,
+        "eyebrow": {
+          "text": "01 · Kufulia",
+          "lines": [
+            "01 · Kufulia"
+          ],
+          "lineCount": 1,
+          "w": 78,
+          "h": 14,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Fua, lainisha, anika.",
+          "lines": [
+            "Fua, lainisha,",
+            "anika."
+          ],
+          "lineCount": 2,
+          "w": 179,
+          "h": 53,
+          "fontPx": 24,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Ozone · Tashu",
+          "lines": [
+            "Ozone · Tashu"
+          ],
+          "lineCount": 1,
+          "w": 179,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Nunua za kufulia",
+          "lines": [
+            "Nunua za kufulia"
+          ],
+          "lineCount": 1,
+          "w": 309,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "kitchen",
+        "tileW": 165,
+        "tileH": 273,
+        "eyebrow": {
+          "text": "02 · Jikoni",
+          "lines": [
+            "02 · Jikoni"
+          ],
+          "lineCount": 1,
+          "w": 139,
+          "h": 25,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Kuosha vyombo na kuondoa mafuta",
+          "lines": [
+            "Kuosha",
+            "vyombo na",
+            "kuondoa mafuta"
+          ],
+          "lineCount": 3,
+          "w": 139,
+          "h": 59,
+          "fontPx": 18,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Chap Chap · Multix",
+          "lines": [
+            "Chap Chap ·",
+            "Multix"
+          ],
+          "lineCount": 2,
+          "w": 64,
+          "h": 110,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Nunua za jikoni",
+          "lines": [
+            "Nunua za jikoni"
+          ],
+          "lineCount": 1,
+          "w": 139,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "washroom",
+        "tileW": 165,
+        "tileH": 273,
+        "eyebrow": {
+          "text": "03 · Bafuni",
+          "lines": [
+            "03 · Bafuni"
+          ],
+          "lineCount": 1,
+          "w": 139,
+          "h": 25,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Vyoo, vigae na sehemu mbalimbali",
+          "lines": [
+            "Vyoo, vigae",
+            "na sehemu",
+            "mbalimbali"
+          ],
+          "lineCount": 3,
+          "w": 139,
+          "h": 59,
+          "fontPx": 18,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Quack · Zero Stain",
+          "lines": [
+            "Quack ·",
+            "Zero Stain"
+          ],
+          "lineCount": 2,
+          "w": 64,
+          "h": 110,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Nunua za bafuni",
+          "lines": [
+            "Nunua za bafuni"
+          ],
+          "lineCount": 1,
+          "w": 139,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "housekeeping",
+        "tileW": 165,
+        "tileH": 289,
+        "eyebrow": {
+          "text": "04 · Usafi wa nyumba",
+          "lines": [
+            "04 · Usafi wa",
+            "nyumba"
+          ],
+          "lineCount": 2,
+          "w": 139,
+          "h": 25,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Sakafu, kuta na zaidi",
+          "lines": [
+            "Sakafu,",
+            "kuta na zaidi"
+          ],
+          "lineCount": 2,
+          "w": 139,
+          "h": 59,
+          "fontPx": 18,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Multix · Flax",
+          "lines": [
+            "Multix · Flax"
+          ],
+          "lineCount": 1,
+          "w": 64,
+          "h": 110,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Nunua za usafi wa nyumba",
+          "lines": [
+            "Nunua za usafi wa",
+            "nyumba"
+          ],
+          "lineCount": 2,
+          "w": 139,
+          "h": 33,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "personal",
+        "tileW": 165,
+        "tileH": 289,
+        "eyebrow": {
+          "text": "05 · Kujitunza",
+          "lines": [
+            "05 · Kujitunza"
+          ],
+          "lineCount": 1,
+          "w": 139,
+          "h": 31,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Kunawa mikono na usafi wa mwili",
+          "lines": [
+            "Kunawa mikono",
+            "na usafi wa mwili"
+          ],
+          "lineCount": 2,
+          "w": 139,
+          "h": 65,
+          "fontPx": 18,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Softi · Bubbles",
+          "lines": [
+            "Softi ·",
+            "Bubbles"
+          ],
+          "lineCount": 2,
+          "w": 64,
+          "h": 110,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Nunua za kujitunza",
+          "lines": [
+            "Nunua za kujitunza"
+          ],
+          "lineCount": 1,
+          "w": 139,
+          "h": 22,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      }
+    ],
+    "errors": [],
+    "overflow": false
+  },
+  "sw-430": {
+    "tiles": [
+      {
+        "theme": "laundry",
+        "tileW": 381,
+        "tileH": 215,
+        "eyebrow": {
+          "text": "01 · Kufulia",
+          "lines": [
+            "01 · Kufulia"
+          ],
+          "lineCount": 1,
+          "w": 78,
+          "h": 14,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Fua, lainisha, anika.",
+          "lines": [
+            "Fua, lainisha,",
+            "anika."
+          ],
+          "lineCount": 2,
+          "w": 202,
+          "h": 53,
+          "fontPx": 24,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Ozone · Tashu",
+          "lines": [
+            "Ozone · Tashu"
+          ],
+          "lineCount": 1,
+          "w": 202,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Nunua za kufulia",
+          "lines": [
+            "Nunua za kufulia"
+          ],
+          "lineCount": 1,
+          "w": 349,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "kitchen",
+        "tileW": 185,
+        "tileH": 273,
+        "eyebrow": {
+          "text": "02 · Jikoni",
+          "lines": [
+            "02 · Jikoni"
+          ],
+          "lineCount": 1,
+          "w": 159,
+          "h": 25,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Kuosha vyombo na kuondoa mafuta",
+          "lines": [
+            "Kuosha vyombo na",
+            "kuondoa mafuta"
+          ],
+          "lineCount": 2,
+          "w": 159,
+          "h": 59,
+          "fontPx": 18,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Chap Chap · Multix",
+          "lines": [
+            "Chap Chap ·",
+            "Multix"
+          ],
+          "lineCount": 2,
+          "w": 74,
+          "h": 110,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Nunua za jikoni",
+          "lines": [
+            "Nunua za jikoni"
+          ],
+          "lineCount": 1,
+          "w": 159,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "washroom",
+        "tileW": 185,
+        "tileH": 273,
+        "eyebrow": {
+          "text": "03 · Bafuni",
+          "lines": [
+            "03 · Bafuni"
+          ],
+          "lineCount": 1,
+          "w": 159,
+          "h": 25,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Vyoo, vigae na sehemu mbalimbali",
+          "lines": [
+            "Vyoo, vigae",
+            "na sehemu",
+            "mbalimbali"
+          ],
+          "lineCount": 3,
+          "w": 159,
+          "h": 59,
+          "fontPx": 18,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Quack · Zero Stain",
+          "lines": [
+            "Quack · Zero",
+            "Stain"
+          ],
+          "lineCount": 2,
+          "w": 74,
+          "h": 110,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Nunua za bafuni",
+          "lines": [
+            "Nunua za bafuni"
+          ],
+          "lineCount": 1,
+          "w": 159,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "housekeeping",
+        "tileW": 185,
+        "tileH": 289,
+        "eyebrow": {
+          "text": "04 · Usafi wa nyumba",
+          "lines": [
+            "04 · Usafi wa nyumba"
+          ],
+          "lineCount": 1,
+          "w": 159,
+          "h": 25,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Sakafu, kuta na zaidi",
+          "lines": [
+            "Sakafu,",
+            "kuta na zaidi"
+          ],
+          "lineCount": 2,
+          "w": 159,
+          "h": 59,
+          "fontPx": 18,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Multix · Flax",
+          "lines": [
+            "Multix · Flax"
+          ],
+          "lineCount": 1,
+          "w": 74,
+          "h": 110,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Nunua za usafi wa nyumba",
+          "lines": [
+            "Nunua za usafi wa",
+            "nyumba"
+          ],
+          "lineCount": 2,
+          "w": 159,
+          "h": 33,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "personal",
+        "tileW": 185,
+        "tileH": 289,
+        "eyebrow": {
+          "text": "05 · Kujitunza",
+          "lines": [
+            "05 · Kujitunza"
+          ],
+          "lineCount": 1,
+          "w": 159,
+          "h": 31,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Kunawa mikono na usafi wa mwili",
+          "lines": [
+            "Kunawa mikono",
+            "na usafi wa mwili"
+          ],
+          "lineCount": 2,
+          "w": 159,
+          "h": 65,
+          "fontPx": 18,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Softi · Bubbles",
+          "lines": [
+            "Softi ·",
+            "Bubbles"
+          ],
+          "lineCount": 2,
+          "w": 74,
+          "h": 110,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Nunua za kujitunza",
+          "lines": [
+            "Nunua za kujitunza"
+          ],
+          "lineCount": 1,
+          "w": 159,
+          "h": 22,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      }
+    ],
+    "errors": [],
+    "overflow": false
+  },
+  "sw-1024": {
+    "tiles": [
+      {
+        "theme": "laundry",
+        "tileW": 518,
+        "tileH": 262,
+        "eyebrow": {
+          "text": "01 · Kufulia",
+          "lines": [
+            "01 · Kufulia"
+          ],
+          "lineCount": 1,
+          "w": 78,
+          "h": 14,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Fua, lainisha, anika.",
+          "lines": [
+            "Fua, lainisha,",
+            "anika."
+          ],
+          "lineCount": 2,
+          "w": 240,
+          "h": 63,
+          "fontPx": 28.672,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Ozone · Tashu",
+          "lines": [
+            "Ozone · Tashu"
+          ],
+          "lineCount": 1,
+          "w": 279,
+          "h": 19,
+          "fontPx": 12.5,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Nunua za kufulia",
+          "lines": [
+            "Nunua za kufulia"
+          ],
+          "lineCount": 1,
+          "w": 450,
+          "h": 18,
+          "fontPx": 12,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "kitchen",
+        "tileW": 248,
+        "tileH": 244,
+        "eyebrow": {
+          "text": "02 · Jikoni",
+          "lines": [
+            "02 · Jikoni"
+          ],
+          "lineCount": 1,
+          "w": 68,
+          "h": 14,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Kuosha vyombo na kuondoa mafuta",
+          "lines": [
+            "Kuosha",
+            "vyombo na",
+            "kuondoa",
+            "mafuta"
+          ],
+          "lineCount": 4,
+          "w": 119,
+          "h": 90,
+          "fontPx": 20.48,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Chap Chap · Multix",
+          "lines": [
+            "Chap Chap · Multix"
+          ],
+          "lineCount": 1,
+          "w": 119,
+          "h": 19,
+          "fontPx": 12.5,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Nunua za jikoni",
+          "lines": [
+            "Nunua za jikoni"
+          ],
+          "lineCount": 1,
+          "w": 192,
+          "h": 18,
+          "fontPx": 12,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "washroom",
+        "tileW": 248,
+        "tileH": 244,
+        "eyebrow": {
+          "text": "03 · Bafuni",
+          "lines": [
+            "03 · Bafuni"
+          ],
+          "lineCount": 1,
+          "w": 72,
+          "h": 14,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Vyoo, vigae na sehemu mbalimbali",
+          "lines": [
+            "Vyoo, vigae",
+            "na sehemu",
+            "mbalimbali"
+          ],
+          "lineCount": 3,
+          "w": 119,
+          "h": 68,
+          "fontPx": 20.48,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Quack · Zero Stain",
+          "lines": [
+            "Quack · Zero Stain"
+          ],
+          "lineCount": 1,
+          "w": 119,
+          "h": 19,
+          "fontPx": 12.5,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Nunua za bafuni",
+          "lines": [
+            "Nunua za bafuni"
+          ],
+          "lineCount": 1,
+          "w": 192,
+          "h": 18,
+          "fontPx": 12,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "housekeeping",
+        "tileW": 248,
+        "tileH": 244,
+        "eyebrow": {
+          "text": "04 · Usafi wa nyumba",
+          "lines": [
+            "04 · Usafi wa",
+            "nyumba"
+          ],
+          "lineCount": 2,
+          "w": 86,
+          "h": 38,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Sakafu, kuta na zaidi",
+          "lines": [
+            "Sakafu,",
+            "kuta na zaidi"
+          ],
+          "lineCount": 2,
+          "w": 119,
+          "h": 45,
+          "fontPx": 20.48,
+          "clipped": false,
+          "overlapsImageBox": "13x22px"
+        },
+        "brands": {
+          "text": "Multix · Flax",
+          "lines": [
+            "Multix · Flax"
+          ],
+          "lineCount": 1,
+          "w": 119,
+          "h": 19,
+          "fontPx": 12.5,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Nunua za usafi wa nyumba",
+          "lines": [
+            "Nunua za usafi wa nyumba"
+          ],
+          "lineCount": 1,
+          "w": 192,
+          "h": 18,
+          "fontPx": 12,
+          "clipped": false,
+          "overlapsImageBox": "52x17px"
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "personal",
+        "tileW": 248,
+        "tileH": 244,
+        "eyebrow": {
+          "text": "05 · Kujitunza",
+          "lines": [
+            "05 · Kujitunza"
+          ],
+          "lineCount": 1,
+          "w": 97,
+          "h": 14,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Kunawa mikono na usafi wa mwili",
+          "lines": [
+            "Kunawa",
+            "mikono",
+            "na usafi",
+            "wa mwili"
+          ],
+          "lineCount": 4,
+          "w": 119,
+          "h": 90,
+          "fontPx": 20.48,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Softi · Bubbles",
+          "lines": [
+            "Softi · Bubbles"
+          ],
+          "lineCount": 1,
+          "w": 119,
+          "h": 19,
+          "fontPx": 12.5,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Nunua za kujitunza",
+          "lines": [
+            "Nunua za kujitunza"
+          ],
+          "lineCount": 1,
+          "w": 192,
+          "h": 18,
+          "fontPx": 12,
+          "clipped": false,
+          "overlapsImageBox": "16x16px"
+        },
+        "arrowOverlapsLastLine": true
+      }
+    ],
+    "errors": [],
+    "overflow": false
+  },
+  "en-390": {
+    "tiles": [
+      {
+        "theme": "laundry",
+        "tileW": 341,
+        "tileH": 215,
+        "eyebrow": {
+          "text": "01 · Laundry care",
+          "lines": [
+            "01 · Laundry care"
+          ],
+          "lineCount": 1,
+          "w": 118,
+          "h": 14,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Wash, soften, hang, done.",
+          "lines": [
+            "Wash, soften,",
+            "hang, done."
+          ],
+          "lineCount": 2,
+          "w": 179,
+          "h": 53,
+          "fontPx": 24,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Ozone · Tashu",
+          "lines": [
+            "Ozone · Tashu"
+          ],
+          "lineCount": 1,
+          "w": 179,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Shop laundry",
+          "lines": [
+            "Shop laundry"
+          ],
+          "lineCount": 1,
+          "w": 309,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "kitchen",
+        "tileW": 165,
+        "tileH": 273,
+        "eyebrow": {
+          "text": "02 · Kitchen",
+          "lines": [
+            "02 · Kitchen"
+          ],
+          "lineCount": 1,
+          "w": 139,
+          "h": 25,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Dishwashing & degreasing",
+          "lines": [
+            "Dishwashing",
+            "& degreasing"
+          ],
+          "lineCount": 2,
+          "w": 139,
+          "h": 59,
+          "fontPx": 18,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Chap Chap · Multix",
+          "lines": [
+            "Chap Chap ·",
+            "Multix"
+          ],
+          "lineCount": 2,
+          "w": 64,
+          "h": 110,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Shop kitchen",
+          "lines": [
+            "Shop kitchen"
+          ],
+          "lineCount": 1,
+          "w": 139,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "washroom",
+        "tileW": 165,
+        "tileH": 273,
+        "eyebrow": {
+          "text": "03 · Washroom",
+          "lines": [
+            "03 · Washroom"
+          ],
+          "lineCount": 1,
+          "w": 139,
+          "h": 25,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Toilets, tiles & surfaces",
+          "lines": [
+            "Toilets, tiles",
+            "& surfaces"
+          ],
+          "lineCount": 2,
+          "w": 139,
+          "h": 59,
+          "fontPx": 18,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Quack · Zero Stain",
+          "lines": [
+            "Quack ·",
+            "Zero Stain"
+          ],
+          "lineCount": 2,
+          "w": 64,
+          "h": 110,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Shop washroom",
+          "lines": [
+            "Shop washroom"
+          ],
+          "lineCount": 1,
+          "w": 139,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "housekeeping",
+        "tileW": 165,
+        "tileH": 273,
+        "eyebrow": {
+          "text": "04 · Housekeeping",
+          "lines": [
+            "04 · Housekeeping"
+          ],
+          "lineCount": 1,
+          "w": 139,
+          "h": 25,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Floors, walls, everything",
+          "lines": [
+            "Floors, walls,",
+            "everything"
+          ],
+          "lineCount": 2,
+          "w": 139,
+          "h": 59,
+          "fontPx": 18,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Multix · Flax",
+          "lines": [
+            "Multix · Flax"
+          ],
+          "lineCount": 1,
+          "w": 64,
+          "h": 110,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Shop housekeeping",
+          "lines": [
+            "Shop housekeeping"
+          ],
+          "lineCount": 1,
+          "w": 139,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "personal",
+        "tileW": 165,
+        "tileH": 273,
+        "eyebrow": {
+          "text": "05 · Personal care",
+          "lines": [
+            "05 · Personal care"
+          ],
+          "lineCount": 1,
+          "w": 139,
+          "h": 25,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Handwash & hygiene",
+          "lines": [
+            "Handwash",
+            "& hygiene"
+          ],
+          "lineCount": 2,
+          "w": 139,
+          "h": 59,
+          "fontPx": 18,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Softi · Bubbles",
+          "lines": [
+            "Softi ·",
+            "Bubbles"
+          ],
+          "lineCount": 2,
+          "w": 64,
+          "h": 110,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Shop personal care",
+          "lines": [
+            "Shop personal care"
+          ],
+          "lineCount": 1,
+          "w": 139,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      }
+    ],
+    "errors": [],
+    "overflow": false
+  },
+  "en-430": {
+    "tiles": [
+      {
+        "theme": "laundry",
+        "tileW": 381,
+        "tileH": 215,
+        "eyebrow": {
+          "text": "01 · Laundry care",
+          "lines": [
+            "01 · Laundry care"
+          ],
+          "lineCount": 1,
+          "w": 118,
+          "h": 14,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Wash, soften, hang, done.",
+          "lines": [
+            "Wash, soften,",
+            "hang, done."
+          ],
+          "lineCount": 2,
+          "w": 202,
+          "h": 53,
+          "fontPx": 24,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Ozone · Tashu",
+          "lines": [
+            "Ozone · Tashu"
+          ],
+          "lineCount": 1,
+          "w": 202,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Shop laundry",
+          "lines": [
+            "Shop laundry"
+          ],
+          "lineCount": 1,
+          "w": 349,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "kitchen",
+        "tileW": 185,
+        "tileH": 273,
+        "eyebrow": {
+          "text": "02 · Kitchen",
+          "lines": [
+            "02 · Kitchen"
+          ],
+          "lineCount": 1,
+          "w": 159,
+          "h": 25,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Dishwashing & degreasing",
+          "lines": [
+            "Dishwashing",
+            "& degreasing"
+          ],
+          "lineCount": 2,
+          "w": 159,
+          "h": 59,
+          "fontPx": 18,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Chap Chap · Multix",
+          "lines": [
+            "Chap Chap ·",
+            "Multix"
+          ],
+          "lineCount": 2,
+          "w": 74,
+          "h": 110,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Shop kitchen",
+          "lines": [
+            "Shop kitchen"
+          ],
+          "lineCount": 1,
+          "w": 159,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "washroom",
+        "tileW": 185,
+        "tileH": 273,
+        "eyebrow": {
+          "text": "03 · Washroom",
+          "lines": [
+            "03 · Washroom"
+          ],
+          "lineCount": 1,
+          "w": 159,
+          "h": 25,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Toilets, tiles & surfaces",
+          "lines": [
+            "Toilets, tiles",
+            "& surfaces"
+          ],
+          "lineCount": 2,
+          "w": 159,
+          "h": 59,
+          "fontPx": 18,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Quack · Zero Stain",
+          "lines": [
+            "Quack · Zero",
+            "Stain"
+          ],
+          "lineCount": 2,
+          "w": 74,
+          "h": 110,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Shop washroom",
+          "lines": [
+            "Shop washroom"
+          ],
+          "lineCount": 1,
+          "w": 159,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "housekeeping",
+        "tileW": 185,
+        "tileH": 273,
+        "eyebrow": {
+          "text": "04 · Housekeeping",
+          "lines": [
+            "04 · Housekeeping"
+          ],
+          "lineCount": 1,
+          "w": 159,
+          "h": 25,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Floors, walls, everything",
+          "lines": [
+            "Floors, walls,",
+            "everything"
+          ],
+          "lineCount": 2,
+          "w": 159,
+          "h": 59,
+          "fontPx": 18,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Multix · Flax",
+          "lines": [
+            "Multix · Flax"
+          ],
+          "lineCount": 1,
+          "w": 74,
+          "h": 110,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Shop housekeeping",
+          "lines": [
+            "Shop housekeeping"
+          ],
+          "lineCount": 1,
+          "w": 159,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "personal",
+        "tileW": 185,
+        "tileH": 273,
+        "eyebrow": {
+          "text": "05 · Personal care",
+          "lines": [
+            "05 · Personal care"
+          ],
+          "lineCount": 1,
+          "w": 159,
+          "h": 25,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Handwash & hygiene",
+          "lines": [
+            "Handwash",
+            "& hygiene"
+          ],
+          "lineCount": 2,
+          "w": 159,
+          "h": 59,
+          "fontPx": 18,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Softi · Bubbles",
+          "lines": [
+            "Softi ·",
+            "Bubbles"
+          ],
+          "lineCount": 2,
+          "w": 74,
+          "h": 110,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Shop personal care",
+          "lines": [
+            "Shop personal care"
+          ],
+          "lineCount": 1,
+          "w": 159,
+          "h": 17,
+          "fontPx": 11,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      }
+    ],
+    "errors": [],
+    "overflow": false
+  },
+  "en-1024": {
+    "tiles": [
+      {
+        "theme": "laundry",
+        "tileW": 518,
+        "tileH": 262,
+        "eyebrow": {
+          "text": "01 · Laundry care",
+          "lines": [
+            "01 · Laundry care"
+          ],
+          "lineCount": 1,
+          "w": 118,
+          "h": 14,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Wash, soften, hang, done.",
+          "lines": [
+            "Wash, soften,",
+            "hang, done."
+          ],
+          "lineCount": 2,
+          "w": 240,
+          "h": 63,
+          "fontPx": 28.672,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Ozone · Tashu",
+          "lines": [
+            "Ozone · Tashu"
+          ],
+          "lineCount": 1,
+          "w": 279,
+          "h": 19,
+          "fontPx": 12.5,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Shop laundry",
+          "lines": [
+            "Shop laundry"
+          ],
+          "lineCount": 1,
+          "w": 450,
+          "h": 18,
+          "fontPx": 12,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "kitchen",
+        "tileW": 248,
+        "tileH": 224,
+        "eyebrow": {
+          "text": "02 · Kitchen",
+          "lines": [
+            "02 · Kitchen"
+          ],
+          "lineCount": 1,
+          "w": 81,
+          "h": 14,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Dishwashing & degreasing",
+          "lines": [
+            "Dishwashing",
+            "&",
+            "degreasing"
+          ],
+          "lineCount": 3,
+          "w": 119,
+          "h": 68,
+          "fontPx": 20.48,
+          "clipped": true,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Chap Chap · Multix",
+          "lines": [
+            "Chap Chap · Multix"
+          ],
+          "lineCount": 1,
+          "w": 119,
+          "h": 19,
+          "fontPx": 12.5,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Shop kitchen",
+          "lines": [
+            "Shop kitchen"
+          ],
+          "lineCount": 1,
+          "w": 192,
+          "h": 18,
+          "fontPx": 12,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "washroom",
+        "tileW": 248,
+        "tileH": 224,
+        "eyebrow": {
+          "text": "03 · Washroom",
+          "lines": [
+            "03 · Washroom"
+          ],
+          "lineCount": 1,
+          "w": 99,
+          "h": 14,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Toilets, tiles & surfaces",
+          "lines": [
+            "Toilets, tiles",
+            "& surfaces"
+          ],
+          "lineCount": 2,
+          "w": 119,
+          "h": 45,
+          "fontPx": 20.48,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Quack · Zero Stain",
+          "lines": [
+            "Quack · Zero Stain"
+          ],
+          "lineCount": 1,
+          "w": 119,
+          "h": 19,
+          "fontPx": 12.5,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Shop washroom",
+          "lines": [
+            "Shop washroom"
+          ],
+          "lineCount": 1,
+          "w": 192,
+          "h": 18,
+          "fontPx": 12,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "housekeeping",
+        "tileW": 248,
+        "tileH": 245,
+        "eyebrow": {
+          "text": "04 · Housekeeping",
+          "lines": [
+            "04 ·",
+            "Housekeeping"
+          ],
+          "lineCount": 2,
+          "w": 95,
+          "h": 38,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Floors, walls, everything",
+          "lines": [
+            "Floors,",
+            "walls,",
+            "everything"
+          ],
+          "lineCount": 3,
+          "w": 119,
+          "h": 68,
+          "fontPx": 20.48,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Multix · Flax",
+          "lines": [
+            "Multix · Flax"
+          ],
+          "lineCount": 1,
+          "w": 119,
+          "h": 19,
+          "fontPx": 12.5,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Shop housekeeping",
+          "lines": [
+            "Shop housekeeping"
+          ],
+          "lineCount": 1,
+          "w": 192,
+          "h": 18,
+          "fontPx": 12,
+          "clipped": false,
+          "overlapsImageBox": "16x16px"
+        },
+        "arrowOverlapsLastLine": true
+      },
+      {
+        "theme": "personal",
+        "tileW": 248,
+        "tileH": 245,
+        "eyebrow": {
+          "text": "05 · Personal care",
+          "lines": [
+            "05 · Personal",
+            "care"
+          ],
+          "lineCount": 2,
+          "w": 91,
+          "h": 38,
+          "fontPx": 10,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "heading": {
+          "text": "Handwash & hygiene",
+          "lines": [
+            "Handwash",
+            "& hygiene"
+          ],
+          "lineCount": 2,
+          "w": 119,
+          "h": 45,
+          "fontPx": 20.48,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "brands": {
+          "text": "Softi · Bubbles",
+          "lines": [
+            "Softi · Bubbles"
+          ],
+          "lineCount": 1,
+          "w": 119,
+          "h": 19,
+          "fontPx": 12.5,
+          "clipped": false,
+          "overlapsImageBox": null
+        },
+        "cta": {
+          "text": "Shop personal care",
+          "lines": [
+            "Shop personal care"
+          ],
+          "lineCount": 1,
+          "w": 192,
+          "h": 18,
+          "fontPx": 12,
+          "clipped": false,
+          "overlapsImageBox": "16x16px"
+        },
+        "arrowOverlapsLastLine": true
+      }
+    ],
+    "errors": [],
+    "overflow": false
+  }
+}
