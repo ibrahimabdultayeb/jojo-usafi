@@ -92,6 +92,30 @@ For each completed task record the branch and commit, concrete issue and outcome
 changed paths, commands actually run, screenshot/trace paths, checks still pending
 and next task. Keep this section short; put larger evidence in `docs/qa/`.
 
-Workspace activation is **pending on the user's PC** until the checks in
-`docs/GRANULAR_SETUP.md` are completed. This setup changes guidance and adds a
-read-only diagnostic; it does not change the website or its database.
+## Workspace activation checkpoint — 9 December 2026 (user's PC)
+
+Recorded by a Granular Claude session that is not the workspace boss. Observed:
+
+- `C:\Users\ADMIN\Jojo-Usafi` was empty; `setup/granular-workspace-2026-12-09`
+  was cloned into it from the GitHub origin. Checkout clean at `c85a1c9`, in sync
+  with `origin/setup/granular-workspace-2026-12-09`.
+- `npm ci` installed 377 locked packages (Node 24.19.0, npm 11.17.0). npm left the
+  `unrs-resolver` postinstall script unapproved; confirm `npm run lint` before
+  relying on it. Codex CLI 0.170.0 and Claude Code 2.1.293 are installed.
+- `%LOCALAPPDATA%\ms-playwright` exists (browser versions unverified). Port 3000 free.
+- Development variables come from Granular's project-scoped Vault (no `.env.local`):
+  `NEXT_PUBLIC_SUPABASE_URL` (matches the recorded development project),
+  `NEXT_PUBLIC_SUPABASE_ANON_KEY` (the project's `sb_publishable_` key — every
+  consumer passes it straight to `createClient`, so no legacy JWT key is needed)
+  and `APP_ENV=staging`. `node scripts/granular-preflight.mjs`: 0 blockers.
+- `npm run dev` runs in a Granular terminal tab on port 3000 (Next.js 15.5.25).
+  `GET /` and `GET /admin/sign-in` both returned HTTP 200 and the storefront is
+  open in Preview. Authenticated admin workflows were not exercised.
+- Granular reported that a boss session already exists in this workspace, so this
+  session could not be promoted. Team activation (`docs/GRANULAR_TEAM_START.md`)
+  must be pasted into that boss session.
+
+Still pending on the PC: AI-account verification in Settings → AI accounts and
+native worker sessions (team activation from the existing boss session). This
+setup branch changes guidance and adds a read-only diagnostic; it does not change
+the website or its database.
