@@ -1,0 +1,1288 @@
+{
+  "base": "http://localhost:3005",
+  "capturedAt": "2026-12-09T15:52:08.093Z",
+  "widths": {
+    "390": {
+      "home": {
+        "overflow": {
+          "scrollWidth": 375,
+          "clientWidth": 390,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 375,
+          "h": 60
+        },
+        "headerNav": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "hero": {
+          "x": 0,
+          "y": 98,
+          "w": 375,
+          "h": 877
+        },
+        "heroCanvas": {
+          "x": -336,
+          "y": 718,
+          "w": 825,
+          "h": 275
+        },
+        "heroBackdrop": {
+          "x": -336,
+          "y": 718,
+          "w": 825,
+          "h": 275
+        },
+        "heroCopy": {
+          "x": 17,
+          "y": 98,
+          "w": 341,
+          "h": 637
+        },
+        "heroH1": {
+          "x": 17,
+          "y": 176,
+          "w": 341,
+          "h": 114
+        },
+        "heroActions": {
+          "x": 17,
+          "y": 400,
+          "w": 341,
+          "h": 106
+        },
+        "stands": [
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-multix",
+            "x": 147,
+            "y": 791,
+            "w": 65,
+            "h": 103
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-ozone",
+            "x": 263,
+            "y": 826,
+            "w": 37,
+            "h": 85
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-softi",
+            "x": 80,
+            "y": 864,
+            "w": 27,
+            "h": 63
+          }
+        ],
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        },
+        "heroCopyOverlapsStand": false,
+        "logoStrip": {
+          "box": [
+            0,
+            1023,
+            375,
+            81
+          ],
+          "userScrollableDescendants": 0,
+          "elementsWithHorizontalScrollbarGutter": 0,
+          "standaloneEcoPlusLogo": false,
+          "logoAlts": [
+            "Multix",
+            "Chap Chap",
+            "Ozone",
+            "Tashu",
+            "Quack",
+            "Softi",
+            "Win",
+            "Oxy",
+            "Krystal",
+            "Greez Off",
+            "Zero Stain",
+            "Drainex",
+            "Flax",
+            "Surfex",
+            "Zaptic",
+            "Simba",
+            "Soapy Soaker",
+            "Bubbles",
+            "Lumira"
+          ]
+        },
+        "logoMotion": {
+          "idleDeltaPx1s": 0,
+          "hoverDeltaPx1s": 0,
+          "resumedDeltaPx1s": 0
+        }
+      },
+      "shop": {
+        "overflow": {
+          "scrollWidth": 375,
+          "clientWidth": 390,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 375,
+          "h": 60
+        },
+        "firstProductHref": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "product": {
+        "href": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "overflow": {
+          "scrollWidth": 375,
+          "clientWidth": 390,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 375,
+          "h": 60
+        },
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "productError": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /add to cart|add to bag|ongeza/i }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button disabled type=\"button\" aria-busy=\"true\" class=\"flex min-h-14 w-full items-center justify-center gap-",
+      "signIn": {
+        "overflow": false,
+        "viewport": [
+          390,
+          844
+        ],
+        "scrollHeight": 844,
+        "panelClass": "admin-auth-body",
+        "panel": [
+          45,
+          341,
+          285,
+          397
+        ],
+        "panelCentreOffsetX": -7,
+        "globeMotif": false
+      },
+      "pageErrors": [
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:"
+      ]
+    },
+    "430": {
+      "home": {
+        "overflow": {
+          "scrollWidth": 415,
+          "clientWidth": 430,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 415,
+          "h": 60
+        },
+        "headerNav": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "hero": {
+          "x": 0,
+          "y": 98,
+          "w": 415,
+          "h": 829
+        },
+        "heroCanvas": {
+          "x": -372,
+          "y": 654,
+          "w": 913,
+          "h": 304
+        },
+        "heroBackdrop": {
+          "x": -372,
+          "y": 654,
+          "w": 913,
+          "h": 304
+        },
+        "heroCopy": {
+          "x": 17,
+          "y": 98,
+          "w": 381,
+          "h": 588
+        },
+        "heroH1": {
+          "x": 17,
+          "y": 176,
+          "w": 381,
+          "h": 123
+        },
+        "heroActions": {
+          "x": 17,
+          "y": 408,
+          "w": 381,
+          "h": 48
+        },
+        "stands": [
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-multix",
+            "x": 163,
+            "y": 735,
+            "w": 71,
+            "h": 114
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-ozone",
+            "x": 291,
+            "y": 774,
+            "w": 41,
+            "h": 94
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-softi",
+            "x": 88,
+            "y": 816,
+            "w": 30,
+            "h": 70
+          }
+        ],
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        },
+        "heroCopyOverlapsStand": false,
+        "logoStrip": {
+          "box": [
+            0,
+            975,
+            415,
+            81
+          ],
+          "userScrollableDescendants": 0,
+          "elementsWithHorizontalScrollbarGutter": 0,
+          "standaloneEcoPlusLogo": false,
+          "logoAlts": [
+            "Multix",
+            "Chap Chap",
+            "Ozone",
+            "Tashu",
+            "Quack",
+            "Softi",
+            "Win",
+            "Oxy",
+            "Krystal",
+            "Greez Off",
+            "Zero Stain",
+            "Drainex",
+            "Flax",
+            "Surfex",
+            "Zaptic",
+            "Simba",
+            "Soapy Soaker",
+            "Bubbles",
+            "Lumira"
+          ]
+        },
+        "logoMotion": {
+          "idleDeltaPx1s": 0,
+          "hoverDeltaPx1s": 0,
+          "resumedDeltaPx1s": 0
+        }
+      },
+      "shop": {
+        "overflow": {
+          "scrollWidth": 415,
+          "clientWidth": 430,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 415,
+          "h": 60
+        },
+        "firstProductHref": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "product": {
+        "href": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "overflow": {
+          "scrollWidth": 415,
+          "clientWidth": 430,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 415,
+          "h": 60
+        },
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "productError": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /add to cart|add to bag|ongeza/i }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button disabled type=\"button\" aria-busy=\"true\" class=\"flex min-h-14 w-full items-center justify-center gap-",
+      "signIn": {
+        "overflow": false,
+        "viewport": [
+          430,
+          932
+        ],
+        "scrollHeight": 932,
+        "panelClass": "admin-auth-body",
+        "panel": [
+          45,
+          395,
+          325,
+          376
+        ],
+        "panelCentreOffsetX": -7,
+        "globeMotif": false
+      },
+      "pageErrors": [
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:"
+      ]
+    },
+    "768": {
+      "home": {
+        "overflow": {
+          "scrollWidth": 753,
+          "clientWidth": 768,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 753,
+          "h": 66
+        },
+        "headerNav": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "hero": {
+          "x": 0,
+          "y": 104,
+          "w": 753,
+          "h": 1084
+        },
+        "heroCanvas": {
+          "x": -580,
+          "y": 722,
+          "w": 1506,
+          "h": 502
+        },
+        "heroBackdrop": {
+          "x": -580,
+          "y": 722,
+          "w": 1506,
+          "h": 502
+        },
+        "heroCopy": {
+          "x": 24,
+          "y": 104,
+          "w": 530,
+          "h": 654
+        },
+        "heroH1": {
+          "x": 24,
+          "y": 182,
+          "w": 530,
+          "h": 194
+        },
+        "heroActions": {
+          "x": 24,
+          "y": 486,
+          "w": 530,
+          "h": 54
+        },
+        "stands": [
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-multix",
+            "x": 302,
+            "y": 855,
+            "w": 118,
+            "h": 189
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-ozone",
+            "x": 514,
+            "y": 920,
+            "w": 67,
+            "h": 155
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-softi",
+            "x": 180,
+            "y": 989,
+            "w": 49,
+            "h": 115
+          }
+        ],
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        },
+        "heroCopyOverlapsStand": false,
+        "logoStrip": {
+          "box": [
+            0,
+            1236,
+            753,
+            81
+          ],
+          "userScrollableDescendants": 0,
+          "elementsWithHorizontalScrollbarGutter": 0,
+          "standaloneEcoPlusLogo": false,
+          "logoAlts": [
+            "Multix",
+            "Chap Chap",
+            "Ozone",
+            "Tashu",
+            "Quack",
+            "Softi",
+            "Win",
+            "Oxy",
+            "Krystal",
+            "Greez Off",
+            "Zero Stain",
+            "Drainex",
+            "Flax",
+            "Surfex",
+            "Zaptic",
+            "Simba",
+            "Soapy Soaker",
+            "Bubbles",
+            "Lumira"
+          ]
+        },
+        "logoMotion": {
+          "idleDeltaPx1s": 0,
+          "hoverDeltaPx1s": 0,
+          "resumedDeltaPx1s": 0
+        }
+      },
+      "shop": {
+        "overflow": {
+          "scrollWidth": 753,
+          "clientWidth": 768,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 753,
+          "h": 66
+        },
+        "firstProductHref": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "product": {
+        "href": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "overflow": {
+          "scrollWidth": 753,
+          "clientWidth": 768,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 753,
+          "h": 66
+        },
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "productError": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /add to cart|add to bag|ongeza/i }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button disabled type=\"button\" aria-busy=\"true\" class=\"flex min-h-14 w-full items-center justify-center gap-",
+      "signIn": {
+        "overflow": false,
+        "viewport": [
+          768,
+          1024
+        ],
+        "scrollHeight": 1024,
+        "panelClass": "admin-auth-body",
+        "panel": [
+          400,
+          380,
+          296,
+          397
+        ],
+        "panelCentreOffsetX": 164,
+        "globeMotif": false
+      },
+      "pageErrors": [
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:"
+      ]
+    },
+    "1024": {
+      "home": {
+        "overflow": {
+          "scrollWidth": 1009,
+          "clientWidth": 1024,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 1009,
+          "h": 78
+        },
+        "headerNav": {
+          "x": 196,
+          "y": 55,
+          "w": 482,
+          "h": 44
+        },
+        "hero": {
+          "x": 0,
+          "y": 116,
+          "w": 1009,
+          "h": 600
+        },
+        "heroCanvas": {
+          "x": -435,
+          "y": 116,
+          "w": 1800,
+          "h": 600
+        },
+        "heroBackdrop": {
+          "x": -435,
+          "y": 116,
+          "w": 1800,
+          "h": 600
+        },
+        "heroCopy": {
+          "x": 24,
+          "y": 203,
+          "w": 384,
+          "h": 425
+        },
+        "heroH1": {
+          "x": 24,
+          "y": 270,
+          "w": 384,
+          "h": 148
+        },
+        "heroActions": {
+          "x": 24,
+          "y": 543,
+          "w": 384,
+          "h": 54
+        },
+        "stands": [
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-multix",
+            "x": 619,
+            "y": 275,
+            "w": 141,
+            "h": 226
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-ozone",
+            "x": 872,
+            "y": 353,
+            "w": 80,
+            "h": 185
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-softi",
+            "x": 472,
+            "y": 435,
+            "w": 58,
+            "h": 137
+          }
+        ],
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        },
+        "heroCopyOverlapsStand": false,
+        "logoStrip": {
+          "box": [
+            0,
+            740,
+            1009,
+            81
+          ],
+          "userScrollableDescendants": 0,
+          "elementsWithHorizontalScrollbarGutter": 0,
+          "standaloneEcoPlusLogo": false,
+          "logoAlts": [
+            "Multix",
+            "Chap Chap",
+            "Ozone",
+            "Tashu",
+            "Quack",
+            "Softi",
+            "Win",
+            "Oxy",
+            "Krystal",
+            "Greez Off",
+            "Zero Stain",
+            "Drainex",
+            "Flax",
+            "Surfex",
+            "Zaptic",
+            "Simba",
+            "Soapy Soaker",
+            "Bubbles",
+            "Lumira"
+          ]
+        },
+        "logoMotion": {
+          "idleDeltaPx1s": 0,
+          "hoverDeltaPx1s": 0,
+          "resumedDeltaPx1s": 0
+        }
+      },
+      "shop": {
+        "overflow": {
+          "scrollWidth": 1009,
+          "clientWidth": 1024,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 1009,
+          "h": 78
+        },
+        "firstProductHref": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "product": {
+        "href": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "overflow": {
+          "scrollWidth": 1009,
+          "clientWidth": 1024,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 0,
+          "y": 38,
+          "w": 1009,
+          "h": 78
+        },
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "productError": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /add to cart|add to bag|ongeza/i }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button disabled type=\"button\" aria-busy=\"true\" class=\"flex min-h-14 w-full items-center justify-center gap-",
+      "signIn": {
+        "overflow": false,
+        "viewport": [
+          1024,
+          768
+        ],
+        "scrollHeight": 768,
+        "panelClass": "admin-auth-body",
+        "panel": [
+          551,
+          273,
+          375,
+          355
+        ],
+        "panelCentreOffsetX": 226,
+        "globeMotif": false
+      },
+      "pageErrors": [
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:"
+      ]
+    },
+    "1440": {
+      "home": {
+        "overflow": {
+          "scrollWidth": 1425,
+          "clientWidth": 1440,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 73,
+          "y": 38,
+          "w": 1280,
+          "h": 78
+        },
+        "headerNav": {
+          "x": 299,
+          "y": 55,
+          "w": 603,
+          "h": 44
+        },
+        "hero": {
+          "x": 0,
+          "y": 116,
+          "w": 1425,
+          "h": 810
+        },
+        "heroCanvas": {
+          "x": -605,
+          "y": 103,
+          "w": 2471,
+          "h": 824
+        },
+        "heroBackdrop": {
+          "x": -605,
+          "y": 103,
+          "w": 2471,
+          "h": 824
+        },
+        "heroCopy": {
+          "x": 97,
+          "y": 130,
+          "w": 490,
+          "h": 782
+        },
+        "heroH1": {
+          "x": 97,
+          "y": 217,
+          "w": 490,
+          "h": 222
+        },
+        "heroActions": {
+          "x": 97,
+          "y": 570,
+          "w": 490,
+          "h": 54
+        },
+        "stands": [
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-multix",
+            "x": 843,
+            "y": 321,
+            "w": 193,
+            "h": 310
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-ozone",
+            "x": 1190,
+            "y": 428,
+            "w": 110,
+            "h": 255
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-softi",
+            "x": 642,
+            "y": 541,
+            "w": 80,
+            "h": 189
+          }
+        ],
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        },
+        "heroCopyOverlapsStand": false,
+        "logoStrip": {
+          "box": [
+            0,
+            950,
+            1425,
+            81
+          ],
+          "userScrollableDescendants": 0,
+          "elementsWithHorizontalScrollbarGutter": 0,
+          "standaloneEcoPlusLogo": false,
+          "logoAlts": [
+            "Multix",
+            "Chap Chap",
+            "Ozone",
+            "Tashu",
+            "Quack",
+            "Softi",
+            "Win",
+            "Oxy",
+            "Krystal",
+            "Greez Off",
+            "Zero Stain",
+            "Drainex",
+            "Flax",
+            "Surfex",
+            "Zaptic",
+            "Simba",
+            "Soapy Soaker",
+            "Bubbles",
+            "Lumira"
+          ]
+        },
+        "logoMotion": {
+          "idleDeltaPx1s": 0,
+          "hoverDeltaPx1s": 0,
+          "resumedDeltaPx1s": 0
+        }
+      },
+      "shop": {
+        "overflow": {
+          "scrollWidth": 1425,
+          "clientWidth": 1440,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 73,
+          "y": 38,
+          "w": 1280,
+          "h": 78
+        },
+        "firstProductHref": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "product": {
+        "href": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "overflow": {
+          "scrollWidth": 1425,
+          "clientWidth": 1440,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 73,
+          "y": 38,
+          "w": 1280,
+          "h": 78
+        },
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "productError": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /add to cart|add to bag|ongeza/i }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button disabled type=\"button\" aria-busy=\"true\" class=\"flex min-h-14 w-full items-center justify-center gap-",
+      "signIn": {
+        "overflow": false,
+        "viewport": [
+          1440,
+          900
+        ],
+        "scrollHeight": 900,
+        "panelClass": "admin-auth-body",
+        "panel": [
+          758,
+          339,
+          416,
+          355
+        ],
+        "panelCentreOffsetX": 246,
+        "globeMotif": false
+      },
+      "pageErrors": [
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:"
+      ]
+    },
+    "1920": {
+      "home": {
+        "overflow": {
+          "scrollWidth": 1905,
+          "clientWidth": 1920,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 313,
+          "y": 38,
+          "w": 1280,
+          "h": 78
+        },
+        "headerNav": {
+          "x": 539,
+          "y": 55,
+          "w": 603,
+          "h": 44
+        },
+        "hero": {
+          "x": 0,
+          "y": 116,
+          "w": 1905,
+          "h": 945
+        },
+        "heroCanvas": {
+          "x": -584,
+          "y": 100,
+          "w": 2883,
+          "h": 961
+        },
+        "heroBackdrop": {
+          "x": -584,
+          "y": 100,
+          "w": 2883,
+          "h": 961
+        },
+        "heroCopy": {
+          "x": 337,
+          "y": 194,
+          "w": 490,
+          "h": 788
+        },
+        "heroH1": {
+          "x": 337,
+          "y": 281,
+          "w": 490,
+          "h": 228
+        },
+        "heroActions": {
+          "x": 337,
+          "y": 641,
+          "w": 490,
+          "h": 54
+        },
+        "stands": [
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-multix",
+            "x": 1105,
+            "y": 355,
+            "w": 226,
+            "h": 361
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-ozone",
+            "x": 1510,
+            "y": 480,
+            "w": 128,
+            "h": 297
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-softi",
+            "x": 870,
+            "y": 611,
+            "w": 93,
+            "h": 220
+          }
+        ],
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        },
+        "heroCopyOverlapsStand": false,
+        "logoStrip": {
+          "box": [
+            0,
+            1085,
+            1905,
+            81
+          ],
+          "userScrollableDescendants": 0,
+          "elementsWithHorizontalScrollbarGutter": 0,
+          "standaloneEcoPlusLogo": false,
+          "logoAlts": [
+            "Multix",
+            "Chap Chap",
+            "Ozone",
+            "Tashu",
+            "Quack",
+            "Softi",
+            "Win",
+            "Oxy",
+            "Krystal",
+            "Greez Off",
+            "Zero Stain",
+            "Drainex",
+            "Flax",
+            "Surfex",
+            "Zaptic",
+            "Simba",
+            "Soapy Soaker",
+            "Bubbles",
+            "Lumira"
+          ]
+        },
+        "logoMotion": {
+          "idleDeltaPx1s": 0,
+          "hoverDeltaPx1s": 0,
+          "resumedDeltaPx1s": 0
+        }
+      },
+      "shop": {
+        "overflow": {
+          "scrollWidth": 1905,
+          "clientWidth": 1920,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 313,
+          "y": 38,
+          "w": 1280,
+          "h": 78
+        },
+        "firstProductHref": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "product": {
+        "href": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "overflow": {
+          "scrollWidth": 1905,
+          "clientWidth": 1920,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 313,
+          "y": 38,
+          "w": 1280,
+          "h": 78
+        },
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "productError": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /add to cart|add to bag|ongeza/i }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button disabled type=\"button\" aria-busy=\"true\" class=\"flex min-h-14 w-full items-center justify-center gap-",
+      "signIn": {
+        "overflow": false,
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scrollHeight": 1080,
+        "panelClass": "admin-auth-body",
+        "panel": [
+          998,
+          429,
+          416,
+          355
+        ],
+        "panelCentreOffsetX": 246,
+        "globeMotif": false
+      },
+      "pageErrors": [
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:"
+      ]
+    },
+    "3440": {
+      "home": {
+        "overflow": {
+          "scrollWidth": 3425,
+          "clientWidth": 3440,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 1073,
+          "y": 38,
+          "w": 1280,
+          "h": 78
+        },
+        "headerNav": {
+          "x": 1299,
+          "y": 55,
+          "w": 603,
+          "h": 44
+        },
+        "hero": {
+          "x": 0,
+          "y": 116,
+          "w": 3425,
+          "h": 945
+        },
+        "heroCanvas": {
+          "x": 176,
+          "y": 100,
+          "w": 2883,
+          "h": 961
+        },
+        "heroBackdrop": {
+          "x": 176,
+          "y": 100,
+          "w": 2883,
+          "h": 961
+        },
+        "heroCopy": {
+          "x": 1097,
+          "y": 194,
+          "w": 490,
+          "h": 788
+        },
+        "heroH1": {
+          "x": 1097,
+          "y": 281,
+          "w": 490,
+          "h": 228
+        },
+        "heroActions": {
+          "x": 1097,
+          "y": 641,
+          "w": 490,
+          "h": 54
+        },
+        "stands": [
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-multix",
+            "x": 1865,
+            "y": 355,
+            "w": 226,
+            "h": 361
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-ozone",
+            "x": 2270,
+            "y": 480,
+            "w": 128,
+            "h": 297
+          },
+          {
+            "cls": "loading-link showroom-stand-product showroom-stand-softi",
+            "x": 1630,
+            "y": 611,
+            "w": 93,
+            "h": 220
+          }
+        ],
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        },
+        "heroCopyOverlapsStand": false,
+        "logoStrip": {
+          "box": [
+            0,
+            1085,
+            3425,
+            81
+          ],
+          "userScrollableDescendants": 0,
+          "elementsWithHorizontalScrollbarGutter": 0,
+          "standaloneEcoPlusLogo": false,
+          "logoAlts": [
+            "Multix",
+            "Chap Chap",
+            "Ozone",
+            "Tashu",
+            "Quack",
+            "Softi",
+            "Win",
+            "Oxy",
+            "Krystal",
+            "Greez Off",
+            "Zero Stain",
+            "Drainex",
+            "Flax",
+            "Surfex",
+            "Zaptic",
+            "Simba",
+            "Soapy Soaker",
+            "Bubbles",
+            "Lumira"
+          ]
+        },
+        "logoMotion": {
+          "idleDeltaPx1s": 0,
+          "hoverDeltaPx1s": 0,
+          "resumedDeltaPx1s": 0
+        }
+      },
+      "shop": {
+        "overflow": {
+          "scrollWidth": 3425,
+          "clientWidth": 3440,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 1073,
+          "y": 38,
+          "w": 1280,
+          "h": 78
+        },
+        "firstProductHref": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "product": {
+        "href": "/product/multix-multipurpose-detergent-lemon-fresh-750ml",
+        "overflow": {
+          "scrollWidth": 3425,
+          "clientWidth": 3440,
+          "horizontalOverflow": false
+        },
+        "headerRow": {
+          "x": 1073,
+          "y": 38,
+          "w": 1280,
+          "h": 78
+        },
+        "textOverImages": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "productError": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /add to cart|add to bag|ongeza/i }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button disabled type=\"button\" aria-busy=\"true\" class=\"flex min-h-14 w-full items-center justify-center gap-",
+      "signIn": {
+        "overflow": false,
+        "viewport": [
+          3440,
+          1440
+        ],
+        "scrollHeight": 1440,
+        "panelClass": "admin-auth-body",
+        "panel": [
+          1758,
+          609,
+          416,
+          355
+        ],
+        "panelCentreOffsetX": 246,
+        "globeMotif": false
+      },
+      "pageErrors": [
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:",
+        "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' https:"
+      ]
+    }
+  },
+  "reducedMotion1440": {
+    "logoDeltaPx1_5s": 0
+  },
+  "adminRedirects": {
+    "/admin/orders": "/admin/sign-in",
+    "/admin/products": "/admin/sign-in",
+    "/admin/inventory": "/admin/sign-in"
+  }
+}
