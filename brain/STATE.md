@@ -200,9 +200,9 @@ diff; combined gates green after every merge (typecheck, lint, `npm test`,
   browser. PowerShell's Invoke-WebRequest/RestMethod default User-Agent starts with
   "Mozilla" → ALWAYS pass `-UserAgent '<label>'` with the secret key. Node/supabase-js
   calls are unaffected.
-  RISK (still open): Vercel preview `SUPABASE_SERVICE_ROLE_KEY` may also be legacy (value
-  not readable) → staging checkout/admin service-role calls would fail; no runtime
-  errors in last 7d (likely no traffic). Owner to paste the same `sb_secret_` key there.
+  RESOLVED 10 Dec: Owner replaced Vercel preview `SUPABASE_SERVICE_ROLE_KEY` with the
+  `sb_secret_` key; Lead redeployed staging (same commit 83a5ca5, `release/storefront-staging`)
+  as `dpl_3wbg3pj7siYMwgGXFSgs9wXdzS7F` to pick it up — confirm READY on next check.
   Vercel facts (checked 10 Dec, no decrypt): team `mushus` (team_ZkHIWzbs0aya4euJrljWx6pB),
   project `jojo-usafi` (prj_p8Gif7dd284umlQXLVTZw3i1RnyC); the key is type "sensitive"
   (unreadable even in the dashboard), Preview only, saved 11 Sep 2026 and never edited.
@@ -224,7 +224,8 @@ Inputs the first serialized database run still needs (bundle, asked once):
 "yes" to QA setup; Lead ran `provision-lease-bucket.mjs` → `BLOCKED: target.app` (no writes):
 Vault lacked `BASE_URL` + `QA_APP_ORIGIN` (ADDED 10 Dec, both `http://localhost:3003`;
 `SUPABASE_ACCESS_TOKEN` also added → Lead runs SQL via `tmp/db-setup/run-sql.ps1`, locked to
-the Jojo ref; token also reaches "Mushus Invoicing" — Owner to delete it after setup).
+the Jojo ref; token also reaches "Mushus Invoicing" — Owner keeps it ON PURPOSE for
+that project too; don't ask again to delete it).
 Step 3 FAILED: hosted Supabase refuses `ALTER DATABASE … SET app.settings.*` (42501) →
 BE-13 (Backend, Sonnet) replaced markers with an owner-installed table; merged + Lead
 reviewed. 10 Dec Lead applied dev-only 00→03; steps 3–7 DONE except: one-row verify
