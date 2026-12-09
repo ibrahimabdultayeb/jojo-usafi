@@ -123,15 +123,22 @@ export function BrandMarquee({ locale, brands }: { locale: Locale; brands: Catal
       src: showroomAsset(slug), href: `${localePath(locale, "/shop")}?brand=${slug}` }))} />;
 }
 
-export function ShopByNeed({ locale, categories, order }: {
+export function ShopByNeed({ locale, categories, order, kitchenAvailable = true }: {
   locale: Locale;
   categories: Catalogue["categories"];
   order: readonly string[] | null;
+  /**
+   * `hasKitchenCollection(catalogue)` from `@/lib/catalogue/collections`. The caller
+   * computes it: this module is also bundled for the browser (FeaturedShelf
+   * imports from it), so it must not read the catalogue itself. Omitted = shown,
+   * which is the behaviour before CONTENT-02.
+   */
+  kitchenAvailable?: boolean;
 }) {
   const copy = showroomCopy(locale);
   const shop = localePath(locale, "/shop");
   const visible = needTiles.map((tile, index) => ({ ...tile, index }))
-    .filter((tile) => tile.slug === null || categories.some((category) => category.slug === tile.slug));
+    .filter((tile) => tile.slug === null ? kitchenAvailable : categories.some((category) => category.slug === tile.slug));
   const positions = new Map(order?.map((slug, index) => [slug, index] as const));
   if (positions.size) {
     visible.sort((a, b) => (positions.get(a.slug ?? "") ?? 100 + a.index) - (positions.get(b.slug ?? "") ?? 100 + b.index));

@@ -13,6 +13,7 @@ import {
   getRelatedProducts,
   productName,
 } from "@/lib/catalogue/queries";
+import { badgeLabel } from "@/lib/catalogue/labels";
 import { formatAmount } from "@/lib/format";
 import { fill, getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -108,7 +109,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
                   key={badge.label}
                   className="rounded-full bg-slate-900 px-2.5 py-1 text-[10px] font-black tracking-widest text-white uppercase"
                 >
-                  {badge.label}
+                  {badgeLabel(badge, locale)}
                 </span>
               ))}
             </div>

@@ -1,6 +1,7 @@
 import Link from "@/components/ui/LoadingLink";
 import { AddToCartControl } from "@/components/product/AddToCartControl";
 import { ProductPhoto } from "@/components/product/ProductPhoto";
+import { badgeLabel } from "@/lib/catalogue/labels";
 import { getBrand, productName } from "@/lib/catalogue/queries";
 import type { Product } from "@/lib/catalogue/types";
 import { formatAmount } from "@/lib/format";
@@ -41,7 +42,7 @@ export async function ProductCard({ product, locale, priority = false }: Product
               badgeStyles[badge.kind] ?? badgeStyles.bulk
             }`}
           >
-            {badge.label}
+            {badgeLabel(badge, locale)}
           </span>
         ) : (
           <span />
