@@ -1,3 +1,52 @@
+# Current QA-01e checkpoint
+
+See [QA-01e report](QA-01e-report.md) and the ordered
+[first-run checklist](first-run-checklist.md). This section supersedes older
+adapter-unavailable notes below. BE-09 remains UNAPPLIED; every gate is quarantined.
+
+Integrated in source, fake-tested only:
+
+- Run UUID/marker minted before insert-only Storage acquisition; identical
+  owner/project/run/marker in body and upload metadata. Body plus metadata,
+  nonempty object ID/version and unchanged identity must be confirmed.
+- Exact target and proven policy/private-bucket checks precede Storage acquisition.
+  qa_bind_lease must confirm the same run with bound===true before fixture work.
+- Exact insert responses alone yield confirmed:true receipts. Workers receive
+  the same run/binding. Pending or uncleaned local inventory prevents run ending.
+- cleanup-executor IMPORTS Backend's docs/qa/BE-09/receipt-contract.mjs directly.
+  renderOwnedCleanup is only a local validation step; its SQL is discarded.
+  The only cleanup transport is qa_owned_cleanup({p:request}), with exact response
+  project/run/count/unique table-ID set and per-row count===1 validation.
+  An ambiguous deletion is never automatically retried and blocks the session.
+- Successful work plus verified cleanup is followed by qa_end_lease, requiring
+  the same run and ended===true, then owner/ID/version-checked Storage release.
+  Work failure retains leases even after cleanup; no new writes after end begins.
+- qa_inspect_lease_policies is integrated with pre/post checks and literal numeric
+  zeros plus status proven. Unprovable is BLOCKED. Only an explicit 404 permits
+  private bucket creation; no existing policy is weakened.
+- Redacted immutable manifest/event files live in tests/qa/.runs/<runId>/ (ignored
+  by Git). They contain allowlisted IDs/statuses, not receipt snapshots, credentials,
+  contact details or raw responses. Files are flushed before acknowledgement.
+  Existing run directories cannot be adopted. Recovery/retention remains manual
+  and separately reviewed.
+
+Only unchanged receipt-backed leaf fixtures are candidates for later registration.
+Orders and children, inventory-dependent products, media/profiles/audit/analytics,
+changed/missing/cross-run/pre-install/ambiguous rows remain BLOCKED. The server
+checks transactional provenance, unchanged snapshots and all dependencies; fakes
+do not prove its SQL behaviour. Full test:db and BE-07 unsafe scenarios stay refused.
+
+Reserved first-run command: `node scripts/qa-leaf-smoke.mjs`. It is intentionally
+a quarantined stub, not a registered runnable smoke test. Follow the checklist;
+do not replace it with the full DB suite. No shared-data operation ran in QA-01e.
+
+Storage info().data.metadata mapping is based on the installed SDK's custom
+metadata contract. Lead must verify the deployed mapping to user_metadata and
+version support; missing/unrecognised information refuses. This has NOT been
+verified against hosted Storage.
+
+---
+
 # Current QA-01d checkpoint
 
 [QA-01d report](QA-01d-report.md) supersedes older caller/journal status below.

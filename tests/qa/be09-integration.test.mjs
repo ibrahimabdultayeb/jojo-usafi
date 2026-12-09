@@ -1,13 +1,14 @@
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { assertGateReady } from "../../scripts/lib/gate-policy.mjs";
 import { createRunJournal } from "../../scripts/lib/run-journal.mjs";
 import { after } from "node:test";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { runMutationSession } from "../../scripts/lib/gate-session.mjs";
 import { acquireProjectLease } from "../../scripts/lib/project-lease.mjs";
-import { backendLeaseLifecycle, inspectLeasePolicies } from "../../scripts/lib/backend-lease.mjs";
+import { inspectLeasePolicies } from "../../scripts/lib/backend-lease.mjs";
 import { provisionLeaseBucket } from "../../scripts/lib/provision-lease-bucket.mjs";
 import { randomUUID } from "node:crypto";
 import { ownedCleanupExecutor } from "../../scripts/lib/cleanup-executor.mjs";
@@ -69,7 +70,7 @@ test("BE-09 target/policies -> insert-only Storage -> bind -> work -> end -> own
 });
 test("bind and end errors, unknown replies and thrown transport failures retain Storage without retry", async () => {
   for (const name of ["qa_bind_lease", "qa_end_lease"]) {
-    for (const reply of [undefined, { error: {} }, { data: {} }, { data: { runId: "wrong", bound: true, ended: true } }, "throw"]) {
+    for (const reply of [undefined, { error: {} }, { data: {} }, { data: { runId: "wrong", bound: "true", ended: "true" } }, { data: { runId: "wrong", bound: true, ended: true } }, "throw"]) {
       const f = fake();
       f.rpcOverride[name] = async () => { if (reply === "throw") throw new Error("ambiguous"); return reply; };
       let writes = 0;
@@ -231,4 +232,54 @@ test("durable journal/manifest is redacted, blocks adoption and records full ins
   assert.doesNotMatch(files, /DO-NOT-PERSIST|snapshot|password/);
   assert.match(files, /"kind":"confirmed"/); assert.match(files, /"kind":"cleanup"/);
   assert.match(files, /"kind":"released"/); assert.equal(f.held, false);
+});
+
+
+test("failure after verified cleanup keeps both leases; no new writes may start during end", async () => {
+  const f = fake();
+  f.rpcOverride.qa_owned_cleanup = ({ p }) => ({ data: cleanupReply(p) });
+  await assert.rejects(runMutationSession("isolated", async session => {
+    await ownedCleanupExecutor(session)(session.run, [receipt(session.run)]);
+    throw new Error("scenario failed");
+  }, f.options), /scenario failed/);
+  assert.ok(f.held); assert.ok(!f.calls.includes("qa_end_lease"));
+  const next = fake(); let saved;
+  next.rpcOverride.qa_end_lease = async ({ p }) => {
+    await assert.rejects(saved.beforeWrite(), /session.missing/);
+    return { data: { runId: p.runId, ended: true } };
+  };
+  await runMutationSession("isolated", async session => { saved = session; }, next.options);
+});
+test("journal failure before acquisition prevents writes; during confirmation prevents end/removal", async () => {
+  const f = fake();
+  await assert.rejects(runMutationSession("isolated", async () => assert.fail(), {
+    ...f.options, journalFactory() { throw new Error("BLOCKED: journal.disk"); },
+  }), /journal.disk/);
+  assert.equal(f.calls.length, 0);
+  const next = fake();
+  await assert.rejects(runMutationSession("isolated", async session => {
+    rmSync(session.journal.directory, { recursive: true, force: true });
+    session.journal.record("confirmed", receipt(session.run));
+  }, next.options), /journal/);
+  assert.ok(next.held); assert.ok(!next.calls.includes("qa_end_lease"));
+});
+test("reserved leaf command and full database gate remain quarantined", () => {
+  assert.throws(() => assertGateReady("qa:leaf-smoke"), /BLOCKED/);
+  assert.throws(() => assertGateReady("test:db"), /BLOCKED/);
+});
+
+
+test("bind/end require literal true with matching run, and public buckets refuse before upload", async () => {
+  for (const rpc of ["qa_bind_lease", "qa_end_lease"]) {
+    for (const value of [false, "true", 1]) {
+      const f = fake();
+      f.rpcOverride[rpc] = ({ p }) => ({ data: { runId: p.runId, bound: value, ended: value } });
+      await assert.rejects(runMutationSession("isolated", async () => {}, f.options), /lease/);
+      assert.ok(f.held); assert.ok(!f.calls.includes("remove"));
+    }
+  }
+  const f = fake();
+  f.storage.getBucket = async () => ({ data: { id: "qa-mutation-leases", public: true } });
+  await assert.rejects(runMutationSession("isolated", async () => {}, f.options), /not-private/);
+  assert.ok(!f.calls.includes("upload"));
 });

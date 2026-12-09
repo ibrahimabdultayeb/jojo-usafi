@@ -4,6 +4,7 @@ import { assertGateReady } from "./gate-policy.mjs";
 
 import { createRunJournal } from "./run-journal.mjs";
 import { newFixtureRun } from "./run-fixtures.mjs";
+import { serviceClientFor } from "./service-client.mjs";
 import { backendLeaseLifecycle } from "./backend-lease.mjs";
 
 const sessions = new WeakSet();
@@ -22,12 +23,16 @@ export async function runMutationSession(name, work, {
   storage,
   client,
   run = newFixtureRun(),
-  lifecycle = backendLeaseLifecycle(client),
+  lifecycle,
   journalFactory = createRunJournal,
 } = {}) {
   const target = await verify();
   await verifyAccounts(target);
   readiness(name);
+  if (!lifecycle) {
+    client ??= serviceClientFor(target);
+    lifecycle = backendLeaseLifecycle(client);
+  }
   const journal = journalFactory(run, target);
   await lifecycle.policies();
   const lease = await acquire(target, storage ?? client?.storage, { run });
