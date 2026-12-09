@@ -40,7 +40,8 @@ export async function productPageMetadata(locale: Locale, slug: string): Promise
 
 /**
  * The builder's input, taken from exactly what the product page shows:
- *  - name:  the H1 (`productName`); names stay English by Owner decision (CONTENT-04);
+ *  - name:  the H1 (`productName`); names stay English (CONTENT-04 recommendation and
+ *           docs/I18N.md; Owner confirmation pending);
  *  - price: CAT-01 payable price, which is also `product.price`, the number
  *           `ProductView` prints — so markup, page and checkout agree;
  *  - no strikethrough: the storefront shows no struck-through old price;
