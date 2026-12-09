@@ -2,6 +2,39 @@
 
 **No new dependencies.** Existing lockfile-pinned Sharp is used by local generators, validation tests and measurement inspection; Next uses its existing optimizer. No package or lockfile changed.
 
+
+## AP-02b current status
+
+Optimization is now **off by default**, including local showroom assets. Only the exact value NEXT_IMAGE_OPTIMIZATION=on enables it. Missing, empty, uppercase, whitespace-padded or other values leave unoptimized=true and remotePatterns empty. When on, the allow-list is still restricted to the configured project's public-storage path. The VP8 fix and prior measurements remain unchanged.
+
+Merged setup/granular-workspace-2026-12-09 at 4585678 cleanly into this branch: merge commit bbd0ade, with a clean working tree immediately afterward. Default-off implementation and its 11 focused tests were committed immediately as 6609ec7. No conflicts or manual edits to the merged browse route groups, keyed checkout or JSON-LD work.
+
+Fresh AP-02b checks:
+- npx vitest run src/lib/images/config.test.ts: PASS, 11 tests.
+- npm run lint: PASS.
+- npx tsc --noEmit -p .: PASS.
+- npx vitest run: PASS, 43 files / 563 tests.
+- npm run build, invoked by node docs/qa/AP-02/build-default-off.mjs with NEXT_IMAGE_OPTIMIZATION removed from the child environment: compilation and build lint/type validation passed; full build BLOCKED during product generateStaticParams. The no-service-call guard rejected the catalogue request before sending it. Exact failure: "Could not read the shelf: Error: AP-02b: remote service request blocked by the no-service-call build guard"; Next then reported "Failed to collect page data for /product/[slug]".
+- git diff --check: PASS.
+
+The build wrapper disables telemetry and loads no-service-network.mjs in child processes to enforce the explicit no-Supabase/no-Vercel-call instruction. It does not fake catalogue results. Full prerender completion requires a separately authorized catalogue read or a genuine build fixture supplied by its owner. Logs remain ignored and uncommitted. No dependency, hosting setting, credential or shared data was changed. No new browser matrix was run for AP-02b; the 162-case results below are historical AP-02 opt-in evidence, not a fresh default-off runtime test.
+
+## Turning it on
+
+Only after the Owner approves the hosting quota/cost decision, set **NEXT_IMAGE_OPTIMIZATION=on** in the intended **Vercel project environment variables**, scoped to the desired environment (Preview and/or Production), then create a new deployment so next.config.ts is evaluated with that value. Keep it unset everywhere until approval. To turn it off, remove it or set it to off and redeploy. This change has not been applied to Vercel.
+
+Watch Vercel's image usage page for source-image and transformation activity, cache behaviour, usage against the plan allowance and other image-related usage. Enabling the flag affects every next/image, including local showroom/branding assets, not just product photos. Check the current account's allowance and current pricing there; no price is assumed here.
+
+**Planning estimate, not a billing forecast:** assume about 200 products, one primary image per product, all viewed during a month, one quality (75) and one output format. That is roughly **200 distinct product source images/month**. The measured thumbnail/card/detail hints selected five distinct widths across the tested viewport/DPR matrix: 96, 256, 640, 828 and 1200. One generation of each width for each source gives **200 x 5 = about 1,000 product image variants** in an initial monthly planning scenario. A simple six-context upper scenario (three contexts x two DPRs before deduplicating widths) gives about **1,200 variants**.
+
+These are variant-generation estimates, not guaranteed Vercel billable-event counts. Warm caches may avoid regeneration; changed source URLs, cache expiry, additional formats/qualities, other viewport widths and repeated regeneration can increase activity. Additional product photos multiply the source and variant counts. Showroom, branding and other local/remote images are extra and are not included in the 200/1,000 estimate. Actual monthly usage must be observed after an approved rollout.
+
+For local reproduction only, the after-matrix requires launching the isolated harness with this variable set to on; the before/default-off matrix requires it unset. Local fixture optimization is not evidence of an approved hosting opt-in.
+
+## Historical AP-02 evidence
+
+The sections below describe the original AP-02 optimization experiment. Its activation behaviour is superseded by AP-02b above; its measured byte/dimension results remain valid for the opted-in configuration.
+
 ## Outcome and integration
 
 Status: needs-review. Base: 9023899. Branch: granular/jojo-accessibility-performance-8d8c55.
