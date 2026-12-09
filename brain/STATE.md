@@ -213,7 +213,12 @@ Website behaviour visible to customers is unchanged except the keyboard-safe
 language chooser; admin error/denied screens are improved. Nothing is deployed.
 
 Inputs the first serialized database run still needs (bundle, asked once):
-`SUPABASE_SERVICE_ROLE_KEY` in the project Vault (DONE 10 Dec, verified); a private Storage bucket
+`SUPABASE_SERVICE_ROLE_KEY` in the project Vault (DONE 10 Dec, verified). 10 Dec: Owner said
+"yes" to QA setup; Lead ran `provision-lease-bucket.mjs` → `BLOCKED: target.app` (no writes):
+Vault lacks `BASE_URL` + `QA_APP_ORIGIN` (both `http://localhost:3003`), and checklist
+steps 3–7 (`docs/qa/QA-01/first-run-checklist.md`: DB markers, migration `20261209121000`,
+dev-only SQL 01–03, verify, schema reload) are not done — they need a SQL route (no
+Supabase tools in this chat). A private Storage bucket
 `qa-mutation-leases` (Lead provisions via QA's script once the key exists);
 possibly a Supabase CLI link for SQL cleanup (QA-01c decides); designated
 development Manager/Order-staff QA identities (run-created by the harness where
