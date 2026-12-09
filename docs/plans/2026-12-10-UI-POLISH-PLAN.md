@@ -40,7 +40,7 @@ Every fix must pass the site's checks (code quality, type checks, all automatic 
 | Smoothness of loading (UI-15) | 6/10 | 9/10 | ✅ Merged |
 | Cart button loop (UI-15) | Can't be made to happen on the latest code. Staging (older code) sits behind a Vercel sign-in, so it couldn't be checked there | Lifecycle guards plus **22 new automatic tests** so a loader can't keep running | ✅ Merged. Likely cause, not proven: on the older version, a page-loading glitch (fixed in AP-03) could leave the add-to-cart spinner showing. **Confirm when the new version is on staging** |
 | Every click → reaction (QA-02) | **7.6/10** overall across 254 actions (tested before today's 404 and loader fixes were merged) | | ✅ Robot merged; it's now the retest tool. Lowest scores: navigation and back 4/10 and the 404 page 4/10 (404 since fixed). Round-2 fixes queued: **UI-17** (Frontend) for the cart panel closing on a quick double-click and the slow responses, and **AP-05** (Accessibility & Performance) for the shop and checkout jumping while loading. [Report](../qa/QA-02/REPORT.md) |
-| Page-by-page visuals (UX-05) | | | ⏳ Design Critic working |
+| Page-by-page visuals (UX-05) | **8/10 whole site.** Home 8, Shop 8, Product 8, Cart 8, Checkout 8, Track order 8, Contact/footer 7, Language chooser 9, Admin sign-in 9 | | ✅ Review merged. Its one serious problem (bare 404) is already fixed. Round 2: **UX-06** (Design Critic) fixes the squeezed search box at tablet width, product names cut off on phones, small tap targets, the filter strip with no scroll hint, inconsistent heading sizes and a cramped Kiswahili cart row, then re-scores. **UI-18** (Frontend) fixes the cart panel stopping short of the screen edge. [Review](../qa/UX-05/AUDIT.md) |
 | Speed and smoothness (AP-04) | | | ⏳ Started after UI-16 |
 | Kiswahili on the new pages (CONTENT-10) | Some lines read like instructions or word-for-word translations | Friendlier, natural wording that matches the rest of the site | ✅ Merged. At most +11% longer, so layouts are safe. [Old vs new](../qa/CONTENT-10/review.md) |
 
@@ -50,4 +50,6 @@ Every fix must pass the site's checks (code quality, type checks, all automatic 
 - **Left for QA, to run under my supervision:** one storage check, the offline checks, and then the first real test run. That run creates clearly labelled test orders in the development database and cleans them up afterwards.
 
 ## What needs you when you're back
-(filling in)
+1. **Contact page details.** The Contact page still says "Contact details coming soon". Send the phone, WhatsApp, email, address and opening hours you want shown, or say "hide it until later".
+2. **"Put it on staging".** Say the word and I'll put this version online for you to try. It's the only way to confirm the cart-button loop has gone, because staging needs your Vercel sign-in.
+3. **Kiswahili check by a native speaker** of the new 404, error and checkout wording, whenever convenient. The team's review is done, but a native speaker should still confirm it.
