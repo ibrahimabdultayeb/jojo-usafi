@@ -1,3 +1,4 @@
+import { categoryLabel } from "@/lib/catalogue/category-labels";
 import Link from "@/components/ui/LoadingLink";
 import { notFound } from "next/navigation";
 import { AddToCartButton } from "@/components/product/AddToCartControl";
@@ -62,7 +63,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
             <>
               <Icon name="chevronRight" className="h-3 w-3" />
               <Link href={`${shop}?category=${category.slug}`} className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700">
-                {category.name}
+                {categoryLabel(category, locale)}
               </Link>
             </>
           )}
@@ -195,7 +196,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
               </div>
               <div>
                 <dt className="text-xs font-bold text-slate-400">{t.product.category}</dt>
-                <dd className="font-bold text-slate-900">{category?.name}</dd>
+                <dd className="font-bold text-slate-900">{category ? categoryLabel(category, locale) : null}</dd>
               </div>
             </dl>
           </div>

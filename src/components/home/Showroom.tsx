@@ -1,3 +1,5 @@
+import { orderCategories } from "@/lib/catalogue/category-order";
+import { categoryLabel } from "@/lib/catalogue/category-labels";
 import Image from "next/image";
 import { LogoLoop } from "./LogoLoop";
 import Link from "@/components/ui/LoadingLink";
@@ -137,12 +139,9 @@ export function ShopByNeed({ locale, categories, order, kitchenAvailable = true 
 }) {
   const copy = showroomCopy(locale);
   const shop = localePath(locale, "/shop");
-  const visible = needTiles.map((tile, index) => ({ ...tile, index }))
-    .filter((tile) => tile.slug === null ? kitchenAvailable : categories.some((category) => category.slug === tile.slug));
-  const positions = new Map(order?.map((slug, index) => [slug, index] as const));
-  if (positions.size) {
-    visible.sort((a, b) => (positions.get(a.slug ?? "") ?? 100 + a.index) - (positions.get(b.slug ?? "") ?? 100 + b.index));
-  }
+  const available = needTiles.map((tile, index) => ({ ...tile, index, category: categories.find(category => category.slug === tile.slug) }))
+    .filter((tile) => tile.slug === null ? kitchenAvailable : !!tile.category);
+  const visible = orderCategories(available, tile => tile.slug ?? "kitchen", order);
 
   return (
     <section className="showroom-needs" id="shop-by-need" aria-labelledby="showroom-needs-title">
@@ -154,11 +153,11 @@ export function ShopByNeed({ locale, categories, order, kitchenAvailable = true 
           <div className="showroom-needs-count"><strong>{visible.length}</strong><span>{copy.shoppingPaths}</span></div>
         </div>
         <div className="showroom-need-tiles">
-          {visible.map(({ slug, theme, label, images, index }, number) => (
+          {visible.map(({ slug, theme, label, images, index, category }, number) => (
             <Link className={`showroom-need-tile showroom-need-${theme}`} key={theme}
               href={slug ? `${shop}?category=${slug}` : `${shop}?need=kitchen`}>
               <div className="showroom-tile-copy">
-                <span>{String(number + 1).padStart(2, "0")} · {copy.categories[index][0]}</span>
+                <span>{String(number + 1).padStart(2, "0")} · {category ? categoryLabel(category, locale) : copy.categories[1][0]}</span>
                 <h3>{copy.categories[index][1]}</h3>
                 <p>{label}</p>
               </div>

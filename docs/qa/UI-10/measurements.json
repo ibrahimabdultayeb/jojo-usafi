@@ -1,0 +1,286 @@
+{
+  "at": "2026-12-09T18:39:50.268Z",
+  "cases": [
+    {
+      "locale": "en",
+      "width": 390,
+      "ordered": [
+        "laundry-care",
+        "kitchen",
+        "washroom-and-surface-care",
+        "housekeeping",
+        "personal-care",
+        "vehicle-care"
+      ],
+      "checked": [
+        {
+          "slug": "laundry-care",
+          "label": "Laundry care",
+          "bounds": {
+            "left": 137.078125,
+            "right": 259.90625,
+            "stripLeft": 12,
+            "stripRight": 363,
+            "scrollY": 0
+          }
+        },
+        {
+          "slug": "washroom-and-surface-care",
+          "label": "Washroom",
+          "bounds": {
+            "left": 253.859375,
+            "right": 362.078125,
+            "stripLeft": 12,
+            "stripRight": 363,
+            "scrollY": 0
+          }
+        },
+        {
+          "slug": "housekeeping",
+          "label": "Housekeeping",
+          "bounds": {
+            "left": 230.078125,
+            "right": 362.828125,
+            "stripLeft": 12,
+            "stripRight": 363,
+            "scrollY": 0
+          }
+        },
+        {
+          "slug": "personal-care",
+          "label": "Personal care",
+          "bounds": {
+            "left": 234.828125,
+            "right": 362.359375,
+            "stripLeft": 12,
+            "stripRight": 363,
+            "scrollY": 0
+          }
+        },
+        {
+          "slug": "vehicle-care",
+          "label": "Vehicle care",
+          "bounds": {
+            "left": 245.359375,
+            "right": 362.796875,
+            "stripLeft": 12,
+            "stripRight": 363,
+            "scrollY": 0
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "width": 1440,
+      "ordered": [
+        "laundry-care",
+        "kitchen",
+        "washroom-and-surface-care",
+        "housekeeping",
+        "personal-care",
+        "vehicle-care"
+      ],
+      "checked": [
+        {
+          "slug": "laundry-care",
+          "label": "Laundry care",
+          "bounds": {
+            "left": 145.078125,
+            "right": 267.90625,
+            "stripLeft": 20,
+            "stripRight": 1174,
+            "scrollY": 0
+          }
+        },
+        {
+          "slug": "washroom-and-surface-care",
+          "label": "Washroom",
+          "bounds": {
+            "left": 355.859375,
+            "right": 464.078125,
+            "stripLeft": 20,
+            "stripRight": 1174,
+            "scrollY": 0
+          }
+        },
+        {
+          "slug": "housekeeping",
+          "label": "Housekeeping",
+          "bounds": {
+            "left": 464.078125,
+            "right": 596.828125,
+            "stripLeft": 20,
+            "stripRight": 1174,
+            "scrollY": 0
+          }
+        },
+        {
+          "slug": "personal-care",
+          "label": "Personal care",
+          "bounds": {
+            "left": 596.828125,
+            "right": 724.359375,
+            "stripLeft": 20,
+            "stripRight": 1174,
+            "scrollY": 0
+          }
+        },
+        {
+          "slug": "vehicle-care",
+          "label": "Vehicle care",
+          "bounds": {
+            "left": 724.359375,
+            "right": 841.796875,
+            "stripLeft": 20,
+            "stripRight": 1174,
+            "scrollY": 0
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "sw",
+      "width": 390,
+      "ordered": [
+        "laundry-care",
+        "kitchen",
+        "washroom-and-surface-care",
+        "housekeeping",
+        "personal-care",
+        "vehicle-care"
+      ],
+      "checked": [
+        {
+          "slug": "laundry-care",
+          "label": "Kufulia",
+          "bounds": {
+            "left": 137.078125,
+            "right": 219.796875,
+            "stripLeft": 12,
+            "stripRight": 363,
+            "scrollY": 0
+          }
+        },
+        {
+          "slug": "washroom-and-surface-care",
+          "label": "Bafuni",
+          "bounds": {
+            "left": 282.9375,
+            "right": 362.1875,
+            "stripLeft": 12,
+            "stripRight": 363,
+            "scrollY": 0
+          }
+        },
+        {
+          "slug": "housekeeping",
+          "label": "Usafi wa nyumba",
+          "bounds": {
+            "left": 213.1875,
+            "right": 362.328125,
+            "stripLeft": 12,
+            "stripRight": 363,
+            "scrollY": 0
+          }
+        },
+        {
+          "slug": "personal-care",
+          "label": "Kujitunza",
+          "bounds": {
+            "left": 263.328125,
+            "right": 362.671875,
+            "stripLeft": 12,
+            "stripRight": 363,
+            "scrollY": 0
+          }
+        },
+        {
+          "slug": "vehicle-care",
+          "label": "Usafi wa magari",
+          "bounds": {
+            "left": 220.671875,
+            "right": 362.296875,
+            "stripLeft": 12,
+            "stripRight": 363,
+            "scrollY": 0
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "sw",
+      "width": 1440,
+      "ordered": [
+        "laundry-care",
+        "kitchen",
+        "washroom-and-surface-care",
+        "housekeeping",
+        "personal-care",
+        "vehicle-care"
+      ],
+      "checked": [
+        {
+          "slug": "laundry-care",
+          "label": "Kufulia",
+          "bounds": {
+            "left": 145.078125,
+            "right": 227.796875,
+            "stripLeft": 20,
+            "stripRight": 1174,
+            "scrollY": 0
+          }
+        },
+        {
+          "slug": "washroom-and-surface-care",
+          "label": "Bafuni",
+          "bounds": {
+            "left": 302.9375,
+            "right": 382.1875,
+            "stripLeft": 20,
+            "stripRight": 1174,
+            "scrollY": 0
+          }
+        },
+        {
+          "slug": "housekeeping",
+          "label": "Usafi wa nyumba",
+          "bounds": {
+            "left": 382.1875,
+            "right": 531.328125,
+            "stripLeft": 20,
+            "stripRight": 1174,
+            "scrollY": 0
+          }
+        },
+        {
+          "slug": "personal-care",
+          "label": "Kujitunza",
+          "bounds": {
+            "left": 531.328125,
+            "right": 630.671875,
+            "stripLeft": 20,
+            "stripRight": 1174,
+            "scrollY": 0
+          }
+        },
+        {
+          "slug": "vehicle-care",
+          "label": "Usafi wa magari",
+          "bounds": {
+            "left": 630.671875,
+            "right": 772.296875,
+            "stripLeft": 20,
+            "stripRight": 1174,
+            "scrollY": 0
+          }
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "passed": true
+}

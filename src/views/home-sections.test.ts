@@ -1,3 +1,5 @@
+import { orderCategories } from "@/lib/catalogue/category-order";
+import { categoryLabel } from "@/lib/catalogue/category-labels";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
@@ -24,6 +26,8 @@ function loadSource(path: string, modules: Record<string, unknown>): Record<stri
 }
 const leaf = (tag: string): Component => function FixtureLeaf({ children, ...props }) { return React.createElement(tag, props, children as React.ReactNode); };
 const common = {
+  "@/lib/catalogue/category-labels": { categoryLabel },
+  "@/lib/catalogue/category-order": { orderCategories },
   react: React,
   "next/image": { default: ({ src, alt }: { src: string; alt: string }) => React.createElement("img", { src, alt }) },
   "@/components/ui/LoadingLink": { default: leaf("a") },
@@ -98,7 +102,9 @@ describe.each(["en", "sw"] as const)("homepage contract %s", locale => {
 describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
   function controls() {
     return loadSource("src/components/shop/ShopControls.tsx", {
-      react: React,
+      "@/lib/catalogue/category-labels": { categoryLabel },
+  "@/lib/catalogue/category-order": { orderCategories },
+  react: React,
       "next/navigation": {
         useRouter: () => ({ push: () => { throw new Error("Unexpected navigation"); } }),
         usePathname: () => localePath(locale, "/shop"),
@@ -131,6 +137,7 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
       expect(homepage.includes(`href="${localePath(locale, "/shop")}?need=kitchen"`)).toBe(available);
 
       const view = loadSource("src/views/ShopView.tsx", {
+        "@/lib/site-content": { getSiteContent: async () => resolveContent(null, locale) },
         ...common,
         "@/components/product/ProductGrid": { ProductGrid: () => React.createElement("div", { "data-testid": "products" }) },
         "@/components/shop/ShopControls": controls(),
@@ -156,4 +163,39 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
       }
     });
   }
+});
+
+describe.each(["en", "sw"] as const)("footer labels and Owner ordering %s", locale => {
+  it("places Kitchen and omits Vehicle care until it has public products", async () => {
+    const categories = [
+      { id: "laundry", slug: "laundry-care", name: "Old laundry" },
+      { id: "vehicle", slug: "vehicle-care", name: "Old vehicle" },
+    ];
+    let publicVehicle = false;
+    const footer = loadSource("src/components/layout/Footer.tsx", {
+      ...common,
+      "./Logo": { Logo: () => null },
+      "./ShowroomMotion": { MotionPreference: () => null },
+      "@/lib/i18n": { fill, getDictionary, localePath },
+      "@/components/home/showroom-copy": { showroomCopy },
+      "@/lib/catalogue/collections": { hasKitchenCollection: () => true },
+      "@/lib/catalogue/queries": { getCatalogue: async () => ({
+        categories, brands: [], products: publicVehicle ? [{ categoryId: "vehicle" }] : [],
+      }) },
+      "@/lib/site-content": { getSiteContent: async () => ({
+        categoryOrder: ["vehicle-care", "kitchen", "laundry-care"],
+      }) },
+    });
+    const render = async () => renderToStaticMarkup(await footer.Footer({ locale }));
+    const without = await render();
+    expect(without).not.toContain("?category=vehicle-care");
+    expect(without).toContain(categoryLabel(categories[0], locale));
+    expect(without.indexOf("?need=kitchen")).toBeLessThan(without.indexOf("?category=laundry-care"));
+    publicVehicle = true;
+    const withVehicle = await render();
+    expect(withVehicle).toContain(categoryLabel(categories[1], locale));
+    expect(withVehicle.indexOf("?category=vehicle-care")).toBeLessThan(withVehicle.indexOf("?need=kitchen"));
+    expect(withVehicle).not.toContain("Old vehicle");
+    expect(withVehicle).not.toContain("Old laundry");
+  });
 });

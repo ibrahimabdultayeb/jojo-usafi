@@ -1,3 +1,6 @@
+import { orderCategories } from "@/lib/catalogue/category-order";
+import { getSiteContent } from "@/lib/site-content";
+import { categoryLabel } from "@/lib/catalogue/category-labels";
 import Link from "@/components/ui/LoadingLink";
 import { Logo } from "./Logo";
 import { MotionPreference } from "./ShowroomMotion";
@@ -10,18 +13,18 @@ export async function Footer({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const copy = showroomCopy(locale);
   const { categories, brands, products } = await getCatalogue();
+  const content = await getSiteContent(locale);
   const kitchen = hasKitchenCollection({ products, brands });
   const home = localePath(locale, "/");
   const shop = localePath(locale, "/shop");
   const contact = localePath(locale, "/contact");
-  const layout = [
-    ["laundry-care", copy.categories[0][0]], ["washroom-and-surface-care", copy.categories[2][0]],
-    ["housekeeping", copy.categories[3][0]], ["personal-care", copy.categories[4][0]],
-  ];
+  const links = categories
+    .filter(category => category.slug !== "vehicle-care" || products.some(product => product.categoryId === category.id))
+    .map(category => ({ key: category.slug, href: `${shop}?category=${category.slug}`, label: categoryLabel(category, locale) }));
+  if (kitchen) links.push({ key: "kitchen", href: `${shop}?need=kitchen`, label: copy.categories[1][0] });
   const shopLinks = [
     { href: shop, label: t.footer.allProducts },
-    ...layout.filter(([slug]) => categories.some((category) => category.slug === slug))
-      .map(([slug, label]) => ({ href: `${shop}?category=${slug}`, label })),
+    ...orderCategories(links, link => link.key, content.categoryOrder),
   ];
 
   return (
@@ -35,7 +38,6 @@ export async function Footer({ locale }: { locale: Locale }) {
           <h2>{t.footer.shop}</h2>
           <ul>
             {shopLinks.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}
-            {kitchen && <li><Link href={`${shop}?need=kitchen`}>{copy.categories[1][0]}</Link></li>}
           </ul>
         </div>
         <div>
