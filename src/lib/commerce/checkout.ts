@@ -4,21 +4,23 @@ import { z } from "zod";
 import { getPublicSupabase } from "@/lib/supabase/public";
 import { getServiceRoleSupabase } from "@/lib/supabase/admin";
 import { parseTanzanianPhone } from "@/lib/domain/phone";
-import type { PaymentPreference } from "@/lib/domain/orders";
+import { attemptKeySchema, canonicalCheckoutIntent } from "./attempt";
+import { placeAttemptRpc, placedOrderSchema, type PlacedOrder } from "./attempt-rpc";
+import type { CheckoutErrorCode } from "./state";
 
 /**
  * The checkout trust boundary.
  *
  * The browser may say WHICH SKUs and HOW MANY, and which delivery area. It may
  * not say what anything costs. There is deliberately no parameter anywhere in
- * this module for a price, a subtotal, a delivery fee or a total — a hostile
+ * this module for a price, a subtotal, a delivery fee or a total - a hostile
  * request cannot supply one because there is nowhere to put it.
  *
- * Every figure comes back from `jojo_quote_order` / `jojo_place_order`, which
+ * Every figure comes back from `jojo_quote_order` / `jojo_place_order_attempt`, which
  * read the current rows inside PostgreSQL. See migration 0016.
  *
- * `jojo_place_order` is reachable only with the service-role key, which is why
- * this file — and not a browser — is the one calling it. That is the "controlled
+ * `jojo_place_order_attempt` is reachable only with the service-role key, which is why
+ * this file - and not a browser - is the one calling it. That is the "controlled
  * server path" the architecture requires: request shaping happens here, and rate
  * limiting will too.
  */
@@ -103,62 +105,62 @@ export const checkoutSchema = z.object({
 
 export type CheckoutInput = z.infer<typeof checkoutSchema>;
 
-export interface PlacedOrder {
-  order_id: string;
-  order_number: string;
-  state: string;
-  subtotal_tzs: number;
-  delivery_fee_tzs: number;
-  total_tzs: number;
-  placed_at: string;
-}
+export type { PlacedOrder } from "./attempt-rpc";
 
 export type PlaceOrderResult =
   | { ok: true; order: PlacedOrder }
-  | { ok: false; message: string; problems?: QuoteProblem[] };
+  | { ok: false; code: CheckoutErrorCode; message: string };
 
 export async function placeOrder(
   lines: CartLine[],
   input: CheckoutInput,
+  attemptKey: string,
 ): Promise<PlaceOrderResult> {
+  const key = attemptKeySchema.safeParse(attemptKey);
+  if (!key.success) {
+    return { ok: false, code: "ATTEMPT_KEY_INVALID", message: "A valid checkout attempt is required. Please reload checkout." };
+  }
   const items = checkoutLinesSchema.safeParse(lines);
-  if (!items.success) {
-    return { ok: false, message: "Your basket is empty." };
+  const details = checkoutSchema.safeParse(input);
+  if (!items.success || !details.success) {
+    return { ok: false, code: "VALIDATION_ERROR", message: "Review the checkout details before trying again." };
   }
+  const phone = parseTanzanianPhone(details.data.phone);
+  if (!phone.ok) return { ok: false, code: "VALIDATION_ERROR", message: phone.reason };
 
-  // Normalised here rather than in SQL: eleven input shapes fold to one E.164
-  // value, and that rule already has ten unit tests in the domain layer. The
-  // database then refuses anything that is not exactly that shape.
-  const phone = parseTanzanianPhone(input.phone);
-  if (!phone.ok) {
-    return { ok: false, message: phone.reason };
+  let intent;
+  try {
+    intent = canonicalCheckoutIntent(items.data, details.data);
+  } catch {
+    return { ok: false, code: "VALIDATION_ERROR", message: "Review the items and quantities in your basket." };
   }
-
-  const { data, error } = await getServiceRoleSupabase().rpc("jojo_place_order", {
-    p_items: items.data,
-    p_customer_name: input.fullName,
-    p_customer_phone_e164: phone.value.e164,
-    p_customer_phone_display: phone.value.national,
-    p_customer_email: input.email || undefined,
-    p_zone_slug: input.zoneSlug,
-    p_delivery_address: input.address,
-    p_delivery_landmark: input.landmark || undefined,
-    p_delivery_instructions: input.instructions || undefined,
-    p_customer_note: input.note || undefined,
-    p_payment_preference: input.paymentPreference as PaymentPreference,
-    p_locale: input.locale,
-    p_channel: "storefront",
-  });
-
-  if (error) {
-    // The database raises with sentences written for a person — "Only 3 of
-    // Multix 5LT left." — so they are shown as they are rather than translated
-    // into something vaguer.
-    const message = error.message.replace(/^INSUFFICIENT_STOCK:\s*/, "");
-    return { ok: false, message };
+  const uncertain = {
+    ok: false as const, code: "CHECKOUT_UNCERTAIN" as const,
+    message: "We could not confirm the result. Retry this same checkout attempt to recover your order.",
+  };
+  try {
+    const { data, error } = await placeAttemptRpc(getServiceRoleSupabase(), key.data, intent);
+    if (error) {
+      if (error.code === "JC001") {
+        return { ok: false, code: "ATTEMPT_CONFLICT",
+          message: "This checkout attempt was already used with different details. Recover the original attempt or explicitly start a new order." };
+      }
+      if (error.code === "JC002") {
+        return { ok: false, code: "ATTEMPT_KEY_INVALID", message: "A valid checkout attempt is required. Please reload checkout." };
+      }
+      if (error.code === "23514" || error.code === "22023") {
+        return { ok: false, code: "CHECKOUT_REJECTED",
+          message: "The order was not placed. Review the items and delivery details before trying again." };
+      }
+      // Transport/gateway errors may follow a commit. Never suggest a fresh key.
+      return uncertain;
+    }
+    const snapshot = placedOrderSchema.safeParse(data);
+    if (!snapshot.success) return uncertain;
+    return { ok: true, order: snapshot.data };
+  } catch {
+    return uncertain;
   }
-
-  return { ok: true, order: data as unknown as PlacedOrder };
 }
 
 /* -------------------------------------------------------------- the zones */

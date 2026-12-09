@@ -1,0 +1,5 @@
+SEO-02b capture — 2026-12-09T18:08:16.097Z — http://localhost:54845 (local; staging env, noindex)
+/product/multix-multipurpose-detergent-lemon-fresh-5lt  200  12/12 PASS
+/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt  200  12/12 PASS
+/product/seo-02b-no-such-product  404  3/3 PASS
+/sw/product/seo-02b-no-such-product  404  3/3 PASS

@@ -1,0 +1,1514 @@
+[
+  {
+    "width": 390,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "media",
+    "locale": "en",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "media",
+    "locale": "en",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "media",
+    "locale": "en",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "media",
+    "locale": "en",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "media",
+    "locale": "en",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "media",
+    "locale": "en",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "media",
+    "locale": "sw",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "media",
+    "locale": "sw",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "media",
+    "locale": "sw",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "media",
+    "locale": "sw",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "media",
+    "locale": "sw",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 390,
+    "mode": "media",
+    "locale": "sw",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "media",
+    "locale": "en",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "media",
+    "locale": "en",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "media",
+    "locale": "en",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "media",
+    "locale": "en",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "media",
+    "locale": "en",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "media",
+    "locale": "en",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "media",
+    "locale": "sw",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "media",
+    "locale": "sw",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "media",
+    "locale": "sw",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "media",
+    "locale": "sw",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "media",
+    "locale": "sw",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 430,
+    "mode": "media",
+    "locale": "sw",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "media",
+    "locale": "en",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "media",
+    "locale": "en",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "media",
+    "locale": "en",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "media",
+    "locale": "en",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "media",
+    "locale": "en",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "media",
+    "locale": "en",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "media",
+    "locale": "sw",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "media",
+    "locale": "sw",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "media",
+    "locale": "sw",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "media",
+    "locale": "sw",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "media",
+    "locale": "sw",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 768,
+    "mode": "media",
+    "locale": "sw",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "media",
+    "locale": "en",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "media",
+    "locale": "en",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "media",
+    "locale": "en",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "media",
+    "locale": "en",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "media",
+    "locale": "en",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "media",
+    "locale": "en",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "media",
+    "locale": "sw",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "media",
+    "locale": "sw",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "media",
+    "locale": "sw",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "media",
+    "locale": "sw",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "media",
+    "locale": "sw",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1024,
+    "mode": "media",
+    "locale": "sw",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "media",
+    "locale": "en",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "media",
+    "locale": "en",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "media",
+    "locale": "en",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "media",
+    "locale": "en",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "media",
+    "locale": "en",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "media",
+    "locale": "en",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "media",
+    "locale": "sw",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "media",
+    "locale": "sw",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "media",
+    "locale": "sw",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "media",
+    "locale": "sw",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "media",
+    "locale": "sw",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1440,
+    "mode": "media",
+    "locale": "sw",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "media",
+    "locale": "en",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "media",
+    "locale": "en",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "media",
+    "locale": "en",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "media",
+    "locale": "en",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "media",
+    "locale": "en",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "media",
+    "locale": "en",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "media",
+    "locale": "sw",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "media",
+    "locale": "sw",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "media",
+    "locale": "sw",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "media",
+    "locale": "sw",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "media",
+    "locale": "sw",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 1920,
+    "mode": "media",
+    "locale": "sw",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "inventory",
+    "locale": "en",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "inventory",
+    "locale": "sw",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "media",
+    "locale": "en",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "media",
+    "locale": "en",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "media",
+    "locale": "en",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "media",
+    "locale": "en",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "media",
+    "locale": "en",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "media",
+    "locale": "en",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "media",
+    "locale": "sw",
+    "state": "forbidden",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "media",
+    "locale": "sw",
+    "state": "empty",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "media",
+    "locale": "sw",
+    "state": "filtered",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "media",
+    "locale": "sw",
+    "state": "error",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "media",
+    "locale": "sw",
+    "state": "loading",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  },
+  {
+    "width": 3440,
+    "mode": "media",
+    "locale": "sw",
+    "state": "success",
+    "collapsed": true,
+    "motion": "normal",
+    "keyboard": "passed"
+  }
+]

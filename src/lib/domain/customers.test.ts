@@ -5,7 +5,7 @@ import {
   parseCustomerAddress,
   parseCustomerIdentity,
 } from "./customers";
-import { missingLocales, parseLocale, resolveContent } from "./content";
+import { missingLocales, parseLocale } from "./content";
 
 describe("customer identity", () => {
   const identity = { fullName: "Hassan Ali", phone: "0712 884 210", email: null };
@@ -81,18 +81,7 @@ describe("localized content", () => {
     { locale: "sw" as const, name: "Sabuni ya Matumizi Mengi" },
   ];
 
-  it("shows the requested language when it exists", () => {
-    expect(resolveContent(rows, "sw")?.name).toBe("Sabuni ya Matumizi Mengi");
-  });
-
-  it("falls back to English rather than inventing a translation", () => {
-    const englishOnly = [rows[0]];
-    expect(resolveContent(englishOnly, "sw")?.name).toBe("Multipurpose Detergent");
-  });
-
-  it("returns nothing when there is no content at all, instead of a blank name", () => {
-    expect(resolveContent([], "en")).toBeNull();
-  });
+  // Which text to show is tested once, in src/lib/i18n/content.test.ts.
 
   it("reports which languages are still missing", () => {
     expect(missingLocales([rows[0]])).toEqual(["sw"]);

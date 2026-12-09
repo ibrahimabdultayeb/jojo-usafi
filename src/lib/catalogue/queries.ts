@@ -2,6 +2,8 @@ import { unstable_cache } from "next/cache";
 import { getPublicSupabase, publicStorageUrl } from "@/lib/supabase/public";
 import type { Brand, Catalogue, Category, Product, ProductBadge, Tone } from "./types";
 import { productName } from "./format";
+import { cataloguePriceFields } from "@/lib/commerce/price";
+import { BADGE_LABELS } from "./labels";
 
 export { productName, sortProducts, searchProducts, type SortKey } from "./format";
 
@@ -47,10 +49,15 @@ function toneFrom(value: string | null | undefined, seed: string): Tone {
   return TONES[hash % TONES.length];
 }
 
+/**
+ * The label stored here is the ENGLISH wording, used as a stable identifier:
+ * this catalogue is cached for both languages. Pages show it through
+ * `badgeLabel(badge, locale)` from `./labels`, never `badge.label` directly.
+ */
 function badgesFor(row: { best_seller: boolean | null; featured: boolean | null }): ProductBadge[] {
   const badges: ProductBadge[] = [];
-  if (row.best_seller) badges.push({ label: "Best Seller", kind: "bestseller" });
-  if (row.featured) badges.push({ label: "Featured", kind: "new" });
+  if (row.best_seller) badges.push({ label: BADGE_LABELS.en.bestSeller, kind: "bestseller" });
+  if (row.featured) badges.push({ label: BADGE_LABELS.en.featured, kind: "new" });
   return badges;
 }
 
@@ -110,7 +117,7 @@ const loadCatalogue = unstable_cache(
       packSize: row.pack_size_label ?? "",
       packType: (row.pack_type ?? "bottle") as Product["packType"],
       sizeRank: row.size_rank ?? 0,
-      price: row.price_tzs!,
+      ...cataloguePriceFields(row),
       offerPrice: row.offer_price_tzs,
       ean: null,
       itf14: null,

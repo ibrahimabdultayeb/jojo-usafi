@@ -1,0 +1,9 @@
+SEO-02b EXPERIMENT (not committed): dynamicParams = false on both product routes; next build + next start -p 3006; 2026-12-09T20:41:13
+GET /product/seo-02-no-such-product [Chrome/131] -> 404
+GET /product/seo-02-no-such-product [+http://www.google.com/bot.html)] -> 404
+GET /sw/product/seo-02-no-such-product [Chrome/131] -> 404
+GET /sw/product/seo-02-no-such-product [+http://www.google.com/bot.html)] -> 404
+GET /product/multix-multipurpose-detergent-lemon-fresh-5lt [Chrome/131] -> 200
+GET /product/multix-multipurpose-detergent-lemon-fresh-5lt [+http://www.google.com/bot.html)] -> 200
+GET /sw/product/multix-multipurpose-detergent-lemon-fresh-5lt [Chrome/131] -> 200
+GET /sw/product/multix-multipurpose-detergent-lemon-fresh-5lt [+http://www.google.com/bot.html)] -> 200

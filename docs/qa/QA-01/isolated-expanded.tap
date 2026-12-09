@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: cleanup SQL is exact ID plus run marker, transactional, with no implicit cascades or restore
+ok 1 - cleanup SQL is exact ID plus run marker, transactional, with no implicit cascades or restore
+  ---
+  duration_ms: 1.103
+  type: 'test'
+  ...
+# Subtest: cleanup refuses forged receipts, cross-run markers, duplicate IDs and SQL injection
+ok 2 - cleanup refuses forged receipts, cross-run markers, duplicate IDs and SQL injection
+  ---
+  duration_ms: 0.4818
+  type: 'test'
+  ...
+# Subtest: remote project lease excludes independent clients; no local path controls the key
+ok 3 - remote project lease excludes independent clients; no local path controls the key
+  ---
+  duration_ms: 1.9903
+  type: 'test'
+  ...
+# Subtest: stale remote object is reported, never stolen or overwritten
+ok 4 - stale remote object is reported, never stolen or overwritten
+  ---
+  duration_ms: 0.4496
+  type: 'test'
+  ...
+# Subtest: lost ownership and failed release never report successful cleanup
+ok 5 - lost ownership and failed release never report successful cleanup
+  ---
+  duration_ms: 0.504
+  type: 'test'
+  ...
+# Subtest: wrong target or account aborts before even the lease write
+ok 6 - wrong target or account aborts before even the lease write
+  ---
+  duration_ms: 0.2689
+  type: 'test'
+  ...
+# Subtest: unready gates do not acquire a lease or run an adapter
+ok 7 - unready gates do not acquire a lease or run an adapter
+  ---
+  duration_ms: 0.1493
+  type: 'test'
+  ...
+# Subtest: missing/expired session and changing targets prevent fixture writes
+ok 8 - missing/expired session and changing targets prevent fixture writes
+  ---
+  duration_ms: 0.7679
+  type: 'test'
+  ...
+# Subtest: run creates labelled SKU/customer/order and cleanup preserves unrelated concurrent edits
+ok 9 - run creates labelled SKU/customer/order and cleanup preserves unrelated concurrent edits
+  ---
+  duration_ms: 0.7487
+  type: 'test'
+  ...
+# Subtest: collision never adopts existing rows; cleanup failures retain the shared lease
+ok 10 - collision never adopts existing rows; cleanup failures retain the shared lease
+  ---
+  duration_ms: 0.4639
+  type: 'test'
+  ...
+# Subtest: ambiguous insert cannot become successful cleanup
+ok 11 - ambiguous insert cannot become successful cleanup
+  ---
+  duration_ms: 0.4374
+  type: 'test'
+  ...
+# Subtest: every mutating script entry is guarded, and legacy phone teardown/restoration is absent
+ok 12 - every mutating script entry is guarded, and legacy phone teardown/restoration is absent
+  ---
+  duration_ms: 3.9037
+  type: 'test'
+  ...
+# Subtest: wrong API, application, CLI, environment or server binding prevents the first write
+ok 13 - wrong API, application, CLI, environment or server binding prevents the first write
+  ---
+  duration_ms: 2.1368
+  type: 'test'
+  ...
+# Subtest: target errors never echo supplied values
+ok 14 - target errors never echo supplied values
+  ---
+  duration_ms: 0.1551
+  type: 'test'
+  ...
+# Subtest: configured target reads the actual CLI link and rejects it before a network request
+ok 15 - configured target reads the actual CLI link and rejects it before a network request
+  ---
+  duration_ms: 3.4386
+  type: 'test'
+  ...
+# Subtest: configured target checks a fake server attestation with redirects disabled
+ok 16 - configured target checks a fake server attestation with redirects disabled
+  ---
+  duration_ms: 4.4808
+  type: 'test'
+  ...
+# Subtest: independent account designation, Auth metadata and profile must all match before reset
+ok 17 - independent account designation, Auth metadata and profile must all match before reset
+  ---
+  duration_ms: 0.5581
+  type: 'test'
+  ...
+# Subtest: one lease blocks a second runner in a separate process, regardless of worktree
+ok 18 - one lease blocks a second runner in a separate process, regardless of worktree
+  ---
+  duration_ms: 54.6728
+  type: 'test'
+  ...
+# Subtest: stale leases are reported and never stolen; owner mismatch prevents deletion
+ok 19 - stale leases are reported and never stolen; owner mismatch prevents deletion
+  ---
+  duration_ms: 3.5574
+  type: 'test'
+  ...
+# Subtest: lease releases after a failed isolated runner
+ok 20 - lease releases after a failed isolated runner
+  ---
+  duration_ms: 3.0455
+  type: 'test'
+  ...
+# Subtest: missing credentials, skipped required dialogs and uncaptured states never PASS
+ok 21 - missing credentials, skipped required dialogs and uncaptured states never PASS
+  ---
+  duration_ms: 0.3551
+  type: 'test'
+  ...
+# Subtest: all required scenarios must complete; actual captures remain independent
+ok 22 - all required scenarios must complete; actual captures remain independent
+  ---
+  duration_ms: 0.1779
+  type: 'test'
+  ...
+# Subtest: all named npm shared-data entry points remain quarantined without importing their runners
+ok 23 - all named npm shared-data entry points remain quarantined without importing their runners
+  ---
+  duration_ms: 0.3813
+  type: 'test'
+  ...
+# Subtest: width and required-dialog instrumentation exists without launching a browser
+ok 24 - width and required-dialog instrumentation exists without launching a browser
+  ---
+  duration_ms: 0.7642
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 165.6294

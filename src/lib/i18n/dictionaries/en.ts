@@ -7,6 +7,26 @@
  */
 
 export const en = {
+  adminCatalogue: {
+  "signedOutBody": "Sign in again to view the catalogue.",
+  "signedOutTitle": "You’re signed out",
+  "forbiddenTitle": "You don’t have access to the catalogue",
+  "forbiddenBody": "Your account can’t view the catalogue. Ask the Owner for access.",
+  "back": "Back to overview",
+  "signIn": "Sign in again",
+  "errorTitle": "We couldn’t load the catalogue",
+  "errorBody": "We couldn’t confirm your access or load the latest catalogue, so no stock figures are shown. Try again. If it keeps failing, tell the Owner.",
+  "retry": "Try again",
+  "loading": "Loading catalogue",
+  "slow": "This is taking longer than usual.",
+  "reload": "Reload page",
+  "inventoryEmpty": "No products yet",
+  "mediaEmpty": "No products in the media library",
+  "emptyBody": "Products appear here once they’re added to the catalogue. If you expected to see products, tell the Owner.",
+  "filteredTitle": "No products match",
+  "filteredBody": "Try a different search or filter. All your products are still here.",
+  "clear": "Clear filters"
+},
   serviceArea: "selected Dar es Salaam areas",
 
   meta: {
@@ -142,7 +162,7 @@ export const en = {
     brandBlurb: "Every {brand} pack size we stock.",
     filterAll: "All products",
     sortLabel: "Sort products",
-    sortFeatured: "Featured first",
+    sortFeatured: "Best sellers first",
     sortPriceAsc: "Price: low to high",
     sortPriceDesc: "Price: high to low",
     sortName: "Alphabetical (A–Z)",
@@ -204,6 +224,23 @@ export const en = {
   },
 
   checkout: {
+    attempt: {
+  "VALIDATION_ERROR": "Please check your details and try again. Keep this order open while you make corrections.",
+  "CHECKOUT_REJECTED": "This request did not place an order. Review your basket and delivery details, then try again.",
+  "ATTEMPT_CONFLICT": "These details do not match your original order. Recover that order, or choose to place a separate new order.",
+  "ATTEMPT_KEY_INVALID": "We couldn’t identify this request. Check your saved order again; we’ll keep it safe while you do.",
+  "CHECKOUT_UNCERTAIN": "We’re not sure your order went through. Check again using your saved details; this won’t create a duplicate order.",
+  "storageUnavailable": "Order recovery is unavailable in this browser. Allow session storage and reload before placing or checking an order. We can’t safely send another request until recovery is available.",
+  "recoveryTitle": "Check your earlier order",
+  "recoveryBody": "You have an order waiting for confirmation. Check it using the details you submitted, even if your basket or delivery options have changed.",
+  "recover": "Recover my original order",
+  "newOrder": "Place a new order",
+  "newOrderWarning": "Your earlier order may already exist. Choosing a new order means placing a separate order, not retrying the earlier one.",
+  "pending": "Checking your order. Please wait.",
+  "ready": "Your saved order is ready to check.",
+  "correct": "Correct your details below and submit again.",
+  "newOrderReady": "You chose a separate new order. Review the details below before placing it."
+},
     breadcrumbCart: "Cart",
     breadcrumbCheckout: "Checkout",
     title: "Checkout",

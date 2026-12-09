@@ -1,0 +1,44 @@
+GET /product/multix-multipurpose-detergent-lemon-fresh-5lt -> 200
+x-nextjs-cache: HIT
+<meta name="robots" content="noindex, nofollow"/>
+visible price text: 34,000
+json-ld scripts: 1
+PASS  status 200
+PASS  exactly one JSON-LD script
+PASS  JSON parses
+PASS  @type Product + name + image[] + offers
+PASS  offer price integer > 0, TZS
+PASS  price parity: JSON-LD = visible price
+PASS  availability InStock|OutOfStock
+PASS  no description key
+PASS  no strikethrough
+PASS  no review/rating/shipping/returns
+PASS  url is this page's localised path
+PASS  no raw '<' inside the script
+
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Multipurpose Detergent Lemon Fresh",
+  "sku": "EP01-A02",
+  "image": [
+    "<NEXT_PUBLIC_SUPABASE_URL>/storage/v1/object/public/product-media/EP01-A02/ep01-a02-primary-bd34f20b.webp"
+  ],
+  "url": "http://localhost:3000/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+  "offers": {
+    "@type": "Offer",
+    "url": "http://localhost:3000/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+    "price": 34000,
+    "priceCurrency": "TZS",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
+    "seller": {
+      "@type": "Organization",
+      "name": "Jojo Usafi"
+    }
+  },
+  "brand": {
+    "@type": "Brand",
+    "name": "Multix"
+  }
+}

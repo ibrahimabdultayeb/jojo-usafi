@@ -1,0 +1,13 @@
+GET /product/seo-01-no-such-product -> 200
+x-robots-tag: (none)
+location: (none)
+content-type: text/html; charset=utf-8
+html lang: en
+title: Product not found · Jojo Usafi
+
+<meta name="robots" content="noindex"/>
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="canonical" href="http://localhost:3000"/>
+<link rel="alternate" hrefLang="en" href="http://localhost:3000"/>
+<link rel="alternate" hrefLang="sw-TZ" href="http://localhost:3000/sw"/>
+<link rel="alternate" hrefLang="x-default" href="http://localhost:3000"/>

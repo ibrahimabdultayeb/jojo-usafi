@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { refuseLegacyGate } from "./lib/gate-session.mjs";
+await refuseLegacyGate("qa:deployed");
 /**
  * The checks that only mean something against a REAL deployment.
  *

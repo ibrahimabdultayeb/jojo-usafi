@@ -2,13 +2,15 @@ import Link from "@/components/ui/LoadingLink";
 import { Logo } from "./Logo";
 import { MotionPreference } from "./ShowroomMotion";
 import { showroomCopy } from "@/components/home/showroom-copy";
+import { hasKitchenCollection } from "@/lib/catalogue/collections";
 import { getCatalogue } from "@/lib/catalogue/queries";
 import { fill, getDictionary, localePath, type Locale } from "@/lib/i18n";
 
 export async function Footer({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const copy = showroomCopy(locale);
-  const { categories } = await getCatalogue();
+  const { categories, brands, products } = await getCatalogue();
+  const kitchen = hasKitchenCollection({ products, brands });
   const home = localePath(locale, "/");
   const shop = localePath(locale, "/shop");
   const contact = localePath(locale, "/contact");
@@ -33,7 +35,7 @@ export async function Footer({ locale }: { locale: Locale }) {
           <h2>{t.footer.shop}</h2>
           <ul>
             {shopLinks.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}
-            <li><Link href={`${shop}?need=kitchen`}>{copy.categories[1][0]}</Link></li>
+            {kitchen && <li><Link href={`${shop}?need=kitchen`}>{copy.categories[1][0]}</Link></li>}
           </ul>
         </div>
         <div>

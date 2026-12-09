@@ -15,6 +15,26 @@ import type { Dictionary } from "./en";
  */
 
 export const sw: Dictionary = {
+  adminCatalogue: {
+  "signedOutBody": "Ingia tena ili kuona katalogi.",
+  "signedOutTitle": "Hujaingia kwenye akaunti",
+  "forbiddenTitle": "Akaunti hii haina ruhusa ya kufungua katalogi",
+  "forbiddenBody": "Akaunti yako haiwezi kuona katalogi. Omba ruhusa kwa Mmiliki.",
+  "back": "Rudi kwenye muhtasari",
+  "signIn": "Ingia tena",
+  "errorTitle": "Hatukuweza kupakia katalogi",
+  "errorBody": "Hatukuweza kuthibitisha ruhusa yako au kupakia katalogi ya sasa, kwa hiyo hatuonyeshi idadi ya bidhaa zilizopo. Jaribu tena. Tatizo likiendelea, mjulishe Mmiliki.",
+  "retry": "Jaribu tena",
+  "loading": "Inapakia katalogi",
+  "slow": "Inachukua muda mrefu kuliko kawaida.",
+  "reload": "Pakia ukurasa tena",
+  "inventoryEmpty": "Bado hakuna bidhaa",
+  "mediaEmpty": "Hakuna bidhaa kwenye maktaba ya picha",
+  "emptyBody": "Bidhaa huonekana hapa zikishaongezwa kwenye katalogi. Kama ulitarajia kuona bidhaa, mjulishe Mmiliki.",
+  "filteredTitle": "Hakuna bidhaa zinazolingana",
+  "filteredBody": "Jaribu utafutaji au kichujio kingine. Bidhaa zako zote bado zipo.",
+  "clear": "Ondoa vichujio"
+},
   serviceArea: "maeneo teule ya Dar es Salaam",
 
   meta: {
@@ -215,6 +235,23 @@ export const sw: Dictionary = {
   },
 
   checkout: {
+    attempt: {
+  "VALIDATION_ERROR": "Tafadhali kagua taarifa zako na ujaribu tena. Acha agizo hili wazi unapofanya marekebisho.",
+  "CHECKOUT_REJECTED": "Ombi hili halikuweka agizo. Kagua kikapu chako na taarifa za uwasilishaji, kisha ujaribu tena.",
+  "ATTEMPT_CONFLICT": "Taarifa hizi hazilingani na agizo lako la awali. Rejesha agizo hilo, au chagua kuweka agizo jipya tofauti.",
+  "ATTEMPT_KEY_INVALID": "Hatukuweza kutambua ombi hili. Kagua tena agizo lako lililohifadhiwa; tutalihifadhi wakati unafanya hivyo.",
+  "CHECKOUT_UNCERTAIN": "Hatuna uhakika kama agizo lako limepokelewa. Kagua tena kwa kutumia taarifa ulizohifadhi; hii haitaunda agizo la pili.",
+  "storageUnavailable": "Kurejesha agizo hakupatikani kwenye kivinjari hiki. Ruhusu hifadhi ya kipindi na upakie ukurasa tena kabla ya kuweka au kukagua agizo. Hatuwezi kutuma ombi lingine kwa usalama hadi urejeshaji upatikane.",
+  "recoveryTitle": "Kagua agizo lako la awali",
+  "recoveryBody": "Una agizo linalosubiri uthibitisho. Likague kwa kutumia taarifa ulizotuma, hata kama kikapu au chaguo za uwasilishaji zimebadilika.",
+  "recover": "Rejesha agizo langu la awali",
+  "newOrder": "Weka agizo jipya",
+  "newOrderWarning": "Agizo lako la awali linaweza kuwa tayari limewekwa. Kuchagua agizo jipya kunamaanisha kuweka agizo tofauti, si kujaribu tena agizo la awali.",
+  "pending": "Tunakagua agizo lako. Tafadhali subiri.",
+  "ready": "Agizo lako lililohifadhiwa liko tayari kukaguliwa.",
+  "correct": "Sahihisha taarifa zako hapa chini na utume tena.",
+  "newOrderReady": "Umechagua agizo jipya tofauti. Kagua taarifa hapa chini kabla ya kuliweka."
+},
     breadcrumbCart: "Kikapu",
     breadcrumbCheckout: "Kamilisha Agizo",
     title: "Kamilisha Agizo",

@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { refuseLegacyGate } from "./lib/gate-session.mjs";
+await refuseLegacyGate("owner:claim");
 /**
  * Claim the Jojo Usafi Owner seat, once, without ever handling a password.
  *

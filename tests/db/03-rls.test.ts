@@ -266,18 +266,14 @@ describe("Order staff: advance orders, change nothing else", () => {
     expect(data![0]?.full_name).toBe(`ZZ${NAMES.token} Customer`);
   });
 
-  it("advances an order", async () => {
-    const { data, error } = await staff
-      .from("orders")
+  it("cannot advance an order outside its transactional RPC", async () => {
+    const result = await staff.from("orders")
       .update({ state: "confirmed", confirmed_at: new Date().toISOString() })
-      .eq("id", ID.order)
-      .select("state");
-
-    expect(error).toBeNull();
-    expect(data).toHaveLength(1);
-    expect(data![0].state).toBe("confirmed");
-
-    await db.from("orders").update({ state: "new", confirmed_at: null }).eq("id", ID.order);
+      .eq("id", ID.order);
+    expect(errorOf(result).code).toBe(PG.insufficientPrivilege);
+    const unchanged = await db.from("orders").select("state, confirmed_at").eq("id", ID.order).single();
+    expect(unchanged.error).toBeNull();
+    expect(unchanged.data).toMatchObject({ state: "new", confirmed_at: null });
   });
 
   it("cannot rewrite what the order cost", async () => {

@@ -350,7 +350,10 @@ if (!tsFee || !sqlFee) {
  * describe different schemas. `npm run db:types:check` catches the same drift
  * from the other direction, by regenerating and comparing.
  */
-const contract = readFileSync(join(ROOT, "src", "lib", "supabase", "database.types.ts"), "utf8");
+// A Windows checkout with core.autocrlf=true reads this committed LF file back as
+// CRLF; normalise so the LF-only block pattern below matches on every platform.
+const contract = readFileSync(join(ROOT, "src", "lib", "supabase", "database.types.ts"), "utf8")
+  .replace(/\r\n/g, "\n");
 const contractTablesBlock = contract.match(/\n {4}Tables: \{\n([\s\S]*?)\n {4}\}\n {4}Views:/);
 
 if (!contractTablesBlock) {

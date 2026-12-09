@@ -1,0 +1,8 @@
+GET /admin/sign-in -> 200
+x-robots-tag: noindex, nofollow
+location: (none)
+content-type: text/html; charset=utf-8
+html lang: en
+title: Sign in · Jojo Usafi admin
+
+<meta name="robots" content="noindex, nofollow"/>

@@ -115,7 +115,73 @@ Recorded by a Granular Claude session that is not the workspace boss. Observed:
   session could not be promoted. Team activation (`docs/GRANULAR_TEAM_START.md`)
   must be pasted into that boss session.
 
-Still pending on the PC: AI-account verification in Settings → AI accounts and
-native worker sessions (team activation from the existing boss session). This
-setup branch changes guidance and adds a read-only diagnostic; it does not change
-the website or its database.
+## Team activation — 9 December 2026
+
+Lead is this Granular boss session on Claude Max (the user reassigned Lead from
+Codex). Seven native worker sessions were created with explicit engines, as
+reported by Granular at creation — Codex: Jojo — Frontend, Jojo — Backend,
+Jojo — QA, Jojo — Accessibility & Performance; Claude Max: Jojo — Design Critic,
+Jojo — SEO Researcher, Jojo — Content & Localisation. Each works in its own
+branch/folder from `dd96ea9`; first-wave claims, branches and owned paths are in
+[[TASKS]]. Git identity for this repository is set locally to the user's GitHub
+noreply address (no global change). The main checkout keeps `npm run dev` on
+port 3000 for Preview; workers use 3001–3007.
+
+Still pending on the PC: the user's own confirmation of both AI-account cards in
+Settings → AI accounts, live database gates (after QA-01 merges and Lead grants a
+serialized run), and a designated development staff account for authenticated
+admin evidence. This setup branch changes guidance and adds a read-only
+diagnostic; it does not change the website or its database.
+
+## Integration checkpoint — 9 December 2026 (first wave)
+
+Merged into `setup/granular-workspace-2026-12-09` after Lead reviewed each exact
+diff; combined gates green after every merge (typecheck, lint, `npm test`,
+`i18n:check`, `schema:check`; `node --test tests/qa/*.test.mjs` for QA):
+
+- BE-01 — forward migration `20261209120000_lifecycle_write_boundary.sql`
+  (direct order state/payment/stock writes revoked for staff; annotations kept),
+  24 role scenarios authored in `tests/db/17-lifecycle-bypass.test.ts`. UNAPPLIED;
+  live run pending QA-01. Follow-up BE-06 (ledger/history inserts) queued.
+- AP-01 — `LanguageGate` focus containment/inertness via `src/lib/a11y/modal-focus.ts`;
+  8/8 isolated Playwright matrix (EN/SW × 390/1440 × motion). No AT testing yet.
+- QA-01 (two checkpoints) — see [[TASKS]]: every shared-data gate and direct script
+  entry point now exits BLOCKED before any write; safety primitives in place.
+  Lead added the staging-only `GET /api/qa/target` attestation route.
+- CONTENT-01 — homepage control contract, fixtures, Owner questions Q1–Q4
+  (`docs/qa/CONTENT-01/questions.md`), implementation brief → Frontend (UI-03).
+- UI-01 — catalogue identity failures fail closed; inventory/media forbidden,
+  empty, filtered-empty, unavailable, loading and slow states on the shared
+  cardless system, EN+SW, 7 widths in an isolated harness; build passes.
+- SEO-01 — staging closed; utility pages `noindex` (and fetchable); sitemap never
+  publishes a healthy-looking partial list; `sw-TZ` single locale-code policy.
+- Lead — Windows CRLF fix in `scripts/schema-check.mjs`; repo-local Git identity.
+- CONTENT-02 (`77b6023`) — product badges follow the page language (Kiswahili
+  "Inayouzwa zaidi" / "Imechaguliwa" await native review); Kitchen footer link and
+  shop filter appear only when a Kitchen-brand product is public; showroom copy now
+  in `i18n:check` (342 keys in sync).
+- UI-03 (`c7bedb1`) — Website settings show six switches that each control a real
+  homepage section; the dead "Best sellers" / "Category product rows" switches are
+  gone; product shelf follows the Featured switch alone; "Best sellers first" sort
+  label (EN). Public homepage order verified unchanged in EN+SW.
+- From 9 Dec evening all worker tasks run on Opus (Owner's instruction).
+- BE-02 + CAT-01 + BE-07 (`f1ee53d`) — cards/cart now show the payable (offer)
+  price checkout charges; keyed, service-only `jojo_place_order_attempt` with a
+  private saved-confirmation store (migration `20261209121000`, UNAPPLIED);
+  cutover parked in `supabase/deferred/`.
+
+**DEPLOY GATE (from `f1ee53d`):** main's checkout action now REFUSES keyless forms
+and calls an RPC that does not exist until `20261209121000` is applied. Do NOT push
+or deploy main until (1) Frontend's keyed client UI-07 is merged — DONE 9 Dec — and
+(2) the expansion migration is applied in the authorised workflow — STILL PENDING. Cutover only after every
+legacy caller is migrated (list in `supabase/deferred/README.md`).
+
+Website behaviour visible to customers is unchanged except the keyboard-safe
+language chooser; admin error/denied screens are improved. Nothing is deployed.
+
+Inputs the first serialized database run still needs (bundle, asked once):
+`SUPABASE_SERVICE_ROLE_KEY` in the project Vault; a private Storage bucket
+`qa-mutation-leases` (Lead provisions via QA's script once the key exists);
+possibly a Supabase CLI link for SQL cleanup (QA-01c decides); designated
+development Manager/Order-staff QA identities (run-created by the harness where
+possible). Owner decisions Q1–Q4 from CONTENT-01 remain open.

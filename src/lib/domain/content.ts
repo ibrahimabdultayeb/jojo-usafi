@@ -9,10 +9,15 @@
  * The rule is therefore FALL BACK, NEVER INVENT. A missing translation shows
  * the English text; it never shows a machine-translated guess and never shows
  * an empty product name.
+ *
+ * WHICH TEXT TO SHOW is decided in ONE place: `resolveLocalised` in
+ * `src/lib/i18n/content.ts`, field by field. This file only validates input.
+ * (Its old per-row `resolveContent` was removed in CONTENT-05: it picked a
+ * Kiswahili row even when that row's description was empty, hiding English.)
  */
 
 import { z } from "zod";
-import { locales, defaultLocale, type Locale } from "@/lib/i18n/config";
+import { locales, type Locale } from "@/lib/i18n/config";
 import { err, ok, type Result } from "./result";
 
 export const localeSchema = z.enum(locales);
@@ -50,20 +55,6 @@ export function parseProductContent(input: unknown): Result<ProductContentInput>
     return err("invalid_locale", parsed.error.issues[0]?.message ?? "That product content is not valid.");
   }
   return ok(parsed.data);
-}
-
-/**
- * Pick the row to show: the requested language if it exists, otherwise English.
- * Returns null only when there is no content at all, which is a catalogue
- * problem for the validation report rather than something to paper over.
- */
-export function resolveContent<T extends { locale: Locale }>(
-  rows: readonly T[],
-  locale: Locale,
-): T | null {
-  return rows.find((row) => row.locale === locale)
-    ?? rows.find((row) => row.locale === defaultLocale)
-    ?? null;
 }
 
 /** Which languages this row is still missing. Feeds the catalogue report. */

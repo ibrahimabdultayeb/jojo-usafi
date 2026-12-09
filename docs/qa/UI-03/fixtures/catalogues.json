@@ -1,0 +1,150 @@
+{
+  "_fixture": "TEST DATA — CONTENT-01. Catalogue shapes (src/lib/catalogue/types.ts) for HomeView / FeaturedShelf / ShopByNeed / ShopView tests. Prices are SENTINEL values (1) and stock is SENTINEL (1): they are not catalogue facts and must never be compared with, or written to, the real catalogue. Real SKUs appear ONLY because FeaturedShelf.tsx:16-23 and HomeView.tsx:11-12 match those exact SKUs; every name on them is a TEST label. No customer data.",
+  "_usage": "product = { ...productDefaults, ...entry }. brands/categories from 'reference' unless the case overrides them. Render with settings case F-01 (defaults) unless stated.",
+  "productDefaults": {
+    "supplierId": "",
+    "variant": "",
+    "packType": "bottle",
+    "sizeRank": 500,
+    "price": 1,
+    "offerPrice": null,
+    "ean": null,
+    "itf14": null,
+    "stockQty": 1,
+    "lowStockThreshold": 0,
+    "description": "",
+    "badges": [],
+    "inStock": true,
+    "bestSeller": false,
+    "featured": false,
+    "tone": "slate",
+    "image": { "src": "/products/TEST.webp", "width": 800, "height": 800, "source": "TEST fixture image" },
+    "flags": [],
+    "publishable": true
+  },
+  "reference": {
+    "brands": [
+      { "id": "test-brand-multix", "slug": "multix", "name": "Multix", "tagline": "", "mark": "M", "tone": "green" },
+      { "id": "test-brand-ozone", "slug": "ozone", "name": "Ozone", "tagline": "", "mark": "O", "tone": "sky" },
+      { "id": "test-brand-softi", "slug": "softi", "name": "Softi", "tagline": "", "mark": "S", "tone": "berry" },
+      { "id": "test-brand-chap-chap", "slug": "chap-chap", "name": "Chap Chap", "tagline": "", "mark": "C", "tone": "lime" },
+      { "id": "test-brand-quack", "slug": "quack", "name": "Quack", "tagline": "", "mark": "Q", "tone": "aqua" },
+      { "id": "test-brand-tashu", "slug": "tashu", "name": "Tashu", "tagline": "", "mark": "T", "tone": "violet" },
+      { "id": "test-brand-surfex", "slug": "surfex", "name": "Surfex", "tagline": "", "mark": "S", "tone": "amber" },
+      { "id": "test-brand-greez-off", "slug": "greez-off", "name": "Greez Off", "tagline": "", "mark": "G", "tone": "amber" },
+      { "id": "test-brand-fixture", "slug": "test-fixture-brand", "name": "TEST Fixture Brand", "tagline": "", "mark": "T", "tone": "slate" }
+    ],
+    "categories": [
+      { "id": "test-cat-laundry", "slug": "laundry-care", "name": "TEST Laundry", "blurb": "", "icon": "", "tone": "sky" },
+      { "id": "test-cat-washroom", "slug": "washroom-and-surface-care", "name": "TEST Washroom", "blurb": "", "icon": "", "tone": "aqua" },
+      { "id": "test-cat-housekeeping", "slug": "housekeeping", "name": "TEST Housekeeping", "blurb": "", "icon": "", "tone": "green" },
+      { "id": "test-cat-personal", "slug": "personal-care", "name": "TEST Personal care", "blurb": "", "icon": "", "tone": "berry" }
+    ]
+  },
+  "curatedProducts": [
+    { "id": "test-p-ep01-a02", "sku": "EP01-A02", "slug": "test-multix-5l", "brandId": "test-brand-multix", "categoryId": "test-cat-housekeeping", "familyId": "test-f-ep01-a", "family": "TEST Curated Multix", "packSize": "5LT" },
+    { "id": "test-p-ep05-a03", "sku": "EP05-A03", "slug": "test-ozone-1500ml", "brandId": "test-brand-ozone", "categoryId": "test-cat-laundry", "familyId": "test-f-ep05-a", "family": "TEST Curated Ozone", "packSize": "1500ML" },
+    { "id": "test-p-ep09-a07", "sku": "EP09-A07", "slug": "test-softi-500ml", "brandId": "test-brand-softi", "categoryId": "test-cat-personal", "familyId": "test-f-ep09-a", "family": "TEST Curated Softi", "packSize": "500ML" },
+    { "id": "test-p-ep02-b06", "sku": "EP02-B06", "slug": "test-chap-chap-750ml", "brandId": "test-brand-chap-chap", "categoryId": "test-cat-housekeeping", "familyId": "test-f-ep02-b", "family": "TEST Curated Chap Chap", "packSize": "750ML" },
+    { "id": "test-p-ep04-a06", "sku": "EP04-A06", "slug": "test-quack-750ml", "brandId": "test-brand-quack", "categoryId": "test-cat-washroom", "familyId": "test-f-ep04-a", "family": "TEST Curated Quack", "packSize": "750ML" },
+    { "id": "test-p-ep06-a03", "sku": "EP06-A03", "slug": "test-tashu-1500ml", "brandId": "test-brand-tashu", "categoryId": "test-cat-laundry", "familyId": "test-f-ep06-a", "family": "TEST Curated Tashu", "packSize": "1500ML" }
+  ],
+  "surfexProduct": { "id": "test-p-ep18-a07", "sku": "EP18-A07", "slug": "test-surfex-500ml", "brandId": "test-brand-surfex", "categoryId": "test-cat-washroom", "familyId": "test-f-ep18-a", "family": "TEST Surfex", "packSize": "500ML" },
+  "nonCuratedProducts": [
+    { "id": "test-p-nc-1", "sku": "TEST-NC-001", "slug": "test-nc-001", "brandId": "test-brand-fixture", "categoryId": "test-cat-laundry", "familyId": "test-f-nc-a", "family": "TEST Non-curated Featured A", "packSize": "1LT", "featured": true },
+    { "id": "test-p-nc-2", "sku": "TEST-NC-002", "slug": "test-nc-002", "brandId": "test-brand-fixture", "categoryId": "test-cat-laundry", "familyId": "test-f-nc-a", "family": "TEST Non-curated Featured A", "packSize": "5LT", "sizeRank": 5000, "featured": true },
+    { "id": "test-p-nc-3", "sku": "TEST-NC-003", "slug": "test-nc-003", "brandId": "test-brand-fixture", "categoryId": "test-cat-washroom", "familyId": "test-f-nc-b", "family": "TEST Non-curated Best seller B", "packSize": "750ML", "bestSeller": true },
+    { "id": "test-p-nc-4", "sku": "TEST-NC-004", "slug": "test-nc-004", "brandId": "test-brand-fixture", "categoryId": "test-cat-washroom", "familyId": "test-f-nc-c", "family": "TEST Non-curated Both flags C", "packSize": "500ML", "bestSeller": true, "featured": true },
+    { "id": "test-p-nc-5", "sku": "TEST-NC-005", "slug": "test-nc-005", "brandId": "test-brand-fixture", "categoryId": "test-cat-personal", "familyId": "test-f-nc-d", "family": "TEST Non-curated No flags D", "packSize": "250ML" }
+  ],
+  "cases": [
+    {
+      "id": "C-01",
+      "name": "all six curated SKUs public + Surfex",
+      "products": ["curatedProducts:*", "surfexProduct"],
+      "expect": { "shelfSkus": ["EP01-A02", "EP05-A03", "EP09-A07", "EP02-B06", "EP04-A06", "EP06-A03"], "surfex": true, "heroStands": 3 }
+    },
+    {
+      "id": "C-02",
+      "name": "EMPTY SELECTION — no curated SKU is public; flagged non-curated products exist",
+      "products": ["nonCuratedProducts:*"],
+      "expect": {
+        "shelf": "absent (FeaturedShelf returns null, FeaturedShelf.tsx:44)",
+        "surfex": false,
+        "heroStands": 0,
+        "note": "Featured/Best seller flags on TEST-NC-* do not bring the shelf back. Under the interim contract that is correct and the admin hint says so. Under Q1 option B/C the expectation changes (see fixtures.md)."
+      }
+    },
+    {
+      "id": "C-03",
+      "name": "partial selection — three curated SKUs hidden/archived",
+      "products": ["curatedProducts:EP01-A02,EP04-A06,EP06-A03", "surfexProduct"],
+      "expect": { "shelfSkus": ["EP01-A02", "EP04-A06", "EP06-A03"], "orderPreserved": true }
+    },
+    {
+      "id": "C-04",
+      "name": "NON-CURATED products carry the flags; curated ones carry none (= today's live data pattern)",
+      "products": ["curatedProducts:*", "surfexProduct", "nonCuratedProducts:*"],
+      "expect": {
+        "shelfSkus": ["EP01-A02", "EP05-A03", "EP09-A07", "EP02-B06", "EP04-A06", "EP06-A03"],
+        "shelfExcludes": ["TEST-NC-001", "TEST-NC-002", "TEST-NC-003", "TEST-NC-004"],
+        "labelAgreement": "Admin switch hint must read 'hand-picked … not chosen by the Featured or Best seller switches' (copy A1b). Product-editor hints must not promise homepage placement (copy B1, B2).",
+        "productCardBadges": { "TEST-NC-001": "Featured", "TEST-NC-003": "Best Seller", "TEST-NC-004": "Best Seller (badges[0])" },
+        "shopDefaultSortFirst": ["TEST-NC-003", "TEST-NC-004"],
+        "shopDefaultSortLabel": { "en": "Best sellers first (proposed; today 'Featured first')", "sw": "Maarufu kwanza (unchanged)" }
+      }
+    },
+    {
+      "id": "C-05",
+      "name": "MISSING PHOTOS — curated SKU and flagged product with image null",
+      "products": ["curatedProducts:*", "surfexProduct", "nonCuratedProducts:*"],
+      "patch": { "EP09-A07": { "image": null }, "TEST-NC-004": { "image": null } },
+      "expect": {
+        "dataLayer": "Cannot occur through getCatalogue(): product_shelf only contains photographed products (queries.ts:29-35; BUSINESS_RULES 'A product with no approved photograph is not shown to customers').",
+        "componentLevel": "FeaturedShelf draws the fixed showroom cutout (/showroom/softi-500ml.webp), not product.image, so EP09-A07 still renders. Test asserts the shelf never falls back to product.image or a placeholder, and any flag-driven row added under Q1 must drop image-null products rather than show a blank tile.",
+        "shelfSkus": ["EP01-A02", "EP05-A03", "EP09-A07", "EP02-B06", "EP04-A06", "EP06-A03"]
+      }
+    },
+    {
+      "id": "C-06",
+      "name": "LONG NAMES — EN product name and long SW/EN overrides",
+      "products": ["curatedProducts:*", "surfexProduct"],
+      "patch": {
+        "EP01-A02": { "family": "TEST Extremely Long Multipurpose Concentrated Household Detergent Name For Wrapping Checks Lemon Fresh Edition", "packSize": "20LT" }
+      },
+      "settingsOver": "see copy-overrides.json cases O-02, O-03",
+      "expect": {
+        "productName": "Rendered in full in the h3 and the hero stand list on BOTH /en and /sw — product names are Product Master data and intentionally untranslated (docs/I18N.md).",
+        "layout": "Card height may grow; text must not overlap the price or Add to cart (brain/DESIGN.md storefront). Check 390/430/1440."
+      }
+    },
+    {
+      "id": "C-07",
+      "name": "ABSENT KITCHEN COLLECTION (C3 groundwork) — no public product from chap-chap, greez-off or multix",
+      "products": ["curatedProducts:EP05-A03,EP09-A07,EP04-A06,EP06-A03", "surfexProduct", "nonCuratedProducts:*"],
+      "brandsOverride": "reference.brands minus multix, chap-chap, greez-off (queries.ts drops brands with no shelf products)",
+      "expect": {
+        "today": {
+          "needsKitchenTile": "rendered, links /shop?need=kitchen (Showroom.tsx:30,134,152)",
+          "footerKitchenLink": "rendered (Footer.tsx:36)",
+          "shopNeedKitchen": "empty list (ShopView.tsx:42-44)",
+          "shelfSkus": ["EP05-A03", "EP09-A07", "EP04-A06", "EP06-A03"]
+        },
+        "proposed": "OUT OF SCOPE for CONTENT-01. Recorded for CONTENT-02: the Kitchen tile and footer link should not advertise an empty collection. Whether to hide or to keep with an honest empty state is part of CONTENT-02."
+      }
+    },
+    {
+      "id": "C-08",
+      "name": "EMPTY CATALOGUE — no public products at all",
+      "products": [],
+      "brandsOverride": [],
+      "categoriesOverride": [],
+      "expect": {
+        "sections": ["hero", "needs", "why", "proof", "ordering", "closing"],
+        "absent": ["brands (BrandMarquee returns null)", "shelf (null)", "surfex (no EP18-A07)"],
+        "needs": "today shows ONLY the Kitchen tile and the count '1 shopping paths, one cart' — a C3 defect; record, do not fix here",
+        "whyProofOzoneCard": "absent (ozone undefined)"
+      }
+    }
+  ]
+}

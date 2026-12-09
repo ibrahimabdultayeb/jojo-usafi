@@ -3,40 +3,30 @@
  *
  * These are not the domain unit tests. `npm run test` proves the business rules
  * as pure functions with no I/O; this suite proves that PostgreSQL, PostgREST
- * and Supabase Auth actually behave the way those rules assume — that the CHECK
+ * and Supabase Auth behave as assumed: the CHECK
  * constraints fire, the triggers refuse, the generated column computes and,
  * above all, that Row Level Security lets exactly the right caller through.
  *
- * It runs against the hosted DEVELOPMENT project and nothing else. Every row it
- * writes is marked `ZZTEST` and removed afterwards.
+ * It runs against the hosted DEVELOPMENT project and nothing else. Clients require the verified leased worker session before any network request.
  */
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { createHash } from "node:crypto";
+import { verifiedWorkerContext, verifiedWorkerFetch } from "./worker-context";
+import { DEV_PROJECT_REF as VERIFIED_DEV_PROJECT_REF } from "../../scripts/lib/target-verify.mjs";
 import type { Database } from "@/lib/supabase/types";
 
 /* ------------------------------------------------------------ environment */
 
-/**
- * `.env.local` is read here rather than by a framework: this suite runs under
- * plain Vitest, with no Next.js around it to load the file.
- */
-export function loadEnv(): void {
-  try {
-    process.loadEnvFile(".env.local");
-  } catch {
-    // Already loaded, or absent — requireEnv gives the useful message.
-  }
-}
+/** Credentials are injected through Granular Vault; never load .env files. */
+export function loadEnv(): void {}
 
 function requireEnv(name: string): string {
   loadEnv();
   const value = process.env[name];
   if (!value) {
     throw new Error(
-      `${name} is not set. These tests need the hosted development project: ` +
-        "copy .env.example to .env.local and fill it in. They are deliberately " +
-        "not part of `npm run test`, which needs no database.",
+      name === "SUPABASE_SERVICE_ROLE_KEY" ? "BLOCKED: credentials.service" : "BLOCKED: credentials." + name,
     );
   }
   return value;
@@ -49,21 +39,15 @@ export const SERVICE_KEY = () => requireEnv("SUPABASE_SERVICE_ROLE_KEY");
 /**
  * Refuse to run against anything but the development project.
  *
- * The whole suite writes, deletes and disables triggers. Pointing it at
+ * The historical scenarios are quarantined pending Backend changes. Pointing them at
  * production would be catastrophic and is exactly the kind of mistake a tired
  * evening makes, so it is checked rather than trusted.
  */
-export const DEV_PROJECT_REF = "dyjhacbbedytcstxxjzl";
+export const DEV_PROJECT_REF = VERIFIED_DEV_PROJECT_REF;
 
 export function assertDevelopmentProject(): void {
-  const url = SUPABASE_URL();
-  if (!url.includes(DEV_PROJECT_REF)) {
-    throw new Error(
-      `Refusing to run database tests against ${url}. This suite is only ever ` +
-        `run against the development project ${DEV_PROJECT_REF}: it writes ` +
-        "fixtures, deletes rows and disables triggers.",
-    );
-  }
+  // Direct client invocation must not bypass the npm quarantine.
+  verifiedWorkerContext();
 }
 
 /* ---------------------------------------------------------------- clients */
@@ -72,16 +56,16 @@ const clientOptions = {
   auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
 } as const;
 
-/** The server. Bypasses Row Level Security entirely — used to build fixtures. */
+/** The server bypasses RLS; used only inside the verified fixture session. */
 export function serviceClient(): SupabaseClient<Database> {
   assertDevelopmentProject();
-  return createClient<Database>(SUPABASE_URL(), SERVICE_KEY(), clientOptions);
+  return createClient<Database>(SUPABASE_URL(), SERVICE_KEY(), { ...clientOptions, global: { fetch: verifiedWorkerFetch() } });
 }
 
 /** A shopper who has not signed in. This is almost every real visitor. */
 export function anonClient(): SupabaseClient<Database> {
   assertDevelopmentProject();
-  return createClient<Database>(SUPABASE_URL(), ANON_KEY(), clientOptions);
+  return createClient<Database>(SUPABASE_URL(), ANON_KEY(), { ...clientOptions, global: { fetch: verifiedWorkerFetch() } });
 }
 
 /** A signed-in login, holding a real session token. */
@@ -91,7 +75,7 @@ export async function signIn(email: string): Promise<SupabaseClient<Database>> {
     email,
     password: testPassword(),
   });
-  if (error) throw new Error(`could not sign in as ${email}: ${error.message}`);
+  if (error) throw new Error("BLOCKED: credentials.sign-in");
   return client;
 }
 
@@ -115,7 +99,7 @@ export const PG = {
   uniqueViolation: "23505",
   notNull: "23502",
   foreignKey: "23503",
-  /** `raise ... using errcode = 'restrict_violation'` — the append-only and guard triggers. */
+  /** Append-only and guard triggers use restrict_violation. */
   restrictViolation: "23001",
   /** RLS refused an insert or update, or a column grant did. */
   insufficientPrivilege: "42501",
