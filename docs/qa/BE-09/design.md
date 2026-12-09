@@ -89,13 +89,13 @@ matching runId, then release project.json through Storage. Never release either
 side after ambiguity. No automatic recovery/lease deletion endpoint is supplied.
 
 Production verification (read-only by Lead in its normal release workflow):
-to_regnamespace('jojo_qa') must be NULL; no public qa_* functions or qa_capture_*
+to_regnamespace('jojo_qa') must be NULL; no public qa_* functions or qa_*
 triggers may exist; both development GUCs must be absent; no dev-only files in
 the deployment SQL list. Any presence blocks release and requires reviewed removal.
 
-## Pending contracts and evidence
+## Contracts and evidence
 
-Policy inspector and customer binding follow in separate commits. Offline source
+Policy inspector and customer binding are authored in separate commits; see policy-design.md, customer-design.md and qa-integration.md. Offline source
 tests check invariants, not PostgreSQL behavior. sql-check.mjs feeds dev SQL into
 the existing schema checker/BE-01 diagnostic in memory: these are lexical/static
 checks, not full PostgreSQL or PL/pgSQL compilation. No SQL executes.
