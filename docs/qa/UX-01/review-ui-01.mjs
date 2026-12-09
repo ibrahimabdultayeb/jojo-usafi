@@ -4,20 +4,29 @@
 // Usage (repo root): node docs/qa/UX-01/review-ui-01.mjs
 //   UX01B_RENDER=<path to docs/qa/UI-01/render/index.html>  (default: main checkout)
 //   UX01B_WIDTHS=390,1440                                    (optional subset)
+// UX-01d opt-in settings (defaults reproduce the UX-01b run unchanged):
+//   UX01B_OUT=<folder>            write there instead of ui-01-review/
+//   UX01B_RESULT=<file name>      result JSON name (default measurements.json)
+//   UX01B_EXTRA_STATES=signed-out extra fixture states (UI-06 fixture supports "signed-out")
+//   UX01B_SHOTS=a,b,...           replace the cited screenshot list; "<name>-afterclear" shoots after the card Clear
 import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+if (process.argv.includes("--help")) {
+  console.log("node docs/qa/UX-01/review-ui-01.mjs  [env: UX01B_RENDER, UX01B_WIDTHS, UX01B_OUT, UX01B_RESULT, UX01B_EXTRA_STATES, UX01B_SHOTS]");
+  process.exit(0);
+}
 const RENDER = process.env.UX01B_RENDER ?? "C:/Users/ADMIN/Jojo-Usafi/docs/qa/UI-01/render/index.html";
-const OUT = join(dirname(fileURLToPath(import.meta.url)), "ui-01-review");
+const OUT = process.env.UX01B_OUT ? resolve(process.env.UX01B_OUT) : join(dirname(fileURLToPath(import.meta.url)), "ui-01-review");
 mkdirSync(OUT, { recursive: true });
 const ONLY = (process.env.UX01B_WIDTHS ?? "").split(",").filter(Boolean).map(Number);
 const VIEWPORTS = [[390, 844], [430, 932], [768, 1024], [1024, 768], [1440, 900], [1920, 1080], [3440, 1440]]
   .filter(([w]) => !ONLY.length || ONLY.includes(w));
-const STATES = ["forbidden", "empty", "filtered", "error", "loading", "slow"];
+const STATES = ["forbidden", "empty", "filtered", "error", "loading", "slow", ...(process.env.UX01B_EXTRA_STATES ?? "").split(",").filter(Boolean)];
 // Only the screenshots cited in review-ui-01.md are written (UX-01c); every case is still measured.
-const CITED = new Set([
+const CITED = new Set(process.env.UX01B_SHOTS ? process.env.UX01B_SHOTS.split(",").filter(Boolean) : [
   "inventory-en-forbidden-1440", "inventory-sw-forbidden-390", "inventory-en-forbidden-3440-collapsed",
   "inventory-en-empty-1440", "media-sw-empty-390", "inventory-sw-empty-3440",
   "inventory-sw-filtered-1440-collapsed", "inventory-en-filtered-390", "inventory-en-filtered-3440",
@@ -76,7 +85,8 @@ function measure() {
       iconDxHeading: +((R(icon).x + R(icon).w / 2) - (R(h).x + R(h).w / 2)).toFixed(1),
       heading: { tag: h.tagName.toLowerCase(), text: h.textContent, size: getComputedStyle(h).fontSize, contrast: contrast(h) },
       body: { text: p.textContent, size: getComputedStyle(p).fontSize, contrast: contrast(p), role: p.getAttribute("role") },
-      texts, actions, actionsRowTopsEqual: new Set(actions.map((a) => Math.round(a.box.y))).size <= 1, actionHeights: actions.map((a) => a.box.h) };
+      texts, actions, actionsRowTopsEqual: new Set(actions.map((a) => Math.round(a.box.y))).size <= 1, actionHeights: actions.map((a) => a.box.h),
+      iconPaths: [...icon.querySelectorAll("path")].map((pth) => pth.getAttribute("d")) };
   }
   return out;
 }
@@ -108,7 +118,25 @@ try {
         await page.locator(".admin-state button").focus();
         await page.keyboard.press("Enter");
         await page.locator(".inventory-card").first().waitFor();
-        c.afterClear = await page.evaluate(() => { const a = document.activeElement; return { tag: a?.tagName.toLowerCase(), label: a?.getAttribute("aria-label") ?? a?.textContent?.trim().slice(0, 40), isBody: a === document.body, cards: document.querySelectorAll(".inventory-card").length }; });
+        const focusInfo = () => page.evaluate(() => { const a = document.activeElement; return { tag: a?.tagName.toLowerCase(), label: a?.getAttribute("aria-label") ?? a?.textContent?.trim().slice(0, 40), isBody: a === document.body, isSearch: !!a?.matches?.('.admin-order-search input[type="search"]'), cards: document.querySelectorAll(".inventory-card").length }; });
+        c.afterClear = await focusInfo();
+        if (CITED.has(`${shotName(w, mode, locale, state, collapsed)}-afterclear`)) {
+          c.screenshotAfterClear = `${shotName(w, mode, locale, state, collapsed)}-afterclear.jpg`;
+          await page.screenshot({ path: join(OUT, c.screenshotAfterClear), type: "jpeg", quality: 72 });
+        }
+        if (process.env.UX01B_OUT) {
+          // UX-01d: the filter-row "Clear filters" control must behave the same (focus to search).
+          await page.getByRole("searchbox").fill("NO-MATCH-FIXTURE");
+          await page.locator(".admin-state").waitFor();
+          const rowClear = page.locator(".admin-order-filters > button").last();
+          c.rowClearFound = (await rowClear.count()) > 0;
+          if (c.rowClearFound) {
+            await rowClear.focus();
+            await page.keyboard.press("Enter");
+            await page.locator(".inventory-card").first().waitFor();
+            c.afterRowClear = await focusInfo();
+          }
+        }
       }
       if (state === "error") {
         await page.locator(".admin-state button").focus();
@@ -122,7 +150,7 @@ try {
   }
 } finally {
   await browser.close();
-  const file = ONLY.length ? `measurements-${ONLY.join("-")}.json` : "measurements.json";
+  const file = process.env.UX01B_RESULT ?? (ONLY.length ? `measurements-${ONLY.join("-")}.json` : "measurements.json");
   writeFileSync(join(OUT, file), JSON.stringify(results, null, 2));
   console.log(`cases: ${results.cases.length}`);
 }
