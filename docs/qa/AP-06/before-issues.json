@@ -1,0 +1,1363 @@
+[
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<a class=\"loading-link inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700\" href=\"/\">Home</a>",
+    "target": [
+      ".inline-flex.hover\\:text-slate-700.min-w-11:nth-child(1)"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "shop/en/390",
+      "filtered/en/390",
+      "empty-results/en/390",
+      "category/en/390",
+      "product/en/390",
+      "shop/en/1440",
+      "filtered/en/1440",
+      "empty-results/en/1440",
+      "category/en/1440",
+      "product/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<a class=\"loading-link inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700\" href=\"/shop\">Shop</a>",
+    "target": [
+      ".inline-flex.hover\\:text-slate-700.min-w-11:nth-child(3)"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "shop/en/390",
+      "filtered/en/390",
+      "empty-results/en/390",
+      "category/en/390",
+      "product/en/390",
+      "shop/en/1440",
+      "filtered/en/1440",
+      "empty-results/en/1440",
+      "category/en/1440",
+      "product/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<p class=\"mb-5 text-xs font-bold text-slate-400\">95 products</p>",
+    "target": [
+      ".mb-5.text-xs.text-slate-400:nth-child(4)"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "shop/en/390",
+      "shop/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"text-[11px] font-bold text-slate-400\">TSh </span>",
+    "target": [
+      "article:nth-child(1) > .border-t.p-4.md\\:p-5 > .mt-auto.pt-1.flex-wrap > .min-w-0.leading-none > .text-slate-400.text-\\[11px\\].font-bold"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-500\">5LT</span>",
+    "target": [
+      "article:nth-child(27) > .border-t.p-4.md\\:p-5 > .mb-2\\.5.gap-2.items-center > .rounded-md.px-2.bg-slate-100"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #62748e, background color: #f1f5f9, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "filtered/en/390",
+      "category/en/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "filtered/sw/390",
+      "category/sw/390",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-500\">750ML</span>",
+    "target": [
+      "article:nth-child(28) > .border-t.p-4.md\\:p-5 > .mb-2\\.5.gap-2.items-center > .rounded-md.px-2.bg-slate-100"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #62748e, background color: #f1f5f9, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "shop/en/390",
+      "shop/en/390",
+      "shop/en/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/sw/1440",
+      "shop/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-500\">1LT</span>",
+    "target": [
+      "article:nth-child(81) > .border-t.p-4.md\\:p-5 > .mb-2\\.5.gap-2.items-center > .rounded-md.px-2.bg-slate-100"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #62748e, background color: #f1f5f9, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "shop/en/390",
+      "shop/sw/390"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<p class=\"mb-5 text-xs font-bold text-slate-400\">18 products</p>",
+    "target": [
+      ".mb-5.text-xs.text-slate-400:nth-child(4)"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "filtered/en/390",
+      "filtered/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"text-[11px] font-bold text-slate-400\">TSh<!-- --> </span>",
+    "target": [
+      "article:nth-child(1) > .border-t.p-4.md\\:p-5 > .mt-auto.pt-1.flex-wrap > .min-w-0.leading-none > .text-slate-400.text-\\[11px\\].font-bold"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "filtered/en/390",
+      "filtered/en/390",
+      "filtered/en/390",
+      "filtered/en/390",
+      "filtered/en/390",
+      "filtered/en/390",
+      "filtered/en/390",
+      "filtered/en/390",
+      "filtered/en/390",
+      "filtered/en/390",
+      "filtered/en/390",
+      "filtered/en/390",
+      "filtered/en/390",
+      "filtered/en/390",
+      "filtered/en/390",
+      "filtered/en/390",
+      "filtered/en/390",
+      "filtered/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "category/en/390",
+      "product/en/390",
+      "product/en/390",
+      "product/en/390",
+      "product/en/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "shop/sw/390",
+      "filtered/sw/390",
+      "filtered/sw/390",
+      "filtered/sw/390",
+      "filtered/sw/390",
+      "filtered/sw/390",
+      "filtered/sw/390",
+      "filtered/sw/390",
+      "filtered/sw/390",
+      "filtered/sw/390",
+      "filtered/sw/390",
+      "filtered/sw/390",
+      "filtered/sw/390",
+      "filtered/sw/390",
+      "filtered/sw/390",
+      "filtered/sw/390",
+      "filtered/sw/390",
+      "filtered/sw/390",
+      "filtered/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/sw/390",
+      "product/sw/390",
+      "product/sw/390",
+      "product/sw/390",
+      "product/sw/390",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "shop/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "category/en/1440",
+      "product/en/1440",
+      "product/en/1440",
+      "product/en/1440",
+      "product/en/1440",
+      "product/en/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "shop/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "category/sw/1440",
+      "product/sw/1440",
+      "product/sw/1440",
+      "product/sw/1440",
+      "product/sw/1440",
+      "product/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-500\">1500ML</span>",
+    "target": [
+      "article:nth-child(12) > .border-t.p-4.md\\:p-5 > .mb-2\\.5.gap-2.items-center > .rounded-md.px-2.bg-slate-100"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #62748e, background color: #f1f5f9, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "filtered/en/390",
+      "filtered/sw/390",
+      "filtered/en/1440",
+      "filtered/en/1440",
+      "filtered/sw/1440",
+      "filtered/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<p class=\"mb-5 text-xs font-bold text-slate-400\">0 products<!-- --> <!-- -->matching<!-- --> <span class=\"text-slate-700\">“<!-- -->ap06nothingmatches<!-- -->”</span></p>",
+    "target": [
+      ".mb-5.text-slate-400.text-xs:nth-child(4)"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "empty-results/en/390",
+      "empty-results/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<p class=\"mb-5 text-xs font-bold text-slate-400\">32 products</p>",
+    "target": [
+      ".mb-5.text-xs.text-slate-400:nth-child(4)"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "category/en/390",
+      "category/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-500\">800ML</span>",
+    "target": [
+      "article:nth-child(7) > .border-t.p-4.md\\:p-5 > .mb-2\\.5.gap-2.items-center > .rounded-md.px-2.bg-slate-100"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #62748e, background color: #f1f5f9, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "category/en/390",
+      "category/en/390",
+      "category/sw/390",
+      "category/sw/390",
+      "category/en/1440",
+      "category/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-500\">500ML</span>",
+    "target": [
+      "article:nth-child(20) > .border-t.p-4.md\\:p-5 > .mb-2\\.5.gap-2.items-center > .rounded-md.px-2.bg-slate-100"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #62748e, background color: #f1f5f9, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "category/en/390",
+      "category/sw/390",
+      "category/en/1440",
+      "category/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<a class=\"loading-link inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700\" href=\"/shop?category=housekeeping\">Housekeeping</a>",
+    "target": [
+      ".hover\\:text-slate-700.inline-flex[href=\"/shop?category=housekeeping\"]"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "product/en/390",
+      "product/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"text-sm font-bold text-slate-400\">TSh</span>",
+    "target": [
+      ".text-sm.text-slate-400.font-bold"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "product/en/390",
+      "product/sw/390",
+      "product/en/1440",
+      "product/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"ml-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-500\">5LT</span>",
+    "target": [
+      ".ml-1"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #62748e, background color: #f1f5f9, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "product/en/390",
+      "product/sw/390",
+      "product/en/1440",
+      "product/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<legend class=\"mb-3 text-xs font-black tracking-widest text-slate-400 uppercase\">Choose a size</legend>",
+    "target": [
+      "legend"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "product/en/390",
+      "product/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"text-xs font-bold text-slate-500\">TSh<!-- --> <!-- -->34,000</span>",
+    "target": [
+      ".border-brand-600 > .text-slate-500.text-xs.font-bold"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 4.37 (foreground color: #62748e, background color: #eff6ff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "product/en/390",
+      "product/sw/390",
+      "product/en/1440",
+      "product/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<dt class=\"text-xs font-bold text-slate-400\">Item code</dt>",
+    "target": [
+      "div:nth-child(1) > dt"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "product/en/390",
+      "product/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<dt class=\"text-xs font-bold text-slate-400\">Pack size</dt>",
+    "target": [
+      "div:nth-child(2) > dt"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "product/en/390",
+      "product/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<dt class=\"text-xs font-bold text-slate-400\">Category</dt>",
+    "target": [
+      "div:nth-child(3) > dt"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "product/en/390",
+      "product/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<a class=\"loading-link inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700\" href=\"/cart\">Cart</a>",
+    "target": [
+      ".inline-flex"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "checkout/en/390",
+      "checkout/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"text-xs font-semibold text-slate-400\">Optional</span>",
+    "target": [
+      "label[for=\"email\"] > .text-slate-400.text-xs.font-semibold"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "checkout/en/390",
+      "checkout/en/390",
+      "checkout/en/1440",
+      "checkout/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"mt-0.5 block text-xs font-semibold text-slate-500\">Pay the rider in cash when your order arrives.</span>",
+    "target": [
+      ".has-\\[\\:focus-visible\\]\\:ring-4.has-\\[\\:focus-visible\\]\\:ring-brand-500\\/25.has-\\[\\:checked\\]\\:border-brand-500:nth-child(1) > span:nth-child(3) > .mt-0\\.5.text-slate-500.block"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 4.37 (foreground color: #62748e, background color: #eff6ff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "checkout/en/390",
+      "checkout/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"text-slate-400\">5LT</span>",
+    "target": [
+      ".min-w-0 > .text-slate-400"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "checkout/en/390",
+      "checkout/sw/390",
+      "checkout/en/1440",
+      "checkout/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<p class=\"mt-1.5 text-xs font-medium text-slate-400\">The same number you used when placing the order.</p>",
+    "target": [
+      ".mt-1\\.5"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "track-invalid/en/390",
+      "track-invalid/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<p class=\"mt-5 text-center text-xs font-medium text-slate-400\">You can change this at any time from the menu.</p>",
+    "target": [
+      ".mt-5"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "language-gate/en/390",
+      "language-gate/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<a class=\"loading-link inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700\" href=\"/sw\">Mwanzo</a>",
+    "target": [
+      ".inline-flex.hover\\:text-slate-700.min-w-11:nth-child(1)"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "shop/sw/390",
+      "filtered/sw/390",
+      "empty-results/sw/390",
+      "category/sw/390",
+      "product/sw/390",
+      "shop/sw/1440",
+      "filtered/sw/1440",
+      "empty-results/sw/1440",
+      "category/sw/1440",
+      "product/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<a class=\"loading-link inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700\" href=\"/sw/shop\">Bidhaa</a>",
+    "target": [
+      ".inline-flex.hover\\:text-slate-700.min-w-11:nth-child(3)"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "shop/sw/390",
+      "filtered/sw/390",
+      "empty-results/sw/390",
+      "category/sw/390",
+      "product/sw/390",
+      "shop/sw/1440",
+      "filtered/sw/1440",
+      "empty-results/sw/1440",
+      "category/sw/1440",
+      "product/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<p class=\"mb-5 text-xs font-bold text-slate-400\">Bidhaa 95</p>",
+    "target": [
+      ".mb-5.text-xs.text-slate-400:nth-child(4)"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "shop/sw/390",
+      "shop/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<p class=\"mb-5 text-xs font-bold text-slate-400\">Bidhaa 18</p>",
+    "target": [
+      ".mb-5.text-xs.text-slate-400:nth-child(4)"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "filtered/sw/390",
+      "filtered/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<p class=\"mb-5 text-xs font-bold text-slate-400\">Bidhaa 0<!-- --> <!-- -->zinazolingana na<!-- --> <span class=\"text-slate-700\">“<!-- -->ap06nothingmatches<!-- -->”</span></p>",
+    "target": [
+      ".mb-5.text-slate-400.text-xs:nth-child(4)"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "empty-results/sw/390",
+      "empty-results/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<p class=\"mb-5 text-xs font-bold text-slate-400\">Bidhaa 32</p>",
+    "target": [
+      ".mb-5.text-xs.text-slate-400:nth-child(4)"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "category/sw/390",
+      "category/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<a class=\"loading-link inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700\" href=\"/sw/shop?category=housekeeping\">Usafi wa nyumba</a>",
+    "target": [
+      ".hover\\:text-slate-700.inline-flex[href=\"/sw/shop?category=housekeeping\"]"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "product/sw/390",
+      "product/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<legend class=\"mb-3 text-xs font-black tracking-widest text-slate-400 uppercase\">Chagua ukubwa</legend>",
+    "target": [
+      "legend"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "product/sw/390",
+      "product/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<dt class=\"text-xs font-bold text-slate-400\">Namba ya bidhaa</dt>",
+    "target": [
+      "div:nth-child(1) > dt"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "product/sw/390",
+      "product/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<dt class=\"text-xs font-bold text-slate-400\">Ukubwa</dt>",
+    "target": [
+      "div:nth-child(2) > dt"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "product/sw/390",
+      "product/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<dt class=\"text-xs font-bold text-slate-400\">Aina</dt>",
+    "target": [
+      "div:nth-child(3) > dt"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "product/sw/390",
+      "product/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<a class=\"loading-link inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700\" href=\"/sw/cart\">Kikapu</a>",
+    "target": [
+      ".inline-flex"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "checkout/sw/390",
+      "checkout/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"text-xs font-semibold text-slate-400\">Si lazima</span>",
+    "target": [
+      "label[for=\"email\"] > .text-slate-400.text-xs.font-semibold"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "checkout/sw/390",
+      "checkout/sw/390",
+      "checkout/sw/1440",
+      "checkout/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"mt-0.5 block text-xs font-semibold text-slate-500\">Mlipe dereva fedha taslimu agizo lako linapowasili.</span>",
+    "target": [
+      ".has-\\[\\:focus-visible\\]\\:ring-4.has-\\[\\:focus-visible\\]\\:ring-brand-500\\/25.has-\\[\\:checked\\]\\:border-brand-500:nth-child(1) > span:nth-child(3) > .mt-0\\.5.text-slate-500.block"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 4.37 (foreground color: #62748e, background color: #eff6ff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "checkout/sw/390",
+      "checkout/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<p class=\"mt-1.5 text-xs font-medium text-slate-400\">Namba ile ile uliyotumia ulipoweka agizo.</p>",
+    "target": [
+      ".mt-1\\.5"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "track-invalid/sw/390",
+      "track-invalid/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<p class=\"mt-5 text-center text-xs font-medium text-slate-400\">Unaweza kubadilisha hii wakati wowote kwenye menyu.</p>",
+    "target": [
+      ".mt-5"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "language-gate/sw/390",
+      "language-gate/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"pending-content-label\">SW</span>",
+    "target": [
+      ".hover\\:text-slate-900 > .pending-content > .pending-content-label"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 4.15 (foreground color: #62748e, background color: #ebf0f5, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "home/en/1440",
+      "shop/en/1440",
+      "filtered/en/1440",
+      "empty-results/en/1440",
+      "category/en/1440",
+      "product/en/1440",
+      "cart-empty/en/1440",
+      "cart-filled/en/1440",
+      "checkout/en/1440",
+      "track-invalid/en/1440",
+      "404/en/1440",
+      "contact/en/1440",
+      "delivery/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-500\">250ML</span>",
+    "target": [
+      "article:nth-child(29) > .border-t.p-4.md\\:p-5 > .mb-2\\.5.gap-2.items-center > .rounded-md.px-2.bg-slate-100"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #62748e, background color: #f1f5f9, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "category/en/1440",
+      "category/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-500\">100ML</span>",
+    "target": [
+      "article:nth-child(30) > .border-t.p-4.md\\:p-5 > .mb-2\\.5.gap-2.items-center > .rounded-md.px-2.bg-slate-100"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 4.34 (foreground color: #62748e, background color: #f1f5f9, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "category/en/1440",
+      "category/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<p class=\"text-center text-[11px] font-semibold text-slate-400\">Pay when your order arrives · selected Dar es Salaam areas</p>",
+    "target": [
+      ".text-slate-400.font-semibold.text-center"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "drawer/en/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<span class=\"pending-content-label\">EN</span>",
+    "target": [
+      ".hover\\:text-slate-900 > .pending-content > .pending-content-label"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 4.15 (foreground color: #62748e, background color: #ebf0f5, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "home/sw/1440",
+      "shop/sw/1440",
+      "filtered/sw/1440",
+      "empty-results/sw/1440",
+      "category/sw/1440",
+      "product/sw/1440",
+      "cart-empty/sw/1440",
+      "cart-filled/sw/1440",
+      "checkout/sw/1440",
+      "track-invalid/sw/1440",
+      "404/sw/1440",
+      "contact/sw/1440",
+      "delivery/sw/1440",
+      "ordering/sw/1440"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "html": "<p class=\"text-center text-[11px] font-semibold text-slate-400\">Lipa agizo lako linapowasili · maeneo teule ya Dar es Salaam</p>",
+    "target": [
+      ".text-slate-400.font-semibold.text-center"
+    ],
+    "failure": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+    "pages": [
+      "drawer/sw/1440"
+    ]
+  }
+]
