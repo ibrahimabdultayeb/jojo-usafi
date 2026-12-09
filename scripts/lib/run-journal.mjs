@@ -1,7 +1,7 @@
 import { mkdirSync, openSync, writeFileSync, fsyncSync, closeSync } from "node:fs";
 import { join } from "node:path";
 const fail = () => { throw new Error("BLOCKED: journal.persistence-or-contract"); };
-const kinds = new Set(["binding", "bound", "prepared", "confirmed", "order-pending", "order-confirmed", "cleanup", "auth-created", "auth-deleted", "ending", "ended", "released", "failed"]);
+const kinds = new Set(["binding", "bound", "prepared", "confirmed", "order-pending", "order-confirmed", "cleanup", "auth-created", "auth-deleted", "ending", "ended", "released", "failed", "customer-phone"]);
 /** No snapshots, intents, contact data, tokens, credentials or raw errors.
  * Immutable manifest + exclusively created, fsynced event files. Never reopen
  * an old run for execution/adoption; recovery is a separate reviewed action.
@@ -26,8 +26,9 @@ export function createRunJournal(run, target, { root = join(process.cwd(), "test
     record(kind, value = {}) {
       if (!kinds.has(kind)) fail();
       // Explicit allowlist drops any response snapshot or caller-added secret.
-      const row = Object.fromEntries(["table", "id", "column", "marker", "confirmed", "attemptKey", "order_number", "owner", "projectRef", "runId"]
+      const row = kind === "customer-phone" ? { status: value.status } : Object.fromEntries(["table", "id", "column", "marker", "confirmed", "attemptKey", "order_number", "owner", "projectRef", "runId"]
         .filter(key => Object.hasOwn(value, key)).map(key => [key, value[key]]));
+      if (kind === "customer-phone" && !["present", "absent"].includes(row.status)) fail();
       const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
       for (const key of ["id", "owner", "runId", "attemptKey"]) {
         if (key in row && (typeof row[key] !== "string" || !uuid.test(row[key]))) fail();
