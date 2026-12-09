@@ -6,7 +6,7 @@ try{
 for(const reducedMotion of ["no-preference","reduce"]){
  const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion});
  await context.route("**/*",r=>["GET","HEAD"].includes(r.request().method())?r.continue():r.abort());
- const page=await context.newPage();await page.goto("http://localhost:3016");await page.locator("main .logoloop__track:visible").waitFor();
+ await context.addInitScript(()=>localStorage.setItem("jojo-usafi.locale.v1","en")); const page=await context.newPage();await page.goto("http://localhost:3016");await page.locator("main .logoloop__track:visible").waitFor();
  await page.locator("main .logoloop__track:visible").scrollIntoViewIfNeeded();await page.mouse.move(0,0);await page.waitForTimeout(1800);
  const position=()=>page.locator("main .logoloop__track:visible").evaluate(el=>getComputedStyle(el).transform);
  const first=await position();await page.waitForTimeout(1000);const last=await position();
@@ -15,7 +15,7 @@ for(const reducedMotion of ["no-preference","reduce"]){
  await context.close();
 }
 if(phase==="after"){
- const context=await browser.newContext();const page=await context.newPage();
+ const context=await browser.newContext();await context.addInitScript(()=>localStorage.setItem("jojo-usafi.locale.v1","en")); const page=await context.newPage();
  await context.route("**/*",r=>["GET","HEAD"].includes(r.request().method())?r.continue():r.abort());
  for(const width of [320,390,430,768,1024,1440,1920,3440]){
   await page.setViewportSize({width,height:900});

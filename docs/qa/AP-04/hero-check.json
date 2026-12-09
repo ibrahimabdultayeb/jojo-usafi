@@ -1,0 +1,146 @@
+[
+  {
+    "width": 320,
+    "scrollWidth": 305,
+    "src": "http://localhost:3016/showroom/showroom-panorama.avif",
+    "box": {
+      "x": -304.70001220703125,
+      "y": 797.34375,
+      "width": 720,
+      "height": 240,
+      "top": 797.34375,
+      "right": 415.29998779296875,
+      "bottom": 1037.34375,
+      "left": -304.70001220703125
+    },
+    "resources": [
+      "http://localhost:3016/showroom/showroom-panorama.avif"
+    ]
+  },
+  {
+    "width": 390,
+    "scrollWidth": 375,
+    "src": "http://localhost:3016/showroom/showroom-panorama.avif",
+    "box": {
+      "x": -336.375,
+      "y": 717.84375,
+      "width": 825,
+      "height": 275,
+      "top": 717.84375,
+      "right": 488.625,
+      "bottom": 992.84375,
+      "left": -336.375
+    },
+    "resources": [
+      "http://localhost:3016/showroom/showroom-panorama.avif"
+    ]
+  },
+  {
+    "width": 430,
+    "scrollWidth": 415,
+    "src": "http://localhost:3016/showroom/showroom-panorama.avif",
+    "box": {
+      "x": -372.2550048828125,
+      "y": 654.1015625,
+      "width": 913,
+      "height": 304.328125,
+      "top": 654.1015625,
+      "right": 540.7449951171875,
+      "bottom": 958.4296875,
+      "left": -372.2550048828125
+    },
+    "resources": [
+      "http://localhost:3016/showroom/showroom-panorama.avif"
+    ]
+  },
+  {
+    "width": 768,
+    "scrollWidth": 753,
+    "src": "http://localhost:3016/showroom/showroom-panorama.avif",
+    "box": {
+      "x": -579.8099975585938,
+      "y": 721.65625,
+      "width": 1506,
+      "height": 502,
+      "top": 721.65625,
+      "right": 926.1900024414062,
+      "bottom": 1223.65625,
+      "left": -579.8099975585938
+    },
+    "resources": [
+      "http://localhost:3016/showroom/showroom-panorama.avif"
+    ]
+  },
+  {
+    "width": 1024,
+    "scrollWidth": 1009,
+    "src": "http://localhost:3016/showroom/showroom-panorama.avif",
+    "box": {
+      "x": -435.5,
+      "y": 116,
+      "width": 1800,
+      "height": 600,
+      "top": 116,
+      "right": 1364.5,
+      "bottom": 716,
+      "left": -435.5
+    },
+    "resources": [
+      "http://localhost:3016/showroom/showroom-panorama.avif"
+    ]
+  },
+  {
+    "width": 1440,
+    "scrollWidth": 1425,
+    "src": "http://localhost:3016/showroom/showroom-panorama.avif",
+    "box": {
+      "x": -604.5596923828125,
+      "y": 102.75,
+      "width": 2471.03125,
+      "height": 823.671875,
+      "top": 102.75,
+      "right": 1866.4715576171875,
+      "bottom": 926.421875,
+      "left": -604.5596923828125
+    },
+    "resources": [
+      "http://localhost:3016/showroom/showroom-panorama.avif"
+    ]
+  },
+  {
+    "width": 1920,
+    "scrollWidth": 1905,
+    "src": "http://localhost:3016/showroom/showroom-panorama.avif",
+    "box": {
+      "x": -584.0723876953125,
+      "y": 100.046875,
+      "width": 2882.875,
+      "height": 960.953125,
+      "top": 100.046875,
+      "right": 2298.8026123046875,
+      "bottom": 1061,
+      "left": -584.0723876953125
+    },
+    "resources": [
+      "http://localhost:3016/showroom/showroom-panorama.avif"
+    ]
+  },
+  {
+    "width": 3440,
+    "scrollWidth": 3425,
+    "src": "http://localhost:3016/showroom/showroom-panorama.avif",
+    "box": {
+      "x": 175.9276123046875,
+      "y": 100.046875,
+      "width": 2882.875,
+      "height": 960.953125,
+      "top": 100.046875,
+      "right": 3058.8026123046875,
+      "bottom": 1061,
+      "left": 175.9276123046875
+    },
+    "resources": [
+      "http://localhost:3016/showroom/showroom-panorama.avif"
+    ]
+  }
+]

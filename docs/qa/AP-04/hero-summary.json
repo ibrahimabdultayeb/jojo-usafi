@@ -1,0 +1,42 @@
+[
+  {
+    "profile": "mobile",
+    "locale": "en",
+    "page": "home",
+    "n": 3,
+    "lcp": 2052,
+    "cls": 0.0010925267764736778,
+    "inp": 104,
+    "blocking": 537,
+    "headerReady": 3394.2000000029802,
+    "jsBytes": 233431,
+    "imageBytes": 399190,
+    "initialJsBytes": 195487,
+    "initialImageBytes": 399190,
+    "scrollLongTasks": 1,
+    "scrollBlocking": 0,
+    "frameP95": 16.799999999999272,
+    "speed": 9,
+    "smoothness": 9
+  },
+  {
+    "profile": "mobile",
+    "locale": "sw",
+    "page": "home",
+    "n": 3,
+    "lcp": 2016,
+    "cls": 0.0010925267764736778,
+    "inp": 112,
+    "blocking": 461,
+    "headerReady": 3289.5999999940395,
+    "jsBytes": 233437,
+    "imageBytes": 399190,
+    "initialJsBytes": 195493,
+    "initialImageBytes": 399190,
+    "scrollLongTasks": 1,
+    "scrollBlocking": 5,
+    "frameP95": 16.800000000000182,
+    "speed": 9,
+    "smoothness": 9
+  }
+]

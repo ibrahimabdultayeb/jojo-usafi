@@ -65,8 +65,11 @@ export function ShowroomHero({ locale, content, products }: {
         <div className="showroom-scene-edge showroom-scene-edge-left" aria-hidden="true" />
         <div className="showroom-scene-edge showroom-scene-edge-right" aria-hidden="true" />
         <div className="showroom-canvas">
-          <Image className="showroom-backdrop" src={showroomAsset("showroom-panorama")} alt="" fill
-            sizes="(max-width: 327px) 720px, (max-width: 639px) 220vw, (max-width: 899px) 200vw, (max-width: 1199px) 1800px, (max-width: 1279px) 2197px, (max-width: 1679px) 172vw, 2883px" priority />
+          <picture>
+            <source srcSet="/showroom/showroom-panorama.avif" type="image/avif" />
+            <Image className="showroom-backdrop" src={showroomAsset("showroom-panorama")} alt="" fill
+            sizes="(max-width: 327px) 720px, (max-width: 639px) 220vw, (max-width: 899px) 200vw, (max-width: 1199px) 1800px, (max-width: 1279px) 2197px, (max-width: 1679px) 172vw, 2883px" loading="eager" fetchPriority="high" />
+          </picture>
           {["one", "two", "three", "four"].map((position) => (
             <span className={`showroom-bubble showroom-bubble-${position}`} aria-hidden="true" key={position} />
           ))}
