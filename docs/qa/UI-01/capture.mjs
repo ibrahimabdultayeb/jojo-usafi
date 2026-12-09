@@ -4,6 +4,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 const dir=path.resolve("docs/qa/UI-01");
 fs.mkdirSync(path.join(dir,"screenshots"),{recursive:true});
+await import("./build-fixture.mjs"); // Always build current source before measuring.
 const browser=await chromium.launch({headless:true});
 const results=[];
 try {

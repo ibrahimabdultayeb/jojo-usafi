@@ -2,7 +2,7 @@
 // docs/qa/UX-01/acceptance-spec.md. Read-only: opens the fixture page by file URL,
 // types into its search box, presses Enter on Clear/Retry. No server, no database.
 // Usage (repo root): node docs/qa/UX-01/review-ui-01.mjs
-//   UX01B_RENDER=<path to docs/qa/UI-01/render/index.html>  (default: main checkout)
+//   UX01B_RENDER=<path to docs/qa/UI-01/render/index.html>  (default: freshly built current checkout)
 //   UX01B_WIDTHS=390,1440                                    (optional subset)
 // UX-01d opt-in settings (defaults reproduce the UX-01b run unchanged):
 //   UX01B_OUT=<folder>            write there instead of ui-01-review/
@@ -18,7 +18,8 @@ if (process.argv.includes("--help")) {
   console.log("node docs/qa/UX-01/review-ui-01.mjs  [env: UX01B_RENDER, UX01B_WIDTHS, UX01B_OUT, UX01B_RESULT, UX01B_EXTRA_STATES, UX01B_SHOTS]");
   process.exit(0);
 }
-const RENDER = process.env.UX01B_RENDER ?? "C:/Users/ADMIN/Jojo-Usafi/docs/qa/UI-01/render/index.html";
+if (!process.env.UX01B_RENDER) await import("../UI-01/build-fixture.mjs");
+const RENDER = process.env.UX01B_RENDER ?? resolve("docs/qa/UI-01/render/index.html");
 const OUT = process.env.UX01B_OUT ? resolve(process.env.UX01B_OUT) : join(dirname(fileURLToPath(import.meta.url)), "ui-01-review");
 mkdirSync(OUT, { recursive: true });
 const ONLY = (process.env.UX01B_WIDTHS ?? "").split(",").filter(Boolean).map(Number);

@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 const dir=path.resolve("docs/qa/UI-01");
+await import("./build-fixture.mjs"); // Always build current source before measuring.
 const browser=await chromium.launch();
 const results=[];
 try {
