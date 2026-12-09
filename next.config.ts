@@ -106,15 +106,14 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
-    /**
-     * Product photography lives in Supabase Storage, already square, white
-     * background and 800px WebP — processed deterministically by
-     * `scripts/build-catalogue.mjs` before it was uploaded. Re-encoding it at
-     * request time would add a runtime dependency and change nothing, so the
-     * built-in optimiser is off and the stored asset is served as-is. This also
-     * means no `remotePatterns` allow-list is required for it.
-     */
-    unoptimized: true,
+    // Staff uploads may be 4000px JPEG/PNG/WebP. Use the existing sizes hints
+    // to deliver responsive variants without modifying originals or media rows.
+    unoptimized: false,
+    // Only this project's public storage URLs may be fetched by the optimizer.
+    // Local assets remain supported; private/signed storage is not exposed.
+    remotePatterns: process.env.NEXT_PUBLIC_SUPABASE_URL
+      ? [new URL("/storage/v1/object/public/**", process.env.NEXT_PUBLIC_SUPABASE_URL)]
+      : [],
   },
   async headers() {
     return [
