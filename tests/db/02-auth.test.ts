@@ -6,8 +6,6 @@
  * that it exists and is unchanged.
  */
 
-import { spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
 import { anonClient, errorOf, PG, serviceClient, signIn } from "./support";
 import { EMAIL, ID, NAMES, ensureOwnerProfile, loginIds } from "./fixtures";
@@ -219,44 +217,16 @@ describe("a caller's role is whatever admin_profiles says it is", () => {
 
 describe("there must always be an Owner", () => {
   /**
-   * The guard fires only for the LAST active Owner, and Jojo Usafi's real Owner
-   * is permanent — so any fixture Owner is always a second one and the guard
-   * never fires on it. Exercising it needs a world with exactly one Owner.
-   *
-   * Build 06 got that world by attempting refused mutations against the real
-   * Owner row, and on one run a DELETE actually went through. So the whole
-   * scenario now runs inside a transaction that always rolls back, in
-   * `last-owner-guard.sql`: probe Owners are created, every other Owner stands
-   * down *within the transaction*, the guard is exercised against the probes,
-   * and the lot is undone.
-   *
-   * No committed row changes. `05-real-data-untouched.test.ts` proves it
-   * independently, byte for byte.
+   * BLOCKED on shared development: QA has not exposed a verified transaction
+   * executor or an isolated Owner fixture context. Never stand down real Owners,
+   * even inside a transaction, and never invoke the linked CLI from this test.
+   * This is an explicit failure, not a skip or a passing placeholder.
    */
-  it("refuses to demote, deactivate or delete the last Owner", () => {
-    const script = fileURLToPath(new URL("./last-owner-guard.sql", import.meta.url));
-    const result = spawnSync(`npx supabase db query --linked -f "${script}"`, {
-      encoding: "utf8",
-      shell: true,
-      maxBuffer: 16 * 1024 * 1024,
-    });
-
-    // Every failure inside the script raises, which the CLI reports as a
-    // non-zero exit. The message says which assertion gave way.
-    expect(result.stdout + result.stderr).not.toContain("GUARD FAILED");
-    expect(result.status, result.stderr || result.stdout).toBe(0);
-    expect(result.stdout).toContain("last-owner guard verified in a rolled-back transaction");
-
-    // And the transaction left the real world exactly as it found it: the shop
-    // still has an Owner and not one probe row survived. (The count is "at
-    // least one" rather than exactly one because this run's fixture Owner is
-    // legitimately alongside Jojo Usafi's real one.)
-    const report = JSON.parse(result.stdout.slice(result.stdout.indexOf("{"))) as {
-      rows: { active_owners: number; probe_rows_left: number }[];
-    };
-    expect(report.rows[0].active_owners).toBeGreaterThanOrEqual(1);
-    expect(report.rows[0].probe_rows_left).toBe(0);
-  }, 120_000);
+  it("BLOCKED: last-Owner demotion/deactivation/deletion needs QA verified isolated executor", () => {
+    throw new Error(
+      "BLOCKED: QA-01 verified transaction executor and isolated Owner fixtures are unavailable; no SQL executed",
+    );
+  });
 
   it("allows an ordinary staff member to be deactivated", async () => {
     const updated = await db

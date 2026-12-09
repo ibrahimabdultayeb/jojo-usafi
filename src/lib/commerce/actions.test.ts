@@ -17,6 +17,7 @@ vi.mock("./checkout", async (loadOriginal) => ({
 function checkoutForm(cart: unknown) {
   const form = new FormData();
   form.set("cart", JSON.stringify(cart));
+  form.set("attemptKey", "550e8400-e29b-41d4-a716-446655440000");
   form.set("fullName", "Checkout Test");
   form.set("phone", "0712345678");
   form.set("zoneSlug", "upanga");
@@ -41,18 +42,61 @@ describe("guest checkout validation", () => {
     expect(placeOrder).not.toHaveBeenCalled();
   });
 
-  it("reports a temporary quote failure without placing an order", async () => {
-    vi.mocked(quoteCart).mockRejectedValue(new Error("Database unavailable"));
-
-    const result = await placeOrderAction(
-      emptyCheckoutState,
-      checkoutForm([{ sku: "EP01-A02", quantity: 1 }]),
-    );
-
-    expect(result.error).toMatch(/try again/i);
+  it("returns an uncertain result without consulting a new quote", async () => {
+    vi.mocked(placeOrder).mockResolvedValue({
+      ok: false, code: "CHECKOUT_UNCERTAIN", message: "Retry this same attempt.",
+    });
+    const result = await placeOrderAction(emptyCheckoutState, checkoutForm([{ sku: "EP01-A02", quantity: 1 }]));
+    expect(result.code).toBe("CHECKOUT_UNCERTAIN");
+    expect(result.attemptKey).toBe("550e8400-e29b-41d4-a716-446655440000");
     expect(result.placed).toBeNull();
-    expect(placeOrder).not.toHaveBeenCalled();
+    expect(quoteCart).not.toHaveBeenCalled();
   });
+
+  it.each([null, "", "not-a-uuid", "550e8400-e29b-41d4-a716-446655440000-extra"])(
+    "rejects invalid attempt key %s before any RPC", async key => {
+      const form = checkoutForm([{ sku: "EP01-A02", quantity: 1 }]);
+      if (key === null) form.delete("attemptKey");
+      else form.set("attemptKey", key);
+      const result = await placeOrderAction(emptyCheckoutState, form);
+      expect(result.code).toBe("ATTEMPT_KEY_INVALID");
+      expect(result.placed).toBeNull();
+      expect(placeOrder).not.toHaveBeenCalled();
+      expect(quoteCart).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([false, true])("returns the saved confirmation with replayed=%s", async replayed => {
+    vi.mocked(quoteCart).mockRejectedValue(new Error("current stock cannot be quoted"));
+    vi.mocked(placeOrder).mockResolvedValue({ ok: true, order: {
+      order_id: "550e8400-e29b-41d4-a716-446655440001", order_number: "JU-000123",
+      state: "new", placed_at: "2026-12-09T00:00:00Z", subtotal_tzs: 10000,
+      delivery_fee_tzs: 4000, total_tzs: 14000, zone_name: "Saved fixture zone",
+      address: "Saved fixture address", payment_preference: "cash_on_delivery", replayed,
+      items: [{ sku: "EP01-A02", name: "Saved fixture name", packSize: "5L", quantity: 1, lineTotal: 10000 }],
+    } });
+    const form = checkoutForm([{ sku: "EP01-A02", quantity: 1 }]);
+    form.set("attemptKey", "550E8400-E29B-41D4-A716-446655440000");
+    const result = await placeOrderAction(emptyCheckoutState, form);
+    expect(result).toMatchObject({ error: null, code: null, replayed,
+      attemptKey: "550e8400-e29b-41d4-a716-446655440000",
+      placed: { orderNumber: "JU-000123", zoneName: "Saved fixture zone",
+        address: "Saved fixture address", totalTzs: 14000,
+        items: [{ name: "Saved fixture name", lineTotal: 10000 }] },
+    });
+    expect(placeOrder).toHaveBeenCalledWith([{ sku: "EP01-A02", quantity: 1 }],
+      expect.objectContaining({ fullName: "Checkout Test" }), "550e8400-e29b-41d4-a716-446655440000");
+    expect(quoteCart).not.toHaveBeenCalled();
+  });
+
+  it("keeps a conflict distinct and preserves the key without an automatic new attempt", async () => {
+    vi.mocked(placeOrder).mockResolvedValue({ ok: false, code: "ATTEMPT_CONFLICT", message: "Different details." });
+    const result = await placeOrderAction(emptyCheckoutState, checkoutForm([{ sku: "EP01-A02", quantity: 1 }]));
+    expect(result).toMatchObject({ code: "ATTEMPT_CONFLICT", placed: null,
+      attemptKey: "550e8400-e29b-41d4-a716-446655440000" });
+    expect(placeOrder).toHaveBeenCalledTimes(1);
+  });
+
 });
 
 
