@@ -521,10 +521,10 @@
   .showroom-need-tiles { gap: 12px; }
   .showroom-need-tile { min-height: 205px; padding: 16px 13px; border-radius: 14px; }
   .showroom-need-laundry { min-height: 215px; padding: 19px 16px; }
-  .showroom-tile-copy { max-width: 82%; }
+  .showroom-tile-copy { max-width: 58%; overflow-wrap: anywhere; hyphens: auto; }
   .showroom-tile-copy h3 { font-size: 18px; }
   .showroom-need-laundry h3 { font-size: 24px; }
-  .showroom-tile-copy p { max-width: 64%; font-size: 11px; }
+  .showroom-tile-copy p { max-width: 100%; font-size: 11px; }
   .showroom-tile-art { right: 10px; bottom: 39px; height: 52%; width: 32%; }
   .showroom-need-laundry .showroom-tile-art { right: 15px; bottom: 19px; height: 72%; width: 38%; gap: 5px; }
   .showroom-tile-link { font-size: 11px; }
