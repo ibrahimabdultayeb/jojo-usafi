@@ -161,7 +161,7 @@ export const en = {
     brandBlurb: "Every {brand} pack size we stock.",
     filterAll: "All products",
     sortLabel: "Sort products",
-    sortFeatured: "Featured first",
+    sortFeatured: "Best sellers first",
     sortPriceAsc: "Price: low to high",
     sortPriceDesc: "Price: high to low",
     sortName: "Alphabetical (A–Z)",

@@ -1,0 +1,179 @@
+{
+  "_fixture": "TEST DATA — CONTENT-01. shop_settings rows for resolveContent()/HomeView tests. Not production settings. Never write these to any database.",
+  "_usage": "row = { ...baseRow, ...case.over } (or null when case.row === null). Pass to resolveContent(row, locale) from src/lib/site-content.ts, render HomeView's section list, compare with expect.proposed. expect.today records base dd96ea9 behaviour (read from HomeView.tsx:17-28) where it differs.",
+  "_sectionIds": {
+    "hero": "ShowroomHero section.showroom-hero (always rendered)",
+    "promo": "p.showroom-promo (HomeView.tsx:17)",
+    "brands": "BrandMarquee/LogoLoop section.showroom-brands",
+    "needs": "ShopByNeed section#shop-by-need",
+    "shelf": "FeaturedShelf section#featured-products",
+    "surfex": "SurfexStory section.showroom-surfex",
+    "why": "WhyJojo section.showroom-why",
+    "proof": "WhyJojo section.showroom-proof",
+    "ordering": "OrderingJourney section#how-ordering-works",
+    "closing": "ClosingShowroom section.showroom-closing"
+  },
+  "baseRow": {
+    "announcement_en": null,
+    "announcement_sw": null,
+    "show_announcement": true,
+    "hero_heading_en": null,
+    "hero_heading_sw": null,
+    "hero_sub_en": null,
+    "hero_sub_sw": null,
+    "hero_cta_label_en": null,
+    "hero_cta_label_sw": null,
+    "hero_cta_href": null,
+    "promo_banner_en": null,
+    "promo_banner_sw": null,
+    "promo_banner_visible": false,
+    "show_categories": true,
+    "show_best_sellers": true,
+    "show_featured": true,
+    "show_category_grids": true,
+    "show_trust": true,
+    "show_delivery_banner": true,
+    "show_brands": true,
+    "show_how_it_works": true,
+    "category_order": null
+  },
+  "cases": [
+    {
+      "id": "F-01",
+      "name": "defaults (= the development database on 2026-12-09)",
+      "over": {},
+      "expect": {
+        "proposed": ["hero", "brands", "needs", "shelf", "surfex", "why", "proof", "ordering", "closing"],
+        "heroBrowseCategoriesHref": "#shop-by-need",
+        "announcementBar": true
+      }
+    },
+    {
+      "id": "F-02",
+      "name": "Shop by need off",
+      "over": { "show_categories": false },
+      "expect": {
+        "proposed": ["hero", "brands", "shelf", "surfex", "why", "proof", "ordering", "closing"],
+        "heroBrowseCategoriesHref": "/shop (or /sw/shop)"
+      }
+    },
+    {
+      "id": "F-03",
+      "name": "Featured shelf + Surfex switch (show_featured) off — the switch staff cannot reach today",
+      "over": { "show_featured": false },
+      "expect": {
+        "proposed": ["hero", "brands", "needs", "why", "proof", "ordering", "closing"],
+        "today": ["hero", "brands", "needs", "shelf", "why", "proof", "ordering", "closing"],
+        "note": "Today the shelf stays because show_best_sellers is still true (featured || bestSellers)."
+      }
+    },
+    {
+      "id": "F-04",
+      "name": "Best sellers off — proves the dead switch",
+      "over": { "show_best_sellers": false },
+      "expect": {
+        "proposed": ["hero", "brands", "needs", "shelf", "surfex", "why", "proof", "ordering", "closing"],
+        "today": ["hero", "brands", "needs", "shelf", "surfex", "why", "proof", "ordering", "closing"],
+        "note": "No visible change in either version. Proposed: the switch is removed from the screen, so staff can no longer set this."
+      }
+    },
+    {
+      "id": "F-05",
+      "name": "Featured and Best sellers both off",
+      "over": { "show_featured": false, "show_best_sellers": false },
+      "expect": {
+        "proposed": ["hero", "brands", "needs", "why", "proof", "ordering", "closing"],
+        "today": ["hero", "brands", "needs", "why", "proof", "ordering", "closing"]
+      }
+    },
+    {
+      "id": "F-06",
+      "name": "Category product rows off — proves the dead switch",
+      "over": { "show_category_grids": false },
+      "expect": {
+        "proposed": ["hero", "brands", "needs", "shelf", "surfex", "why", "proof", "ordering", "closing"],
+        "today": ["hero", "brands", "needs", "shelf", "surfex", "why", "proof", "ordering", "closing"]
+      }
+    },
+    {
+      "id": "F-07",
+      "name": "Why Jojo off (removes two bands)",
+      "over": { "show_trust": false },
+      "expect": { "proposed": ["hero", "brands", "needs", "shelf", "surfex", "ordering", "closing"] }
+    },
+    {
+      "id": "F-08",
+      "name": "Closing band off (column show_delivery_banner)",
+      "over": { "show_delivery_banner": false },
+      "expect": { "proposed": ["hero", "brands", "needs", "shelf", "surfex", "why", "proof", "ordering"] }
+    },
+    {
+      "id": "F-09",
+      "name": "Brand logos off",
+      "over": { "show_brands": false },
+      "expect": { "proposed": ["hero", "needs", "shelf", "surfex", "why", "proof", "ordering", "closing"] }
+    },
+    {
+      "id": "F-10",
+      "name": "How ordering works off",
+      "over": { "show_how_it_works": false },
+      "expect": { "proposed": ["hero", "brands", "needs", "shelf", "surfex", "why", "proof", "closing"] }
+    },
+    {
+      "id": "F-11",
+      "name": "every section switch off",
+      "over": {
+        "show_categories": false, "show_best_sellers": false, "show_featured": false,
+        "show_category_grids": false, "show_trust": false, "show_delivery_banner": false,
+        "show_brands": false, "show_how_it_works": false
+      },
+      "expect": { "proposed": ["hero"], "today": ["hero"], "heroBrowseCategoriesHref": "/shop (or /sw/shop)" }
+    },
+    {
+      "id": "F-12",
+      "name": "promotion switched on, both boxes empty",
+      "over": { "promo_banner_visible": true },
+      "expect": {
+        "proposed": ["hero", "brands", "needs", "shelf", "surfex", "why", "proof", "ordering", "closing"],
+        "adminHint": "copy A2b — must say nothing appears until the promotion is written"
+      }
+    },
+    {
+      "id": "F-13",
+      "name": "promotion on, English only",
+      "over": { "promo_banner_visible": true, "promo_banner_en": "TEST FIXTURE promotion line — not real policy" },
+      "expect": {
+        "proposed": ["hero", "promo", "brands", "needs", "shelf", "surfex", "why", "proof", "ordering", "closing"],
+        "promoText": { "en": "TEST FIXTURE promotion line — not real policy", "sw": "TEST FIXTURE promotion line — not real policy" }
+      }
+    },
+    {
+      "id": "F-14",
+      "name": "promotion written but switched off",
+      "over": { "promo_banner_visible": false, "promo_banner_en": "TEST FIXTURE promotion line", "promo_banner_sw": "TEST FIXTURE tangazo" },
+      "expect": { "proposed": ["hero", "brands", "needs", "shelf", "surfex", "why", "proof", "ordering", "closing"] }
+    },
+    {
+      "id": "F-15",
+      "name": "category order set (Shop by need tiles reordered)",
+      "over": { "category_order": ["personal-care", "housekeeping", "washroom-and-surface-care", "laundry-care"] },
+      "expect": {
+        "proposed": ["hero", "brands", "needs", "shelf", "surfex", "why", "proof", "ordering", "closing"],
+        "needTileThemes": ["personal", "housekeeping", "washroom", "laundry", "kitchen"],
+        "note": "Kitchen has slug null, so it is not orderable and sorts after ordered tiles (Showroom.tsx:137)."
+      }
+    },
+    {
+      "id": "F-16",
+      "name": "settings row unreadable",
+      "row": null,
+      "expect": { "proposed": ["hero", "brands", "needs", "shelf", "surfex", "why", "proof", "ordering", "closing"], "equals": "DEFAULT_CONTENT" }
+    },
+    {
+      "id": "F-17",
+      "name": "announcement strip off",
+      "over": { "show_announcement": false },
+      "expect": { "proposed": ["hero", "brands", "needs", "shelf", "surfex", "why", "proof", "ordering", "closing"], "announcementBar": false }
+    }
+  ]
+}
