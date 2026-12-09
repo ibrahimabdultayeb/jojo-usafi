@@ -39,7 +39,7 @@ Every fix must pass the site's checks (code quality, type checks, all automatic 
 | Every click → reaction (QA-02) | | | ⏳ QA working |
 | Page-by-page visuals (UX-05) | | | ⏳ Design Critic working |
 | Speed and smoothness (AP-04) | | | ⏳ Started after UI-16 |
-| Kiswahili on the new pages (CONTENT-10) | | | ⏳ Fluency check of the new 404/error wording |
+| Kiswahili on the new pages (CONTENT-10) | Some lines read like instructions or word-for-word translations | Friendlier, natural wording that matches the rest of the site | ✅ Merged. At most +11% longer, so layouts are safe. [Old vs new](../qa/CONTENT-10/review.md) |
 
 ## Also running in the background
 - **Staging rebuilt with the new database key.** It's the same site version, so customers see no change: https://jojo-usafi-git-release-storefront-staging-mushus.vercel.app
