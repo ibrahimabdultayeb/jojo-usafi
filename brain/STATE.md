@@ -226,7 +226,14 @@ Vault lacked `BASE_URL` + `QA_APP_ORIGIN` (ADDED 10 Dec, both `http://localhost:
 `SUPABASE_ACCESS_TOKEN` also added → Lead runs SQL via `tmp/db-setup/run-sql.ps1`, locked to
 the Jojo ref; token also reaches "Mushus Invoicing" — Owner to delete it after setup).
 Step 3 FAILED: hosted Supabase refuses `ALTER DATABASE … SET app.settings.*` (42501) →
-BE-13 (Backend, Sonnet) replacing markers with an owner-installed table. Step 4 DONE.
+BE-13 (Backend, Sonnet) replaced markers with an owner-installed table; merged + Lead
+reviewed. 10 Dec Lead applied dev-only 00→03; steps 3–7 DONE except: one-row verify
+(`tmp/db-setup/verify-summary.sql`) all green BUT `qa_inspect_lease_policies()` =
+"unprovable" — the 4 storage.objects media policies are all literally scoped to
+`bucket_id = ANY(ARRAY['product-media','brand-media','site-content'])`, so they can't touch
+the lease bucket; the inspector just can't parse it. BE-14 (Backend, Sonnet) running: new
+`04_qa_inspector_bucket_scoping.sql`. Then Lead applies 04, re-verifies, runs step 9
+(attestation, needs `npx next dev -p 3003`) and step 10 (provision bucket). Step 4 DONE.
 Checklist steps 3, 5–7 (`docs/qa/QA-01/first-run-checklist.md`: DB markers, migration `20261209121000`,
 dev-only SQL 01–03, verify, schema reload) are not done — they need a SQL route (no
 Supabase tools in this chat). A private Storage bucket
