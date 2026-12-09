@@ -141,8 +141,9 @@ diff; combined gates green after every merge (typecheck, lint, `npm test`,
 
 - BE-01 — forward migration `20261209120000_lifecycle_write_boundary.sql`
   (direct order state/payment/stock writes revoked for staff; annotations kept),
-  24 role scenarios authored in `tests/db/17-lifecycle-bypass.test.ts`. UNAPPLIED;
-  live run pending QA-01. Follow-up BE-06 (ledger/history inserts) queued.
+  24 role scenarios authored in `tests/db/17-lifecycle-bypass.test.ts`. APPLIED to dev
+  10 Dec by Lead (Management API; privileges verified; recorded in schema_migrations);
+  live scenario run pending QA-01. Follow-up BE-06 (ledger/history inserts) queued.
 - AP-01 — `LanguageGate` focus containment/inertness via `src/lib/a11y/modal-focus.ts`;
   8/8 isolated Playwright matrix (EN/SW × 390/1440 × motion). No AT testing yet.
 - QA-01 (two checkpoints) — see [[TASKS]]: every shared-data gate and direct script
@@ -164,14 +165,18 @@ diff; combined gates green after every merge (typecheck, lint, `npm test`,
   homepage section; the dead "Best sellers" / "Category product rows" switches are
   gone; product shelf follows the Featured switch alone; "Best sellers first" sort
   label (EN). Public homepage order verified unchanged in EN+SW.
-- From 9 Dec evening all worker tasks run on Opus (Owner's instruction).
+- MODEL POLICY (Owner, 10 Dec — replaces the 9 Dec "all Opus" rule; Claude limits kept
+  running out): pick per task via send_task model/effort. Haiku 5.5 + low = mechanical
+  re-runs/tidying; Sonnet 5.5 + medium = normal build/fix/review; Opus only for genuinely
+  hard work. No duplicate verification runs. Ask Owner about Codex/Gemini accounts.
 - Repo-local `git config core.editor true` (Lead, 9 Dec): a `git merge` without
   `--no-edit` had opened vim in Frontend's terminal at 20:51 and silently blocked
   every later command. With a no-op editor git can never wait for typing again;
   workers still use `--no-edit` / `-m`. Revert with `git config --local --unset core.editor`.
 - BE-02 + CAT-01 + BE-07 (`f1ee53d`) — cards/cart now show the payable (offer)
   price checkout charges; keyed, service-only `jojo_place_order_attempt` with a
-  private saved-confirmation store (migration `20261209121000`, UNAPPLIED);
+  private saved-confirmation store (migration `20261209121000`, APPLIED to dev 10 Dec:
+  service_role-only EXECUTE verified, recorded, PostgREST reloaded);
   cutover parked in `supabase/deferred/`.
 
 **Owner decisions — 9 Dec 2026 (evening):**
@@ -206,7 +211,9 @@ diff; combined gates green after every merge (typecheck, lint, `npm test`,
 **DEPLOY GATE (from `f1ee53d`):** main's checkout action now REFUSES keyless forms
 and calls an RPC that does not exist until `20261209121000` is applied. Do NOT push
 or deploy main until (1) Frontend's keyed client UI-07 is merged — DONE 9 Dec — and
-(2) the expansion migration is applied in the authorised workflow — STILL PENDING. Cutover only after every
+(2) the expansion migration is applied in the authorised workflow — DONE 10 Dec (Lead,
+Owner-approved). Gate now = Owner says deploy + Vercel `SUPABASE_SERVICE_ROLE_KEY` replaced
+with the `sb_secret_` key (checkout server calls need it). Cutover only after every
 legacy caller is migrated (list in `supabase/deferred/README.md`).
 
 Website behaviour visible to customers is unchanged except the keyboard-safe
@@ -215,8 +222,12 @@ language chooser; admin error/denied screens are improved. Nothing is deployed.
 Inputs the first serialized database run still needs (bundle, asked once):
 `SUPABASE_SERVICE_ROLE_KEY` in the project Vault (DONE 10 Dec, verified). 10 Dec: Owner said
 "yes" to QA setup; Lead ran `provision-lease-bucket.mjs` → `BLOCKED: target.app` (no writes):
-Vault lacks `BASE_URL` + `QA_APP_ORIGIN` (both `http://localhost:3003`), and checklist
-steps 3–7 (`docs/qa/QA-01/first-run-checklist.md`: DB markers, migration `20261209121000`,
+Vault lacked `BASE_URL` + `QA_APP_ORIGIN` (ADDED 10 Dec, both `http://localhost:3003`;
+`SUPABASE_ACCESS_TOKEN` also added → Lead runs SQL via `tmp/db-setup/run-sql.ps1`, locked to
+the Jojo ref; token also reaches "Mushus Invoicing" — Owner to delete it after setup).
+Step 3 FAILED: hosted Supabase refuses `ALTER DATABASE … SET app.settings.*` (42501) →
+BE-13 (Backend, Sonnet) replacing markers with an owner-installed table. Step 4 DONE.
+Checklist steps 3, 5–7 (`docs/qa/QA-01/first-run-checklist.md`: DB markers, migration `20261209121000`,
 dev-only SQL 01–03, verify, schema reload) are not done — they need a SQL route (no
 Supabase tools in this chat). A private Storage bucket
 `qa-mutation-leases` (Lead provisions via QA's script once the key exists);
