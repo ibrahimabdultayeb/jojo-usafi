@@ -2,7 +2,7 @@
 
 **STOP today:** BE-09 is UNAPPLIED and all mutation gates remain quarantined.
 This is an ordered operator checklist, not authorisation to apply SQL or run data
-mutations. QA-01e and QA-01f performed none of these live steps.
+mutations. QA-01e, QA-01f and QA-01g performed none of these live steps.
 
 1. **Review and freeze the candidate.** Review QA-01e plus BE-09 and the narrow
    leaf scenario to be registered separately. Stop all runners; ensure no active
@@ -89,41 +89,32 @@ mutations. QA-01e and QA-01f performed none of these live steps.
 12. **First serialized leaf run - reserved exact command:**
     `node scripts/qa-leaf-smoke.mjs`.
 
-    **QA-01f checkpoint: KEEP BLOCKED.** The adapter is wired but the live customer
-    test-phone contract is unresolved. Do NOT register/run it yet. The database
-    constraint in `supabase/migrations/20260909090300_customers_and_delivery.sql`
-    accepts only `^\+255[67][0-9]{8}$`. No reserved test-only range is documented
-    in this repository. Choosing a random compliant phone cannot guarantee that
-    it does not belong to a real Tanzanian customer. A +000 identifier would
-    avoid Tanzanian mobile collisions but fail this constraint; it is NOT an
-    approved range or implemented solution. No SQL/schema change was made.
-    Lead must resolve this with Backend before a complete adapter can be reviewed.
+    **QA-01g: KEEP BLOCKED.** The default adapter now plans exactly ONE run-owned,
+    INACTIVE delivery zone. It needs no customer phone and never reads the
+    customer Vault variable. No customers, products, orders, media or profiles.
+    The gate's single blocked entry remains committed. Nothing here authorises
+    a live run, SQL application or customer-plan activation.
 
     Current expected output after successful target verification (exit 2):
     `BLOCKED: BE-09 is unapplied; Lead runtime review and isolated leaf scenario registration required`
     It occurs before journal creation, policy RPCs or Storage acquisition.
     A target preflight failure instead prints its redacted BLOCKED reason.
-    No real invocation was used to test this checkpoint.
+    This checkpoint tests refusal with fakes, not a live command invocation.
 
-    Once the phone contract is implemented and all prerequisites above are
-    independently verified, Lead reviews the final adapter, then removes ONLY
-    this single entry from `scripts/lib/gate-policy.mjs`:
+    After review and independent verification of steps 1-11, Lead registers
+    ONLY the zone-only run by removing this single entry from
+    `scripts/lib/gate-policy.mjs`:
     `"qa:leaf-smoke": "BE-09 is unapplied; Lead runtime review and isolated leaf scenario registration required",`
-    The adjacent LEAD REGISTRATION comment identifies it. The adapter dispatch
-    and leaf-only readiness allowlist are already wired; all other gates remain
-    refused. The tests asserting this checkpoint is blocked must be deliberately
-    revised in the separate registration review, not removed in QA-01f.
-    Removing the entry today is insufficient: the default customer planner
-    still throws `BLOCKED: leaf.test-phone-contract-unresolved` before fixture
-    inserts. Do not bypass it with a made-up mobile or a runtime option.
+    The adjacent LEAD REGISTRATION comment identifies it. All other gates stay
+    refused. Deliberately revise the blocked-checkpoint tests in that separate
+    registration review; do not remove them in QA-01g. No phone is required for
+    registration. Do not select `zone-and-customer`.
 
-    On the fully reviewed candidate, run exactly
+    On that reviewed candidate, run exactly
     `node scripts/qa-leaf-smoke.mjs`, once, serialized. Never substitute
-    `npm run test:db`, remove target/readiness checks, or invoke helpers directly.
-    Full DB, browser and order suites remain refused.
+    `npm run test:db`, bypass checks or invoke helpers directly.
 
-    Expected success output, line by line (only the isolated fake demonstrates
-    this lifecycle today; this is NOT live/schema compatibility evidence):
+    Expected success output, line by line (fake-tested only today):
 
     ```text
     leaf: manifest created
@@ -132,57 +123,86 @@ mutations. QA-01e and QA-01f performed none of these live steps.
     leaf: bind verified
     leaf: delivery_zones exact insert receipt confirmed
     leaf: delivery_zones exact ID/marker reread verified
-    leaf: customers exact insert receipt confirmed
-    leaf: customers exact ID/marker reread verified
-    leaf: cleanup exact set/count verified (2)
+    leaf: cleanup exact set/count verified (1)
     leaf: inventory empty
     leaf: end verified
     leaf: owner/ID/version-checked Storage removal verified
     PASS: qa:leaf-smoke
     ```
 
-    Scope: one inactive, uniquely named/sluggified run-owned delivery zone using
-    the existing schema fee default; one run-owned customer after its safe phone
-    contract is resolved. Both use exact UUID receipts and notes=run marker.
-    One JSON qa_owned_cleanup request must confirm BOTH exact table/ID pairs,
-    count=2 and each deleted count=1. Inventory means the durable local fixture
-    journal, not the product inventory table. No orders, media or profiles.
+    The name is `QA TEST ONLY <run marker>`; the slug is the lowercased run
+    marker with its colon replaced by a hyphen. The insert helper supplies a
+    fresh UUID and `notes=<run marker>`. Only `active=false` overrides a
+    schema default; fee, free-delivery, priority and timestamps use defaults.
+    Both insert response and exact-ID reread must confirm the inactive flag,
+    expected name/slug and marker. Cleanup sends one JSON `qa_owned_cleanup`
+    request for exactly that confirmed table/ID, total count=1, deleted count=1.
+    Inventory means the durable local fixture journal, not product inventory.
 
-    Products are OUT of this first scenario: no automatic dependency cleanup is
-    authorised by BE-09. No product insert or child discovery is performed, and
-    this checkpoint does not claim a deployed trigger/dependency audit. Any
-    unexpected dependency must be refused by the existing server cleanup
-    contract; a fake dependency refusal proves the client stops, not the SQL.
+    **Why the zone cannot be offered at checkout while inactive (source review):**
+    - `supabase/migrations/20260909090300_customers_and_delivery.sql:68`
+      defines the unique slug; :69 the unique name; :71-75 the defaults;
+      :74 defines `active`, and :76 supplies `notes`. The schema alone does
+      NOT enforce checkout exclusion.
+    - `src/lib/commerce/checkout.ts:180` explicitly filters `active=true`.
+    - `supabase/migrations/20260909130100_rls_policies.sql:474-476`
+      limits public zone reads with `using (active)`.
+    - `supabase/migrations/20260909140000_commerce.sql:225` rejects an inactive
+      zone in quotes; :303-304 rejects it during placement. The keyed wrapper
+      in `supabase/migrations/20261209121000_checkout_attempts.sql:175` calls
+      the same private placement function. Staff may still see inactive zones
+      in admin; that does not make them checkout choices.
 
-    STOP on a missing/out-of-order success line, any BLOCKED/nonzero exit,
-    missing/mismatched insert ID or marker, unreadable/changed reread, unexpected
-    dependency, partial/extra/duplicate/foreign deletion, nonnumeric/mismatched
-    count, ambiguous reply, nonempty inventory, unverified end, changed Storage
-    owner/ID/version or removal failure. No retry, fallback cleanup, upsert,
-    dependency adoption or release on failure. No new work after ending begins.
-    A failure after verified end can retain only Storage: never claim the DB
-    lease is still active then. Ambiguous removal may already have removed it.
+    STOP on any BLOCKED/nonzero exit, missing/out-of-order output, unexpected
+    fixture/table, unconfirmed insert ID/marker, active or changed zone,
+    unreadable/mismatched reread, unexpected dependency, partial/extra/duplicate/
+    foreign deletion, wrong or nonnumeric count, ambiguous reply, nonempty
+    journal inventory, unverified end or changed Storage owner/ID/version.
+    Removal failure is STOP. No retries, fallback cleanup, upserts, dependency
+    adoption or release on failure; no new work after ending begins.
+    After verified end, a failure can retain only Storage; do not claim the DB
+    lease remains active then. Ambiguous removal can have an unknown outcome.
+    Product dependencies and all other refusal-matrix exclusions stay blocked.
 
-## QA-01f offline checkpoint
+### Deferred: test customers
 
-- Adapter checkpoint: `7120b2d`; based on clean `2cb3a011c949b4f2a15f2bc7f0a293b850d2e14e`.
-- `tests/qa/leaf-smoke.test.mjs` exercises the real JS session, concrete insert
-  helper, JSON cleanup validator, durable journal and Storage ownership checks
-  against isolated fakes. Its `FAKE-NOT-A-PHONE:<runId>` value is deliberately
-  invalid and exists ONLY in tests. It is not a reserved live phone range.
-- Tests cover the complete fake success order plus insert/read/cleanup/end
-  ambiguity, ID/marker mismatch, dependency refusal, partial/duplicate/foreign/
-  extra deletions, count mismatches, retained leases and no retry.
-- The one-line gate removal is exercised only on an in-memory policy module.
-  The committed entry remains present.
-- Verification on this checkpoint: `node --test tests/qa/*.test.mjs` 86/86;
-  `npm test` 563/563 across 43 files; `npm run typecheck`, `npm run lint` and
-  `git diff --check` passed. No Supabase requests, service key, SQL execution,
-  browser screenshots or authenticated live checks were used.
-- QA-01f is incomplete pending the phone/schema decision. Next useful action:
-  Lead/Backend define an explicitly reserved synthetic customer identifier
-  supported by a reviewed development-only contract. Do not weaken production
-  customer validation or silently turn this into a real-mobile fixture.
+The Owner must supply a number the Owner's business actually controls through
+Granular's project-scoped Vault under **QA_TEST_CUSTOMER_PHONE**. Never choose,
+guess, hard-code, commit, print or paste a phone number into this checklist.
+A separate Lead-reviewed code change must explicitly select
+`plan: "zone-and-customer"`; setting the Vault variable alone cannot enable it.
+The planner requires a string matching the schema regex
+`^\+255[67][0-9]{8}$` at
+`supabase/migrations/20260909090300_customers_and_delivery.sql:26` and exactly
+13 characters. Missing/malformed input throws
+`BLOCKED: leaf.test-phone-contract-unresolved` before any fixture insert.
+Format validation is not proof of ownership; Owner confirmation is required.
+Insert-only creation still refuses an existing customer rather than adopting it.
+
+Only `customer-phone` status `present` or `absent` may enter the local journal;
+the value never enters logs, journals or manifests. Zone-only does not read it
+or create that event. Customer success with an Owner-supplied number remains
+deferred, not part of QA-01g's test evidence.
+
+## QA-01g offline checkpoint
+
+- Started from clean `6276e2e` (reviewed QA-01f checkpoint).
+- Step 1: `65a9437`, zone-only default and deferred customer presence journaling.
+- Step 2: `68d007d`, inactive-zone confirmation/reread and source citations.
+- Step 3: `963ed60`, fake lifecycle, refusal and privacy tests.
+- Changed: `scripts/lib/leaf-smoke.mjs`, `scripts/lib/run-journal.mjs`,
+  `tests/qa/leaf-smoke.test.mjs` and this checklist.
+- QA-01f's unresolved phone dependency is superseded for the first run by the
+  Lead's zone-only decision. Its earlier test counts are historical.
+- Fresh verification on the step-3 code candidate: `node --test tests/qa/*.test.mjs`
+  **94/94**; `npm test` **563/563** across 43 files; `npm run typecheck`,
+  `npm run lint` and `git diff --check` passed. Step 4 changes documentation only.
+- No Supabase calls, service key, SQL execution, browser screenshots or
+  authenticated live checks. Fake tests exercise the real JS session, concrete
+  insert helper, cleanup response validator, durable journal and Storage checks.
+  Dependency refusal is simulated; deployed database behavior is not proven.
+- Next useful action: Lead reviews this candidate and separately decides whether
+  prerequisites permit removing the single blocked gate entry.
 
 ## Refusal matrix remains binding
 
