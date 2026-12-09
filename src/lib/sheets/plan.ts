@@ -25,7 +25,7 @@
 
 import { decideSync, fingerprint, type FieldConflict, type SyncStateRecord } from "@/lib/domain/sync";
 import { BIDIRECTIONAL_FIELDS, checkHeaders, type CatalogueFields } from "./columns";
-import { parseSheet, type ParsedSheet, type RowIssue, type SheetSnapshot } from "./rows";
+import { parseSheet, type ParsedSheet, type RowIssue, type SheetSnapshot, type ReferenceFields } from "./rows";
 
 /* ------------------------------------------------------------ the inputs */
 
@@ -34,6 +34,7 @@ export interface DbProduct {
   readonly id: string;
   readonly sku: string;
   readonly fields: CatalogueFields;
+  readonly content?: readonly { locale: string; description: string | null; updated_at: string }[];
   /** Reporting values written back into the Sheet. Never read as input. */
   readonly report: {
     readonly availableStock: number;
@@ -88,12 +89,30 @@ export interface NewProduct {
   readonly sku: string;
   readonly row: number;
   readonly fields: CatalogueFields;
-  readonly reference: { readonly familyCode: string | null; readonly supplierName: string | null };
+  readonly reference: ReferenceFields;
 }
 
 export interface MissingFromSheet {
   readonly sku: string;
   readonly productId: string;
+}
+
+export interface SwDescriptionChange {
+  readonly sku: string;
+  readonly row: number;
+  readonly productId: string;
+  readonly description: string;
+  readonly before: string | null;
+}
+
+export function descriptionWarnings(products: readonly DbProduct[]): string[] {
+  return products.flatMap(product => {
+    const en = product.content?.find(row => row.locale === "en");
+    const sw = product.content?.find(row => row.locale === "sw");
+    return en?.description?.trim() && sw?.description?.trim()
+      && Date.parse(sw.updated_at) < Date.parse(en.updated_at)
+      ? [`Kiswahili description older than English: ${product.sku}`] : [];
+  });
 }
 
 export interface SyncPlan {
@@ -104,6 +123,8 @@ export interface SyncPlan {
   readonly sheetRowsSeen: number;
   readonly dbRowsSeen: number;
   readonly toDatabase: SheetToDbChange[];
+  readonly swDescriptions: SwDescriptionChange[];
+  readonly descriptionWarnings: string[];
   readonly toSheet: DbToSheetChange[];
   readonly conflicts: PlannedConflict[];
   readonly newProducts: NewProduct[];
@@ -193,6 +214,8 @@ export function planSync(input: PlanInput): SyncPlan {
     sheetRowsSeen: input.snapshot.rows.length,
     dbRowsSeen: input.products.length,
     toDatabase: [] as SheetToDbChange[],
+    swDescriptions: [] as SwDescriptionChange[],
+    descriptionWarnings: descriptionWarnings(input.products),
     toSheet: [] as DbToSheetChange[],
     conflicts: [] as PlannedConflict[],
     newProducts: [] as NewProduct[],
@@ -352,6 +375,15 @@ export function planSync(input: PlanInput): SyncPlan {
       else if (dbChanged && !sheetChanged) dbWon.push(field);
     }
 
+    // Sheet-only: no bidirectional fingerprint/base and no write-back.
+    // Missing/empty cells are NOT deletion instructions. Compare even on echoes.
+    const sw = row.reference.descriptionSw;
+    const currentSw = product.content?.find(c => c.locale === "sw")?.description ?? null;
+    const swChanged = !!sw && differ(sw, currentSw);
+    if (swChanged) plan.swDescriptions.push({
+      sku: row.sku, row: row.row, productId: product.id, description: sw, before: currentSw,
+    });
+
     if (changed.length > 0) {
       const changes: Partial<CatalogueFields> = {};
       for (const field of changed) {
@@ -409,7 +441,7 @@ export function planSync(input: PlanInput): SyncPlan {
       });
     }
 
-    if (changed.length === 0 && dbWon.length === 0) plan.unchanged += 1;
+    if (changed.length === 0 && dbWon.length === 0 && !swChanged) plan.unchanged += 1;
   }
 
   // Section 9. A product that has left the sheet is REPORTED. It is not

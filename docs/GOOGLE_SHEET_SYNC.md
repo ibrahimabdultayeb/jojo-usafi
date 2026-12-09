@@ -34,7 +34,7 @@ nothing operational.
 
 ## Field authority
 
-Every one of the Product Master's 39 columns is classified in
+The Product Master's 39 original columns and optional DESCRIPTION SW are classified in
 [`src/lib/sheets/columns.ts`](../src/lib/sheets/columns.ts), which is the authority — this
 table is rendered from it. **A column that file does not name stops the whole run**, rather
 than being guessed at: a column nobody classified is a column nobody decided the safety of.
@@ -703,3 +703,34 @@ gitignored; `.env.example` holds names and placeholders only.
 - **Media.** Images stay matched on exact SKU in Supabase Storage. A Sheet image URL never
   becomes a product photograph — the workflow for changing a photo is a separate, deliberate
   build.
+
+## Optional Kiswahili descriptions (BE-12, authored 9 December 2026)
+
+The Owner approved the optional header `DESCRIPTION SW` (CONTENT-04 Q3).
+This implementation has offline evidence only; it does not establish that the
+column was added to the live Sheet or that translated content was approved.
+
+- `DESCRIPTION` retains its English bidirectional behavior. `DESCRIPTION SW`
+  is Sheet-owned, never written back and never automatically appended.
+  A Sheet without it remains valid and retains its English fingerprints/bases.
+- Non-empty SW text is compared with the stored SW description, then written
+  only to that product's `sw` content row. The row's `name` is the product's
+  English `display_name` placeholder, including when an existing SW row changes.
+  New products use the same writer and remain drafts.
+- **Missing, empty and whitespace-only SW cells leave stored SW text untouched.**
+  They are not delete instructions. Clearing a translation requires a separate,
+  explicitly approved data operation; this sync supplies no clear command.
+- Invalid/duplicate rows and unresolved conflicts still hold the entire row.
+  Restricted runs must explicitly allow `descriptionSw`; allowing
+  `description` alone does not grant SW writes.
+- The run report includes `Kiswahili description older than English: <SKU>`
+  when both descriptions exist and SW's `updated_at` is earlier than EN's.
+  Dry runs use their read snapshot. Apply runs refresh persisted timestamps
+  after relevant writes. This is a review prompt, not an approval or deletion.
+  Timestamps belong to the whole content row, so unrelated edits can affect them.
+- Content writes are locale-scoped and failures are reported, not silently
+  counted as applied. SW changes have their own before/after sync events.
+
+Only reviewed, human-written descriptions belong in synced columns. Storefront
+reading remains deferred until the Owner approves Content's drafts and the
+EP10-A02 rewrite reaches the data; BE-12 does not change that gate.

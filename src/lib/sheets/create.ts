@@ -2,6 +2,7 @@ import "server-only";
 
 import { getServiceRoleSupabase } from "@/lib/supabase/admin";
 import type { NewProduct } from "./plan";
+import { writeDescription } from "./descriptions";
 
 /**
  * Creating a product the Sheet knows about and the shop does not.
@@ -246,13 +247,15 @@ async function createOne(
     return refuse(`It was added, but its stock record failed: ${stockError.message}`);
   }
 
-  if (fields.description) {
-    await db.from("product_content").insert({
-      product_id: data.id,
-      locale: "en",
-      name: fields.displayName,
-      description: fields.description,
-    });
+  try {
+    if (fields.description) {
+      await writeDescription(db, data.id, sku, fields.description, "en", fields.displayName);
+    }
+    if (reference.descriptionSw?.trim()) {
+      await writeDescription(db, data.id, sku, reference.descriptionSw, "sw", fields.displayName);
+    }
+  } catch (error) {
+    return refuse(`It was added, but its description failed: ${error instanceof Error ? error.message : "unknown error"}`);
   }
 
   return {

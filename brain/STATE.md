@@ -203,3 +203,10 @@ Inputs the first serialized database run still needs (bundle, asked once):
 possibly a Supabase CLI link for SQL cleanup (QA-01c decides); designated
 development Manager/Order-staff QA identities (run-created by the harness where
 possible). Owner decisions Q1–Q4 from CONTENT-01 remain open.
+
+## BE-12 authored checkpoint
+
+Backend branch: BE-11 b94132b followed by BE-12 optional DESCRIPTION SW support.
+Offline evidence: typecheck/lint, 617 tests and static schema check passed.
+No live writes, SQL execution or storefront wiring. See
+[BE-12 handoff](../docs/qa/BE-12-report.md) for scope, limits and review next steps.

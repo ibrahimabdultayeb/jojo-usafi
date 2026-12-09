@@ -5,8 +5,9 @@ import { fingerprint, idempotencyKey, type SyncStateRecord } from "@/lib/domain/
 import { GoogleUnavailable, googleSheetGateway, googleStatus, type SheetGateway } from "./google";
 import { KNOWN_HEADERS, type CatalogueFields } from "./columns";
 import { toSnapshot, type SheetSnapshot } from "./rows";
-import { planSync, reportCells, sheetCellsFor, type DbProduct, type SyncPlan } from "./plan";
+import { planSync, descriptionWarnings, reportCells, sheetCellsFor, type DbProduct, type SyncPlan } from "./plan";
 import { createNewProducts } from "./create";
+import { writeDescription } from "./descriptions";
 
 /**
  * One synchronisation run, start to finish.
@@ -50,7 +51,7 @@ export interface RunOptions {
    * what was APPLIED. The held difference stays a difference, so it keeps being
    * offered rather than quietly disappearing.
    */
-  readonly applyFields?: readonly (keyof CatalogueFields)[];
+  readonly applyFields?: readonly (keyof CatalogueFields | "descriptionSw")[];
   /**
    * Create products for SKUs the shop has never seen. Off by default: a new
    * product is a catalogue decision, and a sync that quietly invents them is a
@@ -90,11 +91,11 @@ const PRODUCT_SELECT = `
   brands ( name ), categories ( name ),
   inventory ( available ),
   product_media ( role ),
-  product_content ( locale, description )
+  product_content ( locale, description, updated_at )
 `;
 
 /** The catalogue as the comparison needs it, plus the reporting figures. */
-async function loadProducts(db: Service): Promise<DbProduct[]> {
+export async function loadProducts(db: Service): Promise<DbProduct[]> {
   const { data, error } = await db.from("products").select(PRODUCT_SELECT).order("sku");
   if (error) throw new Error(`Could not read the catalogue: ${error.message}`);
 
@@ -107,6 +108,7 @@ async function loadProducts(db: Service): Promise<DbProduct[]> {
     const content = (Array.isArray(row.product_content) ? row.product_content : []) as {
       locale: string;
       description: string | null;
+      updated_at: string;
     }[];
 
     const hasImage = media.some((m) => m.role === "primary");
@@ -121,6 +123,7 @@ async function loadProducts(db: Service): Promise<DbProduct[]> {
     return {
       id: row.id,
       sku: row.sku,
+      content,
       fields: {
         displayName: row.display_name,
         variantLabel: row.variant_label,
@@ -372,6 +375,7 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
   /* ----------------------------------------------------------- apply */
 
   let applied = 0;
+  const appliedSkus = new Set<string>();
   let failures = 0;
   const notes: string[] = [];
 
@@ -404,18 +408,27 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
   }
 
   // Everything downstream — the agreement included — sees only what was applied.
-  const effective: SyncPlan = { ...plan, toDatabase: toApply };
+  let effective: SyncPlan = { ...plan, toDatabase: toApply };
 
   for (const change of toApply) {
     const patch = toColumnPatch(change.changes);
-    const { error } = await db
-      .from("products")
-      .update(patch.columns as never)
-      .eq("id", change.productId);
+    let problem: string | null = null;
+    try {
+      if (Object.keys(patch.columns).length > 0) {
+        const { error } = await db.from("products")
+          .update(patch.columns as never).eq("id", change.productId);
+        if (error) throw new Error(error.message);
+      }
+      if (patch.description !== undefined) {
+        await writeDescription(db, change.productId, change.sku, patch.description, "en");
+      }
+    } catch (error) {
+      problem = error instanceof Error ? error.message : "Description update failed.";
+    }
 
-    if (error) {
+    if (problem) {
       failures += 1;
-      notes.push(`${change.sku} could not be updated: ${error.message}`);
+      notes.push(`${change.sku} could not be updated: ${problem}`);
       await recordEvent(db, jobId, {
         sku: change.sku,
         row: change.row,
@@ -424,16 +437,13 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
         status: "failed",
         fields: change.changes,
         fingerprintValue: change.fingerprint,
-        errorMessage: error.message,
+        errorMessage: problem,
       });
       continue;
     }
 
-    if (patch.description !== undefined) {
-      await writeDescription(db, change.productId, change.sku, patch.description);
-    }
-
     applied += 1;
+    appliedSkus.add(change.sku);
     await recordEvent(db, jobId, {
       sku: change.sku,
       row: change.row,
@@ -446,11 +456,42 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
     });
   }
 
+  // SW remains outside the English agreement/fingerprint. Retry compares the
+  // actual SW row, and a restricted run must explicitly allow descriptionSw.
+  for (const change of plan.swDescriptions) {
+    if (allowed && !allowed.has("descriptionSw")) {
+      notes.push(`${change.sku}: Kiswahili description held by the field restriction.`);
+      continue;
+    }
+    let problem: string | null = null;
+    try {
+      await writeDescription(db, change.productId, change.sku, change.description, "sw");
+      if (!appliedSkus.has(change.sku)) applied += 1;
+      appliedSkus.add(change.sku);
+    } catch (error) {
+      problem = error instanceof Error ? error.message : "Description update failed.";
+      failures += 1;
+      notes.push(`${change.sku}: Kiswahili description failed: ${problem}`);
+    }
+    await recordEvent(db, jobId, {
+      sku: change.sku, row: change.row, operation: "update",
+      direction: "sheet_to_db", status: problem ? "failed" : "applied",
+      fields: { descriptionSw: change.description },
+      before: { ...products.find(p => p.id === change.productId)!.fields, descriptionSw: change.before },
+      fingerprintValue: fingerprint({ descriptionSw: change.description }),
+      errorMessage: problem ?? undefined,
+    });
+  }
+
   /* ---------------------------------------------------- new products */
 
   let created = 0;
   if (options.createNew && plan.newProducts.length > 0) {
-    const outcomes = await createNewProducts(db, plan.newProducts);
+    const candidates = allowed && !allowed.has("descriptionSw")
+      ? plan.newProducts.map(candidate => ({
+        ...candidate, reference: { ...candidate.reference, descriptionSw: undefined },
+      })) : plan.newProducts;
+    const outcomes = await createNewProducts(db, candidates);
 
     for (const outcome of outcomes) {
       if (outcome.ok) {
@@ -465,6 +506,7 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
           fingerprintValue: fingerprint({ sku: outcome.sku, created: true }),
         });
       } else {
+        failures += 1;
         notes.push(`${outcome.sku}: ${outcome.problem}`);
         await recordEvent(db, jobId, {
           sku: outcome.sku,
@@ -593,8 +635,21 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
   */
   const sheetIsBehind = headersFailed ?? sheetWriteFailed;
 
-  if (!sheetIsBehind) {
+  if (!sheetIsBehind && failures === 0) {
     await recordAgreement(db, jobId, effective, products);
+  }
+
+  // Use persisted timestamps after this run, including EN-only edits that make
+  // unchanged SW stale. Dry runs above report the initial read instead.
+  if ((appliedSkus.size > 0 || created > 0) &&
+      (plan.swDescriptions.length > 0 || plan.newProducts.some(p => p.reference.descriptionSw)
+        || products.some(p => p.content?.some(c => c.locale === "sw" && c.description?.trim())))) {
+    try {
+      effective = { ...effective, descriptionWarnings: descriptionWarnings(await loadProducts(db)) };
+    } catch (error) {
+      failures += 1;
+      notes.push(`Could not refresh description timestamps: ${error instanceof Error ? error.message : "unknown error"}`);
+    }
   }
 
   const failedOverall = failures > 0 || sheetIsBehind !== null;
@@ -657,42 +712,6 @@ function toColumnPatch(changes: Partial<CatalogueFields>): {
   return description === undefined ? { columns } : { columns, description };
 }
 
-async function writeDescription(
-  db: Service,
-  productId: string,
-  sku: string,
-  description: string | null,
-): Promise<void> {
-  const { data: existing } = await db
-    .from("product_content")
-    .select("product_id")
-    .eq("product_id", productId)
-    .eq("locale", "en")
-    .maybeSingle();
-
-  if (existing) {
-    await db
-      .from("product_content")
-      .update({ description })
-      .eq("product_id", productId)
-      .eq("locale", "en");
-    return;
-  }
-
-  const { data: product } = await db
-    .from("products")
-    .select("display_name")
-    .eq("id", productId)
-    .single();
-
-  await db.from("product_content").insert({
-    product_id: productId,
-    locale: "en",
-    name: product?.display_name ?? sku,
-    description,
-  });
-}
-
 /* ---------------------------------------------------------------- audit */
 
 interface EventInput {
@@ -702,7 +721,7 @@ interface EventInput {
   direction: "sheet_to_db" | "db_to_sheet";
   status: "applied" | "failed" | "conflict" | "skipped_echo" | "pending";
   fields: Record<string, unknown>;
-  before?: CatalogueFields;
+  before?: CatalogueFields & { descriptionSw?: string | null };
   fingerprintValue: string;
   errorMessage?: string;
 }
@@ -974,21 +993,22 @@ function failed(headline: string, detail: string[], dryRun: boolean, jobId: stri
 }
 
 /** The outcome in the words an operator would use. Never JSON, never a count of rows "processed". */
-function describe(
+export function describe(
   plan: SyncPlan,
   dryRun: boolean,
   jobId: string | null,
   sheetWriteFailed: string | null,
   applied?: { applied: number; sheetCellsWritten: number; notes: string[]; failures: number },
 ): RunReport {
-  const detail: string[] = [];
+  const detail: string[] = [...plan.descriptionWarnings];
+  const plannedProducts = new Set([...plan.toDatabase, ...plan.swDescriptions].map(c => c.sku)).size;
   const products = (n: number) => `${n} ${n === 1 ? "product" : "products"}`;
 
   if (dryRun) {
     detail.push(
-      plan.toDatabase.length === 0
+      plannedProducts === 0
         ? "Nothing in the sheet needs to come across."
-        : `${products(plan.toDatabase.length)} would be updated from the sheet.`,
+        : `${products(plannedProducts)} would be updated from the sheet.`,
     );
     if (plan.toSheet.length > 0) detail.push(`${products(plan.toSheet.length)} would be updated in the sheet.`);
   } else {
@@ -1033,7 +1053,7 @@ function describe(
     detail,
     sheetRowsSeen: plan.sheetRowsSeen,
     dbRowsSeen: plan.dbRowsSeen,
-    toDatabase: applied?.applied ?? plan.toDatabase.length,
+    toDatabase: applied?.applied ?? plannedProducts,
     toSheet: plan.toSheet.length,
     unchanged: plan.unchanged,
     echoes: plan.echoes,
