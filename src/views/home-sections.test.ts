@@ -164,3 +164,38 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
     });
   }
 });
+
+describe.each(["en", "sw"] as const)("footer labels and Owner ordering %s", locale => {
+  it("places Kitchen and omits Vehicle care until it has public products", async () => {
+    const categories = [
+      { id: "laundry", slug: "laundry-care", name: "Old laundry" },
+      { id: "vehicle", slug: "vehicle-care", name: "Old vehicle" },
+    ];
+    let publicVehicle = false;
+    const footer = loadSource("src/components/layout/Footer.tsx", {
+      ...common,
+      "./Logo": { Logo: () => null },
+      "./ShowroomMotion": { MotionPreference: () => null },
+      "@/lib/i18n": { fill, getDictionary, localePath },
+      "@/components/home/showroom-copy": { showroomCopy },
+      "@/lib/catalogue/collections": { hasKitchenCollection: () => true },
+      "@/lib/catalogue/queries": { getCatalogue: async () => ({
+        categories, brands: [], products: publicVehicle ? [{ categoryId: "vehicle" }] : [],
+      }) },
+      "@/lib/site-content": { getSiteContent: async () => ({
+        categoryOrder: ["vehicle-care", "kitchen", "laundry-care"],
+      }) },
+    });
+    const render = async () => renderToStaticMarkup(await footer.Footer({ locale }));
+    const without = await render();
+    expect(without).not.toContain("?category=vehicle-care");
+    expect(without).toContain(categoryLabel(categories[0], locale));
+    expect(without.indexOf("?need=kitchen")).toBeLessThan(without.indexOf("?category=laundry-care"));
+    publicVehicle = true;
+    const withVehicle = await render();
+    expect(withVehicle).toContain(categoryLabel(categories[1], locale));
+    expect(withVehicle.indexOf("?category=vehicle-care")).toBeLessThan(withVehicle.indexOf("?need=kitchen"));
+    expect(withVehicle).not.toContain("Old vehicle");
+    expect(withVehicle).not.toContain("Old laundry");
+  });
+});
