@@ -1,0 +1,5 @@
+
+> jojo-usafi@0.1.0 i18n:check
+> node scripts/i18n-check.mjs
+
+i18n check passed — 380 keys (dictionaries 325, showroom 48, badges 2, categories 5), en + sw in sync.

@@ -1,0 +1,37 @@
+[
+  {
+    "command": "npm run lint",
+    "exit": 0,
+    "log": "docs/qa/AP-04/gate-1.log"
+  },
+  {
+    "command": "npx tsc --noEmit -p .",
+    "exit": 0,
+    "log": "docs/qa/AP-04/gate-2.log"
+  },
+  {
+    "command": "npx vitest run",
+    "exit": 0,
+    "log": "docs/qa/AP-04/gate-3.log"
+  },
+  {
+    "command": "npm run i18n:check",
+    "exit": 0,
+    "log": "docs/qa/AP-04/gate-4.log"
+  },
+  {
+    "command": "git diff --check",
+    "exit": 0,
+    "log": "docs/qa/AP-04/gate-5.log"
+  },
+  {
+    "command": "node docs/qa/AP-04/protected.mjs verify",
+    "exit": 0,
+    "log": "docs/qa/AP-04/gate-6.log"
+  },
+  {
+    "command": "node docs/qa/SEO-03/check.mjs",
+    "exit": 0,
+    "log": "docs/qa/AP-04/gate-7.log"
+  }
+]

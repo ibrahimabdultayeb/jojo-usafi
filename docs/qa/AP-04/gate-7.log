@@ -1,0 +1,12 @@
+browser /product/seo03-missing-1796858212127-browser 404 Product JSON-LD=false PASS
+browser /product/multix-multipurpose-detergent-lemon-fresh-5lt 200 Product JSON-LD=true PASS
+browser /sw/product/seo03-missing-1796858212127-browser 404 Product JSON-LD=false PASS
+browser /sw/product/multix-multipurpose-detergent-lemon-fresh-5lt 200 Product JSON-LD=true PASS
+Googlebot /product/seo03-missing-1796858212127-Googlebot 404 Product JSON-LD=false PASS
+Googlebot /product/multix-multipurpose-detergent-lemon-fresh-5lt 200 Product JSON-LD=true PASS
+Googlebot /sw/product/seo03-missing-1796858212127-Googlebot 404 Product JSON-LD=false PASS
+Googlebot /sw/product/multix-multipurpose-detergent-lemon-fresh-5lt 200 Product JSON-LD=true PASS
+/ 200 rendered h1 PASS
+/sw 200 rendered h1 PASS
+/shop 200 rendered h1 PASS
+/sw/shop 200 rendered h1 PASS
