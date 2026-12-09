@@ -22,7 +22,7 @@ export async function writeReport(r,out) {
     grouped.get(key).count++;
   }
   const issues=[...grouped.values()].sort((a,b)=>a.flag.localeCompare(b.flag)||a.a.flow.localeCompare(b.a.flow)).slice(0,18);
-  const fix=(flag,a)=>a.flow==='404'?'Add root-level localized not-found handling with storefront shell and a working shop recovery link (UI-16).':a.action==='open header cart'?'Ignore the opening double-click on the modal backdrop (check pointerdown target or event detail); keep the drawer open after rapid activation.':flag.includes('loader')?'Tie progress to pending state, centre in its host and clear on completion/cancellation.':
+  const fix=(flag)=>flag.includes('loader')?'Tie progress to pending state, centre in its host and clear on completion/cancellation.':
     flag.includes('CLS')?'Reserve loaded/empty content dimensions and scrollbar space; inspect layout-shift sources.':
     flag.includes('focus')?'Trap focus on open and restore the opener after close.':
     flag.includes('scroll')?'Preserve scroll during in-place changes; restore history positions.':
@@ -36,9 +36,9 @@ export async function writeReport(r,out) {
     'cart edit':'Empty/full cart, quantity, removal and drawer keyboard/close exercised.',
     'checkout form':'Fields, delivery/payment and quote tested; final submit never activated.',
     'language switch':'Gate and EN/SW switching preserve route, query and cart.',
-    'navigation and back':'Back/Forward work; rapid cart activation needs review.',
+    'navigation and back':rows.filter(a=>a.flow==='navigation and back'&&!a.passed).length+' failed assertions.',
     'search/filter/sort':'All category choices, sort options and filtered-empty search exercised.',
-    '404':'Unknown route recovery checked; '+(r.ratings.find(x=>x.flow==='404').p1?'missing shop link -> UI-16.':'recovery available.'),
+    '404':'Unknown route recovery checked; '+rows.filter(a=>a.flow==='404'&&!a.passed).length+' failed assertions.',
     'track order':'Read-only invalid-phone and unknown-order states; real-order success not tested.'
   };
   const headerCart=rows.filter(a=>a.action==='open header cart');
@@ -47,7 +47,7 @@ export async function writeReport(r,out) {
     '# QA-02 - storefront interaction sweep',
     '',
     'Run: '+r.timestamp+'; source '+r.commit.slice(0,12)+'. Chromium, production build, signed out; '+r.locales.join('/')+' at '+r.widths.join('/')+' CSS px.',
-    'Overall: **'+r.overall+'/10** (mechanical first-round rating, not release approval). '+rows.length+' measured actions; '+r.inventory.length+' inventories; '+r.links.length+' unique public link GET checks.',
+    'Overall: **'+r.overall+'/10** (mechanical rating, not release approval). '+rows.length+' measured actions; '+r.inventory.length+' inventories; '+r.links.length+' unique public link GET checks.',
     'Safety: '+r.safety+' Quote reads: '+r.allowedQuoteReads+'; tracking reads: '+r.allowedTrackingReads+'; blocked requests: '+r.blocked.length+' (includes intentional guard probes).',
     'Development catalogue: dyjhacbbedytcstxxjzl; no fixtures inserted, database mutations, deployments or authenticated sessions.',
     '',
@@ -58,7 +58,7 @@ export async function writeReport(r,out) {
     'Ratings: start at 10; subtract 4 for any P1 and 2 for any P2 in the flow; tracking capped at 8 because real-order success is not tested (6 if read-action allowlist fails). Automated flags require triage, especially timing and harness selector failures.',
     '',
     '## Prioritised observations',
-    ...issues.map(({a,flag,count},i)=>'- **'+(i+1)+'. '+flag+(a.flow==='404'?' -> UI-16':'')+'** ('+count+' observations). Reproduce: '+a.locale+', '+a.width+'px; open \u0060'+a.before?.url+'\u0060; '+a.action+(a.action==='open header cart'?' with two clicks 60ms apart':'')+'. Actual: '+((a.flow==='404'&&flag.startsWith('P1')?'Generic 404 has no shop recovery link. ':a.action==='open header cart'&&flag.startsWith('P1')?'Drawer closed after rapid double activation. ':'')+(a.exception?.split('\n')[0]||('feedback '+a.firstFeedbackMs+'ms, completion '+a.completionMs+'ms, CLS '+a.cls.toFixed(3)+(flag.includes('off-centre')?', button-centre offsets '+JSON.stringify(a.loaderSamples.flatMap(x=>x.loaders).filter(l=>l.hostTag==='BUTTON').slice(0,1).map(l=>l.contentOffset)):'' )))).replaceAll('\n',' ').replaceAll('|','/')+'. Likely: \u0060'+files[a.flow]+'\u0060. Fix: '+fix(flag,a)+' Evidence: action '+a.id+'.'),
+    ...issues.map(({a,flag,count},i)=>'- **'+(i+1)+'. '+flag+(a.flow==='404'?' -> UI-16':'')+'** ('+count+' observations). Reproduce: '+a.locale+', '+a.width+'px; open \u0060'+a.before?.url+'\u0060; '+a.action+(a.action==='open header cart'?' with two clicks 60ms apart':'')+'. Actual: '+JSON.stringify({expected:a.expected,passed:a.passed,exception:a.exception,url:a.actual?.url,dialog:a.actual?.dialog,firstFeedbackMs:a.firstFeedbackMs,medianFeedbackMs:a.medianFeedbackMs,feedbackSamplesMs:a.feedbackSamplesMs,completionMs:a.completionMs,cls:a.cls,overflow:a.actual?.horizontalOverflow,loaders:a.stuckLoaders}).replaceAll('\n',' ').replaceAll('|','/')+'. Likely: \u0060'+files[a.flow]+'\u0060. Fix: '+fix(flag,a)+' Evidence: action '+a.id+'.'),
     ...(issues.length?[]:['- No automatic issue flags. This does not cover skipped controls.']),
     '',
     '## Coverage and evidence limits',
@@ -84,3 +84,4 @@ export async function writeReport(r,out) {
   ];
   await writeFile(resolve(out,'REPORT.md'),lines.join('\n')+'\n');
 }
+
