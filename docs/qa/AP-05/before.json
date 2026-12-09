@@ -1,0 +1,4900 @@
+{
+  "phase": "before",
+  "commit": "33e102c9a94a5f1ab13a380925c391a50e23f684",
+  "cases": [
+    {
+      "run": 1,
+      "width": 390,
+      "locale": "en",
+      "journey": "shop",
+      "route": "/shop?category=vehicle-care",
+      "shifts": [
+        {
+          "value": 0.000041430931465653694,
+          "time": 183,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Washroom",
+              "previous": {
+                "x": 342.71875,
+                "y": 307,
+                "width": 20.28125,
+                "height": 44,
+                "top": 307,
+                "right": 363,
+                "bottom": 351,
+                "left": 342.71875
+              },
+              "current": {
+                "x": 347.859375,
+                "y": 307,
+                "width": 15.140625,
+                "height": 44,
+                "top": 307,
+                "right": 363,
+                "bottom": 351,
+                "left": 347.859375
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000041430931465653694,
+      "qaSum": 0.000041430931465653694,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Vehicle care"
+    },
+    {
+      "run": 1,
+      "width": 390,
+      "locale": "en",
+      "journey": "shop",
+      "route": "/shop",
+      "shifts": [
+        {
+          "value": 0.003875783475783476,
+          "time": 234.80000001192093,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "ARTICLE",
+              "classes": "group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-white shadow-[0_8px_30px_rgb(0_0_0/0.08)] transition-shadow duration-300 hover:shadow-2xl",
+              "text": "Best SellerMultix5LTMultipurpose Detergent Orange FreshTSh 42,000",
+              "previous": {
+                "x": 148.5,
+                "y": 844,
+                "width": 226.5,
+                "height": 56,
+                "top": 844,
+                "right": 375,
+                "bottom": 900,
+                "left": 148.5
+              },
+              "current": {
+                "x": 148.5,
+                "y": 880,
+                "width": 226.5,
+                "height": 20,
+                "top": 880,
+                "right": 375,
+                "bottom": 900,
+                "left": 148.5
+              }
+            },
+            {
+              "tag": "ARTICLE",
+              "classes": "group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-white shadow-[0_8px_30px_rgb(0_0_0/0.08)] transition-shadow duration-300 hover:shadow-2xl",
+              "text": "Best SellerMultix750MLMultipurpose Detergent Lime FreshTSh 12,000",
+              "previous": {
+                "x": 0,
+                "y": 844,
+                "width": 226.5,
+                "height": 56,
+                "top": 844,
+                "right": 226.5,
+                "bottom": 900,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 880,
+                "width": 226.5,
+                "height": 20,
+                "top": 880,
+                "right": 226.5,
+                "bottom": 900,
+                "left": 0
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "relative z-10 mt-auto flex flex-wrap items-center justify-between gap-2 pt-1",
+              "text": "TSh 11,400",
+              "previous": {
+                "x": 31,
+                "y": 805,
+                "width": 139.5,
+                "height": 54,
+                "top": 805,
+                "right": 170.5,
+                "bottom": 859,
+                "left": 31
+              },
+              "current": {
+                "x": 31,
+                "y": 841,
+                "width": 139.5,
+                "height": 54,
+                "top": 841,
+                "right": 170.5,
+                "bottom": 895,
+                "left": 31
+              }
+            },
+            {
+              "tag": "BUTTON",
+              "classes": "ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white shadow-sm transition-colors hover:bg-brand-600",
+              "text": "",
+              "previous": {
+                "x": 294,
+                "y": 805,
+                "width": 54,
+                "height": 54,
+                "top": 805,
+                "right": 348,
+                "bottom": 859,
+                "left": 294
+              },
+              "current": {
+                "x": 294,
+                "y": 841,
+                "width": 54,
+                "height": 54,
+                "top": 841,
+                "right": 348,
+                "bottom": 895,
+                "left": 294
+              }
+            },
+            {
+              "tag": "P",
+              "classes": "min-w-0 leading-none whitespace-nowrap",
+              "text": "TSh 41,600",
+              "previous": {
+                "x": 208.5,
+                "y": 817,
+                "width": 82.28125,
+                "height": 28,
+                "top": 817,
+                "right": 290.78125,
+                "bottom": 845,
+                "left": 208.5
+              },
+              "current": {
+                "x": 208.5,
+                "y": 809,
+                "width": 83.671875,
+                "height": 28,
+                "top": 809,
+                "right": 292.171875,
+                "bottom": 837,
+                "left": 208.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.003875783475783476,
+      "qaSum": 0.003875783475783476,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "All products"
+    },
+    {
+      "run": 1,
+      "width": 390,
+      "locale": "en",
+      "journey": "checkout",
+      "route": "/cart",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 93.8999999910593,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000022166528173472617,
+      "qaSum": 0.000022166528173472617,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Your cart"
+    },
+    {
+      "run": 1,
+      "width": 390,
+      "locale": "en",
+      "journey": "checkout",
+      "route": "/checkout",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 63.5,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        },
+        {
+          "value": 0.021992630579297245,
+          "time": 89.90000000596046,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "P",
+              "classes": "max-w-sm text-slate-600",
+              "text": "Add a few essentials and they will show up here.",
+              "previous": {
+                "x": 15,
+                "y": 228,
+                "width": 344,
+                "height": 40,
+                "top": 228,
+                "right": 359,
+                "bottom": 268,
+                "left": 15
+              },
+              "current": {
+                "x": 16,
+                "y": 366,
+                "width": 343,
+                "height": 48,
+                "top": 366,
+                "right": 359,
+                "bottom": 414,
+                "left": 16
+              }
+            },
+            {
+              "tag": "H1",
+              "classes": "font-display text-3xl font-bold text-slate-900",
+              "text": "Your cart is empty",
+              "previous": {
+                "x": 16,
+                "y": 190,
+                "width": 343,
+                "height": 32,
+                "top": 190,
+                "right": 359,
+                "bottom": 222,
+                "left": 16
+              },
+              "current": {
+                "x": 61.0625,
+                "y": 314,
+                "width": 254,
+                "height": 36,
+                "top": 314,
+                "right": 315.0625,
+                "bottom": 350,
+                "left": 61.0625
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.02201479710747072,
+      "qaSum": 0.02201479710747072,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Your cart is empty"
+    },
+    {
+      "run": 1,
+      "width": 390,
+      "locale": "sw",
+      "journey": "shop",
+      "route": "/shop?category=vehicle-care",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 129.40000000596046,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000022166528173472617,
+      "qaSum": 0.000022166528173472617,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Usafi wa magari"
+    },
+    {
+      "run": 1,
+      "width": 390,
+      "locale": "sw",
+      "journey": "shop",
+      "route": "/shop",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 140.59999999403954,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000022166528173472617,
+      "qaSum": 0.000022166528173472617,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Bidhaa zote"
+    },
+    {
+      "run": 1,
+      "width": 390,
+      "locale": "sw",
+      "journey": "checkout",
+      "route": "/cart",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 98.70000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000022166528173472617,
+      "qaSum": 0.000022166528173472617,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Kikapu chako"
+    },
+    {
+      "run": 1,
+      "width": 390,
+      "locale": "sw",
+      "journey": "checkout",
+      "route": "/checkout",
+      "shifts": [
+        {
+          "value": 0.023046305792972458,
+          "time": 79.8999999910593,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "P",
+              "classes": "max-w-sm text-slate-600",
+              "text": "Ongeza bidhaa chache nazo zitaonekana hapa.",
+              "previous": {
+                "x": 15,
+                "y": 228,
+                "width": 344,
+                "height": 40,
+                "top": 228,
+                "right": 359,
+                "bottom": 268,
+                "left": 15
+              },
+              "current": {
+                "x": 16,
+                "y": 366,
+                "width": 343,
+                "height": 48,
+                "top": 366,
+                "right": 359,
+                "bottom": 414,
+                "left": 16
+              }
+            },
+            {
+              "tag": "H1",
+              "classes": "font-display text-3xl font-bold text-slate-900",
+              "text": "Kikapu chako ni kitupu",
+              "previous": {
+                "x": 16,
+                "y": 190,
+                "width": 343,
+                "height": 32,
+                "top": 190,
+                "right": 359,
+                "bottom": 222,
+                "left": 16
+              },
+              "current": {
+                "x": 27.328125,
+                "y": 314,
+                "width": 320.328125,
+                "height": 36,
+                "top": 314,
+                "right": 347.65625,
+                "bottom": 350,
+                "left": 27.328125
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.023046305792972458,
+      "qaSum": 0.023046305792972458,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Kikapu chako ni kitupu"
+    },
+    {
+      "run": 1,
+      "width": 1440,
+      "locale": "en",
+      "journey": "shop",
+      "route": "/shop?category=vehicle-care",
+      "shifts": [
+        {
+          "value": 0.0002607094344778807,
+          "time": 125.20000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "HomeMwanzoShop AllBidhaa ZoteTrack OrderFuatilia AgizoContactWasiliana",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "hidden items-center gap-3 text-[11px] font-bold tracking-wide sm:flex md:gap-5 md:text-xs",
+              "text": "Delivery across selected Dar es Salaam areasLipa ukipokea — pay when your order arrivesOrder in a few simple steps",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 774.34375,
+                "height": 16,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 27,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 783.671875,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Delivery across selected Dar es Salaam areas",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 263,
+                "height": 17,
+                "top": 11,
+                "right": 588.765625,
+                "bottom": 28,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 274,
+                "height": 17,
+                "top": 10,
+                "right": 594.828125,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Lipa ukipokea — pay when your order arrives",
+              "previous": {
+                "x": 629.171875,
+                "y": 11,
+                "width": 269,
+                "height": 17,
+                "top": 11,
+                "right": 898.171875,
+                "bottom": 28,
+                "left": 629.171875
+              },
+              "current": {
+                "x": 634.875,
+                "y": 10,
+                "width": 266,
+                "height": 17,
+                "top": 10,
+                "right": 900.875,
+                "bottom": 27,
+                "left": 634.875
+              }
+            },
+            {
+              "text": "Order in a few simple steps",
+              "previous": {
+                "x": 938.109375,
+                "y": 11,
+                "width": 162,
+                "height": 17,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 28,
+                "left": 938.109375
+              },
+              "current": {
+                "x": 941.5,
+                "y": 10,
+                "width": 163,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 941.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.0002607094344778807,
+      "qaSum": 0.0002607094344778807,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Vehicle care"
+    },
+    {
+      "run": 1,
+      "width": 1440,
+      "locale": "en",
+      "journey": "shop",
+      "route": "/shop",
+      "shifts": [
+        {
+          "value": 0.0004863943678197874,
+          "time": 237.1000000089407,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "HomeMwanzoShop AllBidhaa ZoteTrack OrderFuatilia AgizoContactWasiliana",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "hidden items-center gap-3 text-[11px] font-bold tracking-wide sm:flex md:gap-5 md:text-xs",
+              "text": "Delivery across selected Dar es Salaam areasLipa ukipokea — pay when your order arrivesOrder in a few simple steps",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 774.34375,
+                "height": 16,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 27,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 783.671875,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Housekeeping",
+              "previous": {
+                "x": 457.8125,
+                "y": 357,
+                "width": 130.0625,
+                "height": 44,
+                "top": 357,
+                "right": 587.875,
+                "bottom": 401,
+                "left": 457.8125
+              },
+              "current": {
+                "x": 464.078125,
+                "y": 357,
+                "width": 132.75,
+                "height": 44,
+                "top": 357,
+                "right": 596.828125,
+                "bottom": 401,
+                "left": 464.078125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Personal care",
+              "previous": {
+                "x": 587.875,
+                "y": 357,
+                "width": 123.328125,
+                "height": 44,
+                "top": 357,
+                "right": 711.203125,
+                "bottom": 401,
+                "left": 587.875
+              },
+              "current": {
+                "x": 596.828125,
+                "y": 357,
+                "width": 127.53125,
+                "height": 44,
+                "top": 357,
+                "right": 724.359375,
+                "bottom": 401,
+                "left": 596.828125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Vehicle care",
+              "previous": {
+                "x": 711.203125,
+                "y": 357,
+                "width": 113.890625,
+                "height": 44,
+                "top": 357,
+                "right": 825.09375,
+                "bottom": 401,
+                "left": 711.203125
+              },
+              "current": {
+                "x": 724.359375,
+                "y": 357,
+                "width": 117.4375,
+                "height": 44,
+                "top": 357,
+                "right": 841.796875,
+                "bottom": 401,
+                "left": 724.359375
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.0004863943678197874,
+      "qaSum": 0.0004863943678197874,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "All products"
+    },
+    {
+      "run": 1,
+      "width": 1440,
+      "locale": "en",
+      "journey": "checkout",
+      "route": "/cart",
+      "shifts": [
+        {
+          "value": 0.0002607094344778807,
+          "time": 91.1000000089407,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "HomeMwanzoShop AllBidhaa ZoteTrack OrderFuatilia AgizoContactWasiliana",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "hidden items-center gap-3 text-[11px] font-bold tracking-wide sm:flex md:gap-5 md:text-xs",
+              "text": "Delivery across selected Dar es Salaam areasLipa ukipokea — pay when your order arrivesOrder in a few simple steps",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 774.34375,
+                "height": 16,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 27,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 783.671875,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Delivery across selected Dar es Salaam areas",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 263,
+                "height": 17,
+                "top": 11,
+                "right": 588.765625,
+                "bottom": 28,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 274,
+                "height": 17,
+                "top": 10,
+                "right": 594.828125,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Lipa ukipokea — pay when your order arrives",
+              "previous": {
+                "x": 629.171875,
+                "y": 11,
+                "width": 269,
+                "height": 17,
+                "top": 11,
+                "right": 898.171875,
+                "bottom": 28,
+                "left": 629.171875
+              },
+              "current": {
+                "x": 634.875,
+                "y": 10,
+                "width": 266,
+                "height": 17,
+                "top": 10,
+                "right": 900.875,
+                "bottom": 27,
+                "left": 634.875
+              }
+            },
+            {
+              "text": "Order in a few simple steps",
+              "previous": {
+                "x": 938.109375,
+                "y": 11,
+                "width": 162,
+                "height": 17,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 28,
+                "left": 938.109375
+              },
+              "current": {
+                "x": 941.5,
+                "y": 10,
+                "width": 163,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 941.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.0002607094344778807,
+      "qaSum": 0.0002607094344778807,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Your cart"
+    },
+    {
+      "run": 1,
+      "width": 1440,
+      "locale": "en",
+      "journey": "checkout",
+      "route": "/checkout",
+      "shifts": [
+        {
+          "value": 0.03184008889531893,
+          "time": 75.5,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "H1",
+              "classes": "font-display text-3xl font-bold text-slate-900",
+              "text": "Your cart is empty",
+              "previous": {
+                "x": 24,
+                "y": 224,
+                "width": 1377,
+                "height": 40,
+                "top": 224,
+                "right": 1401,
+                "bottom": 264,
+                "left": 24
+              },
+              "current": {
+                "x": 586.0625,
+                "y": 344,
+                "width": 254,
+                "height": 36,
+                "top": 344,
+                "right": 840.0625,
+                "bottom": 380,
+                "left": 586.0625
+              }
+            },
+            {
+              "tag": "P",
+              "classes": "max-w-sm text-slate-600",
+              "text": "Add a few essentials and they will show up here.",
+              "previous": {
+                "x": 23,
+                "y": 270,
+                "width": 1378,
+                "height": 24,
+                "top": 270,
+                "right": 1401,
+                "bottom": 294,
+                "left": 23
+              },
+              "current": {
+                "x": 537.453125,
+                "y": 396,
+                "width": 350.09375,
+                "height": 24,
+                "top": 396,
+                "right": 887.546875,
+                "bottom": 420,
+                "left": 537.453125
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.03184008889531893,
+      "qaSum": 0.03184008889531893,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Your cart is empty"
+    },
+    {
+      "run": 1,
+      "width": 1440,
+      "locale": "sw",
+      "journey": "shop",
+      "route": "/shop?category=vehicle-care",
+      "shifts": [
+        {
+          "value": 0.00020718903718171296,
+          "time": 112.90000000596046,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "MwanzoHomeBidhaa ZoteShop AllFuatilia AgizoTrack OrderWasilianaContact",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "flex items-center gap-3 md:gap-5",
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 637.234375,
+                "y": 11,
+                "width": 283,
+                "height": 16,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 27,
+                "left": 637.234375
+              },
+              "current": {
+                "x": 640.296875,
+                "y": 10,
+                "width": 279.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 640.296875
+              }
+            },
+            {
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 658.234375,
+                "y": 11,
+                "width": 262,
+                "height": 17,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 28,
+                "left": 658.234375
+              },
+              "current": {
+                "x": 661.296875,
+                "y": 10,
+                "width": 258.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 661.296875
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 147.5,
+                "y": 66,
+                "width": 113.625,
+                "height": 22,
+                "top": 66,
+                "right": 261.125,
+                "bottom": 88,
+                "left": 147.5
+              },
+              "current": {
+                "x": 148.5,
+                "y": 66,
+                "width": 120.3125,
+                "height": 22,
+                "top": 66,
+                "right": 268.8125,
+                "bottom": 88,
+                "left": 148.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.00020718903718171296,
+      "qaSum": 0.00020718903718171296,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Usafi wa magari"
+    },
+    {
+      "run": 1,
+      "width": 1440,
+      "locale": "sw",
+      "journey": "shop",
+      "route": "/shop",
+      "shifts": [
+        {
+          "value": 0.00026766176576967595,
+          "time": 197.6000000089407,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "MwanzoHomeBidhaa ZoteShop AllFuatilia AgizoTrack OrderWasilianaContact",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Usafi wa magari",
+              "previous": {
+                "x": 627.546875,
+                "y": 357,
+                "width": 141.75,
+                "height": 44,
+                "top": 357,
+                "right": 769.296875,
+                "bottom": 401,
+                "left": 627.546875
+              },
+              "current": {
+                "x": 630.671875,
+                "y": 357,
+                "width": 141.625,
+                "height": 44,
+                "top": 357,
+                "right": 772.296875,
+                "bottom": 401,
+                "left": 630.671875
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "flex items-center gap-3 md:gap-5",
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 637.234375,
+                "y": 11,
+                "width": 283,
+                "height": 16,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 27,
+                "left": 637.234375
+              },
+              "current": {
+                "x": 640.296875,
+                "y": 10,
+                "width": 279.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 640.296875
+              }
+            },
+            {
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 658.234375,
+                "y": 11,
+                "width": 262,
+                "height": 17,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 28,
+                "left": 658.234375
+              },
+              "current": {
+                "x": 661.296875,
+                "y": 10,
+                "width": 258.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 661.296875
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "glide-select__label",
+              "text": "Zinazouzwa zaidi kwanza",
+              "previous": {
+                "x": 1184.796875,
+                "y": 374.5,
+                "width": 177.4375,
+                "height": 21,
+                "top": 374.5,
+                "right": 1362.234375,
+                "bottom": 395.5,
+                "left": 1184.796875
+              },
+              "current": {
+                "x": 1181.796875,
+                "y": 374.5,
+                "width": 180.203125,
+                "height": 21,
+                "top": 374.5,
+                "right": 1362,
+                "bottom": 395.5,
+                "left": 1181.796875
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.00026766176576967595,
+      "qaSum": 0.00026766176576967595,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Bidhaa zote"
+    },
+    {
+      "run": 1,
+      "width": 1440,
+      "locale": "sw",
+      "journey": "checkout",
+      "route": "/cart",
+      "shifts": [
+        {
+          "value": 0.00020718903718171296,
+          "time": 96.29999999701977,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "MwanzoHomeBidhaa ZoteShop AllFuatilia AgizoTrack OrderWasilianaContact",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "flex items-center gap-3 md:gap-5",
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 637.234375,
+                "y": 11,
+                "width": 283,
+                "height": 16,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 27,
+                "left": 637.234375
+              },
+              "current": {
+                "x": 640.296875,
+                "y": 10,
+                "width": 279.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 640.296875
+              }
+            },
+            {
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 658.234375,
+                "y": 11,
+                "width": 262,
+                "height": 17,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 28,
+                "left": 658.234375
+              },
+              "current": {
+                "x": 661.296875,
+                "y": 10,
+                "width": 258.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 661.296875
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 147.5,
+                "y": 66,
+                "width": 113.625,
+                "height": 22,
+                "top": 66,
+                "right": 261.125,
+                "bottom": 88,
+                "left": 147.5
+              },
+              "current": {
+                "x": 148.5,
+                "y": 66,
+                "width": 120.3125,
+                "height": 22,
+                "top": 66,
+                "right": 268.8125,
+                "bottom": 88,
+                "left": 148.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.00020718903718171296,
+      "qaSum": 0.00020718903718171296,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Kikapu chako"
+    },
+    {
+      "run": 1,
+      "width": 1440,
+      "locale": "sw",
+      "journey": "checkout",
+      "route": "/checkout",
+      "shifts": [
+        {
+          "value": 0.030571147099247686,
+          "time": 72.79999999701977,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "H1",
+              "classes": "font-display text-3xl font-bold text-slate-900",
+              "text": "Kikapu chako ni kitupu",
+              "previous": {
+                "x": 24,
+                "y": 224,
+                "width": 1377,
+                "height": 40,
+                "top": 224,
+                "right": 1401,
+                "bottom": 264,
+                "left": 24
+              },
+              "current": {
+                "x": 552.328125,
+                "y": 344,
+                "width": 320.328125,
+                "height": 36,
+                "top": 344,
+                "right": 872.65625,
+                "bottom": 380,
+                "left": 552.328125
+              }
+            },
+            {
+              "tag": "P",
+              "classes": "max-w-sm text-slate-600",
+              "text": "Ongeza bidhaa chache nazo zitaonekana hapa.",
+              "previous": {
+                "x": 23,
+                "y": 270,
+                "width": 1378,
+                "height": 24,
+                "top": 270,
+                "right": 1401,
+                "bottom": 294,
+                "left": 23
+              },
+              "current": {
+                "x": 539.890625,
+                "y": 396,
+                "width": 345.203125,
+                "height": 24,
+                "top": 396,
+                "right": 885.09375,
+                "bottom": 420,
+                "left": 539.890625
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.030571147099247686,
+      "qaSum": 0.030571147099247686,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Kikapu chako ni kitupu"
+    },
+    {
+      "run": 2,
+      "width": 390,
+      "locale": "en",
+      "journey": "shop",
+      "route": "/shop?category=vehicle-care",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 106.20000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000022166528173472617,
+      "qaSum": 0.000022166528173472617,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Vehicle care"
+    },
+    {
+      "run": 2,
+      "width": 390,
+      "locale": "en",
+      "journey": "shop",
+      "route": "/shop",
+      "shifts": [
+        {
+          "value": 0.003875783475783476,
+          "time": 231.6000000089407,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "ARTICLE",
+              "classes": "group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-white shadow-[0_8px_30px_rgb(0_0_0/0.08)] transition-shadow duration-300 hover:shadow-2xl",
+              "text": "Best SellerMultix5LTMultipurpose Detergent Orange FreshTSh 42,000",
+              "previous": {
+                "x": 148.5,
+                "y": 844,
+                "width": 226.5,
+                "height": 56,
+                "top": 844,
+                "right": 375,
+                "bottom": 900,
+                "left": 148.5
+              },
+              "current": {
+                "x": 148.5,
+                "y": 880,
+                "width": 226.5,
+                "height": 20,
+                "top": 880,
+                "right": 375,
+                "bottom": 900,
+                "left": 148.5
+              }
+            },
+            {
+              "tag": "ARTICLE",
+              "classes": "group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-white shadow-[0_8px_30px_rgb(0_0_0/0.08)] transition-shadow duration-300 hover:shadow-2xl",
+              "text": "Best SellerMultix750MLMultipurpose Detergent Lime FreshTSh 12,000",
+              "previous": {
+                "x": 0,
+                "y": 844,
+                "width": 226.5,
+                "height": 56,
+                "top": 844,
+                "right": 226.5,
+                "bottom": 900,
+                "left": 0
+              },
+              "current": {
+                "x": 0,
+                "y": 880,
+                "width": 226.5,
+                "height": 20,
+                "top": 880,
+                "right": 226.5,
+                "bottom": 900,
+                "left": 0
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "relative z-10 mt-auto flex flex-wrap items-center justify-between gap-2 pt-1",
+              "text": "TSh 11,400",
+              "previous": {
+                "x": 31,
+                "y": 805,
+                "width": 139.5,
+                "height": 54,
+                "top": 805,
+                "right": 170.5,
+                "bottom": 859,
+                "left": 31
+              },
+              "current": {
+                "x": 31,
+                "y": 841,
+                "width": 139.5,
+                "height": 54,
+                "top": 841,
+                "right": 170.5,
+                "bottom": 895,
+                "left": 31
+              }
+            },
+            {
+              "tag": "BUTTON",
+              "classes": "ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white shadow-sm transition-colors hover:bg-brand-600",
+              "text": "",
+              "previous": {
+                "x": 294,
+                "y": 805,
+                "width": 54,
+                "height": 54,
+                "top": 805,
+                "right": 348,
+                "bottom": 859,
+                "left": 294
+              },
+              "current": {
+                "x": 294,
+                "y": 841,
+                "width": 54,
+                "height": 54,
+                "top": 841,
+                "right": 348,
+                "bottom": 895,
+                "left": 294
+              }
+            },
+            {
+              "tag": "P",
+              "classes": "min-w-0 leading-none whitespace-nowrap",
+              "text": "TSh 41,600",
+              "previous": {
+                "x": 208.5,
+                "y": 817,
+                "width": 82.28125,
+                "height": 28,
+                "top": 817,
+                "right": 290.78125,
+                "bottom": 845,
+                "left": 208.5
+              },
+              "current": {
+                "x": 208.5,
+                "y": 809,
+                "width": 83.671875,
+                "height": 28,
+                "top": 809,
+                "right": 292.171875,
+                "bottom": 837,
+                "left": 208.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.003875783475783476,
+      "qaSum": 0.003875783475783476,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "All products"
+    },
+    {
+      "run": 2,
+      "width": 390,
+      "locale": "en",
+      "journey": "checkout",
+      "route": "/cart",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 98.19999998807907,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000022166528173472617,
+      "qaSum": 0.000022166528173472617,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Your cart"
+    },
+    {
+      "run": 2,
+      "width": 390,
+      "locale": "en",
+      "journey": "checkout",
+      "route": "/checkout",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 54.80000001192093,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        },
+        {
+          "value": 0.021992630579297245,
+          "time": 78.70000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "P",
+              "classes": "max-w-sm text-slate-600",
+              "text": "Add a few essentials and they will show up here.",
+              "previous": {
+                "x": 15,
+                "y": 228,
+                "width": 344,
+                "height": 40,
+                "top": 228,
+                "right": 359,
+                "bottom": 268,
+                "left": 15
+              },
+              "current": {
+                "x": 16,
+                "y": 366,
+                "width": 343,
+                "height": 48,
+                "top": 366,
+                "right": 359,
+                "bottom": 414,
+                "left": 16
+              }
+            },
+            {
+              "tag": "H1",
+              "classes": "font-display text-3xl font-bold text-slate-900",
+              "text": "Your cart is empty",
+              "previous": {
+                "x": 16,
+                "y": 190,
+                "width": 343,
+                "height": 32,
+                "top": 190,
+                "right": 359,
+                "bottom": 222,
+                "left": 16
+              },
+              "current": {
+                "x": 61.0625,
+                "y": 314,
+                "width": 254,
+                "height": 36,
+                "top": 314,
+                "right": 315.0625,
+                "bottom": 350,
+                "left": 61.0625
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.02201479710747072,
+      "qaSum": 0.02201479710747072,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Your cart is empty"
+    },
+    {
+      "run": 2,
+      "width": 390,
+      "locale": "sw",
+      "journey": "shop",
+      "route": "/shop?category=vehicle-care",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 114.70000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000022166528173472617,
+      "qaSum": 0.000022166528173472617,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Usafi wa magari"
+    },
+    {
+      "run": 2,
+      "width": 390,
+      "locale": "sw",
+      "journey": "shop",
+      "route": "/shop",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 111,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000022166528173472617,
+      "qaSum": 0.000022166528173472617,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Bidhaa zote"
+    },
+    {
+      "run": 2,
+      "width": 390,
+      "locale": "sw",
+      "journey": "checkout",
+      "route": "/cart",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 86.80000001192093,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000022166528173472617,
+      "qaSum": 0.000022166528173472617,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Kikapu chako"
+    },
+    {
+      "run": 2,
+      "width": 390,
+      "locale": "sw",
+      "journey": "checkout",
+      "route": "/checkout",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 54.79999999701977,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        },
+        {
+          "value": 0.023046305792972458,
+          "time": 83.59999999403954,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "P",
+              "classes": "max-w-sm text-slate-600",
+              "text": "Ongeza bidhaa chache nazo zitaonekana hapa.",
+              "previous": {
+                "x": 15,
+                "y": 228,
+                "width": 344,
+                "height": 40,
+                "top": 228,
+                "right": 359,
+                "bottom": 268,
+                "left": 15
+              },
+              "current": {
+                "x": 16,
+                "y": 366,
+                "width": 343,
+                "height": 48,
+                "top": 366,
+                "right": 359,
+                "bottom": 414,
+                "left": 16
+              }
+            },
+            {
+              "tag": "H1",
+              "classes": "font-display text-3xl font-bold text-slate-900",
+              "text": "Kikapu chako ni kitupu",
+              "previous": {
+                "x": 16,
+                "y": 190,
+                "width": 343,
+                "height": 32,
+                "top": 190,
+                "right": 359,
+                "bottom": 222,
+                "left": 16
+              },
+              "current": {
+                "x": 27.328125,
+                "y": 314,
+                "width": 320.328125,
+                "height": 36,
+                "top": 314,
+                "right": 347.65625,
+                "bottom": 350,
+                "left": 27.328125
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.023068472321145932,
+      "qaSum": 0.023068472321145932,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Kikapu chako ni kitupu"
+    },
+    {
+      "run": 2,
+      "width": 1440,
+      "locale": "en",
+      "journey": "shop",
+      "route": "/shop?category=vehicle-care",
+      "shifts": [
+        {
+          "value": 0.0002607094344778807,
+          "time": 121.20000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "HomeMwanzoShop AllBidhaa ZoteTrack OrderFuatilia AgizoContactWasiliana",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "hidden items-center gap-3 text-[11px] font-bold tracking-wide sm:flex md:gap-5 md:text-xs",
+              "text": "Delivery across selected Dar es Salaam areasLipa ukipokea — pay when your order arrivesOrder in a few simple steps",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 774.34375,
+                "height": 16,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 27,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 783.671875,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Delivery across selected Dar es Salaam areas",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 263,
+                "height": 17,
+                "top": 11,
+                "right": 588.765625,
+                "bottom": 28,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 274,
+                "height": 17,
+                "top": 10,
+                "right": 594.828125,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Lipa ukipokea — pay when your order arrives",
+              "previous": {
+                "x": 629.171875,
+                "y": 11,
+                "width": 269,
+                "height": 17,
+                "top": 11,
+                "right": 898.171875,
+                "bottom": 28,
+                "left": 629.171875
+              },
+              "current": {
+                "x": 634.875,
+                "y": 10,
+                "width": 266,
+                "height": 17,
+                "top": 10,
+                "right": 900.875,
+                "bottom": 27,
+                "left": 634.875
+              }
+            },
+            {
+              "text": "Order in a few simple steps",
+              "previous": {
+                "x": 938.109375,
+                "y": 11,
+                "width": 162,
+                "height": 17,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 28,
+                "left": 938.109375
+              },
+              "current": {
+                "x": 941.5,
+                "y": 10,
+                "width": 163,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 941.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.0002607094344778807,
+      "qaSum": 0.0002607094344778807,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Vehicle care"
+    },
+    {
+      "run": 2,
+      "width": 1440,
+      "locale": "en",
+      "journey": "shop",
+      "route": "/shop",
+      "shifts": [
+        {
+          "value": 0.0004863943678197874,
+          "time": 244.79999999701977,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "HomeMwanzoShop AllBidhaa ZoteTrack OrderFuatilia AgizoContactWasiliana",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "hidden items-center gap-3 text-[11px] font-bold tracking-wide sm:flex md:gap-5 md:text-xs",
+              "text": "Delivery across selected Dar es Salaam areasLipa ukipokea — pay when your order arrivesOrder in a few simple steps",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 774.34375,
+                "height": 16,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 27,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 783.671875,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Housekeeping",
+              "previous": {
+                "x": 457.8125,
+                "y": 357,
+                "width": 130.0625,
+                "height": 44,
+                "top": 357,
+                "right": 587.875,
+                "bottom": 401,
+                "left": 457.8125
+              },
+              "current": {
+                "x": 464.078125,
+                "y": 357,
+                "width": 132.75,
+                "height": 44,
+                "top": 357,
+                "right": 596.828125,
+                "bottom": 401,
+                "left": 464.078125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Personal care",
+              "previous": {
+                "x": 587.875,
+                "y": 357,
+                "width": 123.328125,
+                "height": 44,
+                "top": 357,
+                "right": 711.203125,
+                "bottom": 401,
+                "left": 587.875
+              },
+              "current": {
+                "x": 596.828125,
+                "y": 357,
+                "width": 127.53125,
+                "height": 44,
+                "top": 357,
+                "right": 724.359375,
+                "bottom": 401,
+                "left": 596.828125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Vehicle care",
+              "previous": {
+                "x": 711.203125,
+                "y": 357,
+                "width": 113.890625,
+                "height": 44,
+                "top": 357,
+                "right": 825.09375,
+                "bottom": 401,
+                "left": 711.203125
+              },
+              "current": {
+                "x": 724.359375,
+                "y": 357,
+                "width": 117.4375,
+                "height": 44,
+                "top": 357,
+                "right": 841.796875,
+                "bottom": 401,
+                "left": 724.359375
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.0004863943678197874,
+      "qaSum": 0.0004863943678197874,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "All products"
+    },
+    {
+      "run": 2,
+      "width": 1440,
+      "locale": "en",
+      "journey": "checkout",
+      "route": "/cart",
+      "shifts": [
+        {
+          "value": 0.0002607094344778807,
+          "time": 90.80000001192093,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "HomeMwanzoShop AllBidhaa ZoteTrack OrderFuatilia AgizoContactWasiliana",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "hidden items-center gap-3 text-[11px] font-bold tracking-wide sm:flex md:gap-5 md:text-xs",
+              "text": "Delivery across selected Dar es Salaam areasLipa ukipokea — pay when your order arrivesOrder in a few simple steps",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 774.34375,
+                "height": 16,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 27,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 783.671875,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Delivery across selected Dar es Salaam areas",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 263,
+                "height": 17,
+                "top": 11,
+                "right": 588.765625,
+                "bottom": 28,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 274,
+                "height": 17,
+                "top": 10,
+                "right": 594.828125,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Lipa ukipokea — pay when your order arrives",
+              "previous": {
+                "x": 629.171875,
+                "y": 11,
+                "width": 269,
+                "height": 17,
+                "top": 11,
+                "right": 898.171875,
+                "bottom": 28,
+                "left": 629.171875
+              },
+              "current": {
+                "x": 634.875,
+                "y": 10,
+                "width": 266,
+                "height": 17,
+                "top": 10,
+                "right": 900.875,
+                "bottom": 27,
+                "left": 634.875
+              }
+            },
+            {
+              "text": "Order in a few simple steps",
+              "previous": {
+                "x": 938.109375,
+                "y": 11,
+                "width": 162,
+                "height": 17,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 28,
+                "left": 938.109375
+              },
+              "current": {
+                "x": 941.5,
+                "y": 10,
+                "width": 163,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 941.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.0002607094344778807,
+      "qaSum": 0.0002607094344778807,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Your cart"
+    },
+    {
+      "run": 2,
+      "width": 1440,
+      "locale": "en",
+      "journey": "checkout",
+      "route": "/checkout",
+      "shifts": [
+        {
+          "value": 0.0002607094344778807,
+          "time": 56,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "HomeMwanzoShop AllBidhaa ZoteTrack OrderFuatilia AgizoContactWasiliana",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "hidden items-center gap-3 text-[11px] font-bold tracking-wide sm:flex md:gap-5 md:text-xs",
+              "text": "Delivery across selected Dar es Salaam areasLipa ukipokea — pay when your order arrivesOrder in a few simple steps",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 774.34375,
+                "height": 16,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 27,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 783.671875,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Delivery across selected Dar es Salaam areas",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 263,
+                "height": 17,
+                "top": 11,
+                "right": 588.765625,
+                "bottom": 28,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 274,
+                "height": 17,
+                "top": 10,
+                "right": 594.828125,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Lipa ukipokea — pay when your order arrives",
+              "previous": {
+                "x": 629.171875,
+                "y": 11,
+                "width": 269,
+                "height": 17,
+                "top": 11,
+                "right": 898.171875,
+                "bottom": 28,
+                "left": 629.171875
+              },
+              "current": {
+                "x": 634.875,
+                "y": 10,
+                "width": 266,
+                "height": 17,
+                "top": 10,
+                "right": 900.875,
+                "bottom": 27,
+                "left": 634.875
+              }
+            },
+            {
+              "text": "Order in a few simple steps",
+              "previous": {
+                "x": 938.109375,
+                "y": 11,
+                "width": 162,
+                "height": 17,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 28,
+                "left": 938.109375
+              },
+              "current": {
+                "x": 941.5,
+                "y": 10,
+                "width": 163,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 941.5
+              }
+            }
+          ]
+        },
+        {
+          "value": 0.03184008889531893,
+          "time": 81.80000001192093,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "H1",
+              "classes": "font-display text-3xl font-bold text-slate-900",
+              "text": "Your cart is empty",
+              "previous": {
+                "x": 24,
+                "y": 224,
+                "width": 1377,
+                "height": 40,
+                "top": 224,
+                "right": 1401,
+                "bottom": 264,
+                "left": 24
+              },
+              "current": {
+                "x": 586.0625,
+                "y": 344,
+                "width": 254,
+                "height": 36,
+                "top": 344,
+                "right": 840.0625,
+                "bottom": 380,
+                "left": 586.0625
+              }
+            },
+            {
+              "tag": "P",
+              "classes": "max-w-sm text-slate-600",
+              "text": "Add a few essentials and they will show up here.",
+              "previous": {
+                "x": 23,
+                "y": 270,
+                "width": 1378,
+                "height": 24,
+                "top": 270,
+                "right": 1401,
+                "bottom": 294,
+                "left": 23
+              },
+              "current": {
+                "x": 537.453125,
+                "y": 396,
+                "width": 350.09375,
+                "height": 24,
+                "top": 396,
+                "right": 887.546875,
+                "bottom": 420,
+                "left": 537.453125
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.032100798329796815,
+      "qaSum": 0.032100798329796815,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Your cart is empty"
+    },
+    {
+      "run": 2,
+      "width": 1440,
+      "locale": "sw",
+      "journey": "shop",
+      "route": "/shop?category=vehicle-care",
+      "shifts": [
+        {
+          "value": 0.0001454238368323474,
+          "time": 95.70000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "MwanzoHomeBidhaa ZoteShop AllFuatilia AgizoTrack OrderWasilianaContact",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.578125,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 147.5,
+                "y": 66,
+                "width": 113.625,
+                "height": 22,
+                "top": 66,
+                "right": 261.125,
+                "bottom": 88,
+                "left": 147.5
+              },
+              "current": {
+                "x": 148.5,
+                "y": 66,
+                "width": 120.3125,
+                "height": 22,
+                "top": 66,
+                "right": 268.8125,
+                "bottom": 88,
+                "left": 148.5
+              }
+            }
+          ]
+        },
+        {
+          "value": 0.00002542712887945816,
+          "time": 117.70000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Usafi wa magari",
+              "previous": {
+                "x": 627.546875,
+                "y": 357,
+                "width": 141.75,
+                "height": 44,
+                "top": 357,
+                "right": 769.296875,
+                "bottom": 401,
+                "left": 627.546875
+              },
+              "current": {
+                "x": 630.671875,
+                "y": 357,
+                "width": 141.625,
+                "height": 44,
+                "top": 357,
+                "right": 772.296875,
+                "bottom": 401,
+                "left": 630.671875
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "flex items-center gap-3 md:gap-5",
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 637.234375,
+                "y": 11,
+                "width": 283,
+                "height": 16,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 27,
+                "left": 637.234375
+              },
+              "current": {
+                "x": 640.296875,
+                "y": 10,
+                "width": 279.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 640.296875
+              }
+            },
+            {
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 658.234375,
+                "y": 11,
+                "width": 262,
+                "height": 17,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 28,
+                "left": 658.234375
+              },
+              "current": {
+                "x": 661.296875,
+                "y": 10,
+                "width": 258.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 661.296875
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "glide-select__label",
+              "text": "Zinazouzwa zaidi kwanza",
+              "previous": {
+                "x": 1184.796875,
+                "y": 374.5,
+                "width": 177.4375,
+                "height": 21,
+                "top": 374.5,
+                "right": 1362.234375,
+                "bottom": 395.5,
+                "left": 1184.796875
+              },
+              "current": {
+                "x": 1181.796875,
+                "y": 374.5,
+                "width": 180.203125,
+                "height": 21,
+                "top": 374.5,
+                "right": 1362,
+                "bottom": 395.5,
+                "left": 1181.796875
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.00017085096571180556,
+      "qaSum": 0.00017085096571180556,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Usafi wa magari"
+    },
+    {
+      "run": 2,
+      "width": 1440,
+      "locale": "sw",
+      "journey": "shop",
+      "route": "/shop",
+      "shifts": [
+        {
+          "value": 0.00020718903718171296,
+          "time": 111.59999999403954,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "MwanzoHomeBidhaa ZoteShop AllFuatilia AgizoTrack OrderWasilianaContact",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "flex items-center gap-3 md:gap-5",
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 637.234375,
+                "y": 11,
+                "width": 283,
+                "height": 16,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 27,
+                "left": 637.234375
+              },
+              "current": {
+                "x": 640.296875,
+                "y": 10,
+                "width": 279.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 640.296875
+              }
+            },
+            {
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 658.234375,
+                "y": 11,
+                "width": 262,
+                "height": 17,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 28,
+                "left": 658.234375
+              },
+              "current": {
+                "x": 661.296875,
+                "y": 10,
+                "width": 258.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 661.296875
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 147.5,
+                "y": 66,
+                "width": 113.625,
+                "height": 22,
+                "top": 66,
+                "right": 261.125,
+                "bottom": 88,
+                "left": 147.5
+              },
+              "current": {
+                "x": 148.5,
+                "y": 66,
+                "width": 120.3125,
+                "height": 22,
+                "top": 66,
+                "right": 268.8125,
+                "bottom": 88,
+                "left": 148.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.00020718903718171296,
+      "qaSum": 0.00020718903718171296,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Bidhaa zote"
+    },
+    {
+      "run": 2,
+      "width": 1440,
+      "locale": "sw",
+      "journey": "checkout",
+      "route": "/cart",
+      "shifts": [
+        {
+          "value": 0.00020718903718171296,
+          "time": 93.20000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "MwanzoHomeBidhaa ZoteShop AllFuatilia AgizoTrack OrderWasilianaContact",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "flex items-center gap-3 md:gap-5",
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 637.234375,
+                "y": 11,
+                "width": 283,
+                "height": 16,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 27,
+                "left": 637.234375
+              },
+              "current": {
+                "x": 640.296875,
+                "y": 10,
+                "width": 279.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 640.296875
+              }
+            },
+            {
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 658.234375,
+                "y": 11,
+                "width": 262,
+                "height": 17,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 28,
+                "left": 658.234375
+              },
+              "current": {
+                "x": 661.296875,
+                "y": 10,
+                "width": 258.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 661.296875
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 147.5,
+                "y": 66,
+                "width": 113.625,
+                "height": 22,
+                "top": 66,
+                "right": 261.125,
+                "bottom": 88,
+                "left": 147.5
+              },
+              "current": {
+                "x": 148.5,
+                "y": 66,
+                "width": 120.3125,
+                "height": 22,
+                "top": 66,
+                "right": 268.8125,
+                "bottom": 88,
+                "left": 148.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.00020718903718171296,
+      "qaSum": 0.00020718903718171296,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Kikapu chako"
+    },
+    {
+      "run": 2,
+      "width": 1440,
+      "locale": "sw",
+      "journey": "checkout",
+      "route": "/checkout",
+      "shifts": [
+        {
+          "value": 0.00031611287937242797,
+          "time": 78,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "MwanzoHomeBidhaa ZoteShop AllFuatilia AgizoTrack OrderWasilianaContact",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "text": " ",
+              "previous": {
+                "x": 45,
+                "y": 815,
+                "width": 959,
+                "height": 19,
+                "top": 815,
+                "right": 1004,
+                "bottom": 834,
+                "left": 45
+              },
+              "current": {
+                "x": 45,
+                "y": 815,
+                "width": 959,
+                "height": 19,
+                "top": 815,
+                "right": 1004,
+                "bottom": 834,
+                "left": 45
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "flex items-center gap-3 md:gap-5",
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 637.234375,
+                "y": 11,
+                "width": 283,
+                "height": 16,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 27,
+                "left": 637.234375
+              },
+              "current": {
+                "x": 640.296875,
+                "y": 10,
+                "width": 279.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 640.296875
+              }
+            },
+            {
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 658.234375,
+                "y": 11,
+                "width": 262,
+                "height": 17,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 28,
+                "left": 658.234375
+              },
+              "current": {
+                "x": 661.296875,
+                "y": 10,
+                "width": 258.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 661.296875
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 147.5,
+                "y": 66,
+                "width": 113.625,
+                "height": 22,
+                "top": 66,
+                "right": 261.125,
+                "bottom": 88,
+                "left": 147.5
+              },
+              "current": {
+                "x": 148.5,
+                "y": 66,
+                "width": 120.3125,
+                "height": 22,
+                "top": 66,
+                "right": 268.8125,
+                "bottom": 88,
+                "left": 148.5
+              }
+            }
+          ]
+        },
+        {
+          "value": 0.030571147099247686,
+          "time": 92.20000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "H1",
+              "classes": "font-display text-3xl font-bold text-slate-900",
+              "text": "Kikapu chako ni kitupu",
+              "previous": {
+                "x": 24,
+                "y": 224,
+                "width": 1377,
+                "height": 40,
+                "top": 224,
+                "right": 1401,
+                "bottom": 264,
+                "left": 24
+              },
+              "current": {
+                "x": 552.328125,
+                "y": 344,
+                "width": 320.328125,
+                "height": 36,
+                "top": 344,
+                "right": 872.65625,
+                "bottom": 380,
+                "left": 552.328125
+              }
+            },
+            {
+              "tag": "P",
+              "classes": "max-w-sm text-slate-600",
+              "text": "Ongeza bidhaa chache nazo zitaonekana hapa.",
+              "previous": {
+                "x": 23,
+                "y": 270,
+                "width": 1378,
+                "height": 24,
+                "top": 270,
+                "right": 1401,
+                "bottom": 294,
+                "left": 23
+              },
+              "current": {
+                "x": 539.890625,
+                "y": 396,
+                "width": 345.203125,
+                "height": 24,
+                "top": 396,
+                "right": 885.09375,
+                "bottom": 420,
+                "left": 539.890625
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.030887259978620116,
+      "qaSum": 0.030887259978620116,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Kikapu chako ni kitupu"
+    },
+    {
+      "run": 3,
+      "width": 390,
+      "locale": "en",
+      "journey": "shop",
+      "route": "/shop?category=vehicle-care",
+      "shifts": [
+        {
+          "value": 0.000041430931465653694,
+          "time": 111.70000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Washroom",
+              "previous": {
+                "x": 342.71875,
+                "y": 307,
+                "width": 20.28125,
+                "height": 44,
+                "top": 307,
+                "right": 363,
+                "bottom": 351,
+                "left": 342.71875
+              },
+              "current": {
+                "x": 347.859375,
+                "y": 307,
+                "width": 15.140625,
+                "height": 44,
+                "top": 307,
+                "right": 363,
+                "bottom": 351,
+                "left": 347.859375
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000041430931465653694,
+      "qaSum": 0.000041430931465653694,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Vehicle care"
+    },
+    {
+      "run": 3,
+      "width": 390,
+      "locale": "en",
+      "journey": "shop",
+      "route": "/shop",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 102.5,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000022166528173472617,
+      "qaSum": 0.000022166528173472617,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "All products"
+    },
+    {
+      "run": 3,
+      "width": 390,
+      "locale": "en",
+      "journey": "checkout",
+      "route": "/cart",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 98.20000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000022166528173472617,
+      "qaSum": 0.000022166528173472617,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Your cart"
+    },
+    {
+      "run": 3,
+      "width": 390,
+      "locale": "en",
+      "journey": "checkout",
+      "route": "/checkout",
+      "shifts": [
+        {
+          "value": 0.021992630579297245,
+          "time": 75.70000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "P",
+              "classes": "max-w-sm text-slate-600",
+              "text": "Add a few essentials and they will show up here.",
+              "previous": {
+                "x": 15,
+                "y": 228,
+                "width": 344,
+                "height": 40,
+                "top": 228,
+                "right": 359,
+                "bottom": 268,
+                "left": 15
+              },
+              "current": {
+                "x": 16,
+                "y": 366,
+                "width": 343,
+                "height": 48,
+                "top": 366,
+                "right": 359,
+                "bottom": 414,
+                "left": 16
+              }
+            },
+            {
+              "tag": "H1",
+              "classes": "font-display text-3xl font-bold text-slate-900",
+              "text": "Your cart is empty",
+              "previous": {
+                "x": 16,
+                "y": 190,
+                "width": 343,
+                "height": 32,
+                "top": 190,
+                "right": 359,
+                "bottom": 222,
+                "left": 16
+              },
+              "current": {
+                "x": 61.0625,
+                "y": 314,
+                "width": 254,
+                "height": 36,
+                "top": 314,
+                "right": 315.0625,
+                "bottom": 350,
+                "left": 61.0625
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.021992630579297245,
+      "qaSum": 0.021992630579297245,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Your cart is empty"
+    },
+    {
+      "run": 3,
+      "width": 390,
+      "locale": "sw",
+      "journey": "shop",
+      "route": "/shop?category=vehicle-care",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 111.90000000596046,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000022166528173472617,
+      "qaSum": 0.000022166528173472617,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Usafi wa magari"
+    },
+    {
+      "run": 3,
+      "width": 390,
+      "locale": "sw",
+      "journey": "shop",
+      "route": "/shop",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 124.70000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000022166528173472617,
+      "qaSum": 0.000022166528173472617,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Bidhaa zote"
+    },
+    {
+      "run": 3,
+      "width": 390,
+      "locale": "sw",
+      "journey": "checkout",
+      "route": "/cart",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 99.5,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.000022166528173472617,
+      "qaSum": 0.000022166528173472617,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Kikapu chako"
+    },
+    {
+      "run": 3,
+      "width": 390,
+      "locale": "sw",
+      "journey": "checkout",
+      "route": "/checkout",
+      "shifts": [
+        {
+          "value": 0.000022166528173472617,
+          "time": 60.599999994039536,
+          "recentInput": false,
+          "sources": [
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 57,
+                "y": 59,
+                "width": 91.90625,
+                "height": 17,
+                "top": 59,
+                "right": 148.90625,
+                "bottom": 76,
+                "left": 57
+              },
+              "current": {
+                "x": 58,
+                "y": 59,
+                "width": 97.109375,
+                "height": 17,
+                "top": 59,
+                "right": 155.109375,
+                "bottom": 76,
+                "left": 58
+              }
+            }
+          ]
+        },
+        {
+          "value": 0.023046305792972458,
+          "time": 83.79999999701977,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "P",
+              "classes": "max-w-sm text-slate-600",
+              "text": "Ongeza bidhaa chache nazo zitaonekana hapa.",
+              "previous": {
+                "x": 15,
+                "y": 228,
+                "width": 344,
+                "height": 40,
+                "top": 228,
+                "right": 359,
+                "bottom": 268,
+                "left": 15
+              },
+              "current": {
+                "x": 16,
+                "y": 366,
+                "width": 343,
+                "height": 48,
+                "top": 366,
+                "right": 359,
+                "bottom": 414,
+                "left": 16
+              }
+            },
+            {
+              "tag": "H1",
+              "classes": "font-display text-3xl font-bold text-slate-900",
+              "text": "Kikapu chako ni kitupu",
+              "previous": {
+                "x": 16,
+                "y": 190,
+                "width": 343,
+                "height": 32,
+                "top": 190,
+                "right": 359,
+                "bottom": 222,
+                "left": 16
+              },
+              "current": {
+                "x": 27.328125,
+                "y": 314,
+                "width": 320.328125,
+                "height": 36,
+                "top": 314,
+                "right": 347.65625,
+                "bottom": 350,
+                "left": 27.328125
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.023068472321145932,
+      "qaSum": 0.023068472321145932,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Kikapu chako ni kitupu"
+    },
+    {
+      "run": 3,
+      "width": 1440,
+      "locale": "en",
+      "journey": "shop",
+      "route": "/shop?category=vehicle-care",
+      "shifts": [
+        {
+          "value": 0.0002777966325338649,
+          "time": 100.80000001192093,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "DIV",
+              "classes": "hidden items-center gap-3 text-[11px] font-bold tracking-wide sm:flex md:gap-5 md:text-xs",
+              "text": "Delivery across selected Dar es Salaam areasLipa ukipokea — pay when your order arrivesOrder in a few simple steps",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 774.34375,
+                "height": 16,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 27,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 783.671875,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Housekeeping",
+              "previous": {
+                "x": 457.8125,
+                "y": 357,
+                "width": 130.0625,
+                "height": 44,
+                "top": 357,
+                "right": 587.875,
+                "bottom": 401,
+                "left": 457.8125
+              },
+              "current": {
+                "x": 464.078125,
+                "y": 357,
+                "width": 132.75,
+                "height": 44,
+                "top": 357,
+                "right": 596.828125,
+                "bottom": 401,
+                "left": 464.078125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Personal care",
+              "previous": {
+                "x": 587.875,
+                "y": 357,
+                "width": 123.328125,
+                "height": 44,
+                "top": 357,
+                "right": 711.203125,
+                "bottom": 401,
+                "left": 587.875
+              },
+              "current": {
+                "x": 596.828125,
+                "y": 357,
+                "width": 127.53125,
+                "height": 44,
+                "top": 357,
+                "right": 724.359375,
+                "bottom": 401,
+                "left": 596.828125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Vehicle care",
+              "previous": {
+                "x": 711.203125,
+                "y": 357,
+                "width": 113.890625,
+                "height": 44,
+                "top": 357,
+                "right": 825.09375,
+                "bottom": 401,
+                "left": 711.203125
+              },
+              "current": {
+                "x": 724.359375,
+                "y": 357,
+                "width": 117.4375,
+                "height": 44,
+                "top": 357,
+                "right": 841.796875,
+                "bottom": 401,
+                "left": 724.359375
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Washroom",
+              "previous": {
+                "x": 350.71875,
+                "y": 357,
+                "width": 107.09375,
+                "height": 44,
+                "top": 357,
+                "right": 457.8125,
+                "bottom": 401,
+                "left": 350.71875
+              },
+              "current": {
+                "x": 355.859375,
+                "y": 357,
+                "width": 108.21875,
+                "height": 44,
+                "top": 357,
+                "right": 464.078125,
+                "bottom": 401,
+                "left": 355.859375
+              }
+            }
+          ]
+        },
+        {
+          "value": 0.0001454238368323474,
+          "time": 118.20000000298023,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "HomeMwanzoShop AllBidhaa ZoteTrack OrderFuatilia AgizoContactWasiliana",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.578125,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 147.5,
+                "y": 66,
+                "width": 113.625,
+                "height": 22,
+                "top": 66,
+                "right": 261.125,
+                "bottom": 88,
+                "left": 147.5
+              },
+              "current": {
+                "x": 148.5,
+                "y": 66,
+                "width": 120.3125,
+                "height": 22,
+                "top": 66,
+                "right": 268.8125,
+                "bottom": 88,
+                "left": 148.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.00042322046936621227,
+      "qaSum": 0.00042322046936621227,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Vehicle care"
+    },
+    {
+      "run": 3,
+      "width": 1440,
+      "locale": "en",
+      "journey": "shop",
+      "route": "/shop",
+      "shifts": [
+        {
+          "value": 0.0002607094344778807,
+          "time": 87.40000000596046,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "HomeMwanzoShop AllBidhaa ZoteTrack OrderFuatilia AgizoContactWasiliana",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "hidden items-center gap-3 text-[11px] font-bold tracking-wide sm:flex md:gap-5 md:text-xs",
+              "text": "Delivery across selected Dar es Salaam areasLipa ukipokea — pay when your order arrivesOrder in a few simple steps",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 774.34375,
+                "height": 16,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 27,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 783.671875,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Delivery across selected Dar es Salaam areas",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 263,
+                "height": 17,
+                "top": 11,
+                "right": 588.765625,
+                "bottom": 28,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 274,
+                "height": 17,
+                "top": 10,
+                "right": 594.828125,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Lipa ukipokea — pay when your order arrives",
+              "previous": {
+                "x": 629.171875,
+                "y": 11,
+                "width": 269,
+                "height": 17,
+                "top": 11,
+                "right": 898.171875,
+                "bottom": 28,
+                "left": 629.171875
+              },
+              "current": {
+                "x": 634.875,
+                "y": 10,
+                "width": 266,
+                "height": 17,
+                "top": 10,
+                "right": 900.875,
+                "bottom": 27,
+                "left": 634.875
+              }
+            },
+            {
+              "text": "Order in a few simple steps",
+              "previous": {
+                "x": 938.109375,
+                "y": 11,
+                "width": 162,
+                "height": 17,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 28,
+                "left": 938.109375
+              },
+              "current": {
+                "x": 941.5,
+                "y": 10,
+                "width": 163,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 941.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.0002607094344778807,
+      "qaSum": 0.0002607094344778807,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "All products"
+    },
+    {
+      "run": 3,
+      "width": 1440,
+      "locale": "en",
+      "journey": "checkout",
+      "route": "/cart",
+      "shifts": [
+        {
+          "value": 0.0002607094344778807,
+          "time": 91.90000000596046,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "HomeMwanzoShop AllBidhaa ZoteTrack OrderFuatilia AgizoContactWasiliana",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "hidden items-center gap-3 text-[11px] font-bold tracking-wide sm:flex md:gap-5 md:text-xs",
+              "text": "Delivery across selected Dar es Salaam areasLipa ukipokea — pay when your order arrivesOrder in a few simple steps",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 774.34375,
+                "height": 16,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 27,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 783.671875,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Delivery across selected Dar es Salaam areas",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 263,
+                "height": 17,
+                "top": 11,
+                "right": 588.765625,
+                "bottom": 28,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 274,
+                "height": 17,
+                "top": 10,
+                "right": 594.828125,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Lipa ukipokea — pay when your order arrives",
+              "previous": {
+                "x": 629.171875,
+                "y": 11,
+                "width": 269,
+                "height": 17,
+                "top": 11,
+                "right": 898.171875,
+                "bottom": 28,
+                "left": 629.171875
+              },
+              "current": {
+                "x": 634.875,
+                "y": 10,
+                "width": 266,
+                "height": 17,
+                "top": 10,
+                "right": 900.875,
+                "bottom": 27,
+                "left": 634.875
+              }
+            },
+            {
+              "text": "Order in a few simple steps",
+              "previous": {
+                "x": 938.109375,
+                "y": 11,
+                "width": 162,
+                "height": 17,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 28,
+                "left": 938.109375
+              },
+              "current": {
+                "x": 941.5,
+                "y": 10,
+                "width": 163,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 941.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.0002607094344778807,
+      "qaSum": 0.0002607094344778807,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Your cart"
+    },
+    {
+      "run": 3,
+      "width": 1440,
+      "locale": "en",
+      "journey": "checkout",
+      "route": "/checkout",
+      "shifts": [
+        {
+          "value": 0.0002607094344778807,
+          "time": 47.8999999910593,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "HomeMwanzoShop AllBidhaa ZoteTrack OrderFuatilia AgizoContactWasiliana",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "DIV",
+              "classes": "hidden items-center gap-3 text-[11px] font-bold tracking-wide sm:flex md:gap-5 md:text-xs",
+              "text": "Delivery across selected Dar es Salaam areasLipa ukipokea — pay when your order arrivesOrder in a few simple steps",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 774.34375,
+                "height": 16,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 27,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 783.671875,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Delivery across selected Dar es Salaam areas",
+              "previous": {
+                "x": 325.765625,
+                "y": 11,
+                "width": 263,
+                "height": 17,
+                "top": 11,
+                "right": 588.765625,
+                "bottom": 28,
+                "left": 325.765625
+              },
+              "current": {
+                "x": 320.828125,
+                "y": 10,
+                "width": 274,
+                "height": 17,
+                "top": 10,
+                "right": 594.828125,
+                "bottom": 27,
+                "left": 320.828125
+              }
+            },
+            {
+              "text": "Lipa ukipokea — pay when your order arrives",
+              "previous": {
+                "x": 629.171875,
+                "y": 11,
+                "width": 269,
+                "height": 17,
+                "top": 11,
+                "right": 898.171875,
+                "bottom": 28,
+                "left": 629.171875
+              },
+              "current": {
+                "x": 634.875,
+                "y": 10,
+                "width": 266,
+                "height": 17,
+                "top": 10,
+                "right": 900.875,
+                "bottom": 27,
+                "left": 634.875
+              }
+            },
+            {
+              "text": "Order in a few simple steps",
+              "previous": {
+                "x": 938.109375,
+                "y": 11,
+                "width": 162,
+                "height": 17,
+                "top": 11,
+                "right": 1100.109375,
+                "bottom": 28,
+                "left": 938.109375
+              },
+              "current": {
+                "x": 941.5,
+                "y": 10,
+                "width": 163,
+                "height": 17,
+                "top": 10,
+                "right": 1104.5,
+                "bottom": 27,
+                "left": 941.5
+              }
+            }
+          ]
+        },
+        {
+          "value": 0.03184008889531893,
+          "time": 85.29999999701977,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "H1",
+              "classes": "font-display text-3xl font-bold text-slate-900",
+              "text": "Your cart is empty",
+              "previous": {
+                "x": 24,
+                "y": 224,
+                "width": 1377,
+                "height": 40,
+                "top": 224,
+                "right": 1401,
+                "bottom": 264,
+                "left": 24
+              },
+              "current": {
+                "x": 586.0625,
+                "y": 344,
+                "width": 254,
+                "height": 36,
+                "top": 344,
+                "right": 840.0625,
+                "bottom": 380,
+                "left": 586.0625
+              }
+            },
+            {
+              "tag": "P",
+              "classes": "max-w-sm text-slate-600",
+              "text": "Add a few essentials and they will show up here.",
+              "previous": {
+                "x": 23,
+                "y": 270,
+                "width": 1378,
+                "height": 24,
+                "top": 270,
+                "right": 1401,
+                "bottom": 294,
+                "left": 23
+              },
+              "current": {
+                "x": 537.453125,
+                "y": 396,
+                "width": 350.09375,
+                "height": 24,
+                "top": 396,
+                "right": 887.546875,
+                "bottom": 420,
+                "left": 537.453125
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.032100798329796815,
+      "qaSum": 0.032100798329796815,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Your cart is empty"
+    },
+    {
+      "run": 3,
+      "width": 1440,
+      "locale": "sw",
+      "journey": "shop",
+      "route": "/shop?category=vehicle-care",
+      "shifts": [
+        {
+          "value": 0.00020718903718171296,
+          "time": 118.59999999403954,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "MwanzoHomeBidhaa ZoteShop AllFuatilia AgizoTrack OrderWasilianaContact",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "flex items-center gap-3 md:gap-5",
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 637.234375,
+                "y": 11,
+                "width": 283,
+                "height": 16,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 27,
+                "left": 637.234375
+              },
+              "current": {
+                "x": 640.296875,
+                "y": 10,
+                "width": 279.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 640.296875
+              }
+            },
+            {
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 658.234375,
+                "y": 11,
+                "width": 262,
+                "height": 17,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 28,
+                "left": 658.234375
+              },
+              "current": {
+                "x": 661.296875,
+                "y": 10,
+                "width": 258.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 661.296875
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 147.5,
+                "y": 66,
+                "width": 113.625,
+                "height": 22,
+                "top": 66,
+                "right": 261.125,
+                "bottom": 88,
+                "left": 147.5
+              },
+              "current": {
+                "x": 148.5,
+                "y": 66,
+                "width": 120.3125,
+                "height": 22,
+                "top": 66,
+                "right": 268.8125,
+                "bottom": 88,
+                "left": 148.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.00020718903718171296,
+      "qaSum": 0.00020718903718171296,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Usafi wa magari"
+    },
+    {
+      "run": 3,
+      "width": 1440,
+      "locale": "sw",
+      "journey": "shop",
+      "route": "/shop",
+      "shifts": [
+        {
+          "value": 0.00026766176576967595,
+          "time": 208.40000000596046,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "MwanzoHomeBidhaa ZoteShop AllFuatilia AgizoTrack OrderWasilianaContact",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "rubber-segment__item rubber-segment__copy",
+              "text": "Usafi wa magari",
+              "previous": {
+                "x": 627.546875,
+                "y": 357,
+                "width": 141.75,
+                "height": 44,
+                "top": 357,
+                "right": 769.296875,
+                "bottom": 401,
+                "left": 627.546875
+              },
+              "current": {
+                "x": 630.671875,
+                "y": 357,
+                "width": 141.625,
+                "height": 44,
+                "top": 357,
+                "right": 772.296875,
+                "bottom": 401,
+                "left": 630.671875
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "flex items-center gap-3 md:gap-5",
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 637.234375,
+                "y": 11,
+                "width": 283,
+                "height": 16,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 27,
+                "left": 637.234375
+              },
+              "current": {
+                "x": 640.296875,
+                "y": 10,
+                "width": 279.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 640.296875
+              }
+            },
+            {
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 658.234375,
+                "y": 11,
+                "width": 262,
+                "height": 17,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 28,
+                "left": 658.234375
+              },
+              "current": {
+                "x": 661.296875,
+                "y": 10,
+                "width": 258.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 661.296875
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "glide-select__label",
+              "text": "Zinazouzwa zaidi kwanza",
+              "previous": {
+                "x": 1184.796875,
+                "y": 374.5,
+                "width": 177.4375,
+                "height": 21,
+                "top": 374.5,
+                "right": 1362.234375,
+                "bottom": 395.5,
+                "left": 1184.796875
+              },
+              "current": {
+                "x": 1181.796875,
+                "y": 374.5,
+                "width": 180.203125,
+                "height": 21,
+                "top": 374.5,
+                "right": 1362,
+                "bottom": 395.5,
+                "left": 1181.796875
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.00026766176576967595,
+      "qaSum": 0.00026766176576967595,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Bidhaa zote"
+    },
+    {
+      "run": 3,
+      "width": 1440,
+      "locale": "sw",
+      "journey": "checkout",
+      "route": "/cart",
+      "shifts": [
+        {
+          "value": 0.00020718903718171296,
+          "time": 106.59999999403954,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "NAV",
+              "classes": "showroom-header-nav hidden shrink-0 items-center lg:flex",
+              "text": "MwanzoHomeBidhaa ZoteShop AllFuatilia AgizoTrack OrderWasilianaContact",
+              "previous": {
+                "x": 289.640625,
+                "y": 55,
+                "width": 612.75,
+                "height": 44,
+                "top": 55,
+                "right": 902.390625,
+                "bottom": 99,
+                "left": 289.640625
+              },
+              "current": {
+                "x": 298.8125,
+                "y": 55,
+                "width": 603.40625,
+                "height": 44,
+                "top": 55,
+                "right": 902.21875,
+                "bottom": 99,
+                "left": 298.8125
+              }
+            },
+            {
+              "tag": "SPAN",
+              "classes": "flex items-center gap-3 md:gap-5",
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 637.234375,
+                "y": 11,
+                "width": 283,
+                "height": 16,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 27,
+                "left": 637.234375
+              },
+              "current": {
+                "x": 640.296875,
+                "y": 10,
+                "width": 279.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 640.296875
+              }
+            },
+            {
+              "text": "Lipa ukipokea — lipa agizo lako linapowasili",
+              "previous": {
+                "x": 658.234375,
+                "y": 11,
+                "width": 262,
+                "height": 17,
+                "top": 11,
+                "right": 920.234375,
+                "bottom": 28,
+                "left": 658.234375
+              },
+              "current": {
+                "x": 661.296875,
+                "y": 10,
+                "width": 258.09375,
+                "height": 17,
+                "top": 10,
+                "right": 919.390625,
+                "bottom": 27,
+                "left": 661.296875
+              }
+            },
+            {
+              "text": "USAFI",
+              "previous": {
+                "x": 147.5,
+                "y": 66,
+                "width": 113.625,
+                "height": 22,
+                "top": 66,
+                "right": 261.125,
+                "bottom": 88,
+                "left": 147.5
+              },
+              "current": {
+                "x": 148.5,
+                "y": 66,
+                "width": 120.3125,
+                "height": 22,
+                "top": 66,
+                "right": 268.8125,
+                "bottom": 88,
+                "left": 148.5
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.00020718903718171296,
+      "qaSum": 0.00020718903718171296,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Kikapu chako"
+    },
+    {
+      "run": 3,
+      "width": 1440,
+      "locale": "sw",
+      "journey": "checkout",
+      "route": "/checkout",
+      "shifts": [
+        {
+          "value": 0.030571147099247686,
+          "time": 71.5,
+          "recentInput": false,
+          "sources": [
+            {
+              "tag": "H1",
+              "classes": "font-display text-3xl font-bold text-slate-900",
+              "text": "Kikapu chako ni kitupu",
+              "previous": {
+                "x": 24,
+                "y": 224,
+                "width": 1377,
+                "height": 40,
+                "top": 224,
+                "right": 1401,
+                "bottom": 264,
+                "left": 24
+              },
+              "current": {
+                "x": 552.328125,
+                "y": 344,
+                "width": 320.328125,
+                "height": 36,
+                "top": 344,
+                "right": 872.65625,
+                "bottom": 380,
+                "left": 552.328125
+              }
+            },
+            {
+              "tag": "P",
+              "classes": "max-w-sm text-slate-600",
+              "text": "Ongeza bidhaa chache nazo zitaonekana hapa.",
+              "previous": {
+                "x": 23,
+                "y": 270,
+                "width": 1378,
+                "height": 24,
+                "top": 270,
+                "right": 1401,
+                "bottom": 294,
+                "left": 23
+              },
+              "current": {
+                "x": 539.890625,
+                "y": 396,
+                "width": 345.203125,
+                "height": 24,
+                "top": 396,
+                "right": 885.09375,
+                "bottom": 420,
+                "left": 539.890625
+              }
+            }
+          ]
+        }
+      ],
+      "cls": 0.030571147099247686,
+      "qaSum": 0.030571147099247686,
+      "overflow": false,
+      "gutter": "stable",
+      "heading": "Kikapu chako ni kitupu"
+    }
+  ],
+  "complete": true
+}
