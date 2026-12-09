@@ -429,6 +429,7 @@
 .admin-state :is(h1,h2) { color:var(--admin-ink); font-family:var(--font-display),sans-serif; font-size:24px; line-height:1.25; font-weight:650; letter-spacing:-.02em; }
 .admin-state p { margin-top:12px; color:var(--admin-muted); font-size:16px; line-height:1.7; }
 .admin-state-actions { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:26px; }
+.admin-state-actions > :is(.admin-button,.admin-link-button) { min-height:48px; }
 .admin-state[data-tone=good] .admin-state-icon { color:#a1dfbd; background:#17392f; border-color:#315c4b; }
 .admin-state[data-tone=error] .admin-state-icon { color:#e8b2bd; background:#342536; border-color:#5d3c50; }
 .admin-state-compact { min-height:230px; padding:32px 24px; }
