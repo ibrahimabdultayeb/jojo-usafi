@@ -252,7 +252,7 @@ export const sw: Dictionary = {
   "CHECKOUT_UNCERTAIN": "Hatuna uhakika kama agizo lako limepokelewa. Kagua tena kwa kutumia taarifa zako zilizohifadhiwa; kufanya hivyo hakutaweka agizo la pili.",
   "storageUnavailable": "Kurejesha agizo hakuwezekani kwenye kivinjari hiki. Ruhusu hifadhi ya kipindi (session storage) na upakie ukurasa tena kabla ya kuweka au kukagua agizo. Hatuwezi kutuma ombi lingine kwa usalama hadi urejeshaji upatikane.",
   "recoveryTitle": "Kagua agizo lako la awali",
-  "recoveryBody": "Una agizo linalosubiri uthibitisho. Likague kwa kutumia taarifa ulizotuma, hata kama kikapu chako au machaguo ya usafirishaji yamebadilika.",
+  "recoveryBody": "Agizo lako la awali huenda bado linasubiri uthibitisho. Likague kwa kutumia taarifa ulizotuma, hata kama kikapu chako au machaguo ya usafirishaji yamebadilika.",
   "recover": "Rejesha agizo langu la awali",
   "newOrder": "Weka agizo jipya",
   "newOrderWarning": "Agizo lako la awali linaweza kuwa tayari limewekwa. Kuchagua agizo jipya kunamaanisha kuweka agizo tofauti, si kujaribu tena agizo la awali.",

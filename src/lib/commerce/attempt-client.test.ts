@@ -173,3 +173,13 @@ describe("UI-15 truthful checkout feedback", () => {
     }
   }
 });
+
+it("UI-15 saved-attempt recovery does not assert an order exists", () => {
+  expect(getDictionary("en").checkout.attempt.recoveryBody).toBe("Your earlier order may still be waiting for confirmation. Check it using the details you submitted, even if your cart or delivery options have changed.");
+  expect(getDictionary("sw").checkout.attempt.recoveryBody).toBe("Agizo lako la awali huenda bado linasubiri uthibitisho. Likague kwa kutumia taarifa ulizotuma, hata kama kikapu chako au machaguo ya usafirishaji yamebadilika.");
+});
+it("UI-15 English copy consistently uses cart", () => {
+  const strings = (value: unknown): string[] => typeof value === "string" ? [value] :
+    value && typeof value === "object" ? Object.values(value).flatMap(strings) : [];
+  expect(strings(getDictionary("en")).filter(value => /\bbasket\b/i.test(value))).toEqual([]);
+});
