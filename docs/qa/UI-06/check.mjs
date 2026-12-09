@@ -10,6 +10,7 @@ const summary = {focus:0,actions:0,icons:0,images:[]};
 try {
   for(const width of widths) for(const mode of ["inventory","media"]) for(const locale of ["en","sw"]) {
     const page = await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
+    await page.clock.install();
     const errors=[]; page.on("pageerror",error=>errors.push(error.message));
     page.setDefaultTimeout(5000);
     async function open(state) {
@@ -30,12 +31,13 @@ try {
         summary.focus++;
       }
     }
-    if(["actions","icons","all"].includes(phase)) for(const state of ["error","forbidden","signed-out","empty","filtered"]) {
+    if(["actions","icons","all"].includes(phase)) for(const state of ["error","forbidden","signed-out","empty","filtered","slow"]) {
       await open(state);
       if(state==="filtered") await page.getByRole("searchbox").fill("NO-MATCH-FIXTURE");
-      await page.locator(".admin-state").waitFor();
+      if(state==="slow") await page.clock.fastForward(12001);
+      await page.locator(state==="slow" ? ".admin-loading-slow" : ".admin-state").waitFor();
       if(["actions","all"].includes(phase)) {
-        const boxes=await page.locator(".admin-state-actions > :is(a,button)").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {height:r.height,top:r.top,left:r.left};}));
+        const boxes=await page.locator(".admin-state-actions > :is(a,button), .admin-loading-slow > :is(a,button)").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {height:r.height,top:r.top,left:r.left};}));
         assert.ok(boxes.length>0);
         for(const box of boxes) assert.equal(box.height,48,JSON.stringify({width,mode,locale,state,box}));
         // At mobile sizes actions intentionally stack; compare top alignment only in a horizontal row.
