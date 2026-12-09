@@ -1,0 +1,42 @@
+# UI polish plan — 10 December 2026 (while you're away)
+
+_Status: running. This page is updated as each round finishes._
+
+## What you asked for
+1. Loading animations centred when a new page opens.
+2. One loading animation everywhere, not several different ones.
+3. The cart button's loading animation that keeps looping: find out why and fix it.
+4. Every action and its reaction audited and fixed.
+5. A custom 404 ("page not found") page that matches the theme.
+6. A smooth, polished, responsive site, with repeated rounds of test → rate → fix → retest.
+
+The site already has a theme guide (`brain/DESIGN.md`). It already says page loaders must be centred and cardless, and button loaders centred inside the button with a fixed size. The code just doesn't follow it yet. Nothing new needs inventing; the job is to make the site follow its own rules.
+
+## Who is doing what right now
+All four run at the same time, each in its own copy of the project, on **Sonnet 5.5** (the mid-range model) to save your Claude limits.
+
+| Worker | Job | What you'll get |
+|---|---|---|
+| Frontend | **UI-15**: one loading animation everywhere, centred on every screen size; find and fix the root cause of the cart button's loop; button "busy" states centred, fixed size, can't be clicked twice | Before/after scores, measurements, screenshots |
+| Accessibility & Performance | **UI-16**: a custom 404 page in English and Kiswahili, in the site's style, with the header/footer and the five shopping categories; matching "something went wrong" pages; a real 404 code so Google treats it correctly | Before/after scores, a check that every made-up address returns a 404, screenshots |
+| QA | **QA-02**: a re-runnable robot that tries every link and button on every page in both languages and records what happens: how fast, where the loader appears, whether it stops, any errors. It never places an order | A score for every flow (browsing, cart, checkout, language switch…) and a prioritised problem list |
+| Design Critic | **UX-05**: a page-by-page visual review at 7 screen widths (360 to 1920) in both languages, judged against your theme guide | A score per page and a prioritised problem list with the exact file to fix |
+
+## The loop: test → rate → fix → retest
+1. **Round 1 (now):** fix the two things you named (loaders, 404) while QA and Design Critic score everything else.
+2. **Round 2:** I merge the fixes, then send the worst problems from both audits (P1 = broken or ugly, P2 = clearly rough) to Frontend and Accessibility & Performance, split so they don't edit the same files.
+3. **Retest:** QA re-runs its robot and Design Critic re-scores. The scores go in the scoreboard below.
+4. **Repeat** until no P1 is left and every page scores 8/10 or higher, or until you're back.
+
+Every fix must pass the site's checks (code quality, type checks, all automatic tests, the build). The "page not found" fix from earlier today must keep working. Nothing goes online: all of this stays on your computer and in the project until you say "put it on staging".
+
+## Scoreboard
+(filling in after the first ratings arrive)
+
+## Also running in the background
+- **Staging rebuilt with the new database key.** It's the same site version, so customers see no change: https://jojo-usafi-git-release-storefront-staging-mushus.vercel.app
+- **QA's database setup: steps 2–10 of 12 done.** The safety label is installed, QA's helper tools are installed and checked, the photo-rules check now passes ("proven"), the identity check passed, and QA's **private storage folder is created**. None of your photo rules were changed.
+- **Left for QA, to run under my supervision:** one storage check, the offline checks, and then the first real test run. That run creates clearly labelled test orders in the development database and cleans them up afterwards.
+
+## What needs you when you're back
+(filling in)
