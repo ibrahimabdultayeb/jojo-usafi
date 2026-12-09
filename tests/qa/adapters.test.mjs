@@ -322,3 +322,23 @@ test("missing/failing journal makes zero placement calls; changed saved intent n
     assert.equal(client2.calls.filter(c => c.name).length, 0);
   }
 });
+
+
+test("unconfirmed response or receipt persistence failure retains the saved key and lease", async t => {
+  for (const failure of ["response", "receipt"]) {
+    const h = harness(), client = fakeClient(), options = journalOptions(t);
+    await assert.rejects(runMutationSession("fake", async session => {
+      const journal = failure === "receipt"
+        ? { ...options.orderJournal, confirm() { throw new Error("receipt disk full"); } }
+        : options.orderJournal;
+      const f = concreteFixtures(session, { client, ...options, orderJournal: journal });
+      const input = await prepareOrder(f);
+      if (failure === "response") client.rpc = async () => ({ data: { replayed: false } });
+      await assert.rejects(f.placeOrder(input, "first"), /unconfirmed|disk full/);
+      assert.equal(f.receipts.filter(row => row.table === "orders").length, 0);
+      assert.equal(readdirSync(options.directory).filter(name => name.endsWith(".attempt.json")).length, 1);
+      await f.cleanup();
+    }, h.options), /recovery-required/);
+    assert.ok(h.held); assert.equal(h.released, 0);
+  }
+});
