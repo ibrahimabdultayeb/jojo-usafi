@@ -16,6 +16,19 @@ const result = { schema: 1, timestamp: new Date().toISOString(), commit: execFil
   actions: [], inventory: [], links: [], blocked: [], ratings: [], fatal: [] };
 await mkdir(out,{recursive:true});
 const persist = () => writeFile(resolve(out,'results.json'), JSON.stringify(result,null,2)+'\n');
+// Allow only the reviewed, STABLE quote RPC through its exact generated action ID.
+// Source changes fail closed until this audit allowlist is reviewed again.
+const reviewed = {
+  'src/lib/commerce/actions.ts':'043068fb56463dff6354c16d8ca7d526bde1b92a',
+  'src/lib/commerce/checkout.ts':'58a83e097fcc2694947ac27606b36e253efab80a',
+  'supabase/migrations/20260909140000_commerce.sql':'144045a4c1ea1d38de26cc16fd9def84bf57fc5f'
+};
+const quoteReviewed=Object.entries(reviewed).every(([file,hash])=>execFileSync('git',['hash-object',file],{encoding:'utf8'}).trim()===hash);
+const manifest=JSON.parse(await readFile('.next/server/server-reference-manifest.json','utf8'));
+const quoteId=quoteReviewed?Object.entries(manifest.node).find(([,v])=>v.exportedName==='quoteAction')?.[0]:null;
+result.safety='Fresh signed-out contexts; all non-read requests blocked except exact reviewed quoteAction (STABLE jojo_quote_order). No order/tracking submission or external navigation.';
+result.quoteReadEnabled=Boolean(quoteId);
+result.allowedQuoteReads=0;
 const browser = await chromium.launch({headless:true});
 let pictures = 0;
 const checkedLinks = new Map();
@@ -38,12 +51,12 @@ function snapshot() {
     fields:[...document.querySelectorAll('input:not([type=hidden]),textarea,select')].map(el=>({name:el.name,value:el.value,checked:el.checked})),
     states:[...document.querySelectorAll('[aria-expanded],[aria-checked],[aria-selected],[aria-busy]')].map(el=>[brief(el),el.getAttribute('aria-expanded'),el.getAttribute('aria-checked'),el.getAttribute('aria-selected'),el.getAttribute('aria-busy')]),
     cart:localStorage.getItem('jojo-usafi.cart.v1'),focus:brief(document.activeElement),focusTag:document.activeElement?.tagName,
-    dialog:!!document.querySelector('[role=dialog]'),focusInDialog:!!document.activeElement?.closest('[role=dialog]'),
+    dialog:!!document.querySelector('[role=dialog],dialog[open]'),focusInDialog:!!document.activeElement?.closest('[role=dialog],dialog[open]'),
     scroll:{x:scrollX,y:scrollY},cls:window.__qa02?.cls||0,rawShift:window.__qa02?.raw||0,
     horizontalOverflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),loaders,
     heading:[...document.querySelectorAll('h1')].map(brief)};
 }
-const fingerprint = s => JSON.stringify([s.url,s.text,s.fields,s.states,s.cart,s.dialog]);
+const fingerprint = s => JSON.stringify([s.url,s.text,s.fields,s.states,s.cart,s.dialog,s.focus]);
 try {
 for (const width of widths) for (const locale of locales) {
   const context = await browser.newContext({viewport:{width,height:900},reducedMotion:'no-preference',serviceWorkers:'block'});
@@ -54,6 +67,8 @@ for (const width of widths) for (const locale of locales) {
   let lastNetwork=Date.now();
   await context.route('**/*',async route=>{
     const req=route.request(), u=new URL(req.url());
+    const readQuote=req.method()==='POST' && quoteId && req.headers()['next-action']===quoteId && u.origin===base.origin && /^\/(sw\/)?checkout$/.test(u.pathname);
+    if(readQuote){result.allowedQuoteReads++;return route.continue();}
     if (!['GET','HEAD','OPTIONS'].includes(req.method()) || (u.origin===base.origin && /^\/(api|admin)(\/|$)/.test(u.pathname))) {
       result.blocked.push({locale,width,url:safeURL(req.url()),method:req.method(),reason:'read-only guard'});
       return route.abort('blockedbyclient');
@@ -73,7 +88,8 @@ for (const width of widths) for (const locale of locales) {
     const initial = await snap().catch(()=>null);
     const start=Date.now(), e0=errors.length,f0=failed.length,h0=http.length,b0=result.blocked.length;
     let first=null,complete=null,actual=null,exception=null,asserted=false,stable=Date.now(),last='',loaderSamples=[];
-    try { await fn(); } catch(e) { exception=e.message.split('\n')[0]; }
+    let actionDone=false;
+    const operation=Promise.resolve().then(fn).catch(e=>{exception=e.message.split('\n')[0];}).finally(()=>{actionDone=true;});
     const deadline=start+12000;
     while(Date.now()<deadline) {
       try {
@@ -83,10 +99,11 @@ for (const width of widths) for (const locale of locales) {
         if(fp!==last){last=fp;stable=Date.now();}
         if(actual.loaders.length && loaderSamples.length<12) loaderSamples.push({ms:Date.now()-start,loaders:actual.loaders});
         asserted=check ? Boolean(await check(actual,initial)) : false;
-        if((asserted || exception) && Date.now()-stable>=500 && (!pending.size || Date.now()-lastNetwork>1500)) {complete=Date.now()-start;break;}
+        if(actionDone && (asserted || exception) && Date.now()-stable>=500 && (!pending.size || Date.now()-lastNetwork>1500)) {complete=Date.now()-start;break;}
       } catch { /* navigation may replace the execution context */ }
       await page.waitForTimeout(50);
     }
+    await operation;
     await page.waitForTimeout(3100);
     actual=await snap().catch(()=>actual);
     const flags=[];
@@ -178,7 +195,7 @@ for (const width of widths) for (const locale of locales) {
   const product=await page.locator('a[href*="/product/"]').first().getAttribute('href');
   await action('product','open first product','Product heading and details render',()=>page.locator('a[href*="/product/"]').first().click(),s=>s.url===product&&s.heading.length>0,{scrollExpected:true});
   await inventory('product');
-  const add=page.locator('main button').filter({hasText:/^(Add to cart|Weka kikapuni)$/i}).first();
+  const add=page.locator('main button').filter({hasText:/Add to cart|Weka kikapuni/i}).first();
   await action('add to cart','add product','Local cart contains one or more units',()=>add.click(),s=>JSON.parse(s.cart||'[]').length>0,{scrollExpected:true});
   await action('add to cart','rapid quantity increment','Two increments handled deterministically',()=>page.getByRole('button',{name:/^(Increase quantity|Ongeza idadi)/}).first().dblclick({delay:60}),
     (s,b)=>JSON.parse(s.cart||'[]')[0]?.quantity===JSON.parse(b.cart||'[]')[0]?.quantity+2,{double:true,scrollExpected:true});
@@ -226,9 +243,9 @@ finally {
   result.ratings=flows.map(flow=>{
     const rows=result.actions.filter(a=>a.flow===flow&&a.id);
     const p1=rows.filter(a=>a.flags.some(f=>f.startsWith('P1'))).length, p2=rows.filter(a=>a.flags.some(f=>f.startsWith('P2'))).length;
-    const safetyLimited=['checkout form','track order'].includes(flow);
+    const safetyLimited=flow==='track order' || (flow==='checkout form'&&!quoteId);
     return {flow,score:rows.length?Math.max(1,Math.min(safetyLimited?6:10,10-(p1?4:0)-(p2?2:0))):null,actions:rows.length,failed:rows.filter(r=>!r.passed).length,p1,p2,
-      reason:!rows.length?'Not exercised':safetyLimited?'Limited to local fields; server POST blocked':p1+' P1 / '+p2+' P2 action observations; inspect flags'};
+      reason:!rows.length?'Not exercised':safetyLimited?'Local fields only; tracking lookup intentionally not submitted':p1+' P1 / '+p2+' P2 action observations; inspect flags'};
   });
   result.overall=Number((result.ratings.filter(r=>r.score!==null).reduce((n,r)=>n+r.score,0)/result.ratings.filter(r=>r.score!==null).length).toFixed(1));
   await persist();
