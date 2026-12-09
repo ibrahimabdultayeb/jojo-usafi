@@ -89,3 +89,14 @@ test("existing adapter accepts proven zeros with excluded candidates, refuses un
     await assert.rejects(inspectLeasePolicies({ rpc: async () => ({ data: { ...data, ...change } }) }), /BLOCKED/);
   }
 });
+
+test("owner guard has intact DO delimiters and every nullable command shape is explicit", () => {
+  assert.match(sql, /do \$\$\nbegin[\s\S]*?end;\n\$\$;/);
+  assert.doesNotMatch(sql, /^do \$$|^\$;$/m);
+  for (const clause of [
+    "when 'r' then policy.using_expr is not null and policy.check_expr is null",
+    "when 'a' then policy.using_expr is null and policy.check_expr is not null",
+    "when 'w' then policy.using_expr is not null and policy.check_expr is not null",
+    "when 'd' then policy.using_expr is not null and policy.check_expr is null",
+  ]) assert.ok(sql.includes(clause), clause);
+});

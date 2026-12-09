@@ -1,6 +1,8 @@
 # First serialized development run - Lead checklist
 
-**STOP today:** BE-09 is UNAPPLIED and all mutation gates remain quarantined.
+**STOP today:** Lead reports 00–03 applied and installation checks passed on
+10 December; the current inspector remains unprovable. BE-14's 04 upgrade is
+UNAPPLIED. All mutation gates remain quarantined.
 This is an ordered operator checklist, not authorisation to apply SQL or run data
 mutations. QA-01e, QA-01f and QA-01g performed none of these live steps.
 
@@ -33,12 +35,17 @@ mutations. QA-01e, QA-01f and QA-01g performed none of these live steps.
    deferred; do not promote it for QA-01e. STOP on missing prerequisites, unknown
    migration state, or an unexpected plan. No hosted reset.
 
-5. **Apply reviewed dev-only scripts 01, 02, 03 in that order** in the verified
+5. **Apply reviewed dev-only scripts 01, 02, 03, then 04** in the verified
    development owner's SQL Editor:
    - supabase/dev-only/01_qa_owned_cleanup.sql
    - supabase/dev-only/02_qa_storage_policy_inspector.sql
    - supabase/dev-only/03_qa_customer_binding.sql
-   Expected: each installs once. STOP on any failure, duplicate installation or
+   - supabase/dev-only/04_qa_inspector_bucket_scoping.sql
+   For the existing development install (00–03 already applied), run ONLY 04
+   after reviewing it; do not rerun 00–03. Fresh installs use 00 in step 3, then
+   01–04 here. 04 requires the existing inspector and its original owner; it
+   replaces only that function and preserves ownership, signature and privileges.
+   Expected: each base script installs once; 04 upgrades the inspector. STOP on failure or
    old QA order residue. Never delete residue to force installation. These files
    must remain outside normal migration/deployment discovery and production.
 
@@ -51,7 +58,10 @@ mutations. QA-01e, QA-01f and QA-01g performed none of these live steps.
    Inspector must report exact project/bucket, status proven and numeric zeros.
    STOP on any missing or unexpected result, permission leak or unprovable policy.
    Check privileges using has_function_privilege/ACLs, never canary writes.
-   Existing media policies may make proof unprovable: do not weaken them.
+   For the four supplied media policies, expect status=proven, numeric zeros,
+   candidatePublicPolicies=1, candidateBrowserWritePolicies=3, and four evidence
+   entries marked excluded with leading-literal-bucket-guard reasons. Unknown
+   expressions still mean STOP; never weaken or modify storage policies.
 
 7. **Reload the PostgREST schema cache through the approved workflow.**
    Expected: installed RPCs visible; the owner-installed marker was verified in

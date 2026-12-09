@@ -1,6 +1,7 @@
 # Lease policy inspector contract
 
-UNAPPLIED / DEVELOPMENT ONLY: supabase/dev-only/02_qa_storage_policy_inspector.sql.
+DEVELOPMENT ONLY: 02 is the base inspector; Lead reports it installed on 10 Dec.
+BE-14 upgrade 04_qa_inspector_bucket_scoping.sql is authored, UNAPPLIED.
 Install only after 01 using the same independently verified development project,
 database markers and owner SQL Editor procedure in design.md. Never production.
 
@@ -8,7 +9,7 @@ RPC: qa_inspect_lease_policies(), no caller bucket or project parameters.
 Returns {projectRef,bucket,publicPolicies,browserWritePolicies,status,evidence,
 candidatePublicPolicies,candidateBrowserWritePolicies}. Exact projectRef is
 dyjhacbbedytcstxxjzl; bucket is qa-mutation-leases. The two policy fields are
-numeric 0 ONLY when the catalogue proves no relevant policy, otherwise the literal
+numeric 0 ONLY when every candidate is absent or proven excluded, otherwise the literal
 string "unprovable". QA's existing strict ===0 predicate already fails closed.
 
 Read-only STABLE SECURITY DEFINER, empty search_path, service_role-only EXECUTE.
@@ -19,13 +20,29 @@ count as public candidates. RLS absence, missing tables and browser ownership/
 bypass also make the response unprovable. Authenticated SELECT-only policies are
 not public policies or write policies and do not affect these two counts.
 
-No literal bucket-name matching, regex proof, dynamic expression execution or
-anonymous write canary. Any relevant policy, including one apparently restricted
-to another bucket or a restrictive FALSE policy, is conservatively unprovable.
-This may block a project with safe existing media policies. Do not delete or
-weaken those policies to make the check green. A later reviewed semantic proof
-or an isolated project is required; this authoring task does not promise that
-the current project's bucket can be provisioned.
+BE-14 reads pg_policy and pg_get_expr with pretty-printing disabled. Full-string
+anchored patterns accept only bucket_id = ANY (ARRAY of plain text literals) or
+bucket_id = a plain text literal. A bare guard is a one-term conjunction. Otherwise
+the guard must be first in a two-term AND, followed only by one of the exact
+jojo_manages_catalogue()/jojo_is_owner() scalar SELECT checks supplied by Lead
+(with optional public qualification). The tail cannot widen the guarded set;
+its permission semantics are not evaluated or trusted as the exclusion proof.
+Other tails/subqueries, OR, functions/casts on bucket_id, nonliteral arrays,
+escaped/unusual literal names and lease-bucket membership remain unprovable.
+Only [A-Za-z0-9_-]+ literal names are recognized; this intentionally small grammar
+can reject safe unfamiliar policies. Whitespace is normalized before matching.
+
+Every non-null clause must independently prove exclusion. SELECT/DELETE require
+USING only, INSERT requires WITH CHECK only, UPDATE requires BOTH. Missing or
+unexpected clauses, ALL, RESTRICTIVE and storage.buckets candidates refuse.
+Candidate counts remain diagnostic totals; only all-excluded candidates AND all
+existing RLS/role/ownership checks passing produce proven numeric zeros.
+Evidence retains policy/table/command, permissiveness, both deparsed expressions,
+excluded/unprovable result and its reason. Never evaluate policy SQL dynamically.
+
+Apply 04 after installed 00–03 as the same owner; CREATE OR REPLACE preserves
+ownership and the same signature/ACL contract. 02 stays unchanged for provenance;
+fresh installations also apply 04 last. No storage policy is changed or dropped.
 
 Exact Lead verify after apply: inspect pg_proc/ACL for the zero-argument signature,
 SECURITY DEFINER, STABLE, empty search_path and no browser/PUBLIC EXECUTE.
