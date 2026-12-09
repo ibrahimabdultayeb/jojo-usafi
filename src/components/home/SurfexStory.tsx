@@ -85,7 +85,7 @@ export function SurfexStory({ locale, slug, name, packSize }: { locale: Locale; 
               <Link className="showroom-button showroom-button-white" href={localePath(locale, `/product/${slug}`)}>
                 {copy.viewSurfex}<Icon name="arrowRight" />
               </Link>
-              <Link className="showroom-text-link" href={`${localePath(locale, "/shop")}?category=washroom-and-surface-care`}>
+              <Link className="showroom-text-link" href={`${localePath(locale, "/shop")}?category=housekeeping`}>
                 {copy.surfaceCare}
               </Link>
             </div>

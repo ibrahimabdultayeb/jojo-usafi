@@ -217,6 +217,10 @@ describe.each(["en", "sw"] as const)("Surfex caption %s", locale => {
     const html = await home(resolveContent(null, locale), catalogue(), locale);
     expect(html).toContain("<figcaption>Surfex Surface Sanitizer <span>· 500ML</span></figcaption>");
   });
+  it("links surface care to Housekeeping without changing link copy", async () => {
+    const html = await home(resolveContent(null, locale), catalogue(), locale);
+    expect(html).toContain('href="' + localePath(locale, "/shop") + '?category=housekeeping">' + showroomCopy(locale).surfaceCare + '</a>');
+  });
   it("tracks catalogue name and pack changes", async () => {
     const data = catalogue();
     data.products[0] = { ...data.products[0], family: "Fixture sanitizer", packSize: "TEST PACK" };
