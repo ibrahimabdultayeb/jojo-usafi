@@ -25,6 +25,7 @@ export async function runMutationSession(name, work, {
   run = newFixtureRun(),
   lifecycle,
   journalFactory = createRunJournal,
+  report = () => {},
 } = {}) {
   const target = await verify();
   await verifyAccounts(target);
@@ -34,12 +35,16 @@ export async function runMutationSession(name, work, {
     lifecycle = backendLeaseLifecycle(client);
   }
   const journal = journalFactory(run, target);
+  report("leaf: manifest created");
   await lifecycle.policies();
+  report("leaf: policy/private-bucket checks verified");
   const lease = await acquire(target, storage ?? client?.storage, { run });
+  report("leaf: insert-only Storage body/metadata verified");
   const binding = lease.binding ?? Object.freeze({ owner: lease.owner, projectRef: target.projectRef, runId: run.runId, marker: run.marker });
   journal.record("binding", binding);
   await lifecycle.bind(binding);
   journal.record("bound", binding);
+  report("leaf: bind verified");
   let ended = false;
   let blocked = false;
   const session = Object.freeze({
@@ -48,6 +53,7 @@ export async function runMutationSession(name, work, {
     binding,
     client,
     journal,
+    report,
     block() { blocked = true; journal.record("failed"); },
     async beforeWrite() {
       if (blocked || ended || !sessions.has(session)) throw new Error("BLOCKED: session.missing");
@@ -68,12 +74,15 @@ export async function runMutationSession(name, work, {
     await session.beforeWrite();
     // End blocks further worker writes even if the response is ambiguous.
     journal.assertComplete();
+  report("leaf: inventory empty");
     ended = true;
     journal.record("ending", binding);
     await lifecycle.end(binding);
     journal.record("ended", binding);
+  report("leaf: end verified");
     await lease.release();
     journal.record("released", binding);
+  report("leaf: owner/ID/version-checked Storage removal verified");
     return result;
   } catch (error) {
     journal.record("failed");
@@ -90,9 +99,12 @@ export function assertMutationSession(session) {
 /** Direct scripts and npm both take this same entry, with redacted failures. */
 export async function runGate(name) {
   try {
-    await runMutationSession(name, async () => {
-      throw new Error("BLOCKED: gate.adapter-missing");
-    });
+    await runMutationSession(name, async session => {
+      if (name !== "qa:leaf-smoke") throw new Error("BLOCKED: gate.adapter-missing");
+      const { leafSmoke } = await import("./leaf-smoke.mjs");
+      await leafSmoke(session);
+    }, { report: name === "qa:leaf-smoke" ? line => console.log(line) : undefined });
+    if (name === "qa:leaf-smoke") console.log("PASS: qa:leaf-smoke");
   } catch (error) {
     const message = error instanceof Error && error.message.startsWith("BLOCKED:")
       ? error.message : "BLOCKED: gate.preflight-failed";
