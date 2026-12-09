@@ -1,0 +1,5515 @@
+{
+  "browser": "153.0.8010.12",
+  "phase": "before",
+  "repetitions": 5,
+  "rows": [
+    {
+      "file": "square-800.jpeg",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.jpeg",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.jpeg",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 1,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.jpeg",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.jpeg",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.jpeg",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "thumb",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "card",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        171,
+        171
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "detail",
+      "viewport": 390,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        358,
+        358
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 390,
+      "actualDpr": 2,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.jpeg",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.jpeg",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.jpeg",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 1,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.jpeg",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.jpeg",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.jpeg",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "thumb",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "card",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "detail",
+      "viewport": 1440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 1440,
+      "actualDpr": 2,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.jpeg",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.jpeg",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.jpeg",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 1,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 1,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.jpeg",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.jpeg",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.jpeg",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.jpeg",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 38409,
+      "transferBytes": 38709,
+      "range": [
+        38709,
+        38709
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.png",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.png",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 31804,
+      "transferBytes": 32104,
+      "range": [
+        32104,
+        32104
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "square-800.webp",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        800,
+        800
+      ],
+      "delivered": [
+        800,
+        800
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=square-800.webp",
+      "natural": [
+        800,
+        800
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 19476,
+      "transferBytes": 19776,
+      "range": [
+        19776,
+        19776
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.jpeg",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.jpeg",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 107706,
+      "transferBytes": 108006,
+      "range": [
+        108006,
+        108006
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.png",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.png",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 77898,
+      "transferBytes": 78198,
+      "range": [
+        78198,
+        78198
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "portrait-1500.webp",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        1500,
+        2000
+      ],
+      "delivered": [
+        1500,
+        2000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=portrait-1500.webp",
+      "natural": [
+        1500,
+        2000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 44290,
+      "transferBytes": 44590,
+      "range": [
+        44590,
+        44590
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.jpeg",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.jpeg",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 276753,
+      "transferBytes": 277053,
+      "range": [
+        277053,
+        277053
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.png",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.png",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 204089,
+      "transferBytes": 204389,
+      "range": [
+        204389,
+        204389
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "thumb",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        80,
+        80
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "card",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        250,
+        250
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    },
+    {
+      "file": "landscape-4000.webp",
+      "context": "detail",
+      "viewport": 3440,
+      "dpr": 2,
+      "original": [
+        4000,
+        3000
+      ],
+      "delivered": [
+        4000,
+        3000
+      ],
+      "requestedURL": "http://localhost:3004/api/image?file=landscape-4000.webp",
+      "natural": [
+        4000,
+        3000
+      ],
+      "rendered": [
+        560,
+        560
+      ],
+      "sizes": "",
+      "srcset": "",
+      "actualViewport": 3440,
+      "actualDpr": 2,
+      "bodyBytes": 107260,
+      "transferBytes": 107560,
+      "range": [
+        107560,
+        107560
+      ],
+      "warmTransferBytes": 0
+    }
+  ]
+}

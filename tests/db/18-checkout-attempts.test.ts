@@ -229,18 +229,9 @@ describe("checkout attempt replay", () => {
     await assertOne(f, first);
   }, 60_000);
 
-  // Scenario 10: enable only with promotion/application of
-  // supabase/deferred/checkout_attempt_cutover.sql and refreshed schema cache.
-  // Preserve these assertions: skipped coverage is BLOCKED, never a pass.
-  it.skip("BLOCKED: legacy keyless entry point removal awaits deferred cutover promotion", async () => {
-    const f = await fixture();
-    const result = await db.rpc("jojo_place_order", {
-      p_items: f.intent.items, p_customer_name: f.intent.customerName,
-      p_customer_phone_e164: f.intent.phoneE164, p_zone_slug: zoneSlug,
-      p_delivery_address: f.intent.address, p_payment_preference: f.intent.paymentPreference,
-    });
-    expect(errorOf(result).code).toBe("PGRST202");
-    expect(await orderIds(f)).toEqual([]);
-    expect(await reconcile(f)).toMatchObject({ reserved: 0 });
+  // Scenario 10 stays BLOCKED until cutover and Lead catalog verification.
+  // Executable absence probe moved to docs/qa/BE-10/cutover-verification.sql.
+  it.skip("BLOCKED: legacy removal requires promoted cutover and catalog verification", () => {
+    throw new Error("BLOCKED: follow docs/qa/BE-10/cutover-verification.sql; never count this as PASS");
   });
 });

@@ -2,6 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { orderAttemptJournal } from "../../scripts/lib/order-attempt-journal.mjs";
+import { newFixtureRun } from "../../scripts/lib/run-fixtures.mjs";
 import { spawn } from "node:child_process";
 import { runMutationSession } from "../../scripts/lib/gate-session.mjs";
 import { concreteFixtures, withFixtureSetup } from "../../scripts/lib/concrete-fixtures.mjs";
@@ -26,9 +31,10 @@ function fakeClient() {
   const rows = new Map();
   const users = new Map();
   const calls = [];
+  const attempts = new Map();
   let uncertain = false;
   const client = {
-    rows, calls, users,
+    rows, calls, users, attempts, beforeRpc: () => {}, afterRpc: () => {},
     set uncertain(value) { uncertain = value; },
     from(table) {
       let inserted, single = false;
@@ -53,15 +59,30 @@ function fakeClient() {
       return query;
     },
     async rpc(name, values) {
-      assert.equal(name, "jojo_place_order");
-      calls.push({ name, values });
-      const id = randomUUID();
-      const customer = [...rows.entries()].find(([key, row]) => key.startsWith("customers:") && row.phone_e164 === values.p_customer_phone_e164)[1];
-      rows.set("orders:" + id, { id, customer_id: customer.id, customer_note: values.p_customer_note });
+      assert.equal(name, "jojo_place_order_attempt");
+      client.beforeRpc(values);
+      calls.push({ name, values: structuredClone(values) });
+      if (attempts.has(values.p_attempt_key)) {
+        const saved = attempts.get(values.p_attempt_key);
+        if (JSON.stringify(saved.intent) !== JSON.stringify(values.p_intent)) return { error: { code: "JC001" } };
+        return { data: { ...saved.data, replayed: true }, error: null };
+      }
+      const id = randomUUID(), intent = values.p_intent;
+      const customer = [...rows.entries()].find(([key, row]) => key.startsWith("customers:") && row.phone_e164 === intent.phoneE164)[1];
+      rows.set("orders:" + id, { id, customer_id: customer.id, customer_note: intent.note });
       for (const table of ["order_items", "order_events", "inventory_movements"]) {
         const childId = randomUUID(); rows.set(table + ":" + childId, { id: childId, order_id: id });
       }
-      return { data: { order_id: id }, error: null };
+      const data = {
+        order_id: id, order_number: "QA-ISOLATED-" + attempts.size, replayed: false,
+        state: "unconfirmed", subtotal_tzs: 100, delivery_fee_tzs: 0, total_tzs: 100,
+        placed_at: "2026-12-09T00:00:00Z", zone_name: "Isolated zone",
+        address: intent.address, payment_preference: intent.paymentPreference,
+        items: intent.items.map(item => ({ ...item, name: "Isolated", packSize: null, lineTotal: 100 })),
+      };
+      attempts.set(values.p_attempt_key, { intent: structuredClone(intent), data });
+      client.afterRpc(data);
+      return { data, error: null };
     },
     auth: { admin: {
       async createUser(input) { const user = { id: randomUUID(), email: input.email, app_metadata: input.app_metadata }; users.set(user.id, user); calls.push({ auth: "create" }); return { data: { user } }; },
@@ -82,16 +103,16 @@ test("service credential absence and wrong project fail before client constructi
   assert.throws(() => serviceClientFor({ ...target, projectRef: "wrong" }, {}, factory), /target.api/);
   assert.equal(constructed, 0);
 });
-test("concrete PostgREST creates insert-only receipts; orders use placement RPC and owned dependencies", async () => {
+test("concrete PostgREST creates insert-only receipts; orders use placement RPC and owned dependencies", async t => {
   const h = harness(), client = fakeClient();
   await runMutationSession("fake", async session => {
-    const f = concreteFixtures(session, { client, cleanup: cleanupFake(client) });
+    const f = concreteFixtures(session, { client, cleanup: cleanupFake(client), ...journalOptions(t) });
     await assert.rejects(f.placeOrder({ p_items: [] }), /dependencies/);
     assert.equal(client.calls.length, 0);
     const product = await f.create("products", { name: "isolated" });
     const customer = await f.create("customers", { phone_e164: "+255700000001" });
     const zone = await f.create("delivery_zones", { slug: "isolated" });
-    const order = await f.placeOrder({ p_customer_phone_e164: customer.phone_e164, p_zone_slug: zone.slug, p_items: [{ sku: product.sku, quantity: 1 }] });
+    const order = await f.placeOrder({ p_customer_phone_e164: customer.phone_e164, p_zone_slug: zone.slug, p_items: [{ sku: product.sku, quantity: 1 }], p_customer_name: "Fixture", p_delivery_address: "Fixture address", p_payment_preference: "cash_on_delivery" }, "first");
     assert.equal(order.customer_note, f.run.marker);
     assert.equal(f.receipts.length, 4);
     const children = await f.childReceipts(order.id);
@@ -218,4 +239,106 @@ test("a real local redirect and a non-staging response fail before lease acquisi
     }
     assert.equal(leases, 0); assert.equal(writes, 0);
   } finally { await new Promise(resolve => server.close(resolve)); }
+});
+
+
+function journalOptions(t) {
+  const run = newFixtureRun();
+  const directory = mkdtempSync(join(tmpdir(), "qa-keyed-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  return { run, orderJournal: orderAttemptJournal(directory, run), directory };
+}
+async function prepareOrder(f) {
+  const p = await f.create("products", {});
+  const c = await f.create("customers", { phone_e164: "+255700000001" });
+  const z = await f.create("delivery_zones", { slug: "fixture" });
+  return { p_customer_name: "Fixture", p_customer_phone_e164: c.phone_e164,
+    p_zone_slug: z.slug, p_delivery_address: "Fixture address", p_payment_preference: "cash_on_delivery",
+    p_items: [{ sku: p.sku, quantity: 1 }] };
+}
+test("attempt is flushed before RPC; lost response retry/replay produces one creation receipt", async t => {
+  const h = harness(), client = fakeClient(), options = journalOptions(t);
+  await runMutationSession("fake", async session => {
+    const f = concreteFixtures(session, { client, ...options });
+    const input = await prepareOrder(f);
+    client.beforeRpc = values => {
+      const file = readdirSync(options.directory).find(name => name.endsWith(".attempt.json"));
+      const disk = JSON.parse(readFileSync(join(options.directory, file), "utf8"));
+      assert.equal(disk.attemptKey, values.p_attempt_key);
+      assert.deepEqual(disk.intent, values.p_intent);
+      assert.equal(disk.intent.note, f.run.marker);
+    };
+    client.afterRpc = () => { throw new Error("response lost after commit"); };
+    await assert.rejects(f.placeOrder(input, "order-one"), /order-uncertain/);
+    assert.equal(f.receipts.filter(row => row.table === "orders").length, 0);
+    await assert.rejects(f.cleanup(), /recovery-required/);
+    // Reopen disk journal to prove the key survives an adapter/process restart.
+    assert.equal(options.orderJournal.prepare("order-one", client.calls.at(-1).values.p_intent).attemptKey,
+      orderAttemptJournal(options.directory, options.run).prepare("order-one", client.calls.at(-1).values.p_intent).attemptKey);
+    const recovered = await f.placeOrder(input, "order-one");
+    assert.equal(recovered.replayed, true);
+    await f.placeOrder(input, "order-one");
+    assert.equal(client.attempts.size, 1);
+    const receipts = f.receipts.filter(row => row.table === "orders");
+    assert.equal(receipts.length, 1);
+    assert.equal(receipts[0].attemptKey, client.calls.at(-1).values.p_attempt_key);
+    assert.equal(receipts[0].order_id, recovered.order_id);
+    assert.equal(receipts[0].order_number, recovered.order_number);
+    assert.equal(readdirSync(options.directory).filter(name => name.endsWith(".receipt.json")).length, 1);
+    assert.equal(new Set(client.calls.filter(c => c.name).map(c => c.values.p_attempt_key)).size, 1);
+  }, h.options);
+});
+test("JC001 and ATTEMPT_CONFLICT hard-fail, retain lease and refuse cleanup/retry", async t => {
+  for (const code of ["JC001", "ATTEMPT_CONFLICT"]) {
+    const h = harness(), client = fakeClient(), options = journalOptions(t);
+    await assert.rejects(runMutationSession("fake", async session => {
+      const f = concreteFixtures(session, { client, ...options });
+      const input = await prepareOrder(f);
+      client.rpc = async () => ({ error: { code } });
+      await assert.rejects(f.placeOrder(input, "conflict"), /ATTEMPT_CONFLICT/);
+      await assert.rejects(f.cleanup(), /recovery-required/);
+      await f.placeOrder(input, "conflict");
+    }, h.options), /ATTEMPT_CONFLICT/);
+    assert.ok(h.held); assert.equal(h.released, 0);
+  }
+});
+test("missing/failing journal makes zero placement calls; changed saved intent never rotates key", async t => {
+  const h = harness(), client = fakeClient(), options = journalOptions(t);
+  await assert.rejects(runMutationSession("fake", async session => {
+    const f = concreteFixtures(session, { client, ...options });
+    const input = await prepareOrder(f);
+    await f.placeOrder(input, "first");
+    await assert.rejects(f.placeOrder({ ...input, p_delivery_address: "Changed address" }, "first"), /ATTEMPT_CONFLICT/);
+    assert.equal(client.attempts.size, 1);
+    await f.cleanup();
+  }, h.options), /recovery-required/);
+  for (const journal of [undefined, { prepare() { throw new Error("disk full"); } }]) {
+    const h2 = harness(), client2 = fakeClient();
+    await assert.rejects(runMutationSession("fake", async session => {
+      const f = concreteFixtures(session, { client: client2, orderJournal: journal });
+      const input = await prepareOrder(f);
+      await f.placeOrder(input, "first");
+    }, h2.options), /journal|disk full/);
+    assert.equal(client2.calls.filter(c => c.name).length, 0);
+  }
+});
+
+
+test("unconfirmed response or receipt persistence failure retains the saved key and lease", async t => {
+  for (const failure of ["response", "receipt"]) {
+    const h = harness(), client = fakeClient(), options = journalOptions(t);
+    await assert.rejects(runMutationSession("fake", async session => {
+      const journal = failure === "receipt"
+        ? { ...options.orderJournal, confirm() { throw new Error("receipt disk full"); } }
+        : options.orderJournal;
+      const f = concreteFixtures(session, { client, ...options, orderJournal: journal });
+      const input = await prepareOrder(f);
+      if (failure === "response") client.rpc = async () => ({ data: { replayed: false } });
+      await assert.rejects(f.placeOrder(input, "first"), /unconfirmed|disk full/);
+      assert.equal(f.receipts.filter(row => row.table === "orders").length, 0);
+      assert.equal(readdirSync(options.directory).filter(name => name.endsWith(".attempt.json")).length, 1);
+      await f.cleanup();
+    }, h.options), /recovery-required/);
+    assert.ok(h.held); assert.equal(h.released, 0);
+  }
 });

@@ -1,3 +1,63 @@
+# Current QA-01d checkpoint
+
+[QA-01d report](QA-01d-report.md) supersedes older caller/journal status below.
+All gates remain quarantined. No Supabase calls, service-key access or deployment
+were performed for QA-01d.
+
+## Keyed placement and legacy-caller status
+
+| Script | Current status |
+| --- | --- |
+| scripts/lib/concrete-fixtures.mjs | Calls only jojo_place_order_attempt with a persisted UUID key and version-1 canonical intent. |
+| scripts/seed-dev-orders.mjs | Already a quarantine stub before QA-01d; no placement body remained. Explicit keyed-only contract, older deployments refused. |
+| scripts/verify-deployed-commerce.mjs | Already a quarantine stub before QA-01d; explicit keyed-only contract, older deployments refused. |
+| scripts/rehearse-production.mjs | Removed a stale keyless-name comment only; no behaviour change or execution. |
+
+The BE-02/deferred historical caller lists are not evidence of current script
+calls. An isolated test recursively scans all of scripts/ and fails on any
+unkeyed placement name, including comments and fallback paths. Backend owns
+tests/db scenario migration; this checkpoint is not approval for BE-02 cutover.
+
+### Order journal contract
+
+A future registered runner supplies a unique durable directory and the fixture run:
+`orderAttemptJournal(directory, run)`, passed as `orderJournal` to
+`concreteFixtures`. Before placement it calls
+`fixtures.placeOrder(values, stableOrderName)`. The name identifies the intentional
+fixture order within this run; retries MUST reuse it. Use another explicit name
+only for an intentional new order, never automatically after a timeout.
+
+The journal writes exclusive immutable run/attempt files, flushes the attempt
+key and exact intent before returning, then allows RPC dispatch. Missing journal,
+disk failure, corrupt file, foreign run or changed intent fails closed.
+The attempt includes the run marker in intent.note. Prices and display-only
+phone fields are not sent as intent. Fixtures require already-normalized E.164
+phones. The script projection is parity-tested against canonicalCheckoutIntent
+and placedOrderSchema in Backend's source.
+
+A confirmed response is persisted as {attemptKey, order_id, order_number}; its
+creation receipt also carries exact table/id/marker ownership. A replay must match
+the original receipt and is never counted as another order. Uncertain outcomes
+keep the journal and require retry of the saved key/intent. JC001 or
+ATTEMPT_CONFLICT is a hard failure that retains the lease and refuses cleanup.
+No response/receipt failure triggers a keyless fallback.
+
+This persists order attempts/creation receipts, not a complete cross-process
+recovery implementation for all fixture types. Journal directories must live in
+the runner's protected local run-state location outside tracked source, never
+contain credentials, and must not be swept on failure. Current tests use
+isolated temporary directories. No automatic crash recovery or live gate is enabled.
+
+### BE-09 dependency
+
+Backend is authoring the cleanup RPC, Storage policy inspector and atomic
+customer binding in BE-09. QA-01d does not wait for or call them. Existing
+cleanup/provisioning refusals remain intact. Transactional creation receipts
+improve provenance but do not by themselves authorise ledger cleanup, remove
+customer-binding races, or complete QA-01.
+
+---
+
 # Current QA-01c checkpoint
 
 See [QA-01c report](QA-01c-report.md) and [attestation proof](attestation-proof.md).

@@ -49,8 +49,8 @@ function webpLossy(width: number, height: number): Uint8Array {
   file.set([0x57, 0x45, 0x42, 0x50], 8); // WEBP
   file.set([0x56, 0x50, 0x38, 0x20], 12); // "VP8 "
   file.set([0x9d, 0x01, 0x2a], 23); // start code
-  new DataView(file.buffer).setUint16(27, width, false);
-  new DataView(file.buffer).setUint16(29, height, false);
+  new DataView(file.buffer).setUint16(26, width, true);
+  new DataView(file.buffer).setUint16(28, height, true);
   return file;
 }
 

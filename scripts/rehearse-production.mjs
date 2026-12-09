@@ -89,7 +89,7 @@ for (const file of files) {
    * A migration that SEEDS business data would put invented prices, orders or
    * customers into a real shop.
    *
-   * Only top-level statements count. `jojo_place_order` contains
+   * Only top-level statements count. The placement function contains
    * `insert into public.orders` inside its own body, and a naive search flags
    * the function that CREATES orders as though it seeded some. Statements
    * inside a function body are indented; a real seed sits at the left margin.
