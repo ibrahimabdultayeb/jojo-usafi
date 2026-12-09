@@ -4,10 +4,9 @@ import { AnimatedList } from "@/components/ui/AnimatedList";
 
 
 import Link from "@/components/ui/LoadingLink";
-import { useActionState, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import GlideSelect from "@/components/ui/GlideSelect";
 import { Spinner } from "@/components/ui/Spinner";
-import { useFormStatus } from "react-dom";
 import { Icon } from "@/components/ui/Icon";
 import { useCart } from "@/lib/cart";
 import { productName } from "@/lib/catalogue/format";
@@ -15,6 +14,7 @@ import { formatPrice } from "@/lib/format";
 import { fill } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 import { placeOrderAction, quoteAction } from "@/lib/commerce/actions";
+import { loadAttempt, probeStorage, prepareAttempt, readIntent, dispatchAttempt, clearAttempt, type CheckoutAttempt } from "@/lib/commerce/attempt-client";
 import { emptyCheckoutState } from "@/lib/commerce/state";
 import type { CartLine, CheckoutZone, Quote } from "@/lib/commerce/checkout";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
@@ -48,7 +48,31 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   const [details, setDetails] = useState({ fullName: "", phone: "", email: "", address: "", instructions: "" });
   const [paymentPreference, setPaymentPreference] = useState("cash_on_delivery");
   const [quoteAttempt, setQuoteAttempt] = useState(0);
-  const [state, formAction, placingOrder] = useActionState(placeOrderAction, emptyCheckoutState);
+  const [state, setState] = useState(emptyCheckoutState);
+  const [placingOrder, setPlacingOrder] = useState(false);
+  const inFlight = useRef(false);
+  const [attempt, setAttempt] = useState<CheckoutAttempt | null>(null);
+  const [storageReady, setStorageReady] = useState(false);
+  const [storageError, setStorageError] = useState(false);
+  useEffect(() => {
+    try {
+      probeStorage(window.sessionStorage);
+      setAttempt(loadAttempt(window.sessionStorage));
+      setStorageReady(true);
+    } catch { setStorageError(true); }
+  }, []);
+
+  async function submit(data: FormData) {
+    if (inFlight.current || !storageReady) return;
+    inFlight.current = true;
+    setPlacingOrder(true);
+    try {
+      const saved = prepareAttempt(window.sessionStorage, readIntent(data), () => crypto.randomUUID());
+      setAttempt(saved);
+      setState(await dispatchAttempt(placeOrderAction, saved));
+    } catch { setStorageReady(false); setStorageError(true); }
+    finally { inFlight.current = false; setPlacingOrder(false); }
+  }
 
   const cartField = JSON.stringify(items.map((item) => ({ sku: item.product.sku, quantity: item.quantity })));
   const quoteRequest = useMemo(
@@ -100,7 +124,11 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
   // The basket has done its job once the order exists in the database.
   useEffect(() => {
-    if (state.placed) clear();
+    if (state.placed) {
+      // Confirmation has rendered before the completed attempt/cart are cleared.
+      try { if (attempt) clearAttempt(window.sessionStorage, attempt.key); } catch { /* Keep recovery record if storage fails. */ }
+      clear();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.placed]);
 
@@ -121,7 +149,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     "h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-base font-semibold placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:outline-none";
   const label = "mb-1.5 block text-sm font-bold text-slate-900";
 
-  const canOrder = hydrated && count > 0 && Boolean(zoneSlug && quote?.ok && quote.zone?.slug === zoneSlug);
+  const canOrder = storageReady && hydrated && count > 0 && Boolean(zoneSlug && quote?.ok && quote.zone?.slug === zoneSlug);
 
   return (
     <div className="shell py-8 md:py-12">
@@ -148,12 +176,15 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         <form
-          action={formAction}
           onSubmit={(event) => {
-            if (!canOrder || placingOrder) event.preventDefault();
+            event.preventDefault();
+            if (!canOrder || inFlight.current) return;
+            void submit(new FormData(event.currentTarget));
           }}
           className="space-y-6"
         >
+          <input type="hidden" name="attemptKey" value={attempt?.key ?? ""} />
+          {storageError && <p role="alert">Order recovery is unavailable in this browser. Allow session storage before placing an order.</p>}
           <input type="hidden" name="cart" value={cartField} />
           <input type="hidden" name="locale" value={locale} />
 
@@ -269,7 +300,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   </label>
                   <GlideSelect id="zoneSlug" name="zoneSlug" ariaLabel={t.checkout.zone} required value={zoneSlug} onChange={setZoneSlug}
                     className="w-full" disabled={placingOrder} busy={quoting && !!zoneSlug}
-                    options={[{value:"",label:t.checkout.zoneChoose},...zones.map(zone=>({value:zone.slug,label:`${zone.name} — ${zone.freeDelivery ? t.checkout.free : formatPrice(zone.feeTzs)}`}))]}/>
+                    options={[{value:"",label:t.checkout.zoneChoose},...zones.map(zone=>({value:zone.slug,label:`${zone.name} - ${zone.freeDelivery ? t.checkout.free : formatPrice(zone.feeTzs)}`}))]}/>
 
                 </div>
 
@@ -338,6 +369,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
           </section>
 
           <PlaceOrderButton
+            pending={placingOrder}
             disabled={!canOrder}
             quoting={quoting}
             checking={t.checkout.checkingPrices}
@@ -368,7 +400,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
             <>
               <AnimatedList as="ul" className="mt-4 space-y-2.5 border-b border-slate-100 pb-4">
                 {items.map(({ product, quantity }) => {
-                  // The quote's figure, not the cart's — they can differ, and
+                  // The quote's figure, not the cart's - they can differ, and
                   // when they do the shop's number is the true one.
                   const priced = quote?.items.find((line) => line.sku === product.sku);
                   const lineTotal = priced ? priced.line_total : null;
@@ -377,7 +409,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   return (
                     <li key={product.sku} className="flex justify-between gap-3 text-sm">
                       <span className="min-w-0 font-semibold text-slate-600">
-                        <span className="text-slate-900">{quantity}×</span>{" "}
+                        <span className="text-slate-900">{quantity}x</span>{" "}
                         {productName(product)}{" "}
                         <span className="text-slate-400">{product.packSize}</span>
                         {short && (
@@ -389,7 +421,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                         )}
                       </span>
                       <span className="shrink-0 font-black whitespace-nowrap text-slate-900">
-                        {lineTotal === null ? "—" : formatPrice(lineTotal)}
+                        {lineTotal === null ? "-" : formatPrice(lineTotal)}
                       </span>
                     </li>
                   );
@@ -397,7 +429,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
               </AnimatedList>
 
               <dl className="mt-4 space-y-2.5 text-sm">
-                <Row label={t.checkout.subtotal} value={quote ? formatPrice(quote.subtotal_tzs) : "—"} />
+                <Row label={t.checkout.subtotal} value={quote ? formatPrice(quote.subtotal_tzs) : "-"} />
                 <Row
                   label={t.checkout.deliveryRow}
                   value={
@@ -405,16 +437,16 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                       ? t.checkout.deliveryValue
                       : quote?.zone
                         ? quote.zone.free_delivery ? t.checkout.free : formatPrice(quote.delivery_fee_tzs)
-                        : "—"
+                        : "-"
                   }
                 />
                 {quote && quote.discount_tzs > 0 && (
-                  <Row label={t.checkout.discount} value={`− ${formatPrice(quote.discount_tzs)}`} />
+                  <Row label={t.checkout.discount} value={`- ${formatPrice(quote.discount_tzs)}`} />
                 )}
                 <div className="flex justify-between gap-3 border-t border-slate-100 pt-2.5 text-base">
                   <dt className="font-bold text-slate-900">{t.checkout.total}</dt>
                   <dd className="font-black whitespace-nowrap text-slate-900">
-                    {canOrder && quote ? formatPrice(quote.total_tzs) : "—"}
+                    {canOrder && quote ? formatPrice(quote.total_tzs) : "-"}
                   </dd>
                 </div>
               </dl>
@@ -494,7 +526,7 @@ function PaymentChoice({
       {/*
         The input covers the whole card rather than sitting inside it. What a
         thumb has to hit on a 390px phone is then the 56px card, not the 20px
-        dot — which is the difference the QA gate's 44px rule is about. The dot
+        dot - which is the difference the QA gate's 44px rule is about. The dot
         below is drawn with `peer-checked`, so it still shows the real state of
         a real radio and keyboard focus still lands on the control.
       */}
@@ -523,11 +555,10 @@ function PaymentChoice({
 }
 
 /**
- * `useFormStatus` is what stops a double order: while the action is in flight
- * the button is disabled by the framework itself, not by a piece of state this
- * component has to remember to reset.
+ * The synchronous submit guard prevents double clicks; the saved key makes retries safe.
  */
 function PlaceOrderButton({
+  pending,
   quoting,
   checking,
   disabled,
@@ -536,6 +567,7 @@ function PlaceOrderButton({
   placing,
   fallback,
 }: {
+  pending: boolean;
   quoting: boolean;
   checking: string;
   disabled: boolean;
@@ -544,7 +576,7 @@ function PlaceOrderButton({
   placing: string;
   fallback: string;
 }) {
-  const { pending } = useFormStatus();
+
 
   return (
     <button
