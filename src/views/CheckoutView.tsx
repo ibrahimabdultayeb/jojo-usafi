@@ -54,20 +54,31 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   const [attempt, setAttempt] = useState<CheckoutAttempt | null>(null);
   const [storageReady, setStorageReady] = useState(false);
   const [storageError, setStorageError] = useState(false);
+  const [newOrderChosen, setNewOrderChosen] = useState(false);
   useEffect(() => {
     try {
       probeStorage(window.sessionStorage);
-      setAttempt(loadAttempt(window.sessionStorage));
+      const saved = loadAttempt(window.sessionStorage);
+      setAttempt(saved);
+      if (saved) {
+        const { fullName, phone, email, address, instructions } = saved.intent;
+        setDetails({ fullName, phone, email, address, instructions });
+        setZoneSlug(saved.intent.zoneSlug);
+        setPaymentPreference(saved.intent.paymentPreference);
+      }
       setStorageReady(true);
     } catch { setStorageError(true); }
   }, []);
 
-  async function submit(data: FormData) {
+  async function submit(data: FormData | null, mode: "draft" | "recover" = "draft") {
     if (inFlight.current || !storageReady) return;
     inFlight.current = true;
     setPlacingOrder(true);
     try {
-      const saved = prepareAttempt(window.sessionStorage, readIntent(data), () => crypto.randomUUID());
+      const stored = loadAttempt(window.sessionStorage);
+      if (mode === "recover" && !stored) throw new Error("No saved attempt");
+      const intent = mode === "recover" ? stored!.intent : readIntent(data!);
+      const saved = prepareAttempt(window.sessionStorage, intent, () => crypto.randomUUID(), mode);
       setAttempt(saved);
       const response = await dispatchAttempt(placeOrderAction, saved);
       const next = attemptOutcome(saved, response);
@@ -76,6 +87,17 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       setState(response);
     } catch { setStorageReady(false); setStorageError(true); }
     finally { inFlight.current = false; setPlacingOrder(false); }
+  }
+
+  function chooseNewOrder() {
+    if (inFlight.current || attempt?.status !== "conflict") return;
+    try {
+      clearAttempt(window.sessionStorage, attempt.key);
+      setAttempt(null);
+      setState(emptyCheckoutState);
+      setNewOrderChosen(true);
+      document.getElementById("fullName")?.focus();
+    } catch { setStorageReady(false); setStorageError(true); }
   }
 
   const cartField = JSON.stringify(items.map((item) => ({ sku: item.product.sku, quantity: item.quantity })));
@@ -140,7 +162,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     return <OrderReceived order={state.placed} />;
   }
 
-  if (hydrated && items.length === 0) {
+  if (storageReady && hydrated && items.length === 0 && !attempt) {
     return <div className="shell flex min-h-[60dvh] flex-col items-center justify-center gap-4 py-12 text-center">
       <Icon name="cart" className="h-12 w-12 text-slate-400" />
       <h1 className="font-display text-3xl font-bold text-slate-900">{t.cart.emptyTitle}</h1>
@@ -153,7 +175,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     "h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-base font-semibold placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:outline-none";
   const label = "mb-1.5 block text-sm font-bold text-slate-900";
 
-  const canOrder = storageReady && hydrated && count > 0 && Boolean(zoneSlug && quote?.ok && quote.zone?.slug === zoneSlug);
+  const canOrder = storageReady && (!attempt || attempt.status === "correctable") && hydrated && count > 0 && Boolean(zoneSlug && quote?.ok && quote.zone?.slug === zoneSlug);
 
   return (
     <div className="shell py-8 md:py-12">
@@ -178,6 +200,33 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
         {t.checkout.subtitle}
       </p>
 
+
+      {storageError && <p role="alert" className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-900">{t.checkout.attempt.storageUnavailable}</p>}
+      {newOrderChosen && <p role="status" className="mt-6 rounded-2xl bg-blue-50 p-4">{t.checkout.attempt.newOrderReady}</p>}
+      {attempt && !state.placed && (
+        <section aria-labelledby="attempt-recovery-title" data-qa-anchor="checkout-recovery" className="mt-6 rounded-3xl border border-brand-200 bg-brand-50 p-5">
+          <h2 id="attempt-recovery-title" className="font-display text-xl font-bold">{t.checkout.attempt.recoveryTitle}</h2>
+          <p className="mt-2">{t.checkout.attempt.recoveryBody}</p>
+          <p role="status" aria-live="polite" className="mt-2 font-semibold">
+            {placingOrder ? t.checkout.attempt.pending : attempt.status === "correctable" ? t.checkout.attempt.correct : t.checkout.attempt.ready}
+          </p>
+          <button type="button" data-qa-anchor="checkout-recover" disabled={!storageReady || placingOrder}
+            onClick={() => void submit(null, "recover")} aria-busy={placingOrder}
+            className="mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-bold text-white disabled:opacity-50">
+            {placingOrder && <Spinner />}{t.checkout.attempt.recover}
+          </button>
+          {attempt.status === "conflict" && (
+            <div className="mt-4 border-t border-brand-200 pt-4">
+              <p role="alert">{t.checkout.attempt.newOrderWarning}</p>
+              <button type="button" data-qa-anchor="checkout-new-order" disabled={!storageReady || placingOrder}
+                onClick={chooseNewOrder} className="mt-2 min-h-12 rounded-full border border-slate-400 px-6 py-3 font-bold disabled:opacity-50">
+                {t.checkout.attempt.newOrder}
+              </button>
+            </div>
+          )}
+        </section>
+      )}
+
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         <form
           onSubmit={(event) => {
@@ -188,7 +237,6 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
           className="space-y-6"
         >
           <input type="hidden" name="attemptKey" value={attempt?.key ?? ""} />
-          {storageError && <p role="alert">{t.checkout.attempt.storageUnavailable}</p>}
           <input type="hidden" name="cart" value={cartField} />
           <input type="hidden" name="locale" value={locale} />
 
