@@ -3,6 +3,7 @@
  * explicitly reviewed and registered; blocked paths never load old code.
  */
 export const BLOCKED_GATES = Object.freeze({
+  "qa:leaf-smoke": "BE-09 is unapplied; Lead runtime review and isolated leaf scenario registration required",
   "test:db": "Backend scenarios 02, 13 and 14 need safe SQL/settings execution; fixture journal integration pending",
   "verify:commerce": "run-owned commerce/browser adapter and exact ledger cleanup pending",
   "verify:cache": "no run-owned public SKU cache adapter; real-price restore removed",

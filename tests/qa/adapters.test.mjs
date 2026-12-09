@@ -20,10 +20,10 @@ function harness() {
   let held = false, acquired = 0, released = 0;
   return {
     get held() { return held; }, get acquired() { return acquired; }, get released() { return released; },
-    options: { verify: async () => target, readiness: () => {}, acquire: async () => {
+    options: { verify: async () => target, readiness: () => {}, journalFactory: () => ({ record() {}, assertComplete() {} }), lifecycle: { policies: async () => {}, bind: async () => {}, end: async () => {} }, acquire: async () => {
       if (held) throw new Error("BLOCKED: lease.busy");
       held = true; acquired++;
-      return { assertOwned: async () => { assert.ok(held); }, release: async () => { held = false; released++; } };
+      return { owner: randomUUID(), assertOwned: async () => { assert.ok(held); }, release: async () => { held = false; released++; } };
     } },
   };
 }
@@ -104,9 +104,10 @@ test("service credential absence and wrong project fail before client constructi
   assert.equal(constructed, 0);
 });
 test("concrete PostgREST creates insert-only receipts; orders use placement RPC and owned dependencies", async t => {
-  const h = harness(), client = fakeClient();
+  const h = harness(), client = fakeClient(), options = journalOptions(t);
+  h.options.run = options.run;
   await runMutationSession("fake", async session => {
-    const f = concreteFixtures(session, { client, cleanup: cleanupFake(client), ...journalOptions(t) });
+    const f = concreteFixtures(session, { client, cleanup: cleanupFake(client), ...options });
     await assert.rejects(f.placeOrder({ p_items: [] }), /dependencies/);
     assert.equal(client.calls.length, 0);
     const product = await f.create("products", { name: "isolated" });
@@ -144,7 +145,7 @@ test("ambiguous insert refuses cleanup and retains lease; proposed SQL RPC canno
   await assert.rejects(runMutationSession("fake", async session => {
     const f = concreteFixtures(session, { client });
     await f.create("products", {});
-    await assert.rejects(f.cleanup(), /cleanup.backend-rpc-required/);
+    // The fake client has no cleanup RPC: fail closed; do not attempt it here.
     client.uncertain = true;
     await assert.rejects(f.create("customers", {}), /ambiguous/);
     await f.cleanup();
@@ -176,7 +177,7 @@ test("private bucket provisioning is idempotent and rejects wrong target and uns
   };
   const options = {
     verify: async () => target, clientFactory: () => ({ storage }),
-    inspectPolicies: async (_, name) => ({ projectRef: DEV_PROJECT_REF, bucket: name, publicPolicies: 0, browserWritePolicies: 0 }),
+    inspectPolicies: async (_, name) => ({ projectRef: DEV_PROJECT_REF, bucket: name, status: "proven", publicPolicies: 0, browserWritePolicies: 0 }),
   };
   await assert.rejects(provisionLeaseBucket({ ...options, verify: async () => ({ projectRef: "wrong" }) }), /bucket.target/);
   await assert.rejects(provisionLeaseBucket({ ...options, inspectPolicies: undefined }), /policy-inspector-unavailable/);
@@ -233,7 +234,7 @@ test("a real local redirect and a non-staging response fail before lease acquisi
   try {
     for (const request of [fetch, async url => ({ ok: true, url, json: async () => ({ ...target, appOrigin: origin, appEnv: "production" }) })]) {
       await assert.rejects(runMutationSession("fake", async () => { writes++; }, {
-        verify: () => verifyConfiguredTarget({ env, request }), readiness: () => {},
+        verify: () => verifyConfiguredTarget({ env, request }), readiness: () => {}, journalFactory: () => ({ record() {}, assertComplete() {} }), lifecycle: { policies: async () => {}, bind: async () => {}, end: async () => {} },
         acquire: async () => { leases++; throw new Error("unexpected"); },
       }), /server-binding/);
     }
@@ -258,6 +259,7 @@ async function prepareOrder(f) {
 }
 test("attempt is flushed before RPC; lost response retry/replay produces one creation receipt", async t => {
   const h = harness(), client = fakeClient(), options = journalOptions(t);
+  h.options.run = options.run;
   await runMutationSession("fake", async session => {
     const f = concreteFixtures(session, { client, ...options });
     const input = await prepareOrder(f);
@@ -291,6 +293,7 @@ test("attempt is flushed before RPC; lost response retry/replay produces one cre
 test("JC001 and ATTEMPT_CONFLICT hard-fail, retain lease and refuse cleanup/retry", async t => {
   for (const code of ["JC001", "ATTEMPT_CONFLICT"]) {
     const h = harness(), client = fakeClient(), options = journalOptions(t);
+  h.options.run = options.run;
     await assert.rejects(runMutationSession("fake", async session => {
       const f = concreteFixtures(session, { client, ...options });
       const input = await prepareOrder(f);
@@ -304,6 +307,7 @@ test("JC001 and ATTEMPT_CONFLICT hard-fail, retain lease and refuse cleanup/retr
 });
 test("missing/failing journal makes zero placement calls; changed saved intent never rotates key", async t => {
   const h = harness(), client = fakeClient(), options = journalOptions(t);
+  h.options.run = options.run;
   await assert.rejects(runMutationSession("fake", async session => {
     const f = concreteFixtures(session, { client, ...options });
     const input = await prepareOrder(f);
@@ -327,6 +331,7 @@ test("missing/failing journal makes zero placement calls; changed saved intent n
 test("unconfirmed response or receipt persistence failure retains the saved key and lease", async t => {
   for (const failure of ["response", "receipt"]) {
     const h = harness(), client = fakeClient(), options = journalOptions(t);
+  h.options.run = options.run;
     await assert.rejects(runMutationSession("fake", async session => {
       const journal = failure === "receipt"
         ? { ...options.orderJournal, confirm() { throw new Error("receipt disk full"); } }

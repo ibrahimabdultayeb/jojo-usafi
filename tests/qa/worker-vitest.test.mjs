@@ -35,7 +35,7 @@ export default async function(project) {
     try { project.provide("qaSession", broker.descriptor); ready(); await done; }
     finally { await broker.close(); }
   }, { verify: async () => ({ projectRef: ${JSON.stringify(DEV_PROJECT_REF)}, appOrigin: "http://localhost:3003" }),
-       readiness: () => {}, acquire: async () => ({ assertOwned: async () => {}, release: async () => {} }) });
+       readiness: () => {}, journalFactory: () => ({ record() {}, assertComplete() {} }), lifecycle: { policies: async () => {}, bind: async () => {}, end: async () => {} }, acquire: async () => ({ assertOwned: async () => {}, release: async () => {} }) });
   void running.catch(fail);
   await started;
   return async () => { finish(); await running; };

@@ -27,7 +27,7 @@ export async function serveWorkerSession(session) {
     server.listen(0, "127.0.0.1", resolve);
   });
   return {
-    descriptor: Object.freeze({ url: "http://127.0.0.1:" + server.address().port + "/check", token, target: session.target }),
+    descriptor: Object.freeze({ url: "http://127.0.0.1:" + server.address().port + "/check", token, target: session.target, run: session.run, binding: session.binding }),
     close: () => new Promise((resolve, reject) => {
       server.close(error => error ? reject(error) : resolve());
       server.closeAllConnections();

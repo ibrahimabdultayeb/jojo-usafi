@@ -1,7 +1,6 @@
 import { randomUUID, randomBytes } from "node:crypto";
 import { assertMutationSession } from "./gate-session.mjs";
 import { serviceClientFor } from "./service-client.mjs";
-import { newFixtureRun } from "./run-fixtures.mjs";
 import { fixtureCheckoutIntent, fixturePlacedOrderSchema } from "./checkout-attempt-contract.mjs";
 import { ownedCleanupExecutor } from "./cleanup-executor.mjs";
 const fail = code => { throw new Error("BLOCKED: fixture." + code); };
@@ -10,10 +9,11 @@ const columns = { products: "sku", customers: "notes", delivery_zones: "notes" }
 /** Concrete HTTP adapters. Not registered by any live gate until Backend review. */
 export function concreteFixtures(session, {
   env = process.env, client = serviceClientFor(session.target, env),
-  run = newFixtureRun(), orderJournal,
-  cleanup = ownedCleanupExecutor(session),
+  run = session.run, orderJournal,
+  cleanup = ownedCleanupExecutor(session, client),
 } = {}) {
   assertMutationSession(session);
+  if (run.runId !== session.run.runId || run.marker !== session.run.marker) fail("run-mismatch");
   const receipts = [];
   const rows = new Map();
   const authIds = new Set();
@@ -29,7 +29,8 @@ export function concreteFixtures(session, {
     if (!uuid.test(data?.id ?? "") || data[column] !== marker) {
       uncertain = true; fail("receipt-unconfirmed; retain lease");
     }
-    const receipt = Object.freeze({ table, id: data.id, column, marker });
+    const receipt = Object.freeze({ table, id: data.id, column, marker, confirmed: true });
+    session.journal.record("confirmed", receipt);
     receipts.push(receipt);
     rows.set(table + ":" + data.id, structuredClone(data));
     return structuredClone(data);
@@ -42,6 +43,7 @@ export function concreteFixtures(session, {
       if (!column) fail("unsupported-table");
       const id = randomUUID();
       const marker = table === "products" ? run.sku : run.marker;
+      session.journal.record("prepared", { table, id, column, marker });
       const response = await checked(() => client.from(table).insert({ ...values, id, [column]: marker }).select("*").single());
       if (response.error) fail("insert-refused");
       if (response.data?.id !== id) { uncertain = true; fail("receipt-unconfirmed"); }
@@ -63,6 +65,7 @@ export function concreteFixtures(session, {
         throw error;
       }
       pendingOrders.add(attempt.attemptKey);
+      session.journal.record("order-pending", { attemptKey: attempt.attemptKey });
       // The saved intent/key is reused on every retry, never today's quote.
       // BE-09 owns atomic customer binding; gates remain quarantined meanwhile.
       const current = await client.from("customers").select("*").eq("id", customer.id).single();
@@ -90,10 +93,11 @@ export function concreteFixtures(session, {
       }
       if (!previous) {
         receipts.push(Object.freeze({
-          table: "orders", id: data.order_id, column: "customer_note", marker: run.marker,
+          table: "orders", id: data.order_id, column: "customer_note", marker: run.marker, confirmed: true,
           ...creation,
         }));
       }
+      session.journal.record("order-confirmed", receipts.find(row => row.attemptKey === attempt.attemptKey));
       const order = { ...data, id: data.order_id, customer_id: customer.id, customer_note: run.marker };
       rows.set("orders:" + data.order_id, order);
       pendingOrders.delete(attempt.attemptKey);
@@ -127,6 +131,7 @@ export function concreteFixtures(session, {
           Object.entries(app_metadata).some(([key, value]) => user.app_metadata?.[key] !== value)) {
         uncertain = true; fail("auth.unconfirmed");
       }
+      session.journal.record("auth-created", { id: user.id });
       authIds.add(user.id);
       // Role is a requested profile role, NOT an Auth metadata permission.
       return { id: user.id, email, password, role };
@@ -141,6 +146,7 @@ export function concreteFixtures(session, {
       if (deleted.error) fail("auth.delete-refused");
       const absent = await client.auth.admin.getUserById(id);
       if (absent.data?.user || absent.error?.status !== 404) fail("auth.delete-unconfirmed");
+      session.journal.record("auth-deleted", { id });
       authIds.delete(id);
     },
     async cleanup() {

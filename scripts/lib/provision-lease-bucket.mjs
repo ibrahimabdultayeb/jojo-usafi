@@ -2,14 +2,15 @@ import { pathToFileURL } from "node:url";
 import { verifyConfiguredTarget, DEV_PROJECT_REF } from "./target-verify.mjs";
 import { serviceClientFor } from "./service-client.mjs";
 import { LEASE_BUCKET } from "./project-lease.mjs";
+import { inspectLeasePolicies } from "./backend-lease.mjs";
 const blocked = code => { throw new Error("BLOCKED: bucket." + code); };
 /**
  * inspectPolicies must be a reviewed server catalogue reader, not a public flag
- * or an anonymous HTTP probe. No such API is deployed yet; default refuses.
+ * or an anonymous HTTP probe. BE-09 is UNAPPLIED; missing RPC refuses.
  */
 export async function provisionLeaseBucket({
   verify = verifyConfiguredTarget, env = process.env, clientFactory = serviceClientFor,
-  inspectPolicies = async () => blocked("policy-inspector-unavailable"),
+  inspectPolicies = inspectLeasePolicies,
 } = {}) {
   const target = await verify();
   if (target?.projectRef !== DEV_PROJECT_REF) blocked("target");
@@ -17,7 +18,7 @@ export async function provisionLeaseBucket({
   const checkPolicies = async () => {
     const proof = await inspectPolicies(client, LEASE_BUCKET);
     if (proof?.projectRef !== target.projectRef || proof.bucket !== LEASE_BUCKET ||
-        proof.publicPolicies !== 0 || proof.browserWritePolicies !== 0) blocked("policies");
+        proof.status !== "proven" || proof.publicPolicies !== 0 || proof.browserWritePolicies !== 0) blocked("policies");
   };
   // Fail before provisioning if policies cannot be inspected.
   await checkPolicies();
