@@ -1,0 +1,10 @@
+en: cold product navigation has localized live-status spinner; previous shop remains until product arrives; no product page skeleton.
+sw: cold product navigation has localized live-status spinner; previous shop remains until product arrives; no product page skeleton.
+en home: initial streamed PageLoading visible before hydration, with localized label and four skeletons.
+en shop: initial streamed PageLoading visible before hydration, with localized label and four skeletons.
+en cart: initial streamed PageLoading visible before hydration, with localized label and four skeletons.
+en checkout: initial streamed PageLoading visible before hydration, with localized label and four skeletons.
+sw home: initial streamed PageLoading visible before hydration, with localized label and four skeletons.
+sw shop: initial streamed PageLoading visible before hydration, with localized label and four skeletons.
+sw cart: initial streamed PageLoading visible before hydration, with localized label and four skeletons.
+sw checkout: initial streamed PageLoading visible before hydration, with localized label and four skeletons.

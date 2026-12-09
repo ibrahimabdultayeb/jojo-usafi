@@ -8,7 +8,7 @@ import {chromium} from "playwright";
 const [label="current",mode="start",runs="5"]=process.argv.slice(2);
 const port=await new Promise(r=>{const s=net.createServer();s.listen(0,"127.0.0.1",()=>{const p=s.address().port;s.close(()=>r(p));});});
 const base="http://localhost:"+port;
-const result={label,mode,sourceRevision:process.env.AP03_SOURCE_REV,revision:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),at:new Date().toISOString(),runs:[],serverStopped:false};
+const result={label,mode,base,sourceRevision:process.env.AP03_SOURCE_REV,revision:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),at:new Date().toISOString(),runs:[],serverStopped:false};
 const output="docs/qa/AP-03/"+label+".json";
 const server=spawn(process.execPath,[process.cwd()+"/node_modules/next/dist/bin/next",mode,"-p",String(port)],{windowsHide:true,stdio:"ignore",cwd:process.env.AP03_APP_DIR||process.cwd()});
 const stopped=new Promise(r=>server.once("exit",r));
@@ -45,6 +45,20 @@ try {
    await context.close();
   }
   console.log(label,run,motion,"errors",batch.cases.filter(c=>c.errors.length).length);
+ }
+ if(process.env.AP03_ROUTES==="1"){
+  result.routeChecks=[];
+  for(const prefix of ["","/sw"]){
+   const response=await fetch(base+prefix+"/product/ap03-definitely-missing-product");
+   if(response.status!==404)throw new Error("Missing product did not return 404: "+prefix+" "+response.status);
+   result.routeChecks.push({path:prefix+"/product/ap03-definitely-missing-product",status:response.status});
+  }
+  const manifest=JSON.parse(await fs.readFile(".next/prerender-manifest.json","utf8"));
+  const product=Object.keys(manifest.routes).find(p=>p.startsWith("/product/"));
+  if(!product)throw new Error("No real product route available for loading check");
+  const {checkLoading}=await import("./check-loading.mjs");
+  await checkLoading(base,product.split("/").at(-1));
+  result.routeChecks.push({loading:"PASS: EN/SW cold product navigation and eight initial localized browse loaders"});
  }
 } catch(e){result.failure=String(e);process.exitCode=1;}
 finally {

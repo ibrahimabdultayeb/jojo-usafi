@@ -8,6 +8,7 @@ import {chromium} from "playwright";
 const [label="current",mode="start",runs="5"]=process.argv.slice(2);
 const port=await new Promise(r=>{const s=net.createServer();s.listen(0,"127.0.0.1",()=>{const p=s.address().port;s.close(()=>r(p));});});
 const base="http://localhost:"+port;
+if(!(await fs.readdir(".next/static/chunks")).some(f=>f.startsWith("4bd1b696-")))throw new Error("Pinned React chunk absent; update diagnostic before use");
 const result={label,mode,revision:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),at:new Date().toISOString(),runs:[],serverStopped:false};
 const output="docs/qa/AP-03/"+label+".json";
 const server=spawn(process.execPath,[process.cwd()+"/node_modules/next/dist/bin/next",mode,"-p",String(port)],{windowsHide:true,stdio:"ignore",cwd:process.env.AP03_APP_DIR||process.cwd()});
@@ -36,7 +37,7 @@ try {
     if(!body.includes(marker))throw new Error("React instrumentation marker missing");
     body=body.replace(marker,'function rD(e){try{let chain=[];for(let f=e;f;f=f.return){chain.push({tag:f.tag,type:typeof f.type==="string"?f.type:f.type?.name,props:typeof f.pendingProps==="string"?f.pendingProps:{className:f.pendingProps?.className,children:typeof f.pendingProps?.children==="string"?f.pendingProps.children:undefined}})}console.error("AP03_MISMATCH "+JSON.stringify({stack:new Error().stack,history:window.__ap03History,focus:window.__ap03Focus,chain,next:rN?.outerHTML||rN?.textContent,parent:rN?.parentElement?.outerHTML?.slice(0,6000)}))}catch{}var n=Error(i(418');
     body=body.replace("case 5:return null===e&&rL&&(", 'case 5:return null===e&&rL&&(window.__ap03History??=[],window.__ap03History.push({type:n.type,next:rN?.nodeName,text:rN?.nodeType===8?rN.data:rN?.id,parent:rN?.parentElement?.tagName}),window.__ap03History=window.__ap03History.slice(-40)),null===e&&rL&&(');
-    body=body.replace('function ow(e,n,t,r){n.child=null===e?lS(n,null,t,r):lw(n,e.child,t,r)}','function ow(e,n,t,r){try{n.child=null===e?lS(n,null,t,r):lw(n,e.child,t,r)}catch(x){if(n.type==="main"){console.error("AP03_SUSPEND "+JSON.stringify({type:n.type,childType:String(t?.$typeof),payloadStatus:t?._payload?.status,error:String(x),next:rN?.nodeName,parent:rN?.parentElement?.tagName}))}throw x}}');
+    body=body.replace('function ow(e,n,t,r){n.child=null===e?lS(n,null,t,r):lw(n,e.child,t,r)}',()=>'function ow(e,n,t,r){try{n.child=null===e?lS(n,null,t,r):lw(n,e.child,t,r)}catch(x){if(n.type==="main"){console.error("AP03_SUSPEND "+JSON.stringify({type:n.type,childType:String(t?.$typeof),payloadStatus:t?._payload?.status,error:String(x),next:rN?.nodeName,parent:rN?.parentElement?.tagName}))}throw x}}');
     await route.fulfill({response,body});
    });
    const prefix=locale==="sw"?"/sw":"";
