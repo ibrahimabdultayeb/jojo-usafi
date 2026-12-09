@@ -1,0 +1,3 @@
+GET /product/seo-01-no-such-product (Googlebot UA) -> 200 <meta name="robots" content="noindex, nofollow"/> <link rel="canonical" href="http://localhost:3000"/> <meta name="robots" content="noindex"/>
+GET /sw/product/seo-01-no-such-product (Googlebot UA) -> 200 <meta name="robots" content="noindex, nofollow"/> <link rel="canonical" href="http://localhost:3000/sw"/> <meta name="robots" content="noindex"/>
+GET /cart (Googlebot UA) -> 200 <meta name="robots" content="noindex, nofollow"/> <link rel="canonical" href="http://localhost:3000/cart"/>

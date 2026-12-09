@@ -1,0 +1,69 @@
+{
+  "browser": "153.0.8010.12",
+  "results": [
+    {
+      "width": 390,
+      "locale": "en",
+      "reducedMotion": "no-preference",
+      "shiftTabEscaped": true,
+      "focused": "A",
+      "backgroundInert": false
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "reducedMotion": "reduce",
+      "shiftTabEscaped": true,
+      "focused": "A",
+      "backgroundInert": false
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "reducedMotion": "no-preference",
+      "shiftTabEscaped": true,
+      "focused": "A",
+      "backgroundInert": false
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "reducedMotion": "reduce",
+      "shiftTabEscaped": true,
+      "focused": "A",
+      "backgroundInert": false
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "reducedMotion": "no-preference",
+      "shiftTabEscaped": true,
+      "focused": "A",
+      "backgroundInert": false
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "reducedMotion": "reduce",
+      "shiftTabEscaped": true,
+      "focused": "A",
+      "backgroundInert": false
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "reducedMotion": "no-preference",
+      "shiftTabEscaped": true,
+      "focused": "A",
+      "backgroundInert": false
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "reducedMotion": "reduce",
+      "shiftTabEscaped": true,
+      "focused": "A",
+      "backgroundInert": false
+    }
+  ]
+}

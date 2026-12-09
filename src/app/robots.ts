@@ -1,9 +1,7 @@
 import type { MetadataRoute } from "next";
 import { isStaging } from "@/lib/environment";
-import { site } from "@/lib/site";
-
-/** No trailing slash, so the sitemap URL below never doubles one. */
-const SITE_BASE = site.url.replace(/\/+$/, "");
+import { siteOrigin } from "@/lib/seo/origin";
+import { PRODUCTION_DISALLOW } from "@/lib/seo/robots-policy";
 
 /**
  * What a search engine may look at.
@@ -14,11 +12,15 @@ const SITE_BASE = site.url.replace(/\/+$/, "");
  * to. `Disallow: /` is paired with the `noindex` in the page metadata, because
  * robots.txt asks a crawler not to *fetch* a page while `noindex` tells it not
  * to *list* one — a page linked from elsewhere can be listed without ever being
- * fetched, so neither is sufficient alone.
+ * fetched, so neither is sufficient alone. No `Sitemap:` line on staging.
  *
- * ON PRODUCTION, everything except the dashboard, which is additionally covered
- * by an `X-Robots-Tag` header in `next.config.ts` so the rule survives a
- * robots.txt somebody edits later.
+ * ON PRODUCTION, everything except `/admin` and `/api` (PRODUCTION_DISALLOW).
+ * `/admin` is additionally covered by an `X-Robots-Tag` header in
+ * `next.config.ts`, so the rule survives a robots.txt somebody edits later.
+ *
+ * `/cart`, `/checkout` and `/track-order` (and their `/sw` twins) are NOT
+ * disallowed: they carry an explicit `noindex`, which Google can only read on a
+ * page it may fetch (see `src/lib/seo/robots-policy.ts`, audit S3).
  *
  * `APP_ENV` decides which of the two applies. Unset means staging — see
  * `src/lib/environment.ts` for why the default falls that way.
@@ -28,25 +30,8 @@ export default function robots(): MetadataRoute.Robots {
     return { rules: [{ userAgent: "*", disallow: "/" }] };
   }
 
-  /*
-   * The private routes, by name.
-   *
-   * `/admin` is also covered by an `X-Robots-Tag` header in `next.config.ts`,
-   * deliberately: this file can be edited, and a rule that only lives in a text
-   * file a crawler may choose to ignore is not a boundary.
-   *
-   * `/cart`, `/checkout` and `/track-order` are excluded because they are
-   * personal and transient. A crawler indexing an empty checkout helps nobody
-   * and spends the crawl budget that the 95 product pages need.
-   */
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: ["/admin", "/api", "/cart", "/checkout", "/track-order", "/sw/cart", "/sw/checkout", "/sw/track-order"],
-      },
-    ],
-    sitemap: `${SITE_BASE}/sitemap.xml`,
+    rules: [{ userAgent: "*", allow: "/", disallow: [...PRODUCTION_DISALLOW] }],
+    sitemap: `${siteOrigin().base}/sitemap.xml`,
   };
 }

@@ -1,0 +1,12 @@
+GET /sw/shop?category=laundry-care -> 200
+x-robots-tag: (none)
+location: (none)
+content-type: text/html; charset=utf-8
+html lang: sw-TZ
+title: Bidhaa zote · Jojo Usafi
+
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="canonical" href="http://localhost:3000/sw/shop"/>
+<link rel="alternate" hrefLang="en" href="http://localhost:3000/shop"/>
+<link rel="alternate" hrefLang="sw-TZ" href="http://localhost:3000/sw/shop"/>
+<link rel="alternate" hrefLang="x-default" href="http://localhost:3000/shop"/>

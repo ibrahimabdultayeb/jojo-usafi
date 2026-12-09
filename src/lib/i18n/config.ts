@@ -23,7 +23,15 @@ export const localeSegment: Record<Locale, string> = {
   sw: "/sw",
 };
 
-/** BCP 47 tags for `<html lang>`, `hreflang` and `Intl`. */
+/**
+ * BCP 47 tags — THE single locale-code policy.
+ *
+ * `<html lang>`, every `hreflang` alternate (page metadata AND the sitemap) and
+ * `Intl` all read this one table, so the HTML and the sitemap can never again
+ * disagree (`sw-TZ` in one place, `sw` in another — audit finding S5). Both
+ * forms are valid hreflang values; `sw-TZ` is kept because the shop sells and
+ * delivers in Tanzania only. See docs/qa/SEO-01/route-matrix.md.
+ */
 export const localeTag: Record<Locale, string> = {
   en: "en",
   sw: "sw-TZ",
@@ -72,6 +80,27 @@ export function stripLocale(pathname: string): string {
   return pathname || "/";
 }
 
+/** The hreflang value used for the fallback alternate. */
+export const X_DEFAULT = "x-default";
+
+/**
+ * Every language version of one page, keyed by its hreflang value, plus the
+ * `x-default` fallback (always the English, unprefixed URL).
+ *
+ * `toUrl` turns a site-relative path into whatever the caller needs — page
+ * metadata keeps it relative (resolved against `metadataBase`), the sitemap
+ * makes it absolute.
+ */
+export function hreflangAlternates(
+  path: string,
+  toUrl: (sitePath: string) => string = (sitePath) => sitePath,
+): Record<string, string> {
+  const languages: Record<string, string> = {};
+  for (const locale of locales) languages[localeTag[locale]] = toUrl(localePath(locale, path));
+  languages[X_DEFAULT] = toUrl(localePath(defaultLocale, path));
+  return languages;
+}
+
 /**
  * Canonical and hreflang for one page, given its language-neutral path.
  * Search engines need every alternate plus an `x-default`.
@@ -79,10 +108,6 @@ export function stripLocale(pathname: string): string {
 export function localeAlternates(locale: Locale, path: string) {
   return {
     canonical: localePath(locale, path),
-    languages: {
-      en: localePath("en", path),
-      "sw-TZ": localePath("sw", path),
-      "x-default": localePath(defaultLocale, path),
-    },
+    languages: hreflangAlternates(path),
   };
 }

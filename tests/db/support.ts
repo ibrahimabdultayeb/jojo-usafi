@@ -13,6 +13,8 @@
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { createHash } from "node:crypto";
+import { assertMutationSession } from "../../scripts/lib/gate-session.mjs";
+import { DEV_PROJECT_REF as VERIFIED_DEV_PROJECT_REF } from "../../scripts/lib/target-verify.mjs";
 import type { Database } from "@/lib/supabase/types";
 
 /* ------------------------------------------------------------ environment */
@@ -53,17 +55,11 @@ export const SERVICE_KEY = () => requireEnv("SUPABASE_SERVICE_ROLE_KEY");
  * production would be catastrophic and is exactly the kind of mistake a tired
  * evening makes, so it is checked rather than trusted.
  */
-export const DEV_PROJECT_REF = "dyjhacbbedytcstxxjzl";
+export const DEV_PROJECT_REF = VERIFIED_DEV_PROJECT_REF;
 
 export function assertDevelopmentProject(): void {
-  const url = SUPABASE_URL();
-  if (!url.includes(DEV_PROJECT_REF)) {
-    throw new Error(
-      `Refusing to run database tests against ${url}. This suite is only ever ` +
-        `run against the development project ${DEV_PROJECT_REF}: it writes ` +
-        "fixtures, deletes rows and disables triggers.",
-    );
-  }
+  // Direct client invocation must not bypass the npm quarantine.
+  assertMutationSession(undefined);
 }
 
 /* ---------------------------------------------------------------- clients */

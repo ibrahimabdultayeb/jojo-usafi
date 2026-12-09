@@ -23,8 +23,10 @@ not claim a live incident. Independent P2 work may proceed while P1 work is acti
 | BE-03 | P1 | Backend | Atomic expiry eligibility/confirmation handling | Before enabling expiry; coordinate migration sequence |
 | BE-04 | P1 | Backend | Accurate sync agreement and partial-failure recovery | After current Backend task; no live Sheet operation by default |
 | BE-05 | P1 | Backend | Verified abuse controls across public entry points | Deployment inspection pending; before public launch |
+| BE-06 | P1 | Backend | Direct `inventory_movements` inserts and the broad self-attributed `order_events` insert policy constrained to transactional paths | Found during BE-01 (9 Dec); after BE-02; role regressions required |
 | CAT-01 | P1 | Backend | Displayed/payable sale-price parity | Coordinate catalogue/checkout paths; before SEO-02 schema |
-| UI-02 | P2 | Frontend | Continuous logo loop with correct motion preferences | After UI-01; include temporal assertions |
+| UI-02 | P2 | Frontend | Continuous logo loop with correct motion preferences | After UI-03; include temporal assertions |
+| UI-05 | P2 | Frontend | Tailored forbidden presentation for every other `getAdminCatalogue` consumer (they now fail closed for non-staff via the generic error boundary) | Found in UI-01 (9 Dec); after UI-02; reuse `CatalogueStates` |
 | SEO-02 | P2 | SEO + Content | Approved product descriptions and Product/Offer pilot | After CAT-01; one catalogue-query owner |
 | CONTENT-02 | P2 | Content | EN/SW active labels, kitchen availability and media mapping | Coordinate queries with SEO-02; no overlapping edits |
 | AP-02 | P2 | Accessibility & Performance | Upload-to-display image budget measurement/fix | After AP-01; local fixtures first |
@@ -83,6 +85,11 @@ edit. Use controlled failure injection with no real Sheet write for reproduction
 public entry point, including direct RPC access. Legitimate retries still work;
 no reliance on disabled buttons as the security boundary.
 
+**BE-06 (found in BE-01):** Authenticated staff cannot insert `inventory_movements`
+or self-attributed `order_events` rows outside the transactional RPCs; legitimate
+RPC-created ledger/history rows are unchanged; per-role regressions prove denial
+and parity. No data rewrite; forward migration only.
+
 **CAT-01 (S6):** Base/offer/out-of-stock fixtures have consistent displayed,
 cart/quote/payable and structured-data prices. No live price is guessed or altered.
 
@@ -125,7 +132,29 @@ approved current input. No unresolved integrity gate is hidden behind a design s
 
 ## Active claims — Lead maintains this
 
-No native Granular task is claimed yet. On dispatch record:
+Dispatched 9 December 2026 by Lead (the Granular boss session, Claude Max). Every
+first-wave worker branches from setup commit `dd96ea9` in its own Granular copy
+(separate branch and folder). Lead integrates one branch at a time.
+
+| Task | Worker / account | Base | Branch | Owned paths | Runtime / lease | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| UI-01 | Jojo — Frontend / Codex | dd96ea9 | granular/jojo-frontend-c4b3e9 | `src/lib/catalogue/admin.ts`, admin inventory + media routes (+ error/loading), `CatalogueStates.tsx`, `AdminState.tsx`, `CatalogueWorkspace.tsx`, 17 `adminCatalogue.*` keys EN+SW, `docs/qa/UI-01/**` | isolated harness: 7 widths × EN/SW × all states; build passes; no authenticated runtime | merged to main 9 Dec (Lead reviewed diff). Design review UX-01b and copy review CONTENT-03 queued |
+| UI-03 | Jojo — Frontend / Codex | UI-01 head | granular/jojo-frontend-c4b3e9 | `src/views/HomeView.tsx`, `WebsiteSettings.tsx`, `ProductEditor.tsx`, `en.ts` (`shop.sortFeatured`), new home-sections test, `docs/qa/UI-03/**` | port 3001; fixture tests; default rendering byte-identical | running (CONTENT-01 Part 1 implementation) |
+| UX-01b | Jojo — Design Critic / Claude Max | — | granular/jojo-design-critic-a108f3 | `docs/qa/UX-01/review-ui-01.md` | reads main's `docs/qa/UI-01/**` read-only | queued after UX-01 |
+| CONTENT-03 | Jojo — Content & Localisation / Claude Max | — | granular/jojo-content-localisation-3dce0b | `docs/qa/CONTENT-03/**` | review of the 17 UI-01 keys; no dictionary edits | queued after CONTENT-02 |
+| BE-01 | Jojo — Backend / Codex | dd96ea9 | granular/jojo-backend-a8abb4 | `supabase/migrations/20261209120000_lifecycle_write_boundary.sql`, `tests/db/03-rls.test.ts`, `tests/db/17-lifecycle-bypass.test.ts`, `docs/qa/BE-01/**` | migration unapplied; live run PENDING QA-01 + lease | merged to main 9 Dec (source + offline evidence; Lead reviewed diff) |
+| BE-02 | Jojo — Backend / Codex | BE-01 head | granular/jojo-backend-a8abb4 | new `supabase/migrations` (reserved 20261209121000, 20261209122000), `src/lib/commerce/**`, `tests/db/18-*.test.ts`, `docs/qa/BE-02/**` (client contract for Frontend) | port 3002; authenticated tests PENDING QA-01 | running |
+| QA-01 | Jojo — QA / Codex | dd96ea9 | granular/jojo-qa-902893 | all mutation/verification scripts under `scripts/` (`verify-*`, `seed-dev-*`, `qa-*`, `lib/**`), non-test helpers under `tests/db/`, `tests/qa/**`, `package.json` gate entries, `docs/qa/QA-01/**` | port 3003; isolated only; no mutation run | checkpoint merged 9 Dec (8 gates quarantined → BLOCKED; target/lease/scenario primitives, 12 isolated tests); expansion running; NOT complete — no shared-data gate may run yet. Lead owns `GET /api/qa/target` (staging-only server attestation). Backend scenario files 13/14 need shared-settings changes (QA to specify) |
+| AP-01 | Jojo — Accessibility & Performance / Codex | dd96ea9 | granular/jojo-accessibility-performance-8d8c55 | `src/components/layout/LanguageGate.tsx`, `src/lib/a11y/modal-focus.ts`, `docs/qa/AP-01/**` | isolated Playwright matrix 8/8 (EN/SW × 390/1440 × motion); no AT/device testing | merged to main 9 Dec (Lead reviewed diff) |
+| AP-02 | Jojo — Accessibility & Performance / Codex | AP-01 head | granular/jojo-accessibility-performance-8d8c55 | `next.config.ts` images block, `src/lib/admin/media.ts`, `src/lib/admin/media-actions.ts`, `src/lib/images/**` (new), `docs/qa/AP-02/**` | port 3004; local fixtures only; no Storage uploads | running |
+| UX-01 | Jojo — Design Critic / Claude Max | dd96ea9 | granular/jojo-design-critic-a108f3 | `docs/qa/UX-01/**` only | port 3005; signed-out captures; admin BLOCKED (no staff account) | running |
+| SEO-01 | Jojo — SEO Researcher / Claude Max | dd96ea9 | granular/jojo-seo-researcher-8d507a | `src/app/robots.ts`, `src/app/sitemap.ts`, 6 utility `page.tsx` metadata, `src/lib/seo/{origin,robots-policy,route-metadata,sitemap}.ts` + tests, `hreflangAlternates` in `src/lib/i18n/config.ts`, `docs/qa/SEO-01/**` | rendered heads on staging; production rows source-only (no production origin yet) | merged to main 9 Dec (Lead reviewed diff). `sw-TZ` kept as the single locale-code policy |
+| SEO-02a | Jojo — SEO Researcher / Claude Max | SEO-01 head | granular/jojo-seo-researcher-8d507a | `src/lib/seo/product-schema.ts` + test, `docs/qa/SEO-02/**` | fixtures only; no page wiring until CAT-01 | running |
+| CAT-01 | Jojo — Backend / Codex | BE-02 head | granular/jojo-backend-a8abb4 | payable-price resolver in `src/lib/commerce/**`, minimal price-field edit in `src/lib/catalogue/queries.ts` (coordinate with CONTENT-02), `tests/db/19-*.test.ts` (authored), `docs/qa/CAT-01/**` | port 3002; no live price queries | running (BE-02 report pending review) |
+| CONTENT-01 | Jojo — Content & Localisation / Claude Max | dd96ea9 | granular/jojo-content-localisation-3dce0b | `docs/qa/CONTENT-01/**` (contract, fixtures, questions, implementation brief, read-only flag reader) | runtime evidence from port 3007 (GET only) | merged to main 9 Dec. Part 1 (9 dead/misleading controls) → Frontend task after UI-01 per `docs/qa/CONTENT-01/implementation-brief.md`; Part 2 Q1–Q4 await the Owner |
+| CONTENT-02 | Jojo — Content & Localisation / Claude Max | CONTENT-01 head | granular/jojo-content-localisation-3dce0b | `src/lib/catalogue/queries.ts` (labels only), `src/lib/catalogue/labels.ts` + `collections.ts` (new), showroom copy module, `scripts/i18n-check.mjs`, Kitchen availability in `Showroom.tsx` / `Footer.tsx` / `ShopView.tsx`, badge render point, `docs/qa/CONTENT-02/**` | port 3007; unit tests + rendered checks | running |
+
+Record format for later claims:
 
 ```text
 Task ID | worker/account | base commit | branch/worktree | owned paths
