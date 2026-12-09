@@ -8,7 +8,7 @@ import {chromium} from "playwright";
 const [label="current",mode="start",runs="5"]=process.argv.slice(2);
 const port=await new Promise(r=>{const s=net.createServer();s.listen(0,"127.0.0.1",()=>{const p=s.address().port;s.close(()=>r(p));});});
 const base="http://localhost:"+port;
-const result={label,mode,revision:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),at:new Date().toISOString(),runs:[],serverStopped:false};
+const result={label,mode,sourceRevision:process.env.AP03_SOURCE_REV,revision:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),at:new Date().toISOString(),runs:[],serverStopped:false};
 const output="docs/qa/AP-03/"+label+".json";
 const server=spawn(process.execPath,[process.cwd()+"/node_modules/next/dist/bin/next",mode,"-p",String(port)],{windowsHide:true,stdio:"ignore",cwd:process.env.AP03_APP_DIR||process.cwd()});
 const stopped=new Promise(r=>server.once("exit",r));
@@ -47,8 +47,15 @@ try {
   console.log(label,run,motion,"errors",batch.cases.filter(c=>c.errors.length).length);
  }
 } catch(e){result.failure=String(e);process.exitCode=1;}
-finally {await browser?.close();server.kill();await stopped;result.serverStopped=true;await save();}
+finally {
+ await browser?.close();
+ if(server.exitCode===null){
+  if(process.platform==="win32") { try{execFileSync("taskkill",["/PID",String(server.pid),"/T","/F"],{stdio:"ignore"});}catch{server.kill();} }
+  else server.kill();
+ }
+ await stopped;result.serverStopped=true;await save();
+}
 const cases=result.runs.flatMap(r=>r.cases);
 result.summary={visits:cases.length,hydration:cases.filter(c=>[...c.errors,...c.consoleErrors].some(e=>/#418|hydration|hydrated/i.test(e))).length,pageErrors:cases.filter(c=>c.errors.length).length};
 await save();
-if(result.summary.hydration||result.summary.pageErrors)process.exitCode=1;
+if(result.summary.hydration||result.summary.pageErrors||cases.length!==Number(runs)*56||cases.some(c=>c.status!==200))process.exitCode=1;

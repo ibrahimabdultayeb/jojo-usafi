@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import "@/app/globals.css";
 import "./showroom.css";
 
@@ -91,7 +91,9 @@ export async function StorefrontLayout({
             {content.showAnnouncement && <AnnouncementBar override={content.announcement} />}
             <Header />
             <main id="main" className="relative z-0 flex w-full flex-col bg-white">
-              {children}
+              {/* Keep streamed children in their own fiber: an unkeyed fragment is flattened.
+                  Retrying a suspended child must not reclaim the already hydrated main. */}
+              <Fragment key="route-content">{children}</Fragment>
             </main>
             <Footer locale={locale} />
             <MobileDock />
