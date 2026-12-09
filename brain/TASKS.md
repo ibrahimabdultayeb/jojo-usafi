@@ -84,6 +84,11 @@ edit. Use controlled failure injection with no real Sheet write for reproduction
 public entry point, including direct RPC access. Legitimate retries still work;
 no reliance on disabled buttons as the security boundary.
 
+**BE-06 (found in BE-01):** Authenticated staff cannot insert `inventory_movements`
+or self-attributed `order_events` rows outside the transactional RPCs; legitimate
+RPC-created ledger/history rows are unchanged; per-role regressions prove denial
+and parity. No data rewrite; forward migration only.
+
 **CAT-01 (S6):** Base/offer/out-of-stock fixtures have consistent displayed,
 cart/quote/payable and structured-data prices. No live price is guessed or altered.
 
