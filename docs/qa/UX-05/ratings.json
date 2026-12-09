@@ -1,0 +1,21 @@
+{
+  "round": 1,
+  "date": "2026-12-10",
+  "source": "main dbebb94, production build, signed out, 270 automated cases (EN/SW x 360/390/768/1024/1280/1440/1920) plus screenshot review",
+  "scale": "1-10; Overall is a judgement, not an average",
+  "pages": {
+    "home":            { "layout": 9, "typography": 8, "spacing": 8, "consistency": 9, "responsiveness": 9, "polish": 8, "overall": 8 },
+    "shop":            { "layout": 8, "typography": 8, "spacing": 8, "consistency": 8, "responsiveness": 8, "polish": 7, "overall": 8, "covers": "filters, sort, search, 6 categories, no-match" },
+    "product":         { "layout": 8, "typography": 8, "spacing": 8, "consistency": 8, "responsiveness": 9, "polish": 8, "overall": 8, "note": "offer-price variant not testable: no product with an offer price in dev data" },
+    "cart":            { "layout": 8, "typography": 8, "spacing": 8, "consistency": 8, "responsiveness": 9, "polish": 8, "overall": 8, "covers": "empty, filled, drawer" },
+    "checkout":        { "layout": 8, "typography": 8, "spacing": 8, "consistency": 8, "responsiveness": 9, "polish": 8, "overall": 8, "note": "form viewed to first screen only, not submitted; rest by automated checks" },
+    "track-order":     { "layout": 8, "typography": 8, "spacing": 8, "consistency": 8, "responsiveness": 9, "polish": 8, "overall": 8 },
+    "contact-footer":  { "layout": 7, "typography": 8, "spacing": 7, "consistency": 7, "responsiveness": 8, "polish": 6, "overall": 7 },
+    "language-gate":   { "layout": 9, "typography": 9, "spacing": 9, "consistency": 9, "responsiveness": 9, "polish": 9, "overall": 9 },
+    "not-found":       { "layout": 3, "typography": 3, "spacing": 3, "consistency": 2, "responsiveness": 4, "polish": 2, "overall": 3, "tag": "UI-16" },
+    "admin-sign-in":   { "layout": 9, "typography": 9, "spacing": 9, "consistency": 9, "responsiveness": 9, "polish": 9, "overall": 9 }
+  },
+  "site_overall": 8,
+  "automated": { "cases": 270, "horizontalOverflow": 0, "clippedText": 0, "imageDistortion": 0, "textOverImage": 0, "hydrationOrPageErrors": 0, "focusRingMissing": 0, "fatal": 0 },
+  "open_findings": { "P1": 1, "P2": 4, "P3": 6, "note": "the one P1 is the bare 404 (UI-16)" }
+}
