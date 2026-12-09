@@ -49,7 +49,7 @@ test("configured target reads the actual CLI link and rejects it before a networ
     writeFileSync(join(cwd, "supabase", ".temp", "project-ref"), "wrong");
     let requests = 0;
     await assert.rejects(verifyConfiguredTarget({
-      cwd, env: { NEXT_PUBLIC_SUPABASE_URL: valid().apiUrl, BASE_URL: appOrigin, QA_APP_ORIGIN: appOrigin, APP_ENV: "staging" },
+      cwd, requireCli: true, env: { NEXT_PUBLIC_SUPABASE_URL: valid().apiUrl, BASE_URL: appOrigin, QA_APP_ORIGIN: appOrigin, APP_ENV: "staging" },
       request: async () => { requests++; throw new Error("must not request"); },
     }), /target.cli/);
     assert.equal(requests, 0);

@@ -1,6 +1,12 @@
-# QA-01 — expanded-scope safety checkpoint
+# Current QA-01c checkpoint
 
-Updated 2026-12-09. Worker: Jojo — QA, Codex (GPT-6 per session instructions).
+See [QA-01c report](QA-01c-report.md) and [attestation proof](attestation-proof.md).
+The runbook below is current; earlier sections retain historical evidence.
+QA-01 is NOT complete. No shared-data execution occurred.
+
+# QA-01 - expanded-scope safety checkpoint
+
+Updated 2026-12-09. Worker: Jojo - QA, Codex (GPT-6 per session instructions).
 Original base: `dd96ea9`; continuation base: `b32625e`.
 Branch: `granular/jojo-qa-902893`.
 Granular automatically checkpointed part of this continuation as `9a6029b`.
@@ -189,26 +195,125 @@ Exact names observed, values never printed:
 The URL variable is now present, superseding the earlier checkpoint's observation.
 No service-role or staff credentials were requested or needed for isolated work.
 
-## First serialized authorised shared-data run
+## QA-01c first-run runbook (supersedes earlier checkpoint instructions)
 
-**There is no runnable shared-data gate in this checkpoint.**
-Do not remove a readiness refusal or invoke a legacy helper as a workaround.
+**Current state: no shared-data gate is ready pending credentials.** In particular,
+test:db remains refused for BE-07, fixture setup integration, cleanup implementation
+and policy inspection. Do not remove the refusal to try the new adapters.
+The attestation blocker is resolved. Earlier counts and blocker lists above are
+historical evidence, not results from QA-01c.
 
-After Backend's scenario changes, the server-binding contract, private lease bucket,
-concrete adapters and isolated runner proofs are integrated and reviewed, Lead's
-first full DB command remains:
+### Required Vault entries
+
+Use Granular's project-scoped Vault, enabled for this project:
+
+- SUPABASE_SERVICE_ROLE_KEY: absent here; absence is BLOCKED: credentials.service.
+- NEXT_PUBLIC_SUPABASE_URL: recorded development API origin only.
+- NEXT_PUBLIC_SUPABASE_ANON_KEY: development public client credential.
+- APP_ENV: staging.
+- BASE_URL and QA_APP_ORIGIN: both http://localhost:3003 for this worker.
+- NEXT_PUBLIC_SITE_URL: optional; if present its origin must match this server.
+  Never change it silently to conceal an attestation mismatch.
+
+No .env files. No SUPABASE_DB_URL, management access token or additional paid
+service is required by the chosen HTTP cleanup proposal. Generated Auth passwords
+stay in memory. No existing staff password is reset.
+
+### Read-only and isolated commands Lead can run now
 
 ```powershell
-npm run test:db
+git status --short
+Get-ChildItem Env: | Where-Object Name -match 'SUPABASE|APP_ENV|BASE_URL|QA_APP|NEXT_PUBLIC_SITE' | Select-Object -ExpandProperty Name
+node --test tests/qa/*.test.mjs
+npm test
+npm run typecheck
+npm run lint
 ```
 
-It must then be wired to one verified session held through setup, tests, confirmed
-owned cleanup and release, with failures retaining the lease. It intentionally
-returns BLOCKED in this checkpoint. Local servers, if needed, use port 3003.
-Target variables and authorised service credentials belong in Granular's Vault;
-no .env file should be created. Browser/admin gates additionally remain BLOCKED
-without independently designated development Manager and Order staff identities.
-Account validation must precede lease acquisition and password writes.
+In a separate terminal, start `npx next dev -p 3003` if this worktree's server
+is not already running. Then run `node scripts/lib/prove-attestation.mjs`.
+That proof sets the two local origins in memory, reads the injected server
+configuration, and emits result labels only.
+
+### CLI link - BLOCKED for CLI execution, unnecessary for HTTP
+
+supabase/.temp/project-ref is absent. Never manufacture the file.
+Before a reviewed step that uses the Supabase CLI with --linked, Lead must run:
+
+```powershell
+npx supabase login
+npx supabase link --project-ref <recorded ref>
+```
+
+Use the recorded DEV_PROJECT_REF constant in scripts/lib/target-verify.mjs;
+do not paste a secret into a command. CLI operations must call
+verifyConfiguredTarget({ requireCli: true }) before launching the CLI.
+This applies to any future CLI SQL executor, linked schema/type generation,
+and linked migration commands. This task does not run or authorise migrations.
+Existing db:types/db:types:check are CLI-based and require linking.
+No HTTP gate, PostgREST/Auth fixture operation, Storage lease or attestation GET
+needs this link. The selected cleanup proposal uses HTTP; we did not choose an
+unverified `supabase db query --linked` command as an executor.
+
+### Backend contracts and one-time bucket provisioning
+
+Lead must first review/integrate BE-07 and the contracts in QA-01c-report.md.
+Backend must implement and review the proposed narrow cleanup RPC and a
+service-role-only Storage policy inspector. No migration is supplied here.
+Provisioning defaults to BLOCKED: bucket.policy-inspector-unavailable; the Storage
+API alone cannot read pg_policies, and a private bucket does not prove policy safety.
+
+After the inspector adapter is implemented and reviewed, with Vault credentials
+available, Lead runs once:
+
+```powershell
+node scripts/lib/provision-lease-bucket.mjs
+```
+
+The adapter checks the recorded project, validates policy evidence before writing,
+creates PRIVATE qa-mutation-leases only on an explicit 404, rereads the bucket,
+and rechecks policies. Existing private buckets are verified without update;
+public buckets, permissions errors, missing evidence and ambiguous creates refuse.
+It never installs or removes policies. Current executable intentionally stops before
+creating anything because the inspector is unavailable. No environment flag
+bypasses this refusal.
+
+### Exact first shared-data sequence after integration and review
+
+1. Confirm the reviewed commit registers **only test:db**, completes fixture
+   preparation/manifest/receipt integration, and holds the same project lease
+   through setup, all workers, checked cleanup and release.
+2. Confirm the Vault names above and run the live attestation proof.
+3. Run the provisioning command successfully using the reviewed policy inspector.
+4. Run the four offline checks above on that exact integrated commit.
+5. Only after Lead marks QA-01's safety prerequisites satisfied:
+   `npm run test:db`. Do not run direct Vitest, legacy seed/reset scripts or
+   a second gate beside it.
+6. Review scenario counts and cleanup confirmation before declaring a pass.
+
+This is a conditional first-run sequence, not permission to execute it now.
+Browser/admin/cache/website/password-link gates remain refused: they still lack
+reviewed run-owned scenario lifecycles, independent account/profile designation
+where applicable, and checked cleanup. Persistent demo seeds, catalogue import
+and Owner bootstrap are not disposable QA operations.
+
+### Stop and recovery
+
+Any target/account mismatch stops before lease acquisition. Missing credentials,
+missing CLI link for a CLI operation, unverified policies, skipped scenarios,
+unconfirmed receipts or failed cleanup are BLOCKED/FAIL, never PASS.
+An exception after lease acquisition retains the project.json object, even if
+confirmed owned fixture cleanup succeeds. No automatic stale-lock takeover.
+
+On ambiguity, stop all runners; preserve the local process and in-memory receipts
+where possible. Record only exact owned IDs/run markers and error codes, never keys
+or passwords. Do not retry a create, scan by phone, adopt an old manifest, reset
+shared settings, disable triggers or sweep by prefix. A reviewer must reconcile
+exact creation receipts and dependencies against the held lease. Process loss
+currently needs manual reviewed recovery: a durable receipt journal is still a
+registration prerequisite. Only after all requests are quiescent and owned cleanup
+is verified may Lead explicitly remove the exact abandoned lease object.
+No automated recovery/removal command is included.
 
 ## Review decision
 
