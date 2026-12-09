@@ -1,0 +1,54 @@
+{
+  "_fixture": "TEST DATA — CONTENT-01. Owner text overrides for resolveContent(). The strings are deliberately long layout probes, not proposed customer copy, and make no delivery, price or return promise.",
+  "_usage": "row = { ...settings-rows.json baseRow, ...case.over }. Expectations follow src/lib/site-content.ts:139-146 (sw → sw ?? en ?? dictionary; en → en ?? dictionary).",
+  "cases": [
+    {
+      "id": "O-01",
+      "name": "all overrides blank → designed copy in each language",
+      "over": {},
+      "expect": {
+        "en": { "heroHeading": null, "heroLines": "showroomCopy.heroLines (EN)" },
+        "sw": { "heroHeading": null, "heroLines": "showroomCopy.heroLines (SW): 'Usafi wa / kila siku, / kwa urahisi.'" }
+      }
+    },
+    {
+      "id": "O-02",
+      "name": "long English headline and supporting line, no Kiswahili",
+      "over": {
+        "hero_heading_en": "TEST long headline: everyday household cleaning essentials for every room of the house, gathered in one place",
+        "hero_sub_en": "TEST long supporting line written only to check wrapping at 390, 430, 768, 1024, 1440, 1920 and 3440 CSS pixels. It deliberately runs to three or four lines on a phone so the hero copy, the button and the 'On the stand' list can be checked for overlap with the product cutouts and the pedestal."
+      },
+      "expect": {
+        "en": { "heroHeading": "the EN text" },
+        "sw": { "heroHeading": "the EN text (no SW written — English fallback, never machine translation)", "adminHint": "'Empty, so the English is shown instead.'" }
+      }
+    },
+    {
+      "id": "O-03",
+      "name": "long Kiswahili headline and promotion",
+      "over": {
+        "hero_heading_en": "TEST headline",
+        "hero_heading_sw": "TEST kichwa kirefu: bidhaa za usafi wa kila siku kwa kila chumba cha nyumba, zote mahali pamoja",
+        "promo_banner_visible": true,
+        "promo_banner_en": "TEST promotion line",
+        "promo_banner_sw": "TEST mstari mrefu wa tangazo ulioandikwa kwa ajili ya kukagua jinsi maandishi yanavyokunjika kwenye simu"
+      },
+      "expect": {
+        "en": { "heroHeading": "TEST headline", "promo": "TEST promotion line" },
+        "sw": { "heroHeading": "the SW text", "promo": "the SW text" }
+      }
+    },
+    {
+      "id": "O-04",
+      "name": "Kiswahili only (English blank)",
+      "over": { "hero_heading_sw": "TEST kichwa" },
+      "expect": { "en": { "heroHeading": null }, "sw": { "heroHeading": "TEST kichwa" } }
+    },
+    {
+      "id": "O-05",
+      "name": "whitespace-only overrides",
+      "over": { "hero_heading_en": "   ", "hero_heading_sw": "  ", "promo_banner_visible": true, "promo_banner_en": " " },
+      "expect": { "en": { "heroHeading": null, "promoRendered": false }, "sw": { "heroHeading": null, "promoRendered": false } }
+    }
+  ]
+}
