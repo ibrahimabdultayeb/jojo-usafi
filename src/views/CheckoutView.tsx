@@ -373,7 +373,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   </label>
                   <GlideSelect id="zoneSlug" name="zoneSlug" ariaLabel={t.checkout.zone} required value={zoneSlug} onChange={setZoneSlug}
                     className="w-full" disabled={placingOrder} busy={quoting && !!zoneSlug}
-                    options={[{value:"",label:t.checkout.zoneChoose},...zones.map(zone=>({value:zone.slug,label:`${zone.name} - ${zone.freeDelivery ? t.checkout.free : formatPrice(zone.feeTzs)}`}))]}/>
+                    options={[{value:"",label:t.checkout.zoneChoose},...zones.map(zone=>({value:zone.slug,label:`${zone.name} — ${zone.freeDelivery ? t.checkout.free : formatPrice(zone.feeTzs)}`}))]}/>
 
                 </div>
 
@@ -473,7 +473,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
             <>
               <AnimatedList as="ul" className="mt-4 space-y-2.5 border-b border-slate-100 pb-4">
                 {items.map(({ product, quantity }) => {
-                  // The quote's figure, not the cart's - they can differ, and
+                  // The quote's figure, not the cart's — they can differ, and
                   // when they do the shop's number is the true one.
                   const priced = quote?.items.find((line) => line.sku === product.sku);
                   const lineTotal = priced ? priced.line_total : null;
@@ -482,7 +482,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   return (
                     <li key={product.sku} className="flex justify-between gap-3 text-sm">
                       <span className="min-w-0 font-semibold text-slate-600">
-                        <span className="text-slate-900">{quantity}x</span>{" "}
+                        <span className="text-slate-900">{quantity}×</span>{" "}
                         {productName(product)}{" "}
                         <span className="text-slate-400">{product.packSize}</span>
                         {short && (
@@ -494,7 +494,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                         )}
                       </span>
                       <span className="shrink-0 font-black whitespace-nowrap text-slate-900">
-                        {lineTotal === null ? "-" : formatPrice(lineTotal)}
+                        {lineTotal === null ? "—" : formatPrice(lineTotal)}
                       </span>
                     </li>
                   );
@@ -502,7 +502,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
               </AnimatedList>
 
               <dl className="mt-4 space-y-2.5 text-sm">
-                <Row label={t.checkout.subtotal} value={quote ? formatPrice(quote.subtotal_tzs) : "-"} />
+                <Row label={t.checkout.subtotal} value={quote ? formatPrice(quote.subtotal_tzs) : "—"} />
                 <Row
                   label={t.checkout.deliveryRow}
                   value={
@@ -510,16 +510,16 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                       ? t.checkout.deliveryValue
                       : quote?.zone
                         ? quote.zone.free_delivery ? t.checkout.free : formatPrice(quote.delivery_fee_tzs)
-                        : "-"
+                        : "—"
                   }
                 />
                 {quote && quote.discount_tzs > 0 && (
-                  <Row label={t.checkout.discount} value={`- ${formatPrice(quote.discount_tzs)}`} />
+                  <Row label={t.checkout.discount} value={`− ${formatPrice(quote.discount_tzs)}`} />
                 )}
                 <div className="flex justify-between gap-3 border-t border-slate-100 pt-2.5 text-base">
                   <dt className="font-bold text-slate-900">{t.checkout.total}</dt>
                   <dd className="font-black whitespace-nowrap text-slate-900">
-                    {canOrder && quote ? formatPrice(quote.total_tzs) : "-"}
+                    {canOrder && quote ? formatPrice(quote.total_tzs) : "—"}
                   </dd>
                 </div>
               </dl>
@@ -599,7 +599,7 @@ function PaymentChoice({
       {/*
         The input covers the whole card rather than sitting inside it. What a
         thumb has to hit on a 390px phone is then the 56px card, not the 20px
-        dot - which is the difference the QA gate's 44px rule is about. The dot
+        dot — which is the difference the QA gate's 44px rule is about. The dot
         below is drawn with `peer-checked`, so it still shows the real state of
         a real radio and keyboard focus still lands on the control.
       */}
