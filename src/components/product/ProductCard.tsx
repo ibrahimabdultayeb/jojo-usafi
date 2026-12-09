@@ -35,10 +35,10 @@ export async function ProductCard({ product, locale, priority = false }: Product
 
   return (
     <article className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-white shadow-[0_8px_30px_rgb(0_0_0/0.08)] transition-shadow duration-300 hover:shadow-2xl">
-      <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex items-start justify-between gap-1 sm:inset-x-4 sm:top-4">
+      <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex flex-wrap items-start justify-between gap-1 whitespace-nowrap sm:inset-x-4 sm:top-4">
         {badge ? (
           <span
-            className={`rounded-full px-2.5 py-1 text-[10px] font-black tracking-widest uppercase ${
+            className={`rounded-full whitespace-nowrap px-2.5 py-1 text-[10px] font-black tracking-widest uppercase ${
               badgeStyles[badge.kind] ?? badgeStyles.bulk
             }`}
           >
@@ -48,7 +48,7 @@ export async function ProductCard({ product, locale, priority = false }: Product
           <span />
         )}
         {!product.inStock && (
-          <span className="rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-black tracking-widest text-slate-500 uppercase ring-1 ring-slate-200">
+          <span className="rounded-full whitespace-nowrap bg-white/90 px-2.5 py-1 text-[10px] font-black tracking-widest text-slate-500 uppercase ring-1 ring-slate-200">
             {t.product.soldOut}
           </span>
         )}
