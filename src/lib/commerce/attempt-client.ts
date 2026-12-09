@@ -45,9 +45,18 @@ export function saveAttempt(storage: AttemptStorage, attempt: CheckoutAttempt): 
 }
 
 /** Called only by a submit handler; retries never invoke mint. */
-export function prepareAttempt(storage: AttemptStorage, draft: CheckoutIntent, mint: () => string): CheckoutAttempt {
+export function prepareAttempt(storage: AttemptStorage, draft: CheckoutIntent, mint: () => string, mode: "draft" | "recover" = "draft"): CheckoutAttempt {
   const saved = loadAttempt(storage);
-  const attempt = saved ?? { version: 1 as const, key: mint(), intent: draft, original: draft, status: "unresolved" as const };
+  if (saved?.status === "conflict" && mode === "draft") throw new Error("Conflict needs an explicit choice");
+  let attempt = saved ?? { version: 1 as const, key: mint(), intent: draft, original: draft, status: "unresolved" as const };
+  if (saved) {
+    const intent = mode === "recover" && saved.status === "conflict" ? saved.original
+      : mode === "draft" && saved.status === "correctable" ? { ...draft, locale: saved.intent.locale }
+      : saved.intent;
+    attempt = { ...saved, intent,
+      original: saved.status === "correctable" ? saved.intent : saved.original,
+      status: "unresolved" };
+  }
   saveAttempt(storage, attempt);
   return attempt;
 }
@@ -73,13 +82,38 @@ export async function dispatchAttempt(
   let timer: ReturnType<typeof setTimeout> | undefined;
   const uncertain: CheckoutState = { ...emptyCheckoutState, attemptKey: attempt.key, code: "CHECKOUT_UNCERTAIN", error: "Uncertain" };
   try {
-    return await Promise.race([
+    return normalizeOutcome(await Promise.race([
       dispatch(emptyCheckoutState, attemptFormData(attempt)),
       new Promise<CheckoutState>(resolve => { timer = setTimeout(() => resolve(uncertain), timeoutMs); }),
-    ]);
+    ]), attempt);
   } catch {
     return uncertain;
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** Never take a response's key as permission to rotate the stored attempt. */
+export function attemptOutcome(attempt: CheckoutAttempt, response: CheckoutState): CheckoutAttempt {
+  if (response.placed && response.code === null) return attempt;
+  const status = response.code === "VALIDATION_ERROR" || response.code === "CHECKOUT_REJECTED"
+    ? "correctable" : response.code === "ATTEMPT_CONFLICT" ? "conflict" : "unresolved";
+  return { ...attempt, status };
+}
+
+const confirmationSchema = z.object({
+  orderNumber: z.string().min(1), totalTzs: z.number().int().nonnegative(),
+  subtotalTzs: z.number().int().nonnegative(), deliveryFeeTzs: z.number().int().nonnegative(),
+  zoneName: z.string(), address: z.string(), paymentPreference: z.string(),
+  items: z.array(z.object({sku:z.string(),name:z.string(),packSize:z.string().nullable(),
+    quantity:z.number().int().positive(),lineTotal:z.number().int().nonnegative()})),
+});
+export function normalizeOutcome(value: CheckoutState, attempt: CheckoutAttempt): CheckoutState {
+  const uncertain: CheckoutState = { ...emptyCheckoutState, attemptKey: attempt.key, code: "CHECKOUT_UNCERTAIN", error: "Uncertain" };
+  if (!value || (value.attemptKey && value.attemptKey.toLowerCase() !== attempt.key.toLowerCase())) return uncertain;
+  if (value.placed) {
+    return value.code === null && confirmationSchema.safeParse(value.placed).success ? value : uncertain;
+  }
+  return ["VALIDATION_ERROR","CHECKOUT_REJECTED","ATTEMPT_CONFLICT","ATTEMPT_KEY_INVALID","CHECKOUT_UNCERTAIN"].includes(value.code ?? "")
+    ? { ...value, problems: value.problems ?? [] } : uncertain;
 }

@@ -14,7 +14,7 @@ import { formatPrice } from "@/lib/format";
 import { fill } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 import { placeOrderAction, quoteAction } from "@/lib/commerce/actions";
-import { loadAttempt, probeStorage, prepareAttempt, readIntent, dispatchAttempt, clearAttempt, type CheckoutAttempt } from "@/lib/commerce/attempt-client";
+import { attemptOutcome, saveAttempt, loadAttempt, probeStorage, prepareAttempt, readIntent, dispatchAttempt, clearAttempt, type CheckoutAttempt } from "@/lib/commerce/attempt-client";
 import { emptyCheckoutState } from "@/lib/commerce/state";
 import type { CartLine, CheckoutZone, Quote } from "@/lib/commerce/checkout";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
@@ -69,7 +69,11 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     try {
       const saved = prepareAttempt(window.sessionStorage, readIntent(data), () => crypto.randomUUID());
       setAttempt(saved);
-      setState(await dispatchAttempt(placeOrderAction, saved));
+      const response = await dispatchAttempt(placeOrderAction, saved);
+      const next = attemptOutcome(saved, response);
+      if (!response.placed) saveAttempt(window.sessionStorage, next);
+      setAttempt(next);
+      setState(response);
     } catch { setStorageReady(false); setStorageError(true); }
     finally { inFlight.current = false; setPlacingOrder(false); }
   }
@@ -184,17 +188,17 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
           className="space-y-6"
         >
           <input type="hidden" name="attemptKey" value={attempt?.key ?? ""} />
-          {storageError && <p role="alert">Order recovery is unavailable in this browser. Allow session storage before placing an order.</p>}
+          {storageError && <p role="alert">{t.checkout.attempt.storageUnavailable}</p>}
           <input type="hidden" name="cart" value={cartField} />
           <input type="hidden" name="locale" value={locale} />
 
-          {state.error && (
+          {state.code && (
             <div
               role="alert" ref={errorRef} tabIndex={-1}
               className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-900"
             >
               <p className="font-bold">{t.checkout.basketProblem}</p>
-              <p className="mt-1">{state.error}</p>
+              <p className="mt-1">{state.code ? t.checkout.attempt[state.code] : ""}</p>
               {state.problems.length > 0 && (
                 <AnimatedList as="ul" className="mt-2 list-disc space-y-1 pl-5">
                   {state.problems.map((problem, index) => (
