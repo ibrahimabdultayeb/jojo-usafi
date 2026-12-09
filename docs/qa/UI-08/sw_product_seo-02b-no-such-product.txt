@@ -1,0 +1,11 @@
+GET /sw/product/seo-02b-no-such-product -> 404
+x-nextjs-cache: STALE
+<meta name="robots" content="noindex"/>
+<meta name="robots" content="noindex, nofollow"/>
+visible price text: (none)
+json-ld scripts: 0
+PASS  no JSON-LD on a bogus slug
+PASS  noindex present
+PASS  HTTP 404 (acceptance)
+
+(no JSON-LD)
