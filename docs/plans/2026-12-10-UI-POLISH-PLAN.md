@@ -35,7 +35,10 @@ Every fix must pass the site's checks (code quality, type checks, all automatic 
 |---|---|---|---|
 | 404 / "page not found" (UI-16) | 2/10: plain default black Next.js page | 8/10: navy theme, product photos, the five categories, your header and footer | ✅ Merged. Every made-up address gives a real 404 in EN and SW; the earlier "page not found" fix still works. [Screenshots](../qa/UI-16/REPORT.md) |
 | Error pages (UI-16) | Plain | Same style, with "Try again" and a way home; no technical details shown | ✅ Merged |
-| Loading animations (UI-15) | | | ⏳ Frontend working |
+| Loader placement (UI-15) | 2/10 | 9/10: centred within 8 pixels at every size, EN and SW | 🔧 Built. Being combined with the 404 work (both edited the same two files), then merged |
+| One loader everywhere (UI-15) | 5/10: several different spinners | 9/10: one shared Lattice loader; buttons keep their size while busy | 🔧 Same as above |
+| Smoothness of loading (UI-15) | 6/10 | 9/10 | 🔧 Same as above |
+| Cart button loop (UI-15) | Not reproducible on the latest code | Guards added so the loader always stops | 🔎 Frontend is now checking the older version on staging, the one you probably saw, to confirm the exact cause and add a test for it |
 | Every click → reaction (QA-02) | | | ⏳ QA working |
 | Page-by-page visuals (UX-05) | | | ⏳ Design Critic working |
 | Speed and smoothness (AP-04) | | | ⏳ Started after UI-16 |
