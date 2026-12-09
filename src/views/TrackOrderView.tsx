@@ -33,6 +33,7 @@ export function TrackOrderView() {
   const [orderNumber, setOrderNumber] = useState("");
   const [phone, setPhone] = useState("");
   const order = checking ? null : state.order;
+  const phoneInvalid = !checking && state.error === t.track.invalidPhone;
   const resultRef = useRef<HTMLElement>(null);
   useEffect(() => {
     if (state.order) resultRef.current?.focus();
@@ -91,6 +92,8 @@ export function TrackOrderView() {
             </label>
             <input
               id="phone"
+              aria-invalid={phoneInvalid || undefined}
+              aria-describedby={phoneInvalid ? "track-phone-help track-error" : "track-phone-help"}
               name="phone"
               value={phone}
               maxLength={32} disabled={checking}
@@ -102,14 +105,14 @@ export function TrackOrderView() {
               placeholder={t.track.phonePlaceholder}
               className={field}
             />
-            <p className="mt-1.5 text-xs font-medium text-slate-600">{t.track.phoneHelp}</p>
+            <p id="track-phone-help" className="mt-1.5 text-xs font-medium text-slate-600">{t.track.phoneHelp}</p>
           </div>
 
           <TrackButton label={t.track.submit} checking={t.track.checking} />
 
           {!checking && state.error && (
             <div
-              role="alert"
+              id="track-error" role="alert"
               className="fade-in rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900"
             >
               {state.error}

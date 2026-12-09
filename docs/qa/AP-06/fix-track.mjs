@@ -1,5 +1,5 @@
 import fs from "node:fs";import assert from "node:assert/strict";
-const file="src/views/TrackOrderView.tsx";let text=fs.readFileSync(file,"utf8");
+const file="src/views/TrackOrderView.tsx";let text=fs.readFileSync(file,"utf8").replaceAll("\r\n","\n");
 const replacements=[
 ['const order = checking ? null : state.order;','const order = checking ? null : state.order;\n  const phoneInvalid = !checking && state.error === t.track.invalidPhone;'],
 ['id="phone"\n              name="phone"','id="phone"\n              aria-invalid={phoneInvalid || undefined}\n              aria-describedby={phoneInvalid ? "track-phone-help track-error" : "track-phone-help"}\n              name="phone"'],
