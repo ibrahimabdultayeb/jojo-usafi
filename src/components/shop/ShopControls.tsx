@@ -15,6 +15,7 @@ interface ShopControlsProps {
   activeCategory?: string;
   activeBrand?: string;
   kitchen: boolean;
+  kitchenAvailable: boolean;
   activeSort: string;
 }
 
@@ -28,7 +29,7 @@ interface ShopControlsProps {
  *   languages.
  */
 
-export function ShopControls({ categories, activeCategory, activeBrand, kitchen, activeSort }: ShopControlsProps) {
+export function ShopControls({ categories, activeCategory, activeBrand, kitchen, kitchenAvailable, activeSort }: ShopControlsProps) {
   const router = useRouter();
   const [sorting, startSort] = useTransition();
   const [filtering, startFilter] = useTransition();
@@ -72,7 +73,7 @@ export function ShopControls({ categories, activeCategory, activeBrand, kitchen,
   const filters = [
     {value:"all",label:<StableText pick={d=>d.shop.filterAll}>{t.shop.filterAll}</StableText>},
     ...categories.map(category=>({value:`category:${category.slug}`,label:category.name})),
-    {value:"need:kitchen",label:showroomCopy(locale).categories[1][0]},
+    ...(kitchenAvailable ? [{value:"need:kitchen",label:showroomCopy(locale).categories[1][0]}] : []),
     ...(activeBrand ? [{value:`brand:${activeBrand}`,label:activeBrand}] : []),
   ];
   return <div className="mb-8 flex flex-col gap-4 border-y border-slate-100 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6">

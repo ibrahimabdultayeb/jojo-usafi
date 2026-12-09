@@ -4,10 +4,11 @@ import ts from "typescript";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { resolveContent, type RawContent, type SiteContent } from "@/lib/site-content";
-import { getDictionary, localePath, type Locale } from "@/lib/i18n";
+import { fill, getDictionary, localePath, localeVariants, type Locale } from "@/lib/i18n";
 import { productName } from "@/lib/catalogue/format";
 import { formatPrice } from "@/lib/format";
 import { showroomCopy } from "@/components/home/showroom-copy";
+import { hasKitchenCollection, kitchenProducts } from "@/lib/catalogue/collections";
 import type { Catalogue, Product } from "@/lib/catalogue/types";
 
 type Component = (props: Record<string, unknown>) => React.ReactNode;
@@ -66,6 +67,7 @@ async function home(content: SiteContent, catalogue: ReturnType<typeof catalogue
     "@/components/home/Showroom": showroom,
     "@/components/home/SurfexStory": { SurfexStory: () => React.createElement("section", { className: "showroom-surfex" }) },
     "@/lib/catalogue/queries": { getCatalogue: async () => catalogue },
+    "@/lib/catalogue/collections": { hasKitchenCollection },
     "@/lib/site-content": { getSiteContent: async () => content },
   });
   return renderToStaticMarkup(await view.HomeView({ locale }));
@@ -88,6 +90,70 @@ describe.each(["en", "sw"] as const)("homepage contract %s", locale => {
         expect(html).not.toContain("/products/TEST.webp");
       }
       if (test.expect.sections) expect(sections(await home(resolveContent(null,locale),catalogue,locale))).toEqual(test.expect.sections);
+    });
+  }
+});
+
+
+describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
+  function controls() {
+    return loadSource("src/components/shop/ShopControls.tsx", {
+      react: React,
+      "next/navigation": {
+        useRouter: () => ({ push: () => { throw new Error("Unexpected navigation"); } }),
+        usePathname: () => localePath(locale, "/shop"),
+        useSearchParams: () => new URLSearchParams("need=kitchen"),
+      },
+      "@/components/ui/GlideSelect": { default: () => null },
+      "@/components/ui/FilterTabs": {
+        FilterTabs: ({ items }: { items: { value: string; label: React.ReactNode }[] }) =>
+          React.createElement("div", null, items.map(item =>
+            React.createElement("button", { key: item.value, value: item.value }, item.label))),
+      },
+      "@/components/ui/StableText": { StableText: ({ children }: { children: React.ReactNode }) => React.createElement("span", null, children), WidthReserver: () => null },
+      "@/lib/i18n": { localeVariants },
+      "@/lib/i18n/client": { useLocale: () => ({ locale, t: getDictionary(locale) }) },
+      "@/components/home/showroom-copy": { showroomCopy },
+    });
+  }
+
+  for (const brandSlug of [null, "chap-chap", "greez-off", "multix"]) {
+    it(`renders the tile and filter only with Kitchen products: ${brandSlug ?? "none"}`, async () => {
+      // Keep all brand rows even when no Kitchen products exist: brands alone do not qualify.
+      const base = catalogueFor(catalogues.cases[0]);
+      const catalogue = {
+        ...base,
+        brands: ["chap-chap", "greez-off", "multix"].map(slug => ({ id: slug, slug })),
+        products: [{ ...base.products[0], brandId: brandSlug ?? "other-brand" }],
+      };
+      const available = brandSlug !== null;
+      const homepage = await home(resolveContent(null, locale), catalogue, locale);
+      expect(homepage.includes(`href="${localePath(locale, "/shop")}?need=kitchen"`)).toBe(available);
+
+      const view = loadSource("src/views/ShopView.tsx", {
+        ...common,
+        "@/components/product/ProductGrid": { ProductGrid: () => React.createElement("div", { "data-testid": "products" }) },
+        "@/components/shop/ShopControls": controls(),
+        "@/lib/catalogue/collections": { hasKitchenCollection, kitchenProducts },
+        "@/lib/catalogue/queries": {
+          getCatalogue: async () => catalogue,
+          searchProducts: (products: Product[]) => products,
+          sortProducts: (products: Product[]) => products,
+        },
+        "@/lib/i18n": { fill, getDictionary, localePath },
+        "@/components/home/showroom-copy": { showroomCopy },
+      });
+      const shop = renderToStaticMarkup(await view.ShopView({
+        locale, searchParams: Promise.resolve({ need: "kitchen" }),
+      }));
+      expect(shop.includes('value="need:kitchen"')).toBe(available);
+      if (available) {
+        expect(shop).toContain(`value="need:kitchen">${showroomCopy(locale).categories[1][0]}</button>`);
+        expect(shop).toContain('data-testid="products"');
+      } else {
+        expect(shop).toContain(getDictionary(locale).shop.emptyTitle);
+        expect(shop).not.toContain('data-testid="products"');
+      }
     });
   }
 });
