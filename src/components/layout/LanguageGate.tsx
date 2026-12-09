@@ -93,6 +93,12 @@ export function LanguageGate() {
   }, [open, locale]);
 
   const [changing, setChanging] = useState<Locale | null>(null);
+  // A full locale navigation can restore this exact React tree from bfcache.
+  useEffect(() => {
+    const reset = () => setChanging(null);
+    window.addEventListener("pageshow", reset);
+    return () => window.removeEventListener("pageshow", reset);
+  }, []);
 
   function choose(chosen: Locale) {
     try {
@@ -106,7 +112,7 @@ export function LanguageGate() {
       return;
     }
     setChanging(chosen);
-    switchLocale(chosen, pathname);
+    try { switchLocale(chosen, pathname); } catch { setChanging(null); }
   }
 
   if (!open) return null;
