@@ -25,7 +25,7 @@ export const sw: Dictionary = {
   adminCatalogue: {
   "signedOutBody": "Ingia tena ili kuona katalogi.",
   "signedOutTitle": "Hujaingia kwenye akaunti",
-  "forbiddenTitle": "Akaunti hii haina ruhusa ya kufungua katalogi",
+  "forbiddenTitle": "Huna ruhusa ya kuona katalogi",
   "forbiddenBody": "Akaunti yako haiwezi kuona katalogi. Omba ruhusa kwa Mmiliki.",
   "back": "Rudi kwenye muhtasari",
   "signIn": "Ingia tena",
@@ -178,7 +178,7 @@ export const sw: Dictionary = {
     brandBlurb: "Kila ukubwa wa {brand} tunaouza.",
     filterAll: "Bidhaa zote",
     sortLabel: "Panga bidhaa",
-    sortFeatured: "Maarufu kwanza",
+    sortFeatured: "Zinazouzwa zaidi kwanza",
     sortPriceAsc: "Bei: chini kwenda juu",
     sortPriceDesc: "Bei: juu kwenda chini",
     sortName: "Kialfabeti (A–Z)",
@@ -243,14 +243,14 @@ export const sw: Dictionary = {
 
   checkout: {
     attempt: {
-  "VALIDATION_ERROR": "Tafadhali kagua taarifa zako na ujaribu tena. Acha agizo hili wazi unapofanya marekebisho.",
-  "CHECKOUT_REJECTED": "Ombi hili halikuweka agizo. Kagua kikapu chako na taarifa za uwasilishaji, kisha ujaribu tena.",
+  "VALIDATION_ERROR": "Tafadhali kagua taarifa zako na ujaribu tena. Usiache agizo hili unapofanya marekebisho.",
+  "CHECKOUT_REJECTED": "Ombi hili halikuweka agizo. Kagua kikapu chako na taarifa za usafirishaji, kisha ujaribu tena.",
   "ATTEMPT_CONFLICT": "Taarifa hizi hazilingani na agizo lako la awali. Rejesha agizo hilo, au chagua kuweka agizo jipya tofauti.",
-  "ATTEMPT_KEY_INVALID": "Hatukuweza kutambua ombi hili. Kagua tena agizo lako lililohifadhiwa; tutalihifadhi wakati unafanya hivyo.",
-  "CHECKOUT_UNCERTAIN": "Hatuna uhakika kama agizo lako limepokelewa. Kagua tena kwa kutumia taarifa ulizohifadhi; hii haitaunda agizo la pili.",
-  "storageUnavailable": "Kurejesha agizo hakupatikani kwenye kivinjari hiki. Ruhusu hifadhi ya kipindi na upakie ukurasa tena kabla ya kuweka au kukagua agizo. Hatuwezi kutuma ombi lingine kwa usalama hadi urejeshaji upatikane.",
+  "ATTEMPT_KEY_INVALID": "Hatukuweza kutambua ombi hili. Kagua tena agizo lako lililohifadhiwa; tutalitunza salama unapofanya hivyo.",
+  "CHECKOUT_UNCERTAIN": "Hatuna uhakika kama agizo lako limepokelewa. Kagua tena kwa kutumia taarifa zako zilizohifadhiwa; kufanya hivyo hakutaweka agizo la pili.",
+  "storageUnavailable": "Kurejesha agizo hakuwezekani kwenye kivinjari hiki. Ruhusu hifadhi ya kipindi (session storage) na upakie ukurasa tena kabla ya kuweka au kukagua agizo. Hatuwezi kutuma ombi lingine kwa usalama hadi urejeshaji upatikane.",
   "recoveryTitle": "Kagua agizo lako la awali",
-  "recoveryBody": "Una agizo linalosubiri uthibitisho. Likague kwa kutumia taarifa ulizotuma, hata kama kikapu au chaguo za uwasilishaji zimebadilika.",
+  "recoveryBody": "Una agizo linalosubiri uthibitisho. Likague kwa kutumia taarifa ulizotuma, hata kama kikapu chako au machaguo ya usafirishaji yamebadilika.",
   "recover": "Rejesha agizo langu la awali",
   "newOrder": "Weka agizo jipya",
   "newOrderWarning": "Agizo lako la awali linaweza kuwa tayari limewekwa. Kuchagua agizo jipya kunamaanisha kuweka agizo tofauti, si kujaribu tena agizo la awali.",

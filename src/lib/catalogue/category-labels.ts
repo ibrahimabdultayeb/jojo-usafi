@@ -20,17 +20,19 @@ import type { Locale } from "@/lib/i18n";
  * the slugs `Footer.tsx` / `Showroom.tsx` already key on). An unknown slug
  * shows the data's own `category.name` rather than a guess.
  *
- * KISWAHILI — FOR NATIVE REVIEW (CONTENT-07):
- *   laundry-care              "Kufulia"          reused from showroom-copy (footer, tile)
- *   washroom-and-surface-care "Bafuni"           reused from showroom-copy (footer, tile)
- *   housekeeping              "Usafi wa nyumba"  reused from showroom-copy (footer, tile)
- *   personal-care             "Kujitunza"        reused from showroom-copy (footer, tile)
- *   vehicle-care              "Usafi wa magari"  NEW — needs native review. Mirrors
+ * KISWAHILI — REVIEWED IN CONTENT-08, at the Owner's request, as a TEAM review
+ * in place of an external native speaker (not a native sign-off). All five
+ * kept unchanged, including in their new places (filter tabs, breadcrumbs,
+ * shop heading):
+ *   laundry-care              "Kufulia"          same as showroom-copy (footer, tile)
+ *   washroom-and-surface-care "Bafuni"           same as showroom-copy (footer, tile)
+ *   housekeeping              "Usafi wa nyumba"  same as showroom-copy (footer, tile)
+ *   personal-care             "Kujitunza"        same as showroom-copy (footer, tile)
+ *   vehicle-care              "Usafi wa magari"  added in CONTENT-07. Mirrors
  *                             "Usafi wa nyumba"; chosen over "Utunzaji wa magari",
  *                             which can read as mechanical servicing. The only
  *                             product line is Car Wash Shampoo.
- * The four reused words are now also shown as filter tabs, breadcrumbs and a
- * shop heading — the reviewer should confirm they read well there too.
+ * Glossary and reasons: docs/qa/CONTENT-08/kiswahili-review.md.
  * Change wording here only; `npm run i18n:check` covers this module, and a test
  * keeps it equal to the showroom footer/tile words until those read from here.
  */

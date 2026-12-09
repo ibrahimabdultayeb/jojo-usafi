@@ -1,6 +1,6 @@
 # CONTENT-08 — Kiswahili review pass
 
-Status: review written; fixes applied in the follow-up commit. Reviewer: Jojo — Content & Localisation, at the **Owner's request, in place of an outside native reviewer**. This is a team review, not a native speaker's sign-off.
+Status: complete. The review (commit `f0d2a33`) and all 16 fixes (the following commit) are applied. Reviewer: Jojo — Content & Localisation, at the **Owner's request, in place of an outside native reviewer**. This is a team review, not a native speaker's sign-off.
 Base: main `setup/granular-workspace-2026-12-09` @ `3ab213b`, merged by fast-forward.
 
 ## Summary
@@ -221,3 +221,29 @@ Use these everywhere. "Avoid" lists the wording this pass removed, or found outs
 6. **The "sanitize" claim in the Surfex copy** now appears in both languages (it was only in English before). It matches the product's own name, "Surface Sanitizer", but it is a hygiene claim in marketing copy. **The Owner should confirm it is acceptable**, since the description guide forbids such claims in product descriptions.
 7. **CONTENT-07 Q2 is out of date.** "Maarufu" was proposed as a shorter badge because the sort used it; that reason is gone. If a shorter badge is ever needed, "Inauzwa sana" is the better option.
 8. **A dead safety claim.** `trust.pillarSafeTitle` "Safe around the family" / "Salama kwa familia" is in both dictionaries, but `TrustSection.tsx` isn't rendered anywhere. If it is ever revived, that claim breaks the shop's no-safety-claims rule.
+
+## Applied, and checks
+
+**Files changed:** Kiswahili values only, with no keys added, renamed or removed, and no English touched (verified: every diff hunk sits inside the `sw` blocks).
+- `src/lib/i18n/dictionaries/sw.ts`: 8 values.
+- `src/components/home/showroom-copy.ts`: 8 values.
+- `src/lib/catalogue/labels.ts` and `category-labels.ts`: header comments only; they now state that the review was done in CONTENT-08 at the Owner's request, as a team review.
+
+**Test expectation updated, because it hard-codes a deliberately changed string:**
+- `src/components/admin/catalogue-routes.test.ts` line 75, `sw.forbiddenTitle` → "Huna ruhusa ya kuona katalogi".
+
+No other test pins a changed string.
+
+**Checks:**
+- `npm run i18n:check` passed: 366 keys (dictionaries 311, showroom 48, badges 2, categories 5).
+- `npx vitest run` passed: 47 files, 593 tests.
+- `npm run lint` passed.
+- `npx tsc --noEmit -p .` passed.
+- `git diff --check` was clean.
+
+**For Design (wording got longer; please re-check at 390 and 430 when convenient):**
+- the Personal care tile heading (31 characters);
+- the Housekeeping tile button (24 characters);
+- the sort control at 1440 ("Zinazouzwa zaidi kwanza", 23 characters).
+
+Historical QA measurements under `docs/qa/` still show the old wording; they are records of earlier runs and were left alone.

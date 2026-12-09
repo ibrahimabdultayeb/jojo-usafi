@@ -72,7 +72,7 @@ const reviewedCopy = {
     "emptyBody": "Bidhaa huonekana hapa zikishaongezwa kwenye katalogi. Kama ulitarajia kuona bidhaa, mjulishe Mmiliki.",
     "filteredBody": "Jaribu utafutaji au kichujio kingine. Bidhaa zako zote bado zipo.",
     "filteredTitle": "Hakuna bidhaa zinazolingana",
-    "forbiddenTitle": "Akaunti hii haina ruhusa ya kufungua katalogi",
+    "forbiddenTitle": "Huna ruhusa ya kuona katalogi",
     "errorTitle": "Hatukuweza kupakia katalogi"
   }
 } as const;
