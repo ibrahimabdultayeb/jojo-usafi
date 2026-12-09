@@ -186,7 +186,14 @@ diff; combined gates green after every merge (typecheck, lint, `npm test`,
 - Kiswahili review: done by the team at the Owner's request (CONTENT-08), not an
   external native speaker.
 - Supabase connector signed in on claude.ai — loads in a NEW chat session.
-  Vault still lacks `SUPABASE_SERVICE_ROLE_KEY` (and `NEXT_PUBLIC_SUPABASE_URL`).
+- Vault (9 Dec, Lead verified names only): `APP_ENV`=staging, `NEXT_PUBLIC_SUPABASE_URL`
+  (dev ref `dyjhacbbedytcstxxjzl`), `NEXT_PUBLIC_SUPABASE_ANON_KEY` (new `sb_publishable_`,
+  works: 95 public shelf products), `SUPABASE_SERVICE_ROLE_KEY` present BUT it is a legacy
+  service_role JWT → 401 "Legacy API keys are disabled" (disabled in Supabase on
+  2026-09-09). Needs the NEW secret key (`sb_secret_…`); supabase-js 2.116 supports it.
+  RISK: Vercel preview `SUPABASE_SERVICE_ROLE_KEY` may also be legacy (value not
+  readable) → staging checkout/admin service-role calls would fail; no runtime errors
+  in last 7d (likely no traffic). Owner to update Vercel's value too.
 
 **DEPLOY GATE (from `f1ee53d`):** main's checkout action now REFUSES keyless forms
 and calls an RPC that does not exist until `20261209121000` is applied. Do NOT push
