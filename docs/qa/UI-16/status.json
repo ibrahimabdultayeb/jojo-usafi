@@ -2,42 +2,42 @@
   {
     "path": "/this-does-not-exist",
     "status": 404,
-    "title": "Jojo Usafi — Household essentials, delivered in Dar",
+    "title": "Page not found · Jojo Usafi",
     "noindex": true,
     "productJsonLd": false
   },
   {
     "path": "/sw/haipo",
     "status": 404,
-    "title": "Jojo Usafi — Bidhaa za nyumbani, zinaletwa Dar",
+    "title": "Ukurasa haukupatikana · Jojo Usafi",
     "noindex": true,
     "productJsonLd": false
   },
   {
     "path": "/a/b/c",
     "status": 404,
-    "title": "Jojo Usafi — Household essentials, delivered in Dar",
+    "title": "Page not found · Jojo Usafi",
     "noindex": true,
     "productJsonLd": false
   },
   {
     "path": "/product/",
     "status": 404,
-    "title": "Jojo Usafi — Household essentials, delivered in Dar",
+    "title": "Page not found · Jojo Usafi",
     "noindex": true,
     "productJsonLd": false
   },
   {
     "path": "/product/no-such-thing",
     "status": 404,
-    "title": "Jojo Usafi — Household essentials, delivered in Dar",
+    "title": "Page not found · Jojo Usafi",
     "noindex": true,
     "productJsonLd": false
   },
   {
     "path": "/sw/product/no-such-thing",
     "status": 404,
-    "title": "Jojo Usafi — Bidhaa za nyumbani, zinaletwa Dar",
+    "title": "Ukurasa haukupatikana · Jojo Usafi",
     "noindex": true,
     "productJsonLd": false
   },
