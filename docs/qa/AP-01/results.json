@@ -1,0 +1,93 @@
+{
+  "browser": "153.0.8010.12",
+  "results": [
+    {
+      "width": 390,
+      "locale": "en",
+      "reducedMotion": "no-preference",
+      "invokerScrollAndUnmount": "pass",
+      "rememberedPreference": "pass",
+      "containment": "pass",
+      "inertness": "pass",
+      "escape": "pass",
+      "choiceAndNavigation": "pass"
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "reducedMotion": "reduce",
+      "invokerScrollAndUnmount": "pass",
+      "rememberedPreference": "pass",
+      "containment": "pass",
+      "inertness": "pass",
+      "escape": "pass",
+      "choiceAndNavigation": "pass"
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "reducedMotion": "no-preference",
+      "invokerScrollAndUnmount": "pass",
+      "rememberedPreference": "pass",
+      "containment": "pass",
+      "inertness": "pass",
+      "escape": "pass",
+      "choiceAndNavigation": "pass"
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "reducedMotion": "reduce",
+      "invokerScrollAndUnmount": "pass",
+      "rememberedPreference": "pass",
+      "containment": "pass",
+      "inertness": "pass",
+      "escape": "pass",
+      "choiceAndNavigation": "pass"
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "reducedMotion": "no-preference",
+      "invokerScrollAndUnmount": "pass",
+      "rememberedPreference": "pass",
+      "containment": "pass",
+      "inertness": "pass",
+      "escape": "pass",
+      "choiceAndNavigation": "pass"
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "reducedMotion": "reduce",
+      "invokerScrollAndUnmount": "pass",
+      "rememberedPreference": "pass",
+      "containment": "pass",
+      "inertness": "pass",
+      "escape": "pass",
+      "choiceAndNavigation": "pass"
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "reducedMotion": "no-preference",
+      "invokerScrollAndUnmount": "pass",
+      "rememberedPreference": "pass",
+      "containment": "pass",
+      "inertness": "pass",
+      "escape": "pass",
+      "choiceAndNavigation": "pass"
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "reducedMotion": "reduce",
+      "invokerScrollAndUnmount": "pass",
+      "rememberedPreference": "pass",
+      "containment": "pass",
+      "inertness": "pass",
+      "escape": "pass",
+      "choiceAndNavigation": "pass"
+    }
+  ]
+}

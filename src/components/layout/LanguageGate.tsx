@@ -1,5 +1,6 @@
 "use client";
 
+import { containModal, focusContent } from "@/lib/a11y/modal-focus";
 import { Spinner } from "@/components/ui/Spinner";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -34,6 +35,7 @@ export function LanguageGate() {
   const { locale, t } = useLocale();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDivElement>(null);
   const firstButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -63,6 +65,7 @@ export function LanguageGate() {
       } catch {
         // Nothing to do — the preference simply is not remembered this session.
       }
+      if (document.activeElement === document.body) focusContent();
       return;
     }
 
@@ -71,7 +74,8 @@ export function LanguageGate() {
 
   useEffect(() => {
     if (!open) return;
-    firstButton.current?.focus();
+    if (!dialog.current) return;
+    const restoreFocus = containModal(dialog.current, firstButton.current);
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") choose(locale);
@@ -82,6 +86,7 @@ export function LanguageGate() {
     return () => {
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKey);
+      restoreFocus();
     };
     // `choose` is stable for the lifetime of this component.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -116,6 +121,8 @@ export function LanguageGate() {
       <div aria-hidden className="fade-in absolute inset-0 bg-slate-900/50 backdrop-blur-sm" />
 
       <div
+        ref={dialog}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="language-chooser-title"
