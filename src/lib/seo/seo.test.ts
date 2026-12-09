@@ -112,12 +112,12 @@ describe("utility-shell noindex metadata (S3)", () => {
   // export exactly that helper for its own locale and path. Rendered HTML on a
   // running server is the third half (docs/qa/SEO-01/rendered).
   const pages = [
-    ["en", "/cart", "src/app/(en)/cart/page.tsx"],
-    ["sw", "/cart", "src/app/(sw)/sw/cart/page.tsx"],
-    ["en", "/checkout", "src/app/(en)/checkout/page.tsx"],
-    ["sw", "/checkout", "src/app/(sw)/sw/checkout/page.tsx"],
-    ["en", "/track-order", "src/app/(en)/track-order/page.tsx"],
-    ["sw", "/track-order", "src/app/(sw)/sw/track-order/page.tsx"],
+    ["en", "/cart", "src/app/(en)/(browse)/cart/page.tsx"],
+    ["sw", "/cart", "src/app/(sw)/sw/(browse)/cart/page.tsx"],
+    ["en", "/checkout", "src/app/(en)/(browse)/checkout/page.tsx"],
+    ["sw", "/checkout", "src/app/(sw)/sw/(browse)/checkout/page.tsx"],
+    ["en", "/track-order", "src/app/(en)/(browse)/track-order/page.tsx"],
+    ["sw", "/track-order", "src/app/(sw)/sw/(browse)/track-order/page.tsx"],
   ] as const;
 
   for (const [locale, path, file] of pages) {
