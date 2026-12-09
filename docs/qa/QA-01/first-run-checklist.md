@@ -2,7 +2,7 @@
 
 **STOP today:** BE-09 is UNAPPLIED and all mutation gates remain quarantined.
 This is an ordered operator checklist, not authorisation to apply SQL or run data
-mutations. QA-01e performed none of these live steps.
+mutations. QA-01e and QA-01f performed none of these live steps.
 
 1. **Review and freeze the candidate.** Review QA-01e plus BE-09 and the narrow
    leaf scenario to be registered separately. Stop all runners; ensure no active
@@ -88,19 +88,101 @@ mutations. QA-01e performed none of these live steps.
 
 12. **First serialized leaf run - reserved exact command:**
     `node scripts/qa-leaf-smoke.mjs`.
-    **Current expected result is BLOCKED** after target verification, before
-    policy RPC/Storage acquisition: no live adapter is registered. STOP there.
-    Lead must separately review/register a narrow unchanged, receipt-backed
-    leaf-only scenario before authorising this command to mutate data.
-    Do not substitute `npm run test:db`, remove readiness checks, or invoke
-    helpers directly. The full DB suite remains refused.
 
-    Once separately registered, success must show this sequence: fresh redacted
-    manifest -> policy/private-bucket checks -> insert-only Storage body/metadata
-    with the same run -> verified bind -> exact fixture insert receipts ->
-    JSON-only cleanup with the exact deleted set/count -> empty inventory ->
-    verified end -> owner/ID/version-checked removal. Anything else is STOP.
-    No work or new writes may start after ending begins.
+    **QA-01f checkpoint: KEEP BLOCKED.** The adapter is wired but the live customer
+    test-phone contract is unresolved. Do NOT register/run it yet. The database
+    constraint in `supabase/migrations/20260909090300_customers_and_delivery.sql`
+    accepts only `^\+255[67][0-9]{8}$`. No reserved test-only range is documented
+    in this repository. Choosing a random compliant phone cannot guarantee that
+    it does not belong to a real Tanzanian customer. A +000 identifier would
+    avoid Tanzanian mobile collisions but fail this constraint; it is NOT an
+    approved range or implemented solution. No SQL/schema change was made.
+    Lead must resolve this with Backend before a complete adapter can be reviewed.
+
+    Current expected output after successful target verification (exit 2):
+    `BLOCKED: BE-09 is unapplied; Lead runtime review and isolated leaf scenario registration required`
+    It occurs before journal creation, policy RPCs or Storage acquisition.
+    A target preflight failure instead prints its redacted BLOCKED reason.
+    No real invocation was used to test this checkpoint.
+
+    Once the phone contract is implemented and all prerequisites above are
+    independently verified, Lead reviews the final adapter, then removes ONLY
+    this single entry from `scripts/lib/gate-policy.mjs`:
+    `"qa:leaf-smoke": "BE-09 is unapplied; Lead runtime review and isolated leaf scenario registration required",`
+    The adjacent LEAD REGISTRATION comment identifies it. The adapter dispatch
+    and leaf-only readiness allowlist are already wired; all other gates remain
+    refused. The tests asserting this checkpoint is blocked must be deliberately
+    revised in the separate registration review, not removed in QA-01f.
+    Removing the entry today is insufficient: the default customer planner
+    still throws `BLOCKED: leaf.test-phone-contract-unresolved` before fixture
+    inserts. Do not bypass it with a made-up mobile or a runtime option.
+
+    On the fully reviewed candidate, run exactly
+    `node scripts/qa-leaf-smoke.mjs`, once, serialized. Never substitute
+    `npm run test:db`, remove target/readiness checks, or invoke helpers directly.
+    Full DB, browser and order suites remain refused.
+
+    Expected success output, line by line (only the isolated fake demonstrates
+    this lifecycle today; this is NOT live/schema compatibility evidence):
+
+    ```text
+    leaf: manifest created
+    leaf: policy/private-bucket checks verified
+    leaf: insert-only Storage body/metadata verified
+    leaf: bind verified
+    leaf: delivery_zones exact insert receipt confirmed
+    leaf: delivery_zones exact ID/marker reread verified
+    leaf: customers exact insert receipt confirmed
+    leaf: customers exact ID/marker reread verified
+    leaf: cleanup exact set/count verified (2)
+    leaf: inventory empty
+    leaf: end verified
+    leaf: owner/ID/version-checked Storage removal verified
+    PASS: qa:leaf-smoke
+    ```
+
+    Scope: one inactive, uniquely named/sluggified run-owned delivery zone using
+    the existing schema fee default; one run-owned customer after its safe phone
+    contract is resolved. Both use exact UUID receipts and notes=run marker.
+    One JSON qa_owned_cleanup request must confirm BOTH exact table/ID pairs,
+    count=2 and each deleted count=1. Inventory means the durable local fixture
+    journal, not the product inventory table. No orders, media or profiles.
+
+    Products are OUT of this first scenario: no automatic dependency cleanup is
+    authorised by BE-09. No product insert or child discovery is performed, and
+    this checkpoint does not claim a deployed trigger/dependency audit. Any
+    unexpected dependency must be refused by the existing server cleanup
+    contract; a fake dependency refusal proves the client stops, not the SQL.
+
+    STOP on a missing/out-of-order success line, any BLOCKED/nonzero exit,
+    missing/mismatched insert ID or marker, unreadable/changed reread, unexpected
+    dependency, partial/extra/duplicate/foreign deletion, nonnumeric/mismatched
+    count, ambiguous reply, nonempty inventory, unverified end, changed Storage
+    owner/ID/version or removal failure. No retry, fallback cleanup, upsert,
+    dependency adoption or release on failure. No new work after ending begins.
+    A failure after verified end can retain only Storage: never claim the DB
+    lease is still active then. Ambiguous removal may already have removed it.
+
+## QA-01f offline checkpoint
+
+- Adapter checkpoint: `7120b2d`; based on clean `2cb3a011c949b4f2a15f2bc7f0a293b850d2e14e`.
+- `tests/qa/leaf-smoke.test.mjs` exercises the real JS session, concrete insert
+  helper, JSON cleanup validator, durable journal and Storage ownership checks
+  against isolated fakes. Its `FAKE-NOT-A-PHONE:<runId>` value is deliberately
+  invalid and exists ONLY in tests. It is not a reserved live phone range.
+- Tests cover the complete fake success order plus insert/read/cleanup/end
+  ambiguity, ID/marker mismatch, dependency refusal, partial/duplicate/foreign/
+  extra deletions, count mismatches, retained leases and no retry.
+- The one-line gate removal is exercised only on an in-memory policy module.
+  The committed entry remains present.
+- Verification on this checkpoint: `node --test tests/qa/*.test.mjs` 86/86;
+  `npm test` 563/563 across 43 files; `npm run typecheck`, `npm run lint` and
+  `git diff --check` passed. No Supabase requests, service key, SQL execution,
+  browser screenshots or authenticated live checks were used.
+- QA-01f is incomplete pending the phone/schema decision. Next useful action:
+  Lead/Backend define an explicitly reserved synthetic customer identifier
+  supported by a reviewed development-only contract. Do not weaken production
+  customer validation or silently turn this into a real-mobile fixture.
 
 ## Refusal matrix remains binding
 

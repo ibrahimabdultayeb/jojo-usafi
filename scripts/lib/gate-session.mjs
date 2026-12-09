@@ -74,15 +74,15 @@ export async function runMutationSession(name, work, {
     await session.beforeWrite();
     // End blocks further worker writes even if the response is ambiguous.
     journal.assertComplete();
-  report("leaf: inventory empty");
+    report("leaf: inventory empty");
     ended = true;
     journal.record("ending", binding);
     await lifecycle.end(binding);
     journal.record("ended", binding);
-  report("leaf: end verified");
+    report("leaf: end verified");
     await lease.release();
     journal.record("released", binding);
-  report("leaf: owner/ID/version-checked Storage removal verified");
+    report("leaf: owner/ID/version-checked Storage removal verified");
     return result;
   } catch (error) {
     journal.record("failed");
