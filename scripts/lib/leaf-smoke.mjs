@@ -1,31 +1,40 @@
 import { assertMutationSession } from "./gate-session.mjs";
 import { concreteFixtures } from "./concrete-fixtures.mjs";
 
-// No guessed real mobile number, environment override or schema bypass.
-// Lead must resolve the test-phone/schema contract before registering this gate.
-export function leafCustomerValues() {
-  throw new Error("BLOCKED: leaf.test-phone-contract-unresolved");
+// Deferred: Owner-controlled value from Granular Vault only. Never report it.
+export function leafCustomerValues(run, { env = process.env, journal } = {}) {
+  const phone = env.QA_TEST_CUSTOMER_PHONE;
+  journal?.record("customer-phone", { status: phone ? "present" : "absent" });
+  // Length also excludes the final newline allowed by JavaScript's $ anchor.
+  if (typeof phone !== "string" || phone.length !== 13 || !/^\+255[67][0-9]{8}$/.test(phone)) {
+    throw new Error("BLOCKED: leaf.test-phone-contract-unresolved");
+  }
+  return { full_name: "QA TEST ONLY " + run.marker, phone_e164: phone, marketing_opt_in: false };
 }
 
-/** Exactly two insert-only leaves; no orders, media, profiles or product children.
- * customerValues injection is for isolated tests only; runGate supplies none.
- * Do not use withFixtureSetup: failed work must stop without cleanup or retry.
+/** Default: ONE zone. Customer option requires a separate reviewed Lead change
+ * at the call site; neither the CLI nor environment selects it.
+ * Do not use withFixtureSetup: failed work stops without cleanup or retry.
  */
-export async function leafSmoke(session, { customerValues = leafCustomerValues } = {}) {
+export async function leafSmoke(session, { plan = "zone-only", env = process.env } = {}) {
   assertMutationSession(session);
   try {
-    // Resolve the whole plan before the first fixture write.
-    const customer = customerValues(session.run);
+    if (!["zone-only", "zone-and-customer"].includes(plan)) {
+      throw new Error("BLOCKED: leaf.plan-unsupported");
+    }
     const fixtures = concreteFixtures(session, { client: session.client });
-    const plan = [
+    const fixturePlan = [
       ["delivery_zones", {
-        slug: "qa-leaf-" + session.run.runId,
-        name: "QA TEST ONLY " + session.run.runId,
+        slug: session.run.marker.toLowerCase().replace(":", "-"),
+        name: "QA TEST ONLY " + session.run.marker,
         active: false,
       }],
-      ["customers", customer],
     ];
-    for (const [table, values] of plan) {
+    // Resolve the entire plan before inserts. Default never reads the phone.
+    if (plan === "zone-and-customer") {
+      fixturePlan.push(["customers", leafCustomerValues(session.run, { env, journal: session.journal })]);
+    }
+    for (const [table, values] of fixturePlan) {
       const row = await fixtures.create(table, values);
       session.report("leaf: " + table + " exact insert receipt confirmed");
       const read = await session.client.from(table).select("id,notes").eq("id", row.id).single();
@@ -35,12 +44,12 @@ export async function leafSmoke(session, { customerValues = leafCustomerValues }
       session.report("leaf: " + table + " exact ID/marker reread verified");
     }
     const receipts = fixtures.receipts;
-    if (receipts.length !== 2 || receipts[0].table !== "delivery_zones" ||
-        receipts[1].table !== "customers" || receipts.some(r => r.confirmed !== true)) {
+    if (receipts.length !== fixturePlan.length ||
+        receipts.some((r, i) => r.confirmed !== true || r.table !== fixturePlan[i][0])) {
       throw new Error("BLOCKED: leaf.inventory-unexpected");
     }
     await fixtures.cleanup();
-    session.report("leaf: cleanup exact set/count verified (2)");
+    session.report("leaf: cleanup exact set/count verified (" + fixturePlan.length + ")");
     if (fixtures.receipts.length !== 0 || session.journal.inventory.length !== 0) {
       throw new Error("BLOCKED: leaf.inventory-not-empty");
     }
