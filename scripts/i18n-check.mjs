@@ -58,6 +58,12 @@ const COPY_MODULES = [
     file: "src/lib/catalogue/labels.ts",
     pick: (exported) => ({ en: exported.BADGE_LABELS.en, sw: exported.BADGE_LABELS.sw }),
   },
+  {
+    // CONTENT-07: category names keyed by slug (UX-02 K-1).
+    prefix: "categories",
+    file: "src/lib/catalogue/category-labels.ts",
+    pick: (exported) => ({ en: exported.CATEGORY_LABELS.en, sw: exported.CATEGORY_LABELS.sw }),
+  },
 ];
 
 function loadCopyModule({ file, pick }) {
