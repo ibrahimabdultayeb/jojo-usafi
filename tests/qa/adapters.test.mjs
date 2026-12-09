@@ -20,7 +20,7 @@ function harness() {
   let held = false, acquired = 0, released = 0;
   return {
     get held() { return held; }, get acquired() { return acquired; }, get released() { return released; },
-    options: { verify: async () => target, readiness: () => {}, acquire: async () => {
+    options: { verify: async () => target, readiness: () => {}, lifecycle: { policies: async () => {}, bind: async () => {}, end: async () => {} }, acquire: async () => {
       if (held) throw new Error("BLOCKED: lease.busy");
       held = true; acquired++;
       return { assertOwned: async () => { assert.ok(held); }, release: async () => { held = false; released++; } };
@@ -176,7 +176,7 @@ test("private bucket provisioning is idempotent and rejects wrong target and uns
   };
   const options = {
     verify: async () => target, clientFactory: () => ({ storage }),
-    inspectPolicies: async (_, name) => ({ projectRef: DEV_PROJECT_REF, bucket: name, publicPolicies: 0, browserWritePolicies: 0 }),
+    inspectPolicies: async (_, name) => ({ projectRef: DEV_PROJECT_REF, bucket: name, status: "proven", publicPolicies: 0, browserWritePolicies: 0 }),
   };
   await assert.rejects(provisionLeaseBucket({ ...options, verify: async () => ({ projectRef: "wrong" }) }), /bucket.target/);
   await assert.rejects(provisionLeaseBucket({ ...options, inspectPolicies: undefined }), /policy-inspector-unavailable/);
@@ -233,7 +233,7 @@ test("a real local redirect and a non-staging response fail before lease acquisi
   try {
     for (const request of [fetch, async url => ({ ok: true, url, json: async () => ({ ...target, appOrigin: origin, appEnv: "production" }) })]) {
       await assert.rejects(runMutationSession("fake", async () => { writes++; }, {
-        verify: () => verifyConfiguredTarget({ env, request }), readiness: () => {},
+        verify: () => verifyConfiguredTarget({ env, request }), readiness: () => {}, lifecycle: { policies: async () => {}, bind: async () => {}, end: async () => {} },
         acquire: async () => { leases++; throw new Error("unexpected"); },
       }), /server-binding/);
     }

@@ -2,6 +2,9 @@ import { verifyConfiguredTarget } from "./target-verify.mjs";
 import { acquireProjectLease } from "./project-lease.mjs";
 import { assertGateReady } from "./gate-policy.mjs";
 
+import { newFixtureRun } from "./run-fixtures.mjs";
+import { backendLeaseLifecycle } from "./backend-lease.mjs";
+
 const sessions = new WeakSet();
 
 /**
@@ -16,15 +19,25 @@ export async function runMutationSession(name, work, {
   readiness = assertGateReady,
   acquire = acquireProjectLease,
   storage,
+  client,
+  run = newFixtureRun(),
+  lifecycle = backendLeaseLifecycle(client),
 } = {}) {
   const target = await verify();
   await verifyAccounts(target);
   readiness(name);
-  const lease = await acquire(target, storage);
+  await lifecycle.policies();
+  const lease = await acquire(target, storage ?? client?.storage, { run });
+  const binding = lease.binding ?? Object.freeze({ owner: lease.owner, projectRef: target.projectRef, runId: run.runId, marker: run.marker });
+  await lifecycle.bind(binding);
+  let ended = false;
   const session = Object.freeze({
     target,
+    run,
+    binding,
+    client,
     async beforeWrite() {
-      if (!sessions.has(session)) throw new Error("BLOCKED: session.missing");
+      if (ended || !sessions.has(session)) throw new Error("BLOCKED: session.missing");
       const current = await verify();
       if (current.projectRef !== target.projectRef || current.appOrigin !== target.appOrigin) {
         throw new Error("BLOCKED: session.target-changed");
@@ -39,6 +52,9 @@ export async function runMutationSession(name, work, {
     await session.beforeWrite();
     const result = await work(session);
     await session.beforeWrite();
+    // End blocks further worker writes even if the response is ambiguous.
+    ended = true;
+    await lifecycle.end(binding);
     await lease.release();
     return result;
   } finally {
