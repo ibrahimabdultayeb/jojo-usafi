@@ -1,5 +1,5 @@
 "use client";
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import RubberSegment from "./RubberSegment";
 import { Spinner } from "./Spinner";
 import "./FilterTabs.css";
@@ -8,8 +8,29 @@ export function FilterTabs({ items, value, onChange, label, busy, className = ""
   items: { value: string; label: ReactNode; count?: number }[];
   value: string; onChange: (value: string) => void; label: string; busy?: boolean; className?: string;
 }) {
+  const stripRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const strip = stripRef.current;
+    const active = strip?.querySelector<HTMLElement>('[aria-checked="true"]');
+    if (!strip || !active) return;
+    const revealActive = () => {
+      const bounds = strip.getBoundingClientRect();
+      const item = active.getBoundingClientRect();
+      const left = bounds.left + strip.clientLeft;
+      const right = left + strip.clientWidth;
+      // Change only this strip's horizontal offset; never scroll the page.
+      if (item.left < left) strip.scrollLeft += Math.floor(item.left - left);
+      else if (item.right > right) strip.scrollLeft += Math.ceil(item.right - right);
+    };
+    revealActive();
+    const observer = new ResizeObserver(revealActive);
+    observer.observe(strip);
+    observer.observe(active);
+    return () => observer.disconnect();
+  }, [value, items]);
+
   return <div className={`filter-tabs ${className}`} aria-busy={busy || undefined}>
-    <div className="filter-tabs-scroll no-scrollbar"><RubberSegment value={value} onChange={onChange} aria-label={label} disabled={busy}
+    <div ref={stripRef} className="filter-tabs-scroll no-scrollbar"><RubberSegment value={value} onChange={onChange} aria-label={label} disabled={busy}
       items={items.map(item => ({value:item.value,label:<>{item.label}{item.count !== undefined && <span className="filter-count">{item.count}</span>}</>}))}/></div>
     {busy && <span className="filter-tabs-pending" role="status"><Spinner/><span className="sr-only">Loading…</span></span>}
   </div>;
