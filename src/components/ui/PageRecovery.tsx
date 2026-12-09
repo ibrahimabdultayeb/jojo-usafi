@@ -4,7 +4,7 @@ import { useLocale } from "@/lib/i18n/client";
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "@/components/ui/LoadingLink";
-import { Spinner } from "./Spinner";
+import { PendingContent } from "./Loader";
 import { AdminState } from "@/components/admin/AdminState";
 import { Button } from "@/components/admin/ui";
 import { RecoverySurface } from "./RecoverySurface";
@@ -23,7 +23,7 @@ export function PageRecovery({ reset, admin = false, sw = false }: { reset: () =
   </>}/>;
   return <RecoverySurface locale={locale} error action={
     <button type="button" disabled={pending} aria-busy={pending} onClick={retry} className="recovery-primary">
-      {pending && <Spinner/>}{pending ? t.common.loading : t.recovery.retry}
+      <PendingContent pending={pending}>{t.recovery.retry}</PendingContent>
     </button>
   }/>;
 }

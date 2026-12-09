@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionLoader } from "@/components/ui/Loader";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import Link from "@/components/ui/LoadingLink";
 import { ProductPhoto } from "@/components/product/ProductPhoto";
@@ -27,11 +28,7 @@ export function CartView() {
       <p className="mt-2 text-sm font-medium text-slate-500 md:text-base">{t.cart.subtitle}</p>
 
       {!hydrated ? (
-        <div className="mt-8 space-y-3" aria-busy="true" aria-label={t.cart.loading}>
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="h-28 animate-pulse rounded-3xl bg-slate-100" />
-          ))}
-        </div>
+        <SectionLoader label={t.cart.loading} />
       ) : items.length === 0 ? (
         <div className="mt-8 flex flex-col items-center gap-4 rounded-3xl border border-dashed border-slate-200 px-6 py-16 text-center">
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-slate-400">

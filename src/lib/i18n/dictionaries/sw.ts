@@ -398,7 +398,7 @@ export const sw: Dictionary = {
 
   notFound: {
   "title": "Ukurasa haukupatikana",
-  "body": "Huenda kiungo kimebadilika. Tafuta unachohitaji hapa.",
+  "body": "Huenda kiungo kimebadilika. Tukusaidie kupata unachohitaji.",
   "cta": "Rudi dukani"
 },
   recovery: {
@@ -413,7 +413,7 @@ export const sw: Dictionary = {
   "adminBody": "Jaribu tena kupakia taarifa za sasa.",
   "adminMissingTitle": "Ukurasa haukupatikana",
   "adminMissingBody": "Huenda kiungo kimepitwa na wakati au taarifa hizi hazipo tena.",
-  "adminHome": "Rudi muhtasari"
+  "adminHome": "Rudi kwenye muhtasari"
 },
 
   support: {

@@ -204,13 +204,7 @@
 .action-spinner { display: inline-flex; align-items: center; justify-content: center; min-width: 15px; height: 1.1em; flex: 0 0 auto; vertical-align: middle; }
 .loading-link { position: relative; }
 .loading-link.product-card-title-link { position: static; }
-.link-status:empty { display: none; }
-.link-status-indicator { position: absolute; z-index: 4; top: 3px; right: 3px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #fff; color: #1e5fd0; box-shadow: 0 1px 8px rgb(10 27 61 / 18%); pointer-events: none; }
-.loading-link:has(.link-status-indicator) { cursor: progress; }
-.loading-skeleton { animation: loading-pulse 1.5s ease-in-out infinite; }
-@keyframes loading-pulse { 50% { opacity: 0.45; } }
 :root[data-showroom-reduced] *, :root[data-showroom-reduced] *::before, :root[data-showroom-reduced] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-@media (prefers-reduced-motion: reduce) { :root:not([data-showroom-motion="full"]) .loading-skeleton { animation: none; } }
 
 /* Shared modal presence: the page stays inert until the exit has finished. */
 .slide-over { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: transparent; color: #0f172a; }
@@ -236,3 +230,22 @@
 @media (max-height: 620px) {
   .cart-drawer-items { flex: 0 0 auto; overflow: visible; }
 }
+
+/* Shared Lattice API: layout and accessible labels survive pending states. */
+.pending-content { position:relative; display:inline-grid; align-items:center; justify-items:center; width:100%; }
+.pending-content-label { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; }
+.pending-content[data-pending] > .pending-content-label { opacity:0; }
+.pending-content-indicator { position:absolute; inset:0; display:grid; place-items:center; }
+.section-loader { position:relative; display:grid; place-items:center; min-height:12rem; color:var(--admin-blue,#1e5fd0); }
+.section-loader > .action-spinner { width:35px; height:35px; }
+.section-loader-label { position:absolute; top:calc(50% + 38px); left:0; width:100%; text-align:center; font-size:14px; color:inherit; }
+.glide-select__trigger > .pending-content > .pending-content-label { width:100%; justify-content:space-between; }
+
+.workspace-loader-route { position:relative; display:grid; width:100%; }
+.workspace-loader-route > .section-loader { min-height:100%; }
+.workspace-loader-overlay { position:fixed; inset-inline:0; z-index:39; display:grid; background:rgb(255 255 255 / 96%); }
+.workspace-loader-overlay > .section-loader { min-height:0; }
+body:has(.workspace-loader-route) .workspace-loader-overlay { display:none; }
+
+.workspace-loader-recovery { position:absolute; top:calc(50% + 86px); inset-inline:16px; display:grid; justify-items:center; gap:12px; font-size:14px; text-align:center; color:#334155; }
+.workspace-loader-recovery button { min-height:44px; padding:8px 20px; border:1px solid #cbd5e1; border-radius:10px; color:#1e5fd0; font-weight:600; }

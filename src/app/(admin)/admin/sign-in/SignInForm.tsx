@@ -3,8 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import Link from "@/components/ui/LoadingLink";
-import { Spinner } from "@/components/ui/Spinner";
-import { Icon } from "@/components/ui/Icon";
+import { PendingContent } from "@/components/ui/Loader";
 import { signInAction, type SignInState } from "./actions";
 
 function SubmitButton() {
@@ -12,9 +11,7 @@ function SubmitButton() {
   return (
     <button type="submit" disabled={pending} aria-busy={pending}
       data-qa-anchor="admin-sign-in-submit" className="admin-auth-submit">
-      {pending && <Spinner />}
-      {pending ? "Signing in…" : "Open your workspace"}
-      {!pending && <Icon name="arrowRight" />}
+      <PendingContent pending={pending}>Open your workspace</PendingContent>
     </button>
   );
 }

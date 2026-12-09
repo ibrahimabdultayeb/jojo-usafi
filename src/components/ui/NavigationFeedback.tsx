@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useEffect, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 
 /** Next owns each link's lifecycle. The workspace presents one shared pending state. */
 const NavigationFeedbackContext = createContext<{
@@ -10,6 +10,12 @@ const NavigationFeedbackContext = createContext<{
 
 export function NavigationFeedbackProvider({ children }: { children: ReactNode }) {
   const [links, setLinks] = useState<Set<string>>(() => new Set());
+  useEffect(() => {
+    const clear = () => setLinks(current => current.size ? new Set() : current);
+    window.addEventListener("pageshow", clear);
+    window.addEventListener("popstate", clear);
+    return () => { window.removeEventListener("pageshow", clear); window.removeEventListener("popstate", clear); };
+  }, []);
   const setLinkPending = useCallback((id: string, pending: boolean) => {
     setLinks(current => {
       if (current.has(id) === pending) return current;

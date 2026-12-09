@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Spinner } from "@/components/ui/Spinner";
+import { useEffect, useState } from "react";
+import { PendingContent } from "@/components/ui/Loader";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/lib/i18n/client";
 import {
@@ -52,6 +52,12 @@ export function LanguageSwitcher({
   const { locale, t } = useLocale();
   const pathname = usePathname();
   const [changing, setChanging] = useState<Locale | null>(null);
+  // A full locale navigation can restore this exact React tree from bfcache.
+  useEffect(() => {
+    const reset = () => setChanging(null);
+    window.addEventListener("pageshow", reset);
+    return () => window.removeEventListener("pageshow", reset);
+  }, []);
 
   return (
     <div
@@ -67,7 +73,7 @@ export function LanguageSwitcher({
             key={option}
             type="button"
             lang={option}
-            onClick={() => { if (!active && !changing) { setChanging(option); switchLocale(option, pathname); } }}
+            onClick={() => { if (!active && !changing) { setChanging(option); try { switchLocale(option, pathname); } catch { setChanging(null); } } }}
             disabled={Boolean(changing)}
             aria-busy={changing === option}
             aria-label={localeShortName[option]}
@@ -78,7 +84,7 @@ export function LanguageSwitcher({
                 : "text-slate-500 hover:text-slate-900"
             }`}
           >
-            {changing === option ? <Spinner /> : localeShortName[option]}
+            <PendingContent pending={changing === option}>{localeShortName[option]}</PendingContent>
           </button>
         );
       })}

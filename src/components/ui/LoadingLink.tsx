@@ -2,32 +2,28 @@
 
 import NextLink, { useLinkStatus } from "next/link";
 import { useEffect, useId, type ComponentProps } from "react";
-import { Spinner } from "./Spinner";
+import { createPortal } from "react-dom";
 import { useNavigationFeedback } from "./NavigationFeedback";
+import { WorkspaceLoader } from "./WorkspaceLoader";
 import { useLocale } from "@/lib/i18n/client";
 
 function NavigationStatus() {
   const { pending } = useLinkStatus();
   const { t } = useLocale();
   const id = useId();
-  const feedback = useNavigationFeedback();
-  const notify = feedback?.setLinkPending;
+  const notify = useNavigationFeedback()?.setLinkPending;
   useEffect(() => {
     if (!notify || !pending) return;
     notify(id, true);
     return () => notify(id, false);
   }, [id, pending, notify]);
-  // Admin navigation has one centered workspace loader; never a floating badge
-  // over a customer's name, navigation icon, photograph, or button label.
-  if (notify) return null;
-  return (
-    <span className="link-status" role="status" aria-live="polite">
-      {pending && <span className="link-status-indicator"><Spinner /><span className="sr-only">{t.common.loading}</span></span>}
-    </span>
-  );
+  // Next clears completion, errors, superseded and same-route navigation.
+  // Never attach navigation animation to the cart/icon or retain click state.
+  if (notify || !pending || typeof document === "undefined") return null;
+  return createPortal(<WorkspaceLoader label={t.common.loading} overlay />, document.body);
 }
 
-/** Next owns the pending lifecycle, including cancellation and prefetched pages. */
+/** Next owns the pending lifecycle; no click timers or sticky local flags. */
 export default function LoadingLink({ children, className = "", ...props }: ComponentProps<typeof NextLink>) {
   return <NextLink {...props} className={`loading-link ${className}`}>{children}<NavigationStatus /></NextLink>;
 }

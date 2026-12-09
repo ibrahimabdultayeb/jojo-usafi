@@ -1,0 +1,148 @@
+{
+  "base": "http://localhost:3015",
+  "staging": false,
+  "rows": [
+    {
+      "width": 390,
+      "scenario": "home settled",
+      "path": "/",
+      "tag": "BUTTON",
+      "href": null,
+      "busy": null,
+      "loaders": 0,
+      "running": []
+    },
+    {
+      "width": 390,
+      "scenario": "cart click from home",
+      "path": "/",
+      "tag": "BUTTON",
+      "href": null,
+      "busy": null,
+      "loaders": 0,
+      "running": []
+    },
+    {
+      "width": 390,
+      "scenario": "cart route settled",
+      "path": "/cart",
+      "tag": "BUTTON",
+      "href": null,
+      "busy": null,
+      "loaders": 0,
+      "running": []
+    },
+    {
+      "width": 390,
+      "scenario": "cart click while already on /cart",
+      "path": "/cart",
+      "tag": "BUTTON",
+      "href": null,
+      "busy": null,
+      "loaders": 0,
+      "running": []
+    },
+    {
+      "width": 390,
+      "scenario": "back to home",
+      "path": "/",
+      "tag": "BUTTON",
+      "href": null,
+      "busy": null,
+      "loaders": 0,
+      "running": []
+    },
+    {
+      "width": 390,
+      "scenario": "forward to /cart",
+      "path": "/cart",
+      "tag": "BUTTON",
+      "href": null,
+      "busy": null,
+      "loaders": 0,
+      "running": []
+    },
+    {
+      "width": 390,
+      "scenario": "persisted pageshow",
+      "path": "/cart",
+      "tag": "BUTTON",
+      "href": null,
+      "busy": null,
+      "loaders": 0,
+      "running": []
+    },
+    {
+      "width": 1440,
+      "scenario": "home settled",
+      "path": "/",
+      "tag": "BUTTON",
+      "href": null,
+      "busy": null,
+      "loaders": 0,
+      "running": []
+    },
+    {
+      "width": 1440,
+      "scenario": "cart click from home",
+      "path": "/",
+      "tag": "BUTTON",
+      "href": null,
+      "busy": null,
+      "loaders": 0,
+      "running": []
+    },
+    {
+      "width": 1440,
+      "scenario": "cart route settled",
+      "path": "/cart",
+      "tag": "BUTTON",
+      "href": null,
+      "busy": null,
+      "loaders": 0,
+      "running": []
+    },
+    {
+      "width": 1440,
+      "scenario": "cart click while already on /cart",
+      "path": "/cart",
+      "tag": "BUTTON",
+      "href": null,
+      "busy": null,
+      "loaders": 0,
+      "running": []
+    },
+    {
+      "width": 1440,
+      "scenario": "back to home",
+      "path": "/",
+      "tag": "BUTTON",
+      "href": null,
+      "busy": null,
+      "loaders": 0,
+      "running": []
+    },
+    {
+      "width": 1440,
+      "scenario": "forward to /cart",
+      "path": "/cart",
+      "tag": "BUTTON",
+      "href": null,
+      "busy": null,
+      "loaders": 0,
+      "running": []
+    },
+    {
+      "width": 1440,
+      "scenario": "persisted pageshow",
+      "path": "/cart",
+      "tag": "BUTTON",
+      "href": null,
+      "busy": null,
+      "loaders": 0,
+      "running": []
+    }
+  ],
+  "errors": [],
+  "skipped": null
+}

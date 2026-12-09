@@ -1,0 +1,165 @@
+diff --git a/src/components/layout/Header.tsx b/src/components/layout/Header.tsx
+index 7a23878..65c4520 100644
+--- a/src/components/layout/Header.tsx
++++ b/src/components/layout/Header.tsx
+@@ -81,7 +81,7 @@ export function Header() {
+           <nav
+             data-qa-anchor="nav"
+             className="showroom-header-nav hidden shrink-0 items-center lg:flex"
+-            aria-label="Main"
++            aria-label={t.a11y.mainNav}
+           >
+             {nav.map((item) => (
+               <Link
+diff --git a/src/components/product/AddToCartControl.tsx b/src/components/product/AddToCartControl.tsx
+index 67c8acf..8f34487 100644
+--- a/src/components/product/AddToCartControl.tsx
++++ b/src/components/product/AddToCartControl.tsx
+@@ -1,5 +1,6 @@
+ "use client";
+ 
++import { PendingContent } from "@/components/ui/Loader";
+ import { Spinner } from "@/components/ui/Spinner";
+ import { Icon } from "@/components/ui/Icon";
+ import { cartQuantityLimit } from "@/lib/cart-lines";
+@@ -94,8 +95,7 @@ export function AddToCartButton({ product }: { product: Product }) {
+         disabled={!hydrated || quantity >= cartQuantityLimit(product)} aria-busy={!hydrated}
+         className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 font-display text-base font-bold text-white shadow-lg transition-colors hover:bg-brand-600"
+       >
+-        {!hydrated ? <Spinner /> : <Icon name="cart" className="h-5 w-5" />}
+-        {t.product.addToCart}
++        <PendingContent pending={!hydrated}><Icon name="cart" className="h-5 w-5" />{t.product.addToCart}</PendingContent>
+       </button>
+     );
+   }
+diff --git a/src/components/ui/LoadingLink.tsx b/src/components/ui/LoadingLink.tsx
+index 6bafaa6..6c02bd2 100644
+--- a/src/components/ui/LoadingLink.tsx
++++ b/src/components/ui/LoadingLink.tsx
+@@ -2,32 +2,28 @@
+ 
+ import NextLink, { useLinkStatus } from "next/link";
+ import { useEffect, useId, type ComponentProps } from "react";
+-import { Spinner } from "./Spinner";
++import { createPortal } from "react-dom";
+ import { useNavigationFeedback } from "./NavigationFeedback";
++import { WorkspaceLoader } from "./WorkspaceLoader";
+ import { useLocale } from "@/lib/i18n/client";
+ 
+ function NavigationStatus() {
+   const { pending } = useLinkStatus();
+-  const { locale } = useLocale();
++  const { t } = useLocale();
+   const id = useId();
+-  const feedback = useNavigationFeedback();
+-  const notify = feedback?.setLinkPending;
++  const notify = useNavigationFeedback()?.setLinkPending;
+   useEffect(() => {
+     if (!notify || !pending) return;
+     notify(id, true);
+     return () => notify(id, false);
+   }, [id, pending, notify]);
+-  // Admin navigation has one centered workspace loader; never a floating badge
+-  // over a customer's name, navigation icon, photograph, or button label.
+-  if (notify) return null;
+-  return (
+-    <span className="link-status" role="status" aria-live="polite">
+-      {pending && <span className="link-status-indicator"><Spinner /><span className="sr-only">{locale === "sw" ? "Inapakia…" : "Loading…"}</span></span>}
+-    </span>
+-  );
++  // Next clears completion, errors, superseded and same-route navigation.
++  // Never attach navigation animation to the cart/icon or retain click state.
++  if (notify || !pending || typeof document === "undefined") return null;
++  return createPortal(<WorkspaceLoader label={t.common.loading} overlay />, document.body);
+ }
+ 
+-/** Next owns the pending lifecycle, including cancellation and prefetched pages. */
++/** Next owns the pending lifecycle; no click timers or sticky local flags. */
+ export default function LoadingLink({ children, className = "", ...props }: ComponentProps<typeof NextLink>) {
+   return <NextLink {...props} className={`loading-link ${className}`}>{children}<NavigationStatus /></NextLink>;
+ }
+diff --git a/src/components/ui/NavigationFeedback.tsx b/src/components/ui/NavigationFeedback.tsx
+index 0fc9ea6..a320ac8 100644
+--- a/src/components/ui/NavigationFeedback.tsx
++++ b/src/components/ui/NavigationFeedback.tsx
+@@ -1,6 +1,6 @@
+ "use client";
+ 
+-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
++import { createContext, useEffect, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+ 
+ /** Next owns each link's lifecycle. The workspace presents one shared pending state. */
+ const NavigationFeedbackContext = createContext<{
+@@ -10,6 +10,12 @@ const NavigationFeedbackContext = createContext<{
+ 
+ export function NavigationFeedbackProvider({ children }: { children: ReactNode }) {
+   const [links, setLinks] = useState<Set<string>>(() => new Set());
++  useEffect(() => {
++    const clear = () => setLinks(current => current.size ? new Set() : current);
++    window.addEventListener("pageshow", clear);
++    window.addEventListener("popstate", clear);
++    return () => { window.removeEventListener("pageshow", clear); window.removeEventListener("popstate", clear); };
++  }, []);
+   const setLinkPending = useCallback((id: string, pending: boolean) => {
+     setLinks(current => {
+       if (current.has(id) === pending) return current;
+diff --git a/src/components/ui/Spinner.tsx b/src/components/ui/Spinner.tsx
+index e15e8ed..a5a5e82 100644
+--- a/src/components/ui/Spinner.tsx
++++ b/src/components/ui/Spinner.tsx
+@@ -1,8 +1,2 @@
+-import LatticeLoader from "./LatticeLoader";
+-
+-/** The action's localized visible label supplies its accessible status. */
+-export function Spinner({ className = "", size = "small" }: { className?: string; size?: "small" | "medium" }) {
+-  return <span aria-hidden="true" className={`action-spinner ${className}`}>
+-    <LatticeLoader decorative showTimer={false} cellSize={size === "medium" ? 5 : 4} gap={size === "medium" ? 2 : 1.5} shape="square" pattern="orbit" />
+-  </span>;
+-}
++/** Compatibility name; there is only one visual implementation. */
++export { InlineLoader as Spinner } from "./Loader";
+diff --git a/src/views/StorefrontLayout.tsx b/src/views/StorefrontLayout.tsx
+index a8c6b69..fd61cf0 100644
+--- a/src/views/StorefrontLayout.tsx
++++ b/src/views/StorefrontLayout.tsx
+@@ -1,10 +1,11 @@
+ import type { Metadata, Viewport } from "next";
+-import type { ReactNode } from "react";
++import { Fragment, type ReactNode } from "react";
+ import "@/app/globals.css";
+ import "./showroom.css";
+ 
+ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
+ import { Footer } from "@/components/layout/Footer";
++import { StorefrontNavigation } from "@/components/ui/StorefrontNavigation";
+ import { Header } from "@/components/layout/Header";
+ import { LanguageGate } from "@/components/layout/LanguageGate";
+ import { MobileDock } from "@/components/layout/MobileDock";
+@@ -81,7 +82,7 @@ export async function StorefrontLayout({
+         <ShowroomMotion>
+           <CatalogueProvider catalogue={catalogue}>
+           <ContactProvider contact={contact}>
+-          <CartProvider>
++          <CartProvider><StorefrontNavigation>
+             <a
+               href="#main"
+               className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-70 focus:rounded-full focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-slate-900 focus:shadow-xl"
+@@ -91,14 +92,16 @@ export async function StorefrontLayout({
+             {content.showAnnouncement && <AnnouncementBar override={content.announcement} />}
+             <Header />
+             <main id="main" className="relative z-0 flex w-full flex-col bg-white">
+-              {children}
++              {/* Keep streamed children in their own fiber: an unkeyed fragment is flattened.
++                  Retrying a suspended child must not reclaim the already hydrated main. */}
++              <Fragment key="route-content">{children}</Fragment>
+             </main>
+             <Footer locale={locale} />
+             <MobileDock />
+             {!contact.placeholder.whatsapp && <SupportButton />}
+             <CartDrawer />
+             <LanguageGate />
+-          </CartProvider>
++          </StorefrontNavigation></CartProvider>
+           </ContactProvider>
+           </CatalogueProvider>
+         </ShowroomMotion>

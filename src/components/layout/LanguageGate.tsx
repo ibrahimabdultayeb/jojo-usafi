@@ -1,7 +1,7 @@
 "use client";
 
 import { containModal, focusContent } from "@/lib/a11y/modal-focus";
-import { Spinner } from "@/components/ui/Spinner";
+import { PendingContent } from "@/components/ui/Loader";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { switchLocale } from "@/components/layout/LanguageSwitcher";
@@ -93,6 +93,12 @@ export function LanguageGate() {
   }, [open, locale]);
 
   const [changing, setChanging] = useState<Locale | null>(null);
+  // A full locale navigation can restore this exact React tree from bfcache.
+  useEffect(() => {
+    const reset = () => setChanging(null);
+    window.addEventListener("pageshow", reset);
+    return () => window.removeEventListener("pageshow", reset);
+  }, []);
 
   function choose(chosen: Locale) {
     try {
@@ -106,7 +112,7 @@ export function LanguageGate() {
       return;
     }
     setChanging(chosen);
-    switchLocale(chosen, pathname);
+    try { switchLocale(chosen, pathname); } catch { setChanging(null); }
   }
 
   if (!open) return null;
@@ -153,7 +159,7 @@ export function LanguageGate() {
               disabled={Boolean(changing)} aria-busy={changing === option}
               className="flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border-2 border-slate-200 px-5 text-left transition-colors hover:border-brand-500 hover:bg-brand-50"
             >
-              <span>
+              <PendingContent pending={changing === option} spread><span>
                 <span className="block font-display text-base font-bold text-slate-900">
                   {localeName[option]}
                 </span>
@@ -162,8 +168,8 @@ export function LanguageGate() {
                 </span>
               </span>
               <span className="shrink-0 rounded-full bg-slate-900 px-3 py-1 text-[11px] font-black tracking-widest text-white uppercase">
-                {changing === option ? <Spinner /> : option}
-              </span>
+                {option}
+              </span></PendingContent>
             </button>
           ))}
         </div>
