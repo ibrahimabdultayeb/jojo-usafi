@@ -28,12 +28,12 @@ export function CatalogueLoading() {
   return <AdminLoadingState label={t.adminCatalogue.loading}/>;
 }
 
-export function CatalogueEmpty({ mode, filtered, clear }: { mode: "inventory" | "media"; filtered: boolean; clear: () => void }) {
+export function CatalogueEmpty({ mode, filtered, clear }: { mode: "inventory" | "media" | "products"; filtered: boolean; clear: () => void }) {
   const { t } = useLocale();
   const copy = t.adminCatalogue;
   return <AdminState icon={filtered ? "search" : mode === "media" ? "image" : "package"}
     title={filtered ? copy.filteredTitle : mode === "media" ? copy.mediaEmpty : copy.inventoryEmpty}
     body={filtered ? copy.filteredBody : copy.emptyBody}
     action={filtered ? <Button variant="secondary" onClick={clear}>{copy.clear}</Button>
-      : <Link href="/admin" className="admin-link-button admin-link-secondary">{copy.back}</Link>}/>;
+      : <Link href={mode === "products" ? "/admin/more/catalogue-sync" : "/admin/products"} className="admin-link-button admin-link-secondary">{copy.viewCatalogue}</Link>}/>;
 }

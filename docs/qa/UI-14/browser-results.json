@@ -1,0 +1,1014 @@
+{
+  "evidence": "Isolated synthetic components; not authenticated RLS runtime",
+  "captures": 4,
+  "results": [
+    {
+      "width": 390,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mode": "media",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mode": "media",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mode": "media",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mode": "media",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mode": "media",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mode": "media",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mode": "products",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mode": "products",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mode": "products",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mode": "products",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mode": "products",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mode": "products",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "media",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "media",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "media",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "media",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "media",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "media",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "products",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "products",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "products",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "products",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "products",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 430,
+      "mode": "products",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "media",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "media",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "media",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "media",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "media",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "media",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "products",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "products",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "products",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "products",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "products",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mode": "products",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "media",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "media",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "media",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "media",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "media",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "media",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "products",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "products",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "products",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "products",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "products",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mode": "products",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "media",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "media",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "media",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "media",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "media",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "media",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "products",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "products",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "products",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "products",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "products",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mode": "products",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "media",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "media",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "media",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "media",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "media",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "media",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "products",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "products",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "products",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "products",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "products",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "mode": "products",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "inventory",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "inventory",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "media",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "media",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "media",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "media",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "media",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "media",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "products",
+      "locale": "en",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "products",
+      "locale": "en",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "products",
+      "locale": "en",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "products",
+      "locale": "sw",
+      "state": "empty",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "products",
+      "locale": "sw",
+      "state": "error",
+      "motion": "reduce",
+      "passed": true
+    },
+    {
+      "width": 3440,
+      "mode": "products",
+      "locale": "sw",
+      "state": "success",
+      "motion": "reduce",
+      "passed": true
+    }
+  ]
+}

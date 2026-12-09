@@ -23,6 +23,7 @@ export const sw: Dictionary = {
     loading: "Inapakia…",
   },
   adminCatalogue: {
+  "viewCatalogue": "Tazama katalogi",
   "signedOutBody": "Ingia tena ili kuona katalogi.",
   "signedOutTitle": "Hujaingia kwenye akaunti",
   "forbiddenTitle": "Akaunti hii haina ruhusa ya kufungua katalogi",

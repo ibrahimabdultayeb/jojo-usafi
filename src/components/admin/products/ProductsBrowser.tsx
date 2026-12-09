@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { CatalogueEmpty } from "../CatalogueStates";
 import Link from "@/components/ui/LoadingLink";
 import { FilterTabs } from "@/components/ui/FilterTabs";
 import { AnimatedList } from "@/components/ui/AnimatedList";
@@ -88,6 +89,8 @@ export function ProductsBrowser({
       return haystack.includes(q);
     });
   }, [products, filter, term]);
+
+  if (products.length === 0) return <CatalogueEmpty mode="products" filtered={false} clear={() => {}}/>;
 
   return (
     <>
