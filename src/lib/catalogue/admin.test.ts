@@ -7,7 +7,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.from.mockReturnValue({ select: () => ({ order: async () => ({ data: [], error: null }) }) });
 });
-it.each([false, null])("rejects identity failure with data %s", async (data) => {
+it.each([true, false, null])("rejects identity failure with data %s", async (data) => {
   mocks.rpc.mockResolvedValue({ data, error: { message: "fixture outage" } });
   await expect(getAdminCatalogue()).rejects.toThrow();
   expect(mocks.from).not.toHaveBeenCalled();

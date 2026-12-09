@@ -79,7 +79,7 @@ export async function getAdminCatalogue(): Promise<AdminCatalogue> {
   }
 
   const rows: AdminCatalogueProduct[] = (products.data ?? []).map((row) => {
-    // The selected columns vary with who is asking, so the row shape is stated
+    // The relation may be returned as an array or object; its shape is stated
     // here rather than inferred from a template string.
     const stockRow = (Array.isArray(row.inventory) ? row.inventory[0] : row.inventory) as
       | { on_hand?: number; reserved?: number; available?: number | null }
