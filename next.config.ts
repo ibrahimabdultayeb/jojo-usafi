@@ -106,12 +106,12 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
-    // Staff uploads may be 4000px JPEG/PNG/WebP. Use the existing sizes hints
-    // to deliver responsive variants without modifying originals or media rows.
-    unoptimized: false,
-    // Only this project's public storage URLs may be fetched by the optimizer.
-    // Local assets remain supported; private/signed storage is not exposed.
-    remotePatterns: process.env.NEXT_PUBLIC_SUPABASE_URL
+    // Originals may be up to 4000px. AP-02's local JPEG thumbnail fixture fell
+    // from 276,753 to 1,868 bytes with optimization; live savings are unmeasured.
+    // Keep hosting cost/quota unchanged until the Owner approves optimization,
+    // including local showroom assets. Opt in with NEXT_IMAGE_OPTIMIZATION=on.
+    unoptimized: process.env.NEXT_IMAGE_OPTIMIZATION !== "on",
+    remotePatterns: process.env.NEXT_IMAGE_OPTIMIZATION === "on" && process.env.NEXT_PUBLIC_SUPABASE_URL
       ? [new URL("/storage/v1/object/public/**", process.env.NEXT_PUBLIC_SUPABASE_URL)]
       : [],
   },
