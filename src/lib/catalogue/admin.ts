@@ -1,7 +1,7 @@
 import "server-only";
 
 import { getServerSupabase } from "@/lib/supabase/server";
-import { publicStorageUrl } from "@/lib/supabase/public";
+import { getPublicSupabase, publicStorageUrl } from "@/lib/supabase/public";
 
 /** Staff-only catalogue, read through the caller session and database RLS. */
 
@@ -76,6 +76,20 @@ export async function getAdminCatalogue(): Promise<AdminCatalogue> {
 
   if (products.error) {
     throw new Error(`Could not read the catalogue: ${products.error.message}`);
+  }
+
+  // RLS can hide every row without an error. Check an independent anonymous
+  // shelf and a head-only staff count before accepting an empty result.
+  // Never substitute public rows or bypass the identity check above.
+  if (!products.data) throw new Error("Could not read the catalogue");
+  if (products.data.length === 0) {
+    const [shelf, total] = await Promise.all([
+      getPublicSupabase().from("product_shelf").select("id", { count: "exact", head: true }),
+      supabase.from("products").select("id", { count: "exact", head: true }),
+    ]);
+    if (shelf.error || total.error || shelf.count !== 0 || total.count !== 0) {
+      throw new Error("Could not verify an empty catalogue");
+    }
   }
 
   const rows: AdminCatalogueProduct[] = (products.data ?? []).map((row) => {
