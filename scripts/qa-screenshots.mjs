@@ -1,3 +1,6 @@
+import { assertGateReady } from "./lib/gate-policy.mjs";
+import { RequiredScenarios } from "./lib/required-scenarios.mjs";
+assertGateReady("qa:screenshots");
 /**
  * Visual and behavioural QA for the Jojo Usafi storefront.
  *
@@ -26,7 +29,7 @@ import { randomBytes } from "node:crypto";
 import path from "node:path";
 import { chromium, devices } from "playwright";
 
-const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000";
+const BASE_URL = process.env.BASE_URL ?? "http://localhost:3003";
 const OUT_DIR = path.join(process.cwd(), "preview", "screenshots");
 const LOCALE_KEY = "jojo-usafi.locale.v1";
 const CART_KEY = "jojo-usafi.cart.v1";
@@ -60,6 +63,8 @@ const widths = [
   { name: "768-tablet", width: 768, height: 1024, mobile: true, columns: 3 },
   { name: "1024-laptop", width: 1024, height: 768, mobile: false, columns: 4 },
   { name: "1440-desktop", width: 1440, height: 900, mobile: false, columns: 5 },
+  { name: "1920-desktop", width: 1920, height: 1080, mobile: false, columns: 5 },
+  { name: "3440-ultrawide", width: 3440, height: 1440, mobile: false, columns: 5 },
 ];
 
 /**
@@ -409,7 +414,7 @@ async function screenshotPass(browser) {
         }
 
         const file = path.join(OUT_DIR, `${page.name}-${locale.code}-${viewport.name}.png`);
-        await tab.screenshot({ path: file, fullPage: page.full });
+        await capture(tab, { path: file, fullPage: page.full });
         console.log(`saved ${path.relative(process.cwd(), file)}`);
 
         await tab.close();
@@ -449,7 +454,7 @@ async function adminPass(browser) {
       await checkFloatingCollisions(tab, label);
 
       const file = path.join(OUT_DIR, `${page.name}-${viewport.name}.png`);
-      await tab.screenshot({ path: file, fullPage: page.full });
+      await capture(tab, { path: file, fullPage: page.full });
       console.log(`saved ${path.relative(process.cwd(), file)}`);
 
       await tab.close();
@@ -557,13 +562,17 @@ async function auditDialog(tab, label, opener, viewport, name) {
   if ((await control.count()) === 0) {
     // Said out loud. A silent skip here is how a whole dialog went unaudited
     // once already: the page underneath was the wrong one and nothing said so.
-    console.log(`  (${name}: opener not on this screen — not audited)`);
+    fail(`REQUIRED DIALOG MISSING: ${name} @ ${viewport.width}px`);
     return;
   }
 
   await control.scrollIntoViewIfNeeded().catch(() => {});
-  await control.click().catch(() => {});
+  await control.click();
   await tab.waitForTimeout(400);
+  if (!(await tab.locator('[role="dialog"]:visible').count())) {
+    fail(`REQUIRED DIALOG DID NOT OPEN: ${name} @ ${viewport.width}px`);
+    return;
+  }
 
   // A sheet is fixed and already centred. The stock controls instead open a
   // panel in the flow of the page, below the button that opened it — so without
@@ -580,7 +589,7 @@ async function auditDialog(tab, label, opener, viewport, name) {
   if (viewport.mobile) await checkTouchTargets(tab, `${label} — ${name}`);
 
   const file = path.join(OUT_DIR, `${name}-${viewport.name}.png`);
-  await tab.screenshot({ path: file });
+  await capture(tab, { path: file });
   console.log(`saved ${path.relative(process.cwd(), file)}`);
 
   // Escape closes both the Sheet component and a <details> is left open —
@@ -628,7 +637,7 @@ async function staffPass(browser, credentials) {
       await checkFloatingCollisions(tab, label);
 
       const file = path.join(OUT_DIR, `${page.name}-${viewport.name}.png`);
-      await tab.screenshot({ path: file, fullPage: page.full });
+      await capture(tab, { path: file, fullPage: page.full });
       console.log(`saved ${path.relative(process.cwd(), file)}`);
       captured += 1;
 
@@ -699,7 +708,7 @@ async function staffPass(browser, credentials) {
       if (viewport.mobile) await checkTouchTargets(tab, label);
 
       const file = path.join(OUT_DIR, `admin-order-${viewport.name}.png`);
-      await tab.screenshot({ path: file, fullPage: true });
+      await capture(tab, { path: file, fullPage: true });
       console.log(`saved ${path.relative(process.cwd(), file)}`);
       captured += 1;
 
@@ -798,7 +807,7 @@ async function orderStaffPass(browser, credentials) {
 
   await checkOverflow(tab, `order-staff-more @ ${viewport.width}px`);
   await checkTouchTargets(tab, `order-staff-more @ ${viewport.width}px`);
-  await tab.screenshot({ path: path.join(OUT_DIR, `admin-more-order-staff-${viewport.name}.png`), fullPage: true });
+  await capture(tab, { path: path.join(OUT_DIR, `admin-more-order-staff-${viewport.name}.png`), fullPage: true });
   console.log(`saved preview/screenshots/admin-more-order-staff-${viewport.name}.png`);
 
   // The product editor: readable, but nothing about money is editable.
@@ -814,7 +823,7 @@ async function orderStaffPass(browser, credentials) {
   }
 
   await checkOverflow(tab, `order-staff-product @ ${viewport.width}px`);
-  await tab.screenshot({ path: path.join(OUT_DIR, `admin-product-order-staff-${viewport.name}.png`), fullPage: true });
+  await capture(tab, { path: path.join(OUT_DIR, `admin-product-order-staff-${viewport.name}.png`), fullPage: true });
   console.log(`saved preview/screenshots/admin-product-order-staff-${viewport.name}.png`);
 
   await tab.close();
@@ -1094,6 +1103,20 @@ async function behaviourPass(browser) {
   }
 }
 
+const dialogNames = ["admin-add-stock", "admin-count-stock", "admin-zone-editor", "admin-cancel-order", "admin-delivery-failed", "admin-amend-order", "admin-record-payment"];
+const captureIds = widths.flatMap(viewport => [
+  ...(process.env.QA_ONLY === "admin" ? [] : locales.flatMap(locale => pages.map(page => `${page.name}-${locale.code}-${viewport.name}`))),
+  ...[...adminPages, ...staffPages].map(page => `${page.name}-${viewport.name}`),
+  ...["admin-order", ...dialogNames].map(name => `${name}-${viewport.name}`),
+]);
+captureIds.push(`admin-more-order-staff-${widths[0].name}`, `admin-product-order-staff-${widths[0].name}`);
+const coverage = new RequiredScenarios([...captureIds.map(id => "capture:" + id), "manager", "order-staff", ...(process.env.QA_ONLY === "admin" ? [] : ["locale-stability", "behaviour"])]);
+async function capture(tab, options) {
+  const id = "capture:" + path.basename(options.path, ".png");
+  await coverage.capture(() => tab.screenshot(options));
+  coverage.record(id, "PASS");
+}
+
 async function run() {
   await mkdir(OUT_DIR, { recursive: true });
   const browser = await chromium.launch();
@@ -1114,44 +1137,44 @@ async function run() {
 
   console.log("\n--- admin, signed in as the development QA Manager ---");
   const credentials = await qaStaffCredentials();
-  let staffShots = 0;
+
   if (credentials) {
-    staffShots = await staffPass(browser, credentials);
+    await staffPass(browser, credentials);
+    coverage.record("manager", "PASS");
 
     console.log("\n--- the same dashboard, as Order staff ---");
     const orderStaff = await qaStaffCredentials("order_staff");
-    if (orderStaff) staffShots += await orderStaffPass(browser, orderStaff);
-    else console.log("  SKIPPED — no development Order staff account on this machine.");
+    if (orderStaff) {
+      await orderStaffPass(browser, orderStaff);
+      coverage.record("order-staff", "PASS");
+    }
+    else coverage.record("order-staff", "BLOCKED", "missing credentials");
   } else {
-    console.log(
-      "  SKIPPED — no development QA staff on this machine.\n" +
-        "  Run `npm run qa:staff create` to give the dashboard its visual QA back.",
-    );
+    coverage.record("manager", "BLOCKED", "missing credentials");
   }
 
   if (only !== "admin") {
     console.log("\n--- locale layout stability ---");
     await localeStabilityPass(browser);
+    coverage.record("locale-stability", "PASS");
     console.log("\n--- behaviour checks ---");
     await behaviourPass(browser);
+    coverage.record("behaviour", "PASS");
   }
 
   await browser.close();
 
   console.log("\n--- QA summary ---");
-  console.log(
-    `${widths.length * (locales.length * pages.length + adminPages.length) + staffShots} screenshots captured.`,
-  );
-  if (problems.length === 0) {
-    console.log(
-      "PASS — no overflow, console errors, broken images, small targets, collisions,\n" +
-        "       wrong shelf columns or locale layout shifts.",
-    );
-  } else {
-    for (const problem of problems) console.log(problem);
-    console.log(`\nFAIL — ${problems.length} problem(s).`);
-    process.exitCode = 1;
-  }
+  const result = coverage.summary(problems.length);
+  fs.writeFileSync(path.join(OUT_DIR, "scenario-report.json"), JSON.stringify(result, null, 2));
+  console.log(`${result.status}: ${result.executed}/${result.required} scenarios executed; ${result.captures} actual captures.`);
+  if (result.status !== "PASS") process.exitCode = 1;
 }
 
-run();
+run().catch(() => {
+  const result = coverage.summary(problems.length + 1);
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.writeFileSync(path.join(OUT_DIR, "scenario-report.json"), JSON.stringify(result, null, 2));
+  console.error("FAIL: browser gate interrupted; see scenario-report.json");
+  process.exitCode = 1;
+});

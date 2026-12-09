@@ -135,8 +135,7 @@ export async function setup(): Promise<void> {
   // Sweep the previous run first, if it left anything, so this run starts from
   // the same place every other run does.
   if (previousToken) {
-    runSqlTeardown(previousToken);
-    await deleteRunLogins(previousToken);
+    throw new Error("BLOCKED: previous DB manifest requires reviewed recovery; no automatic sweep");
   }
 
   const token = mintToken();

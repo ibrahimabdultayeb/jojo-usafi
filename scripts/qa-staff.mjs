@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { assertGateReady } from "./lib/gate-policy.mjs";
+assertGateReady("qa:staff");
 /**
  * DEVELOPMENT-ONLY QA staff accounts.
  *

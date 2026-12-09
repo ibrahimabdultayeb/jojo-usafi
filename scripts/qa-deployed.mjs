@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { assertGateReady } from "./lib/gate-policy.mjs";
+assertGateReady("qa:deployed");
 /**
  * The checks that only mean something against a REAL deployment.
  *
