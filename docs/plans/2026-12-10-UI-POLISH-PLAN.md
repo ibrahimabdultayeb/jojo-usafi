@@ -39,7 +39,7 @@ Every fix must pass the site's checks (code quality, type checks, all automatic 
 | One loader everywhere (UI-15) | 5/10: several different spinners | 9/10: one shared Lattice loader; buttons keep their size while busy | 🔧 Same as above |
 | Smoothness of loading (UI-15) | 6/10 | 9/10 | 🔧 Same as above |
 | Cart button loop (UI-15) | Not reproducible on the latest code | Guards added so the loader always stops | 🔎 Frontend is now checking the older version on staging, the one you probably saw, to confirm the exact cause and add a test for it |
-| Every click → reaction (QA-02) | | | ⏳ QA working |
+| Every click → reaction (QA-02) | **7.6/10** overall across 254 actions (tested before today's 404 and loader fixes were merged) | | ✅ Robot merged; it's now the retest tool. Lowest scores: navigation and back 4/10 and the 404 page 4/10 (404 since fixed). Round-2 fixes queued: **UI-17** (Frontend) for the cart panel closing on a quick double-click and the slow responses, and **AP-05** (Accessibility & Performance) for the shop and checkout jumping while loading. [Report](../qa/QA-02/REPORT.md) |
 | Page-by-page visuals (UX-05) | | | ⏳ Design Critic working |
 | Speed and smoothness (AP-04) | | | ⏳ Started after UI-16 |
 | Kiswahili on the new pages (CONTENT-10) | Some lines read like instructions or word-for-word translations | Friendlier, natural wording that matches the rest of the site | ✅ Merged. At most +11% longer, so layouts are safe. [Old vs new](../qa/CONTENT-10/review.md) |
