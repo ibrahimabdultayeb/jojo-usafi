@@ -9,7 +9,7 @@ import {
   sortProducts,
   type SortKey,
 } from "@/lib/catalogue/queries";
-import { kitchenProducts } from "@/lib/catalogue/collections";
+import { hasKitchenCollection, kitchenProducts } from "@/lib/catalogue/collections";
 import { fill, getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { showroomCopy } from "@/components/home/showroom-copy";
 
@@ -78,7 +78,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
       </header>
 
       <Suspense fallback={<div className="mb-8 h-24 border-y border-slate-100" />}>
-        <ShopControls categories={categories} activeCategory={categorySlug} activeBrand={brandSlug} kitchen={kitchen} activeSort={sort} />
+        <ShopControls categories={categories} activeCategory={categorySlug} activeBrand={brandSlug} kitchen={kitchen} kitchenAvailable={hasKitchenCollection({ products: allProducts, brands })} activeSort={sort} />
       </Suspense>
 
       <p className="mb-5 text-xs font-bold text-slate-400">
