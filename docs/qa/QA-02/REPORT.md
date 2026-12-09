@@ -56,3 +56,29 @@ Exit codes: 0 = no P1 flags, 2 = P1 observations, 1 = runner failure. Rebuild af
 Handoff: app source unchanged. Fix owners should use named actions/URL/locale/width, then compare a fresh run. Harness gates: node --check, npx eslint and git diff --check.
 
 Verification: production build, node --check, ESLint and git diff --check passed. Six JPGs, largest 80,921 bytes. Owned server stopped; port 3018 bind check passed.
+
+## Round 2
+Production build, 10 December 2026; source 7bf224d. EN/SW at 390/1440px; 254/254 assertions passed; no fatal runner errors.
+Overall **9.6/10**, versus **7.6** round 1 and **8.8** UI-17. Same scoring: 10 minus 4 per P1 flow, minus 2 per P2 flow; existing tracking cap 8 retained.
+
+| Flow | Round 1 | UI-17 | Round 2 |
+|---|---:|---:|---:|
+| browse | 8 | 8 | 8 |
+| product | 10 | 10 | 10 |
+| add to cart | 10 | 10 | 10 |
+| cart edit | 8 | 8 | 10 |
+| checkout form | 8 | 8 | 10 |
+| language switch | 8 | 10 | 10 |
+| navigation and back | 4 | 10 | 10 |
+| search/filter/sort | 8 | 10 | 10 |
+| 404 | 4 | 6 | 10 |
+| track order | 8 | 8 | 8 |
+
+Remaining issues and triage:
+- P1: none observed. All four visible 404 recovery actions and rapid header-cart activations passed.
+- P2 observation: full-page shop navigation feedback exceeded 300ms in four samples: en-390-29 352ms; en-1440-26 395ms; en-1440-6 349ms **borderline**; sw-1440-13 329ms **borderline**. Pointer: `src/views/ShopView.tsx`. Timing includes navigation/automation overhead; no median resampling was requested, so these are not confirmed input-latency defects. Raw flags remain in the score.
+- P3: none established by this sweep. Real-order success remains untested (coverage limit, not a defect).
+- Previous eight CLS and reduce-to-zero timing observations did not recur; no persistent or off-centre loader flags. No stale 404/drawer defect is carried forward.
+Harness fixes: recovery targets visible main-content shop link (8267488); finding descriptions derive from observed assertion/state/exception (7bf224d). Borderline means flagged timing within 50ms of 300ms; scoring unchanged.
+Evidence: [raw results](round2/results.json), [generated report](round2/REPORT.md), [run log](round2/sweep.log). Browser assertions ran against a local production build, signed out; no authenticated E2E, order submissions, database writes or deployments.
+Verification: npm run build; node --check on both scripts; npx eslint on both scripts; git diff --check. Owned server stopped; port 3018 free (bind checked).
