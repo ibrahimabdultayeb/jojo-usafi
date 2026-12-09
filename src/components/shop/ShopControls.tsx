@@ -1,5 +1,6 @@
 "use client";
 
+import { orderCategories } from "@/lib/catalogue/category-order";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useOptimistic, useTransition } from "react";
@@ -18,10 +19,11 @@ interface ShopControlsProps {
   kitchen: boolean;
   kitchenAvailable: boolean;
   activeSort: string;
+  categoryOrder?: readonly string[] | null;
 }
 
 // All-products and sort labels reserve their widest translation; categories use canonical localized names.
-export function ShopControls({ categories, activeCategory, activeBrand, kitchen, kitchenAvailable, activeSort }: ShopControlsProps) {
+export function ShopControls({ categories, activeCategory, activeBrand, kitchen, kitchenAvailable, activeSort, categoryOrder }: ShopControlsProps) {
   const router = useRouter();
   const [sorting, startSort] = useTransition();
   const [filtering, startFilter] = useTransition();
@@ -64,8 +66,10 @@ export function ShopControls({ categories, activeCategory, activeBrand, kitchen,
 
   const filters = [
     {value:"all",label:<StableText pick={d=>d.shop.filterAll}>{t.shop.filterAll}</StableText>},
-    ...categories.map(category=>({value:`category:${category.slug}`,label:categoryLabel(category, locale)})),
-    ...(kitchenAvailable ? [{value:"need:kitchen",label:showroomCopy(locale).categories[1][0]}] : []),
+    ...orderCategories([
+    ...categories.map(category=>({key:category.slug,value:`category:${category.slug}`,label:categoryLabel(category, locale)})),
+    ...(kitchenAvailable ? [{key:"kitchen",value:"need:kitchen",label:showroomCopy(locale).categories[1][0]}] : []),
+    ], item => item.key, categoryOrder),
     ...(activeBrand ? [{value:`brand:${activeBrand}`,label:activeBrand}] : []),
   ];
   return <div className="mb-8 flex flex-col gap-4 border-y border-slate-100 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6">

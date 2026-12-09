@@ -1,3 +1,4 @@
+import { orderCategories } from "@/lib/catalogue/category-order";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -26,6 +27,7 @@ function loadSource(path: string, modules: Record<string, unknown>): Record<stri
 const leaf = (tag: string): Component => function FixtureLeaf({ children, ...props }) { return React.createElement(tag, props, children as React.ReactNode); };
 const common = {
   "@/lib/catalogue/category-labels": { categoryLabel },
+  "@/lib/catalogue/category-order": { orderCategories },
   react: React,
   "next/image": { default: ({ src, alt }: { src: string; alt: string }) => React.createElement("img", { src, alt }) },
   "@/components/ui/LoadingLink": { default: leaf("a") },
@@ -101,6 +103,7 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
   function controls() {
     return loadSource("src/components/shop/ShopControls.tsx", {
       "@/lib/catalogue/category-labels": { categoryLabel },
+  "@/lib/catalogue/category-order": { orderCategories },
   react: React,
       "next/navigation": {
         useRouter: () => ({ push: () => { throw new Error("Unexpected navigation"); } }),
@@ -134,6 +137,7 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
       expect(homepage.includes(`href="${localePath(locale, "/shop")}?need=kitchen"`)).toBe(available);
 
       const view = loadSource("src/views/ShopView.tsx", {
+        "@/lib/site-content": { getSiteContent: async () => resolveContent(null, locale) },
         ...common,
         "@/components/product/ProductGrid": { ProductGrid: () => React.createElement("div", { "data-testid": "products" }) },
         "@/components/shop/ShopControls": controls(),

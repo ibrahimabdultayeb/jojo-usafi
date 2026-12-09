@@ -1,3 +1,4 @@
+import { orderCategories } from "@/lib/catalogue/category-order";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
 import Image from "next/image";
 import { LogoLoop } from "./LogoLoop";
@@ -138,12 +139,9 @@ export function ShopByNeed({ locale, categories, order, kitchenAvailable = true 
 }) {
   const copy = showroomCopy(locale);
   const shop = localePath(locale, "/shop");
-  const visible = needTiles.map((tile, index) => ({ ...tile, index, category: categories.find(category => category.slug === tile.slug) }))
+  const available = needTiles.map((tile, index) => ({ ...tile, index, category: categories.find(category => category.slug === tile.slug) }))
     .filter((tile) => tile.slug === null ? kitchenAvailable : !!tile.category);
-  const positions = new Map(order?.map((slug, index) => [slug, index] as const));
-  if (positions.size) {
-    visible.sort((a, b) => (positions.get(a.slug ?? "") ?? 100 + a.index) - (positions.get(b.slug ?? "") ?? 100 + b.index));
-  }
+  const visible = orderCategories(available, tile => tile.slug ?? "kitchen", order);
 
   return (
     <section className="showroom-needs" id="shop-by-need" aria-labelledby="showroom-needs-title">

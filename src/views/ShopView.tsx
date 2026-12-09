@@ -1,3 +1,4 @@
+import { getSiteContent } from "@/lib/site-content";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
 import Link from "@/components/ui/LoadingLink";
 import { Suspense } from "react";
@@ -28,6 +29,7 @@ interface ShopViewProps {
 export async function ShopView({ locale, searchParams }: ShopViewProps) {
   const t = getDictionary(locale);
   const params = await searchParams;
+  const content = await getSiteContent(locale);
   const categorySlug = first(params.category);
   const brandSlug = first(params.brand);
   const kitchen = first(params.need) === "kitchen" && !categorySlug && !brandSlug;
@@ -79,7 +81,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
       </header>
 
       <Suspense fallback={<div className="mb-8 h-24 border-y border-slate-100" />}>
-        <ShopControls categories={categories} activeCategory={categorySlug} activeBrand={brandSlug} kitchen={kitchen} kitchenAvailable={hasKitchenCollection({ products: allProducts, brands })} activeSort={sort} />
+        <ShopControls categoryOrder={content.categoryOrder} categories={categories} activeCategory={categorySlug} activeBrand={brandSlug} kitchen={kitchen} kitchenAvailable={hasKitchenCollection({ products: allProducts, brands })} activeSort={sort} />
       </Suspense>
 
       <p className="mb-5 text-xs font-bold text-slate-400">
