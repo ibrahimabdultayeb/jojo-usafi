@@ -64,6 +64,7 @@ async function run(width,locale) {
   const page = await context.newPage();
   page.setDefaultTimeout(5000);
   const errors=[], failed=[], http=[], pending=new Set();
+  let sequence=0;
   let lastNetwork=Date.now();
   await context.route('**/*',async route=>{
     const req=route.request(), u=new URL(req.url());
@@ -89,7 +90,7 @@ async function run(width,locale) {
     const start=Date.now(), e0=errors.length,f0=failed.length,h0=http.length,b0=result.blocked.length;
     let first=null,complete=null,actual=null,exception=null,asserted=false,stable=Date.now(),last='',loaderSamples=[];
     let actionDone=false;
-    const operation=Promise.resolve().then(fn).catch(e=>{exception=e.message.split('\n')[0];}).finally(()=>{actionDone=true;});
+    const operation=Promise.resolve().then(fn).catch(e=>{exception=e.message.slice(0,1800);}).finally(()=>{actionDone=true;});
     const deadline=start+12000;
     while(Date.now()<deadline) {
       try {
@@ -118,12 +119,12 @@ async function run(width,locale) {
     if(actual?.horizontalOverflow>1) flags.push('P2 horizontal overflow');
     if(actual?.dialog && !actual.focusInDialog) flags.push('P2 focus outside modal');
     if(actual && initial && !scrollExpected && Math.abs(actual.scroll.y-initial.scroll.y)>150) flags.push('P2 scroll moved >150px (review auto-scroll)');
-    const row={id:result.actions.length+1,locale,width,flow,action:name,expected,passed:asserted&&!exception,
+    const row={id:locale+'-'+width+'-'+(++sequence),locale,width,flow,action:name,expected,passed:asserted&&!exception,
       firstFeedbackMs:first,completionMs:complete,completionTimedOut:complete===null,exception,
       before:initial?{url:initial.url,cart:initial.cart,focus:initial.focus,scroll:initial.scroll}:null,
       actual,loaderSamples,loaderClears:!actual?.loaders.length,stuckLoaders:stuck,cls:clsDelta,
       rawLayoutShift:Math.max(0,(actual?.rawShift||0)-(initial?.rawShift||0)),
-      consoleErrors:errors.slice(e0),failedRequests:failed.slice(f0),httpErrors:http.slice(h0),blockedRequests:result.blocked.slice(b0),
+      consoleErrors:errors.slice(e0),failedRequests:failed.slice(f0),httpErrors:http.slice(h0),blockedRequests:result.blocked.slice(b0).filter(r=>r.locale===locale&&r.width===width),
       rapidDoubleActivation:double?'Two pointer activations; compare before/actual cart and reaction':'not exercised for this action',flags};
     result.actions.push(row);
     console.log(JSON.stringify({id:row.id,locale,width,action:name,passed:row.passed,flags}));
@@ -166,6 +167,7 @@ async function run(width,locale) {
   await action('language switch','first-visit language gate','Choice closes gate and releases focus',()=>page.locator('[role=dialog] button[lang="'+locale+'"]').click(),s=>!s.dialog);
   await inventory('home');
   await action('navigation and back','open header cart','Cart drawer opens with focus inside',()=>page.locator('[data-qa-anchor=cart]').dblclick({delay:60}),s=>s.dialog&&s.focusInDialog,{double:true});
+  if(!await page.locator('dialog[open]').count()) await page.locator('[data-qa-anchor=cart]').click();
   await inventory('cart drawer empty');
   await action('navigation and back','Escape cart','Drawer closes, focus returns to trigger',()=>page.keyboard.press('Escape'),s=>!s.dialog&&/cart|kikapu/i.test(s.focus));
   if(width<1024){
@@ -197,9 +199,10 @@ async function run(width,locale) {
   await action('navigation and back','browser Back','Previous shop URL restored',()=>page.goBack(),s=>!s.url.includes('q=qa02'));
   await action('navigation and back','browser Forward','Search URL restored',()=>page.goForward(),s=>s.url.includes('q=qa02'));
   await visit('/shop');
-  const product=await page.locator('a[href*="/product/"]').first().getAttribute('href');
-  await action('product','open first product','Product heading and details render',()=>page.locator('a[href*="/product/"]').first().click(),s=>s.url===product&&s.heading.length>0,{scrollExpected:true});
+  const product=await page.locator('a[href*="/product/"]:not([aria-hidden=true])').first().getAttribute('href');
+  await action('product','open first product','Product heading and details render',()=>page.locator('a[href*="/product/"]:not([aria-hidden=true])').first().click(),s=>s.url===product&&s.heading.length>0,{scrollExpected:true});
   await inventory('product');
+  if(!page.url().includes('/product/')) await page.goto(base.origin+product);
   const add=page.locator('main button').filter({hasText:/Add to cart|Weka kikapuni/i}).first();
   await action('add to cart','add product','Local cart contains one or more units',()=>add.click(),s=>JSON.parse(s.cart||'[]').length>0,{scrollExpected:true});
   await action('add to cart','rapid quantity increment','Two increments handled deterministically',()=>page.getByRole('button',{name:/^(Increase quantity|Ongeza idadi)/}).first().dblclick({delay:60}),
@@ -223,6 +226,8 @@ async function run(width,locale) {
   }
   result.actions.push({locale,width,flow:'checkout form',action:'final order submission',status:'SKIPPED SAFETY',expected:'Never activate final order button'});
   await inventory('checkout filled; final submit untouched');
+  await action('checkout form','validate required fields locally','Native validation reports missing or invalid input without submission',
+    ()=>page.locator('main form').evaluate(f=>f.reportValidity()),async()=>await page.locator('main form').evaluate(f=>!f.checkValidity()),{scrollExpected:true});
   await visit('/cart','cart edit');
   await action('cart edit','remove item','Empty cart rendered',()=>page.getByRole('button',{name:/^(Remove |Ondoa )/}).first().click(),s=>JSON.parse(s.cart||'[]').length===0,{scrollExpected:true});
   await visit('/track-order','track order');
@@ -232,6 +237,7 @@ async function run(width,locale) {
   result.actions.push({locale,width,flow:'track order',action:'tracking submission',status:'SKIPPED SAFETY',expected:'No server action; successful lookup not claimed'});
   await visit('/contact');
   await visit('/qa02-nonexistent','404');
+  await action('404','404 recovery link','Branded localized recovery link returns to shop',()=>page.locator('a[href="'+path('/shop')+'"]').first().click(),s=>s.url===path('/shop'),{scrollExpected:true});
   await visit('/shop?q=soap&sort=price-asc');
   const other=locale==='en'?'sw':'en';
   if(width<1024) await page.locator('[data-qa-anchor=menu]').click();
@@ -254,6 +260,9 @@ try {
     return {flow,score:rows.length?Math.max(1,Math.min(safetyLimited?6:10,10-(p1?4:0)-(p2?2:0))):null,actions:rows.length,failed:rows.filter(r=>!r.passed).length,p1,p2,
       reason:!rows.length?'Not exercised':safetyLimited?'Local fields only; tracking lookup intentionally not submitted':p1+' P1 / '+p2+' P2 action observations; inspect flags'};
   });
+  result.actions.sort((a,b)=>a.width-b.width||a.locale.localeCompare(b.locale));
+  result.inventory.sort((a,b)=>a.width-b.width||a.locale.localeCompare(b.locale)||a.page.localeCompare(b.page));
+  result.links.sort((a,b)=>a.url.localeCompare(b.url));
   result.overall=Number((result.ratings.filter(r=>r.score!==null).reduce((n,r)=>n+r.score,0)/result.ratings.filter(r=>r.score!==null).length).toFixed(1));
   await persist();
   await (await import('./report.mjs')).writeReport(result,out);
