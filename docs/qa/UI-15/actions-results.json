@@ -1,0 +1,30 @@
+[
+  "add/quantity: synchronous local cart, no pending state PASS",
+  {
+    "sort": {
+      "dx": 0.0078125,
+      "dy": 0
+    }
+  },
+  {
+    "filters": {
+      "dx": 0.0078125,
+      "dy": 0
+    }
+  },
+  "language full navigation and back: clear PASS",
+  {
+    "signIn": {
+      "dx": 0.0078125,
+      "dy": 0
+    }
+  },
+  "aborted sign-in action: no request reaches server, no stuck loader PASS",
+  "slow navigation: recovery appears; completion clears naturally PASS",
+  {
+    "reduced": {
+      "animation": "none",
+      "opacity": "0.65"
+    }
+  }
+]

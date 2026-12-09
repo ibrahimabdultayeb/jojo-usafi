@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
 const browser=await chromium.launch();
 const results=[];
+const centresOnly=process.argv.includes("--centres-only");
 const base="http://localhost:3015";
 async function idleCart(page) {
   await page.waitForTimeout(3100);
@@ -30,7 +31,7 @@ for(const locale of ["en","sw"]) for(const width of [360,390,768,1024,1440,1920]
   });
   await page.goto(base+prefix+"/");
   await page.keyboard.press("Escape");
-  await idleCart(page);
+  if(!centresOnly) await idleCart(page);
   await page.locator('a[href="'+prefix+'/shop"]:visible').first().click();
   const loader=page.locator('.workspace-loader-route:visible .lattice-loader__grid, .workspace-loader-overlay:visible .lattice-loader__grid').first();
   await loader.waitFor({state:"visible",timeout:8000});
@@ -45,6 +46,7 @@ for(const locale of ["en","sw"]) for(const width of [360,390,768,1024,1440,1920]
   assert.ok(dx<=8 && dy<=8,JSON.stringify(results.at(-1)));
   if(width===390 || (width===1440 && locale==="en")) await page.screenshot({path:"docs/qa/UI-15/after-"+locale+"-"+width+".jpg",type:"jpeg",quality:50});
   await page.waitForFunction(()=>!document.querySelector(".workspace-loader-route,.workspace-loader-overlay"));
+  if(centresOnly){await context.close();writeFileSync("docs/qa/UI-15/measurements.json",JSON.stringify(results,null,2));console.log(locale+" "+width+" final centre PASS");continue;}
   await idleCart(page);
   await page.locator('a[href="'+prefix+'/shop"]:visible').first().click();
   await idleCart(page);

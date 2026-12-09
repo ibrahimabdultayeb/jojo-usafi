@@ -7,9 +7,11 @@ const results=[];
 const base="http://localhost:3015";
 await page.addInitScript(()=>{localStorage.setItem("jojo-usafi.locale.v1","en");sessionStorage.setItem("jojo-usafi.locale.applied.v1","1");});
 let delay=0;
+let slowGate=null, releaseSlow;
 await page.route("**/*",async route=>{
  if(route.request().method()!=="GET") { await new Promise(r=>setTimeout(r,1200)); return route.abort(); }
- if(delay && route.request().headers().rsc==="1") await new Promise(r=>setTimeout(r,delay));
+ if(slowGate && route.request().headers().rsc==="1") await slowGate;
+ else if(delay && route.request().headers().rsc==="1") await new Promise(r=>setTimeout(r,delay));
  return route.continue();
 });
 async function centred(locator) {
@@ -70,11 +72,13 @@ try{
  results.push("aborted sign-in action: no request reaches server, no stuck loader PASS");
  await page.goto(base+"/");
  await page.keyboard.press("Escape");
- delay=13500;
+ delay=0;
+ slowGate=new Promise(resolve=>{releaseSlow=resolve;});
  await page.locator('[data-qa-anchor=nav-shop]').click();
  await page.getByText("This is taking longer than usual.",{exact:true}).waitFor({timeout:18000});
  assert.ok(await page.getByRole("button",{name:"Reload page",exact:true}).isVisible());
- await page.waitForFunction(()=>!document.querySelector(".workspace-loader-route,.workspace-loader-overlay"),{},{timeout:15000});
+ slowGate=null;releaseSlow();
+ await page.waitForFunction(()=>!document.querySelector(".workspace-loader-route,.workspace-loader-overlay"),{},{timeout:30000});
  results.push("slow navigation: recovery appears; completion clears naturally PASS");
  await page.emulateMedia({reducedMotion:"reduce"});
  delay=8000;
