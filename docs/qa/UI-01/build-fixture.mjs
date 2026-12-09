@@ -4,7 +4,7 @@ import fs from "node:fs";
 const root = process.cwd();
 const dir = path.join(root,"docs/qa/UI-01");
 await build({
- define:{"process.env.NODE_ENV":JSON.stringify("production")}, configFile:false, root, base:"./", plugins:[{name:"fixture-tsx",enforce:"pre",transform(code,id){if(id.endsWith(".tsx"))return ts.transpileModule(code,{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ESNext,module:ts.ModuleKind.ESNext}}).outputText;}}],
+ define:{"process.env.NODE_ENV":JSON.stringify("production")}, configFile:false, publicDir:false, root, base:"./", plugins:[{name:"fixture-tsx",enforce:"pre",transform(code,id){if(id.endsWith(".tsx"))return ts.transpileModule(code,{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ESNext,module:ts.ModuleKind.ESNext}}).outputText;}}],
  resolve:{alias:{"@":path.join(root,"src"),"next/navigation":path.join(dir,"next-fixture.tsx"),"next/link":path.join(dir,"next-fixture.tsx"),"next/image":path.join(dir,"next-fixture.tsx")}},
  build:{outDir:path.join(dir,"render"),emptyOutDir:false,lib:{entry:path.join(dir,"fixture.tsx"),name:"UI01Fixture",formats:["iife"],fileName:()=>"fixture.js"},minify:false},
 });
