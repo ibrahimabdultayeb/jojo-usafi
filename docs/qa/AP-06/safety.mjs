@@ -6,12 +6,12 @@ for(const [file,hash] of Object.entries(reviewed))assert.equal(execFileSync("git
 const manifest=JSON.parse(fs.readFileSync(".next/server/server-reference-manifest.json","utf8")).node;
 const id=name=>Object.entries(manifest).find(([,v])=>v.exportedName===name)?.[0];
 const quote=id("quoteAction"),track=id("trackOrderAction");assert.ok(quote&&track);
-export async function guard(context,events){
- await context.route("**/*",route=>{
+export async function guard(context,events,delay=0){
+ await context.route("**/*",async route=>{
   const request=route.request(),url=new URL(request.url()),action=request.headers()["next-action"];
   if(["GET","HEAD","OPTIONS"].includes(request.method()))return route.continue();
   if(url.origin==="http://localhost:3016"&&request.method()==="POST"&&((action===quote&&/^\/(sw\/)?checkout$/.test(url.pathname))||(action===track&&/^\/(sw\/)?track-order$/.test(url.pathname)))){
-   events.push({allowed:action===quote?"read-only quote":"invalid tracking",path:url.pathname});return route.continue();
+   if(delay)await new Promise(resolve=>setTimeout(resolve,delay)); events.push({allowed:action===quote?"read-only quote":"invalid tracking",path:url.pathname});return route.continue();
   }
   events.push({blocked:request.method(),path:url.pathname});return route.abort();
  });

@@ -1,0 +1,870 @@
+[
+  {
+    "width": 390,
+    "locale": "en",
+    "events": [
+      {
+        "allowed": "invalid tracking",
+        "path": "/track-order"
+      }
+    ],
+    "checks": [
+      {
+        "name": "menu trap and Escape return",
+        "pass": true
+      },
+      {
+        "name": "motion toggle Space",
+        "pass": true,
+        "data": {
+          "pressed": "true"
+        }
+      },
+      {
+        "name": "search Enter gives empty results",
+        "pass": true,
+        "data": {
+          "result": "0 products matching “ap06nothingmatches”"
+        }
+      },
+      {
+        "name": "invalid lookup keyboard and accessible error",
+        "pass": true,
+        "data": {
+          "pending": {
+            "status": [
+              "Looking for your order…"
+            ],
+            "loaders": [
+              {
+                "hidden": "true",
+                "role": null
+              }
+            ],
+            "button": "Track orderLooking for your order…"
+          },
+          "error": "Enter a Tanzanian mobile number, for example 0712 884 210.",
+          "describedBy": "track-phone-help track-error",
+          "phoneAX": [
+            {
+              "name": "Order number",
+              "properties": [
+                {
+                  "name": "invalid",
+                  "value": {
+                    "type": "token",
+                    "value": "false"
+                  }
+                },
+                {
+                  "name": "focusable",
+                  "value": {
+                    "type": "booleanOrUndefined",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "editable",
+                  "value": {
+                    "type": "token",
+                    "value": "plaintext"
+                  }
+                },
+                {
+                  "name": "settable",
+                  "value": {
+                    "type": "booleanOrUndefined",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "multiline",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "name": "readonly",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "name": "required",
+                  "value": {
+                    "type": "boolean",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "labelledby",
+                  "value": {
+                    "type": "nodeList",
+                    "relatedNodes": [
+                      {
+                        "backendDOMNodeId": 321,
+                        "text": "Order number"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Phone number",
+              "description": "The same number you used when placing the order. Enter a Tanzanian mobile number, for example 0712 884 210.",
+              "properties": [
+                {
+                  "name": "invalid",
+                  "value": {
+                    "type": "token",
+                    "value": "true"
+                  }
+                },
+                {
+                  "name": "focusable",
+                  "value": {
+                    "type": "booleanOrUndefined",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "editable",
+                  "value": {
+                    "type": "token",
+                    "value": "plaintext"
+                  }
+                },
+                {
+                  "name": "settable",
+                  "value": {
+                    "type": "booleanOrUndefined",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "multiline",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "name": "readonly",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "name": "required",
+                  "value": {
+                    "type": "boolean",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "describedby",
+                  "value": {
+                    "type": "idrefList",
+                    "value": "track-phone-help track-error",
+                    "relatedNodes": [
+                      {
+                        "backendDOMNodeId": 327,
+                        "idref": "track-phone-help"
+                      },
+                      {
+                        "backendDOMNodeId": 334,
+                        "idref": "track-error"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "labelledby",
+                  "value": {
+                    "type": "nodeList",
+                    "relatedNodes": [
+                      {
+                        "backendDOMNodeId": 325,
+                        "text": "Phone number"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "tracking": {
+      "pending": {
+        "status": [
+          "Looking for your order…"
+        ],
+        "loaders": [
+          {
+            "hidden": "true",
+            "role": null
+          }
+        ],
+        "button": "Track orderLooking for your order…"
+      },
+      "error": "Enter a Tanzanian mobile number, for example 0712 884 210.",
+      "phone": "1",
+      "invalid": "true"
+    }
+  },
+  {
+    "width": 390,
+    "locale": "sw",
+    "events": [
+      {
+        "allowed": "invalid tracking",
+        "path": "/sw/track-order"
+      }
+    ],
+    "checks": [
+      {
+        "name": "menu trap and Escape return",
+        "pass": true
+      },
+      {
+        "name": "motion toggle Space",
+        "pass": true,
+        "data": {
+          "pressed": "true"
+        }
+      },
+      {
+        "name": "search Enter gives empty results",
+        "pass": true,
+        "data": {
+          "result": "Bidhaa 0 zinazolingana na “ap06nothingmatches”"
+        }
+      },
+      {
+        "name": "invalid lookup keyboard and accessible error",
+        "pass": true,
+        "data": {
+          "pending": {
+            "status": [
+              "Tunatafuta agizo lako…"
+            ],
+            "loaders": [
+              {
+                "hidden": "true",
+                "role": null
+              }
+            ],
+            "button": "Fuatilia agizoTunatafuta agizo lako…"
+          },
+          "error": "Weka namba ya simu ya Tanzania, kwa mfano 0712 884 210.",
+          "describedBy": "track-phone-help track-error",
+          "phoneAX": [
+            {
+              "name": "Namba ya agizo",
+              "properties": [
+                {
+                  "name": "invalid",
+                  "value": {
+                    "type": "token",
+                    "value": "false"
+                  }
+                },
+                {
+                  "name": "focusable",
+                  "value": {
+                    "type": "booleanOrUndefined",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "editable",
+                  "value": {
+                    "type": "token",
+                    "value": "plaintext"
+                  }
+                },
+                {
+                  "name": "settable",
+                  "value": {
+                    "type": "booleanOrUndefined",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "multiline",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "name": "readonly",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "name": "required",
+                  "value": {
+                    "type": "boolean",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "labelledby",
+                  "value": {
+                    "type": "nodeList",
+                    "relatedNodes": [
+                      {
+                        "backendDOMNodeId": 313,
+                        "text": "Namba ya agizo"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Namba ya simu",
+              "description": "Namba ile ile uliyotumia ulipoweka agizo. Weka namba ya simu ya Tanzania, kwa mfano 0712 884 210.",
+              "properties": [
+                {
+                  "name": "invalid",
+                  "value": {
+                    "type": "token",
+                    "value": "true"
+                  }
+                },
+                {
+                  "name": "focusable",
+                  "value": {
+                    "type": "booleanOrUndefined",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "editable",
+                  "value": {
+                    "type": "token",
+                    "value": "plaintext"
+                  }
+                },
+                {
+                  "name": "settable",
+                  "value": {
+                    "type": "booleanOrUndefined",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "multiline",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "name": "readonly",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "name": "required",
+                  "value": {
+                    "type": "boolean",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "describedby",
+                  "value": {
+                    "type": "idrefList",
+                    "value": "track-phone-help track-error",
+                    "relatedNodes": [
+                      {
+                        "backendDOMNodeId": 319,
+                        "idref": "track-phone-help"
+                      },
+                      {
+                        "backendDOMNodeId": 326,
+                        "idref": "track-error"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "labelledby",
+                  "value": {
+                    "type": "nodeList",
+                    "relatedNodes": [
+                      {
+                        "backendDOMNodeId": 317,
+                        "text": "Namba ya simu"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "tracking": {
+      "pending": {
+        "status": [
+          "Tunatafuta agizo lako…"
+        ],
+        "loaders": [
+          {
+            "hidden": "true",
+            "role": null
+          }
+        ],
+        "button": "Fuatilia agizoTunatafuta agizo lako…"
+      },
+      "error": "Weka namba ya simu ya Tanzania, kwa mfano 0712 884 210.",
+      "phone": "1",
+      "invalid": "true"
+    }
+  },
+  {
+    "width": 1440,
+    "locale": "en",
+    "events": [
+      {
+        "allowed": "invalid tracking",
+        "path": "/track-order"
+      }
+    ],
+    "checks": [
+      {
+        "name": "motion toggle Space",
+        "pass": true,
+        "data": {
+          "pressed": "true"
+        }
+      },
+      {
+        "name": "search Enter gives empty results",
+        "pass": true,
+        "data": {
+          "result": "0 products matching “ap06nothingmatches”"
+        }
+      },
+      {
+        "name": "invalid lookup keyboard and accessible error",
+        "pass": true,
+        "data": {
+          "pending": {
+            "status": [
+              "Looking for your order…"
+            ],
+            "loaders": [
+              {
+                "hidden": "true",
+                "role": null
+              }
+            ],
+            "button": "Track orderLooking for your order…"
+          },
+          "error": "Enter a Tanzanian mobile number, for example 0712 884 210.",
+          "describedBy": "track-phone-help track-error",
+          "phoneAX": [
+            {
+              "name": "Order number",
+              "properties": [
+                {
+                  "name": "invalid",
+                  "value": {
+                    "type": "token",
+                    "value": "false"
+                  }
+                },
+                {
+                  "name": "focusable",
+                  "value": {
+                    "type": "booleanOrUndefined",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "editable",
+                  "value": {
+                    "type": "token",
+                    "value": "plaintext"
+                  }
+                },
+                {
+                  "name": "settable",
+                  "value": {
+                    "type": "booleanOrUndefined",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "multiline",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "name": "readonly",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "name": "required",
+                  "value": {
+                    "type": "boolean",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "labelledby",
+                  "value": {
+                    "type": "nodeList",
+                    "relatedNodes": [
+                      {
+                        "backendDOMNodeId": 308,
+                        "text": "Order number"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Phone number",
+              "description": "The same number you used when placing the order. Enter a Tanzanian mobile number, for example 0712 884 210.",
+              "properties": [
+                {
+                  "name": "invalid",
+                  "value": {
+                    "type": "token",
+                    "value": "true"
+                  }
+                },
+                {
+                  "name": "focusable",
+                  "value": {
+                    "type": "booleanOrUndefined",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "editable",
+                  "value": {
+                    "type": "token",
+                    "value": "plaintext"
+                  }
+                },
+                {
+                  "name": "settable",
+                  "value": {
+                    "type": "booleanOrUndefined",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "multiline",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "name": "readonly",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "name": "required",
+                  "value": {
+                    "type": "boolean",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "describedby",
+                  "value": {
+                    "type": "idrefList",
+                    "value": "track-phone-help track-error",
+                    "relatedNodes": [
+                      {
+                        "backendDOMNodeId": 315,
+                        "idref": "track-phone-help"
+                      },
+                      {
+                        "backendDOMNodeId": 322,
+                        "idref": "track-error"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "labelledby",
+                  "value": {
+                    "type": "nodeList",
+                    "relatedNodes": [
+                      {
+                        "backendDOMNodeId": 312,
+                        "text": "Phone number"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "tracking": {
+      "pending": {
+        "status": [
+          "Looking for your order…"
+        ],
+        "loaders": [
+          {
+            "hidden": "true",
+            "role": null
+          }
+        ],
+        "button": "Track orderLooking for your order…"
+      },
+      "error": "Enter a Tanzanian mobile number, for example 0712 884 210.",
+      "phone": "1",
+      "invalid": "true"
+    }
+  },
+  {
+    "width": 1440,
+    "locale": "sw",
+    "events": [
+      {
+        "allowed": "invalid tracking",
+        "path": "/sw/track-order"
+      }
+    ],
+    "checks": [
+      {
+        "name": "motion toggle Space",
+        "pass": true,
+        "data": {
+          "pressed": "true"
+        }
+      },
+      {
+        "name": "search Enter gives empty results",
+        "pass": true,
+        "data": {
+          "result": "Bidhaa 0 zinazolingana na “ap06nothingmatches”"
+        }
+      },
+      {
+        "name": "invalid lookup keyboard and accessible error",
+        "pass": true,
+        "data": {
+          "pending": {
+            "status": [
+              "Tunatafuta agizo lako…"
+            ],
+            "loaders": [
+              {
+                "hidden": "true",
+                "role": null
+              }
+            ],
+            "button": "Fuatilia agizoTunatafuta agizo lako…"
+          },
+          "error": "Weka namba ya simu ya Tanzania, kwa mfano 0712 884 210.",
+          "describedBy": "track-phone-help track-error",
+          "phoneAX": [
+            {
+              "name": "Namba ya agizo",
+              "properties": [
+                {
+                  "name": "invalid",
+                  "value": {
+                    "type": "token",
+                    "value": "false"
+                  }
+                },
+                {
+                  "name": "focusable",
+                  "value": {
+                    "type": "booleanOrUndefined",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "editable",
+                  "value": {
+                    "type": "token",
+                    "value": "plaintext"
+                  }
+                },
+                {
+                  "name": "settable",
+                  "value": {
+                    "type": "booleanOrUndefined",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "multiline",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "name": "readonly",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "name": "required",
+                  "value": {
+                    "type": "boolean",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "labelledby",
+                  "value": {
+                    "type": "nodeList",
+                    "relatedNodes": [
+                      {
+                        "backendDOMNodeId": 315,
+                        "text": "Namba ya agizo"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Namba ya simu",
+              "description": "Namba ile ile uliyotumia ulipoweka agizo. Weka namba ya simu ya Tanzania, kwa mfano 0712 884 210.",
+              "properties": [
+                {
+                  "name": "invalid",
+                  "value": {
+                    "type": "token",
+                    "value": "true"
+                  }
+                },
+                {
+                  "name": "focusable",
+                  "value": {
+                    "type": "booleanOrUndefined",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "editable",
+                  "value": {
+                    "type": "token",
+                    "value": "plaintext"
+                  }
+                },
+                {
+                  "name": "settable",
+                  "value": {
+                    "type": "booleanOrUndefined",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "multiline",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "name": "readonly",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "name": "required",
+                  "value": {
+                    "type": "boolean",
+                    "value": true
+                  }
+                },
+                {
+                  "name": "describedby",
+                  "value": {
+                    "type": "idrefList",
+                    "value": "track-phone-help track-error",
+                    "relatedNodes": [
+                      {
+                        "backendDOMNodeId": 322,
+                        "idref": "track-phone-help"
+                      },
+                      {
+                        "backendDOMNodeId": 329,
+                        "idref": "track-error"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "labelledby",
+                  "value": {
+                    "type": "nodeList",
+                    "relatedNodes": [
+                      {
+                        "backendDOMNodeId": 319,
+                        "text": "Namba ya simu"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "tracking": {
+      "pending": {
+        "status": [
+          "Tunatafuta agizo lako…"
+        ],
+        "loaders": [
+          {
+            "hidden": "true",
+            "role": null
+          }
+        ],
+        "button": "Fuatilia agizoTunatafuta agizo lako…"
+      },
+      "error": "Weka namba ya simu ya Tanzania, kwa mfano 0712 884 210.",
+      "phone": "1",
+      "invalid": "true"
+    }
+  }
+]
