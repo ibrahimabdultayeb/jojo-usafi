@@ -383,7 +383,7 @@ export function ProductEditor({ product, role }: { product: AdminProduct; role: 
           <Toggle
             label="Featured"
             busy={pending && workingKey === "featured"}
-            hint="Highlighted on the homepage."
+            hint="Adds a Featured label on the product card. The homepage shelf is chosen separately."
             checked={featured}
             disabled={!editVisibility || pending}
             onChange={(v) => {
@@ -393,7 +393,7 @@ export function ProductEditor({ product, role }: { product: AdminProduct; role: 
           <Toggle
             label="Best seller"
             busy={pending && workingKey === "bestSeller"}
-            hint="Shown in the Best sellers row."
+            hint="Adds a Best Seller label and lists it first in the shop's default order."
             checked={bestSeller}
             disabled={!editVisibility || pending}
             onChange={(v) => {

@@ -214,7 +214,13 @@ export function WebsiteSettings({ content, role }: { content: WebsiteContent; ro
       <Card className="mb-5 space-y-4 p-4">
         <Toggle busy={pending}
           label="Show the promotion band"
-          hint={draft.promoBannerVisible ? "Customers see it on the homepage." : "Hidden."}
+          hint={
+            !draft.promoBannerVisible
+              ? "Hidden."
+              : (draft.promoBannerEn ?? "").trim() || (draft.promoBannerSw ?? "").trim()
+                ? "Customers see it just below the top of the homepage."
+                : "Switched on, but nothing appears until a promotion is written below."
+          }
           checked={draft.promoBannerVisible}
           disabled={!mayEdit || pending}
           onChange={(value) => {
@@ -237,20 +243,19 @@ export function WebsiteSettings({ content, role }: { content: WebsiteContent; ro
       <SectionTitle>What appears on the homepage</SectionTitle>
       <Card className="mb-5 grid gap-2 p-4">
         {/*
-          Every switch here removes something the homepage actually draws.
-          "Featured products" is deliberately absent: the homepage has no
-          featured section to remove, and a switch that changes nothing is
-          worse than a missing one. The column stays for when it does.
+          One switch per section the homepage actually draws, in page order.
+          "Best sellers" and "Category product rows" are not here: no such sections
+          exist, and a switch that changes nothing is worse than a missing one.
+          Their columns stay unchanged in the full draft for any future sections.
         */}
         {(
           [
-            ["showCategories", "Shop by category", "The row of category tiles"],
-            ["showBestSellers", "Best sellers", "Products marked Best seller"],
-            ["showCategoryGrids", "Category product rows", "One product row per category"],
-            ["showTrust", "Why shop with us", "The three promises band"],
-            ["showDeliveryBanner", "Delivery area banner", "The green delivery band"],
-            ["showBrands", "Brands we stock", "The brand tiles"],
-            ["showHowItWorks", "How ordering works", "The three-step dark band"],
+            ["showBrands","Brand logos","The moving strip of brand logos under the top of the page."],
+            ["showCategories","Shop by need","The “Shop by need” tiles: Laundry, Kitchen, Washroom, Housekeeping and Personal care. When off, the “Browse categories” link at the top opens the shop instead."],
+            ["showFeatured","Featured products and Surfex video","The shelf of six hand-picked products and the Surfex video below it. These products are chosen in the website design, not by the Featured or Best seller switches on a product."],
+            ["showTrust","Why Jojo","The “Why Jojo” promises and the dark “How it looks” band below them."],
+            ["showHowItWorks","How ordering works","The five steps from cart to doorstep."],
+            ["showDeliveryBanner","Closing band","The dark-blue “One order. Whole house sorted.” band at the bottom, with Shop all and Track an order."],
           ] as const
         ).map(([key, label, hint]) => (
           <Toggle busy={pending}

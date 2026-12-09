@@ -19,7 +19,7 @@ export async function HomeView({ locale }: { locale: Locale }) {
       {content.sections.categories && (
         <ShopByNeed locale={locale} categories={categories} order={content.categoryOrder} />
       )}
-      {(content.sections.featured || content.sections.bestSellers) && (
+      {content.sections.featured && (
         <FeaturedShelf locale={locale} products={products} />
       )}
       {content.sections.featured && surfex && <SurfexStory locale={locale} slug={surfex.slug} />}
