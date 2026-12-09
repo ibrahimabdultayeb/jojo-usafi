@@ -1,0 +1,83 @@
+
+> jojo-usafi@0.1.0 build
+> next build
+
+   Γû▓ Next.js 15.5.25
+
+   Creating an optimized production build ...
+ Γ£ô Compiled successfully in 4.3s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/220) ...
+   Generating static pages (55/220)
+   Generating static pages (110/220)
+   Generating static pages (165/220)
+ Γ£ô Generating static pages (220/220)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                                           Size  First Load JS  Revalidate  Expire
+Γöî Γùï /                                                                145 B         142 kB          5m      1y
+Γö£ Γùï /_not-found                                                       1 kB         103 kB
+Γö£ ╞Æ /[...missing]                                                    153 B         103 kB
+Γö£ ╞Æ /admin                                                          1.5 kB         125 kB
+Γö£ ╞Æ /admin/[...missing]                                              153 B         103 kB
+Γö£ ╞Æ /admin/auth/callback                                             153 B         103 kB
+Γö£ ╞Æ /admin/customers                                               1.73 kB         134 kB
+Γö£ ╞Æ /admin/customers/[id]                                          1.73 kB         134 kB
+Γö£ ╞Æ /admin/forgot-password                                         2.02 kB         125 kB
+Γö£ ╞Æ /admin/inventory                                                 156 B         198 kB
+Γö£ ╞Æ /admin/more                                                      681 B         133 kB
+Γö£ ╞Æ /admin/more/activity                                           1.73 kB         134 kB
+Γö£ ╞Æ /admin/more/analytics                                          1.73 kB         134 kB
+Γö£ ╞Æ /admin/more/catalogue-sync                                     4.27 kB         137 kB
+Γö£ ╞Æ /admin/more/delivery-zones                                     5.21 kB         161 kB
+Γö£ ╞Æ /admin/more/media                                                155 B         198 kB
+Γö£ ╞Æ /admin/more/settings                                           2.31 kB         135 kB
+Γö£ ╞Æ /admin/more/staff                                                 7 kB         139 kB
+Γö£ ╞Æ /admin/more/website                                            2.73 kB         135 kB
+Γö£ ╞Æ /admin/orders                                                   6.5 kB         222 kB
+Γö£ ╞Æ /admin/orders/[id]                                             7.04 kB         139 kB
+Γö£ ╞Æ /admin/products                                                3.42 kB         196 kB
+Γö£ ╞Æ /admin/products/[sku]                                          5.89 kB         161 kB
+Γö£ ╞Æ /admin/set-password                                            71.7 kB         195 kB
+Γö£ ╞Æ /admin/setup                                                   2.29 kB         120 kB
+Γö£ ╞Æ /admin/sign-in                                                  3.6 kB         126 kB
+Γö£ ╞Æ /api/jobs/expire-reservations                                    153 B         103 kB
+Γö£ ╞Æ /api/qa/target                                                   153 B         103 kB
+Γö£ ╞Æ /api/sync/catalogue                                              153 B         103 kB
+Γö£ Γùï /cart                                                            142 B         131 kB          5m      1y
+Γö£ Γùï /checkout                                                        144 B         156 kB          5m      1y
+Γö£ Γùï /contact                                                       1.01 kB         119 kB          5m      1y
+Γö£ ΓùÅ /product/[slug]                                                1.97 kB         129 kB          5m      1y
+Γö£   Γö£ /product/multix-multipurpose-detergent-lemon-fresh-750ml                                     5m      1y
+Γö£   Γö£ /product/multix-multipurpose-detergent-lime-fresh-5lt                                        5m      1y
+Γö£   Γö£ /product/multix-multipurpose-detergent-lime-fresh-750ml                                      5m      1y
+Γö£   Γöö [+92 more paths]
+Γö£ Γùï /robots.txt                                                      153 B         103 kB
+Γö£ ╞Æ /shop                                                            152 B         195 kB
+Γö£ Γùï /sitemap.xml                                                     153 B         103 kB         10m      1y
+Γö£ Γùï /sw                                                              145 B         142 kB          5m      1y
+Γö£ ╞Æ /sw/[...missing]                                                 153 B         103 kB
+Γö£ Γùï /sw/cart                                                         142 B         131 kB          5m      1y
+Γö£ Γùï /sw/checkout                                                     143 B         156 kB          5m      1y
+Γö£ Γùï /sw/contact                                                    1.01 kB         119 kB          5m      1y
+Γö£ ΓùÅ /sw/product/[slug]                                             1.97 kB         129 kB          5m      1y
+Γö£   Γö£ /sw/product/multix-multipurpose-detergent-lemon-fresh-750ml                                  5m      1y
+Γö£   Γö£ /sw/product/multix-multipurpose-detergent-lime-fresh-5lt                                     5m      1y
+Γö£   Γö£ /sw/product/multix-multipurpose-detergent-lime-fresh-750ml                                   5m      1y
+Γö£   Γöö [+92 more paths]
+Γö£ ╞Æ /sw/shop                                                         152 B         195 kB
+Γö£ Γùï /sw/track-order                                                  136 B         124 kB          5m      1y
+Γöö Γùï /track-order                                                     135 B         124 kB          5m      1y
++ First Load JS shared by all                                       102 kB
+  Γö£ chunks/1255-623a1bc706ecd6cc.js                                46.1 kB
+  Γö£ chunks/4bd1b696-100b9d70ed4e49c1.js                            54.2 kB
+  Γöö other shared chunks (total)                                    2.08 kB
+
+
+╞Æ Middleware                                                       94.8 kB
+
+Γùï  (Static)   prerendered as static content
+ΓùÅ  (SSG)      prerendered as static HTML (uses generateStaticParams)
+╞Æ  (Dynamic)  server-rendered on demand

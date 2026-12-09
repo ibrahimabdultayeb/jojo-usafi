@@ -1,1 +1,5 @@
 warning: in the working copy of 'docs/qa/AP-04/REPORT.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/qa/AP-04/gate-1.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/qa/AP-04/gate-3.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/qa/AP-04/gate-4.log', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/qa/AP-04/report.mjs', LF will be replaced by CRLF the next time Git touches it
