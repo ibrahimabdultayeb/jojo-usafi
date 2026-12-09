@@ -47,7 +47,7 @@ function fakeStorage() {
   };
 }
 const options = storage => ({
-  verify: async () => target, readiness: () => {}, lifecycle: { policies: async () => {}, bind: async () => {}, end: async () => {} }, storage,
+  verify: async () => target, readiness: () => {}, journalFactory: () => ({ record() {}, assertComplete() {} }), lifecycle: { policies: async () => {}, bind: async () => {}, end: async () => {} }, storage,
 });
 
 test("remote project lease excludes independent clients; no local path controls the key", async () => {

@@ -1,3 +1,8 @@
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { createRunJournal } from "../../scripts/lib/run-journal.mjs";
+import { after } from "node:test";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { runMutationSession } from "../../scripts/lib/gate-session.mjs";
@@ -9,6 +14,8 @@ import { ownedCleanupExecutor } from "../../scripts/lib/cleanup-executor.mjs";
 import { concreteFixtures } from "../../scripts/lib/concrete-fixtures.mjs";
 import { newFixtureRun } from "../../scripts/lib/run-fixtures.mjs";
 import { DEV_PROJECT_REF } from "../../scripts/lib/target-verify.mjs";
+const roots = [];
+after(() => { for (const root of roots) rmSync(root, { recursive: true, force: true }); });
 const target = { projectRef: DEV_PROJECT_REF, appOrigin: "http://localhost:3003" };
 const proof = () => ({ projectRef: DEV_PROJECT_REF, bucket: "qa-mutation-leases", status: "proven", publicPolicies: 0, browserWritePolicies: 0 });
 function fake() {
@@ -43,7 +50,9 @@ function fake() {
       throw new Error("unexpected");
     },
   };
-  state.options = { verify: async () => target, readiness: () => {}, client: state };
+  const root = mkdtempSync(join(tmpdir(), "qa-be09-")); roots.push(root);
+  state.root = root;
+  state.options = { journalFactory: (run, target) => createRunJournal(run, target, { root }), verify: async () => target, readiness: () => {}, client: state };
   return state;
 }
 test("BE-09 target/policies -> insert-only Storage -> bind -> work -> end -> owner-checked removal", async () => {
@@ -183,13 +192,13 @@ test("unconfirmed, cross-run, duplicate and order/child receipts are refused bef
     assert.ok(f.held); assert.ok(!f.calls.includes("qa_owned_cleanup"));
   }
 });
-test("concrete insert receipt requires exact ID/marker and never adopts an observed row", async () => {
+test("concrete insert receipt requires exact ID/marker; pending inventory prevents ending", async () => {
   for (const mode of ["exact", "id", "marker", "error"]) {
     const f = fake();
     f.from = () => ({ insert(row) { return { select() { return { async single() {
       return mode === "error" ? { error: {} } : { data: { ...row, ...(mode === "id" ? { id: randomUUID() } : {}), ...(mode === "marker" ? { notes: "wrong" } : {}) } };
     } }; } }; } });
-    await runMutationSession("isolated", async session => {
+    await assert.rejects(runMutationSession("isolated", async session => {
       const fixtures = concreteFixtures(session, { client: f, cleanup: async () => {} });
       if (mode === "exact") {
         await fixtures.create("customers", {});
@@ -198,6 +207,28 @@ test("concrete insert receipt requires exact ID/marker and never adopts an obser
         await assert.rejects(fixtures.create("customers", {}), /receipt-unconfirmed|insert-refused/);
         assert.equal(fixtures.receipts.length, 0);
       }
-    }, f.options);
+    }, f.options), /journal.unresolved-fixtures/);
+    assert.ok(f.held); assert.ok(!f.calls.includes("qa_end_lease"));
   }
+});
+
+
+test("durable journal/manifest is redacted, blocks adoption and records full insert-cleanup lifecycle", async () => {
+  const f = fake(); let directory;
+  f.from = () => ({ insert(row) { return { select() { return { async single() { return { data: row }; } }; } }; } });
+  f.rpcOverride.qa_owned_cleanup = ({ p }) => ({ data: cleanupReply(p) });
+  await runMutationSession("isolated", async session => {
+    directory = session.journal.directory;
+    const fixtures = concreteFixtures(session, { client: f });
+    await fixtures.create("customers", { full_name: "DO-NOT-PERSIST-SNAPSHOT", notes: "discard" });
+    assert.equal(session.journal.inventory.length, 1);
+    await fixtures.cleanup();
+    assert.equal(session.journal.inventory.length, 0);
+    session.journal.record("bound", { ...session.binding, password: "DO-NOT-PERSIST-SECRET", snapshot: "DO-NOT-PERSIST-SNAPSHOT" });
+    assert.throws(() => createRunJournal(session.run, target, { root: f.root }), /journal/);
+  }, f.options);
+  const files = readdirSync(directory).map(file => readFileSync(join(directory, file), "utf8")).join("");
+  assert.doesNotMatch(files, /DO-NOT-PERSIST|snapshot|password/);
+  assert.match(files, /"kind":"confirmed"/); assert.match(files, /"kind":"cleanup"/);
+  assert.match(files, /"kind":"released"/); assert.equal(f.held, false);
 });

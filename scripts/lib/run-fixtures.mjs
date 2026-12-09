@@ -19,7 +19,7 @@ export function newFixtureRun() {
  * affected count. SQL ledger cleanup needs its own transaction adapter.
  * No fabricated Supabase RPC is called here.
  */
-export function ownedFixtures(session, adapter, run = newFixtureRun()) {
+export function ownedFixtures(session, adapter, run = session.run) {
   assertMutationSession(session);
   const created = [];
   let uncertain = false;

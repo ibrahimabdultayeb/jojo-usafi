@@ -21,6 +21,7 @@ export function ownedCleanupExecutor(session, client = session.client) {
       const response = await client.rpc("qa_owned_cleanup", { p: request });
       if (response?.error) throw new Error();
       verifyCleanupResult(request, response?.data);
+      for (const row of request.receipts) session.journal.record("cleanup", row);
       return { count: response.data.count };
     } catch {
       session.block?.("cleanup.ambiguous");

@@ -2,6 +2,7 @@ import { verifyConfiguredTarget } from "./target-verify.mjs";
 import { acquireProjectLease } from "./project-lease.mjs";
 import { assertGateReady } from "./gate-policy.mjs";
 
+import { createRunJournal } from "./run-journal.mjs";
 import { newFixtureRun } from "./run-fixtures.mjs";
 import { backendLeaseLifecycle } from "./backend-lease.mjs";
 
@@ -22,14 +23,18 @@ export async function runMutationSession(name, work, {
   client,
   run = newFixtureRun(),
   lifecycle = backendLeaseLifecycle(client),
+  journalFactory = createRunJournal,
 } = {}) {
   const target = await verify();
   await verifyAccounts(target);
   readiness(name);
+  const journal = journalFactory(run, target);
   await lifecycle.policies();
   const lease = await acquire(target, storage ?? client?.storage, { run });
   const binding = lease.binding ?? Object.freeze({ owner: lease.owner, projectRef: target.projectRef, runId: run.runId, marker: run.marker });
+  journal.record("binding", binding);
   await lifecycle.bind(binding);
+  journal.record("bound", binding);
   let ended = false;
   let blocked = false;
   const session = Object.freeze({
@@ -37,7 +42,8 @@ export async function runMutationSession(name, work, {
     run,
     binding,
     client,
-    block() { blocked = true; },
+    journal,
+    block() { blocked = true; journal.record("failed"); },
     async beforeWrite() {
       if (blocked || ended || !sessions.has(session)) throw new Error("BLOCKED: session.missing");
       const current = await verify();
@@ -45,6 +51,7 @@ export async function runMutationSession(name, work, {
         throw new Error("BLOCKED: session.target-changed");
       }
       await lease.assertOwned();
+      if (blocked || ended || !sessions.has(session)) throw new Error("BLOCKED: session.missing");
     },
   });
   sessions.add(session);
@@ -55,10 +62,17 @@ export async function runMutationSession(name, work, {
     const result = await work(session);
     await session.beforeWrite();
     // End blocks further worker writes even if the response is ambiguous.
+    journal.assertComplete();
     ended = true;
+    journal.record("ending", binding);
     await lifecycle.end(binding);
+    journal.record("ended", binding);
     await lease.release();
+    journal.record("released", binding);
     return result;
+  } catch (error) {
+    journal.record("failed");
+    throw error;
   } finally {
     sessions.delete(session);
   }

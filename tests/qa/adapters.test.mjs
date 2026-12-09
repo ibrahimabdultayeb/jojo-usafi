@@ -20,7 +20,7 @@ function harness() {
   let held = false, acquired = 0, released = 0;
   return {
     get held() { return held; }, get acquired() { return acquired; }, get released() { return released; },
-    options: { verify: async () => target, readiness: () => {}, lifecycle: { policies: async () => {}, bind: async () => {}, end: async () => {} }, acquire: async () => {
+    options: { verify: async () => target, readiness: () => {}, journalFactory: () => ({ record() {}, assertComplete() {} }), lifecycle: { policies: async () => {}, bind: async () => {}, end: async () => {} }, acquire: async () => {
       if (held) throw new Error("BLOCKED: lease.busy");
       held = true; acquired++;
       return { owner: randomUUID(), assertOwned: async () => { assert.ok(held); }, release: async () => { held = false; released++; } };
@@ -234,7 +234,7 @@ test("a real local redirect and a non-staging response fail before lease acquisi
   try {
     for (const request of [fetch, async url => ({ ok: true, url, json: async () => ({ ...target, appOrigin: origin, appEnv: "production" }) })]) {
       await assert.rejects(runMutationSession("fake", async () => { writes++; }, {
-        verify: () => verifyConfiguredTarget({ env, request }), readiness: () => {}, lifecycle: { policies: async () => {}, bind: async () => {}, end: async () => {} },
+        verify: () => verifyConfiguredTarget({ env, request }), readiness: () => {}, journalFactory: () => ({ record() {}, assertComplete() {} }), lifecycle: { policies: async () => {}, bind: async () => {}, end: async () => {} },
         acquire: async () => { leases++; throw new Error("unexpected"); },
       }), /server-binding/);
     }
