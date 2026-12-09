@@ -35,7 +35,8 @@ const rowsOf = (acts) => { // actions whose vertical ranges overlap share a row
   const rows = [];
   for (const a of [...acts].sort((x, y) => x.box.y - y.box.y)) {
     const row = rows.find((r) => r.some((b) => a.box.y < b.box.bottom - 1 && a.box.bottom > b.box.y + 1));
-    row ? row.push(a) : rows.push([a]);
+    if (row) row.push(a);
+    else rows.push([a]);
   }
   return rows;
 };
