@@ -7,6 +7,7 @@ import Link from "@/components/ui/LoadingLink";
 import { useEffect, useMemo, useRef, useState } from "react";
 import GlideSelect from "@/components/ui/GlideSelect";
 import { Spinner } from "@/components/ui/Spinner";
+import { PendingContent, SectionLoader } from "@/components/ui/Loader";
 import { Icon } from "@/components/ui/Icon";
 import { useCart } from "@/lib/cart";
 import { productName } from "@/lib/catalogue/format";
@@ -234,7 +235,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
           <button type="button" data-qa-anchor="checkout-recover" disabled={!storageReady || placingOrder}
             onClick={() => void submit(null, "recover")} aria-busy={placingOrder}
             className="mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-bold text-white disabled:opacity-50">
-            {placingOrder && <Spinner />}{t.checkout.attempt.recover}
+            <PendingContent pending={placingOrder}>{t.checkout.attempt.recover}</PendingContent>
           </button>
           {attempt.status === "conflict" && (
             <div className="mt-4 border-t border-brand-200 pt-4">
@@ -462,7 +463,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
           </h2>
 
           {!hydrated ? (
-            <div className="mt-4 h-24 animate-pulse rounded-2xl bg-slate-100" />
+            <SectionLoader label={t.common.loading} />
           ) : items.length === 0 ? (
             <p className="mt-3 text-sm font-medium text-slate-500">
               {t.checkout.emptyCart}{" "}
@@ -656,14 +657,13 @@ function PlaceOrderButton({
   return (
     <button
       type="submit"
-      disabled={disabled || pending}
+      disabled={disabled || pending || quoting}
       aria-busy={pending || quoting}
       data-qa-anchor="checkout-place-order"
       className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-6 text-base font-bold text-white shadow-lg shadow-brand-600/20 transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
     >
-      {(pending || quoting) && <Spinner />}
-      {pending ? placing : quoting ? checking : total ? fill(label, { total }) : fallback}
-      {!pending && !quoting && <Icon name="arrowRight" className="h-5 w-5" />}
+      <PendingContent pending={pending || quoting}>{total ? fill(label, { total }) : fallback}<Icon name="arrowRight" className="h-5 w-5" /></PendingContent>
+      <span className="sr-only" role="status">{pending ? placing : quoting ? checking : ""}</span>
     </button>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
-import { Spinner } from "@/components/ui/Spinner";
+import { PendingContent } from "@/components/ui/Loader";
 import { useFormStatus } from "react-dom";
 import { requestPasswordLinkAction, type ForgotState } from "./actions";
 
@@ -21,8 +21,7 @@ function SubmitButton() {
       disabled={pending} aria-busy={pending}
       className="admin-auth-submit"
     >
-      {pending && <Spinner className="mr-2" />}
-      {pending ? "Sending…" : "Email me a link"}
+      <PendingContent pending={pending}>Email me a link</PendingContent>
     </button>
   );
 }

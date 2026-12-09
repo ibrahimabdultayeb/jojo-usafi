@@ -1,5 +1,6 @@
 "use client";
 
+import { PendingContent } from "@/components/ui/Loader";
 import { Spinner } from "@/components/ui/Spinner";
 import { Icon } from "@/components/ui/Icon";
 import { cartQuantityLimit } from "@/lib/cart-lines";
@@ -94,8 +95,7 @@ export function AddToCartButton({ product }: { product: Product }) {
         disabled={!hydrated || quantity >= cartQuantityLimit(product)} aria-busy={!hydrated}
         className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 font-display text-base font-bold text-white shadow-lg transition-colors hover:bg-brand-600"
       >
-        {!hydrated ? <Spinner /> : <Icon name="cart" className="h-5 w-5" />}
-        {t.product.addToCart}
+        <PendingContent pending={!hydrated}><Icon name="cart" className="h-5 w-5" />{t.product.addToCart}</PendingContent>
       </button>
     );
   }

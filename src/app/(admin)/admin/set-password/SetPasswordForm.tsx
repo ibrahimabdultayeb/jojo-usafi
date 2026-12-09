@@ -1,6 +1,6 @@
 "use client";
 
-import { Spinner } from "@/components/ui/Spinner";
+import { PendingContent } from "@/components/ui/Loader";
 import { useEffect, useState } from "react";
 import Link from "@/components/ui/LoadingLink";
 import { getBrowserSupabase } from "@/lib/supabase/client";
@@ -237,8 +237,7 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
         disabled={stage === "saving"} aria-busy={stage === "saving"}
         className="admin-auth-submit"
       >
-        {stage === "saving" && <Spinner className="mr-2" />}
-        {stage === "saving" ? "Saving…" : "Save password"}
+        <PendingContent pending={stage === "saving"}>Save password</PendingContent>
       </button>
     </form>
   );

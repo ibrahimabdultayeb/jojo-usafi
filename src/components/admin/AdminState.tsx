@@ -3,7 +3,7 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { useLocale } from "@/lib/i18n/client";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import LatticeLoader from "@/components/ui/LatticeLoader";
+import { SectionLoader } from "@/components/ui/Loader";
 
 export function AdminLoadingState({ label = "Loading workspace", overlay = false }: { label?: string; overlay?: boolean }) {
   const { t } = useLocale();
@@ -13,10 +13,7 @@ export function AdminLoadingState({ label = "Loading workspace", overlay = false
     return () => window.clearTimeout(timer);
   }, []);
   return <section className={`admin-loading-state ${overlay ? "admin-navigation-loading" : "admin-route-loading"}`} aria-label={label}>
-    <div className="admin-loading-center" role="status" aria-live="polite">
-      <LatticeLoader decorative showTimer={false} cellSize={9} gap={4} shape="square" pattern="orbit" />
-      <span>{label}<span aria-hidden="true">…</span></span>
-    </div>
+    <SectionLoader label={label} className="admin-loading-center" />
     {slow && <div className="admin-loading-slow">
       <p role="status">{t.adminCatalogue.slow}</p>
       <button type="button" className="admin-link-button admin-link-secondary" onClick={() => window.location.reload()}>{t.adminCatalogue.reload}</button>
