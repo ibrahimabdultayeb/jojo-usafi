@@ -125,6 +125,11 @@ export function BrandMarquee({ locale, brands }: { locale: Locale; brands: Catal
       src: showroomAsset(slug), href: `${localePath(locale, "/shop")}?brand=${slug}` }))} />;
 }
 
+function NeedTileCta({ label }: { label: string }) {
+  const lastWord = label.lastIndexOf(" ") + 1;
+  return <span className="showroom-tile-link">{label.slice(0, lastWord)}<span className="showroom-tile-link-tail">{label.slice(lastWord)}<Icon name="arrowRight" /></span></span>;
+}
+
 export function ShopByNeed({ locale, categories, order, kitchenAvailable = true }: {
   locale: Locale;
   categories: Catalogue["categories"];
@@ -161,7 +166,7 @@ export function ShopByNeed({ locale, categories, order, kitchenAvailable = true 
                 <h3>{copy.categories[index][1]}</h3>
                 <p>{label}</p>
               </div>
-              <span className="showroom-tile-link">{copy.categories[index][2]}<Icon name="arrowRight" /></span>
+              <NeedTileCta label={copy.categories[index][2]} />
               <div className="showroom-tile-art" aria-hidden="true">
                 {images.map((image) => (
                   <Image src={showroomAsset(image)} alt="" key={image} width={155} height={224} />
