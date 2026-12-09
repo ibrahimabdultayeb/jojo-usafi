@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ProductView } from "@/views/ProductView";
-import { fullProductName, getProduct, getProducts } from "@/lib/catalogue/queries";
-import { localeAlternates } from "@/lib/i18n";
+import { getProducts } from "@/lib/catalogue/queries";
+import { productPageJsonLd, productPageMetadata } from "@/lib/seo/product-page";
 
 const locale = "en" as const;
 
@@ -13,18 +13,17 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const { slug } = await params;
-  const product = await getProduct(slug);
-  if (!product) return { title: "Product not found" };
-  return {
-    title: await fullProductName(product),
-    // The master carries a description for 1 of 201 rows; none is invented here.
-    description: product.description || undefined,
-    alternates: localeAlternates(locale, `/product/${product.slug}`),
-  };
+  return productPageMetadata(locale, (await params).slug);
 }
 
 export default async function Page({ params }: { params: Params }) {
   const { slug } = await params;
-  return <ProductView locale={locale} slug={slug} />;
+  // Product/Offer JSON-LD, server-rendered (SEO-02b). Null for unknown slugs.
+  const jsonLd = await productPageJsonLd(locale, slug);
+  return (
+    <>
+      {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />}
+      <ProductView locale={locale} slug={slug} />
+    </>
+  );
 }
