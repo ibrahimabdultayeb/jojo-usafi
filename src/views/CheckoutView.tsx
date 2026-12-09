@@ -43,6 +43,9 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
   const { reduced } = useShowroomMotion();
   const errorRef = useRef<HTMLDivElement>(null);
+  const confirmationRef = useRef<HTMLDivElement>(null);
+  const recoveryTitleRef = useRef<HTMLHeadingElement>(null);
+  const restoreFocus = useRef(false);
 
   const [zoneSlug, setZoneSlug] = useState("");
   const [details, setDetails] = useState({ fullName: "", phone: "", email: "", address: "", instructions: "" });
@@ -61,6 +64,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       const saved = loadAttempt(window.sessionStorage);
       setAttempt(saved);
       if (saved) {
+        restoreFocus.current = true;
         const { fullName, phone, email, address, instructions } = saved.intent;
         setDetails({ fullName, phone, email, address, instructions });
         setZoneSlug(saved.intent.zoneSlug);
@@ -70,17 +74,31 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     } catch { setStorageError(true); }
   }, []);
 
+  useEffect(() => {
+    if (!attempt || !restoreFocus.current) return;
+    restoreFocus.current = false;
+    recoveryTitleRef.current?.focus({ preventScroll: true });
+    recoveryTitleRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [attempt]);
+
   async function submit(data: FormData | null, mode: "draft" | "recover" = "draft") {
     if (inFlight.current || !storageReady) return;
     inFlight.current = true;
     setPlacingOrder(true);
     try {
       const stored = loadAttempt(window.sessionStorage);
-      if (mode === "recover" && !stored) throw new Error("No saved attempt");
+      if ((mode === "recover" || attempt) && !stored) throw new Error("No saved attempt");
       const intent = mode === "recover" ? stored!.intent : readIntent(data!);
       const saved = prepareAttempt(window.sessionStorage, intent, () => crypto.randomUUID(), mode);
       setAttempt(saved);
       const response = await dispatchAttempt(placeOrderAction, saved);
+      // A late response must not overwrite a separately chosen new order.
+      try {
+        if (loadAttempt(window.sessionStorage)?.key !== saved.key) return;
+      } catch {
+        // A known success must still render if storage becomes unavailable.
+        if (!response.placed) throw new Error("Recovery storage unavailable");
+      }
       const next = attemptOutcome(saved, response);
       if (!response.placed) saveAttempt(window.sessionStorage, next);
       setAttempt(next);
@@ -151,6 +169,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   // The basket has done its job once the order exists in the database.
   useEffect(() => {
     if (state.placed) {
+      confirmationRef.current?.focus({ preventScroll: true });
       // Confirmation has rendered before the completed attempt/cart are cleared.
       try { if (attempt) clearAttempt(window.sessionStorage, attempt.key); } catch { /* Keep recovery record if storage fails. */ }
       clear();
@@ -159,7 +178,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   }, [state.placed]);
 
   if (state.placed) {
-    return <OrderReceived order={state.placed} />;
+    return <div ref={confirmationRef} role="status" tabIndex={-1} data-qa-anchor="checkout-confirmation"><OrderReceived order={state.placed} /></div>;
   }
 
   if (storageReady && hydrated && items.length === 0 && !attempt) {
@@ -205,7 +224,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       {newOrderChosen && <p role="status" className="mt-6 rounded-2xl bg-blue-50 p-4">{t.checkout.attempt.newOrderReady}</p>}
       {attempt && !state.placed && (
         <section aria-labelledby="attempt-recovery-title" data-qa-anchor="checkout-recovery" className="mt-6 rounded-3xl border border-brand-200 bg-brand-50 p-5">
-          <h2 id="attempt-recovery-title" className="font-display text-xl font-bold">{t.checkout.attempt.recoveryTitle}</h2>
+          <h2 ref={recoveryTitleRef} tabIndex={-1} id="attempt-recovery-title" className="font-display text-xl font-bold">{t.checkout.attempt.recoveryTitle}</h2>
           <p className="mt-2">{t.checkout.attempt.recoveryBody}</p>
           <p role="status" aria-live="polite" className="mt-2 font-semibold">
             {placingOrder ? t.checkout.attempt.pending : attempt.status === "correctable" ? t.checkout.attempt.correct : t.checkout.attempt.ready}
@@ -239,6 +258,8 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
           <input type="hidden" name="attemptKey" value={attempt?.key ?? ""} />
           <input type="hidden" name="cart" value={cartField} />
           <input type="hidden" name="locale" value={locale} />
+          <input type="hidden" name="landmark" value={attempt?.intent.landmark ?? ""} />
+          <input type="hidden" name="note" value={attempt?.intent.note ?? ""} />
 
           {state.code && (
             <div

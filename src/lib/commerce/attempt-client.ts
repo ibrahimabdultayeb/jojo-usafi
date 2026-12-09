@@ -47,6 +47,7 @@ export function saveAttempt(storage: AttemptStorage, attempt: CheckoutAttempt): 
 /** Called only by a submit handler; retries never invoke mint. */
 export function prepareAttempt(storage: AttemptStorage, draft: CheckoutIntent, mint: () => string, mode: "draft" | "recover" = "draft"): CheckoutAttempt {
   const saved = loadAttempt(storage);
+  if (mode === "recover" && !saved) throw new Error("No saved attempt");
   if (saved?.status === "conflict" && mode === "draft") throw new Error("Conflict needs an explicit choice");
   let attempt = saved ?? { version: 1 as const, key: mint(), intent: draft, original: draft, status: "unresolved" as const };
   if (saved) {

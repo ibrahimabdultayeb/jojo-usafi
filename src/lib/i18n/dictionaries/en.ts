@@ -230,7 +230,7 @@ export const en = {
   "ATTEMPT_CONFLICT": "These details do not match your original order. Recover that order, or choose to place a separate new order.",
   "ATTEMPT_KEY_INVALID": "We couldn’t identify this request. Check your saved order again; we’ll keep it safe while you do.",
   "CHECKOUT_UNCERTAIN": "We’re not sure your order went through. Check again using your saved details; this won’t create a duplicate order.",
-  "storageUnavailable": "Order recovery is unavailable in this browser. Allow session storage and reload before placing or checking an order. We haven’t sent a new request.",
+  "storageUnavailable": "Order recovery is unavailable in this browser. Allow session storage and reload before placing or checking an order. We can’t safely send another request until recovery is available.",
   "recoveryTitle": "Check your earlier order",
   "recoveryBody": "You have an order waiting for confirmation. Check it using the details you submitted, even if your basket or delivery options have changed.",
   "recover": "Recover my original order",

@@ -241,7 +241,7 @@ export const sw: Dictionary = {
   "ATTEMPT_CONFLICT": "Taarifa hizi hazilingani na agizo lako la awali. Rejesha agizo hilo, au chagua kuweka agizo jipya tofauti.",
   "ATTEMPT_KEY_INVALID": "Hatukuweza kutambua ombi hili. Kagua tena agizo lako lililohifadhiwa; tutalihifadhi wakati unafanya hivyo.",
   "CHECKOUT_UNCERTAIN": "Hatuna uhakika kama agizo lako limepokelewa. Kagua tena kwa kutumia taarifa ulizohifadhi; hii haitaunda agizo la pili.",
-  "storageUnavailable": "Kurejesha agizo hakupatikani kwenye kivinjari hiki. Ruhusu hifadhi ya kipindi na upakie ukurasa tena kabla ya kuweka au kukagua agizo. Hatujatuma ombi jipya.",
+  "storageUnavailable": "Kurejesha agizo hakupatikani kwenye kivinjari hiki. Ruhusu hifadhi ya kipindi na upakie ukurasa tena kabla ya kuweka au kukagua agizo. Hatuwezi kutuma ombi lingine kwa usalama hadi urejeshaji upatikane.",
   "recoveryTitle": "Kagua agizo lako la awali",
   "recoveryBody": "Una agizo linalosubiri uthibitisho. Likague kwa kutumia taarifa ulizotuma, hata kama kikapu au chaguo za uwasilishaji zimebadilika.",
   "recover": "Rejesha agizo langu la awali",
