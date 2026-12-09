@@ -11,11 +11,11 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const BASE = process.env.UX03_BASE ?? "http://localhost:3005";
-const OUT = dirname(fileURLToPath(import.meta.url));
+const OUT = process.env.UX03_OUT ?? dirname(fileURLToPath(import.meta.url));
 mkdirSync(join(OUT, "img"), { recursive: true });
 const H = { 390: 844, 430: 932, 768: 1024, 1024: 768, 1440: 900 };
-const WIDTHS = [390, 430, 768, 1024, 1440];
-const SHOTS = new Set(["sw-390-needs", "sw-1024-needs", "en-1024-needs", "sw-1440-shop-sort"]);
+const WIDTHS = (process.env.UX03_WIDTHS ?? "390,430,768,900,1024,1100,1199,1280,1440,1920,3440").split(",").map(Number);
+const SHOTS = new Set((process.env.UX03_SHOTS ?? "sw-390-needs,sw-1024-needs,en-1024-needs,sw-1440-shop-sort").split(",").filter(Boolean));
 const pre = (loc) => (loc === "sw" ? "/sw" : "");
 const out = { base: BASE, capturedAt: new Date().toISOString(), csp: "enforced", images: [], cases: {} };
 
@@ -48,8 +48,21 @@ const tiles = () => [...document.querySelectorAll("#shop-by-need .showroom-need-
       fontPx: parseFloat(getComputedStyle(el).fontSize), clipped: el.scrollWidth > el.clientWidth + 1 || b.right > tb.right + 0.5 || b.bottom > tb.bottom + 0.5,
       overlapsImageBox: worst ? `${worst.w}x${worst.h}px` : null };
   };
+  const cta = tile.querySelector(".showroom-tile-link");
+  const arrow = cta.querySelector("svg").getBoundingClientRect();
+  const walker = document.createTreeWalker(cta, NodeFilter.SHOW_TEXT);
+  let last = null;
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    for (const match of node.textContent.matchAll(/\S+/g)) {
+      const range = document.createRange();
+      range.setStart(node, match.index); range.setEnd(node, match.index + match[0].length);
+      last = range.getBoundingClientRect();
+    }
+  }
+  const arrowCenter = (arrow.top + arrow.bottom) / 2;
+  const arrowOnLastLine = !!last && arrowCenter >= last.top && arrowCenter <= last.bottom;
   const tb = tile.getBoundingClientRect();
-  return { theme, tileW: Math.round(tb.width), tileH: Math.round(tb.height), eyebrow: part(tile.querySelector(".showroom-tile-copy > span")), heading: part(tile.querySelector("h3")),
+  return { theme, arrowOnLastLine, tileW: Math.round(tb.width), tileH: Math.round(tb.height), eyebrow: part(tile.querySelector(".showroom-tile-copy > span")), heading: part(tile.querySelector("h3")),
     brands: part(tile.querySelector(".showroom-tile-copy > p")), cta: part(tile.querySelector(".showroom-tile-link")) };
 });
 
@@ -82,6 +95,7 @@ const options = () => [...document.querySelectorAll("[role=option]")].filter((o)
 async function jpeg(page, name, clip) {
   if (!SHOTS.has(name)) return;
   const buf = await sharp(await page.screenshot({ fullPage: true, clip })).jpeg({ quality: 72, mozjpeg: true }).toBuffer();
+  if (buf.length >= 150000) throw new Error("Screenshot exceeds 150 KB: " + name);
   writeFileSync(join(OUT, "img", `${name}.jpg`), buf);
   out.images.push({ file: `img/${name}.jpg`, kb: Math.round(buf.length / 1024), ...clip });
 }
@@ -90,7 +104,7 @@ const browser = await chromium.launch();
 try {
   for (const loc of ["sw", "en"]) for (const w of WIDTHS) {
     const key = `${loc}-${w}`;
-    const ctx = await browser.newContext({ viewport: { width: w, height: H[w] }, deviceScaleFactor: 1 });
+    const ctx = await browser.newContext({ viewport: { width: w, height: H[w] ?? 900 }, deviceScaleFactor: 1 });
     await ctx.addInitScript((l) => { try { localStorage.setItem("jojo-usafi.locale.v1", l); } catch {} }, loc);
     const page = await ctx.newPage();
     const errors = [];

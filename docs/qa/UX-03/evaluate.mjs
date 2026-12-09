@@ -4,9 +4,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const HERE = dirname(fileURLToPath(import.meta.url));
+const HERE = process.env.UX03_OUT ?? dirname(fileURLToPath(import.meta.url));
 const raw = JSON.parse(readFileSync(join(HERE, "raw.json"), "utf8"));
-const WIDTHS = [390, 430, 768, 1024, 1440];
+const WIDTHS = [...new Set(Object.keys(raw.cases).map(key => Number(key.split("-")[1])))].sort((a,b) => a-b);
 const tile = (loc, w, theme) => raw.cases[`${loc}-${w}`].tiles.find((t) => t.theme === theme);
 const brief = (p) => p && { text: p.text, lines: p.lines, lineCount: p.lineCount, w: p.w, fontPx: p.fontPx, clipped: p.clipped, overlap: p.overlapsImageBox };
 
@@ -59,9 +59,26 @@ const ctaLines = Object.fromEntries(Object.entries(raw.cases).map(([k, c]) => [k
 const errors = Object.fromEntries(Object.entries(raw.cases).map(([k, c]) => [k, c.errors]).filter(([, e]) => e.length));
 const overflow = Object.fromEntries(Object.entries(raw.cases).map(([k, c]) => [k, { home: c.homeOverflowX, shop: c.sort?.overflowX }]));
 
-const results = { task: "UX-03", server: raw.base + " next start (production), CSP enforced", capturedAt: raw.capturedAt, rows, allTileOverlaps: allOverlaps, ui12At1024: ui12, ctaLines, overflow, errors, images: raw.images };
+const acceptanceFailures = [];
+for (const loc of ["en", "sw"]) for (const width of [390,430,768,900,1024,1100,1199,1280,1440,1920,3440]) {
+  const key = loc + "-" + width, c = raw.cases[key];
+  if (!c || c.tiles.length !== 5) { acceptanceFailures.push(key + ": incomplete tile coverage"); continue; }
+  if (c.errors.length || c.homeOverflowX) acceptanceFailures.push(key + ": page errors/overflow");
+  for (const t of c.tiles) {
+    for (const part of ["eyebrow","heading","brands","cta"]) {
+      if (!t[part] || t[part].clipped || t[part].overlapsImageBox) acceptanceFailures.push(key + " " + t.theme + "." + part + ": clipped/overlapping/missing");
+    }
+    if (t.cta?.lineCount > 2) acceptanceFailures.push(key + " " + t.theme + ": CTA exceeds two lines");
+    if (t.theme === "personal" && t.heading?.lineCount > 3) acceptanceFailures.push(key + ": Personal care exceeds three lines");
+    if ((width === 390 || width === 430) && !t.arrowOnLastLine) acceptanceFailures.push(key + " " + t.theme + ": detached arrow");
+  }
+}
+const results = { acceptanceFailures, task: "UX-03", server: raw.base + " next start (production), CSP enforced", capturedAt: raw.capturedAt, rows, allTileOverlaps: allOverlaps, ui12At1024: ui12, ctaLines, overflow, errors, images: raw.images };
 writeFileSync(join(HERE, "results.json"), JSON.stringify(results, null, 1));
 for (const r of rows) console.log(`${r.string.padEnd(22)} ${String(r.width).padEnd(5)} ${r.pass ? "PASS" : "FAIL " + r.fails.join("; ")}`);
 console.log("overlaps:", allOverlaps.map((o) => `${o.key} ${o.tile}.${o.part} ${o.box}`).join(" | ") || "none");
 console.log("UI-12 @1024:", ui12.map((u) => `${u.finding} -> ${u.now ?? "none"}`).join(" | "));
 console.log("errors:", Object.keys(errors).length ? JSON.stringify(errors) : "none", "| overflow:", JSON.stringify(overflow));
+
+console.log("UI-13 acceptance:", acceptanceFailures.length ? acceptanceFailures : "PASS — 22 cases / 440 tile parts");
+if (acceptanceFailures.length) process.exitCode = 1;
