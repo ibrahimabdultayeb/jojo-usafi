@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useMemo } from "react";
+import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 import ReactBitsLogoLoop, { type LogoItem } from "@/components/ui/LogoLoop";
 
 function renderLogo(item: LogoItem) {
@@ -15,9 +16,8 @@ export function LogoLoop({ logos, heading }: {
   logos: { slug: string; name: string; height: number; src: string; href: string }[];
   heading: string;
 }) {
-  // Autoplay is an explicit storefront requirement. Do not replace this with
-  // a static list based on saved/OS motion preferences: that was the cause of
-  // the frozen, wrapped brand grid. React Bits handles hover/focus pause.
+  // Keep the clipped loop and hover/focus pause; stop travel for reduced motion.
+  const { reduced } = useShowroomMotion();
   const items = useMemo<LogoItem[]>(() => logos.map(({ name, height, src, href }) => ({
     src, alt: name, height, href,
   })), [logos]);
@@ -30,7 +30,7 @@ export function LogoLoop({ logos, heading }: {
       <div className="showroom-logo-strip">
         <ReactBitsLogoLoop logos={items} speed={80} direction="left"
           logoHeight={36} gap={44} pauseOnHover scaleOnHover fadeOut fadeOutWidth={0.06}
-          intro={false} draggable renderItem={renderLogo} ariaLabel={heading} reducedMotion={false} />
+          intro={false} draggable renderItem={renderLogo} ariaLabel={heading} reducedMotion={reduced} />
       </div>
     </section>
   );

@@ -1,0 +1,14 @@
+[
+  {
+    "reducedMotion": "no-preference",
+    "first": "matrix(1, 0, 0, 1, -8077.04, 0)",
+    "last": "matrix(1, 0, 0, 1, -8039.04, 0)",
+    "moved": true
+  },
+  {
+    "reducedMotion": "reduce",
+    "first": "matrix(1, 0, 0, 1, -7957.61, 0)",
+    "last": "matrix(1, 0, 0, 1, -8040.26, 0)",
+    "moved": true
+  }
+]
