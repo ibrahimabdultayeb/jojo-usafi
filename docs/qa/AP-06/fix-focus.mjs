@@ -1,0 +1,3 @@
+import fs from "node:fs";import assert from "node:assert/strict";
+const file="src/views/StorefrontLayout.tsx";let text=fs.readFileSync(file,"utf8");assert.ok(text.includes('<main id="main" className='));fs.writeFileSync(file,text.replace('<main id="main" className=','<main id="main" tabIndex={-1} className='));
+const css="src/app/globals.css";text=fs.readFileSync(css,"utf8");assert.ok(text.includes("@apply outline-none ring-4 ring-brand-500/25 ring-offset-0;"));fs.writeFileSync(css,text.replace("@apply outline-none ring-4 ring-brand-500/25 ring-offset-0;","outline: 2px solid var(--color-brand-700);\n    outline-offset: 2px;\n    @apply ring-4 ring-brand-500/25 ring-offset-0;"));

@@ -33,6 +33,7 @@ export function TrackOrderView() {
   const [orderNumber, setOrderNumber] = useState("");
   const [phone, setPhone] = useState("");
   const order = checking ? null : state.order;
+  const phoneInvalid = !checking && state.error === t.track.invalidPhone;
   const resultRef = useRef<HTMLElement>(null);
   useEffect(() => {
     if (state.order) resultRef.current?.focus();
@@ -46,7 +47,7 @@ export function TrackOrderView() {
   ];
 
   const field =
-    "h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-base font-semibold placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:outline-none";
+    "h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-base font-semibold placeholder:text-slate-600 focus:border-brand-500 focus:bg-white focus:outline-none";
 
   return (
     <div className="shell py-8 md:py-14">
@@ -91,6 +92,8 @@ export function TrackOrderView() {
             </label>
             <input
               id="phone"
+              aria-invalid={phoneInvalid || undefined}
+              aria-describedby={phoneInvalid ? "track-phone-help track-error" : "track-phone-help"}
               name="phone"
               value={phone}
               maxLength={32} disabled={checking}
@@ -102,14 +105,14 @@ export function TrackOrderView() {
               placeholder={t.track.phonePlaceholder}
               className={field}
             />
-            <p className="mt-1.5 text-xs font-medium text-slate-400">{t.track.phoneHelp}</p>
+            <p id="track-phone-help" className="mt-1.5 text-xs font-medium text-slate-600">{t.track.phoneHelp}</p>
           </div>
 
           <TrackButton label={t.track.submit} checking={t.track.checking} />
 
           {!checking && state.error && (
             <div
-              role="alert"
+              id="track-error" role="alert"
               className="fade-in rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900"
             >
               {state.error}
@@ -136,7 +139,7 @@ export function TrackOrderView() {
                 <li key={item.sku} className="flex justify-between gap-3 text-sm">
                   <span className="min-w-0 font-semibold text-slate-600">
                     <span className="text-slate-900">{item.quantity}×</span> {item.product_name}{" "}
-                    <span className="text-slate-400">{item.pack_size}</span>
+                    <span className="text-slate-600">{item.pack_size}</span>
                   </span>
                   <span className="shrink-0 font-black whitespace-nowrap text-slate-900">
                     {formatPrice(item.line_total_tzs)}
@@ -151,7 +154,7 @@ export function TrackOrderView() {
                 <dd className="font-black text-slate-900">{formatPrice(order.total_tzs)}</dd>
               </div>
               <div>
-                <dt className="text-xs font-bold text-slate-400">{t.track.deliveryLabel}</dt>
+                <dt className="text-xs font-bold text-slate-600">{t.track.deliveryLabel}</dt>
                 <dd className="font-bold text-slate-900">
                   {order.delivery_zone_name}
                   <span className="block font-semibold text-slate-600">

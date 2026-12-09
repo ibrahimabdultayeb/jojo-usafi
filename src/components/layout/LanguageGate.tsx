@@ -174,7 +174,7 @@ export function LanguageGate() {
           ))}
         </div>
 
-        <p className="mt-5 text-center text-xs font-medium text-slate-400">
+        <p className="mt-5 text-center text-xs font-medium text-slate-600">
           {t.language.chooserNote}
         </p>
       </div>

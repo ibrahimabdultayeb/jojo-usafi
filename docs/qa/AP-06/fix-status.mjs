@@ -1,0 +1,2 @@
+import fs from "node:fs";import assert from "node:assert/strict";
+const file="src/views/ShopView.tsx";const source=fs.readFileSync(file,"utf8");const before='<p className="mb-5 text-xs font-bold text-slate-600">';assert.ok(source.includes(before));fs.writeFileSync(file,source.replace(before,'<p role="status" aria-live="polite" aria-atomic="true" className="mb-5 text-xs font-bold text-slate-600">'));

@@ -56,7 +56,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
     <div className="shell py-8 md:py-12">
       <nav
         aria-label={t.a11y.breadcrumb}
-        className="mb-5 flex items-center gap-1.5 text-xs font-bold text-slate-400"
+        className="mb-5 flex items-center gap-1.5 text-xs font-bold text-slate-600"
       >
         <Link href={localePath(locale, "/")} className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700">
           {t.shop.breadcrumbHome}
@@ -84,7 +84,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
         <ShopControls categoryOrder={content.categoryOrder} categories={categories} activeCategory={categorySlug} activeBrand={brandSlug} kitchen={kitchen} kitchenAvailable={hasKitchenCollection({ products: allProducts, brands })} activeSort={sort} />
       </Suspense>
 
-      <p className="mb-5 text-xs font-bold text-slate-400">
+      <p role="status" aria-live="polite" aria-atomic="true" className="mb-5 text-xs font-bold text-slate-600">
         {fill(list.length === 1 ? t.shop.countOne : t.shop.countMany, { count: list.length })}
         {query && (
           <>
@@ -98,7 +98,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
         <ProductGrid products={list} locale={locale} priorityCount={4} />
       ) : (
         <div className="flex flex-col items-center gap-4 rounded-3xl border border-dashed border-slate-200 px-6 py-16 text-center">
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-slate-400">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-slate-600">
             <Icon name="search" className="h-7 w-7" />
           </span>
           <div>

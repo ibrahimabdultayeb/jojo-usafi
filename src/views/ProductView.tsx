@@ -50,7 +50,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
       <div className="shell py-6 md:py-10">
         <nav
           aria-label={t.a11y.breadcrumb}
-          className="mb-5 flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-400"
+          className="mb-5 flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-600"
         >
           <Link href={localePath(locale, "/")} className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700">
             {t.shop.breadcrumbHome}
@@ -122,24 +122,24 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
             {/* The Product Master holds a description for 1 of 201 rows. Where
                 there is none, nothing is written in its place. */}
             {product.description && (
-              <p className="mt-4 text-base leading-relaxed font-medium text-slate-500 md:text-lg">
+              <p className="mt-4 text-base leading-relaxed font-medium text-slate-600 md:text-lg">
                 {product.description}
               </p>
             )}
 
             <div className="mt-6 flex items-baseline gap-2">
-              <span className="text-sm font-bold text-slate-400">{site.currency}</span>
+              <span className="text-sm font-bold text-slate-600">{site.currency}</span>
               <span className="font-display text-4xl font-black text-slate-900 md:text-5xl">
                 {formatAmount(product.price)}
               </span>
-              <span className="ml-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-500">
+              <span className="ml-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600">
                 {product.packSize}
               </span>
             </div>
 
             {sizes.length > 1 && (
               <fieldset className="mt-7">
-                <legend className="mb-3 text-xs font-black tracking-widest text-slate-400 uppercase">
+                <legend className="mb-3 text-xs font-black tracking-widest text-slate-600 uppercase">
                   {t.product.chooseSize}
                 </legend>
                 <div className="flex flex-wrap gap-2.5">
@@ -159,7 +159,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
                         <span className="font-display text-sm font-bold text-slate-900">
                           {size.packSize}
                         </span>
-                        <span className="text-xs font-bold text-slate-500">
+                        <span className="text-xs font-bold text-slate-600">
                           {site.currency} {formatAmount(size.price)}
                         </span>
                       </Link>
@@ -187,15 +187,15 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
 
             <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-slate-100 pt-6 text-sm">
               <div>
-                <dt className="text-xs font-bold text-slate-400">{t.product.itemCode}</dt>
+                <dt className="text-xs font-bold text-slate-600">{t.product.itemCode}</dt>
                 <dd className="font-bold text-slate-900">{product.sku}</dd>
               </div>
               <div>
-                <dt className="text-xs font-bold text-slate-400">{t.product.packSize}</dt>
+                <dt className="text-xs font-bold text-slate-600">{t.product.packSize}</dt>
                 <dd className="font-bold text-slate-900">{product.packSize}</dd>
               </div>
               <div>
-                <dt className="text-xs font-bold text-slate-400">{t.product.category}</dt>
+                <dt className="text-xs font-bold text-slate-600">{t.product.category}</dt>
                 <dd className="font-bold text-slate-900">{category ? categoryLabel(category, locale) : null}</dd>
               </div>
             </dl>

@@ -61,7 +61,9 @@
   }
 
   :focus-visible {
-    @apply outline-none ring-4 ring-brand-500/25 ring-offset-0;
+    outline: 2px solid var(--color-brand-700);
+    outline-offset: 2px;
+    @apply ring-4 ring-brand-500/25 ring-offset-0;
   }
 }
 
