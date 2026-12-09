@@ -31,7 +31,7 @@ A description is **1 to 3 short sentences** under the product photo. It tells a 
 **1. Bubbles Shower Gel Bubblegum (`EP10-A02`, 5LT)**
 
 - ❌ **Today's text (parts of it):** *"…leaves your skin feeling nourished and silky soft… formulated to wash away bacteria, viruses and germs… an intensive long-lasting moisture… before a truly restful night's sleep to soothe and calm your senses."*
-- **What's wrong:** a germ claim, skin claims, sleep and calm claims, and about 640 letters long, more than twice the limit.
+- **What's wrong:** a germ claim, skin claims, sleep and calm claims, and about 650 letters long, more than twice the limit.
 - ✅ **A better shape:** *"Bubbles shower gel with a Bubblegum scent. [One plain sentence from the label: what it is for.]"*
 
 **2. Chap Chap Dishwashing Liquid Lemon Fresh (`EP02-A02` 5LT, `EP02-A06` 750ML)**
