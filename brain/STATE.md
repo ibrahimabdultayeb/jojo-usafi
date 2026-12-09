@@ -198,6 +198,10 @@ diff; combined gates green after every merge (typecheck, lint, `npm test`,
   RISK (still open): Vercel preview `SUPABASE_SERVICE_ROLE_KEY` may also be legacy (value
   not readable) → staging checkout/admin service-role calls would fail; no runtime
   errors in last 7d (likely no traffic). Owner to paste the same `sb_secret_` key there.
+  Vercel facts (checked 10 Dec, no decrypt): team `mushus` (team_ZkHIWzbs0aya4euJrljWx6pB),
+  project `jojo-usafi` (prj_p8Gif7dd284umlQXLVTZw3i1RnyC); the key is type "sensitive"
+  (unreadable even in the dashboard), Preview only, saved 11 Sep 2026 and never edited.
+  No Vercel token in the Vault → Lead cannot copy the key across without exposing it.
 
 **DEPLOY GATE (from `f1ee53d`):** main's checkout action now REFUSES keyless forms
 and calls an RPC that does not exist until `20261209121000` is applied. Do NOT push
