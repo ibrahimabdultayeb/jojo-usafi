@@ -13,14 +13,16 @@ describe("storefront loading boundaries", () => {
         segment = path.dirname(segment);
       }
       expect(existsSync(path.join(root, "product/[slug]/page.tsx"))).toBe(true);
+      expect(existsSync(path.join(root, "[...missing]/loading.tsx"))).toBe(false);
+      expect(readFileSync(path.join(root, "[...missing]/page.tsx"), "utf8")).toContain("notFound()");
     });
-    it(`${locale}: all other storefront pages retain the localized loader`, () => {
+    it(`${locale}: browse pages retain the localized loader`, () => {
       const group = path.join(root, "(browse)");
       expect(readFileSync(path.join(group, "loading.tsx"), "utf8")).toContain(`<PageLoading locale="${locale}" />`);
       for (const route of ["", "shop", "cart", "checkout", "contact", "track-order"]) {
         expect(existsSync(path.join(group, route, "page.tsx"))).toBe(true);
       }
-      expect(readdirSync(root).filter(name => !name.endsWith(".tsx")).sort()).toEqual(["(browse)", "product"]);
+      expect(readdirSync(root).filter(name => !name.endsWith(".tsx")).sort()).toEqual(["(browse)", "[...missing]", "product"]);
     });
   }
 });

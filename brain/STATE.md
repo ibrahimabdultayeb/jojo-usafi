@@ -202,7 +202,7 @@ diff; combined gates green after every merge (typecheck, lint, `npm test`,
   calls are unaffected.
   RESOLVED 10 Dec: Owner replaced Vercel preview `SUPABASE_SERVICE_ROLE_KEY` with the
   `sb_secret_` key; Lead redeployed staging (same commit 83a5ca5, `release/storefront-staging`)
-  as `dpl_3wbg3pj7siYMwgGXFSgs9wXdzS7F` to pick it up — confirm READY on next check.
+  as `dpl_3wbg3pj7siYMwgGXFSgs9wXdzS7F` — READY, aliased to the staging URL (10 Dec).
   Vercel facts (checked 10 Dec, no decrypt): team `mushus` (team_ZkHIWzbs0aya4euJrljWx6pB),
   project `jojo-usafi` (prj_p8Gif7dd284umlQXLVTZw3i1RnyC); the key is type "sensitive"
   (unreadable even in the dashboard), Preview only, saved 11 Sep 2026 and never edited.
@@ -233,8 +233,12 @@ reviewed. 10 Dec Lead applied dev-only 00→03; steps 3–7 DONE except: one-row
 "unprovable" — the 4 storage.objects media policies are all literally scoped to
 `bucket_id = ANY(ARRAY['product-media','brand-media','site-content'])`, so they can't touch
 the lease bucket; the inspector just can't parse it. BE-14 (Backend, Sonnet) running: new
-`04_qa_inspector_bucket_scoping.sql`. Then Lead applies 04, re-verifies, runs step 9
-(attestation, needs `npx next dev -p 3003`) and step 10 (provision bucket). Step 4 DONE.
+`04_qa_inspector_bucket_scoping.sql` — merged, Lead reviewed + APPLIED 10 Dec: inspector
+"proven", 4/4 media policies "excluded", zeros. Step 9 attestation PASS (main copy, dev on
+3003; a stale QA-worktree dev server from 9 Dec 21:21 held 3003 and was stopped). Step 10
+PASS: private `qa-mutation-leases` bucket created + verified. QA-01 steps 2–10 DONE.
+REMAINING: step 9's Storage upload-metadata mapping check, step 11 offline checks, step 12
+first serialized leaf run (writes QA fixtures to dev) — QA owns, Lead supervises.
 Checklist steps 3, 5–7 (`docs/qa/QA-01/first-run-checklist.md`: DB markers, migration `20261209121000`,
 dev-only SQL 01–03, verify, schema reload) are not done — they need a SQL route (no
 Supabase tools in this chat). A private Storage bucket

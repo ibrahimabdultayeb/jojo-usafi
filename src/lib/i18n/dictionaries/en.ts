@@ -385,10 +385,24 @@ export const en = {
   },
 
   notFound: {
-    title: "Page not found",
-    body: "That page has moved or never existed. The shelf is still here though.",
-    cta: "Browse all products",
-  },
+  "title": "We couldn’t find that page",
+  "body": "The link may have changed. Let’s help you find what you need.",
+  "cta": "Back to the shop"
+},
+  recovery: {
+  "pause": "A brief pause",
+  "title": "This page couldn’t load",
+  "body": "Please try again, or return home to continue shopping.",
+  "retry": "Try again",
+  "home": "Back home",
+  "contact": "Need a hand? Contact us",
+  "browse": "Find your way to the right shelf",
+  "adminTitle": "We couldn’t load this page",
+  "adminBody": "Try again to load the latest workspace information.",
+  "adminMissingTitle": "We couldn’t find that page",
+  "adminMissingBody": "The link may be outdated, or this item may no longer be available.",
+  "adminHome": "Back to overview"
+},
 
   support: {
     ariaLabel: "Chat with Jojo Usafi support on WhatsApp",

@@ -1,0 +1,42 @@
+[
+  {
+    "path": "/this-does-not-exist",
+    "status": 404,
+    "title": "404: This page could not be found.",
+    "heading": [
+      "404"
+    ]
+  },
+  {
+    "path": "/sw/haipo",
+    "status": 404,
+    "title": "404: This page could not be found.",
+    "heading": [
+      "404"
+    ]
+  },
+  {
+    "path": "/a/b/c",
+    "status": 404,
+    "title": "404: This page could not be found.",
+    "heading": [
+      "404"
+    ]
+  },
+  {
+    "path": "/product/",
+    "status": 404,
+    "title": "404: This page could not be found.",
+    "heading": [
+      "404"
+    ]
+  },
+  {
+    "path": "/product/no-such-thing",
+    "status": 404,
+    "title": "Product not found · Jojo Usafi",
+    "heading": [
+      "Page not found"
+    ]
+  }
+]
