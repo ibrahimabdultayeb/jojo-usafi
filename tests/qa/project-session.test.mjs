@@ -10,6 +10,7 @@ const target = { projectRef: DEV_PROJECT_REF, appOrigin: "http://localhost:3003"
 function fakeStorage() {
   let object = null;
   let failRemove = false;
+  let metadata;
   const calls = [];
   return {
     calls,
@@ -24,9 +25,11 @@ function fakeStorage() {
           assert.equal(options.upsert, false);
           calls.push("upload");
           if (object) return { error: { statusCode: "400" } };
+          metadata = structuredClone(options.metadata);
           object = body;
           return { data: { path }, error: null };
         },
+        async info() { return { data: { id: "fake-object", version: "1", metadata } }; },
         async download(path) {
           assert.equal(path, LEASE_OBJECT);
           calls.push("download");
