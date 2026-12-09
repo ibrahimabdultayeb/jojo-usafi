@@ -1,0 +1,106 @@
+[
+  {
+    "locale": "en",
+    "width": 390,
+    "status": 200,
+    "sections": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "proof",
+      "ordering",
+      "closing"
+    ],
+    "promo": false,
+    "shelfLinks": [
+      "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+      "/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml",
+      "/product/softi-handwash-aloevera-500ml",
+      "/product/chap-chap-dishwashing-liquid-lime-fresh-750ml",
+      "/product/quack-toilet-cleaner-ocean-bliss-750ml",
+      "/product/tashu-fabric-softener-floral-fantasy-1500ml"
+    ],
+    "evidence": "unauthenticated public runtime; live settings; no mutations"
+  },
+  {
+    "locale": "en",
+    "width": 1440,
+    "status": 200,
+    "sections": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "proof",
+      "ordering",
+      "closing"
+    ],
+    "promo": false,
+    "shelfLinks": [
+      "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+      "/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml",
+      "/product/softi-handwash-aloevera-500ml",
+      "/product/chap-chap-dishwashing-liquid-lime-fresh-750ml",
+      "/product/quack-toilet-cleaner-ocean-bliss-750ml",
+      "/product/tashu-fabric-softener-floral-fantasy-1500ml"
+    ],
+    "evidence": "unauthenticated public runtime; live settings; no mutations"
+  },
+  {
+    "locale": "sw",
+    "width": 390,
+    "status": 200,
+    "sections": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "proof",
+      "ordering",
+      "closing"
+    ],
+    "promo": false,
+    "shelfLinks": [
+      "/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+      "/sw/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml",
+      "/sw/product/softi-handwash-aloevera-500ml",
+      "/sw/product/chap-chap-dishwashing-liquid-lime-fresh-750ml",
+      "/sw/product/quack-toilet-cleaner-ocean-bliss-750ml",
+      "/sw/product/tashu-fabric-softener-floral-fantasy-1500ml"
+    ],
+    "evidence": "unauthenticated public runtime; live settings; no mutations"
+  },
+  {
+    "locale": "sw",
+    "width": 1440,
+    "status": 200,
+    "sections": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "proof",
+      "ordering",
+      "closing"
+    ],
+    "promo": false,
+    "shelfLinks": [
+      "/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+      "/sw/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml",
+      "/sw/product/softi-handwash-aloevera-500ml",
+      "/sw/product/chap-chap-dishwashing-liquid-lime-fresh-750ml",
+      "/sw/product/quack-toilet-cleaner-ocean-bliss-750ml",
+      "/sw/product/tashu-fabric-softener-floral-fantasy-1500ml"
+    ],
+    "evidence": "unauthenticated public runtime; live settings; no mutations"
+  }
+]
