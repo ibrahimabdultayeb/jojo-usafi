@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { inspectLeasePolicies } from "../../scripts/lib/backend-lease.mjs";
-const sql = readFileSync(new URL("../../supabase/dev-only/04_qa_inspector_bucket_scoping.sql", import.meta.url), "utf8");
+const sql = readFileSync(new URL("../../supabase/dev-only/04_qa_inspector_bucket_scoping.sql", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const pattern = name => new RegExp(sql.match(new RegExp(name + " constant text := '((?:[^']|'')*)';"))[1].replaceAll("''", "'"));
 const patterns = [pattern("simple_pattern"), pattern("conjunction_pattern")];
 const guard = "(bucket_id = ANY (ARRAY['product-media'::text, 'brand-media'::text, 'site-content'::text]))";
