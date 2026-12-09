@@ -55,7 +55,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
   return (
     <div className="shell py-8 md:py-12">
       <nav
-        aria-label="Breadcrumb"
+        aria-label={t.a11y.breadcrumb}
         className="mb-5 flex items-center gap-1.5 text-xs font-bold text-slate-400"
       >
         <Link href={localePath(locale, "/")} className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700">

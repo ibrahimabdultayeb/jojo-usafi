@@ -81,7 +81,7 @@ export function Header() {
           <nav
             data-qa-anchor="nav"
             className="showroom-header-nav hidden shrink-0 items-center lg:flex"
-            aria-label="Main"
+            aria-label={t.a11y.mainNav}
           >
             {nav.map((item) => (
               <Link

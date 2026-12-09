@@ -8,7 +8,7 @@ import { useLocale } from "@/lib/i18n/client";
 
 function NavigationStatus() {
   const { pending } = useLinkStatus();
-  const { locale } = useLocale();
+  const { t } = useLocale();
   const id = useId();
   const feedback = useNavigationFeedback();
   const notify = feedback?.setLinkPending;
@@ -22,7 +22,7 @@ function NavigationStatus() {
   if (notify) return null;
   return (
     <span className="link-status" role="status" aria-live="polite">
-      {pending && <span className="link-status-indicator"><Spinner /><span className="sr-only">{locale === "sw" ? "Inapakia…" : "Loading…"}</span></span>}
+      {pending && <span className="link-status-indicator"><Spinner /><span className="sr-only">{t.common.loading}</span></span>}
     </span>
   );
 }

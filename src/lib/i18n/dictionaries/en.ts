@@ -7,6 +7,13 @@
  */
 
 export const en = {
+  a11y: {
+    mainNav: "Main navigation",
+    breadcrumb: "Breadcrumb",
+  },
+  common: {
+    loading: "Loading…",
+  },
   adminCatalogue: {
   "signedOutBody": "Sign in again to view the catalogue.",
   "signedOutTitle": "You’re signed out",

@@ -15,6 +15,13 @@ import type { Dictionary } from "./en";
  */
 
 export const sw: Dictionary = {
+  a11y: {
+    mainNav: "Menyu kuu",
+    breadcrumb: "Mahali ulipo",
+  },
+  common: {
+    loading: "Inapakia…",
+  },
   adminCatalogue: {
   "signedOutBody": "Ingia tena ili kuona katalogi.",
   "signedOutTitle": "Hujaingia kwenye akaunti",
