@@ -1,10 +1,23 @@
 # CONTENT-04 — Content's answer to SEO's product-description contract
 
-Status: draft. Owner: Jojo — Content & Localisation. Answers `docs/qa/SEO-02/description-fallback.md`.
+Status: complete (review and recommendations only; no code, dictionary or data edits). Owner: Jojo — Content & Localisation.
+Answers `docs/qa/SEO-02/description-fallback.md` (SEO-02a). Base: `setup/granular-workspace-2026-12-09` @ `b2b6ac1`, merged by fast-forward.
 
 ## Summary
 
-_Pending._
+| # | Question | Content's answer |
+| --- | --- | --- |
+| 1 | Fallback order | **Confirmed as proposed,** with four conditions: mark English fallback with `lang="en"`, whole-field fallback only, no Kiswahili without English, and re-check the Kiswahili when the English changes |
+| 2 | "Approved" | **No migration for the pilot.** Approved = in the synced column **and** checked against the checklist, with a review log. Add an approval column on a named trigger (cost below) |
+| 3 | Kiswahili write path | **A Sheet column, `DESCRIPTION SW`,** Sheet → database only. Content and Backend agree; the Owner adds the column |
+| 4 | Writing rules | A 15-item checklist (§4) |
+| 5 | Names / `usage_notes` | **Names stay English** (orders, tracking and checkout errors all use the English name). **`usage_notes` stays hidden** |
+| 6 | Pilot | Proposed: Chap Chap Dishwashing Liquid Lemon Fresh (`EP02-A`). **OWNER DECISION** |
+| 7 | `resolveLocalised` | Move it to `src/lib/i18n/content.ts`, owned by Content with SEO as reviewer, and retire the conflicting per-row helper in `src/lib/domain/content.ts` |
+
+**Blocker found:** the only existing description (`EP10-A02`, Bubbles Shower Gel Bubblegum 5LT) claims it washes away "bacteria, viruses and germs". It would go live as soon as `queries.ts` reads `product_content`. **Do not wire the loader until that text is rewritten by a person or cleared** (§2).
+
+**Evidence level:** source and migration reading, plus the committed catalogue snapshot. No database queries, no runtime check and no live Sheet read. Kiswahili wording examples here are vocabulary notes for the fluent reviewer, not approved copy.
 
 ## 1. Fallback order
 
@@ -158,8 +171,25 @@ The per-row helper is the dangerous one. With §3's placeholder rows, a `sw` row
 
 ## Owner questions
 
-_Pending._
+1. **Which product line should get the first real descriptions?** We suggest Chap Chap Dishwashing Liquid Lemon Fresh (5LT and 750ML), because it is simple and has no health claims to avoid (§6).
+2. **Who will write the English, and who is the fluent Kiswahili speaker who checks the Kiswahili?** It must be people, not a tool.
+3. **May we add a "DESCRIPTION SW" column to the Product Master Sheet,** right next to "DESCRIPTION"?
+4. **The only description we have (Bubbles Shower Gel Bubblegum 5LT) says it washes away "bacteria, viruses and germs".** May we rewrite it, or clear it, before descriptions start showing on the website?
 
 ## Next tasks
 
-_Pending._
+In dependency order. Nothing here touches data until the Owner has answered.
+
+| # | Owner | Task | Depends on |
+| --- | --- | --- | --- |
+| 1 | **Content** | Move `resolveLocalised` to `src/lib/i18n/content.ts` with its tests, and retire or rewrite the per-row `resolveContent` in `src/lib/domain/content.ts`. Add the fallback rule to `docs/I18N.md` | — (SEO reviews) |
+| 2 | **SEO** | Change `product-schema.ts` to import from `src/lib/i18n/content.ts`. In SEO-02b, pass `name: { en }` only and `description: { en, sw }` | 1 |
+| 3 | **Content** | Publish the §4 checklist as a one-page guide for managers, plus the review-log template at `docs/content/description-log.md` | — |
+| 4 | **Backend** | Add `DESCRIPTION SW` to `src/lib/sheets/columns.ts` (`authority: "sheet"`). Let `writeDescription` and `create.ts` take a locale, filling the `sw` row's `name` with `display_name` as a placeholder. Read `sw` in `loadProducts`. Add tests proving EN writes never touch `sw` rows and the reverse. Add a sync-report line for "Kiswahili older than English" (`updated_at`) | Owner Q3 |
+| 5 | **Content** (people, not agents) | Write and review the pilot English and Kiswahili texts against §4, and log them. Rewrite or clear `EP10-A02` | Owner Q1, Q2, Q4; for Kiswahili, also task 4 |
+| 6 | **Content** | Wire `src/lib/catalogue/queries.ts` (line 125): read `product_content (locale, description)` for public products only, and keep `descriptions: { en, sw }` on the product. **Do not read `name` or `usage_notes`** | 1, and Owner Q4 resolved |
+| 7 | **Frontend** | `ProductView.tsx` (line 123) renders `resolveLocalised(descriptions, locale)`, adding `lang="en"` when the resolved locale differs from the page. Both product routes' `generateMetadata` use the same resolved text. Cards: Design decides whether they show descriptions | 1, 6 |
+| 8 | **SEO** | SEO-02b validation on the pilot pages: visible text = meta = JSON-LD, or all absent, in both languages | 2, 5, 7 (and CAT-01 for price) |
+| 9 | **Backend** | Option B approval migration (§2), **only when a §2 trigger fires** | Trigger |
+
+Status: **complete.** Awaiting the Owner's answers and Lead routing.
