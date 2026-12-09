@@ -8,7 +8,7 @@ import { localePath, type Locale } from "@/lib/i18n";
 import { ShowroomLabel, showroomAsset } from "./Showroom";
 import { showroomCopy } from "./showroom-copy";
 
-export function SurfexStory({ locale, slug }: { locale: Locale; slug: string }) {
+export function SurfexStory({ locale, slug, name, packSize }: { locale: Locale; slug: string; name?: string; packSize?: string }) {
   const copy = showroomCopy(locale);
   const { reduced } = useShowroomMotion();
   const section = useRef<HTMLElement>(null);
@@ -93,7 +93,7 @@ export function SurfexStory({ locale, slug }: { locale: Locale; slug: string }) 
           <figure>
             <video ref={video} preload={nearby && scrub ? "auto" : "none"} poster={showroomAsset("surfex-poster")}
               src="/showroom/surfex-demo.mp4" muted playsInline controls={!scrub} aria-label={copy.surfexVideo} />
-            <figcaption>Surfex Surface Cleaner &amp; Sanitizer <span>· 500 ML</span></figcaption>
+            {name && packSize ? <figcaption>{name} <span>· {packSize}</span></figcaption> : null}
           </figure>
         </div>
       </div>

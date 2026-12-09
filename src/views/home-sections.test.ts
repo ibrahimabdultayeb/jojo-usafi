@@ -46,6 +46,11 @@ const shelf = loadSource("src/components/home/FeaturedShelf.tsx", {
   "@/components/product/AddToCartControl": { AddToCartControl: () => null },
   "@/components/layout/ShowroomMotion": { useShowroomMotion: () => ({ reduced: true }) },
 });
+const surfexStory = loadSource("src/components/home/SurfexStory.tsx", {
+  ...common, "./Showroom": showroom,
+  "@/components/layout/ShowroomMotion": { useShowroomMotion: () => ({ reduced: true }) },
+});
+
 type CatalogueCase = { id: string; products: string[]; patch?: Record<string, Partial<Product>>; brandsOverride?: unknown[] | string; categoriesOverride?: unknown[]; expect: { shelfSkus?: string[]; sections?: string[] } };
 const catalogues = JSON.parse(readFileSync("docs/qa/UI-03/fixtures/catalogues.json", "utf8")) as {
   productDefaults: Partial<Product>; curatedProducts: Product[]; nonCuratedProducts: Product[]; surfexProduct: Product;
@@ -69,7 +74,8 @@ async function home(content: SiteContent, catalogue: ReturnType<typeof catalogue
     "@/components/home/HomeMotion": { HomeMotion: leaf("main") },
     "@/components/home/FeaturedShelf": shelf,
     "@/components/home/Showroom": showroom,
-    "@/components/home/SurfexStory": { SurfexStory: () => React.createElement("section", { className: "showroom-surfex" }) },
+    "@/components/home/SurfexStory": surfexStory,
+    "@/lib/catalogue/format": { productName },
     "@/lib/catalogue/queries": { getCatalogue: async () => catalogue },
     "@/lib/catalogue/collections": { hasKitchenCollection },
     "@/lib/site-content": { getSiteContent: async () => content },
@@ -197,5 +203,33 @@ describe.each(["en", "sw"] as const)("footer labels and Owner ordering %s", loca
     expect(withVehicle.indexOf("?category=vehicle-care")).toBeLessThan(withVehicle.indexOf("?need=kitchen"));
     expect(withVehicle).not.toContain("Old vehicle");
     expect(withVehicle).not.toContain("Old laundry");
+  });
+});
+
+describe.each(["en", "sw"] as const)("Surfex caption %s", locale => {
+  const catalogue = () => ({
+    products: [{ ...catalogues.productDefaults, ...catalogues.surfexProduct,
+      family: "Surface Sanitizer", variant: "", packSize: "500ML" } as Product],
+    brands: catalogues.reference.brands,
+    categories: catalogues.reference.categories,
+  });
+  it("renders the brand, product name and exact pack size from catalogue data", async () => {
+    const html = await home(resolveContent(null, locale), catalogue(), locale);
+    expect(html).toContain("<figcaption>Surfex Surface Sanitizer <span>· 500ML</span></figcaption>");
+  });
+  it("tracks catalogue name and pack changes", async () => {
+    const data = catalogue();
+    data.products[0] = { ...data.products[0], family: "Fixture sanitizer", packSize: "TEST PACK" };
+    const html = await home(resolveContent(null, locale), data, locale);
+    expect(html).toContain("<figcaption>Surfex Fixture sanitizer <span>· TEST PACK</span></figcaption>");
+  });
+  it("renders no caption when EP18-A07 is missing", async () => {
+    const html = await home(resolveContent(null, locale), { ...catalogue(), products: [] }, locale);
+    expect(html).not.toContain("<figcaption>");
+    expect(html).not.toContain('class="showroom-surfex"');
+  });
+  it("renders no fallback caption without caption data", () => {
+    const html = renderToStaticMarkup(React.createElement(surfexStory.SurfexStory, { locale, slug: "fixture" }));
+    expect(html).not.toContain("<figcaption>");
   });
 });
