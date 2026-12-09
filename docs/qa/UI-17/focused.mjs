@@ -52,7 +52,7 @@ try{
   const {ctx,page}=await context(width,"sw",false,motion);
   const cart=page.locator('[data-qa-anchor=cart]');
   await cart.click();await page.waitForTimeout(450);
-  for(let i=0;i<8;i++){await page.keyboard.press("Tab");const inside=await page.locator("dialog").evaluate(el=>el.contains(document.activeElement));if(!baseline)assert.ok(inside);}
+  let focusTrap=true; for(let i=0;i<8;i++){await page.keyboard.press("Tab");const inside=await page.locator("dialog").evaluate(el=>el.contains(document.activeElement));focusTrap &&= inside;if(!baseline)assert.ok(inside);}
   await trace(page,"Escape sw "+width+" "+motion,()=>page.keyboard.press("Escape"),"escape");
   await page.waitForFunction(()=>!document.querySelector("dialog[open]"));
   assert.ok(await cart.evaluate(el=>el===document.activeElement));
@@ -67,7 +67,7 @@ try{
   await page.locator(".slide-over-backdrop").click({position:{x:12,y:400}});
   await page.waitForFunction(()=>!document.querySelector("dialog[open]"));
   assert.ok(await cart.evaluate(el=>el===document.activeElement));
-  result.close.push({width,motion,escape:true,button:true,backdrop:true,focusTrap:true,focusReturn:true});
+  result.close.push({width,motion,escape:true,button:true,backdrop:true,focusTrap,focusReturn:true});
   await page.goto("http://localhost:3015/sw/shop");
   await page.getByRole("button",{name:/^Weka .* kikapuni$/}).first().click();
   await trace(page,"reduce to zero sw "+width+" "+motion,()=>page.getByRole("button",{name:/^Punguza idadi/}).first().click(),"quantity");

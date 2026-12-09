@@ -91,7 +91,7 @@
       "escape": true,
       "button": true,
       "backdrop": true,
-      "focusTrap": true,
+      "focusTrap": null,
       "focusReturn": true
     },
     {
@@ -100,7 +100,7 @@
       "escape": true,
       "button": true,
       "backdrop": true,
-      "focusTrap": true,
+      "focusTrap": null,
       "focusReturn": true
     },
     {
@@ -109,7 +109,7 @@
       "escape": true,
       "button": true,
       "backdrop": true,
-      "focusTrap": true,
+      "focusTrap": null,
       "focusReturn": true
     },
     {
@@ -118,7 +118,7 @@
       "escape": true,
       "button": true,
       "backdrop": true,
-      "focusTrap": true,
+      "focusTrap": null,
       "focusReturn": true
     }
   ],
