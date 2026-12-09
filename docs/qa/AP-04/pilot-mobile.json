@@ -1,0 +1,2556 @@
+{
+  "phase": "pilot",
+  "profile": "mobile",
+  "revision": "92b4f6d0b46114ef49993b296b6bc6155a92e810",
+  "chromium": "153.0.8010.12",
+  "preset": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "deviceScaleFactor": 3,
+    "isMobile": true,
+    "hasTouch": true
+  },
+  "network": {
+    "offline": false,
+    "latency": 150,
+    "downloadThroughput": 200000,
+    "uploadThroughput": 93750
+  },
+  "cpu": 4,
+  "webVitals": "5.1.0",
+  "cases": [
+    {
+      "run": 1,
+      "locale": "en",
+      "name": "home",
+      "url": "/",
+      "status": 200,
+      "loadEnd": 6187.9000000059605,
+      "lcp": 2996,
+      "cls": 0.0010925267764736778,
+      "inp": 96,
+      "blocking": 491,
+      "headerReady": 3419.6000000089407,
+      "jsBytes": 233420,
+      "imageBytes": 461005,
+      "initialJsBytes": 195476,
+      "initialImageBytes": 461005,
+      "scrollLongTasks": 0,
+      "scrollBlocking": 0,
+      "frameP95": 16.799999999999272,
+      "errors": [],
+      "forbidden": [],
+      "resources": [
+        {
+          "url": "/",
+          "type": "Document",
+          "mime": "text/html",
+          "status": 200,
+          "bytes": 42063
+        },
+        {
+          "url": "/showroom/showroom-panorama.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 105170
+        },
+        {
+          "url": "/showroom/multix-5l.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 41048
+        },
+        {
+          "url": "/showroom/softi-500ml.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 39068
+        },
+        {
+          "url": "/showroom/ozone-15l.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 42818
+        },
+        {
+          "url": "/_next/static/css/ccf724c5f6447d48.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 16512
+        },
+        {
+          "url": "/_next/static/css/d55975e719811649.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2249
+        },
+        {
+          "url": "/_next/static/css/76a8eea20a58864d.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 8438
+        },
+        {
+          "url": "/_next/static/css/c4233c8397bd3879.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2306
+        },
+        {
+          "url": "/showroom/surfex-poster.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 63408
+        },
+        {
+          "url": "/_next/static/chunks/webpack-066e9a54dd2e4b4f.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 3015
+        },
+        {
+          "url": "image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJMYXllcl8xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiIHk9IjBweCIKCSB2aWV3Qm94PSIwIDAgMjQgMjQiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDI1NSAyNTU7IiB4bWw6c3BhY2U9InByZXNlcnZlIiBmaWxsPSJXaW5kb3ciPgo8Zz4KCTxjaXJjbGUgY3g9IjEyIiBjeT0iNiIgcj0iMiIvPgoJPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMiIvPgoJPGNpcmNsZSBjeD0iMTIiIGN5PSIxOCIgcj0iMiIvPgo8L2c+Cjwvc3ZnPgo=",
+          "type": "Image",
+          "mime": "image/svg+xml",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "url": "image/svg+xml;base64,PHN2ZyBmaWxsPSJXaW5kb3ciIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogICAgPHBhdGggZD0iTTggNXYxNGwxMS03eiIvPgogICAgPHBhdGggZD0iTTAgMGgyNHYyNEgweiIgZmlsbD0ibm9uZSIvPgo8L3N2Zz4K",
+          "type": "Image",
+          "mime": "image/svg+xml",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "url": "image/svg+xml;base64,PHN2ZyBmaWxsPSJXaW5kb3ciIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogICAgPHBhdGggZD0iTTE2LjUgMTJjMC0xLjc3LTEuMDItMy4yOS0yLjUtNC4wM3YyLjIxbDIuNDUgMi40NWMuMDMtLjIuMDUtLjQxLjA1LS42M3ptMi41IDBjMCAuOTQtLjIgMS44Mi0uNTQgMi42NGwxLjUxIDEuNTFDMjAuNjMgMTQuOTEgMjEgMTMuNSAyMSAxMmMwLTQuMjgtMi45OS03Ljg2LTctOC43N3YyLjA2YzIuODkuODYgNSAzLjU0IDUgNi43MXpNNC4yNyAzTDMgNC4yNyA3LjczIDlIM3Y2aDRsNSA1di02LjczbDQuMjUgNC4yNWMtLjY3LjUyLTEuNDIuOTMtMi4yNSAxLjE4djIuMDZjMS4zOC0uMzEgMi42My0uOTUgMy42OS0xLjgxTDE5LjczIDIxIDIxIDE5LjczbC05LTlMNC4yNyAzek0xMiA0TDkuOTEgNi4wOSAxMiA4LjE4VjR6Ii8+CiAgICA8cGF0aCBkPSJNMCAwaDI0djI0SDB6IiBmaWxsPSJub25lIi8+Cjwvc3ZnPgo=",
+          "type": "Image",
+          "mime": "image/svg+xml",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "url": "image/svg+xml;base64,PHN2ZyBmaWxsPSJXaW5kb3ciIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogICAgPHBhdGggZD0iTTAgMGgyNHYyNEgweiIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTcgMTRINXY1aDV2LTJIN3YtM3ptLTItNGgyVjdoM1Y1SDV2NXptMTIgN2gtM3YyaDV2LTVoLTJ2M3pNMTQgNXYyaDN2M2gyVjVoLTV6Ii8+Cjwvc3ZnPgo=",
+          "type": "Image",
+          "mime": "image/svg+xml",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "url": "/showroom/manrope.woff2",
+          "type": "Font",
+          "mime": "font/woff2",
+          "status": 200,
+          "bytes": 25894
+        },
+        {
+          "url": "/showroom/jojo-usafi.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 9967
+        },
+        {
+          "url": "/showroom/archivo.woff2",
+          "type": "Font",
+          "mime": "font/woff2",
+          "status": 200,
+          "bytes": 35986
+        },
+        {
+          "url": "/_next/static/chunks/main-app-2845cbfdbe4f6e7d.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1650
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/loading-9628d8517b191441.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 2950
+        },
+        {
+          "url": "/_next/static/chunks/1255-623a1bc706ecd6cc.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 47414
+        },
+        {
+          "url": "/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 55577
+        },
+        {
+          "url": "/_next/static/chunks/2619-04bc32f026a0d946.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 4578
+        },
+        {
+          "url": "/_next/static/chunks/1356-eace4b7614bdb664.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 6394
+        },
+        {
+          "url": "/_next/static/chunks/app/global-error-f7199b69062e22d9.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 7123
+        },
+        {
+          "url": "/_next/static/chunks/3220-77ab0bd9c317300b.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 12981
+        },
+        {
+          "url": "/_next/static/chunks/4240-4fd93344c69ab855.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 5210
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/page-aa2b96263e0dd6bd.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1281
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/layout-4a7f492b9b671224.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1287
+        },
+        {
+          "url": "/_next/static/chunks/9437-95d4af502a942525.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 15848
+        },
+        {
+          "url": "/_next/static/chunks/4473-a12f1028c55451c0.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 11574
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/error-e35a4fbc7d82dd7a.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1484
+        },
+        {
+          "url": "/_next/static/chunks/4000-aa2dac6c6127c945.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 6819
+        },
+        {
+          "url": "/_next/static/chunks/8826-8e855740c8ddf42a.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 5509
+        },
+        {
+          "url": "/showroom/multix.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 9869
+        },
+        {
+          "url": "/showroom/chap-chap.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 12626
+        },
+        {
+          "url": "/showroom/ozone.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 11188
+        },
+        {
+          "url": "/showroom/tashu-15l.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 31320
+        },
+        {
+          "url": "/showroom/chap-chap-750ml.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 45992
+        },
+        {
+          "url": "/showroom/quack-750ml.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 41012
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/not-found-d0bd0579dac6fa52.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1631
+        },
+        {
+          "url": "/showroom/tashu.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 7519
+        },
+        {
+          "url": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20405
+        },
+        {
+          "url": "/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20679
+        },
+        {
+          "url": "/product/softi-handwash-aloevera-500ml",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20372
+        },
+        {
+          "url": "/shop",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 1299
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/product/%5Bslug%5D/page-66569911bd596011.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 3151
+        },
+        {
+          "url": "/product/surfex-surface-sanitizer-500ml",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20103
+        },
+        {
+          "url": "/checkout",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 17473
+        },
+        {
+          "url": "/_next/static/css/5be482936fdd2cf6.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2322
+        },
+        {
+          "url": "/_next/static/chunks/app/(en)/(browse)/checkout/page-b6ceb5eb632c6bce.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1280
+        },
+        {
+          "url": "/_next/static/chunks/4087-630cf23990f0c051.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 12242
+        },
+        {
+          "url": "/_next/static/chunks/9191-3fd45317c722f8ed.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 24422
+        }
+      ],
+      "diagnostics": {
+        "metrics": {
+          "vitals": {
+            "FCP": {
+              "value": 1196,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "LCP": {
+              "value": 2996,
+              "rating": "needs-improvement",
+              "element": null,
+              "url": "http://localhost:3016/showroom/showroom-panorama.webp"
+            },
+            "CLS": {
+              "value": 0.0010925267764736778,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "INP": {
+              "value": 96,
+              "rating": "good",
+              "element": "svg.h-5.w-5",
+              "url": null
+            }
+          },
+          "longTasks": [
+            {
+              "start": 1066.9000000059605,
+              "duration": 113
+            },
+            {
+              "start": 1493.9000000059605,
+              "duration": 284
+            },
+            {
+              "start": 2143.5,
+              "duration": 90
+            },
+            {
+              "start": 2548.4000000059605,
+              "duration": 55
+            },
+            {
+              "start": 2993.7000000029802,
+              "duration": 109
+            },
+            {
+              "start": 3462.1000000089407,
+              "duration": 203
+            },
+            {
+              "start": 6274.800000011921,
+              "duration": 67
+            }
+          ],
+          "shifts": [
+            {
+              "start": 2609.7000000029802,
+              "value": 0.0010925267764736778,
+              "sources": [
+                {
+                  "previous": {
+                    "x": 17,
+                    "y": 166.84375,
+                    "width": 356,
+                    "height": 43,
+                    "top": 166.84375,
+                    "right": 373,
+                    "bottom": 209.84375,
+                    "left": 17
+                  },
+                  "current": {
+                    "x": 17,
+                    "y": 172.84375,
+                    "width": 356,
+                    "height": 43,
+                    "top": 172.84375,
+                    "right": 373,
+                    "bottom": 215.84375,
+                    "left": 17
+                  }
+                },
+                {
+                  "previous": {
+                    "x": 17,
+                    "y": 204.84375,
+                    "width": 356,
+                    "height": 43,
+                    "top": 204.84375,
+                    "right": 373,
+                    "bottom": 247.84375,
+                    "left": 17
+                  },
+                  "current": {
+                    "x": 17,
+                    "y": 210.84375,
+                    "width": 356,
+                    "height": 43,
+                    "top": 210.84375,
+                    "right": 373,
+                    "bottom": 253.84375,
+                    "left": 17
+                  }
+                },
+                {
+                  "previous": {
+                    "x": 17,
+                    "y": 242.84375,
+                    "width": 356,
+                    "height": 43,
+                    "top": 242.84375,
+                    "right": 373,
+                    "bottom": 285.84375,
+                    "left": 17
+                  },
+                  "current": {
+                    "x": 17,
+                    "y": 248.84375,
+                    "width": 356,
+                    "height": 43,
+                    "top": 248.84375,
+                    "right": 373,
+                    "bottom": 291.84375,
+                    "left": 17
+                  }
+                },
+                {
+                  "previous": {
+                    "x": 33,
+                    "y": 619.71875,
+                    "width": 223.921875,
+                    "height": 14,
+                    "top": 619.71875,
+                    "right": 256.921875,
+                    "bottom": 633.71875,
+                    "left": 33
+                  },
+                  "current": {
+                    "x": 33,
+                    "y": 619.71875,
+                    "width": 227.34375,
+                    "height": 14,
+                    "top": 619.71875,
+                    "right": 260.34375,
+                    "bottom": 633.71875,
+                    "left": 33
+                  }
+                },
+                {
+                  "previous": {
+                    "x": 57,
+                    "y": 59,
+                    "width": 91.90625,
+                    "height": 17,
+                    "top": 59,
+                    "right": 148.90625,
+                    "bottom": 76,
+                    "left": 57
+                  },
+                  "current": {
+                    "x": 58,
+                    "y": 59,
+                    "width": 97.109375,
+                    "height": 17,
+                    "top": 59,
+                    "right": 155.109375,
+                    "bottom": 76,
+                    "left": 58
+                  }
+                }
+              ]
+            }
+          ],
+          "headerReady": 3419.6000000089407
+        },
+        "images": [
+          {
+            "src": "/showroom/jojo-usafi.webp",
+            "natural": [
+              170,
+              170
+            ],
+            "box": [
+              35,
+              35
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/showroom-panorama.webp",
+            "natural": [
+              2172,
+              724
+            ],
+            "box": [
+              858,
+              286
+            ],
+            "dimensions": false,
+            "loading": "auto"
+          },
+          {
+            "src": "/showroom/multix-5l.webp",
+            "natural": [
+              365,
+              584
+            ],
+            "box": [
+              67,
+              108
+            ],
+            "dimensions": true,
+            "loading": "auto"
+          },
+          {
+            "src": "/showroom/ozone-15l.webp",
+            "natural": [
+              298,
+              690
+            ],
+            "box": [
+              38,
+              88
+            ],
+            "dimensions": true,
+            "loading": "auto"
+          },
+          {
+            "src": "/showroom/softi-500ml.webp",
+            "natural": [
+              293,
+              690
+            ],
+            "box": [
+              28,
+              65
+            ],
+            "dimensions": true,
+            "loading": "auto"
+          },
+          {
+            "src": "/showroom/multix.webp",
+            "natural": [
+              230,
+              89
+            ],
+            "box": [
+              88,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap.webp",
+            "natural": [
+              180,
+              145
+            ],
+            "box": [
+              60,
+              48
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone.webp",
+            "natural": [
+              230,
+              93
+            ],
+            "box": [
+              84,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu.webp",
+            "natural": [
+              230,
+              80
+            ],
+            "box": [
+              92,
+              32
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/multix.webp",
+            "natural": [
+              230,
+              89
+            ],
+            "box": [
+              88,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap.webp",
+            "natural": [
+              180,
+              145
+            ],
+            "box": [
+              60,
+              48
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone.webp",
+            "natural": [
+              230,
+              93
+            ],
+            "box": [
+              84,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu.webp",
+            "natural": [
+              230,
+              80
+            ],
+            "box": [
+              92,
+              32
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/multix.webp",
+            "natural": [
+              230,
+              89
+            ],
+            "box": [
+              88,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap.webp",
+            "natural": [
+              180,
+              145
+            ],
+            "box": [
+              60,
+              48
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone.webp",
+            "natural": [
+              230,
+              93
+            ],
+            "box": [
+              84,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu.webp",
+            "natural": [
+              230,
+              80
+            ],
+            "box": [
+              92,
+              32
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/multix.webp",
+            "natural": [
+              230,
+              89
+            ],
+            "box": [
+              88,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap.webp",
+            "natural": [
+              180,
+              145
+            ],
+            "box": [
+              60,
+              48
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone.webp",
+            "natural": [
+              230,
+              93
+            ],
+            "box": [
+              84,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu.webp",
+            "natural": [
+              230,
+              80
+            ],
+            "box": [
+              92,
+              32
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/multix.webp",
+            "natural": [
+              230,
+              89
+            ],
+            "box": [
+              88,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap.webp",
+            "natural": [
+              180,
+              145
+            ],
+            "box": [
+              60,
+              48
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone.webp",
+            "natural": [
+              230,
+              93
+            ],
+            "box": [
+              84,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu.webp",
+            "natural": [
+              230,
+              80
+            ],
+            "box": [
+              92,
+              32
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/multix.webp",
+            "natural": [
+              230,
+              89
+            ],
+            "box": [
+              88,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap.webp",
+            "natural": [
+              180,
+              145
+            ],
+            "box": [
+              60,
+              48
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone.webp",
+            "natural": [
+              230,
+              93
+            ],
+            "box": [
+              84,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu.webp",
+            "natural": [
+              230,
+              80
+            ],
+            "box": [
+              92,
+              32
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/multix.webp",
+            "natural": [
+              230,
+              89
+            ],
+            "box": [
+              88,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap.webp",
+            "natural": [
+              180,
+              145
+            ],
+            "box": [
+              60,
+              48
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone.webp",
+            "natural": [
+              230,
+              93
+            ],
+            "box": [
+              84,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu.webp",
+            "natural": [
+              230,
+              80
+            ],
+            "box": [
+              92,
+              32
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone-15l.webp",
+            "natural": [
+              298,
+              690
+            ],
+            "box": [
+              62,
+              142
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu-15l.webp",
+            "natural": [
+              298,
+              690
+            ],
+            "box": [
+              66,
+              155
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap-750ml.webp",
+            "natural": [
+              237,
+              690
+            ],
+            "box": [
+              38,
+              110
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/quack-750ml.webp",
+            "natural": [
+              272,
+              690
+            ],
+            "box": [
+              43,
+              110
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/multix-5l.webp",
+            "natural": [
+              365,
+              584
+            ],
+            "box": [
+              63,
+              101
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/softi-500ml.webp",
+            "natural": [
+              293,
+              690
+            ],
+            "box": [
+              47,
+              110
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/multix-5l.webp",
+            "natural": [
+              365,
+              584
+            ],
+            "box": [
+              188,
+              168
+            ],
+            "dimensions": false,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone-15l.webp",
+            "natural": [
+              298,
+              690
+            ],
+            "box": [
+              188,
+              168
+            ],
+            "dimensions": false,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/softi-500ml.webp",
+            "natural": [
+              293,
+              690
+            ],
+            "box": [
+              188,
+              168
+            ],
+            "dimensions": false,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap-750ml.webp",
+            "natural": [
+              237,
+              690
+            ],
+            "box": [
+              188,
+              168
+            ],
+            "dimensions": false,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/quack-750ml.webp",
+            "natural": [
+              272,
+              690
+            ],
+            "box": [
+              188,
+              168
+            ],
+            "dimensions": false,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu-15l.webp",
+            "natural": [
+              298,
+              690
+            ],
+            "box": [
+              188,
+              168
+            ],
+            "dimensions": false,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone-15l.webp",
+            "natural": [
+              298,
+              690
+            ],
+            "box": [
+              22,
+              52
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/jojo-usafi.webp",
+            "natural": [
+              170,
+              170
+            ],
+            "box": [
+              35,
+              35
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          }
+        ],
+        "animated": [
+          {
+            "target": "fade-in text-center text-[11px] font-bold tracking-wide sm:hidden",
+            "properties": [
+              "opacity"
+            ]
+          },
+          {
+            "target": "showroom-bubble showroom-bubble-one",
+            "properties": [
+              "translate"
+            ]
+          },
+          {
+            "target": "showroom-bubble showroom-bubble-two",
+            "properties": [
+              "translate"
+            ]
+          },
+          {
+            "target": "showroom-bubble showroom-bubble-three",
+            "properties": [
+              "translate"
+            ]
+          },
+          {
+            "target": "showroom-bubble showroom-bubble-four",
+            "properties": [
+              "translate"
+            ]
+          },
+          {
+            "target": "",
+            "properties": [
+              "opacity",
+              "transform"
+            ]
+          },
+          {
+            "target": "showroom-hero-lede",
+            "properties": [
+              "opacity",
+              "transform"
+            ]
+          },
+          {
+            "target": "showroom-actions",
+            "properties": [
+              "opacity",
+              "transform"
+            ]
+          }
+        ],
+        "paints": [
+          {
+            "name": "first-paint",
+            "start": 1196
+          },
+          {
+            "name": "first-contentful-paint",
+            "start": 1196
+          }
+        ],
+        "fonts": [
+          {
+            "name": "/showroom/manrope.woff2",
+            "start": 1082.1000000089407,
+            "end": 2137.6000000089407
+          },
+          {
+            "name": "/showroom/archivo.woff2",
+            "start": 1082.5,
+            "end": 2542
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "run": 1,
+      "locale": "sw",
+      "name": "home",
+      "url": "/",
+      "status": 200,
+      "loadEnd": 6230.20000000298,
+      "lcp": 3036,
+      "cls": 0.0010925267764736778,
+      "inp": 152,
+      "blocking": 585,
+      "headerReady": 3621.2000000029802,
+      "jsBytes": 233426,
+      "imageBytes": 461005,
+      "initialJsBytes": 195482,
+      "initialImageBytes": 461005,
+      "scrollLongTasks": 0,
+      "scrollBlocking": 0,
+      "frameP95": 16.700000000000728,
+      "errors": [],
+      "forbidden": [],
+      "resources": [
+        {
+          "url": "/sw",
+          "type": "Document",
+          "mime": "text/html",
+          "status": 200,
+          "bytes": 42206
+        },
+        {
+          "url": "/showroom/ozone-15l.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 42818
+        },
+        {
+          "url": "/showroom/showroom-panorama.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 105170
+        },
+        {
+          "url": "/showroom/multix-5l.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 41048
+        },
+        {
+          "url": "/_next/static/css/d55975e719811649.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2249
+        },
+        {
+          "url": "/_next/static/css/ccf724c5f6447d48.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 16512
+        },
+        {
+          "url": "/_next/static/css/c4233c8397bd3879.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2306
+        },
+        {
+          "url": "/_next/static/css/76a8eea20a58864d.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 8438
+        },
+        {
+          "url": "/showroom/softi-500ml.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 39068
+        },
+        {
+          "url": "/showroom/surfex-poster.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 63408
+        },
+        {
+          "url": "/_next/static/chunks/webpack-066e9a54dd2e4b4f.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 3015
+        },
+        {
+          "url": "image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJMYXllcl8xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiIHk9IjBweCIKCSB2aWV3Qm94PSIwIDAgMjQgMjQiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDI1NSAyNTU7IiB4bWw6c3BhY2U9InByZXNlcnZlIiBmaWxsPSJXaW5kb3ciPgo8Zz4KCTxjaXJjbGUgY3g9IjEyIiBjeT0iNiIgcj0iMiIvPgoJPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMiIvPgoJPGNpcmNsZSBjeD0iMTIiIGN5PSIxOCIgcj0iMiIvPgo8L2c+Cjwvc3ZnPgo=",
+          "type": "Image",
+          "mime": "image/svg+xml",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "url": "image/svg+xml;base64,PHN2ZyBmaWxsPSJXaW5kb3ciIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogICAgPHBhdGggZD0iTTggNXYxNGwxMS03eiIvPgogICAgPHBhdGggZD0iTTAgMGgyNHYyNEgweiIgZmlsbD0ibm9uZSIvPgo8L3N2Zz4K",
+          "type": "Image",
+          "mime": "image/svg+xml",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "url": "image/svg+xml;base64,PHN2ZyBmaWxsPSJXaW5kb3ciIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogICAgPHBhdGggZD0iTTE2LjUgMTJjMC0xLjc3LTEuMDItMy4yOS0yLjUtNC4wM3YyLjIxbDIuNDUgMi40NWMuMDMtLjIuMDUtLjQxLjA1LS42M3ptMi41IDBjMCAuOTQtLjIgMS44Mi0uNTQgMi42NGwxLjUxIDEuNTFDMjAuNjMgMTQuOTEgMjEgMTMuNSAyMSAxMmMwLTQuMjgtMi45OS03Ljg2LTctOC43N3YyLjA2YzIuODkuODYgNSAzLjU0IDUgNi43MXpNNC4yNyAzTDMgNC4yNyA3LjczIDlIM3Y2aDRsNSA1di02LjczbDQuMjUgNC4yNWMtLjY3LjUyLTEuNDIuOTMtMi4yNSAxLjE4djIuMDZjMS4zOC0uMzEgMi42My0uOTUgMy42OS0xLjgxTDE5LjczIDIxIDIxIDE5LjczbC05LTlMNC4yNyAzek0xMiA0TDkuOTEgNi4wOSAxMiA4LjE4VjR6Ii8+CiAgICA8cGF0aCBkPSJNMCAwaDI0djI0SDB6IiBmaWxsPSJub25lIi8+Cjwvc3ZnPgo=",
+          "type": "Image",
+          "mime": "image/svg+xml",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "url": "image/svg+xml;base64,PHN2ZyBmaWxsPSJXaW5kb3ciIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogICAgPHBhdGggZD0iTTAgMGgyNHYyNEgweiIgZmlsbD0ibm9uZSIvPgogICAgPHBhdGggZD0iTTcgMTRINXY1aDV2LTJIN3YtM3ptLTItNGgyVjdoM1Y1SDV2NXptMTIgN2gtM3YyaDV2LTVoLTJ2M3pNMTQgNXYyaDN2M2gyVjVoLTV6Ii8+Cjwvc3ZnPgo=",
+          "type": "Image",
+          "mime": "image/svg+xml",
+          "status": 200,
+          "bytes": 0
+        },
+        {
+          "url": "/showroom/manrope.woff2",
+          "type": "Font",
+          "mime": "font/woff2",
+          "status": 200,
+          "bytes": 25894
+        },
+        {
+          "url": "/showroom/jojo-usafi.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 9967
+        },
+        {
+          "url": "/_next/static/chunks/main-app-2845cbfdbe4f6e7d.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1650
+        },
+        {
+          "url": "/showroom/archivo.woff2",
+          "type": "Font",
+          "mime": "font/woff2",
+          "status": 200,
+          "bytes": 35986
+        },
+        {
+          "url": "/_next/static/chunks/2619-04bc32f026a0d946.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 4578
+        },
+        {
+          "url": "/_next/static/chunks/1356-eace4b7614bdb664.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 6394
+        },
+        {
+          "url": "/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 55577
+        },
+        {
+          "url": "/_next/static/chunks/3220-77ab0bd9c317300b.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 12981
+        },
+        {
+          "url": "/_next/static/chunks/4000-aa2dac6c6127c945.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 6819
+        },
+        {
+          "url": "/_next/static/chunks/8826-8e855740c8ddf42a.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 5509
+        },
+        {
+          "url": "/_next/static/chunks/1255-623a1bc706ecd6cc.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 47414
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/error-2fd9ac9b6f1d8bb3.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1489
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/not-found-d0bd0579dac6fa52.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1631
+        },
+        {
+          "url": "/_next/static/chunks/app/global-error-f7199b69062e22d9.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 7123
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/page-8f90f333685bc190.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1282
+        },
+        {
+          "url": "/_next/static/chunks/4240-4fd93344c69ab855.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 5210
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/loading-9628d8517b191441.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 2950
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/layout-4a7f492b9b671224.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1287
+        },
+        {
+          "url": "/_next/static/chunks/9437-95d4af502a942525.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 15848
+        },
+        {
+          "url": "/showroom/multix.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 9869
+        },
+        {
+          "url": "/showroom/chap-chap.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 12626
+        },
+        {
+          "url": "/showroom/ozone.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 11188
+        },
+        {
+          "url": "/_next/static/chunks/4473-a12f1028c55451c0.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 11574
+        },
+        {
+          "url": "/showroom/tashu-15l.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 31320
+        },
+        {
+          "url": "/showroom/chap-chap-750ml.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 45992
+        },
+        {
+          "url": "/showroom/quack-750ml.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 41012
+        },
+        {
+          "url": "/showroom/tashu.webp",
+          "type": "Image",
+          "mime": "image/webp",
+          "status": 200,
+          "bytes": 7519
+        },
+        {
+          "url": "/sw/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 21040
+        },
+        {
+          "url": "/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20922
+        },
+        {
+          "url": "/sw/product/softi-handwash-aloevera-500ml",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20730
+        },
+        {
+          "url": "/sw/shop",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 1303
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/product/%5Bslug%5D/page-66569911bd596011.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 3151
+        },
+        {
+          "url": "/sw/product/surfex-surface-sanitizer-500ml",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 20378
+        },
+        {
+          "url": "/sw/checkout",
+          "type": "Fetch",
+          "mime": "text/x-component",
+          "status": 200,
+          "bytes": 17907
+        },
+        {
+          "url": "/_next/static/css/5be482936fdd2cf6.css",
+          "type": "Stylesheet",
+          "mime": "text/css",
+          "status": 200,
+          "bytes": 2322
+        },
+        {
+          "url": "/_next/static/chunks/app/(sw)/sw/(browse)/checkout/page-5c529ad5ba54a666.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 1280
+        },
+        {
+          "url": "/_next/static/chunks/4087-630cf23990f0c051.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 12242
+        },
+        {
+          "url": "/_next/static/chunks/9191-3fd45317c722f8ed.js",
+          "type": "Script",
+          "mime": "application/javascript",
+          "status": 200,
+          "bytes": 24422
+        }
+      ],
+      "diagnostics": {
+        "metrics": {
+          "vitals": {
+            "FCP": {
+              "value": 988,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "LCP": {
+              "value": 3036,
+              "rating": "needs-improvement",
+              "element": null,
+              "url": "http://localhost:3016/showroom/showroom-panorama.webp"
+            },
+            "CLS": {
+              "value": 0.0010925267764736778,
+              "rating": "good",
+              "element": null,
+              "url": null
+            },
+            "INP": {
+              "value": 152,
+              "rating": "good",
+              "element": "svg.h-5.w-5",
+              "url": null
+            }
+          },
+          "longTasks": [
+            {
+              "start": 823.7000000029802,
+              "duration": 144
+            },
+            {
+              "start": 1299.9000000059605,
+              "duration": 281
+            },
+            {
+              "start": 1951.4000000059605,
+              "duration": 128
+            },
+            {
+              "start": 2540.6000000089407,
+              "duration": 67
+            },
+            {
+              "start": 3159.300000011921,
+              "duration": 137
+            },
+            {
+              "start": 3666.4000000059605,
+              "duration": 222
+            },
+            {
+              "start": 6352.100000008941,
+              "duration": 117
+            },
+            {
+              "start": 8831.40000000596,
+              "duration": 50
+            }
+          ],
+          "shifts": [
+            {
+              "start": 2614.800000011921,
+              "value": 0.0010925267764736778,
+              "sources": [
+                {
+                  "previous": {
+                    "x": 17,
+                    "y": 166.84375,
+                    "width": 356,
+                    "height": 43,
+                    "top": 166.84375,
+                    "right": 373,
+                    "bottom": 209.84375,
+                    "left": 17
+                  },
+                  "current": {
+                    "x": 17,
+                    "y": 172.84375,
+                    "width": 356,
+                    "height": 43,
+                    "top": 172.84375,
+                    "right": 373,
+                    "bottom": 215.84375,
+                    "left": 17
+                  }
+                },
+                {
+                  "previous": {
+                    "x": 17,
+                    "y": 204.84375,
+                    "width": 356,
+                    "height": 43,
+                    "top": 204.84375,
+                    "right": 373,
+                    "bottom": 247.84375,
+                    "left": 17
+                  },
+                  "current": {
+                    "x": 17,
+                    "y": 210.84375,
+                    "width": 356,
+                    "height": 43,
+                    "top": 210.84375,
+                    "right": 373,
+                    "bottom": 253.84375,
+                    "left": 17
+                  }
+                },
+                {
+                  "previous": {
+                    "x": 17,
+                    "y": 242.84375,
+                    "width": 356,
+                    "height": 43,
+                    "top": 242.84375,
+                    "right": 373,
+                    "bottom": 285.84375,
+                    "left": 17
+                  },
+                  "current": {
+                    "x": 17,
+                    "y": 248.84375,
+                    "width": 356,
+                    "height": 43,
+                    "top": 248.84375,
+                    "right": 373,
+                    "bottom": 291.84375,
+                    "left": 17
+                  }
+                },
+                {
+                  "previous": {
+                    "x": 33,
+                    "y": 677.71875,
+                    "width": 223.921875,
+                    "height": 14,
+                    "top": 677.71875,
+                    "right": 256.921875,
+                    "bottom": 691.71875,
+                    "left": 33
+                  },
+                  "current": {
+                    "x": 33,
+                    "y": 677.71875,
+                    "width": 227.34375,
+                    "height": 14,
+                    "top": 677.71875,
+                    "right": 260.34375,
+                    "bottom": 691.71875,
+                    "left": 33
+                  }
+                },
+                {
+                  "previous": {
+                    "x": 57,
+                    "y": 59,
+                    "width": 91.90625,
+                    "height": 17,
+                    "top": 59,
+                    "right": 148.90625,
+                    "bottom": 76,
+                    "left": 57
+                  },
+                  "current": {
+                    "x": 58,
+                    "y": 59,
+                    "width": 97.109375,
+                    "height": 17,
+                    "top": 59,
+                    "right": 155.109375,
+                    "bottom": 76,
+                    "left": 58
+                  }
+                }
+              ]
+            }
+          ],
+          "headerReady": 3621.2000000029802
+        },
+        "images": [
+          {
+            "src": "/showroom/jojo-usafi.webp",
+            "natural": [
+              170,
+              170
+            ],
+            "box": [
+              35,
+              35
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/showroom-panorama.webp",
+            "natural": [
+              2172,
+              724
+            ],
+            "box": [
+              858,
+              286
+            ],
+            "dimensions": false,
+            "loading": "auto"
+          },
+          {
+            "src": "/showroom/multix-5l.webp",
+            "natural": [
+              365,
+              584
+            ],
+            "box": [
+              67,
+              108
+            ],
+            "dimensions": true,
+            "loading": "auto"
+          },
+          {
+            "src": "/showroom/ozone-15l.webp",
+            "natural": [
+              298,
+              690
+            ],
+            "box": [
+              38,
+              88
+            ],
+            "dimensions": true,
+            "loading": "auto"
+          },
+          {
+            "src": "/showroom/softi-500ml.webp",
+            "natural": [
+              293,
+              690
+            ],
+            "box": [
+              28,
+              65
+            ],
+            "dimensions": true,
+            "loading": "auto"
+          },
+          {
+            "src": "/showroom/multix.webp",
+            "natural": [
+              230,
+              89
+            ],
+            "box": [
+              88,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap.webp",
+            "natural": [
+              180,
+              145
+            ],
+            "box": [
+              60,
+              48
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone.webp",
+            "natural": [
+              230,
+              93
+            ],
+            "box": [
+              84,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu.webp",
+            "natural": [
+              230,
+              80
+            ],
+            "box": [
+              92,
+              32
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/multix.webp",
+            "natural": [
+              230,
+              89
+            ],
+            "box": [
+              88,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap.webp",
+            "natural": [
+              180,
+              145
+            ],
+            "box": [
+              60,
+              48
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone.webp",
+            "natural": [
+              230,
+              93
+            ],
+            "box": [
+              84,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu.webp",
+            "natural": [
+              230,
+              80
+            ],
+            "box": [
+              92,
+              32
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/multix.webp",
+            "natural": [
+              230,
+              89
+            ],
+            "box": [
+              88,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap.webp",
+            "natural": [
+              180,
+              145
+            ],
+            "box": [
+              60,
+              48
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone.webp",
+            "natural": [
+              230,
+              93
+            ],
+            "box": [
+              84,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu.webp",
+            "natural": [
+              230,
+              80
+            ],
+            "box": [
+              92,
+              32
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/multix.webp",
+            "natural": [
+              230,
+              89
+            ],
+            "box": [
+              88,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap.webp",
+            "natural": [
+              180,
+              145
+            ],
+            "box": [
+              60,
+              48
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone.webp",
+            "natural": [
+              230,
+              93
+            ],
+            "box": [
+              84,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu.webp",
+            "natural": [
+              230,
+              80
+            ],
+            "box": [
+              92,
+              32
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/multix.webp",
+            "natural": [
+              230,
+              89
+            ],
+            "box": [
+              88,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap.webp",
+            "natural": [
+              180,
+              145
+            ],
+            "box": [
+              60,
+              48
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone.webp",
+            "natural": [
+              230,
+              93
+            ],
+            "box": [
+              84,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu.webp",
+            "natural": [
+              230,
+              80
+            ],
+            "box": [
+              92,
+              32
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/multix.webp",
+            "natural": [
+              230,
+              89
+            ],
+            "box": [
+              88,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap.webp",
+            "natural": [
+              180,
+              145
+            ],
+            "box": [
+              60,
+              48
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone.webp",
+            "natural": [
+              230,
+              93
+            ],
+            "box": [
+              84,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu.webp",
+            "natural": [
+              230,
+              80
+            ],
+            "box": [
+              92,
+              32
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/multix.webp",
+            "natural": [
+              230,
+              89
+            ],
+            "box": [
+              88,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap.webp",
+            "natural": [
+              180,
+              145
+            ],
+            "box": [
+              60,
+              48
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone.webp",
+            "natural": [
+              230,
+              93
+            ],
+            "box": [
+              84,
+              34
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu.webp",
+            "natural": [
+              230,
+              80
+            ],
+            "box": [
+              92,
+              32
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone-15l.webp",
+            "natural": [
+              298,
+              690
+            ],
+            "box": [
+              62,
+              142
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu-15l.webp",
+            "natural": [
+              298,
+              690
+            ],
+            "box": [
+              66,
+              155
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap-750ml.webp",
+            "natural": [
+              237,
+              690
+            ],
+            "box": [
+              38,
+              110
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/quack-750ml.webp",
+            "natural": [
+              272,
+              690
+            ],
+            "box": [
+              43,
+              110
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/multix-5l.webp",
+            "natural": [
+              365,
+              584
+            ],
+            "box": [
+              63,
+              101
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/softi-500ml.webp",
+            "natural": [
+              293,
+              690
+            ],
+            "box": [
+              47,
+              110
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/multix-5l.webp",
+            "natural": [
+              365,
+              584
+            ],
+            "box": [
+              188,
+              168
+            ],
+            "dimensions": false,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone-15l.webp",
+            "natural": [
+              298,
+              690
+            ],
+            "box": [
+              188,
+              168
+            ],
+            "dimensions": false,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/softi-500ml.webp",
+            "natural": [
+              293,
+              690
+            ],
+            "box": [
+              188,
+              168
+            ],
+            "dimensions": false,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/chap-chap-750ml.webp",
+            "natural": [
+              237,
+              690
+            ],
+            "box": [
+              188,
+              168
+            ],
+            "dimensions": false,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/quack-750ml.webp",
+            "natural": [
+              272,
+              690
+            ],
+            "box": [
+              188,
+              168
+            ],
+            "dimensions": false,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/tashu-15l.webp",
+            "natural": [
+              298,
+              690
+            ],
+            "box": [
+              188,
+              168
+            ],
+            "dimensions": false,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/ozone-15l.webp",
+            "natural": [
+              298,
+              690
+            ],
+            "box": [
+              22,
+              52
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          },
+          {
+            "src": "/showroom/jojo-usafi.webp",
+            "natural": [
+              170,
+              170
+            ],
+            "box": [
+              35,
+              35
+            ],
+            "dimensions": true,
+            "loading": "lazy"
+          }
+        ],
+        "animated": [
+          {
+            "target": "fade-in text-center text-[11px] font-bold tracking-wide sm:hidden",
+            "properties": [
+              "opacity"
+            ]
+          },
+          {
+            "target": "showroom-bubble showroom-bubble-one",
+            "properties": [
+              "translate"
+            ]
+          },
+          {
+            "target": "showroom-bubble showroom-bubble-two",
+            "properties": [
+              "translate"
+            ]
+          },
+          {
+            "target": "showroom-bubble showroom-bubble-three",
+            "properties": [
+              "translate"
+            ]
+          },
+          {
+            "target": "showroom-bubble showroom-bubble-four",
+            "properties": [
+              "translate"
+            ]
+          },
+          {
+            "target": "",
+            "properties": [
+              "opacity",
+              "transform"
+            ]
+          },
+          {
+            "target": "showroom-hero-lede",
+            "properties": [
+              "opacity",
+              "transform"
+            ]
+          },
+          {
+            "target": "showroom-actions",
+            "properties": [
+              "opacity",
+              "transform"
+            ]
+          }
+        ],
+        "paints": [
+          {
+            "name": "first-paint",
+            "start": 988
+          },
+          {
+            "name": "first-contentful-paint",
+            "start": 988
+          }
+        ],
+        "fonts": [
+          {
+            "name": "/showroom/manrope.woff2",
+            "start": 842.8000000119209,
+            "end": 1944.5
+          },
+          {
+            "name": "/showroom/archivo.woff2",
+            "start": 843.2000000029802,
+            "end": 2535.7000000029802
+          }
+        ],
+        "overflow": false
+      }
+    }
+  ],
+  "complete": true
+}
