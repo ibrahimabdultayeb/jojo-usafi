@@ -31,13 +31,15 @@ export async function runMutationSession(name, work, {
   const binding = lease.binding ?? Object.freeze({ owner: lease.owner, projectRef: target.projectRef, runId: run.runId, marker: run.marker });
   await lifecycle.bind(binding);
   let ended = false;
+  let blocked = false;
   const session = Object.freeze({
     target,
     run,
     binding,
     client,
+    block() { blocked = true; },
     async beforeWrite() {
-      if (ended || !sessions.has(session)) throw new Error("BLOCKED: session.missing");
+      if (blocked || ended || !sessions.has(session)) throw new Error("BLOCKED: session.missing");
       const current = await verify();
       if (current.projectRef !== target.projectRef || current.appOrigin !== target.appOrigin) {
         throw new Error("BLOCKED: session.target-changed");

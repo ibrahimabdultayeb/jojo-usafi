@@ -4,6 +4,9 @@ import { runMutationSession } from "../../scripts/lib/gate-session.mjs";
 import { acquireProjectLease } from "../../scripts/lib/project-lease.mjs";
 import { backendLeaseLifecycle, inspectLeasePolicies } from "../../scripts/lib/backend-lease.mjs";
 import { provisionLeaseBucket } from "../../scripts/lib/provision-lease-bucket.mjs";
+import { randomUUID } from "node:crypto";
+import { ownedCleanupExecutor } from "../../scripts/lib/cleanup-executor.mjs";
+import { concreteFixtures } from "../../scripts/lib/concrete-fixtures.mjs";
 import { newFixtureRun } from "../../scripts/lib/run-fixtures.mjs";
 import { DEV_PROJECT_REF } from "../../scripts/lib/target-verify.mjs";
 const target = { projectRef: DEV_PROJECT_REF, appOrigin: "http://localhost:3003" };
@@ -120,3 +123,81 @@ test("provisioning checks policies before and after explicit 404 creation, never
   assert.equal(bucket, true); assert.equal(inspected, 2);
 });
 export { fake, target };
+
+
+function receipt(run, table = "customers") {
+  return { table, id: randomUUID(), column: table === "orders" ? "customer_note" : "notes", marker: run.marker, confirmed: true,
+    ...(table === "orders" ? { attemptKey: randomUUID() } : {}) };
+}
+function cleanupReply(request) {
+  return { projectRef: request.projectRef, runId: request.runId, count: request.receipts.length,
+    deleted: request.receipts.map(row => ({ table: row.table, id: row.id, count: 1 })) };
+}
+test("cleanup sends only imported Backend JSON contract, validates exact set and then ends/removes", async () => {
+  const f = fake();
+  f.rpcOverride.qa_owned_cleanup = ({ p }) => ({ data: cleanupReply(p) });
+  await runMutationSession("isolated", async session => {
+    const rows = [receipt(session.run), receipt(session.run, "delivery_zones")];
+    const cleanup = ownedCleanupExecutor(session);
+    assert.deepEqual(await cleanup(session.run, rows), { count: 2 });
+    await assert.rejects(cleanup(session.run, rows), /already-attempted/);
+  }, f.options);
+  assert.ok(f.calls.indexOf("qa_owned_cleanup") < f.calls.indexOf("qa_end_lease"));
+  assert.equal(f.held, false);
+});
+test("cleanup partial/duplicate/foreign/count/malformed/ambiguous replies retain lease and cannot retry", async () => {
+  const alterations = [
+    () => undefined, () => ({ error: {} }), () => { throw new Error("network"); },
+    r => ({ data: { ...r, count: 0 } }), r => ({ data: { ...r, projectRef: "wrong" } }),
+    r => ({ data: { ...r, runId: randomUUID() } }), r => ({ data: { ...r, deleted: [] } }),
+    r => ({ data: { ...r, deleted: [r.deleted[0], r.deleted[0]] } }),
+    r => ({ data: { ...r, deleted: r.deleted.map(x => ({ ...x, count: "1" })) } }),
+    r => ({ data: { ...r, deleted: r.deleted.map(x => ({ ...x, id: randomUUID() })) } }),
+  ];
+  for (const alter of alterations) {
+    const f = fake();
+    f.rpcOverride.qa_owned_cleanup = ({ p }) => alter(cleanupReply(p));
+    await assert.rejects(runMutationSession("isolated", async session => {
+      const rows = [receipt(session.run), receipt(session.run, "delivery_zones")];
+      const cleanup = ownedCleanupExecutor(session);
+      await assert.rejects(cleanup(session.run, rows), /unconfirmed/);
+      await assert.rejects(cleanup(session.run, rows), /already-attempted/);
+      // Even a caller swallowing the cleanup exception cannot end/release.
+    }, f.options), /session.missing/);
+    assert.ok(f.held); assert.equal(f.calls.filter(x => x === "qa_owned_cleanup").length, 1);
+    assert.ok(!f.calls.includes("qa_end_lease")); assert.ok(!f.calls.includes("remove"));
+  }
+});
+test("unconfirmed, cross-run, duplicate and order/child receipts are refused before cleanup RPC", async () => {
+  for (const make of [
+    run => [{ ...receipt(run), confirmed: false }],
+    run => [{ ...receipt(run), marker: "QA-RUN:" + randomUUID() }],
+    run => { const row = receipt(run); return [row, row]; },
+    run => [receipt(run, "orders")],
+    run => [{ ...receipt(run), table: "inventory_movements" }],
+  ]) {
+    const f = fake();
+    await assert.rejects(runMutationSession("isolated", async session => {
+      await ownedCleanupExecutor(session)(session.run, make(session.run));
+    }, f.options), /BLOCKED/);
+    assert.ok(f.held); assert.ok(!f.calls.includes("qa_owned_cleanup"));
+  }
+});
+test("concrete insert receipt requires exact ID/marker and never adopts an observed row", async () => {
+  for (const mode of ["exact", "id", "marker", "error"]) {
+    const f = fake();
+    f.from = () => ({ insert(row) { return { select() { return { async single() {
+      return mode === "error" ? { error: {} } : { data: { ...row, ...(mode === "id" ? { id: randomUUID() } : {}), ...(mode === "marker" ? { notes: "wrong" } : {}) } };
+    } }; } }; } });
+    await runMutationSession("isolated", async session => {
+      const fixtures = concreteFixtures(session, { client: f, cleanup: async () => {} });
+      if (mode === "exact") {
+        await fixtures.create("customers", {});
+        assert.equal(fixtures.receipts[0].confirmed, true);
+      } else {
+        await assert.rejects(fixtures.create("customers", {}), /receipt-unconfirmed|insert-refused/);
+        assert.equal(fixtures.receipts.length, 0);
+      }
+    }, f.options);
+  }
+});

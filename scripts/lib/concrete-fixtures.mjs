@@ -1,7 +1,6 @@
 import { randomUUID, randomBytes } from "node:crypto";
 import { assertMutationSession } from "./gate-session.mjs";
 import { serviceClientFor } from "./service-client.mjs";
-import { newFixtureRun } from "./run-fixtures.mjs";
 import { fixtureCheckoutIntent, fixturePlacedOrderSchema } from "./checkout-attempt-contract.mjs";
 import { ownedCleanupExecutor } from "./cleanup-executor.mjs";
 const fail = code => { throw new Error("BLOCKED: fixture." + code); };
@@ -10,10 +9,11 @@ const columns = { products: "sku", customers: "notes", delivery_zones: "notes" }
 /** Concrete HTTP adapters. Not registered by any live gate until Backend review. */
 export function concreteFixtures(session, {
   env = process.env, client = serviceClientFor(session.target, env),
-  run = newFixtureRun(), orderJournal,
-  cleanup = ownedCleanupExecutor(session),
+  run = session.run, orderJournal,
+  cleanup = ownedCleanupExecutor(session, client),
 } = {}) {
   assertMutationSession(session);
+  if (run.runId !== session.run.runId || run.marker !== session.run.marker) fail("run-mismatch");
   const receipts = [];
   const rows = new Map();
   const authIds = new Set();
@@ -29,7 +29,7 @@ export function concreteFixtures(session, {
     if (!uuid.test(data?.id ?? "") || data[column] !== marker) {
       uncertain = true; fail("receipt-unconfirmed; retain lease");
     }
-    const receipt = Object.freeze({ table, id: data.id, column, marker });
+    const receipt = Object.freeze({ table, id: data.id, column, marker, confirmed: true });
     receipts.push(receipt);
     rows.set(table + ":" + data.id, structuredClone(data));
     return structuredClone(data);
@@ -90,7 +90,7 @@ export function concreteFixtures(session, {
       }
       if (!previous) {
         receipts.push(Object.freeze({
-          table: "orders", id: data.order_id, column: "customer_note", marker: run.marker,
+          table: "orders", id: data.order_id, column: "customer_note", marker: run.marker, confirmed: true,
           ...creation,
         }));
       }
