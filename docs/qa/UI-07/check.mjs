@@ -5,6 +5,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 const browser=await chromium.launch({headless:true});
 const root=path.resolve("docs/qa/UI-07");
+const evidence=path.resolve(process.env.UI07_EVIDENCE_DIR || "docs/qa/UI-07");
+fs.mkdirSync(evidence,{recursive:true});
 const url=pathToFileURL(path.join(root,"render/index.html")).href;
 const key="jojo.checkout-attempt.v1";
 const results=[];
@@ -38,7 +40,7 @@ async function returned(page) {
   assert.equal(await page.evaluate(()=>sessionStorage.getItem("mock.cleared")),"yes");
 }
 async function image(page,name) {
-  const file=path.join(root,name+".jpg");
+  const file=path.join(evidence,name+".jpg");
   // Capture the relevant screen, not a long form containing unrelated draft sections.
   await page.screenshot({path:file,type:"jpeg",quality:70,fullPage:false});
   assert.ok(fs.statSync(file).size<150000);
@@ -51,6 +53,27 @@ async function finish(test,name,locale) {
 }
 try {
 for(const locale of ["en","sw"]) {
+  for(const [mode,code,uncertain] of [
+    ["lost","CHECKOUT_UNCERTAIN",true], ["invalid","ATTEMPT_KEY_INVALID",true],
+    ["conflict","ATTEMPT_CONFLICT",true], ["validation","VALIDATION_ERROR",false],
+    ["rejected","CHECKOUT_REJECTED",false],
+  ]) {
+    const test=await open(locale),{page}=test;
+    await fill(page);await page.evaluate(mode=>{window.ui07.mode=mode;},mode);
+    await place(page).click();
+    const feedback=page.locator('form div[tabindex="-1"]');
+    await feedback.waitFor();
+    const failed=locale==="en"?"We could not complete that order":"Hatukuweza kukamilisha agizo hilo";
+    const neutral=locale==="en"?"Your order needs checking":"Agizo lako linahitaji kukaguliwa";
+    assert.equal(await feedback.locator("p").first().innerText(),uncertain?neutral:failed,code+" heading");
+    assert.equal(await feedback.getAttribute("role"),uncertain?"status":"alert",code+" role");
+    if(uncertain) assert.ok(!(await feedback.innerText()).includes(failed),code+" must not claim failure");
+    if(code==="CHECKOUT_UNCERTAIN") {
+      await feedback.scrollIntoViewIfNeeded();
+      await image(page,"uncertain-"+locale);
+    }
+    await finish(test,"truthful heading and role: "+code,locale);
+  }
   // Commit without returning, double submission, refresh, empty basket and failed quote.
   {
     const test=await open(locale), {page}=test;
@@ -230,5 +253,6 @@ for(const locale of ["en","sw"]) {
     await finish(test,"recovery choices fit seven widths and accept keyboard focus",locale);
   }
 }
+fs.writeFileSync(path.join(evidence,"browser-results.json"),JSON.stringify(results,null,2)+"\n");
 console.log(JSON.stringify(results,null,2));
 } finally {await browser.close();}

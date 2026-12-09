@@ -244,6 +244,7 @@ export const sw: Dictionary = {
 
   checkout: {
     attempt: {
+  "needsCheckingTitle": "Agizo lako linahitaji kukaguliwa",
   "VALIDATION_ERROR": "Tafadhali kagua taarifa zako na ujaribu tena. Usiache agizo hili unapofanya marekebisho.",
   "CHECKOUT_REJECTED": "Ombi hili halikuweka agizo. Kagua kikapu chako na taarifa za usafirishaji, kisha ujaribu tena.",
   "ATTEMPT_CONFLICT": "Taarifa hizi hazilingani na agizo lako la awali. Rejesha agizo hilo, au chagua kuweka agizo jipya tofauti.",

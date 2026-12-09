@@ -233,6 +233,7 @@ export const en = {
 
   checkout: {
     attempt: {
+  "needsCheckingTitle": "Your order needs checking",
   "VALIDATION_ERROR": "Please check your details and try again. Keep this order open while you make corrections.",
   "CHECKOUT_REJECTED": "This request did not place an order. Review your basket and delivery details, then try again.",
   "ATTEMPT_CONFLICT": "These details do not match your original order. Recover that order, or choose to place a separate new order.",
