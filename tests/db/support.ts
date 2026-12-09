@@ -3,7 +3,7 @@
  *
  * These are not the domain unit tests. `npm run test` proves the business rules
  * as pure functions with no I/O; this suite proves that PostgreSQL, PostgREST
- * and Supabase Auth actually behave the way those rules assume �?" that the CHECK
+ * and Supabase Auth behave as assumed: the CHECK
  * constraints fire, the triggers refuse, the generated column computes and,
  * above all, that Row Level Security lets exactly the right caller through.
  *
@@ -56,7 +56,7 @@ const clientOptions = {
   auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
 } as const;
 
-/** The server. Bypasses Row Level Security entirely �?" used to build fixtures. */
+/** The server bypasses RLS; used only inside the verified fixture session. */
 export function serviceClient(): SupabaseClient<Database> {
   assertDevelopmentProject();
   return createClient<Database>(SUPABASE_URL(), SERVICE_KEY(), { ...clientOptions, global: { fetch: verifiedWorkerFetch() } });
@@ -75,7 +75,7 @@ export async function signIn(email: string): Promise<SupabaseClient<Database>> {
     email,
     password: testPassword(),
   });
-  if (error) throw new Error(`could not sign in as ${email}: ${error.message}`);
+  if (error) throw new Error("BLOCKED: credentials.sign-in");
   return client;
 }
 
@@ -99,7 +99,7 @@ export const PG = {
   uniqueViolation: "23505",
   notNull: "23502",
   foreignKey: "23503",
-  /** `raise ... using errcode = 'restrict_violation'` �?" the append-only and guard triggers. */
+  /** Append-only and guard triggers use restrict_violation. */
   restrictViolation: "23001",
   /** RLS refused an insert or update, or a column grant did. */
   insufficientPrivilege: "42501",
@@ -128,4 +128,3 @@ export function errorOf(result: { error: PostgrestErrorish | null }): PostgrestE
 export function isRefusedByTrigger(error: PostgrestErrorish): boolean {
   return error.code === PG.restrictViolation || error.code === "P0001";
 }
-

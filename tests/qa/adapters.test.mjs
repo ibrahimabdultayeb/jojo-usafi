@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
 import { spawn } from "node:child_process";
 import { runMutationSession } from "../../scripts/lib/gate-session.mjs";
@@ -199,4 +200,22 @@ test("worker capability checks same lease across a child process; missing, wrong
   await assert.rejects(workerFetch(descriptor, async () => { throw new Error("closed"); })("https://ignored.invalid"), /worker-refused/);
   assert.equal(apiCalls, 1);
   assert.equal(h.released, 1);
+});
+
+
+test("a real local redirect and a non-staging response fail before lease acquisition", async () => {
+  const server = createServer((req, res) => res.writeHead(302, { location: "/elsewhere" }).end());
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  const origin = "http://127.0.0.1:" + server.address().port;
+  const env = { APP_ENV: "staging", BASE_URL: origin, QA_APP_ORIGIN: origin, NEXT_PUBLIC_SUPABASE_URL: "https://" + DEV_PROJECT_REF + ".supabase.co" };
+  let leases = 0, writes = 0;
+  try {
+    for (const request of [fetch, async url => ({ ok: true, url, json: async () => ({ ...target, appOrigin: origin, appEnv: "production" }) })]) {
+      await assert.rejects(runMutationSession("fake", async () => { writes++; }, {
+        verify: () => verifyConfiguredTarget({ env, request }), readiness: () => {},
+        acquire: async () => { leases++; throw new Error("unexpected"); },
+      }), /server-binding/);
+    }
+    assert.equal(leases, 0); assert.equal(writes, 0);
+  } finally { await new Promise(resolve => server.close(resolve)); }
 });
