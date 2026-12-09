@@ -1,0 +1,74 @@
+[
+  {
+    "name": "square-800.jpeg",
+    "width": 800,
+    "height": 800,
+    "format": "jpeg",
+    "bytes": 38409,
+    "sha256": "9ce27005e79135e719d3cde15fece11e12b0b8c1b3de9b58d984d2e0e8ce47bf"
+  },
+  {
+    "name": "square-800.png",
+    "width": 800,
+    "height": 800,
+    "format": "png",
+    "bytes": 31804,
+    "sha256": "ee26fc85d1d6cba0f80186e515acd3d60d6be7364fa71997a05c0e206b72520c"
+  },
+  {
+    "name": "square-800.webp",
+    "width": 800,
+    "height": 800,
+    "format": "webp",
+    "bytes": 19476,
+    "sha256": "22701426f3087f2bbf348ff2e531617e3d8dcaa8d20d9e1a85441799ef2b21a5"
+  },
+  {
+    "name": "portrait-1500.jpeg",
+    "width": 1500,
+    "height": 2000,
+    "format": "jpeg",
+    "bytes": 107706,
+    "sha256": "cd79d7598cfa4e63787f04214e41fa506158028b1b0d9c40806c75e5e28ce785"
+  },
+  {
+    "name": "portrait-1500.png",
+    "width": 1500,
+    "height": 2000,
+    "format": "png",
+    "bytes": 77898,
+    "sha256": "0ec4321faa4a23ef1c539e0cbdda6d669eb9f42c408812af2ae16318385b54f3"
+  },
+  {
+    "name": "portrait-1500.webp",
+    "width": 1500,
+    "height": 2000,
+    "format": "webp",
+    "bytes": 44290,
+    "sha256": "ed96710409dd0f9401d8d1dbde81f2b29ccc53760e6491018a7103a12d68b5e1"
+  },
+  {
+    "name": "landscape-4000.jpeg",
+    "width": 4000,
+    "height": 3000,
+    "format": "jpeg",
+    "bytes": 276753,
+    "sha256": "9b68a8fba0ef0b7a1a622dbef98527aa65fe7c8f3fbbd610a7112852a0030af1"
+  },
+  {
+    "name": "landscape-4000.png",
+    "width": 4000,
+    "height": 3000,
+    "format": "png",
+    "bytes": 204089,
+    "sha256": "8fecb29ce5208506082b247321d3cff137e042394dacd7841eb77aef050c5a18"
+  },
+  {
+    "name": "landscape-4000.webp",
+    "width": 4000,
+    "height": 3000,
+    "format": "webp",
+    "bytes": 107260,
+    "sha256": "d06a7e36020bd8ec640b32aa67be15f31f354367e18ecc9c0208c18a6c0de999"
+  }
+]

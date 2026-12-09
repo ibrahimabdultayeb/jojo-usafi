@@ -149,7 +149,7 @@ function readWebp(bytes: Uint8Array): { width: number; height: number } | null {
 
   if (chunk === "VP8 ") {
     if (!startsWith(bytes, [0x9d, 0x01, 0x2a], 23)) return null;
-    return { width: be16(bytes, 27) & 0x3fff, height: be16(bytes, 29) & 0x3fff };
+    return { width: (bytes[26] + bytes[27] * 256) & 0x3fff, height: (bytes[28] + bytes[29] * 256) & 0x3fff };
   }
 
   if (chunk === "VP8L") {
