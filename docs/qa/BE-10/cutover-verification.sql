@@ -7,7 +7,7 @@ begin
   if exists (
     select 1 from pg_catalog.pg_proc p
     join pg_catalog.pg_namespace n on n.oid=p.pronamespace
-    where n.nspname='public' and p.proname='jojo_place_order'
+    where n.nspname='public' and p.proname ~ '^jojo_place_order$'
   ) then
     raise exception 'BLOCKED: public legacy placement function still exists';
   end if;

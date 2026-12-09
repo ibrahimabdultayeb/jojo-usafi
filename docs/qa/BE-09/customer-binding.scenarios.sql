@@ -64,16 +64,19 @@ begin
     raise exception 'FAIL: keyed collision changed customer or persisted attempt';
   end if;
 
-  -- 3. Legacy wrapper must fail identically (while expansion retains it).
-  rejected := false;
+  -- 3. A separate intended order must refuse the non-run customer's phone.
+  -- Isolated fixture represents a real customer; never use live customer data.
+  rejected := false; attempt := gen_random_uuid();
   begin
-    perform public.jojo_place_order(
-      intent->'items','BE09 changed fixture name',collision_phone,ctx->>'zoneSlug',
-      'BE09 isolated fixture address','cash_on_delivery',p_customer_note=>run_marker);
+    perform public.jojo_place_order_attempt(attempt,
+      intent || jsonb_build_object('phoneE164',collision_phone));
   exception when sqlstate 'JQ001' then rejected := true;
   end;
   select to_jsonb(c) into after_row from public.customers c where id=collision_id;
-  if not rejected or after_row is distinct from before_row then raise exception 'FAIL: legacy collision'; end if;
+  if not rejected or after_row is distinct from before_row
+     or exists(select 1 from jojo_private.checkout_attempts where attempt_key=attempt) then
+    raise exception 'FAIL: separate keyed collision changed customer or persisted attempt';
+  end if;
 
   -- 4. No precreated customer: attempted insertion is rolled back, never adopted.
   if exists(select 1 from public.customers where phone_e164=missing_phone) then

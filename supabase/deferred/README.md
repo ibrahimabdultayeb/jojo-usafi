@@ -4,7 +4,7 @@ Files here are NOT applied by any tool. Do not add this directory to migration
 discovery, rehearsal or deployment scripts. Active migrations live in
 supabase/migrations.
 
-## Checkout cutover: caller migration complete at source level (BE-10)
+## Checkout cutover: caller migration complete at source level (BE-10 / BE-11)
 
 | Former legacy caller | Migrated commit | Status |
 | --- | --- | --- |
@@ -15,14 +15,17 @@ supabase/migrations.
 | tests/db/13-operations.test.ts | 12e1069 | Shared keyed helper; existing BE-07 refusals retained |
 | tests/db/17-lifecycle-bypass.test.ts | 12e1069 | Shared keyed helper |
 | tests/db/18-checkout-attempts.test.ts scenario 10 | 12e1069 | Legacy invocation removed; explicit BLOCKED placeholder and documented catalog probe |
+| docs/qa/BE-09/customer-binding.scenarios.sql | BE-11 (this change) | Fresh keyed attempt; canonical run-marked intent; UNRUN |
 | scripts/lib/concrete-fixtures.mjs | 46d25e4 | Keyed RPC with canonical intent and durable attempt journal |
 | scripts/seed-dev-orders.mjs | 26ff998 | Keyed-only contract; no legacy path; live adapter remains refused |
 | scripts/verify-deployed-commerce.mjs | 403ec58 | Keyed-only contract; no legacy path; live adapter remains refused |
 
 The frontend keyed recovery source is merged (UI-07, including verification
 commit 9e78bf4); deployment is not claimed here. The unit guard
-src/lib/commerce/keyed-callers.test.ts scans ALL files in tests/, scripts/ and src/
-for legacy calls/quoted names, with no per-file exemption. Generated unquoted
+src/lib/commerce/keyed-callers.test.ts scans tests/, scripts/, src/,
+supabase/dev-only/ and docs/qa/**/*.sql for legacy calls/quoted names.
+Markdown prose, supabase/migrations/ and supabase/deferred/ are excluded.
+BE-11 adds authored SQL coverage, without individual caller exemptions. Generated unquoted
 schema type declarations are not callers and were not manually rewritten.
 Guard commits: 58c8eba and 38a6beb (equivalent QA regex compatibility fix).
 

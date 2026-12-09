@@ -130,3 +130,32 @@ Next useful action: Lead reviews these contracts and especially production
 exclusion, Storage metadata compatibility and conservative blocker scope. QA then
 integrates only reviewed adapters and durable journals. Order/ledger cleanup or
 an isolated target is STILL required before any shared commerce fixture run.
+
+## BE-11 follow-up - 9 December 2026
+
+Status: AUTHOR ONLY, ready for review. Base: 3ab213b on
+granular/jojo-backend-a8abb4; working tree was clean before edits.
+
+- customer-binding.scenarios.sql: scenario 3 now uses a fresh UUID and the
+  canonical keyed intent, retaining the run-marker note and collision phone.
+  It still requires rejection with the non-run customer unchanged, and now also
+  asserts that no failed checkout attempt persists. Replay alone reuses its key.
+  Scenario 6 retains its ordinary note to test ordinary returning customers.
+  There was no direct orders INSERT scenario in this file to preserve.
+- src/lib/commerce/keyed-callers.test.ts: recursively includes docs/qa/**/*.sql
+  and supabase/dev-only/. Markdown prose and migration/deferred SQL remain outside
+  the guard; no individual executable caller exemption was added.
+- docs/qa/BE-10/cutover-verification.sql: exact catalog-name equality expressed
+  as an anchored pattern to avoid a quoted callable-name false positive.
+  The absence assertion is unchanged; this is not a function invocation.
+- supabase/deferred/README.md: caller inventory and guard coverage updated.
+
+Fresh offline verification: npm run typecheck PASS; npm run lint PASS with no
+warnings; npm test -- --reporter=dot PASS (593 tests, 47 files).
+The initial npm test exposed the catalog-probe false positive above; the rerun
+passed after its correction. Vite emits an existing config-loader warning.
+git diff --check PASS. SQL remains UNRUN; no database or Sheet writes, deployment,
+or push. The unconditional isolated-harness blocker remains intact.
+
+Next: Lead reviews this commit; BE-12 can follow. Runtime/cutover gates remain
+separate and are not satisfied by these source checks.
