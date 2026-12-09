@@ -1,4 +1,5 @@
 import { localePath, type Locale } from "@/lib/i18n/config";
+import { resolveLocalised, type LocalisedText } from "@/lib/i18n/content";
 import { CURRENCY_CODE, isMoneyTzs } from "@/lib/domain/money";
 import { site } from "@/lib/site";
 
@@ -34,8 +35,11 @@ import { site } from "@/lib/site";
  *   (page last updated 2026-07-10 UTC)
  */
 
-/** Text that exists per locale only once a person approved it (`product_content`). */
-export type LocalisedText = { readonly en?: string | null; readonly sw?: string | null };
+/**
+ * The EN/SW text fallback rule lives in `src/lib/i18n/content.ts` (CONTENT-05).
+ * Re-exported so existing imports from this module keep working.
+ */
+export { resolveLocalised, type LocalisedText };
 
 /**
  * Stock state as the storefront knows it.
@@ -103,23 +107,6 @@ const clean = (value: string | null | undefined): string | null => {
   const trimmed = value?.trim();
   return trimmed ? trimmed : null;
 };
-
-/**
- * The EN/SW description contract (docs/qa/SEO-02/description-fallback.md):
- *   SW page: approved SW → approved EN → none
- *   EN page: approved EN → none
- * Blank or whitespace-only text counts as absent. Nothing is generated or
- * machine-translated here, ever.
- */
-export function resolveLocalised(
-  text: LocalisedText,
-  locale: Locale,
-): { text: string; locale: Locale } | null {
-  const own = clean(text[locale]);
-  if (own) return { text: own, locale };
-  const english = clean(text.en);
-  return english ? { text: english, locale: "en" } : null;
-}
 
 const isAbsoluteHttpUrl = (value: string) =>
   URL.canParse(value) && ["http:", "https:"].includes(new URL(value).protocol);
