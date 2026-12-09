@@ -64,10 +64,12 @@ const texts = (page) => page.evaluate(() => {
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     const t = n.textContent.replace(/\s+/g, " ").trim();
     const el = n.parentElement;
-    if (t.length < 2 || !el || el.closest("script,style,noscript,[hidden]") || !el.getClientRects().length) continue;
+    // Skip width-reserver alternates (StableText: visibility hidden + aria-hidden).
+    if (t.length < 2 || !el || el.closest("script,style,noscript,[hidden],[aria-hidden=true]") || getComputedStyle(el).visibility === "hidden" || !el.getClientRects().length) continue;
     set.add(t);
   }
   for (const el of document.querySelectorAll("[aria-label],[placeholder],img[alt],[title]")) {
+    if (el.closest("[aria-hidden=true]")) continue;
     for (const a of ["aria-label", "placeholder", "alt", "title"]) { const v = el.getAttribute(a)?.trim(); if (v && v.length > 1) set.add(`@${a}: ${v}`); }
   }
   const names = new Set([...document.querySelectorAll("article h3, .showroom-shelf-card h3, h1, .logoloop img")].map((e) => (e.textContent || e.getAttribute("alt") || "").trim()));
@@ -77,10 +79,13 @@ const texts = (page) => page.evaluate(() => {
 /** Layout facts for elements whose length differs by language. */
 const layout = (page) => page.evaluate(() => {
   const vw = document.documentElement.clientWidth;
-  const lines = (el) => { const r = document.createRange(); r.selectNodeContents(el); const tops = new Set([...r.getClientRects()].filter((q) => q.width > 1).map((q) => Math.round(q.top))); return tops.size; };
+  // Visible text nodes only (ignores StableText alternates and icons), lines = distinct line tops.
+  const vis = (el) => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), out = [];
+    for (let n = w.nextNode(); n; n = w.nextNode()) { const p = n.parentElement; if (n.textContent.trim() && !p.closest("[aria-hidden=true]") && getComputedStyle(p).visibility !== "hidden") out.push(n); } return out; };
+  const lines = (el) => { const tops = new Set(); for (const n of vis(el)) { const r = document.createRange(); r.selectNodeContents(n); for (const q of r.getClientRects()) if (q.width > 1) tops.add(Math.round(q.top / 4)); } return tops.size; };
   const facts = (sel, limit = 12) => [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).slice(0, limit).map((e) => {
     const b = e.getBoundingClientRect();
-    return { text: e.textContent.replace(/\s+/g, " ").trim().slice(0, 60), w: Math.round(b.width), h: Math.round(b.height), lines: lines(e),
+    return { text: vis(e).map((n) => n.textContent).join(" ").replace(/\s+/g, " ").trim().slice(0, 60), w: Math.round(b.width), h: Math.round(b.height), lines: lines(e),
       clipped: e.scrollWidth > e.clientWidth + 1 || b.right > vw + 1 || b.left < -1 };
   });
   const clippedAnywhere = [...document.querySelectorAll("a,button,h1,h2,h3,p,span,label,li,dt,dd")].filter((e) => {
@@ -123,6 +128,33 @@ const badges = (page) => page.evaluate(() => {
   return { card, pdp };
 });
 
+/**
+ * DOM SIMULATION (not live data): on the first badged card, append the real sold-out pill
+ * (ProductCard.tsx:50-53 classes, dictionary product.soldOut), measure, then swap the badge
+ * text to the Featured label (labels.ts) and measure. Restores the card afterwards.
+ */
+const simulateBadges = (page, labels) => page.evaluate(({ soldOut, featured }) => {
+  const lines = (el) => { const r = document.createRange(); r.selectNodeContents(el); return new Set([...r.getClientRects()].filter((q) => q.width > 1).map((q) => Math.round(q.top))).size; };
+  const art = [...document.querySelectorAll("main article")].find((a) => a.querySelector(":scope > div.pointer-events-none > span")?.textContent.trim());
+  if (!art) return null;
+  art.setAttribute("data-ux02-sim", "1");
+  const row = art.querySelector(":scope > div.pointer-events-none"), badge = row.querySelector(":scope > span");
+  const original = badge.textContent;
+  const pill = document.createElement("span");
+  pill.className = "rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-black tracking-widest text-slate-500 uppercase ring-1 ring-slate-200";
+  pill.textContent = soldOut;
+  row.appendChild(pill);
+  const ab = art.getBoundingClientRect(), bb = badge.getBoundingClientRect(), pb = pill.getBoundingClientRect(), rb = row.getBoundingClientRect();
+  const withSoldOut = { badge: { text: original, w: Math.round(bb.width), h: Math.round(bb.height), lines: lines(badge) }, pill: { text: soldOut, w: Math.round(pb.width), h: Math.round(pb.height), lines: lines(pill) },
+    rowW: Math.round(rb.width), pillRightPastCard: Math.round(pb.right - ab.right), pillPastRow: Math.round(pb.right - rb.right), overlap: pb.left < bb.right - 0.5 };
+  const result = { simulated: true, withSoldOut }; // the pill stays for the card screenshot; the page is reloaded next
+  badge.textContent = featured;
+  const fb = badge.getBoundingClientRect();
+  result.featured = { text: featured, w: Math.round(fb.width), lines: lines(badge), pctOfCard: Math.round((fb.width / ab.width) * 100) };
+  badge.textContent = original;
+  return result;
+}, labels);
+
 const kitchen = (page) => page.evaluate(() => {
   const tile = document.querySelector('#shop-by-need a[href*="need=kitchen"]');
   const foot = document.querySelector('footer a[href*="need=kitchen"]');
@@ -141,7 +173,7 @@ try {
     const ctx = await browser.newContext({ viewport: { width: w, height: H[w] }, deviceScaleFactor: 1, bypassCSP: true });
     await ctx.addInitScript((l) => { try { localStorage.setItem("jojo-usafi.locale.v1", l); } catch {} }, loc);
     const page = await ctx.newPage();
-    const errors = []; page.on("pageerror", (e) => errors.push(String(e).slice(0, 160)));
+    const errors = []; page.on("pageerror", (e) => errors.push(`${new URL(page.url()).pathname}: ${String(e).slice(0, 140)}`));
     const key = `${loc}-${w}`, rec = (out.pages[key] = { errors });
     const go = async (path) => { await page.goto(BASE + pre(loc) + path, { waitUntil: "domcontentloaded", timeout: 120_000 }); await settle(page); };
 
@@ -152,6 +184,16 @@ try {
 
     await go("/shop"); await revealAll(page);
     rec.shop = { layout: await layout(page), kitchen: await kitchen(page), badges: await badges(page), texts: await texts(page), shots: [await shot(page, `${key}-shop.jpg`)] };
+    // Simulation runs after the real capture; the page is reloaded before anything else is measured.
+    rec.badgeSimulation = await simulateBadges(page, loc === "sw" ? { soldOut: "Imeisha", featured: "Imechaguliwa" } : { soldOut: "Sold out", featured: "Featured" });
+    if (rec.badgeSimulation && w === 390) {
+      const card = page.locator("[data-ux02-sim]");
+      await card.scrollIntoViewIfNeeded(); await page.waitForTimeout(300);
+      const png = await card.screenshot();
+      const buf = await sharp(png).jpeg({ quality: 72, mozjpeg: true }).toBuffer();
+      writeFileSync(join(IMG, `${key}-SIMULATED-badge-soldout.jpg`), buf);
+      out.images.push({ file: `img/${key}-SIMULATED-badge-soldout.jpg`, kb: Math.round(buf.length / 1024), simulated: true });
+    }
     if (!slug) slug = await page.evaluate(() => {
       const a = [...document.querySelectorAll("main article")].find((x) => /inayouzwa|best seller/i.test(x.querySelector(":scope > div.pointer-events-none")?.textContent ?? ""));
       return a?.querySelector("h3 a")?.getAttribute("href")?.split("/product/")[1] ?? null;
@@ -166,8 +208,14 @@ try {
       await go(`/product/${slug}`); await revealAll(page);
       rec.product = { layout: await layout(page), badges: await badges(page), texts: await texts(page),
         shots: [await shot(page, `${key}-product.jpg`), await shot(page, `${key}-product-related.jpg`, { selector: "section.shell.pt-4", maxScreens: 1 })] };
-      const add = page.getByRole("button", { name: /add to cart|ongeza/i }).first();
-      if (await add.count()) { await add.click(); await page.waitForTimeout(700); }
+      const add = page.getByRole("button", { name: /add to cart|weka kikapuni|ongeza/i }).first();
+      rec.addButtonFound = (await add.count()) > 0;
+      if (await add.count()) {
+        // Dev-server hydration occasionally fails (SyntaxError chunk); one reload, then record.
+        try { await add.click({ timeout: 20_000 }); }
+        catch { rec.addRetriedAfterReload = true; await page.reload(); await settle(page); await add.click({ timeout: 30_000 }).catch(() => { rec.addFailed = true; }); }
+        await page.waitForTimeout(700);
+      }
       if (await page.locator("dialog.slide-over[open]").count()) { await page.keyboard.press("Escape"); await page.waitForTimeout(600); }
       await page.locator('[data-qa-anchor="cart"]').first().click();
       await page.waitForTimeout(900);
