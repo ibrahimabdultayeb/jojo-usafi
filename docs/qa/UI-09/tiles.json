@@ -1,0 +1,2279 @@
+{
+  "base": "http://localhost:57194",
+  "mode": "tiles",
+  "at": "2026-12-09T18:25:56.692Z",
+  "cases": [
+    {
+      "locale": "en",
+      "width": 390,
+      "tiles": [
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        }
+      ],
+      "geometry": [
+        {
+          "text": "Wash, soften, hang, done.",
+          "copy": {
+            "x": 33,
+            "y": 283.71875,
+            "width": 179.21875,
+            "height": 115.28125,
+            "top": 283.71875,
+            "right": 212.21875,
+            "bottom": 399,
+            "left": 33
+          },
+          "art": {
+            "x": 213.421875,
+            "y": 305.921875,
+            "width": 129.578125,
+            "height": 154.796875,
+            "top": 305.921875,
+            "right": 343,
+            "bottom": 460.71875,
+            "left": 213.421875
+          },
+          "images": [
+            {
+              "x": 213.015625,
+              "y": 318.3125,
+              "width": 61.5,
+              "height": 142.40625,
+              "top": 318.3125,
+              "right": 274.515625,
+              "bottom": 460.71875,
+              "left": 213.015625
+            },
+            {
+              "x": 279.515625,
+              "y": 305.921875,
+              "width": 63.484375,
+              "height": 154.796875,
+              "top": 305.921875,
+              "right": 343,
+              "bottom": 460.71875,
+              "left": 279.515625
+            }
+          ]
+        },
+        {
+          "text": "Dishwashing & degreasing",
+          "copy": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "art": {
+            "x": 104.25,
+            "y": 579.8125,
+            "width": 64.25,
+            "height": 110,
+            "top": 579.8125,
+            "right": 168.5,
+            "bottom": 689.8125,
+            "left": 104.25
+          },
+          "images": [
+            {
+              "x": 130.71875,
+              "y": 579.8125,
+              "width": 37.78125,
+              "height": 110,
+              "top": 579.8125,
+              "right": 168.5,
+              "bottom": 689.8125,
+              "left": 130.71875
+            }
+          ]
+        },
+        {
+          "text": "Toilets, tiles & surfaces",
+          "copy": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "art": {
+            "x": 280.75,
+            "y": 579.8125,
+            "width": 64.25,
+            "height": 110,
+            "top": 579.8125,
+            "right": 345,
+            "bottom": 689.8125,
+            "left": 280.75
+          },
+          "images": [
+            {
+              "x": 301.640625,
+              "y": 579.8125,
+              "width": 43.359375,
+              "height": 110,
+              "top": 579.8125,
+              "right": 345,
+              "bottom": 689.8125,
+              "left": 301.640625
+            }
+          ]
+        },
+        {
+          "text": "Floors, walls, everything",
+          "copy": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "art": {
+            "x": 104.25,
+            "y": 832.40625,
+            "width": 64.25,
+            "height": 110,
+            "top": 832.40625,
+            "right": 168.5,
+            "bottom": 942.40625,
+            "left": 104.25
+          },
+          "images": [
+            {
+              "x": 105.265625,
+              "y": 841.21875,
+              "width": 63.234375,
+              "height": 101.1875,
+              "top": 841.21875,
+              "right": 168.5,
+              "bottom": 942.40625,
+              "left": 105.265625
+            }
+          ]
+        },
+        {
+          "text": "Handwash & hygiene",
+          "copy": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "art": {
+            "x": 280.75,
+            "y": 832.40625,
+            "width": 64.25,
+            "height": 110,
+            "top": 832.40625,
+            "right": 345,
+            "bottom": 942.40625,
+            "left": 280.75
+          },
+          "images": [
+            {
+              "x": 298.296875,
+              "y": 832.40625,
+              "width": 46.703125,
+              "height": 110,
+              "top": 832.40625,
+              "right": 345,
+              "bottom": 942.40625,
+              "left": 298.296875
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "width": 430,
+      "tiles": [
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        }
+      ],
+      "geometry": [
+        {
+          "text": "Wash, soften, hang, done.",
+          "copy": {
+            "x": 33,
+            "y": 284.046875,
+            "width": 202.40625,
+            "height": 115.28125,
+            "top": 284.046875,
+            "right": 235.40625,
+            "bottom": 399.328125,
+            "left": 33
+          },
+          "art": {
+            "x": 238.234375,
+            "y": 306.25,
+            "width": 144.765625,
+            "height": 154.796875,
+            "top": 306.25,
+            "right": 383,
+            "bottom": 461.046875,
+            "left": 238.234375
+          },
+          "images": [
+            {
+              "x": 249.65625,
+              "y": 318.640625,
+              "width": 61.5,
+              "height": 142.40625,
+              "top": 318.640625,
+              "right": 311.15625,
+              "bottom": 461.046875,
+              "left": 249.65625
+            },
+            {
+              "x": 316.15625,
+              "y": 306.25,
+              "width": 66.84375,
+              "height": 154.796875,
+              "top": 306.25,
+              "right": 383,
+              "bottom": 461.046875,
+              "left": 316.15625
+            }
+          ]
+        },
+        {
+          "text": "Dishwashing & degreasing",
+          "copy": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "art": {
+            "x": 114.25,
+            "y": 580.140625,
+            "width": 74.25,
+            "height": 110,
+            "top": 580.140625,
+            "right": 188.5,
+            "bottom": 690.140625,
+            "left": 114.25
+          },
+          "images": [
+            {
+              "x": 150.71875,
+              "y": 580.140625,
+              "width": 37.78125,
+              "height": 110,
+              "top": 580.140625,
+              "right": 188.5,
+              "bottom": 690.140625,
+              "left": 150.71875
+            }
+          ]
+        },
+        {
+          "text": "Toilets, tiles & surfaces",
+          "copy": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "art": {
+            "x": 310.75,
+            "y": 580.140625,
+            "width": 74.25,
+            "height": 110,
+            "top": 580.140625,
+            "right": 385,
+            "bottom": 690.140625,
+            "left": 310.75
+          },
+          "images": [
+            {
+              "x": 341.640625,
+              "y": 580.140625,
+              "width": 43.359375,
+              "height": 110,
+              "top": 580.140625,
+              "right": 385,
+              "bottom": 690.140625,
+              "left": 341.640625
+            }
+          ]
+        },
+        {
+          "text": "Floors, walls, everything",
+          "copy": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "art": {
+            "x": 114.25,
+            "y": 832.734375,
+            "width": 74.25,
+            "height": 110,
+            "top": 832.734375,
+            "right": 188.5,
+            "bottom": 942.734375,
+            "left": 114.25
+          },
+          "images": [
+            {
+              "x": 125.265625,
+              "y": 841.546875,
+              "width": 63.234375,
+              "height": 101.1875,
+              "top": 841.546875,
+              "right": 188.5,
+              "bottom": 942.734375,
+              "left": 125.265625
+            }
+          ]
+        },
+        {
+          "text": "Handwash & hygiene",
+          "copy": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "art": {
+            "x": 310.75,
+            "y": 832.734375,
+            "width": 74.25,
+            "height": 110,
+            "top": 832.734375,
+            "right": 385,
+            "bottom": 942.734375,
+            "left": 310.75
+          },
+          "images": [
+            {
+              "x": 338.296875,
+              "y": 832.734375,
+              "width": 46.703125,
+              "height": 110,
+              "top": 832.734375,
+              "right": 385,
+              "bottom": 942.734375,
+              "left": 338.296875
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "width": 768,
+      "tiles": [
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 2,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 2,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 2,
+            "overlapsImageBox": null
+          }
+        }
+      ],
+      "geometry": [
+        {
+          "text": "Wash, soften, hang, done.",
+          "copy": {
+            "x": 45,
+            "y": 259.171875,
+            "width": 411.046875,
+            "height": 117.53125,
+            "top": 259.171875,
+            "right": 456.046875,
+            "bottom": 376.703125,
+            "left": 45
+          },
+          "art": {
+            "x": 397.671875,
+            "y": 254.859375,
+            "width": 274.9375,
+            "height": 225.3125,
+            "top": 254.859375,
+            "right": 672.609375,
+            "bottom": 480.171875,
+            "left": 397.671875
+          },
+          "images": [
+            {
+              "x": 470.796875,
+              "y": 272.890625,
+              "width": 89.515625,
+              "height": 207.28125,
+              "top": 272.890625,
+              "right": 560.3125,
+              "bottom": 480.171875,
+              "left": 470.796875
+            },
+            {
+              "x": 575.3125,
+              "y": 254.859375,
+              "width": 97.296875,
+              "height": 225.3125,
+              "top": 254.859375,
+              "right": 672.609375,
+              "bottom": 480.171875,
+              "left": 575.3125
+            }
+          ]
+        },
+        {
+          "text": "Dishwashing & degreasing",
+          "copy": {
+            "x": 45,
+            "y": 543.171875,
+            "width": 185.6875,
+            "height": 106.53125,
+            "top": 543.171875,
+            "right": 230.6875,
+            "bottom": 649.703125,
+            "left": 45
+          },
+          "art": {
+            "x": 216.96875,
+            "y": 544.734375,
+            "width": 133.171875,
+            "height": 181.4375,
+            "top": 544.734375,
+            "right": 350.140625,
+            "bottom": 726.171875,
+            "left": 216.96875
+          },
+          "images": [
+            {
+              "x": 287.828125,
+              "y": 544.734375,
+              "width": 62.3125,
+              "height": 181.4375,
+              "top": 544.734375,
+              "right": 350.140625,
+              "bottom": 726.171875,
+              "left": 287.828125
+            }
+          ]
+        },
+        {
+          "text": "Toilets, tiles & surfaces",
+          "copy": {
+            "x": 408.5,
+            "y": 543.171875,
+            "width": 185.6875,
+            "height": 106.53125,
+            "top": 543.171875,
+            "right": 594.1875,
+            "bottom": 649.703125,
+            "left": 408.5
+          },
+          "art": {
+            "x": 580.46875,
+            "y": 544.734375,
+            "width": 133.171875,
+            "height": 181.4375,
+            "top": 544.734375,
+            "right": 713.640625,
+            "bottom": 726.171875,
+            "left": 580.46875
+          },
+          "images": [
+            {
+              "x": 642.125,
+              "y": 544.734375,
+              "width": 71.515625,
+              "height": 181.4375,
+              "top": 544.734375,
+              "right": 713.640625,
+              "bottom": 726.171875,
+              "left": 642.125
+            }
+          ]
+        },
+        {
+          "text": "Floors, walls, everything",
+          "copy": {
+            "x": 45,
+            "y": 789.171875,
+            "width": 185.6875,
+            "height": 106.53125,
+            "top": 789.171875,
+            "right": 230.6875,
+            "bottom": 895.703125,
+            "left": 45
+          },
+          "art": {
+            "x": 216.96875,
+            "y": 790.734375,
+            "width": 133.171875,
+            "height": 181.4375,
+            "top": 790.734375,
+            "right": 350.140625,
+            "bottom": 972.171875,
+            "left": 216.96875
+          },
+          "images": [
+            {
+              "x": 245.828125,
+              "y": 805.25,
+              "width": 104.3125,
+              "height": 166.921875,
+              "top": 805.25,
+              "right": 350.140625,
+              "bottom": 972.171875,
+              "left": 245.828125
+            }
+          ]
+        },
+        {
+          "text": "Handwash & hygiene",
+          "copy": {
+            "x": 408.5,
+            "y": 789.171875,
+            "width": 185.6875,
+            "height": 85.640625,
+            "top": 789.171875,
+            "right": 594.1875,
+            "bottom": 874.8125,
+            "left": 408.5
+          },
+          "art": {
+            "x": 580.46875,
+            "y": 790.734375,
+            "width": 133.171875,
+            "height": 181.4375,
+            "top": 790.734375,
+            "right": 713.640625,
+            "bottom": 972.171875,
+            "left": 580.46875
+          },
+          "images": [
+            {
+              "x": 636.609375,
+              "y": 790.734375,
+              "width": 77.03125,
+              "height": 181.4375,
+              "top": 790.734375,
+              "right": 713.640625,
+              "bottom": 972.171875,
+              "left": 636.609375
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "width": 1440,
+      "tiles": [
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        }
+      ],
+      "geometry": [
+        {
+          "text": "Wash, soften, hang, done.",
+          "copy": {
+            "x": 594.5,
+            "y": 192.21875,
+            "width": 434,
+            "height": 139.53125,
+            "top": 192.21875,
+            "right": 1028.5,
+            "bottom": 331.75,
+            "left": 594.5
+          },
+          "art": {
+            "x": 967.546875,
+            "y": 174.90625,
+            "width": 299.515625,
+            "height": 225.3125,
+            "top": 174.90625,
+            "right": 1267.0625,
+            "bottom": 400.21875,
+            "left": 967.546875
+          },
+          "images": [
+            {
+              "x": 1065.25,
+              "y": 192.9375,
+              "width": 89.515625,
+              "height": 207.28125,
+              "top": 192.9375,
+              "right": 1154.765625,
+              "bottom": 400.21875,
+              "left": 1065.25
+            },
+            {
+              "x": 1169.765625,
+              "y": 174.90625,
+              "width": 97.296875,
+              "height": 225.3125,
+              "top": 174.90625,
+              "right": 1267.0625,
+              "bottom": 400.21875,
+              "left": 1169.765625
+            }
+          ]
+        },
+        {
+          "text": "Dishwashing & degreasing",
+          "copy": {
+            "x": 588.5,
+            "y": 470.21875,
+            "width": 196.53125,
+            "height": 121.9375,
+            "top": 470.21875,
+            "right": 785.03125,
+            "bottom": 592.15625,
+            "left": 588.5
+          },
+          "art": {
+            "x": 759.234375,
+            "y": 464.78125,
+            "width": 145.46875,
+            "height": 181.4375,
+            "top": 464.78125,
+            "right": 904.703125,
+            "bottom": 646.21875,
+            "left": 759.234375
+          },
+          "images": [
+            {
+              "x": 842.390625,
+              "y": 464.78125,
+              "width": 62.3125,
+              "height": 181.4375,
+              "top": 464.78125,
+              "right": 904.703125,
+              "bottom": 646.21875,
+              "left": 842.390625
+            }
+          ]
+        },
+        {
+          "text": "Toilets, tiles & surfaces",
+          "copy": {
+            "x": 983.5,
+            "y": 470.21875,
+            "width": 196.53125,
+            "height": 121.9375,
+            "top": 470.21875,
+            "right": 1180.03125,
+            "bottom": 592.15625,
+            "left": 983.5
+          },
+          "art": {
+            "x": 1154.234375,
+            "y": 464.78125,
+            "width": 145.46875,
+            "height": 181.4375,
+            "top": 464.78125,
+            "right": 1299.703125,
+            "bottom": 646.21875,
+            "left": 1154.234375
+          },
+          "images": [
+            {
+              "x": 1228.1875,
+              "y": 464.78125,
+              "width": 71.515625,
+              "height": 181.4375,
+              "top": 464.78125,
+              "right": 1299.703125,
+              "bottom": 646.21875,
+              "left": 1228.1875
+            }
+          ]
+        },
+        {
+          "text": "Floors, walls, everything",
+          "copy": {
+            "x": 588.5,
+            "y": 716.21875,
+            "width": 196.53125,
+            "height": 121.9375,
+            "top": 716.21875,
+            "right": 785.03125,
+            "bottom": 838.15625,
+            "left": 588.5
+          },
+          "art": {
+            "x": 759.234375,
+            "y": 710.78125,
+            "width": 145.46875,
+            "height": 181.4375,
+            "top": 710.78125,
+            "right": 904.703125,
+            "bottom": 892.21875,
+            "left": 759.234375
+          },
+          "images": [
+            {
+              "x": 800.390625,
+              "y": 725.296875,
+              "width": 104.3125,
+              "height": 166.921875,
+              "top": 725.296875,
+              "right": 904.703125,
+              "bottom": 892.21875,
+              "left": 800.390625
+            }
+          ]
+        },
+        {
+          "text": "Handwash & hygiene",
+          "copy": {
+            "x": 983.5,
+            "y": 716.21875,
+            "width": 196.53125,
+            "height": 121.9375,
+            "top": 716.21875,
+            "right": 1180.03125,
+            "bottom": 838.15625,
+            "left": 983.5
+          },
+          "art": {
+            "x": 1154.234375,
+            "y": 710.78125,
+            "width": 145.46875,
+            "height": 181.4375,
+            "top": 710.78125,
+            "right": 1299.703125,
+            "bottom": 892.21875,
+            "left": 1154.234375
+          },
+          "images": [
+            {
+              "x": 1222.671875,
+              "y": 710.78125,
+              "width": 77.03125,
+              "height": 181.4375,
+              "top": 710.78125,
+              "right": 1299.703125,
+              "bottom": 892.21875,
+              "left": 1222.671875
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "sw",
+      "width": 390,
+      "tiles": [
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 3,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 3,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        }
+      ],
+      "geometry": [
+        {
+          "text": "Fua, lainisha, anika.",
+          "copy": {
+            "x": 33,
+            "y": 267.71875,
+            "width": 179.21875,
+            "height": 115.28125,
+            "top": 267.71875,
+            "right": 212.21875,
+            "bottom": 383,
+            "left": 33
+          },
+          "art": {
+            "x": 213.421875,
+            "y": 289.921875,
+            "width": 129.578125,
+            "height": 154.796875,
+            "top": 289.921875,
+            "right": 343,
+            "bottom": 444.71875,
+            "left": 213.421875
+          },
+          "images": [
+            {
+              "x": 213.015625,
+              "y": 302.3125,
+              "width": 61.5,
+              "height": 142.40625,
+              "top": 302.3125,
+              "right": 274.515625,
+              "bottom": 444.71875,
+              "left": 213.015625
+            },
+            {
+              "x": 279.515625,
+              "y": 289.921875,
+              "width": 63.484375,
+              "height": 154.796875,
+              "top": 289.921875,
+              "right": 343,
+              "bottom": 444.71875,
+              "left": 279.515625
+            }
+          ]
+        },
+        {
+          "text": "Kuosha vyombo na kuondoa mafuta",
+          "copy": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "art": {
+            "x": 104.25,
+            "y": 583.609375,
+            "width": 64.25,
+            "height": 110,
+            "top": 583.609375,
+            "right": 168.5,
+            "bottom": 693.609375,
+            "left": 104.25
+          },
+          "images": [
+            {
+              "x": 130.71875,
+              "y": 583.609375,
+              "width": 37.78125,
+              "height": 110,
+              "top": 583.609375,
+              "right": 168.5,
+              "bottom": 693.609375,
+              "left": 130.71875
+            }
+          ]
+        },
+        {
+          "text": "Vyoo, vigae na sehemu mbalimbali",
+          "copy": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "art": {
+            "x": 280.75,
+            "y": 583.609375,
+            "width": 64.25,
+            "height": 110,
+            "top": 583.609375,
+            "right": 345,
+            "bottom": 693.609375,
+            "left": 280.75
+          },
+          "images": [
+            {
+              "x": 301.640625,
+              "y": 583.609375,
+              "width": 43.359375,
+              "height": 110,
+              "top": 583.609375,
+              "right": 345,
+              "bottom": 693.609375,
+              "left": 301.640625
+            }
+          ]
+        },
+        {
+          "text": "Sakafu, kuta na zaidi",
+          "copy": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "art": {
+            "x": 104.25,
+            "y": 848.703125,
+            "width": 64.25,
+            "height": 110,
+            "top": 848.703125,
+            "right": 168.5,
+            "bottom": 958.703125,
+            "left": 104.25
+          },
+          "images": [
+            {
+              "x": 105.265625,
+              "y": 857.515625,
+              "width": 63.234375,
+              "height": 101.1875,
+              "top": 857.515625,
+              "right": 168.5,
+              "bottom": 958.703125,
+              "left": 105.265625
+            }
+          ]
+        },
+        {
+          "text": "Kunawa mikono na kujisitiri",
+          "copy": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "art": {
+            "x": 280.75,
+            "y": 844.53125,
+            "width": 64.25,
+            "height": 110,
+            "top": 844.53125,
+            "right": 345,
+            "bottom": 954.53125,
+            "left": 280.75
+          },
+          "images": [
+            {
+              "x": 298.296875,
+              "y": 844.53125,
+              "width": 46.703125,
+              "height": 110,
+              "top": 844.53125,
+              "right": 345,
+              "bottom": 954.53125,
+              "left": 298.296875
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "sw",
+      "width": 430,
+      "tiles": [
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 3,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 2,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        }
+      ],
+      "geometry": [
+        {
+          "text": "Fua, lainisha, anika.",
+          "copy": {
+            "x": 33,
+            "y": 274.046875,
+            "width": 202.40625,
+            "height": 115.28125,
+            "top": 274.046875,
+            "right": 235.40625,
+            "bottom": 389.328125,
+            "left": 33
+          },
+          "art": {
+            "x": 238.234375,
+            "y": 296.25,
+            "width": 144.765625,
+            "height": 154.796875,
+            "top": 296.25,
+            "right": 383,
+            "bottom": 451.046875,
+            "left": 238.234375
+          },
+          "images": [
+            {
+              "x": 249.65625,
+              "y": 308.640625,
+              "width": 61.5,
+              "height": 142.40625,
+              "top": 308.640625,
+              "right": 311.15625,
+              "bottom": 451.046875,
+              "left": 249.65625
+            },
+            {
+              "x": 316.15625,
+              "y": 296.25,
+              "width": 66.84375,
+              "height": 154.796875,
+              "top": 296.25,
+              "right": 383,
+              "bottom": 451.046875,
+              "left": 316.15625
+            }
+          ]
+        },
+        {
+          "text": "Kuosha vyombo na kuondoa mafuta",
+          "copy": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "art": {
+            "x": 114.25,
+            "y": 583.328125,
+            "width": 74.25,
+            "height": 110,
+            "top": 583.328125,
+            "right": 188.5,
+            "bottom": 693.328125,
+            "left": 114.25
+          },
+          "images": [
+            {
+              "x": 150.71875,
+              "y": 583.328125,
+              "width": 37.78125,
+              "height": 110,
+              "top": 583.328125,
+              "right": 188.5,
+              "bottom": 693.328125,
+              "left": 150.71875
+            }
+          ]
+        },
+        {
+          "text": "Vyoo, vigae na sehemu mbalimbali",
+          "copy": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "art": {
+            "x": 310.75,
+            "y": 589.9375,
+            "width": 74.25,
+            "height": 110,
+            "top": 589.9375,
+            "right": 385,
+            "bottom": 699.9375,
+            "left": 310.75
+          },
+          "images": [
+            {
+              "x": 341.640625,
+              "y": 589.9375,
+              "width": 43.359375,
+              "height": 110,
+              "top": 589.9375,
+              "right": 385,
+              "bottom": 699.9375,
+              "left": 341.640625
+            }
+          ]
+        },
+        {
+          "text": "Sakafu, kuta na zaidi",
+          "copy": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "art": {
+            "x": 114.25,
+            "y": 842.53125,
+            "width": 74.25,
+            "height": 110,
+            "top": 842.53125,
+            "right": 188.5,
+            "bottom": 952.53125,
+            "left": 114.25
+          },
+          "images": [
+            {
+              "x": 125.265625,
+              "y": 851.34375,
+              "width": 63.234375,
+              "height": 101.1875,
+              "top": 851.34375,
+              "right": 188.5,
+              "bottom": 952.53125,
+              "left": 125.265625
+            }
+          ]
+        },
+        {
+          "text": "Kunawa mikono na kujisitiri",
+          "copy": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "art": {
+            "x": 310.75,
+            "y": 842.53125,
+            "width": 74.25,
+            "height": 110,
+            "top": 842.53125,
+            "right": 385,
+            "bottom": 952.53125,
+            "left": 310.75
+          },
+          "images": [
+            {
+              "x": 338.296875,
+              "y": 842.53125,
+              "width": 46.703125,
+              "height": 110,
+              "top": 842.53125,
+              "right": 385,
+              "bottom": 952.53125,
+              "left": 338.296875
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "sw",
+      "width": 768,
+      "tiles": [
+        {
+          "heading": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 2,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 2,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 2,
+            "overlapsImageBox": null
+          }
+        }
+      ],
+      "geometry": [
+        {
+          "text": "Fua, lainisha, anika.",
+          "copy": {
+            "x": 45,
+            "y": 259.171875,
+            "width": 411.046875,
+            "height": 91.140625,
+            "top": 259.171875,
+            "right": 456.046875,
+            "bottom": 350.3125,
+            "left": 45
+          },
+          "art": {
+            "x": 397.671875,
+            "y": 254.859375,
+            "width": 274.9375,
+            "height": 225.3125,
+            "top": 254.859375,
+            "right": 672.609375,
+            "bottom": 480.171875,
+            "left": 397.671875
+          },
+          "images": [
+            {
+              "x": 470.796875,
+              "y": 272.890625,
+              "width": 89.515625,
+              "height": 207.28125,
+              "top": 272.890625,
+              "right": 560.3125,
+              "bottom": 480.171875,
+              "left": 470.796875
+            },
+            {
+              "x": 575.3125,
+              "y": 254.859375,
+              "width": 97.296875,
+              "height": 225.3125,
+              "top": 254.859375,
+              "right": 672.609375,
+              "bottom": 480.171875,
+              "left": 575.3125
+            }
+          ]
+        },
+        {
+          "text": "Kuosha vyombo na kuondoa mafuta",
+          "copy": {
+            "x": 45,
+            "y": 543.171875,
+            "width": 185.6875,
+            "height": 106.53125,
+            "top": 543.171875,
+            "right": 230.6875,
+            "bottom": 649.703125,
+            "left": 45
+          },
+          "art": {
+            "x": 216.96875,
+            "y": 544.734375,
+            "width": 133.171875,
+            "height": 181.4375,
+            "top": 544.734375,
+            "right": 350.140625,
+            "bottom": 726.171875,
+            "left": 216.96875
+          },
+          "images": [
+            {
+              "x": 287.828125,
+              "y": 544.734375,
+              "width": 62.3125,
+              "height": 181.4375,
+              "top": 544.734375,
+              "right": 350.140625,
+              "bottom": 726.171875,
+              "left": 287.828125
+            }
+          ]
+        },
+        {
+          "text": "Vyoo, vigae na sehemu mbalimbali",
+          "copy": {
+            "x": 408.5,
+            "y": 543.171875,
+            "width": 185.6875,
+            "height": 106.53125,
+            "top": 543.171875,
+            "right": 594.1875,
+            "bottom": 649.703125,
+            "left": 408.5
+          },
+          "art": {
+            "x": 580.46875,
+            "y": 544.734375,
+            "width": 133.171875,
+            "height": 181.4375,
+            "top": 544.734375,
+            "right": 713.640625,
+            "bottom": 726.171875,
+            "left": 580.46875
+          },
+          "images": [
+            {
+              "x": 642.125,
+              "y": 544.734375,
+              "width": 71.515625,
+              "height": 181.4375,
+              "top": 544.734375,
+              "right": 713.640625,
+              "bottom": 726.171875,
+              "left": 642.125
+            }
+          ]
+        },
+        {
+          "text": "Sakafu, kuta na zaidi",
+          "copy": {
+            "x": 45,
+            "y": 789.171875,
+            "width": 185.6875,
+            "height": 85.640625,
+            "top": 789.171875,
+            "right": 230.6875,
+            "bottom": 874.8125,
+            "left": 45
+          },
+          "art": {
+            "x": 216.96875,
+            "y": 790.734375,
+            "width": 133.171875,
+            "height": 181.4375,
+            "top": 790.734375,
+            "right": 350.140625,
+            "bottom": 972.171875,
+            "left": 216.96875
+          },
+          "images": [
+            {
+              "x": 245.828125,
+              "y": 805.25,
+              "width": 104.3125,
+              "height": 166.921875,
+              "top": 805.25,
+              "right": 350.140625,
+              "bottom": 972.171875,
+              "left": 245.828125
+            }
+          ]
+        },
+        {
+          "text": "Kunawa mikono na kujisitiri",
+          "copy": {
+            "x": 408.5,
+            "y": 789.171875,
+            "width": 185.6875,
+            "height": 106.53125,
+            "top": 789.171875,
+            "right": 594.1875,
+            "bottom": 895.703125,
+            "left": 408.5
+          },
+          "art": {
+            "x": 580.46875,
+            "y": 790.734375,
+            "width": 133.171875,
+            "height": 181.4375,
+            "top": 790.734375,
+            "right": 713.640625,
+            "bottom": 972.171875,
+            "left": 580.46875
+          },
+          "images": [
+            {
+              "x": 636.609375,
+              "y": 790.734375,
+              "width": 77.03125,
+              "height": 181.4375,
+              "top": 790.734375,
+              "right": 713.640625,
+              "bottom": 972.171875,
+              "left": 636.609375
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "sw",
+      "width": 1440,
+      "tiles": [
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 3,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 3,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 1,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 2,
+            "overlapsImageBox": null
+          }
+        },
+        {
+          "heading": {
+            "lines": 2,
+            "overlapsImageBox": null
+          },
+          "eyebrow": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "brands": {
+            "lines": 1,
+            "overlapsImageBox": null
+          },
+          "cta": {
+            "lines": 2,
+            "overlapsImageBox": null
+          }
+        }
+      ],
+      "geometry": [
+        {
+          "text": "Fua, lainisha, anika.",
+          "copy": {
+            "x": 594.5,
+            "y": 184.21875,
+            "width": 434,
+            "height": 139.53125,
+            "top": 184.21875,
+            "right": 1028.5,
+            "bottom": 323.75,
+            "left": 594.5
+          },
+          "art": {
+            "x": 967.546875,
+            "y": 166.90625,
+            "width": 299.515625,
+            "height": 225.3125,
+            "top": 166.90625,
+            "right": 1267.0625,
+            "bottom": 392.21875,
+            "left": 967.546875
+          },
+          "images": [
+            {
+              "x": 1065.25,
+              "y": 184.9375,
+              "width": 89.515625,
+              "height": 207.28125,
+              "top": 184.9375,
+              "right": 1154.765625,
+              "bottom": 392.21875,
+              "left": 1065.25
+            },
+            {
+              "x": 1169.765625,
+              "y": 166.90625,
+              "width": 97.296875,
+              "height": 225.3125,
+              "top": 166.90625,
+              "right": 1267.0625,
+              "bottom": 392.21875,
+              "left": 1169.765625
+            }
+          ]
+        },
+        {
+          "text": "Kuosha vyombo na kuondoa mafuta",
+          "copy": {
+            "x": 588.5,
+            "y": 462.21875,
+            "width": 196.53125,
+            "height": 150.53125,
+            "top": 462.21875,
+            "right": 785.03125,
+            "bottom": 612.75,
+            "left": 588.5
+          },
+          "art": {
+            "x": 759.234375,
+            "y": 459.734375,
+            "width": 145.46875,
+            "height": 194.015625,
+            "top": 459.734375,
+            "right": 904.703125,
+            "bottom": 653.75,
+            "left": 759.234375
+          },
+          "images": [
+            {
+              "x": 838.078125,
+              "y": 459.734375,
+              "width": 66.625,
+              "height": 194.015625,
+              "top": 459.734375,
+              "right": 904.703125,
+              "bottom": 653.75,
+              "left": 838.078125
+            }
+          ]
+        },
+        {
+          "text": "Vyoo, vigae na sehemu mbalimbali",
+          "copy": {
+            "x": 983.5,
+            "y": 462.21875,
+            "width": 196.53125,
+            "height": 150.53125,
+            "top": 462.21875,
+            "right": 1180.03125,
+            "bottom": 612.75,
+            "left": 983.5
+          },
+          "art": {
+            "x": 1154.234375,
+            "y": 459.734375,
+            "width": 145.46875,
+            "height": 194.015625,
+            "top": 459.734375,
+            "right": 1299.703125,
+            "bottom": 653.75,
+            "left": 1154.234375
+          },
+          "images": [
+            {
+              "x": 1223.234375,
+              "y": 459.734375,
+              "width": 76.46875,
+              "height": 194.015625,
+              "top": 459.734375,
+              "right": 1299.703125,
+              "bottom": 653.75,
+              "left": 1223.234375
+            }
+          ]
+        },
+        {
+          "text": "Sakafu, kuta na zaidi",
+          "copy": {
+            "x": 588.5,
+            "y": 723.75,
+            "width": 196.53125,
+            "height": 121.9375,
+            "top": 723.75,
+            "right": 785.03125,
+            "bottom": 845.6875,
+            "left": 588.5
+          },
+          "art": {
+            "x": 759.234375,
+            "y": 718.3125,
+            "width": 145.46875,
+            "height": 181.4375,
+            "top": 718.3125,
+            "right": 904.703125,
+            "bottom": 899.75,
+            "left": 759.234375
+          },
+          "images": [
+            {
+              "x": 800.390625,
+              "y": 732.828125,
+              "width": 104.3125,
+              "height": 166.921875,
+              "top": 732.828125,
+              "right": 904.703125,
+              "bottom": 899.75,
+              "left": 800.390625
+            }
+          ]
+        },
+        {
+          "text": "Kunawa mikono na kujisitiri",
+          "copy": {
+            "x": 983.5,
+            "y": 723.75,
+            "width": 196.53125,
+            "height": 121.9375,
+            "top": 723.75,
+            "right": 1180.03125,
+            "bottom": 845.6875,
+            "left": 983.5
+          },
+          "art": {
+            "x": 1154.234375,
+            "y": 718.3125,
+            "width": 145.46875,
+            "height": 181.4375,
+            "top": 718.3125,
+            "right": 1299.703125,
+            "bottom": 899.75,
+            "left": 1154.234375
+          },
+          "images": [
+            {
+              "x": 1222.671875,
+              "y": 718.3125,
+              "width": 77.03125,
+              "height": 181.4375,
+              "top": 718.3125,
+              "right": 1299.703125,
+              "bottom": 899.75,
+              "left": 1222.671875
+            }
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

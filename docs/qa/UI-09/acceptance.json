@@ -1,0 +1,117 @@
+{
+  "at": "2026-12-09T18:29:41.927Z",
+  "acceptance": {
+    "badges": 6,
+    "tiles": 8,
+    "filteredUrls": 28,
+    "filteredUrlsReducedMotion": 28,
+    "designBadgeCases": 5,
+    "designTileCases": 6,
+    "allGeometryPassed": true
+  },
+  "copiedDesignScriptsUnchanged": true,
+  "browserErrors": {
+    "normalMotion": [
+      {
+        "locale": "en",
+        "width": 390,
+        "params": "category=laundry-care",
+        "errors": [
+          "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+        ]
+      },
+      {
+        "locale": "en",
+        "width": 430,
+        "params": "category=personal-care",
+        "errors": [
+          "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+        ]
+      },
+      {
+        "locale": "en",
+        "width": 430,
+        "params": "category=washroom-and-surface-care",
+        "errors": [
+          "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+        ]
+      }
+    ],
+    "reducedMotion": [
+      {
+        "locale": "en",
+        "width": 390,
+        "params": "category=washroom-and-surface-care",
+        "errors": [
+          "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+        ]
+      },
+      {
+        "locale": "en",
+        "width": 430,
+        "params": "category=personal-care",
+        "errors": [
+          "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+        ]
+      },
+      {
+        "locale": "en",
+        "width": 430,
+        "params": "category=vehicle-care",
+        "errors": [
+          "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+        ]
+      }
+    ],
+    "design": {
+      "sw-390": {
+        "errors": [],
+        "extraErrors": []
+      },
+      "sw-768": {
+        "errors": [],
+        "extraErrors": []
+      },
+      "sw-1440": {
+        "errors": [],
+        "extraErrors": []
+      },
+      "en-390": {
+        "errors": [],
+        "extraErrors": []
+      },
+      "en-1440": {
+        "errors": [],
+        "extraErrors": []
+      },
+      "en-768": {
+        "errors": [],
+        "extraErrors": []
+      }
+    }
+  },
+  "images": [
+    {
+      "file": "img/en-390-home-needs.jpg",
+      "bytes": 43144
+    },
+    {
+      "file": "img/en-390-SIMULATED-badge-soldout.jpg",
+      "bytes": 6335
+    },
+    {
+      "file": "img/sw-390-home-needs.jpg",
+      "bytes": 44516
+    },
+    {
+      "file": "img/sw-390-SIMULATED-badge-soldout.jpg",
+      "bytes": 6545
+    }
+  ],
+  "notes": [
+    "Badges with sold-out pills are DOM simulations, not database stock changes.",
+    "Design's overlap field compares horizontal positions only; stacked pills may say true. check.mjs also asserts disjoint two-dimensional pill boxes.",
+    "Full Design capture ran before the final mobile-grid refinement; both 390 captures were refreshed afterwards. The full overlap supplement and eight-case matrix use final CSS. Tablet/desktop CSS did not change.",
+    "Geometry passes do not imply an error-free hydration audit; see browserErrors and REPORT.md."
+  ]
+}

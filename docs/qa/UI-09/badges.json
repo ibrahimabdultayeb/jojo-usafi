@@ -1,0 +1,343 @@
+{
+  "base": "http://localhost:51165",
+  "mode": "badges",
+  "at": "2026-12-09T18:23:15.313Z",
+  "cases": [
+    {
+      "locale": "en",
+      "width": 390,
+      "simulation": {
+        "simulated": true,
+        "withSoldOut": {
+          "badge": {
+            "text": "Best Seller",
+            "w": 94,
+            "h": 23,
+            "lines": 1
+          },
+          "pill": {
+            "text": "Sold out",
+            "w": 78,
+            "h": 23,
+            "lines": 1
+          },
+          "rowW": 142,
+          "pillRightPastCard": -76,
+          "pillPastRow": -64,
+          "overlap": true
+        },
+        "featured": {
+          "text": "Featured",
+          "w": 79,
+          "lines": 1,
+          "pctOfCard": 47
+        }
+      },
+      "pills": [
+        {
+          "text": "Best Seller",
+          "lines": 1,
+          "height": 23,
+          "left": 28,
+          "right": 121.8125,
+          "top": 556,
+          "bottom": 579,
+          "rightInset": 59.6875,
+          "leftInset": 12
+        },
+        {
+          "text": "Sold out",
+          "lines": 1,
+          "height": 23,
+          "left": 28,
+          "right": 105.75,
+          "top": 583,
+          "bottom": 606,
+          "rightInset": 75.75,
+          "leftInset": 12
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "width": 430,
+      "simulation": {
+        "simulated": true,
+        "withSoldOut": {
+          "badge": {
+            "text": "Best Seller",
+            "w": 94,
+            "h": 23,
+            "lines": 1
+          },
+          "pill": {
+            "text": "Sold out",
+            "w": 78,
+            "h": 23,
+            "lines": 1
+          },
+          "rowW": 162,
+          "pillRightPastCard": -96,
+          "pillPastRow": -84,
+          "overlap": true
+        },
+        "featured": {
+          "text": "Featured",
+          "w": 79,
+          "lines": 1,
+          "pctOfCard": 42
+        }
+      },
+      "pills": [
+        {
+          "text": "Best Seller",
+          "lines": 1,
+          "height": 23,
+          "left": 28,
+          "right": 121.8125,
+          "top": 536,
+          "bottom": 559,
+          "rightInset": 79.6875,
+          "leftInset": 12
+        },
+        {
+          "text": "Sold out",
+          "lines": 1,
+          "height": 23,
+          "left": 28,
+          "right": 105.75,
+          "top": 563,
+          "bottom": 586,
+          "rightInset": 95.75,
+          "leftInset": 12
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "en",
+      "width": 768,
+      "simulation": {
+        "simulated": true,
+        "withSoldOut": {
+          "badge": {
+            "text": "Best Seller",
+            "w": 94,
+            "h": 23,
+            "lines": 1
+          },
+          "pill": {
+            "text": "Sold out",
+            "w": 78,
+            "h": 23,
+            "lines": 1
+          },
+          "rowW": 192,
+          "pillRightPastCard": -16,
+          "pillPastRow": 0,
+          "overlap": false
+        },
+        "featured": {
+          "text": "Featured",
+          "w": 79,
+          "lines": 1,
+          "pctOfCard": 35
+        }
+      },
+      "pills": [
+        {
+          "text": "Best Seller",
+          "lines": 1,
+          "height": 23,
+          "left": 40,
+          "right": 133.8125,
+          "top": 578,
+          "bottom": 601,
+          "rightInset": 114.515625,
+          "leftInset": 16
+        },
+        {
+          "text": "Sold out",
+          "lines": 1,
+          "height": 23,
+          "left": 154.578125,
+          "right": 232.328125,
+          "top": 578,
+          "bottom": 601,
+          "rightInset": 16,
+          "leftInset": 130.578125
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "sw",
+      "width": 390,
+      "simulation": {
+        "simulated": true,
+        "withSoldOut": {
+          "badge": {
+            "text": "Inayouzwa zaidi",
+            "w": 124,
+            "h": 23,
+            "lines": 1
+          },
+          "pill": {
+            "text": "Imeisha",
+            "w": 68,
+            "h": 23,
+            "lines": 1
+          },
+          "rowW": 142,
+          "pillRightPastCard": -85,
+          "pillPastRow": -73,
+          "overlap": true
+        },
+        "featured": {
+          "text": "Imechaguliwa",
+          "w": 110,
+          "lines": 1,
+          "pctOfCard": 66
+        }
+      },
+      "pills": [
+        {
+          "text": "Inayouzwa zaidi",
+          "lines": 1,
+          "height": 23,
+          "left": 28,
+          "right": 151.703125,
+          "top": 556,
+          "bottom": 579,
+          "rightInset": 29.796875,
+          "leftInset": 12
+        },
+        {
+          "text": "Imeisha",
+          "lines": 1,
+          "height": 23,
+          "left": 28,
+          "right": 96.3125,
+          "top": 583,
+          "bottom": 606,
+          "rightInset": 85.1875,
+          "leftInset": 12
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "sw",
+      "width": 430,
+      "simulation": {
+        "simulated": true,
+        "withSoldOut": {
+          "badge": {
+            "text": "Inayouzwa zaidi",
+            "w": 124,
+            "h": 23,
+            "lines": 1
+          },
+          "pill": {
+            "text": "Imeisha",
+            "w": 68,
+            "h": 23,
+            "lines": 1
+          },
+          "rowW": 162,
+          "pillRightPastCard": -105,
+          "pillPastRow": -93,
+          "overlap": true
+        },
+        "featured": {
+          "text": "Imechaguliwa",
+          "w": 110,
+          "lines": 1,
+          "pctOfCard": 59
+        }
+      },
+      "pills": [
+        {
+          "text": "Inayouzwa zaidi",
+          "lines": 1,
+          "height": 23,
+          "left": 28,
+          "right": 151.703125,
+          "top": 536,
+          "bottom": 559,
+          "rightInset": 49.796875,
+          "leftInset": 12
+        },
+        {
+          "text": "Imeisha",
+          "lines": 1,
+          "height": 23,
+          "left": 28,
+          "right": 96.3125,
+          "top": 563,
+          "bottom": 586,
+          "rightInset": 105.1875,
+          "leftInset": 12
+        }
+      ],
+      "errors": []
+    },
+    {
+      "locale": "sw",
+      "width": 768,
+      "simulation": {
+        "simulated": true,
+        "withSoldOut": {
+          "badge": {
+            "text": "Inayouzwa zaidi",
+            "w": 124,
+            "h": 23,
+            "lines": 1
+          },
+          "pill": {
+            "text": "Imeisha",
+            "w": 68,
+            "h": 23,
+            "lines": 1
+          },
+          "rowW": 192,
+          "pillRightPastCard": -140,
+          "pillPastRow": -124,
+          "overlap": true
+        },
+        "featured": {
+          "text": "Imechaguliwa",
+          "w": 110,
+          "lines": 1,
+          "pctOfCard": 49
+        }
+      },
+      "pills": [
+        {
+          "text": "Inayouzwa zaidi",
+          "lines": 1,
+          "height": 23,
+          "left": 40,
+          "right": 163.703125,
+          "top": 578,
+          "bottom": 601,
+          "rightInset": 84.625,
+          "leftInset": 16
+        },
+        {
+          "text": "Imeisha",
+          "lines": 1,
+          "height": 23,
+          "left": 40,
+          "right": 108.3125,
+          "top": 605,
+          "bottom": 628,
+          "rightInset": 140.015625,
+          "leftInset": 16
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
