@@ -569,7 +569,13 @@ async function auditDialog(tab, label, opener, viewport, name) {
   await control.scrollIntoViewIfNeeded().catch(() => {});
   await control.click();
   await tab.waitForTimeout(400);
-  if (!(await tab.locator('[role="dialog"]:visible').count())) {
+  const stockLabel = name === "admin-add-stock" ? "How many are you adding?" :
+    name === "admin-count-stock" ? "How many did you count?" : null;
+  const opened = stockLabel
+    ? (await tab.getByText(stockLabel, { exact: true }).isVisible()) &&
+      (await tab.locator('input[aria-describedby="stock-entry-feedback"]:visible').count()) > 0
+    : (await tab.locator('[role="dialog"]:visible').count()) > 0;
+  if (!opened) {
     fail(`REQUIRED DIALOG DID NOT OPEN: ${name} @ ${viewport.width}px`);
     return;
   }
@@ -1139,14 +1145,16 @@ async function run() {
   const credentials = await qaStaffCredentials();
 
   if (credentials) {
+    const problemsBefore = problems.length;
     await staffPass(browser, credentials);
-    coverage.record("manager", "PASS");
+    coverage.record("manager", problems.length === problemsBefore ? "PASS" : "FAIL");
 
     console.log("\n--- the same dashboard, as Order staff ---");
     const orderStaff = await qaStaffCredentials("order_staff");
     if (orderStaff) {
+      const problemsBefore = problems.length;
       await orderStaffPass(browser, orderStaff);
-      coverage.record("order-staff", "PASS");
+      coverage.record("order-staff", problems.length === problemsBefore ? "PASS" : "FAIL");
     }
     else coverage.record("order-staff", "BLOCKED", "missing credentials");
   } else {
@@ -1155,11 +1163,13 @@ async function run() {
 
   if (only !== "admin") {
     console.log("\n--- locale layout stability ---");
+    const problemsBefore = problems.length;
     await localeStabilityPass(browser);
-    coverage.record("locale-stability", "PASS");
+    coverage.record("locale-stability", problems.length === problemsBefore ? "PASS" : "FAIL");
     console.log("\n--- behaviour checks ---");
+    const behaviourProblemsBefore = problems.length;
     await behaviourPass(browser);
-    coverage.record("behaviour", "PASS");
+    coverage.record("behaviour", problems.length === behaviourProblemsBefore ? "PASS" : "FAIL");
   }
 
   await browser.close();
