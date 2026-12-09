@@ -31,7 +31,15 @@ All four run at the same time, each in its own copy of the project, on **Sonnet 
 Every fix must pass the site's checks (code quality, type checks, all automatic tests, the build). The "page not found" fix from earlier today must keep working. Nothing goes online: all of this stays on your computer and in the project until you say "put it on staging".
 
 ## Scoreboard
-(filling in after the first ratings arrive)
+| Area | Before | After | Status |
+|---|---|---|---|
+| 404 / "page not found" (UI-16) | 2/10: plain default black Next.js page | 8/10: navy theme, product photos, the five categories, your header and footer | ✅ Merged. Every made-up address gives a real 404 in EN and SW; the earlier "page not found" fix still works. [Screenshots](../qa/UI-16/REPORT.md) |
+| Error pages (UI-16) | Plain | Same style, with "Try again" and a way home; no technical details shown | ✅ Merged |
+| Loading animations (UI-15) | | | ⏳ Frontend working |
+| Every click → reaction (QA-02) | | | ⏳ QA working |
+| Page-by-page visuals (UX-05) | | | ⏳ Design Critic working |
+| Speed and smoothness (AP-04) | | | ⏳ Started after UI-16 |
+| Kiswahili on the new pages (CONTENT-10) | | | ⏳ Fluency check of the new 404/error wording |
 
 ## Also running in the background
 - **Staging rebuilt with the new database key.** It's the same site version, so customers see no change: https://jojo-usafi-git-release-storefront-staging-mushus.vercel.app
