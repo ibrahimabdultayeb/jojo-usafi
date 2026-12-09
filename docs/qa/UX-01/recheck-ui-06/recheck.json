@@ -1,0 +1,206 @@
+{
+ "task": "UX-01d",
+ "fixture": "docs/qa/UI-06/fixture.tsx built from main source by recheck-ui-06/build-fixture.mjs",
+ "capturedAt": "2026-12-09T18:01:56.967Z",
+ "cases": 308,
+ "comparedWithUX01b": 264,
+ "overflowCases": 0,
+ "pageErrorCases": 0,
+ "R1": {
+  "filteredCases": 44,
+  "cardClear": {
+   "focusOnSearch": 44,
+   "focusOnBody": 0,
+   "listRestored": 44
+  },
+  "rowClear": {
+   "found": 44,
+   "focusOnSearch": 44,
+   "focusOnBody": 0
+  },
+  "focusedLabels": {
+   "Search products": 88
+  },
+  "before": {
+   "focusOnBody": 44
+  },
+  "pass": true
+ },
+ "R2": {
+  "perRoute": {
+   "inventory-en": {
+    "forbidden": "shield",
+    "empty": "package",
+    "filtered": "search",
+    "error": "sync",
+    "signed-out": "shield"
+   },
+   "inventory-sw": {
+    "forbidden": "shield",
+    "empty": "package",
+    "filtered": "search",
+    "error": "sync",
+    "signed-out": "shield"
+   },
+   "media-en": {
+    "forbidden": "shield",
+    "empty": "image",
+    "filtered": "search",
+    "error": "sync",
+    "signed-out": "shield"
+   },
+   "media-sw": {
+    "forbidden": "shield",
+    "empty": "image",
+    "filtered": "search",
+    "error": "sync",
+    "signed-out": "shield"
+   }
+  },
+  "problems": [],
+  "beforeUX01b": "source: forbidden and inventory first-use empty both used 'package' (CatalogueStates.tsx:12,34); review-ui-01.md R-2",
+  "pass": true
+ },
+ "R3": {
+  "casesWithActions": 220,
+  "actionHeights": {
+   "48": 264
+  },
+  "sideBySideRows": 36,
+  "rowsWithTopMismatch": 0,
+  "rowsWithHeightMismatch": 0,
+  "perState": {
+   "forbidden": {
+    "cases": 44,
+    "heights": [
+     48
+    ],
+    "texts": [
+     "Back to overview",
+     "Rudi kwenye muhtasari"
+    ]
+   },
+   "empty": {
+    "cases": 44,
+    "heights": [
+     48
+    ],
+    "texts": [
+     "Back to overview",
+     "Rudi kwenye muhtasari"
+    ]
+   },
+   "filtered": {
+    "cases": 44,
+    "heights": [
+     48
+    ],
+    "texts": [
+     "Clear filters",
+     "Ondoa vichujio"
+    ]
+   },
+   "error": {
+    "cases": 44,
+    "heights": [
+     48
+    ],
+    "texts": [
+     "Try again",
+     "Back to overview",
+     "Jaribu tena",
+     "Rudi kwenye muhtasari"
+    ]
+   },
+   "signed-out": {
+    "cases": 44,
+    "heights": [
+     48
+    ],
+    "texts": [
+     "Sign in again",
+     "Ingia tena"
+    ]
+   }
+  },
+  "slowReloadButtonHeights": {
+   "44": 44
+  },
+  "before": {
+   "rowsWithTopMismatch": 36,
+   "actionHeights": {
+    "44": 132,
+    "48": 88
+   }
+  },
+  "pass": true
+ },
+ "regressions": {
+  "panel.heading.text": {
+   "count": 66,
+   "examples": [
+    {
+     "case": "390|inventory|en|E|forbidden",
+     "before": "Catalogue access unavailable for this account",
+     "now": "You don’t have access to the catalogue"
+    },
+    {
+     "case": "390|inventory|en|E|empty",
+     "before": "Your inventory is empty",
+     "now": "No products yet"
+    },
+    {
+     "case": "390|inventory|en|E|error",
+     "before": "We could not load the catalogue",
+     "now": "We couldn’t load the catalogue"
+    }
+   ]
+  },
+  "panel.body.text": {
+   "count": 176,
+   "examples": [
+    {
+     "case": "390|inventory|en|E|forbidden",
+     "before": "Your account cannot view this catalogue. Ask the Owner or a Manager for access.",
+     "now": "Your account can’t view the catalogue. Ask the Owner for access."
+    },
+    {
+     "case": "390|inventory|en|E|empty",
+     "before": "Products will appear here when they are added to the catalogue.",
+     "now": "Products appear here once they’re added to the catalogue. If you expected to see products, tell the Owner."
+    },
+    {
+     "case": "390|inventory|en|E|filtered",
+     "before": "Try another search or filter. Your other products are still available.",
+     "now": "Try a different search or filter. All your products are still here."
+    }
+   ]
+  },
+  "panel.gapBelowToViewport": {
+   "count": 1,
+   "examples": [
+    {
+     "case": "1024|inventory|sw|E|filtered",
+     "before": 24.7,
+     "now": 32
+    }
+   ]
+  },
+  "panel.contentDyWorkspace": {
+   "count": 1,
+   "examples": [
+    {
+     "case": "1024|inventory|sw|E|filtered",
+     "before": 145.1,
+     "now": 141.5
+    }
+   ]
+  }
+ },
+ "images": [
+  "inventory-en-forbidden-1440.jpg",
+  "inventory-en-filtered-1440-afterclear.jpg",
+  "inventory-en-signed-out-1440.jpg",
+  "inventory-sw-error-3440.jpg"
+ ]
+}
