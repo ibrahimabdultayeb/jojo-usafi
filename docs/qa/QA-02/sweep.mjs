@@ -27,8 +27,10 @@ const reviewed = {
 const quoteReviewed=Object.entries(reviewed).every(([file,hash])=>execFileSync('git',['hash-object',file],{encoding:'utf8'}).trim()===hash);
 const manifest=JSON.parse(await readFile('.next/server/server-reference-manifest.json','utf8'));
 const quoteId=quoteReviewed?Object.entries(manifest.node).find(([,v])=>v.exportedName==='quoteAction')?.[0]:null;
-result.safety='Fresh signed-out contexts; all non-read requests blocked except exact reviewed quoteAction (STABLE jojo_quote_order). No order/tracking submission or external navigation.';
+result.safety='Fresh signed-out contexts; all non-read requests blocked except exact reviewed quoteAction (STABLE jojo_quote_order). No order submission or external navigation; exact reviewed read-only tracking action also allowed.';
+const trackId=quoteReviewed?Object.entries(manifest.node).find(([,v])=>v.exportedName==='trackOrderAction')?.[0]:null;
 result.quoteReadEnabled=Boolean(quoteId);
+result.allowedTrackingReads=0;
 result.allowedQuoteReads=0;
 const browser = await chromium.launch({headless:true});
 let pictures = 0;
@@ -70,6 +72,8 @@ async function run(width,locale) {
     const req=route.request(), u=new URL(req.url());
     const readQuote=req.method()==='POST' && quoteId && req.headers()['next-action']===quoteId && u.origin===base.origin && /^\/(sw\/)?checkout$/.test(u.pathname);
     if(readQuote){result.allowedQuoteReads++;return route.continue();}
+    const readTrack=req.method()==='POST'&&trackId&&req.headers()['next-action']===trackId&&u.origin===base.origin&&/^\/(sw\/)?track-order$/.test(u.pathname);
+    if(readTrack){result.allowedTrackingReads++;return route.continue();}
     if (!['GET','HEAD','OPTIONS'].includes(req.method()) || (u.origin===base.origin && /^\/(api|admin)(\/|$)/.test(u.pathname))) {
       result.blocked.push({locale,width,url:safeURL(req.url()),method:req.method(),reason:'read-only guard'});
       return route.abort('blockedbyclient');
@@ -113,14 +117,15 @@ async function run(width,locale) {
     if(exception || !asserted) flags.push('P1 expected reaction failed');
     const stuck=actual?.loaders.filter(l=>l.animating)||[];
     if(stuck.length) flags.push('P1 loader animating 3s after settle -> UI-15');
-    if(first===null || first>300) flags.push('P2 feedback absent or over 300ms');
+    const expectedNoop=name==='read-only guard self-check' || name.startsWith('payment ') && initial?.fields.some(f=>f.name==='paymentPreference'&&f.value===name.slice(8)&&f.checked);
+    if(!expectedNoop && (first===null || first>300)) flags.push('P2 feedback absent or over 300ms');
     const clsDelta=Math.max(0,(actual?.cls||0)-(actual?.timeOrigin===initial?.timeOrigin?initial?.cls||0:0));
     if(clsDelta>0.1) flags.push('P2 CLS > 0.1');
     if(actual?.horizontalOverflow>1) flags.push('P2 horizontal overflow');
     if(actual?.dialog && !actual.focusInDialog) flags.push('P2 focus outside modal');
     if(actual && initial && !scrollExpected && Math.abs(actual.scroll.y-initial.scroll.y)>150) flags.push('P2 scroll moved >150px (review auto-scroll)');
     const row={id:locale+'-'+width+'-'+(++sequence),locale,width,flow,action:name,expected,passed:asserted&&!exception,
-      firstFeedbackMs:first,completionMs:complete,completionTimedOut:complete===null,exception,
+      firstFeedbackMs:first,expectedNoop,completionMs:complete,completionTimedOut:complete===null,exception,
       before:initial?{url:initial.url,cart:initial.cart,focus:initial.focus,scroll:initial.scroll}:null,
       actual,loaderSamples,loaderClears:!actual?.loaders.length,stuckLoaders:stuck,cls:clsDelta,
       rawLayoutShift:Math.max(0,(actual?.rawShift||0)-(initial?.rawShift||0)),
@@ -187,7 +192,7 @@ async function run(width,locale) {
     await inventory('category '+filters[i].trim());
   }
   await visit('/shop');
-  for(const index of [1,2,3]){
+  for(const index of [1,2,3,0]){
     await action('search/filter/sort','sort option '+index,'Sort popup opens',()=>page.locator('[data-qa-anchor=shop-sort] [role=combobox]').click(),async()=>await page.getByRole('listbox').isVisible());
     await action('search/filter/sort','choose sort '+index,'Chosen sort applied to URL and popup closed',()=>page.getByRole('option').nth(index).click(),s=>s.url.includes('sort='+['featured','price-asc','price-desc','name'][index]));
   }
@@ -199,6 +204,10 @@ async function run(width,locale) {
   await action('navigation and back','browser Back','Previous shop URL restored',()=>page.goBack(),s=>!s.url.includes('q=qa02'));
   await action('navigation and back','browser Forward','Search URL restored',()=>page.goForward(),s=>s.url.includes('q=qa02'));
   await visit('/shop');
+  await action('add to cart','card add button','Card expands to quantity stepper and local cart contains item',
+    ()=>page.getByRole('button',{name:/^(Add .* to cart|Weka .* kikapuni)$/}).first().click(),s=>JSON.parse(s.cart||'[]').length>0,{scrollExpected:true});
+  await action('cart edit','card reduce to zero','Card returns to add button and cart is empty',
+    ()=>page.getByRole('button',{name:/^(Reduce quantity|Punguza idadi)/}).first().click(),s=>JSON.parse(s.cart||'[]').length===0,{scrollExpected:true});
   const product=await page.locator('a[href*="/product/"]:not([aria-hidden=true])').first().getAttribute('href');
   await action('product','open first product','Product heading and details render',()=>page.locator('a[href*="/product/"]:not([aria-hidden=true])').first().click(),s=>s.url===product&&s.heading.length>0,{scrollExpected:true});
   await inventory('product');
@@ -207,6 +216,10 @@ async function run(width,locale) {
   await action('add to cart','add product','Local cart contains one or more units',()=>add.click(),s=>JSON.parse(s.cart||'[]').length>0,{scrollExpected:true});
   await action('add to cart','rapid quantity increment','Two increments handled deterministically',()=>page.getByRole('button',{name:/^(Increase quantity|Ongeza idadi)/}).first().dblclick({delay:60}),
     (s,b)=>JSON.parse(s.cart||'[]')[0]?.quantity===JSON.parse(b.cart||'[]')[0]?.quantity+2,{double:true,scrollExpected:true});
+  await action('cart edit','open populated drawer','Drawer shows selected item and contains focus',()=>page.locator('[data-qa-anchor=cart]').click(),s=>s.dialog&&s.focusInDialog);
+  await inventory('populated cart drawer');
+  await action('cart edit','drawer keyboard focus cycle','Tab stays inside drawer',async()=>{for(let i=0;i<10;i++) await page.keyboard.press('Tab');},s=>s.focusInDialog);
+  await action('cart edit','drawer close button','Close button restores opener',()=>page.locator('dialog .slide-over-panel button').first().click(),s=>!s.dialog,{scrollExpected:true});
   await visit('/cart','cart edit','populated cart');
   await action('cart edit','reduce quantity','Quantity decreases by one',()=>page.getByRole('button',{name:/^(Reduce quantity|Punguza idadi)/}).first().click(),
     (s,b)=>JSON.parse(s.cart||'[]')[0]?.quantity===JSON.parse(b.cart||'[]')[0]?.quantity-1,{scrollExpected:true});
@@ -227,24 +240,33 @@ async function run(width,locale) {
   result.actions.push({locale,width,flow:'checkout form',action:'final order submission',status:'SKIPPED SAFETY',expected:'Never activate final order button'});
   await inventory('checkout filled; final submit untouched');
   await action('checkout form','validate required fields locally','Native validation reports missing or invalid input without submission',
-    ()=>page.locator('main form').evaluate(f=>f.reportValidity()),async()=>await page.locator('main form').evaluate(f=>!f.checkValidity()),{scrollExpected:true});
+    async()=>{await page.locator('main [name=fullName]').fill('');await page.locator('main form').evaluate(f=>f.reportValidity());},async()=>await page.locator('main form').evaluate(f=>!f.checkValidity()),{scrollExpected:true});
   await visit('/cart','cart edit');
   await action('cart edit','remove item','Empty cart rendered',()=>page.getByRole('button',{name:/^(Remove |Ondoa )/}).first().click(),s=>JSON.parse(s.cart||'[]').length===0,{scrollExpected:true});
   await visit('/track-order','track order');
   for(const [name,value] of [['orderNumber','QA02-NOT-AN-ORDER'],['phone','000']]){
     await action('track order','fill '+name,'Input retained without server submission',()=>page.locator('main [name="'+name+'"]').fill(value),s=>s.fields.some(f=>f.name===name&&f.value===value),{scrollExpected:true});
   }
-  result.actions.push({locale,width,flow:'track order',action:'tracking submission',status:'SKIPPED SAFETY',expected:'No server action; successful lookup not claimed'});
+  if(trackId) {
+    await action('track order','track invalid phone','Read-only validation displays localized error',()=>page.locator('main button[type=submit]').click(),async()=>await page.locator('main [role=alert]').isVisible(),{scrollExpected:true});
+    const oldError=await page.locator('main [role=alert]').textContent();
+    await page.locator('main [name=phone]').fill('0700000000');
+    await action('track order','track unknown order','Read-only lookup returns unavailable/not-found, not customer data',()=>page.locator('main button[type=submit]').click(),async()=>await page.locator('main [role=alert]').isVisible()&&await page.locator('main [role=alert]').textContent()!==oldError,{scrollExpected:true});
+  } else result.actions.push({locale,width,flow:'track order',action:'tracking submission',status:'BLOCKED SOURCE REVIEW',expected:'Source allowlist must match'});
   await visit('/contact');
   await visit('/qa02-nonexistent','404');
   await action('404','404 recovery link','Branded localized recovery link returns to shop',()=>page.locator('a[href="'+path('/shop')+'"]').first().click(),s=>s.url===path('/shop'),{scrollExpected:true});
   await visit('/shop?q=soap&sort=price-asc');
+  await action('add to cart','add before language switch','A real product remains in local cart',()=>page.getByRole('button',{name:/^(Add .* to cart|Weka .* kikapuni)$/}).first().click(),s=>JSON.parse(s.cart||'[]').length>0,{scrollExpected:true});
   const other=locale==='en'?'sw':'en';
   if(width<1024) await page.locator('[data-qa-anchor=menu]').click();
   await action('language switch','switch to '+other,'Same query and route in other locale',()=>page.locator('button[lang="'+other+'"]:visible').first().click(),
-    s=>s.url===(other==='sw'?'/sw':'')+'/shop?q=soap&sort=price-asc',{scrollExpected:true});
+    (s,b)=>s.url===(other==='sw'?'/sw':'')+'/shop?q=soap&sort=price-asc'&&s.cart===b.cart,{scrollExpected:true});
   await page.emulateMedia({reducedMotion:'reduce'});
   await action('navigation and back','keyboard Tab reduced motion','Keyboard focus reaches an interactive control',()=>page.keyboard.press('Tab'),s=>['A','BUTTON','INPUT'].includes(s.focusTag));
+  await action('navigation and back','read-only guard self-check','Synthetic POST is aborted before reaching any server',async()=>{
+    await page.evaluate(()=>fetch('/api/qa02-block-probe',{method:'POST'}).catch(()=>null));
+  },()=>result.blocked.some(r=>r.locale===locale&&r.width===width&&r.url==='/api/qa02-block-probe'));
   await context.close();
 }
 try {
@@ -256,14 +278,15 @@ try {
   result.ratings=flows.map(flow=>{
     const rows=result.actions.filter(a=>a.flow===flow&&a.id);
     const p1=rows.filter(a=>a.flags.some(f=>f.startsWith('P1'))).length, p2=rows.filter(a=>a.flags.some(f=>f.startsWith('P2'))).length;
-    const safetyLimited=flow==='track order' || (flow==='checkout form'&&!quoteId);
-    return {flow,score:rows.length?Math.max(1,Math.min(safetyLimited?6:10,10-(p1?4:0)-(p2?2:0))):null,actions:rows.length,failed:rows.filter(r=>!r.passed).length,p1,p2,
-      reason:!rows.length?'Not exercised':safetyLimited?'Local fields only; tracking lookup intentionally not submitted':p1+' P1 / '+p2+' P2 action observations; inspect flags'};
+    const safetyLimited=(flow==='track order'&&!trackId) || (flow==='checkout form'&&!quoteId);
+    return {flow,score:rows.length?Math.max(1,Math.min(safetyLimited?6:flow==='track order'?8:10,10-(p1?4:0)-(p2?2:0))):null,actions:rows.length,failed:rows.filter(r=>!r.passed).length,p1,p2,
+      reason:!rows.length?'Not exercised':safetyLimited?'Local fields only; read action source allowlist did not match':p1+' P1 / '+p2+' P2 action observations; inspect flags'};
   });
   result.actions.sort((a,b)=>a.width-b.width||a.locale.localeCompare(b.locale));
   result.inventory.sort((a,b)=>a.width-b.width||a.locale.localeCompare(b.locale)||a.page.localeCompare(b.page));
   result.links.sort((a,b)=>a.url.localeCompare(b.url));
   result.overall=Number((result.ratings.filter(r=>r.score!==null).reduce((n,r)=>n+r.score,0)/result.ratings.filter(r=>r.score!==null).length).toFixed(1));
+  if(result.actions.some(a=>a.flags?.some(f=>f.startsWith('P1')))) process.exitCode=process.exitCode||2;
   await persist();
   await (await import('./report.mjs')).writeReport(result,out);
   console.log(JSON.stringify({overall:result.overall,ratings:result.ratings,fatal:result.fatal}));

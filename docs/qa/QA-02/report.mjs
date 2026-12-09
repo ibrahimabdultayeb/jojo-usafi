@@ -43,7 +43,7 @@ export async function writeReport(r,out) {
     'Ratings: start at 10; subtract 4 for any P1 and 2 for any P2 in the flow; tracking capped at 6 because lookup is not submitted. Automated flags require triage, especially timing and harness selector failures.',
     '',
     '## Prioritised observations',
-    ...issues.map(({a,flag,count},i)=>'- **'+(i+1)+'. '+flag+(a.flow==='404'?' -> UI-16':'')+'** ('+count+' observations). Reproduce: '+a.locale+', '+a.width+'px; open \u0060'+a.before?.url+'\u0060; '+a.action+'. Actual: '+(a.exception||('feedback '+a.firstFeedbackMs+'ms, completion '+a.completionMs+'ms, CLS '+a.cls.toFixed(3))).replaceAll('|','/')+'. Likely: \u0060'+files[a.flow]+'\u0060. Fix: '+fix(flag)+' Evidence: action '+a.id+'.'),
+    ...issues.map(({a,flag,count},i)=>'- **'+(i+1)+'. '+flag+(a.flow==='404'?' -> UI-16':'')+'** ('+count+' observations). Reproduce: '+a.locale+', '+a.width+'px; open \u0060'+a.before?.url+'\u0060; '+a.action+'. Actual: '+(a.exception||('feedback '+a.firstFeedbackMs+'ms, completion '+a.completionMs+'ms, CLS '+a.cls.toFixed(3))).replaceAll('\n',' ').replaceAll('|','/')+'. Likely: \u0060'+files[a.flow]+'\u0060. Fix: '+fix(flag)+' Evidence: action '+a.id+'.'),
     ...(issues.length?[]:['- No automatic issue flags. This does not cover skipped controls.']),
     '',
     '## Coverage and evidence limits',
