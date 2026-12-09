@@ -185,7 +185,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
   if (storageReady && hydrated && items.length === 0 && !attempt) {
     return <div className="shell flex min-h-[60dvh] flex-col items-center justify-center gap-4 py-12 text-center">
-      <Icon name="cart" className="h-12 w-12 text-slate-400" />
+      <Icon name="cart" className="h-12 w-12 text-slate-600" />
       <h1 className="font-display text-3xl font-bold text-slate-900">{t.cart.emptyTitle}</h1>
       <p className="max-w-sm text-slate-600">{t.cart.emptyBody}</p>
       <Link href={path("/shop")} className="inline-flex min-h-14 items-center rounded-full bg-slate-900 px-7 font-bold text-white">{t.cart.startShopping}</Link>
@@ -193,7 +193,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   }
 
   const field =
-    "h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-base font-semibold placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:outline-none";
+    "h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-base font-semibold placeholder:text-slate-600 focus:border-brand-500 focus:bg-white focus:outline-none";
   const label = "mb-1.5 block text-sm font-bold text-slate-900";
 
   const feedback = checkoutAttemptFeedback(state.code, t.checkout);
@@ -203,7 +203,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     <div className="shell py-8 md:py-12">
       <nav
         aria-label={t.a11y.breadcrumb}
-        className="mb-4 flex items-center gap-1.5 text-xs font-bold text-slate-400"
+        className="mb-4 flex items-center gap-1.5 text-xs font-bold text-slate-600"
       >
         <Link
           href={path("/cart")}
@@ -218,7 +218,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-4xl">
         {t.checkout.title}
       </h1>
-      <p className="mt-1.5 text-sm font-semibold text-slate-500 md:text-base">
+      <p className="mt-1.5 text-sm font-semibold text-slate-600 md:text-base">
         {t.checkout.subtitle}
       </p>
 
@@ -328,7 +328,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   className={field}
                   placeholder={t.checkout.phonePlaceholder}
                 />
-                <p className="mt-1.5 text-xs font-semibold text-slate-500">
+                <p className="mt-1.5 text-xs font-semibold text-slate-600">
                   {t.checkout.phoneHelp}
                 </p>
               </div>
@@ -336,7 +336,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
               <div>
                 <label htmlFor="email" className={label}>
                   {t.checkout.email}{" "}
-                  <span className="text-xs font-semibold text-slate-400">
+                  <span className="text-xs font-semibold text-slate-600">
                     {t.checkout.optional}
                   </span>
                 </label>
@@ -351,7 +351,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   className={field}
                   placeholder={t.checkout.emailPlaceholder}
                 />
-                <p className="mt-1.5 text-xs font-semibold text-slate-500">
+                <p className="mt-1.5 text-xs font-semibold text-slate-600">
                   {t.checkout.emailHelp}
                 </p>
               </div>
@@ -392,7 +392,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                     minLength={4} maxLength={400} disabled={placingOrder}
                     value={details.address}
                     onChange={(event) => changeDetail("address", event.target.value)}
-                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-base font-semibold placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:outline-none"
+                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-base font-semibold placeholder:text-slate-600 focus:border-brand-500 focus:bg-white focus:outline-none"
                     placeholder={t.checkout.directionsPlaceholder}
                   />
                 </div>
@@ -400,7 +400,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                 <div>
                   <label htmlFor="instructions" className={label}>
                     {t.checkout.notes}{" "}
-                    <span className="text-xs font-semibold text-slate-400">
+                    <span className="text-xs font-semibold text-slate-600">
                       {t.checkout.optional}
                     </span>
                   </label>
@@ -465,7 +465,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
           {!hydrated ? (
             <SectionLoader label={t.common.loading} />
           ) : items.length === 0 ? (
-            <p className="mt-3 text-sm font-medium text-slate-500">
+            <p className="mt-3 text-sm font-medium text-slate-600">
               {t.checkout.emptyCart}{" "}
               <Link href={path("/shop")} className="font-bold text-brand-700 hover:text-brand-800">
                 {t.checkout.addSomething}
@@ -487,7 +487,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                       <span className="min-w-0 font-semibold text-slate-600">
                         <span className="text-slate-900">{quantity}×</span>{" "}
                         {productName(product)}{" "}
-                        <span className="text-slate-400">{product.packSize}</span>
+                        <span className="text-slate-600">{product.packSize}</span>
                         {short && (
                           <span className="mt-0.5 block text-xs font-bold text-amber-700">
                             {priced!.available === 0
@@ -559,7 +559,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
             </>
           )}
 
-          <p className="mt-4 flex items-start gap-2 rounded-2xl bg-slate-50 p-3 text-xs leading-relaxed font-semibold text-slate-500">
+          <p className="mt-4 flex items-start gap-2 rounded-2xl bg-slate-50 p-3 text-xs leading-relaxed font-semibold text-slate-600">
             <Icon name="wallet" className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
             {fill(t.checkout.payNote, { area: t.serviceArea })}
           </p>
@@ -624,7 +624,7 @@ function PaymentChoice({
       </span>
       <span>
         <span className="block text-sm font-bold text-slate-900">{title}</span>
-        <span className="mt-0.5 block text-xs font-semibold text-slate-500">{note}</span>
+        <span className="mt-0.5 block text-xs font-semibold text-slate-600">{note}</span>
       </span>
     </label>
   );
