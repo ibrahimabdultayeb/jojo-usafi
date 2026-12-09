@@ -43,3 +43,8 @@ Same 270-case capture as round 1 (`docs/qa/UX-05/capture.mjs`, EN/SW, 7 widths).
 - **F10:** the cart drawer stops 15 px short of the screen edge with desktop scrollbars (`SlideOver.tsx`, `.slide-over` in `globals.css`).
 - **F4:** the Contact page placeholder needs the Owner's real details.
 - I did not touch Header, SlideOver, CartDrawer, LanguageGate, ShopView, CheckoutView, loaders or error pages. No markup change was needed in Header or FilterTabs. The only markup edits are the two class lists in `ProductCard.tsx` and `CartView.tsx`; tell Frontend if either conflicts with their in-flight work.
+
+## UX-06b: product-card contrast (from AP-06)
+- ProductCard.tsx: currency text slate-400 (2.63:1) and pack-size pill slate-500 on slate-100 (4.34:1) are now slate-600; the price stays the largest and darkest element. Description and sold-out pill (slate-500 on white, 4.76:1) already pass.
+- axe colour-contrast on shop, product and home at 390 and 1440 in EN and SW (production build): 0 nodes in 12 of 12 runs, 0 inside cards (xe-card.mjs, xe-card.json; AP-06's own udit.mjs is hard-wired to port 3016 and writes into AP-06, so I did not run it).
+- Gates: lint, tsc, vitest, build and git diff --check all pass. Evidence: img/8-after-card-contrast.jpg (6 KB). Server stopped, port 3017 free.

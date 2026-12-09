@@ -74,7 +74,7 @@ export async function ProductCard({ product, locale, priority = false }: Product
           <span className="shrink-0 text-[11px] font-black tracking-widest text-brand-700 uppercase">
             {brand?.name}
           </span>
-          <span className="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-500">
+          <span className="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600">
             {product.packSize}
           </span>
         </div>
@@ -96,7 +96,7 @@ export async function ProductCard({ product, locale, priority = false }: Product
 
         <div className="relative z-10 mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
           <p className="min-w-0 leading-none whitespace-nowrap">
-            <span className="text-[11px] font-bold text-slate-400">{site.currency} </span>
+            <span className="text-[11px] font-bold text-slate-600">{site.currency} </span>
             <span className="text-lg font-black text-slate-900">{formatAmount(product.price)}</span>
           </p>
           <AddToCartControl product={product} />
