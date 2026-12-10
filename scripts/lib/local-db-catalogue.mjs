@@ -32,7 +32,7 @@ export async function seedLocalCatalogue(db) {
       price_tzs: p.price, offer_price_tzs: p.offerPrice, lifecycle: "active",
       storefront_visible: p.publishable, low_stock_threshold: p.lowStockThreshold,
       featured: Boolean(p.featured), best_seller: Boolean(p.bestSeller),
-      notes: "LOCAL TEST ONLY: committed catalogue snapshot",
+      // All catalogue rows here are a disposable local snapshot.
     });
     if (p.image) {
       const file = new URL("../../public" + p.image.src, import.meta.url);

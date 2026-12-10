@@ -236,7 +236,7 @@ describe.each(roles)("%s direct lifecycle boundary", (role) => {
       on_hand_delta: 0, reserved_delta: 2,
     });
     expect(rows.find(row => row.kind === "sale")).toMatchObject({
-      on_hand_delta: -2, reserved_delta: 0, actor_admin_id: actors[role], actor_type: "staff",
+      on_hand_delta: -2, reserved_delta: -2, actor_admin_id: actors[role], actor_type: "staff",
     });
     const recorded = await events(id);
     expect(recorded.filter(row => row.kind === "state_changed")).toHaveLength(4);

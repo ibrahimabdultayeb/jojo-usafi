@@ -11,8 +11,9 @@ export function assertLoopback(value, protocols = ["http:", "https:"]) {
 export function sanitizedEnvironment(source = process.env) {
   const env = { ...source };
   for (const name of Object.keys(env)) {
-    if (/SUPABASE|DATABASE_URL|^PG|GOOGLE|SHEET|^S3_|^AWS_|OPENAI_API_KEY|PROXY/i.test(name)) delete env[name];
+    if (/SUPABASE|DATABASE_URL|^PG|GOOGLE|SHEET|^S3_|^AWS_|OPENAI_API_KEY|PROXY|^DOCKER_/i.test(name)) delete env[name];
   }
+  env.DOCKER_HOST = process.platform === "win32" ? "npipe:////./pipe/dockerDesktopLinuxEngine" : "unix:///var/run/docker.sock";
   env.SUPABASE_ACCESS_TOKEN = "";
   env.NEXT_PUBLIC_SUPABASE_URL = "http://127.0.0.1:54321";
   env.NEXT_PUBLIC_SUPABASE_ANON_KEY = "";

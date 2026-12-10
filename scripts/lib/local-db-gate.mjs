@@ -2,9 +2,12 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { localStatusEnvironment, assertLoopback } from "./local-db-environment.mjs";
 
+import { assertLocalContainers } from "./local-db-containers.mjs";
+
 try {
   const env = localStatusEnvironment();
   assertLoopback(env.NEXT_PUBLIC_SUPABASE_URL);
+  assertLocalContainers(env);
   if (process.argv.length > 2) throw new Error("BLOCKED: local runner accepts no arguments");
   mkdirSync("tmp/qa03a", { recursive: true });
   const child = spawnSync(process.execPath, ["node_modules/vitest/vitest.mjs", "run",
