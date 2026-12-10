@@ -1,0 +1,118 @@
+import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import ts from "typescript";
+
+const snapshot = JSON.parse(fs.readFileSync("docs/qa/ADM-01/live-schema.json","utf8").replace(/^\uFEFF/,"")).schema as {
+  functions: {name:string;args:string;authenticated_can_run:boolean;service_can_run:boolean}[];
+  tables: {table:string;columns:string[];authenticated_table_privileges:string[]}[];
+};
+function files(dir:string):string[]{return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):/\.(ts|tsx)$/.test(e.name)&&!e.name.includes(".test.")?[path.join(dir,e.name)]:[]);}
+const paths = [...files("src/lib/admin"),...files("src/lib/sheets"),...files("src/lib/catalogue"),
+  ...files("src/app/(admin)"),"src/lib/commerce/actions.ts","src/lib/commerce/checkout.ts"];
+function tableOf(node:ts.Node):string|undefined{
+  if(ts.isCallExpression(node)&&ts.isPropertyAccessExpression(node.expression)){
+    if(node.expression.name.text==="from"&&node.arguments[0]&&ts.isStringLiteral(node.arguments[0]))return node.arguments[0].text;
+    return tableOf(node.expression.expression);
+  }
+  return undefined;
+}
+describe("ADM-01 saved live-schema contract (offline only)",()=>{
+  it("matches literal RPC names, supplied argument keys and intended EXECUTE roles",()=>{
+    const checked:string[]=[];
+    for(const file of paths){
+      const source=ts.createSourceFile(file,fs.readFileSync(file,"utf8"),ts.ScriptTarget.Latest,true);
+      function visit(n:ts.Node){
+        if(ts.isCallExpression(n)&&ts.isPropertyAccessExpression(n.expression)&&n.expression.name.text==="rpc"&&n.arguments[0]&&ts.isStringLiteral(n.arguments[0])){
+          const name=n.arguments[0].text, fn=snapshot.functions.find(f=>f.name===name);
+          expect(fn,file+":"+name).toBeDefined();
+          const allowed=new Set(fn!.args.split(",").map(a=>a.trim().split(" ")[0]).filter(Boolean));
+          const args=n.arguments[1];
+          if(args&&ts.isObjectLiteralExpression(args))for(const p of args.properties){
+            if(p.name&&ts.isIdentifier(p.name))expect(allowed.has(p.name.text),file+":"+name+" "+p.name.text).toBe(true);
+          }
+          const serviceOnly=["jojo_advance_order","jojo_cancel_order","jojo_fail_delivery","jojo_amend_order","jojo_place_order_attempt"];
+          expect(serviceOnly.includes(name)?fn!.service_can_run:fn!.authenticated_can_run,file+":"+name+" EXECUTE").toBe(true);
+          checked.push(name);
+        }
+        ts.forEachChild(n,visit);
+      }visit(source);
+    }
+    expect(checked).toContain("jojo_add_stock");
+    expect(checked).toContain("jojo_claim_first_owner");
+    expect(checked).toContain("jojo_advance_order");
+  });
+  it("matches statically named write columns and rejects direct lifecycle-table writes in admin actions",()=>{
+    let checked=0;
+    for(const file of paths){
+      const source=ts.createSourceFile(file,fs.readFileSync(file,"utf8"),ts.ScriptTarget.Latest,true);
+      function visit(n:ts.Node){
+        if(ts.isCallExpression(n)&&ts.isPropertyAccessExpression(n.expression)&&["update","insert","upsert"].includes(n.expression.name.text)){
+          const table=tableOf(n.expression.expression);
+          if(table){
+            const schema=snapshot.tables.find(t=>t.table===table);
+            expect(schema,file+":"+table).toBeDefined();
+            let body=n.arguments[0];
+            while(body&&(ts.isAsExpression(body)||ts.isParenthesizedExpression(body)))body=body.expression;
+            if(body&&ts.isObjectLiteralExpression(body))for(const p of body.properties){
+              if(p.name&&(ts.isIdentifier(p.name)||ts.isStringLiteral(p.name))){
+                expect(schema!.columns,file+":"+table+"."+p.name.text).toContain(p.name.text);checked++;
+              }
+            }
+            if(file.includes(path.join("lib","admin")))expect(["orders","inventory"],file+" direct lifecycle write").not.toContain(table);
+          }
+        }ts.forEachChild(n,visit);
+      }visit(source);
+    }
+    expect(checked).toBeGreaterThan(50);
+  });
+  it("records the lifecycle table revocations in the captured schema",()=>{
+    expect(snapshot.tables.find(t=>t.table==="orders")!.authenticated_table_privileges).not.toContain("UPDATE");
+    const inventory=snapshot.tables.find(t=>t.table==="inventory")!.authenticated_table_privileges;
+    for(const op of ["INSERT","UPDATE","DELETE"])expect(inventory).not.toContain(op);
+  });
+});
+
+
+// Parse simple PostgREST projections, including nested relationships and aliases.
+function checkProjection(table: string, projection: string, label: string) {
+  const schema = snapshot.tables.find(t => t.table === table);
+  expect(schema, label + ":" + table).toBeDefined();
+  let depth = 0, start = 0;
+  const parts: string[] = [];
+  for (let i=0;i<=projection.length;i++) {
+    const c=projection[i];
+    if(c==="(")depth++;if(c===")")depth--;
+    if(i===projection.length || (c===","&&depth===0)){parts.push(projection.slice(start,i).trim());start=i+1;}
+  }
+  for(const part of parts.filter(Boolean)){
+    const open=part.indexOf("(");
+    if(open>=0){
+      const relation=part.slice(0,open).trim().split(":").at(-1)!.split("!")[0];
+      checkProjection(relation,part.slice(open+1,part.lastIndexOf(")")),label);
+    } else {
+      const column=part.split(":").at(-1)!.split("::")[0].trim();
+      if(column!=="*")expect(schema!.columns,label+":"+table+"."+column).toContain(column);
+    }
+  }
+}
+it("matches literal and constant SELECT columns, including nested relation projections",()=>{
+  let checked=0;
+  for(const file of paths){
+    const source=ts.createSourceFile(file,fs.readFileSync(file,"utf8"),ts.ScriptTarget.Latest,true);
+    const constants = new Map<string,string>();
+    function collect(n:ts.Node){
+      if(ts.isVariableDeclaration(n)&&ts.isIdentifier(n.name)&&n.initializer&&(ts.isStringLiteral(n.initializer)||ts.isNoSubstitutionTemplateLiteral(n.initializer)))constants.set(n.name.text,n.initializer.text);
+      ts.forEachChild(n,collect);
+    }collect(source);
+    function visit(n:ts.Node){
+      if(ts.isCallExpression(n)&&ts.isPropertyAccessExpression(n.expression)&&n.expression.name.text==="select"){
+        const table=tableOf(n.expression.expression),arg=n.arguments[0];
+        const projection=arg&&(ts.isStringLiteral(arg)||ts.isNoSubstitutionTemplateLiteral(arg))?arg.text:arg&&ts.isIdentifier(arg)?constants.get(arg.text):undefined;
+        if(table&&projection){checkProjection(table,projection,file);checked++;}
+      }ts.forEachChild(n,visit);
+    }visit(source);
+  }
+  expect(checked).toBeGreaterThan(30);
+});
+
