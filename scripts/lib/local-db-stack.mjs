@@ -12,7 +12,7 @@ try {
     console.log("LOCAL API " + env.NEXT_PUBLIC_SUPABASE_URL + "; database port " + new URL(env.DATABASE_URL).port);
   } else {
     const command = process.platform === "win32" ? "cmd.exe" : "npx";
-    const tail = action === "reset" ? "db reset --local --yes" : action;
+    const tail = action === "reset" ? "db reset --local --yes --network-id jojo-qa-local" : action === "start" ? "start --network-id jojo-qa-local" : action;
     const args = process.platform === "win32" ? ["/d", "/s", "/c", "npx --no-install supabase " + tail]
       : ["--no-install", "supabase", ...tail.split(" ")];
     const child = spawnSync(command, args, { env, encoding: "utf8", timeout: 600_000, maxBuffer: 16 * 1024 * 1024 });

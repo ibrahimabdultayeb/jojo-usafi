@@ -21,6 +21,8 @@ export async function setup() {
   if (login.error) throw new Error("Local baseline sign-in failed");
   const claim = await owner.rpc("jojo_claim_first_owner", { p_full_name: "LOCAL TEST ONLY baseline Owner" });
   if (claim.error) throw new Error("Local baseline Owner bootstrap failed: " + claim.error.message);
+  const { seedLocalCatalogue } = await import("../../scripts/lib/local-db-catalogue.mjs");
+  await seedLocalCatalogue(db);
   const profiles = await db.from("admin_profiles").select("*").order("id");
   const audit = await db.from("audit_events").select("*").order("id");
   if (profiles.error || audit.error) throw new Error("Local baseline snapshot failed");

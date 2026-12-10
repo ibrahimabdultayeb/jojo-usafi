@@ -84,7 +84,7 @@ async function assertOne(f: Fixture, placed: PlacedOrder) {
   });
   const events = await db.from("order_events").select("kind").eq("order_id", placed.order_id);
   expect(events.error).toBeNull();
-  expect(events.data).toEqual([{ kind: "created" }]);
+  expect(events.data?.map(row => row.kind).sort()).toEqual(["order_created", "stock_reserved"]);
   expect(await reconcile(f)).toMatchObject({ reserved: 2 });
 }
 function saved(order: PlacedOrder) {
@@ -190,7 +190,7 @@ describe("checkout attempt replay", () => {
       expect(movements.error).toBeNull();
       expect(events.error).toBeNull();
       expect(movements.data).toEqual([{ kind: "reservation", reserved_delta: 2 }]);
-      expect(events.data).toEqual([{ kind: "created" }]);
+      expect(events.data?.map(row => row.kind).sort()).toEqual(["order_created", "stock_reserved"]);
     }
     expect(saved(await place(f.key, f.intent))).toEqual(saved(first));
     expect(saved(await place(nextKey, f.intent))).toEqual(saved(second));
