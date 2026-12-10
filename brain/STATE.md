@@ -260,3 +260,12 @@ Backend branch: BE-11 b94132b followed by BE-12 optional DESCRIPTION SW support.
 Offline evidence: typecheck/lint, 617 tests and static schema check passed.
 No live writes, SQL execution or storefront wiring. See
 [BE-12 handoff](../docs/qa/BE-12-report.md) for scope, limits and review next steps.
+
+## QA-03a isolated local database — 10 December 2026
+Owner-authorised Docker route completed in granular/jojo-qa-902893; tested runner 74c9255.
+Local PostgreSQL 17 applied all 25 migrations; 18 DB suites / 325 tests PASS, zero failures.
+Two external Sheet suites and one deferred cutover case remain skipped (4 tests total).
+Shared dev was not accessed. Shared gates remain unchanged; local runners scrub Vault credentials and pin loopback/Docker.
+Local stack left running on 127.0.0.1 ports 54321-54324 and 54327 with disposable catalogue/staff/order fixtures.
+No app/migration changes or reproduced app/DB bugs after local setup and test fixes. Next: local admin browser E2E.
+Commands, evidence and Windows Vector limitation: [QA-03a report](../docs/qa/LOCAL-DB/REPORT.md).

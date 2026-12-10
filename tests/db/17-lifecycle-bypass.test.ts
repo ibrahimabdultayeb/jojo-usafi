@@ -311,8 +311,11 @@ describe.each(roles)("%s direct lifecycle boundary", (role) => {
     const losses = (await movements(id)).filter(row => row.kind === "damage_loss");
     expect(losses).toHaveLength(1);
     expect(losses[0]).toMatchObject({
-      on_hand_delta: -2, reserved_delta: -2, actor_admin_id: actors[role], actor_type: "staff",
+      on_hand_delta: -2, reserved_delta: 0, actor_admin_id: actors[role], actor_type: "staff",
     });
+    const releases = (await movements(id)).filter(row => row.kind === "reservation_release");
+    expect(releases).toHaveLength(1);
+    expect(releases[0]).toMatchObject({ on_hand_delta: 0, reserved_delta: -2, actor_admin_id: actors[role], actor_type: "staff" });
     const failures = (await events(id)).filter(row => row.kind === "delivery_failed");
     expect(failures).toHaveLength(1);
     expect(failures[0]).toMatchObject({ actor_admin_id: actors[role], actor_type: "staff" });

@@ -309,8 +309,8 @@ describe("a staff member who has been switched off", () => {
         .eq("id", ID.order)
         .select("id");
 
-      expect(advance.error).toBeNull();
-      expect(advance.data, "a deactivated person must not be able to move an order").toEqual([]);
+      expect(advance.error?.code).toBe(PG.insufficientPrivilege);
+      expect(advance.data, "a deactivated person must not be able to move an order").toBeNull();
 
       // Nor may they read the shop's customers any more.
       const customers = await staff.from("customers").select("id").limit(5);

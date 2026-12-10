@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:db:local": "node scripts/lib/local-db-gate.mjs",
     "test:db": "node scripts/lib/shared-data-gate.mjs test:db",
     "schema:check": "node scripts/schema-check.mjs",
     "db:types": "node scripts/gen-types.mjs",
