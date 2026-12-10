@@ -42,11 +42,12 @@ function memory() {
   class Query {
     private filters: ((row: Row) => boolean)[] = [];
     private operation = "read";
+    private from = 0; private to = Infinity;
     private values: Row[] = [];
     constructor(private table: string) {}
     select() { return this; }
     order() { return this; }
-    range() { return this; }
+    range(from: number, to: number) { this.from=from; this.to=to; return this; }
     eq(key: string, value: unknown) { this.filters.push(row => row[key] === value); return this; }
     lt(key: string, value: string) { this.filters.push(row => String(row[key]) < value); return this; }
     in(key: string, values: unknown[]) { this.filters.push(row => values.includes(row[key])); return this; }
@@ -71,7 +72,7 @@ function memory() {
         ...row, product_content: tables.product_content.filter(c => c.product_id === row.id),
         inventory: [], product_media: [],
       }));
-      return { data: single ? selected[0] ?? null : selected, error: null };
+      return { data: single ? selected[0] ?? null : selected.slice(this.from, this.to+1), count: selected.length, error: null };
     }
     single() { return Promise.resolve(this.execute(true)); }
     maybeSingle() { return this.single(); }

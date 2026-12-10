@@ -1,3 +1,4 @@
+import { allRows } from "@/lib/admin/pagination";
 import "server-only";
 import { shopDayStart } from "./format";
 
@@ -103,19 +104,19 @@ export async function getReports(): Promise<Reports> {
    * few hundred rows at most.
    */
   const [recent, all, items, shelf] = await Promise.all([
-    supabase
+    allRows((from, to) => supabase
       .from("orders")
-      .select("total_tzs, state, placed_at, paid_at, payment_status, payment_method")
-      .or(`placed_at.gte.${month.toISOString()},paid_at.gte.${month.toISOString()}`),
-    supabase.from("orders").select("state, payment_method"),
-    supabase
+      .select("total_tzs, state, placed_at, paid_at, payment_status, payment_method", { count: "exact" })
+      .or(`placed_at.gte.${month.toISOString()},paid_at.gte.${month.toISOString()}`).order("id").range(from, to)),
+    allRows((from, to) => supabase.from("orders").select("state, payment_method", { count: "exact" }).order("id").range(from, to)),
+    allRows((from, to) => supabase
       .from("order_items")
-      .select("sku, product_name, quantity, line_total_tzs, orders!inner ( state )")
-      .eq("orders.state", "completed"),
-    supabase
+      .select("sku, product_name, quantity, line_total_tzs, orders!inner ( state )", { count: "exact" })
+      .eq("orders.state", "completed").order("id").range(from, to)),
+    allRows((from, to) => supabase
       .from("product_shelf")
-      .select("sku, display_name, available, low_stock, in_stock")
-      .order("available"),
+      .select("sku, display_name, available, low_stock, in_stock", { count: "exact" })
+      .order("available").order("sku").range(from, to)),
   ]);
 
   for (const result of [recent, all, items, shelf]) {
@@ -219,15 +220,15 @@ export async function getMediaReport(): Promise<MediaReport> {
   const supabase = await getServerSupabase();
 
   const [products, assets] = await Promise.all([
-    supabase
+    allRows((from, to) => supabase
       .from("products")
-      .select("sku, display_name, lifecycle, product_media ( role )")
-      .order("sku"),
-    supabase
+      .select("sku, display_name, lifecycle, product_media ( role )", { count: "exact" })
+      .order("sku").order("id").range(from, to)),
+    allRows((from, to) => supabase
       .from("media_assets")
-      .select("id, storage_path, source_filename, created_at, product_media ( id )")
+      .select("id, storage_path, source_filename, created_at, product_media ( id )", { count: "exact" })
       .eq("storage_bucket", "product-media")
-      .order("created_at", { ascending: false }),
+      .order("created_at", { ascending: false }).order("id").range(from, to)),
   ]);
 
   if (products.error || assets.error || !products.data || !assets.data) {

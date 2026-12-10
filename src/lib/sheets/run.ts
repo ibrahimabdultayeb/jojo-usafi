@@ -1,3 +1,4 @@
+import { allRows } from "@/lib/admin/pagination";
 import "server-only";
 
 import { getServiceRoleSupabase } from "@/lib/supabase/admin";
@@ -96,7 +97,7 @@ const PRODUCT_SELECT = `
 
 /** The catalogue as the comparison needs it, plus the reporting figures. */
 export async function loadProducts(db: Service): Promise<DbProduct[]> {
-  const { data, error } = await db.from("products").select(PRODUCT_SELECT).order("sku");
+  const { data, error } = await allRows((from, to) => db.from("products").select(PRODUCT_SELECT, { count: "exact" }).order("sku").order("id").range(from, to));
   if (error) throw new Error(`Could not read the catalogue: ${error.message}`);
 
   return (data ?? []).map((row) => {
@@ -168,76 +169,26 @@ async function loadState(db: Service): Promise<{
   const state = new Map<string, SyncStateRecord>();
   const base = new Map<string, CatalogueFields>();
 
-  // Paged for the same reason as the bases below: PostgREST caps a response at
-  // 1000 rows and says nothing about it. One row per product is under that
-  // today, and a catalogue of 1200 products would silently lose the last 200.
-  for (let page = 0; page < 50; page += 1) {
-    const from = page * 1000;
-    const { data: rows, error } = await db
-      .from("sync_state")
-      .select("entity_key, version, db_fingerprint, sheet_fingerprint, last_source")
-      .eq("entity_table", ENTITY_TABLE)
-      .order("entity_key")
-      .range(from, from + 999);
-
-    if (error || !rows || rows.length === 0) break;
-
-    for (const row of rows) {
-      state.set(row.entity_key, {
-        entityTable: ENTITY_TABLE,
-        entityKey: row.entity_key,
-        version: Number(row.version),
-        dbFingerprint: row.db_fingerprint,
-        sheetFingerprint: row.sheet_fingerprint,
-        lastSource: row.last_source,
-      });
-    }
-
-    if (rows.length < 1000) break;
+  const [states, bases] = await Promise.all([
+    allRows((from, to) => db.from("sync_state")
+      .select("entity_key, version, db_fingerprint, sheet_fingerprint, last_source", { count: "exact" })
+      .eq("entity_table", ENTITY_TABLE).order("entity_key").range(from, to)),
+    allRows((from, to) => db.from("sync_events")
+      .select("entity_key, field_changes", { count: "exact" })
+      .eq("entity_table", ENTITY_TABLE).eq("operation", "upsert").eq("status", "applied")
+      .order("created_at", { ascending: false }).order("id", { ascending: false }).range(from, to)),
+  ]);
+  if (states.error || bases.error || !states.data || !bases.data) throw new Error("Could not read complete sync agreements. No comparison was made.");
+  for (const row of states.data) state.set(row.entity_key, {
+    entityTable: ENTITY_TABLE, entityKey: row.entity_key, version: Number(row.version),
+    dbFingerprint: row.db_fingerprint, sheetFingerprint: row.sheet_fingerprint, lastSource: row.last_source,
+  });
+  // Newest first: retain the latest base for each SKU, including atomic decisions.
+  for (const row of bases.data) {
+    if (base.has(row.entity_key)) continue;
+    const fields = (row.field_changes as { base?: CatalogueFields } | null)?.base;
+    if (fields) base.set(row.entity_key, fields);
   }
-
-  /*
-    NEWEST FIRST, AND PAGED. THIS IS NOT A STYLE CHOICE.
-
-    This used to be one unbounded select ordered oldest-first, taking the last
-    row per key as the base. PostgREST caps a response at 1000 rows, silently.
-    With 201 products and a handful of runs there were 1993 base rows, so the
-    query returned the OLDEST 1000 and every base the sync compared against was
-    months of runs out of date — invisibly, with no error anywhere.
-
-    It surfaced as a settled conflict refusing to stick: the decision was
-    written, the next run read a stale base, and the sheet kept asserting the
-    value a person had just rejected.
-
-    Reading newest-first and keeping the first occurrence of each key makes the
-    result correct regardless of how much history there is.
-  */
-  const PAGE = 1000;
-  const MAX_PAGES = 50; // 50,000 rows. Far beyond what pruning below leaves.
-
-  for (let page = 0; page < MAX_PAGES; page += 1) {
-    const from = page * PAGE;
-    const { data: agreed, error } = await db
-      .from("sync_events")
-      .select("entity_key, field_changes")
-      .eq("entity_table", ENTITY_TABLE)
-      .eq("operation", "upsert")
-      .eq("status", "applied")
-      .order("created_at", { ascending: false })
-      .range(from, from + PAGE - 1);
-
-    if (error || !agreed || agreed.length === 0) break;
-
-    for (const row of agreed) {
-      // Newest first, so the first one seen for a key is the current one.
-      if (base.has(row.entity_key)) continue;
-      const fields = (row.field_changes as { base?: CatalogueFields } | null)?.base;
-      if (fields) base.set(row.entity_key, fields);
-    }
-
-    if (agreed.length < PAGE) break;
-  }
-
   return { state, base };
 }
 
@@ -274,11 +225,11 @@ async function pruneSupersededBases(
 }
 
 async function openConflictSkus(db: Service): Promise<Set<string>> {
-  const { data, error } = await db
+  const { data, error } = await allRows((from, to) => db
     .from("sync_conflicts")
-    .select("entity_key")
+    .select("entity_key", { count: "exact" })
     .eq("entity_table", ENTITY_TABLE)
-    .eq("resolution", "pending");
+    .eq("resolution", "pending").order("id").range(from, to));
   if (error || !data) throw new Error("Could not read pending catalogue disagreements.");
   return new Set(data.map((row) => row.entity_key));
 }

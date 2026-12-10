@@ -1,3 +1,4 @@
+import { allRows } from "@/lib/admin/pagination";
 import "server-only";
 
 import { getServerSupabase } from "@/lib/supabase/server";
@@ -29,11 +30,11 @@ export interface StaffMember {
 export async function getStaff(): Promise<StaffMember[]> {
   const supabase = await getServerSupabase();
 
-  const { data, error } = await supabase
+  const { data, error } = await allRows((from, to) => supabase
     .from("admin_profiles")
-    .select("id, full_name, email, role, active, auth_user_id, last_seen_at, created_at")
+    .select("id, full_name, email, role, active, auth_user_id, last_seen_at, created_at", { count: "exact" })
     .order("role")
-    .order("full_name");
+    .order("full_name").order("id").range(from, to));
 
   // An outage is not an empty team. Let the admin recovery boundary offer retry.
   if (error) throw new Error("Could not load the staff list.");

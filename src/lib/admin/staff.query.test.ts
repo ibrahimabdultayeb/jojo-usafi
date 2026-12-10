@@ -4,9 +4,9 @@ import { getServerSupabase } from "@/lib/supabase/server";
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase/server", () => ({ getServerSupabase: vi.fn() }));
 function response(data: unknown, error: unknown) {
-  const query = {select:vi.fn(),order:vi.fn()};
+  const query = {select:vi.fn(),order:vi.fn(),range:vi.fn().mockResolvedValue({data,error,count:Array.isArray(data)?data.length:0})};
   query.select.mockReturnValue(query);
-  query.order.mockReturnValueOnce(query).mockResolvedValueOnce({data,error});
+  query.order.mockReturnValue(query);
   vi.mocked(getServerSupabase).mockResolvedValue({from:vi.fn().mockReturnValue(query)} as never);
 }
 describe("staff-list failure reporting", () => {

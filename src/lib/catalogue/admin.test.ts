@@ -13,8 +13,10 @@ beforeEach(() => {
   mocks.rows.mockResolvedValue({ data: [], error: null });
   mocks.count.mockResolvedValue({ count: 0, error: null });
   mocks.shelf.mockReturnValue({ select: async () => ({ count: 0, error: null }) });
-  mocks.from.mockReturnValue({ select: (_columns: string, options?: unknown) =>
-    options ? mocks.count() : { order: mocks.rows } });
+  mocks.from.mockReturnValue({ select: (_columns: string, options?: {head?: boolean}) => {
+    if (options?.head) return mocks.count();
+    const q = { order: () => q, range: async () => { const result = await mocks.rows(); return { ...result, count: result.data?.length }; } }; return q;
+  } });
 });
 it.each([true, false, null])("rejects identity failure with data %s", async (data) => {
   mocks.rpc.mockResolvedValue({ data, error: { message: "fixture outage" } });

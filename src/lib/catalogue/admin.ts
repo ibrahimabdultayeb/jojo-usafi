@@ -1,3 +1,4 @@
+import { allRows } from "@/lib/admin/pagination";
 import "server-only";
 
 import { getServerSupabase } from "@/lib/supabase/server";
@@ -64,7 +65,7 @@ export async function getAdminCatalogue(): Promise<AdminCatalogue> {
   if (!staffFlag) throw new CatalogueForbiddenError();
   const stockColumns = "on_hand, reserved, available";
 
-  const products = await supabase
+  const products = await allRows((from, to) => supabase
     .from("products")
     .select(
       `id, updated_at, sku, ean, itf14, slug, display_name, pack_size_label, price_tzs, offer_price_tzs,
@@ -72,8 +73,8 @@ export async function getAdminCatalogue(): Promise<AdminCatalogue> {
        brands ( name ), categories ( name ),
        inventory ( ${stockColumns} ),
        product_media ( role, media_assets ( storage_bucket, storage_path ) )`,
-    )
-    .order("sku");
+    { count: "exact" })
+    .order("sku").order("id").range(from, to));
 
   if (products.error) {
     throw new Error(`Could not read the catalogue: ${products.error.message}`);
