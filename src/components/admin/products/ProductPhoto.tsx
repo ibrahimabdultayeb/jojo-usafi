@@ -46,6 +46,7 @@ export function ProductPhoto({
 }) {
   const router = useRouter();
   const chooser = useRef<HTMLInputElement>(null);
+  const inFlight = useRef(false);
   const [pending, startTransition] = useTransition();
   const [workingKey, setWorkingKey] = useState("upload");
   const [result, setResult] = useState<MediaResult | null>(null);
@@ -53,11 +54,14 @@ export function ProductPhoto({
   const mayEdit = can(role, "products.editVisibility");
 
   function run(operation: () => Promise<MediaResult>, key = "upload") {
+    if (inFlight.current) return;
+    inFlight.current = true;
     setWorkingKey(key);
     setResult(null);
     startTransition(async () => {
       let outcome: MediaResult;
       try { outcome = await operation(); } catch { outcome = {ok:false,message:"Could not update the photo. Check your connection and try again."}; }
+      inFlight.current = false;
       setResult(outcome);
       if (outcome.ok) router.refresh();
     });

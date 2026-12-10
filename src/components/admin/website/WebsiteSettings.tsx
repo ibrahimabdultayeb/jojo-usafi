@@ -1,7 +1,7 @@
 "use client";
 
 import { AdminNotice } from "../AdminState";
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Card, Field, SaveState, SectionTitle, Toggle, inputClass } from "@/components/admin/ui";
 import { Icon } from "@/components/ui/Icon";
@@ -108,6 +108,7 @@ const Pair = ({
 export function WebsiteSettings({ content, role }: { content: WebsiteContent; role: Role }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const inFlight = useRef(false);
   const [draft, setDraft] = useState<WebsiteContent>(content);
   const [save, setSave] = useState<"idle" | "saving" | "saved" | "failed">("idle");
   const [problem, setProblem] = useState<string | null>(null);
@@ -118,6 +119,8 @@ export function WebsiteSettings({ content, role }: { content: WebsiteContent; ro
     setDraft((current) => ({ ...current, [key]: value }));
 
   function submit(next: WebsiteContent = draft) {
+    if (inFlight.current) return;
+    inFlight.current = true;
     setSave("saving");
     setProblem(null);
     startTransition(async () => {
@@ -126,7 +129,7 @@ export function WebsiteSettings({ content, role }: { content: WebsiteContent; ro
         setSave("failed");
         setProblem("Could not save the change. Check your connection and try again.");
         return;
-      }
+      } finally { inFlight.current = false; }
       if (result.ok) {
         setSave("saved");
         router.refresh();
