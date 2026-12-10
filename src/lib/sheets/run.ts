@@ -274,12 +274,13 @@ async function pruneSupersededBases(
 }
 
 async function openConflictSkus(db: Service): Promise<Set<string>> {
-  const { data } = await db
+  const { data, error } = await db
     .from("sync_conflicts")
     .select("entity_key")
     .eq("entity_table", ENTITY_TABLE)
     .eq("resolution", "pending");
-  return new Set((data ?? []).map((row) => row.entity_key));
+  if (error || !data) throw new Error("Could not read pending catalogue disagreements.");
+  return new Set(data.map((row) => row.entity_key));
 }
 
 /* --------------------------------------------------------------- the run */
@@ -313,7 +314,7 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
     fingerprint: `${startedAt}:${options.dryRun ? "dry" : "live"}`,
   });
 
-  const { data: job } = await db
+  const { data: job, error: jobError } = await db
     .from("sync_jobs")
     .insert({
       direction: "sheet_to_db",
@@ -327,7 +328,8 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
     .select("id")
     .single();
 
-  const jobId = job?.id ?? null;
+  if (jobError || !job) throw new Error("Could not record the sync job. No catalogue changes were made.");
+  const jobId = job.id;
 
   let snapshot: SheetSnapshot;
   try {
@@ -738,7 +740,7 @@ async function recordEvent(db: Service, jobId: string | null, input: EventInput)
     }
   }
 
-  await db.from("sync_events").insert({
+  const { error } = await db.from("sync_events").insert({
     job_id: jobId,
     source: input.direction === "sheet_to_db" ? "sheet" : "admin",
     direction: input.direction,
@@ -759,6 +761,7 @@ async function recordEvent(db: Service, jobId: string | null, input: EventInput)
     applied_at: input.status === "applied" ? new Date().toISOString() : null,
     error_message: input.errorMessage,
   });
+  if (error) throw new Error("Could not record sync history.");
 }
 
 /**
@@ -896,9 +899,10 @@ export async function recordResolvedBase(
   }
   const print = fingerprint(comparable);
 
-  const { data: product } = await db.from("products").select("id").eq("sku", sku).maybeSingle();
+  const { data: product, error: productError } = await db.from("products").select("id").eq("sku", sku).maybeSingle();
+  if (productError || !product) throw new Error("Could not read the resolved product.");
 
-  await db.from("sync_events").insert({
+  const { error: eventError } = await db.from("sync_events").insert({
     source: "system",
     direction: "sheet_to_db",
     operation: "upsert",
@@ -916,10 +920,11 @@ export async function recordResolvedBase(
     }),
     applied_at: now,
   });
+  if (eventError) throw new Error("Could not record the resolved agreement.");
 
   await pruneSupersededBases(getServiceRoleSupabase(), [sku], now);
 
-  await db.from("sync_state").upsert(
+  const { error: stateError } = await db.from("sync_state").upsert(
     {
       entity_table: ENTITY_TABLE,
       entity_key: sku,
@@ -931,6 +936,7 @@ export async function recordResolvedBase(
     },
     { onConflict: "entity_table,entity_key" },
   );
+  if (stateError) throw new Error("Could not record resolved sync state.");
 }
 
 /** The catalogue fields of one product, for building a resolved base. */
@@ -954,7 +960,7 @@ async function finishJob(
   },
 ): Promise<void> {
   if (!jobId) return;
-  await db
+  const { error } = await db
     .from("sync_jobs")
     .update({
       status,
@@ -967,6 +973,7 @@ async function finishJob(
       finished_at: new Date().toISOString(),
     })
     .eq("id", jobId);
+  if (error) throw new Error("Could not record the sync outcome.");
 }
 
 /* --------------------------------------------------------------- reports */
