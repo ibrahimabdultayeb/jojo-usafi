@@ -1,0 +1,50 @@
+[
+  {
+    "command": "node docs/qa/UI-19/summary.mjs after",
+    "status": 0
+  },
+  {
+    "command": "npm run lint",
+    "status": 0
+  },
+  {
+    "command": "npx tsc --noEmit -p .",
+    "status": 0
+  },
+  {
+    "command": "npx vitest run",
+    "status": 0
+  },
+  {
+    "command": "npm run i18n:check",
+    "status": 0
+  },
+  {
+    "command": "git diff --check",
+    "status": 0
+  },
+  {
+    "command": "node docs/qa/SEO-03/check.mjs",
+    "status": 0
+  },
+  {
+    "command": "node docs/qa/UI-19/focused.mjs",
+    "status": 0
+  },
+  {
+    "command": "node docs/qa/UI-19/loaders.mjs",
+    "status": 0
+  },
+  {
+    "command": "node docs/qa/UI-19/geometry.mjs",
+    "status": 0
+  },
+  {
+    "command": "node docs/qa/UI-18/check.mjs",
+    "status": 0
+  },
+  {
+    "command": "node docs/qa/QA-02/sweep.mjs",
+    "status": 0
+  }
+]

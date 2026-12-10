@@ -1,0 +1,66 @@
+{
+  "phase": "cells",
+  "profile": "mobile",
+  "revision": "4f3eef35725dce3998bfd3c9eef8966f81d01b59",
+  "chromium": "153.0.8010.12",
+  "preset": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "deviceScaleFactor": 3,
+    "isMobile": true,
+    "hasTouch": true
+  },
+  "network": {
+    "offline": false,
+    "latency": 150,
+    "downloadThroughput": 200000,
+    "uploadThroughput": 93750
+  },
+  "cpu": 4,
+  "webVitals": "5.1.0",
+  "complete": true,
+  "cases": [
+    {
+      "run": 1,
+      "locale": "en",
+      "name": "shop",
+      "status": 200,
+      "headerReady": 5722.5999999940395,
+      "blocking": 1461,
+      "lcp": 2584,
+      "cls": 0.000053701857024832415,
+      "inp": 200,
+      "jsBytes": 269785,
+      "imageBytes": 317465,
+      "initialJsBytes": 269785,
+      "initialImageBytes": 295590,
+      "scrollLongTasks": 1,
+      "scrollBlocking": 19,
+      "frameP95": 33.399999999999636,
+      "errors": [],
+      "forbidden": []
+    },
+    {
+      "run": 1,
+      "locale": "sw",
+      "name": "shop",
+      "status": 200,
+      "headerReady": 4990,
+      "blocking": 1140,
+      "lcp": 1916,
+      "cls": 0.000025205644275331897,
+      "inp": 160,
+      "jsBytes": 269793,
+      "imageBytes": 317544,
+      "initialJsBytes": 269793,
+      "initialImageBytes": 295628,
+      "scrollLongTasks": 1,
+      "scrollBlocking": 16,
+      "frameP95": 50,
+      "errors": [],
+      "forbidden": []
+    }
+  ]
+}

@@ -204,6 +204,7 @@ export const sw: Dictionary = {
     outOfStock: "Haipatikani",
     soldOut: "Imeisha",
     viewCart: "Ona kikapu",
+    quantityStatus: "{name}: idadi {count} kikapuni",
     addAria: "Weka {name} kikapuni",
     increaseAria: "Ongeza idadi ya {name}",
     reduceAria: "Punguza idadi ya {name}",

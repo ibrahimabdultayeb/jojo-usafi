@@ -1,0 +1,100 @@
+[
+  {
+    "width": 390,
+    "locale": "en",
+    "offscreenKeyboardAdd": true,
+    "overflow": false,
+    "quantity": 1
+  },
+  {
+    "width": 390,
+    "locale": "sw",
+    "offscreenKeyboardAdd": true,
+    "overflow": false,
+    "quantity": 1
+  },
+  {
+    "width": 430,
+    "locale": "en",
+    "offscreenKeyboardAdd": true,
+    "overflow": false,
+    "quantity": 1
+  },
+  {
+    "width": 430,
+    "locale": "sw",
+    "offscreenKeyboardAdd": true,
+    "overflow": false,
+    "quantity": 1
+  },
+  {
+    "width": 768,
+    "locale": "en",
+    "offscreenKeyboardAdd": true,
+    "overflow": false,
+    "quantity": 1
+  },
+  {
+    "width": 768,
+    "locale": "sw",
+    "offscreenKeyboardAdd": true,
+    "overflow": false,
+    "quantity": 1
+  },
+  {
+    "width": 1024,
+    "locale": "en",
+    "offscreenKeyboardAdd": true,
+    "overflow": false,
+    "quantity": 1
+  },
+  {
+    "width": 1024,
+    "locale": "sw",
+    "offscreenKeyboardAdd": true,
+    "overflow": false,
+    "quantity": 1
+  },
+  {
+    "width": 1440,
+    "locale": "en",
+    "offscreenKeyboardAdd": true,
+    "overflow": false,
+    "quantity": 1
+  },
+  {
+    "width": 1440,
+    "locale": "sw",
+    "offscreenKeyboardAdd": true,
+    "overflow": false,
+    "quantity": 1
+  },
+  {
+    "width": 1920,
+    "locale": "en",
+    "offscreenKeyboardAdd": true,
+    "overflow": false,
+    "quantity": 1
+  },
+  {
+    "width": 1920,
+    "locale": "sw",
+    "offscreenKeyboardAdd": true,
+    "overflow": false,
+    "quantity": 1
+  },
+  {
+    "width": 3440,
+    "locale": "en",
+    "offscreenKeyboardAdd": true,
+    "overflow": false,
+    "quantity": 1
+  },
+  {
+    "width": 3440,
+    "locale": "sw",
+    "offscreenKeyboardAdd": true,
+    "overflow": false,
+    "quantity": 1
+  }
+]

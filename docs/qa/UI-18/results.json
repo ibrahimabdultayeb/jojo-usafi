@@ -1,0 +1,30 @@
+[
+  {
+    "width": 1440,
+    "locale": "en",
+    "gap": 0,
+    "shift": 0,
+    "widthChange": 0
+  },
+  {
+    "width": 1440,
+    "locale": "sw",
+    "gap": 0,
+    "shift": 0,
+    "widthChange": 0
+  },
+  {
+    "width": 390,
+    "locale": "en",
+    "gap": 0,
+    "shift": 0,
+    "widthChange": 0
+  },
+  {
+    "width": 390,
+    "locale": "sw",
+    "gap": 0,
+    "shift": 0,
+    "widthChange": 0
+  }
+]

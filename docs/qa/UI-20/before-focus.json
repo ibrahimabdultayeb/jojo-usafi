@@ -1,0 +1,12 @@
+[
+  {
+    "locale": "en",
+    "filter": "BODY",
+    "add": "BODY"
+  },
+  {
+    "locale": "sw",
+    "filter": "BODY",
+    "add": "BODY"
+  }
+]

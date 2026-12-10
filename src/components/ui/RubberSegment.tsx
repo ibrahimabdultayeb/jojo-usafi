@@ -30,6 +30,7 @@ export interface RubberSegmentProps {
   glide?: number;
   draggable?: boolean;
   disabled?: boolean;
+  pending?: boolean;
   className?: string;
   'aria-label'?: string;
 }
@@ -104,6 +105,7 @@ const RubberSegment: React.FC<RubberSegmentProps> = ({
   glide = 75,
   draggable = false,
   disabled = false,
+  pending = false,
   className = '',
   'aria-label': ariaLabel = 'Segmented control'
 }) => {
@@ -188,6 +190,7 @@ const RubberSegment: React.FC<RubberSegmentProps> = ({
   );
 
   const commit = (i: number) => {
+    if (disabled || pending) return;
     committed.current = i;
     if (i === index) return;
     if (value === undefined) setInner(list[i].value);
@@ -238,6 +241,7 @@ const RubberSegment: React.FC<RubberSegmentProps> = ({
   const localX = (e: { clientX: number }) => e.clientX - (box.current ? box.current.left : 0) - inset;
 
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>, i: number) => {
+    if (pending) { e.preventDefault(); return; }
     if (!draggable || disabled || drag.current || e.button !== 0) return;
     box.current = trackRef.current?.getBoundingClientRect() ?? null;
     try {
@@ -329,7 +333,10 @@ const RubberSegment: React.FC<RubberSegmentProps> = ({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (disabled) return;
+    if (disabled || pending) {
+      if ([' ', 'Enter', 'ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(e.key)) e.preventDefault();
+      return;
+    }
     const last = list.length - 1;
     let next: number | null = null;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = Math.min(last, index + 1);
@@ -352,7 +359,7 @@ const RubberSegment: React.FC<RubberSegmentProps> = ({
       ref={trackRef}
       role="radiogroup"
       aria-label={ariaLabel}
-      aria-disabled={disabled || undefined}
+      aria-disabled={disabled || pending || undefined}
       data-equal={equalSlots ? '' : undefined}
       data-draggable={draggable && !disabled ? '' : undefined}
       className={`rubber-segment${className ? ` ${className}` : ''}`}
@@ -387,12 +394,13 @@ const RubberSegment: React.FC<RubberSegmentProps> = ({
           aria-checked={i === index}
           tabIndex={i === index ? 0 : -1}
           disabled={disabled}
+          aria-disabled={disabled || pending || undefined}
           className="rubber-segment__item"
           onPointerDown={e => handlePointerDown(e, i)}
           onKeyDown={handleKeyDown}
           onClick={e => {
             // Click covers keyboard Enter/Space and assistive technology too.
-            if (disabled || (draggable && e.detail > 0) || i === committed.current) return;
+            if (disabled || pending || (draggable && e.detail > 0) || i === committed.current) return;
             const from = committed.current;
             commit(i);
             travel(from, i);

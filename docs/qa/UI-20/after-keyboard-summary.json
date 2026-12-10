@@ -1,0 +1,710 @@
+{
+  "phase": "after",
+  "complete": true,
+  "runs": [
+    {
+      "width": 390,
+      "locale": "en",
+      "failures": [],
+      "steps": [
+        {
+          "name": "gate trap",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "choose language with Space",
+          "pass": true,
+          "focus": {
+            "tag": "MAIN",
+            "id": "main"
+          }
+        },
+        {
+          "name": "skip link",
+          "pass": true,
+          "focus": {
+            "tag": "MAIN",
+            "id": "main"
+          }
+        },
+        {
+          "name": "home to shop",
+          "pass": true,
+          "focus": {
+            "tag": "MAIN",
+            "id": "main"
+          }
+        },
+        {
+          "name": "filter with arrows and Space",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "sort Enter ArrowDown Enter",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": "sort"
+          }
+        },
+        {
+          "name": "sort Escape returns focus",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": "sort"
+          }
+        },
+        {
+          "name": "product link Enter",
+          "pass": true,
+          "focus": {
+            "tag": "MAIN",
+            "id": "main"
+          }
+        },
+        {
+          "name": "add to cart Space",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "open drawer Enter",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "drawer quantity Space",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "drawer trap and Escape return",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "drawer to checkout",
+          "pass": true,
+          "focus": {
+            "tag": "A",
+            "id": ""
+          }
+        },
+        {
+          "name": "fill fullName by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": "fullName"
+          }
+        },
+        {
+          "name": "fill phone by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": "phone"
+          }
+        },
+        {
+          "name": "fill email by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": "email"
+          }
+        },
+        {
+          "name": "fill address by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "TEXTAREA",
+            "id": "address"
+          }
+        },
+        {
+          "name": "fill instructions by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": "instructions"
+          }
+        },
+        {
+          "name": "delivery select keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": "zoneSlug"
+          }
+        },
+        {
+          "name": "payment radio Space",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": ""
+          }
+        },
+        {
+          "name": "stop before submission",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        }
+      ],
+      "finalUrl": "/checkout"
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "failures": [],
+      "steps": [
+        {
+          "name": "gate trap",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "choose language with Space",
+          "pass": true,
+          "focus": {
+            "tag": "MAIN",
+            "id": "main"
+          }
+        },
+        {
+          "name": "skip link",
+          "pass": true,
+          "focus": {
+            "tag": "MAIN",
+            "id": "main"
+          }
+        },
+        {
+          "name": "home to shop",
+          "pass": true,
+          "focus": {
+            "tag": "MAIN",
+            "id": "main"
+          }
+        },
+        {
+          "name": "filter with arrows and Space",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "sort Enter ArrowDown Enter",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": "sort"
+          }
+        },
+        {
+          "name": "sort Escape returns focus",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": "sort"
+          }
+        },
+        {
+          "name": "product link Enter",
+          "pass": true,
+          "focus": {
+            "tag": "MAIN",
+            "id": "main"
+          }
+        },
+        {
+          "name": "add to cart Space",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "open drawer Enter",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "drawer quantity Space",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "drawer trap and Escape return",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "drawer to checkout",
+          "pass": true,
+          "focus": {
+            "tag": "A",
+            "id": ""
+          }
+        },
+        {
+          "name": "fill fullName by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": "fullName"
+          }
+        },
+        {
+          "name": "fill phone by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": "phone"
+          }
+        },
+        {
+          "name": "fill email by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": "email"
+          }
+        },
+        {
+          "name": "fill address by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "TEXTAREA",
+            "id": "address"
+          }
+        },
+        {
+          "name": "fill instructions by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": "instructions"
+          }
+        },
+        {
+          "name": "delivery select keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": "zoneSlug"
+          }
+        },
+        {
+          "name": "payment radio Space",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": ""
+          }
+        },
+        {
+          "name": "stop before submission",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        }
+      ],
+      "finalUrl": "/sw/checkout"
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "failures": [],
+      "steps": [
+        {
+          "name": "gate trap",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "choose language with Space",
+          "pass": true,
+          "focus": {
+            "tag": "MAIN",
+            "id": "main"
+          }
+        },
+        {
+          "name": "skip link",
+          "pass": true,
+          "focus": {
+            "tag": "MAIN",
+            "id": "main"
+          }
+        },
+        {
+          "name": "home to shop",
+          "pass": true,
+          "focus": {
+            "tag": "MAIN",
+            "id": "main"
+          }
+        },
+        {
+          "name": "filter with arrows and Space",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "sort Enter ArrowDown Enter",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": "sort"
+          }
+        },
+        {
+          "name": "sort Escape returns focus",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": "sort"
+          }
+        },
+        {
+          "name": "product link Enter",
+          "pass": true,
+          "focus": {
+            "tag": "MAIN",
+            "id": "main"
+          }
+        },
+        {
+          "name": "add to cart Space",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "open drawer Enter",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "drawer quantity Space",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "drawer trap and Escape return",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "drawer to checkout",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "fill fullName by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": "fullName"
+          }
+        },
+        {
+          "name": "fill phone by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": "phone"
+          }
+        },
+        {
+          "name": "fill email by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": "email"
+          }
+        },
+        {
+          "name": "fill address by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "TEXTAREA",
+            "id": "address"
+          }
+        },
+        {
+          "name": "fill instructions by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": "instructions"
+          }
+        },
+        {
+          "name": "delivery select keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": "zoneSlug"
+          }
+        },
+        {
+          "name": "payment radio Space",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": ""
+          }
+        },
+        {
+          "name": "stop before submission",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        }
+      ],
+      "finalUrl": "/checkout"
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "failures": [],
+      "steps": [
+        {
+          "name": "gate trap",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "choose language with Space",
+          "pass": true,
+          "focus": {
+            "tag": "MAIN",
+            "id": "main"
+          }
+        },
+        {
+          "name": "skip link",
+          "pass": true,
+          "focus": {
+            "tag": "MAIN",
+            "id": "main"
+          }
+        },
+        {
+          "name": "home to shop",
+          "pass": true,
+          "focus": {
+            "tag": "MAIN",
+            "id": "main"
+          }
+        },
+        {
+          "name": "filter with arrows and Space",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "sort Enter ArrowDown Enter",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": "sort"
+          }
+        },
+        {
+          "name": "sort Escape returns focus",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": "sort"
+          }
+        },
+        {
+          "name": "product link Enter",
+          "pass": true,
+          "focus": {
+            "tag": "MAIN",
+            "id": "main"
+          }
+        },
+        {
+          "name": "add to cart Space",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "open drawer Enter",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "drawer quantity Space",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "drawer trap and Escape return",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        },
+        {
+          "name": "drawer to checkout",
+          "pass": true,
+          "focus": {
+            "tag": "A",
+            "id": ""
+          }
+        },
+        {
+          "name": "fill fullName by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": "fullName"
+          }
+        },
+        {
+          "name": "fill phone by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": "phone"
+          }
+        },
+        {
+          "name": "fill email by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": "email"
+          }
+        },
+        {
+          "name": "fill address by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "TEXTAREA",
+            "id": "address"
+          }
+        },
+        {
+          "name": "fill instructions by keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": "instructions"
+          }
+        },
+        {
+          "name": "delivery select keyboard",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": "zoneSlug"
+          }
+        },
+        {
+          "name": "payment radio Space",
+          "pass": true,
+          "focus": {
+            "tag": "INPUT",
+            "id": ""
+          }
+        },
+        {
+          "name": "stop before submission",
+          "pass": true,
+          "focus": {
+            "tag": "BUTTON",
+            "id": ""
+          }
+        }
+      ],
+      "finalUrl": "/sw/checkout"
+    }
+  ]
+}

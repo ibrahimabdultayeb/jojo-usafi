@@ -11,7 +11,7 @@ import { Logo } from "@/components/layout/Logo";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { useCart } from "@/lib/cart";
 import { useLocale } from "@/lib/i18n/client";
-import type { Dictionary } from "@/lib/i18n";
+import { fill, type Dictionary } from "@/lib/i18n";
 import { stripLocale } from "@/lib/i18n/config";
 
 /** Keep the editable field aligned with navigation, including Back and clearing filters. */
@@ -136,7 +136,7 @@ export function Header() {
             <button
               type="button"
               onClick={openCart}
-              aria-label={t.meta.cartTitle}
+              aria-label={t.meta.cartTitle + ", " + fill(count === 1 ? t.cart.itemsOne : t.cart.itemsMany, { count })}
               data-qa-anchor="cart"
               className="showroom-cart-button relative flex h-11 w-11 items-center justify-center rounded-xl text-white transition-colors"
             >

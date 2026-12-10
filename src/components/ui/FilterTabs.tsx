@@ -32,7 +32,7 @@ export function FilterTabs({ items, value, onChange, label, busy, className = ""
   }, [value, items]);
 
   return <div className={`filter-tabs ${className}`} aria-busy={busy || undefined}>
-    <div ref={stripRef} className="filter-tabs-scroll no-scrollbar"><RubberSegment value={value} onChange={onChange} aria-label={label} disabled={busy}
+    <div ref={stripRef} className="filter-tabs-scroll no-scrollbar"><RubberSegment value={value} onChange={onChange} aria-label={label} pending={busy}
       items={items.map(item => ({value:item.value,label:<>{item.label}{item.count !== undefined && <span className="filter-count">{item.count}</span>}</>}))}/></div>
     {busy && <span className="filter-tabs-pending" role="status"><Spinner/><span className="sr-only">{t.common.loading}</span></span>}
   </div>;

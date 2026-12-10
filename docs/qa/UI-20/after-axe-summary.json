@@ -1,0 +1,1034 @@
+{
+  "phase": "after",
+  "commit": "b386f7a53646cc4efcae1194a0dfd02cb37ffa65",
+  "axe": "4.11.1",
+  "complete": true,
+  "cases": [
+    {
+      "width": 390,
+      "locale": "en",
+      "name": "home",
+      "path": "/",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 23
+        },
+        {
+          "id": "video-caption",
+          "nodeCount": 1
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "name": "shop",
+      "path": "/shop",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 287
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "name": "filtered",
+      "path": "/shop?category=laundry-care",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 64
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "name": "empty-results",
+      "path": "/shop?q=ap06nothingmatches",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 14
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "name": "category",
+      "path": "/shop?category=personal-care",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 92
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "name": "product",
+      "path": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 12
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "name": "cart-empty",
+      "path": "/cart",
+      "status": 200,
+      "violations": [],
+      "incomplete": [],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "name": "cart-filled",
+      "path": "/cart",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 1
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "name": "drawer",
+      "path": "/",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 5
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "name": "checkout",
+      "path": "/checkout",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 1
+        }
+      ],
+      "events": [
+        {
+          "allowed": "read-only quote",
+          "path": "/checkout"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "name": "track-invalid",
+      "path": "/track-order",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 4
+        }
+      ],
+      "events": [
+        {
+          "allowed": "invalid tracking",
+          "path": "/track-order"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "name": "404",
+      "path": "/ap06-does-not-exist",
+      "status": 404,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 16
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "name": "language-gate",
+      "path": "/",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 1
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "name": "contact",
+      "path": "/contact",
+      "status": 200,
+      "violations": [],
+      "incomplete": [],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "name": "delivery",
+      "path": "/contact#delivery-areas",
+      "status": 200,
+      "violations": [],
+      "incomplete": [],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "en",
+      "name": "ordering",
+      "path": "/#how-ordering-works",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 80
+        },
+        {
+          "id": "video-caption",
+          "nodeCount": 1
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "name": "home",
+      "path": "/",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 23
+        },
+        {
+          "id": "video-caption",
+          "nodeCount": 1
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "name": "shop",
+      "path": "/shop",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 287
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "name": "filtered",
+      "path": "/shop?category=laundry-care",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 64
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "name": "empty-results",
+      "path": "/shop?q=ap06nothingmatches",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 14
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "name": "category",
+      "path": "/shop?category=personal-care",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 94
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "name": "product",
+      "path": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 12
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "name": "cart-empty",
+      "path": "/cart",
+      "status": 200,
+      "violations": [],
+      "incomplete": [],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "name": "cart-filled",
+      "path": "/cart",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 1
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "name": "drawer",
+      "path": "/",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 5
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "name": "checkout",
+      "path": "/checkout",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 1
+        }
+      ],
+      "events": [
+        {
+          "allowed": "read-only quote",
+          "path": "/sw/checkout"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "name": "track-invalid",
+      "path": "/track-order",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 5
+        }
+      ],
+      "events": [
+        {
+          "allowed": "invalid tracking",
+          "path": "/sw/track-order"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "name": "404",
+      "path": "/ap06-does-not-exist",
+      "status": 404,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 16
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "name": "language-gate",
+      "path": "/",
+      "status": 200,
+      "violations": [],
+      "incomplete": [],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "name": "contact",
+      "path": "/contact",
+      "status": 200,
+      "violations": [],
+      "incomplete": [],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "name": "delivery",
+      "path": "/contact#delivery-areas",
+      "status": 200,
+      "violations": [],
+      "incomplete": [],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "locale": "sw",
+      "name": "ordering",
+      "path": "/#how-ordering-works",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 23
+        },
+        {
+          "id": "video-caption",
+          "nodeCount": 1
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "name": "home",
+      "path": "/",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 23
+        },
+        {
+          "id": "video-caption",
+          "nodeCount": 1
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "name": "shop",
+      "path": "/shop",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 289
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "name": "filtered",
+      "path": "/shop?category=laundry-care",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 58
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "name": "empty-results",
+      "path": "/shop?q=ap06nothingmatches",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 14
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "name": "category",
+      "path": "/shop?category=personal-care",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 90
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "name": "product",
+      "path": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 15
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "name": "cart-empty",
+      "path": "/cart",
+      "status": 200,
+      "violations": [],
+      "incomplete": [],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "name": "cart-filled",
+      "path": "/cart",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 1
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "name": "drawer",
+      "path": "/",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 2
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "name": "checkout",
+      "path": "/checkout",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 1
+        }
+      ],
+      "events": [
+        {
+          "allowed": "read-only quote",
+          "path": "/checkout"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "name": "track-invalid",
+      "path": "/track-order",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 4
+        }
+      ],
+      "events": [
+        {
+          "allowed": "invalid tracking",
+          "path": "/track-order"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "name": "404",
+      "path": "/ap06-does-not-exist",
+      "status": 404,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 17
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "name": "language-gate",
+      "path": "/",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 1
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "name": "contact",
+      "path": "/contact",
+      "status": 200,
+      "violations": [],
+      "incomplete": [],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "name": "delivery",
+      "path": "/contact#delivery-areas",
+      "status": 200,
+      "violations": [],
+      "incomplete": [],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "en",
+      "name": "ordering",
+      "path": "/#how-ordering-works",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 23
+        },
+        {
+          "id": "video-caption",
+          "nodeCount": 1
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "name": "home",
+      "path": "/",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 23
+        },
+        {
+          "id": "video-caption",
+          "nodeCount": 1
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "name": "shop",
+      "path": "/shop",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 289
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "name": "filtered",
+      "path": "/shop?category=laundry-care",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 58
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "name": "empty-results",
+      "path": "/shop?q=ap06nothingmatches",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 14
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "name": "category",
+      "path": "/shop?category=personal-care",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 90
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "name": "product",
+      "path": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 15
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "name": "cart-empty",
+      "path": "/cart",
+      "status": 200,
+      "violations": [],
+      "incomplete": [],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "name": "cart-filled",
+      "path": "/cart",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 1
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "name": "drawer",
+      "path": "/",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 2
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "name": "checkout",
+      "path": "/checkout",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 1
+        }
+      ],
+      "events": [
+        {
+          "allowed": "read-only quote",
+          "path": "/sw/checkout"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "name": "track-invalid",
+      "path": "/track-order",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 4
+        }
+      ],
+      "events": [
+        {
+          "allowed": "invalid tracking",
+          "path": "/sw/track-order"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "name": "404",
+      "path": "/ap06-does-not-exist",
+      "status": 404,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 17
+        }
+      ],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "name": "language-gate",
+      "path": "/",
+      "status": 200,
+      "violations": [],
+      "incomplete": [],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "name": "contact",
+      "path": "/contact",
+      "status": 200,
+      "violations": [],
+      "incomplete": [],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "name": "delivery",
+      "path": "/contact#delivery-areas",
+      "status": 200,
+      "violations": [],
+      "incomplete": [],
+      "events": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "locale": "sw",
+      "name": "ordering",
+      "path": "/#how-ordering-works",
+      "status": 200,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 23
+        },
+        {
+          "id": "video-caption",
+          "nodeCount": 1
+        }
+      ],
+      "events": [],
+      "errors": []
+    }
+  ]
+}

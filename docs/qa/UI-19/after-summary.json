@@ -1,0 +1,102 @@
+[
+  {
+    "locale": "en",
+    "name": "home",
+    "header": 3207,
+    "blocking": 485,
+    "lcp": 2000,
+    "cls": 0.0010925267764736778,
+    "jsBytes": 197015,
+    "errors": []
+  },
+  {
+    "locale": "en",
+    "name": "shop",
+    "header": 4451,
+    "blocking": 249,
+    "lcp": 1728,
+    "cls": 0.000053701857024832415,
+    "jsBytes": 269776,
+    "errors": []
+  },
+  {
+    "locale": "en",
+    "name": "category",
+    "header": 3485,
+    "blocking": 164,
+    "lcp": 1652,
+    "cls": 0.000053701857024832415,
+    "jsBytes": 269776,
+    "errors": []
+  },
+  {
+    "locale": "en",
+    "name": "product",
+    "header": 2797,
+    "blocking": 100,
+    "lcp": 1536,
+    "cls": 0.00005895942121306626,
+    "jsBytes": 197015,
+    "errors": []
+  },
+  {
+    "locale": "en",
+    "name": "cart",
+    "header": 1705,
+    "blocking": 94,
+    "lcp": 864,
+    "cls": 0.000025205644275331897,
+    "jsBytes": 241084,
+    "errors": []
+  },
+  {
+    "locale": "sw",
+    "name": "home",
+    "header": 3259,
+    "blocking": 460,
+    "lcp": 1748,
+    "cls": 0.0010925267764736778,
+    "jsBytes": 197023,
+    "errors": []
+  },
+  {
+    "locale": "sw",
+    "name": "shop",
+    "header": 4458,
+    "blocking": 314,
+    "lcp": 1712,
+    "cls": 0.000025205644275331897,
+    "jsBytes": 269784,
+    "errors": []
+  },
+  {
+    "locale": "sw",
+    "name": "category",
+    "header": 3608,
+    "blocking": 157,
+    "lcp": 1628,
+    "cls": 0.000025205644275331897,
+    "jsBytes": 269784,
+    "errors": []
+  },
+  {
+    "locale": "sw",
+    "name": "product",
+    "header": 2850,
+    "blocking": 56,
+    "lcp": 1548,
+    "cls": 0.00007253052740452648,
+    "jsBytes": 197023,
+    "errors": []
+  },
+  {
+    "locale": "sw",
+    "name": "cart",
+    "header": 2013,
+    "blocking": 56,
+    "lcp": 880,
+    "cls": 0.000025205644275331897,
+    "jsBytes": 241092,
+    "errors": []
+  }
+]

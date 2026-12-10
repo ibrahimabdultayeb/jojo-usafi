@@ -1,0 +1,36 @@
+{
+  "before": 887,
+  "anchored": -15,
+  "nodes": [
+    {
+      "class": "sr-only",
+      "x": 36,
+      "ancestor": "showroom-shelf-price"
+    },
+    {
+      "class": "sr-only",
+      "x": 284,
+      "ancestor": "showroom-shelf-price"
+    },
+    {
+      "class": "sr-only",
+      "x": 532,
+      "ancestor": "showroom-shelf-price"
+    },
+    {
+      "class": "sr-only",
+      "x": 780,
+      "ancestor": "showroom-shelf-price"
+    },
+    {
+      "class": "sr-only",
+      "x": 1028,
+      "ancestor": "showroom-shelf-price"
+    },
+    {
+      "class": "sr-only",
+      "x": 1276,
+      "ancestor": "showroom-shelf-price"
+    }
+  ]
+}

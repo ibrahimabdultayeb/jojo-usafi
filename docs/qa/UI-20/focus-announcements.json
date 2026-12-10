@@ -1,0 +1,54 @@
+[
+  {
+    "width": 390,
+    "locale": "en",
+    "pendingFocus": true,
+    "cardRoundtrip": true,
+    "detailRoundtrip": true,
+    "persistentStatus": true,
+    "singleDrawerAnnouncement": {
+      "text": "Ozone Liquid Laundry Detergent Ocean Breeze 1500ML: 2 in cart",
+      "drawer": true
+    },
+    "countedHeader": true
+  },
+  {
+    "width": 390,
+    "locale": "sw",
+    "pendingFocus": true,
+    "cardRoundtrip": true,
+    "detailRoundtrip": true,
+    "persistentStatus": true,
+    "singleDrawerAnnouncement": {
+      "text": "Ozone Liquid Laundry Detergent Ocean Breeze 1500ML: idadi 2 kikapuni",
+      "drawer": true
+    },
+    "countedHeader": true
+  },
+  {
+    "width": 1440,
+    "locale": "en",
+    "pendingFocus": true,
+    "cardRoundtrip": true,
+    "detailRoundtrip": true,
+    "persistentStatus": true,
+    "singleDrawerAnnouncement": {
+      "text": "Ozone Liquid Laundry Detergent Ocean Breeze 1500ML: 2 in cart",
+      "drawer": true
+    },
+    "countedHeader": true
+  },
+  {
+    "width": 1440,
+    "locale": "sw",
+    "pendingFocus": true,
+    "cardRoundtrip": true,
+    "detailRoundtrip": true,
+    "persistentStatus": true,
+    "singleDrawerAnnouncement": {
+      "text": "Ozone Liquid Laundry Detergent Ocean Breeze 1500ML: idadi 2 kikapuni",
+      "drawer": true
+    },
+    "countedHeader": true
+  }
+]

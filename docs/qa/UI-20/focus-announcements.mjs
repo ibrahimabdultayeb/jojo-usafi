@@ -1,0 +1,35 @@
+import {chromium} from "playwright";import assert from "node:assert/strict";import fs from "node:fs";
+const b=await chromium.launch(),rows=[];
+try{for(const width of [390,1440])for(const locale of ["en","sw"]){
+const c=await b.newContext({viewport:{width,height:900}});let hold=false;
+await c.route("**/*",async r=>{if(!["GET","HEAD"].includes(r.request().method()))return r.abort();if(r.request().headers()["next-router-prefetch"])return r.abort();if(hold&&r.request().headers().rsc==="1")await new Promise(done=>setTimeout(done,1200));return r.continue();});
+await c.addInitScript(l=>{localStorage.setItem("jojo-usafi.locale.v1",l);window.changes=[];new MutationObserver(records=>{const seen=new Set();for(const m of records){const e=m.target.nodeType===1?m.target:m.target.parentElement;const region=e?.closest('[role="status"],[aria-live="polite"]');if(region&&!seen.has(region)){seen.add(region);window.changes.push({text:region.textContent,drawer:!!region.closest("dialog")});}}}).observe(document,{subtree:true,childList:true,characterData:true});},locale);
+const p=await c.newPage(),prefix=locale==="sw"?"/sw":"";await p.goto("http://localhost:3015"+prefix+"/");await p.waitForTimeout(700);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,"Home status must not overflow shelf");await p.goto("http://localhost:3015"+prefix+"/shop");
+await p.waitForFunction(()=>document.querySelector("article button.instant-action:not(:disabled)"));hold=true;const radio=p.locator('[data-qa-anchor=shop-filters] [role=radio]').nth(1);await radio.focus();await p.keyboard.press("Space");
+await p.waitForFunction(()=>document.querySelector('[data-qa-anchor=shop-filters] [aria-checked=true][aria-disabled=true]'));
+assert.equal(await radio.evaluate(e=>e===document.activeElement&&!e.disabled),true);
+await p.keyboard.press("ArrowRight");assert.equal(await radio.evaluate(e=>e===document.activeElement),true);
+await p.waitForFunction(()=>!document.querySelector('[data-qa-anchor=shop-filters] [aria-disabled=true]'));hold=false;
+const article=p.locator("article:has(button.instant-action)").first();
+const add=article.locator("button.instant-action").first();await add.focus();
+await article.locator('[role=status]').evaluate(e=>window.cardStatus=e);
+await p.evaluate(()=>window.changes=[]);await p.keyboard.press("Space");await p.waitForTimeout(150);
+assert.equal(await article.locator("button.instant-action").first().evaluate(e=>e===document.activeElement),true);
+assert.equal(await article.locator('[role=status]').evaluate(e=>e===window.cardStatus),true);
+assert.equal((await p.evaluate(()=>window.changes.filter(c=>c.text))).length,1);
+await p.keyboard.press("Space");await p.waitForTimeout(100);
+assert.equal(await article.locator("button.instant-action").first().evaluate(e=>e===document.activeElement),true);
+assert.equal(await article.locator('[role=status]').evaluate(e=>e===window.cardStatus),true);
+await p.keyboard.press("Space");await p.waitForTimeout(100);
+const header=p.locator('[data-qa-anchor=cart]');assert.match(await header.getAttribute("aria-label"),/1/);
+await header.click();await p.getByRole("dialog").waitFor();await p.waitForTimeout(450);await p.evaluate(()=>window.changes=[]);
+await p.getByRole("dialog").locator("li button").nth(1).click();await p.waitForTimeout(150);
+const changes=await p.evaluate(()=>window.changes.filter(c=>c.text));assert.equal(changes.length,1,JSON.stringify(changes));assert.equal(changes[0].drawer,true);assert.match(changes[0].text,/2/);assert.match(await header.getAttribute("aria-label"),/2/);
+await p.keyboard.press("Escape");await p.getByRole("dialog").waitFor({state:"hidden"});
+await p.evaluate(()=>localStorage.removeItem("jojo-usafi.cart.v1"));
+await p.goto("http://localhost:3015"+prefix+"/product/multix-multipurpose-detergent-lemon-fresh-5lt");
+const detail=p.locator("main button.instant-action").first();await detail.focus();await p.keyboard.press("Space");await p.waitForTimeout(150);assert.equal(await p.locator("main button.instant-action").first().evaluate(e=>e===document.activeElement),true);
+await p.keyboard.press("Space");await p.waitForTimeout(150);assert.equal(await p.locator("main button.instant-action").first().evaluate(e=>e===document.activeElement),true);
+rows.push({width,locale,pendingFocus:true,cardRoundtrip:true,detailRoundtrip:true,persistentStatus:true,singleDrawerAnnouncement:changes[0],countedHeader:true});await c.close();
+}}finally{await b.close();fs.writeFileSync("docs/qa/UI-20/focus-announcements.json",JSON.stringify(rows,null,2));}
+console.log(rows.length+" focus/announcement journeys PASS");

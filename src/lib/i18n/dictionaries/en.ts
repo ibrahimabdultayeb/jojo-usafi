@@ -195,6 +195,7 @@ export const en = {
     outOfStock: "Out of stock",
     soldOut: "Sold out",
     viewCart: "View cart",
+    quantityStatus: "{name}: {count} in cart",
     addAria: "Add {name} to cart",
     increaseAria: "Increase quantity of {name}",
     reduceAria: "Reduce quantity of {name}",

@@ -1,0 +1,186 @@
+{
+  "baseline": false,
+  "double": [
+    {
+      "iteration": 1,
+      "open": true
+    },
+    {
+      "iteration": 2,
+      "open": true
+    },
+    {
+      "iteration": 3,
+      "open": true
+    },
+    {
+      "iteration": 4,
+      "open": true
+    },
+    {
+      "iteration": 5,
+      "open": true
+    },
+    {
+      "iteration": 6,
+      "open": true
+    },
+    {
+      "iteration": 7,
+      "open": true
+    },
+    {
+      "iteration": 8,
+      "open": true
+    },
+    {
+      "iteration": 9,
+      "open": true
+    },
+    {
+      "iteration": 10,
+      "open": true
+    },
+    {
+      "iteration": 11,
+      "open": true
+    },
+    {
+      "iteration": 12,
+      "open": true
+    },
+    {
+      "iteration": 13,
+      "open": true
+    },
+    {
+      "iteration": 14,
+      "open": true
+    },
+    {
+      "iteration": 15,
+      "open": true
+    },
+    {
+      "iteration": 16,
+      "open": true
+    },
+    {
+      "iteration": 17,
+      "open": true
+    },
+    {
+      "iteration": 18,
+      "open": true
+    },
+    {
+      "iteration": 19,
+      "open": true
+    },
+    {
+      "iteration": 20,
+      "open": true
+    }
+  ],
+  "timings": [
+    {
+      "name": "language gate en 390",
+      "automationToFeedback": 47.5,
+      "inputToFeedback": 16
+    },
+    {
+      "name": "language gate en 1440",
+      "automationToFeedback": 50.400000005960464,
+      "inputToFeedback": 27.400000005960464
+    },
+    {
+      "name": "language gate sw 390",
+      "automationToFeedback": 43.20000000298023,
+      "inputToFeedback": 14.299999997019768
+    },
+    {
+      "name": "language gate sw 1440",
+      "automationToFeedback": 94.1000000089407,
+      "inputToFeedback": 27.400000005960464
+    },
+    {
+      "name": "Escape sw 390 no-preference",
+      "automationToFeedback": 2.5,
+      "inputToFeedback": 1.0999999940395355
+    },
+    {
+      "name": "reduce to zero sw 390 no-preference",
+      "automationToFeedback": 949.8999999910593,
+      "inputToFeedback": 16.200000002980232
+    },
+    {
+      "name": "Escape sw 1440 no-preference",
+      "automationToFeedback": 25.19999998807907,
+      "inputToFeedback": 24.799999997019768
+    },
+    {
+      "name": "reduce to zero sw 1440 no-preference",
+      "automationToFeedback": 141.5,
+      "inputToFeedback": 9.100000008940697
+    },
+    {
+      "name": "Escape sw 390 reduce",
+      "automationToFeedback": 7.799999997019768,
+      "inputToFeedback": 7.299999997019768
+    },
+    {
+      "name": "reduce to zero sw 390 reduce",
+      "automationToFeedback": 138.5,
+      "inputToFeedback": 13.399999991059303
+    },
+    {
+      "name": "Escape sw 1440 reduce",
+      "automationToFeedback": 23.700000002980232,
+      "inputToFeedback": 23.200000002980232
+    },
+    {
+      "name": "reduce to zero sw 1440 reduce",
+      "automationToFeedback": 45.20000000298023,
+      "inputToFeedback": 8.299999997019768
+    }
+  ],
+  "close": [
+    {
+      "width": 390,
+      "motion": "no-preference",
+      "escape": true,
+      "button": true,
+      "backdrop": true,
+      "focusTrap": true,
+      "focusReturn": true
+    },
+    {
+      "width": 1440,
+      "motion": "no-preference",
+      "escape": true,
+      "button": true,
+      "backdrop": true,
+      "focusTrap": true,
+      "focusReturn": true
+    },
+    {
+      "width": 390,
+      "motion": "reduce",
+      "escape": true,
+      "button": true,
+      "backdrop": true,
+      "focusTrap": true,
+      "focusReturn": true
+    },
+    {
+      "width": 1440,
+      "motion": "reduce",
+      "escape": true,
+      "button": true,
+      "backdrop": true,
+      "focusTrap": true,
+      "focusReturn": true
+    }
+  ],
+  "errors": []
+}

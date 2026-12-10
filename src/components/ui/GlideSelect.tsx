@@ -32,6 +32,7 @@ export default function GlideSelect({ options, value, onChange, ariaLabel, id, n
   const listId = `${triggerId}-options`;
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const restoreAfterBusy = useRef(false);
   const menu = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -63,7 +64,7 @@ export default function GlideSelect({ options, value, onChange, ariaLabel, id, n
     setInvalid(false);
     close();
     trigger.current?.focus({ preventScroll: true });
-    if (option.value !== value) onChange(option.value);
+    if (option.value !== value) { restoreAfterBusy.current = true; onChange(option.value); }
   }
 
   useLayoutEffect(() => {
@@ -131,6 +132,15 @@ export default function GlideSelect({ options, value, onChange, ariaLabel, id, n
     document.addEventListener("focusin", blur);
     return () => { document.removeEventListener("pointerdown", outside, true); document.removeEventListener("focusin", blur); };
   }, [phase, close]);
+  useLayoutEffect(() => {
+    if (blocked || !restoreAfterBusy.current) return;
+    restoreAfterBusy.current = false;
+    // Native disabled controls blur while a quote/navigation is pending.
+    // Restore only our selection's focus, never steal it from another control.
+    if (document.activeElement === document.body || document.activeElement === trigger.current) {
+      trigger.current?.focus({ preventScroll: true });
+    }
+  }, [blocked, value, phase]);
   useEffect(() => { if (blocked) close(true); }, [blocked, close]);
   useEffect(() => () => clearTimeout(closeTimer.current), []);
 

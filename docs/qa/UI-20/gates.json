@@ -1,0 +1,46 @@
+[
+  {
+    "command": "node docs/qa/UI-20/focus-announcements.mjs",
+    "status": 0
+  },
+  {
+    "command": "npm run lint",
+    "status": 0
+  },
+  {
+    "command": "npx tsc --noEmit -p .",
+    "status": 0
+  },
+  {
+    "command": "npx vitest run",
+    "status": 0
+  },
+  {
+    "command": "npm run i18n:check",
+    "status": 0
+  },
+  {
+    "command": "git diff --check",
+    "status": 0
+  },
+  {
+    "command": "node docs/qa/SEO-03/check.mjs",
+    "status": 0
+  },
+  {
+    "command": "node docs/qa/UI-20/drawer.mjs",
+    "status": 0
+  },
+  {
+    "command": "node docs/qa/UI-20/loaders.mjs",
+    "status": 0
+  },
+  {
+    "command": "node docs/qa/QA-02/sweep.mjs",
+    "status": 0
+  },
+  {
+    "command": "node docs/qa/UI-20/measure.mjs performance mobile shop",
+    "status": 0
+  }
+]

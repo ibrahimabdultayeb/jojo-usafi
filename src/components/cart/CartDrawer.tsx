@@ -1,12 +1,15 @@
 "use client";
 
+import { useState } from "react";
+import type { Product } from "@/lib/catalogue/types";
+
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import Link from "@/components/ui/LoadingLink";
 import { SlideOver } from "@/components/ui/SlideOver";
 import { Icon } from "@/components/ui/Icon";
 import { ProductPhoto } from "@/components/product/ProductPhoto";
 import { useCart } from "@/lib/cart";
-import { productName } from "@/lib/catalogue/format";
+import { fullProductNameWith, productName } from "@/lib/catalogue/format";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { formatPrice } from "@/lib/format";
 import { fill } from "@/lib/i18n";
@@ -15,15 +18,28 @@ import { cartQuantityLimit } from "@/lib/cart-lines";
 
 /** Floating layer: `z-60` — a modal surface, above the header and the dock. */
 export function CartDrawer() {
-  const { isOpen, closeCart, items, count, subtotal, add, setQuantity, remove } = useCart();
+  const { isOpen, closeCart: close, items, count, subtotal, add, setQuantity, remove } = useCart();
   const { t, path } = useLocale();
   const { brandsById } = useCatalogue();
+  const [announcement, setAnnouncement] = useState({ text: "", revision: 0 });
+  function closeCart() {
+    setAnnouncement(current => ({ text: "", revision: current.revision + 1 }));
+    close();
+  }
+  function change(product: Product, next: number, update: () => void) {
+    update();
+    setAnnouncement(current => ({
+      text: fill(t.product.quantityStatus, { name: fullProductNameWith(product, brandsById.get(product.brandId)), count: next }),
+      revision: current.revision + 1,
+    }));
+  }
 
   return (
     <SlideOver open={isOpen} onClose={closeCart} label={t.cart.title} closeLabel={t.cart.closeCart}>
+        <span className="sr-only" role="status" aria-live="polite" aria-atomic="true"><span key={announcement.revision}>{announcement.text}</span></span>
         <div className="cart-drawer-header flex h-16 shrink-0 items-center justify-between border-b border-slate-100 px-4 sm:px-5">
           <h2 className="font-display text-lg font-bold text-slate-900">
-            {t.cart.title} {count > 0 && <span className="text-slate-400">({count})</span>}
+            {t.cart.title} {count > 0 && <span className="text-slate-600">({count})</span>}
           </h2>
           <button
             type="button"
@@ -89,7 +105,7 @@ export function CartDrawer() {
                       <div className="flex h-12 shrink-0 items-center overflow-hidden rounded-full border border-slate-200 bg-slate-50">
                         <button
                           type="button"
-                          onClick={() => setQuantity(product.sku, quantity - 1)}
+                          onClick={() => change(product, quantity - 1, () => setQuantity(product.sku, quantity - 1))}
                           aria-label={fill(t.product.reduceAria, { name })}
                           className="instant-action flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
                         >
@@ -100,7 +116,7 @@ export function CartDrawer() {
                         </span>
                         <button
                           type="button"
-                          onClick={() => add(product.sku)}
+                          onClick={() => change(product, Math.min(quantity + 1, cartQuantityLimit(product)), () => add(product.sku))}
                           disabled={quantity >= cartQuantityLimit(product)}
                           aria-label={fill(t.product.increaseAria, { name })}
                           className="instant-action flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
@@ -116,7 +132,7 @@ export function CartDrawer() {
 
                   <button
                     type="button"
-                    onClick={() => remove(product.sku)}
+                    onClick={() => change(product, 0, () => remove(product.sku))}
                     aria-label={fill(t.product.removeAria, { name })}
                     className="instant-action absolute right-0 top-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-600"
                   >
@@ -157,7 +173,7 @@ export function CartDrawer() {
             >
               {t.cart.viewFullCart}
             </Link>
-            <p className="text-center text-[11px] font-semibold text-slate-400">
+            <p className="text-center text-[11px] font-semibold text-slate-600">
               {fill(t.cart.payOnDelivery, { area: t.serviceArea })}
             </p>
           </div>

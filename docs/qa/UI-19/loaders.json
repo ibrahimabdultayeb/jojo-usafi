@@ -1,0 +1,98 @@
+[
+  {
+    "name": "sort",
+    "locale": "en",
+    "width": 390,
+    "dx": 0,
+    "dy": 0,
+    "disabled": true
+  },
+  {
+    "name": "checkout continue (quote only; never submitted)",
+    "locale": "en",
+    "width": 390,
+    "dx": 0,
+    "dy": 0,
+    "disabled": true
+  },
+  {
+    "name": "track submit (request aborted)",
+    "locale": "en",
+    "width": 390,
+    "dx": 0,
+    "dy": 0,
+    "disabled": true
+  },
+  {
+    "name": "sort",
+    "locale": "en",
+    "width": 1440,
+    "dx": 0.0078125,
+    "dy": 0,
+    "disabled": true
+  },
+  {
+    "name": "checkout continue (quote only; never submitted)",
+    "locale": "en",
+    "width": 1440,
+    "dx": 0,
+    "dy": 0,
+    "disabled": true
+  },
+  {
+    "name": "track submit (request aborted)",
+    "locale": "en",
+    "width": 1440,
+    "dx": 0,
+    "dy": 0,
+    "disabled": true
+  },
+  {
+    "name": "sort",
+    "locale": "sw",
+    "width": 390,
+    "dx": 0,
+    "dy": 0,
+    "disabled": true
+  },
+  {
+    "name": "checkout continue (quote only; never submitted)",
+    "locale": "sw",
+    "width": 390,
+    "dx": 0,
+    "dy": 0,
+    "disabled": true
+  },
+  {
+    "name": "track submit (request aborted)",
+    "locale": "sw",
+    "width": 390,
+    "dx": 0,
+    "dy": 0,
+    "disabled": true
+  },
+  {
+    "name": "sort",
+    "locale": "sw",
+    "width": 1440,
+    "dx": 0.0078125,
+    "dy": 0,
+    "disabled": true
+  },
+  {
+    "name": "checkout continue (quote only; never submitted)",
+    "locale": "sw",
+    "width": 1440,
+    "dx": 0,
+    "dy": 0,
+    "disabled": true
+  },
+  {
+    "name": "track submit (request aborted)",
+    "locale": "sw",
+    "width": 1440,
+    "dx": 0,
+    "dy": 0,
+    "disabled": true
+  }
+]

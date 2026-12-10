@@ -1,0 +1,166 @@
+{
+  "topSamples": [
+    {
+      "functionName": "(program)",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1,
+      "ms": 3762.980000000026
+    },
+    {
+      "functionName": "(idle)",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1,
+      "ms": 1451.5459999999998
+    },
+    {
+      "functionName": "ea",
+      "scriptId": "88",
+      "url": "http://localhost:3015/_next/static/chunks/2972-c7bbfba9ca3e3568.js",
+      "lineNumber": 0,
+      "columnNumber": 3119,
+      "ms": 33.347
+    },
+    {
+      "functionName": "20467",
+      "scriptId": "94",
+      "url": "http://localhost:3015/_next/static/chunks/8111-9bba1a555827ca1c.js",
+      "lineNumber": 0,
+      "columnNumber": 20168,
+      "ms": 33.202
+    },
+    {
+      "functionName": "s",
+      "scriptId": "94",
+      "url": "http://localhost:3015/_next/static/chunks/8111-9bba1a555827ca1c.js",
+      "lineNumber": 0,
+      "columnNumber": 16284,
+      "ms": 31.396
+    },
+    {
+      "functionName": "(garbage collector)",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1,
+      "ms": 30.527000000000005
+    },
+    {
+      "functionName": "r",
+      "scriptId": "6",
+      "url": "http://localhost:3015/_next/static/chunks/webpack-a5229b607e2aeea1.js",
+      "lineNumber": 0,
+      "columnNumber": 43,
+      "ms": 26.916999999999998
+    },
+    {
+      "functionName": "removeChild",
+      "scriptId": "0",
+      "url": "",
+      "lineNumber": -1,
+      "columnNumber": -1,
+      "ms": 16.305000000000003
+    },
+    {
+      "functionName": "r",
+      "scriptId": "6",
+      "url": "http://localhost:3015/_next/static/chunks/webpack-a5229b607e2aeea1.js",
+      "lineNumber": 0,
+      "columnNumber": 43,
+      "ms": 13.067
+    },
+    {
+      "functionName": "rW",
+      "scriptId": "8",
+      "url": "http://localhost:3015/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+      "lineNumber": 0,
+      "columnNumber": 37239,
+      "ms": 12.549999999999999
+    },
+    {
+      "functionName": "l9",
+      "scriptId": "8",
+      "url": "http://localhost:3015/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+      "lineNumber": 0,
+      "columnNumber": 50997,
+      "ms": 11.918000000000001
+    },
+    {
+      "functionName": "I",
+      "scriptId": "7",
+      "url": "http://localhost:3015/_next/static/chunks/1255-623a1bc706ecd6cc.js",
+      "lineNumber": 0,
+      "columnNumber": 154635,
+      "ms": 9.620999999999999
+    },
+    {
+      "functionName": "oq",
+      "scriptId": "8",
+      "url": "http://localhost:3015/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+      "lineNumber": 0,
+      "columnNumber": 79868,
+      "ms": 8.317
+    },
+    {
+      "functionName": "t",
+      "scriptId": "7",
+      "url": "http://localhost:3015/_next/static/chunks/1255-623a1bc706ecd6cc.js",
+      "lineNumber": 0,
+      "columnNumber": 164595,
+      "ms": 8.052000000000001
+    },
+    {
+      "functionName": "oq",
+      "scriptId": "8",
+      "url": "http://localhost:3015/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+      "lineNumber": 0,
+      "columnNumber": 79868,
+      "ms": 6.172000000000001
+    },
+    {
+      "functionName": "rO",
+      "scriptId": "8",
+      "url": "http://localhost:3015/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+      "lineNumber": 0,
+      "columnNumber": 35180,
+      "ms": 6.156000000000001
+    },
+    {
+      "functionName": "_fromJSON",
+      "scriptId": "7",
+      "url": "http://localhost:3015/_next/static/chunks/1255-623a1bc706ecd6cc.js",
+      "lineNumber": 0,
+      "columnNumber": 160314,
+      "ms": 5.786
+    },
+    {
+      "functionName": "l9",
+      "scriptId": "8",
+      "url": "http://localhost:3015/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+      "lineNumber": 0,
+      "columnNumber": 50997,
+      "ms": 5.662
+    },
+    {
+      "functionName": "",
+      "scriptId": "7",
+      "url": "http://localhost:3015/_next/static/chunks/1255-623a1bc706ecd6cc.js",
+      "lineNumber": 0,
+      "columnNumber": 165215,
+      "ms": 5.5
+    },
+    {
+      "functionName": "u",
+      "scriptId": "49",
+      "url": "http://localhost:3015/_next/static/chunks/3220-caac557586d33934.js",
+      "lineNumber": 0,
+      "columnNumber": 31407,
+      "ms": 5.275
+    }
+  ],
+  "totalSelfMs": 5927.915000000014,
+  "note": "Sampled self time, including program/idle; full per-node dump archived locally."
+}

@@ -1,0 +1,228 @@
+{
+  "en": {
+    "modules": [
+      [
+        "http://localhost:3015/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+        195.3299999999996
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/webpack-a5229b607e2aeea1.js",
+        113.73200000000001
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/1255-623a1bc706ecd6cc.js",
+        101.86500000000004
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/8111-9bba1a555827ca1c.js",
+        78.02299999999998
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/2972-c7bbfba9ca3e3568.js",
+        31.307000000000002
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/6986-a289a842756db7a9.js",
+        20.053
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/3220-caac557586d33934.js",
+        8.002
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/1356-eace4b7614bdb664.js",
+        7.7749999999999995
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/4468-2647f8590918d9bb.js",
+        4.996
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/2619-04bc32f026a0d946.js",
+        4.426
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/app/(en)/(browse)/loading-31009f0eee570324.js",
+        3.1180000000000003
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/main-app-4e29b0f505812160.js",
+        3.072
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/4240-66d549242774e457.js",
+        3.004
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/app/(en)/not-found-4ea54da4e57e6563.js",
+        1.548
+      ],
+      [
+        "http://localhost:3015/shop",
+        1.545
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/app/global-error-c2edf0ad21895c42.js",
+        0
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/app/(en)/error-8898214032639e0a.js",
+        0
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/app/(sw)/layout-c629b9f50c92ac08.js",
+        0
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/4000-2fa7b3796beec31d.js",
+        0
+      ]
+    ],
+    "sampledJS": [
+      [
+        "React DOM hydration/reconciliation",
+        195.3299999999996
+      ],
+      [
+        "Webpack module loading",
+        113.73200000000001
+      ],
+      [
+        "Next router / React Server Components runtime",
+        101.86500000000004
+      ],
+      [
+        "focusContent (LanguageGate)",
+        42.31599999999999
+      ],
+      [
+        "RubberSegment / filter animation and layout",
+        31.307000000000002
+      ],
+      [
+        "Intl.NumberFormat initialization",
+        31.002000000000002
+      ]
+    ],
+    "rendering": {
+      "ParseHTML": 84.64999999999996,
+      "UpdateLayoutTree": 1398.2130000000004,
+      "Paint": 112.47800000000001,
+      "Layout": 367.91400000000004
+    },
+    "limits": "Profiler sampled self time; timeline rendering totals are separate, not additive to JS. Program/idle samples unassigned. Minified functions attributed from captured chunk source."
+  },
+  "sw": {
+    "modules": [
+      [
+        "http://localhost:3015/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+        236.98799999999815
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/webpack-a5229b607e2aeea1.js",
+        129.65899999999996
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/1255-623a1bc706ecd6cc.js",
+        107.46900000000002
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/8111-9bba1a555827ca1c.js",
+        74.90800000000002
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/2972-c7bbfba9ca3e3568.js",
+        36.513
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/6986-a289a842756db7a9.js",
+        16.833
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/1356-eace4b7614bdb664.js",
+        12.387000000000002
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/3220-caac557586d33934.js",
+        12.118
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/2619-04bc32f026a0d946.js",
+        7.531000000000001
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/4468-2647f8590918d9bb.js",
+        4.776
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/4240-66d549242774e457.js",
+        3.7209999999999996
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/4000-2fa7b3796beec31d.js",
+        3.209
+      ],
+      [
+        "http://localhost:3015/sw/shop",
+        1.956
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/app/global-error-c2edf0ad21895c42.js",
+        0.937
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/app/(sw)/sw/error-903a2b6c92340b3d.js",
+        0
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/app/(sw)/sw/not-found-4ea54da4e57e6563.js",
+        0
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/main-app-4e29b0f505812160.js",
+        0
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/8826-3bc99417442f58aa.js",
+        0
+      ],
+      [
+        "http://localhost:3015/_next/static/chunks/app/(sw)/sw/(browse)/page-208d7c122fe12714.js",
+        0
+      ]
+    ],
+    "sampledJS": [
+      [
+        "React DOM hydration/reconciliation",
+        236.98799999999815
+      ],
+      [
+        "Webpack module loading",
+        129.65899999999996
+      ],
+      [
+        "Next router / React Server Components runtime",
+        107.46900000000002
+      ],
+      [
+        "RubberSegment / filter animation and layout",
+        36.513
+      ],
+      [
+        "Intl.NumberFormat initialization",
+        33.202
+      ],
+      [
+        "focusContent (LanguageGate)",
+        31.396
+      ]
+    ],
+    "rendering": {
+      "ParseHTML": 83.40399999999997,
+      "UpdateLayoutTree": 1258.295,
+      "Paint": 120.70900000000006,
+      "Layout": 414.159
+    },
+    "limits": "Profiler sampled self time; timeline rendering totals are separate, not additive to JS. Program/idle samples unassigned. Minified functions attributed from captured chunk source."
+  }
+}

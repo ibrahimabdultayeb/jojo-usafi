@@ -1,0 +1,54 @@
+{
+  "rawLocation": "tmp/evidence-archive/docs/qa/UI-20",
+  "newRawLocation": "tmp/UI-20",
+  "maxCommittedBytes": 300000,
+  "archived": [
+    {
+      "path": "docs/qa/UI-20/after-axe.json",
+      "bytes": 5470745,
+      "sha256": "b7156b0fbd0e3b5cf394f280f712f5960a5f994595de3c5de97683a19204fc1c",
+      "archive": "tmp/evidence-archive/docs/qa/UI-20/after-axe.json",
+      "summary": "docs/qa/UI-20/after-axe-summary.json"
+    },
+    {
+      "path": "docs/qa/UI-20/after-keyboard.json",
+      "bytes": 520531,
+      "sha256": "cac82dd11858e7e4f120ab7d3a8f33afcfc7b890ea7f46505c22a7ef4cb79aef",
+      "archive": "tmp/evidence-archive/docs/qa/UI-20/after-keyboard.json",
+      "summary": "docs/qa/UI-20/after-keyboard-summary.json"
+    },
+    {
+      "path": "docs/qa/UI-20/initial-after-axe.json.gz",
+      "bytes": 241755,
+      "sha256": "bcfa4e5dd228806d70725041189e59bf5e4640c19a695a69ef95b00aae7ee001",
+      "archive": "tmp/evidence-archive/docs/qa/UI-20/initial-after-axe.json.gz"
+    },
+    {
+      "path": "docs/qa/UI-20/initial-after-keyboard.json.gz",
+      "bytes": 19309,
+      "sha256": "1e088725baccbdd1d02da24140b7668fa2b98fdf91f26402084d2f4e7b83e72b",
+      "archive": "tmp/evidence-archive/docs/qa/UI-20/initial-after-keyboard.json.gz"
+    },
+    {
+      "path": "docs/qa/UI-20/initial-performance-mobile.json",
+      "bytes": 215747,
+      "sha256": "6da09ac168054f4f7e4b2f48c3133d863c4071570161c4f5d719a6a5a69ca7da",
+      "archive": "tmp/evidence-archive/docs/qa/UI-20/initial-performance-mobile.json",
+      "summary": "docs/qa/UI-20/initial-performance-mobile-summary.json"
+    },
+    {
+      "path": "docs/qa/UI-20/performance-mobile.json",
+      "bytes": 216354,
+      "sha256": "02a75cf164acd0a9cc7b69e64bf687fc7023a1bbba390fcbc30bd21b1bead484",
+      "archive": "tmp/evidence-archive/docs/qa/UI-20/performance-mobile.json",
+      "summary": "docs/qa/UI-20/performance-mobile-summary.json"
+    },
+    {
+      "path": "docs/qa/UI-20/results.json",
+      "bytes": 7353682,
+      "sha256": "74a8ea8ad3eecc748717d56a4a19efc7000f6cc6638bcac7c6aa6b7758d7aab0",
+      "archive": "tmp/evidence-archive/docs/qa/UI-20/results.json",
+      "summary": "docs/qa/UI-20/results-summary.json"
+    }
+  ]
+}

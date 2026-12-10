@@ -1,0 +1,8 @@
+# Raw lab output is local evidence; archive under tmp before sharing.
+results.json
+*.cpuprofile
+*-trace.json*
+*-cpu.json
+*-mobile.json
+*-axe.json*
+*-keyboard.json*
