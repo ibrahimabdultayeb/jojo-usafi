@@ -37,7 +37,7 @@ export async function getSyncOverview(): Promise<SyncOverview> {
   const supabase = await getServerSupabase();
   const status = googleStatus();
 
-  const [{ count: productCount }, { data: job }, { count: conflicts }, { count: issues }] =
+  const results =
     await Promise.all([
       supabase.from("products").select("id", { count: "exact", head: true }),
       supabase
@@ -58,6 +58,12 @@ export async function getSyncOverview(): Promise<SyncOverview> {
         .eq("entity_table", ENTITY_TABLE)
         .eq("status", "failed"),
     ]);
+
+  if (results.some(result => result.error)) throw new Error("Could not load sync status. Please try again.");
+  const [{ count: productCount }, { data: job }, { count: conflicts }, { count: issues }] = results;
+  if (productCount === null || conflicts === null || issues === null) {
+    throw new Error("Could not load sync counts. Please try again.");
+  }
 
   return {
     connected: status.configured,
@@ -115,13 +121,15 @@ export async function getOpenConflicts(): Promise<OpenConflict[]> {
     .eq("resolution", "pending")
     .order("detected_at", { ascending: true });
 
-  if (error || !data || data.length === 0) return [];
+  if (error || !data) throw new Error("Could not load catalogue disagreements. Please try again.");
+  if (data.length === 0) return [];
 
-  const { data: products } = await supabase
+  const { data: products, error: productsError } = await supabase
     .from("products")
     .select("sku, display_name")
     .in("sku", [...new Set(data.map((row) => row.entity_key))]);
 
+  if (productsError || !products) throw new Error("Could not load disagreement products. Please try again.");
   const names = new Map((products ?? []).map((p) => [p.sku, p.display_name]));
 
   return data.map((row) => ({

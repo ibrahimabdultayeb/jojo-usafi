@@ -1,4 +1,5 @@
 import "server-only";
+import { shopDayStart } from "./format";
 
 import { getServerSupabase } from "@/lib/supabase/server";
 
@@ -68,9 +69,7 @@ const EMPTY_WINDOW: MoneyWindow = { orders: 0, salesTzs: 0, averageTzs: 0 };
 
 /** Midnight this morning, in the shop's own day rather than in UTC. */
 function startOfToday(): Date {
-  const now = new Date();
-  now.setHours(0, 0, 0, 0);
-  return now;
+  return new Date(shopDayStart(new Date()));
 }
 
 function windowFrom(rows: { total_tzs: number; state: string }[]): MoneyWindow {
@@ -119,6 +118,9 @@ export async function getReports(): Promise<Reports> {
       .order("available"),
   ]);
 
+  for (const result of [recent, all, items, shelf]) {
+    if (result.error || !result.data) throw new Error("Could not load reports. Please try again.");
+  }
   const recentRows = recent.data ?? [];
   const inWindow = (from: Date) =>
     recentRows.filter((row) => new Date(row.placed_at) >= from);
@@ -228,6 +230,10 @@ export async function getMediaReport(): Promise<MediaReport> {
       .eq("storage_bucket", "product-media")
       .order("created_at", { ascending: false }),
   ]);
+
+  if (products.error || assets.error || !products.data || !assets.data) {
+    throw new Error("Could not load the photography report. Please try again.");
+  }
 
   const missingPhoto = (products.data ?? [])
     .filter((row) => !(row.product_media ?? []).some((link) => link.role === "primary"))
