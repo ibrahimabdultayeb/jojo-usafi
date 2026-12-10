@@ -29,10 +29,9 @@ try {
       const bind = spawnSync(process.execPath, ["scripts/lib/local-db-bind.mjs"], { env, encoding: "utf8", timeout: 120_000 });
       writeFileSync("tmp/qa03a/bind.log", (bind.stdout ?? "") + (bind.stderr ?? ""));
       if (bind.status !== 0) throw new Error("BLOCKED: explicit loopback binding failed; inspect private tmp log");
-      const readyEnv = localStatusEnvironment();
       let lastError;
       for (let attempt = 0; attempt < 30; attempt++) {
-        try { assertLocalContainers(readyEnv); lastError = undefined; break; }
+        try { assertLocalContainers(localStatusEnvironment()); lastError = undefined; break; }
         catch (error) { lastError = error; await new Promise(resolve => setTimeout(resolve, 2000)); }
       }
       if (lastError) throw lastError;
