@@ -47,7 +47,7 @@ export function TrackOrderView() {
   ];
 
   const field =
-    "h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-base font-semibold placeholder:text-slate-600 focus:border-brand-500 focus:bg-white focus:outline-none";
+    "h-14 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 text-base font-semibold placeholder:text-slate-600 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100 user-invalid:border-red-500 user-invalid:bg-red-50";
 
   return (
     <div className="shell py-8 md:py-14">
@@ -113,7 +113,7 @@ export function TrackOrderView() {
           {!checking && state.error && (
             <div
               id="track-error" role="alert"
-              className="fade-in rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900"
+              className="fade-in rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-900"
             >
               {state.error}
             </div>
@@ -181,7 +181,7 @@ export function TrackOrderView() {
                 </span>
                 <div>
                   <p className="font-display text-sm font-bold text-slate-900 md:text-base">
-                    <span className="mr-2 text-slate-300">{i + 1}</span>
+                    <span className="mr-2 text-slate-500">{i + 1}</span>
                     {stage.label}
                   </p>
                   <p className="mt-0.5 text-sm font-medium text-slate-500">{stage.note}</p>

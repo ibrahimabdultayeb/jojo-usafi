@@ -28,8 +28,8 @@ for (const loc of LOCALES) for (const w of WIDTHS) {
   await ctx.close();
   const c2 = await b.newContext({ viewport: { width: w, height: H[w] } }); await c2.addInitScript((l) => localStorage.setItem("jojo-usafi.locale.v1", l), loc);
   const t = await c2.newPage(); await t.goto(`${BASE}${pre(loc)}/track-order`, { waitUntil: "networkidle" }); await shot(t, `track-empty-${tag}`);
-  const inputs = t.locator("form input"); await inputs.nth(0).fill("JU-1"); await inputs.nth(1).fill("12"); await t.locator("form button[type=submit]").click(); await t.waitForTimeout(1500); await shot(t, `track-invalid-${tag}`);
-  await inputs.nth(0).fill("JU-99999"); await inputs.nth(1).fill("0712345678"); await t.locator("form button[type=submit]").click(); await t.waitForTimeout(2500); await shot(t, `track-unknown-${tag}`);
+  const on = t.locator("#order-number"), ph = t.locator("#phone"); await on.fill("JU-1"); await ph.fill("12"); await t.locator("main form button[type=submit]").click(); await t.waitForTimeout(1500); await shot(t, `track-invalid-${tag}`);
+  await on.fill("JU-99999"); await ph.fill("0712345678"); await t.locator("main form button[type=submit]").click(); await t.waitForTimeout(2500); await shot(t, `track-unknown-${tag}`);
   await c2.close(); console.log("done", tag);
 }
 await b.close();

@@ -1,0 +1,226 @@
+{
+ "normal": {
+  "heroEntrance": [
+   [
+    39,
+    1,
+    0
+   ],
+   [
+    188,
+    1,
+    0
+   ],
+   [
+    288,
+    1,
+    0
+   ],
+   [
+    389,
+    1,
+    0
+   ],
+   [
+    489,
+    1,
+    0
+   ],
+   [
+    588,
+    1,
+    0
+   ],
+   [
+    688,
+    1,
+    0
+   ],
+   [
+    788,
+    1,
+    0
+   ],
+   [
+    888,
+    1,
+    0
+   ],
+   [
+    989,
+    1,
+    0
+   ],
+   [
+    1089,
+    1,
+    0
+   ],
+   [
+    1188,
+    1,
+    0
+   ],
+   [
+    1288,
+    1,
+    0
+   ],
+   [
+    1388,
+    1,
+    0
+   ]
+  ],
+  "navigation": {
+   "arrivedAtMs": null,
+   "blankFrames": 0,
+   "minMainTextAfterArrive": null,
+   "loaderFrames": 152
+  },
+  "filterChange": {
+   "minCards": 18,
+   "maxCards": 95,
+   "urlChangedAtMs": 81,
+   "emptyFrames": 0,
+   "cls": 0,
+   "settledAtMs": 81
+  },
+  "addToCart": {
+   "badgeChangedAtMs": 58,
+   "drawerOpenedAtMs": null
+  },
+  "drawerOpen": {
+   "frames": 56,
+   "startX": 394,
+   "endX": 0,
+   "reachedRestAtMs": 326,
+   "monotonic": true,
+   "backdropMax": 1
+  },
+  "drawerClose": {
+   "frames": 56,
+   "startX": 0,
+   "maxX": 394,
+   "goneAtMs": 215,
+   "monotonic": true
+  },
+  "languageSwitch": {
+   "toSwAtMs": null,
+   "emptyH1Frames": 0
+  },
+  "clsHomeToEnd": 0
+ },
+ "reduced": {
+  "heroEntrance": [
+   [
+    36,
+    1,
+    0
+   ],
+   [
+    161,
+    1,
+    0
+   ],
+   [
+    260,
+    1,
+    0
+   ],
+   [
+    360,
+    1,
+    0
+   ],
+   [
+    462,
+    1,
+    0
+   ],
+   [
+    562,
+    1,
+    0
+   ],
+   [
+    662,
+    1,
+    0
+   ],
+   [
+    761,
+    1,
+    0
+   ],
+   [
+    860,
+    1,
+    0
+   ],
+   [
+    960,
+    1,
+    0
+   ],
+   [
+    1061,
+    1,
+    0
+   ],
+   [
+    1162,
+    1,
+    0
+   ],
+   [
+    1260,
+    1,
+    0
+   ],
+   [
+    1360,
+    1,
+    0
+   ]
+  ],
+  "navigation": {
+   "arrivedAtMs": null,
+   "blankFrames": 0,
+   "minMainTextAfterArrive": null,
+   "loaderFrames": 152
+  },
+  "filterChange": {
+   "minCards": 18,
+   "maxCards": 95,
+   "urlChangedAtMs": 68,
+   "emptyFrames": 0,
+   "cls": 0,
+   "settledAtMs": 68
+  },
+  "addToCart": {
+   "badgeChangedAtMs": 47,
+   "drawerOpenedAtMs": null
+  },
+  "drawerOpen": {
+   "frames": 54,
+   "startX": 394,
+   "endX": 0,
+   "reachedRestAtMs": 143,
+   "monotonic": true,
+   "backdropMax": 1
+  },
+  "drawerClose": {
+   "frames": 57,
+   "startX": 0,
+   "maxX": 394,
+   "goneAtMs": 33,
+   "monotonic": true
+  },
+  "languageSwitch": {
+   "toSwAtMs": null,
+   "emptyH1Frames": 0
+  },
+  "clsHomeToEnd": 0
+ }
+}

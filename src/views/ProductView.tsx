@@ -185,7 +185,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
               ))}
             </ul>
 
-            <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-slate-100 pt-6 text-sm">
+            <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 border-t border-slate-100 pt-6 text-sm">
               <div>
                 <dt className="text-xs font-bold text-slate-600">{t.product.itemCode}</dt>
                 <dd className="font-bold text-slate-900">{product.sku}</dd>

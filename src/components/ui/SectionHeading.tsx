@@ -16,7 +16,7 @@ export function SectionHeading({ title, eyebrow, action, level = "rail" }: Secti
         className={
           level === "page"
             ? "font-display text-2xl font-bold tracking-tight text-slate-900 md:text-4xl"
-            : "font-display text-xl font-bold tracking-tight text-slate-900 uppercase md:text-3xl"
+            : "font-display text-xl font-bold tracking-tight text-slate-900 md:text-3xl"
         }
       >
         {title}

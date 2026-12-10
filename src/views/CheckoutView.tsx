@@ -193,7 +193,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   }
 
   const field =
-    "h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-base font-semibold placeholder:text-slate-600 focus:border-brand-500 focus:bg-white focus:outline-none";
+    "h-14 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 text-base font-semibold placeholder:text-slate-600 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100 user-invalid:border-red-500 user-invalid:bg-red-50";
   const label = "mb-1.5 block text-sm font-bold text-slate-900";
 
   const feedback = checkoutAttemptFeedback(state.code, t.checkout);
