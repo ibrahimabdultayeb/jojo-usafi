@@ -405,8 +405,7 @@ export function ProductEditor({ product, role }: { product: AdminProduct; role: 
         </div>
 
         {/*
-          Where the truth is, stated plainly. There is no Google Sheet write-back
-          yet, so the screen says so rather than showing a reassuring "Synced".
+          Only the sync workspace can report whether a Sheet run completed.
         */}
         <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-xs font-medium text-slate-500">
           <Icon name="shield" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
@@ -422,14 +421,13 @@ export function ProductEditor({ product, role }: { product: AdminProduct; role: 
         </summary>
         <Card className="mt-2 space-y-4 p-4">
           <p className="rounded-xl bg-slate-50 p-3 text-xs font-medium text-slate-500">
-            These come from the product sheet and are read-only here. They become editable when
-            sheet syncing is switched on.
+            These fields are read-only here. Edit the Product Master and review the changes in Catalogue sync.
           </p>
 
           <Field label="Product name">
             <input defaultValue={product.name} className={inputClass} readOnly />
           </Field>
-          <Field label="Description" hint="The product sheet has no description for this product yet.">
+          <Field label="Description" hint="Descriptions are managed through Catalogue sync; this editor does not load them.">
             <textarea
               defaultValue={product.description}
               rows={3}

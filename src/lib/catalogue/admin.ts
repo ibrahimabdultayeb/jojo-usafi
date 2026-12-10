@@ -29,7 +29,7 @@ export interface AdminCatalogueProduct {
   /** The shapes the approved admin screens already read. Derived, never a second truth. */
   hidden: boolean;
   image: { src: string; width: number; height: number } | null;
-  /** No Sheet sync exists yet, so nothing can be out of step with it. */
+  /** This catalogue reader does not load sync conflicts; use the sync workspace. */
   syncIssue: false;
   /** No approved photograph — the single largest reason a product is withheld. */
   missingImage: boolean;

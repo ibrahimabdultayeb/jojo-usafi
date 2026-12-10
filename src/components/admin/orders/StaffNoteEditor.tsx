@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button, Card, Field, inputClass } from "../ui";
 import { AdminNotice } from "../AdminState";
@@ -8,6 +8,8 @@ import { STAFF_NOTE_LIMIT } from "@/lib/admin/staff-note";
 
 export function StaffNoteEditor({ orderId, note }: { orderId: string; note?: string }) {
   const router = useRouter();
+  const heading = useRef<HTMLHeadingElement>(null);
+  const returnFocus = useRef(false);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(note ?? "");
   const [previous, setPrevious] = useState<string | null>(note ?? null);
@@ -15,7 +17,11 @@ export function StaffNoteEditor({ orderId, note }: { orderId: string; note?: str
   const [problem, setProblem] = useState("");
   const [pending, startTransition] = useTransition();
   const inFlight = useRef(false);
+  useEffect(() => {
+    if (!editing && returnFocus.current) { heading.current?.focus(); returnFocus.current = false; }
+  }, [editing]);
   function edit() {
+    returnFocus.current = true;
     setDraft(note ?? ""); setPrevious(note ?? null);
     setProblem(""); setMessage(""); setEditing(true);
   }
@@ -34,7 +40,7 @@ export function StaffNoteEditor({ orderId, note }: { orderId: string; note?: str
     });
   }
   return <Card>
-    <div className="admin-card-heading"><h2>Staff note</h2></div>
+    <div className="admin-card-heading"><h2 ref={heading} tabIndex={-1}>Staff note</h2></div>
     <div className="space-y-3 p-4">
       {problem && <AdminNotice>{problem}</AdminNotice>}
       {message && <p role="status">{message}</p>}
