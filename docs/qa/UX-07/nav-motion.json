@@ -1,0 +1,68 @@
+{
+ "normal-home-to-shop": {
+  "samples": 80,
+  "destroyedFrames": 0,
+  "firstNewPathAtMs": 79,
+  "emptyMainSamples": 10,
+  "noMainSamples": 0,
+  "loaderSamples": 10,
+  "bgSet": [
+   "rgb(246, 251, 254)"
+  ]
+ },
+ "normal-shop-to-product": {
+  "samples": 81,
+  "destroyedFrames": 0,
+  "firstNewPathAtMs": 62,
+  "emptyMainSamples": 0,
+  "noMainSamples": 0,
+  "loaderSamples": 1,
+  "bgSet": [
+   "rgb(246, 251, 254)"
+  ]
+ },
+ "normal-language-en-to-sw": {
+  "samples": 80,
+  "destroyedFrames": 1,
+  "firstNewPathAtMs": 131,
+  "emptyMainSamples": 0,
+  "noMainSamples": 0,
+  "loaderSamples": 1,
+  "bgSet": [
+   "rgb(246, 251, 254)"
+  ]
+ },
+ "reduced-home-to-shop": {
+  "samples": 82,
+  "destroyedFrames": 0,
+  "firstNewPathAtMs": 67,
+  "emptyMainSamples": 11,
+  "noMainSamples": 0,
+  "loaderSamples": 11,
+  "bgSet": [
+   "rgb(246, 251, 254)"
+  ]
+ },
+ "reduced-shop-to-product": {
+  "samples": 81,
+  "destroyedFrames": 0,
+  "firstNewPathAtMs": 63,
+  "emptyMainSamples": 0,
+  "noMainSamples": 0,
+  "loaderSamples": 1,
+  "bgSet": [
+   "rgb(246, 251, 254)"
+  ]
+ },
+ "reduced-language-en-to-sw": {
+  "samples": 79,
+  "destroyedFrames": 1,
+  "firstNewPathAtMs": 94,
+  "emptyMainSamples": 0,
+  "noMainSamples": 0,
+  "loaderSamples": 1,
+  "bgSet": [
+   "rgb(246, 251, 254)"
+  ]
+ }
+}
