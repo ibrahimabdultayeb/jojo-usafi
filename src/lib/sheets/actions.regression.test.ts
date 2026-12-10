@@ -57,4 +57,3 @@ describe("ADM-01 truthful sync failures",()=>{
     expect(runCatalogueSync).not.toHaveBeenCalled();
   });
 });
-

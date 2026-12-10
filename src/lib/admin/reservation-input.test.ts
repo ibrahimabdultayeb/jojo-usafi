@@ -7,4 +7,3 @@ describe("reservation minutes preserve intent",()=>{
     expect(parseReservationMinutes(" 30 ")).toEqual({ok:true,value:30});
   });
 });
-

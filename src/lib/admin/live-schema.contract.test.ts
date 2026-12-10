@@ -115,4 +115,3 @@ it("matches literal and constant SELECT columns, including nested relation proje
   }
   expect(checked).toBeGreaterThan(30);
 });
-

@@ -21,4 +21,3 @@ it("counts collections by Tanzania payment day independently of placement day",a
   expect(report.today).toEqual({orders:1,salesTzs:10000,averageTzs:10000});
   expect(or).toHaveBeenCalledWith(expect.stringContaining("paid_at.gte."));
 });
-

@@ -31,4 +31,3 @@ describe("ADM-01 owner safeguards",()=>{
     expect(getServerSupabase).not.toHaveBeenCalled();
   });
 });
-

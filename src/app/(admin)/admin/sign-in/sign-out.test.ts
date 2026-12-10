@@ -18,4 +18,3 @@ describe("ADM-01 sign-out outcome",()=>{
     expect(redirect).toHaveBeenCalledWith("/admin/sign-in");
   });
 });
-

@@ -17,4 +17,3 @@ it("distinguishes an unavailable staff profile from a valid nonstaff identity",a
   db({message:"unavailable"});await expect(getAdminSession()).rejects.toThrow("Could not verify staff access");
   db(null);expect((await getAdminSession())?.profile).toBeNull();
 });
-

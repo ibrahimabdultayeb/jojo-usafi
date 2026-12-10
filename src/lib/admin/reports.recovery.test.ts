@@ -35,4 +35,3 @@ describe("ADM-01 read failures never become fake empty data",()=>{
     await expect(getOpenConflicts()).resolves.toEqual([]);
   });
 });
-

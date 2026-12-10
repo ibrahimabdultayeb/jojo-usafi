@@ -60,4 +60,3 @@ describe("ADM-01 honest write results", () => {
     expect(revalidatePath).toHaveBeenCalledWith("/admin","layout");
   });
 });
-

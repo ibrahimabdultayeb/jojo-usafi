@@ -49,4 +49,3 @@ describe("ADM-01 safe photo replacement",()=>{
     expect(remove).toHaveBeenCalledWith(["fixture/new.png"]);
   });
 });
-

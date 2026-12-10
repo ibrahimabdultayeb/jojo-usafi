@@ -1,0 +1,18 @@
+
+> jojo-usafi@0.1.0 schema:check
+> node scripts/schema-check.mjs
+
+Offline schema check — STATIC ONLY, no database was contacted.
+
+  24 migrations, 462 statements
+  31 tables, 2 views, 16 enum types, 39 functions
+
+  ✓ statements are closed and balanced
+  ✓ every amount is an integer number of shillings, constrained non-negative
+  ✓ every table, enum and view reference resolves
+  ✓ Row Level Security is enabled on every table
+  ✓ every append-only ledger is protected by a trigger
+  ✓ SQL and the TypeScript domain layer agree
+  ✓ the generated database types list exactly the tables the migrations create
+
+Runtime behaviour — constraints, triggers, RLS, Auth — is proved by `npm run test:db`.

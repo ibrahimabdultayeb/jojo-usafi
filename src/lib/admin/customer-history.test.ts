@@ -15,4 +15,3 @@ it("does not show no orders after the customer's detailed history query fails",a
   }} as never);
   await expect(getAdminCustomer("c")).rejects.toThrow("Could not load customer order history");
 });
-
