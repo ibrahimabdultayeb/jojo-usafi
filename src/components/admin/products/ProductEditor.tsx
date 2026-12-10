@@ -55,6 +55,7 @@ const COUNT_REASONS = [
 export function ProductEditor({ product, role }: { product: AdminProduct; role: Role }) {
   const router = useRouter();
   const inFlight = useRef(false);
+  const version = useRef(product.updatedAt);
   const [pending, startTransition] = useTransition();
   const [workingKey, setWorkingKey] = useState("save");
 
@@ -101,6 +102,7 @@ export function ProductEditor({ product, role }: { product: AdminProduct; role: 
       }
       inFlight.current = false;
       if (result.ok) {
+        if (result.updatedAt) version.current = result.updatedAt;
         setSave("saved");
         onDone?.();
         router.refresh();
@@ -142,7 +144,7 @@ export function ProductEditor({ product, role }: { product: AdminProduct; role: 
       lifecycle: lifecycle as ProductPatch["lifecycle"],
       ...overrides,
     };
-    run(() => saveProductAction(product.id, patch), () => {
+    run(() => saveProductAction(product.id, patch, version.current), () => {
       setVisible(patch.storefrontVisible); setFeatured(patch.featured);
       setBestSeller(patch.bestSeller); setLifecycle(patch.lifecycle);
       setPrice(String(patch.priceTzs)); setOfferPrice(patch.offerPriceTzs === null ? "" : String(patch.offerPriceTzs));
@@ -408,8 +410,7 @@ export function ProductEditor({ product, role }: { product: AdminProduct; role: 
         */}
         <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-xs font-medium text-slate-500">
           <Icon name="shield" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
-          Saved straight to the shop, and the website updates immediately. Product sheet sync: not
-          connected yet.
+          Saved straight to the shop, and the website updates immediately. Review catalogue sync status and disagreements under More → Catalogue sync.
         </p>
       </Card>
 

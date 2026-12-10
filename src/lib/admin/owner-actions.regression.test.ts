@@ -27,7 +27,7 @@ describe("ADM-01 owner safeguards",()=>{
     expect(getServiceRoleSupabase).not.toHaveBeenCalled();
   });
   it.each(["//outside.example","/\\outside.example","/path\tbad"])("rejects an unsafe homepage link %s",async heroCtaHref=>{
-    expect((await saveWebsiteAction({heroCtaHref} as WebsiteContent)).ok).toBe(false);
+    expect((await saveWebsiteAction({heroCtaHref} as WebsiteContent, "2026-12-10T10:00:00Z")).ok).toBe(false);
     expect(getServerSupabase).not.toHaveBeenCalled();
   });
 });

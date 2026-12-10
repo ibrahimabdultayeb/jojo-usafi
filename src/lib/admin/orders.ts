@@ -420,6 +420,7 @@ export async function getAdminCustomer(
 
 export interface AdminZoneRow {
   id: string;
+  updatedAt?: string;
   slug: string;
   name: string;
   feeTzs: number;
@@ -434,7 +435,7 @@ export async function getAdminZones(): Promise<AdminZoneRow[]> {
   const supabase = await getServerSupabase();
   const { data, error } = await supabase
     .from("delivery_zones")
-    .select("id, slug, name, fee_tzs, free_delivery, active, sort_priority, notes")
+    .select("id, updated_at, slug, name, fee_tzs, free_delivery, active, sort_priority, notes")
     .order("sort_priority")
     .order("name");
 
@@ -442,6 +443,7 @@ export async function getAdminZones(): Promise<AdminZoneRow[]> {
 
   return (data ?? []).map((zone) => ({
     id: zone.id,
+    updatedAt: zone.updated_at,
     slug: zone.slug,
     name: zone.name,
     feeTzs: zone.fee_tzs,

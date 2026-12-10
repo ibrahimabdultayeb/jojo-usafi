@@ -26,10 +26,11 @@ import { DEFAULT_ZONE_FEE } from "@/lib/admin/model";
  */
 
 /** A zone the editor has not saved yet. `id` is null until the database gives one. */
-type ZoneDraft = ZonePatch & { id: string | null; isDevelopmentFixture: boolean };
+type ZoneDraft = ZonePatch & { id: string | null; updatedAt?: string; isDevelopmentFixture: boolean };
 
 const toDraft = (zone: AdminZoneRow): ZoneDraft => ({
   id: zone.id,
+  updatedAt: zone.updatedAt,
   name: zone.name,
   feeTzs: zone.feeTzs,
   freeDelivery: zone.freeDelivery,
@@ -71,7 +72,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
         sortPriority: draft.sortPriority,
       };
       let result;
-      try { result = await saveZoneAction(draft.id, patch); } catch {
+      try { result = await saveZoneAction(draft.id, patch, draft.updatedAt); } catch {
         setSave("failed");
         setProblem("Could not save the change. Check your connection and try again.");
         return;

@@ -105,10 +105,11 @@ const Pair = ({
   </div>
 );
 
-export function WebsiteSettings({ content, role }: { content: WebsiteContent; role: Role }) {
+export function WebsiteSettings({ content, role, updatedAt }: { content: WebsiteContent; role: Role; updatedAt?: string }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const inFlight = useRef(false);
+  const version = useRef(updatedAt);
   const [draft, setDraft] = useState<WebsiteContent>(content);
   const [save, setSave] = useState<"idle" | "saving" | "saved" | "failed">("idle");
   const [problem, setProblem] = useState<string | null>(null);
@@ -125,12 +126,13 @@ export function WebsiteSettings({ content, role }: { content: WebsiteContent; ro
     setProblem(null);
     startTransition(async () => {
       let result;
-      try { result = await saveWebsiteAction(next); } catch {
+      try { result = await saveWebsiteAction(next, version.current); } catch {
         setSave("failed");
         setProblem("Could not save the change. Check your connection and try again.");
         return;
       } finally { inFlight.current = false; }
       if (result.ok) {
+        version.current = result.updatedAt;
         setSave("saved");
         router.refresh();
         window.setTimeout(() => setSave("idle"), 3000);

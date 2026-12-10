@@ -23,17 +23,20 @@ import type { BusinessSettings, ReservationSettings } from "@/lib/admin/settings
  * would be this screen inventing a business rule.
  */
 export function ShopSettingsEditor({
+  updatedAt,
   business,
   reservation,
   gaps,
   role,
 }: {
+  updatedAt?: string;
   business: BusinessSettings;
   reservation: ReservationSettings;
   gaps: string[];
   role: Role;
 }) {
   const router = useRouter();
+  const version = useRef(updatedAt);
   const [pending, startTransition] = useTransition();
   const [draft, setDraft] = useState(business);
   const [warningInput, setWarningInput] = useState(reservation.warningMinutes === null ? "" : String(reservation.warningMinutes));
@@ -59,12 +62,13 @@ export function ShopSettingsEditor({
     setProblem(null);
     startTransition(async () => {
       let result;
-      try { result = await saveBusinessAction(draft, times); } catch {
+      try { result = await saveBusinessAction(draft, times, version.current); } catch {
         setSave("failed");
         setProblem("Could not save the change. Check your connection and try again.");
         return;
       } finally { inFlight.current = false; }
       if (result.ok) {
+        version.current = result.updatedAt;
         setSave("saved");
         router.refresh();
         window.setTimeout(() => setSave("idle"), 3000);

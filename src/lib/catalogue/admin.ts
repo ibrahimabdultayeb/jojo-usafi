@@ -7,6 +7,7 @@ import { getPublicSupabase, publicStorageUrl } from "@/lib/supabase/public";
 
 export interface AdminCatalogueProduct {
   id: string;
+  updatedAt?: string;
   sku: string;
   ean: string | null;
   itf14: string | null;
@@ -66,7 +67,7 @@ export async function getAdminCatalogue(): Promise<AdminCatalogue> {
   const products = await supabase
     .from("products")
     .select(
-      `id, sku, ean, itf14, slug, display_name, pack_size_label, price_tzs, offer_price_tzs,
+      `id, updated_at, sku, ean, itf14, slug, display_name, pack_size_label, price_tzs, offer_price_tzs,
        lifecycle, storefront_visible, low_stock_threshold, featured, best_seller, category_id,
        brands ( name ), categories ( name ),
        inventory ( ${stockColumns} ),
@@ -109,6 +110,7 @@ export async function getAdminCatalogue(): Promise<AdminCatalogue> {
 
     return {
       id: row.id,
+      updatedAt: row.updated_at,
       sku: row.sku,
       ean: row.ean,
       itf14: row.itf14,

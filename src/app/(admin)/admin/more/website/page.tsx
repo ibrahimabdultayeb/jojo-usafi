@@ -14,7 +14,7 @@ export default async function AdminWebsitePage() {
       subtitle="The words customers read, in both languages."
       back={{ href: "/admin/more", label: "More" }}
     >
-      <WebsiteSettings content={settings.website} role={staff?.role ?? "order_staff"} />
+      <WebsiteSettings updatedAt={settings.updatedAt} content={settings.website} role={staff?.role ?? "order_staff"} />
     </AdminPage>
   );
 }
