@@ -26,6 +26,14 @@ Admin actions change real data (orders, stock, prices), so checking happens in t
 (filling in as results arrive)
 
 ## What needs you
-Nothing right now. Two decisions are coming in stage 3:
+### Decision now: where signed-in admin tests run
+QA stopped its last setup step safely (no data touched). Its framework for testing on the **shared** development database still needs a reviewed safety wiring for each admin test script, which means several more rounds before any admin workflow is tested live. Two faster options:
+
+- **A. Recommended: a private test database on this computer.** Install **Docker Desktop** (free; about 10 minutes; may ask to restart). The project already has the database tool and its settings, so a worker can then start a throwaway copy of your database locally, with every update installed and test staff accounts created. It can run **all 19 existing database test suites plus every admin workflow** with full freedom to create, edit and delete, and **zero risk** to your shared data. Install from https://www.docker.com/products/docker-desktop/, open it once so it shows "Engine running", then tell me.
+- **B. One test manager account on the shared development database**, for **look-only** browsing (screens, layouts, navigation, no save buttons pressed). It's clearly named, and I'd remove it afterwards. This lets Design Critic score the admin screens right away, but it can't test the actions that change data.
+
+A and B can both happen. B gets the visual review going today, and A covers the actions properly.
+
+### Later, in stage 3
 1. **Catalogue sync from your Google Sheet.** Testing "run sync" for real pulls your live Sheet into the development database. The default plan is a **dry run** (reads the Sheet, shows what *would* change, writes nothing). Say if you want a real sync tested too.
 2. **Real staff accounts.** Stage 3 uses temporary test accounts only. If you want me to check that your actual staff accounts (there are 12 sign-in accounts) have the right roles, say so, and I'll list them by role without showing passwords or emails in chat.
