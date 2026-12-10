@@ -167,14 +167,14 @@ export function SyncManager({
                       value={conflict.sheetValue}
                       disabled={pending || !maySync}
                       busy={pending && workingKey === `${conflict.id}:sheet`}
-                      onChoose={() => run(() => resolveConflictAction(conflict.id, "sheet"), `${conflict.id}:sheet`)}
+                      onChoose={() => run(() => resolveConflictAction(conflict.id, "sheet", conflict.expectedValue), `${conflict.id}:sheet`)}
                     />
                     <ConflictChoice
                       who="Jojo Usafi"
                       value={conflict.dbValue}
                       disabled={pending || !maySync}
                       busy={pending && workingKey === `${conflict.id}:database`}
-                      onChoose={() => run(() => resolveConflictAction(conflict.id, "database"), `${conflict.id}:database`)}
+                      onChoose={() => run(() => resolveConflictAction(conflict.id, "database", conflict.expectedValue), `${conflict.id}:database`)}
                     />
                   </div>
 

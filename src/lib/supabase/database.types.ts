@@ -1993,6 +1993,11 @@ export type Database = {
       }
     }
     Functions: {
+      // ADM-02 authored from the pending migration; regenerate after Lead applies.
+      jojo_resolve_sheet_conflict: {
+        Args: { p_conflict_id: string; p_choice: string; p_expected_value: Json }
+        Returns: Json
+      }
       jojo_add_stock: {
         Args: { p_product_id: string; p_quantity: number; p_reference?: string }
         Returns: Json

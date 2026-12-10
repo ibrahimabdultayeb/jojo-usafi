@@ -1,3 +1,5 @@
+import type { Json } from "@/lib/supabase/types";
+import { currentConflictValue } from "./conflict-values";
 import "server-only";
 
 import { getServerSupabase } from "@/lib/supabase/server";
@@ -98,6 +100,7 @@ export interface OpenConflict {
   readonly fieldLabel: string;
   readonly sheetValue: string;
   readonly dbValue: string;
+  readonly expectedValue: Json;
   readonly detectedAt: string;
 }
 
@@ -126,20 +129,21 @@ export async function getOpenConflicts(): Promise<OpenConflict[]> {
 
   const { data: products, error: productsError } = await supabase
     .from("products")
-    .select("sku, display_name")
+    .select("sku, display_name, pack_size_label, ean, itf14, price_tzs, offer_price_tzs, storefront_visible, featured, best_seller, lifecycle, low_stock_threshold, sort_priority, slug, brands(name), categories(name), product_content(locale, description)")
     .in("sku", [...new Set(data.map((row) => row.entity_key))]);
 
   if (productsError || !products) throw new Error("Could not load disagreement products. Please try again.");
-  const names = new Map((products ?? []).map((p) => [p.sku, p.display_name]));
+  const bySku = new Map(products.map(p => [p.sku, p]));
 
   return data.map((row) => ({
     id: row.id,
     sku: row.entity_key,
-    productName: names.get(row.entity_key) ?? row.entity_key,
+    productName: bySku.get(row.entity_key)?.display_name ?? row.entity_key,
     field: row.field,
     fieldLabel: FIELD_LABELS[row.field as keyof CatalogueFields] ?? row.field,
     sheetValue: display(row.field, row.sheet_value),
-    dbValue: display(row.field, row.db_value),
+    dbValue: display(row.field, currentConflictValue(bySku.get(row.entity_key) ?? {}, row.field)),
+    expectedValue: currentConflictValue(bySku.get(row.entity_key) ?? {}, row.field),
     detectedAt: row.detected_at,
   }));
 }

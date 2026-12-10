@@ -2,9 +2,9 @@
 
 import { revalidatePath, revalidateTag } from "next/cache";
 import { authorize } from "@/lib/admin/authorize";
-import { getServiceRoleSupabase } from "@/lib/supabase/admin";
-import { runCatalogueSync, fieldsForSku, recordResolvedBase, type RunReport } from "./run";
-import { FIELD_LABELS, type CatalogueFields } from "./columns";
+import { getServerSupabase } from "@/lib/supabase/server";
+import type { Json } from "@/lib/supabase/types";
+import { runCatalogueSync, type RunReport } from "./run";
 
 /**
  * The two things a person can do to the catalogue sync, as authorised server
@@ -69,108 +69,47 @@ export type ConflictSide = "sheet" | "database";
 export async function resolveConflictAction(
   conflictId: string,
   side: ConflictSide,
+  expectedValue: Json,
 ): Promise<SyncActionResult> {
   const auth = await authorize("catalogue.sync");
   if (!auth.ok) return refuse(auth.message);
-
   if (side !== "sheet" && side !== "database") return refuse("Choose the sheet or Jojo Usafi value.");
-  const db = getServiceRoleSupabase();
 
-  const { data: conflict, error } = await db
-    .from("sync_conflicts")
-    .select("id, entity_key, field, sheet_value, db_value, resolution")
-    .eq("id", conflictId)
-    .maybeSingle();
-
-  if (error || !conflict) return refuse("That disagreement is no longer there.");
-  if (conflict.resolution !== "pending") return refuse("Somebody has already settled this one.");
-
-  const label = FIELD_LABELS[conflict.field as keyof CatalogueFields] ?? conflict.field;
-
-  if (side === "sheet") {
-    const column = COLUMN_FOR[conflict.field as keyof CatalogueFields];
-    if (!column) {
-      return refuse(`${label} cannot be settled automatically. Change it in the dashboard instead.`);
-    }
-
-    const { data: written, error: writeError } = await db
-      .from("products")
-      .update({ [column]: conflict.sheet_value } as never)
-      .eq("sku", conflict.entity_key).select("id");
-
-    if (!writeError && !written?.length) return refuse("That product no longer exists. The disagreement was not settled.");
-    if (writeError) {
-      return refuse(`The sheet's value could not be saved: ${writeError.message}`);
-    }
-  }
-
-  const { data: resolved, error: resolveError } = await db
-    .from("sync_conflicts")
-    .update({
-      resolution: side === "sheet" ? "sheet_wins" : "db_wins",
-      resolved_by: auth.staff.adminId,
-      resolved_at: new Date().toISOString(),
-      note: `Settled by ${auth.staff.name} in the dashboard.`,
-    })
-    .eq("id", conflictId).eq("resolution", "pending").select("id");
-
-  if (resolveError || !resolved?.length) {
-    afterSync();
-    return refuse("The decision could not be recorded. A product change may already be saved; review before retrying.");
-  }
-
-  /*
-    Record what the two sides now agree on, so the decision sticks.
-
-    Clearing `sync_state` alone was not enough and was a real defect: the base
-    lives in `sync_events`, so the same disagreement would be detected again on
-    the very next run and the person's decision would be asked for for ever.
-
-    When the shop wins, the base is recorded as the SHEET's rejected value on
-    purpose — that makes the database read as changed and the sheet as
-    unchanged, so the next run carries the decision out to the sheet.
-  */
   try {
-  const fields = await fieldsForSku(conflict.entity_key);
-  if (!fields) throw new Error("Product not found");
-  if (fields) {
-    const agreed: CatalogueFields = { ...fields };
-    if (side === "database") {
-      (agreed as unknown as Record<string, unknown>)[conflict.field] = conflict.sheet_value;
+    const db = await getServerSupabase();
+    const { error } = await db.rpc("jojo_resolve_sheet_conflict", {
+      p_conflict_id: conflictId,
+      p_choice: side,
+      p_expected_value: expectedValue,
+    });
+    if (error) {
+      const messages: Record<string, string> = {
+        SC001: "You no longer have permission to settle catalogue disagreements.",
+        SC002: "Somebody has already settled this one. Refresh to see their decision.",
+        SC003: "The shop value has changed. Refresh and review it before choosing again.",
+        SC004: "This field cannot be settled automatically. Ask the Owner to review it.",
+        SC005: "That choice or Sheet value is not valid. Review it before retrying.",
+        SC006: "The sync agreement is missing. Ask the Owner to review before running sync again.",
+        SC007: "That disagreement or product is no longer there. Refresh to review.",
+        P0002: "The Sheet names an unknown brand or category. Correct it before retrying.",
+        P0003: "The Sheet name matches more than one brand or category. Ask the Owner to review.",
+        "23514": "The Sheet value does not meet the catalogue rules. Review it before retrying.",
+        "22P02": "The Sheet value has the wrong format. Review it before retrying.",
+      };
+      afterSync();
+      return refuse(messages[error.code] ?? "The decision could not be confirmed. Refresh and review before retrying.");
     }
-    await recordResolvedBase(conflict.entity_key, agreed, side === "sheet" ? "sheet" : "admin");
-  }
-
   } catch {
     afterSync();
-    return refuse("The decision was recorded, but its sync agreement could not be saved. Ask the Owner to review before running sync again.");
+    // A lost response is not proof of rollback. Never retry automatically.
+    return refuse("The decision could not be confirmed. Refresh and review before retrying.");
   }
   afterSync();
-
   return {
     ok: true,
-    headline: `${conflict.entity_key} — ${label} settled.`,
-    detail: [
-      side === "sheet"
-        ? "The Google Sheet's value is now the one Jojo Usafi uses."
-        : "Jojo Usafi keeps its value. The sheet is updated on the next sync.",
-    ],
+    headline: "Catalogue disagreement settled.",
+    detail: [side === "sheet"
+      ? "The Google Sheet's value is now the one Jojo Usafi uses."
+      : "Jojo Usafi keeps its value. The sheet is updated on the next sync."],
   };
 }
-
-/** Which real column each settleable field writes to. Relationships are absent on purpose. */
-const COLUMN_FOR: Partial<Record<keyof CatalogueFields, string>> = {
-  displayName: "display_name",
-  packSizeLabel: "pack_size_label",
-  ean: "ean",
-  itf14: "itf14",
-  priceTzs: "price_tzs",
-  offerPriceTzs: "offer_price_tzs",
-  storefrontVisible: "storefront_visible",
-  featured: "featured",
-  bestSeller: "best_seller",
-  lifecycle: "lifecycle",
-  lowStockThreshold: "low_stock_threshold",
-  sortPriority: "sort_priority",
-  slug: "slug",
-};
