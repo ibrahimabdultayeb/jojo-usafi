@@ -66,7 +66,12 @@ describe("ADM-01 saved live-schema contract (offline only)",()=>{
                 expect(schema!.columns,file+":"+table+"."+p.name.text).toContain(p.name.text);checked++;
               }
             }
-            if(file.includes(path.join("lib","admin")))expect(["orders","inventory"],file+" direct lifecycle write").not.toContain(table);
+            if(file.includes(path.join("lib","admin"))) {
+                  if (table === "orders" && file.endsWith("staff-note-actions.ts") && body && ts.isObjectLiteralExpression(body)) {
+                    expect(body.properties.map(p => p.name?.getText(source))).toEqual(["staff_note"]);
+                    expect(n.expression.name.text).toBe("update");
+                  } else expect(["orders","inventory"],file+" direct lifecycle write").not.toContain(table);
+                }
           }
         }ts.forEachChild(n,visit);
       }visit(source);
