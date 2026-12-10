@@ -373,6 +373,19 @@ if (!contractTablesBlock) {
   }
 }
 
+// ADM-02 pending migration contract: offline authoring, not proof of application.
+const atomicSql = readFileSync(join(MIGRATIONS_DIR, "20261210100000_sheet_conflict_resolve_atomic.sql"), "utf8");
+for (const expected of [
+  "p_conflict_id uuid", "p_choice text", "p_expected_value jsonb",
+  "security definer", "set search_path = ''",
+  "revoke execute on function public.jojo_resolve_sheet_conflict(uuid, text, jsonb) from public, anon, service_role;",
+  "grant execute on function public.jojo_resolve_sheet_conflict(uuid, text, jsonb) to authenticated;",
+]) if (!atomicSql.includes(expected)) fail("ADM-02", "missing pending contract: " + expected);
+const atomicTypes = readFileSync(join(ROOT, "src/lib/supabase/database.types.ts"), "utf8");
+if (!/jojo_resolve_sheet_conflict: \{\s*Args: \{ p_conflict_id: string; p_choice: string; p_expected_value: Json \}\s*Returns: Json/.test(atomicTypes))
+  fail("ADM-02", "authored RPC type does not match pending migration");
+notes.push("ADM-02 atomic RPC checked as PENDING; regenerate database types after applying");
+
 /* ------------------------------------------------------------------ report */
 
 function groupBy(items, key) {

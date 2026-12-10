@@ -24,7 +24,14 @@ describe("ADM-01 saved live-schema contract (offline only)",()=>{
       const source=ts.createSourceFile(file,fs.readFileSync(file,"utf8"),ts.ScriptTarget.Latest,true);
       function visit(n:ts.Node){
         if(ts.isCallExpression(n)&&ts.isPropertyAccessExpression(n.expression)&&n.expression.name.text==="rpc"&&n.arguments[0]&&ts.isStringLiteral(n.arguments[0])){
-          const name=n.arguments[0].text, fn=snapshot.functions.find(f=>f.name===name);
+          const name=n.arguments[0].text;
+          // Explicit pending contract, NOT a claim that the saved live snapshot contains it.
+          const pending = name === "jojo_resolve_sheet_conflict" ? {
+            name, args: "p_conflict_id uuid, p_choice text, p_expected_value jsonb",
+            authenticated_can_run: true, service_can_run: false,
+          } : undefined;
+          if (pending) expect(fs.readFileSync("supabase/migrations/20261210100000_sheet_conflict_resolve_atomic.sql", "utf8")).toContain("create function public." + name);
+          const fn=snapshot.functions.find(f=>f.name===name) ?? pending;
           expect(fn,file+":"+name).toBeDefined();
           const allowed=new Set(fn!.args.split(",").map(a=>a.trim().split(" ")[0]).filter(Boolean));
           const args=n.arguments[1];
