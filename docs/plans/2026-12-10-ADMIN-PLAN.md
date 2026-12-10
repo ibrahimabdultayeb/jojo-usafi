@@ -23,7 +23,14 @@ Admin actions change real data (orders, stock, prices), so checking happens in t
 | Design Critic | Waits for stage 3, because most admin screens need someone signed in | (not running yet, to save your limits) |
 
 ## Results and scoreboard
-(filling in as results arrive)
+| Step | Result | Status |
+|---|---|---|
+| **Stage 1: code check (ADM-01)** | **135 admin actions mapped: 40 OK, 2 broken, 15 risky, 78 need a signed-in test.** Every database function and field the admin calls exists, and no admin screen is broken by this morning's order/stock permission tightening | ✅ Merged. [Full map](../qa/ADM-01/WORKFLOWS.md) · [Report](../qa/ADM-01/REPORT.md) |
+| Bugs fixed during stage 1 | Error messages that showed as success; double-click saves (photos, website settings, reservations); pages not refreshing after a save (orders, stock, products); a failed staff invite leaving a half-made account; photo replacement losing the old photo on failure; password-reset and logout errors; a sales report counting days on the wrong clock (now Tanzania time) | ✅ Merged; all 694 automatic tests pass |
+| **The 2 broken actions** | "Use Sheet value" / "Keep shop value" when your Google Sheet and the shop disagree: saved in separate steps, so a failure part-way leaves mismatched data | 🔧 **ADM-02** (Backend): one database function that saves it all in a single step. I review it before applying it to the development database |
+| Missing features noticed | No screen to edit the **staff note** on an order (the database allows it); no separate **payment editor**, **logo upload** or **customer editor** | 💡 Your call: tell me which you want built |
+| Stage 2: QA setup (QA-01h) | Stopped safely at step 9b; no data touched. Testing on the shared database needs more safety wiring per test script | ⏸ See the decision below (A: local database / B: look-only account) |
+| Stage 3: signed-in testing | A 24-step script per role is ready (sign-in, invites, order lifecycle, amendments, prices, stock, photos, delivery zones, staff, website, sync, reports, keyboard) | ⏳ Waiting for the decision below |
 
 ## What needs you
 ### Decision now: where signed-in admin tests run
