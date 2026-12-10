@@ -30,6 +30,7 @@ import type { Json, OrderStateValue, PaymentMethodValue } from "@/lib/supabase/t
 export interface ActionResult {
   readonly ok: boolean;
   readonly message: string;
+  readonly updatedAt?: string;
 }
 
 const failed = (message: string): ActionResult => ({ ok: false, message });
@@ -230,6 +231,7 @@ export interface ProductPatch {
 export async function saveProductAction(
   productId: string,
   patch: ProductPatch,
+  expectedUpdatedAt?: string,
 ): Promise<ActionResult> {
   const auth = await authorize("products.editPricing");
   if (!auth.ok) return failed(auth.message);
@@ -244,6 +246,7 @@ export async function saveProductAction(
   // Written through the CALLER'S session, not the service role: the product
   // policies already say Owner and Manager only, so this is RLS enforcing the
   // rule rather than the application asserting it a second time.
+  if (!expectedUpdatedAt) return failed("Reload this product before saving.");
   const supabase = await getServerSupabase();
   const { data: rows, error } = await supabase
     .from("products")
@@ -256,10 +259,11 @@ export async function saveProductAction(
       lifecycle: patch.lifecycle,
     })
     .eq("id", productId)
-    .select("id");
+    .eq("updated_at", expectedUpdatedAt)
+    .select("id, updated_at");
 
   if (error) return failed(readable(error));
-  if (!rows?.length) return failed("That product was not saved. It may be unavailable or your access may have changed.");
+  if (!rows?.length) return failed("Someone else changed this — reload to see their changes. Your access may also have changed.");
 
   const auditError = await writeAudit("product.updated", "products", productId, auth.staff.adminId, auth.staff.name, {
     price_tzs: patch.priceTzs,
@@ -274,7 +278,7 @@ export async function saveProductAction(
 
   revalidatePath("/admin", "layout");
   if (auditError) return failed("The product was saved, but its audit record could not be written. Ask the Owner to review the activity before retrying.");
-  return done("Saved.");
+  return { ok: true, message: "Saved.", updatedAt: rows[0].updated_at };
 }
 
 /* ------------------------------------------------------------------- stock */
@@ -359,10 +363,12 @@ function zoneSlug(name: string): string {
 export async function saveZoneAction(
   zoneId: string | null,
   patch: ZonePatch,
+  expectedUpdatedAt?: string,
 ): Promise<ActionResult> {
   const auth = await authorize("delivery.manage");
   if (!auth.ok) return failed(auth.message);
 
+  if (zoneId && !expectedUpdatedAt) return failed("Reload this area before saving.");
   const name = patch.name.trim();
   if (name.length < 2) return failed("Give the area a name.");
   if (name.length > 60) return failed("Keep the area name to 60 characters or fewer.");
@@ -385,12 +391,12 @@ export async function saveZoneAction(
   };
 
   const { data: rows, error } = zoneId
-    ? await supabase.from("delivery_zones").update(row).eq("id", zoneId).select("id")
+    ? await supabase.from("delivery_zones").update(row).eq("id", zoneId).eq("updated_at", expectedUpdatedAt!).select("id, updated_at")
     : await supabase.from("delivery_zones").insert({ ...row, slug: zoneSlug(name) }).select("id");
 
   if (error) return failed(readable(error));
 
-  if (!rows?.length) return failed("That area was not saved. It may be unavailable or your access may have changed.");
+  if (!rows?.length) return failed("Someone else changed this — reload to see their changes. Your access may also have changed.");
 
   revalidatePath("/admin/more/delivery-zones");
   revalidatePath("/checkout");

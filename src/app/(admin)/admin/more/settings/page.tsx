@@ -15,6 +15,7 @@ export default async function AdminSettingsPage() {
       back={{ href: "/admin/more", label: "More" }}
     >
       <ShopSettingsEditor
+        updatedAt={settings.updatedAt}
         business={settings.business}
         reservation={settings.reservation}
         gaps={launchGaps(settings)}

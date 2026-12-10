@@ -23,19 +23,19 @@ beforeEach(() => {
 describe("ADM-01 honest write results", () => {
   it("does not claim a product save or audit a zero-row update", async () => {
     session([]);
-    expect((await saveProductAction("missing", patch)).ok).toBe(false);
+    expect((await saveProductAction("missing", patch, "2026-12-10T10:00:00Z")).ok).toBe(false);
     expect(getServiceRoleSupabase).not.toHaveBeenCalled();
     expect(revalidateTag).not.toHaveBeenCalled();
   });
   it.each(["zone",null])("refuses empty zone write results (%s)", async id => {
     session([]);
-    expect((await saveZoneAction(id, zone)).ok).toBe(false);
+    expect((await saveZoneAction(id, zone, "2026-12-10T10:00:00Z")).ok).toBe(false);
     expect(revalidatePath).not.toHaveBeenCalled();
   });
   it("reports a partially completed product save when audit insertion fails, but invalidates saved data", async () => {
     session([{id:"product"}]);
     vi.mocked(getServiceRoleSupabase).mockReturnValue({from:()=>({insert:vi.fn().mockResolvedValue({error:{message:"audit unavailable"}})})} as never);
-    const result = await saveProductAction("product",patch);
+    const result = await saveProductAction("product",patch, "2026-12-10T10:00:00Z");
     expect(result.ok).toBe(false);
     expect(result.message).toContain("product was saved");
     expect(revalidateTag).toHaveBeenCalledWith("catalogue");
@@ -43,7 +43,7 @@ describe("ADM-01 honest write results", () => {
   });
   it("rejects an unauthorized call before either database client", async () => {
     vi.mocked(authorize).mockResolvedValue({ok:false,message:"Denied"} as never);
-    expect((await saveProductAction("p",patch)).ok).toBe(false);
+    expect((await saveProductAction("p",patch, "2026-12-10T10:00:00Z")).ok).toBe(false);
     expect(getServerSupabase).not.toHaveBeenCalled();
     expect(getServiceRoleSupabase).not.toHaveBeenCalled();
   });

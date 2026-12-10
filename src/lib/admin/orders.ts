@@ -1,3 +1,4 @@
+import { allRows } from "@/lib/admin/pagination";
 import "server-only";
 import { shopDayStart } from "./format";
 import { STAGE_LABEL } from "./model";
@@ -126,19 +127,11 @@ function toAdminOrder(row: OrderRow): AdminOrder {
 
 export async function getAdminOrders(limit = Infinity): Promise<AdminOrder[]> {
   const supabase = await getServerSupabase();
-  const result: AdminOrder[] = [];
-  // PostgREST caps a response. Page deliberately so older orders do not vanish.
-  for (let offset = 0; offset < limit; offset += 500) {
-    const size = Math.min(500, limit - offset);
-    const { data, error } = await supabase.from("orders").select(ORDER_SELECT)
-      .order("placed_at", { ascending: false }).order("id")
-      .range(offset, offset + size - 1);
-    if (error) throw new Error(`Could not read the orders: ${error.message}`);
-    const rows = data as unknown as OrderRow[];
-    result.push(...rows.map(toAdminOrder));
-    if (rows.length < size) break;
-  }
-  return result;
+  const { data, error } = await allRows((from, to) => supabase.from("orders")
+    .select(ORDER_SELECT, { count: "exact" }).order("placed_at", { ascending: false }).order("id")
+    .range(from, to), limit);
+  if (error || !data) throw new Error("Could not read the orders. Please reload.");
+  return (data as unknown as OrderRow[]).map(toAdminOrder);
 }
 
 export async function getNewOrderCount(): Promise<number> {
@@ -236,11 +229,11 @@ const EVENT_SELECT = "kind, summary, to_state, actor_label, actor_type, occurred
 
 export async function getOrderTimeline(orderId: string): Promise<TimelineEntry[]> {
   const supabase = await getServerSupabase();
-  const { data, error } = await supabase
+  const { data, error } = await allRows((from, to) => supabase
     .from("order_events")
-    .select(EVENT_SELECT)
+    .select(EVENT_SELECT, { count: "exact" })
     .eq("order_id", orderId)
-    .order("occurred_at", { ascending: true });
+    .order("occurred_at", { ascending: true }).order("id").range(from, to));
 
   if (error) throw new Error(`Could not read the order history: ${error.message}`);
 
@@ -279,17 +272,14 @@ export async function getAdminSnapshot(): Promise<AdminSnapshot> {
   ]);
   if (today.error) throw new Error(`Could not read today's orders: ${today.error.message}`);
   let cashTzs = 0, digitalTzs = 0;
-  // Collection follows paid_at, including orders placed on an earlier day.
-  for (let offset = 0; ; offset += 500) {
-    const { data, error } = await supabase.from("orders").select("id, total_tzs, payment_method")
-      .eq("state", "completed").eq("payment_status", "paid").gte("paid_at", start).lt("paid_at", end)
-      .order("id").range(offset, offset + 499);
-    if (error) throw new Error(`Could not read collected payments: ${error.message}`);
-    for (const row of data ?? []) {
-      if (row.payment_method === "cash") cashTzs += row.total_tzs;
-      if (row.payment_method === "digital") digitalTzs += row.total_tzs;
-    }
-    if ((data?.length ?? 0) < 500) break;
+  const { data: collected, error: collectionError } = await allRows((from, to) => supabase.from("orders")
+    .select("id, total_tzs, payment_method", { count: "exact" })
+    .eq("state", "completed").eq("payment_status", "paid").gte("paid_at", start).lt("paid_at", end)
+    .order("id").range(from, to));
+  if (collectionError || !collected) throw new Error("Could not read collected payments. Please reload.");
+  for (const row of collected) {
+    if (row.payment_method === "cash") cashTzs += row.total_tzs;
+    if (row.payment_method === "digital") digitalTzs += row.total_tzs;
   }
   return { recent, counts: Object.fromEntries(counts) as Record<OrderStage, number>, todayOrders: today.count ?? 0, todaySalesTzs: cashTzs + digitalTzs, cashTzs, digitalTzs };
 }
@@ -366,11 +356,11 @@ export async function getAdminCustomers(): Promise<AdminCustomerRow[]> {
   const supabase = await getServerSupabase();
 
   const [{ data: customers, error }, { data: orders, error: ordersError }] = await Promise.all([
-    supabase
+    allRows((from, to) => supabase
       .from("customers")
-      .select("id, full_name, phone_e164, phone_display, email, last_ordered_at")
-      .order("last_ordered_at", { ascending: false, nullsFirst: false }),
-    supabase.from("orders").select("customer_id, total_tzs, state"),
+      .select("id, full_name, phone_e164, phone_display, email, last_ordered_at", { count: "exact" })
+      .order("last_ordered_at", { ascending: false, nullsFirst: false }).order("id").range(from, to)),
+    allRows((from, to) => supabase.from("orders").select("customer_id, total_tzs, state", { count: "exact" }).order("id").range(from, to)),
   ]);
 
   if (error) throw new Error(`Could not read the customers: ${error.message}`);
@@ -406,11 +396,11 @@ export async function getAdminCustomer(
   if (!customer) return null;
 
   const supabase = await getServerSupabase();
-  const { data, error } = await supabase
+  const { data, error } = await allRows((from, to) => supabase
     .from("orders")
-    .select(ORDER_SELECT)
+    .select(ORDER_SELECT, { count: "exact" })
     .eq("customer_id", id)
-    .order("placed_at", { ascending: false });
+    .order("placed_at", { ascending: false }).order("id").range(from, to));
 
   if (error || !data) throw new Error("Could not load customer order history. Please try again.");
   return { customer, orders: (data as unknown as OrderRow[]).map(toAdminOrder) };
@@ -420,6 +410,7 @@ export async function getAdminCustomer(
 
 export interface AdminZoneRow {
   id: string;
+  updatedAt?: string;
   slug: string;
   name: string;
   feeTzs: number;
@@ -432,16 +423,17 @@ export interface AdminZoneRow {
 
 export async function getAdminZones(): Promise<AdminZoneRow[]> {
   const supabase = await getServerSupabase();
-  const { data, error } = await supabase
+  const { data, error } = await allRows((from, to) => supabase
     .from("delivery_zones")
-    .select("id, slug, name, fee_tzs, free_delivery, active, sort_priority, notes")
+    .select("id, updated_at, slug, name, fee_tzs, free_delivery, active, sort_priority, notes", { count: "exact" })
     .order("sort_priority")
-    .order("name");
+    .order("name").order("id").range(from, to));
 
   if (error) throw new Error(`Could not read the delivery areas: ${error.message}`);
 
   return (data ?? []).map((zone) => ({
     id: zone.id,
+    updatedAt: zone.updated_at,
     slug: zone.slug,
     name: zone.name,
     feeTzs: zone.fee_tzs,
@@ -477,10 +469,10 @@ export interface AmendableProductRow {
 
 export async function getAmendableProducts(): Promise<AmendableProductRow[]> {
   const supabase = await getServerSupabase();
-  const { data, error } = await supabase
+  const { data, error } = await allRows((from, to) => supabase
     .from("product_shelf")
-    .select("sku, display_name, pack_size_label, effective_price_tzs, available")
-    .order("display_name");
+    .select("sku, display_name, pack_size_label, effective_price_tzs, available", { count: "exact" })
+    .order("display_name").order("sku").range(from, to));
 
   if (error) throw new Error(`Could not read what can be added: ${error.message}`);
 

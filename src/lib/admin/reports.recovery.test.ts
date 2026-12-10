@@ -9,7 +9,7 @@ vi.mock("@/lib/sheets/run", () => ({ ENTITY_TABLE: "products" }));
 function db(fail: string | null) {
   vi.mocked(getServerSupabase).mockResolvedValue({from:(table:string)=>{
     const result = {data:table==="sync_jobs"?null:[],count:0,error:table===fail?{message:"private error"}:null};
-    const q={select:()=>q,gte:()=>q,or:()=>q,eq:()=>q,in:()=>q,order:()=>q,limit:()=>q,maybeSingle:()=>q,then:(done:(v:unknown)=>unknown)=>Promise.resolve(result).then(done)};
+    const q={range:()=>Promise.resolve(result),select:()=>q,gte:()=>q,or:()=>q,eq:()=>q,in:()=>q,order:()=>q,limit:()=>q,maybeSingle:()=>q,then:(done:(v:unknown)=>unknown)=>Promise.resolve(result).then(done)};
     return q;
   }} as never);
 }

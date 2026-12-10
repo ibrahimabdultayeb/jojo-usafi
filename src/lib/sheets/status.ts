@@ -1,3 +1,4 @@
+import { allRows } from "@/lib/admin/pagination";
 import type { Json } from "@/lib/supabase/types";
 import { currentConflictValue } from "./conflict-values";
 import "server-only";
@@ -117,20 +118,20 @@ function display(field: string, value: unknown): string {
 export async function getOpenConflicts(): Promise<OpenConflict[]> {
   const supabase = await getServerSupabase();
 
-  const { data, error } = await supabase
+  const { data, error } = await allRows((from, to) => supabase
     .from("sync_conflicts")
-    .select("id, entity_key, field, sheet_value, db_value, detected_at")
+    .select("id, entity_key, field, sheet_value, db_value, detected_at", { count: "exact" })
     .eq("entity_table", ENTITY_TABLE)
     .eq("resolution", "pending")
-    .order("detected_at", { ascending: true });
+    .order("detected_at", { ascending: true }).order("id").range(from, to));
 
   if (error || !data) throw new Error("Could not load catalogue disagreements. Please try again.");
   if (data.length === 0) return [];
 
-  const { data: products, error: productsError } = await supabase
+  const { data: products, error: productsError } = await allRows((from, to) => supabase
     .from("products")
-    .select("sku, display_name, pack_size_label, ean, itf14, price_tzs, offer_price_tzs, storefront_visible, featured, best_seller, lifecycle, low_stock_threshold, sort_priority, slug, brands(name), categories(name), product_content(locale, description)")
-    .in("sku", [...new Set(data.map((row) => row.entity_key))]);
+    .select("sku, display_name, pack_size_label, ean, itf14, price_tzs, offer_price_tzs, storefront_visible, featured, best_seller, lifecycle, low_stock_threshold, sort_priority, slug, brands(name), categories(name), product_content(locale, description)", { count: "exact" })
+.order("id").range(from, to));
 
   if (productsError || !products) throw new Error("Could not load disagreement products. Please try again.");
   const bySku = new Map(products.map(p => [p.sku, p]));

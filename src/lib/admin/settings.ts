@@ -54,12 +54,14 @@ export interface ReservationSettings {
 }
 
 export interface ShopSettings {
+  updatedAt?: string;
   website: WebsiteContent;
   business: BusinessSettings;
   reservation: ReservationSettings;
 }
 
 const SELECT = `
+  updated_at,
   announcement_en, announcement_sw, show_announcement,
   hero_heading_en, hero_heading_sw, hero_sub_en, hero_sub_sw,
   hero_cta_label_en, hero_cta_label_sw, hero_cta_href,
@@ -78,6 +80,7 @@ export async function getShopSettings(): Promise<ShopSettings> {
   if (error || !data) throw new Error("Could not load shop settings. Please try again.");
 
   return {
+    updatedAt: data.updated_at,
     website: {
       announcementEn: data.announcement_en,
       announcementSw: data.announcement_sw,
