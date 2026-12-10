@@ -207,7 +207,8 @@ begin
     action, entity_table, entity_id, entity_key, actor_type, actor_admin_id,
     source, before_data, after_data, changed_fields
   ) values (
-    'catalogue.conflict_resolved', 'products', v_product.id, v_product.sku, 'admin', v_actor,
+    -- actor_type enum is (customer, staff, system, sync); dashboard users are 'staff'.
+    'catalogue.conflict_resolved', 'products', v_product.id, v_product.sku, 'staff', v_actor,
     'admin', pg_catalog.jsonb_build_object(v_conflict.field, v_current),
     pg_catalog.jsonb_build_object('conflict_id', v_conflict.id, 'choice', p_choice,
       'value', case when p_choice = 'sheet' then v_conflict.sheet_value else v_current end,
