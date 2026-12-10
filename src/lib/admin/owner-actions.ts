@@ -289,6 +289,9 @@ export async function saveBusinessAction(
   }
 
   const { warningMinutes, expiryMinutes } = reservation;
+  if ([warningMinutes, expiryMinutes].some(value => value !== null && (!Number.isInteger(value) || value <= 0 || value > 2_147_483_647))) {
+    return failed("Use whole minutes greater than zero, or leave the setting empty.");
+  }
   if (warningMinutes !== null && warningMinutes <= 0) return failed("The warning time has to be more than zero minutes.");
   if (expiryMinutes !== null && expiryMinutes <= 0) return failed("The expiry time has to be more than zero minutes.");
   if (warningMinutes !== null && expiryMinutes !== null && expiryMinutes < warningMinutes) {

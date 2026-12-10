@@ -1,7 +1,8 @@
 "use client";
 
 import { AdminNotice } from "../AdminState";
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
+import { parseReservationMinutes } from "@/lib/admin/reservation-input";
 import { useRouter } from "next/navigation";
 import { Badge, Card, Field, SaveState, SectionTitle, inputClass } from "@/components/admin/ui";
 import { Icon } from "@/components/ui/Icon";
@@ -35,13 +36,25 @@ export function ShopSettingsEditor({
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [draft, setDraft] = useState(business);
-  const [times, setTimes] = useState(reservation);
+  const [warningInput, setWarningInput] = useState(reservation.warningMinutes === null ? "" : String(reservation.warningMinutes));
+  const [expiryInput, setExpiryInput] = useState(reservation.expiryMinutes === null ? "" : String(reservation.expiryMinutes));
+  const inFlight = useRef(false);
+  const warning = parseReservationMinutes(warningInput);
+  const expiry = parseReservationMinutes(expiryInput);
+  const times = { warningMinutes: warning.ok ? warning.value : reservation.warningMinutes, expiryMinutes: expiry.ok ? expiry.value : reservation.expiryMinutes };
   const [save, setSave] = useState<"idle" | "saving" | "saved" | "failed">("idle");
   const [problem, setProblem] = useState<string | null>(null);
 
   const mayEdit = can(role, "settings.manage");
 
   function submit() {
+    if (inFlight.current) return;
+    if (!warning.ok || !expiry.ok) {
+      setSave("failed");
+      setProblem("Enter a whole number of minutes greater than zero, or leave it empty.");
+      return;
+    }
+    inFlight.current = true;
     setSave("saving");
     setProblem(null);
     startTransition(async () => {
@@ -50,7 +63,7 @@ export function ShopSettingsEditor({
         setSave("failed");
         setProblem("Could not save the change. Check your connection and try again.");
         return;
-      }
+      } finally { inFlight.current = false; }
       if (result.ok) {
         setSave("saved");
         router.refresh();
@@ -62,13 +75,6 @@ export function ShopSettingsEditor({
     });
   }
 
-  const minutes = (value: number | null) => (value === null ? "" : String(value));
-  const toMinutes = (value: string) => {
-    const trimmed = value.trim();
-    if (trimmed === "") return null;
-    const parsed = Number(trimmed.replace(/[^0-9]/g, ""));
-    return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
-  };
 
   return (
     <>
@@ -172,8 +178,8 @@ export function ShopSettingsEditor({
             hint={times.warningMinutes === null ? "Not configured — no warning." : "Minutes."}
           >
             <input
-              value={minutes(times.warningMinutes)}
-              onChange={(event) => setTimes({ ...times, warningMinutes: toMinutes(event.target.value) })}
+              value={warningInput}
+              onChange={(event) => setWarningInput(event.target.value)}
               onBlur={submit}
               disabled={!mayEdit || pending}
               inputMode="numeric"
@@ -187,8 +193,8 @@ export function ShopSettingsEditor({
             hint={times.expiryMinutes === null ? "Not configured — nothing is ever released." : "Minutes. Must be the longer of the two."}
           >
             <input
-              value={minutes(times.expiryMinutes)}
-              onChange={(event) => setTimes({ ...times, expiryMinutes: toMinutes(event.target.value) })}
+              value={expiryInput}
+              onChange={(event) => setExpiryInput(event.target.value)}
               onBlur={submit}
               disabled={!mayEdit || pending}
               inputMode="numeric"
