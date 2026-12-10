@@ -32,8 +32,18 @@ Admin actions change real data (orders, stock, prices), so checking happens in t
 | Stage 2: QA setup (QA-01h) | Stopped safely at step 9b; no data touched. Testing on the shared database needs more safety wiring per test script | ⏸ See the decision below (A: local database / B: look-only account) |
 | Stage 3: signed-in testing | A 24-step script per role is ready (sign-in, invites, order lifecycle, amendments, prices, stock, photos, delivery zones, staff, website, sync, reports, keyboard) | ⏳ Waiting for the decision below |
 
-## What needs you
-### Decision now: where signed-in admin tests run
+## Decisions taken (you chose A, plus "build what's needed")
+- **Docker Desktop installed and running** (engine 29.10.1). QA is now starting a **private copy of the database on this computer** with every update installed, and running the 19 database test suites against it (**QA-03a**). A hard rule: QA's setup refuses to run unless the database address is local, so your shared development database can't be touched by mistake.
+- **Being built (ADM-03, Backend):**
+  1. A **staff-note editor** on each order.
+  2. Long lists and reports no longer stop at 1,000 rows (or they clearly say "partial").
+  3. A warning **"Someone else changed this — reload"** instead of one staff member silently overwriting another (products, delivery zones, website, settings).
+  4. Other code-only safety fixes from the risk list.
+- **Not built for now (my call; say if you want them):** a payment editor (needs a new controlled database rule), a customer editor (personal data; customers update details when they reorder) and logo upload (your logo rarely changes).
+- **Next after QA-03a:** browser tests of every admin workflow as owner, manager and order staff on the private database, plus signed-in screenshots for Design Critic to score.
+
+## Earlier decision (answered: A)
+### Where signed-in admin tests run
 QA stopped its last setup step safely (no data touched). Its framework for testing on the **shared** development database still needs a reviewed safety wiring for each admin test script, which means several more rounds before any admin workflow is tested live. Two faster options:
 
 - **A. Recommended: a private test database on this computer.** Install **Docker Desktop** (free; about 10 minutes; may ask to restart). The project already has the database tool and its settings, so a worker can then start a throwaway copy of your database locally, with every update installed and test staff accounts created. It can run **all 19 existing database test suites plus every admin workflow** with full freedom to create, edit and delete, and **zero risk** to your shared data. Install from https://www.docker.com/products/docker-desktop/, open it once so it shows "Engine running", then tell me.
