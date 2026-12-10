@@ -3,6 +3,7 @@
  * approved leased QA harness. Uses run-owned fixtures; no broad cleanup/restore.
  */
 import { beforeAll, describe, expect, it } from "vitest";
+import { fingerprint } from "@/lib/domain/sync";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database, Json } from "@/lib/supabase/types";
 import { serviceClient, anonClient, signIn } from "./support";
@@ -66,6 +67,26 @@ async function unchanged(f: Fixture) {
   });
 }
 describe("ADM-02 atomic Sheet conflict settlement", () => {
+  it("records the same fingerprint as TypeScript, including UTF-16 and trim", async () => {
+    const value = "  Kiswahili: safi 🧼\u00a0";
+    const f = await fixture("displayName", value);
+    expect((await settle(manager, f, "sheet", "ADM-02 owned fixture")).error).toBeNull();
+    const event = await db.from("sync_events").select("fingerprint, field_changes")
+      .eq("idempotency_key", "resolve:" + f.id).single();
+    expect(event.error).toBeNull();
+    const base = (event.data!.field_changes as { base: Record<string, unknown> }).base;
+    expect(event.data!.fingerprint).toBe(fingerprint(base));
+  });
+  it("resolves existing relationship names but refuses unknown names atomically", async () => {
+    const brand = await db.from("brands").select("name").eq("id", ID.brand).single();
+    expect(brand.error).toBeNull();
+    const valid = await fixture("brandName", brand.data!.name);
+    expect((await settle(manager, valid, "sheet", brand.data!.name)).error).toBeNull();
+    const invalid = await fixture("brandName", NAMES.slug("missing-brand"));
+    expect((await settle(manager, invalid, "sheet", brand.data!.name)).error?.code).toBe("P0002");
+    await unchanged(invalid);
+  });
+
   it.each(["sheet", "database"])("commits %s with session actor, base, state and audit", async choice => {
     const f = await fixture();
     expect((await settle(manager, f, choice)).error).toBeNull();

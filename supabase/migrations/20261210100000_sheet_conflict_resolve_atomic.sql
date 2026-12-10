@@ -22,6 +22,16 @@ declare
   v_description text;
   v_now timestamptz;
   v_event uuid;
+  v_entry record;
+  v_canonical text := '{';
+  v_token text;
+  v_hash numeric := 14695981039346656037;
+  v_signed bigint;
+  v_code integer;
+  v_units integer[];
+  v_unit integer;
+  v_index integer;
+  v_fingerprint text;
 begin
   if auth.uid() is null or public.jojo_manages_catalogue() is not true then
     raise exception using errcode = 'SC001', message = 'forbidden';
@@ -138,6 +148,37 @@ begin
 
   -- For keep-shop the rejected Sheet value is the base, so next sync writes shop out.
   v_base := pg_catalog.jsonb_set(v_base, array[v_conflict.field], coalesce(v_conflict.sheet_value, 'null'::jsonb));
+  -- Match domain/sync.ts: canonical scalar fields then FNV-1a over UTF-16 units.
+  -- Catalogue values are only strings, integer TZS/settings, booleans and null.
+  for v_entry in select key, value from pg_catalog.jsonb_each(v_base)
+    where key <> 'variantLabel' and value <> 'null'::jsonb order by key collate "C"
+  loop
+    case pg_catalog.jsonb_typeof(v_entry.value)
+      when 'string' then
+        -- ECMAScript String.trim whitespace, not merely PostgreSQL's space trim.
+        v_token := 's:' || pg_catalog.btrim(v_entry.value #>> '{}',
+          U&'\0009\000A\000B\000C\000D\0020\00A0\1680\2000\2001\2002\2003\2004\2005\2006\2007\2008\2009\200A\2028\2029\202F\205F\3000\FEFF');
+      when 'number' then v_token := 'n:' || (v_entry.value #>> '{}');
+      when 'boolean' then v_token := case when v_entry.value = 'true'::jsonb then 'b:1' else 'b:0' end;
+      else raise exception using errcode = 'SC006', message = 'invalid_agreement';
+    end case;
+    if v_canonical <> '{' then v_canonical := v_canonical || ';'; end if;
+    v_canonical := v_canonical || v_entry.key || '=' || v_token;
+  end loop;
+  v_canonical := v_canonical || '}';
+  for v_index in 1..pg_catalog.char_length(v_canonical) loop
+    v_code := pg_catalog.ascii(pg_catalog.substr(v_canonical, v_index, 1));
+    v_units := case when v_code > 65535
+      then array[55296 + ((v_code - 65536) / 1024), 56320 + ((v_code - 65536) % 1024)]
+      else array[v_code] end;
+    foreach v_unit in array v_units loop
+      v_signed := (case when v_hash > 9223372036854775807 then v_hash - 18446744073709551616 else v_hash end)::bigint;
+      v_signed := v_signed # v_unit::bigint;
+      v_hash := pg_catalog.mod((case when v_signed < 0 then v_signed::numeric + 18446744073709551616 else v_signed::numeric end) * 1099511628211, 18446744073709551616);
+    end loop;
+  end loop;
+  v_signed := (case when v_hash > 9223372036854775807 then v_hash - 18446744073709551616 else v_hash end)::bigint;
+  v_fingerprint := pg_catalog.lpad(pg_catalog.to_hex(v_signed), 16, '0');
   v_now := pg_catalog.clock_timestamp();
   insert into public.sync_events(
     source, direction, operation, entity_table, entity_id, entity_key,
@@ -145,7 +186,7 @@ begin
   ) values (
     'system', 'sheet_to_db', 'upsert', 'products', v_product.id, v_product.sku,
     pg_catalog.jsonb_build_object('base', v_base, 'conflict_id', v_conflict.id),
-    'resolved:' || v_conflict.id::text, 'applied', 'resolve:' || v_conflict.id::text, v_now, v_now
+    v_fingerprint, 'applied', 'resolve:' || v_conflict.id::text, v_now, v_now
   ) returning id into v_event;
 
   -- Invalidate echo shortcuts: the Sheet has not been written yet. The durable
