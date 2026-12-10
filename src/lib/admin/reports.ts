@@ -1,4 +1,5 @@
 import "server-only";
+import { shopDayStart } from "./format";
 
 import { getServerSupabase } from "@/lib/supabase/server";
 
@@ -68,20 +69,18 @@ const EMPTY_WINDOW: MoneyWindow = { orders: 0, salesTzs: 0, averageTzs: 0 };
 
 /** Midnight this morning, in the shop's own day rather than in UTC. */
 function startOfToday(): Date {
-  const now = new Date();
-  now.setHours(0, 0, 0, 0);
-  return now;
+  return new Date(shopDayStart(new Date()));
 }
 
-function windowFrom(rows: { total_tzs: number; state: string }[]): MoneyWindow {
+function windowFrom(rows: { total_tzs: number; state: string; placed_at: string; paid_at: string | null; payment_status: string }[], from: Date): MoneyWindow {
   // Sales means money the shop actually took. An order placed today and
   // cancelled this afternoon is not a sale, and counting it would make the
   // revenue tile disagree with the till.
-  const completed = rows.filter((row) => row.state === "completed");
+  const completed = rows.filter((row) => row.state === "completed" && row.payment_status === "paid" && row.paid_at !== null && new Date(row.paid_at) >= from);
   const salesTzs = completed.reduce((sum, row) => sum + row.total_tzs, 0);
 
   return {
-    orders: rows.length,
+    orders: rows.filter(row => new Date(row.placed_at) >= from).length,
     salesTzs,
     averageTzs: completed.length > 0 ? Math.round(salesTzs / completed.length) : 0,
   };
@@ -92,9 +91,9 @@ export async function getReports(): Promise<Reports> {
 
   const today = startOfToday();
   const week = new Date(today);
-  week.setDate(week.getDate() - 6); // today plus the six days before it
+  week.setUTCDate(week.getUTCDate() - 6); // today plus the six days before it
   const month = new Date(today);
-  month.setDate(month.getDate() - 29);
+  month.setUTCDate(month.getUTCDate() - 29);
 
   /*
    * One read of the last thirty days, sliced three ways here.
@@ -106,8 +105,8 @@ export async function getReports(): Promise<Reports> {
   const [recent, all, items, shelf] = await Promise.all([
     supabase
       .from("orders")
-      .select("total_tzs, state, placed_at, payment_method")
-      .gte("placed_at", month.toISOString()),
+      .select("total_tzs, state, placed_at, paid_at, payment_status, payment_method")
+      .or(`placed_at.gte.${month.toISOString()},paid_at.gte.${month.toISOString()}`),
     supabase.from("orders").select("state, payment_method"),
     supabase
       .from("order_items")
@@ -119,9 +118,11 @@ export async function getReports(): Promise<Reports> {
       .order("available"),
   ]);
 
+  for (const result of [recent, all, items, shelf]) {
+    if (result.error || !result.data) throw new Error("Could not load reports. Please try again.");
+  }
   const recentRows = recent.data ?? [];
-  const inWindow = (from: Date) =>
-    recentRows.filter((row) => new Date(row.placed_at) >= from);
+
 
   const allOrders = all.data ?? [];
 
@@ -154,9 +155,9 @@ export async function getReports(): Promise<Reports> {
   });
 
   return {
-    today: windowFrom(inWindow(today)),
-    week: windowFrom(inWindow(week)),
-    month: windowFrom(recentRows),
+    today: windowFrom(recentRows, today),
+    week: windowFrom(recentRows, week),
+    month: windowFrom(recentRows, month),
     endings: {
       completed: allOrders.filter((row) => row.state === "completed").length,
       cancelled: allOrders.filter((row) => row.state === "cancelled").length,
@@ -228,6 +229,10 @@ export async function getMediaReport(): Promise<MediaReport> {
       .eq("storage_bucket", "product-media")
       .order("created_at", { ascending: false }),
   ]);
+
+  if (products.error || assets.error || !products.data || !assets.data) {
+    throw new Error("Could not load the photography report. Please try again.");
+  }
 
   const missingPhoto = (products.data ?? [])
     .filter((row) => !(row.product_media ?? []).some((link) => link.role === "primary"))

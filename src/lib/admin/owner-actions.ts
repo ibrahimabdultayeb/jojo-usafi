@@ -67,13 +67,17 @@ export async function inviteStaffAction(
     return failed("Invite the person as a Manager or Order staff first, then change their role.");
   }
 
+  if (role !== "manager" && role !== "order_staff") return failed("Choose Manager or Order staff.");
+
   const db = getServiceRoleSupabase();
 
-  const { data: existing } = await db
+  const { data: existing, error: lookupError } = await db
     .from("admin_profiles")
     .select("id, active")
     .eq("email", cleanEmail)
     .maybeSingle();
+
+  if (lookupError) return failed("Could not check existing staff. Please try again.");
 
   if (existing) {
     return failed(
@@ -108,6 +112,8 @@ export async function inviteStaffAction(
     });
     if (created.data?.user) authUserId = created.data.user.id;
   }
+
+  if (!authUserId) return failed("The sign-in account could not be created. No staff profile was added. Ask the Owner to check the invitation service before retrying.");
 
   const { error } = await db.from("admin_profiles").insert({
     auth_user_id: authUserId,
@@ -200,7 +206,7 @@ export async function saveWebsiteAction(content: WebsiteContent): Promise<Action
   };
 
   const href = clean(content.heroCtaHref);
-  if (href && !href.startsWith("/")) {
+  if (href && (!href.startsWith("/") || href.startsWith("//") || href.includes("\\") || /[\r\n\t]/.test(href))) {
     return failed("The button link has to be a page on this website, starting with /.");
   }
 
@@ -283,6 +289,9 @@ export async function saveBusinessAction(
   }
 
   const { warningMinutes, expiryMinutes } = reservation;
+  if ([warningMinutes, expiryMinutes].some(value => value !== null && (!Number.isInteger(value) || value <= 0 || value > 2_147_483_647))) {
+    return failed("Use whole minutes greater than zero, or leave the setting empty.");
+  }
   if (warningMinutes !== null && warningMinutes <= 0) return failed("The warning time has to be more than zero minutes.");
   if (expiryMinutes !== null && expiryMinutes <= 0) return failed("The expiry time has to be more than zero minutes.");
   if (warningMinutes !== null && expiryMinutes !== null && expiryMinutes < warningMinutes) {

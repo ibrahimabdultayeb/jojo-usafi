@@ -25,7 +25,7 @@ describe("delivery-zone write validation", () => {
     expect(getServerSupabase).not.toHaveBeenCalled();
   });
   it("preserves a free fee and refreshes both public delivery lists", async () => {
-    const update = vi.fn().mockReturnValue({eq:vi.fn().mockResolvedValue({error:null})});
+    const update = vi.fn().mockReturnValue({eq:vi.fn().mockReturnValue({select:vi.fn().mockResolvedValue({data:[{id:"zone"}],error:null})})});
     vi.mocked(getServerSupabase).mockResolvedValue({from:vi.fn().mockReturnValue({update})} as never);
     expect((await saveZoneAction("zone", {...valid, freeDelivery:true})).ok).toBe(true);
     expect(update).toHaveBeenCalledWith(expect.objectContaining({fee_tzs:0,free_delivery:true}));

@@ -28,6 +28,7 @@ function afterSync(): void {
   revalidateTag("catalogue");
   revalidatePath("/admin/more/catalogue-sync");
   revalidatePath("/admin/products");
+  revalidatePath("/admin", "layout");
 }
 
 export async function runSyncAction(dryRun: boolean): Promise<SyncActionResult> {
@@ -38,13 +39,16 @@ export async function runSyncAction(dryRun: boolean): Promise<SyncActionResult> 
   try {
     report = await runCatalogueSync({ dryRun, requestedBy: auth.staff.adminId });
   } catch {
+    if (!dryRun) afterSync();
     // A sync that throws must never look like a shop that is broken. The
     // storefront, checkout and every admin operation are untouched by this
     // failing — none of them import the sync at all.
     return {
       ok: false,
       headline: "The sync could not finish.",
-      detail: ["Nothing in Jojo Usafi was changed. Try again in a moment."],
+      detail: [dryRun
+        ? "The check did not finish. No catalogue changes were requested."
+        : "Some changes may already have been saved. Review the products and sync history before retrying."],
     };
   }
 
@@ -69,6 +73,7 @@ export async function resolveConflictAction(
   const auth = await authorize("catalogue.sync");
   if (!auth.ok) return refuse(auth.message);
 
+  if (side !== "sheet" && side !== "database") return refuse("Choose the sheet or Jojo Usafi value.");
   const db = getServiceRoleSupabase();
 
   const { data: conflict, error } = await db
@@ -88,17 +93,18 @@ export async function resolveConflictAction(
       return refuse(`${label} cannot be settled automatically. Change it in the dashboard instead.`);
     }
 
-    const { error: writeError } = await db
+    const { data: written, error: writeError } = await db
       .from("products")
       .update({ [column]: conflict.sheet_value } as never)
-      .eq("sku", conflict.entity_key);
+      .eq("sku", conflict.entity_key).select("id");
 
+    if (!writeError && !written?.length) return refuse("That product no longer exists. The disagreement was not settled.");
     if (writeError) {
       return refuse(`The sheet's value could not be saved: ${writeError.message}`);
     }
   }
 
-  await db
+  const { data: resolved, error: resolveError } = await db
     .from("sync_conflicts")
     .update({
       resolution: side === "sheet" ? "sheet_wins" : "db_wins",
@@ -106,7 +112,12 @@ export async function resolveConflictAction(
       resolved_at: new Date().toISOString(),
       note: `Settled by ${auth.staff.name} in the dashboard.`,
     })
-    .eq("id", conflictId);
+    .eq("id", conflictId).eq("resolution", "pending").select("id");
+
+  if (resolveError || !resolved?.length) {
+    afterSync();
+    return refuse("The decision could not be recorded. A product change may already be saved; review before retrying.");
+  }
 
   /*
     Record what the two sides now agree on, so the decision sticks.
@@ -119,7 +130,9 @@ export async function resolveConflictAction(
     purpose — that makes the database read as changed and the sheet as
     unchanged, so the next run carries the decision out to the sheet.
   */
+  try {
   const fields = await fieldsForSku(conflict.entity_key);
+  if (!fields) throw new Error("Product not found");
   if (fields) {
     const agreed: CatalogueFields = { ...fields };
     if (side === "database") {
@@ -128,6 +141,10 @@ export async function resolveConflictAction(
     await recordResolvedBase(conflict.entity_key, agreed, side === "sheet" ? "sheet" : "admin");
   }
 
+  } catch {
+    afterSync();
+    return refuse("The decision was recorded, but its sync agreement could not be saved. Ask the Owner to review before running sync again.");
+  }
   afterSync();
 
   return {

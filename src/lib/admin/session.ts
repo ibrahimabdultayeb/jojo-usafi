@@ -43,12 +43,13 @@ export async function getAdminSession(): Promise<AdminSession | null> {
   // does not require the profile to be active — a deactivated staff member must
   // still be able to read the row that says they are deactivated, so the
   // dashboard can say so instead of showing an empty screen.
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("admin_profiles")
     .select("*")
     .eq("auth_user_id", user.id)
     .maybeSingle();
 
+  if (error) throw new Error("Could not verify staff access. Please try again.");
   return { userId: user.id, email: user.email ?? null, profile: data ?? null };
 }
 

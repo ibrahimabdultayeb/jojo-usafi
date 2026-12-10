@@ -1,7 +1,7 @@
 "use client";
 
 import { PendingContent } from "@/components/ui/Loader";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "@/components/ui/LoadingLink";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 
@@ -40,6 +40,7 @@ type Stage = "checking" | "ready" | "no-session" | "saving" | "done";
 
 export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean }) {
   const [stage, setStage] = useState<Stage>(alreadySignedIn ? "ready" : "checking");
+  const inFlight = useRef(false);
   const [password, setPassword] = useState("");
   const [again, setAgain] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -100,7 +101,7 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
       settle(false);
     }
 
-    void adopt();
+    void adopt().catch(() => { clearHash(); settle(false); });
 
     return () => {
       cancelled = true;
@@ -109,6 +110,7 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
+    if (inFlight.current) return;
     setError(null);
 
     if (password.length < MINIMUM) {
@@ -120,7 +122,9 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
       return;
     }
 
+    inFlight.current = true;
     setStage("saving");
+    try {
     const { error: failed } = await getBrowserSupabase().auth.updateUser({ password });
 
     if (failed) {
@@ -133,7 +137,7 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
       return;
     }
 
-    setStage("done");
+    // Do not announce success before the refreshed session can be read.
 
     /*
      * A FULL PAGE LOAD, AND ONLY AFTER THE SESSION IS READABLE.
@@ -150,7 +154,14 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
      * browser makes a fresh request with the cookies it now has.
      */
     await getBrowserSupabase().auth.getSession();
+    setStage("done");
     window.setTimeout(() => window.location.assign("/admin"), 600);
+    } catch {
+      setStage("ready");
+      setError("The request could not finish. Your password may have been saved. Try signing in, or request a new link.");
+    } finally {
+      inFlight.current = false;
+    }
   }
 
   if (stage === "checking") {
@@ -205,6 +216,7 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
         <input
           id="password"
           type="password"
+          disabled={stage === "saving"}
           autoComplete="new-password"
           required
           value={password}
@@ -223,6 +235,7 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
         </label>
         <input
           id="again"
+          disabled={stage === "saving"}
           type="password"
           autoComplete="new-password"
           required

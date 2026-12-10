@@ -406,13 +406,14 @@ export async function getAdminCustomer(
   if (!customer) return null;
 
   const supabase = await getServerSupabase();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("orders")
     .select(ORDER_SELECT)
     .eq("customer_id", id)
     .order("placed_at", { ascending: false });
 
-  return { customer, orders: (data as unknown as OrderRow[] | null ?? []).map(toAdminOrder) };
+  if (error || !data) throw new Error("Could not load customer order history. Please try again.");
+  return { customer, orders: (data as unknown as OrderRow[]).map(toAdminOrder) };
 }
 
 /* ---------------------------------------------------------- delivery zones */
