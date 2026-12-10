@@ -165,6 +165,13 @@ diff; combined gates green after every merge (typecheck, lint, `npm test`,
   homepage section; the dead "Best sellers" / "Category product rows" switches are
   gone; product shelf follows the Featured switch alone; "Best sellers first" sort
   label (EN). Public homepage order verified unchanged in EN+SW.
+- ADM-01/02 (10 Dec): Backend mapped 135 admin workflows (docs/qa/ADM-01/WORKFLOWS.md:
+  40 OK / 2 BROKEN / 15 RISK / 78 NEEDS-LIVE-TEST) + offline fixes (694→712 tests). Migration
+  `20261210100000_sheet_conflict_resolve_atomic` (Sheet-conflict choices atomic) — Lead fixed
+  audit actor_type 'admin'→'staff' (live enum actor_type = customer|staff|system|sync), APPLIED
+  to dev, verified (postgres owner, SECDEF, search_path='', EXECUTE authenticated only),
+  recorded. Live signed-in acceptance pending: Owner choosing A (Docker local DB) / B (look-only
+  account on dev). Read-only schema snapshot: docs/qa/ADM-01/live-schema.json.
 - MODEL POLICY (Owner, 10 Dec — replaces the 9 Dec "all Opus" rule; Claude limits kept
   running out): pick per task via send_task model/effort. Haiku 5.5 + low = mechanical
   re-runs/tidying; Sonnet 5.5 + medium = normal build/fix/review; Opus only for genuinely
