@@ -45,7 +45,7 @@ export function StaffNoteEditor({ orderId, note }: { orderId: string; note?: str
       {problem && <AdminNotice>{problem}</AdminNotice>}
       {message && <p role="status">{message}</p>}
       {editing ? <form onSubmit={event => { event.preventDefault(); save(); }}>
-        <Field label="Internal note" hint={`${draft.length}/${STAFF_NOTE_LIMIT} characters. Visible to staff only.`}>
+        <Field label="Staff note" hint={`${draft.length}/${STAFF_NOTE_LIMIT} characters.`}>
           <textarea className={inputClass} rows={5} maxLength={STAFF_NOTE_LIMIT}
             value={draft} onChange={event => setDraft(event.target.value)} disabled={pending} autoFocus />
         </Field>
