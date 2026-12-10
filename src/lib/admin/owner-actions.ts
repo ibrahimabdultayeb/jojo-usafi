@@ -125,7 +125,7 @@ export async function inviteStaffAction(
     invited_at: new Date().toISOString(),
   });
 
-  if (error) return failed(`They could not be added: ${error.message}`);
+  if (error) return failed("The sign-in account was created, but staff access could not be added. An invitation email may already have been sent. Ask the Owner to review the account before retrying.");
 
   revalidatePath("/admin/more/staff");
 
@@ -146,6 +146,8 @@ export async function inviteStaffAction(
 export async function changeStaffRoleAction(staffId: string, role: Role): Promise<ActionResult> {
   const auth = await authorize("staff.manage");
   if (!auth.ok) return failed(auth.message);
+  if (staffId === auth.staff.adminId) return failed("You cannot change your own role. Ask another Owner.");
+  if (!["owner", "manager", "order_staff"].includes(role)) return failed("Choose a valid staff role.");
 
   // Written through the CALLER'S session so the Owner-only policy is the thing
   // that decides, not this function. A Manager who reached here is refused by

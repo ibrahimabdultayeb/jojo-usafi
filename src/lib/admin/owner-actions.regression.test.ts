@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { inviteStaffAction, saveWebsiteAction } from "./owner-actions";
+import { inviteStaffAction, saveWebsiteAction, changeStaffRoleAction } from "./owner-actions";
 import type { WebsiteContent } from "./settings";
 import { authorize } from "./authorize";
 import { getServiceRoleSupabase } from "@/lib/supabase/admin";
@@ -30,4 +30,20 @@ describe("ADM-01 owner safeguards",()=>{
     expect((await saveWebsiteAction({heroCtaHref} as WebsiteContent, "2026-12-10T10:00:00Z")).ok).toBe(false);
     expect(getServerSupabase).not.toHaveBeenCalled();
   });
+});
+
+it("rejects own-role changes on the server before querying",async()=>{
+  expect((await changeStaffRoleAction("owner","manager")).message).toContain("own role");
+  expect(getServerSupabase).not.toHaveBeenCalled();
+});
+it("explains that Auth creation may have succeeded if profile insertion fails",async()=>{
+  const q={select:()=>q,eq:()=>q,maybeSingle:async()=>({data:null,error:null}),
+    insert:async()=>({error:{message:"profile unavailable"}})};
+  vi.mocked(getServiceRoleSupabase).mockReturnValue({from:()=>q,auth:{admin:{
+    inviteUserByEmail:async()=>({data:{user:{id:"invited"}},error:null}),
+  }}} as never);
+  const result=await inviteStaffAction("Fixture","fixture@example.com","manager");
+  expect(result.ok).toBe(false);
+  expect(result.message).toContain("sign-in account was created");
+  expect(result.message).toContain("may already have been sent");
 });

@@ -1,3 +1,4 @@
+import { allRows } from "@/lib/admin/pagination";
 import "server-only";
 
 import { getServiceRoleSupabase } from "@/lib/supabase/admin";
@@ -52,12 +53,16 @@ type Service = ReturnType<typeof getServiceRoleSupabase>;
 /** Everything a new row might need to point at, read once. */
 export async function loadLookups(db: Service): Promise<Lookup> {
   const [brands, categories, families, suppliers, products] = await Promise.all([
-    db.from("brands").select("id, name"),
-    db.from("categories").select("id, name"),
-    db.from("product_families").select("id, code"),
-    db.from("suppliers").select("id, name"),
-    db.from("products").select("slug"),
+    allRows((from, to) => db.from("brands").select("id, name", { count: "exact" }).order("id").range(from, to)),
+    allRows((from, to) => db.from("categories").select("id, name", { count: "exact" }).order("id").range(from, to)),
+    allRows((from, to) => db.from("product_families").select("id, code", { count: "exact" }).order("id").range(from, to)),
+    allRows((from, to) => db.from("suppliers").select("id, name", { count: "exact" }).order("id").range(from, to)),
+    allRows((from, to) => db.from("products").select("slug", { count: "exact" }).order("id").range(from, to)),
   ]);
+
+  if ([brands, categories, families, suppliers, products].some(result => result.error || !result.data)) {
+    throw new Error("Could not load complete catalogue references. No draft products were created.");
+  }
 
   const group = <T extends { name: string }>(rows: T[] | null) => {
     const map = new Map<string, T[]>();

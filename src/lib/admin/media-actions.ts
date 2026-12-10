@@ -1,6 +1,7 @@
 "use server";
 
 import { createHash } from "node:crypto";
+import { allRows } from "./pagination";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { authorize } from "./authorize";
 import { getServiceRoleSupabase } from "@/lib/supabase/admin";
@@ -100,10 +101,10 @@ export async function uploadProductImageAction(
    */
   const checksum = createHash("sha256").update(bytes).digest("hex");
 
-  const { data: alreadyHere, error: mediaError } = await db
+  const { data: alreadyHere, error: mediaError } = await allRows((from, to) => db
     .from("product_media")
-    .select("id, role, media_assets ( checksum )")
-    .eq("product_id", product.id);
+    .select("id, role, media_assets ( checksum )", { count: "exact" })
+    .eq("product_id", product.id).order("id").range(from, to));
 
   if (mediaError || !alreadyHere) return failed("Could not check existing photographs. Please try again.");
 
@@ -151,8 +152,10 @@ export async function uploadProductImageAction(
   if (asset.error) {
     // Put the bucket back the way it was. A file no row points at is an orphan
     // somebody has to find later.
-    await db.storage.from(BUCKET).remove([path]);
-    return failed(`The picture could not be recorded: ${asset.error.message}`);
+    const cleanup = await db.storage.from(BUCKET).remove([path]).catch(() => ({ error: { message: "Cleanup unavailable" } }));
+    return failed(cleanup.error
+      ? "The picture could not be recorded, and the uploaded file could not be removed. Ask the Owner to review media storage before retrying."
+      : `The picture could not be recorded: ${asset.error.message}`);
   }
 
   // Repoint the existing primary in one statement: a rejected replacement
@@ -169,9 +172,13 @@ export async function uploadProductImageAction(
       }).select("id").single();
 
   if (link.error) {
-    await db.from("media_assets").delete().eq("id", asset.data.id);
-    await db.storage.from(BUCKET).remove([path]);
-    return failed(`The picture could not be attached: ${link.error.message}`);
+    const cleanup = await db.from("media_assets").delete().eq("id", asset.data.id);
+    // Do not remove bytes if the database still references them.
+    if (cleanup.error) return failed("The picture could not be attached and its asset record could not be removed. Ask the Owner to review media before retrying.");
+    const removed = await db.storage.from(BUCKET).remove([path]).catch(() => ({ error: { message: "Cleanup unavailable" } }));
+    return failed(removed.error
+      ? "The picture could not be attached, and its uploaded file could not be removed. Ask the Owner to review media storage before retrying."
+      : `The picture could not be attached: ${link.error.message}`);
   }
 
   const { error: auditError } = await db.from("audit_events").insert({
