@@ -4,15 +4,16 @@ import { useRouter } from "next/navigation";
 import { Button, Card, Field, inputClass } from "../ui";
 import { AdminNotice } from "../AdminState";
 import { saveStaffNoteAction } from "@/lib/admin/staff-note-actions";
+import { whenExactly } from "@/lib/admin/format";
 import { STAFF_NOTE_LIMIT } from "@/lib/admin/staff-note";
 
-export function StaffNoteEditor({ orderId, note }: { orderId: string; note?: string }) {
+export function StaffNoteEditor({ orderId, note, updatedAt }: { orderId: string; note?: string; updatedAt?: string }) {
   const router = useRouter();
   const heading = useRef<HTMLHeadingElement>(null);
   const returnFocus = useRef(false);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(note ?? "");
-  const [previous, setPrevious] = useState<string | null>(note ?? null);
+  const [previous, setPrevious] = useState<string | null>(updatedAt ?? null);
   const [message, setMessage] = useState("");
   const [problem, setProblem] = useState("");
   const [pending, startTransition] = useTransition();
@@ -22,7 +23,7 @@ export function StaffNoteEditor({ orderId, note }: { orderId: string; note?: str
   }, [editing]);
   function edit() {
     returnFocus.current = true;
-    setDraft(note ?? ""); setPrevious(note ?? null);
+    setDraft(note ?? ""); setPrevious(updatedAt ?? null);
     setProblem(""); setMessage(""); setEditing(true);
   }
   function save() {
@@ -55,6 +56,7 @@ export function StaffNoteEditor({ orderId, note }: { orderId: string; note?: str
         </div>
       </form> : <>
         <p className="whitespace-pre-wrap break-words">{note || "No staff note yet."}</p>
+        {updatedAt && <p className="text-sm text-slate-500">Last edited {whenExactly(updatedAt)}</p>}
         <Button type="button" variant="secondary" onClick={edit}>{note ? "Edit note" : "Add note"}</Button>
       </>}
     </div>

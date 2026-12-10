@@ -7,6 +7,12 @@ const snapshot = JSON.parse(fs.readFileSync("docs/qa/ADM-01/live-schema.json","u
   functions: {name:string;args:string;authenticated_can_run:boolean;service_can_run:boolean}[];
   tables: {table:string;columns:string[];authenticated_table_privileges:string[]}[];
 };
+// ADM-01 remains historical evidence; overlay the locally verified ADM-04 tables.
+const noteSchema = JSON.parse(fs.readFileSync("docs/qa/ADM-04/schema.json", "utf8"));
+for (const table of noteSchema.tables) {
+  snapshot.tables = snapshot.tables.filter(t => t.table !== table.table);
+  snapshot.tables.push(table);
+}
 function files(dir:string):string[]{return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):/\.(ts|tsx)$/.test(e.name)&&!e.name.includes(".test.")?[path.join(dir,e.name)]:[]);}
 const paths = [...files("src/lib/admin"),...files("src/lib/sheets"),...files("src/lib/catalogue"),
   ...files("src/app/(admin)"),"src/lib/commerce/actions.ts","src/lib/commerce/checkout.ts"];
@@ -67,10 +73,7 @@ describe("ADM-01 saved live-schema contract (offline only)",()=>{
               }
             }
             if(file.includes(path.join("lib","admin"))) {
-                  if (table === "orders" && file.endsWith("staff-note-actions.ts") && body && ts.isObjectLiteralExpression(body)) {
-                    expect(body.properties.map(p => p.name?.getText(source))).toEqual(["staff_note"]);
-                    expect(n.expression.name.text).toBe("update");
-                  } else expect(["orders","inventory"],file+" direct lifecycle write").not.toContain(table);
+                  expect(["orders","inventory"],file+" direct lifecycle write").not.toContain(table);
                 }
           }
         }ts.forEachChild(n,visit);

@@ -121,7 +121,7 @@ describe.each(roles)("%s direct lifecycle boundary", (role) => {
       { state: "completed", payment_status: "paid", payment_method: "cash",
         paid_at: now, completed_at: now },
       // Mixing an allowed annotation with a forbidden write is atomic.
-      { staff_note: "must not persist", state: "confirmed" },
+      { whatsapp_opened_at: now, state: "confirmed" },
     ];
     for (const patch of patches) {
       const result = await clients[role].from("orders").update(patch).eq("id", annotationOrderId);
@@ -133,18 +133,17 @@ describe.each(roles)("%s direct lifecycle boundary", (role) => {
     expect(await movements()).toEqual(ledgerBefore);
   });
 
-  it("preserves staff notes and the WhatsApp annotation timestamp", async () => {
+  it("preserves the WhatsApp annotation timestamp", async () => {
     const before = await order(annotationOrderId);
     const history = await events(annotationOrderId);
     const ledger = await movements();
     const now = new Date().toISOString();
     const result = await clients[role].from("orders")
-      .update({ staff_note: `BE-01 ${role}`, whatsapp_opened_at: now })
+      .update({ whatsapp_opened_at: now })
       .eq("id", annotationOrderId).select("id").single();
     expect(result.error).toBeNull();
     expect(result.data?.id).toBe(annotationOrderId);
     const after = await order(annotationOrderId);
-    expect(after.staff_note).toBe(`BE-01 ${role}`);
     expect(Date.parse(after.whatsapp_opened_at!)).toBe(Date.parse(now));
     expect(after.state).toBe(before.state);
     expect(after.payment_status).toBe(before.payment_status);

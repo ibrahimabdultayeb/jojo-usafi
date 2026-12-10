@@ -388,6 +388,21 @@ notes.push("ADM-02 atomic RPC checked as PENDING; regenerate database types afte
 
 /* ------------------------------------------------------------------ report */
 
+// ADM-04 private note boundary (static evidence; runtime tests enforce RLS).
+const privateNotesSql = sqlByFile.get("20261210142147_order_staff_notes_private.sql");
+for (const expected of [
+  "char_length(note) <= 2000",
+  "revoke all on public.order_staff_notes from public, anon, authenticated",
+  "alter table public.orders drop column staff_note",
+  "execute function public.jojo_set_updated_at()",
+]) {
+  if (!privateNotesSql?.includes(expected)) fail("ADM-04", "Missing private note contract: " + expected);
+}
+if (/\bstaff_note\??:/.test(contract)) fail("ADM-04", "orders.staff_note remains in application types");
+for (const operation of ["select", "insert", "update", "delete"]) {
+  if (!privateNotesSql?.includes("for " + operation + " to authenticated")) fail("ADM-04", "Missing staff policy: " + operation);
+}
+
 function groupBy(items, key) {
   return items.reduce((acc, item) => {
     const k = key(item);

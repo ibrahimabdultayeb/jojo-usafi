@@ -866,6 +866,35 @@ export type Database = {
           },
         ]
       }
+      order_staff_notes: {
+        Row: {
+          order_id: string
+          note: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          order_id: string
+          note: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          order_id?: string
+          note?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_staff_notes_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       orders: {
         Row: {
           cancellation_reason: string | null
@@ -902,7 +931,6 @@ export type Database = {
           preparing_at: string | null
           reservation_expires_at: string | null
           reservation_released_at: string | null
-          staff_note: string | null
           state: Database["public"]["Enums"]["order_state"]
           subtotal_tzs: number
           total_tzs: number
@@ -944,7 +972,6 @@ export type Database = {
           preparing_at?: string | null
           reservation_expires_at?: string | null
           reservation_released_at?: string | null
-          staff_note?: string | null
           state?: Database["public"]["Enums"]["order_state"]
           subtotal_tzs: number
           total_tzs: number
@@ -986,7 +1013,6 @@ export type Database = {
           preparing_at?: string | null
           reservation_expires_at?: string | null
           reservation_released_at?: string | null
-          staff_note?: string | null
           state?: Database["public"]["Enums"]["order_state"]
           subtotal_tzs?: number
           total_tzs?: number
