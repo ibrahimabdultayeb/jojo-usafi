@@ -48,6 +48,13 @@ function contentSecurityPolicy(): string {
   const isProduction = process.env.APP_ENV === "production";
   const toolbar = isProduction ? [] : ["https://vercel.live"];
 
+  // `next dev` only: React Refresh / HMR and dev source maps evaluate strings,
+  // and without 'unsafe-eval' the browser logs a CSP violation on every page and
+  // live updates can stall in the in-app Preview. `next build` / `next start`
+  // (and every Vercel deployment) run with NODE_ENV=production, so deployed
+  // policies are unchanged.
+  const devOnlyEval = process.env.NODE_ENV === "development" ? ["'unsafe-eval'"] : [];
+
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
     "base-uri": ["'self'"],
@@ -59,7 +66,7 @@ function contentSecurityPolicy(): string {
     "img-src": ["'self'", "data:", "blob:", supabase].filter(Boolean),
     "font-src": ["'self'"],
     "style-src": ["'self'", "'unsafe-inline'"],
-    "script-src": ["'self'", "'unsafe-inline'", ...toolbar],
+    "script-src": ["'self'", "'unsafe-inline'", ...devOnlyEval, ...toolbar],
     /*
      * Nothing this shop shows lives in an iframe, so production gets `'none'`.
      *
