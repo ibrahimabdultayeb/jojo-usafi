@@ -534,7 +534,7 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
 
   for (const conflict of plan.conflicts) {
     for (const field of conflict.conflicts) {
-      const { data: existing } = await db
+      const { data: existing, error: conflictReadError } = await db
         .from("sync_conflicts")
         .select("id")
         .eq("entity_table", ENTITY_TABLE)
@@ -543,10 +543,12 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
         .eq("resolution", "pending")
         .maybeSingle();
 
+      if (conflictReadError) throw new Error("Could not check the existing disagreement.");
+
       // The same unresolved disagreement must not pile up one row per run.
       if (existing) continue;
 
-      await db.from("sync_conflicts").insert({
+      const { error: conflictWriteError } = await db.from("sync_conflicts").insert({
         entity_table: ENTITY_TABLE,
         entity_key: conflict.sku,
         field: field.field,
@@ -554,6 +556,7 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
         db_value: field.dbValue as never,
         resolution: "pending",
       });
+      if (conflictWriteError) throw new Error("Could not record a catalogue disagreement.");
     }
   }
 

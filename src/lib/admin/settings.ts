@@ -95,7 +95,7 @@ export async function getShopSettings(): Promise<ShopSettings> {
   const supabase = await getServerSupabase();
   const { data, error } = await supabase.from("shop_settings").select(SELECT).eq("id", true).maybeSingle();
 
-  if (error || !data) return EMPTY;
+  if (error || !data) throw new Error("Could not load shop settings. Please try again.");
 
   return {
     website: {
