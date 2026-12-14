@@ -179,3 +179,30 @@ describe("route helpers", () => {
     });
   }
 });
+
+describe("BE-15 approved description parity", () => {
+  for (const [locale, descriptions, expected] of [
+    ["en", { en: "English", sw: "Kiswahili" }, "English"],
+    ["sw", { en: "English", sw: "Kiswahili" }, "Kiswahili"],
+    ["sw", { en: "English", sw: "  " }, "English"],
+    ["en", { en: " ", sw: "Kiswahili" }, undefined],
+    ["sw", {}, undefined],
+  ] as const) {
+    it(`${locale}: resolves metadata and schema consistently (${expected})`, async () => {
+      const product = { ...fixtureProduct({ slug: "copy", price_tzs: 9000 }), descriptions };
+      catalogue.products = [product];
+      const { productPageMetadata } = await import("./product-page");
+      expect((await productPageMetadata(locale, "copy")).description).toBe(expected);
+      expect((await jsonLdFor(product, locale)).jsonLd.description).toBe(expected);
+    });
+  }
+  it("visible components use the resolver and mark the actual language", async () => {
+    for (const file of ["src/views/ProductView.tsx", "src/components/product/ProductCard.tsx"]) {
+      const source = await readFile(file, "utf8");
+      expect(source).toContain("resolveLocalised(product.descriptions ?? {}, locale)");
+      expect(source).toContain("lang={description.locale}");
+      expect(source).toContain("{description && (");
+      expect(source).not.toContain("usage_notes");
+    }
+  });
+});

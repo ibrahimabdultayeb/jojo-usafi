@@ -269,3 +269,11 @@ Shared dev was not accessed. Shared gates remain unchanged; local runners scrub 
 Local stack left running on 127.0.0.1 ports 54321-54324 and 54327 with disposable catalogue/staff/order fixtures.
 No app/migration changes or reproduced app/DB bugs after local setup and test fixes. Next: local admin browser E2E.
 Commands, evidence and Windows Vector limitation: [QA-03a report](../docs/qa/LOCAL-DB/REPORT.md).
+
+## BE-15 checkpoint - 14 December 2026
+
+Approved EN/SW descriptions wired through the public catalogue, ProductView/cards and SEO.
+One-off loader authored but not run; existing product_content locale rows need no new
+migration. All five requested offline gates pass (774 tests). See
+[BE-15 report](../docs/qa/BE-15/REPORT.md) for exact EN three-way sync and SW blank-cell
+rules. No hosted access or deployment; Lead must reconcile Sheet/data before rollout.

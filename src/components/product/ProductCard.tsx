@@ -6,6 +6,7 @@ import { getBrand, productName } from "@/lib/catalogue/queries";
 import type { Product } from "@/lib/catalogue/types";
 import { formatAmount } from "@/lib/format";
 import { fill, getDictionary, localePath, type Locale } from "@/lib/i18n";
+import { resolveLocalised } from "@/lib/i18n/content";
 import { site } from "@/lib/site";
 
 const badgeStyles: Record<string, string> = {
@@ -28,6 +29,7 @@ export async function ProductCard({ product, locale, priority = false }: Product
   const badge = product.badges[0];
   const href = localePath(locale, `/product/${product.slug}`);
   const name = productName(product);
+  const description = resolveLocalised(product.descriptions ?? {}, locale);
   const alt = fill(t.product.photoAlt, {
     name: [brand?.name, name].filter(Boolean).join(" "),
     size: product.packSize,
@@ -86,11 +88,10 @@ export async function ProductCard({ product, locale, priority = false }: Product
           </Link>
         </h3>
 
-        {/* The master carries a description for 1 of 201 products. Where there is
-            none the card simply closes up — nothing is invented to fill it. */}
-        {product.description && (
-          <p className="mb-4 line-clamp-2 text-xs leading-relaxed font-medium text-slate-500">
-            {product.description}
+
+        {description && (
+          <p lang={description.locale} className="mb-4 line-clamp-2 text-xs leading-relaxed font-medium text-slate-500">
+            {description.text}
           </p>
         )}
 

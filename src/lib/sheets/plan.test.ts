@@ -721,3 +721,38 @@ describe("the SYSTEM LAST SYNCED stamp", () => {
     ).toEqual([]);
   });
 });
+
+describe("BE-15 description import versus subsequent sync", () => {
+  const sku = "EP01-A02";
+  const imported = "Approved import";
+  function plan(base: string | null | undefined, sheet: string, database = imported) {
+    return planSync(makeInput({
+      rows: [sheetRow({ DESCRIPTION: sheet })],
+      products: [dbProduct({ description: database })],
+      base: base === undefined ? new Map() : new Map([[sku, { ...DB_FIELDS, description: base }]]),
+    }));
+  }
+  it("unchanged blank Sheet with blank base keeps imported EN and writes it back", () => {
+    const result = plan(null, "");
+    expect(result.toDatabase).toHaveLength(0);
+    expect(result.toSheet[0].cells.DESCRIPTION).toBe(imported);
+  });
+  it("blank Sheet changed since a nonblank base conflicts with a different import", () => {
+    expect(plan("Older English", "").conflicts[0].conflicts).toContainEqual({
+      field: "description", sheetValue: null, dbValue: imported,
+    });
+  });
+  it("later explicit EN clearing after agreement clears the database", () => {
+    expect(plan(imported, "").toDatabase[0].changes.description).toBeNull();
+  });
+  it("no agreement base leaves EN differences untouched", () => {
+    const result = plan(undefined, "");
+    expect(result.toDatabase).toHaveLength(0);
+    expect(result.toSheet.some(change => change.fields.includes("description"))).toBe(false);
+  });
+  it("matching approved Sheet and database descriptions need no description write", () => {
+    const result = plan(null, imported);
+    expect(result.toDatabase).toHaveLength(0);
+    expect(result.toSheet.some(change => change.fields.includes("description"))).toBe(false);
+  });
+});

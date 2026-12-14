@@ -1,3 +1,4 @@
+import { resolveLocalised } from "@/lib/i18n/content";
 import type { Metadata } from "next";
 import { fullProductName, getBrand, getProduct } from "@/lib/catalogue/queries";
 import { productName } from "@/lib/catalogue/format";
@@ -31,9 +32,7 @@ export async function productPageMetadata(locale: Locale, slug: string): Promise
   if (!product) return { title: "Product not found" };
   return {
     title: await fullProductName(product),
-    // Descriptions stay unconnected (Owner decision pending); `queries.ts`
-    // supplies "" and nothing is invented here.
-    description: product.description || undefined,
+    description: resolveLocalised(product.descriptions ?? {}, locale)?.text,
     alternates: localeAlternates(locale, `/product/${product.slug}`),
   };
 }
@@ -45,8 +44,7 @@ export async function productPageMetadata(locale: Locale, slug: string): Promise
  *  - price: CAT-01 payable price, which is also `product.price`, the number
  *           `ProductView` prints — so markup, page and checkout agree;
  *  - no strikethrough: the storefront shows no struck-through old price;
- *  - description: `{}` — descriptions are deliberately unconnected, so the
- *           builder omits the property rather than invent one;
+ *  - description: approved locale fields; shared fallback in the schema builder;
  *  - image: the approved photo's absolute Storage URL (the shelf requires one).
  */
 export function productSchemaInput(product: Product, brandName: string | null): ProductSchemaInput {
@@ -55,7 +53,7 @@ export function productSchemaInput(product: Product, brandName: string | null): 
     sku: product.sku,
     slug: product.slug,
     name: { en: productName(product) },
-    description: {},
+    description: product.descriptions ?? {},
     brandName,
     imageUrls: product.image ? [product.image.src] : [],
     payablePriceTzs: offer.payablePriceTzs,
