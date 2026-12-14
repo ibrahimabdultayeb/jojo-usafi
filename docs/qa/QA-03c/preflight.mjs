@@ -1,0 +1,18 @@
+import {execFileSync} from 'node:child_process';
+import {readdirSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {localStatusEnvironment} from '../../../scripts/lib/local-db-environment.mjs';
+import {assertLocalContainers} from '../../../scripts/lib/local-db-containers.mjs';
+const env=localStatusEnvironment();assertLocalContainers(env);
+const sql=q=>execFileSync('docker',['exec','supabase_db_jojo-usafi','psql','-U','postgres','-d','postgres','-Atc',q],{env,encoding:'utf8'}).trim();
+const expected=readdirSync('supabase/migrations').filter(f=>f.endsWith('.sql')).map(f=>f.split('_')[0]).sort();
+const applied=sql('select version from supabase_migrations.schema_migrations order by version').split(/\r?\n/);
+assert.deepEqual(applied,expected);
+const columns=sql("select column_name from information_schema.columns where table_schema='public' and table_name='order_staff_notes' order by ordinal_position").split(/\r?\n/);
+assert.deepEqual(columns,['order_id','note','updated_at','updated_by']);
+assert.equal(sql("select count(*) from information_schema.columns where table_schema='public' and table_name='orders' and column_name='staff_note'"),'0');
+const policies=sql("select count(*) from pg_policies where schemaname='public' and tablename='order_staff_notes'");
+assert.equal(policies,'4');
+assert.equal(sql("select relrowsecurity from pg_class where oid='public.order_staff_notes'::regclass"),'t');
+writeFileSync('docs/qa/QA-03c/preflight.json',JSON.stringify({checkedAt:new Date().toISOString(),status:'PASS',expected,applied,columns,policies:Number(policies),resetRequired:false},null,2));
+console.log('PASS: '+applied.length+' migration versions match; private-note columns, RLS and four policies match; no reset needed.');
