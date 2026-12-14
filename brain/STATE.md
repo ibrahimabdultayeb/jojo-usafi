@@ -277,3 +277,10 @@ One-off loader authored but not run; existing product_content locale rows need n
 migration. All five requested offline gates pass (774 tests). See
 [BE-15 report](../docs/qa/BE-15/REPORT.md) for exact EN three-way sync and SW blank-cell
 rules. No hosted access or deployment; Lead must reconcile Sheet/data before rollout.
+
+## BE-16 checkpoint - 14 December 2026
+
+Owner-authenticated zero-opening-stock script authored through jojo_count_stock only.
+Reserved stock is skipped; unsupported locations and existing ledger drift are blockers.
+Typecheck/lint and 792 offline tests pass; no real database execution. Lead commands
+and limitations: [BE-16 report](../docs/qa/BE-16/REPORT.md).
