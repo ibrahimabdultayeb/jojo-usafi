@@ -124,6 +124,7 @@ export interface AdminOrder {
   totals?: { subtotal: number; discount: number; total: number };
   exceptionReason?: string;
   staffNote?: string;
+  staffNoteUpdatedAt?: string;
   lines: OrderLine[];
   payment: {
     preference: "Cash on delivery" | "Pay digitally on delivery";

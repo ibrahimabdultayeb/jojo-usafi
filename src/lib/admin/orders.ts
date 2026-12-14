@@ -32,7 +32,7 @@ const ORDER_SELECT = `
   delivery_zone_name, delivery_address, delivery_landmark, delivery_instructions,
   delivery_fee_tzs, subtotal_tzs, discount_tzs, total_tzs,
   payment_preference, payment_status, payment_method, payment_reference,
-  customer_note, staff_note,
+  customer_note, order_staff_notes ( note, updated_at ),
   confirmed_at, preparing_at, dispatched_at, completed_at, cancelled_at, failed_at,
   cancellation_reason, delivery_failure_reason, reservation_released_at,
   order_items ( sku, product_name, variant_label, pack_size_label, quantity, unit_price_tzs, line_total_tzs, position )
@@ -60,7 +60,7 @@ type OrderRow = {
   payment_method: string | null;
   payment_reference: string | null;
   customer_note: string | null;
-  staff_note: string | null;
+  order_staff_notes: { note: string; updated_at: string } | null;
   delivery_landmark: string | null;
   delivery_instructions: string | null;
   cancellation_reason: string | null;
@@ -120,7 +120,8 @@ function toAdminOrder(row: OrderRow): AdminOrder {
     },
     totals: { subtotal: row.subtotal_tzs, discount: row.discount_tzs, total: row.total_tzs },
     exceptionReason: row.cancellation_reason ?? row.delivery_failure_reason ?? undefined,
-    staffNote: row.staff_note ?? undefined,
+    staffNote: row.order_staff_notes?.note,
+    staffNoteUpdatedAt: row.order_staff_notes?.updated_at,
     note: row.customer_note ?? undefined,
   };
 }

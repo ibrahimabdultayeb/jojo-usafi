@@ -1,0 +1,19 @@
+{
+    "tested_commit":  "c89799b",
+    "database_target":  "127.0.0.1 private local stack only",
+    "migration_rehearsal":  "PASS: own-order leak reproduced; exact legacy backfill; column removed; customer denial; rolled back",
+    "database":  {
+                     "skipped":  4,
+                     "failed":  0,
+                     "passed":  326
+                 },
+    "unit":  {
+                 "passed":  755,
+                 "failed":  0
+             },
+    "schema_check":  "PASS",
+    "typecheck":  "PASS",
+    "build":  "PASS",
+    "lint":  "PASS on retry after removing two temporary editing scripts",
+    "browser_e2e":  "not run"
+}
