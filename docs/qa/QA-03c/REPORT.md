@@ -1,0 +1,2 @@
+# QA-03c - local order and private-note browser verification
+IN PROGRESS. Setup merged to 44117e9. Local stack healthy. Schema compatibility, lifecycle replay and private notes pending. No hosted services or deployment.
