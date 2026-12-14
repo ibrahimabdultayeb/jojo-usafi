@@ -162,6 +162,17 @@ export const en = {
     delivering: "Delivering across {area}",
   },
 
+  returns: {
+    title: "Returns and refunds",
+    damaged:
+      "If an unopened, unused item arrives damaged or is not what you ordered, tell the shop within 24 hours of delivery. We will replace that item or refund it.",
+    opened:
+      "We cannot take back cleaning products that have been opened or used, unless they are faulty.",
+    confirm: "The shop will confirm with you by phone or WhatsApp.",
+    refundWay: "Refunds go back the same way you paid.",
+    contact: "To report a problem, contact the shop using the contact details on this site.",
+  },
+
   shop: {
     breadcrumbHome: "Home",
     breadcrumbShop: "Shop",

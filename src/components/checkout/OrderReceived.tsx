@@ -111,6 +111,14 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
           </dl>
         </section>
 
+        <section className="mt-6 rounded-3xl border border-slate-200 bg-slate-50 p-5">
+          <h2 className="font-display text-lg font-bold text-slate-900">{t.returns.title}</h2>
+          <p className="mt-2 text-sm font-medium text-slate-600">{t.returns.damaged}</p>
+          <p className="mt-2 text-sm font-medium text-slate-600">{t.returns.opened}</p>
+          <p className="mt-2 text-sm font-medium text-slate-600">{t.returns.confirm} {t.returns.refundWay}</p>
+          <p className="mt-2 text-sm font-medium text-slate-600">{t.returns.contact}</p>
+        </section>
+
         <div className="mt-6 space-y-3">
           <Link
             href={path("/track-order")}
