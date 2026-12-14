@@ -1,0 +1,2 @@
+# QA-03b local admin browser E2E
+IN PROGRESS. Local stack healthy. Setup branch merged to b34b2a0; local main absent. Inventory, orders and permission scenarios pending. Local only; no hosted DB, Sheets, Vault or deployment.
