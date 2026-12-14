@@ -1,6 +1,6 @@
 {
-  "token": "c8cad8c7",
-  "sku": "QA03B-C8CAD8C7",
+  "token": "5a7bd8d0",
+  "sku": "QA03B-5A7BD8D0",
   "results": [
     {
       "name": "Manager signed-in inventory access",
@@ -23,10 +23,10 @@
             "reserved_delta": 0,
             "on_hand_after": 20,
             "reserved_after": 0,
-            "actor_admin_id": "93ed88fa-a6a3-48e0-8347-62586f57d8a6",
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
             "actor_type": "staff",
             "reason": null,
-            "reference": "QA03B c8cad8c7",
+            "reference": "QA03B 5a7bd8d0",
             "order_id": null
           }
         ]
@@ -48,10 +48,10 @@
             "reserved_delta": 0,
             "on_hand_after": 20,
             "reserved_after": 0,
-            "actor_admin_id": "93ed88fa-a6a3-48e0-8347-62586f57d8a6",
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
             "actor_type": "staff",
             "reason": null,
-            "reference": "QA03B c8cad8c7",
+            "reference": "QA03B 5a7bd8d0",
             "order_id": null
           },
           {
@@ -60,7 +60,7 @@
             "reserved_delta": 0,
             "on_hand_after": 18,
             "reserved_after": 0,
-            "actor_admin_id": "93ed88fa-a6a3-48e0-8347-62586f57d8a6",
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
             "actor_type": "staff",
             "reason": "Stock take",
             "reference": null,
@@ -85,10 +85,10 @@
             "reserved_delta": 0,
             "on_hand_after": 20,
             "reserved_after": 0,
-            "actor_admin_id": "93ed88fa-a6a3-48e0-8347-62586f57d8a6",
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
             "actor_type": "staff",
             "reason": null,
-            "reference": "QA03B c8cad8c7",
+            "reference": "QA03B 5a7bd8d0",
             "order_id": null
           },
           {
@@ -97,7 +97,7 @@
             "reserved_delta": 0,
             "on_hand_after": 18,
             "reserved_after": 0,
-            "actor_admin_id": "93ed88fa-a6a3-48e0-8347-62586f57d8a6",
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
             "actor_type": "staff",
             "reason": "Stock take",
             "reference": null,
@@ -109,7 +109,7 @@
             "reserved_delta": 0,
             "on_hand_after": 5,
             "reserved_after": 0,
-            "actor_admin_id": "93ed88fa-a6a3-48e0-8347-62586f57d8a6",
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
             "actor_type": "staff",
             "reason": "Damaged or expired items removed",
             "reference": null,
@@ -132,28 +132,90 @@
     },
     {
       "name": "Keyed customer checkout + replay: one reservation of 2",
-      "status": "FAIL",
-      "error": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('combobox')\u001b[22m\n\u001b[2m    - locator resolved to <button id=\"zoneSlug\" type=\"button\" role=\"combobox\" aria-required=\"true\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-label=\"Delivery area\" class=\"glide-select__trigger\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"fixed inset-0 z-60 flex items-end justify-center p-4 sm:items-center\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div tabindex=\"-1\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"language-chooser-title\" class=\"fade-in relative w-full max-w-md rounded-[2rem] bg-white p-6 shadow-2xl sm:p-8\">…</div> from <div class=\"fixed inset-0 z-60 flex items-end justify-center p-4 sm:items-center\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"fixed inset-0 z-60 flex items-end justify-center p-4 sm:items-center\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  9 × retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"fixed inset-0 z-60 flex items-end justify-center p-4 sm:items-center\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div tabindex=\"-1\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"language-chooser-title\" class=\"fade-in relative w-full max-w-md rounded-[2rem] bg-white p-6 shadow-2xl sm:p-8\">…</div> from <div class=\"fixed inset-0 z-60 flex items-end justify-center p-4 sm:items-center\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"fixed inset-0 z-60 flex items-end justify-center p-4 sm:items-center\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"fixed inset-0 z-60 flex items-end justify-center p-4 sm:items-center\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"fixed inset-0 z-60 flex items-end justify-center p-4 sm:items-center\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n"
+      "status": "PASS",
+      "detail": {
+        "order": "f3ca6acf-1424-4300-bc60-82c47e841b79",
+        "stock": {
+          "on_hand": 5,
+          "reserved": 2,
+          "available": 3
+        },
+        "rows": [
+          {
+            "kind": "receipt",
+            "on_hand_delta": 20,
+            "reserved_delta": 0,
+            "on_hand_after": 20,
+            "reserved_after": 0,
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
+            "actor_type": "staff",
+            "reason": null,
+            "reference": "QA03B 5a7bd8d0",
+            "order_id": null
+          },
+          {
+            "kind": "stock_count",
+            "on_hand_delta": -2,
+            "reserved_delta": 0,
+            "on_hand_after": 18,
+            "reserved_after": 0,
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
+            "actor_type": "staff",
+            "reason": "Stock take",
+            "reference": null,
+            "order_id": null
+          },
+          {
+            "kind": "stock_count",
+            "on_hand_delta": -13,
+            "reserved_delta": 0,
+            "on_hand_after": 5,
+            "reserved_after": 0,
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
+            "actor_type": "staff",
+            "reason": "Damaged or expired items removed",
+            "reference": null,
+            "order_id": null
+          },
+          {
+            "kind": "reservation",
+            "on_hand_delta": 0,
+            "reserved_delta": 2,
+            "on_hand_after": 5,
+            "reserved_after": 2,
+            "actor_admin_id": null,
+            "actor_type": "customer",
+            "reason": null,
+            "reference": null,
+            "order_id": "f3ca6acf-1424-4300-bc60-82c47e841b79"
+          }
+        ]
+      }
     },
     {
       "name": "Confirm, prepare and dispatch retain reservation without deduction",
-      "status": "FAIL",
-      "error": "checkout prerequisite"
+      "status": "BLOCKED",
+      "error": "BLOCKED: order detail cannot load; local schema lacks orders.staff_note"
     },
     {
       "name": "Cash payment and fulfil: exactly one sale and payment",
-      "status": "FAIL",
-      "error": "checkout prerequisite"
+      "status": "BLOCKED",
+      "error": "BLOCKED: order detail unavailable; fulfil/payment not attempted"
     },
     {
       "name": "Cancel second checkout: one reservation, one release, no deduction",
-      "status": "FAIL",
-      "error": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('combobox')\u001b[22m\n\u001b[2m    - locator resolved to <button id=\"zoneSlug\" type=\"button\" role=\"combobox\" aria-required=\"true\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-label=\"Delivery area\" class=\"glide-select__trigger\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"fixed inset-0 z-60 flex items-end justify-center p-4 sm:items-center\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div tabindex=\"-1\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"language-chooser-title\" class=\"fade-in relative w-full max-w-md rounded-[2rem] bg-white p-6 shadow-2xl sm:p-8\">…</div> from <div class=\"fixed inset-0 z-60 flex items-end justify-center p-4 sm:items-center\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"fixed inset-0 z-60 flex items-end justify-center p-4 sm:items-center\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  9 × retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"fixed inset-0 z-60 flex items-end justify-center p-4 sm:items-center\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div tabindex=\"-1\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"language-chooser-title\" class=\"fade-in relative w-full max-w-md rounded-[2rem] bg-white p-6 shadow-2xl sm:p-8\">…</div> from <div class=\"fixed inset-0 z-60 flex items-end justify-center p-4 sm:items-center\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"fixed inset-0 z-60 flex items-end justify-center p-4 sm:items-center\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"fixed inset-0 z-60 flex items-end justify-center p-4 sm:items-center\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n"
+      "status": "BLOCKED",
+      "error": "BLOCKED: order detail unavailable; second checkout/cancel not attempted"
     },
     {
-      "name": "Order staff denied inventory editor, allowed orders",
+      "name": "Order staff denied inventory and product editor",
+      "status": "PASS",
+      "detail": "Signed-in Order staff denied inventory and product editing"
+    },
+    {
+      "name": "Order list loads for signed-in Order staff",
       "status": "FAIL",
-      "error": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('heading', { name: 'Orders', exact: true }) to be visible\u001b[22m\n BODY Skip to content\nJOJO USAFI\nSTAFF WORKSPACE\nOverview\nOperations\nOrders\n45\nCustomers\nManagement\nActivity log\nLQ\nLOCAL QA03B order_staff\nOrder staff\nWorkspace\nOrders\nView store\nWe couldn’t load this page\n\nTry again to load the latest workspace information.\n\nTry again\nBack to overview"
+      "error": "Order list displays error recovery instead of orders\n\n1 !== 0\n"
     },
     {
       "name": "Manager denied Owner settings",
@@ -174,16 +236,19 @@
       }
     }
   ],
-  "productId": "e7123bf3-05e0-4517-b9db-4ae120cdc8a7",
+  "productId": "67c86b3f-a783-4618-9110-cf3860aec7f6",
   "actors": {
-    "manager": "93ed88fa-a6a3-48e0-8347-62586f57d8a6",
-    "order_staff": "0c324a9c-fd36-41c3-a3b9-0fb7d29d6f3e"
+    "manager": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
+    "order_staff": "d61e78b4-7230-46d6-8f4a-dc45cb040c9e"
   },
+  "orders": [
+    "f3ca6acf-1424-4300-bc60-82c47e841b79"
+  ],
   "final": {
     "stock": {
       "on_hand": 5,
-      "reserved": 0,
-      "available": 5
+      "reserved": 2,
+      "available": 3
     },
     "rows": [
       {
@@ -192,10 +257,10 @@
         "reserved_delta": 0,
         "on_hand_after": 20,
         "reserved_after": 0,
-        "actor_admin_id": "93ed88fa-a6a3-48e0-8347-62586f57d8a6",
+        "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
         "actor_type": "staff",
         "reason": null,
-        "reference": "QA03B c8cad8c7",
+        "reference": "QA03B 5a7bd8d0",
         "order_id": null
       },
       {
@@ -204,7 +269,7 @@
         "reserved_delta": 0,
         "on_hand_after": 18,
         "reserved_after": 0,
-        "actor_admin_id": "93ed88fa-a6a3-48e0-8347-62586f57d8a6",
+        "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
         "actor_type": "staff",
         "reason": "Stock take",
         "reference": null,
@@ -216,11 +281,23 @@
         "reserved_delta": 0,
         "on_hand_after": 5,
         "reserved_after": 0,
-        "actor_admin_id": "93ed88fa-a6a3-48e0-8347-62586f57d8a6",
+        "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
         "actor_type": "staff",
         "reason": "Damaged or expired items removed",
         "reference": null,
         "order_id": null
+      },
+      {
+        "kind": "reservation",
+        "on_hand_delta": 0,
+        "reserved_delta": 2,
+        "on_hand_after": 5,
+        "reserved_after": 2,
+        "actor_admin_id": null,
+        "actor_type": "customer",
+        "reason": null,
+        "reference": null,
+        "order_id": "f3ca6acf-1424-4300-bc60-82c47e841b79"
       }
     ]
   }
