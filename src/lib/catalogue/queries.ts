@@ -13,13 +13,13 @@ export { productName, sortProducts, searchProducts, type SortKey } from "./forma
  *
  * HOW MANY QUERIES A SHOPPER COSTS
  *
- * Three, for the whole catalogue, shared by every visitor for five minutes.
+ * Four, for the whole catalogue, shared by every visitor for five minutes.
  *
  * The shelf is 95 products that change when Ibrahim changes them, which is not
  * often and never mid-page-load. So the whole thing is fetched once — the
- * `product_shelf` view plus the brand and category lists — and cached. A
+ * `product_shelf` view plus the brand, category and description lists — and cached. A
  * homepage that renders four shelves, a category strip and a brand row costs
- * the same three queries as a single product page, and usually none at all.
+ * the same four queries as a single product page, and usually none at all.
  *
  * What this deliberately is NOT: a per-product read. Ninety-five products on a
  * Shop All page must never be ninety-five round trips to Mumbai.
@@ -72,15 +72,25 @@ const loadCatalogue = unstable_cache(
   async (): Promise<Catalogue> => {
     const db = getPublicSupabase();
 
-    const [shelf, brandRows, categoryRows] = await Promise.all([
+    const [shelf, brandRows, categoryRows, contentRows] = await Promise.all([
       db.from("product_shelf").select("*").order("sort_priority").order("sku"),
       db.from("brands").select("*").eq("active", true).order("sort_priority").order("name"),
       db.from("categories").select("*").eq("active", true).order("sort_priority").order("name"),
+      db.from("product_content").select("product_id,locale,description").in("locale", ["en", "sw"]),
     ]);
 
     if (shelf.error) throw new Error(`Could not read the shelf: ${shelf.error.message}`);
     if (brandRows.error) throw new Error(`Could not read brands: ${brandRows.error.message}`);
     if (categoryRows.error) throw new Error(`Could not read categories: ${categoryRows.error.message}`);
+
+    if (contentRows.error) throw new Error("Could not read product descriptions");
+    const descriptions = new Map<string, { en?: string | null; sw?: string | null }>();
+    for (const row of contentRows.data ?? []) {
+      if (row.locale !== "en" && row.locale !== "sw") continue;
+      const text = descriptions.get(row.product_id) ?? {};
+      text[row.locale] = row.description;
+      descriptions.set(row.product_id, text);
+    }
 
     const brands: Brand[] = (brandRows.data ?? []).map((row) => ({
       id: row.id,
@@ -123,7 +133,8 @@ const loadCatalogue = unstable_cache(
       itf14: null,
       stockQty: row.available ?? 0,
       lowStockThreshold: 0,
-      description: "",
+      description: descriptions.get(row.id!)?.en ?? "",
+      descriptions: descriptions.get(row.id!) ?? {},
       badges: badgesFor(row),
       inStock: Boolean(row.in_stock),
       bestSeller: Boolean(row.best_seller),
@@ -153,7 +164,7 @@ const loadCatalogue = unstable_cache(
       products,
     };
   },
-  ["jojo-catalogue-v1"],
+  ["jojo-catalogue-v2-descriptions"],
   { revalidate: REVALIDATE_SECONDS, tags: ["catalogue"] },
 );
 
