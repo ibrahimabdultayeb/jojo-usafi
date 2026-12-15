@@ -261,6 +261,24 @@ Offline evidence: typecheck/lint, 617 tests and static schema check passed.
 No live writes, SQL execution or storefront wiring. See
 [BE-12 handoff](../docs/qa/BE-12-report.md) for scope, limits and review next steps.
 
+## PRODUCTION LAUNCH — 15 December 2026
+
+- Owner chose to PROMOTE the existing Supabase project (`dyjhacbbedytcstxxjzl`) to production after a launch reset:
+  deleted all orders (12), order items/events, customers (8), checkout attempts and inventory_movements (233);
+  every inventory row set to on_hand 0 / reserved 0 (ledger matches); dropped the `jojo_qa` schema and `qa_*` functions
+  and triggers; deleted the QA/fixture auth logins and the `qa-mutation-leases` bucket. Kept: catalogue (201 products),
+  190 description rows, 95 images, settings, audit/sync history, 3 resolved conflicts, deactivated old fixture staff rows
+  (audit is append-only so they cannot be deleted).
+- Code: `src/lib/environment.ts` no longer refuses this project in production (previews are still barred from APP_ENV=production).
+- Vercel: production env now has the Supabase, Sheet and service-role settings plus `APP_ENV=production` and
+  `NEXT_PUBLIC_SITE_URL=https://jojo-usafi.vercel.app`; Vercel login wall switched to previews only.
+  Production deployment `dpl_3YeWrcr1tNaJwgbMuVtDfDzCaXbv` (commit 8e2d23a) is LIVE at https://jojo-usafi.vercel.app
+  (English at the root, Swahili under /sw). Robots allow indexing; sitemap OK.
+- Admin accounts: ibrahimtmlp@gmail.com (Owner), mushu.tn@gmail.com (Owner), iabdultayeb@gmail.com (Owner),
+  ibrahimtmlp+jojo-admin@gmail.com (Order staff). Passwords were shared in chat — change them.
+- STILL PLACEHOLDER: delivery zones/fees (Upanga, Mikocheni, Masaki, Kariakoo — dev fixtures), shop phone/WhatsApp/email/address,
+  opening stock (all 0), Sheet `DESCRIPTION` / `DESCRIPTION SW` columns (fill from docs/content/descriptions-final.csv).
+
 ## QA-03a isolated local database — 10 December 2026
 Owner-authorised Docker route completed in granular/jojo-qa-902893; tested runner 74c9255.
 Local PostgreSQL 17 applied all 25 migrations; 18 DB suites / 325 tests PASS, zero failures.
