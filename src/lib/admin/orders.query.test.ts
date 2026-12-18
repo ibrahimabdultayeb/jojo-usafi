@@ -27,12 +27,12 @@ describe("dashboard query totals",()=>{
   store.rows.push(row(38,{state:"completed",placed_at:"2026-11-10T10:00:00Z",payment_status:"paid",payment_method:"cash",paid_at:"2026-11-18T10:00:00Z",total_tzs:50000}));
   store.rows.push(row(39,{state:"completed",payment_status:"paid",payment_method:"digital",paid_at:"2026-11-17T20:59:59Z",total_tzs:90000}));
   store.rows.push(row(40,{state:"completed",payment_status:"paid",payment_method:"digital",paid_at:"2026-11-17T21:00:00Z",total_tzs:25000}));
-  const summary=await getAdminSnapshot();
-  expect(summary.counts.new).toBe(37);
+  const summary=await getAdminSnapshot(true);
+  expect(summary.counts?.new).toBe(37);
   expect(summary.recent).toHaveLength(5);
-  expect(summary.cashTzs).toBe(50000);
-  expect(summary.digitalTzs).toBe(25000);
-  expect(summary.todaySalesTzs).toBe(75000);
+  expect(summary.sales?.cashTzs).toBe(50000);
+  expect(summary.sales?.digitalTzs).toBe(25000);
+  expect(summary.sales?.todaySalesTzs).toBe(75000);
  });
  it("does not silently drop orders at the API page boundary",async()=>{
   store.rows=Array.from({length:503},(_,i)=>row(i));
@@ -40,6 +40,7 @@ describe("dashboard query totals",()=>{
  });
  it("reports an unavailable payment query instead of displaying a false zero",async()=>{
   store.fail=true;
-  await expect(getAdminSnapshot()).rejects.toThrow("Could not read collected payments");
+  store.rows=[row(1)];
+  expect(await getAdminSnapshot(true)).toMatchObject({sales:null,todayOrders:1,counts:{new:1},recent:[{id:"1"}]});
  });
 });
