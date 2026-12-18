@@ -1,5 +1,6 @@
 "use client";
 
+import { getDictionary, type Locale } from "@/lib/i18n";
 import { ListToolbar, useListFilter } from "../ListToolbar";
 import Image from "next/image";
 import { CatalogueEmpty } from "../CatalogueStates";
@@ -27,25 +28,31 @@ import { FILTERS, badgesFor, matchesFilter, productFilter } from "./productFilte
 export function ProductsBrowser({
   products,
   initialFilter,
+  missingCosts,
+  locale = "en",
 }: {
   products: AdminProduct[];
   initialFilter?: string;
+  missingCosts?: string[];
+  locale?: Locale;
 }) {
   const [requested, setFilter] = useListFilter("filter", initialFilter);
-  const filter = productFilter(requested);
+  const missing = useMemo(() => missingCosts && new Set(missingCosts), [missingCosts]);
+  const filter = productFilter(requested, !!missing);
+  const filters = missing ? [...FILTERS, { key: "no-cost" as const, label: getDictionary(locale).adminCosts.missing }] : FILTERS;
   const [term, setTerm] = useState("");
 
   const visible = useMemo(() => {
     const q = term.trim().toLowerCase();
     return products.filter((product) => {
-      if (!matchesFilter(product, filter)) return false;
+      if (!matchesFilter(product, filter, missing)) return false;
       if (!q) return true;
       // Name, SKU, barcode and brand — the four things printed on a shelf label.
       const brand = product.brandName ?? "";
       const haystack = `${product.name} ${product.sku} ${brand} ${product.packSize} ${product.ean ?? ""} ${product.itf14 ?? ""}`.toLowerCase();
       return haystack.includes(q);
     });
-  }, [products, filter, term]);
+  }, [products, filter, term, missing]);
 
   if (products.length === 0) return <CatalogueEmpty mode="products" filtered={false} clear={() => {}}/>;
 
@@ -53,8 +60,8 @@ export function ProductsBrowser({
     <>
       <ListToolbar term={term} onSearch={setTerm} label="Search products" placeholder="Product, SKU, barcode or brand">
         <FilterTabs label="Filter products" value={filter} onChange={setFilter}
-          items={FILTERS.map(item => ({ value: item.key, label: item.label,
-            count: products.filter(product => matchesFilter(product, item.key)).length }))}/>
+          items={filters.map(item => ({ value: item.key, label: item.label,
+            count: products.filter(product => matchesFilter(product, item.key, missing)).length }))}/>
       </ListToolbar>
       <p className="admin-result-count" role="status">
         {visible.length} {visible.length === 1 ? "product" : "products"}
@@ -75,7 +82,7 @@ export function ProductsBrowser({
             return (
               <Link
                 key={product.sku}
-                href={`/admin/products/${product.sku}`}
+                href={`/admin/products/${encodeURIComponent(product.sku)}${locale === "sw" ? "?lang=sw" : ""}`}
                 className="admin-product-row transition-colors hover:bg-slate-50"
               >
                 <span className="admin-product-thumbnail relative size-10 shrink-0 overflow-hidden rounded-xl bg-white ring-1 ring-slate-200">
