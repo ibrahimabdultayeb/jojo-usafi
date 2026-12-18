@@ -67,6 +67,7 @@
   height: 0;
   border-top: 2px dashed var(--admin-muted);
 }
+.readings a:hover { text-decoration: underline; }
 .readings strong { font-size: 16px; color: var(--admin-ink); }
 .prior strong { color: var(--admin-secondary); font-weight: 600; }
 

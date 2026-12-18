@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useMemo, useState, type KeyboardEvent, type PointerEvent } from "react";
+import Link from "@/components/ui/LoadingLink";
 import { formatTsh } from "@/lib/admin/format";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { useFirstRange } from "./DashboardMotion";
@@ -11,6 +12,7 @@ type Series = { values: (number | null)[]; dates: string[] };
 
 export type DailyRibbonProps = Series & {
   daily: true;
+  basis: string;
   previous?: Series;
   label: string;
   money: boolean;
@@ -26,7 +28,7 @@ function tickIndices(count: number, max: number) {
   return Array.from({ length }, (_, i) => Math.round(i * (count - 1) / Math.max(1, length - 1)));
 }
 
-export function DailyRibbon({ values, dates, previous, money, label, missing, locale, copy }: DailyRibbonProps) {
+export function DailyRibbon({ basis, values, dates, previous, money, label, missing, locale, copy }: DailyRibbonProps) {
   const [cursor, setCursor] = useState<number | null>(null);
   const [focused, setFocused] = useState(false);
   const id = useId();
@@ -49,7 +51,9 @@ export function DailyRibbon({ values, dates, previous, money, label, missing, lo
     const number = series.values[index];
     const date = full.format(new Date(series.dates[index]));
     const amount = number == null ? missing : money ? formatTsh(number) : number.toLocaleString("en-TZ");
-    return { date, amount };
+    const day = series.dates[index];
+    const href = `/admin/orders?by=${basis}&from=${day}&to=${day}`;
+    return { date, amount, href };
   }
   const selected = read({ values, dates });
   const prior = previous && read(previous);
@@ -75,10 +79,11 @@ export function DailyRibbon({ values, dates, previous, money, label, missing, lo
   }
 
   const smallTicks = tickIndices(values.length, 3);
-  return <div className={styles.daily} data-money={money}>
-    <div className={styles.readings} aria-hidden="true">
-      <div title={copy.current}><span>{selected.date}</span><strong>{selected.amount}</strong></div>
-      {prior && <div className={styles.prior} title={copy.previous}><span>{prior.date}</span><strong>{prior.amount}</strong></div>}
+  return <div className={styles.daily} data-money={money}
+    onPointerLeave={() => { if (!focused) setCursor(null); }}>
+    <div className={styles.readings}>
+      <div title={copy.current}><span>{selected.date}</span><Link prefetch={false} href={selected.href}><strong>{selected.amount}</strong></Link></div>
+      {prior && <div className={styles.prior} title={copy.previous}><span>{prior.date}</span><Link prefetch={false} href={prior.href}><strong>{prior.amount}</strong></Link></div>}
     </div>
     <span id={id} className="sr-only">{copy.instructions}</span>
     {/* Some browser accessibility trees expose only the numeric slider position. */}
@@ -89,8 +94,10 @@ export function DailyRibbon({ values, dates, previous, money, label, missing, lo
       aria-describedby={id} aria-valuemin={1} aria-valuemax={values.length} aria-valuenow={index + 1}
       aria-valuetext={spoken} onKeyDown={move}
       onPointerEnter={point} onPointerMove={point} onPointerDown={point}
-      onPointerLeave={() => { if (!focused) setCursor(null); }}
-      onFocus={() => setFocused(true)} onBlur={() => { setFocused(false); setCursor(null); }}>
+      onFocus={() => setFocused(true)} onBlur={event => {
+        setFocused(false);
+        if (!event.currentTarget.parentElement?.contains(event.relatedTarget)) setCursor(null);
+      }}>
       {scale.ticks.map(tick => <div key={tick} aria-hidden="true" className={styles.tick}
         data-zero={tick === 0} style={{ top: scale.position(tick) + "%" }}>
         <span>{compact.format(tick)}</span>

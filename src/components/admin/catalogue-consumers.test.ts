@@ -23,6 +23,8 @@ function load(path: string, extra: Record<string, unknown>) {
 }
 const products = load("src/app/(admin)/admin/products/page.tsx", {
   "@/components/admin/AdminShell": { AdminPage: "section" },
+  "@/lib/admin/authorize": { currentStaff: async () => ({ role: "owner" }) },
+  "@/lib/admin/dashboard": { getMissingCosts: async () => new Set(["example"]) },
   "@/components/admin/products/ProductsBrowser": { ProductsBrowser: "article" },
 });
 const summary = vi.fn();

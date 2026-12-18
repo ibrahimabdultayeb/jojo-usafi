@@ -10,6 +10,7 @@ import { KpiCard, type Trends } from "./overview/KpiCard";
 import { DashboardMotion } from "./overview/DashboardMotion";
 import { TrendSelection } from "./overview/TrendPanel";
 import { OrderPipeline, Trend } from "./overview/Insights";
+import { operationBands } from "./overview/Operations";
 import { RangePicker } from "./overview/RangePicker";
 import styles from "./overview/overview.module.css";
 
@@ -31,7 +32,7 @@ export function DashboardBands({ trend, pipeline, bestSellers, stockWatch, deliv
     {(trend || pipeline) && <div className={`${styles.grid} ${styles.trendRow}`}>{trend}{pipeline}</div>}
     {(bestSellers || stockWatch) && <div className={`${styles.grid} ${styles.pair}`}>{bestSellers}{stockWatch}</div>}
     {deliveries}
-    {(zones || payments || health) && <div className={`${styles.grid} ${styles.thirds}`}>{zones}{payments}{health}</div>}
+    {(zones || payments || health) && <div className={`${styles.grid} ${payments ? styles.thirds : styles.pair}`}>{zones}{payments}{health}</div>}
   </>;
 }
 
@@ -103,7 +104,7 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
       <Suspense key={period} fallback={<BandsSkeleton finance={can(role, "analytics.view")}/>}>
         <LiveBands {...data}/>
       </Suspense>
-      <DashboardBands {...slots}
+      <DashboardBands {...operationBands(role, range, locale, now)} {...slots}
         trend={<TrendSelection><Suspense key={"trend:" + period} fallback={<InsightSkeleton/>}>
           <Trend role={role} range={range} locale={locale} days={data.trends.days} previous={data.trends.previous}/>
         </Suspense></TrendSelection>}

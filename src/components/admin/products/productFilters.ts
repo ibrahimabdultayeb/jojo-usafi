@@ -7,6 +7,7 @@ export const FILTERS = [
   { key: "out-of-stock", label: "Out of stock" },
   { key: "hidden", label: "Hidden" },
   { key: "missing-image", label: "Missing image" },
+  { key: "missing-cost", label: "Missing cost price" },
 ] as const;
 
 type FilterKey = (typeof FILTERS)[number]["key"];
@@ -28,7 +29,7 @@ export function badgesFor(product: AdminProduct) {
   return out;
 }
 
-export function matchesFilter(product: AdminProduct, filter: FilterKey) {
+export function matchesFilter(product: AdminProduct, filter: FilterKey, missingCosts?: ReadonlySet<string>) {
   switch (filter) {
     case "low-stock":
       return product.available > 0 && product.available <= product.lowStockThreshold;
@@ -36,6 +37,8 @@ export function matchesFilter(product: AdminProduct, filter: FilterKey) {
       return product.available === 0;
     case "hidden":
       return product.hidden;
+    case "missing-cost":
+      return missingCosts?.has(product.id) ?? false;
     case "missing-image":
       return !product.image;
     case "attention":

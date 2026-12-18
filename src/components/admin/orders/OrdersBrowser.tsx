@@ -64,6 +64,10 @@ export function OrdersBrowser({orders: allOrders,initialStage}: {orders:AdminOrd
   const to = params.get("to") ?? undefined;
   const by = params.get("by");
   const unpaid = params.get("payment") === "unpaid";
+  const scopedZone = params.get("zone");
+  const sku = params.get("sku");
+  const method = params.get("method");
+  const received = method === "cash" ? "Cash" : method === "digital" ? "Mobile money" : null;
   const range = useMemo(() => {
     if (!from || !to || !by || !Object.hasOwn(dateLabels, by)) return null;
     const dates = parseOverviewRange({ from, to });
@@ -72,15 +76,18 @@ export function OrdersBrowser({orders: allOrders,initialStage}: {orders:AdminOrd
   }, [from, to, by]);
   const orders = useMemo(() => allOrders.filter(order => {
     if (unpaid && order.paymentStatus !== "unpaid") return false;
+    if (received && order.payment.received?.method !== received) return false;
+    if (scopedZone && order.delivery.zone !== scopedZone) return false;
+    if (sku && !order.lines.some(line => line.sku === sku)) return false;
     if (!range) return true;
     const stamp = orderDate(order, range.by);
     if (!stamp) return false;
     const time = Date.parse(stamp);
     return time >= range.start && time < range.end;
-  }), [allOrders, unpaid, range]);
+  }), [allOrders, unpaid, range, received, scopedZone, sku]);
   function clearScope() {
     const url = new URL(window.location.href);
-    for (const key of ["from", "to", "by", "payment"]) url.searchParams.delete(key);
+    for (const key of ["from", "to", "by", "payment", "zone", "sku", "method"]) url.searchParams.delete(key);
     window.history.pushState(null, "", url.href);
   }
   const filter = stage === confirmation.key || FILTERS.some(f => f.key === stage) || stage === "delivery_failed" || stage === "cancelled" ? stage : "all";
@@ -97,11 +104,13 @@ export function OrdersBrowser({orders: allOrders,initialStage}: {orders:AdminOrd
       .sort((a,b)=>sort==="total"?orderTotals(b).total-orderTotals(a).total:sort==="oldest"?Date.parse(a.placed)-Date.parse(b.placed):Date.parse(b.placed)-Date.parse(a.placed));
   },[orders,filter,term,zone,sort]);
   const count = (stages:OrderStage[])=>stages.length?orders.filter(o=>stages.includes(o.stage)).length:orders.length;
-  const hasFilters = unpaid || !!range || filter!=="all"||term||zone||sort!=="newest";
-  const clearFilters = () => {if (unpaid || range) clearScope();setFilter("all");setTerm("");setZone("");setSort("newest");};
+  const scoped = unpaid || range || scopedZone || sku || received;
+  const hasFilters = !!scoped || filter!=="all"||term||zone||sort!=="newest";
+  const clearFilters = () => {if (scoped) clearScope();setFilter("all");setTerm("");setZone("");setSort("newest");};
   return <>
-    {(range || unpaid) && <p className="flex flex-wrap items-center gap-3 text-sm">
-      {unpaid ? "Unpaid" : `${range && dateLabels[range.by]} · ${from} – ${to} (EAT)`}
+    {scoped && <p className="flex flex-wrap items-center gap-3 text-sm">
+      {unpaid ? "Unpaid" : range && `${range && dateLabels[range.by]} · ${from} – ${to} (EAT)`}
+      {[scopedZone, sku, received].filter(Boolean).join(" · ")}
       <button type="button" className="min-h-11 text-blue-400 underline" onClick={clearScope}>Remove filter</button>
     </p>}
     <ListToolbar term={term} onSearch={setTerm} label="Search orders" placeholder="Order number, customer or phone"

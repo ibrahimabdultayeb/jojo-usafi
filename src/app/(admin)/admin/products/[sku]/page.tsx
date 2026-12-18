@@ -10,7 +10,9 @@ export async function generateMetadata({ params }: { params: Promise<{ sku: stri
   return { title: sku };
 }
 
-export default async function AdminProductPage({ params }: { params: Promise<{ sku: string }> }) {
+export default async function AdminProductPage({ params, searchParams }: {
+  params: Promise<{ sku: string }>; searchParams: Promise<{ receive?: string }>;
+}) {
   const { sku } = await params;
   const [{ products }, staff] = await Promise.all([getAdminCatalogue(), currentStaff()]);
   const product = products.find((p) => p.sku === sku);
@@ -43,7 +45,7 @@ export default async function AdminProductPage({ params }: { params: Promise<{ s
         role={staff?.role ?? "order_staff"}
       />
 
-      <ProductEditor product={product} role={staff?.role ?? "order_staff"} />
+      <ProductEditor receive={(await searchParams)?.receive === "1"} product={product} role={staff?.role ?? "order_staff"} />
     </AdminPage>
   );
 }

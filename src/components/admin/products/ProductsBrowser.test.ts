@@ -29,3 +29,10 @@ it("removes a stale filter on All and preserves unrelated URL parameters", () =>
     vi.unstubAllGlobals();
   }
 });
+
+it("restricts missing costs to verified product IDs", () => {
+  const item = { id: "a" } as AdminProduct;
+  expect(matchesFilter(item, productFilter("missing-cost"), new Set(["a"]))).toBe(true);
+  expect(matchesFilter(item, "missing-cost", new Set(["b"]))).toBe(false);
+  expect(matchesFilter(item, "missing-cost")).toBe(false);
+});

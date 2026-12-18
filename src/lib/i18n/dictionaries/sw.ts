@@ -23,6 +23,26 @@ export const sw: Dictionary = {
     loading: "Inapakia…",
   },
   adminOverview: {
+    sellers: {
+      title: "Bidhaa zinazouzwa zaidi", rank: "Panga kwa", units: "Idadi", available: "Zilizopo", share: "Sehemu",
+      more: "Onyesha 10 bora", less: "Onyesha 5 bora", cover: "Siku za akiba", daily: "Idadi iliyouzwa kila siku",
+      empty: "Hakuna bidhaa zilizouzwa katika kipindi hiki.", details: "Angalia maagizo",
+    },
+    operations: {
+      revenue: "Mapato", profit: "Faida", watch: "Bidhaa zinazokaribia kuisha", velocity: "Kulingana na siku 30 zilizopita",
+      available: "Zilizopo {count}", days: "Zimebaki siku {count}", out: "Zimeisha",
+      receive: "Pokea bidhaa", inventory: "Stoo",
+      noStock: "Hakuna bidhaa zilizouzwa siku 30 zilizopita ambazo zimeisha au zinakaribia kuisha.",
+      delivery: "Uwasilishaji wa leo", queue: "Maagizo yanayoendelea · muda wa mapema kwanza",
+      time: "Muda uliopendekezwa", order: "Agizo", customer: "Mteja", zone: "Eneo", items: "Idadi",
+      collect: "Kiasi cha kukusanya", stage: "Hatua", noTime: "Haujawekwa", noDeliveries: "Hakuna maagizo yanayosubiri kuwasilishwa.",
+      zones: "Mauzo kwa eneo", orderZones: "Maagizo yaliyokamilika kwa eneo", noZoneSales: "Hakuna maagizo yaliyokamilika katika kipindi hiki.",
+      payments: "Njia za malipo", cash: "Taslimu", digital: "Kidijitali", noPayments: "Hakuna malipo yaliyokusanywa katika kipindi hiki.",
+      health: "Hali ya katalogi", sync: "Usawazishaji wa katalogi", conflicts: "Migongano iliyobaki", images: "Bila picha",
+      costs: "Bila bei za ununuzi", limited: "Wamiliki na Wasimamizi wanaweza kukagua usawazishaji na gharama.",
+      offline: "Haijaunganishwa", never: "Bado haijaanza", check: "Ukaguzi tu", synced: "Imesawazishwa", pending: "Inasubiri",
+      problem: "Inahitaji uangalizi", more: "Onyesha zote ({count})", less: "Onyesha chache",
+    },
     trend: {
       title: "Mwenendo wa kila siku",
       choose: "Chagua kipimo",

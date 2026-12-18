@@ -75,11 +75,11 @@ export function TrendPanel({ periodLabel, current, previous, compare, locale, co
           <Link prefetch={false} href={orders(dates, best)}>{format(values[best])}</Link>}
       </div>
     </div>}>
-    <ActivityRibbon daily label={labels[metric] ?? copy.title} values={values} dates={dates} money={money}
+    <ActivityRibbon daily basis={basis[metric]} label={labels[metric] ?? copy.title} values={values} dates={dates} money={money}
       previous={previous && prior ? { dates: previous.dates, values: prior.values } : undefined}
       copy={copy} locale={locale} missing={missing}/>
     {compare && !prior && <p className={styles.hint} role="status">{copy.unavailable} <a href={retry}>{retryLabel}</a></p>}
-    {total === null ? <Link className={styles.hint} href="/admin/products">{costs} →</Link>
+    {total === null ? <Link className={styles.hint} href="/admin/products?filter=missing-cost">{costs} →</Link>
       : best === null ? <p className={styles.hint}>{copy.quiet}</p>
       : metric === "profit" && <p className={styles.hint}>{copy.covered}</p>}
   </DashboardCard>;

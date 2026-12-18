@@ -1,4 +1,6 @@
 import "server-only";
+import { byTime, groupSales, preferredTime, stockWatch } from "./dashboard-operations";
+import { can, type Role } from "./permissions";
 import { allRows } from "./pagination";
 import { shopDate } from "./dashboard-range";
 import { getServerSupabase } from "@/lib/supabase/server";
@@ -88,6 +90,112 @@ export async function getDashboardCompletions({ from, to }: DashboardRange) {
       counts[key] = (counts[key] ?? 0) + 1;
     }
     return counts;
+  } catch {
+    return null;
+  }
+}
+
+// The watch list uses the same rolling window as D1's velocity denominator.
+// Page through the whole ranking so a slow-selling SKU can still surface.
+export async function getDashboardStock(now: Date) {
+  try {
+    const db = await getServerSupabase();
+    const { data, error } = await allRows((first, last) => db.rpc("jojo_dashboard_best_sellers", {
+      p_from: new Date(now.getTime() - 30 * 86400000).toISOString(), p_to: now.toISOString(),
+      p_by: "units", p_limit: 2147483647,
+    }, { count: "exact" }).range(first, last));
+    return error || !data ? null : stockWatch(data as DashboardSeller[]);
+  } catch {
+    return null;
+  }
+}
+
+export async function getDashboardDeliveries(role: Role) {
+  try {
+    const db = await getServerSupabase();
+    const finance = can(role, "analytics.view");
+    const columns = "id, order_number, customer_name, delivery_zone_name, delivery_instructions, state, order_items(quantity)";
+    const { data, error } = await allRows((first, last) => (finance
+      ? db.from("orders").select(`${columns}, payment_status, total_tzs`, { count: "exact" })
+      : db.from("orders").select(columns, { count: "exact" }))
+      .in("state", ["confirmed", "preparing", "out_for_delivery"])
+      .order("placed_at").order("id").range(first, last));
+    if (error || !data) return null;
+    return data.map(row => ({
+      id: row.id, number: row.order_number, customer: row.customer_name, zone: row.delivery_zone_name,
+      stage: row.state === "out_for_delivery" ? "dispatched" as const
+        : row.state === "preparing" ? "preparing" as const : "confirmed" as const,
+      time: preferredTime(row.delivery_instructions),
+      items: row.order_items.reduce((sum, line) => sum + line.quantity, 0),
+      ...(finance && "payment_status" in row && "total_tzs" in row && typeof row.total_tzs === "number" ? { due: row.payment_status === "paid" ? 0 : row.total_tzs } : {}),
+    })).sort(byTime);
+  } catch {
+    return null;
+  }
+}
+
+export async function getDashboardSales({ from, to }: DashboardRange, role: Role) {
+  try {
+    const db = await getServerSupabase();
+    const finance = can(role, "analytics.view");
+    const columns = "delivery_zone_name, completed_at, order_items(sku, quantity)";
+    const { data, error } = await allRows((first, last) => (finance
+      ? db.from("orders").select(`${columns}, subtotal_tzs, discount_tzs`, { count: "exact" })
+      : db.from("orders").select(columns, { count: "exact" }))
+      .eq("state", "completed").gte("completed_at", from).lt("completed_at", to)
+      .order("completed_at").order("id").range(first, last));
+    return error || !data ? null : groupSales(data, finance);
+  } catch {
+    return null;
+  }
+}
+
+// Match the revenue KPI's paid-at basis, including delivery fees.
+export async function getDashboardPayments({ from, to }: DashboardRange, role: Role) {
+  if (!can(role, "analytics.view")) return null;
+  try {
+    const db = await getServerSupabase();
+    const { data, error } = await allRows((first, last) => db.from("orders")
+      .select("payment_method, total_tzs", { count: "exact" })
+      .neq("state", "cancelled").gte("paid_at", from).lt("paid_at", to)
+      .order("paid_at").order("id").range(first, last));
+    if (error || !data) return null;
+    const totals = { cash: 0, digital: 0 };
+    for (const order of data) {
+      if (!order.payment_method) return null;
+      totals[order.payment_method] += order.total_tzs;
+    }
+    return totals;
+  } catch {
+    return null;
+  }
+}
+
+export async function getMissingImages() {
+  try {
+    const db = await getServerSupabase();
+    const { data, error } = await allRows((first, last) => db.from("products")
+      .select("id, product_media(role, media_assets(id))", { count: "exact" })
+      .order("id").range(first, last));
+    if (error || !data) return null;
+    return data.filter(p => !p.product_media.some(m => m.role === "primary" && m.media_assets)).length;
+  } catch {
+    return null;
+  }
+}
+
+// The Products filter and Health must agree, including scheduled and zero costs.
+// Anti-join against effective rows only. Never fetch any cost amounts.
+export async function getMissingCosts(role: Role) {
+  if (!can(role, "analytics.view")) return null;
+  try {
+    const db = await getServerSupabase();
+    const now = new Date().toISOString();
+    const { data, error } = await allRows((first, last) => db.from("products")
+      .select("id, product_costs(id)", { count: "exact" })
+      .lte("product_costs.effective_from", now).is("product_costs", null)
+      .order("id").range(first, last));
+    return error || !data ? null : new Set(data.map(p => p.id));
   } catch {
     return null;
   }

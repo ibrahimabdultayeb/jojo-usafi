@@ -27,25 +27,28 @@ import { FILTERS, badgesFor, matchesFilter, productFilter } from "./productFilte
 export function ProductsBrowser({
   products,
   initialFilter,
+  missingCosts,
 }: {
   products: AdminProduct[];
   initialFilter?: string;
+  missingCosts?: string[];
 }) {
   const [requested, setFilter] = useListFilter("filter", initialFilter);
-  const filter = productFilter(requested);
+  const costs = useMemo(() => missingCosts && new Set(missingCosts), [missingCosts]);
+  const filter = !costs && requested === "missing-cost" ? "all" : productFilter(requested);
   const [term, setTerm] = useState("");
 
   const visible = useMemo(() => {
     const q = term.trim().toLowerCase();
     return products.filter((product) => {
-      if (!matchesFilter(product, filter)) return false;
+      if (!matchesFilter(product, filter, costs)) return false;
       if (!q) return true;
       // Name, SKU, barcode and brand — the four things printed on a shelf label.
       const brand = product.brandName ?? "";
       const haystack = `${product.name} ${product.sku} ${brand} ${product.packSize} ${product.ean ?? ""} ${product.itf14 ?? ""}`.toLowerCase();
       return haystack.includes(q);
     });
-  }, [products, filter, term]);
+  }, [products, filter, term, costs]);
 
   if (products.length === 0) return <CatalogueEmpty mode="products" filtered={false} clear={() => {}}/>;
 
@@ -53,8 +56,8 @@ export function ProductsBrowser({
     <>
       <ListToolbar term={term} onSearch={setTerm} label="Search products" placeholder="Product, SKU, barcode or brand">
         <FilterTabs label="Filter products" value={filter} onChange={setFilter}
-          items={FILTERS.map(item => ({ value: item.key, label: item.label,
-            count: products.filter(product => matchesFilter(product, item.key)).length }))}/>
+          items={FILTERS.filter(item => item.key !== "missing-cost" || costs).map(item => ({ value: item.key, label: item.label,
+            count: products.filter(product => matchesFilter(product, item.key, costs)).length }))}/>
       </ListToolbar>
       <p className="admin-result-count" role="status">
         {visible.length} {visible.length === 1 ? "product" : "products"}

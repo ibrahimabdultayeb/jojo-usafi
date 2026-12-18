@@ -65,14 +65,18 @@ export function KpiCard({ summary, ...props }: ChartProps & { summary: Dashboard
 
   return <DashboardCard className={styles.kpi} title={t[metric]} period={t.ranges[range.preset]}
     action={range.compare && available && !noCosts &&
-      <DeltaChip value={value} previous={previous} money={money} t={t}/>}>
-    {noCosts ? <Link className={styles.costLink} href="/admin/products">{t.addCosts} →</Link>
+      <DeltaChip href={`/admin/orders?by=${by[metric]}&from=${range.previousStart}&to=${range.previousEnd}`}
+        value={value} previous={previous} money={money} t={t}/>}>
+    {noCosts ? <Link className={styles.costLink} href="/admin/products?filter=missing-cost">{t.addCosts} →</Link>
       : available ? <>
         <Link prefetch={false} className={styles.amount} href={href} title={exact} aria-label={t[metric] + " · " + exact}>
           {money && <small>TSh</small>}
           <MetricNumber value={value} compact={Math.abs(value) >= 1_000_000}/>
         </Link>
-        <div className={styles.detail}>{detail(metric, current, t)}</div>
+        <Link prefetch={false} className={styles.detail}
+          href={metric === "orders" ? `/admin/orders?by=completed&from=${range.start}&to=${range.end}` : href}>
+          {detail(metric, current, t)}
+        </Link>
       </> : <Retry href={retry} t={t}/>}
     {!noCosts && <Suspense fallback={<div className={styles.ribbonPlaceholder}/>}>
       <Sparkline {...props}/>

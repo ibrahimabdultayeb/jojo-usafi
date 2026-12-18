@@ -15,6 +15,26 @@ export const en = {
     loading: "Loading…",
   },
   adminOverview: {
+    sellers: {
+      title: "Best sellers", rank: "Rank by", units: "Units", available: "Available", share: "Share",
+      more: "Show top 10", less: "Show top 5", cover: "Days of cover", daily: "Daily units sold",
+      empty: "No products sold in this period.", details: "View orders",
+    },
+    operations: {
+      revenue: "Revenue", profit: "Profit", watch: "Stock watch", velocity: "Based on the last 30 days",
+      available: "{count} available", days: "{count} days left", out: "Out of stock",
+      receive: "Receive stock", inventory: "Inventory",
+      noStock: "No products sold in the last 30 days are running low or out of stock.",
+      delivery: "Deliveries today", queue: "Active orders · earliest preferred time first",
+      time: "Preferred time", order: "Order", customer: "Customer", zone: "Zone", items: "Items",
+      collect: "To collect", stage: "Stage", noTime: "Not set", noDeliveries: "No deliveries waiting.",
+      zones: "Sales by zone", orderZones: "Completed orders by zone", noZoneSales: "No completed orders in this period.",
+      payments: "Payment mix", cash: "Cash", digital: "Digital", noPayments: "No payments collected in this period.",
+      health: "Health", sync: "Catalogue sync", conflicts: "Open conflicts", images: "Missing images",
+      costs: "Missing cost prices", limited: "Sync and cost checks are available to Owners and Managers.",
+      offline: "Not connected", never: "No runs yet", check: "Check only", synced: "Synced", pending: "Pending",
+      problem: "Needs attention", more: "Show all ({count})", less: "Show fewer",
+    },
     trend: {
       title: "Daily trend",
       choose: "Choose a metric",

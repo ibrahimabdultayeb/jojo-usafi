@@ -13,6 +13,16 @@ for (const table of noteSchema.tables) {
   snapshot.tables = snapshot.tables.filter(t => t.table !== table.table);
   snapshot.tables.push(table);
 }
+// D1 is newer than ADM-01. Check nested cost projections against the same
+// migration as the dashboard RPCs until the captured schema is refreshed.
+if (!snapshot.tables.some(t => t.table === "product_costs")) {
+  const sql = fs.readFileSync("supabase/migrations/20261218120000_dashboard.sql", "utf8");
+  const fields = sql.split("create table public.product_costs (")[1].split("\n);")[0];
+  snapshot.tables.push({
+    table: "product_costs", columns: fields.trim().split("\n").map(line => line.trim().split(" ")[0]),
+    authenticated_table_privileges: [],
+  });
+}
 function files(dir:string):string[]{return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):/\.(ts|tsx)$/.test(e.name)&&!e.name.includes(".test.")?[path.join(dir,e.name)]:[]);}
 const paths = [...files("src/lib/admin"),...files("src/lib/sheets"),...files("src/lib/catalogue"),
   ...files("src/app/(admin)"),"src/lib/commerce/actions.ts","src/lib/commerce/checkout.ts"];

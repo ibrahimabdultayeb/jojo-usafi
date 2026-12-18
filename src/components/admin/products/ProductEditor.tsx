@@ -52,7 +52,7 @@ const COUNT_REASONS = [
   "Correcting an earlier mistake",
 ];
 
-export function ProductEditor({ product, role }: { product: AdminProduct; role: Role }) {
+export function ProductEditor({ product, role, receive }: { product: AdminProduct; role: Role; receive?: boolean }) {
   const router = useRouter();
   const inFlight = useRef(false);
   const version = useRef(product.updatedAt);
@@ -73,7 +73,7 @@ export function ProductEditor({ product, role }: { product: AdminProduct; role: 
   const [save, setSave] = useState<"idle" | "saving" | "saved" | "failed">("idle");
   const [problem, setProblem] = useState<string | null>(null);
 
-  const [stockOpen, setStockOpen] = useState(false);
+  const [stockOpen, setStockOpen] = useState(editStock && !!receive);
   const [stockAmount, setStockAmount] = useState("");
   const [stockMode, setStockMode] = useState<"add" | "count">("add");
   const [stockNote, setStockNote] = useState("");
@@ -254,7 +254,7 @@ export function ProductEditor({ product, role }: { product: AdminProduct; role: 
         </div>
 
         {/* Stock is an action, not a text box. */}
-        <div className="rounded-xl border border-slate-200 p-4">
+        <div id="receive-stock" className="scroll-mt-24 rounded-xl border border-slate-200 p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-sm font-bold text-slate-900">Available stock</p>

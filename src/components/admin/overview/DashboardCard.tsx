@@ -44,7 +44,8 @@ export function ActionChip({ action, t, retry }: {
   </Link>;
 }
 
-export function DeltaChip({ value, previous, money, t }: {
+export function DeltaChip({ href, value, previous, money, t }: {
+  href: string;
   value: number; previous: number | null | undefined; money: boolean; t: Copy;
 }) {
   if (previous == null || !Number.isFinite(previous)) return <span className={styles.delta}>{t.noComparison}</span>;
@@ -52,10 +53,10 @@ export function DeltaChip({ value, previous, money, t }: {
   const direction = value > previous ? "up" : value < previous ? "down" : "flat";
   const before = money ? formatTsh(previous) : previous.toLocaleString("en-TZ");
   const change = delta === null ? t.noBase : Math.abs(delta).toLocaleString("en-TZ", { maximumFractionDigits: 1 }) + "%";
-  return <span className={styles.delta} data-direction={direction} title={t.versus + " " + before}>
+  return <Link href={href} prefetch={false} className={styles.delta} data-direction={direction} title={t.versus + " " + before}>
     {direction === "up" ? "▲ " : direction === "down" ? "▼ " : ""}{change}
     <span className="sr-only"> {t.versus} {before}</span>
-  </span>;
+  </Link>;
 }
 
 export function BandsSkeleton({ finance }: { finance: boolean }) {
@@ -89,5 +90,13 @@ export function InsightSkeleton({ pipeline = false }: { pipeline?: boolean }) {
         <div className={styles.placeholder} style={{ height: 260, width: "100%" }}/>
         <div className={styles.placeholder} style={{ height: 40, width: "100%", marginTop: "auto" }}/>
       </>}
+  </div>;
+}
+
+export function QueueSkeleton({ rows = 5 }: { rows?: number }) {
+  return <div className={styles.card} aria-busy="true" aria-hidden="true">
+    <div className={styles.placeholder} style={{ width: "40%", marginBottom: 20 }}/>
+    {Array.from({ length: rows }, (_, i) =>
+      <div className={styles.placeholder} key={i} style={{ height: 32, width: "100%", marginBlock: 10 }}/>)}
   </div>;
 }
