@@ -1,5 +1,7 @@
 "use client";
 
+import { TimeWheel } from "@/components/ui/TimeWheel";
+import { notesWithTimeLimit, splitDeliveryTime, withDeliveryTime } from "@/lib/commerce/delivery-time";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 
 
@@ -50,6 +52,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   const restoreFocus = useRef(false);
 
   const [zoneSlug, setZoneSlug] = useState("");
+  const [time, setTime] = useState("");
   const [details, setDetails] = useState({ fullName: "", phone: "", email: "", address: "", instructions: "" });
   const [paymentPreference, setPaymentPreference] = useState("cash_on_delivery");
   const [quoteAttempt, setQuoteAttempt] = useState(0);
@@ -68,7 +71,9 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       if (saved) {
         restoreFocus.current = true;
         const { fullName, phone, email, address, instructions } = saved.intent;
-        setDetails({ fullName, phone, email, address, instructions });
+        const restored = splitDeliveryTime(instructions);
+        setTime(restored.time);
+        setDetails({ fullName, phone, email, address, instructions: restored.notes });
         setZoneSlug(saved.intent.zoneSlug);
         setPaymentPreference(saved.intent.paymentPreference);
       }
@@ -197,6 +202,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   const label = "mb-1.5 block text-sm font-bold text-slate-900";
 
   const feedback = checkoutAttemptFeedback(state.code, t.checkout);
+  const notesTooLong = details.instructions.length > notesWithTimeLimit;
   const canOrder = storageReady && (!attempt || attempt.status === "correctable") && hydrated && count > 0 && Boolean(zoneSlug && quote?.ok && quote.zone?.slug === zoneSlug);
 
   return (
@@ -406,13 +412,22 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   </label>
                   <input
                     id="instructions"
-                    name="instructions"
-                    maxLength={400} disabled={placingOrder}
+                    maxLength={time ? notesWithTimeLimit : 400} disabled={placingOrder}
                     value={details.instructions}
                     onChange={(event) => changeDetail("instructions", event.target.value)}
                     className={field}
                     placeholder={t.checkout.notesPlaceholder}
                   />
+                  <input type="hidden" name="instructions" value={withDeliveryTime(details.instructions, time)} />
+                </div>
+                <div>
+                  <p className={label}>
+                    {t.checkout.preferredTime}{" "}
+                    <span className="text-xs font-semibold text-slate-600">{t.checkout.optional}</span>
+                  </p>
+                  <TimeWheel label={t.checkout.preferredTime} empty={t.checkout.noPreference}
+                    value={time} onChange={setTime} disabled={placingOrder || notesTooLong} />
+                  {notesTooLong && <p className="mt-2 text-sm text-slate-700">{t.checkout.shortenNotes}</p>}
                 </div>
               </div>
             )}

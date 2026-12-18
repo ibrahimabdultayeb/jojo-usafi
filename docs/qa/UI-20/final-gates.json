@@ -1,0 +1,26 @@
+[
+    {
+        "exit":  0,
+        "command":  "npm run lint"
+    },
+    {
+        "exit":  0,
+        "command":  "npx tsc --noEmit -p ."
+    },
+    {
+        "exit":  0,
+        "command":  "npx vitest run"
+    },
+    {
+        "exit":  0,
+        "command":  "npm run i18n:check"
+    },
+    {
+        "exit":  0,
+        "command":  "git diff --check"
+    },
+    {
+        "exit":  0,
+        "command":  "node docs/qa/SEO-03/check.mjs"
+    }
+]

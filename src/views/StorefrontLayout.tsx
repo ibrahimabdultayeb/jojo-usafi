@@ -90,7 +90,7 @@ export async function StorefrontLayout({
               {t.skipToContent}
             </a>
             {content.showAnnouncement && <AnnouncementBar override={content.announcement} />}
-            <Header />
+            <Header categoryOrder={content.categoryOrder} />
             <main id="main" tabIndex={-1} className="relative z-0 flex min-h-[calc(100svh-var(--showroom-nav-height))] w-full flex-col bg-white">
               {/* Keep streamed children in their own fiber: an unkeyed fragment is flattened.
                   Retrying a suspended child must not reclaim the already hydrated main. */}

@@ -8,7 +8,7 @@ import { Icon } from "@/components/ui/Icon";
 import { StableText } from "@/components/ui/StableText";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Logo } from "@/components/layout/Logo";
-import { MobileMenu } from "@/components/layout/MobileMenu";
+import { StaggeredMenu } from "@/components/layout/StaggeredMenu";
 import { useCart } from "@/lib/cart";
 import { useLocale } from "@/lib/i18n/client";
 import { fill, type Dictionary } from "@/lib/i18n";
@@ -34,7 +34,7 @@ function SearchTermSync({ onChange }: { onChange: (term: string) => void }) {
  *   width, and the language control and cart button keep their position.
  *   Switching EN ↔ SW changes the words inside the frame and not the frame.
  */
-export function Header() {
+export function Header({ categoryOrder }: { categoryOrder: readonly string[] | null }) {
   const pathname = usePathname();
   const router = useRouter();
   const { count, openCart, hydrated } = useCart();
@@ -152,8 +152,10 @@ export function Header() {
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label={t.header.openMenu}
+              aria-expanded={menuOpen}
+              aria-haspopup="dialog"
               data-qa-anchor="menu"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200 lg:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200"
             >
               <Icon name="menu" className="h-5 w-5" />
             </button>
@@ -182,7 +184,7 @@ export function Header() {
         )}
       </header>
 
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <StaggeredMenu categoryOrder={categoryOrder} open={menuOpen} onClose={() => setMenuOpen(false)} />
     </>
   );
 }
