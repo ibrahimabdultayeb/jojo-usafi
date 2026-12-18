@@ -152,12 +152,17 @@ export function LiquidScrollbar() {
     const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     const hash = location.hash;
     if (!hash || navigation?.type !== "navigate") return;
-    const frame = requestAnimationFrame(() => {
-      if (window.scrollY || location.hash !== hash) return;
-      // The browser can clear :target when the streamed section is replaced.
-      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    // Next can stream the target inside a hidden container. Its first frame
+    // may still have no box, so wait for layout instead of a fixed delay.
+    const observer = new ResizeObserver(() => {
+      if (!target.getClientRects().length) return;
+      observer.disconnect();
+      if (!window.scrollY && location.hash === hash) target.scrollIntoView({ behavior: "instant" });
     });
-    return () => cancelAnimationFrame(frame);
+    observer.observe(target);
+    return () => observer.disconnect();
   }, []);
 
   useLayoutEffect(() => {
