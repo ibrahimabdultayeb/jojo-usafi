@@ -242,7 +242,7 @@
 .section-loader { position:relative; display:grid; place-items:center; min-height:12rem; color:var(--admin-blue,#1e5fd0); }
 .section-loader > .action-spinner { width:35px; height:35px; }
 .section-loader-label { position:absolute; top:calc(50% + 38px); left:0; width:100%; text-align:center; font-size:14px; color:inherit; }
-.glide-select__trigger > .pending-content > .pending-content-label { width:100%; justify-content:space-between; }
+.shop-sort .glide-select__trigger:disabled { opacity:1; cursor:progress; }
 
 .workspace-loader-route { position:relative; display:grid; width:100%; }
 .workspace-loader-route > .section-loader { min-height:100%; }
