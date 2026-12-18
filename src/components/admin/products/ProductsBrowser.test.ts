@@ -30,9 +30,12 @@ it("removes a stale filter on All and preserves unrelated URL parameters", () =>
   }
 });
 
-it("restricts missing costs to verified product IDs", () => {
-  const item = { id: "a" } as AdminProduct;
-  expect(matchesFilter(item, productFilter("missing-cost"), new Set(["a"]))).toBe(true);
-  expect(matchesFilter(item, "missing-cost", new Set(["b"]))).toBe(false);
-  expect(matchesFilter(item, "missing-cost")).toBe(false);
+it("enables No cost price only for a permitted list and matches missing SKUs", () => {
+  expect(productFilter("no-cost")).toBe("all");
+  expect(productFilter("no-cost", true)).toBe("no-cost");
+  expect(productFilter("missing-cost")).toBe("all");
+  expect(productFilter("missing-cost", true)).toBe("no-cost");
+  const missing = new Set(["A"]);
+  expect(matchesFilter({ sku: "A" } as AdminProduct, "no-cost", missing)).toBe(true);
+  expect(matchesFilter({ sku: "B" } as AdminProduct, "no-cost", missing)).toBe(false);
 });

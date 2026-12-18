@@ -52,7 +52,11 @@ export function SellerList({ rankings, trends, dates, range, period, t, money, r
             const key = row.sku + ":" + row.product_id;
             const open = key === expanded;
             const orders = completedHref(range, { sku: row.sku });
-            const stock = money && row.product_id ? "/admin/products/" + encodeURIComponent(row.sku) : orders;
+            const stock = money && row.product_id ? "/admin/products/" + encodeURIComponent(row.sku) : null;
+            const stockFigure = (title: string, amount: string | number) => {
+              const content = <>{title}<strong>{amount}</strong></>;
+              return stock ? <Link prefetch={false} href={stock}>{content}</Link> : <span>{content}</span>;
+            };
             const points = trends?.[row.sku];
             return <li key={key}>
               <button type="button" className={styles.seller} aria-expanded={open}
@@ -67,8 +71,8 @@ export function SellerList({ rankings, trends, dates, range, period, t, money, r
                   {metrics.map(metric => <Link key={metric} prefetch={false} href={orders}>
                     {label(metric)}<strong>{value(row, metric, money?.missing ?? "—")}</strong>
                   </Link>)}
-                  <Link prefetch={false} href={stock}>{t.available}<strong>{row.available.toLocaleString("en-TZ")}</strong></Link>
-                  <Link prefetch={false} href={stock}>{t.cover}<strong>{row.days_of_cover ?? "—"}</strong></Link>
+                  {stockFigure(t.available, row.available.toLocaleString("en-TZ"))}
+                  {stockFigure(t.cover, row.days_of_cover ?? "—")}
                 </div>
                 {points && dates.length > 1 && <ActivityRibbon values={points} dates={dates}
                   label={t.daily + " · " + row.sku} money={false} missing="—"/>}

@@ -1,3 +1,4 @@
+import { getDictionary } from "@/lib/i18n";
 import React from "react";
 import ts from "typescript";
 import { readFileSync } from "node:fs";
@@ -21,10 +22,14 @@ function load(path: string, extra: Record<string, unknown>) {
   }, exports, React);
   return (params = {}) => exports.default!({ searchParams: Promise.resolve(params) });
 }
+const costs = vi.fn();
 const products = load("src/app/(admin)/admin/products/page.tsx", {
   "@/components/admin/AdminShell": { AdminPage: "section" },
-  "@/lib/admin/authorize": { currentStaff: async () => ({ role: "owner" }) },
-  "@/lib/admin/dashboard": { getMissingCosts: async () => new Set(["example"]) },
+  "@/components/ui/LoadingLink": { default: "a" },
+  "@/lib/i18n": { getDictionary },
+  "@/lib/admin/cost-data": { costCatalogue: costs },
+  "@/lib/admin/authorize": { authorize: async () => ({ ok: true }) },
+  "@/components/admin/CatalogueStates": { CatalogueForbidden: "aside" },
   "@/components/admin/products/ProductsBrowser": { ProductsBrowser: "article" },
 });
 const summary = vi.fn();
@@ -44,6 +49,7 @@ const overview = load("src/app/(admin)/admin/page.tsx", {
 });
 beforeEach(() => {
   vi.resetAllMocks();
+  costs.mockResolvedValue(null);
   staff.mockResolvedValue({ role: "owner" });
   summary.mockResolvedValue({ current: { orders: 2 } });
   days.mockResolvedValue([]);
@@ -91,4 +97,13 @@ it("checks staff access before requesting any dashboard data", async () => {
   staff.mockResolvedValue(null);
   await expect(overview()).rejects.toThrow("Sign in");
   for (const read of [summary, days, completions]) expect(read).not.toHaveBeenCalled();
+});
+
+it("omits cost controls without finance access and never leaks raw costs to the list", async () => {
+  catalogue.mockResolvedValue({ products: [], complete: true });
+  expect((await products()).props).toMatchObject({ action: null, children: { props: { missingCosts: undefined } } });
+  costs.mockResolvedValue([{ sku: "A", current: null }, { sku: "B", current: 0 }]);
+  expect((await products()).props).toMatchObject({ children: { props: { missingCosts: ["A"] } } });
+  costs.mockRejectedValue(new Error("Cost catalogue unavailable"));
+  await expect(products()).rejects.toThrow("Cost catalogue unavailable");
 });

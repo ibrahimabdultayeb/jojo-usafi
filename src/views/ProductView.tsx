@@ -155,7 +155,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
                           active
                             ? "border-brand-600 bg-brand-50"
                             : "border-slate-200 bg-white hover:border-slate-300"
-                        } ${size.inStock ? "" : "opacity-50"}`}
+                        }`}
                       >
                         <span className="font-display text-sm font-bold text-slate-900">
                           {size.packSize}
@@ -163,6 +163,11 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
                         <span className="text-xs font-bold text-slate-600">
                           {site.currency} {formatAmount(size.price)}
                         </span>
+                        {!size.inStock && (
+                          <span className="mt-1 text-xs font-bold text-slate-700">
+                            {t.product.soldOut}
+                          </span>
+                        )}
                       </Link>
                     );
                   })}

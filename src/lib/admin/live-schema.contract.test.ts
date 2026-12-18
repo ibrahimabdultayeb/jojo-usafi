@@ -13,15 +13,13 @@ for (const table of noteSchema.tables) {
   snapshot.tables = snapshot.tables.filter(t => t.table !== table.table);
   snapshot.tables.push(table);
 }
-// D1 is newer than ADM-01. Check nested cost projections against the same
-// migration as the dashboard RPCs until the captured schema is refreshed.
+// D1 postdates the saved snapshot. Read the pending table and column grant from its migration.
+const dashboardSql = fs.readFileSync("supabase/migrations/20261218120000_dashboard.sql", "utf8").replaceAll("\r\n", "\n");
+const costColumns = dashboardSql.split("create table public.product_costs (")[1].split("\n);")[0]
+  .trim().split("\n").map(line => line.trim().split(" ")[0]);
+const costInsert = dashboardSql.match(/grant select, insert \(([^)]+)\)\s+on public\.product_costs to authenticated;/)![1].split(", ");
 if (!snapshot.tables.some(t => t.table === "product_costs")) {
-  const sql = fs.readFileSync("supabase/migrations/20261218120000_dashboard.sql", "utf8");
-  const fields = sql.split("create table public.product_costs (")[1].split("\n);")[0];
-  snapshot.tables.push({
-    table: "product_costs", columns: fields.trim().split("\n").map(line => line.trim().split(" ")[0]),
-    authenticated_table_privileges: [],
-  });
+  snapshot.tables.push({ table: "product_costs", columns: costColumns, authenticated_table_privileges: ["SELECT"] });
 }
 function files(dir:string):string[]{return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):/\.(ts|tsx)$/.test(e.name)&&!e.name.includes(".test.")?[path.join(dir,e.name)]:[]);}
 const paths = [...files("src/lib/admin"),...files("src/lib/sheets"),...files("src/lib/catalogue"),
@@ -85,10 +83,12 @@ describe("ADM-01 saved live-schema contract (offline only)",()=>{
           if(table){
             const schema=snapshot.tables.find(t=>t.table===table);
             expect(schema,file+":"+table).toBeDefined();
+            if (table === "product_costs") expect(n.expression.name.text).toBe("insert");
             let body=n.arguments[0];
             while(body&&(ts.isAsExpression(body)||ts.isParenthesizedExpression(body)))body=body.expression;
             if(body&&ts.isObjectLiteralExpression(body))for(const p of body.properties){
               if(p.name&&(ts.isIdentifier(p.name)||ts.isStringLiteral(p.name))){
+                if (table === "product_costs") expect(costInsert).toContain(p.name.text);
                 expect(schema!.columns,file+":"+table+"."+p.name.text).toContain(p.name.text);checked++;
               }
             }

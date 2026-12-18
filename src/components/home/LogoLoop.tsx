@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useMemo } from "react";
+import { useLocale } from "@/lib/i18n/client";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 import ReactBitsLogoLoop, { type LogoItem } from "@/components/ui/LogoLoop";
 
@@ -18,6 +19,7 @@ export function LogoLoop({ logos, heading }: {
 }) {
   // Keep the clipped loop and hover/focus pause; stop travel for reduced motion.
   const { reduced } = useShowroomMotion();
+  const { t } = useLocale();
   const items = useMemo<LogoItem[]>(() => logos.map(({ name, height, src, href }) => ({
     src, alt: name, height, href,
   })), [logos]);
@@ -30,7 +32,7 @@ export function LogoLoop({ logos, heading }: {
       <div className="showroom-logo-strip">
         <ReactBitsLogoLoop logos={items} speed={80} direction="left"
           logoHeight={36} gap={44} pauseOnHover scaleOnHover fadeOut fadeOutWidth={0.06}
-          intro={false} draggable renderItem={renderLogo} ariaLabel={heading} reducedMotion={reduced} />
+          intro={false} draggable renderItem={renderLogo} ariaLabel={t.brands.title} reducedMotion={reduced} />
       </div>
     </section>
   );

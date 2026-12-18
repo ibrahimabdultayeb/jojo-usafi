@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { showroomCopy } from "@/components/home/showroom-copy";
 import { useLocale } from "@/lib/i18n/client";
 import { useShowroomMotion } from "./ShowroomMotion";
 
@@ -16,7 +17,7 @@ import { useShowroomMotion } from "./ShowroomMotion";
  * wording, never silence — the strip is hidden by its own switch instead.
  */
 export function AnnouncementBar({ override }: { override?: string | null }) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const { reduced } = useShowroomMotion();
   const announcements = override ? [override] : t.announcements;
   const [index, setIndex] = useState(0);
@@ -30,7 +31,7 @@ export function AnnouncementBar({ override }: { override?: string | null }) {
   }, [announcements.length, reduced]);
 
   return (
-    <div className="showroom-utility relative z-10">
+    <div role="region" aria-label={`${t.footer.company} · ${showroomCopy(locale).information}`} className="showroom-utility relative z-10">
       <div className="showroom-wrap flex h-[38px] items-center justify-center overflow-hidden">
         {/* Modulo, not the raw index: an Owner saving an override takes the
             list from three messages to one while the timer may be on 2. */}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLayoutEffect, useRef } from "react";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 
 
@@ -24,6 +25,13 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
   const { t, path } = useLocale();
   const helpHref = useWhatsAppLink(fill(t.confirmation.whatsappMessage, { order: order.orderNumber }));
 
+  const heading = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    // The short receipt replaces a long form. Reset before the footer can paint.
+    heading.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [order.orderNumber]);
+
   const payingBy =
     order.paymentPreference === "digital_on_delivery"
       ? t.checkout.paymentDigital
@@ -40,7 +48,7 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
           <p className="mt-4 text-xs font-black tracking-widest text-brand-700 uppercase">
             {t.confirmation.eyebrow}
           </p>
-          <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 md:text-4xl">
+          <h1 ref={heading} tabIndex={-1} className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 md:text-4xl">
             {t.confirmation.title}
           </h1>
 
@@ -53,7 +61,7 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
           >
             {order.orderNumber}
           </p>
-          <p className="mt-2 text-xs font-semibold text-slate-500">{t.confirmation.keepSafe}</p>
+          <p className="mt-2 text-xs font-semibold text-slate-600">{t.confirmation.keepSafe}</p>
         </div>
 
         <section className="mt-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -66,7 +74,7 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
               <li key={item.sku} className="flex justify-between gap-3 text-sm">
                 <span className="min-w-0 font-semibold text-slate-600">
                   <span className="text-slate-900">{item.quantity}×</span> {item.name}{" "}
-                  <span className="text-slate-400">{item.packSize}</span>
+                  <span className="text-slate-600">{item.packSize}</span>
                 </span>
                 <span className="shrink-0 font-black whitespace-nowrap text-slate-900">
                   {formatPrice(item.lineTotal)}
@@ -96,7 +104,7 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
 
           <dl className="mt-5 space-y-3 border-t border-slate-100 pt-4 text-sm">
             <div>
-              <dt className="text-xs font-bold text-slate-400">
+              <dt className="text-xs font-bold text-slate-600">
                 {t.confirmation.deliveringTo}
               </dt>
               <dd className="font-bold text-slate-900">
@@ -105,7 +113,7 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-bold text-slate-400">{t.confirmation.paying}</dt>
+              <dt className="text-xs font-bold text-slate-600">{t.confirmation.paying}</dt>
               <dd className="font-bold text-slate-900">{payingBy}</dd>
             </div>
           </dl>

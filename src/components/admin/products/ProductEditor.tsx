@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { AdminNotice } from "../AdminState";
-import { useRef, useState, useTransition } from "react";
+import { type ReactNode, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
   Button,
@@ -52,7 +52,7 @@ const COUNT_REASONS = [
   "Correcting an earlier mistake",
 ];
 
-export function ProductEditor({ product, role, receive }: { product: AdminProduct; role: Role; receive?: boolean }) {
+export function ProductEditor({ product, role, receive, costSection }: { product: AdminProduct; role: Role; receive?: boolean; costSection?: ReactNode }) {
   const router = useRouter();
   const inFlight = useRef(false);
   const version = useRef(product.updatedAt);
@@ -412,6 +412,8 @@ export function ProductEditor({ product, role, receive }: { product: AdminProduc
           Saved straight to the shop, and the website updates immediately. Review catalogue sync status and disagreements under More → Catalogue sync.
         </p>
       </Card>
+
+      {editPricing && costSection}
 
       {/* Everything else, folded away */}
       <details className="group mb-5">
