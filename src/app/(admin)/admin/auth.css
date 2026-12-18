@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   padding: 40px 24px;
-  background: var(--admin-page);
+  background: transparent;
   color: var(--admin-ink);
   color-scheme: dark;
 }
@@ -79,7 +79,7 @@
 .admin-auth-note { padding: 13px 15px; border-radius: 10px; border: 1px solid var(--admin-line); color: var(--admin-secondary); background: var(--admin-raised); font-size: 13px; line-height: 1.65; }
 .admin-auth-error { border-color: var(--admin-line); color: var(--admin-bad); background: var(--admin-bad-bg); }
 .admin-auth-warning { border-color: var(--admin-line); color: var(--admin-warn); background: var(--admin-warn-bg); }
-.admin-auth-copyright { margin-top: 21px; text-align: center; color: var(--admin-muted); font-size: 11px; line-height: 1.6; }
+.admin-auth-copyright { background:var(--admin-page); width:fit-content; margin-inline:auto; box-shadow:0 0 12px 6px var(--admin-page); margin-top: 21px; text-align: center; color: var(--admin-muted); font-size: 11px; line-height: 1.6; }
 @keyframes admin-auth-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (max-width: 900px) and (min-width: 761px) {
   .admin-auth-brand { padding: 36px 28px; }
