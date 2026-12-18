@@ -796,6 +796,42 @@ export type Database = {
           },
         ]
       }
+      product_costs: {
+        Row: {
+          created_at: string
+          effective_from: string
+          id: string
+          note: string | null
+          product_id: string
+          set_by: string | null
+          unit_cost_tzs: number
+        }
+        Insert: {
+          created_at?: string
+          effective_from?: string
+          id?: string
+          note?: string | null
+          product_id: string
+          set_by?: string | null
+          unit_cost_tzs: number
+        }
+        Update: {
+          created_at?: string
+          effective_from?: string
+          id?: string
+          note?: string | null
+          product_id?: string
+          set_by?: string | null
+          unit_cost_tzs?: number
+        }
+        Relationships: [{
+          foreignKeyName: "product_costs_product_id_fkey"
+          columns: ["product_id"]
+          isOneToOne: false
+          referencedRelation: "products"
+          referencedColumns: ["id"]
+        }]
+      }
       order_items: {
         Row: {
           brand_name: string | null
@@ -809,6 +845,7 @@ export type Database = {
           product_name: string
           quantity: number
           sku: string
+          unit_cost_tzs: number | null
           unit_price_tzs: number
           variant_label: string | null
         }
@@ -824,6 +861,7 @@ export type Database = {
           product_name: string
           quantity: number
           sku: string
+          unit_cost_tzs?: number | null
           unit_price_tzs: number
           variant_label?: string | null
         }
@@ -839,6 +877,7 @@ export type Database = {
           product_name?: string
           quantity?: number
           sku?: string
+          unit_cost_tzs?: number | null
           unit_price_tzs?: number
           variant_label?: string | null
         }
@@ -1925,6 +1964,18 @@ export type Database = {
       }
     }
     Views: {
+      jojo_dashboard_lines: {
+        Row: {
+          completed_at: string | null
+          product_id: string | null
+          sku: string | null
+          product_name: string | null
+          quantity: number | null
+          cost: number | null
+          sales: number | null
+        }
+        Relationships: []
+      }
       inventory_ledger_check: {
         Row: {
           ledger_on_hand: number | null
@@ -2019,6 +2070,18 @@ export type Database = {
       }
     }
     Functions: {
+      jojo_dashboard_summary: {
+        Args: { p_from: string; p_to: string }
+        Returns: Json
+      }
+      jojo_dashboard_timeseries: {
+        Args: { p_from: string; p_to: string }
+        Returns: Json[]
+      }
+      jojo_dashboard_best_sellers: {
+        Args: { p_from: string; p_to: string; p_by?: string; p_limit?: number }
+        Returns: Json[]
+      }
       // ADM-02 authored from the pending migration; regenerate after Lead applies.
       jojo_resolve_sheet_conflict: {
         Args: { p_conflict_id: string; p_choice: string; p_expected_value: Json }
