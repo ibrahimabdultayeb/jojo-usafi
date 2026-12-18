@@ -150,9 +150,14 @@ export function LiquidScrollbar() {
     // A first-load fragment can miss its target while the streamed page is
     // mounting. Only complete a fresh navigation, never history restoration.
     const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-    if (location.hash && navigation?.type === "navigate" && !window.scrollY) {
-      document.querySelector(":target")?.scrollIntoView({ behavior: "instant" });
-    }
+    const hash = location.hash;
+    if (!hash || navigation?.type !== "navigate") return;
+    const frame = requestAnimationFrame(() => {
+      if (window.scrollY || location.hash !== hash) return;
+      // The browser can clear :target when the streamed section is replaced.
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   useLayoutEffect(() => {
@@ -160,10 +165,10 @@ export function LiquidScrollbar() {
     if (!bar) return;
     const media = matchMedia("(hover: hover) and (pointer: fine) and (forced-colors: none)");
     let detach: (() => void) | undefined;
-    function update() {
+    const update = () => {
       detach?.();
-      detach = media.matches ? attach(bar!, reduced) : undefined;
-    }
+      detach = media.matches ? attach(bar, reduced) : undefined;
+    };
     update();
     media.addEventListener("change", update);
     return () => {
