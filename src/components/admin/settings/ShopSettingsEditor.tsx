@@ -1,7 +1,8 @@
 "use client";
 
 import { AdminNotice } from "../AdminState";
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
+import { parseReservationMinutes } from "@/lib/admin/reservation-input";
 import { useRouter } from "next/navigation";
 import { Badge, Card, Field, SaveState, SectionTitle, inputClass } from "@/components/admin/ui";
 import { Icon } from "@/components/ui/Icon";
@@ -22,36 +23,52 @@ import type { BusinessSettings, ReservationSettings } from "@/lib/admin/settings
  * would be this screen inventing a business rule.
  */
 export function ShopSettingsEditor({
+  updatedAt,
   business,
   reservation,
   gaps,
   role,
 }: {
+  updatedAt?: string;
   business: BusinessSettings;
   reservation: ReservationSettings;
   gaps: string[];
   role: Role;
 }) {
   const router = useRouter();
+  const version = useRef(updatedAt);
   const [pending, startTransition] = useTransition();
   const [draft, setDraft] = useState(business);
-  const [times, setTimes] = useState(reservation);
+  const [warningInput, setWarningInput] = useState(reservation.warningMinutes === null ? "" : String(reservation.warningMinutes));
+  const [expiryInput, setExpiryInput] = useState(reservation.expiryMinutes === null ? "" : String(reservation.expiryMinutes));
+  const inFlight = useRef(false);
+  const warning = parseReservationMinutes(warningInput);
+  const expiry = parseReservationMinutes(expiryInput);
+  const times = { warningMinutes: warning.ok ? warning.value : reservation.warningMinutes, expiryMinutes: expiry.ok ? expiry.value : reservation.expiryMinutes };
   const [save, setSave] = useState<"idle" | "saving" | "saved" | "failed">("idle");
   const [problem, setProblem] = useState<string | null>(null);
 
   const mayEdit = can(role, "settings.manage");
 
   function submit() {
+    if (inFlight.current) return;
+    if (!warning.ok || !expiry.ok) {
+      setSave("failed");
+      setProblem("Enter a whole number of minutes greater than zero, or leave it empty.");
+      return;
+    }
+    inFlight.current = true;
     setSave("saving");
     setProblem(null);
     startTransition(async () => {
       let result;
-      try { result = await saveBusinessAction(draft, times); } catch {
+      try { result = await saveBusinessAction(draft, times, version.current); } catch {
         setSave("failed");
         setProblem("Could not save the change. Check your connection and try again.");
         return;
-      }
+      } finally { inFlight.current = false; }
       if (result.ok) {
+        version.current = result.updatedAt;
         setSave("saved");
         router.refresh();
         window.setTimeout(() => setSave("idle"), 3000);
@@ -62,13 +79,6 @@ export function ShopSettingsEditor({
     });
   }
 
-  const minutes = (value: number | null) => (value === null ? "" : String(value));
-  const toMinutes = (value: string) => {
-    const trimmed = value.trim();
-    if (trimmed === "") return null;
-    const parsed = Number(trimmed.replace(/[^0-9]/g, ""));
-    return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
-  };
 
   return (
     <>
@@ -172,8 +182,8 @@ export function ShopSettingsEditor({
             hint={times.warningMinutes === null ? "Not configured — no warning." : "Minutes."}
           >
             <input
-              value={minutes(times.warningMinutes)}
-              onChange={(event) => setTimes({ ...times, warningMinutes: toMinutes(event.target.value) })}
+              value={warningInput}
+              onChange={(event) => setWarningInput(event.target.value)}
               onBlur={submit}
               disabled={!mayEdit || pending}
               inputMode="numeric"
@@ -187,8 +197,8 @@ export function ShopSettingsEditor({
             hint={times.expiryMinutes === null ? "Not configured — nothing is ever released." : "Minutes. Must be the longer of the two."}
           >
             <input
-              value={minutes(times.expiryMinutes)}
-              onChange={(event) => setTimes({ ...times, expiryMinutes: toMinutes(event.target.value) })}
+              value={expiryInput}
+              onChange={(event) => setExpiryInput(event.target.value)}
               onBlur={submit}
               disabled={!mayEdit || pending}
               inputMode="numeric"

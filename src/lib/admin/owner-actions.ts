@@ -21,6 +21,7 @@ import type { BusinessSettings, ReservationSettings, WebsiteContent } from "./se
 export interface ActionResult {
   readonly ok: boolean;
   readonly message: string;
+  readonly updatedAt?: string;
 }
 
 const failed = (message: string): ActionResult => ({ ok: false, message });
@@ -67,13 +68,17 @@ export async function inviteStaffAction(
     return failed("Invite the person as a Manager or Order staff first, then change their role.");
   }
 
+  if (role !== "manager" && role !== "order_staff") return failed("Choose Manager or Order staff.");
+
   const db = getServiceRoleSupabase();
 
-  const { data: existing } = await db
+  const { data: existing, error: lookupError } = await db
     .from("admin_profiles")
     .select("id, active")
     .eq("email", cleanEmail)
     .maybeSingle();
+
+  if (lookupError) return failed("Could not check existing staff. Please try again.");
 
   if (existing) {
     return failed(
@@ -109,6 +114,8 @@ export async function inviteStaffAction(
     if (created.data?.user) authUserId = created.data.user.id;
   }
 
+  if (!authUserId) return failed("The sign-in account could not be created. No staff profile was added. Ask the Owner to check the invitation service before retrying.");
+
   const { error } = await db.from("admin_profiles").insert({
     auth_user_id: authUserId,
     full_name: cleanName,
@@ -118,7 +125,7 @@ export async function inviteStaffAction(
     invited_at: new Date().toISOString(),
   });
 
-  if (error) return failed(`They could not be added: ${error.message}`);
+  if (error) return failed("The sign-in account was created, but staff access could not be added. An invitation email may already have been sent. Ask the Owner to review the account before retrying.");
 
   revalidatePath("/admin/more/staff");
 
@@ -139,6 +146,8 @@ export async function inviteStaffAction(
 export async function changeStaffRoleAction(staffId: string, role: Role): Promise<ActionResult> {
   const auth = await authorize("staff.manage");
   if (!auth.ok) return failed(auth.message);
+  if (staffId === auth.staff.adminId) return failed("You cannot change your own role. Ask another Owner.");
+  if (!["owner", "manager", "order_staff"].includes(role)) return failed("Choose a valid staff role.");
 
   // Written through the CALLER'S session so the Owner-only policy is the thing
   // that decides, not this function. A Manager who reached here is refused by
@@ -190,9 +199,10 @@ export async function setStaffActiveAction(staffId: string, active: boolean): Pr
 
 /* --------------------------------------------------------------- settings */
 
-export async function saveWebsiteAction(content: WebsiteContent): Promise<ActionResult> {
+export async function saveWebsiteAction(content: WebsiteContent, expectedUpdatedAt?: string): Promise<ActionResult> {
   const auth = await authorize("website.manage");
   if (!auth.ok) return failed(auth.message);
+  if (!expectedUpdatedAt) return failed("Reload these settings before saving.");
 
   const clean = (value: string | null) => {
     const trimmed = (value ?? "").trim();
@@ -200,7 +210,7 @@ export async function saveWebsiteAction(content: WebsiteContent): Promise<Action
   };
 
   const href = clean(content.heroCtaHref);
-  if (href && !href.startsWith("/")) {
+  if (href && (!href.startsWith("/") || href.startsWith("//") || href.includes("\\") || /[\r\n\t]/.test(href))) {
     return failed("The button link has to be a page on this website, starting with /.");
   }
 
@@ -231,7 +241,8 @@ export async function saveWebsiteAction(content: WebsiteContent): Promise<Action
       show_how_it_works: content.showHowItWorks,
     })
     .eq("id", true)
-    .select("id");
+    .eq("updated_at", expectedUpdatedAt)
+    .select("id, updated_at");
 
   if (error) return failed(`It could not be saved: ${error.message}`);
 
@@ -247,7 +258,7 @@ export async function saveWebsiteAction(content: WebsiteContent): Promise<Action
    * these two did not.
    */
   if (!rows || rows.length === 0) {
-    return failed("Your account cannot change the website. Ask the Owner.");
+    return failed("Someone else changed this — reload to see their changes. Your access may also have changed.");
   }
 
   // The storefront reads these, and a homepage that is a few minutes behind the
@@ -256,15 +267,17 @@ export async function saveWebsiteAction(content: WebsiteContent): Promise<Action
   revalidatePath("/", "layout");
   revalidatePath("/admin/more/website");
 
-  return done("Saved. The website is updated.");
+  return { ok: true, message: "Saved. The website is updated.", updatedAt: rows[0].updated_at };
 }
 
 export async function saveBusinessAction(
   business: BusinessSettings,
   reservation: ReservationSettings,
+  expectedUpdatedAt?: string,
 ): Promise<ActionResult> {
   const auth = await authorize("settings.manage");
   if (!auth.ok) return failed(auth.message);
+  if (!expectedUpdatedAt) return failed("Reload these settings before saving.");
 
   const clean = (value: string | null) => {
     const trimmed = (value ?? "").trim();
@@ -283,6 +296,9 @@ export async function saveBusinessAction(
   }
 
   const { warningMinutes, expiryMinutes } = reservation;
+  if ([warningMinutes, expiryMinutes].some(value => value !== null && (!Number.isInteger(value) || value <= 0 || value > 2_147_483_647))) {
+    return failed("Use whole minutes greater than zero, or leave the setting empty.");
+  }
   if (warningMinutes !== null && warningMinutes <= 0) return failed("The warning time has to be more than zero minutes.");
   if (expiryMinutes !== null && expiryMinutes <= 0) return failed("The expiry time has to be more than zero minutes.");
   if (warningMinutes !== null && expiryMinutes !== null && expiryMinutes < warningMinutes) {
@@ -301,19 +317,20 @@ export async function saveBusinessAction(
       reservation_expiry_minutes: expiryMinutes,
     })
     .eq("id", true)
-    .select("id");
+    .eq("updated_at", expectedUpdatedAt)
+    .select("id, updated_at");
 
   if (error) return failed(`It could not be saved: ${error.message}`);
 
   // The same trap as above: only an Owner may write this row, and a refusal
   // arrives as zero rows rather than as an error.
   if (!rows || rows.length === 0) {
-    return failed("Your account cannot change the shop's settings. Ask the Owner.");
+    return failed("Someone else changed this — reload to see their changes. Your access may also have changed.");
   }
 
   revalidateTag("catalogue");
   revalidatePath("/", "layout");
   revalidatePath("/admin/more/settings");
 
-  return done("Saved.");
+  return { ok: true, message: "Saved.", updatedAt: rows[0].updated_at };
 }

@@ -1,0 +1,234 @@
+{
+  "run": "run-2",
+  "counts": {
+    "passed": 293,
+    "failed": 32,
+    "skipped": 4
+  },
+  "failures": [
+    {
+      "suite": "02-auth.test.ts",
+      "test": "there must always be an Owner BLOCKED: last-Owner demotion/deactivation/deletion needs QA verified isolated executor",
+      "initialError": "Error: BLOCKED: QA-01 verified transaction executor and isolated Owner fixtures are unavailable; no SQL executed",
+      "classification": "test bug",
+      "resolution": "local rollback SQL probe"
+    },
+    {
+      "suite": "03-rls.test.ts",
+      "test": "a shopper who has not signed in cannot so much as name the tables that are none of its business",
+      "initialError": "Error: expected the database to refuse this, but it succeeded",
+      "classification": "local-environment difference",
+      "resolution": "disable local automatic API grants; preserve migration privileges"
+    },
+    {
+      "suite": "03-rls.test.ts",
+      "test": "storefront measurement is the one thing a browser writes is write-only: the browser cannot read the measurement stream back",
+      "initialError": "Error: expected the database to refuse this, but it succeeded",
+      "classification": "local-environment difference",
+      "resolution": "disable local automatic API grants; preserve migration privileges"
+    },
+    {
+      "suite": "06-catalogue.test.ts",
+      "test": "the real catalogue reached the database puts 95 products on the public shelf",
+      "initialError": "AssertionError: expected [] to have a length of 95 but got +0",
+      "classification": "local-environment difference",
+      "resolution": "seed committed catalogue/images; match explicit-grant baseline"
+    },
+    {
+      "suite": "06-catalogue.test.ts",
+      "test": "the real catalogue reached the database keeps all 201 master rows, with 106 withheld for want of a photograph",
+      "initialError": "AssertionError: expected +0 to be 201 // Object.is equality",
+      "classification": "local-environment difference",
+      "resolution": "seed committed catalogue/images; match explicit-grant baseline"
+    },
+    {
+      "suite": "06-catalogue.test.ts",
+      "test": "the real catalogue reached the database keeps EP01-A01 off the shelf, at its unchanged suspicious price",
+      "initialError": "AssertionError: expected null to match object { price_tzs: 128, lifecycle: 'active' }",
+      "classification": "local-environment difference",
+      "resolution": "seed committed catalogue/images; match explicit-grant baseline"
+    },
+    {
+      "suite": "06-catalogue.test.ts",
+      "test": "the photographs are really in Storage and really fetchable serves them publicly, as images, without a session",
+      "initialError": "TypeError: Cannot read properties of undefined (reading 'image_bucket')",
+      "classification": "local-environment difference",
+      "resolution": "seed committed catalogue/images; match explicit-grant baseline"
+    },
+    {
+      "suite": "06-catalogue.test.ts",
+      "test": "importing it did not open anything up still refuses a shopper the supplier list and the stock breakdown",
+      "initialError": "AssertionError: expected undefined to be '42501' // Object.is equality",
+      "classification": "local-environment difference",
+      "resolution": "seed committed catalogue/images; match explicit-grant baseline"
+    },
+    {
+      "suite": "06-catalogue.test.ts",
+      "test": "importing it did not open anything up still refuses a shopper the import audit trail",
+      "initialError": "AssertionError: expected undefined to be '42501' // Object.is equality",
+      "classification": "local-environment difference",
+      "resolution": "seed committed catalogue/images; match explicit-grant baseline"
+    },
+    {
+      "suite": "06-catalogue.test.ts",
+      "test": "stock was initialised from the master, and adds up has an inventory row for every product, and every running total adds up",
+      "initialError": "AssertionError: expected [] to have a length of 201 but got +0",
+      "classification": "local-environment difference",
+      "resolution": "seed committed catalogue/images; match explicit-grant baseline"
+    },
+    {
+      "suite": "06-catalogue.test.ts",
+      "test": "stock was initialised from the master, and adds up explains every opening balance with a receipt movement",
+      "initialError": "AssertionError: expected 0 to be greater than 0",
+      "classification": "local-environment difference",
+      "resolution": "seed committed catalogue/images; match explicit-grant baseline"
+    },
+    {
+      "suite": "09-admin-operations.test.ts",
+      "test": "what the dashboard screens can read shows staff the orders, and shows a stranger none",
+      "initialError": "Error: expected the database to refuse this, but it succeeded",
+      "classification": "local-environment difference",
+      "resolution": "disable local automatic API grants; preserve migration privileges"
+    },
+    {
+      "suite": "09-admin-operations.test.ts",
+      "test": "what the dashboard screens can read shows staff the customers, and shows a stranger none",
+      "initialError": "Error: expected the database to refuse this, but it succeeded",
+      "classification": "local-environment difference",
+      "resolution": "disable local automatic API grants; preserve migration privileges"
+    },
+    {
+      "suite": "14-website-and-safety.test.ts",
+      "test": "the shop's own settings belong to the Owner refuses a shopper who tries to write them",
+      "initialError": "Error: expected the database to refuse this, but it succeeded",
+      "classification": "local-environment difference",
+      "resolution": "disable local automatic API grants; preserve migration privileges"
+    },
+    {
+      "suite": "14-website-and-safety.test.ts",
+      "test": "a staff member who has been switched off can still read the row that says so, and can do nothing else",
+      "initialError": "AssertionError: expected { code: '42501', details: null, …(2) } to be null",
+      "classification": "test bug",
+      "resolution": "expect revoked lifecycle UPDATE (42501)"
+    },
+    {
+      "suite": "16-media.test.ts",
+      "test": "the shop's photography bucket lets anybody READ a published photograph, because the shelf is public",
+      "initialError": "AssertionError: the shelf must have at least one photographed product: expected null to be truthy",
+      "classification": "local-environment difference",
+      "resolution": "seed committed catalogue/images; match explicit-grant baseline"
+    },
+    {
+      "suite": "16-media.test.ts",
+      "test": "the shop's photography bucket refuses a stranger who tries to delete a photograph",
+      "initialError": "TypeError: Cannot read properties of null (reading 'image_path')",
+      "classification": "local-environment difference",
+      "resolution": "seed committed catalogue/images; match explicit-grant baseline"
+    },
+    {
+      "suite": "17-lifecycle-bypass.test.ts",
+      "test": "owner direct lifecycle boundary cannot call service-only order RPCs or supply a forged actor directly",
+      "initialError": "Error: expected the database to refuse this, but it succeeded",
+      "classification": "local-environment difference",
+      "resolution": "disable local automatic API grants; preserve migration privileges"
+    },
+    {
+      "suite": "17-lifecycle-bypass.test.ts",
+      "test": "owner direct lifecycle boundary preserves amendment and failed-delivery loss with matching actors and deltas",
+      "initialError": "AssertionError: expected { …(16) } to match object { on_hand_delta: -2, …(3) }",
+      "classification": "test bug",
+      "resolution": "assert separate damage_loss and reservation_release"
+    },
+    {
+      "suite": "17-lifecycle-bypass.test.ts",
+      "test": "manager direct lifecycle boundary cannot call service-only order RPCs or supply a forged actor directly",
+      "initialError": "Error: expected the database to refuse this, but it succeeded",
+      "classification": "local-environment difference",
+      "resolution": "disable local automatic API grants; preserve migration privileges"
+    },
+    {
+      "suite": "17-lifecycle-bypass.test.ts",
+      "test": "manager direct lifecycle boundary preserves amendment and failed-delivery loss with matching actors and deltas",
+      "initialError": "AssertionError: expected { …(16) } to match object { on_hand_delta: -2, …(3) }",
+      "classification": "test bug",
+      "resolution": "assert separate damage_loss and reservation_release"
+    },
+    {
+      "suite": "17-lifecycle-bypass.test.ts",
+      "test": "staff direct lifecycle boundary cannot call service-only order RPCs or supply a forged actor directly",
+      "initialError": "Error: expected the database to refuse this, but it succeeded",
+      "classification": "local-environment difference",
+      "resolution": "disable local automatic API grants; preserve migration privileges"
+    },
+    {
+      "suite": "17-lifecycle-bypass.test.ts",
+      "test": "staff direct lifecycle boundary preserves amendment and failed-delivery loss with matching actors and deltas",
+      "initialError": "AssertionError: expected { …(16) } to match object { on_hand_delta: -2, …(3) }",
+      "classification": "test bug",
+      "resolution": "assert separate damage_loss and reservation_release"
+    },
+    {
+      "suite": "18-checkout-attempts.test.ts",
+      "test": "checkout attempt replay serializes concurrent identical submissions into one order/reservation/event",
+      "initialError": "AssertionError: expected [ { kind: 'order_created' }, …(1) ] to deeply equal [ { kind: 'created' } ]",
+      "classification": "test bug",
+      "resolution": "assert order_created plus stock_reserved"
+    },
+    {
+      "suite": "18-checkout-attempts.test.ts",
+      "test": "checkout attempt replay replays a sequential retry and a canonically equivalent basket",
+      "initialError": "AssertionError: expected [ { kind: 'order_created' }, …(1) ] to deeply equal [ { kind: 'created' } ]",
+      "classification": "test bug",
+      "resolution": "assert order_created plus stock_reserved"
+    },
+    {
+      "suite": "18-checkout-attempts.test.ts",
+      "test": "checkout attempt replay recovers after a committed response is deliberately discarded",
+      "initialError": "AssertionError: expected [ { kind: 'order_created' }, …(1) ] to deeply equal [ { kind: 'created' } ]",
+      "classification": "test bug",
+      "resolution": "assert order_created plus stock_reserved"
+    },
+    {
+      "suite": "18-checkout-attempts.test.ts",
+      "test": "checkout attempt replay rejects changed intent with JC001 and does not leak or mutate the saved order",
+      "initialError": "AssertionError: expected [ { kind: 'order_created' }, …(1) ] to deeply equal [ { kind: 'created' } ]",
+      "classification": "test bug",
+      "resolution": "assert order_created plus stock_reserved"
+    },
+    {
+      "suite": "18-checkout-attempts.test.ts",
+      "test": "checkout attempt replay resolves concurrent different payloads for one key as one success and one conflict",
+      "initialError": "AssertionError: expected [ { kind: 'order_created' }, …(1) ] to deeply equal [ { kind: 'created' } ]",
+      "classification": "test bug",
+      "resolution": "assert order_created plus stock_reserved"
+    },
+    {
+      "suite": "18-checkout-attempts.test.ts",
+      "test": "checkout attempt replay rolls back a failed placement and can retry the same key after stock arrives",
+      "initialError": "AssertionError: expected [ { kind: 'order_created' }, …(1) ] to deeply equal [ { kind: 'created' } ]",
+      "classification": "test bug",
+      "resolution": "assert order_created plus stock_reserved"
+    },
+    {
+      "suite": "18-checkout-attempts.test.ts",
+      "test": "checkout attempt replay treats a different key as an intentional new order",
+      "initialError": "AssertionError: expected [ { kind: 'order_created' }, …(1) ] to deeply equal [ { kind: 'created' } ]",
+      "classification": "test bug",
+      "resolution": "assert order_created plus stock_reserved"
+    },
+    {
+      "suite": "18-checkout-attempts.test.ts",
+      "test": "checkout attempt replay returns the original price/name snapshot after catalogue and stock changes",
+      "initialError": "AssertionError: expected [ { kind: 'order_created' }, …(1) ] to deeply equal [ { kind: 'created' } ]",
+      "classification": "test bug",
+      "resolution": "assert order_created plus stock_reserved"
+    },
+    {
+      "suite": "18-checkout-attempts.test.ts",
+      "test": "checkout attempt replay rejects anonymous and all authenticated callers even with a known key/payload",
+      "initialError": "AssertionError: expected [ { kind: 'order_created' }, …(1) ] to deeply equal [ { kind: 'created' } ]",
+      "classification": "test bug",
+      "resolution": "assert order_created plus stock_reserved"
+    }
+  ]
+}

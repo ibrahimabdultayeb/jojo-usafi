@@ -1,0 +1,304 @@
+{
+  "token": "5a7bd8d0",
+  "sku": "QA03B-5A7BD8D0",
+  "results": [
+    {
+      "name": "Manager signed-in inventory access",
+      "status": "PASS",
+      "detail": "Real browser sign-in and product editor rendered"
+    },
+    {
+      "name": "Receipt +20: one row, Manager actor, reconciled balance",
+      "status": "PASS",
+      "detail": {
+        "stock": {
+          "on_hand": 20,
+          "reserved": 0,
+          "available": 20
+        },
+        "rows": [
+          {
+            "kind": "receipt",
+            "on_hand_delta": 20,
+            "reserved_delta": 0,
+            "on_hand_after": 20,
+            "reserved_after": 0,
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
+            "actor_type": "staff",
+            "reason": null,
+            "reference": "QA03B 5a7bd8d0",
+            "order_id": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stock count 18: delta -2, one row, correct actor",
+      "status": "PASS",
+      "detail": {
+        "stock": {
+          "on_hand": 18,
+          "reserved": 0,
+          "available": 18
+        },
+        "rows": [
+          {
+            "kind": "receipt",
+            "on_hand_delta": 20,
+            "reserved_delta": 0,
+            "on_hand_after": 20,
+            "reserved_after": 0,
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
+            "actor_type": "staff",
+            "reason": null,
+            "reference": "QA03B 5a7bd8d0",
+            "order_id": null
+          },
+          {
+            "kind": "stock_count",
+            "on_hand_delta": -2,
+            "reserved_delta": 0,
+            "on_hand_after": 18,
+            "reserved_after": 0,
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
+            "actor_type": "staff",
+            "reason": "Stock take",
+            "reference": null,
+            "order_id": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Damage count 5: delta -13, reason and actor preserved",
+      "status": "PASS",
+      "detail": {
+        "stock": {
+          "on_hand": 5,
+          "reserved": 0,
+          "available": 5
+        },
+        "rows": [
+          {
+            "kind": "receipt",
+            "on_hand_delta": 20,
+            "reserved_delta": 0,
+            "on_hand_after": 20,
+            "reserved_after": 0,
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
+            "actor_type": "staff",
+            "reason": null,
+            "reference": "QA03B 5a7bd8d0",
+            "order_id": null
+          },
+          {
+            "kind": "stock_count",
+            "on_hand_delta": -2,
+            "reserved_delta": 0,
+            "on_hand_after": 18,
+            "reserved_after": 0,
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
+            "actor_type": "staff",
+            "reason": "Stock take",
+            "reference": null,
+            "order_id": null
+          },
+          {
+            "kind": "stock_count",
+            "on_hand_delta": -13,
+            "reserved_delta": 0,
+            "on_hand_after": 5,
+            "reserved_after": 0,
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
+            "actor_type": "staff",
+            "reason": "Damaged or expired items removed",
+            "reference": null,
+            "order_id": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Low stock filter displays fixture at 5 units",
+      "status": "PASS",
+      "detail": {
+        "cards": 1,
+        "stock": {
+          "on_hand": 5,
+          "reserved": 0,
+          "available": 5
+        }
+      }
+    },
+    {
+      "name": "Keyed customer checkout + replay: one reservation of 2",
+      "status": "PASS",
+      "detail": {
+        "order": "f3ca6acf-1424-4300-bc60-82c47e841b79",
+        "stock": {
+          "on_hand": 5,
+          "reserved": 2,
+          "available": 3
+        },
+        "rows": [
+          {
+            "kind": "receipt",
+            "on_hand_delta": 20,
+            "reserved_delta": 0,
+            "on_hand_after": 20,
+            "reserved_after": 0,
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
+            "actor_type": "staff",
+            "reason": null,
+            "reference": "QA03B 5a7bd8d0",
+            "order_id": null
+          },
+          {
+            "kind": "stock_count",
+            "on_hand_delta": -2,
+            "reserved_delta": 0,
+            "on_hand_after": 18,
+            "reserved_after": 0,
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
+            "actor_type": "staff",
+            "reason": "Stock take",
+            "reference": null,
+            "order_id": null
+          },
+          {
+            "kind": "stock_count",
+            "on_hand_delta": -13,
+            "reserved_delta": 0,
+            "on_hand_after": 5,
+            "reserved_after": 0,
+            "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
+            "actor_type": "staff",
+            "reason": "Damaged or expired items removed",
+            "reference": null,
+            "order_id": null
+          },
+          {
+            "kind": "reservation",
+            "on_hand_delta": 0,
+            "reserved_delta": 2,
+            "on_hand_after": 5,
+            "reserved_after": 2,
+            "actor_admin_id": null,
+            "actor_type": "customer",
+            "reason": null,
+            "reference": null,
+            "order_id": "f3ca6acf-1424-4300-bc60-82c47e841b79"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Confirm, prepare and dispatch retain reservation without deduction",
+      "status": "BLOCKED",
+      "error": "BLOCKED: order detail cannot load; local schema lacks orders.staff_note"
+    },
+    {
+      "name": "Cash payment and fulfil: exactly one sale and payment",
+      "status": "BLOCKED",
+      "error": "BLOCKED: order detail unavailable; fulfil/payment not attempted"
+    },
+    {
+      "name": "Cancel second checkout: one reservation, one release, no deduction",
+      "status": "BLOCKED",
+      "error": "BLOCKED: order detail unavailable; second checkout/cancel not attempted"
+    },
+    {
+      "name": "Order staff denied inventory and product editor",
+      "status": "PASS",
+      "detail": "Signed-in Order staff denied inventory and product editing"
+    },
+    {
+      "name": "Order list loads for signed-in Order staff",
+      "status": "FAIL",
+      "error": "Order list displays error recovery instead of orders\n\n1 !== 0\n"
+    },
+    {
+      "name": "Manager denied Owner settings",
+      "status": "PASS",
+      "detail": "No save controls"
+    },
+    {
+      "name": "Signed-out inventory redirects to sign-in",
+      "status": "PASS",
+      "detail": "Protected route redirected"
+    },
+    {
+      "name": "Direct RPC stock denials: Order staff and anonymous; ledger unchanged",
+      "status": "PASS",
+      "detail": {
+        "attempts": 2,
+        "extraMovements": 0
+      }
+    }
+  ],
+  "productId": "67c86b3f-a783-4618-9110-cf3860aec7f6",
+  "actors": {
+    "manager": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
+    "order_staff": "d61e78b4-7230-46d6-8f4a-dc45cb040c9e"
+  },
+  "orders": [
+    "f3ca6acf-1424-4300-bc60-82c47e841b79"
+  ],
+  "final": {
+    "stock": {
+      "on_hand": 5,
+      "reserved": 2,
+      "available": 3
+    },
+    "rows": [
+      {
+        "kind": "receipt",
+        "on_hand_delta": 20,
+        "reserved_delta": 0,
+        "on_hand_after": 20,
+        "reserved_after": 0,
+        "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
+        "actor_type": "staff",
+        "reason": null,
+        "reference": "QA03B 5a7bd8d0",
+        "order_id": null
+      },
+      {
+        "kind": "stock_count",
+        "on_hand_delta": -2,
+        "reserved_delta": 0,
+        "on_hand_after": 18,
+        "reserved_after": 0,
+        "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
+        "actor_type": "staff",
+        "reason": "Stock take",
+        "reference": null,
+        "order_id": null
+      },
+      {
+        "kind": "stock_count",
+        "on_hand_delta": -13,
+        "reserved_delta": 0,
+        "on_hand_after": 5,
+        "reserved_after": 0,
+        "actor_admin_id": "eb091d3d-dd32-4235-8e5b-d6aebfd83de1",
+        "actor_type": "staff",
+        "reason": "Damaged or expired items removed",
+        "reference": null,
+        "order_id": null
+      },
+      {
+        "kind": "reservation",
+        "on_hand_delta": 0,
+        "reserved_delta": 2,
+        "on_hand_after": 5,
+        "reserved_after": 2,
+        "actor_admin_id": null,
+        "actor_type": "customer",
+        "reason": null,
+        "reference": null,
+        "order_id": "f3ca6acf-1424-4300-bc60-82c47e841b79"
+      }
+    ]
+  }
+}

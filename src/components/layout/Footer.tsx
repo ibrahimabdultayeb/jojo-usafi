@@ -54,6 +54,7 @@ export async function Footer({ locale }: { locale: Locale }) {
           <ul>
             <li>Dar es Salaam, Tanzania</li>
             <li><Link href={contact}>{t.footer.contactUs}</Link></li>
+            <li><Link href={`${contact}#returns`}>{t.returns.title}</Link></li>
           </ul>
           <MotionPreference label={copy.reduceMotion} />
         </div>

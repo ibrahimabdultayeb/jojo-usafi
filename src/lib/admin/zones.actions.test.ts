@@ -17,17 +17,18 @@ describe("delivery-zone write validation", () => {
     vi.mocked(authorize).mockResolvedValue({ok:true} as never);
   });
   it.each([2.5, -1, Number.NaN, 2_147_483_648])("rejects invalid fee %s before a database write", async feeTzs => {
-    expect((await saveZoneAction("zone", {...valid, feeTzs})).ok).toBe(false);
+    expect((await saveZoneAction("zone", {...valid, feeTzs}, "2026-12-10T10:00:00Z")).ok).toBe(false);
     expect(getServerSupabase).not.toHaveBeenCalled();
   });
   it("rejects fractional list positions before a database write", async () => {
-    expect((await saveZoneAction("zone", {...valid, sortPriority:1.5})).ok).toBe(false);
+    expect((await saveZoneAction("zone", {...valid, sortPriority:1.5}, "2026-12-10T10:00:00Z")).ok).toBe(false);
     expect(getServerSupabase).not.toHaveBeenCalled();
   });
   it("preserves a free fee and refreshes both public delivery lists", async () => {
-    const update = vi.fn().mockReturnValue({eq:vi.fn().mockResolvedValue({error:null})});
+    const q = { eq: vi.fn(), select: vi.fn().mockResolvedValue({data:[{id:"zone"}],error:null}) }; q.eq.mockReturnValue(q);
+    const update = vi.fn().mockReturnValue(q);
     vi.mocked(getServerSupabase).mockResolvedValue({from:vi.fn().mockReturnValue({update})} as never);
-    expect((await saveZoneAction("zone", {...valid, freeDelivery:true})).ok).toBe(true);
+    expect((await saveZoneAction("zone", {...valid, freeDelivery:true}, "2026-12-10T10:00:00Z")).ok).toBe(true);
     expect(update).toHaveBeenCalledWith(expect.objectContaining({fee_tzs:0,free_delivery:true}));
     expect(revalidatePath).toHaveBeenCalledWith("/contact");
     expect(revalidatePath).toHaveBeenCalledWith("/sw/contact");

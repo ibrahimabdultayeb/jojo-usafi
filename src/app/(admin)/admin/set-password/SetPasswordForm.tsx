@@ -1,7 +1,8 @@
 "use client";
 
+import { adoptPasswordLink, setPasswordForAccount, type PasswordAccount } from "@/lib/admin/password-account";
 import { PendingContent } from "@/components/ui/Loader";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "@/components/ui/LoadingLink";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 
@@ -39,76 +40,35 @@ const MINIMUM = 8;
 type Stage = "checking" | "ready" | "no-session" | "saving" | "done";
 
 export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean }) {
-  const [stage, setStage] = useState<Stage>(alreadySignedIn ? "ready" : "checking");
+  const [stage, setStage] = useState<Stage>("checking");
+  const inFlight = useRef(false);
+  const adoption = useRef<Promise<PasswordAccount | null> | null>(null);
+  const [account, setAccount] = useState<PasswordAccount | null>(null);
   const [password, setPassword] = useState("");
   const [again, setAgain] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (alreadySignedIn) return;
-
-    const supabase = getBrowserSupabase();
     let cancelled = false;
-
-    const settle = (found: boolean) => {
-      if (cancelled) return;
-      setStage(found ? "ready" : "no-session");
-    };
-
-    /** Take the tokens out of the address bar; history and screenshots keep it otherwise. */
-    const clearHash = () => window.history.replaceState(null, "", window.location.pathname);
-
-    async function adopt() {
-      // Already signed in — the `?code=` path came through the callback route.
-      const existing = await supabase.auth.getSession();
-      if (existing.data.session) return settle(true);
-
-      /*
-       * THE FRAGMENT, READ BY HAND, AND THIS IS NOT BELT AND BRACES.
-       *
-       * `@supabase/ssr` builds its browser client with `flowType: "pkce"`, and
-       * a PKCE client's own URL detection looks for `?code=` and ignores hash
-       * tokens entirely. An invitation has no PKCE verifier — the person
-       * accepting it is not the person who sent it — so Supabase delivers its
-       * session in the fragment, and nothing picks it up unless this does.
-       *
-       * This was found by driving a real browser through a real link, which is
-       * the only way it could have been: every server-side test passes while a
-       * person still lands on a page that says their link is broken.
-       */
-      const hash = window.location.hash.startsWith("#") ? window.location.hash.slice(1) : "";
-      const params = new URLSearchParams(hash);
-
-      // An expired or already-used link says so here rather than in the query.
-      if (params.get("error") || params.get("error_description")) {
-        clearHash();
-        return settle(false);
-      }
-
-      const accessToken = params.get("access_token");
-      const refreshToken = params.get("refresh_token");
-
-      if (accessToken && refreshToken) {
-        const { data, error } = await supabase.auth.setSession({
-          access_token: accessToken,
-          refresh_token: refreshToken,
-        });
-        clearHash();
-        return settle(Boolean(data.session) && !error);
-      }
-
-      settle(false);
+    // Reuse this promise across Strict Mode effect replay; never adopt twice.
+    if (!adoption.current) {
+      adoption.current = adoptPasswordLink(getBrowserSupabase().auth, window.location.hash)
+        .finally(() => window.history.replaceState(null, "", window.location.pathname));
     }
-
-    void adopt();
-
-    return () => {
-      cancelled = true;
-    };
+    void adoption.current.then(found => {
+      if (cancelled) return;
+      setAccount(found); setStage(found ? "ready" : "no-session");
+    }).catch(() => {
+      if (cancelled) return;
+      setError("Could not verify the link or switch accounts. Sign out and reopen the invitation.");
+      setStage("no-session");
+    });
+    return () => { cancelled = true; };
   }, [alreadySignedIn]);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
+    if (inFlight.current || !account) return;
     setError(null);
 
     if (password.length < MINIMUM) {
@@ -120,8 +80,10 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
       return;
     }
 
+    inFlight.current = true;
     setStage("saving");
-    const { error: failed } = await getBrowserSupabase().auth.updateUser({ password });
+    try {
+    const { error: failed } = await setPasswordForAccount(getBrowserSupabase().auth, account.id, password);
 
     if (failed) {
       setStage("ready");
@@ -133,7 +95,7 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
       return;
     }
 
-    setStage("done");
+    // Do not announce success before the refreshed session can be read.
 
     /*
      * A FULL PAGE LOAD, AND ONLY AFTER THE SESSION IS READABLE.
@@ -150,7 +112,14 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
      * browser makes a fresh request with the cookies it now has.
      */
     await getBrowserSupabase().auth.getSession();
+    setStage("done");
     window.setTimeout(() => window.location.assign("/admin"), 600);
+    } catch {
+      setStage("ready");
+      setError("The request could not finish. Your password may have been saved. Try signing in, or request a new link.");
+    } finally {
+      inFlight.current = false;
+    }
   }
 
   if (stage === "checking") {
@@ -164,7 +133,7 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
           role="alert"
           className="admin-auth-note admin-auth-warning"
         >
-          This link is not valid any more. It may have been used already, or it may have expired.
+          {error ?? "This link is not valid any more. It may have been used already, or it may have expired."}
         </p>
         <Link
           href="/admin/forgot-password"
@@ -189,6 +158,7 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
 
   return (
     <form onSubmit={submit} className="admin-auth-form">
+      {account && <p role="status" className="admin-auth-note">{account.switched ? "Signed out the previous account. " : ""}Changing the password for {account.email}.</p>}
       {error && (
         <p
           role="alert"
@@ -205,6 +175,7 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
         <input
           id="password"
           type="password"
+          disabled={stage === "saving"}
           autoComplete="new-password"
           required
           value={password}
@@ -223,6 +194,7 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
         </label>
         <input
           id="again"
+          disabled={stage === "saving"}
           type="password"
           autoComplete="new-password"
           required

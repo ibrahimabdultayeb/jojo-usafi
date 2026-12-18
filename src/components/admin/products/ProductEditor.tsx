@@ -55,6 +55,7 @@ const COUNT_REASONS = [
 export function ProductEditor({ product, role }: { product: AdminProduct; role: Role }) {
   const router = useRouter();
   const inFlight = useRef(false);
+  const version = useRef(product.updatedAt);
   const [pending, startTransition] = useTransition();
   const [workingKey, setWorkingKey] = useState("save");
 
@@ -101,6 +102,7 @@ export function ProductEditor({ product, role }: { product: AdminProduct; role: 
       }
       inFlight.current = false;
       if (result.ok) {
+        if (result.updatedAt) version.current = result.updatedAt;
         setSave("saved");
         onDone?.();
         router.refresh();
@@ -142,7 +144,7 @@ export function ProductEditor({ product, role }: { product: AdminProduct; role: 
       lifecycle: lifecycle as ProductPatch["lifecycle"],
       ...overrides,
     };
-    run(() => saveProductAction(product.id, patch), () => {
+    run(() => saveProductAction(product.id, patch, version.current), () => {
       setVisible(patch.storefrontVisible); setFeatured(patch.featured);
       setBestSeller(patch.bestSeller); setLifecycle(patch.lifecycle);
       setPrice(String(patch.priceTzs)); setOfferPrice(patch.offerPriceTzs === null ? "" : String(patch.offerPriceTzs));
@@ -403,13 +405,11 @@ export function ProductEditor({ product, role }: { product: AdminProduct; role: 
         </div>
 
         {/*
-          Where the truth is, stated plainly. There is no Google Sheet write-back
-          yet, so the screen says so rather than showing a reassuring "Synced".
+          Only the sync workspace can report whether a Sheet run completed.
         */}
         <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-xs font-medium text-slate-500">
           <Icon name="shield" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
-          Saved straight to the shop, and the website updates immediately. Product sheet sync: not
-          connected yet.
+          Saved straight to the shop, and the website updates immediately. Review catalogue sync status and disagreements under More → Catalogue sync.
         </p>
       </Card>
 
@@ -421,14 +421,13 @@ export function ProductEditor({ product, role }: { product: AdminProduct; role: 
         </summary>
         <Card className="mt-2 space-y-4 p-4">
           <p className="rounded-xl bg-slate-50 p-3 text-xs font-medium text-slate-500">
-            These come from the product sheet and are read-only here. They become editable when
-            sheet syncing is switched on.
+            These fields are read-only here. Edit the Product Master and review the changes in Catalogue sync.
           </p>
 
           <Field label="Product name">
             <input defaultValue={product.name} className={inputClass} readOnly />
           </Field>
-          <Field label="Description" hint="The product sheet has no description for this product yet.">
+          <Field label="Description" hint="Descriptions are managed through Catalogue sync; this editor does not load them.">
             <textarea
               defaultValue={product.description}
               rows={3}

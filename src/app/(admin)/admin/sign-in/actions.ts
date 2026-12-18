@@ -59,6 +59,7 @@ export async function signInAction(
 /** Sign out and come back to the sign-in screen. */
 export async function signOutAction(): Promise<void> {
   const supabase = await getServerSupabase();
-  await supabase.auth.signOut();
+  const { error } = await supabase.auth.signOut();
+  if (error) throw new Error("Could not sign out. Please try again.");
   redirect("/admin/sign-in");
 }

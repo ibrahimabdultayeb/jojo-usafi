@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-12-14T13:20:40.743Z",
+  "orderId": "92a6ebda-93c1-480a-9f5e-d93f9b78bca3",
+  "actor": "375ba465-cd5f-40e3-82eb-640fb5d91a8b",
+  "status": "PASS",
+  "httpStatus": 307,
+  "redirectPath": "/admin/sign-in",
+  "unauthorizedWrites": 0
+}

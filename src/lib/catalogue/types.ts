@@ -104,6 +104,7 @@ export interface Product {
   lowStockThreshold: number;
   /** Blank for 200 of 201 master rows. Never invented. */
   description: string;
+  descriptions?: { en?: string | null; sw?: string | null };
   badges: ProductBadge[];
   inStock: boolean;
   bestSeller: boolean;

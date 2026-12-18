@@ -165,6 +165,13 @@ diff; combined gates green after every merge (typecheck, lint, `npm test`,
   homepage section; the dead "Best sellers" / "Category product rows" switches are
   gone; product shelf follows the Featured switch alone; "Best sellers first" sort
   label (EN). Public homepage order verified unchanged in EN+SW.
+- ADM-01/02 (10 Dec): Backend mapped 135 admin workflows (docs/qa/ADM-01/WORKFLOWS.md:
+  40 OK / 2 BROKEN / 15 RISK / 78 NEEDS-LIVE-TEST) + offline fixes (694→712 tests). Migration
+  `20261210100000_sheet_conflict_resolve_atomic` (Sheet-conflict choices atomic) — Lead fixed
+  audit actor_type 'admin'→'staff' (live enum actor_type = customer|staff|system|sync), APPLIED
+  to dev, verified (postgres owner, SECDEF, search_path='', EXECUTE authenticated only),
+  recorded. Live signed-in acceptance pending: Owner choosing A (Docker local DB) / B (look-only
+  account on dev). Read-only schema snapshot: docs/qa/ADM-01/live-schema.json.
 - MODEL POLICY (Owner, 10 Dec — replaces the 9 Dec "all Opus" rule; Claude limits kept
   running out): pick per task via send_task model/effort. Haiku 5.5 + low = mechanical
   re-runs/tidying; Sonnet 5.5 + medium = normal build/fix/review; Opus only for genuinely
@@ -253,3 +260,45 @@ Backend branch: BE-11 b94132b followed by BE-12 optional DESCRIPTION SW support.
 Offline evidence: typecheck/lint, 617 tests and static schema check passed.
 No live writes, SQL execution or storefront wiring. See
 [BE-12 handoff](../docs/qa/BE-12-report.md) for scope, limits and review next steps.
+
+## PRODUCTION LAUNCH — 15 December 2026
+
+- Owner chose to PROMOTE the existing Supabase project (`dyjhacbbedytcstxxjzl`) to production after a launch reset:
+  deleted all orders (12), order items/events, customers (8), checkout attempts and inventory_movements (233);
+  every inventory row set to on_hand 0 / reserved 0 (ledger matches); dropped the `jojo_qa` schema and `qa_*` functions
+  and triggers; deleted the QA/fixture auth logins and the `qa-mutation-leases` bucket. Kept: catalogue (201 products),
+  190 description rows, 95 images, settings, audit/sync history, 3 resolved conflicts, deactivated old fixture staff rows
+  (audit is append-only so they cannot be deleted).
+- Code: `src/lib/environment.ts` no longer refuses this project in production (previews are still barred from APP_ENV=production).
+- Vercel: production env now has the Supabase, Sheet and service-role settings plus `APP_ENV=production` and
+  `NEXT_PUBLIC_SITE_URL=https://jojo-usafi.vercel.app`; Vercel login wall switched to previews only.
+  Production deployment `dpl_3YeWrcr1tNaJwgbMuVtDfDzCaXbv` (commit 8e2d23a) is LIVE at https://jojo-usafi.vercel.app
+  (English at the root, Swahili under /sw). Robots allow indexing; sitemap OK.
+- Admin accounts: ibrahimtmlp@gmail.com (Owner), mushu.tn@gmail.com (Owner), iabdultayeb@gmail.com (Owner),
+  ibrahimtmlp+jojo-admin@gmail.com (Order staff). Passwords were shared in chat — change them.
+- STILL PLACEHOLDER: delivery zones/fees (Upanga, Mikocheni, Masaki, Kariakoo — dev fixtures), shop phone/WhatsApp/email/address,
+  opening stock (all 0), Sheet `DESCRIPTION` / `DESCRIPTION SW` columns (fill from docs/content/descriptions-final.csv).
+
+## QA-03a isolated local database — 10 December 2026
+Owner-authorised Docker route completed in granular/jojo-qa-902893; tested runner 74c9255.
+Local PostgreSQL 17 applied all 25 migrations; 18 DB suites / 325 tests PASS, zero failures.
+Two external Sheet suites and one deferred cutover case remain skipped (4 tests total).
+Shared dev was not accessed. Shared gates remain unchanged; local runners scrub Vault credentials and pin loopback/Docker.
+Local stack left running on 127.0.0.1 ports 54321-54324 and 54327 with disposable catalogue/staff/order fixtures.
+No app/migration changes or reproduced app/DB bugs after local setup and test fixes. Next: local admin browser E2E.
+Commands, evidence and Windows Vector limitation: [QA-03a report](../docs/qa/LOCAL-DB/REPORT.md).
+
+## BE-15 checkpoint - 14 December 2026
+
+Approved EN/SW descriptions wired through the public catalogue, ProductView/cards and SEO.
+One-off loader authored but not run; existing product_content locale rows need no new
+migration. All five requested offline gates pass (774 tests). See
+[BE-15 report](../docs/qa/BE-15/REPORT.md) for exact EN three-way sync and SW blank-cell
+rules. No hosted access or deployment; Lead must reconcile Sheet/data before rollout.
+
+## BE-16 checkpoint - 14 December 2026
+
+Owner-authenticated zero-opening-stock script authored through jojo_count_stock only.
+Reserved stock is skipped; unsupported locations and existing ledger drift are blockers.
+Typecheck/lint and 792 offline tests pass; no real database execution. Lead commands
+and limitations: [BE-16 report](../docs/qa/BE-16/REPORT.md).

@@ -171,6 +171,17 @@ export const sw: Dictionary = {
     delivering: "Tunafikisha katika {area}",
   },
 
+  returns: {
+    title: "Kurudisha bidhaa na kurejeshewa pesa",
+    damaged:
+      "Bidhaa isiyofunguliwa wala kutumika ikifika imeharibika au si uliyoagiza, liambie duka ndani ya saa 24 baada ya kuletewa. Tutakubadilishia bidhaa hiyo au kukurejeshea pesa zake.",
+    opened:
+      "Hatupokei bidhaa za usafi zilizofunguliwa au kutumika, isipokuwa zikiwa na hitilafu.",
+    confirm: "Duka litakuthibitishia kwa simu au WhatsApp.",
+    refundWay: "Pesa hurejeshwa kwa njia ile ile uliyolipa.",
+    contact: "Kuripoti tatizo, wasiliana na duka kwa kutumia mawasiliano yaliyo kwenye tovuti hii.",
+  },
+
   shop: {
     breadcrumbHome: "Mwanzo",
     breadcrumbShop: "Bidhaa",

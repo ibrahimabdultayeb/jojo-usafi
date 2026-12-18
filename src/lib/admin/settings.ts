@@ -54,12 +54,14 @@ export interface ReservationSettings {
 }
 
 export interface ShopSettings {
+  updatedAt?: string;
   website: WebsiteContent;
   business: BusinessSettings;
   reservation: ReservationSettings;
 }
 
 const SELECT = `
+  updated_at,
   announcement_en, announcement_sw, show_announcement,
   hero_heading_en, hero_heading_sw, hero_sub_en, hero_sub_sw,
   hero_cta_label_en, hero_cta_label_sw, hero_cta_href,
@@ -71,33 +73,14 @@ const SELECT = `
   reservation_warning_minutes, reservation_expiry_minutes
 `;
 
-/** Sensible shape when the row cannot be read at all. Never invented content. */
-const EMPTY: ShopSettings = {
-  website: {
-    announcementEn: null, announcementSw: null, showAnnouncement: true,
-    heroHeadingEn: null, heroHeadingSw: null,
-    heroSubEn: null, heroSubSw: null,
-    heroCtaLabelEn: null, heroCtaLabelSw: null, heroCtaHref: null,
-    promoBannerEn: null, promoBannerSw: null, promoBannerVisible: false,
-    showCategories: true, showBestSellers: true, showFeatured: true,
-    showCategoryGrids: true, showTrust: true, showDeliveryBanner: true,
-    showBrands: true, showHowItWorks: true,
-    categoryOrder: null,
-  },
-  business: {
-    whatsappE164: null, phoneE164: null, contactEmail: null,
-    addressLine: null, logoMediaId: null,
-  },
-  reservation: { warningMinutes: null, expiryMinutes: null },
-};
-
 export async function getShopSettings(): Promise<ShopSettings> {
   const supabase = await getServerSupabase();
   const { data, error } = await supabase.from("shop_settings").select(SELECT).eq("id", true).maybeSingle();
 
-  if (error || !data) return EMPTY;
+  if (error || !data) throw new Error("Could not load shop settings. Please try again.");
 
   return {
+    updatedAt: data.updated_at,
     website: {
       announcementEn: data.announcement_en,
       announcementSw: data.announcement_sw,

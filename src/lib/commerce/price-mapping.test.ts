@@ -1,8 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getCatalogue } from "@/lib/catalogue/queries";
 import { productOfferFields } from "./price";
 
-const fixture = vi.hoisted(() => ({ offer: null as number | null, stock: 5 }));
+const fixture = vi.hoisted(() => ({ offer: null as number | null, stock: 5, contentError: false, content: [] as { product_id: string; locale: string; description: string | null }[] }));
 vi.mock("next/cache", () => ({ unstable_cache: (fn: unknown) => fn }));
 vi.mock("@/lib/supabase/public", () => ({
   publicStorageUrl: () => "https://fixture.invalid/image.webp",
@@ -13,12 +13,12 @@ vi.mock("@/lib/supabase/public", () => ({
         brand_id: "fixture-brand", category_id: "fixture-category", family_id: "fixture-family",
         display_name: "CAT-01 isolated fixture", price_tzs: 10000, offer_price_tzs: fixture.offer,
         available: fixture.stock, in_stock: fixture.stock > 0, image_path: null,
-      }] : table === "brands" ? [{
+      }] : table === "product_content" ? fixture.content : table === "brands" ? [{
         id: "fixture-brand", slug: "fixture-brand", name: "Fixture brand",
       }] : [{ id: "fixture-category", slug: "fixture-category", name: "Fixture category" }];
-      const result = Promise.resolve({ data, error: null });
+      const result = Promise.resolve({ data, error: table === "product_content" && fixture.contentError ? { message: "fixture failure" } : null });
       const query = {
-        select: () => query, eq: () => query, order: () => query,
+        select: () => query, in: () => query, eq: () => query, order: () => query,
         then: result.then.bind(result),
       };
       return query;
@@ -49,5 +49,27 @@ describe("actual catalogue mapping feeds storefront/cart and SEO one price", () 
     expect(seo.basePriceTzs).toBe(10000);
     expect(seo.onOffer).toBe(offer !== null);
     expect(seo.availability).toBe(stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock");
+  });
+});
+
+beforeEach(() => { fixture.content = []; fixture.contentError = false; });
+describe("BE-15 actual public catalogue mapping", () => {
+  it("maps descriptions by product and locale without replacing the English product name", async () => {
+    fixture.content = [
+      { product_id: "fixture-product", locale: "en", description: "English description" },
+      { product_id: "fixture-product", locale: "sw", description: "Kiswahili description" },
+      { product_id: "other-product", locale: "en", description: "Not this SKU" },
+    ];
+    const product = (await getCatalogue()).products[0];
+    expect(product.descriptions).toEqual({ en: "English description", sw: "Kiswahili description" });
+    expect(product.family).toBe("CAT-01 isolated fixture");
+    expect(product).not.toHaveProperty("usage_notes");
+  });
+  it("missing content remains genuinely empty", async () => {
+    expect((await getCatalogue()).products[0].descriptions).toEqual({});
+  });
+  it("a failed content read rejects instead of pretending descriptions are empty", async () => {
+    fixture.contentError = true;
+    await expect(getCatalogue()).rejects.toThrow("Could not read product descriptions");
   });
 });

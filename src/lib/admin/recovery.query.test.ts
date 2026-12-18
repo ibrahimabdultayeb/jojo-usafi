@@ -8,6 +8,7 @@ function database(results: Record<string, { data: unknown; error: unknown }>) {
   vi.mocked(getServerSupabase).mockResolvedValue({ from: (table: string) => {
     const response = results[table] ?? {data: [], error: null};
     const query = {
+      range: () => Promise.resolve({...response,count:Array.isArray(response.data)?response.data.length:0}),
       select: () => query,
       order: () => query,
       limit: () => query,

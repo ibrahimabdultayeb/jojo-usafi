@@ -17,6 +17,7 @@ import {
 import { badgeLabel } from "@/lib/catalogue/labels";
 import { formatAmount } from "@/lib/format";
 import { fill, getDictionary, localePath, type Locale } from "@/lib/i18n";
+import { resolveLocalised } from "@/lib/i18n/content";
 import { site } from "@/lib/site";
 
 export async function ProductView({ locale, slug }: { locale: Locale; slug: string }) {
@@ -33,6 +34,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
   const category = categories.find((c) => c.id === product.categoryId);
   const shop = localePath(locale, "/shop");
   const name = productName(product);
+  const description = resolveLocalised(product.descriptions ?? {}, locale);
   const altFor = (p: typeof product) =>
     fill(t.product.photoAlt, {
       name: [brand?.name, productName(p)].filter(Boolean).join(" "),
@@ -119,11 +121,10 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
               {name}
             </h1>
 
-            {/* The Product Master holds a description for 1 of 201 rows. Where
-                there is none, nothing is written in its place. */}
-            {product.description && (
-              <p className="mt-4 text-base leading-relaxed font-medium text-slate-600 md:text-lg">
-                {product.description}
+
+            {description && (
+              <p lang={description.locale} className="mt-4 text-base leading-relaxed font-medium text-slate-600 md:text-lg">
+                {description.text}
               </p>
             )}
 

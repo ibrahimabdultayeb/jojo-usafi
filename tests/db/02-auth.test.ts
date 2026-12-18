@@ -222,7 +222,13 @@ describe("there must always be an Owner", () => {
    * even inside a transaction, and never invoke the linked CLI from this test.
    * This is an explicit failure, not a skip or a passing placeholder.
    */
-  it("BLOCKED: last-Owner demotion/deactivation/deletion needs QA verified isolated executor", () => {
+  it("last-Owner demotion/deactivation/deletion requires an isolated executor", async () => {
+    if (process.env.QA_DB_LOCAL === "1") {
+      const { localSql } = await import("../../scripts/lib/local-db-sql.mjs");
+      const { readFileSync } = await import("node:fs");
+      expect(localSql(readFileSync(new URL("./local-last-owner.sql", import.meta.url), "utf8"))).toContain("ROLLBACK");
+      return;
+    }
     throw new Error(
       "BLOCKED: QA-01 verified transaction executor and isolated Owner fixtures are unavailable; no SQL executed",
     );

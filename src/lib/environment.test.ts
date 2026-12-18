@@ -12,11 +12,15 @@ describe("production environment", () => {
     expect(() => validateProductionEnvironment({ APP_ENV: "staging" })).not.toThrow();
   });
 
-  it("requires a separate production Supabase project", () => {
+  it("allows the promoted project (launch-reset 15 Dec 2026) but still needs HTTPS", () => {
     expect(() => validateProductionEnvironment({
       ...production,
-      NEXT_PUBLIC_SUPABASE_URL: "https://dyjhacbbedytcstxxjzl.supabase.co/",
-    })).toThrow(/own Supabase project/);
+      NEXT_PUBLIC_SUPABASE_URL: "https://dyjhacbbedytcstxxjzl.supabase.co",
+    })).not.toThrow();
+    expect(() => validateProductionEnvironment({
+      ...production,
+      NEXT_PUBLIC_SUPABASE_URL: "http://dyjhacbbedytcstxxjzl.supabase.co",
+    })).toThrow(/HTTPS/);
   });
 
   it("keeps Vercel previews in staging mode", () => {

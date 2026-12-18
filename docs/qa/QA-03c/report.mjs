@@ -1,0 +1,65 @@
+import {readFileSync,writeFileSync,readdirSync,statSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const root='docs/qa/QA-03c/',r=JSON.parse(readFileSync(root+'results.json','utf8')),f=JSON.parse(readFileSync(root+'final-check.json','utf8'));
+assert.equal(f.status,'PASS');assert(!r.fatal);
+const counts=Object.fromEntries(['PASS','FAIL','BLOCKED'].map(status=>[status,r.results.filter(x=>x.status===status).length]));
+const screenshots=readdirSync(root).filter(x=>x.endsWith('.jpg')),bytes=screenshots.reduce((n,x)=>n+statSync(root+x).size,0);assert(bytes<3000000);
+const lines=[
+'# QA-03c - local lifecycle and private staff notes',
+'',
+'Verified 14 December 2026. **'+counts.PASS+' PASS, '+counts.FAIL+' FAIL, '+counts.BLOCKED+' BLOCKED** across '+r.results.length+' scenarios. The QA-03b order-page failure and all three blocked groups are resolved on this candidate.',
+'',
+'## Candidate and safety',
+'',
+'- Merged setup/granular-workspace-2026-12-09 to 44117e9. Early checkpoints: b0071dd (scope) and 5f60e5f (runner). Application source was not changed by this QA task.',
+'- Local stack healthy at 127.0.0.1:54321 (API), 54322 (database). All 26 migration versions match this worktree; ADM-04 private-note columns, RLS and four policies match. No schema mismatch observed in these checks, so no reset or new test:db:local baseline run was needed or claimed.',
+'- No hosted Supabase, Vault credentials, Sheets, deploys or schema writes. Local credentials supplied only by sanitized Supabase CLI status. HTTP clients and browser routes reject nonlocal targets; Next uses the existing local-only fetch guard.',
+'- Port 3003 was already served by this same worktree. An attempted duplicate launch returned EADDRINUSE; process inspection confirmed the existing worktree server, which was reused with Next hot reload.',
+'- Chromium at 1440 x 1000, reduced motion, English. Real browser form sign-in and checkout; SKU-only cart fixture seeded in localStorage. Unique synthetic local customer phone, staff accounts and product. Price, image and delivery zone came from existing local fixtures.',
+'',
+'## Results',
+'',
+'| Scenario | Status |',
+'| --- | --- |',
+...r.results.map(x=>'| '+x.name+' | '+x.status+' |'),
+'',
+'## Exactly-once and ledger evidence',
+'',
+'- Two customer orders created through keyed checkout, each exact checkout request replayed once. Exactly two reservation rows total: +2 and +1 units.',
+'- First order: confirm -> prepare -> dispatch retained on hand 5, reserved 2, available 3 at each stage. Cash fulfilment produced exactly one sale (-2 on hand, -2 reserved), one payment event, paid/cash state and the correct Manager actor.',
+'- Second order: cancellation produced exactly one reservation release (-1 reserved), no stock deduction, cancelled/unpaid state and the correct Manager actor.',
+'- Captured completion and cancellation browser server-action requests were each repeated once with the authorized session. Both returned success; complete ledger snapshots and order-event IDs remained unchanged: zero duplicate movements, payments or events.',
+'- Final inventory: **3 on hand, 0 reserved, 3 available**. Seven movement rows: receipt +20, stock count -2, damage count -13, reservation +2, sale -2/-2, reservation +1, release -1. Sums reconcile to both inventory balances.',
+'- Final direct verification: '+f.payments+' payment event; '+f.movementCounts.sale+' sale; '+f.movementCounts.reservation_release+' cancellation release; '+f.privateNotes+' retained private-note rows after clear.',
+'- Fixture SKU '+r.sku+'; product '+r.productId+'. Order IDs and final states are in final-check.json; full actor/delta evidence is in results.json.',
+'',
+'## Private staff-note evidence',
+'',
+'- Manager added a note in the browser; reload showed it and updated_by matched the Manager Auth user.',
+'- Order staff read and edited it in the browser; reload showed the edit and updated_by matched the staff Auth user.',
+'- A stale browser edit was refused, preserving the draft and the newer stored note.',
+'- A signed-in customer could read their own order but received no staff_note property and no private-note text. Private-table read returned no rows, forged insert was refused, and anonymous private-table read was denied.',
+'- Signed-out replay was stopped by middleware with HTTP 307 to /admin/sign-in; the private row was unchanged. This is middleware denial evidence, not a claim of direct authorize() execution.',
+'- Cancelling an edit preserved the stored value. Clearing through the UI deleted the private row; reload showed No staff note yet.',
+'',
+'## Findings and test corrections',
+'',
+'No new application bug reproduced. QA03B-01 is resolved: the merged app reads the new private-note relation, and both order list and detail render.',
+'',
+'Initial run: 21 PASS, 1 test-harness FAIL, 0 BLOCKED (initial-results.json). The signed-out replay helper followed the middleware redirect and then compared an origin-rejection HTTP 500 to an expected action response. The corrected focused test disables redirect-following, verifies the actual 307/sign-in boundary and asserts unchanged note data. denial-recheck.json records its PASS; results.json combines those 21 original passes and that focused recheck. The two runs are not counted twice.',
+'',
+'The first completion screenshot caught the streamed loading screen despite successful database assertions. final-check.mjs recaptured completed/cancelled/list screenshots after visible headings and status checks. No lifecycle writes were repeated for those screenshots.',
+'',
+'## Files, checks and handoff',
+'',
+'- Evidence: [results.json](results.json), [preflight.json](preflight.json), [denial-recheck.json](denial-recheck.json), [final-check.json](final-check.json). Reproducible runners are alongside them.',
+'- '+screenshots.length+' small JPEGs total '+bytes+' bytes (under 3 MB): '+screenshots.map(x=>'['+x+']('+x+')').join(', ')+'.',
+'- Node syntax checks for added/updated QA scripts and git diff --check passed. No new app build, unit-test suite, typecheck or lint claim; no app source changed.',
+'- Local fixture data retained for inspection. Note-probe rows were cleared through the UI. Browser contexts closed; existing development server and local stack remain running. No broad cleanup.',
+'- Limitations: local acceptance only, not production release approval. No new multi-width, Kiswahili, keyboard-only, digital-payment, refund or delivery-failure/writeoff coverage.',
+'- Next useful action: lead integrates these QA artifacts and uses the passing local lifecycle/private-note evidence in the current launch checklist. The wider launch gates still apply.',
+''
+];
+writeFileSync(root+'REPORT.md',lines.join('\n'));
+writeFileSync(root+'summary.json',JSON.stringify({counts,screenshotBytes:bytes,stock:f.stock,orders:f.orders},null,2));
+console.log(JSON.stringify({counts,screenshotBytes:bytes}));

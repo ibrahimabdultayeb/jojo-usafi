@@ -1,0 +1,37 @@
+import {createClient} from '@supabase/supabase-js';
+import {chromium} from 'playwright';
+import {randomUUID} from 'node:crypto';
+import {readFileSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {localStatusEnvironment,localFetch} from '../../../scripts/lib/local-db-environment.mjs';
+import {assertLocalContainers} from '../../../scripts/lib/local-db-containers.mjs';
+const env=localStatusEnvironment();assertLocalContainers(env);Object.assign(process.env,env);
+const db=createClient(env.NEXT_PUBLIC_SUPABASE_URL,env.SUPABASE_SERVICE_ROLE_KEY,{global:{fetch:localFetch()},auth:{persistSession:false}});
+const ok=async q=>{const r=await q;if(r.error)throw Error(r.error.message);return r.data;};
+const results=JSON.parse(readFileSync('docs/qa/QA-03c/results.json','utf8')),orderId=results.orders[0],password=randomUUID()+randomUUID();
+const email='qa03c-denial-'+randomUUID().slice(0,8)+'@jojo-usafi.test';
+const user=await ok(db.auth.admin.createUser({email,password,email_confirm:true}));
+const actor=await ok(db.from('admin_profiles').insert({auth_user_id:user.user.id,email,role:'manager',full_name:'LOCAL QA03C denial verification',active:true}).select('id').single());
+const browser=await chromium.launch({headless:true});
+let evidence={checkedAt:new Date().toISOString(),orderId,actor:actor.id};
+try{
+const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
+await context.route('**/*',r=>['127.0.0.1','localhost'].includes(new URL(r.request().url()).hostname)?r.continue():r.abort());
+const p=await context.newPage();p.setDefaultTimeout(20000);
+await p.goto('http://127.0.0.1:3003/admin/sign-in',{waitUntil:'networkidle'});
+await p.getByLabel('Email address',{exact:true}).fill(email);await p.getByLabel('Password',{exact:true}).fill(password);await p.getByRole('button',{name:'Open your workspace'}).click();await p.waitForURL(u=>!u.pathname.includes('sign-in'));
+await p.goto('http://127.0.0.1:3003/admin/orders/'+orderId,{waitUntil:'networkidle'});
+const previous=await ok(db.from('order_staff_notes').select('*').eq('order_id',orderId).maybeSingle());assert.equal(previous,null);
+let request;
+p.on('request',r=>{if(r.method()==='POST'&&r.headers()['next-action'])request={url:r.url(),headers:r.headers(),body:r.postData()};});
+await p.getByRole('button',{name:'Add note',exact:true}).click();await p.getByLabel('Staff note',{exact:false}).fill('LOCAL QA03C denial probe');await p.getByRole('button',{name:'Save note',exact:true}).click();await p.getByText('Staff note saved.',{exact:true}).waitFor();
+const note=await ok(db.from('order_staff_notes').select('*').eq('order_id',orderId).single());assert(request);
+const guest=await browser.newContext();const headers={...request.headers};delete headers.cookie;
+const response=await guest.request.post(request.url,{headers,data:request.body,maxRedirects:0});
+assert.equal(response.status(),307);assert.match(response.headers().location,/\/admin\/sign-in/);
+assert.deepEqual(await ok(db.from('order_staff_notes').select('*').eq('order_id',orderId).single()),note);
+evidence={...evidence,status:'PASS',httpStatus:307,redirectPath:new URL(response.headers().location).pathname,unauthorizedWrites:0};
+await p.reload({waitUntil:'networkidle'});await p.getByRole('button',{name:'Edit note',exact:true}).click();await p.getByLabel('Staff note',{exact:false}).fill('');await p.getByRole('button',{name:'Save note',exact:true}).click();await p.getByText('No staff note yet.',{exact:true}).waitFor();assert.equal(await ok(db.from('order_staff_notes').select('*').eq('order_id',orderId).maybeSingle()),null);
+const target=results.results.find(r=>r.name==='Signed-out replay of note server action refused');assert(target);target.status='PASS';target.detail=evidence;delete target.error;
+results.focusedRecheckAt=evidence.checkedAt;writeFileSync('docs/qa/QA-03c/results.json',JSON.stringify(results,null,2));
+}catch(error){evidence={...evidence,status:'FAIL',error:error.message};process.exitCode=1;}finally{await browser.close();writeFileSync('docs/qa/QA-03c/denial-recheck.json',JSON.stringify(evidence,null,2));console.log(JSON.stringify(evidence));}

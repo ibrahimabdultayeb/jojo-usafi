@@ -1,0 +1,53 @@
+{
+  "codeCommit": "74c9255f8c0d0d6b502bf0fb6e678cdef5a072b4",
+  "gates": [
+    {
+      "command": "node --check scripts/lib/local-db-bind.mjs",
+      "exit": 0
+    },
+    {
+      "command": "node --check scripts/lib/local-db-catalogue.mjs",
+      "exit": 0
+    },
+    {
+      "command": "node --check scripts/lib/local-db-containers.mjs",
+      "exit": 0
+    },
+    {
+      "command": "node --check scripts/lib/local-db-environment.mjs",
+      "exit": 0
+    },
+    {
+      "command": "node --check scripts/lib/local-db-gate.mjs",
+      "exit": 0
+    },
+    {
+      "command": "node --check scripts/lib/local-db-gateway-files.mjs",
+      "exit": 0
+    },
+    {
+      "command": "node --check scripts/lib/local-db-sql.mjs",
+      "exit": 0
+    },
+    {
+      "command": "node --check scripts/lib/local-db-stack.mjs",
+      "exit": 0
+    },
+    {
+      "command": "eslint (same installed CLI as npx eslint)",
+      "exit": 0
+    },
+    {
+      "command": "node --test tests/qa/*.test.mjs",
+      "exit": 0
+    },
+    {
+      "command": "tsc --noEmit",
+      "exit": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0
+    }
+  ]
+}

@@ -110,6 +110,14 @@ export async function ContactView({ locale }: { locale: Locale }) {
             {reach.addressLine}
           </p>
         </section>
+
+        <section id="returns" className="scroll-target mt-8 rounded-3xl border border-slate-200 bg-white p-6 md:p-8">
+          <h2 className="font-display text-xl font-bold text-slate-900 md:text-2xl">{t.returns.title}</h2>
+          <p className="mt-2 text-sm leading-relaxed font-medium text-slate-600">{t.returns.damaged}</p>
+          <p className="mt-2 text-sm leading-relaxed font-medium text-slate-600">{t.returns.opened}</p>
+          <p className="mt-2 text-sm leading-relaxed font-medium text-slate-600">{t.returns.confirm} {t.returns.refundWay}</p>
+          <p className="mt-2 text-sm leading-relaxed font-medium text-slate-600">{t.returns.contact}</p>
+        </section>
       </div>
     </div>
   );

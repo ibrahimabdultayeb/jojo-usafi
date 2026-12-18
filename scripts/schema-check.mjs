@@ -373,7 +373,35 @@ if (!contractTablesBlock) {
   }
 }
 
+// ADM-02 pending migration contract: offline authoring, not proof of application.
+const atomicSql = readFileSync(join(MIGRATIONS_DIR, "20261210100000_sheet_conflict_resolve_atomic.sql"), "utf8");
+for (const expected of [
+  "p_conflict_id uuid", "p_choice text", "p_expected_value jsonb",
+  "security definer", "set search_path = ''",
+  "revoke execute on function public.jojo_resolve_sheet_conflict(uuid, text, jsonb) from public, anon, service_role;",
+  "grant execute on function public.jojo_resolve_sheet_conflict(uuid, text, jsonb) to authenticated;",
+]) if (!atomicSql.includes(expected)) fail("ADM-02", "missing pending contract: " + expected);
+const atomicTypes = readFileSync(join(ROOT, "src/lib/supabase/database.types.ts"), "utf8");
+if (!/jojo_resolve_sheet_conflict: \{\s*Args: \{ p_conflict_id: string; p_choice: string; p_expected_value: Json \}\s*Returns: Json/.test(atomicTypes))
+  fail("ADM-02", "authored RPC type does not match pending migration");
+notes.push("ADM-02 atomic RPC checked as PENDING; regenerate database types after applying");
+
 /* ------------------------------------------------------------------ report */
+
+// ADM-04 private note boundary (static evidence; runtime tests enforce RLS).
+const privateNotesSql = sqlByFile.get("20261210142147_order_staff_notes_private.sql");
+for (const expected of [
+  "char_length(note) <= 2000",
+  "revoke all on public.order_staff_notes from public, anon, authenticated",
+  "alter table public.orders drop column staff_note",
+  "execute function public.jojo_set_updated_at()",
+]) {
+  if (!privateNotesSql?.includes(expected)) fail("ADM-04", "Missing private note contract: " + expected);
+}
+if (/\bstaff_note\??:/.test(contract)) fail("ADM-04", "orders.staff_note remains in application types");
+for (const operation of ["select", "insert", "update", "delete"]) {
+  if (!privateNotesSql?.includes("for " + operation + " to authenticated")) fail("ADM-04", "Missing staff policy: " + operation);
+}
 
 function groupBy(items, key) {
   return items.reduce((acc, item) => {

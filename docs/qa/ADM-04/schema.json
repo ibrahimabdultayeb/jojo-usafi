@@ -1,0 +1,73 @@
+{
+  "captured_from": "private local PostgreSQL 127.0.0.1:54322",
+  "migration": "20261210142147",
+  "tables": [
+    {
+      "table": "order_staff_notes",
+      "columns": [
+        "order_id",
+        "note",
+        "updated_at",
+        "updated_by"
+      ],
+      "authenticated_table_privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "rls_enabled": true,
+      "anon_select": false
+    },
+    {
+      "table": "orders",
+      "columns": [
+        "id",
+        "order_number",
+        "customer_id",
+        "customer_name",
+        "customer_phone_e164",
+        "customer_phone_display",
+        "customer_email",
+        "delivery_zone_id",
+        "delivery_zone_name",
+        "delivery_address",
+        "delivery_landmark",
+        "delivery_instructions",
+        "delivery_fee_tzs",
+        "subtotal_tzs",
+        "discount_tzs",
+        "total_tzs",
+        "payment_preference",
+        "payment_status",
+        "payment_method",
+        "payment_reference",
+        "paid_at",
+        "state",
+        "cancellation_reason",
+        "delivery_failure_reason",
+        "placed_at",
+        "confirmed_at",
+        "preparing_at",
+        "dispatched_at",
+        "completed_at",
+        "cancelled_at",
+        "failed_at",
+        "whatsapp_opened_at",
+        "channel",
+        "locale",
+        "customer_note",
+        "created_at",
+        "updated_at",
+        "reservation_expires_at",
+        "reservation_released_at"
+      ],
+      "authenticated_table_privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "rls_enabled": true,
+      "anon_select": false
+    }
+  ]
+}

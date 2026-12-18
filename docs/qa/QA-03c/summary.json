@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "PASS": 22,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "screenshotBytes": 571435,
+  "stock": {
+    "on_hand": 3,
+    "reserved": 0,
+    "available": 3
+  },
+  "orders": [
+    {
+      "id": "92a6ebda-93c1-480a-9f5e-d93f9b78bca3",
+      "order_number": "JU-000088",
+      "state": "completed",
+      "payment_status": "paid",
+      "payment_method": "cash"
+    },
+    {
+      "id": "3674369a-222c-4571-a495-f104d20e55f5",
+      "order_number": "JU-000089",
+      "state": "cancelled",
+      "payment_status": "unpaid",
+      "payment_method": null
+    }
+  ]
+}

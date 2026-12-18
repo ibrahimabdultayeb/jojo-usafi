@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Card, PrimaryAction, SectionTitle, StatTile } from "@/components/admin/ui";
 import { Spinner } from "@/components/ui/Spinner";
@@ -34,6 +34,7 @@ export function SyncManager({
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const inFlight = useRef(false);
   const [workingKey, setWorkingKey] = useState("");
   const [result, setResult] = useState<SyncActionResult | null>(null);
   // Read here rather than at the point of use: hooks cannot be called inside a
@@ -43,11 +44,14 @@ export function SyncManager({
   const maySync = can(role, "catalogue.sync");
 
   function run(operation: () => Promise<SyncActionResult>, key: string) {
+    if (inFlight.current) return;
+    inFlight.current = true;
     setWorkingKey(key);
     setResult(null);
     startTransition(async () => {
       let outcome: SyncActionResult;
       try { outcome = await operation(); } catch { outcome = {ok:false,headline:"Could not complete the request. Check your connection and try again.",detail:[]}; }
+      inFlight.current = false;
       setResult(outcome);
       router.refresh();
     });
@@ -163,14 +167,14 @@ export function SyncManager({
                       value={conflict.sheetValue}
                       disabled={pending || !maySync}
                       busy={pending && workingKey === `${conflict.id}:sheet`}
-                      onChoose={() => run(() => resolveConflictAction(conflict.id, "sheet"), `${conflict.id}:sheet`)}
+                      onChoose={() => run(() => resolveConflictAction(conflict.id, "sheet", conflict.expectedValue), `${conflict.id}:sheet`)}
                     />
                     <ConflictChoice
                       who="Jojo Usafi"
                       value={conflict.dbValue}
                       disabled={pending || !maySync}
                       busy={pending && workingKey === `${conflict.id}:database`}
-                      onChoose={() => run(() => resolveConflictAction(conflict.id, "database"), `${conflict.id}:database`)}
+                      onChoose={() => run(() => resolveConflictAction(conflict.id, "database", conflict.expectedValue), `${conflict.id}:database`)}
                     />
                   </div>
 

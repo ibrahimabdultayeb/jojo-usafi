@@ -1,10 +1,6 @@
 # First serialized development run - Lead checklist
 
-**STOP today:** Lead reports 00–03 applied and installation checks passed on
-10 December; the current inspector remains unprovable. BE-14's 04 upgrade is
-UNAPPLIED. All mutation gates remain quarantined.
-This is an ordered operator checklist, not authorisation to apply SQL or run data
-mutations. QA-01e, QA-01f and QA-01g performed none of these live steps.
+QA-01h, 10 December: Lead reports steps 2-10 complete on the development project, except the step 9b deployed metadata mapping. This supersedes the earlier unapplied-04 warning. Step 9b is STOPPED: the integrated candidate still blocks the leaf gate and has no registered metadata-only probe. Steps 11 and 12 were not run. See [FIRST-RUN-REPORT.md](FIRST-RUN-REPORT.md) for evidence and the registration/order ambiguity. Historical QA-01g refusal instructions below remain unchanged pending review.
 
 1. **Review and freeze the candidate.** Review QA-01e plus BE-09 and the narrow
    leaf scenario to be registered separately. Stop all runners; ensure no active

@@ -29,8 +29,6 @@ export function isStaging(): boolean {
   return appEnvironment() !== "production";
 }
 
-const STAGING_SUPABASE_HOST = "dyjhacbbedytcstxxjzl.supabase.co";
-
 function requireHttpsOrigin(value: string | undefined, variable: string): URL {
   const error = `${variable} must be an HTTPS origin in production.`;
   if (!value || !URL.canParse(value)) throw new Error(error);
@@ -49,9 +47,11 @@ export function validateProductionEnvironment(env: Record<string, string | undef
     throw new Error("A Vercel preview must use APP_ENV=staging.");
   }
 
-  const database = requireHttpsOrigin(env.NEXT_PUBLIC_SUPABASE_URL, "NEXT_PUBLIC_SUPABASE_URL");
-  if (database.hostname === STAGING_SUPABASE_HOST) {
-    throw new Error("Production needs its own Supabase project. The configured project is Jojo Usafi staging.");
-  }
+  // 15 Dec 2026: the Owner chose to promote the existing Supabase project to
+  // production after erasing its test orders, customers, stock history and QA
+  // machinery (launch reset). The old "must not be the staging project" refusal
+  // was therefore removed. Previews are still barred from APP_ENV=production above,
+  // so a preview can never present itself as the live shop.
+  requireHttpsOrigin(env.NEXT_PUBLIC_SUPABASE_URL, "NEXT_PUBLIC_SUPABASE_URL");
   requireHttpsOrigin(env.NEXT_PUBLIC_SITE_URL, "NEXT_PUBLIC_SITE_URL");
 }
