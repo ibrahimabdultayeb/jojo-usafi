@@ -1,5 +1,5 @@
 
-## React Bits — Lattice Loader, Logo Loop, Branched Menu, Glide Select, Rubber Segment, Animated List, Magic Bento, Activity Ribbon and Context Meter
+## React Bits — Lattice Loader, Logo Loop, Branched Menu, Glide Select, Rubber Segment, Animated List, Magic Bento, Activity Ribbon, Context Meter and Pattern Waves
 
 Sources:
 - https://reactbits.dev/micro/lattice-loader
@@ -8,6 +8,9 @@ Sources:
 - https://reactbits.dev/c/micro/glide-select
 - https://reactbits.dev/c/micro/rubber-segment
 - https://reactbits.dev/c/components/animated-list
+- https://reactbits.dev/backgrounds/pattern-waves
+
+Pattern Waves uses the silk surface and dot shading from the saved React Bits source. The admin adaptation draws points in a single WebGL pass and limits animation for power use and motion preferences.
 
 Adapted for compact action indicators, localization, reduced motion, and optional timers. Logo Loop uses storefront navigation. Branched Menu is adapted to route-aware Next.js links, permission-filtered sections, keyboard access, and the existing icon set.
 
