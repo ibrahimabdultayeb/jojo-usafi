@@ -83,6 +83,22 @@ export function SlideOver({ open, onClose, label, closeLabel, children }: {
     };
   }, [open, present, reduced]);
 
+  // A reversed entry can be shorter than the CSS duration. Wait for the actual
+  // panel transition, including its delay, and cancel the reveal on close.
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    if (!panel || !open || !entered || reduced) return;
+    let active = true;
+    const transitions = panel.getAnimations().map(animation => animation.finished);
+    void Promise.allSettled(transitions).then(() => {
+      if (active) panel.dataset.settled = "true";
+    });
+    return () => {
+      active = false;
+      delete panel.dataset.settled;
+    };
+  }, [open, entered, reduced]);
+
   if (!present) return null;
   return (
     <dialog ref={dialogRef} className="slide-over" aria-label={label}
