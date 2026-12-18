@@ -17,6 +17,7 @@ export function CostUpload({ products, locale }: { products: CostProduct[]; loca
   const [problem, setProblem] = useState("");
   const [results, setResults] = useState<Map<number, CostResult>>();
   const [busy, start] = useTransition();
+  const columns = [t.row, "SKU", t.current, t.amount, t.difference, t.note, t.result];
   const valid = rows.filter(row => row.status === "ready");
   const saved = Array.from(results?.values() ?? []).filter(value => value === "saved").length;
 
@@ -29,11 +30,10 @@ export function CostUpload({ products, locale }: { products: CostProduct[]; loca
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  async function read(file?: File) {
+  async function read(file: File) {
     setRows([]);
     setResults(undefined);
     setProblem("");
-    if (!file) return;
     if (file.size > maxFileBytes) return setProblem(t.large);
     setReading(true);
     try {
@@ -61,7 +61,7 @@ export function CostUpload({ products, locale }: { products: CostProduct[]; loca
         <span className="mt-1 block text-sm font-medium text-(--admin-muted)">{t.format}</span>
         <input type="file" accept=".csv,text/csv" disabled={reading || busy}
           className="mt-4 block w-full text-sm file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-lg file:bg-(--admin-selected) file:px-4 file:text-(--admin-blue)"
-          onChange={event => { void read(event.target.files?.[0]); event.target.value = ""; }} />
+          onChange={event => { const file = event.target.files?.[0]; if (file) void read(file); }} />
       </label>
       <Button variant="secondary" onClick={download} disabled={busy}>{t.download}</Button>
     </Card>
@@ -82,24 +82,34 @@ export function CostUpload({ products, locale }: { products: CostProduct[]; loca
           : <Button onClick={apply} busy={busy} disabled={!valid.length}>{fill(t.apply, { count: valid.length })}</Button>}
       </div>
       <div className="max-h-[60vh] overflow-auto" tabIndex={0} role="region" aria-label={t.preview}>
-        <table className="w-full text-left text-sm tabular-nums">
-          <thead className="sticky top-0 bg-(--admin-raised) text-(--admin-secondary)">
-            <tr>{[t.row, "SKU", t.current, t.amount, t.difference, t.note, t.result].map(label =>
+        <table className="w-full text-left text-sm tabular-nums max-md:block">
+          <thead className="sticky top-0 max-md:sr-only bg-(--admin-raised) text-(--admin-secondary)">
+            <tr>{columns.map(label =>
               <th key={label} className="px-4 py-3 whitespace-nowrap">{label}</th>)}</tr>
           </thead>
-          <tbody>{rows.map(row => {
+          <tbody className="max-md:block">{rows.map(row => {
             const status = results?.get(row.line) ?? row.status;
             const delta = row.current !== null && row.cost !== null ? row.cost - row.current : null;
             const tone = status === "saved" || status === "ready" ? "text-(--admin-good)"
               : status === "unchanged" ? "text-(--admin-muted)" : "text-(--admin-warn)";
-            return <tr key={row.line} className="border-t border-(--admin-line) align-top">
-              <td className="px-4 py-3 text-(--admin-muted)">{row.line}</td>
-              <th scope="row" className="max-w-48 px-4 py-3 wrap-anywhere">{row.sku || "\u2014"}</th>
-              <td className="px-4 py-3 whitespace-nowrap">{row.current === null ? row.status === "unknown" ? "\u2014" : t.notSet : formatTsh(row.current)}</td>
-              <td className="max-w-48 px-4 py-3 wrap-anywhere">{row.cost === null ? row.input || "\u2014" : formatTsh(row.cost)}</td>
-              <td className="px-4 py-3 whitespace-nowrap">{delta === null ? "\u2014" : (delta > 0 ? "+" : "") + formatTsh(delta)}</td>
-              <td className="max-w-64 px-4 py-3 whitespace-pre-wrap wrap-anywhere">{row.note}</td>
-              <td className={"min-w-36 px-4 py-3 font-semibold " + tone}>{status === "invalid" ? t.invalidRow : t[status]}</td>
+            const cells = [
+              row.line, row.sku || "\u2014",
+              row.current === null ? row.status === "unknown" ? "\u2014" : t.notSet : formatTsh(row.current),
+              row.cost === null ? row.input || "\u2014" : formatTsh(row.cost),
+              delta === null ? "\u2014" : (delta > 0 ? "+" : "") + formatTsh(delta),
+              row.note, status === "invalid" ? t.invalidRow : t[status],
+            ];
+            return <tr key={row.line} className="border-t border-(--admin-line) align-top max-md:block max-md:py-3">
+              {cells.map((value, index) => {
+                const Cell = index === 1 ? "th" : "td";
+                const style = index === 6 ? "min-w-36 font-semibold " + tone
+                  : index === 5 ? "md:max-w-64 whitespace-pre-wrap" : "md:min-w-16";
+                return <Cell key={columns[index]} scope={index === 1 ? "row" : undefined}
+                  className={"px-4 py-1 wrap-anywhere max-md:flex max-md:justify-between max-md:gap-4 md:py-3 " + style}>
+                  <span aria-hidden className="shrink-0 text-(--admin-muted) md:hidden">{columns[index]}</span>
+                  <span className="max-md:text-right">{value || (value === 0 ? 0 : "\u2014")}</span>
+                </Cell>;
+              })}
             </tr>;
           })}</tbody>
         </table>
