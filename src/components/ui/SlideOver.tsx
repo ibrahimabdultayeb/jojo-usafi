@@ -28,8 +28,8 @@ export function SlideOver({ open, onClose, label, closeLabel, children }: {
     if (!present || reduced || !panelRef.current) return;
     const context = gsap.context(() => {
       gsap.from("[data-drawer-item]", {
-        y: 26, opacity: 0, duration: 0.38, stagger: 0.05,
-        delay: 0.24, ease: "power4.out", clearProps: "transform,opacity",
+        y: 26, opacity: 0, duration: 0.54, stagger: index => Math.min(index, 6) * 0.08,
+        delay: 0.37, ease: "power4.out", clearProps: "transform,opacity",
       });
     }, panelRef);
     return () => context.revert();
@@ -74,7 +74,7 @@ export function SlideOver({ open, onClose, label, closeLabel, children }: {
       setEntered(false);
       // Also handles a close before the opening transition started and browsers
       // which omit transitionend when the document is backgrounded.
-      timeout = setTimeout(() => setMounted(false), reduced ? 0 : 400);
+      timeout = setTimeout(() => setMounted(false), reduced ? 0 : 540);
     }
     return () => {
       cancelAnimationFrame(first);

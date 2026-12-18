@@ -211,15 +211,15 @@
 /* Shared modal presence: the page stays inert until the exit has finished. */
 .slide-over { --drawer-width: 29rem; position: fixed; inset: 0; width: 100vw; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: transparent; color: #0f172a; }
 .slide-over::backdrop { background: transparent; }
-.slide-over-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: rgb(15 23 42 / 40%); backdrop-filter: blur(4px); opacity: 0; transition: opacity 160ms ease-in; }
-.slide-over-panel { position: absolute; inset-block: 0; right: 0; display: flex; flex-direction: column; width: 100%; max-width: var(--drawer-width); background: #fff; box-shadow: -12px 0 48px rgb(10 27 61 / 18%); transform: translateX(105%); transition: transform 190ms cubic-bezier(.4,0,1,1); }
+.slide-over-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: rgb(15 23 42 / 40%); backdrop-filter: blur(4px); opacity: 0; transition: opacity 320ms ease-in; }
+.slide-over-panel { position: absolute; inset-block: 0; right: 0; display: flex; flex-direction: column; width: 100%; max-width: var(--drawer-width); background: #fff; box-shadow: -12px 0 48px rgb(10 27 61 / 18%); transform: translateX(105%); transition: transform 420ms cubic-bezier(.4,0,1,1); }
 .drawer-layer { position:absolute; inset-block:0; right:0; width:min(100%,var(--drawer-width)); transform:translateX(100%); }
 .drawer-blue { background:#1e5fd0; }
 .drawer-green { background:#78c030; }
-.slide-over[data-entered] .drawer-layer { transform:none; transition:transform 360ms cubic-bezier(.22,.75,.24,1); }
-.slide-over[data-entered] .drawer-green { transition-delay:65ms; }
-.slide-over[data-layered][data-entered] .slide-over-panel { transition:transform 400ms cubic-bezier(.22,.75,.24,1) 130ms; }
-.slide-over[data-instant] :is(.slide-over-panel,.slide-over-backdrop) { transition:none; }
+.slide-over[data-entered] .drawer-layer { transform:none; transition:transform 510ms cubic-bezier(.22,.75,.24,1); }
+.slide-over[data-entered] .drawer-green { transition-delay:95ms; }
+.slide-over[data-layered][data-entered] .slide-over-panel { transition:transform 630ms cubic-bezier(.22,.75,.24,1) 180ms; }
+.slide-over[data-instant] :is(.slide-over-panel,.slide-over-backdrop) { transition:none !important; }
 .drawer-link:is(:hover,:focus-visible) { color:var(--showroom-blue); }
 @media (prefers-reduced-motion:no-preference) {
   .slide-over:not([data-instant]) .drawer-link { transition:color 180ms, translate 200ms; }
@@ -229,8 +229,8 @@
   .slide-over[data-entered]:not([data-instant]) .drawer-close:is(:hover,:focus-visible) svg { rotate:90deg; }
 }
 /* Motion (UX-07): enter 240ms decelerating, leave 190ms accelerating; the base rules above are the leave. */
-.slide-over[data-entered] .slide-over-backdrop { opacity: 1; transition: opacity 240ms ease-out; }
-.slide-over[data-entered] .slide-over-panel { transform: translateX(0); transition: transform 240ms cubic-bezier(.22,.75,.24,1); }
+.slide-over[data-entered] .slide-over-backdrop { opacity: 1; transition: opacity 390ms ease-out; }
+.slide-over[data-entered] .slide-over-panel { transform: translateX(0); }
 .cart-count-feedback { animation: cart-count-pop 260ms ease-out; }
 @keyframes cart-count-pop { 0% { transform: scale(.72); } 55% { transform: scale(1.16); } 100% { transform: scale(1); } }
 
