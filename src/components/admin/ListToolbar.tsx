@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
+import { useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 export { useListFilter } from "./useListFilter";
 import { useLocale } from "@/lib/i18n/client";
 import { Icon } from "@/components/ui/Icon";
@@ -10,6 +10,43 @@ function subscribe(listener: () => void) {
   const media = window.matchMedia(narrow);
   media.addEventListener("change", listener);
   return () => media.removeEventListener("change", listener);
+}
+
+function FilterStrip({ children }: { children: ReactNode }) {
+  const host = useRef<HTMLDivElement>(null);
+  const [overflow, setOverflow] = useState(false);
+  const [end, setEnd] = useState(false);
+  const copy = useLocale().t.adminCatalogue;
+
+  useLayoutEffect(() => {
+    const wrapper = host.current!;
+    const strip = wrapper.querySelector<HTMLElement>(".filter-tabs-scroll")!;
+    const group = strip.querySelector<HTMLElement>('[role="radiogroup"]')!;
+    const measure = () => {
+      // Measure the full slot so adding the button cannot cause a resize loop.
+      setOverflow(group.offsetWidth > wrapper.clientWidth);
+      setEnd(strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1);
+    };
+    const observer = new ResizeObserver(measure);
+    for (const element of [wrapper, strip, group]) observer.observe(element);
+    strip.addEventListener("scroll", measure);
+    return () => {
+      observer.disconnect();
+      strip.removeEventListener("scroll", measure);
+    };
+  }, []);
+
+  function advance() {
+    const strip = host.current!.querySelector<HTMLElement>(".filter-tabs-scroll")!;
+    strip.scrollLeft = end ? 0 : strip.scrollLeft + Math.max(44, strip.clientWidth - 64);
+  }
+  return <div className="admin-filter-strip" ref={host}>
+    {children}
+    {overflow && <button type="button" className="admin-refine" onClick={advance}
+      aria-label={end ? copy.firstFilters : copy.moreFilters} title={end ? copy.firstFilters : copy.moreFilters}>
+      <Icon name="chevronRight" className={end ? "rotate-180" : ""}/>
+    </button>}
+  </div>;
 }
 
 export function ListToolbar({ children, term, onSearch, label, placeholder, searchRef, options, refined }: {
@@ -33,7 +70,7 @@ export function ListToolbar({ children, term, onSearch, label, placeholder, sear
     }}><Icon name="close"/></button>}
   </div>;
   const filters = <div key="filters" className="admin-toolbar-filters">
-    {children}
+    <FilterStrip>{children}</FilterStrip>
     {options && <button className="admin-refine" type="button" aria-expanded={open} aria-controls={id}
       aria-label={copy.refine} title={copy.refine} data-active={refined || undefined}
       onClick={() => setOpen(!open)}><Icon name="settings"/></button>}

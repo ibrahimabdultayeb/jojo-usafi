@@ -75,6 +75,8 @@ export const sw: Dictionary = {
     view: "Angalia kumbukumbu ya shughuli",
   },
   adminCatalogue: {
+  firstFilters: "Onyesha vichujio vya mwanzo",
+  moreFilters: "Onyesha vichujio zaidi",
   clearSearch: "Futa utafutaji",
   refine: "Vichujio zaidi na mpangilio",
   "viewCatalogue": "Tazama katalogi",

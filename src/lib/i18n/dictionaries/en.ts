@@ -67,6 +67,8 @@ export const en = {
     view: "View activity log",
   },
   adminCatalogue: {
+  firstFilters: "Show first filters",
+  moreFilters: "Show more filters",
   clearSearch: "Clear search",
   refine: "More filters and sorting",
   "viewCatalogue": "View catalogue",
