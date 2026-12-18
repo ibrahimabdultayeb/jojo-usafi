@@ -209,11 +209,15 @@
 :root[data-showroom-reduced] *, :root[data-showroom-reduced] *::before, :root[data-showroom-reduced] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 
 /* Shared modal presence: the page stays inert until the exit has finished. */
+html:not([data-liquid-scroll]):has(.slide-over[open]) {
+  scrollbar-gutter: auto;
+  padding-right: var(--drawer-gutter, 0px);
+}
 .slide-over { --drawer-width: 29rem; position: fixed; inset: 0; width: 100vw; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: transparent; color: #0f172a; }
 .slide-over::backdrop { background: transparent; }
 .slide-over-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: rgb(15 23 42 / 40%); backdrop-filter: blur(4px); opacity: 0; transition: opacity 320ms ease-in; }
 .slide-over-panel { position: absolute; inset-block: 0; right: 0; display: flex; flex-direction: column; width: 100%; max-width: var(--drawer-width); background: #fff; box-shadow: -12px 0 48px rgb(10 27 61 / 18%); transform: translateX(105%); transition: transform 420ms cubic-bezier(.4,0,1,1); }
-.drawer-layer { position:absolute; inset-block:0; right:0; width:min(100%,var(--drawer-width)); transform:translateX(100%); }
+.drawer-layer { overflow:hidden; position:absolute; inset-block:0; right:0; width:min(100%,var(--drawer-width)); transform:translateX(100%); }
 .drawer-blue { background:#1e5fd0; }
 .drawer-green { background:#78c030; }
 .slide-over[data-entered] .drawer-layer { transform:none; transition:transform 510ms cubic-bezier(.22,.75,.24,1); }
@@ -241,10 +245,16 @@
 .shop-filter-tabs { margin-bottom:0; }
 
 /* Keep basket content reachable on landscape phones and at browser zoom. */
-.slide-over-panel { overflow-y: auto; overscroll-behavior: contain; }
+.slide-over-panel { overflow: hidden; overscroll-behavior: contain; }
+.slide-over-panel :is(.cart-drawer-items, nav) { scrollbar-gutter: stable; }
+.slide-over:not([data-instant]) .slide-over-panel:not([data-settled]) :is(.cart-drawer-items, nav) {
+  overflow: hidden;
+}
 .cart-drawer-header { position: sticky; top: 0; z-index: 1; background: white; }
 @media (max-height: 620px) {
-  .cart-drawer-items { flex: 0 0 auto; overflow: visible; }
+  .slide-over-panel { scrollbar-gutter: stable; }
+  .slide-over[data-instant] .slide-over-panel, .slide-over-panel[data-settled] { overflow-y: auto; }
+  .slide-over-panel .cart-drawer-items { flex: 0 0 auto; overflow: visible; scrollbar-gutter: auto; }
 }
 
 /* Shared Lattice API: layout and accessible labels survive pending states. */

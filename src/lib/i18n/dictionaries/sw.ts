@@ -17,6 +17,7 @@ import type { Dictionary } from "./en";
 export const sw: Dictionary = {
   a11y: {
     mainNav: "Menyu kuu",
+    pageScroll: "Nafasi kwenye ukurasa",
     breadcrumb: "Mahali ulipo",
   },
   common: {

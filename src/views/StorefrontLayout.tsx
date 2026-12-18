@@ -7,6 +7,7 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
 import { StorefrontNavigation } from "@/components/ui/StorefrontNavigation";
 import { Header } from "@/components/layout/Header";
+import { LiquidScrollbar } from "@/components/layout/LiquidScrollbar";
 import { LanguageGate } from "@/components/layout/LanguageGate";
 import { MobileDock } from "@/components/layout/MobileDock";
 import { SupportButton } from "@/components/layout/SupportButton";
@@ -95,6 +96,7 @@ export async function StorefrontLayout({
               {/* Keep streamed children in their own fiber: an unkeyed fragment is flattened.
                   Retrying a suspended child must not reclaim the already hydrated main. */}
               <Fragment key="route-content">{children}</Fragment>
+              <LiquidScrollbar />
             </main>
             <Footer locale={locale} />
             <MobileDock />

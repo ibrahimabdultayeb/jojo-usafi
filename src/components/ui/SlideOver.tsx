@@ -41,12 +41,18 @@ export function SlideOver({ open, onClose, label, closeLabel, children }: {
     if (!dialog) return;
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const previous = document.body.style.overflow;
+    // Swap the classic gutter for equal page padding while locked. The
+    // top-layer dialog can then use the whole viewport, including its rail.
+    const root = document.documentElement;
+    const gutter = window.innerWidth - root.getBoundingClientRect().width;
+    root.style.setProperty("--drawer-gutter", Math.max(0, gutter) + "px");
     document.body.style.overflow = "hidden";
     dialog.showModal();
     // Focus the visible close control, rather than the non-tabbable backdrop.
     const restoreFocus = containModal(dialog, dialog.querySelector<HTMLButtonElement>(".slide-over-panel button"));
     return () => {
       dialog.close();
+      root.style.removeProperty("--drawer-gutter");
       restoreFocus();
       document.body.style.overflow = previous;
       // React removes the dialog before this dependency cleanup runs, so the
@@ -82,6 +88,22 @@ export function SlideOver({ open, onClose, label, closeLabel, children }: {
       clearTimeout(timeout);
     };
   }, [open, present, reduced]);
+
+  // A reversed entry can be shorter than the CSS duration. Wait for the actual
+  // panel transition, including its delay, and cancel the reveal on close.
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    if (!panel || !open || !entered || reduced) return;
+    let active = true;
+    const transitions = panel.getAnimations().map(animation => animation.finished);
+    void Promise.allSettled(transitions).then(() => {
+      if (active) panel.dataset.settled = "true";
+    });
+    return () => {
+      active = false;
+      delete panel.dataset.settled;
+    };
+  }, [open, entered, reduced]);
 
   if (!present) return null;
   return (
