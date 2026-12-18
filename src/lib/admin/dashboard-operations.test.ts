@@ -23,7 +23,9 @@ it("prioritises selling stock below seven days, then recent sellouts", () => {
 
 it("removes money from seller details and counts completed orders by zone for order staff", () => {
   expect(sellerForRole(item, true)).toEqual(item);
-  expect(Object.keys(sellerForRole(item, false))).not.toEqual(expect.arrayContaining(["profit", "revenue"]));
+  const staff = sellerForRole(item, false);
+  expect(staff).not.toHaveProperty("profit");
+  expect(staff).not.toHaveProperty("revenue");
   const sale = { delivery_zone_name: "A & B", completed_at: "2026-12-14T21:00:00Z",
     subtotal_tzs: 6000, discount_tzs: 500, order_items: [{ sku: "A", quantity: 3 }] };
   const rows = [sale, sale, { ...sale, delivery_zone_name: "C" }];

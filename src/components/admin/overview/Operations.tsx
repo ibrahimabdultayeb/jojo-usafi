@@ -2,7 +2,7 @@ import { Suspense, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import {
   getDashboardBestSellers, getDashboardDeliveries, getDashboardPayments, getDashboardSales,
-  getDashboardStock, getMissingCosts, getMissingImages, type DashboardSeller,
+  getDashboardStock, getMissingCosts, getCatalogueImages, type DashboardSeller,
 } from "@/lib/admin/dashboard";
 import { completedHref, sellerForRole } from "@/lib/admin/dashboard-operations";
 import { overviewHref, type OverviewRange } from "@/lib/admin/dashboard-range";
@@ -53,8 +53,9 @@ async function BestSellers({ sales, range, locale, finance, copy, t, period, ret
   const format = new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB", {
     day: "numeric", month: "short", timeZone: "UTC",
   });
+  const start = Date.parse(range.start);
   const days = grouped && skus.size ? Array.from({ length: range.days }, (_, i) =>
-    new Date(Date.parse(range.start) + i * 86400000).toISOString().slice(0, 10)) : [];
+    new Date(start + i * 86400000).toISOString().slice(0, 10)) : [];
   const trends = grouped && Object.fromEntries(Array.from(skus, sku => {
     const series = grouped.units.get(sku);
     return [sku, series && days.map(day => series.get(day) ?? 0)];
@@ -68,6 +69,7 @@ async function StockWatch({ now, role, copy, t, retry }: Context & { now: Date }
   const rows = await getDashboardStock(now);
   const manage = can(role, "products.editStock");
   return <DashboardCard title={t.watch} period={t.velocity} className={styles.panel}
+    footer={rows?.length ? t.coverNote : undefined}
     action={manage && <Link prefetch={false} href="/admin/inventory">{t.inventory} →</Link>}>
     {!rows ? <Retry href={retry} t={copy}/> : !rows.length ? <p className={styles.empty}>{t.noStock}</p> :
       <QueuePreview count={rows.length} more={fill(t.more, { count: rows.length })} less={t.less}>
@@ -156,7 +158,7 @@ async function Payments({ range, role, t, copy, retry, period }: Context) {
 async function Health({ role, t, copy, retry }: Context) {
   const manage = can(role, "catalogue.sync");
   const [images, costs, sync] = await Promise.all([
-    getMissingImages(), manage ? getMissingCosts(role) : null,
+    getCatalogueImages(), manage ? getMissingCosts(role) : null,
     manage ? getSyncOverview().catch(() => null) : null,
   ]);
   const status = () => {
@@ -171,7 +173,7 @@ async function Health({ role, t, copy, retry }: Context) {
   const path = "/admin/more/catalogue-sync";
   function row(label: string, value: number | string | null, href: string) {
     const content = <>{label}<strong data-warn={typeof value === "number" ? value > 0 : value !== t.synced}>{value}</strong></>;
-    if (value == null) return <div className={styles.check}>{label}<a href={retry}>{copy.retry}</a></div>;
+    if (value == null) return <div className={styles.check}>{label}<a href={retry}><span className="sr-only">{copy.error} · {label} · </span>{copy.retry}</a></div>;
     return manage ? <Link prefetch={false} className={styles.check} href={href}>{content}</Link>
       : <div className={styles.check}>{content}</div>;
   }
@@ -179,9 +181,14 @@ async function Health({ role, t, copy, retry }: Context) {
     <div className={styles.health}>
       {manage && row(t.sync, sync && status(), path)}
       {manage && row(t.conflicts, sync?.openConflicts ?? null, path)}
-      {row(t.images, images, "/admin/products?filter=missing-image")}
+      {row(t.images, images?.missing ?? null, "/admin/products?filter=missing-image")}
       {manage && row(t.costs, costs?.size ?? null, "/admin/products?filter=missing-cost")}
     </div>
+    {!manage && images && images.total > 0 && <div className={styles.imageTotal}>
+      {t.withImages}
+      <strong>{fill(t.of, { ready: images.total - images.missing, total: images.total })}</strong>
+      <span aria-hidden="true"><span style={{ width: (1 - images.missing / images.total) * 100 + "%" }}/></span>
+    </div>}
     {!manage && <p className={styles.hint}>{t.limited}</p>}
   </DashboardCard>;
 }

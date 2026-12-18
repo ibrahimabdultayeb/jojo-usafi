@@ -21,6 +21,8 @@ export const en = {
       empty: "No products sold in this period.", details: "View orders",
     },
     operations: {
+      coverNote: "The estimate uses average daily sales and excludes stock reserved for orders.",
+      withImages: "Products with a primary image", of: "{ready} of {total}",
       revenue: "Revenue", profit: "Profit", watch: "Stock watch", velocity: "Based on the last 30 days",
       available: "{count} available", days: "{count} days left", out: "Out of stock",
       receive: "Receive stock", inventory: "Inventory",

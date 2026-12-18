@@ -29,6 +29,8 @@ export const sw: Dictionary = {
       empty: "Hakuna bidhaa zilizouzwa katika kipindi hiki.", details: "Angalia maagizo",
     },
     operations: {
+      coverNote: "Siku zilizobaki zinakadiriwa kwa wastani wa mauzo ya kila siku. Bidhaa zilizotengwa kwa maagizo hazihesabiwi.",
+      withImages: "Bidhaa zenye picha kuu", of: "{ready} kati ya {total}",
       revenue: "Mapato", profit: "Faida", watch: "Bidhaa zinazokaribia kuisha", velocity: "Kulingana na siku 30 zilizopita",
       available: "Zilizopo {count}", days: "Zimebaki siku {count}", out: "Zimeisha",
       receive: "Pokea bidhaa", inventory: "Stoo",

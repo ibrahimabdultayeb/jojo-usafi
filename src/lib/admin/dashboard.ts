@@ -171,14 +171,15 @@ export async function getDashboardPayments({ from, to }: DashboardRange, role: R
   }
 }
 
-export async function getMissingImages() {
+export async function getCatalogueImages() {
   try {
     const db = await getServerSupabase();
     const { data, error } = await allRows((first, last) => db.from("products")
       .select("id, product_media(role, media_assets(id))", { count: "exact" })
       .order("id").range(first, last));
     if (error || !data) return null;
-    return data.filter(p => !p.product_media.some(m => m.role === "primary" && m.media_assets)).length;
+    const missing = data.filter(p => !p.product_media.some(m => m.role === "primary" && m.media_assets)).length;
+    return { missing, total: data.length };
   } catch {
     return null;
   }

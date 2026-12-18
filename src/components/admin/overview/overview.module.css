@@ -305,6 +305,9 @@
 @container overview (min-width: 641px) and (max-width: 880px) {
   .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .chip { padding: 0 6px; text-align: center; }
+  .strip:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .strip:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .strip:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; }
 }
 @container overview (max-width: 640px) {
   .kpi > header { display: flex; align-items: flex-start; }
