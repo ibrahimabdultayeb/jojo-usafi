@@ -5,6 +5,8 @@ import GlideSelect from "@/components/ui/GlideSelect";
 import { FilterTabs } from "@/components/ui/FilterTabs";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { parseOverviewRange } from "@/lib/admin/dashboard-range";
 import { Badge, Button, Card, EmptyState } from "@/components/admin/ui";
 import { formatTsh, whenExactly } from "@/lib/admin/format";
 import { formatPhoneE164 } from "@/lib/domain/phone";
@@ -40,25 +42,54 @@ function paymentLabel(order: AdminOrder) {
   return order.payment.preference === "Cash on delivery" ? "Cash on delivery" : "Digital on delivery";
 }
 
-export function OrdersBrowser({orders,initialStage}: {orders:AdminOrder[];initialStage?:string}) {
+const confirmation = { key: "new,awaiting_confirmation", label: "To confirm", stages: ["new", "awaiting_confirmation"] as OrderStage[] };
+
+export function OrdersBrowser({orders: allOrders,initialStage}: {orders:AdminOrder[];initialStage?:string}) {
   const [stage, setFilter] = useListFilter("stage", initialStage);
-  const filter = FILTERS.some(f => f.key === stage) || stage === "delivery_failed" || stage === "cancelled" ? stage : "all";
+  const params = useSearchParams();
+  const from = params.get("from") ?? undefined;
+  const to = params.get("to") ?? undefined;
+  const by = params.get("by");
+  const unpaid = params.get("payment") === "unpaid";
+  const range = useMemo(() => {
+    if (!from || !to || (by !== "placed" && by !== "paid" && by !== "completed")) return null;
+    const dates = parseOverviewRange({ from, to });
+    if (dates.invalid) return null;
+    return { by, start: Date.parse(dates.query.from), end: Date.parse(dates.query.to) };
+  }, [from, to, by]);
+  const orders = useMemo(() => allOrders.filter(order => {
+    if (unpaid && order.paymentStatus !== "unpaid") return false;
+    if (!range) return true;
+    if (order.stage === "cancelled" || (range.by === "completed" && order.stage !== "completed")) return false;
+    const stamp = range.by === "placed" ? order.placed : range.by === "paid" ? order.paidAt : order.completedAt;
+    return !!stamp && Date.parse(stamp) >= range.start && Date.parse(stamp) < range.end;
+  }), [allOrders, unpaid, range]);
+  function clearScope() {
+    const url = new URL(window.location.href);
+    for (const key of ["from", "to", "by", "payment"]) url.searchParams.delete(key);
+    window.history.pushState(null, "", url.href);
+  }
+  const filter = stage === confirmation.key || FILTERS.some(f => f.key === stage) || stage === "delivery_failed" || stage === "cancelled" ? stage : "all";
   const [term,setTerm] = useState("");
   const [zone,setZone] = useState("");
   const [sort,setSort] = useState("newest");
   const zones = useMemo(()=>Array.from(new Set(orders.map(o=>o.delivery.zone))).sort(),[orders]);
-  const tabs = (filter==="delivery_failed"||filter==="cancelled")?[...FILTERS,{key:filter,label:STAGE_LABEL[filter],stages:[filter] as OrderStage[]}]:FILTERS;
+  const tabs = filter === confirmation.key ? [...FILTERS, confirmation] : (filter==="delivery_failed"||filter==="cancelled")?[...FILTERS,{key:filter,label:STAGE_LABEL[filter],stages:[filter] as OrderStage[]}]:FILTERS;
   const visible = useMemo(()=>{
-    const active = FILTERS.find(f=>f.key===filter);
+    const active = filter === confirmation.key ? confirmation : FILTERS.find(f=>f.key===filter);
     const stages = active?.stages ?? [filter];
     const q = term.trim().toLowerCase().replace(/\s/g,"");
     return orders.filter(o=>(!stages.length||stages.includes(o.stage))&&(!zone||o.delivery.zone===zone)&&(!q||[o.number,o.customer.name,o.customer.phone].some(field=>field.toLowerCase().replace(/\s/g,"").includes(q))))
       .sort((a,b)=>sort==="total"?orderTotals(b).total-orderTotals(a).total:sort==="oldest"?Date.parse(a.placed)-Date.parse(b.placed):Date.parse(b.placed)-Date.parse(a.placed));
   },[orders,filter,term,zone,sort]);
   const count = (stages:OrderStage[])=>stages.length?orders.filter(o=>stages.includes(o.stage)).length:orders.length;
-  const hasFilters = filter!=="all"||term||zone||sort!=="newest";
-  const clearFilters = () => {setFilter("all");setTerm("");setZone("");setSort("newest");};
+  const hasFilters = unpaid || !!range || filter!=="all"||term||zone||sort!=="newest";
+  const clearFilters = () => {if (unpaid || range) clearScope();setFilter("all");setTerm("");setZone("");setSort("newest");};
   return <>
+    {(range || unpaid) && <p className="flex flex-wrap items-center gap-3 text-sm">
+      {unpaid ? "Unpaid" : `${range?.by === "paid" ? "Paid" : range?.by === "completed" ? "Completed" : "Placed"} · ${from} – ${to} (EAT)`}
+      <button type="button" className="min-h-11 text-blue-400 underline" onClick={clearScope}>Remove filter</button>
+    </p>}
     <ListToolbar term={term} onSearch={setTerm} label="Search orders" placeholder="Order number, customer or phone"
       refined={!!zone || sort !== "newest"} options={<>
       <GlideSelect ariaLabel="Delivery zone" value={zone} onChange={setZone} options={[{value:"",label:"All zones"},...zones.map(value=>({value,label:value}))]}/>
@@ -67,8 +98,8 @@ export function OrdersBrowser({orders,initialStage}: {orders:AdminOrder[];initia
     </>}>
       <FilterTabs label="Filter orders by status" value={filter} onChange={setFilter} items={tabs.map(tab=>({value:tab.key,label:tab.label,count:count(tab.stages)}))}/>
     </ListToolbar>
-    <p className="admin-result-count" role="status">{visible.length} of {orders.length} orders</p>
-    {!visible.length?<EmptyState fillPage icon={orders.length ? "search" : "bag"} title={orders.length ? "No orders match" : "Your first order starts here"} body={orders.length ? "Try a different status, delivery zone or search. Your other orders are still available." : "New customer orders will appear here, ready for you to review and prepare."} action={hasFilters ? <Button variant="secondary" onClick={clearFilters}>Clear filters</Button> : <Link className="admin-link-button admin-link-secondary" href="/">View store</Link>}/>:<>
+    <p className="admin-result-count" role="status">{visible.length} of {allOrders.length} orders</p>
+    {!visible.length?<EmptyState fillPage icon={allOrders.length ? "search" : "bag"} title={allOrders.length ? "No orders match" : "Your first order starts here"} body={allOrders.length ? "Try a different status, delivery zone or search. Your other orders are still available." : "New customer orders will appear here, ready for you to review and prepare."} action={hasFilters ? <Button variant="secondary" onClick={clearFilters}>Clear filters</Button> : <Link className="admin-link-button admin-link-secondary" href="/">View store</Link>}/>:<>
       <Card className="admin-orders-table-wrap">
         <table className="admin-orders-table">
           <caption className="sr-only">Orders with customer contact details, delivery zones, totals and next steps</caption>

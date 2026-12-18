@@ -1,81 +1,86 @@
 "use client";
 
 // Adapted from React Bits ActivityRibbon (see THIRD_PARTY_NOTICES.md).
-import { useState } from "react";
-import Link from "@/components/ui/LoadingLink";
-import type { ActivityEntry } from "@/lib/admin/orders";
+import { useId, useState } from "react";
+import { useFirstRange } from "./overview/DashboardMotion";
+import styles from "./overview/overview.module.css";
 
-type ActivityPoint = { label: string; value: number };
-function trace(data: ActivityPoint[], rounded: boolean) {
-  const values = data.map(p => Math.max(0, p.value));
-  const peak = values.reduce((max, v) => Math.max(v, max), 0) || 1;
-  const order = 10 ** Math.floor(Math.log10(peak));
-  const top = Math.ceil(peak / order) * order;
-  const last = values.length - 1;
-  const y = values.map(v => 100 - (v / top) * 100);
+type Sample = number | null;
+
+// Monotone cubic segments keep peaks honest. Break the path at missing costs
+// and keep losses below zero instead of clamping negative profit to zero.
+function trace(values: Sample[]) {
+  const known = values.filter((v): v is number => v !== null);
+  const top = Math.max(0, ...known);
+  const bottom = Math.min(0, ...known);
+  const scale = (v: number) => 100 - (v - bottom) / (top - bottom || 1) * 100;
+  const y = values.map(v => v === null ? null : scale(v));
+  const step = 1000 / Math.max(1, y.length - 1);
   const tangent = y.map((v, i) => {
-    const left = v - y[i - 1],
-      right = y[i + 1] - v;
-    if (i === 0) return right;
-    if (i === last) return left;
+    const prev = y[i - 1], next = y[i + 1];
+    if (v == null) return 0;
+    if (prev == null) return next == null ? 0 : next - v;
+    if (next == null) return v - prev;
+    const left = v - prev, right = next - v;
     return left * right > 0 ? (2 * left * right) / (left + right) : 0;
   });
-  const step = 1000 / Math.max(1, last);
-  const d = y
-    .map((v, i) => {
-      if (i === 0) return `M0 ${v}`;
-      if (!rounded) return `L${i * step} ${v}`;
-      return `C${(i - 2 / 3) * step} ${y[i - 1] + tangent[i - 1] / 3} ${(i - 1 / 3) * step} ${v - tangent[i] / 3} ${i * step} ${v}`;
-    })
-    .join('');
-  const sampleY = (f: number) => {
-    if (last < 1) return y[0] ?? 100;
-    const i = Math.min(Math.floor(f * last), last - 1);
-    const u = f * last - i;
-    if (!rounded) return y[i] + (y[i + 1] - y[i]) * u;
-    return y[i] + (y[i + 1] - y[i]) * u * u * (3 - 2 * u) + u * (1 - u) * ((1 - u) * tangent[i] - u * tangent[i + 1]);
-  };
-  return { d: last === 0 ? `M0 ${y[0]}H1000` : d, sampleY, top };
+  let stroke = "", area = "", start = 0;
+  const zero = scale(0);
+  y.forEach((v, i) => {
+    if (v === null) return;
+    const prev = y[i - 1];
+    const x = i * step;
+    if (prev == null) start = x;
+    const segment = prev == null ? `M${x} ${v}` :
+      `C${(i - 2 / 3) * step} ${prev + tangent[i - 1] / 3} ${(i - 1 / 3) * step} ${v - tangent[i] / 3} ${x} ${v}`;
+    stroke += segment;
+    area += segment;
+    if (y[i + 1] == null) {
+      if (start === x) stroke += y.length === 1 ? "H1000" : "h1";
+      area += `V${zero}H${start}Z`;
+    }
+  });
+  return { stroke, area, zero, y };
 }
-export function ActivityRibbon({ events, caption, locale }: {
-  events: ActivityEntry[]; caption: string; locale: string;
+
+export function ActivityRibbon({ values, dates, label, money, missing }: {
+  values: Sample[];
+  dates: string[];
+  label: string;
+  money: boolean;
+  missing: string;
 }) {
+  const id = useId();
+  const enter = useFirstRange();
   const [cursor, setCursor] = useState<number | null>(null);
-  const day = new Intl.DateTimeFormat(locale, { timeZone: "Africa/Dar_es_Salaam", dateStyle: "medium" });
-  const time = new Intl.DateTimeFormat(locale, { timeZone: "Africa/Dar_es_Salaam", timeStyle: "short" });
-  // Only count entries in this sample. Never imply complete daily totals.
-  const groups = new Map<string, ActivityEntry[]>();
-  for (const event of events) {
-    const label = day.format(new Date(event.at));
-    groups.set(label, [...(groups.get(label) ?? []), event]);
-  }
-  const data = Array.from(groups, ([label, entries]) => ({ label, value: entries.length })).reverse();
-  const index = Math.min(cursor ?? data.length - 1, data.length - 1);
-  const point = data[index];
-  if (!point) return null;
-  const { d, sampleY } = trace(data, true);
-  const x = index / Math.max(1, data.length - 1);
-  return <div className="grid gap-6 md:grid-cols-[1fr_2fr]">
-    <div>
-      <p className="text-slate-700">{caption} ({events.length})</p>
-      <strong>{point.label} · {point.value}</strong>
-      {data.length > 1 && <div className="relative mt-3 h-16 focus-within:ring-2 focus-within:ring-blue-300">
-        <svg aria-hidden className="absolute inset-0 size-full" viewBox="0 -5 1000 110" preserveAspectRatio="none">
-          <path d={d + "V105H0Z"} fill="var(--admin-line)" />
-          <path d={d} stroke="var(--admin-secondary)" strokeWidth="2" vectorEffect="non-scaling-stroke" fill="none"/>
-        </svg>
-        <span className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-slate-700"
-          style={{ left: x * 100 + "%", top: (sampleY(x) + 5) / 1.1 + "%" }}/>
-        <input type="range" aria-label={caption} aria-valuetext={point.label + ", " + point.value}
-          min={0} max={data.length - 1} value={index} onChange={e => setCursor(e.target.valueAsNumber)}
-          className="absolute inset-0 size-full cursor-pointer opacity-0"/>
-      </div>}
-    </div>
-    <ul className="max-h-56 overflow-auto px-2">
-      {groups.get(point.label)?.map(({ text, by, at, href }, i) => <li key={i}>
-        <Link className="flex min-h-11 flex-wrap items-center justify-between gap-2 border-b border-slate-200 py-2 hover:underline"
-          href={href ?? "/admin/more/activity"}>{text}<span className="text-slate-700">{by} · {time.format(new Date(at))}</span></Link>
-      </li>)}
-    </ul>
+  const [focused, setFocused] = useState(false);
+  const { stroke, area, zero, y } = trace(values);
+  const last = values.length - 1;
+  const i = Math.min(cursor ?? last, last);
+  const value = values[i];
+  const text = dates[i] + " · " + (value == null ? missing : (money ? "TSh " : "") + value.toLocaleString("en-TZ"));
+  const show = cursor !== null || focused;
+  return <div className={styles.ribbon} data-money={money} data-enter={enter}
+    onPointerMove={event => {
+      const box = event.currentTarget.getBoundingClientRect();
+      setCursor(Math.max(0, Math.round((event.clientX - box.left) / box.width * last)));
+    }} onPointerLeave={() => { if (!focused) setCursor(null); }}>
+    <svg aria-hidden="true" viewBox="0 -6 1000 112" preserveAspectRatio="none">
+      <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="currentColor" stopOpacity=".24"/>
+        <stop offset="100%" stopColor="currentColor" stopOpacity=".015"/>
+      </linearGradient></defs>
+      <path d={`M0 ${zero}H1000`} vectorEffect="non-scaling-stroke" stroke="var(--admin-edge)" strokeDasharray="3 4"/>
+      <path d={area} fill={`url(#${id})`}/>
+      <path d={stroke} stroke="currentColor" strokeWidth="2" strokeLinecap="round"
+        vectorEffect="non-scaling-stroke" fill="none"/>
+    </svg>
+    {show && <><span className={styles.readout} aria-hidden="true">{text}</span>
+      {y[i] !== null && <span className={styles.marker} style={{
+        left: (last ? 100 * i / last : 50) + "%", top: ((y[i] ?? 0) + 6) / 1.12 + "%",
+      }}/>}</>}
+    <input type="range" aria-label={label} aria-valuetext={text} min={0} max={last} value={i}
+      onFocus={() => setFocused(true)} onBlur={() => { setFocused(false); setCursor(null); }}
+      onChange={event => setCursor(event.target.valueAsNumber)}/>
   </div>;
 }

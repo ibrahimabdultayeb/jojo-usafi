@@ -1,138 +1,107 @@
+import { Suspense, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import { can, type Role } from "@/lib/admin/permissions";
-import { formatTsh, whenExactly } from "@/lib/admin/format";
-import { orderTotals, type OrderStage } from "@/lib/admin/model";
-import type { ActivityEntry, AdminSnapshot, AdminZoneRow, StockActivityEntry } from "@/lib/admin/orders";
-import type { SyncOverview } from "@/lib/sheets/status";
+import { actionsFor, metricsFor } from "@/lib/admin/dashboard-metrics";
+import { overviewHref, type OverviewRange } from "@/lib/admin/dashboard-range";
+import type { DashboardSummary } from "@/lib/admin/dashboard";
 import { getDictionary, type Locale } from "@/lib/i18n";
-import { ActivityRibbon } from "./ActivityRibbon";
-import { ContextMeter } from "./ContextMeter";
-import { MagicBento, Tile } from "./MagicBento";
+import { ActionChip, BandsSkeleton, Retry } from "./overview/DashboardCard";
+import { KpiCard, type Trends } from "./overview/KpiCard";
+import { DashboardMotion } from "./overview/DashboardMotion";
+import { RangePicker } from "./overview/RangePicker";
+import styles from "./overview/overview.module.css";
 
-export interface OverviewProps {
-  name: string;
+type OverviewData = {
   role: Role;
   locale: Locale;
-  snapshot: AdminSnapshot;
-  stock: { available: number; low: number; out: number; missing: number } | null;
-  stockActivity: StockActivityEntry[] | null;
-  events: ActivityEntry[] | null;
-  zones: AdminZoneRow[] | null;
-  sync: SyncOverview | null;
-  now: string;
+  range: OverviewRange;
+  summary: Promise<DashboardSummary | null>;
+  trends: Trends;
+};
+
+type OverviewSlots = Partial<Record<
+  "trend" | "pipeline" | "bestSellers" | "stockWatch" | "deliveries" | "zones" | "payments" | "health", ReactNode
+>>;
+
+// Each later band owns its own data/loading boundary. Omitted slots take no space.
+export function DashboardBands({ trend, pipeline, bestSellers, stockWatch, deliveries, zones, payments, health }: OverviewSlots) {
+  return <>
+    {(trend || pipeline) && <div className={`${styles.grid} ${styles.trendRow}`}>{trend}{pipeline}</div>}
+    {(bestSellers || stockWatch) && <div className={`${styles.grid} ${styles.pair}`}>{bestSellers}{stockWatch}</div>}
+    {deliveries}
+    {(zones || payments || health) && <div className={`${styles.grid} ${styles.thirds}`}>{zones}{payments}{health}</div>}
+  </>;
 }
 
-const action = "flex min-h-11 items-center justify-between gap-3 text-[var(--admin-blue)] hover:underline";
-const metric = "text-2xl font-bold tracking-tight tabular-nums";
-const stageTone = {
-  new: "ink", awaiting_confirmation: "warn", confirmed: "secondary", preparing: "muted",
-  out_for_delivery: "subtle", delivery_failed: "bad", completed: "good", cancelled: "bad",
-} as const satisfies Record<OrderStage, string>;
-const stages = Object.keys(stageTone) as OrderStage[];
-
-export function AdminOverview({ name, role, locale, snapshot, stock, stockActivity, events, zones, sync, now }: OverviewProps) {
+async function LiveBands({ role, locale, range, summary: request, trends }: OverviewData) {
   const t = getDictionary(locale).adminOverview;
-  const { counts, todayOrders, recent, sales } = snapshot;
-  const date = new Date(now);
+  const summary = await request;
+  const actions = summary?.now && actionsFor(role, summary.now);
+  const period = new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB", {
+    month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+  });
+  const label = (from: string, to: string) => period.formatRange(new Date(from), new Date(to));
+  const retry = overviewHref(range, locale);
+  const empty = summary?.current?.orders === 0 && summary.current.completed_orders === 0;
+  const finance = can(role, "analytics.view");
+
+  return <>
+    <section aria-labelledby="dashboard-now">
+      <div className={styles.heading}>
+        <h2 id="dashboard-now">{t.now}</h2>
+        <Link href="/admin/orders">{t.allOrders} →</Link>
+      </div>
+      {actions ? <>
+        <div className={styles.strip}>
+          {actions.map(action => <ActionChip key={action.key} action={action} t={t} retry={retry}/>)}
+        </div>
+        {actions.every(a => a.value === 0) && <p className={styles.note}>{t.clear}</p>}
+      </> : <Retry href={retry} t={t}/>}
+    </section>
+    <section aria-labelledby="dashboard-performance">
+      <div className={styles.heading}>
+        <h2 id="dashboard-performance">{t.performance}</h2>
+        <p>{label(range.start, range.end)}
+          {range.compare && <span> {t.versus} {label(range.previousStart, range.previousEnd)}</span>}
+        </p>
+      </div>
+      <div className={styles.grid}>
+        {metricsFor(role).map(metric => <KpiCard key={metric} metric={metric}
+          {...{ summary, trends, t, range, locale, retry }}/>)}
+      </div>
+      {empty && <p className={styles.note}>
+        {finance && summary.current.revenue_collected === 0
+          ? <>{t.noSales} <Link href="/admin/inventory">{t.stock} →</Link></> : t.noOrders}
+      </p>}
+    </section>
+  </>;
+}
+
+export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
+  name: string; now: Date; slots?: OverviewSlots;
+}) {
+  const { role, locale, range } = data;
+  const t = getDictionary(locale).adminOverview;
   const timeZone = "Africa/Dar_es_Salaam";
   const language = locale === "sw" ? "sw-TZ" : "en-GB";
-  const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone, hour: "numeric", hourCycle: "h23" }).format(date));
+  const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone, hour: "numeric", hourCycle: "h23" }).format(now));
   const greeting = hour < 12 ? t.morning : hour < 17 ? t.afternoon : t.evening;
-  const products = can(role, "products.view");
-  const delivery = can(role, "delivery.manage");
-  const catalogue = can(role, "catalogue.sync");
-  const last = sync?.lastRun;
-  const unavailable = <div role="status"><p>{t.error}</p>
-    <a className={action} href={locale === "sw" ? "/admin?lang=sw" : "/admin"}>{t.retry} ↻</a>
-  </div>;
-
-  return <div lang={locale} className="admin-page gap-4 text-sm leading-relaxed [overflow-wrap:anywhere]">
-    <div className="admin-overview-header">
+  // A preset, comparison or custom-date change can reuse the same days.
+  // Give each selection a fresh streaming boundary even when dates coincide.
+  const period = overviewHref(range, locale);
+  return <div lang={locale} className={styles.dashboard}>
+    <header className={styles.header}>
       <div>
-        <p>{date.toLocaleDateString(language, { timeZone, dateStyle: "full" })}</p>
-        <h1>{greeting}{name ? `, ${name.trim().split(/\s+/)[0]}` : ""}</h1>
+        <time dateTime={now.toISOString()}>{now.toLocaleDateString(language, { timeZone, dateStyle: "full" })}</time>
+        <h1>{greeting}{name.trim() && ", " + name.trim().split(/\s+/)[0]}</h1>
       </div>
-      <Link href="/admin/orders" className="admin-link-button">{t.orders} →</Link>
-    </div>
-    <MagicBento>
-      <Tile title={t.today} icon="bag">
-        {todayOrders === null ? unavailable : <strong className={metric}>{todayOrders}</strong>}
-        <Link href="/admin/orders?stage=awaiting_confirmation" className={action}>
-          {t.awaiting_confirmation} <strong>{counts?.awaiting_confirmation ?? "—"}</strong>
-        </Link>
-      </Tile>
-      {can(role, "analytics.view") && <Tile title={t.sales} icon="chart">
-        {sales ? <Link href="/admin/more/analytics" className="block hover:underline">
-          <strong className={metric}>{formatTsh(sales.todaySalesTzs)}</strong>
-          <div className="mt-3 flex flex-wrap gap-x-4 text-slate-700">
-            <span>{t.cash} · {formatTsh(sales.cashTzs)}</span>
-            <span>{t.digital} · {formatTsh(sales.digitalTzs)}</span>
-          </div>
-        </Link> : unavailable}
-      </Tile>}
-      <Tile title={t.links} icon="dashboard">
-        <div className="flex flex-wrap gap-x-5">
-          <Link className={action} href="/admin/orders?stage=new">{t.new} →</Link>
-          <Link className={action} href="/admin/orders?stage=delivery_failed">{t.delivery_failed} →</Link>
-          {can(role, "customers.view") && <Link className={action} href="/admin/customers">{t.customers} →</Link>}
-          {products && <Link className={action} href="/admin/inventory">{t.inventory} →</Link>}
-        </div>
-      </Tile>
-      <Tile title={t.pipeline} icon="truck">
-        {counts ? <ContextMeter empty={t.empty} totalLabel={t.total}
-          items={stages.filter(stage => counts[stage] > 0).map(stage => ({
-            tone: stageTone[stage], label: t[stage], value: counts[stage], href: "/admin/orders?stage=" + stage,
-          }))}/> : unavailable}
-      </Tile>
-      {products && <Tile title={t.health} icon="store">
-        {stock ? <>
-          <ContextMeter empty={t.noProducts} totalLabel={t.total} items={[
-            { tone: "good", label: t.available, value: stock.available, href: "/admin/products" },
-            { tone: "warn", label: t.low, value: stock.low, href: "/admin/products?filter=low-stock" },
-            { tone: "bad", label: t.out, value: stock.out, href: "/admin/products?filter=out-of-stock" },
-          ]}/>
-          {stock.missing > 0 && <Link className={action} href="/admin/products?filter=missing-image">{t.missing} · {stock.missing}</Link>}
-        </> : unavailable}
-      </Tile>}
-      {(delivery || catalogue) && <div className="grid gap-4">
-        {delivery && <Tile title={t.zones} icon="mapPin">
-          {zones ? <Link href="/admin/more/delivery-zones" className={action}>
-            {zones.length ? `${t.active} · ${zones.filter(zone => zone.active).length} / ${zones.length}` : t.noZones} →
-          </Link> : unavailable}
-        </Tile>}
-        {catalogue && <Tile title={t.sync} icon="sync">
-          {sync ? <>
-            <Link href="/admin/more/catalogue-sync" className={action}>
-              {!sync.connected ? t.setup : !last ? t.never : <>
-                {last.checkOnly && t.check + " · "}
-                {last.status === "applied" ? t.applied : last.status === "failed" ? t.failed :
-                  last.status === "in_progress" ? t.running : t.waiting}
-              </>} →
-            </Link>
-            {last && <p>{whenExactly(last.at)}</p>}
-            <p className="text-slate-700">{t.conflicts} · {sync.openConflicts}</p>
-          </> : unavailable}
-        </Tile>}
-      </div>}
-      <Tile full title={t.events} icon="clock">
-        {!events ? unavailable : events.length ?
-          <ActivityRibbon key={events[0].at} events={events} caption={t.sample} locale={language}/> : <p>{t.none}</p>}
-        <Link className={action} href="/admin/more/activity">{t.view} →</Link>
-      </Tile>
-      <Tile title={t.recent} icon="package">
-        {!recent ? unavailable : recent.length ? recent.map(order =>
-          <Link className={action + " flex-wrap border-b border-slate-200 py-2"} key={order.id} href={`/admin/orders/${order.id}`}>
-            <span>{order.number} · {order.customer.name}</span>
-            <span>{formatTsh(orderTotals(order).total)} · {t[order.stage]}</span>
-          </Link>) : <p>{t.empty}</p>}
-      </Tile>
-      {products && <Tile title={t.movements} icon="store">
-        {!stockActivity ? unavailable : stockActivity.length ? stockActivity.map(entry =>
-          <div key={entry.id} className="border-b border-slate-200 py-2">
-            <strong>{entry.name} · {entry.delta || `${t.reserved} ${entry.reservedDelta}`}</strong>
-            <p className="text-slate-700">{entry.reason} · {entry.by} · {whenExactly(entry.at)}</p>
-          </div>) : <p>{t.noStock}</p>}
-      </Tile>}
-    </MagicBento>
+      <RangePicker range={range} locale={locale} labels={t.ranges}/>
+    </header>
+    <DashboardMotion period={period}>
+      <Suspense key={period} fallback={<BandsSkeleton finance={can(role, "analytics.view")}/>}>
+        <LiveBands {...data}/>
+      </Suspense>
+      <DashboardBands {...slots}/>
+    </DashboardMotion>
   </div>;
 }

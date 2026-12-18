@@ -119,6 +119,9 @@ export interface AdminOrder {
   stage: OrderStage;
   stockReservationReleased: boolean;
   placed: string;
+  paidAt?: string | null;
+  completedAt?: string | null;
+  paymentStatus?: string;
   customer: { id: string; name: string; phone: string };
   delivery: { zone: string; address: string; fee: number; freeDelivery: boolean; landmark?: string; instructions?: string };
   totals?: { subtotal: number; discount: number; total: number };

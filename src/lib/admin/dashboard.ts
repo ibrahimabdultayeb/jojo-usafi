@@ -1,4 +1,6 @@
 import "server-only";
+import { allRows } from "./pagination";
+import { shopDate } from "./dashboard-range";
 import { getServerSupabase } from "@/lib/supabase/server";
 
 export type DashboardRange = { from: string; to: string };
@@ -67,4 +69,26 @@ export function getDashboardBestSellers({ from, to }: DashboardRange, by: Rankin
   return read<DashboardSeller[]>(db => db.rpc("jojo_dashboard_best_sellers", {
     p_from: from, p_to: to, p_by: by, p_limit: limit,
   }));
+}
+
+// D1 reports daily placements and sales, but only a period total for completions.
+// Fetch just timestamps with the caller's session for the average-order ribbon.
+export async function getDashboardCompletions({ from, to }: DashboardRange) {
+  try {
+    const db = await getServerSupabase();
+    const { data, error } = await allRows((first, last) => db.from("orders")
+      .select("completed_at", { count: "exact" }).eq("state", "completed")
+      .gte("completed_at", from).lt("completed_at", to)
+      .order("completed_at").order("id").range(first, last));
+    if (error || !data) return null;
+    const counts: Record<string, number> = {};
+    for (const row of data) {
+      if (!row.completed_at) return null;
+      const key = shopDate(new Date(row.completed_at));
+      counts[key] = (counts[key] ?? 0) + 1;
+    }
+    return counts;
+  } catch {
+    return null;
+  }
 }
