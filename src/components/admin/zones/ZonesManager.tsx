@@ -122,7 +122,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
       <AnimatedList as="ul" className="grid gap-2.5">
         {zones.map((zone, index) => (
           <li key={zone.id}>
-            <Card className={`p-4 ${zone.active ? "" : "opacity-60"}`}>
+            <Card className={`p-4 ${zone.active ? "" : "opacity-80"}`}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="font-display text-base font-bold text-slate-900">

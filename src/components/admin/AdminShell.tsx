@@ -84,18 +84,18 @@ function WorkspaceShell({ children, staff, newOrders, initialCollapsed }: { chil
     <a className="admin-skip" href="#admin-content">Skip to content</a>
     <aside className="admin-sidebar" aria-label="Workspace sidebar">
       <div className="admin-sidebar-top">
-        <Link href="/admin" className="admin-brand" aria-label="Jojo Usafi admin"><Image src="/showroom/jojo-usafi.webp" alt="" width={40} height={40}/><span><strong>JOJO <b>USAFI</b></strong><small>STAFF WORKSPACE</small></span></Link>
+        <Link href="/admin" className="admin-brand" aria-label="Jojo Usafi Staff workspace"><Image src="/showroom/jojo-usafi.webp" alt="" width={40} height={40}/><span><strong>JOJO <b>USAFI</b></strong>{" "}<small>STAFF WORKSPACE</small></span></Link>
         <button type="button" className="admin-sidebar-toggle" onClick={toggleSidebar} aria-expanded={!collapsed} aria-controls="admin-sidebar-navigation" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"}><Icon name={collapsed ? "panelExpand" : "panelCollapse"}/></button>
       </div>
       <nav id="admin-sidebar-navigation" aria-label="Admin navigation" className="admin-sidebar-nav">
         <div className="admin-expanded-navigation">{overview}<BranchedMenu sections={sections} pathname={pathname}/></div>
         <div className="admin-rail-navigation">{[...allowed(OPERATIONS),...allowed(MANAGEMENT)].map(item => <Link key={item.href} href={item.href} className="admin-rail-link" aria-label={item.label} title={item.label} aria-current={isActive(pathname,item.href)?"page":undefined}><Icon name={item.icon}/>{item.href === "/admin/orders" && newOrders > 0 && <b className="admin-rail-count">{newOrders > 99 ? "99+" : newOrders}</b>}</Link>)}</div>
       </nav>
-      {staff && <div className="admin-staff"><Link href="/admin/more" className="admin-staff-profile" title={`${staff.name} · ${ROLE_LABELS[staff.role]}`} aria-label={`Account: ${staff.name}`}><span className="admin-avatar">{initialsOf(staff.name)}</span><span className="admin-staff-details"><strong>{staff.name}</strong><small>{ROLE_LABELS[staff.role]}</small></span></Link><form action={signOutAction}><SignOutButton/></form></div>}
+      {staff && <div className="admin-staff"><Link href="/admin/more" className="admin-staff-profile" title={`${staff.name} · ${ROLE_LABELS[staff.role]}`} aria-label={`${initialsOf(staff.name)} ${staff.name} ${ROLE_LABELS[staff.role]} account`}><span className="admin-avatar">{initialsOf(staff.name)}</span>{" "}<span className="admin-staff-details"><strong>{staff.name}</strong>{" "}<small>{ROLE_LABELS[staff.role]}</small></span></Link><form action={signOutAction}><SignOutButton/></form></div>}
     </aside>
     <div className="admin-main-column">
       <header className="admin-desktop-header"><nav aria-label="Breadcrumb"><span>Workspace</span><Icon name="chevronRight"/><strong>{title}</strong></nav><Link href="/" className="admin-store-link"><Icon name="store"/>View store</Link></header>
-      <header className="admin-mobile-header"><button className="admin-mobile-menu" type="button" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><Icon name="menu"/></button><strong>{title}</strong>{staff && <Link href="/admin/more" className="admin-avatar" aria-label={`Account: ${staff.name}`}>{initialsOf(staff.name)}</Link>}</header>
+      <header className="admin-mobile-header"><button className="admin-mobile-menu" type="button" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><Icon name="menu"/></button><strong>{title}</strong>{staff && <Link href="/admin/more" className="admin-avatar" aria-label={`${initialsOf(staff.name)} ${staff.name} ${ROLE_LABELS[staff.role]} account`}>{initialsOf(staff.name)}</Link>}</header>
       <main id="admin-content" className="admin-content" aria-busy={navigation?.pending || undefined}><div className="admin-route-content" inert={navigation?.pending || undefined}><AdminRoleContext.Provider value={role}>{children}</AdminRoleContext.Provider></div></main>
     </div>
     {navigation?.pending && <AdminLoadingState overlay label="Opening page"/>}

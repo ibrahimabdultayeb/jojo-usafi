@@ -1,3 +1,5 @@
+import { CatalogueForbidden } from "@/components/admin/CatalogueStates";
+import { authorize } from "@/lib/admin/authorize";
 import Link from "@/components/ui/LoadingLink";
 import { getDictionary } from "@/lib/i18n";
 import { costCatalogue } from "@/lib/admin/cost-data";
@@ -12,10 +14,10 @@ export default async function AdminProductsPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const access = await authorize("products.view");
+  if (!access.ok) return <AdminPage title="Products"><CatalogueForbidden signedOut={access.reason === "signed_out"}/></AdminPage>;
   const params = await searchParams;
   const filter = Array.isArray(params.filter) ? params.filter[0] : params.filter;
-  // Real products, read under the caller's own Row Level Security: staff see
-  // all 201 including the withheld ones, anyone else sees only the public 95.
   const [{ products, complete }, costs] = await Promise.all([getAdminCatalogue(), costCatalogue()]);
   const locale = params.lang === "sw" ? "sw" : "en";
   const copy = getDictionary(locale).adminCosts;

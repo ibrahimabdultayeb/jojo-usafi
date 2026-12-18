@@ -87,9 +87,9 @@ export function StaffManager({
       )}
 
       {!staff.length && <AdminState icon="users" title="No staff members to display" body="Add a team member to give them access to the workspace." action={<Button onClick={() => {setResult(null);setInviteOpen(true);}}>Add someone</Button>}/>}
-      <AnimatedList as="ul" className="mb-5 grid gap-2.5">
+      <AnimatedList as="ul" className="mb-5 grid min-w-0 grid-cols-1 gap-2.5">
         {active.map((person) => (
-          <li key={person.id}>
+          <li key={person.id} className="min-w-0">
             <StaffCard
               person={person}
               isYou={person.id === currentId}
@@ -105,9 +105,9 @@ export function StaffManager({
       {inactive.length > 0 && (
         <>
           <p className="mb-2 text-sm font-bold text-slate-500">Switched off</p>
-          <AnimatedList as="ul" className="mb-5 grid gap-2.5">
+          <AnimatedList as="ul" className="mb-5 grid min-w-0 grid-cols-1 gap-2.5">
             {inactive.map((person) => (
-              <li key={person.id}>
+              <li key={person.id} className="min-w-0">
                 <StaffCard
                   person={person}
                   isYou={person.id === currentId}
@@ -165,12 +165,12 @@ function StaffCard({
   return (
     <Card className={`p-4 ${person.active ? "" : "opacity-60"}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
+        <div className="min-w-0 max-w-full [overflow-wrap:anywhere]">
           <p className="font-display text-base font-bold text-slate-900">
             {person.name}
             {isYou && <span className="ml-2 text-xs font-semibold text-slate-400">you</span>}
           </p>
-          <p className="break-all text-sm font-medium text-slate-500">{person.email ?? "No email"}</p>
+          <p title={person.email ?? undefined} className="text-sm font-medium text-slate-500">{person.email ?? "No email"}</p>
           <p className="mt-1 flex flex-wrap items-center gap-1.5">
             <Badge tone={person.role === "owner" ? "good" : "neutral"}>
               {ROLE_LABELS[person.role]}
@@ -186,8 +186,8 @@ function StaffCard({
       </div>
 
       {!locked && (
-        <div className="mt-3 grid gap-2 border-t border-slate-100 pt-3 sm:grid-cols-2">
-          <label className="block">
+        <div className="mt-3 grid grid-cols-1 gap-2 border-t border-slate-100 pt-3 sm:grid-cols-2">
+          <label className="block min-w-0">
             <span className="mb-1 block text-xs font-bold text-slate-500">What they can do</span>
             <GlideSelect ariaLabel={`Role for ${person.name}`} value={person.role} disabled={pending || !person.active}
               busy={pending && workingKey === `${person.id}:role`} onChange={value => onRole(value as Role)} className="w-full"

@@ -247,6 +247,7 @@
 .admin-order-search { gap:9px; padding-inline:14px 4px; flex:none; width:clamp(320px,24vw,380px); }
 .admin-order-search svg,.admin-refine svg { width:17px; height:17px; flex:none; }
 .admin-order-search input { border:0; min-width:0; flex:1; background:transparent; color:var(--admin-ink); font-size:14px; height:100%; }
+.admin-workspace input[type="search"]::placeholder { color:var(--admin-muted); opacity:1; }
 .admin-order-search input::-webkit-search-cancel-button { display:none; }
 .admin-order-search button,.admin-refine { flex:none; width:44px; min-height:44px; display:grid; place-items:center; }
 .admin-refine:hover,.admin-order-search button:hover { color:var(--admin-ink); }

@@ -28,6 +28,8 @@ const products = load("src/app/(admin)/admin/products/page.tsx", {
   "@/components/ui/LoadingLink": { default: "a" },
   "@/lib/i18n": { getDictionary },
   "@/lib/admin/cost-data": { costCatalogue: costs },
+  "@/lib/admin/authorize": { authorize: async () => ({ ok: true }) },
+  "@/components/admin/CatalogueStates": { CatalogueForbidden: "aside" },
   "@/components/admin/products/ProductsBrowser": { ProductsBrowser: "article" },
 });
 const summary = vi.fn();
