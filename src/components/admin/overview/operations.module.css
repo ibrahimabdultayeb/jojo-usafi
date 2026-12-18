@@ -64,7 +64,7 @@
 .deliveries th, .deliveries td { padding: 10px 8px; vertical-align: middle; }
 .deliveries tr > :first-child { padding-left: 0; }
 .deliveries tr > :last-child { padding-right: 0; text-align: right; }
-.deliveries thead th { color: var(--admin-muted); font-weight: 550; font-size: 12px; }
+.deliveries thead th { overflow-wrap: normal; color: var(--admin-muted); font-weight: 550; font-size: 12px; }
 .deliveries tbody tr { position: relative; border-top: 1px solid var(--admin-line); }
 .deliveries tbody tr:hover, .deliveries tbody tr:focus-within { background: var(--admin-hover); }
 .deliveries a { position: static; color: var(--admin-blue); font-weight: 650; }
@@ -130,7 +130,7 @@
 @container (min-width: 560px) and (max-width: 740px) {
   .deliveries { font-size: 12px; }
   .deliveries th, .deliveries td { padding-inline: 4px; }
-  .deliveries a { white-space: nowrap; }
+  .deliveries a, .deliveries td:nth-child(6):not(:last-child) { white-space: nowrap; }
   .stage { padding-inline: 6px; text-align: center; }
 }
 @container (max-width: 559px) {
