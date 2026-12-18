@@ -36,11 +36,11 @@ export function storefrontMetadata(locale: Locale): Metadata {
   const t = getDictionary(locale);
   return {
     metadataBase: new URL(site.url),
-    title: { default: t.meta.siteTitle, template: `%s · ${site.name}` },
+    title: { default: t.meta.siteTitle, template: `%s � ${site.name}` },
     description: t.meta.siteDescription,
     alternates: localeAlternates(locale, "/"),
     // Belt and braces with `robots.txt`. That file asks a crawler not to FETCH
-    // a page; this asks it not to LIST one — and a page linked from elsewhere
+    // a page; this asks it not to LIST one - and a page linked from elsewhere
     // can be listed without ever being fetched.
     ...(isStaging() ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
@@ -96,8 +96,8 @@ export async function StorefrontLayout({
               {/* Keep streamed children in their own fiber: an unkeyed fragment is flattened.
                   Retrying a suspended child must not reclaim the already hydrated main. */}
               <Fragment key="route-content">{children}</Fragment>
-              <LiquidScrollbar />
             </main>
+            <LiquidScrollbar />
             <Footer locale={locale} />
             <MobileDock />
             {!contact.placeholder.whatsapp && <SupportButton />}
