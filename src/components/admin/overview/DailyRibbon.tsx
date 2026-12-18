@@ -81,6 +81,10 @@ export function DailyRibbon({ values, dates, previous, money, label, missing, lo
       {prior && <div className={styles.prior} title={copy.previous}><span>{prior.date}</span><strong>{prior.amount}</strong></div>}
     </div>
     <span id={id} className="sr-only">{copy.instructions}</span>
+    {/* Some browser accessibility trees expose only the numeric slider position. */}
+    <span role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+      {focused ? spoken : ""}
+    </span>
     <div className={styles.plot} role="slider" tabIndex={0} aria-label={label}
       aria-describedby={id} aria-valuemin={1} aria-valuemax={values.length} aria-valuenow={index + 1}
       aria-valuetext={spoken} onKeyDown={move}
