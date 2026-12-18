@@ -62,7 +62,7 @@ export function StaggeredMenu({ open, onClose, categoryOrder }: StaggeredMenuPro
               <Link
                 href={path(item.href)}
                 onClick={onClose}
-                className="drawer-link flex min-h-12 items-center overflow-hidden font-display text-[clamp(1.65rem,9.6vw,2.75rem)] leading-[1.15] font-extrabold tracking-[-0.055em] text-slate-950 uppercase"
+                className="drawer-link flex min-h-12 items-center overflow-hidden font-display text-[clamp(1.65rem,9.6vw,2.75rem)] leading-[1.15] font-extrabold tracking-[-0.04em] [word-spacing:0.2em] text-slate-950 uppercase"
               >
                 <span data-drawer-item className="flex items-start gap-2">
                   {item.label}
