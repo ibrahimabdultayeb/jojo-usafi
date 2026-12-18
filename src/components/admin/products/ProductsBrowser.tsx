@@ -78,13 +78,13 @@ export function ProductsBrowser({
                 href={`/admin/products/${product.sku}`}
                 className="admin-product-row transition-colors hover:bg-slate-50"
               >
-                <span className="admin-product-thumbnail relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-white ring-1 ring-slate-200">
+                <span className="admin-product-thumbnail relative size-10 shrink-0 overflow-hidden rounded-xl bg-white ring-1 ring-slate-200">
                   {product.image ? (
                     <Image
                       src={product.image.src}
                       alt={product.name}
                       fill
-                      sizes="56px"
+                      sizes="40px"
                       className="object-contain"
                     />
                   ) : (
@@ -95,29 +95,30 @@ export function ProductsBrowser({
                 </span>
 
                 <span className="min-w-0 flex-1">
-                  <span className="block break-words text-base font-bold text-slate-900">
+                  <span className="block break-words text-sm font-semibold text-slate-900">
                     {product.name}
                   </span>
-                  <span className="block break-words text-sm font-medium text-slate-500">
+                  <span className="block break-words text-[13px] font-medium text-slate-500">
                     {brand} · {product.packSize} · {product.sku}
                   </span>
-                  {badges.length > 0 && (
-                    <span className="mt-1 flex flex-wrap gap-1">
+                </span>
+                <span className="admin-product-status">
+                    <span className="flex flex-wrap gap-1">
+                      {product.available > product.lowStockThreshold && <Badge tone="good">In stock</Badge>}
                       {badges.map((badge) => (
                         <Badge key={badge.label} tone={badge.tone}>
                           {badge.label}
                         </Badge>
                       ))}
                     </span>
-                  )}
                 </span>
 
                 <span className="admin-product-row-price">
-                  <span className="block text-base font-black text-slate-900 tabular-nums">
+                  <span className="block text-sm font-bold text-slate-900 tabular-nums">
                     {formatTsh(product.price)}
                   </span>
                   <span
-                    className={`block text-sm font-bold tabular-nums ${
+                    className={`block text-[13px] font-medium tabular-nums ${
                       product.available === 0 ? "text-rose-600" : "text-slate-500"
                     }`}
                   >

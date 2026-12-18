@@ -54,15 +54,26 @@ export function CatalogueWorkspace({ products, mode }: { products: AdminCatalogu
           const low = !empty && product.available <= product.lowStockThreshold;
           const href = `/admin/products/${encodeURIComponent(product.sku)}`;
           return <li key={product.sku} className="inventory-card" data-stock={empty ? "out" : low ? "low" : "healthy"}>
-            <div className="inventory-card-top"><span className="inventory-brand">{product.brandName || "Product"}</span>{!media && <Badge tone={empty ? "bad" : low ? "warn" : "good"}>{empty ? "Out of stock" : low ? "Low stock" : "In stock"}</Badge>}</div>
-            <div className="inventory-product">
-              <Link href={href} className={`inventory-photo ${product.imageUrl ? "" : "inventory-photo-missing"}`} aria-label={`View ${product.name}, ${product.packSize}`}>
-                {product.imageUrl ? <Image src={product.imageUrl} alt="" width={132} height={136} sizes="132px" className="inventory-product-image"/> : <span><Icon name="image"/><small>Photo needed</small></span>}
-              </Link>
-              <div className="inventory-identity"><Link href={href}><h2>{product.name}</h2></Link><span className="inventory-size">{product.packSize}</span><p>{product.sku}</p>{product.categoryName && <small>{product.categoryName}</small>}</div>
+            <Link href={href} className="inventory-product">
+              <span className={`inventory-photo ${product.imageUrl ? "" : "inventory-photo-missing"}`}>
+                {product.imageUrl ? <Image src={product.imageUrl} alt="" width={40} height={40} sizes="40px" className="inventory-product-image"/> : <Icon name="image"/>}
+              </span>
+              <span className="inventory-identity">
+                <strong>{product.name}</strong>
+                <span>{[product.brandName, product.packSize, product.sku, product.categoryName].filter(Boolean).join(" · ")}</span>
+              </span>
+            </Link>
+            <div className="inventory-status">
+              {media ? <Badge tone={product.imageUrl ? "good" : "warn"}>{product.imageUrl ? "Approved photo" : "No approved photo"}</Badge>
+                : <Badge tone={empty ? "bad" : low ? "warn" : "good"}>{empty ? "Out of stock" : low ? "Low stock" : "In stock"}</Badge>}
             </div>
-            {!media && <dl className="inventory-quantities"><div><dt>On hand</dt><dd>{product.stock.toLocaleString("en-GB")}</dd></div><div><dt>Reserved</dt><dd>{product.reserved.toLocaleString("en-GB")}</dd></div><div className="inventory-available"><dt>Available</dt><dd>{product.available.toLocaleString("en-GB")}</dd></div></dl>}
-            <div className="inventory-card-footer"><span>{media ? product.imageUrl ? "Approved photo" : "No approved photo" : `Low stock at ${product.lowStockThreshold} units`}</span><Link href={href} className="inventory-manage">{media ? product.imageUrl ? "Manage photo" : "Add photo" : "Manage stock"}</Link></div>
+            {!media && <dl className="inventory-quantities">
+              <div><dt>On hand</dt><dd>{product.stock.toLocaleString("en-GB")}</dd></div>
+              <div><dt>Reserved</dt><dd>{product.reserved.toLocaleString("en-GB")}</dd></div>
+              <div className="inventory-available"><dt>Available</dt><dd>{product.available.toLocaleString("en-GB")}</dd></div>
+              <div><dt>Low at</dt><dd>{product.lowStockThreshold}</dd></div>
+            </dl>}
+            <Link href={href} className="inventory-manage">{media ? product.imageUrl ? "Manage photo" : "Add photo" : "Manage stock"}</Link>
           </li>;
         })}
       </AnimatedList>}
