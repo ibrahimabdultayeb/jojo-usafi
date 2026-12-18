@@ -1,0 +1,81 @@
+import type { ReactNode } from "react";
+import Link from "@/components/ui/LoadingLink";
+import type { Dictionary } from "@/lib/i18n";
+import { formatTsh } from "@/lib/admin/format";
+import { deltaPercent, type actionsFor } from "@/lib/admin/dashboard-metrics";
+import styles from "./overview.module.css";
+
+export type Copy = Dictionary["adminOverview"];
+
+export function DashboardCard({ title, period, action, children, footer, className = "" }: {
+  title: string;
+  period?: string;
+  action?: ReactNode;
+  children: ReactNode;
+  footer?: ReactNode;
+  className?: string;
+}) {
+  return <article className={`${styles.card} ${className}`}>
+    <header>
+      <div><h3>{title}</h3>{period && <p>{period}</p>}</div>
+      {action}
+    </header>
+    {children}
+    {footer && <footer>{footer}</footer>}
+  </article>;
+}
+
+export function Retry({ href, t, trend = false }: { href: string; t: Copy; trend?: boolean }) {
+  return <div role="status" className={trend ? styles.trendError : styles.error}>
+    {trend ? t.trendError : t.error} <a href={href}>{t.retry}</a>
+  </div>;
+}
+
+export function ActionChip({ action, t, retry }: {
+  action: ReturnType<typeof actionsFor>[number]; t: Copy; retry: string;
+}) {
+  const { key, value, stage, tone } = action;
+  const hint = key === "confirm" ? t.confirmHint : undefined;
+  if (value == null || !Number.isFinite(value)) return <Retry href={retry} t={t}/>;
+  return <Link className={styles.chip} href={"/admin/orders?stage=" + stage}
+    data-tone={value === 0 ? "neutral" : tone} title={hint}>
+    <strong>{key === "collect" ? formatTsh(value) : value.toLocaleString("en-TZ")}</strong>
+    {t.actions[key]}{hint && <span className="sr-only"> ({hint})</span>}
+  </Link>;
+}
+
+export function DeltaChip({ value, previous, money, t }: {
+  value: number; previous: number | null | undefined; money: boolean; t: Copy;
+}) {
+  if (previous == null || !Number.isFinite(previous)) return <span className={styles.delta}>{t.noComparison}</span>;
+  const delta = deltaPercent(value, previous);
+  const direction = value > previous ? "up" : value < previous ? "down" : "flat";
+  const before = money ? formatTsh(previous) : previous.toLocaleString("en-TZ");
+  const change = delta === null ? t.noBase : Math.abs(delta).toLocaleString("en-TZ", { maximumFractionDigits: 1 }) + "%";
+  return <span className={styles.delta} data-direction={direction} title={t.versus + " " + before}>
+    {direction === "up" ? "▲ " : direction === "down" ? "▼ " : ""}{change}
+    <span className="sr-only"> {t.versus} {before}</span>
+  </span>;
+}
+
+export function BandsSkeleton({ finance }: { finance: boolean }) {
+  return <div className={styles.bands} aria-busy="true" aria-hidden="true">
+    <div><div className={styles.heading}><b className={styles.placeholder}/></div>
+      <div className={styles.strip}>
+        {Array.from({ length: finance ? 6 : 5 }, (_, i) =>
+          <div className={styles.chip} key={i}><span className={styles.placeholder}/></div>)}
+      </div>
+    </div>
+    <div><div className={styles.heading}><b className={styles.placeholder}/></div>
+      <div className={styles.grid}>
+        {Array.from({ length: finance ? 4 : 1 }, (_, i) =>
+          <div key={i} className={`${styles.card} ${styles.kpi}`}>
+            <div className={styles.placeholder}/>
+            <div className={styles.placeholder} style={{ height: 44, width: "90%" }}/>
+            <div className={styles.placeholder}/>
+            <div className={styles.ribbonPlaceholder}/>
+          </div>)}
+      </div>
+    </div>
+  </div>;
+}

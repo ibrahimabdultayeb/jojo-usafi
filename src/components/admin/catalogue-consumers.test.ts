@@ -2,6 +2,8 @@ import React from "react";
 import ts from "typescript";
 import { readFileSync } from "node:fs";
 import { beforeEach, expect, it, vi } from "vitest";
+import { parseOverviewRange } from "@/lib/admin/dashboard-range";
+import { can } from "@/lib/admin/permissions";
 const catalogue = vi.fn();
 function load(path: string, extra: Record<string, unknown>) {
   const code = ts.transpileModule(readFileSync(path, "utf8"), {
@@ -22,55 +24,61 @@ const products = load("src/app/(admin)/admin/products/page.tsx", {
   "@/components/admin/AdminShell": { AdminPage: "section" },
   "@/components/admin/products/ProductsBrowser": { ProductsBrowser: "article" },
 });
-const zones = vi.fn();
-const sync = vi.fn();
-const snapshot = vi.fn();
+const summary = vi.fn();
+const days = vi.fn();
+const completions = vi.fn();
 const staff = vi.fn();
 const overview = load("src/app/(admin)/admin/page.tsx", {
   "next/navigation": { redirect: () => { throw Error("Sign in"); } },
-  "@/lib/admin/orders": {
-    getAdminSnapshot: snapshot, getRecentStockActivity: async () => [], getRecentActivity: async () => [],
-    getAdminZones: zones, readTile: async (read: () => Promise<unknown>) => read().catch(() => null),
+  "@/lib/admin/dashboard": {
+    getDashboardSummary: summary, getDashboardTimeseries: days, getDashboardCompletions: completions,
   },
-  "@/lib/sheets/status": { getSyncOverview: sync },
+  "@/lib/admin/dashboard-range": { parseOverviewRange },
   "@/lib/admin/authorize": { currentStaff: staff },
-  "@/lib/admin/permissions": { can: (role: string, capability: string) => role === "owner" || capability === "orders.view" },
+  "@/lib/admin/permissions": { can },
   "@/components/admin/AdminOverview": { AdminOverview: "section" },
 });
 beforeEach(() => {
   vi.resetAllMocks();
   staff.mockResolvedValue({ role: "owner" });
-  zones.mockResolvedValue([]);
-  sync.mockResolvedValue({});
-  snapshot.mockResolvedValue({ todayOrders: 2 });
+  summary.mockResolvedValue({ current: { orders: 2 } });
+  days.mockResolvedValue([]);
+  completions.mockResolvedValue({});
 });
-it("isolates a suspicious catalogue read without inventing stock counts", async () => {
-  catalogue.mockRejectedValue(new Error("Could not verify an empty catalogue"));
+
+it("rejects a suspicious catalogue read and accepts verified empty stock", async () => {
+  catalogue.mockRejectedValueOnce(new Error("Could not verify an empty catalogue"));
   await expect(products()).rejects.toThrow("Could not verify an empty catalogue");
-  expect((await overview()).props).toMatchObject({ stock: null, zones: [], snapshot: { todayOrders: 2 } });
-});
-it("accepts verified empty stock even when sync is unavailable", async () => {
   catalogue.mockResolvedValue({ products: [], complete: true });
-  sync.mockRejectedValue(new Error("Unavailable"));
   expect(await products()).toBeTruthy();
-  expect((await overview()).props).toMatchObject({ stock: { available: 0, low: 0, out: 0 }, sync: null });
 });
-it("excludes archived products and separates low from unavailable stock", async () => {
-  const item = { sku: "FIXTURE", lifecycle: "active", available: 2, lowStockThreshold: 3 };
-  catalogue.mockResolvedValue({ products: [item, { ...item, available: 0 }, { ...item, available: 5 },
-    { ...item, lifecycle: "archived" }], complete: true });
-  expect((await overview()).props).toMatchObject({ stock: { available: 1, low: 1, out: 1 } });
+
+it("uses one period across the dashboard and no longer reads the full catalogue", async () => {
+  await overview();
+  expect(summary).toHaveBeenCalledOnce();
+  for (const read of [days, completions]) expect(read).toHaveBeenCalledWith(summary.mock.calls[0][0]);
+  expect(catalogue).not.toHaveBeenCalled();
 });
-it("keeps the catalogue available when the snapshot fails", async () => {
-  catalogue.mockResolvedValue({ products: [], complete: true });
-  snapshot.mockRejectedValue(new Error("Unavailable"));
-  expect((await overview()).props).toMatchObject({
-    stock: { available: 0 }, snapshot: { counts: null, sales: null, recent: null, todayOrders: null },
-  });
+
+it("keeps failed charts separate from successful summary data", async () => {
+  days.mockResolvedValue(null);
+  const { props } = await overview() as React.ReactElement<{
+    summary: Promise<unknown>; trends: { days: Promise<unknown> };
+  }>;
+  await expect(props.summary).resolves.toMatchObject({ current: { orders: 2 } });
+  await expect(props.trends.days).resolves.toBeNull();
 });
-it("does not request restricted tiles for order staff", async () => {
+
+it("does not request average order data for order staff", async () => {
   staff.mockResolvedValue({ role: "order_staff" });
   await overview();
-  expect(snapshot).toHaveBeenCalledWith(false);
-  for (const read of [catalogue, zones, sync]) expect(read).not.toHaveBeenCalled();
+  expect(completions).not.toHaveBeenCalled();
+  expect(days).toHaveBeenCalledOnce();
+  expect(summary).toHaveBeenCalledOnce();
+});
+
+it("checks staff access before requesting any dashboard data", async () => {
+  staff.mockResolvedValue(null);
+  await expect(overview()).rejects.toThrow("Sign in");
+  for (const read of [summary, days, completions]) expect(read).not.toHaveBeenCalled();
 });

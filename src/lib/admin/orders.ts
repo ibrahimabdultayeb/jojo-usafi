@@ -33,7 +33,7 @@ const ORDER_SELECT = `
   delivery_fee_tzs, subtotal_tzs, discount_tzs, total_tzs,
   payment_preference, payment_status, payment_method, payment_reference,
   customer_note, order_staff_notes ( note, updated_at ),
-  confirmed_at, preparing_at, dispatched_at, completed_at, cancelled_at, failed_at,
+  paid_at, confirmed_at, preparing_at, dispatched_at, completed_at, cancelled_at, failed_at,
   cancellation_reason, delivery_failure_reason, reservation_released_at,
   order_items ( sku, product_name, variant_label, pack_size_label, quantity, unit_price_tzs, line_total_tzs, position )
 `;
@@ -44,6 +44,8 @@ type OrderRow = {
   state: string;
   reservation_released_at: string | null;
   placed_at: string;
+  paid_at: string | null;
+  completed_at: string | null;
   customer_id: string | null;
   customer_name: string;
   customer_phone_e164: string;
@@ -83,6 +85,9 @@ function toAdminOrder(row: OrderRow): AdminOrder {
     stage: row.state as OrderStage,
     stockReservationReleased: row.reservation_released_at !== null,
     placed: row.placed_at,
+    paidAt: row.paid_at,
+    completedAt: row.completed_at,
+    paymentStatus: row.payment_status,
     customer: {
       id: row.customer_id ?? "",
       name: row.customer_name,
