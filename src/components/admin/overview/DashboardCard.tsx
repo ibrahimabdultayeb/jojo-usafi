@@ -79,3 +79,15 @@ export function BandsSkeleton({ finance }: { finance: boolean }) {
     </div>
   </div>;
 }
+
+export function InsightSkeleton({ pipeline = false }: { pipeline?: boolean }) {
+  return <div className={styles.card} aria-hidden="true" aria-busy="true" style={{ minHeight: 456 }}>
+    <div className={styles.placeholder} style={{ width: "44%", marginBottom: 20 }}/>
+    {pipeline ? Array.from({ length: 7 }, (_, i) =>
+      <div className={styles.placeholder} key={i} style={{ height: 24, width: "100%", marginBlock: 10 }}/>)
+      : <>
+        <div className={styles.placeholder} style={{ height: 260, width: "100%" }}/>
+        <div className={styles.placeholder} style={{ height: 40, width: "100%", marginTop: "auto" }}/>
+      </>}
+  </div>;
+}

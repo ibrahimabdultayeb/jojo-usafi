@@ -44,6 +44,19 @@ function paymentLabel(order: AdminOrder) {
 
 const confirmation = { key: "new,awaiting_confirmation", label: "To confirm", stages: ["new", "awaiting_confirmation"] as OrderStage[] };
 
+const dateLabels = { placed: "Placed", paid: "Paid", completed: "Completed", failed: "Failed", cancelled: "Cancelled" };
+type DateBasis = keyof typeof dateLabels;
+
+function orderDate(order: AdminOrder, by: DateBasis) {
+  switch (by) {
+    case "placed": return order.stage !== "cancelled" && order.placed;
+    case "paid": return order.stage !== "cancelled" && order.paidAt;
+    case "completed": return order.stage === "completed" && order.completedAt;
+    case "failed": return order.stage === "delivery_failed" && order.failedAt;
+    case "cancelled": return order.stage === "cancelled" && order.cancelledAt;
+  }
+}
+
 export function OrdersBrowser({orders: allOrders,initialStage}: {orders:AdminOrder[];initialStage?:string}) {
   const [stage, setFilter] = useListFilter("stage", initialStage);
   const params = useSearchParams();
@@ -52,17 +65,18 @@ export function OrdersBrowser({orders: allOrders,initialStage}: {orders:AdminOrd
   const by = params.get("by");
   const unpaid = params.get("payment") === "unpaid";
   const range = useMemo(() => {
-    if (!from || !to || (by !== "placed" && by !== "paid" && by !== "completed")) return null;
+    if (!from || !to || !by || !Object.hasOwn(dateLabels, by)) return null;
     const dates = parseOverviewRange({ from, to });
     if (dates.invalid) return null;
-    return { by, start: Date.parse(dates.query.from), end: Date.parse(dates.query.to) };
+    return { by: by as DateBasis, start: Date.parse(dates.query.from), end: Date.parse(dates.query.to) };
   }, [from, to, by]);
   const orders = useMemo(() => allOrders.filter(order => {
     if (unpaid && order.paymentStatus !== "unpaid") return false;
     if (!range) return true;
-    if (order.stage === "cancelled" || (range.by === "completed" && order.stage !== "completed")) return false;
-    const stamp = range.by === "placed" ? order.placed : range.by === "paid" ? order.paidAt : order.completedAt;
-    return !!stamp && Date.parse(stamp) >= range.start && Date.parse(stamp) < range.end;
+    const stamp = orderDate(order, range.by);
+    if (!stamp) return false;
+    const time = Date.parse(stamp);
+    return time >= range.start && time < range.end;
   }), [allOrders, unpaid, range]);
   function clearScope() {
     const url = new URL(window.location.href);
@@ -87,7 +101,7 @@ export function OrdersBrowser({orders: allOrders,initialStage}: {orders:AdminOrd
   const clearFilters = () => {if (unpaid || range) clearScope();setFilter("all");setTerm("");setZone("");setSort("newest");};
   return <>
     {(range || unpaid) && <p className="flex flex-wrap items-center gap-3 text-sm">
-      {unpaid ? "Unpaid" : `${range?.by === "paid" ? "Paid" : range?.by === "completed" ? "Completed" : "Placed"} · ${from} – ${to} (EAT)`}
+      {unpaid ? "Unpaid" : `${range && dateLabels[range.by]} · ${from} – ${to} (EAT)`}
       <button type="button" className="min-h-11 text-blue-400 underline" onClick={clearScope}>Remove filter</button>
     </p>}
     <ListToolbar term={term} onSearch={setTerm} label="Search orders" placeholder="Order number, customer or phone"

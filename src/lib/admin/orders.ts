@@ -46,6 +46,8 @@ type OrderRow = {
   placed_at: string;
   paid_at: string | null;
   completed_at: string | null;
+  failed_at: string | null;
+  cancelled_at: string | null;
   customer_id: string | null;
   customer_name: string;
   customer_phone_e164: string;
@@ -87,6 +89,8 @@ function toAdminOrder(row: OrderRow): AdminOrder {
     placed: row.placed_at,
     paidAt: row.paid_at,
     completedAt: row.completed_at,
+    failedAt: row.failed_at,
+    cancelledAt: row.cancelled_at,
     paymentStatus: row.payment_status,
     customer: {
       id: row.customer_id ?? "",

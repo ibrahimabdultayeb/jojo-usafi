@@ -3,6 +3,7 @@ import ts from "typescript";
 import { readFileSync } from "node:fs";
 import { beforeEach, expect, it, vi } from "vitest";
 import { parseOverviewRange } from "@/lib/admin/dashboard-range";
+import { previousQuery } from "@/lib/admin/dashboard-trend";
 import { can } from "@/lib/admin/permissions";
 const catalogue = vi.fn();
 function load(path: string, extra: Record<string, unknown>) {
@@ -18,7 +19,7 @@ function load(path: string, extra: Record<string, unknown>) {
     if (!(id in modules)) throw new Error("Unexpected dependency " + id);
     return modules[id];
   }, exports, React);
-  return () => exports.default!({ searchParams: Promise.resolve({}) });
+  return (params = {}) => exports.default!({ searchParams: Promise.resolve(params) });
 }
 const products = load("src/app/(admin)/admin/products/page.tsx", {
   "@/components/admin/AdminShell": { AdminPage: "section" },
@@ -34,6 +35,7 @@ const overview = load("src/app/(admin)/admin/page.tsx", {
     getDashboardSummary: summary, getDashboardTimeseries: days, getDashboardCompletions: completions,
   },
   "@/lib/admin/dashboard-range": { parseOverviewRange },
+  "@/lib/admin/dashboard-trend": { previousQuery },
   "@/lib/admin/authorize": { currentStaff: staff },
   "@/lib/admin/permissions": { can },
   "@/components/admin/AdminOverview": { AdminOverview: "section" },
@@ -73,8 +75,14 @@ it("does not request average order data for order staff", async () => {
   staff.mockResolvedValue({ role: "order_staff" });
   await overview();
   expect(completions).not.toHaveBeenCalled();
-  expect(days).toHaveBeenCalledOnce();
+  expect(days).toHaveBeenCalledTimes(2);
   expect(summary).toHaveBeenCalledOnce();
+});
+
+it("does not fetch a previous series when comparison is off", async () => {
+  await overview({ compare: "0" });
+  expect(days).toHaveBeenCalledOnce();
+  expect(days).toHaveBeenCalledWith(summary.mock.calls[0][0]);
 });
 
 it("checks staff access before requesting any dashboard data", async () => {

@@ -228,7 +228,7 @@
 @media (max-width: 1279px) {
   .grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   .grid > .kpi, .pair > * { grid-column: span 4; }
-  .grid > :only-child, .trendRow > *, .thirds > *, .trendRow > :last-child { grid-column: 1 / -1; }
+  .grid > :only-child, .trendRow > :first-child, .thirds > *, .trendRow > :last-child { grid-column: 1 / -1; }
 }
 @container overview (min-width: 641px) {
   .grid > .kpi:only-child {
