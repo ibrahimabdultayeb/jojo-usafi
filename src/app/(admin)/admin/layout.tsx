@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import localFont from "next/font/local";
 import "../../globals.css";
 import "./admin.css";
-import { getNewOrderCount } from "@/lib/admin/orders";
+import { getNewOrderCount, readTile } from "@/lib/admin/orders";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminLoadingState } from "@/components/admin/AdminState";
 import { currentStaff } from "@/lib/admin/authorize";
@@ -45,7 +45,7 @@ export const viewport: Viewport = {
 
 async function AdminFrame({ children }: { children: React.ReactNode }) {
   const staff = await currentStaff();
-  const newOrders = staff ? await getNewOrderCount() : 0;
+  const newOrders = staff ? (await readTile(getNewOrderCount)) ?? undefined : undefined;
   const initialCollapsed = (await cookies()).get("jojo_admin_sidebar_collapsed")?.value === "true";
   return <AdminShell staff={staff && { name: staff.name, role: staff.role }} newOrders={newOrders} initialCollapsed={initialCollapsed}>{children}</AdminShell>;
 }

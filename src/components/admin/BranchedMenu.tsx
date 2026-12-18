@@ -12,8 +12,8 @@ export function adminPathActive(path: string, href: string) {
   return href === "/admin" ? path === href : path === href || path.startsWith(`${href}/`);
 }
 
-const ROW = 44, PAD = 6, TRUNK = 12, RADIUS = 9, INDENT = 34;
-const rowY = (index: number) => PAD + index * ROW + ROW / 2;
+const ROW = 44, GAP = 8, PAD = 6, TRUNK = 12, RADIUS = 9, INDENT = 34;
+const rowY = (index: number) => PAD + index * (ROW + GAP) + ROW / 2;
 const branch = (index: number) => `M ${TRUNK} ${rowY(index) - RADIUS} A ${RADIUS} ${RADIUS} 0 0 0 ${TRUNK + RADIUS} ${rowY(index)} H ${INDENT - 5}`;
 const reach = (index: number) => `M ${TRUNK} 0 V ${rowY(index) - RADIUS} A ${RADIUS} ${RADIUS} 0 0 0 ${TRUNK + RADIUS} ${rowY(index)} H ${INDENT - 5}`;
 
@@ -45,7 +45,7 @@ export function BranchedMenu({ sections, pathname, onNavigate }: {
     {sections.map((section, index) => {
       const open = !folded.includes(section.label);
       const bodyId = `${id}-${index}`;
-      const height = PAD * 2 + section.items.length * ROW;
+      const height = PAD * 2 + section.items.length * ROW + Math.max(0, section.items.length - 1) * GAP;
       return <div className="admin-branch-section" key={section.label} data-open={open || undefined}>
         <button ref={element => { heads.current[index] = element; }} type="button" className="admin-branch-head"
           aria-expanded={open} aria-controls={bodyId}
@@ -54,7 +54,7 @@ export function BranchedMenu({ sections, pathname, onNavigate }: {
         </button>
         <div className="admin-branch-body" id={bodyId} inert={!open} aria-hidden={!open}>
           <div className="admin-branch-fold">
-            <div className="admin-branch-tree" style={{ height }} onMouseLeave={() => setHovered(null)}>
+            <div className="admin-branch-tree" style={{ height, gap: GAP }} onMouseLeave={() => setHovered(null)}>
               <svg className="admin-branch-lines" width={INDENT} height={height} aria-hidden="true">
                 <path className="admin-branch-base" d={`M ${TRUNK} 0 V ${rowY(section.items.length - 1) - RADIUS}`} />
                 {section.items.map((item, k) => {

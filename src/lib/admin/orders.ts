@@ -248,30 +248,35 @@ export async function getOrderTimeline(orderId: string): Promise<TimelineEntry[]
 
 /* ------------------------------------------------------------------- home */
 
-export interface AdminSnapshot {
-  todayOrders: number;
-  todaySalesTzs: number;
-  cashTzs: number;
-  digitalTzs: number;
-  counts: Record<OrderStage, number>;
-  recent: AdminOrder[];
+// Independent dashboard reads. Null always means unavailable, never an empty queue.
+export async function readTile<T>(read: () => Promise<T>): Promise<T | null> {
+  try {
+    return await read();
+  } catch {
+    return null;
+  }
 }
 
-export async function getAdminSnapshot(): Promise<AdminSnapshot> {
+async function getStageCounts() {
   const supabase = await getServerSupabase();
-  const start = shopDayStart();
-  const end = new Date(Date.parse(start) + 86_400_000).toISOString();
   const stages = Object.keys(STAGE_LABEL) as OrderStage[];
-  const [recent, counts, today] = await Promise.all([
-    getAdminOrders(5),
-    Promise.all(stages.map(async stage => {
-      const result = await supabase.from("orders").select("id", { count: "exact", head: true }).eq("state", stage);
-      if (result.error) throw new Error(`Could not count orders: ${result.error.message}`);
-      return [stage, result.count ?? 0] as const;
-    })),
-    supabase.from("orders").select("id", { count: "exact", head: true }).gte("placed_at", start).lt("placed_at", end),
-  ]);
-  if (today.error) throw new Error(`Could not read today's orders: ${today.error.message}`);
+  const counts = await Promise.all(stages.map(async stage => {
+    const result = await supabase.from("orders").select("id", { count: "exact", head: true }).eq("state", stage);
+    if (result.error || result.count === null) throw new Error("Could not count orders");
+    return [stage, result.count] as const;
+  }));
+  return Object.fromEntries(counts) as Record<OrderStage, number>;
+}
+
+async function getTodayOrders(start: string, end: string) {
+  const supabase = await getServerSupabase();
+  const today = await supabase.from("orders").select("id", { count: "exact", head: true }).gte("placed_at", start).lt("placed_at", end);
+  if (today.error || today.count === null) throw new Error("Could not count today's orders");
+  return today.count;
+}
+
+async function getTodaySales(start: string, end: string) {
+  const supabase = await getServerSupabase();
   let cashTzs = 0, digitalTzs = 0;
   const { data: collected, error: collectionError } = await allRows((from, to) => supabase.from("orders")
     .select("id, total_tzs, payment_method", { count: "exact" })
@@ -282,8 +287,21 @@ export async function getAdminSnapshot(): Promise<AdminSnapshot> {
     if (row.payment_method === "cash") cashTzs += row.total_tzs;
     if (row.payment_method === "digital") digitalTzs += row.total_tzs;
   }
-  return { recent, counts: Object.fromEntries(counts) as Record<OrderStage, number>, todayOrders: today.count ?? 0, todaySalesTzs: cashTzs + digitalTzs, cashTzs, digitalTzs };
+  return { todaySalesTzs: cashTzs + digitalTzs, cashTzs, digitalTzs };
 }
+
+export async function getAdminSnapshot(includeSales: boolean) {
+  const start = shopDayStart();
+  const end = new Date(Date.parse(start) + 86_400_000).toISOString();
+  const [recent, counts, todayOrders, sales] = await Promise.all([
+    readTile(() => getAdminOrders(5)),
+    readTile(getStageCounts),
+    readTile(() => getTodayOrders(start, end)),
+    includeSales ? readTile(() => getTodaySales(start, end)) : null,
+  ]);
+  return { recent, counts, todayOrders, sales };
+}
+export type AdminSnapshot = Awaited<ReturnType<typeof getAdminSnapshot>>;
 
 export interface StockActivityEntry { id: string; at: string; sku: string; name: string; delta: number; reservedDelta: number; reason: string; by: string }
 export async function getRecentStockActivity(limit = 4): Promise<StockActivityEntry[]> {
@@ -291,7 +309,7 @@ export async function getRecentStockActivity(limit = 4): Promise<StockActivityEn
   const { data, error } = await supabase.from("inventory_movements")
     .select("id, occurred_at, on_hand_delta, reserved_delta, kind, reason, actor_label, products!inventory_movements_product_id_fkey(sku, display_name)")
     .order("occurred_at", { ascending: false }).limit(limit);
-  if (error) throw new Error(`Could not read stock activity: ${error.message}`);
+  if (error || !data) throw new Error("Could not read stock activity.");
   return (data ?? []).map(row => ({ id: row.id, at: row.occurred_at, sku: row.products?.sku ?? "", name: row.products?.display_name ?? "Product", delta: row.on_hand_delta, reservedDelta: row.reserved_delta, reason: row.reason ?? row.kind.replaceAll("_", " "), by: row.actor_label ?? "Jojo Usafi" }));
 }
 
@@ -322,7 +340,9 @@ export async function getRecentActivity(limit = 8): Promise<ActivityEntry[]> {
     .limit(limit);
 
   // Failed reads must reach the recovery state, never masquerade as no activity.
-  if (error) throw new Error("Could not load recent activity.");
+  if (error || !data || data.some(event => !Number.isFinite(Date.parse(event.occurred_at)))) {
+    throw new Error("Could not load recent activity.");
+  }
 
   type ActivityRow = EventRow & {
     order_id: string | null;
@@ -430,7 +450,7 @@ export async function getAdminZones(): Promise<AdminZoneRow[]> {
     .order("sort_priority")
     .order("name").order("id").range(from, to));
 
-  if (error) throw new Error(`Could not read the delivery areas: ${error.message}`);
+  if (error || !data) throw new Error("Could not read the delivery areas.");
 
   return (data ?? []).map((zone) => ({
     id: zone.id,

@@ -1,5 +1,5 @@
 
-## React Bits — Lattice Loader, Logo Loop, Branched Menu, Glide Select, Rubber Segment and Animated List
+## React Bits — Lattice Loader, Logo Loop, Branched Menu, Glide Select, Rubber Segment, Animated List, Magic Bento, Activity Ribbon and Context Meter
 
 Sources:
 - https://reactbits.dev/micro/lattice-loader

@@ -246,7 +246,7 @@
 
 .workspace-loader-route { position:relative; display:grid; width:100%; }
 .workspace-loader-route > .section-loader { min-height:100%; }
-.workspace-loader-overlay { position:fixed; inset-inline:0; z-index:39; display:grid; background:rgb(255 255 255 / 96%); }
+.workspace-loader-overlay { position:fixed; inset-inline:0; z-index:39; display:grid; background:#fff; }
 .workspace-loader-overlay > .section-loader { min-height:0; }
 body:has(.workspace-loader-route) .workspace-loader-overlay { display:none; }
 
