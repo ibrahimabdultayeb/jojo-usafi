@@ -9,6 +9,7 @@
 export const en = {
   a11y: {
     mainNav: "Main navigation",
+    pageScroll: "Page scroll position",
     breadcrumb: "Breadcrumb",
   },
   common: {

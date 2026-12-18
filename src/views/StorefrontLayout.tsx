@@ -7,6 +7,7 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
 import { StorefrontNavigation } from "@/components/ui/StorefrontNavigation";
 import { Header } from "@/components/layout/Header";
+import { LiquidScrollbar } from "@/components/layout/LiquidScrollbar";
 import { LanguageGate } from "@/components/layout/LanguageGate";
 import { MobileDock } from "@/components/layout/MobileDock";
 import { SupportButton } from "@/components/layout/SupportButton";
@@ -101,6 +102,7 @@ export async function StorefrontLayout({
             {!contact.placeholder.whatsapp && <SupportButton />}
             <CartDrawer />
             <LanguageGate />
+            <LiquidScrollbar />
           </StorefrontNavigation></CartProvider>
           </ContactProvider>
           </CatalogueProvider>
