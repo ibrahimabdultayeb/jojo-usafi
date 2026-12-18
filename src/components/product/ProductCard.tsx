@@ -50,7 +50,7 @@ export async function ProductCard({ product, locale, priority = false }: Product
           <span />
         )}
         {!product.inStock && (
-          <span className="rounded-full whitespace-nowrap bg-white/90 px-2.5 py-0.5 sm:py-1 text-[10px] font-black tracking-widest text-slate-500 uppercase ring-1 ring-slate-200">
+          <span className="rounded-full whitespace-nowrap bg-white px-2.5 py-0.5 sm:py-1 text-[10px] font-black tracking-widest text-slate-700 uppercase ring-1 ring-slate-200">
             {t.product.soldOut}
           </span>
         )}
