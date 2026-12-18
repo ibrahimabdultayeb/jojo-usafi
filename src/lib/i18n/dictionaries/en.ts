@@ -207,7 +207,8 @@ export const en = {
   },
 
   header: {
-    searchPlaceholder: "Search products…",
+    searchPlaceholder: "Search products...",
+    clearSearch: "Clear search",
     searchLabel: "Search products",
     cart: "CART",
     openMenu: "Open menu",

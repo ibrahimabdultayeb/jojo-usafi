@@ -216,6 +216,7 @@ export const sw: Dictionary = {
 
   header: {
     searchPlaceholder: "Tafuta bidhaa…",
+    clearSearch: "Futa utafutaji",
     searchLabel: "Tafuta bidhaa",
     cart: "KIKAPU",
     openMenu: "Fungua menyu",

@@ -36,11 +36,11 @@ export function storefrontMetadata(locale: Locale): Metadata {
   const t = getDictionary(locale);
   return {
     metadataBase: new URL(site.url),
-    title: { default: t.meta.siteTitle, template: `%s � ${site.name}` },
+    title: { default: t.meta.siteTitle, template: `%s · ${site.name}` },
     description: t.meta.siteDescription,
     alternates: localeAlternates(locale, "/"),
     // Belt and braces with `robots.txt`. That file asks a crawler not to FETCH
-    // a page; this asks it not to LIST one - and a page linked from elsewhere
+    // a page; this asks it not to LIST one — and a page linked from elsewhere
     // can be listed without ever being fetched.
     ...(isStaging() ? { robots: { index: false, follow: false } } : {}),
     openGraph: {

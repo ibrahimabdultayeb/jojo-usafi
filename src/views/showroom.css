@@ -57,12 +57,68 @@
 .showroom-logo { white-space: nowrap; font-family: Archivo, sans-serif; color: var(--showroom-ink); }
 .showroom-logo > span > span { color: var(--showroom-blue); }
 .showroom-logo > img { width: 42px; height: 42px; }
-.showroom-header-search { flex: 1; max-width: 540px; margin-inline: auto; min-width: 150px; border-bottom: 1px solid rgb(10 27 61 / 20%); }
-.showroom-header-search:focus-within { border-color: var(--showroom-blue); }
+.showroom-header-search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 416px;
+  margin-inline: auto;
+}
+.search-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 4px 0 16px;
+  border-radius: 999px;
+  border: 1px solid #c4d2e2;
+  background: #f8fafc;
+  transition: margin 170ms ease, background 170ms ease, box-shadow 170ms ease;
+}
+.search-pill input { height: 100%; outline: none; }
+.search-pill input::-webkit-search-cancel-button { display: none; }
+.search-pill:focus-within {
+  margin-inline: -8px;
+  background: white;
+  border-color: var(--showroom-blue);
+  box-shadow: 0 0 0 1px var(--showroom-blue), 0 0 0 5px #1e5fd015, 0 5px 18px #1e5fd018;
+}
+.search-categories {
+  position: absolute;
+  inset: calc(100% + 10px) 0 auto;
+  max-height: calc(100dvh - 155px);
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid #dbe4ef;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 16px 40px #0a1b3d20;
+  scrollbar-width: thin;
+  scrollbar-color: #468ea999 transparent;
+}
+@media (width < 768px) {
+  .showroom-header-search {
+    display: none;
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    background: white;
+    box-shadow: 0 12px 24px #0a1b3d14;
+  }
+  .showroom-header-search[data-open] { display: flex; max-width: none; }
+  .search-pill { flex: 1; min-width: 0; }
+  .search-pill:focus-within { margin: 0; }
+  .search-categories { inset: 100% 0 auto; border-radius: 0 0 22px 22px; }
+}
+[data-showroom-reduced] .search-pill { transition: none; }
+@media (prefers-reduced-motion: reduce) { .search-pill { transition: none; } }
 .showroom-header-actions { gap: 12px; }
-.showroom-language { border-radius: 8px; background: rgb(10 27 61 / 5%); }
-.showroom-language button { border-radius: 6px; }
-.showroom-cart-button { background: var(--showroom-ink); }
+.showroom-language { padding-block: 0; border-radius: 999px; background: rgb(10 27 61 / 5%); }
+.showroom-language button { border-radius: 999px; }
+.showroom-cart-button { border-radius: 50%; background: var(--showroom-ink); }
 .showroom-cart-button:hover { background: var(--showroom-blue); }
 
 .showroom-home {

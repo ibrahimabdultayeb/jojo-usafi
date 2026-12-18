@@ -1,7 +1,11 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState, useTransition, type FormEvent } from "react";
+import { Suspense, useEffect, useRef, useState, useTransition, type FormEvent } from "react";
+import Link from "@/components/ui/LoadingLink";
+import { categoryLabel } from "@/lib/catalogue/category-labels";
+import { orderCategories } from "@/lib/catalogue/category-order";
+import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { Spinner } from "@/components/ui/Spinner";
 import { Icon } from "@/components/ui/Icon";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
@@ -28,7 +32,11 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
   const pathname = usePathname();
   const router = useRouter();
   const { count, openCart, hydrated } = useCart();
-  const { t, path } = useLocale();
+  const { t, path, locale } = useLocale();
+  const { categories } = useCatalogue();
+  const input = useRef<HTMLInputElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const form = useRef<HTMLFormElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searching, startSearch] = useTransition();
@@ -38,6 +46,43 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
     setMenuOpen(false);
     setSearchOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if (event.key !== "/" || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+          event.altKey || event.isComposing || document.querySelector('dialog[open], [aria-modal="true"]')) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable ||
+          target.closest('input, textarea, select, [role="textbox"], [role="combobox"]'))) return;
+      event.preventDefault();
+      setSearchOpen(true);
+      input.current?.focus();
+    }
+    function outside(event: PointerEvent) {
+      if (!form.current?.contains(event.target as Node) && !toggle.current?.contains(event.target as Node)) {
+        setSearchOpen(false);
+      }
+    }
+    document.addEventListener("keydown", shortcut);
+    document.addEventListener("pointerdown", outside);
+    return () => {
+      document.removeEventListener("keydown", shortcut);
+      document.removeEventListener("pointerdown", outside);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (searchOpen) input.current?.focus();
+  }, [searchOpen]);
+
+  function dismiss() {
+    setSearchOpen(false);
+    if (toggle.current?.offsetWidth) toggle.current.focus();
+    else if (document.activeElement !== input.current) {
+      input.current?.focus();
+      setSearchOpen(false);
+    }
+  }
 
   function submitSearch(event: FormEvent) {
     event.preventDefault();
@@ -56,24 +101,67 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
           <Logo />
 
           <form
+            ref={form}
             onSubmit={submitSearch}
             data-qa-anchor="search"
-            className="showroom-header-search relative hidden md:block"
+            className="showroom-header-search"
+            data-open={searchOpen || undefined}
             role="search" aria-busy={searching}
+            onBlur={event => {
+              if (!event.currentTarget.contains(event.relatedTarget) && event.relatedTarget !== toggle.current)
+                setSearchOpen(false);
+            }}
+            onKeyDown={event => {
+              if (event.key === "Escape") {
+                event.preventDefault();
+                dismiss();
+              }
+              if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+              if (term.trim()) return;
+              event.preventDefault();
+              setSearchOpen(true);
+              const links = Array.from(event.currentTarget.querySelectorAll("a"));
+              const index = links.findIndex(link => link === event.target);
+              const next = index + (event.key === "ArrowDown" ? 1 : -1);
+              (links[next] ?? input.current)?.focus();
+            }}
           >
-            <Icon
-              name="search"
-              className="pointer-events-none absolute top-1/2 left-0 h-[19px] w-[19px] -translate-y-1/2 text-slate-500"
-            />
-            {searching && <span className="absolute right-1 top-3"><Spinner /></span>}
-            <input
-              value={term}
-              onChange={(e) => setTerm(e.target.value)}
-              type="search"
-              placeholder={t.header.searchPlaceholder}
-              aria-label={t.header.searchLabel}
-              className="min-h-11 w-full py-2 pl-7 pr-7 text-sm placeholder:text-slate-500"
-            />
+            <div className="search-pill">
+              <Icon name="search" className="size-5 shrink-0 text-slate-600" />
+              <input
+                ref={input} value={term} type="search" enterKeyHint="search"
+                onFocus={() => setSearchOpen(true)}
+                onClick={() => setSearchOpen(true)}
+                onChange={event => { setTerm(event.target.value); setSearchOpen(true); }}
+                placeholder={t.header.searchPlaceholder}
+                aria-label={t.header.searchLabel}
+                aria-keyshortcuts="/"
+                className="min-w-0 flex-1 text-base placeholder:text-slate-600 md:text-sm"
+              />
+              {searching ? <Spinner /> : term ? (
+                <button type="button" aria-label={t.header.clearSearch}
+                  onClick={() => { setTerm(""); input.current?.focus(); }}
+                  className="grid size-9 place-items-center rounded-full hover:bg-slate-100">
+                  <Icon name="close" className="size-4" />
+                </button>
+              ) : <kbd aria-hidden="true" className="mr-2 hidden rounded-md border border-slate-300 bg-white px-2 text-sm text-slate-600 md:block">/</kbd>}
+            </div>
+            <button type="button" onClick={dismiss} aria-label={t.header.closeDrawer}
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-slate-100 md:hidden">
+              <Icon name="close" className="size-5" />
+            </button>
+            {searchOpen && !term.trim() && categories.length > 0 && (
+              <nav className="search-categories" aria-label={t.header.shopByCategory}>
+                <p className="px-3 py-2 text-xs font-bold text-slate-600">{t.header.shopByCategory}</p>
+                {orderCategories(categories, c => c.slug, categoryOrder).slice(0, 6).map(category => (
+                  <Link key={category.id} href={path("/shop") + "?category=" + encodeURIComponent(category.slug)}
+                    onClick={() => setSearchOpen(false)}
+                    className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold hover:bg-blue-50 focus-visible:bg-blue-50">
+                    {categoryLabel(category, locale)}
+                  </Link>
+                ))}
+              </nav>
+            )}
           </form>
 
           <div className="flex-1 md:hidden" />
@@ -83,6 +171,7 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
 
             <button
               type="button"
+              ref={toggle}
               onClick={() => setSearchOpen((v) => !v)}
               aria-expanded={searchOpen}
               aria-label={t.header.searchLabel}
@@ -121,26 +210,6 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
           </div>
         </div>
 
-        {searchOpen && (
-          <form onSubmit={submitSearch} className="shell fade-in pb-3 md:hidden" role="search">
-            <div className="relative">
-              <Icon
-                name="search"
-                className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400"
-              />
-              {searching && <span className="absolute right-4 top-4"><Spinner /></span>}
-              <input
-                autoFocus
-                value={term}
-                onChange={(e) => setTerm(e.target.value)}
-                type="search"
-                placeholder={t.header.searchPlaceholder}
-                aria-label={t.header.searchLabel}
-                className="h-12 w-full rounded-full border border-slate-200 bg-slate-50 pr-5 pl-11 text-base font-semibold placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:outline-none"
-              />
-            </div>
-          </form>
-        )}
       </header>
 
       <StaggeredMenu categoryOrder={categoryOrder} open={menuOpen} onClose={() => setMenuOpen(false)} />
