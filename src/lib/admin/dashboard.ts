@@ -23,7 +23,7 @@ export type DashboardPeriod = {
 export type DashboardSummary = {
   current: DashboardPeriod;
   previous: DashboardPeriod;
-  now: Record<Stage | "failed", number> & { to_collect_today?: number };
+  now: Record<Stage | "failed" | "awaiting_confirmation", number> & { to_collect_today?: number };
 };
 export type DashboardDay = {
   day: string;

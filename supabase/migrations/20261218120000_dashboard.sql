@@ -77,14 +77,15 @@ begin
   end if;
   select jsonb_build_object('now', jsonb_build_object(
     'new', count(*) filter(where state='new'),
+    'awaiting_confirmation', count(*) filter(where state='awaiting_confirmation'),
     'confirmed', count(*) filter(where state='confirmed'),
     'preparing', count(*) filter(where state='preparing'),
-    'dispatched', count(*) filter(where state='dispatched'),
+    'dispatched', count(*) filter(where state='out_for_delivery'),
     'failed', count(*) filter(where state='delivery_failed')
   ) || case when finance then jsonb_build_object(
     -- Checkout stores only a preferred clock time. No scheduled date exists.
     'to_collect_today', coalesce(sum(total_tzs) filter(
-      where payment_status='unpaid' and state='dispatched'),0)
+      where payment_status='unpaid' and state='out_for_delivery'),0)
   ) else '{}'::jsonb end) into result from public.orders;
 
   foreach period in array array['current','previous'] loop
@@ -128,7 +129,7 @@ begin
   return result;
 end;
 $$;
-revoke execute on function public.jojo_dashboard_summary(timestamptz,timestamptz) from public, anon;
+revoke execute on function public.jojo_dashboard_summary(timestamptz,timestamptz) from public, anon, service_role;
 grant execute on function public.jojo_dashboard_summary(timestamptz,timestamptz) to authenticated;
 
 create function public.jojo_dashboard_timeseries(p_from timestamptz, p_to timestamptz)
@@ -170,7 +171,7 @@ begin
   order by day;
 end;
 $$;
-revoke execute on function public.jojo_dashboard_timeseries(timestamptz,timestamptz) from public, anon;
+revoke execute on function public.jojo_dashboard_timeseries(timestamptz,timestamptz) from public, anon, service_role;
 grant execute on function public.jojo_dashboard_timeseries(timestamptz,timestamptz) to authenticated;
 
 create function public.jojo_dashboard_best_sellers(p_from timestamptz, p_to timestamptz, p_by text default 'units', p_limit int default 10)
@@ -216,5 +217,5 @@ begin
   order by metric desc nulls last, r.sku, r.product_id limit p_limit;
 end;
 $$;
-revoke execute on function public.jojo_dashboard_best_sellers(timestamptz,timestamptz,text,int) from public, anon;
+revoke execute on function public.jojo_dashboard_best_sellers(timestamptz,timestamptz,text,int) from public, anon, service_role;
 grant execute on function public.jojo_dashboard_best_sellers(timestamptz,timestamptz,text,int) to authenticated;

@@ -85,6 +85,22 @@ describe.runIf(process.env.QA_DB_LOCAL === "1")("D1 local dashboard", () => {
     }
   });
 
+  it("counts unpaid dispatched orders independently of the date picker", async () => {
+    const read = async () => (await manager.rpc("jojo_dashboard_summary", range).throwOnError())
+      .data as { now: { dispatched: number; to_collect_today: number } };
+    const before = (await read()).now;
+    await serviceClient().from("orders").insert({
+      customer_id: ID.customer, customer_name: "D1 LOCAL delivery",
+      customer_phone_e164: TEST_PHONE, delivery_zone_name: "LOCAL fixture",
+      delivery_address: "LOCAL fixture", delivery_fee_tzs: 40, subtotal_tzs: 400,
+      discount_tzs: 40, total_tzs: 400, payment_preference: "cash_on_delivery",
+      state: "out_for_delivery", dispatched_at: new Date().toISOString(),
+    }).throwOnError();
+    expect((await read()).now).toMatchObject({
+      dispatched: before.dispatched + 1, to_collect_today: before.to_collect_today + 400,
+    });
+  });
+
   it("separates EAT placement, payment and completion and fills the empty day", async () => {
     const { data } = await manager.rpc("jojo_dashboard_timeseries", range).throwOnError();
     expect(data).toEqual([
