@@ -29,6 +29,7 @@ export function ShopControls({ categories, activeCategory, activeBrand, kitchen,
   const [filtering, startFilter] = useTransition();
   const active = kitchen ? "need:kitchen" : activeCategory ? `category:${activeCategory}` : activeBrand ? `brand:${activeBrand}` : "all";
   const [optimisticFilter, setOptimisticFilter] = useOptimistic(active);
+  const [optimisticSort, setOptimisticSort] = useOptimistic(activeSort);
   const pathname = usePathname();
   const params = useSearchParams();
   const { locale, t } = useLocale();
@@ -74,14 +75,17 @@ export function ShopControls({ categories, activeCategory, activeBrand, kitchen,
   ];
   return <div className="mb-8 flex flex-col gap-4 border-y border-slate-100 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
     <div data-qa-anchor="shop-filters" className="min-w-0 flex-1">
-      <FilterTabs className="shop-filter-tabs" label={t.shop.filterAll} value={optimisticFilter} busy={filtering || sorting} items={filters} onChange={value=>startFilter(()=>{
+      <FilterTabs className="shop-filter-tabs" label={t.shop.filterAll} value={optimisticFilter} busy={filtering} locked={sorting} items={filters} onChange={value=>startFilter(()=>{
         setOptimisticFilter(value);
         const [key,slug] = value.split(":");
         router.push(hrefWith(key === "need" ? "need" : "category",value === "all" ? undefined : slug),{scroll:false});
       })}/>
     </div>
-    <div data-qa-anchor="shop-sort" className="relative grid w-full shrink-0 grid-cols-1 grid-rows-1 xl:w-auto">
-      <GlideSelect id="sort" ariaLabel={t.shop.sortLabel} value={activeSort} onChange={value=>startSort(()=>router.push(hrefWith("sort",value),{scroll:false}))}
+    <div data-qa-anchor="shop-sort" className="shop-sort relative grid w-full shrink-0 grid-cols-1 grid-rows-1 xl:w-auto">
+      <GlideSelect id="sort" ariaLabel={t.shop.sortLabel} value={optimisticSort} onChange={value => startSort(() => {
+        setOptimisticSort(value);
+        router.push(hrefWith("sort", value), { scroll: false });
+      })}
         options={sortOptions} busy={sorting} disabled={filtering} className="col-start-1 row-start-1 w-full"/>
       <WidthReserver className="h-12 rounded-xl border border-transparent pr-12 pl-4 text-sm font-bold" variants={sortReserveVariants}/>
     </div>

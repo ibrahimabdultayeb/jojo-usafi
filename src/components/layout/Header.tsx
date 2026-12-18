@@ -1,17 +1,15 @@
 "use client";
 
-import Link from "@/components/ui/LoadingLink";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState, useTransition, type FormEvent } from "react";
 import { Spinner } from "@/components/ui/Spinner";
 import { Icon } from "@/components/ui/Icon";
-import { StableText } from "@/components/ui/StableText";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Logo } from "@/components/layout/Logo";
 import { StaggeredMenu } from "@/components/layout/StaggeredMenu";
 import { useCart } from "@/lib/cart";
 import { useLocale } from "@/lib/i18n/client";
-import { fill, type Dictionary } from "@/lib/i18n";
+import { fill } from "@/lib/i18n";
 import { stripLocale } from "@/lib/i18n/config";
 
 /** Keep the editable field aligned with navigation, including Back and clearing filters. */
@@ -25,14 +23,6 @@ function SearchTermSync({ onChange }: { onChange: (term: string) => void }) {
 
 /**
  * Floating layer: `z-40` — sticky, and below anything that floats over content.
- *
- * LANGUAGE STABILITY
- *   The header is the one piece of chrome on every page, so it is where a
- *   language switch is most obvious. Each nav label and the cart label reserve
- *   the width of their longest translation (`StableText`), which pins the nav
- *   block and therefore everything measured from it: the search field keeps its
- *   width, and the language control and cart button keep their position.
- *   Switching EN ↔ SW changes the words inside the frame and not the frame.
  */
 export function Header({ categoryOrder }: { categoryOrder: readonly string[] | null }) {
   const pathname = usePathname();
@@ -43,15 +33,6 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
   const [searchOpen, setSearchOpen] = useState(false);
   const [searching, startSearch] = useTransition();
   const [term, setTerm] = useState("");
-
-  // `pick` is how each slot finds its own translations, so the reserved width
-  // follows the dictionary instead of a number written down here.
-  const nav: { key: string; label: string; pick: (d: Dictionary) => string; href: string }[] = [
-    { key: "home", label: t.nav.home, pick: (d) => d.nav.home, href: "/" },
-    { key: "shop", label: t.nav.shop, pick: (d) => d.nav.shop, href: "/shop" },
-    { key: "track", label: t.nav.track, pick: (d) => d.nav.track, href: "/track-order" },
-    { key: "contact", label: t.nav.contact, pick: (d) => d.nav.contact, href: "/contact" },
-  ];
 
   useEffect(() => {
     setMenuOpen(false);
@@ -67,34 +48,12 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
     });
   }
 
-  // Compared without the language prefix so the active state is the same in both.
-  const here = stripLocale(pathname);
-  const isActive = (href: string) => href === "/" ? here === "/" : here === href || here.startsWith(`${href}/`) || (href === "/shop" && here.startsWith("/product/"));
-
   return (
     <>
       <Suspense fallback={null}><SearchTermSync onChange={setTerm} /></Suspense>
       <header className="showroom-header sticky top-0 z-40 w-full">
         <div className="showroom-wrap showroom-header-row flex items-center">
           <Logo />
-
-          <nav
-            data-qa-anchor="nav"
-            className="showroom-header-nav hidden shrink-0 items-center lg:flex"
-            aria-label={t.a11y.mainNav}
-          >
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={path(item.href)}
-                data-qa-anchor={`nav-${item.key}`}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                className="showroom-nav-link transition-colors"
-              >
-                <StableText pick={item.pick}>{item.label}</StableText>
-              </Link>
-            ))}
-          </nav>
 
           <form
             onSubmit={submitSearch}
@@ -120,7 +79,7 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
           <div className="flex-1 md:hidden" />
 
           <div className="showroom-header-actions flex shrink-0 items-center gap-1 sm:gap-2">
-            <LanguageSwitcher className="showroom-language hidden lg:inline-flex" anchor="language" />
+            <LanguageSwitcher className="showroom-language inline-flex" anchor="language" />
 
             <button
               type="button"

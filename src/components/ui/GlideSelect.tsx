@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "./Icon";
-import { PendingContent } from "./Loader";
+import { InlineLoader } from "./Loader";
 import "./GlideSelect.css";
 
 export interface GlideSelectOption { value: string; label: ReactNode; textValue?: string; disabled?: boolean; tag?: string }
@@ -175,8 +175,8 @@ export default function GlideSelect({ options, value, onChange, ariaLabel, id, n
       aria-controls={phase !== "closed" ? listId : undefined} aria-activedescendant={phase === "open" && active >= 0 ? `${listId}-${active}` : undefined}
       aria-label={ariaLabel} aria-describedby={describedBy} aria-required={required || undefined} aria-invalid={invalid || undefined} aria-busy={busy || undefined}
       disabled={blocked} className="glide-select__trigger" onClick={() => phase === "open" ? close() : open()} onKeyDown={onKeyDown}>
-      <PendingContent pending={Boolean(busy)}><span className="glide-select__label" key={value}>{selected >= 0 ? options[selected].label : placeholder}</span>
-      <Icon name="chevronDown" className="glide-select__chevron"/></PendingContent>
+      <span className="glide-select__label" key={value}>{selected >= 0 ? options[selected].label : placeholder}</span>
+      {busy ? <InlineLoader /> : <Icon name="chevronDown" className="glide-select__chevron"/>}
     </button>
     {(name || required) && <select className="glide-select__native" name={name} value={value} required={required} disabled={blocked} tabIndex={-1} aria-hidden="true"
       onChange={event => { setInvalid(false); onChange(event.target.value); }} onInvalid={event => { event.preventDefault(); setInvalid(true); trigger.current?.focus(); open(); }}>
