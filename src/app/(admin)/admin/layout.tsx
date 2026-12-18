@@ -5,6 +5,7 @@ import localFont from "next/font/local";
 import "../../globals.css";
 import "./admin.css";
 import { getNewOrderCount, readTile } from "@/lib/admin/orders";
+import { AdminBackground } from "@/components/admin/AdminBackground";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminLoadingState } from "@/components/admin/AdminState";
 import { currentStaff } from "@/lib/admin/authorize";
@@ -54,6 +55,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body className="admin-root font-sans antialiased">
+        <AdminBackground />
         <Suspense fallback={<div className="admin-boot-state"><AdminLoadingState label="Opening workspace"/></div>}>
           <AdminFrame>{children}</AdminFrame>
         </Suspense>
