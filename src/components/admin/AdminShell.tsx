@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "@/components/ui/LoadingLink";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Spinner } from "@/components/ui/Spinner";
@@ -33,6 +33,7 @@ const MANAGEMENT: NavItem[] = [
   { href: "/admin/more/website", label: "Website", icon: "house", capability: "website.manage" },
 ];
 const BARE_ROUTES = ["/admin/sign-in", "/admin/setup", "/admin/forgot-password", "/admin/set-password"];
+export const AdminRoleContext = createContext<Role>("order_staff");
 export interface ShellStaff { name: string; role: Role }
 function initialsOf(name: string) { return name.trim().split(/\s+/).map(p => p[0]).slice(0, 2).join("").toUpperCase(); }
 function SignOutButton() {
@@ -95,7 +96,7 @@ function WorkspaceShell({ children, staff, newOrders, initialCollapsed }: { chil
     <div className="admin-main-column">
       <header className="admin-desktop-header"><nav aria-label="Breadcrumb"><span>Workspace</span><Icon name="chevronRight"/><strong>{title}</strong></nav><Link href="/" className="admin-store-link"><Icon name="store"/>View store</Link></header>
       <header className="admin-mobile-header"><button className="admin-mobile-menu" type="button" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><Icon name="menu"/></button><strong>{title}</strong>{staff && <Link href="/admin/more" className="admin-avatar" aria-label={`Account: ${staff.name}`}>{initialsOf(staff.name)}</Link>}</header>
-      <main id="admin-content" className="admin-content" aria-busy={navigation?.pending || undefined}><div className="admin-route-content" inert={navigation?.pending || undefined}>{children}</div></main>
+      <main id="admin-content" className="admin-content" aria-busy={navigation?.pending || undefined}><div className="admin-route-content" inert={navigation?.pending || undefined}><AdminRoleContext.Provider value={role}>{children}</AdminRoleContext.Provider></div></main>
     </div>
     {navigation?.pending && <AdminLoadingState overlay label="Opening page"/>}
     <nav className="admin-bottom-nav" aria-label="Mobile admin navigation">{mobile.map(item=><Link key={item.href} href={item.href} aria-current={isActive(pathname,item.href)?"page":undefined}><span><Icon name={item.icon}/>{item.href==="/admin/orders" && newOrders>0 && <b>{newOrders}</b>}</span>{item.label==="Overview"?"Home":item.label}</Link>)}</nav>

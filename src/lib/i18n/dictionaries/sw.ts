@@ -43,7 +43,7 @@ export const sw: Dictionary = {
     clear: "Hakuna maagizo yanayosubiri. Mapya yataonekana hapa.",
     performance: "Mwenendo",
     versus: "dhidi ya",
-    revenue: "Mapato yaliyopokelewa",
+    revenue: "Mapato yaliyolipwa",
     profit: "Faida ghafi",
     orders: "Maagizo",
     average: "Wastani wa agizo",

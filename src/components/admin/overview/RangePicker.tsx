@@ -31,6 +31,7 @@ export function RangePicker({ range, locale, labels: t }: {
   }
 
   function select(preset: OverviewRange["preset"]) {
+    if (pending) return;
     if (preset === "custom") {
       setEditing(!editing);
       setError(false);
@@ -42,7 +43,7 @@ export function RangePicker({ range, locale, labels: t }: {
   }}>
     <div role="group" aria-label={t.label} className={styles.presets}>
       {([...presets, "custom"] as const).map(preset =>
-        <button type="button" key={preset} disabled={pending}
+        <button type="button" key={preset} aria-disabled={pending}
           ref={preset === "custom" ? trigger : undefined}
           aria-pressed={range.preset === preset}
           aria-expanded={preset === "custom" ? editing : undefined}
@@ -51,7 +52,7 @@ export function RangePicker({ range, locale, labels: t }: {
         </button>)}
     </div>
     <div className={styles.compactRange}>
-      <select ref={mobile} aria-label={t.label} disabled={pending} value={editing ? "custom" : range.preset}
+      <select ref={mobile} aria-label={t.label} aria-disabled={pending} value={editing ? "custom" : range.preset}
         onChange={e => select(e.target.value as OverviewRange["preset"])}>
         {([...presets, "custom"] as const).map(p => <option key={p} value={p}>{t[p]}</option>)}
       </select>

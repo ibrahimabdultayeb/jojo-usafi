@@ -86,7 +86,9 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
   const language = locale === "sw" ? "sw-TZ" : "en-GB";
   const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone, hour: "numeric", hourCycle: "h23" }).format(now));
   const greeting = hour < 12 ? t.morning : hour < 17 ? t.afternoon : t.evening;
-  const period = range.start + "/" + range.end;
+  // A preset, comparison or custom-date change can reuse the same days.
+  // Give each selection a fresh streaming boundary even when dates coincide.
+  const period = overviewHref(range, locale);
   return <div lang={locale} className={styles.dashboard}>
     <header className={styles.header}>
       <div>

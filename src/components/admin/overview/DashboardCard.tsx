@@ -37,7 +37,7 @@ export function ActionChip({ action, t, retry }: {
   const { key, value, stage, tone } = action;
   const hint = key === "confirm" ? t.confirmHint : undefined;
   if (value == null || !Number.isFinite(value)) return <Retry href={retry} t={t}/>;
-  return <Link className={styles.chip} href={"/admin/orders?stage=" + stage}
+  return <Link prefetch={false} className={styles.chip} href={"/admin/orders?stage=" + stage}
     data-tone={value === 0 ? "neutral" : tone} title={hint}>
     <strong>{key === "collect" ? formatTsh(value) : value.toLocaleString("en-TZ")}</strong>
     {t.actions[key]}{hint && <span className="sr-only"> ({hint})</span>}

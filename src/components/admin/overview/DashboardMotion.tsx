@@ -25,7 +25,6 @@ export function MetricNumber({ value, compact }: { value: number; compact: boole
     const el = ref.current;
     if (!el || !value || !enter || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const start = performance.now();
-    const final = el.textContent;
     const formatter = new Intl.NumberFormat("en-TZ", compact
       ? { notation: "compact", maximumFractionDigits: 2 } : {});
     let frame: number;
@@ -37,7 +36,6 @@ export function MetricNumber({ value, compact }: { value: number; compact: boole
     frame = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(frame);
-      el.textContent = final;
     };
   }, [value, compact, enter]);
   return <span ref={ref}>{format.format(value)}</span>;
