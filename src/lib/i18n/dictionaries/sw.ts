@@ -129,6 +129,7 @@ export const sw: Dictionary = {
     searchLabel: "Tafuta bidhaa",
     cart: "KIKAPU",
     openMenu: "Fungua menyu",
+    closeDrawer: "Funga",
     closeMenu: "Funga menyu",
     homeLabel: "Mwanzo wa Jojo Usafi",
     menuTitle: "Menyu",

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import type { Product } from "@/lib/catalogue/types";
 
-import { AnimatedList } from "@/components/ui/AnimatedList";
 import Link from "@/components/ui/LoadingLink";
 import { SlideOver } from "@/components/ui/SlideOver";
 import { Icon } from "@/components/ui/Icon";
@@ -37,7 +36,7 @@ export function CartDrawer() {
   return (
     <SlideOver open={isOpen} onClose={closeCart} label={t.cart.title} closeLabel={t.cart.closeCart}>
         <span className="sr-only" role="status" aria-live="polite" aria-atomic="true"><span key={announcement.revision}>{announcement.text}</span></span>
-        <div className="cart-drawer-header flex h-16 shrink-0 items-center justify-between border-b border-slate-100 px-4 sm:px-5">
+        <div data-drawer-item className="cart-drawer-header flex h-16 shrink-0 items-center justify-between border-b border-slate-100 px-4 sm:px-5">
           <h2 className="font-display text-lg font-bold text-slate-900">
             {t.cart.title} {count > 0 && <span className="text-slate-600">({count})</span>}
           </h2>
@@ -45,14 +44,15 @@ export function CartDrawer() {
             type="button"
             onClick={closeCart}
             aria-label={t.cart.closeCart}
-            className="instant-action flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200"
+            className="drawer-close instant-action flex min-h-11 items-center gap-2 font-bold text-slate-900 hover:text-brand-700 focus-visible:text-brand-700"
           >
-            <Icon name="close" className="h-5 w-5" />
+            {t.header.closeDrawer}
+            <Icon name="close" className="size-6" />
           </button>
         </div>
 
         {items.length === 0 ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
+          <div data-drawer-item className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
             <span className="flex h-20 w-20 items-center justify-center rounded-full bg-slate-100 text-slate-400">
               <Icon name="cart" className="h-8 w-8" />
             </span>
@@ -69,11 +69,11 @@ export function CartDrawer() {
             </Link>
           </div>
         ) : (
-          <AnimatedList as="ul" className="cart-drawer-items min-h-0 flex-1 divide-y divide-slate-100 overflow-y-auto overscroll-contain px-4 sm:px-5">
+          <ul className="cart-drawer-items min-h-0 flex-1 divide-y divide-slate-100 overflow-y-auto overscroll-contain px-4 sm:px-5">
             {items.map(({ product, quantity, lineTotal }) => {
               const name = productName(product);
               return (
-                <li key={product.sku} className="cart-line-enter relative grid grid-cols-[4rem_minmax(0,1fr)] gap-3 py-4">
+                <li key={product.sku} data-drawer-item className="relative grid grid-cols-[4rem_minmax(0,1fr)] gap-3 py-4">
                   <Link
                     href={path(`/product/${product.slug}`)}
                     onClick={closeCart}
@@ -141,11 +141,11 @@ export function CartDrawer() {
                 </li>
               );
             })}
-          </AnimatedList>
+          </ul>
         )}
 
         {items.length > 0 && (
-          <div className="shrink-0 space-y-3 border-t border-slate-100 bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
+          <div data-drawer-item className="shrink-0 space-y-3 border-t border-slate-100 bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
             <div className="flex items-baseline justify-between">
               <span className="font-display text-base font-bold text-slate-900">
                 {t.cart.subtotal}

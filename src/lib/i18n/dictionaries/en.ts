@@ -121,6 +121,7 @@ export const en = {
     searchLabel: "Search products",
     cart: "CART",
     openMenu: "Open menu",
+    closeDrawer: "Close",
     closeMenu: "Close menu",
     homeLabel: "Jojo Usafi home",
     menuTitle: "Menu",
