@@ -6,8 +6,26 @@
  * function to the server.
  */
 
-export function formatTsh(amount: number): string {
-  return `TSh ${amount.toLocaleString("en-TZ")}`;
+const compactAmount = new Intl.NumberFormat("en-TZ", {
+  minimumFractionDigits: 1, maximumFractionDigits: 1,
+});
+
+export function formatTsh(amount: number, mode: "full" | "headline" = "full"): string {
+  if (mode === "headline" && Math.abs(amount) >= 100_000) {
+    const millions = Math.abs(amount) >= 1_000_000;
+    return compactAmount.format(amount / (millions ? 1_000_000 : 1_000)) + (millions ? "M" : "K");
+  }
+  return (mode === "full" ? "TSh " : "") + amount.toLocaleString("en-TZ");
+}
+
+export function formatPercentValue(value: number): string {
+  return value.toLocaleString("en-TZ", { maximumFractionDigits: 1 });
+}
+
+export function formatDelta(delta: number | null, newLabel: string): string {
+  if (delta === null) return newLabel;
+  const magnitude = Math.abs(delta);
+  return (magnitude >= 10 ? Math.round(magnitude) : magnitude.toFixed(1)) + "%";
 }
 
 /** "+255 712 884 210" -> "…884 210", for cards where the full number will not fit. */

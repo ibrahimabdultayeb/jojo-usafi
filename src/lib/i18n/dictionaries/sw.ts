@@ -109,7 +109,7 @@ export const sw: Dictionary = {
     noOrders: "Hakuna maagizo yaliyowekwa katika kipindi hiki.",
     noSales: "Hakuna mauzo katika kipindi hiki bado.",
     stock: "Angalia bidhaa zilizopo",
-    noBase: "Kutoka sifuri",
+    noBase: "Mpya",
     noComparison: "Hakuna ulinganisho",
     noCost: "Bei ya ununuzi haipo",
     error: "Taarifa hazipatikani",

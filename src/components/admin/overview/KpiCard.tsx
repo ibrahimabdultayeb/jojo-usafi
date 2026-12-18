@@ -1,6 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
-import { formatTsh } from "@/lib/admin/format";
+import { formatPercentValue, formatTsh } from "@/lib/admin/format";
 import type { DashboardDay, DashboardPeriod, DashboardSummary } from "@/lib/admin/dashboard";
 import { metricSeries, type CompletionCounts, type Metric } from "@/lib/admin/dashboard-metrics";
 import type { OverviewRange } from "@/lib/admin/dashboard-range";
@@ -40,9 +40,9 @@ function detail(metric: Metric, period: DashboardPeriod, t: Copy): ReactNode {
       return period.delivery_fees == null ? t.error : <>{t.fees} <b>{formatTsh(period.delivery_fees)}</b></>;
     case "profit":
       return <>
-        {period.margin_pct != null && <span>{t.margin} <b>{period.margin_pct}%</b></span>}
+        {period.margin_pct != null && <span>{t.margin} <b>{formatPercentValue(period.margin_pct)}%</b></span>}
         {period.cost_coverage_pct != null && period.cost_coverage_pct < 100 &&
-          <span className={styles.coverage}>{fill(t.coverage, { percent: period.cost_coverage_pct })}</span>}
+          <span className={styles.coverage}>{fill(t.coverage, { percent: formatPercentValue(period.cost_coverage_pct) })}</span>}
       </>;
     case "orders":
       return fill(t.completed, { count: period.completed_orders.toLocaleString("en-TZ") });
@@ -71,7 +71,7 @@ export function KpiCard({ summary, ...props }: ChartProps & { summary: Dashboard
       : available ? <>
         <Link prefetch={false} className={styles.amount} href={href} title={exact} aria-label={t[metric] + " · " + exact}>
           {money && <small>TSh</small>}
-          <MetricNumber value={value} compact={Math.abs(value) >= 1_000_000}/>
+          <MetricNumber value={value} money={money}/>
         </Link>
         <Link prefetch={false} className={styles.detail}
           href={metric === "orders" ? `/admin/orders?by=completed&from=${range.start}&to=${range.end}` : href}>

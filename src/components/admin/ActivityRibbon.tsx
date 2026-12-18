@@ -1,6 +1,7 @@
 "use client";
 
 // Adapted from React Bits ActivityRibbon (see THIRD_PARTY_NOTICES.md).
+import { formatTsh } from "@/lib/admin/format";
 import { useId, useState } from "react";
 import { useFirstRange } from "./overview/DashboardMotion";
 import { trace } from "./overview/ribbon";
@@ -28,7 +29,7 @@ function Sparkline({ values, dates, label, money, missing }: SparklineProps) {
   const last = values.length - 1;
   const i = Math.min(cursor ?? last, last);
   const value = values[i];
-  const text = dates[i] + " · " + (value == null ? missing : (money ? "TSh " : "") + value.toLocaleString("en-TZ"));
+  const text = dates[i] + " · " + (value == null ? missing : money ? formatTsh(value) : value.toLocaleString("en-TZ"));
   const show = cursor !== null || focused;
   return <div className={styles.ribbon} data-money={money} data-enter={enter}
     onPointerMove={event => {

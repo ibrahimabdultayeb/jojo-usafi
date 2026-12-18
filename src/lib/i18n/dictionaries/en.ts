@@ -101,7 +101,7 @@ export const en = {
     noOrders: "No orders placed in this period.",
     noSales: "No sales in this period yet.",
     stock: "Check inventory",
-    noBase: "From zero",
+    noBase: "New",
     noComparison: "No comparison",
     noCost: "Cost missing",
     error: "Data unavailable",

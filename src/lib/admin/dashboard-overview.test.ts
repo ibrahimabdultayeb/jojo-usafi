@@ -1,3 +1,4 @@
+import { formatTsh, formatDelta, formatPercentValue } from "./format";
 import { describe, expect, it } from "vitest";
 import { actionsFor, deltaPercent, metricsFor, metricSeries } from "./dashboard-metrics";
 import { overviewHref, parseOverviewRange } from "./dashboard-range";
@@ -31,7 +32,7 @@ it("compares gains, drops, losses and zero baselines", () => {
   expect(deltaPercent(112, 100)).toBe(12);
   expect(deltaPercent(0, 10)).toBe(-100);
   expect(deltaPercent(-50, -100)).toBe(50);
-  expect(deltaPercent(0, 0)).toBe(0);
+  expect(deltaPercent(0, 0)).toBeNull();
   expect(deltaPercent(42, 0)).toBeNull();
 });
 
@@ -53,4 +54,22 @@ it("divides by completions, preserves uncosted days and isolates chart failures"
   expect(metricSeries("average", days, null)).toBeNull();
   expect(metricSeries("revenue", days, null)).toBeNull();
   expect(metricSeries("orders", null, null)).toBeNull();
+});
+
+it("keeps full TSh rows and scales headlines beside the currency label", () => {
+  expect(formatTsh(1_520_400)).toBe("TSh 1,520,400");
+  expect(formatTsh(99_999, "headline")).toBe("99,999");
+  expect(formatTsh(100_000, "headline")).toBe("100.0K");
+  expect(formatTsh(216_364, "headline")).toBe("216.4K");
+  expect(formatTsh(1_000_000, "headline")).toBe("1.0M");
+  expect(formatTsh(-1_520_400, "headline")).toBe("-1.5M");
+});
+
+it("rounds percentages by purpose", () => {
+  expect(formatPercentValue(31.678)).toBe("31.7");
+  expect(formatPercentValue(53)).toBe("53");
+  expect(formatDelta(323.8, "New")).toBe("324%");
+  expect(formatDelta(-10, "New")).toBe("10%");
+  expect(formatDelta(-4.82, "New")).toBe("4.8%");
+  expect(formatDelta(deltaPercent(42, 0), "Mpya")).toBe("Mpya");
 });

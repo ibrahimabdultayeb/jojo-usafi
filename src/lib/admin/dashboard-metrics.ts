@@ -25,7 +25,6 @@ export function actionsFor(role: Role, now: DashboardSummary["now"]) {
 // A zero baseline has no finite percentage. Use absolute magnitude for a loss
 // so moving from -100 to -50 reads as improvement.
 export function deltaPercent(current: number, previous: number) {
-  if (previous === current) return 0;
   return previous === 0 ? null : 100 * (current - previous) / Math.abs(previous);
 }
 

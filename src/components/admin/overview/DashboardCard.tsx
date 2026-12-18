@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import type { Dictionary } from "@/lib/i18n";
-import { formatTsh } from "@/lib/admin/format";
+import { formatDelta, formatTsh } from "@/lib/admin/format";
 import { deltaPercent, type actionsFor } from "@/lib/admin/dashboard-metrics";
 import styles from "./overview.module.css";
 
@@ -52,9 +52,9 @@ export function DeltaChip({ href, value, previous, money, t }: {
   const delta = deltaPercent(value, previous);
   const direction = value > previous ? "up" : value < previous ? "down" : "flat";
   const before = money ? formatTsh(previous) : previous.toLocaleString("en-TZ");
-  const change = delta === null ? t.noBase : Math.abs(delta).toLocaleString("en-TZ", { maximumFractionDigits: 1 }) + "%";
+  const change = formatDelta(delta, t.noBase);
   return <Link href={href} prefetch={false} className={styles.delta} data-direction={direction} title={t.versus + " " + before}>
-    {direction === "up" ? "▲ " : direction === "down" ? "▼ " : ""}{change}
+    {delta === null ? "" : direction === "up" ? "▲ " : direction === "down" ? "▼ " : ""}{change}
     <span className="sr-only"> {t.versus} {before}</span>
   </Link>;
 }
