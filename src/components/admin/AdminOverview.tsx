@@ -3,11 +3,13 @@ import Link from "@/components/ui/LoadingLink";
 import { can, type Role } from "@/lib/admin/permissions";
 import { actionsFor, metricsFor } from "@/lib/admin/dashboard-metrics";
 import { overviewHref, type OverviewRange } from "@/lib/admin/dashboard-range";
-import type { DashboardSummary } from "@/lib/admin/dashboard";
+import type { DashboardDay, DashboardSummary } from "@/lib/admin/dashboard";
 import { getDictionary, type Locale } from "@/lib/i18n";
-import { ActionChip, BandsSkeleton, Retry } from "./overview/DashboardCard";
+import { ActionChip, BandsSkeleton, InsightSkeleton, Retry } from "./overview/DashboardCard";
 import { KpiCard, type Trends } from "./overview/KpiCard";
 import { DashboardMotion } from "./overview/DashboardMotion";
+import { TrendSelection } from "./overview/TrendPanel";
+import { OrderPipeline, Trend } from "./overview/Insights";
 import { RangePicker } from "./overview/RangePicker";
 import styles from "./overview/overview.module.css";
 
@@ -16,7 +18,7 @@ type OverviewData = {
   locale: Locale;
   range: OverviewRange;
   summary: Promise<DashboardSummary | null>;
-  trends: Trends;
+  trends: Trends & { previous: Promise<DashboardDay[] | null> | null };
 };
 
 type OverviewSlots = Partial<Record<
@@ -101,7 +103,13 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
       <Suspense key={period} fallback={<BandsSkeleton finance={can(role, "analytics.view")}/>}>
         <LiveBands {...data}/>
       </Suspense>
-      <DashboardBands {...slots}/>
+      <DashboardBands {...slots}
+        trend={<TrendSelection><Suspense key={"trend:" + period} fallback={<InsightSkeleton/>}>
+          <Trend role={role} range={range} locale={locale} days={data.trends.days} previous={data.trends.previous}/>
+        </Suspense></TrendSelection>}
+        pipeline={<Suspense key={"pipeline:" + period} fallback={<InsightSkeleton pipeline/>}>
+          <OrderPipeline summary={data.summary} range={range} locale={locale}/>
+        </Suspense>}/>
     </DashboardMotion>
   </div>;
 }

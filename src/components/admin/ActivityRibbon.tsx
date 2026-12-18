@@ -3,53 +3,23 @@
 // Adapted from React Bits ActivityRibbon (see THIRD_PARTY_NOTICES.md).
 import { useId, useState } from "react";
 import { useFirstRange } from "./overview/DashboardMotion";
+import { trace } from "./overview/ribbon";
+import { DailyRibbon, type DailyRibbonProps } from "./overview/DailyRibbon";
 import styles from "./overview/overview.module.css";
 
-type Sample = number | null;
-
-// Monotone cubic segments keep peaks honest. Break the path at missing costs
-// and keep losses below zero instead of clamping negative profit to zero.
-function trace(values: Sample[]) {
-  const known = values.filter((v): v is number => v !== null);
-  const top = Math.max(0, ...known);
-  const bottom = Math.min(0, ...known);
-  const scale = (v: number) => 100 - (v - bottom) / (top - bottom || 1) * 100;
-  const y = values.map(v => v === null ? null : scale(v));
-  const step = 1000 / Math.max(1, y.length - 1);
-  const tangent = y.map((v, i) => {
-    const prev = y[i - 1], next = y[i + 1];
-    if (v == null) return 0;
-    if (prev == null) return next == null ? 0 : next - v;
-    if (next == null) return v - prev;
-    const left = v - prev, right = next - v;
-    return left * right > 0 ? (2 * left * right) / (left + right) : 0;
-  });
-  let stroke = "", area = "", start = 0;
-  const zero = scale(0);
-  y.forEach((v, i) => {
-    if (v === null) return;
-    const prev = y[i - 1];
-    const x = i * step;
-    if (prev == null) start = x;
-    const segment = prev == null ? `M${x} ${v}` :
-      `C${(i - 2 / 3) * step} ${prev + tangent[i - 1] / 3} ${(i - 1 / 3) * step} ${v - tangent[i] / 3} ${x} ${v}`;
-    stroke += segment;
-    area += segment;
-    if (y[i + 1] == null) {
-      if (start === x) stroke += y.length === 1 ? "H1000" : "h1";
-      area += `V${zero}H${start}Z`;
-    }
-  });
-  return { stroke, area, zero, y };
-}
-
-export function ActivityRibbon({ values, dates, label, money, missing }: {
-  values: Sample[];
+type SparklineProps = {
+  values: (number | null)[];
   dates: string[];
   label: string;
   money: boolean;
   missing: string;
-}) {
+};
+
+export function ActivityRibbon(props: SparklineProps | DailyRibbonProps) {
+  return "daily" in props ? <DailyRibbon {...props}/> : <Sparkline {...props}/>;
+}
+
+function Sparkline({ values, dates, label, money, missing }: SparklineProps) {
   const id = useId();
   const enter = useFirstRange();
   const [cursor, setCursor] = useState<number | null>(null);

@@ -121,6 +121,8 @@ export interface AdminOrder {
   placed: string;
   paidAt?: string | null;
   completedAt?: string | null;
+  failedAt?: string | null;
+  cancelledAt?: string | null;
   paymentStatus?: string;
   customer: { id: string; name: string; phone: string };
   delivery: { zone: string; address: string; fee: number; freeDelivery: boolean; landmark?: string; instructions?: string };
