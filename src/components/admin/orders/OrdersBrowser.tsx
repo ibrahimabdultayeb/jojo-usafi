@@ -1,5 +1,6 @@
 "use client";
 import Link from "@/components/ui/LoadingLink";
+import { ListToolbar, useListFilter } from "../ListToolbar";
 import GlideSelect from "@/components/ui/GlideSelect";
 import { FilterTabs } from "@/components/ui/FilterTabs";
 import { AnimatedList } from "@/components/ui/AnimatedList";
@@ -7,7 +8,7 @@ import { useMemo, useState } from "react";
 import { Badge, Button, Card, EmptyState } from "@/components/admin/ui";
 import { formatTsh, whenExactly } from "@/lib/admin/format";
 import { formatPhoneE164 } from "@/lib/domain/phone";
-import { Icon } from "@/components/ui/Icon";
+
 import { orderTotals, NEXT_ACTION, STAGE_LABEL, STAGE_TONE, type AdminOrder, type OrderStage } from "@/lib/admin/model";
 
 const FILTERS: {key:string;label:string;stages:OrderStage[]}[] = [
@@ -40,7 +41,8 @@ function paymentLabel(order: AdminOrder) {
 }
 
 export function OrdersBrowser({orders,initialStage}: {orders:AdminOrder[];initialStage?:string}) {
-  const [filter,setFilter] = useState(FILTERS.some(f=>f.key===initialStage)?initialStage!:initialStage==="delivery_failed"||initialStage==="cancelled"?initialStage:"all");
+  const [stage, setFilter] = useListFilter("stage", initialStage);
+  const filter = FILTERS.some(f => f.key === stage) || stage === "delivery_failed" || stage === "cancelled" ? stage : "all";
   const [term,setTerm] = useState("");
   const [zone,setZone] = useState("");
   const [sort,setSort] = useState("newest");
@@ -57,14 +59,14 @@ export function OrdersBrowser({orders,initialStage}: {orders:AdminOrder[];initia
   const hasFilters = filter!=="all"||term||zone||sort!=="newest";
   const clearFilters = () => {setFilter("all");setTerm("");setZone("");setSort("newest");};
   return <>
-    <FilterTabs className="admin-order-status-tabs" label="Filter orders by status" value={filter} onChange={setFilter} items={tabs.map(tab=>({value:tab.key,label:tab.label,count:count(tab.stages)}))}/>
-    <div className="admin-order-filters">
-
-      <label className="admin-order-search"><Icon name="search"/><input type="search" value={term} onChange={e=>setTerm(e.target.value)} placeholder="Order number, customer or phone" aria-label="Search orders"/></label>
+    <ListToolbar term={term} onSearch={setTerm} label="Search orders" placeholder="Order number, customer or phone"
+      refined={!!zone || sort !== "newest"} options={<>
       <GlideSelect ariaLabel="Delivery zone" value={zone} onChange={setZone} options={[{value:"",label:"All zones"},...zones.map(value=>({value,label:value}))]}/>
       <GlideSelect ariaLabel="Sort orders" value={sort} onChange={setSort} options={[{value:"newest",label:"Newest first"},{value:"oldest",label:"Oldest first"},{value:"total",label:"Highest total"}]}/>
       {hasFilters && <button type="button" onClick={clearFilters}>Clear filters</button>}
-    </div>
+    </>}>
+      <FilterTabs label="Filter orders by status" value={filter} onChange={setFilter} items={tabs.map(tab=>({value:tab.key,label:tab.label,count:count(tab.stages)}))}/>
+    </ListToolbar>
     <p className="admin-result-count" role="status">{visible.length} of {orders.length} orders</p>
     {!visible.length?<EmptyState fillPage icon={orders.length ? "search" : "bag"} title={orders.length ? "No orders match" : "Your first order starts here"} body={orders.length ? "Try a different status, delivery zone or search. Your other orders are still available." : "New customer orders will appear here, ready for you to review and prepare."} action={hasFilters ? <Button variant="secondary" onClick={clearFilters}>Clear filters</Button> : <Link className="admin-link-button admin-link-secondary" href="/">View store</Link>}/>:<>
       <Card className="admin-orders-table-wrap">

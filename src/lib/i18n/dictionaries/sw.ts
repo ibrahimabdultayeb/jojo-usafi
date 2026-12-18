@@ -75,6 +75,8 @@ export const sw: Dictionary = {
     view: "Angalia kumbukumbu ya shughuli",
   },
   adminCatalogue: {
+  clearSearch: "Futa utafutaji",
+  refine: "Vichujio zaidi na mpangilio",
   "viewCatalogue": "Tazama katalogi",
   "signedOutBody": "Ingia tena ili kuona katalogi.",
   "signedOutTitle": "Hujaingia kwenye akaunti",

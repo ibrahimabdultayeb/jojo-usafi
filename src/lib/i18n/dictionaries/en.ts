@@ -67,6 +67,8 @@ export const en = {
     view: "View activity log",
   },
   adminCatalogue: {
+  clearSearch: "Clear search",
+  refine: "More filters and sorting",
   "viewCatalogue": "View catalogue",
   "signedOutBody": "Sign in again to view the catalogue.",
   "signedOutTitle": "You’re signed out",

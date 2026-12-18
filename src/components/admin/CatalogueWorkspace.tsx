@@ -6,6 +6,7 @@ import type { AdminCatalogueProduct } from "@/lib/catalogue/admin";
 import { Badge } from "./ui";
 import { CatalogueEmpty } from "./CatalogueStates";
 import { Icon } from "@/components/ui/Icon";
+import { ListToolbar } from "./ListToolbar";
 import GlideSelect from "@/components/ui/GlideSelect";
 import { FilterTabs } from "@/components/ui/FilterTabs";
 import { AnimatedList } from "@/components/ui/AnimatedList";
@@ -37,13 +38,14 @@ export function CatalogueWorkspace({ products, mode }: { products: AdminCatalogu
   const clearFilters = () => {setTerm("");setBrand("");setFilter("all");setSort("name");searchInput.current?.focus();};
   const resetKey = `${term}:${filter}:${brand}:${sort}`;
   return <>
-    <FilterTabs label={media ? "Filter photographs" : "Filter inventory"} value={filter} onChange={setFilter} items={tabs.map(tab => ({...tab,count:products.filter(product => matches(product,tab.value)).length}))}/>
-    <div className="admin-order-filters">
-      <label className="admin-order-search"><Icon name="search"/><input ref={searchInput} aria-label="Search products" type="search" placeholder="Search by product, size, brand, SKU or barcode" value={term} onChange={event => setTerm(event.target.value)}/></label>
+    <ListToolbar term={term} onSearch={setTerm} searchRef={searchInput} label="Search products" placeholder="Product, size, SKU, brand or barcode"
+      refined={!!brand || sort !== "name"} options={<>
       <GlideSelect ariaLabel="Filter by brand" value={brand} onChange={setBrand} options={[{value:"",label:"All brands"},...brands.map(value=>({value,label:value}))]}/>
       {!media && <GlideSelect ariaLabel="Sort inventory" value={sort} onChange={setSort} options={[{value:"name",label:"Product name"},{value:"available",label:"Lowest stock first"},{value:"reserved",label:"Most reserved first"}]}/>}
       {(term || brand || filter !== "all" || sort !== "name") && <button type="button" onClick={clearFilters}>Clear filters</button>}
-    </div>
+    </>}>
+      <FilterTabs label={media ? "Filter photographs" : "Filter inventory"} value={filter} onChange={setFilter} items={tabs.map(tab => ({...tab,count:products.filter(product => matches(product,tab.value)).length}))}/>
+    </ListToolbar>
     <div className="inventory-results"><p className="admin-result-count" role="status">{rows.length} of {products.length} products</p>{!media && <span>Stock quantities in units</span>}</div>
     {!rows.length ? <CatalogueEmpty mode={mode} filtered={products.length > 0} clear={clearFilters}/> :
       <AnimatedList as="ul" className="inventory-grid" resetKey={resetKey} label={media ? "Product photographs" : "Product inventory"}>
