@@ -96,13 +96,13 @@ export async function StorefrontLayout({
               {/* Keep streamed children in their own fiber: an unkeyed fragment is flattened.
                   Retrying a suspended child must not reclaim the already hydrated main. */}
               <Fragment key="route-content">{children}</Fragment>
+              <LiquidScrollbar />
             </main>
             <Footer locale={locale} />
             <MobileDock />
             {!contact.placeholder.whatsapp && <SupportButton />}
             <CartDrawer />
             <LanguageGate />
-            <LiquidScrollbar />
           </StorefrontNavigation></CartProvider>
           </ContactProvider>
           </CatalogueProvider>

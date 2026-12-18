@@ -98,7 +98,7 @@ function attach(bar: HTMLDivElement, reduced: boolean) {
   }
 
   bar.addEventListener("pointerdown", event => {
-    if (!event.isPrimary || event.button !== 0 || bar.inert) return;
+    if (!event.isPrimary || event.button !== 0 || bar.closest("[inert]")) return;
     event.preventDefault();
     const centre = inset + progress * (height - 2 * inset);
     const grab = Math.abs(event.clientY - centre) <= inset ? event.clientY - centre : 0;
@@ -146,6 +146,15 @@ export function LiquidScrollbar() {
   const { t } = useLocale();
   const motion = useShowroomMotion();
   const reduced = motion.reduced || motion.systemReduced;
+  useLayoutEffect(() => {
+    // A first-load fragment can miss its target while the streamed page is
+    // mounting. Only complete a fresh navigation, never history restoration.
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (location.hash && navigation?.type === "navigate" && !window.scrollY) {
+      document.querySelector(":target")?.scrollIntoView({ behavior: "instant" });
+    }
+  }, []);
+
   useLayoutEffect(() => {
     const bar = ref.current;
     if (!bar) return;

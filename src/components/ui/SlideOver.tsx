@@ -42,10 +42,16 @@ export function SlideOver({ open, onClose, label, closeLabel, children }: {
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // A stable classic gutter can subtract its width from 100vw, even after
+    // locking. Cover that strip without changing the width of the page.
+    const fit = () => { dialog.style.width = window.innerWidth + "px"; };
+    fit();
+    window.addEventListener("resize", fit);
     dialog.showModal();
     // Focus the visible close control, rather than the non-tabbable backdrop.
     const restoreFocus = containModal(dialog, dialog.querySelector<HTMLButtonElement>(".slide-over-panel button"));
     return () => {
+      window.removeEventListener("resize", fit);
       dialog.close();
       restoreFocus();
       document.body.style.overflow = previous;
