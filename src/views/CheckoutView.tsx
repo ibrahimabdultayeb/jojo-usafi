@@ -47,7 +47,6 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
   const { reduced } = useShowroomMotion();
   const errorRef = useRef<HTMLDivElement>(null);
-  const confirmationRef = useRef<HTMLDivElement>(null);
   const recoveryTitleRef = useRef<HTMLHeadingElement>(null);
   const restoreFocus = useRef(false);
 
@@ -176,7 +175,6 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   // The basket has done its job once the order exists in the database.
   useEffect(() => {
     if (state.placed) {
-      confirmationRef.current?.focus({ preventScroll: true });
       // Confirmation has rendered before the completed attempt/cart are cleared.
       try { if (attempt) clearAttempt(window.sessionStorage, attempt.key); } catch { /* Keep recovery record if storage fails. */ }
       clear();
@@ -185,7 +183,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   }, [state.placed]);
 
   if (state.placed) {
-    return <div ref={confirmationRef} role="status" tabIndex={-1} data-qa-anchor="checkout-confirmation"><OrderReceived order={state.placed} /></div>;
+    return <div data-qa-anchor="checkout-confirmation"><OrderReceived order={state.placed} /></div>;
   }
 
   if (storageReady && hydrated && items.length === 0 && !attempt) {

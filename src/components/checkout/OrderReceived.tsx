@@ -1,5 +1,6 @@
 "use client";
 
+import { useLayoutEffect, useRef } from "react";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 
 
@@ -24,6 +25,13 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
   const { t, path } = useLocale();
   const helpHref = useWhatsAppLink(fill(t.confirmation.whatsappMessage, { order: order.orderNumber }));
 
+  const heading = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    // The short receipt replaces a long form. Reset before the footer can paint.
+    heading.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [order.orderNumber]);
+
   const payingBy =
     order.paymentPreference === "digital_on_delivery"
       ? t.checkout.paymentDigital
@@ -40,7 +48,7 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
           <p className="mt-4 text-xs font-black tracking-widest text-brand-700 uppercase">
             {t.confirmation.eyebrow}
           </p>
-          <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 md:text-4xl">
+          <h1 ref={heading} tabIndex={-1} className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 md:text-4xl">
             {t.confirmation.title}
           </h1>
 
