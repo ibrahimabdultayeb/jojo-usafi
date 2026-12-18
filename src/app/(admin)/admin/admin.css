@@ -58,6 +58,7 @@
 .admin-waves canvas { display:block; }
 .admin-workspace {
   --sidebar-width:312px;
+  --admin-header-height:68px;
   display:flex; min-height:100svh;
 }
 .admin-workspace :is(a,button,input,select,textarea):focus-visible { outline:2px solid var(--admin-blue); outline-offset:3px; box-shadow:none; }
@@ -122,7 +123,9 @@
 .admin-result-count { width:fit-content; }
 .admin-content { display:flex; flex-direction:column; flex:1; width:100%; max-width:1760px; margin:0 auto; padding:32px clamp(20px,2.5vw,44px); }
 .admin-route-content { display:flex; flex-direction:column; flex:1; min-width:0; }
-.admin-desktop-header { display:flex; align-items:center; justify-content:space-between; min-height:68px; padding:0 clamp(20px,2.5vw,44px); border-bottom:1px solid var(--admin-line); background:var(--admin-page); }
+/* Keep the breadcrumb and pending cover in the same viewport coordinates. */
+.admin-desktop-header,.admin-mobile-header { position:sticky; top:0; z-index:40; min-height:var(--admin-header-height); }
+.admin-desktop-header { display:flex; align-items:center; justify-content:space-between; padding:0 clamp(20px,2.5vw,44px); border-bottom:1px solid var(--admin-line); background:var(--admin-page); }
 .admin-desktop-header nav { display:flex; align-items:center; gap:12px; font-size:14px; color:var(--admin-muted); }
 .admin-desktop-header nav strong { color:var(--admin-ink); font-weight:600; }
 .admin-desktop-header svg { width:16px; height:16px; }
@@ -363,8 +366,9 @@
 @media (max-width:819px) {
   .admin-sidebar { display:none; }
   .admin-content { padding:24px 18px calc(92px + env(safe-area-inset-bottom)); }
+  .admin-workspace { --admin-header-height:66px; }
   .admin-desktop-header { display:none; }
-  .admin-mobile-header { display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:40; min-height:66px; padding:0 16px; border-bottom:1px solid var(--admin-line); background:var(--admin-page); backdrop-filter:blur(12px); }
+  .admin-mobile-header { display:flex; align-items:center; gap:12px; padding:0 16px; border-bottom:1px solid var(--admin-line); background:var(--admin-page); backdrop-filter:blur(12px); }
   .admin-mobile-header strong { font-family:var(--font-display),sans-serif; font-size:16px; }
   .admin-mobile-header .admin-avatar { margin-left:auto; }
   .admin-mobile-menu { display:grid; place-items:center; width:44px; height:44px; border:1px solid var(--admin-line); border-radius:10px; }
@@ -473,8 +477,10 @@
 .admin-loading-center { position:absolute; inset:0; display:grid; place-items:center; min-height:0; }
 .admin-loading-center > .section-loader-label { color:var(--admin-muted); font-size:14px; font-weight:550; letter-spacing:.01em; }
 .admin-loading-slow { position:absolute; top:calc(50% + 88px); inset-inline:20px; display:flex; flex-direction:column; align-items:center; gap:14px; font-size:14px; color:var(--admin-muted); text-align:center; }
-.admin-navigation-loading { position:fixed; inset:68px 0 0 var(--sidebar-width); z-index:35; min-height:0; background:var(--admin-page); }
-.admin-workspace:has(.admin-route-loading) > .admin-navigation-loading { display:none; }
+.admin-navigation-loading { position:fixed; inset:var(--admin-header-height) 0 0 var(--sidebar-width); z-index:35; min-height:0; background:var(--admin-page); }
+/* Preserve scroll geometry while concealing outgoing content, including fixed children. */
+.admin-route-content[inert] { opacity:0; }
+.admin-main-column:has(.admin-route-content[inert], .admin-route-loading) { background:var(--admin-page); }
 .admin-state { display:flex; align-items:center; justify-content:center; padding:48px 24px; text-align:center; }
 .admin-state-content { display:flex; flex-direction:column; align-items:center; width:100%; max-width:470px; }
 .admin-state-icon { display:grid; place-items:center; width:68px; height:68px; margin-bottom:24px; border:1px solid var(--admin-line); border-radius:22px; color:var(--admin-secondary); background:var(--admin-raised); box-shadow:0 8px 24px rgb(0 0 0 / 12%); }
@@ -513,7 +519,7 @@
 .admin-feedback-toast button:focus-visible { outline:2px solid var(--admin-blue); outline-offset:2px; }
 .admin-customer-row { display:grid; grid-template-columns:44px minmax(0,1fr) auto 16px; align-items:center; gap:12px; padding:12px 16px; }
 @media(max-width:819px) {
-  .admin-navigation-loading { inset:66px 0 calc(68px + env(safe-area-inset-bottom)); min-height:0; }
+  .admin-navigation-loading { inset:var(--admin-header-height) 0 calc(68px + env(safe-area-inset-bottom)); min-height:0; }
   .admin-content:has(.admin-route-loading) { padding-bottom:calc(68px + env(safe-area-inset-bottom)); }
   .admin-feedback-toast { right:20px; bottom:calc(84px + env(safe-area-inset-bottom)); }
 }

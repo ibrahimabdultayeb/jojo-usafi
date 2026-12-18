@@ -1,7 +1,7 @@
 "use client";
 
 import NextLink, { useLinkStatus } from "next/link";
-import { useEffect, useId, type ComponentProps } from "react";
+import { useLayoutEffect, useId, type ComponentProps } from "react";
 import { createPortal } from "react-dom";
 import { useNavigationFeedback } from "./NavigationFeedback";
 import { WorkspaceLoader } from "./WorkspaceLoader";
@@ -12,7 +12,7 @@ function NavigationStatus() {
   const { t } = useLocale();
   const id = useId();
   const notify = useNavigationFeedback()?.setLinkPending;
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!notify || !pending) return;
     notify(id, true);
     return () => notify(id, false);
