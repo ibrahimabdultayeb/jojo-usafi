@@ -18,7 +18,7 @@ export function WorkspaceLoader({ label, overlay = false }: { label: string; ove
       const header = document.querySelector("header");
       const dock = document.querySelector('[data-qa="mobile-dock"]');
       const top = overlay ? header?.getBoundingClientRect().bottom ?? 0 : marker.current?.getBoundingClientRect().top ?? 0;
-      const bottom = dock ? Math.max(0, window.innerHeight - dock.getBoundingClientRect().top) : 0;
+      const bottom = dock?.getBoundingClientRect().height ?? 0;
       const next = { top: Math.max(0, Math.min(top, window.innerHeight)), bottom };
       setBounds(current => current.top === next.top && current.bottom === next.bottom ? current : next);
     };
