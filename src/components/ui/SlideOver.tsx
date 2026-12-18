@@ -1,17 +1,19 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { gsap } from "gsap";
 import { containModal } from "@/lib/a11y/modal-focus";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 
 /** Keeps the modal mounted through its exit. Native dialog provides focus trapping
  * and restores focus to the opener; page scroll stays locked until exit finishes. */
-export function SlideOver({ open, onClose, label, closeLabel, narrow = false, children }: {
+export function SlideOver({ open, onClose, label, closeLabel, narrow = false, staggered = false, children }: {
   open: boolean;
   onClose: () => void;
   label: string;
   closeLabel: string;
   narrow?: boolean;
+  staggered?: boolean;
   children: ReactNode;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -19,8 +21,21 @@ export function SlideOver({ open, onClose, label, closeLabel, narrow = false, ch
   const backdropPress = useRef(false);
   const [mounted, setMounted] = useState(open);
   const [entered, setEntered] = useState(false);
-  const { reduced } = useShowroomMotion();
-  const present = open || mounted;
+  const motion = useShowroomMotion();
+  const reduced = motion.reduced || motion.systemReduced;
+  const present = open || (mounted && !reduced);
+
+  // React Bits StaggeredMenu reveal. Keep the dialog and its focus targets mounted.
+  useLayoutEffect(() => {
+    if (!present || reduced || !staggered || !panelRef.current) return;
+    const context = gsap.context(() => {
+      gsap.from("[data-drawer-item]", {
+        yPercent: 85, opacity: 0, duration: 0.38, stagger: 0.05,
+        delay: 0.24, ease: "power4.out", clearProps: "transform,opacity",
+      });
+    }, panelRef);
+    return () => context.revert();
+  }, [present, reduced, staggered]);
 
   useLayoutEffect(() => {
     if (!present) return;
@@ -69,7 +84,9 @@ export function SlideOver({ open, onClose, label, closeLabel, narrow = false, ch
   if (!present) return null;
   return (
     <dialog ref={dialogRef} className="slide-over" aria-label={label}
-      data-entered={(open && entered) || undefined}
+      data-entered={(open && (entered || reduced)) || undefined}
+      data-layered={(staggered && !reduced) || undefined}
+      data-instant={reduced || undefined}
       onCancel={(event) => { event.preventDefault(); onClose(); }}>
       <button type="button" tabIndex={-1} className="slide-over-backdrop" aria-label={closeLabel}
         onPointerDown={(event) => {
@@ -85,6 +102,10 @@ export function SlideOver({ open, onClose, label, closeLabel, narrow = false, ch
           backdropPress.current = false;
           if (deliberate) onClose();
         }} />
+      {staggered && !reduced && <>
+        <div aria-hidden className="drawer-layer drawer-blue" />
+        <div aria-hidden className="drawer-layer drawer-green" />
+      </>}
       <div ref={panelRef} className={`slide-over-panel${narrow ? " slide-over-panel-narrow" : ""}`}
         onTransitionEnd={(event) => {
           if (event.target === event.currentTarget && event.propertyName === "transform" && !open) setMounted(false);
