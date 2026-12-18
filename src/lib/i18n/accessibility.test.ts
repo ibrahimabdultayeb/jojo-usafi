@@ -28,11 +28,11 @@ describe("storefront accessible copy (UI-11 / K-5)", () => {
   });
 
   it.each([
-    ["en", "Main navigation", "Breadcrumb", "Loading…"],
-    ["sw", "Menyu kuu", "Mahali ulipo", "Inapakia…"],
-  ] as const)("provides agreed accessible copy in %s", (locale, mainNav, breadcrumb, loading) => {
+    ["en", "Page scroll position", "Main navigation", "Breadcrumb", "Loading…"],
+    ["sw", "Nafasi kwenye ukurasa", "Menyu kuu", "Mahali ulipo", "Inapakia…"],
+  ] as const)("provides agreed accessible copy in %s", (locale, pageScroll, mainNav, breadcrumb, loading) => {
     const t = getDictionary(locale);
-    expect(t.a11y).toEqual({ mainNav, breadcrumb });
+    expect(t.a11y).toEqual({ mainNav, breadcrumb, pageScroll });
     expect(t.common.loading).toBe(loading);
   });
 });
