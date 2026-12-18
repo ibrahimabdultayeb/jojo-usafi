@@ -41,18 +41,18 @@ export function SlideOver({ open, onClose, label, closeLabel, children }: {
     if (!dialog) return;
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const previous = document.body.style.overflow;
+    // Swap the classic gutter for equal page padding while locked. The
+    // top-layer dialog can then use the whole viewport, including its rail.
+    const root = document.documentElement;
+    const gutter = window.innerWidth - root.getBoundingClientRect().width;
+    root.style.setProperty("--drawer-gutter", Math.max(0, gutter) + "px");
     document.body.style.overflow = "hidden";
-    // A stable classic gutter can subtract its width from 100vw, even after
-    // locking. Cover that strip without changing the width of the page.
-    const fit = () => { dialog.style.width = window.innerWidth + "px"; };
-    fit();
-    window.addEventListener("resize", fit);
     dialog.showModal();
     // Focus the visible close control, rather than the non-tabbable backdrop.
     const restoreFocus = containModal(dialog, dialog.querySelector<HTMLButtonElement>(".slide-over-panel button"));
     return () => {
-      window.removeEventListener("resize", fit);
       dialog.close();
+      root.style.removeProperty("--drawer-gutter");
       restoreFocus();
       document.body.style.overflow = previous;
       // React removes the dialog before this dependency cleanup runs, so the
