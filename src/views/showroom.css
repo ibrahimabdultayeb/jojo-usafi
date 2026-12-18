@@ -75,7 +75,7 @@
   background: #f8fafc;
   transition: margin 170ms ease, background 170ms ease, box-shadow 170ms ease;
 }
-.search-pill input { height: 100%; outline: none; }
+.search-pill input { height: 100%; outline: none; box-shadow: none; }
 .search-pill input::-webkit-search-cancel-button { display: none; }
 .search-pill:focus-within {
   margin-inline: -8px;

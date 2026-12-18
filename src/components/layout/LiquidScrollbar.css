@@ -39,8 +39,9 @@ html[data-liquid-scroll]::-webkit-scrollbar { display: none; }
 }
 .liquid-scroll:is([data-awake], :focus-visible) .liquid-thumb { width: 6px; opacity: 1; }
 .liquid-scroll:hover .liquid-thumb { width: 8px; opacity: 1; }
-.liquid-scroll:focus-visible { outline: none; }
+.liquid-scroll:focus-visible { outline: none; box-shadow: none; }
 .liquid-scroll:focus-visible .liquid-thumb { outline: 2px solid #1e5fd0; outline-offset: 2px; }
+.liquid-scroll[data-dark]:focus-visible .liquid-thumb { outline-color: #a3caff; }
 .liquid-scroll[data-reduced] .liquid-thumb { transition: none; }
 @media (prefers-reduced-motion: reduce) { .liquid-thumb { transition: none; } }
 

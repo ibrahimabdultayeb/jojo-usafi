@@ -76,12 +76,9 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
   }, [searchOpen]);
 
   function dismiss() {
-    setSearchOpen(false);
     if (toggle.current?.offsetWidth) toggle.current.focus();
-    else if (document.activeElement !== input.current) {
-      input.current?.focus();
-      setSearchOpen(false);
-    }
+    else input.current?.focus();
+    setSearchOpen(false);
   }
 
   function submitSearch(event: FormEvent) {
@@ -209,7 +206,6 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
             </button>
           </div>
         </div>
-
       </header>
 
       <StaggeredMenu categoryOrder={categoryOrder} open={menuOpen} onClose={() => setMenuOpen(false)} />
