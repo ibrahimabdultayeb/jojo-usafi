@@ -7,12 +7,11 @@ import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 
 /** Keeps the modal mounted through its exit. Native dialog provides focus trapping
  * and restores focus to the opener; page scroll stays locked until exit finishes. */
-export function SlideOver({ open, onClose, label, closeLabel, narrow = false, staggered = false, children }: {
+export function SlideOver({ open, onClose, label, closeLabel, staggered = false, children }: {
   open: boolean;
   onClose: () => void;
   label: string;
   closeLabel: string;
-  narrow?: boolean;
   staggered?: boolean;
   children: ReactNode;
 }) {
@@ -106,7 +105,7 @@ export function SlideOver({ open, onClose, label, closeLabel, narrow = false, st
         <div aria-hidden className="drawer-layer drawer-blue" />
         <div aria-hidden className="drawer-layer drawer-green" />
       </>}
-      <div ref={panelRef} className={`slide-over-panel${narrow ? " slide-over-panel-narrow" : ""}`}
+      <div ref={panelRef} className="slide-over-panel"
         onTransitionEnd={(event) => {
           if (event.target === event.currentTarget && event.propertyName === "transform" && !open) setMounted(false);
         }}>

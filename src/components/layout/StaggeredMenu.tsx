@@ -42,7 +42,7 @@ export function StaggeredMenu({ open, onClose, categoryOrder }: StaggeredMenuPro
   ];
 
   return (
-    <SlideOver open={open} onClose={onClose} label={t.header.menuTitle} closeLabel={t.header.closeMenu} narrow staggered>
+    <SlideOver open={open} onClose={onClose} label={t.header.menuTitle} closeLabel={t.header.closeMenu} staggered>
       <div className="flex shrink-0 justify-end px-6 pt-3 sm:px-8">
         <button
           type="button"
