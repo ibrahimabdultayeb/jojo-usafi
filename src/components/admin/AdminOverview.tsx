@@ -22,10 +22,13 @@ export interface OverviewProps {
   now: string;
 }
 
-const action = "flex min-h-11 items-center justify-between gap-3 text-blue-200 hover:underline";
-const metric = "text-3xl font-bold tracking-tight tabular-nums";
-const stages: OrderStage[] = ["new", "awaiting_confirmation", "confirmed", "preparing",
-  "out_for_delivery", "delivery_failed", "completed", "cancelled"];
+const action = "flex min-h-11 items-center justify-between gap-3 text-[var(--admin-blue)] hover:underline";
+const metric = "text-2xl font-bold tracking-tight tabular-nums";
+const stageTone = {
+  new: "ink", awaiting_confirmation: "warn", confirmed: "secondary", preparing: "muted",
+  out_for_delivery: "subtle", delivery_failed: "bad", completed: "good", cancelled: "bad",
+} as const satisfies Record<OrderStage, string>;
+const stages = Object.keys(stageTone) as OrderStage[];
 
 export function AdminOverview({ name, role, locale, snapshot, stock, stockActivity, events, zones, sync, now }: OverviewProps) {
   const t = getDictionary(locale).adminOverview;
@@ -78,15 +81,15 @@ export function AdminOverview({ name, role, locale, snapshot, stock, stockActivi
       <Tile title={t.pipeline} icon="truck">
         {counts ? <ContextMeter empty={t.empty} totalLabel={t.total}
           items={stages.filter(stage => counts[stage] > 0).map(stage => ({
-            label: t[stage], value: counts[stage], href: "/admin/orders?stage=" + stage,
+            tone: stageTone[stage], label: t[stage], value: counts[stage], href: "/admin/orders?stage=" + stage,
           }))}/> : unavailable}
       </Tile>
       {products && <Tile title={t.health} icon="store">
         {stock ? <>
           <ContextMeter empty={t.noProducts} totalLabel={t.total} items={[
-            { label: t.available, value: stock.available, href: "/admin/products" },
-            { label: t.low, value: stock.low, href: "/admin/products?filter=low-stock" },
-            { label: t.out, value: stock.out, href: "/admin/products?filter=out-of-stock" },
+            { tone: "good", label: t.available, value: stock.available, href: "/admin/products" },
+            { tone: "warn", label: t.low, value: stock.low, href: "/admin/products?filter=low-stock" },
+            { tone: "bad", label: t.out, value: stock.out, href: "/admin/products?filter=out-of-stock" },
           ]}/>
           {stock.missing > 0 && <Link className={action} href="/admin/products?filter=missing-image">{t.missing} · {stock.missing}</Link>}
         </> : unavailable}

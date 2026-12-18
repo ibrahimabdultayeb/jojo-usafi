@@ -4,12 +4,13 @@
 import { useState } from "react";
 import Link from "@/components/ui/LoadingLink";
 
-const palette = ["#86baff", "#ffbf66", "#ff94aa", "#bdaaff", "#64dcde", "#79deb1", "#ccd5e1", "#e89cea"];
+
 
 export function ContextMeter({ items, empty, totalLabel }: {
-  items: { label: string; value: number; href: string }[];
+  items: { tone: "good" | "warn" | "bad" | "secondary" | "muted" | "ink" | "subtle"; label: string; value: number; href: string }[];
   empty: string; totalLabel: string;
 }) {
+  const palette = items.map(item => `var(--admin-${item.tone})`);
   const [current, setCurrent] = useState(-1);
   const total = items.reduce((sum, item) => sum + item.value, 0);
   if (!total) return <p>{empty}</p>;
@@ -18,10 +19,10 @@ export function ContextMeter({ items, empty, totalLabel }: {
   const chosen = items[current];
   return <>
     <div className="flex flex-wrap items-baseline justify-between gap-2">
-      <strong className="text-3xl tabular-nums">{chosen?.value ?? total}</strong>
+      <strong className="text-2xl tabular-nums">{chosen?.value ?? total}</strong>
       <span>{chosen?.label ?? totalLabel}</span>
     </div>
-    <div aria-hidden className="my-4 flex h-6 gap-[2px]">
+    <div aria-hidden className="my-4 flex h-4 gap-[2px]">
       {Array.from({ length: 48 }, (_, i) => {
         const index = ends.findIndex(end => end > (i + 0.5) / 48);
         return <span key={i} className="flex-1 rounded-sm motion-safe:transition-opacity"

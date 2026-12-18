@@ -61,10 +61,10 @@ export function ActivityRibbon({ events, caption, locale }: {
       <strong>{point.label} · {point.value}</strong>
       {data.length > 1 && <div className="relative mt-3 h-16 focus-within:ring-2 focus-within:ring-blue-300">
         <svg aria-hidden className="absolute inset-0 size-full" viewBox="0 -5 1000 110" preserveAspectRatio="none">
-          <path d={d + "V105H0Z"} fill="#86baff22" />
-          <path d={d} stroke="#86baff" strokeWidth="2" vectorEffect="non-scaling-stroke" fill="none"/>
+          <path d={d + "V105H0Z"} fill="var(--admin-line)" />
+          <path d={d} stroke="var(--admin-secondary)" strokeWidth="2" vectorEffect="non-scaling-stroke" fill="none"/>
         </svg>
-        <span className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-200"
+        <span className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-slate-700"
           style={{ left: x * 100 + "%", top: (sampleY(x) + 5) / 1.1 + "%" }}/>
         <input type="range" aria-label={caption} aria-valuetext={point.label + ", " + point.value}
           min={0} max={data.length - 1} value={index} onChange={e => setCursor(e.target.valueAsNumber)}

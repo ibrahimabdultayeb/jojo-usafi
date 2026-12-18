@@ -170,7 +170,8 @@
 .admin-overview-header { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; padding:4px 0 8px; }
 .admin-overview-header p { color:var(--admin-muted); font-size:14px; margin-bottom:10px; }
 .admin-overview-header h1 { font-size:clamp(22px,2.1vw,27px); letter-spacing:-.035em; }
-.admin-overview-header .admin-link-button { box-shadow:none; }
+.admin-tile:is(:hover,:focus-within) { border-color:var(--admin-edge); }
+.admin-tile { transition:border-color .16s; }
 .admin-summary { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:14px; margin-top:24px; }
 .admin-summary a { position:relative; display:flex; flex-direction:column; align-items:flex-start; min-height:126px; padding:20px; border:1px solid var(--admin-line); border-radius:16px; background:var(--admin-raised); transition:border-color .2s,background .2s; }
 .admin-summary a:hover { border-color:var(--stat-accent); }
