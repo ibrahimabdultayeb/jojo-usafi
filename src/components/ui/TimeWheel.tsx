@@ -214,9 +214,8 @@ function Tick({
     const angle = clamp((slot - position.get()) / (rows * 0.49), -1.6, 1.6);
     return `translateY(${Math.sin(angle) * height * rows * 0.49}px) scale(${0.81 + 0.19 * Math.cos(angle)}) rotateX(${-angle * 47}deg)`;
   });
-  const opacity = useTransform(() =>
-    Math.pow(Math.max(0, 1 - Math.abs(slot - position.get()) / (rows / 2 + 0.4)), 1.6)
-  );
+  // Keep the neighbouring slots readable. Fade only as they leave the wheel.
+  const opacity = useTransform(position, [slot - 1.9, slot - 1, slot, slot + 1, slot + 1.9], [0, 0.72, 1, 0.72, 0]);
   return (
     <motion.span
       aria-hidden="true"
