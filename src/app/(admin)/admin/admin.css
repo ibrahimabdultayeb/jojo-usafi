@@ -73,9 +73,9 @@
 [data-sidebar-collapsed=true] .admin-sidebar { padding-inline:14px; }
 [data-sidebar-collapsed=true] .admin-sidebar-top { flex-direction:column; gap:16px; padding-bottom:18px; }
 [data-sidebar-collapsed=true] .admin-brand > span,[data-sidebar-collapsed=true] .admin-expanded-navigation,[data-sidebar-collapsed=true] .admin-staff-details { display:none; }
-[data-sidebar-collapsed=true] .admin-rail-navigation { display:flex; flex-direction:column; gap:4px; }
+[data-sidebar-collapsed=true] .admin-rail-navigation { display:flex; flex-direction:column; gap:10px; }
 [data-sidebar-collapsed=true] .admin-staff { flex-direction:column; gap:4px; }
-.admin-rail-link { position:relative; justify-content:center; padding:0; width:52px; }
+.admin-rail-link { flex:none; position:relative; justify-content:center; padding:0; width:52px; }
 .admin-rail-count { position:absolute; right:0; top:1px; font-size:9px; border-radius:5px; padding:0 3px; background:#366dab; color:white; }
 .admin-main-column { min-width:0; flex:1; display:flex; flex-direction:column; min-height:100dvh; container-type:inline-size; }
 .admin-content { display:flex; flex-direction:column; flex:1; width:100%; max-width:1760px; margin:0 auto; padding:32px clamp(20px,2.5vw,44px); }
@@ -95,14 +95,14 @@
 .admin-branch-marker { position:absolute; top:0; left:0; width:2px; height:16px; background:#8abbfa; opacity:0; transition:top .25s ease,opacity .15s; }
 .admin-branch-marker[data-on] { opacity:1; }
 .admin-branch-section + .admin-branch-section { margin-top:14px; }
-.admin-branch-head { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; min-height:42px; padding:0 6px 0 6px; color:#a0b4cf; font-size:12px; font-weight:700; letter-spacing:.06em; text-align:left; }
+.admin-branch-head { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; min-height:44px; padding:0 6px 0 6px; color:#a0b4cf; font-size:12px; font-weight:700; letter-spacing:.06em; text-align:left; }
 .admin-branch-head:hover { color:#e3eeff; }
 .admin-branch-head svg { width:16px; height:16px; transform:rotate(-90deg); transition:transform .3s; }
 .admin-branch-section[data-open] .admin-branch-head svg { transform:rotate(0); }
 .admin-branch-body { display:grid; grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows .3s cubic-bezier(.23,1,.32,1),visibility .3s; }
 .admin-branch-section[data-open] .admin-branch-body { grid-template-rows:1fr; visibility:visible; }
 .admin-branch-fold { min-height:0; overflow:hidden; }
-.admin-branch-tree { position:relative; padding:6px 0; }
+.admin-branch-tree { position:relative; display:flex; flex-direction:column; padding:6px 0; }
 .admin-branch-lines { position:absolute; top:0; left:0; pointer-events:none; opacity:0; transition:opacity .2s; }
 .admin-branch-section[data-open] .admin-branch-lines { opacity:1; }
 .admin-branch-base,.admin-branch-reach { fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
