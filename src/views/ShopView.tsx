@@ -84,7 +84,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
         <ShopControls categoryOrder={content.categoryOrder} categories={categories} activeCategory={categorySlug} activeBrand={brandSlug} kitchen={kitchen} kitchenAvailable={hasKitchenCollection({ products: allProducts, brands })} activeSort={sort} />
       </Suspense>
 
-      <p role="status" aria-live="polite" aria-atomic="true" className="mb-5 text-xs font-bold text-slate-600">
+      <h2 aria-live="polite" aria-atomic="true" className="mb-5 text-xs font-bold text-slate-600">
         {fill(list.length === 1 ? t.shop.countOne : t.shop.countMany, { count: list.length })}
         {query && (
           <>
@@ -92,7 +92,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
             {t.shop.matching} <span className="text-slate-700">&ldquo;{query}&rdquo;</span>
           </>
         )}
-      </p>
+      </h2>
 
       {list.length > 0 ? (
         <ProductGrid products={list} locale={locale} priorityCount={4} />
