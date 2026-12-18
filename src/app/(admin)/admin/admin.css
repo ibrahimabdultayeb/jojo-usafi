@@ -447,6 +447,8 @@
 .admin-workspace .admin-product-thumbnail:has(img) { background:white; }
 .admin-order-filters > .glide-select { min-width:160px; max-width:100%; }
 .admin-dialog { scrollbar-gutter:stable; }
+/* Native scrollbar shape on the dark staff workspace: graphite thumb, near-black track. */
+html:has(body.admin-root) { scrollbar-color:#3b4048 #0b0c0e; }
 @media(max-width:640px) { .admin-order-filters > .glide-select { flex:1; min-width:140px; } }
 
 

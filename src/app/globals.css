@@ -47,6 +47,8 @@
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
     scrollbar-gutter: stable;
+    /* Native scrollbar shape, Jojo colours: navy-blue thumb on a soft blue-grey track. */
+    scrollbar-color: #2b5fae #e8eef6;
   }
 
   body {

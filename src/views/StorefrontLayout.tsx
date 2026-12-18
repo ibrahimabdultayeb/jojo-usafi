@@ -7,7 +7,6 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
 import { StorefrontNavigation } from "@/components/ui/StorefrontNavigation";
 import { Header } from "@/components/layout/Header";
-import { LiquidScrollbar } from "@/components/layout/LiquidScrollbar";
 import { LanguageGate } from "@/components/layout/LanguageGate";
 import { MobileDock } from "@/components/layout/MobileDock";
 import { SupportButton } from "@/components/layout/SupportButton";
@@ -97,7 +96,6 @@ export async function StorefrontLayout({
                   Retrying a suspended child must not reclaim the already hydrated main. */}
               <Fragment key="route-content">{children}</Fragment>
             </main>
-            <LiquidScrollbar />
             <Footer locale={locale} />
             <MobileDock />
             {!contact.placeholder.whatsapp && <SupportButton />}
