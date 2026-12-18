@@ -4,6 +4,8 @@ import { getDictionary } from "@/lib/i18n";
 import ts from "typescript";
 import { readFileSync } from "node:fs";
 import { beforeEach, expect, it, vi } from "vitest";
+import { can } from "@/lib/admin/permissions";
+const costs = vi.fn();
 const authorize = vi.fn();
 const catalogue = vi.fn();
 class Forbidden extends Error {}
@@ -11,8 +13,17 @@ function loadRoute(route: string) {
   // Compile the actual route without changing the application's JSX-preserving config.
   const source = readFileSync("src/app/(admin)/admin/" + route + "/page.tsx", "utf8");
   const code = ts.transpileModule(source, { compilerOptions: { esModuleInterop: false, jsx: ts.JsxEmit.React, module: ts.ModuleKind.CommonJS } }).outputText;
-  const exports: { default?: () => Promise<React.ReactElement<{ children: React.ReactElement<{ products?: unknown }> }>> } = {};
+  const exports: { default?: (props?: { params: Promise<{ sku: string }>; searchParams: Promise<object> }) => Promise<React.ReactElement<{ children: React.ReactElement<{ products?: unknown }> }>> } = {};
   const modules: Record<string, unknown> = {
+    "@/lib/admin/permissions": { can },
+    "@/lib/admin/cost-data": { costCatalogue: costs, costHistory: costs },
+    "@/lib/i18n": { getDictionary },
+    "next/navigation": {},
+    "@/components/ui/LoadingLink": { default: "a" },
+    "@/components/admin/products/ProductsBrowser": { ProductsBrowser: "div" },
+    "@/components/admin/products/ProductPhoto": { ProductPhoto: "div" },
+    "@/components/admin/products/ProductEditor": { ProductEditor: "div" },
+    "@/components/admin/products/CostEditor": { CostEditor: "div" },
     "@/lib/admin/authorize": { authorize },
     "@/lib/catalogue/admin": { getAdminCatalogue: catalogue, CatalogueForbiddenError: Forbidden },
     "@/components/admin/AdminShell": { AdminPage: "section" },
@@ -26,6 +37,22 @@ function loadRoute(route: string) {
   return exports.default!;
 }
 beforeEach(() => vi.clearAllMocks());
+for (const route of ["products", "products/[sku]"]) {
+  const page = loadRoute(route);
+  for (const role of ["owner", "manager", "order_staff"] as const) {
+    it(route + " checks products.view before reading data for " + role, async () => {
+      authorize.mockResolvedValue({ ok: can(role, "products.view"), staff: { role }, reason: "forbidden" });
+      catalogue.mockResolvedValue({ products: [{ id: "hidden", sku: "TEST" }], complete: true });
+      costs.mockResolvedValue(null);
+      const view = await page({ params: Promise.resolve({ sku: "TEST" }), searchParams: Promise.resolve({}) });
+      expect(authorize).toHaveBeenCalledWith("products.view");
+      const denied = role === "order_staff";
+      expect(view.props.children.type === "aside").toBe(denied);
+      expect(catalogue).toHaveBeenCalledTimes(denied ? 0 : 1);
+      expect(costs).toHaveBeenCalledTimes(denied ? 0 : 1);
+    });
+  }
+}
 for (const route of ["inventory", "more/media"]) {
   const page = loadRoute(route);
   it(route + " renders forbidden without reading products", async () => {

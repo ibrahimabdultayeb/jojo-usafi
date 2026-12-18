@@ -6,7 +6,8 @@ import { AdminPage } from "@/components/admin/AdminShell";
 import { ProductEditor } from "@/components/admin/products/ProductEditor";
 import { ProductPhoto } from "@/components/admin/products/ProductPhoto";
 import { getAdminCatalogue } from "@/lib/catalogue/admin";
-import { currentStaff } from "@/lib/admin/authorize";
+import { CatalogueForbidden } from "@/components/admin/CatalogueStates";
+import { authorize } from "@/lib/admin/authorize";
 
 export async function generateMetadata({ params }: { params: Promise<{ sku: string }> }) {
   const { sku } = await params;
@@ -16,13 +17,16 @@ export async function generateMetadata({ params }: { params: Promise<{ sku: stri
 export default async function AdminProductPage({ params, searchParams }: {
   params: Promise<{ sku: string }>; searchParams: Promise<{ lang?: string }>;
 }) {
+  const access = await authorize("products.view");
+  if (!access.ok) return <AdminPage title="Products"><CatalogueForbidden signedOut={access.reason === "signed_out"}/></AdminPage>;
+  const { staff } = access;
   const { sku } = await params;
-  const [{ products }, staff] = await Promise.all([getAdminCatalogue(), currentStaff()]);
+  const { products } = await getAdminCatalogue();
   const product = products.find((p) => p.sku === sku);
   if (!product) notFound();
 
   const locale = (await searchParams).lang === "sw" ? "sw" : "en";
-  const history = staff && can(staff.role, "products.editPricing") ? await costHistory(product.id) : null;
+  const history = can(staff.role, "products.editPricing") ? await costHistory(product.id) : null;
 
   // The role decides which controls are worth drawing. It is not the boundary:
   // every write goes through `authorize()` and then Row Level Security, so a
@@ -48,10 +52,10 @@ export default async function AdminProductPage({ params, searchParams }: {
                 ? `Its status is ${product.lifecycle}.`
                 : null
         }
-        role={staff?.role ?? "order_staff"}
+        role={staff.role}
       />
 
-      <ProductEditor product={product} role={staff?.role ?? "order_staff"}
+      <ProductEditor product={product} role={staff.role}
         costSection={history && <CostEditor key={product.id} sku={sku} locale={locale}
           selling={product.offerPrice ?? product.price} history={history} />} />
     </AdminPage>
