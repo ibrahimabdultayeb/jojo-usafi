@@ -7,12 +7,11 @@ import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 
 /** Keeps the modal mounted through its exit. Native dialog provides focus trapping
  * and restores focus to the opener; page scroll stays locked until exit finishes. */
-export function SlideOver({ open, onClose, label, closeLabel, staggered = false, children }: {
+export function SlideOver({ open, onClose, label, closeLabel, children }: {
   open: boolean;
   onClose: () => void;
   label: string;
   closeLabel: string;
-  staggered?: boolean;
   children: ReactNode;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -26,15 +25,15 @@ export function SlideOver({ open, onClose, label, closeLabel, staggered = false,
 
   // React Bits StaggeredMenu reveal. Keep the dialog and its focus targets mounted.
   useLayoutEffect(() => {
-    if (!present || reduced || !staggered || !panelRef.current) return;
+    if (!present || reduced || !panelRef.current) return;
     const context = gsap.context(() => {
       gsap.from("[data-drawer-item]", {
-        yPercent: 85, opacity: 0, duration: 0.38, stagger: 0.05,
+        y: 26, opacity: 0, duration: 0.38, stagger: 0.05,
         delay: 0.24, ease: "power4.out", clearProps: "transform,opacity",
       });
     }, panelRef);
     return () => context.revert();
-  }, [present, reduced, staggered]);
+  }, [present, reduced]);
 
   useLayoutEffect(() => {
     if (!present) return;
@@ -57,7 +56,11 @@ export function SlideOver({ open, onClose, label, closeLabel, staggered = false,
   }, [present]);
 
   useEffect(() => {
-    if (!present) return;
+    if (!present) {
+      setMounted(false);
+      setEntered(false);
+      return;
+    }
     let first = 0;
     let second = 0;
     let timeout: ReturnType<typeof setTimeout> | undefined;
@@ -84,7 +87,7 @@ export function SlideOver({ open, onClose, label, closeLabel, staggered = false,
   return (
     <dialog ref={dialogRef} className="slide-over" aria-label={label}
       data-entered={(open && (entered || reduced)) || undefined}
-      data-layered={(staggered && !reduced) || undefined}
+      data-layered={(!reduced) || undefined}
       data-instant={reduced || undefined}
       onCancel={(event) => { event.preventDefault(); onClose(); }}>
       <button type="button" tabIndex={-1} className="slide-over-backdrop" aria-label={closeLabel}
@@ -101,7 +104,7 @@ export function SlideOver({ open, onClose, label, closeLabel, staggered = false,
           backdropPress.current = false;
           if (deliberate) onClose();
         }} />
-      {staggered && !reduced && <>
+      {!reduced && <>
         <div aria-hidden className="drawer-layer drawer-blue" />
         <div aria-hidden className="drawer-layer drawer-green" />
       </>}

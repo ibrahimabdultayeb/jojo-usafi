@@ -42,7 +42,7 @@ export function StaggeredMenu({ open, onClose, categoryOrder }: StaggeredMenuPro
   ];
 
   return (
-    <SlideOver open={open} onClose={onClose} label={t.header.menuTitle} closeLabel={t.header.closeMenu} staggered>
+    <SlideOver open={open} onClose={onClose} label={t.header.menuTitle} closeLabel={t.header.closeMenu}>
       <div className="flex shrink-0 justify-end px-6 pt-3 sm:px-8">
         <button
           type="button"
@@ -75,7 +75,7 @@ export function StaggeredMenu({ open, onClose, categoryOrder }: StaggeredMenuPro
           ))}
         </ul>
 
-        <p className="mt-7 mb-2 border-t border-slate-200 pt-5 text-[11px] font-black tracking-widest text-brand-700 uppercase">
+        <p data-drawer-item className="mt-7 mb-2 border-t border-slate-200 pt-5 text-[11px] font-black tracking-widest text-brand-700 uppercase">
           {t.header.shopByCategory}
         </p>
         <ul data-drawer-item className="grid grid-cols-2 gap-x-3">

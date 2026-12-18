@@ -232,7 +232,6 @@
 .slide-over[data-entered] .slide-over-backdrop { opacity: 1; transition: opacity 240ms ease-out; }
 .slide-over[data-entered] .slide-over-panel { transform: translateX(0); transition: transform 240ms cubic-bezier(.22,.75,.24,1); }
 .cart-count-feedback { animation: cart-count-pop 260ms ease-out; }
-.cart-line-enter { animation: rise 260ms ease-out both; }
 @keyframes cart-count-pop { 0% { transform: scale(.72); } 55% { transform: scale(1.16); } 100% { transform: scale(1); } }
 
 /* Keep classic-scrollbar browsers stable even without scrollbar-gutter support. */
