@@ -1,3 +1,4 @@
+import { getDictionary } from "@/lib/i18n";
 import React from "react";
 import ts from "typescript";
 import { readFileSync } from "node:fs";
@@ -18,8 +19,12 @@ function load(path: string, extra: Record<string, unknown>) {
   }, exports, React);
   return () => exports.default!({ searchParams: Promise.resolve({}) });
 }
+const costs = vi.fn();
 const products = load("src/app/(admin)/admin/products/page.tsx", {
   "@/components/admin/AdminShell": { AdminPage: "section" },
+  "@/components/ui/LoadingLink": { default: "a" },
+  "@/lib/i18n": { getDictionary },
+  "@/lib/admin/cost-data": { costCatalogue: costs },
   "@/components/admin/products/ProductsBrowser": { ProductsBrowser: "article" },
 });
 const zones = vi.fn();
@@ -39,6 +44,7 @@ const overview = load("src/app/(admin)/admin/page.tsx", {
 });
 beforeEach(() => {
   vi.resetAllMocks();
+  costs.mockResolvedValue(null);
   staff.mockResolvedValue({ role: "owner" });
   zones.mockResolvedValue([]);
   sync.mockResolvedValue({});
@@ -73,4 +79,13 @@ it("does not request restricted tiles for order staff", async () => {
   await overview();
   expect(snapshot).toHaveBeenCalledWith(false);
   for (const read of [catalogue, zones, sync]) expect(read).not.toHaveBeenCalled();
+});
+
+it("omits cost controls without finance access and never leaks raw costs to the list", async () => {
+  catalogue.mockResolvedValue({ products: [], complete: true });
+  expect((await products()).props).toMatchObject({ action: null, children: { props: { missingCosts: undefined } } });
+  costs.mockResolvedValue([{ sku: "A", current: null }, { sku: "B", current: 0 }]);
+  expect((await products()).props).toMatchObject({ children: { props: { missingCosts: ["A"] } } });
+  costs.mockRejectedValue(new Error("Cost catalogue unavailable"));
+  await expect(products()).rejects.toThrow("Cost catalogue unavailable");
 });

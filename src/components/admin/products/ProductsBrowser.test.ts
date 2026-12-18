@@ -29,3 +29,11 @@ it("removes a stale filter on All and preserves unrelated URL parameters", () =>
     vi.unstubAllGlobals();
   }
 });
+
+it("enables No cost price only for a permitted list and matches missing SKUs", () => {
+  expect(productFilter("no-cost")).toBe("all");
+  expect(productFilter("no-cost", true)).toBe("no-cost");
+  const missing = new Set(["A"]);
+  expect(matchesFilter({ sku: "A" } as AdminProduct, "no-cost", missing)).toBe(true);
+  expect(matchesFilter({ sku: "B" } as AdminProduct, "no-cost", missing)).toBe(false);
+});
