@@ -3,12 +3,12 @@
 import { AdminState, AdminNotice } from "../AdminState";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import GlideSelect from "@/components/ui/GlideSelect";
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Card, Field, Sheet, inputClass, useSheetPresence } from "@/components/admin/ui";
 import { Icon } from "@/components/ui/Icon";
 import { ROLE_LABELS, type Role } from "@/lib/admin/permissions";
-import { whenWords } from "@/lib/admin/format";
+import { activityLabel } from "@/lib/admin/presence";
 import {
   changeStaffRoleAction,
   inviteStaffAction,
@@ -180,7 +180,7 @@ function StaffCard({
             {person.isLastOwner && <Badge tone="info">The only Owner</Badge>}
           </p>
           <p className="mt-1 text-[11px] font-medium text-slate-400">
-            Last seen {whenWords(person.lastSeenAt).toLowerCase()}
+            <LastSeen last={person.lastSeenAt} />
           </p>
         </div>
       </div>
@@ -314,4 +314,14 @@ function InviteSheet({
       </div>
     </Sheet>
   );
+}
+
+function LastSeen({ last }: { last: string | null }) {
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    setNow(Date.now());
+    const timer = setInterval(() => setNow(Date.now()), 60_000);
+    return () => clearInterval(timer);
+  }, []);
+  return now === null ? "…" : activityLabel(last, now);
 }
