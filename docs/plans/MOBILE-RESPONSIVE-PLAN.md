@@ -1,0 +1,42 @@
+# Mobile responsiveness — audit, rating and fixes (customer website only)
+
+*Lead, 19 December 2026. Owner: "it's perfect on the laptop however it is not responsive on the mobile device, please make it responsive now, don't change the layout for the laptop, audit the responsiveness, rate it and perfect it. only the user website, not the admin portal."*
+
+## Rules for every worker
+- **Laptop/desktop must not change:** at 1024 px and wider, before/after screenshots at 1280, 1440 and 1920 must be pixel-identical (or every difference explained and approved). Change styles only inside mobile/tablet rules (< 1024 px).
+- **Customer website only.** No admin pages.
+- **Devices tested:** 320×568, 360×640, 375×667, 390×844, 412×915, 430×932, phone landscape 844×390, tablets 768×1024 and 820×1180 — touch, high-DPI, and with the browser bar showing (shorter screen).
+- **Rating (out of 10) per page/section, before and after**, using one shared rubric (below).
+
+## Rating rubric (start at 10, subtract)
+| Problem | Points off |
+|---|---|
+| Page scrolls sideways / content wider than the screen | −3 |
+| Content cut off, overlapping or hidden | −2 |
+| Janky, stuck or broken scroll animation on touch | −2 |
+| Body text under 14 px, or form fields under 16 px (iPhone zooms in) | −1 |
+| Buttons/links smaller than 44 px to tap | −1 |
+| Awkward spacing, alignment or empty gaps | −1 |
+| Sticky bars, notch or home-indicator overlap | −1 |
+| Pictures squashed, cropped badly or too small | −1 |
+| Landscape phone broken | −1 |
+
+## Work packages
+
+| Package | Pages / sections | Worker | Status |
+|---|---|---|---|
+| MOB-HOME-A | Hero, brand logos, Shop By Need (full-screen slides) | QA | sent |
+| MOB-HOME-B | Curated Shelf, Surfex, How Ordering Works, closing band, footer | SEO Researcher | sent |
+| MOB-NAV | Header, side menu, search, cart drawer, announcement bar, WhatsApp/support button, mobile dock, language picker | Frontend | sent |
+| MOB-SHOP | Shop page, filters/categories, sort, product cards, breadcrumbs, empty/loading states | Accessibility & Performance | sent |
+| MOB-PDP | Product page (photo, sizes, quantity/add to cart, delivery card, dropdowns, related products) | Design Critic | sent |
+| MOB-FLOW | Cart page, checkout, order received, track order, contact, 404/error pages | Content & Localisation | sent |
+| MOB-VERIFY | Independent re-audit and final ratings of every page on the combined build | Backend | after the six above |
+
+## Ratings
+
+| Page / section | Before | After | Independent |
+|---|---|---|---|
+
+## Release
+Combine → full checks → desktop pixel check → live → independent re-audit on the live build.
