@@ -1,0 +1,5316 @@
+[
+  {
+    "device": "320x568",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured Products\"",
+        "a.loading-link 13px (<14) \"View All Products\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Add Multix Multipu\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Ozone Liquid L\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Softi Handwash\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Chap Chap Dish\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Quack Toilet C\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Tashu Fabric S\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x640",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured Products\"",
+        "a.loading-link 13px (<14) \"View All Products\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Add Multix Multipu\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Ozone Liquid L\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Softi Handwash\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Chap Chap Dish\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Quack Toilet C\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Tashu Fabric S\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Zilizochaguliwa\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Weka Multix Multip\"",
+        "button.instant-action 44x42 \"Punguza idadi ya M\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Mu\"",
+        "button.instant-action 44x42 \"Weka Ozone Liquid \"",
+        "button.instant-action 44x42 \"Punguza idadi ya O\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Oz\"",
+        "button.instant-action 44x42 \"Weka Softi Handwas\"",
+        "button.instant-action 44x42 \"Punguza idadi ya S\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya So\"",
+        "button.instant-action 44x42 \"Weka Chap Chap Dis\"",
+        "button.instant-action 44x42 \"Punguza idadi ya C\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ch\"",
+        "button.instant-action 44x42 \"Weka Quack Toilet \"",
+        "button.instant-action 44x42 \"Punguza idadi ya Q\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Qu\"",
+        "button.instant-action 44x42 \"Weka Tashu Fabric \"",
+        "button.instant-action 44x42 \"Punguza idadi ya T\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ta\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x640",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Zilizochaguliwa\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Weka Multix Multip\"",
+        "button.instant-action 44x42 \"Punguza idadi ya M\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Mu\"",
+        "button.instant-action 44x42 \"Weka Ozone Liquid \"",
+        "button.instant-action 44x42 \"Punguza idadi ya O\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Oz\"",
+        "button.instant-action 44x42 \"Weka Softi Handwas\"",
+        "button.instant-action 44x42 \"Punguza idadi ya S\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya So\"",
+        "button.instant-action 44x42 \"Weka Chap Chap Dis\"",
+        "button.instant-action 44x42 \"Punguza idadi ya C\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ch\"",
+        "button.instant-action 44x42 \"Weka Quack Toilet \"",
+        "button.instant-action 44x42 \"Punguza idadi ya Q\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Qu\"",
+        "button.instant-action 44x42 \"Weka Tashu Fabric \"",
+        "button.instant-action 44x42 \"Punguza idadi ya T\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ta\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured In Action\"",
+        "a.loading-link 13px (<14) \"View Surfex\"",
+        "a.loading-link 13px (<14) \"Explore Surface Care\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x640",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured In Action\"",
+        "a.loading-link 13px (<14) \"View Surfex\"",
+        "a.loading-link 13px (<14) \"Explore Surface Care\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Ikitumika\"",
+        "a.loading-link 13px (<14) \"Tazama Surfex\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Za Kusafis\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x640",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Ikitumika\"",
+        "a.loading-link 13px (<14) \"Tazama Surfex\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Za Kusafis\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"How Ordering Works\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 01\"",
+        "p 13.5px (<14) \"Shop by need or search t\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 02\"",
+        "p 13.5px (<14) \"Choose a size and varian\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 03\"",
+        "p 13.5px (<14) \"Enter your name, phone a\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 04\"",
+        "p 13.5px (<14) \"We deliver across select\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 05\"",
+        "p 13.5px (<14) \"Lipa ukipokea — pay once\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x640",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"How Ordering Works\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 01\"",
+        "p 13.5px (<14) \"Shop by need or search t\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 02\"",
+        "p 13.5px (<14) \"Choose a size and varian\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 03\"",
+        "p 13.5px (<14) \"Enter your name, phone a\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 04\"",
+        "p 13.5px (<14) \"We deliver across select\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 05\"",
+        "p 13.5px (<14) \"Lipa ukipokea — pay once\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jinsi Ya Kuagiza\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 01\"",
+        "p 13.5px (<14) \"Chagua kwa hitaji au taf\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 02\"",
+        "p 13.5px (<14) \"Chagua ukubwa na aina kw\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 03\"",
+        "p 13.5px (<14) \"Weka jina, simu na maele\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 04\"",
+        "p 13.5px (<14) \"Tunafikisha bidhaa katik\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 05\"",
+        "p 13.5px (<14) \"Lipa baada ya agizo kuku\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x640",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jinsi Ya Kuagiza\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 01\"",
+        "p 13.5px (<14) \"Chagua kwa hitaji au taf\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 02\"",
+        "p 13.5px (<14) \"Chagua ukubwa na aina kw\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 03\"",
+        "p 13.5px (<14) \"Weka jina, simu na maele\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 04\"",
+        "p 13.5px (<14) \"Tunafikisha bidhaa katik\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 05\"",
+        "p 13.5px (<14) \"Lipa baada ya agizo kuku\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Shop All Products\"",
+        "a.loading-link 13px (<14) \"Track An Order\""
+      ],
+      "tap": [],
+      "spacing": [
+        "headline 43px too large for a 320px screen"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x640",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Shop All Products\"",
+        "a.loading-link 13px (<14) \"Track An Order\""
+      ],
+      "tap": [],
+      "spacing": [
+        "headline 43px too large for a 360px screen"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Nunua Bidhaa Zote\"",
+        "a.loading-link 13px (<14) \"Fuatilia Agizo\""
+      ],
+      "tap": [],
+      "spacing": [
+        "headline 43px too large for a 320px screen"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x640",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Nunua Bidhaa Zote\"",
+        "a.loading-link 13px (<14) \"Fuatilia Agizo\""
+      ],
+      "tap": [],
+      "spacing": [
+        "headline 43px too large for a 360px screen"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x640",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 39x44 \"Jikoni\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x640",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 39x44 \"Jikoni\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x844",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured Products\"",
+        "a.loading-link 13px (<14) \"View All Products\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Add Multix Multipu\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Ozone Liquid L\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Softi Handwash\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Chap Chap Dish\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Quack Toilet C\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Tashu Fabric S\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x667",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Zilizochaguliwa\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Weka Multix Multip\"",
+        "button.instant-action 44x42 \"Punguza idadi ya M\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Mu\"",
+        "button.instant-action 44x42 \"Weka Ozone Liquid \"",
+        "button.instant-action 44x42 \"Punguza idadi ya O\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Oz\"",
+        "button.instant-action 44x42 \"Weka Softi Handwas\"",
+        "button.instant-action 44x42 \"Punguza idadi ya S\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya So\"",
+        "button.instant-action 44x42 \"Weka Chap Chap Dis\"",
+        "button.instant-action 44x42 \"Punguza idadi ya C\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ch\"",
+        "button.instant-action 44x42 \"Weka Quack Toilet \"",
+        "button.instant-action 44x42 \"Punguza idadi ya Q\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Qu\"",
+        "button.instant-action 44x42 \"Weka Tashu Fabric \"",
+        "button.instant-action 44x42 \"Punguza idadi ya T\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ta\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x667",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured Products\"",
+        "a.loading-link 13px (<14) \"View All Products\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Add Multix Multipu\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Ozone Liquid L\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Softi Handwash\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Chap Chap Dish\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Quack Toilet C\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Tashu Fabric S\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x844",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Zilizochaguliwa\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Weka Multix Multip\"",
+        "button.instant-action 44x42 \"Punguza idadi ya M\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Mu\"",
+        "button.instant-action 44x42 \"Weka Ozone Liquid \"",
+        "button.instant-action 44x42 \"Punguza idadi ya O\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Oz\"",
+        "button.instant-action 44x42 \"Weka Softi Handwas\"",
+        "button.instant-action 44x42 \"Punguza idadi ya S\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya So\"",
+        "button.instant-action 44x42 \"Weka Chap Chap Dis\"",
+        "button.instant-action 44x42 \"Punguza idadi ya C\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ch\"",
+        "button.instant-action 44x42 \"Weka Quack Toilet \"",
+        "button.instant-action 44x42 \"Punguza idadi ya Q\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Qu\"",
+        "button.instant-action 44x42 \"Weka Tashu Fabric \"",
+        "button.instant-action 44x42 \"Punguza idadi ya T\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ta\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x667",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Ikitumika\"",
+        "a.loading-link 13px (<14) \"Tazama Surfex\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Za Kusafis\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x667",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured In Action\"",
+        "a.loading-link 13px (<14) \"View Surfex\"",
+        "a.loading-link 13px (<14) \"Explore Surface Care\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x844",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured In Action\"",
+        "a.loading-link 13px (<14) \"View Surfex\"",
+        "a.loading-link 13px (<14) \"Explore Surface Care\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x844",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Ikitumika\"",
+        "a.loading-link 13px (<14) \"Tazama Surfex\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Za Kusafis\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x667",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"How Ordering Works\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 01\"",
+        "p 13.5px (<14) \"Shop by need or search t\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 02\"",
+        "p 13.5px (<14) \"Choose a size and varian\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 03\"",
+        "p 13.5px (<14) \"Enter your name, phone a\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 04\"",
+        "p 13.5px (<14) \"We deliver across select\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 05\"",
+        "p 13.5px (<14) \"Lipa ukipokea — pay once\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x844",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"How Ordering Works\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 01\"",
+        "p 13.5px (<14) \"Shop by need or search t\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 02\"",
+        "p 13.5px (<14) \"Choose a size and varian\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 03\"",
+        "p 13.5px (<14) \"Enter your name, phone a\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 04\"",
+        "p 13.5px (<14) \"We deliver across select\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 05\"",
+        "p 13.5px (<14) \"Lipa ukipokea — pay once\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x667",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jinsi Ya Kuagiza\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 01\"",
+        "p 13.5px (<14) \"Chagua kwa hitaji au taf\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 02\"",
+        "p 13.5px (<14) \"Chagua ukubwa na aina kw\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 03\"",
+        "p 13.5px (<14) \"Weka jina, simu na maele\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 04\"",
+        "p 13.5px (<14) \"Tunafikisha bidhaa katik\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 05\"",
+        "p 13.5px (<14) \"Lipa baada ya agizo kuku\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x844",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jinsi Ya Kuagiza\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 01\"",
+        "p 13.5px (<14) \"Chagua kwa hitaji au taf\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 02\"",
+        "p 13.5px (<14) \"Chagua ukubwa na aina kw\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 03\"",
+        "p 13.5px (<14) \"Weka jina, simu na maele\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 04\"",
+        "p 13.5px (<14) \"Tunafikisha bidhaa katik\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 05\"",
+        "p 13.5px (<14) \"Lipa baada ya agizo kuku\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x667",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Nunua Bidhaa Zote\"",
+        "a.loading-link 13px (<14) \"Fuatilia Agizo\""
+      ],
+      "tap": [],
+      "spacing": [
+        "headline 43px too large for a 375px screen"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x667",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Shop All Products\"",
+        "a.loading-link 13px (<14) \"Track An Order\""
+      ],
+      "tap": [],
+      "spacing": [
+        "headline 43px too large for a 375px screen"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x844",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Shop All Products\"",
+        "a.loading-link 13px (<14) \"Track An Order\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x844",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Nunua Bidhaa Zote\"",
+        "a.loading-link 13px (<14) \"Fuatilia Agizo\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x844",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x667",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x667",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 39x44 \"Jikoni\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x844",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 39x44 \"Jikoni\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x915",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured Products\"",
+        "a.loading-link 13px (<14) \"View All Products\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Add Multix Multipu\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Ozone Liquid L\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Softi Handwash\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Chap Chap Dish\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Quack Toilet C\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Tashu Fabric S\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x915",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Zilizochaguliwa\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Weka Multix Multip\"",
+        "button.instant-action 44x42 \"Punguza idadi ya M\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Mu\"",
+        "button.instant-action 44x42 \"Weka Ozone Liquid \"",
+        "button.instant-action 44x42 \"Punguza idadi ya O\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Oz\"",
+        "button.instant-action 44x42 \"Weka Softi Handwas\"",
+        "button.instant-action 44x42 \"Punguza idadi ya S\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya So\"",
+        "button.instant-action 44x42 \"Weka Chap Chap Dis\"",
+        "button.instant-action 44x42 \"Punguza idadi ya C\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ch\"",
+        "button.instant-action 44x42 \"Weka Quack Toilet \"",
+        "button.instant-action 44x42 \"Punguza idadi ya Q\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Qu\"",
+        "button.instant-action 44x42 \"Weka Tashu Fabric \"",
+        "button.instant-action 44x42 \"Punguza idadi ya T\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ta\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x932",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 7,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured Products\"",
+        "a.loading-link 13px (<14) \"View All Products\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Add Multix Multipu\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Ozone Liquid L\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Softi Handwash\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Chap Chap Dish\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Quack Toilet C\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Tashu Fabric S\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \""
+      ],
+      "spacing": [
+        "shows 1.66 cards (want 1.2-1.5 so swiping is obvious)"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x932",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 7,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Zilizochaguliwa\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Weka Multix Multip\"",
+        "button.instant-action 44x42 \"Punguza idadi ya M\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Mu\"",
+        "button.instant-action 44x42 \"Weka Ozone Liquid \"",
+        "button.instant-action 44x42 \"Punguza idadi ya O\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Oz\"",
+        "button.instant-action 44x42 \"Weka Softi Handwas\"",
+        "button.instant-action 44x42 \"Punguza idadi ya S\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya So\"",
+        "button.instant-action 44x42 \"Weka Chap Chap Dis\"",
+        "button.instant-action 44x42 \"Punguza idadi ya C\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ch\"",
+        "button.instant-action 44x42 \"Weka Quack Toilet \"",
+        "button.instant-action 44x42 \"Punguza idadi ya Q\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Qu\"",
+        "button.instant-action 44x42 \"Weka Tashu Fabric \"",
+        "button.instant-action 44x42 \"Punguza idadi ya T\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ta\""
+      ],
+      "spacing": [
+        "shows 1.66 cards (want 1.2-1.5 so swiping is obvious)"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x915",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured In Action\"",
+        "a.loading-link 13px (<14) \"View Surfex\"",
+        "a.loading-link 13px (<14) \"Explore Surface Care\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x915",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Ikitumika\"",
+        "a.loading-link 13px (<14) \"Tazama Surfex\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Za Kusafis\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x932",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured In Action\"",
+        "a.loading-link 13px (<14) \"View Surfex\"",
+        "a.loading-link 13px (<14) \"Explore Surface Care\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x932",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Ikitumika\"",
+        "a.loading-link 13px (<14) \"Tazama Surfex\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Za Kusafis\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x915",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"How Ordering Works\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 01\"",
+        "p 13.5px (<14) \"Shop by need or search t\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 02\"",
+        "p 13.5px (<14) \"Choose a size and varian\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 03\"",
+        "p 13.5px (<14) \"Enter your name, phone a\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 04\"",
+        "p 13.5px (<14) \"We deliver across select\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 05\"",
+        "p 13.5px (<14) \"Lipa ukipokea — pay once\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x915",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jinsi Ya Kuagiza\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 01\"",
+        "p 13.5px (<14) \"Chagua kwa hitaji au taf\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 02\"",
+        "p 13.5px (<14) \"Chagua ukubwa na aina kw\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 03\"",
+        "p 13.5px (<14) \"Weka jina, simu na maele\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 04\"",
+        "p 13.5px (<14) \"Tunafikisha bidhaa katik\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 05\"",
+        "p 13.5px (<14) \"Lipa baada ya agizo kuku\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x932",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"How Ordering Works\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 01\"",
+        "p 13.5px (<14) \"Shop by need or search t\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 02\"",
+        "p 13.5px (<14) \"Choose a size and varian\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 03\"",
+        "p 13.5px (<14) \"Enter your name, phone a\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 04\"",
+        "p 13.5px (<14) \"We deliver across select\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 05\"",
+        "p 13.5px (<14) \"Lipa ukipokea — pay once\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x932",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jinsi Ya Kuagiza\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 01\"",
+        "p 13.5px (<14) \"Chagua kwa hitaji au taf\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 02\"",
+        "p 13.5px (<14) \"Chagua ukubwa na aina kw\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 03\"",
+        "p 13.5px (<14) \"Weka jina, simu na maele\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 04\"",
+        "p 13.5px (<14) \"Tunafikisha bidhaa katik\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 05\"",
+        "p 13.5px (<14) \"Lipa baada ya agizo kuku\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x915",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Shop All Products\"",
+        "a.loading-link 13px (<14) \"Track An Order\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x915",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Nunua Bidhaa Zote\"",
+        "a.loading-link 13px (<14) \"Fuatilia Agizo\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x932",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Nunua Bidhaa Zote\"",
+        "a.loading-link 13px (<14) \"Fuatilia Agizo\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x932",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Shop All Products\"",
+        "a.loading-link 13px (<14) \"Track An Order\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x915",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x915",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 39x44 \"Jikoni\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x932",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x932",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 39x44 \"Jikoni\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured Products\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Add Multix Multipu\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Ozone Liquid L\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Softi Handwash\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Chap Chap Dish\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Quack Toilet C\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Tashu Fabric S\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Zilizochaguliwa\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Weka Multix Multip\"",
+        "button.instant-action 44x42 \"Punguza idadi ya M\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Mu\"",
+        "button.instant-action 44x42 \"Weka Ozone Liquid \"",
+        "button.instant-action 44x42 \"Punguza idadi ya O\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Oz\"",
+        "button.instant-action 44x42 \"Weka Softi Handwas\"",
+        "button.instant-action 44x42 \"Punguza idadi ya S\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya So\"",
+        "button.instant-action 44x42 \"Weka Chap Chap Dis\"",
+        "button.instant-action 44x42 \"Punguza idadi ya C\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ch\"",
+        "button.instant-action 44x42 \"Weka Quack Toilet \"",
+        "button.instant-action 44x42 \"Punguza idadi ya Q\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Qu\"",
+        "button.instant-action 44x42 \"Weka Tashu Fabric \"",
+        "button.instant-action 44x42 \"Punguza idadi ya T\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ta\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x1024",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured Products\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Add Multix Multipu\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Ozone Liquid L\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Softi Handwash\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Chap Chap Dish\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Quack Toilet C\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Tashu Fabric S\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x1024",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Zilizochaguliwa\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Weka Multix Multip\"",
+        "button.instant-action 44x42 \"Punguza idadi ya M\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Mu\"",
+        "button.instant-action 44x42 \"Weka Ozone Liquid \"",
+        "button.instant-action 44x42 \"Punguza idadi ya O\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Oz\"",
+        "button.instant-action 44x42 \"Weka Softi Handwas\"",
+        "button.instant-action 44x42 \"Punguza idadi ya S\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya So\"",
+        "button.instant-action 44x42 \"Weka Chap Chap Dis\"",
+        "button.instant-action 44x42 \"Punguza idadi ya C\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ch\"",
+        "button.instant-action 44x42 \"Weka Quack Toilet \"",
+        "button.instant-action 44x42 \"Punguza idadi ya Q\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Qu\"",
+        "button.instant-action 44x42 \"Weka Tashu Fabric \"",
+        "button.instant-action 44x42 \"Punguza idadi ya T\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ta\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 6,
+    "findings": {
+      "overflow": [],
+      "cut": [
+        "video taller than the visible screen (326 > 324)"
+      ],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured In Action\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": [
+        "landscape: video taller than the visible screen (326 > 324)"
+      ]
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 6,
+    "findings": {
+      "overflow": [],
+      "cut": [
+        "video taller than the visible screen (326 > 324)"
+      ],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Ikitumika\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": [
+        "landscape: video taller than the visible screen (326 > 324)"
+      ]
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x1024",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured In Action\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x1024",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Ikitumika\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"How Ordering Works\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 01\"",
+        "p 13.5px (<14) \"Shop by need or search t\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 02\"",
+        "p 13.5px (<14) \"Choose a size and varian\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 03\"",
+        "p 13.5px (<14) \"Enter your name, phone a\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 04\"",
+        "p 13.5px (<14) \"We deliver across select\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 05\"",
+        "p 13.5px (<14) \"Lipa ukipokea — pay once\""
+      ],
+      "tap": [],
+      "spacing": [
+        "five steps squeezed into 138px columns on a tablet",
+        "five steps squeezed into 138px columns on a tablet",
+        "five steps squeezed into 138px columns on a tablet",
+        "five steps squeezed into 138px columns on a tablet",
+        "five steps squeezed into 138px columns on a tablet"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jinsi Ya Kuagiza\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 01\"",
+        "p 13.5px (<14) \"Chagua kwa hitaji au taf\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 02\"",
+        "p 13.5px (<14) \"Chagua ukubwa na aina kw\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 03\"",
+        "p 13.5px (<14) \"Weka jina, simu na maele\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 04\"",
+        "p 13.5px (<14) \"Tunafikisha bidhaa katik\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 05\"",
+        "p 13.5px (<14) \"Lipa baada ya agizo kuku\""
+      ],
+      "tap": [],
+      "spacing": [
+        "five steps squeezed into 138px columns on a tablet",
+        "five steps squeezed into 138px columns on a tablet",
+        "five steps squeezed into 138px columns on a tablet",
+        "five steps squeezed into 138px columns on a tablet",
+        "five steps squeezed into 138px columns on a tablet"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x1024",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"How Ordering Works\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 01\"",
+        "p 13.5px (<14) \"Shop by need or search t\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 02\"",
+        "p 13.5px (<14) \"Choose a size and varian\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 03\"",
+        "p 13.5px (<14) \"Enter your name, phone a\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 04\"",
+        "p 13.5px (<14) \"We deliver across select\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 05\"",
+        "p 13.5px (<14) \"Lipa ukipokea — pay once\""
+      ],
+      "tap": [],
+      "spacing": [
+        "five steps squeezed into 123px columns on a tablet",
+        "five steps squeezed into 123px columns on a tablet",
+        "five steps squeezed into 123px columns on a tablet",
+        "five steps squeezed into 123px columns on a tablet",
+        "five steps squeezed into 123px columns on a tablet"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x1024",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jinsi Ya Kuagiza\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 01\"",
+        "p 13.5px (<14) \"Chagua kwa hitaji au taf\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 02\"",
+        "p 13.5px (<14) \"Chagua ukubwa na aina kw\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 03\"",
+        "p 13.5px (<14) \"Weka jina, simu na maele\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 04\"",
+        "p 13.5px (<14) \"Tunafikisha bidhaa katik\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 05\"",
+        "p 13.5px (<14) \"Lipa baada ya agizo kuku\""
+      ],
+      "tap": [],
+      "spacing": [
+        "five steps squeezed into 123px columns on a tablet",
+        "five steps squeezed into 123px columns on a tablet",
+        "five steps squeezed into 123px columns on a tablet",
+        "five steps squeezed into 123px columns on a tablet",
+        "five steps squeezed into 123px columns on a tablet"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x1024",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x1024",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 84x34 \"All Products\"",
+        "a.loading-link 93x34 \"Laundry Care\"",
+        "a.loading-link 53x34 \"Kitchen\"",
+        "a.loading-link 74x34 \"Washroom\"",
+        "a.loading-link 99x34 \"Housekeeping\"",
+        "a.loading-link 98x34 \"Personal Care\"",
+        "a.loading-link 87x34 \"Vehicle Care\"",
+        "a.loading-link 116x34 \"Track Your Order\"",
+        "a.loading-link 80x34 \"Contact Us\"",
+        "a.loading-link 99x34 \"Delivery Areas\"",
+        "a.loading-link 142x34 \"How Ordering Works\"",
+        "a.loading-link 80x34 \"Contact Us\"",
+        "a.loading-link 150x34 \"Returns And Refund\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 84x34 \"Bidhaa Zote\"",
+        "a.loading-link 47x34 \"Kufulia\"",
+        "a.loading-link 39x34 \"Jikoni\"",
+        "a.loading-link 44x34 \"Bafuni\"",
+        "a.loading-link 124x34 \"Usafi Wa Nyumba\"",
+        "a.loading-link 64x34 \"Kujitunza\"",
+        "a.loading-link 114x34 \"Usafi Wa Magari\"",
+        "a.loading-link 129x34 \"Fuatilia Agizo Lak\"",
+        "a.loading-link 100x34 \"Wasiliana Nasi\"",
+        "a.loading-link 158x34 \"Maeneo Ya Usafiris\"",
+        "a.loading-link 109x34 \"Jinsi Ya Kuagiza\"",
+        "a.loading-link 100x34 \"Wasiliana Nasi\"",
+        "a.loading-link 275x34 \"Kurudisha Bidhaa N\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x1024",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 84x34 \"All Products\"",
+        "a.loading-link 93x34 \"Laundry Care\"",
+        "a.loading-link 53x34 \"Kitchen\"",
+        "a.loading-link 74x34 \"Washroom\"",
+        "a.loading-link 99x34 \"Housekeeping\"",
+        "a.loading-link 98x34 \"Personal Care\"",
+        "a.loading-link 87x34 \"Vehicle Care\"",
+        "a.loading-link 116x34 \"Track Your Order\"",
+        "a.loading-link 80x34 \"Contact Us\"",
+        "a.loading-link 99x34 \"Delivery Areas\"",
+        "a.loading-link 142x34 \"How Ordering Works\"",
+        "a.loading-link 80x34 \"Contact Us\"",
+        "a.loading-link 150x34 \"Returns And Refund\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x1024",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 84x34 \"Bidhaa Zote\"",
+        "a.loading-link 47x34 \"Kufulia\"",
+        "a.loading-link 39x34 \"Jikoni\"",
+        "a.loading-link 44x34 \"Bafuni\"",
+        "a.loading-link 124x34 \"Usafi Wa Nyumba\"",
+        "a.loading-link 64x34 \"Kujitunza\"",
+        "a.loading-link 114x34 \"Usafi Wa Magari\"",
+        "a.loading-link 129x34 \"Fuatilia Agizo Lak\"",
+        "a.loading-link 100x34 \"Wasiliana Nasi\"",
+        "a.loading-link 158x34 \"Maeneo Ya Usafiris\"",
+        "a.loading-link 109x34 \"Jinsi Ya Kuagiza\"",
+        "a.loading-link 100x34 \"Wasiliana Nasi\"",
+        "a.loading-link 275x34 \"Kurudisha Bidhaa N\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1180",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured Products\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Add Multix Multipu\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Ozone Liquid L\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Softi Handwash\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Chap Chap Dish\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Quack Toilet C\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Tashu Fabric S\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1180",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Zilizochaguliwa\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Weka Multix Multip\"",
+        "button.instant-action 44x42 \"Punguza idadi ya M\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Mu\"",
+        "button.instant-action 44x42 \"Weka Ozone Liquid \"",
+        "button.instant-action 44x42 \"Punguza idadi ya O\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Oz\"",
+        "button.instant-action 44x42 \"Weka Softi Handwas\"",
+        "button.instant-action 44x42 \"Punguza idadi ya S\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya So\"",
+        "button.instant-action 44x42 \"Weka Chap Chap Dis\"",
+        "button.instant-action 44x42 \"Punguza idadi ya C\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ch\"",
+        "button.instant-action 44x42 \"Weka Quack Toilet \"",
+        "button.instant-action 44x42 \"Punguza idadi ya Q\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Qu\"",
+        "button.instant-action 44x42 \"Weka Tashu Fabric \"",
+        "button.instant-action 44x42 \"Punguza idadi ya T\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ta\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x458-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Zilizochaguliwa\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Weka Multix Multip\"",
+        "button.instant-action 44x42 \"Punguza idadi ya M\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Mu\"",
+        "button.instant-action 44x42 \"Weka Ozone Liquid \"",
+        "button.instant-action 44x42 \"Punguza idadi ya O\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Oz\"",
+        "button.instant-action 44x42 \"Weka Softi Handwas\"",
+        "button.instant-action 44x42 \"Punguza idadi ya S\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya So\"",
+        "button.instant-action 44x42 \"Weka Chap Chap Dis\"",
+        "button.instant-action 44x42 \"Punguza idadi ya C\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ch\"",
+        "button.instant-action 44x42 \"Weka Quack Toilet \"",
+        "button.instant-action 44x42 \"Punguza idadi ya Q\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Qu\"",
+        "button.instant-action 44x42 \"Weka Tashu Fabric \"",
+        "button.instant-action 44x42 \"Punguza idadi ya T\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ta\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x458-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured Products\"",
+        "a.loading-link 13px (<14) \"View All Products\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Add Multix Multipu\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Ozone Liquid L\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Softi Handwash\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Chap Chap Dish\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Quack Toilet C\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Tashu Fabric S\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1180",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured In Action\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x458-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Ikitumika\"",
+        "a.loading-link 13px (<14) \"Tazama Surfex\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Za Kusafis\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1180",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Ikitumika\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x458-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured In Action\"",
+        "a.loading-link 13px (<14) \"View Surfex\"",
+        "a.loading-link 13px (<14) \"Explore Surface Care\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1180",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"How Ordering Works\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 01\"",
+        "p 13.5px (<14) \"Shop by need or search t\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 02\"",
+        "p 13.5px (<14) \"Choose a size and varian\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 03\"",
+        "p 13.5px (<14) \"Enter your name, phone a\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 04\"",
+        "p 13.5px (<14) \"We deliver across select\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 05\"",
+        "p 13.5px (<14) \"Lipa ukipokea — pay once\""
+      ],
+      "tap": [],
+      "spacing": [
+        "five steps squeezed into 134px columns on a tablet",
+        "five steps squeezed into 134px columns on a tablet",
+        "five steps squeezed into 134px columns on a tablet",
+        "five steps squeezed into 134px columns on a tablet",
+        "five steps squeezed into 134px columns on a tablet"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x458-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jinsi Ya Kuagiza\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 01\"",
+        "p 13.5px (<14) \"Chagua kwa hitaji au taf\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 02\"",
+        "p 13.5px (<14) \"Chagua ukubwa na aina kw\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 03\"",
+        "p 13.5px (<14) \"Weka jina, simu na maele\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 04\"",
+        "p 13.5px (<14) \"Tunafikisha bidhaa katik\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 05\"",
+        "p 13.5px (<14) \"Lipa baada ya agizo kuku\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1180",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jinsi Ya Kuagiza\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 01\"",
+        "p 13.5px (<14) \"Chagua kwa hitaji au taf\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 02\"",
+        "p 13.5px (<14) \"Chagua ukubwa na aina kw\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 03\"",
+        "p 13.5px (<14) \"Weka jina, simu na maele\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 04\"",
+        "p 13.5px (<14) \"Tunafikisha bidhaa katik\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 05\"",
+        "p 13.5px (<14) \"Lipa baada ya agizo kuku\""
+      ],
+      "tap": [],
+      "spacing": [
+        "five steps squeezed into 134px columns on a tablet",
+        "five steps squeezed into 134px columns on a tablet",
+        "five steps squeezed into 134px columns on a tablet",
+        "five steps squeezed into 134px columns on a tablet",
+        "five steps squeezed into 134px columns on a tablet"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x458-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"How Ordering Works\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 01\"",
+        "p 13.5px (<14) \"Shop by need or search t\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 02\"",
+        "p 13.5px (<14) \"Choose a size and varian\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 03\"",
+        "p 13.5px (<14) \"Enter your name, phone a\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 04\"",
+        "p 13.5px (<14) \"We deliver across select\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 05\"",
+        "p 13.5px (<14) \"Lipa ukipokea — pay once\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1180",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1180",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x458-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Nunua Bidhaa Zote\"",
+        "a.loading-link 13px (<14) \"Fuatilia Agizo\""
+      ],
+      "tap": [],
+      "spacing": [
+        "headline 43px too large for a 320px screen"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x458-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Shop All Products\"",
+        "a.loading-link 13px (<14) \"Track An Order\""
+      ],
+      "tap": [],
+      "spacing": [
+        "headline 43px too large for a 320px screen"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1180",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 84x34 \"All Products\"",
+        "a.loading-link 93x34 \"Laundry Care\"",
+        "a.loading-link 53x34 \"Kitchen\"",
+        "a.loading-link 74x34 \"Washroom\"",
+        "a.loading-link 99x34 \"Housekeeping\"",
+        "a.loading-link 98x34 \"Personal Care\"",
+        "a.loading-link 87x34 \"Vehicle Care\"",
+        "a.loading-link 116x34 \"Track Your Order\"",
+        "a.loading-link 80x34 \"Contact Us\"",
+        "a.loading-link 99x34 \"Delivery Areas\"",
+        "a.loading-link 142x34 \"How Ordering Works\"",
+        "a.loading-link 80x34 \"Contact Us\"",
+        "a.loading-link 150x34 \"Returns And Refund\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1180",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 84x34 \"Bidhaa Zote\"",
+        "a.loading-link 47x34 \"Kufulia\"",
+        "a.loading-link 39x34 \"Jikoni\"",
+        "a.loading-link 44x34 \"Bafuni\"",
+        "a.loading-link 124x34 \"Usafi Wa Nyumba\"",
+        "a.loading-link 64x34 \"Kujitunza\"",
+        "a.loading-link 114x34 \"Usafi Wa Magari\"",
+        "a.loading-link 129x34 \"Fuatilia Agizo Lak\"",
+        "a.loading-link 100x34 \"Wasiliana Nasi\"",
+        "a.loading-link 158x34 \"Maeneo Ya Usafiris\"",
+        "a.loading-link 109x34 \"Jinsi Ya Kuagiza\"",
+        "a.loading-link 100x34 \"Wasiliana Nasi\"",
+        "a.loading-link 275x34 \"Kurudisha Bidhaa N\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x458-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 39x44 \"Jikoni\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x458-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x530-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured Products\"",
+        "a.loading-link 13px (<14) \"View All Products\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Add Multix Multipu\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Ozone Liquid L\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Softi Handwash\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Chap Chap Dish\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Quack Toilet C\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Tashu Fabric S\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x530-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Zilizochaguliwa\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Weka Multix Multip\"",
+        "button.instant-action 44x42 \"Punguza idadi ya M\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Mu\"",
+        "button.instant-action 44x42 \"Weka Ozone Liquid \"",
+        "button.instant-action 44x42 \"Punguza idadi ya O\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Oz\"",
+        "button.instant-action 44x42 \"Weka Softi Handwas\"",
+        "button.instant-action 44x42 \"Punguza idadi ya S\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya So\"",
+        "button.instant-action 44x42 \"Weka Chap Chap Dis\"",
+        "button.instant-action 44x42 \"Punguza idadi ya C\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ch\"",
+        "button.instant-action 44x42 \"Weka Quack Toilet \"",
+        "button.instant-action 44x42 \"Punguza idadi ya Q\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Qu\"",
+        "button.instant-action 44x42 \"Weka Tashu Fabric \"",
+        "button.instant-action 44x42 \"Punguza idadi ya T\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ta\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x557-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured Products\"",
+        "a.loading-link 13px (<14) \"View All Products\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Add Multix Multipu\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Ozone Liquid L\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Softi Handwash\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Chap Chap Dish\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Quack Toilet C\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Tashu Fabric S\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x557-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Zilizochaguliwa\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Weka Multix Multip\"",
+        "button.instant-action 44x42 \"Punguza idadi ya M\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Mu\"",
+        "button.instant-action 44x42 \"Weka Ozone Liquid \"",
+        "button.instant-action 44x42 \"Punguza idadi ya O\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Oz\"",
+        "button.instant-action 44x42 \"Weka Softi Handwas\"",
+        "button.instant-action 44x42 \"Punguza idadi ya S\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya So\"",
+        "button.instant-action 44x42 \"Weka Chap Chap Dis\"",
+        "button.instant-action 44x42 \"Punguza idadi ya C\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ch\"",
+        "button.instant-action 44x42 \"Weka Quack Toilet \"",
+        "button.instant-action 44x42 \"Punguza idadi ya Q\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Qu\"",
+        "button.instant-action 44x42 \"Weka Tashu Fabric \"",
+        "button.instant-action 44x42 \"Punguza idadi ya T\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ta\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x530-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured In Action\"",
+        "a.loading-link 13px (<14) \"View Surfex\"",
+        "a.loading-link 13px (<14) \"Explore Surface Care\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x557-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured In Action\"",
+        "a.loading-link 13px (<14) \"View Surfex\"",
+        "a.loading-link 13px (<14) \"Explore Surface Care\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x530-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Ikitumika\"",
+        "a.loading-link 13px (<14) \"Tazama Surfex\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Za Kusafis\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x557-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Ikitumika\"",
+        "a.loading-link 13px (<14) \"Tazama Surfex\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Za Kusafis\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x530-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"How Ordering Works\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 01\"",
+        "p 13.5px (<14) \"Shop by need or search t\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 02\"",
+        "p 13.5px (<14) \"Choose a size and varian\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 03\"",
+        "p 13.5px (<14) \"Enter your name, phone a\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 04\"",
+        "p 13.5px (<14) \"We deliver across select\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 05\"",
+        "p 13.5px (<14) \"Lipa ukipokea — pay once\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x530-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jinsi Ya Kuagiza\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 01\"",
+        "p 13.5px (<14) \"Chagua kwa hitaji au taf\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 02\"",
+        "p 13.5px (<14) \"Chagua ukubwa na aina kw\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 03\"",
+        "p 13.5px (<14) \"Weka jina, simu na maele\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 04\"",
+        "p 13.5px (<14) \"Tunafikisha bidhaa katik\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 05\"",
+        "p 13.5px (<14) \"Lipa baada ya agizo kuku\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x557-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"How Ordering Works\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 01\"",
+        "p 13.5px (<14) \"Shop by need or search t\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 02\"",
+        "p 13.5px (<14) \"Choose a size and varian\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 03\"",
+        "p 13.5px (<14) \"Enter your name, phone a\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 04\"",
+        "p 13.5px (<14) \"We deliver across select\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 05\"",
+        "p 13.5px (<14) \"Lipa ukipokea — pay once\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x557-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jinsi Ya Kuagiza\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 01\"",
+        "p 13.5px (<14) \"Chagua kwa hitaji au taf\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 02\"",
+        "p 13.5px (<14) \"Chagua ukubwa na aina kw\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 03\"",
+        "p 13.5px (<14) \"Weka jina, simu na maele\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 04\"",
+        "p 13.5px (<14) \"Tunafikisha bidhaa katik\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 05\"",
+        "p 13.5px (<14) \"Lipa baada ya agizo kuku\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x530-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Shop All Products\"",
+        "a.loading-link 13px (<14) \"Track An Order\""
+      ],
+      "tap": [],
+      "spacing": [
+        "headline 43px too large for a 360px screen"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x530-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Nunua Bidhaa Zote\"",
+        "a.loading-link 13px (<14) \"Fuatilia Agizo\""
+      ],
+      "tap": [],
+      "spacing": [
+        "headline 43px too large for a 360px screen"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x557-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Shop All Products\"",
+        "a.loading-link 13px (<14) \"Track An Order\""
+      ],
+      "tap": [],
+      "spacing": [
+        "headline 43px too large for a 375px screen"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x557-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Nunua Bidhaa Zote\"",
+        "a.loading-link 13px (<14) \"Fuatilia Agizo\""
+      ],
+      "tap": [],
+      "spacing": [
+        "headline 43px too large for a 375px screen"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x530-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x530-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 39x44 \"Jikoni\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x557-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x557-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 39x44 \"Jikoni\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured Products\"",
+        "a.loading-link 13px (<14) \"View All Products\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Add Multix Multipu\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Ozone Liquid L\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Softi Handwash\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Chap Chap Dish\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Quack Toilet C\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Tashu Fabric S\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Zilizochaguliwa\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Weka Multix Multip\"",
+        "button.instant-action 44x42 \"Punguza idadi ya M\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Mu\"",
+        "button.instant-action 44x42 \"Weka Ozone Liquid \"",
+        "button.instant-action 44x42 \"Punguza idadi ya O\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Oz\"",
+        "button.instant-action 44x42 \"Weka Softi Handwas\"",
+        "button.instant-action 44x42 \"Punguza idadi ya S\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya So\"",
+        "button.instant-action 44x42 \"Weka Chap Chap Dis\"",
+        "button.instant-action 44x42 \"Punguza idadi ya C\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ch\"",
+        "button.instant-action 44x42 \"Weka Quack Toilet \"",
+        "button.instant-action 44x42 \"Punguza idadi ya Q\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Qu\"",
+        "button.instant-action 44x42 \"Weka Tashu Fabric \"",
+        "button.instant-action 44x42 \"Punguza idadi ya T\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ta\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x805-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Zilizochaguliwa\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Weka Multix Multip\"",
+        "button.instant-action 44x42 \"Punguza idadi ya M\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Mu\"",
+        "button.instant-action 44x42 \"Weka Ozone Liquid \"",
+        "button.instant-action 44x42 \"Punguza idadi ya O\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Oz\"",
+        "button.instant-action 44x42 \"Weka Softi Handwas\"",
+        "button.instant-action 44x42 \"Punguza idadi ya S\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya So\"",
+        "button.instant-action 44x42 \"Weka Chap Chap Dis\"",
+        "button.instant-action 44x42 \"Punguza idadi ya C\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ch\"",
+        "button.instant-action 44x42 \"Weka Quack Toilet \"",
+        "button.instant-action 44x42 \"Punguza idadi ya Q\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Qu\"",
+        "button.instant-action 44x42 \"Weka Tashu Fabric \"",
+        "button.instant-action 44x42 \"Punguza idadi ya T\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ta\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x805-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured Products\"",
+        "a.loading-link 13px (<14) \"View All Products\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Add Multix Multipu\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Ozone Liquid L\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Softi Handwash\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Chap Chap Dish\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Quack Toilet C\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Tashu Fabric S\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured In Action\"",
+        "a.loading-link 13px (<14) \"View Surfex\"",
+        "a.loading-link 13px (<14) \"Explore Surface Care\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Ikitumika\"",
+        "a.loading-link 13px (<14) \"Tazama Surfex\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Za Kusafis\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x805-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Ikitumika\"",
+        "a.loading-link 13px (<14) \"Tazama Surfex\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Za Kusafis\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x805-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured In Action\"",
+        "a.loading-link 13px (<14) \"View Surfex\"",
+        "a.loading-link 13px (<14) \"Explore Surface Care\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"How Ordering Works\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 01\"",
+        "p 13.5px (<14) \"Shop by need or search t\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 02\"",
+        "p 13.5px (<14) \"Choose a size and varian\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 03\"",
+        "p 13.5px (<14) \"Enter your name, phone a\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 04\"",
+        "p 13.5px (<14) \"We deliver across select\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 05\"",
+        "p 13.5px (<14) \"Lipa ukipokea — pay once\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jinsi Ya Kuagiza\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 01\"",
+        "p 13.5px (<14) \"Chagua kwa hitaji au taf\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 02\"",
+        "p 13.5px (<14) \"Chagua ukubwa na aina kw\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 03\"",
+        "p 13.5px (<14) \"Weka jina, simu na maele\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 04\"",
+        "p 13.5px (<14) \"Tunafikisha bidhaa katik\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 05\"",
+        "p 13.5px (<14) \"Lipa baada ya agizo kuku\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x805-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jinsi Ya Kuagiza\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 01\"",
+        "p 13.5px (<14) \"Chagua kwa hitaji au taf\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 02\"",
+        "p 13.5px (<14) \"Chagua ukubwa na aina kw\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 03\"",
+        "p 13.5px (<14) \"Weka jina, simu na maele\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 04\"",
+        "p 13.5px (<14) \"Tunafikisha bidhaa katik\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 05\"",
+        "p 13.5px (<14) \"Lipa baada ya agizo kuku\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x805-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"How Ordering Works\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 01\"",
+        "p 13.5px (<14) \"Shop by need or search t\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 02\"",
+        "p 13.5px (<14) \"Choose a size and varian\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 03\"",
+        "p 13.5px (<14) \"Enter your name, phone a\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 04\"",
+        "p 13.5px (<14) \"We deliver across select\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 05\"",
+        "p 13.5px (<14) \"Lipa ukipokea — pay once\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Shop All Products\"",
+        "a.loading-link 13px (<14) \"Track An Order\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Nunua Bidhaa Zote\"",
+        "a.loading-link 13px (<14) \"Fuatilia Agizo\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x805-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Shop All Products\"",
+        "a.loading-link 13px (<14) \"Track An Order\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x805-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Nunua Bidhaa Zote\"",
+        "a.loading-link 13px (<14) \"Fuatilia Agizo\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 39x44 \"Jikoni\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x805-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x805-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 39x44 \"Jikoni\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x822-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 7,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured Products\"",
+        "a.loading-link 13px (<14) \"View All Products\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Add Multix Multipu\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Ozone Liquid L\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Softi Handwash\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Chap Chap Dish\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Quack Toilet C\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Tashu Fabric S\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \""
+      ],
+      "spacing": [
+        "shows 1.66 cards (want 1.2-1.5 so swiping is obvious)"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x822-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 7,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Zilizochaguliwa\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Weka Multix Multip\"",
+        "button.instant-action 44x42 \"Punguza idadi ya M\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Mu\"",
+        "button.instant-action 44x42 \"Weka Ozone Liquid \"",
+        "button.instant-action 44x42 \"Punguza idadi ya O\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Oz\"",
+        "button.instant-action 44x42 \"Weka Softi Handwas\"",
+        "button.instant-action 44x42 \"Punguza idadi ya S\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya So\"",
+        "button.instant-action 44x42 \"Weka Chap Chap Dis\"",
+        "button.instant-action 44x42 \"Punguza idadi ya C\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ch\"",
+        "button.instant-action 44x42 \"Weka Quack Toilet \"",
+        "button.instant-action 44x42 \"Punguza idadi ya Q\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Qu\"",
+        "button.instant-action 44x42 \"Weka Tashu Fabric \"",
+        "button.instant-action 44x42 \"Punguza idadi ya T\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ta\""
+      ],
+      "spacing": [
+        "shows 1.66 cards (want 1.2-1.5 so swiping is obvious)"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x914-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured Products\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Add Multix Multipu\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Ozone Liquid L\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Softi Handwash\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Chap Chap Dish\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Quack Toilet C\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Tashu Fabric S\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x914-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Zilizochaguliwa\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Weka Multix Multip\"",
+        "button.instant-action 44x42 \"Punguza idadi ya M\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Mu\"",
+        "button.instant-action 44x42 \"Weka Ozone Liquid \"",
+        "button.instant-action 44x42 \"Punguza idadi ya O\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Oz\"",
+        "button.instant-action 44x42 \"Weka Softi Handwas\"",
+        "button.instant-action 44x42 \"Punguza idadi ya S\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya So\"",
+        "button.instant-action 44x42 \"Weka Chap Chap Dis\"",
+        "button.instant-action 44x42 \"Punguza idadi ya C\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ch\"",
+        "button.instant-action 44x42 \"Weka Quack Toilet \"",
+        "button.instant-action 44x42 \"Punguza idadi ya Q\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Qu\"",
+        "button.instant-action 44x42 \"Weka Tashu Fabric \"",
+        "button.instant-action 44x42 \"Punguza idadi ya T\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ta\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x822-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured In Action\"",
+        "a.loading-link 13px (<14) \"View Surfex\"",
+        "a.loading-link 13px (<14) \"Explore Surface Care\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x822-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Ikitumika\"",
+        "a.loading-link 13px (<14) \"Tazama Surfex\"",
+        "a.loading-link 13px (<14) \"Tazama Bidhaa Za Kusafis\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x914-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured In Action\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x914-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Ikitumika\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x822-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"How Ordering Works\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 01\"",
+        "p 13.5px (<14) \"Shop by need or search t\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 02\"",
+        "p 13.5px (<14) \"Choose a size and varian\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 03\"",
+        "p 13.5px (<14) \"Enter your name, phone a\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 04\"",
+        "p 13.5px (<14) \"We deliver across select\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 05\"",
+        "p 13.5px (<14) \"Lipa ukipokea — pay once\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x822-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jinsi Ya Kuagiza\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 01\"",
+        "p 13.5px (<14) \"Chagua kwa hitaji au taf\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 02\"",
+        "p 13.5px (<14) \"Chagua ukubwa na aina kw\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 03\"",
+        "p 13.5px (<14) \"Weka jina, simu na maele\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 04\"",
+        "p 13.5px (<14) \"Tunafikisha bidhaa katik\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 05\"",
+        "p 13.5px (<14) \"Lipa baada ya agizo kuku\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x914-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"How Ordering Works\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 01\"",
+        "p 13.5px (<14) \"Shop by need or search t\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 02\"",
+        "p 13.5px (<14) \"Choose a size and varian\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 03\"",
+        "p 13.5px (<14) \"Enter your name, phone a\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 04\"",
+        "p 13.5px (<14) \"We deliver across select\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 05\"",
+        "p 13.5px (<14) \"Lipa ukipokea — pay once\""
+      ],
+      "tap": [],
+      "spacing": [
+        "five steps squeezed into 123px columns on a tablet",
+        "five steps squeezed into 123px columns on a tablet",
+        "five steps squeezed into 123px columns on a tablet",
+        "five steps squeezed into 123px columns on a tablet",
+        "five steps squeezed into 123px columns on a tablet"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x914-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jinsi Ya Kuagiza\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 01\"",
+        "p 13.5px (<14) \"Chagua kwa hitaji au taf\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 02\"",
+        "p 13.5px (<14) \"Chagua ukubwa na aina kw\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 03\"",
+        "p 13.5px (<14) \"Weka jina, simu na maele\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 04\"",
+        "p 13.5px (<14) \"Tunafikisha bidhaa katik\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 05\"",
+        "p 13.5px (<14) \"Lipa baada ya agizo kuku\""
+      ],
+      "tap": [],
+      "spacing": [
+        "five steps squeezed into 123px columns on a tablet",
+        "five steps squeezed into 123px columns on a tablet",
+        "five steps squeezed into 123px columns on a tablet",
+        "five steps squeezed into 123px columns on a tablet",
+        "five steps squeezed into 123px columns on a tablet"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x822-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Shop All Products\"",
+        "a.loading-link 13px (<14) \"Track An Order\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x914-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x822-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\"",
+        "a.loading-link 13px (<14) \"Nunua Bidhaa Zote\"",
+        "a.loading-link 13px (<14) \"Fuatilia Agizo\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x914-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x822-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x914-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 84x34 \"All Products\"",
+        "a.loading-link 93x34 \"Laundry Care\"",
+        "a.loading-link 53x34 \"Kitchen\"",
+        "a.loading-link 74x34 \"Washroom\"",
+        "a.loading-link 99x34 \"Housekeeping\"",
+        "a.loading-link 98x34 \"Personal Care\"",
+        "a.loading-link 87x34 \"Vehicle Care\"",
+        "a.loading-link 116x34 \"Track Your Order\"",
+        "a.loading-link 80x34 \"Contact Us\"",
+        "a.loading-link 99x34 \"Delivery Areas\"",
+        "a.loading-link 142x34 \"How Ordering Works\"",
+        "a.loading-link 80x34 \"Contact Us\"",
+        "a.loading-link 150x34 \"Returns And Refund\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "768x914-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 84x34 \"Bidhaa Zote\"",
+        "a.loading-link 47x34 \"Kufulia\"",
+        "a.loading-link 39x34 \"Jikoni\"",
+        "a.loading-link 44x34 \"Bafuni\"",
+        "a.loading-link 124x34 \"Usafi Wa Nyumba\"",
+        "a.loading-link 64x34 \"Kujitunza\"",
+        "a.loading-link 114x34 \"Usafi Wa Magari\"",
+        "a.loading-link 129x34 \"Fuatilia Agizo Lak\"",
+        "a.loading-link 100x34 \"Wasiliana Nasi\"",
+        "a.loading-link 158x34 \"Maeneo Ya Usafiris\"",
+        "a.loading-link 109x34 \"Jinsi Ya Kuagiza\"",
+        "a.loading-link 100x34 \"Wasiliana Nasi\"",
+        "a.loading-link 275x34 \"Kurudisha Bidhaa N\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x822-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 39x44 \"Jikoni\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1070-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Zilizochaguliwa\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Weka Multix Multip\"",
+        "button.instant-action 44x42 \"Punguza idadi ya M\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Mu\"",
+        "button.instant-action 44x42 \"Weka Ozone Liquid \"",
+        "button.instant-action 44x42 \"Punguza idadi ya O\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Oz\"",
+        "button.instant-action 44x42 \"Weka Softi Handwas\"",
+        "button.instant-action 44x42 \"Punguza idadi ya S\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya So\"",
+        "button.instant-action 44x42 \"Weka Chap Chap Dis\"",
+        "button.instant-action 44x42 \"Punguza idadi ya C\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ch\"",
+        "button.instant-action 44x42 \"Weka Quack Toilet \"",
+        "button.instant-action 44x42 \"Punguza idadi ya Q\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Qu\"",
+        "button.instant-action 44x42 \"Weka Tashu Fabric \"",
+        "button.instant-action 44x42 \"Punguza idadi ya T\"",
+        "button.instant-action 44x42 \"Ongeza idadi ya Ta\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1070-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured Products\"",
+        "span 10px (<12) \"Multix · 5LT\"",
+        "small 10px (<12) \"· 5LT\"",
+        "span 10px (<12) \"Ozone · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\"",
+        "span 10px (<12) \"Softi · 500ML\"",
+        "small 10px (<12) \"· 500ML\"",
+        "span 10px (<12) \"Chap Chap · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Quack · 750ML\"",
+        "small 10px (<12) \"· 750ML\"",
+        "span 10px (<12) \"Tashu · 1500ML\"",
+        "small 10px (<12) \"· 1500ML\""
+      ],
+      "tap": [
+        "button.instant-action 44x42 \"Add Multix Multipu\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Ozone Liquid L\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Softi Handwash\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Chap Chap Dish\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Quack Toilet C\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \"",
+        "button.instant-action 44x42 \"Add Tashu Fabric S\"",
+        "button.instant-action 44x42 \"Reduce quantity of\"",
+        "button.instant-action 44x42 \"Increase quantity \""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1070-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Bidhaa Ikitumika\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1070-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Featured In Action\"",
+        "span 11px (<12) \"· 500ML\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1070-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jinsi Ya Kuagiza\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 01\"",
+        "p 13.5px (<14) \"Chagua kwa hitaji au taf\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 02\"",
+        "p 13.5px (<14) \"Chagua ukubwa na aina kw\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 03\"",
+        "p 13.5px (<14) \"Weka jina, simu na maele\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 04\"",
+        "p 13.5px (<14) \"Tunafikisha bidhaa katik\"",
+        "span.showroom-step-number 10.5px (<12) \"Hatua 05\"",
+        "p 13.5px (<14) \"Lipa baada ya agizo kuku\""
+      ],
+      "tap": [],
+      "spacing": [
+        "five steps squeezed into 134px columns on a tablet",
+        "five steps squeezed into 134px columns on a tablet",
+        "five steps squeezed into 134px columns on a tablet",
+        "five steps squeezed into 134px columns on a tablet",
+        "five steps squeezed into 134px columns on a tablet"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1070-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 8,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"How Ordering Works\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 01\"",
+        "p 13.5px (<14) \"Shop by need or search t\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 02\"",
+        "p 13.5px (<14) \"Choose a size and varian\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 03\"",
+        "p 13.5px (<14) \"Enter your name, phone a\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 04\"",
+        "p 13.5px (<14) \"We deliver across select\"",
+        "span.showroom-step-number 10.5px (<12) \"Step 05\"",
+        "p 13.5px (<14) \"Lipa ukipokea — pay once\""
+      ],
+      "tap": [],
+      "spacing": [
+        "five steps squeezed into 134px columns on a tablet",
+        "five steps squeezed into 134px columns on a tablet",
+        "five steps squeezed into 134px columns on a tablet",
+        "five steps squeezed into 134px columns on a tablet",
+        "five steps squeezed into 134px columns on a tablet"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1070-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1070-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [
+        "p.showroom-label 11px (<12) \"Jojo Usafi\""
+      ],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1070-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 84x34 \"Bidhaa Zote\"",
+        "a.loading-link 47x34 \"Kufulia\"",
+        "a.loading-link 39x34 \"Jikoni\"",
+        "a.loading-link 44x34 \"Bafuni\"",
+        "a.loading-link 124x34 \"Usafi Wa Nyumba\"",
+        "a.loading-link 64x34 \"Kujitunza\"",
+        "a.loading-link 114x34 \"Usafi Wa Magari\"",
+        "a.loading-link 129x34 \"Fuatilia Agizo Lak\"",
+        "a.loading-link 100x34 \"Wasiliana Nasi\"",
+        "a.loading-link 158x34 \"Maeneo Ya Usafiris\"",
+        "a.loading-link 109x34 \"Jinsi Ya Kuagiza\"",
+        "a.loading-link 100x34 \"Wasiliana Nasi\"",
+        "a.loading-link 275x34 \"Kurudisha Bidhaa N\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1070-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [
+        "a.loading-link 84x34 \"All Products\"",
+        "a.loading-link 93x34 \"Laundry Care\"",
+        "a.loading-link 53x34 \"Kitchen\"",
+        "a.loading-link 74x34 \"Washroom\"",
+        "a.loading-link 99x34 \"Housekeeping\"",
+        "a.loading-link 98x34 \"Personal Care\"",
+        "a.loading-link 87x34 \"Vehicle Care\"",
+        "a.loading-link 116x34 \"Track Your Order\"",
+        "a.loading-link 80x34 \"Contact Us\"",
+        "a.loading-link 99x34 \"Delivery Areas\"",
+        "a.loading-link 142x34 \"How Ordering Works\"",
+        "a.loading-link 80x34 \"Contact Us\"",
+        "a.loading-link 150x34 \"Returns And Refund\""
+      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  }
+]
