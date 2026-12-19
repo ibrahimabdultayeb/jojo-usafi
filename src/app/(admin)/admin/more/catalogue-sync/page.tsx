@@ -6,7 +6,7 @@ import { AdminState } from "@/components/admin/AdminState";
 
 export const metadata = { title: "Catalogue sync" };
 
-export default async function CatalogueSyncPage() {
+export default async function CatalogueSyncPage({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
   const access = await authorize("catalogue.sync");
   if (!access.ok) return <AdminPage title="Catalogue sync"><AdminState icon="shield" title="Catalogue access required" body={access.message}/></AdminPage>;
   const [overview, conflicts] = await Promise.all([
@@ -20,7 +20,7 @@ export default async function CatalogueSyncPage() {
       subtitle="Keeping the product sheet and Jojo Usafi saying the same thing."
       back={{ href: "/admin/more", label: "More" }}
     >
-      <SyncManager overview={overview} conflicts={conflicts} role={access.staff.role} />
+      <SyncManager initialSw={(await searchParams).lang === "sw"} overview={overview} conflicts={conflicts} role={access.staff.role} />
     </AdminPage>
   );
 }

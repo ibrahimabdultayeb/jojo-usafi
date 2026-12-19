@@ -43,6 +43,7 @@ export async function POST(request: NextRequest) {
       dryRun: report.dryRun,
       headline: report.headline,
       detail: report.detail,
+      breakdown: report.breakdown,
       counts: {
         sheetRows: report.sheetRowsSeen,
         products: report.dbRowsSeen,

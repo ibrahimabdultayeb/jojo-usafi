@@ -72,3 +72,17 @@ export function summarize(plan: SyncPlan, snapshot: SheetSnapshot, stock: StockP
   }
   return { version: 1, dryRun, stock, incoming, outgoing, reports };
 }
+
+export function readBreakdown(value: unknown): Breakdown | null {
+  if (!value || typeof value !== "object" || !("breakdown" in value)) return null;
+  const b = value.breakdown as Partial<Breakdown> | null;
+  if (b?.version !== 1 || typeof b.dryRun !== "boolean" ||
+      !["allow", "demo", "unknown"].includes(b.stock ?? "")) return null;
+  for (const group of [b.incoming, b.outgoing, b.reports]) {
+    if (!Array.isArray(group) || !group.every(c => c && typeof c.header === "string" &&
+        Number.isSafeInteger(c.count) && c.count >= 0 && Array.isArray(c.examples) &&
+        c.examples.length === Math.min(c.count, 20) && c.examples.every((e: Example) =>
+          e && [e.sku, e.before, e.after].every(v => typeof v === "string")))) return null;
+  }
+  return b as Breakdown;
+}
