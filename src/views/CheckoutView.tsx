@@ -1,5 +1,6 @@
 "use client";
 
+import { KeepFieldVisible } from "@/components/checkout/KeepFieldVisible";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { TimeWheel } from "@/components/ui/TimeWheel";
 import { notesWithTimeLimit, splitDeliveryTime, withDeliveryTime } from "@/lib/commerce/delivery-time";
@@ -212,6 +213,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
   return (
     <div className="shell py-8 md:py-12">
+      <KeepFieldVisible />
       <Breadcrumbs label={t.a11y.breadcrumb} links={[
         { href: path("/"), label: t.shop.breadcrumbHome },
         { href: path("/cart"), label: t.checkout.breadcrumbCart },
