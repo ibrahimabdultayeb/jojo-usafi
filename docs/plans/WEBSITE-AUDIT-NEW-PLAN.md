@@ -61,7 +61,9 @@
 
 | OWNER-R2-C | "please remove the why jojo section, we dont need it" — remove Why Jojo section, its copy and its admin Website switch (DB column and draft key untouched) | SEO Researcher (after R2-A) | ✅ merged — section, copy and admin switch removed (DB untouched); item 29 progress still passes; Lead viewed after frame |
 
-| OWNER-R2-D | "the transition where the button change widths … extremely smooth … switch between variants … smooth, if the picture needs to load … a loader in the center and instead of snapping me back to the top, simply slide me up smoothly" — product page add-to-cart width animation and variant switching | Design Critic | sent |
+| OWNER-R2-D | "the transition where the button change widths … extremely smooth … switch between variants … smooth, if the picture needs to load … a loader in the center and instead of snapping me back to the top, simply slide me up smoothly" — product page add-to-cart width animation and variant switching | Design Critic | ✅ merged — coordinated width glide, prefetch + cross-fade + centred loader + eased scroll; items 1, 2, 4, 5 rechecked |
+
+| SF-VERIFY-R2 | independent check of R2-A/B/C/D + regression of audit items on the combined build | Backend | running |
 
 Plan: all are checked by their workers, then independently, then by the Lead, then released (Owner prefers going live directly).
 
