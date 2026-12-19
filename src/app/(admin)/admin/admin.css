@@ -95,7 +95,7 @@
 .admin-sidebar-toggle { display:grid; place-items:center; width:44px; height:44px; flex:none; border-radius:10px; color:var(--admin-muted); border:1px solid var(--admin-line); background:var(--admin-raised); }
 .admin-sidebar-toggle:hover { color:white; background:var(--admin-hover); }
 .admin-sidebar-toggle svg { width:19px; height:19px; }
-.admin-sidebar-nav { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--admin-edge) transparent; padding:0 3px 18px; }
+.admin-sidebar-nav { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:inherit; padding:0 3px 18px; }
 [data-sidebar-ready=false] .admin-sidebar { transition:none; }
 .admin-nav-overview,.admin-rail-link { display:flex; align-items:center; gap:12px; min-height:46px; border-radius:11px; padding:0 14px; color:var(--admin-secondary); font-size:14px; font-weight:650; transition:background .18s,color .18s; }
 .admin-nav-overview { margin:0 0 16px; }

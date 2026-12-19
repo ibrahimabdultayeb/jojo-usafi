@@ -38,7 +38,7 @@ function Sparkline({ values, dates, label, money, missing }: SparklineProps) {
     }} onPointerLeave={() => { if (!focused) setCursor(null); }}>
     <svg aria-hidden="true" viewBox="0 -6 1000 112" preserveAspectRatio="none">
       <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="currentColor" stopOpacity=".34"/>
+        <stop offset="0%" stopColor="currentColor" stopOpacity=".24"/>
         <stop offset="100%" stopColor="currentColor" stopOpacity=".015"/>
       </linearGradient></defs>
       <path d={`M0 ${zero}H1000`} vectorEffect="non-scaling-stroke" stroke="var(--admin-edge)" strokeDasharray="3 4"/>

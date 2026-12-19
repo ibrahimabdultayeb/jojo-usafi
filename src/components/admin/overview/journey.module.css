@@ -55,5 +55,5 @@
 }
 
 .rankings .row {padding-block:6px;gap:5px}
-.panel ol {scrollbar-width:thin;scrollbar-color:#3b4048 #0b0c0e}
+.panel ol {scrollbar-width:thin;scrollbar-color:inherit}
 .totals > article:first-child > header {flex-direction:column;gap:4px}
