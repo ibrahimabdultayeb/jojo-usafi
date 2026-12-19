@@ -49,6 +49,7 @@ export default async function AdminReportsPage() {
   return (
     <AdminPage
       title="Reports"
+      action={<Link className="admin-back" href="/admin/more/analytics/website-journey">Website Journey →</Link>}
       subtitle="Everything here counts completed orders only — money the shop actually took."
       back={{ href: "/admin/more", label: "More" }}
     >
