@@ -14,7 +14,7 @@
 | SF-LABELS — Title Case labels across the website (EN + SW), incl. category titles | 6, 11 | Content & Localisation | sent |
 | SF-ASSETS — new Multix hero cutout; five Shop-by-need pictures | 22, 25 (pictures) | Backend | ✅ merged (`6ca0a00`) |
 | SF-HOME-A — featured products, Surfex video, remove Three moments, ordering progress, remove ordering text | 26, 27, 28, 29, 30 | SEO Researcher | sent |
-| SF-HOME-B — Shop-by-need colours and scroll-driven tilt carousel | 24, 25 | QA | sent |
+| SF-HOME-B — Shop-by-need colours and scroll-driven tilt carousel | 24, 25 | QA | first pass ✅ merged (`8a560b4`); follow-up running: switch to SF-ASSETS pictures + palette |
 | SF-HERO — hero product buttons (needs SF-NAV arrow) | 23 (+ item 11 browser check) | Frontend | sent |
 | SF-VERIFY — independent check of all 30 items on the combined build | 1–30 | to assign after merges | waiting |
 
@@ -45,8 +45,8 @@
 | 21 | Breadcrumbs: larger, links, subtle hover | SF-SHOP | | | | |
 | 22 | Hero: new Multix can | SF-ASSETS | ✅ merged (approved Lemon Fresh v5 cutout) | ✅ repeat checks | | |
 | 23 | Hero: circular buttons that grow to "View Product" | SF-HERO | | | | |
-| 24 | Shop by need: better colour scheme | SF-HOME-B | | | | |
-| 25 | Shop by need: five pictured cards, scroll-driven tilt carousel | SF-HOME-B + SF-ASSETS | pictures ✅ merged; carousel in progress (switch to pictures queued) | | | |
+| 24 | Shop by need: better colour scheme | SF-HOME-B | ✅ merged (five palettes); final palette in follow-up | ✅ two bilingual passes | | |
+| 25 | Shop by need: five pictured cards, scroll-driven tilt carousel | SF-HOME-B + SF-ASSETS | pictures ✅ + carousel first pass ✅ merged; switch to pictures running | | | |
 | 26 | Featured products: pinned horizontal scroll | SF-HOME-A | | | | |
 | 27 | Surfex: bigger video, expand, centred text, hold | SF-HOME-A | | | | |
 | 28 | Remove "Three moments from an order" | SF-HOME-A | | | | |
