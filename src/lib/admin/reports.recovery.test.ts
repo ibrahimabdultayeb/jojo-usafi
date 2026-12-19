@@ -9,7 +9,7 @@ vi.mock("@/lib/sheets/run", () => ({ ENTITY_TABLE: "products" }));
 function db(fail: string | null) {
   vi.mocked(getServerSupabase).mockResolvedValue({from:(table:string)=>{
     const result = {data:table==="sync_jobs"?null:[],count:0,error:table===fail?{message:"private error"}:null};
-    const q={range:()=>Promise.resolve(result),select:()=>q,gte:()=>q,or:()=>q,eq:()=>q,in:()=>q,order:()=>q,limit:()=>q,maybeSingle:()=>q,then:(done:(v:unknown)=>unknown)=>Promise.resolve(result).then(done)};
+    const q={range:()=>Promise.resolve(result),select:()=>q,gte:()=>q,like:()=>q,or:()=>q,eq:()=>q,in:()=>q,order:()=>q,limit:()=>q,maybeSingle:()=>q,then:(done:(v:unknown)=>unknown)=>Promise.resolve(result).then(done)};
     return q;
   }} as never);
 }
@@ -34,4 +34,36 @@ describe("ADM-01 read failures never become fake empty data",()=>{
     expect((await getSyncOverview()).productCount).toBe(0);
     await expect(getOpenConflicts()).resolves.toEqual([]);
   });
+});
+
+it("keeps a failed check independent of the previous applied sync", async () => {
+  const jobs = [
+    { status: "applied", created_at: "2026-12-10", idempotency_key: "run:live" },
+    { status: "failed", created_at: "2026-12-11", idempotency_key: "run:dry", error_message: "Google Sheets timed out." },
+  ];
+  vi.mocked(getServerSupabase).mockResolvedValue({ from(table: string) {
+    let rows = jobs.slice().reverse();
+    const q = {
+      select: () => q, order: () => q, limit: () => q, count: 1, error: null,
+      eq(column: string, value: string) {
+        if (column === "status") rows = rows.filter(row => row.status === value);
+        return q;
+      },
+      like(_: string, value: string) {
+        rows = rows.filter(row => row.idempotency_key.endsWith(value.slice(1)));
+        return q;
+      },
+      or(value: string) {
+        expect(value).toContain("not.like");
+        rows = rows.filter(row => !row.idempotency_key.endsWith(":dry"));
+        return q;
+      },
+      maybeSingle: () => ({ data: table === "sync_jobs" ? rows[0] : null, error: null }),
+    };
+    return q;
+  }} as never);
+  const overview = await getSyncOverview();
+  expect(overview.lastRun?.status).toBe("applied");
+  expect(overview.lastSuccess).toBe("2026-12-10");
+  expect(overview.lastCheck?.error).toContain("timed out");
 });

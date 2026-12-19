@@ -53,7 +53,8 @@ begin
         'show_announcement','hero_heading_en','hero_heading_sw','hero_sub_en','hero_sub_sw',
         'hero_cta_label_en','hero_cta_label_sw','hero_cta_href','promo_banner_en','promo_banner_sw',
         'promo_banner_visible','show_categories','show_best_sellers','show_featured','show_category_grids',
-        'show_trust','show_delivery_banner','show_brands','show_how_it_works'];
+        'show_trust','show_delivery_banner','show_brands','show_how_it_works',
+        'category_order','instagram_url','facebook_url','tiktok_url'];
       business_key := 'Shop settings';
       event_name := 'settings.updated';
     else raise exception 'Unsupported audit source';

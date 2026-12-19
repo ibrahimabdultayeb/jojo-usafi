@@ -11,7 +11,7 @@ export const metadata={title:"Activity log"};
 export default async function ActivityPage(){
  const staff=await currentStaff();
  const [orders,stock,audit]=await Promise.all([getRecentActivity(50),staff&&can(staff.role,"products.view")?getRecentStockActivity(50):[],getRecentAuditActivity()]);
- const rows=[...audit.map(e=>({...e,key:`audit-${e.id}`})),...orders.map(e=>({...e,key:`order-${e.at}-${e.text}`})),...stock.map(e=>({key:e.id,at:e.at,text:`${e.name} · ${e.reason} · ${e.delta>0?"+":""}${e.delta} on hand, ${e.reservedDelta>0?"+":""}${e.reservedDelta} reserved`,by:e.by,href:`/admin/products/${encodeURIComponent(e.sku)}`}))].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,50);
+ const rows=[...audit.map(e=>({...e,key:`audit-${e.id}`})),...orders.map(e=>({...e,changes:null,key:`order-${e.at}-${e.text}`})),...stock.map(e=>({changes:null,key:e.id,at:e.at,text:`${e.name} · ${e.reason} · ${e.delta>0?"+":""}${e.delta} on hand, ${e.reservedDelta>0?"+":""}${e.reservedDelta} reserved`,by:e.by,href:`/admin/products/${encodeURIComponent(e.sku)}`}))].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,50);
  return (
    <AdminPage title="Activity log" subtitle="The latest 50 recorded events visible to your role.">
      {rows.length ? (
@@ -19,7 +19,7 @@ export default async function ActivityPage(){
          <AnimatedList as="ol" className="admin-timeline">
            {rows.map(e => (
              <li key={e.key} className="min-w-0 [overflow-wrap:anywhere]">
-               {"changes" in e ? (
+               {e.changes ? (
                  <details>
                    <summary className="cursor-pointer py-2"><strong>{e.text}</strong></summary>
                    {e.href && <Link href={e.href} className="underline">Open product</Link>}
