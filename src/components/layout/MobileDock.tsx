@@ -10,7 +10,7 @@ import { stripLocale } from "@/lib/i18n/config";
 import { useWhatsAppLink } from "@/lib/ContactContext";
 import { BOTTOM_BAR_ATTR, claimBottomBar, currentBottomBar } from "./bottom-bar";
 
-export function MobileDock({ onSearch }: { onSearch: () => void }) {
+export function MobileDock({ onSearch }: { onSearch: (button: HTMLButtonElement) => void }) {
   const { count, openCart } = useCart();
   const { t, path } = useLocale();
   const help = useWhatsAppLink(t.support.message);
@@ -70,7 +70,7 @@ export function MobileDock({ onSearch }: { onSearch: () => void }) {
       <Link href={path("/shop")} aria-current={here === "/shop" || here.startsWith("/product/") ? "page" : undefined}>
         <Icon name="store" className="size-6" />{t.mobileNav.shop}
       </Link>
-      <button type="button" onClick={onSearch} aria-haspopup="dialog">
+      <button type="button" onClick={event => onSearch(event.currentTarget)} aria-haspopup="dialog">
         <Icon name="search" className="size-6" />{t.mobileNav.search}
       </button>
       <button type="button" onClick={openCart} aria-haspopup="dialog">

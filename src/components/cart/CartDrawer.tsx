@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Product } from "@/lib/catalogue/types";
 
 import Link from "@/components/ui/LoadingLink";
+import { useMobileNavigation } from "@/components/layout/useMobileNavigation";
 import { QuickProduct } from "@/components/layout/QuickProduct";
 import { SlideOver } from "@/components/ui/SlideOver";
 import { Icon } from "@/components/ui/Icon";
@@ -21,9 +22,10 @@ export function CartDrawer() {
   const { isOpen, closeCart: close, items, count, subtotal, add, setQuantity, remove } = useCart();
   const { t, path } = useLocale();
   const { brandsById, products } = useCatalogue();
+  const mobile = useMobileNavigation();
   const families = new Set(items.map(item => item.product.familyId));
   const suggestions: Product[] = [];
-  if (isOpen && items.length && items.length <= 2) {
+  if (mobile && isOpen && items.length && items.length <= 2) {
     for (const product of products) {
       if (!product.bestSeller || !cartQuantityLimit(product) || families.has(product.familyId) ||
         !items.some(item => item.product.categoryId === product.categoryId)) continue;

@@ -31,7 +31,11 @@ export function MobileSearch({ query, categories, choose, close }: {
   const { products, brandsById, categories: all } = useCatalogue();
   const [recent, setRecent] = useState(historyTerms);
   const words = t.mobileNav;
-  const popular = [...new Set(products.filter(p => p.bestSeller).map(p => p.family))].slice(0, 4);
+  // Show several needs before offering another scent from the same shelf.
+  const sellers = products.filter(p => p.bestSeller);
+  const firstPerCategory = sellers.filter((p, index) =>
+    sellers.findIndex(item => item.categoryId === p.categoryId) === index);
+  const popular = [...new Set([...firstPerCategory, ...sellers].map(p => p.family))].slice(0, 4);
   const results = query.length >= 2 ? searchProducts([...products], query, brandsById, all) : null;
   function terms(list: string[]) {
     return <div className="flex flex-wrap gap-2">{list.map(term =>

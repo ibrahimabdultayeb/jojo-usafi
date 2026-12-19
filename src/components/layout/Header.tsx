@@ -1,6 +1,7 @@
 "use client";
 
 import "./mobile-navigation.css";
+import { useMobileNavigation } from "./useMobileNavigation";
 import { containModal } from "@/lib/a11y/modal-focus";
 import { MobileSearch, rememberSearch } from "./MobileSearch";
 import { useSwipeClose } from "./useSwipeClose";
@@ -48,18 +49,12 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   const [menuOpen, setMenuOpen] = useState<boolean | "language">(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const lastPath = useRef<string | null>(null);
+  const searchOpener = useRef<HTMLButtonElement | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searching, startSearch] = useTransition();
-  const [mobile, setMobile] = useState(false);
+  const mobile = useMobileNavigation();
   const sheet = mobile && searchOpen;
   const swipe = useSwipeClose(() => setSearchOpen(false));
-  useEffect(() => {
-    const media = matchMedia("(width < 1024px)");
-    const update = () => setMobile(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
   useEffect(() => {
     if (!sheet || !form.current) return;
     const overflow = document.body.style.overflow;
@@ -68,6 +63,8 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
     return () => {
       document.body.style.overflow = overflow;
       restore();
+      searchOpener.current?.focus({ preventScroll: true });
+      searchOpener.current = null;
     };
   }, [sheet]);
   const [term, setTerm] = useState("");
@@ -153,7 +150,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
 
   function clearSearch() {
     setTerm("");
-    if (stripLocale(pathname) === "/shop" && new URLSearchParams(window.location.search).has("q")) {
+    if (!sheet && stripLocale(pathname) === "/shop" && new URLSearchParams(window.location.search).has("q")) {
       dismiss();
       startSearch(() => router.push(path("/shop"), { scroll: false }));
     } else {
@@ -264,7 +261,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
             <button
               type="button"
               ref={toggle}
-              onClick={() => setSearchOpen((v) => !v)}
+              onClick={event => { searchOpener.current = event.currentTarget; setSearchOpen(v => !v); }}
               aria-expanded={searchOpen}
               aria-label={t.header.searchLabel}
               data-qa-anchor="search-toggle"
@@ -304,9 +301,9 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
         </div>
       </header>
 
-      <MobileDock onSearch={() => setSearchOpen(true)} />
+      <MobileDock onSearch={button => { searchOpener.current = button; setSearchOpen(true); }} />
       <StaggeredMenu key={sheet || isOpen ? "transferred" : "menu"} mobile={mobile}
-        onSearch={() => setSearchOpen(true)} logo={logo} categoryOrder={categoryOrder} open={Boolean(menuOpen)} restoreLanguage={menuOpen === "language"} onClose={() => setMenuOpen(false)} />
+        onSearch={() => { searchOpener.current = menuButton.current; setSearchOpen(true); }} logo={logo} categoryOrder={categoryOrder} open={Boolean(menuOpen)} restoreLanguage={menuOpen === "language"} onClose={() => setMenuOpen(false)} />
     </>
   );
 }

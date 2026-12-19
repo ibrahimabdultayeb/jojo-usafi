@@ -74,6 +74,7 @@
     scrollbar-width: none;
     padding: 8px 4px 24px;
   }
+  .quick-product img { padding: 4px; }
   .mobile-results h2 { font-size: 18px; line-height: 24px; font-weight: 800; }
   .jojo-storefront .showroom-header:has(.mobile-results) { z-index: 60; }
   .jojo-storefront:has(.showroom-header-search[data-open]) :is([data-qa="mobile-dock"], [data-qa="support-button"]) {
@@ -243,7 +244,7 @@
     padding-bottom: env(safe-area-inset-bottom);
     transition: transform 150ms ease-out;
   }
-  html[data-dock-away] [data-qa="mobile-dock"]:not(:focus-within) {
+  html[data-dock-away] [data-qa="mobile-dock"]:not(:has(:focus-visible)) {
     transform: translateY(110%);
     pointer-events: none;
   }
@@ -317,4 +318,21 @@
     transition: none !important;
     animation: none !important;
   }
+}
+
+@media (width < 1024px) {
+  .jojo-storefront .slide-over .drawer-layer { display: none; }
+  .jojo-storefront .slide-over[data-layered] .slide-over-panel {
+    transform: translateY(102%);
+    transition: transform 280ms cubic-bezier(.32,.72,0,1);
+  }
+  .jojo-storefront .slide-over[data-layered][data-entered] .slide-over-panel {
+    transform: translateY(0);
+  }
+}
+@media (width < 1024px) and (prefers-reduced-motion: no-preference) {
+  html:not([data-showroom-reduced]) .showroom-header-search:has(.mobile-results) {
+    animation: nav-search-in 280ms cubic-bezier(.32,.72,0,1);
+  }
+  @keyframes nav-search-in { from { transform: translateY(100%); } }
 }
