@@ -430,6 +430,8 @@ export const en = {
     allProducts: "All products",
     allBlurb: "Every household essential we deliver in Dar es Salaam.",
     brandBlurb: "Every {brand} pack size we stock.",
+    brandChip: "Brand: {brand}",
+    removeBrand: "Remove brand filter: {brand}",
     filterAll: "All products",
     sortLabel: "Sort products",
     sortFeatured: "Best sellers first",

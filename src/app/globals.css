@@ -278,5 +278,8 @@ body:has(.workspace-loader-route) .workspace-loader-overlay { display:none; }
 .workspace-loader-recovery { position:absolute; top:calc(50% + 86px); inset-inline:16px; display:grid; justify-items:center; gap:12px; font-size:14px; text-align:center; color:#334155; }
 .workspace-loader-recovery button { min-height:44px; padding:8px 20px; border:1px solid #cbd5e1; border-radius:10px; color:#1e5fd0; font-weight:600; }
 
-/* Shop shelves: skip offscreen fixed-size controls without affecting other routes. */
-main:has([data-qa-anchor="shop-filters"]) article .instant-action { content-visibility: auto; }
+/*
+ * No content-visibility on card controls: with `auto`, off-screen add-to-cart
+ * buttons were painted as empty dark circles (their icon skipped) in full-page
+ * captures and could flash empty on fast scroll / Back navigation.
+ */

@@ -439,6 +439,8 @@ export const sw: Dictionary = {
     allProducts: "Bidhaa zote",
     allBlurb: "Kila bidhaa ya nyumbani tunayofikisha Dar es Salaam.",
     brandBlurb: "Kila ukubwa wa {brand} tunaouza.",
+    brandChip: "Chapa: {brand}",
+    removeBrand: "Ondoa kichujio cha chapa: {brand}",
     filterAll: "Bidhaa zote",
     sortLabel: "Panga bidhaa",
     sortFeatured: "Zinazouzwa zaidi kwanza",

@@ -7,13 +7,17 @@ import GlideSelect from "@/components/ui/GlideSelect";
 import { FilterTabs } from "@/components/ui/FilterTabs";
 import { StableText, WidthReserver } from "@/components/ui/StableText";
 import type { Category } from "@/lib/catalogue/types";
-import { localeVariants } from "@/lib/i18n";
+import Link from "@/components/ui/LoadingLink";
+import { Icon } from "@/components/ui/Icon";
+import { fill, localeVariants } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 
 interface ShopControlsProps {
   categories: Category[];
   activeCategory?: string;
   activeBrand?: string;
+  /** Display name of the active brand (never the raw slug). */
+  brandName?: string;
   kitchen: boolean;
   kitchenAvailable: boolean;
   activeSort: string;
@@ -21,11 +25,11 @@ interface ShopControlsProps {
 }
 
 // All-products and sort labels reserve their widest translation; categories use canonical localized names.
-export function ShopControls({ categories, activeCategory, activeBrand, kitchen, kitchenAvailable, activeSort, categoryOrder }: ShopControlsProps) {
+export function ShopControls({ categories, activeCategory, activeBrand, brandName, kitchen, kitchenAvailable, activeSort, categoryOrder }: ShopControlsProps) {
   const router = useRouter();
   const [sorting, startSort] = useTransition();
   const [filtering, startFilter] = useTransition();
-  const active = kitchen ? "need:kitchen" : activeCategory ? `category:${activeCategory}` : activeBrand ? `brand:${activeBrand}` : "all";
+  const active = kitchen ? "need:kitchen" : activeCategory ? `category:${activeCategory}` : "all";
   const [optimisticFilter, setOptimisticFilter] = useOptimistic(active);
   const [optimisticSort, setOptimisticSort] = useOptimistic(activeSort);
   const pathname = usePathname();
@@ -77,10 +81,18 @@ export function ShopControls({ categories, activeCategory, activeBrand, kitchen,
     ...shopCategories(categories, locale, kitchenAvailable, categoryOrder).map(({ key, label, filter }) => ({
       value: filter + ":" + key, label,
     })),
-    ...(activeBrand ? [{value:`brand:${activeBrand}`,label:activeBrand}] : []),
   ];
   return <div className="mb-8 flex flex-col gap-4 border-y border-slate-100 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
     <div data-qa-anchor="shop-filters" className="min-w-0 flex-1">
+      {activeBrand && (
+        <p className="mb-3">
+          <Link href={hrefWith("brand")} scroll={false} aria-label={fill(t.shop.removeBrand, { brand: brandName ?? activeBrand })}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-50 px-4 text-sm font-bold text-brand-900 ring-1 ring-brand-300 transition-colors hover:bg-brand-100">
+            {fill(t.shop.brandChip, { brand: brandName ?? activeBrand })}
+            <Icon name="close" className="h-3.5 w-3.5" />
+          </Link>
+        </p>
+      )}
       <FilterTabs className="shop-filter-tabs" label={t.shop.filterAll} value={optimisticFilter} busy={filtering} locked={sorting} items={filters}
         onChange={selectFilter}
         onReselect={value => {

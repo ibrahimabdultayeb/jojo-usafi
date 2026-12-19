@@ -126,7 +126,9 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
             React.createElement("button", { key: item.value, value: item.value }, item.label))),
       },
       "@/components/ui/StableText": { StableText: ({ children }: { children: React.ReactNode }) => React.createElement("span", null, children), WidthReserver: () => null },
-      "@/lib/i18n": { localeVariants },
+      "@/lib/i18n": { localeVariants, fill },
+      "@/components/ui/LoadingLink": { default: leaf("a") },
+      "@/components/ui/Icon": { Icon: () => null },
       "@/lib/i18n/client": { useLocale: () => ({ locale, t: getDictionary(locale) }) },
       "@/components/home/showroom-copy": { showroomCopy },
     });
