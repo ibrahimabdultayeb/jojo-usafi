@@ -43,3 +43,29 @@ Baseline = the same source without this change (built here, warmed up identicall
 - Footer accordions apply below 640 px; tablets (640–1023) keep the two-column footer; phone landscape (844×390) keeps the two-column footer too.
 - Screenshots: `before/` and `after/` (360×640, 390×844, 844×390; EN + SW; shelf, surfex, ordering top/end, closing, footer closed/open). Scripts: `shots.mjs`, `stepper.mjs`.
 - Checks: `tsc`, `eslint src --quiet`, `i18n:check`, `npm test` (103 files / 1029 tests), `npm run build` all pass.
+
+## Reconcile (main `8648ae7d`: HOME-A, NAV dock, SHOP merged in)
+**Conflict:** only `src/views/showroom.css`, one hunk where my appended block and HOME-A's appended block met. As in the earlier rounds git matched the closing brace of my last `@media (max-width: 899px)` with HOME-A's final brace, leaving mine unclosed. Resolution: both blocks kept verbatim (mine first, HOME-A's second, under a comment), one closing brace restored for mine. No selector was shared, so nothing was dropped or weakened. `home-sections.test.ts` kept my `./FooterGroups` mock (main added none).
+
+**Double reserve (found and fixed):** NAV pads the whole storefront (`.jojo-storefront { padding-bottom: calc(var(--bottom-bar-h) + env(safe-area-inset-bottom)) }`, `mobile-navigation.css`). My footer reserve (and an older footer safe-area padding from MOB-HOME-B) would have stacked on it. **Kept the shared one (NAV's); the footer now has `padding-bottom: 0`.**
+
+Measured with the real dock (`reconcile.mjs`, results in `reconcile/results.json`, 0 page errors):
+
+| | 360×640 EN/SW | 390×844 EN/SW | 844×390 EN/SW |
+|---|---|---|---|
+| (a) gap below the footer at the very bottom | **56 px** (dock 56 + safe area 0 in emulation) | **56 px** | 0 px (no dock at ≥ 768 px, by NAV's design) |
+| storefront / footer padding-bottom | 56 px / 0 | 56 px / 0 | 0 / 0 |
+| (b) 3 footer headers tappable (not covered), one open at a time | yes | yes | n/a (two-column footer) |
+| (b) closing CTA | 326×56, hit-tested, above dock | 356×56, same | 207–216×54, same |
+| (c) shelf visible cards | 2.30 | 2.30 | 3.33 |
+| (c) shelf card radius / shadow / bg | 16 px, same two-layer soft shadow, white | same | 18 px (existing tablet value) |
+| (d) hero chips (7) + trust row (3) | render | render | render |
+| (d) Shop By Need lowest control vs dock top | 644 ≤ 646 clears | 848 ≤ 850 clears | no dock |
+| (e) stepper | 4/4 pass (progress 0 on appear, 1 + step 5 when complete, tap pins) | pass | pass; reduced-motion stack heights unchanged (868/881, 824, 734) |
+
+(c) With SHOP's card styling the shelf cards use the same radius/shadow/white card as `/shop`, titles clamp to two lines, the add button is its round 44 px version; at 2.3 cards the "+" sits on its own row at the right, the Out Of Stock pill is full width, nothing squashed (screens `reconcile/shelf-*`, `shop-390-en.jpg`). The shelf has no Best Seller badge (that is a /shop-only feature).
+Note: the dock hides while scrolling down (NAV behaviour), so at the very bottom the 56 px band is the light page background under the dark footer; it is exactly the dock's height, once.
+
+**Laptop parity** vs main's HEAD built here (warm captures, 66 screenshots: 1280×800, 1440×900, 1920×1080 × normal/reduced × hero, Shop By Need top/mid, shelf, Surfex 0/50/97, ordering top/end, closing, footer): **0 differing pixels for hero, Shop By Need middle, shelf, Surfex, ordering, closing and footer.** Only Shop By Need top differs (5 files, 8–35 k px, animation timing); two captures of the *same* merged build differ the same way (mine vs mine: same files, 4–22 k px), so it is noise. Raw: `desktop-diff-reconcile.json`.
+
+Checks after the merge: `tsc`, `eslint src --quiet`, `i18n:check` (877 keys), `npm test` (1029), `npm run build` all pass. Scratch folder `tmp-desktop/` removed.
