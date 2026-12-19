@@ -1,5 +1,6 @@
 "use client";
 
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionLoader } from "@/components/ui/Loader";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import Link from "@/components/ui/LoadingLink";
@@ -22,6 +23,7 @@ export function CartView() {
 
   return (
     <div className="shell py-8 md:py-12">
+      <Breadcrumbs label={t.a11y.breadcrumb} links={[{ href: path("/"), label: t.shop.breadcrumbHome }]} current={t.cart.title} />
       <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 md:text-5xl">
         {t.cart.title}
       </h1>

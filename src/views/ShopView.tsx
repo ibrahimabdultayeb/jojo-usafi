@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ShopResults } from "@/components/shop/ShopReturn";
 import { getSiteContent } from "@/lib/site-content";
 import { SearchMeasured } from "@/lib/analytics/StorefrontEvents";
@@ -61,24 +62,14 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
   return (
     <div className="shell py-8 md:py-12">
       {query && <SearchMeasured key={query} term={searchLabel(query)} results={list.length} />}
-      <nav
-        aria-label={t.a11y.breadcrumb}
-        className="mb-5 flex items-center gap-1.5 text-xs font-bold text-slate-600"
-      >
-        <Link href={localePath(locale, "/")} className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700">
-          {t.shop.breadcrumbHome}
-        </Link>
-        <Icon name="chevronRight" className="h-3 w-3" />
-        <Link href={shop} className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700">
-          {t.shop.breadcrumbShop}
-        </Link>
-        {(category || brand || kitchen) && (
-          <>
-            <Icon name="chevronRight" className="h-3 w-3" />
-            <span className="text-slate-700">{heading}</span>
-          </>
-        )}
-      </nav>
+      <Breadcrumbs
+        label={t.a11y.breadcrumb}
+        links={[
+          { href: localePath(locale, "/"), label: t.shop.breadcrumbHome },
+          ...(category || brand || kitchen ? [{ href: shop, label: t.shop.breadcrumbShop }] : []),
+        ]}
+        current={category || brand || kitchen ? heading : t.shop.breadcrumbShop}
+      />
 
       <header className="mb-6">
         <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 md:text-5xl">

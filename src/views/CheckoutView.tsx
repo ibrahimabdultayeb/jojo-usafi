@@ -1,5 +1,6 @@
 "use client";
 
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { TimeWheel } from "@/components/ui/TimeWheel";
 import { notesWithTimeLimit, splitDeliveryTime, withDeliveryTime } from "@/lib/commerce/delivery-time";
 import { AnimatedList } from "@/components/ui/AnimatedList";
@@ -190,6 +191,10 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
   if (storageReady && hydrated && items.length === 0 && !attempt) {
     return <div className="shell flex min-h-[60dvh] flex-col items-center justify-center gap-4 py-12 text-center">
+      <Breadcrumbs label={t.a11y.breadcrumb} links={[
+        { href: path("/"), label: t.shop.breadcrumbHome },
+        { href: path("/cart"), label: t.checkout.breadcrumbCart },
+      ]} current={t.checkout.breadcrumbCheckout} />
       <Icon name="cart" className="h-12 w-12 text-slate-600" />
       <h1 className="font-display text-3xl font-bold text-slate-900">{t.cart.emptyTitle}</h1>
       <p className="max-w-sm text-slate-600">{t.cart.emptyBody}</p>
@@ -207,19 +212,10 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
   return (
     <div className="shell py-8 md:py-12">
-      <nav
-        aria-label={t.a11y.breadcrumb}
-        className="mb-4 flex items-center gap-1.5 text-xs font-bold text-slate-600"
-      >
-        <Link
-          href={path("/cart")}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700"
-        >
-          {t.checkout.breadcrumbCart}
-        </Link>
-        <Icon name="chevronRight" className="h-3 w-3" />
-        <span className="text-slate-700">{t.checkout.breadcrumbCheckout}</span>
-      </nav>
+      <Breadcrumbs label={t.a11y.breadcrumb} links={[
+        { href: path("/"), label: t.shop.breadcrumbHome },
+        { href: path("/cart"), label: t.checkout.breadcrumbCart },
+      ]} current={t.checkout.breadcrumbCheckout} />
 
       <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-4xl">
         {t.checkout.title}

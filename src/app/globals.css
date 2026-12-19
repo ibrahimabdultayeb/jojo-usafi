@@ -294,3 +294,25 @@ body:has(.workspace-loader-route) .workspace-loader-overlay { display:none; }
   outline: 3px solid #1871ce;
   outline-offset: 3px;
 }
+
+.storefront-breadcrumbs {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap: 0 0.5rem;
+  margin-bottom:1.25rem;
+  font-size:0.9375rem;
+  font-weight:600;
+  line-height:1.75rem;
+  color:var(--color-slate-600);
+  overflow-wrap:anywhere;
+}
+.storefront-breadcrumbs a {
+  min-width:24px;
+  padding-block:0.25rem;
+}
+.storefront-breadcrumbs a:hover { color:#24589b; }
+.storefront-breadcrumbs [aria-current] { color:var(--color-slate-800); }
+@media (prefers-reduced-motion:no-preference) {
+  .storefront-breadcrumbs a { transition:color 150ms ease; }
+}

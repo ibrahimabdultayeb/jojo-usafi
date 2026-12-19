@@ -1,5 +1,6 @@
 "use client";
 
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 
 
@@ -51,6 +52,7 @@ export function TrackOrderView() {
 
   return (
     <div className="shell py-8 md:py-14">
+      <Breadcrumbs label={t.a11y.breadcrumb} links={[{ href: path("/"), label: t.shop.breadcrumbHome }]} current={t.track.title} />
       <div className="mx-auto max-w-2xl">
         <header className="text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-[11px] font-bold tracking-widest text-brand-700 uppercase">
