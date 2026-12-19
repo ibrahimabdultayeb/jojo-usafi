@@ -1,3 +1,4 @@
+import { dueForActivity } from "./presence";
 import "server-only";
 
 import { getServerSupabase } from "@/lib/supabase/server";
@@ -50,6 +51,9 @@ export async function getAdminSession(): Promise<AdminSession | null> {
     .maybeSingle();
 
   if (error) throw new Error("Could not verify staff access. Please try again.");
+  if (data?.active && dueForActivity(data.last_seen_at, Date.now())) {
+    await touchStaff(supabase);
+  }
   return { userId: user.id, email: user.email ?? null, profile: data ?? null };
 }
 
@@ -71,4 +75,14 @@ export async function ownerExists(): Promise<boolean> {
 /** A staff member is only staff while their profile is active. */
 export function isActiveStaff(session: AdminSession | null): boolean {
   return Boolean(session?.profile?.active);
+}
+
+// Presence must never prevent an otherwise valid session from opening.
+export async function touchStaff(db: Awaited<ReturnType<typeof getServerSupabase>>) {
+  try {
+    const { error } = await db.rpc("jojo_touch_staff");
+    if (error) console.warn("Staff activity could not be recorded.");
+  } catch {
+    console.warn("Staff activity could not be recorded.");
+  }
 }

@@ -6,7 +6,8 @@ import { currentStaff } from "@/lib/admin/authorize";
 export const metadata = { title: "Staff" };
 
 export default async function AdminStaffPage() {
-  const [staff, me] = await Promise.all([getStaff(), currentStaff()]);
+  const me = await currentStaff();
+  const staff = await getStaff();
 
   return (
     <AdminPage

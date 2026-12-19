@@ -6,7 +6,7 @@ import { parseStockInput } from "@/lib/domain/inventory";
 import { authorize } from "./authorize";
 import { getServiceRoleSupabase } from "@/lib/supabase/admin";
 import { getServerSupabase } from "@/lib/supabase/server";
-import type { Json, OrderStateValue, PaymentMethodValue } from "@/lib/supabase/types";
+import type { OrderStateValue, PaymentMethodValue } from "@/lib/supabase/types";
 
 /**
  * Every write a staff member can make, as one authorised server action each.
@@ -265,19 +265,13 @@ export async function saveProductAction(
   if (error) return failed(readable(error));
   if (!rows?.length) return failed("Someone else changed this — reload to see their changes. Your access may also have changed.");
 
-  const auditError = await writeAudit("product.updated", "products", productId, auth.staff.adminId, auth.staff.name, {
-    price_tzs: patch.priceTzs,
-    offer_price_tzs: patch.offerPriceTzs,
-    storefront_visible: patch.storefrontVisible,
-    lifecycle: patch.lifecycle,
-  });
+  // The database writes the changed fields atomically with this update.
 
   // The shelf is cached for five minutes; a price change must not wait.
   revalidateTag("catalogue");
   revalidatePath("/admin/products");
 
   revalidatePath("/admin", "layout");
-  if (auditError) return failed("The product was saved, but its audit record could not be written. Ask the Owner to review the activity before retrying.");
   return { ok: true, message: "Saved.", updatedAt: rows[0].updated_at };
 }
 
@@ -364,6 +358,7 @@ export async function saveZoneAction(
   zoneId: string | null,
   patch: ZonePatch,
   expectedUpdatedAt?: string,
+  activate = false,
 ): Promise<ActionResult> {
   const auth = await authorize("delivery.manage");
   if (!auth.ok) return failed(auth.message);
@@ -386,12 +381,15 @@ export async function saveZoneAction(
     name,
     fee_tzs: fee,
     free_delivery: patch.freeDelivery,
-    active: patch.active,
+    active: zoneId ? patch.active : false,
     sort_priority: patch.sortPriority,
   };
 
+  // The ordinary edit path can switch a zone off but cannot activate one.
+  const { active, ...details } = row;
+  const update = activate ? { active: true } : active ? details : row;
   const { data: rows, error } = zoneId
-    ? await supabase.from("delivery_zones").update(row).eq("id", zoneId).eq("updated_at", expectedUpdatedAt!).select("id, updated_at")
+    ? await supabase.from("delivery_zones").update(update).eq("id", zoneId).eq("updated_at", expectedUpdatedAt!).select("id, updated_at")
     : await supabase.from("delivery_zones").insert({ ...row, slug: zoneSlug(name) }).select("id");
 
   if (error) return failed(readable(error));
@@ -405,32 +403,4 @@ export async function saveZoneAction(
   revalidatePath("/sw/contact");
 
   return done(zoneId ? "Saved." : `${name} added.`);
-}
-
-/* ------------------------------------------------------------------ audit */
-
-/**
- * Audit rows are written with the service role on purpose: `audit_events` has
- * no INSERT policy for anybody holding a browser token, because an audit trail
- * a client can append to is not an audit trail.
- */
-async function writeAudit(
-  action: string,
-  table: string,
-  entityId: string,
-  adminId: string,
-  adminName: string,
-  after: Record<string, Json>,
-): Promise<string | null> {
-  const { error } = await getServiceRoleSupabase().from("audit_events").insert({
-    action,
-    entity_table: table,
-    entity_id: entityId,
-    actor_type: "staff",
-    actor_admin_id: adminId,
-    actor_label: adminName,
-    source: "admin",
-    after_data: after,
-  });
-  return error?.message ?? null;
 }

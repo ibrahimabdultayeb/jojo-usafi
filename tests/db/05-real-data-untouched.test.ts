@@ -18,7 +18,7 @@
 
 import { describe, expect, it } from "vitest";
 import { serviceClient } from "./support";
-import { NAMES } from "./fixtures";
+import { ID, NAMES, SKU } from "./fixtures";
 import { readManifest } from "./run-context";
 
 const db = serviceClient();
@@ -66,7 +66,11 @@ describe("the real Owner and the real audit trail are untouched", () => {
     const { data, error } = await db.from("audit_events").select("*").order("id");
     expect(error).toBeNull();
 
-    const now = canonicalAll((data ?? []).filter((row) => !isFixture(row.entity_key)));
+    const now = canonicalAll((data ?? []).filter((row) =>
+      !isFixture(row.entity_key) &&
+      // Product audit keys are uppercase SKUs. Match this run's exact UUID and SKU together.
+      !(row.entity_table === "products" && row.entity_id === ID.productPublic && row.entity_key === SKU.public)
+    ));
     const before = canonicalAll(manifest.realAuditEvents);
 
     expect(now).toEqual(before);

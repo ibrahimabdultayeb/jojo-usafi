@@ -43,6 +43,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [editing, setEditing] = useState<ZoneDraft | null>(null);
+  const [activating, setActivating] = useState(false);
   const [editorOpen, setEditorOpen] = useState(false);
   const editorPresent = useSheetPresence(editorOpen);
   const inFlight = useRef(false);
@@ -51,7 +52,8 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
 
   const mayEdit = can(role, "delivery.manage");
 
-  function edit(draft: ZoneDraft) {
+  function edit(draft: ZoneDraft, activate = false) {
+    setActivating(activate);
     setProblem(null);
     setSave("idle");
     setEditing(draft);
@@ -72,7 +74,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
         sortPriority: draft.sortPriority,
       };
       let result;
-      try { result = await saveZoneAction(draft.id, patch, draft.updatedAt); } catch {
+      try { result = await saveZoneAction(draft.id, patch, draft.updatedAt, activating); } catch {
         setSave("failed");
         setProblem("Could not save the change. Check your connection and try again.");
         return;
@@ -97,7 +99,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
       name: "",
       feeTzs: DEFAULT_ZONE_FEE,
       freeDelivery: false,
-      active: true,
+      active: false,
       sortPriority: zones.length + 1,
       isDevelopmentFixture: false,
     };
@@ -143,9 +145,16 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
                   </p>
                 </div>
                 {mayEdit && (
-                  <Button variant="secondary" disabled={pending} onClick={() => edit(toDraft(zone))}>
-                    Edit
-                  </Button>
+                  <div className="flex flex-wrap gap-2">
+                    {!zone.active && (
+                      <Button variant="accent" disabled={pending} onClick={() => edit(toDraft(zone), true)}>
+                        Activate
+                      </Button>
+                    )}
+                    <Button variant="secondary" disabled={pending} onClick={() => edit(toDraft(zone))}>
+                      Edit
+                    </Button>
+                  </div>
                 )}
               </div>
             </Card>
@@ -159,7 +168,20 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
         removes it from checkout but never changes orders already placed.
       </p>
 
-      {editorPresent && editing && (
+      {editorPresent && editing && activating && (
+        <Sheet open={editorOpen} busy={pending} error={problem} onClose={() => setEditorOpen(false)} title="Activate delivery zone?">
+          <div className="space-y-4">
+            <p className="font-bold [overflow-wrap:anywhere]">{editing.name}</p>
+            <p>{editing.freeDelivery ? "Free delivery" : formatTsh(editing.feeTzs)}</p>
+            <p>Customers will be able to choose this area at checkout with the delivery fee shown above.</p>
+            <div className="grid gap-2 sm:grid-cols-2">
+              <Button variant="secondary" disabled={pending} onClick={() => setEditorOpen(false)}>Keep inactive</Button>
+              <Button variant="accent" busy={pending} disabled={pending} onClick={() => upsert({ ...editing, active: true })}>Activate</Button>
+            </div>
+          </div>
+        </Sheet>
+      )}
+      {editorPresent && editing && !activating && (
         <ZoneEditor key={editing.id ?? "new"} open={editorOpen} zone={editing} pending={pending} problem={problem} onCancel={() => setEditorOpen(false)} onSave={upsert} />
       )}
     </>
@@ -243,13 +265,13 @@ function ZoneEditor({
           onChange={(v) => setDraft({ ...draft, freeDelivery: v })}
         />
 
-        <Toggle
+        {zone.active ? <Toggle
           label="Active"
           disabled={pending}
           hint={draft.active ? "Customers can choose this area." : "Hidden from checkout."}
           checked={draft.active}
           onChange={(v) => setDraft({ ...draft, active: v })}
-        />
+        /> : <p>Hidden from checkout. Save the zone, review its fee, then choose Activate.</p>}
 
         <Field label="Where it appears in the list" hint="1 shows first.">
           <input
@@ -274,7 +296,7 @@ function ZoneEditor({
             disabled={draft.name.trim().length < 2 || !!fieldProblem || pending}
             full
           >
-            {isNew ? "Add zone" : "Save changes"}
+            {isNew ? "Save inactive zone" : "Save changes"}
           </Button>
         </div>
       </div>

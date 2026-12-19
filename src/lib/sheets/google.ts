@@ -27,7 +27,7 @@ const SHEETS_API = "https://sheets.googleapis.com/v4/spreadsheets";
 const SCOPE = "https://www.googleapis.com/auth/spreadsheets";
 
 /** How long we wait on Google before deciding the shop should carry on without it. */
-const TIMEOUT_MS = 20_000;
+const TIMEOUT_MS = 12_000;
 
 export interface GoogleConfig {
   readonly spreadsheetId: string;
@@ -158,16 +158,37 @@ export function resetTokenCache(): void {
   cached = null;
 }
 
-async function fetchWithTimeout(url: string, init: RequestInit): Promise<Response> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-  try {
-    return await fetch(url, { ...init, signal: controller.signal, cache: "no-store" });
-  } catch (error) {
-    const reason = error instanceof Error && error.name === "AbortError" ? "timed out" : "unreachable";
-    throw new GoogleUnavailable(`Google Sheets is ${reason}.`);
-  } finally {
-    clearTimeout(timer);
+// Retry only reads and token requests. A lost write response is ambiguous.
+export async function fetchWithTimeout(url: string, init: RequestInit): Promise<Response> {
+  const retryable = (init.method ?? "GET") === "GET" || url === TOKEN_URL;
+  for (let attempt = 0; ; attempt++) {
+    if (attempt) await new Promise(resolve => setTimeout(resolve, 600));
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    try {
+      const response = await fetch(url, { ...init, signal: controller.signal, cache: "no-store" });
+      // Keep the deadline active until the entire grid has arrived.
+      const body = await response.text();
+      const code = response.status;
+      if (code === 401 || code === 403 || (url === TOKEN_URL && code === 400)) {
+        resetTokenCache();
+        throw new GoogleUnavailable("Google denied access. Check the service account and sheet sharing.");
+      }
+      if (code === 404 || (code === 400 && body.includes("Unable to parse range"))) {
+        throw new GoogleUnavailable("Spreadsheet or tab not found. Check the spreadsheet ID and tab name.");
+      }
+      if (code === 408 || code === 504) throw new Error("timeout");
+      if (retryable && !attempt && (code === 429 || code >= 500)) continue;
+      return new Response(body || null, { status: code, headers: response.headers });
+    } catch (error) {
+      if (error instanceof GoogleUnavailable) throw error;
+      if (retryable && !attempt) continue;
+      const timeout = controller.signal.aborted || (error instanceof Error &&
+        (error.name === "AbortError" || error.name === "TimeoutError" || error.message === "timeout"));
+      throw new GoogleUnavailable(timeout ? "Google Sheets timed out." : "Google Sheets could not be reached.");
+    } finally {
+      clearTimeout(timer);
+    }
   }
 }
 
@@ -239,12 +260,6 @@ export function googleSheetGateway(config: GoogleConfig): SheetGateway {
         headers: { authorization: `Bearer ${token}` },
       });
 
-      if (response.status === 403 || response.status === 404) {
-        throw new GoogleUnavailable(
-          "The service account cannot open that spreadsheet.",
-          `Share the sheet with ${config.clientEmail} as an Editor, and check the spreadsheet ID and the tab name "${config.tab}".`,
-        );
-      }
       if (!response.ok) {
         throw new GoogleUnavailable("Google Sheets refused the read.", await safeBody(response));
       }

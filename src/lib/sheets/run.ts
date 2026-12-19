@@ -292,7 +292,8 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
         : { message: "Could not read the Google Sheet.", detail: "" };
 
     await finishJob(db, jobId, "failed", { errorMessage: problem.message, detail: problem.detail });
-    return failed(problem.message, [problem.detail, "The shop is unaffected — nothing was changed."].filter(Boolean), options.dryRun, jobId);
+    return failed(options.dryRun ? "Check failed. " + problem.message : problem.message,
+      [problem.detail, "Nothing was changed."].filter(Boolean), options.dryRun, jobId);
   }
 
   const [products, { state, base }, blockedByConflict] = await Promise.all([

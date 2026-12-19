@@ -45,7 +45,7 @@ export async function runSyncAction(dryRun: boolean): Promise<SyncActionResult> 
     // failing — none of them import the sync at all.
     return {
       ok: false,
-      headline: "The sync could not finish.",
+      headline: dryRun ? "The check could not finish." : "The sync could not finish.",
       detail: [dryRun
         ? "The check did not finish. No catalogue changes were requested."
         : "Some changes may already have been saved. Review the products and sync history before retrying."],
