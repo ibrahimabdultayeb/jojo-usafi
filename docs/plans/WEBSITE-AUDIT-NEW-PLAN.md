@@ -80,6 +80,15 @@ Owner: "I LOVE THE ANIMATION IT IS ALMOST PERFECT" — keep layout and motion.
 
 **Round 3 LIVE**: `dpl_HHiewqqwP6jmrAP6tCHbyijj2ju6`, commit `6d21ebe` (pictures + cohesive palette + brand lines); tsc, eslint, i18n, 1,026 tests, build passed; live homepage shows the new brand lines. Independent after-release check SF-VERIFY-R3 ✅ PASS 40/40 (`d05ad9b`), min contrast 8.44:1; Lead viewed the combined strip. Round 3 complete.
 
+## Owner feedback round 4 — Shop by need polish (19 Dec)
+
+| Package | What | Worker | Status |
+|---|---|---|---|
+| OWNER-R4-A | Pictures: Laundry = Tashu Ocean Paradise 5 L + Ozone further right, more overlap, cast shadow; Kitchen = Chap Chap Orange Fresh 5 L + 750 ml half-overlapping (matching Orange 750 ml if a real photo exists); Housekeeping = Multix Blue Fresh 5 L + Flax right, more overlap, ~6–10% smaller; Personal = Softi right, more overlap; all extremely realistic, subtle shadows | Backend | sent |
+| OWNER-R4-B | Unique-but-related background effect per category behind the products; ArrowSwap hover on the CTA; tighter text spacing; per-slide accent colours from the products for label, brand line, button, progress bar and glow (AA) | QA | sent |
+
+Release: check, then put live (Owner prefers direct release).
+
 ## Notes and decisions
 - **Title Case rule** (items 6, 11): the same rule as the admin (`src/lib/admin/page-title.ts`) — capitalise every word of a label in English and Kiswahili; keep units, acronyms and brand casing (5L, TSh, EcoPlus). Sentences, help text, messages and product content stay sentence case.
 - **Start shopping animation** (item 18): the animated border stays only on the homepage hero "Start Shopping" button.
