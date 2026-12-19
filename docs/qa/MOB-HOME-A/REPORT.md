@@ -1,23 +1,23 @@
 # Mobile homepage · Hero, brands and Shop By Need
 
-**Desktop result** — zero changed pixels in all 12 section comparisons. The only shipping changes are mobile rules in `src/views/showroom.css` and `src/components/home/need-carousel.css`. No admin, navigation, product data or image changes.
+**Desktop result** — zero changed pixels in all 12 section comparisons. The original visual changes were mobile rules in `src/views/showroom.css` and `src/components/home/need-carousel.css`. No admin, navigation, product data or image changes.
 
 ## Ratings
 
-Scores use the [mobile plan](../../plans/MOBILE-RESPONSIVE-PLAN.md) and the worse outcome across languages and motion modes for each viewport. The summary averages the 18 viewport ratings. The logo scores include a two-point touch-drag deduction found in targeted follow-up testing, applied consistently to both builds. The initial visual audit in `7a831b32` predated that finding.
+Scores use the [mobile plan](../../plans/MOBILE-RESPONSIVE-PLAN.md) and the worse outcome across languages and motion modes for each viewport. The summary averages the 18 viewport ratings. The baseline retains the two-point drag deduction. The shared handler fix restores those two points across the strip. The follow-up tested the four sizes listed below, with the same fix applied to the other widths.
 
 | Width | Heights | Hero | Logos | Shop By Need at full height | Shop By Need at shorter height |
 | ---: | --- | --- | --- | --- | --- |
-| 320 | 568 and 458 | 7 → 10 | 7 → 8 | 4 → 10 | 4 → 10 |
-| 360 | 640 and 530 | 7 → 10 | 7 → 8 | 5 → 10 | 5 → 10 |
-| 375 | 667 and 557 | 7 → 10 | 7 → 8 | 5 → 10 | 5 → 10 |
-| 390 | 844 and 734 | 7 → 10 | 7 → 8 | 9 → 10 | 7 → 10 |
-| 412 | 915 and 805 | 7 → 10 | 7 → 8 | 9 → 10 | 9 → 10 |
-| 430 | 932 and 822 | 7 → 10 | 7 → 8 | 9 → 10 | 9 → 10 |
-| 844 | 390 and 280 | 6 → 10 | 8 → 8 | 7 → 10 | 6 → 10 |
-| 768 | 1024 and 914 | 7 → 10 | 8 → 8 | 10 → 10 | 10 → 10 |
-| 820 | 1180 and 1070 | 7 → 10 | 8 → 8 | 10 → 10 | 10 → 10 |
-| **Mean** | **18 viewports** | **6.9 → 10** | **7.3 → 8** | **7.4 → 10 across both heights** | |
+| 320 | 568 and 458 | 7 → 10 | 7 → 10 | 4 → 10 | 4 → 10 |
+| 360 | 640 and 530 | 7 → 10 | 7 → 10 | 5 → 10 | 5 → 10 |
+| 375 | 667 and 557 | 7 → 10 | 7 → 10 | 5 → 10 | 5 → 10 |
+| 390 | 844 and 734 | 7 → 10 | 7 → 10 | 9 → 10 | 7 → 10 |
+| 412 | 915 and 805 | 7 → 10 | 7 → 10 | 9 → 10 | 9 → 10 |
+| 430 | 932 and 822 | 7 → 10 | 7 → 10 | 9 → 10 | 9 → 10 |
+| 844 | 390 and 280 | 6 → 10 | 8 → 10 | 7 → 10 | 6 → 10 |
+| 768 | 1024 and 914 | 7 → 10 | 8 → 10 | 10 → 10 | 10 → 10 |
+| 820 | 1180 and 1070 | 7 → 10 | 8 → 10 | 10 → 10 | 10 → 10 |
+| **Mean** | **18 viewports** | **6.9 → 10** | **7.3 → 10** | **7.4 → 10 across both heights** | |
 
 ## Audit findings and changes
 
@@ -25,7 +25,15 @@ Scores use the [mobile plan](../../plans/MOBILE-RESPONSIVE-PLAN.md) and the wors
 
 **Brand logos.** The old 44 px gaps between 60–97 px marks cost a spacing point on phones. Gaps now adapt between 22 and 40 px. Link height rose from 52 to 56 px. The continuous loop ran at 79–81 CSS px/s without page overflow. Reduced motion now uses one native, swipeable row. At 320, 390, 768 and 844 px it stayed still until swiped, then moved 119, 149, 308 and 339 px respectively.
 
-**Remaining logo issue.** The automatic loop travels smoothly, but a horizontal drag starting on a moving logo can stop tracking after the first pointer move. The shared JavaScript cancels the drag when the link loses implicit pointer capture to the loop. The two-point deduction reflects that normal-motion issue. The CSS-only scope leaves that event handler unchanged. A follow-up should distinguish capture transfers from a genuine cancellation and repeat the touch tests.
+**Logo drag resolved · 10/10 (previously 8/10).** On the merged baseline (dbcb567a), a 200 px left swipe at 320 px in English stopped tracking before release. The link’s capture loss bubbled to the strip when the strip took control. In 2df267a5, the shared loop ignores that transfer, still ends on actual cancellation or loss of its own capture, and clears stale click suppression on a new press. The home wrapper, styling, vertical panning and reduced-motion layout are unchanged.
+
+### Logo follow-up verification
+
+Playwright Chromium ran against the local Next.js homepage on port 3003 with the repository catalogue fixture. These were emulated gestures. In English and Kiswahili at 320 × 568, 390 × 844, 768 × 1024 and 844 × 390, each 200 px swipe started on a moving brand link. Both directions retained capture through release without opening a brand. Automatic travel resumed after the glide. A mostly vertical gesture scrolled the page, a tap reached the matching brand URL and a reduced-motion swipe advanced native scroll. Mouse drags at 1440 × 900 tracked 190 px in each direction after the activation threshold.
+
+The English desktop strip had **0 changed pixels** at 1280 × 800, 1440 × 900 and 1920 × 1080. Decoded screenshot bytes matched at the same fixed track position. Motion was tested separately.
+
+Follow-up checks on 2df267a5 passed — `npx tsc --noEmit`, `npx eslint src --quiet`, `npm run i18n:check` (853 keys), `npm test --silent` (1,027 tests across 102 files, including capture transfer and cancellation) and `npm run build` with the local fixture. Missing product images in the fixture generated SEO warnings.
 
 **Shop By Need.** The original indicator widths on portrait phones were 16–37 px (−1). At 320–375 px the page could scroll past the entire sequence (−2) and controls fell below the screen (−2). The 320 px count also wrapped (−1). At 390 × 734 the SW pin was 22 px too tall and left no bottom clearance (−2 for spacing and indicator risk). Landscape hid controls (−2) and kept a broken vertical stack (−1), with only a 123 px product square at 280 px height (−1). Tablet portrait already fitted.
 
@@ -62,7 +70,7 @@ Matched local English pages on `e802edf` and `e65263af`. The browser used reduce
 | 1440 × 900 | 0 · [before](before-1440-hero.jpg) / [after](after-1440-hero.jpg) | 0 · [before](before-1440-brands.jpg) / [after](after-1440-brands.jpg) | 0 · [before](before-1440-need.jpg) / [after](after-1440-need.jpg) |
 | 1920 × 1080 | 0 · [before](before-1920-hero.jpg) / [after](after-1920-hero.jpg) | 0 · [before](before-1920-brands.jpg) / [after](after-1920-brands.jpg) | 0 · [before](before-1920-need.jpg) / [after](after-1920-need.jpg) |
 
-## Verification
+## Original visual verification
 
 - Playwright Chromium ran 72 configurations per build, using mobile and touch emulation at DPR 3 for phones and DPR 2 for tablets. Each device ran at both heights, in EN and SW, with normal and reduced motion. The shorter height models browser chrome. This was emulation, not a physical phone test.
 - The final checks covered 360 slide states, including wheel steps on all 32 pinned configurations. All reached the last slide and released. Standalone touch swipes also reached the fifth category and released at 320 × 458, 360 × 640, 390 × 734 and 768 × 1024. At 844 × 280 the page scrolls freely and the carousel uses taps.

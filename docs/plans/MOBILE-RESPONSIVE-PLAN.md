@@ -25,7 +25,7 @@
 
 | Package | Pages / sections | Worker | Status |
 |---|---|---|---|
-| MOB-HOME-A | Hero, brand logos, Shop By Need (full-screen slides) | QA | ✅ merged (`33b5f24`) — desktop 0 changed pixels in 12 views; logo touch-drag follow-up running |
+| MOB-HOME-A | Hero, brand logos, Shop By Need (full-screen slides) | QA | ✅ merged (`33b5f24`) — desktop 0 changed pixels in 12 views; logo touch-drag fix ✅ merged (`390e2f0`) |
 | MOB-HOME-B | Curated Shelf, Surfex, How Ordering Works, closing band, footer | SEO Researcher | sent |
 | MOB-NAV | Header, side menu, search, cart drawer, announcement bar, WhatsApp/support button, mobile dock, language picker | Frontend | ✅ merged (`ddc3a21`) — desktop 0 changed pixels in 15 views |
 | MOB-SHOP | Shop page, filters/categories, sort, product cards, breadcrumbs, empty/loading states | Accessibility & Performance | ✅ merged (`0509fc5`) — desktop 0 changed pixels in 15 views |
@@ -55,7 +55,7 @@
 | Shop — loading / empty | 9 | 10 | |
 | Shop — Back keeps scroll position | 10 | 10 | |
 | Home — hero | 6 | 10 | |
-| Home — brand logos | 7 | 8 → touch-drag fix in progress | |
+| Home — brand logos | 7 | 10 (touch-drag fix `390e2f0`, desktop 0 px) | |
 | Home — Shop By Need (full height) | 4 | 10 | |
 | Home — Shop By Need (browser bar visible) | 4 | 10 | |
 | Product page — photo + thumbnails | 8 | 9.5 (landscape photo capped to screen height by design) | |
@@ -75,4 +75,6 @@
 *Scores are the worst result across all tested phones/tablets (incl. browser-bar and landscape), EN + SW, normal + reduced motion.*
 
 ## Release
+
+**Release 1 LIVE** (Owner: "now?"): `dpl_xtYDGmxK5kYUXnYazFWupv4cNq47`, commit `dbcb567` — MOB-NAV, MOB-SHOP, MOB-PDP, MOB-FLOW (+ breadcrumbs), MOB-HOME-A. tsc, eslint, i18n, 1,026 tests, build passed; 8 pages 200 after release. Follow-up: MOB-HOME-B (reconcile, resent after a session restart) and the logo touch-drag fix (resent), then MOB-VERIFY.
 Combine → full checks → desktop pixel check → live → independent re-audit on the live build.
