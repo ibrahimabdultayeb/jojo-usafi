@@ -79,7 +79,7 @@ export function StaggeredMenu({ open, onClose, categoryOrder }: StaggeredMenuPro
         <p data-drawer-item className="mt-7 mb-2 border-t border-slate-200 pt-5 text-[11px] font-black tracking-widest text-brand-700 uppercase">
           {t.header.shopByCategory}
         </p>
-        <AnimatedList as="ul" navigation fade="self" data-drawer-item className="grid max-h-[36dvh] grid-cols-2 gap-x-3 overflow-y-auto py-1">
+        <AnimatedList as="ul" navigation fade="self" className="grid max-h-[36dvh] grid-cols-2 gap-x-3 overflow-y-auto py-1">
           {orderCategories(links, link => link.key, categoryOrder).map(item => (
             <li key={item.key}>
               <Link href={path("/shop") + "?" + item.query} onClick={onClose}

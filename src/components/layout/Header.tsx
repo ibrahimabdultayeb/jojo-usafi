@@ -171,13 +171,13 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
               <nav className="search-categories" aria-label={query ? t.header.searchLabel : t.header.shopByCategory}>
                 {!query && <p className="px-3 py-2 text-xs font-bold text-slate-600">{t.header.shopByCategory}</p>}
                 <AnimatedList navigation fade="self" className="max-h-[calc(100dvh-215px)] overflow-y-auto overscroll-contain">
-                {links.map(({ key, href, label }) => (
-                  <Link key={key} href={href}
-                    onClick={() => setSearchOpen(false)}
-                    className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold hover:bg-blue-50 focus:bg-blue-50 focus-visible:-outline-offset-2">
-                    {label}
-                  </Link>
-                ))}
+                  {links.map(({ key, href, label }) => (
+                    <Link key={key} href={href}
+                      onClick={() => setSearchOpen(false)}
+                      className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold hover:bg-blue-50 focus:bg-blue-50 focus-visible:-outline-offset-2">
+                      {label}
+                    </Link>
+                  ))}
                 </AnimatedList>
               </nav>
             )}
