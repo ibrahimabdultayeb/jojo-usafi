@@ -72,7 +72,23 @@ No rubric deductions remained in the measured states. These are implementation r
 
 ## Desktop pixel comparisons
 
+The final controlled run compared **all 15 full desktop views at zero tolerance**. Each number counts pixels with any different RGB channel, before JPEG encoding. No masks or cropping. Both renders used English, the same browser-only cart, reduced motion and paused animations.
+
+| Size | Header | Menu | Search | Cart | Picker |
+|---|---|---|---|---|---|
+| 1280×800 | 0 | 0 | 0 | 0 | 0 |
+| 1440×900 | 0 | 0 | 0 | 0 | 0 |
+| 1920×1080 | 0 | 0 | 0 | 0 | 0 |
+
+The first standard Chromium run compared against screenshots captured before editing. It showed 69 changed pixels in each 1280 drawer, 62 in each 1440 drawer and 22 on the 1920 header view. Repeated captures varied. Rebuilding the original Header from `e802edf` without the mobile CSS import reproduced the 69 and 22 counts even before applying the changes again.
+
+For the controlled pair I rebuilt the original and updated versions separately, disabled GPU and partial rasterisation, decoded loaded images and allowed two paint frames plus 500ms to settle. See [comparison log](desktop-results.txt) and the JPEGs named `before-paired-desktop-*` and `after-paired-desktop-*`. The original pre-edit JPEGs remain alongside them. The checks in `check.mjs` use `before desktop paired` followed by `after desktop paired` against the respective builds. The raw PNG buffers are temporary comparison inputs.
+
 ## Browser evidence and checks
+
+All five requested checks passed on the updated code. TypeScript and ESLint on src exited cleanly, translations matched across 851 keys, and 1,026 tests passed across 101 files. The local production build generated 224 pages. The local server was stopped by its own PID. The cart lived in browser storage only.
+
+There are 456 JPEGs, each under 150 KB. Normal-motion captures cover every device, browser-bar height and language. Reduced motion has matching measurement records. The separate desktop captures use reduced motion. The device matrix resizes each open state within a phone or tablet browser context. Search heights are reduced a further 45% with the input focused.
 
 The [before measurements](before.json) and [after measurements](after.json) each cover 360 states. There are nine widths, two heights, two languages, two motion settings and five states. Playwright used Chromium mobile emulation with touch and 3× phone or 2× tablet density. JPEGs use CSS pixel dimensions. Measurements use [x, y, width, height, excess width, excess height, font size] in CSS pixels. A scroll area's excess height is intentional.
 

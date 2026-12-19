@@ -26,7 +26,7 @@ async function capture(p,name){
    await wait(500);
    name="paired-"+name;
  }
- const png=await p.screenshot({scale:"css",type:"png"});
+ const png=await p.screenshot({scale:"css",type:"png",timeout:30000});
  if(desktop){
    const file="mobnav-"+name+".log";
    if(phase==="before"){

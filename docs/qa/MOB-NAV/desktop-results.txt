@@ -1,0 +1,90 @@
+﻿pixels desktop-1280x800-picker 0
+after 1280 en true picker
+pixels desktop-1280x800-header 0
+after 1280 en true header
+pixels desktop-1280x800-menu 69
+after 1280 en true menu
+pixels desktop-1280x800-cart 69
+after 1280 en true cart
+pixels desktop-1280x800-search 0
+after 1280 en true search
+pixels desktop-1440x900-picker 0
+after 1440 en true picker
+pixels desktop-1440x900-header 0
+after 1440 en true header
+pixels desktop-1440x900-menu 62
+after 1440 en true menu
+pixels desktop-1440x900-cart 62
+after 1440 en true cart
+pixels desktop-1440x900-search 0
+after 1440 en true search
+pixels desktop-1920x1080-picker 0
+after 1920 en true picker
+pixels desktop-1920x1080-header 22
+after 1920 en true header
+pixels desktop-1920x1080-menu 0
+after 1920 en true menu
+pixels desktop-1920x1080-cart 0
+after 1920 en true cart
+pixels desktop-1920x1080-search 0
+after 1920 en true search
+baseline repeat paired-desktop-1280x800-picker 0
+before 1280 en true picker
+baseline repeat paired-desktop-1280x800-header 0
+before 1280 en true header
+baseline repeat paired-desktop-1280x800-menu 69
+before 1280 en true menu
+baseline repeat paired-desktop-1280x800-cart 69
+before 1280 en true cart
+baseline repeat paired-desktop-1280x800-search 32
+before 1280 en true search
+baseline repeat paired-desktop-1440x900-picker 0
+before 1440 en true picker
+baseline repeat paired-desktop-1440x900-header 0
+before 1440 en true header
+baseline repeat paired-desktop-1440x900-menu 0
+before 1440 en true menu
+baseline repeat paired-desktop-1440x900-cart 0
+before 1440 en true cart
+baseline repeat paired-desktop-1440x900-search 23
+before 1440 en true search
+baseline repeat paired-desktop-1920x1080-picker 0
+before 1920 en true picker
+baseline repeat paired-desktop-1920x1080-header 22
+before 1920 en true header
+baseline repeat paired-desktop-1920x1080-menu 37
+before 1920 en true menu
+baseline repeat paired-desktop-1920x1080-cart 37
+before 1920 en true cart
+baseline repeat paired-desktop-1920x1080-search 22
+before 1920 en true search
+pixels paired-desktop-1280x800-picker 0
+after 1280 en true picker
+pixels paired-desktop-1280x800-header 0
+after 1280 en true header
+pixels paired-desktop-1280x800-menu 0
+after 1280 en true menu
+pixels paired-desktop-1280x800-cart 0
+after 1280 en true cart
+pixels paired-desktop-1280x800-search 0
+after 1280 en true search
+pixels paired-desktop-1440x900-picker 0
+after 1440 en true picker
+pixels paired-desktop-1440x900-header 0
+after 1440 en true header
+pixels paired-desktop-1440x900-menu 0
+after 1440 en true menu
+pixels paired-desktop-1440x900-cart 0
+after 1440 en true cart
+pixels paired-desktop-1440x900-search 0
+after 1440 en true search
+pixels paired-desktop-1920x1080-picker 0
+after 1920 en true picker
+pixels paired-desktop-1920x1080-header 0
+after 1920 en true header
+pixels paired-desktop-1920x1080-menu 0
+after 1920 en true menu
+pixels paired-desktop-1920x1080-cart 0
+after 1920 en true cart
+pixels paired-desktop-1920x1080-search 0
+after 1920 en true search
