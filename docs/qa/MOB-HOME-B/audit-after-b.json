@@ -1,37 +1,14 @@
 [
   {
     "device": "320x568",
-    "locale": "sw",
-    "reduced": true,
-    "section": "shelf",
-    "rating": 9,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\""
-      ],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "320x568",
     "locale": "en",
     "reduced": true,
     "section": "shelf",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"View All Products\""
-      ],
+      "text": [],
       "tap": [],
       "spacing": [],
       "safe": [],
@@ -46,48 +23,6 @@
     "locale": "en",
     "reduced": true,
     "section": "shelf",
-    "rating": 9,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"View All Products\""
-      ],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "360x640",
-    "locale": "sw",
-    "reduced": true,
-    "section": "shelf",
-    "rating": 9,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\""
-      ],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "360x640",
-    "locale": "en",
-    "reduced": true,
-    "section": "surfex",
     "rating": 10,
     "findings": {
       "overflow": [],
@@ -106,7 +41,26 @@
     "device": "320x568",
     "locale": "sw",
     "reduced": true,
-    "section": "surfex",
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x640",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
     "rating": 10,
     "findings": {
       "overflow": [],
@@ -142,7 +96,7 @@
   },
   {
     "device": "360x640",
-    "locale": "sw",
+    "locale": "en",
     "reduced": true,
     "section": "surfex",
     "rating": 10,
@@ -163,7 +117,26 @@
     "device": "320x568",
     "locale": "sw",
     "reduced": true,
-    "section": "ordering",
+    "section": "surfex",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x640",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
     "rating": 10,
     "findings": {
       "overflow": [],
@@ -217,10 +190,48 @@
     "errors": 0
   },
   {
+    "device": "320x568",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
     "device": "360x640",
     "locale": "sw",
     "reduced": true,
     "section": "ordering",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "360x640",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
     "rating": 10,
     "findings": {
       "overflow": [],
@@ -275,7 +286,7 @@
   },
   {
     "device": "360x640",
-    "locale": "en",
+    "locale": "sw",
     "reduced": true,
     "section": "closing",
     "rating": 10,
@@ -294,26 +305,7 @@
   },
   {
     "device": "360x640",
-    "locale": "sw",
-    "reduced": true,
-    "section": "closing",
-    "rating": 10,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "320x568",
-    "locale": "sw",
+    "locale": "en",
     "reduced": true,
     "section": "footer",
     "rating": 10,
@@ -350,26 +342,26 @@
     "errors": 0
   },
   {
+    "device": "320x568",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
     "device": "360x640",
-    "locale": "en",
-    "reduced": true,
-    "section": "footer",
-    "rating": 10,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "360x640",
     "locale": "sw",
     "reduced": true,
     "section": "footer",
@@ -389,16 +381,14 @@
   },
   {
     "device": "375x667",
-    "locale": "sw",
+    "locale": "en",
     "reduced": true,
     "section": "shelf",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\""
-      ],
+      "text": [],
       "tap": [],
       "spacing": [],
       "safe": [],
@@ -410,16 +400,14 @@
   },
   {
     "device": "375x667",
-    "locale": "en",
+    "locale": "sw",
     "reduced": true,
     "section": "shelf",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"View All Products\""
-      ],
+      "text": [],
       "tap": [],
       "spacing": [],
       "safe": [],
@@ -434,13 +422,11 @@
     "locale": "sw",
     "reduced": true,
     "section": "shelf",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\""
-      ],
+      "text": [],
       "tap": [],
       "spacing": [],
       "safe": [],
@@ -455,13 +441,11 @@
     "locale": "en",
     "reduced": true,
     "section": "shelf",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"View All Products\""
-      ],
+      "text": [],
       "tap": [],
       "spacing": [],
       "safe": [],
@@ -511,7 +495,7 @@
   },
   {
     "device": "390x844",
-    "locale": "en",
+    "locale": "sw",
     "reduced": true,
     "section": "surfex",
     "rating": 10,
@@ -530,7 +514,7 @@
   },
   {
     "device": "390x844",
-    "locale": "sw",
+    "locale": "en",
     "reduced": true,
     "section": "surfex",
     "rating": 10,
@@ -549,7 +533,7 @@
   },
   {
     "device": "375x667",
-    "locale": "sw",
+    "locale": "en",
     "reduced": true,
     "section": "ordering",
     "rating": 10,
@@ -568,7 +552,7 @@
   },
   {
     "device": "375x667",
-    "locale": "en",
+    "locale": "sw",
     "reduced": true,
     "section": "ordering",
     "rating": 10,
@@ -663,25 +647,6 @@
   },
   {
     "device": "390x844",
-    "locale": "en",
-    "reduced": true,
-    "section": "closing",
-    "rating": 10,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "390x844",
     "locale": "sw",
     "reduced": true,
     "section": "closing",
@@ -703,26 +668,7 @@
     "device": "390x844",
     "locale": "en",
     "reduced": true,
-    "section": "footer",
-    "rating": 10,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "390x844",
-    "locale": "sw",
-    "reduced": true,
-    "section": "footer",
+    "section": "closing",
     "rating": 10,
     "findings": {
       "overflow": [],
@@ -759,6 +705,44 @@
   {
     "device": "375x667",
     "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x844",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x844",
+    "locale": "en",
     "reduced": true,
     "section": "footer",
     "rating": 10,
@@ -780,34 +764,11 @@
     "locale": "en",
     "reduced": true,
     "section": "shelf",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"View All Products\""
-      ],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "430x932",
-    "locale": "en",
-    "reduced": true,
-    "section": "shelf",
-    "rating": 9,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"View All Products\""
-      ],
+      "text": [],
       "tap": [],
       "spacing": [],
       "safe": [],
@@ -822,48 +783,6 @@
     "locale": "sw",
     "reduced": true,
     "section": "shelf",
-    "rating": 9,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\""
-      ],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "430x932",
-    "locale": "sw",
-    "reduced": true,
-    "section": "shelf",
-    "rating": 9,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\""
-      ],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "412x915",
-    "locale": "en",
-    "reduced": true,
-    "section": "surfex",
     "rating": 10,
     "findings": {
       "overflow": [],
@@ -880,6 +799,44 @@
   },
   {
     "device": "430x932",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x932",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x915",
     "locale": "en",
     "reduced": true,
     "section": "surfex",
@@ -918,7 +875,7 @@
   },
   {
     "device": "430x932",
-    "locale": "sw",
+    "locale": "en",
     "reduced": true,
     "section": "surfex",
     "rating": 10,
@@ -937,9 +894,9 @@
   },
   {
     "device": "430x932",
-    "locale": "en",
+    "locale": "sw",
     "reduced": true,
-    "section": "ordering",
+    "section": "surfex",
     "rating": 10,
     "findings": {
       "overflow": [],
@@ -1012,10 +969,10 @@
     "errors": 0
   },
   {
-    "device": "412x915",
+    "device": "430x932",
     "locale": "en",
     "reduced": true,
-    "section": "closing",
+    "section": "ordering",
     "rating": 10,
     "findings": {
       "overflow": [],
@@ -1031,7 +988,7 @@
     "errors": 0
   },
   {
-    "device": "430x932",
+    "device": "412x915",
     "locale": "en",
     "reduced": true,
     "section": "closing",
@@ -1070,7 +1027,7 @@
   },
   {
     "device": "430x932",
-    "locale": "sw",
+    "locale": "en",
     "reduced": true,
     "section": "closing",
     "rating": 10,
@@ -1089,6 +1046,25 @@
   },
   {
     "device": "430x932",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x915",
     "locale": "en",
     "reduced": true,
     "section": "footer",
@@ -1108,7 +1084,7 @@
   },
   {
     "device": "412x915",
-    "locale": "en",
+    "locale": "sw",
     "reduced": true,
     "section": "footer",
     "rating": 10,
@@ -1126,8 +1102,8 @@
     "errors": 0
   },
   {
-    "device": "412x915",
-    "locale": "sw",
+    "device": "430x932",
+    "locale": "en",
     "reduced": true,
     "section": "footer",
     "rating": 10,
@@ -1232,27 +1208,6 @@
       "text": [],
       "tap": [],
       "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "844x390-landscape",
-    "locale": "en",
-    "reduced": true,
-    "section": "surfex",
-    "rating": 9,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [],
-      "tap": [],
-      "spacing": [
-        "gap between text and video -257"
-      ],
       "safe": [],
       "pictures": [],
       "motion": [],
@@ -1282,6 +1237,27 @@
     "errors": 0
   },
   {
+    "device": "844x390-landscape",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [
+        "gap between text and video -257"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
     "device": "768x1024",
     "locale": "en",
     "reduced": true,
@@ -1324,19 +1300,13 @@
     "locale": "sw",
     "reduced": true,
     "section": "ordering",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
       "text": [],
       "tap": [],
-      "spacing": [
-        "five steps squeezed into 138px columns on a tablet",
-        "five steps squeezed into 138px columns on a tablet",
-        "five steps squeezed into 138px columns on a tablet",
-        "five steps squeezed into 138px columns on a tablet",
-        "five steps squeezed into 138px columns on a tablet"
-      ],
+      "spacing": [],
       "safe": [],
       "pictures": [],
       "motion": [],
@@ -1349,19 +1319,13 @@
     "locale": "en",
     "reduced": true,
     "section": "ordering",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
       "text": [],
       "tap": [],
-      "spacing": [
-        "five steps squeezed into 138px columns on a tablet",
-        "five steps squeezed into 138px columns on a tablet",
-        "five steps squeezed into 138px columns on a tablet",
-        "five steps squeezed into 138px columns on a tablet",
-        "five steps squeezed into 138px columns on a tablet"
-      ],
+      "spacing": [],
       "safe": [],
       "pictures": [],
       "motion": [],
@@ -1374,19 +1338,13 @@
     "locale": "en",
     "reduced": true,
     "section": "ordering",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
       "text": [],
       "tap": [],
-      "spacing": [
-        "five steps squeezed into 123px columns on a tablet",
-        "five steps squeezed into 123px columns on a tablet",
-        "five steps squeezed into 123px columns on a tablet",
-        "five steps squeezed into 123px columns on a tablet",
-        "five steps squeezed into 123px columns on a tablet"
-      ],
+      "spacing": [],
       "safe": [],
       "pictures": [],
       "motion": [],
@@ -1399,19 +1357,13 @@
     "locale": "sw",
     "reduced": true,
     "section": "ordering",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
       "text": [],
       "tap": [],
-      "spacing": [
-        "five steps squeezed into 123px columns on a tablet",
-        "five steps squeezed into 123px columns on a tablet",
-        "five steps squeezed into 123px columns on a tablet",
-        "five steps squeezed into 123px columns on a tablet",
-        "five steps squeezed into 123px columns on a tablet"
-      ],
+      "spacing": [],
       "safe": [],
       "pictures": [],
       "motion": [],
@@ -1421,7 +1373,7 @@
   },
   {
     "device": "844x390-landscape",
-    "locale": "en",
+    "locale": "sw",
     "reduced": true,
     "section": "closing",
     "rating": 10,
@@ -1440,7 +1392,7 @@
   },
   {
     "device": "844x390-landscape",
-    "locale": "sw",
+    "locale": "en",
     "reduced": true,
     "section": "closing",
     "rating": 10,
@@ -1591,27 +1543,6 @@
     "errors": 0
   },
   {
-    "device": "320x458-bar",
-    "locale": "en",
-    "reduced": true,
-    "section": "shelf",
-    "rating": 9,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"View All Products\""
-      ],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
     "device": "820x1180",
     "locale": "sw",
     "reduced": true,
@@ -1635,13 +1566,30 @@
     "locale": "sw",
     "reduced": true,
     "section": "shelf",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\""
-      ],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x458-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
       "tap": [],
       "spacing": [],
       "safe": [],
@@ -1654,6 +1602,25 @@
   {
     "device": "820x1180",
     "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1180",
+    "locale": "sw",
     "reduced": true,
     "section": "surfex",
     "rating": 10,
@@ -1690,25 +1657,6 @@
     "errors": 0
   },
   {
-    "device": "820x1180",
-    "locale": "sw",
-    "reduced": true,
-    "section": "surfex",
-    "rating": 10,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
     "device": "320x458-bar",
     "locale": "sw",
     "reduced": true,
@@ -1729,22 +1677,54 @@
   },
   {
     "device": "820x1180",
-    "locale": "en",
+    "locale": "sw",
     "reduced": true,
     "section": "ordering",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
       "text": [],
       "tap": [],
-      "spacing": [
-        "five steps squeezed into 134px columns on a tablet",
-        "five steps squeezed into 134px columns on a tablet",
-        "five steps squeezed into 134px columns on a tablet",
-        "five steps squeezed into 134px columns on a tablet",
-        "five steps squeezed into 134px columns on a tablet"
-      ],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "820x1180",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x458-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
       "safe": [],
       "pictures": [],
       "motion": [],
@@ -1773,69 +1753,6 @@
   },
   {
     "device": "820x1180",
-    "locale": "sw",
-    "reduced": true,
-    "section": "ordering",
-    "rating": 9,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [],
-      "tap": [],
-      "spacing": [
-        "five steps squeezed into 134px columns on a tablet",
-        "five steps squeezed into 134px columns on a tablet",
-        "five steps squeezed into 134px columns on a tablet",
-        "five steps squeezed into 134px columns on a tablet",
-        "five steps squeezed into 134px columns on a tablet"
-      ],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "320x458-bar",
-    "locale": "sw",
-    "reduced": true,
-    "section": "ordering",
-    "rating": 10,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "820x1180",
-    "locale": "en",
-    "reduced": true,
-    "section": "closing",
-    "rating": 10,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "320x458-bar",
     "locale": "en",
     "reduced": true,
     "section": "closing",
@@ -1895,7 +1812,7 @@
     "device": "320x458-bar",
     "locale": "en",
     "reduced": true,
-    "section": "footer",
+    "section": "closing",
     "rating": 10,
     "findings": {
       "overflow": [],
@@ -1968,17 +1885,15 @@
     "errors": 0
   },
   {
-    "device": "360x530-bar",
-    "locale": "sw",
+    "device": "320x458-bar",
+    "locale": "en",
     "reduced": true,
-    "section": "shelf",
-    "rating": 9,
+    "section": "footer",
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\""
-      ],
+      "text": [],
       "tap": [],
       "spacing": [],
       "safe": [],
@@ -1993,13 +1908,11 @@
     "locale": "en",
     "reduced": true,
     "section": "shelf",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"View All Products\""
-      ],
+      "text": [],
       "tap": [],
       "spacing": [],
       "safe": [],
@@ -2010,17 +1923,15 @@
     "errors": 0
   },
   {
-    "device": "375x557-bar",
+    "device": "360x530-bar",
     "locale": "sw",
     "reduced": true,
     "section": "shelf",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\""
-      ],
+      "text": [],
       "tap": [],
       "spacing": [],
       "safe": [],
@@ -2035,13 +1946,30 @@
     "locale": "en",
     "reduced": true,
     "section": "shelf",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"View All Products\""
-      ],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "375x557-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
       "tap": [],
       "spacing": [],
       "safe": [],
@@ -2091,7 +2019,7 @@
   },
   {
     "device": "375x557-bar",
-    "locale": "sw",
+    "locale": "en",
     "reduced": true,
     "section": "surfex",
     "rating": 10,
@@ -2110,7 +2038,7 @@
   },
   {
     "device": "375x557-bar",
-    "locale": "en",
+    "locale": "sw",
     "reduced": true,
     "section": "surfex",
     "rating": 10,
@@ -2205,7 +2133,7 @@
   },
   {
     "device": "360x530-bar",
-    "locale": "sw",
+    "locale": "en",
     "reduced": true,
     "section": "closing",
     "rating": 10,
@@ -2224,7 +2152,7 @@
   },
   {
     "device": "360x530-bar",
-    "locale": "en",
+    "locale": "sw",
     "reduced": true,
     "section": "closing",
     "rating": 10,
@@ -2299,25 +2227,6 @@
     "errors": 0
   },
   {
-    "device": "375x557-bar",
-    "locale": "sw",
-    "reduced": true,
-    "section": "footer",
-    "rating": 10,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
     "device": "360x530-bar",
     "locale": "en",
     "reduced": true,
@@ -2356,94 +2265,10 @@
     "errors": 0
   },
   {
-    "device": "390x734-bar",
-    "locale": "en",
-    "reduced": true,
-    "section": "shelf",
-    "rating": 9,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"View All Products\""
-      ],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "390x734-bar",
+    "device": "375x557-bar",
     "locale": "sw",
     "reduced": true,
-    "section": "shelf",
-    "rating": 9,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\""
-      ],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "412x805-bar",
-    "locale": "en",
-    "reduced": true,
-    "section": "shelf",
-    "rating": 9,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"View All Products\""
-      ],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "412x805-bar",
-    "locale": "sw",
-    "reduced": true,
-    "section": "shelf",
-    "rating": 9,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\""
-      ],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "390x734-bar",
-    "locale": "en",
-    "reduced": true,
-    "section": "surfex",
+    "section": "footer",
     "rating": 10,
     "findings": {
       "overflow": [],
@@ -2460,6 +2285,82 @@
   },
   {
     "device": "412x805-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "412x805-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
     "locale": "en",
     "reduced": true,
     "section": "surfex",
@@ -2516,6 +2417,44 @@
     "errors": 0
   },
   {
+    "device": "412x805-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
     "device": "390x734-bar",
     "locale": "en",
     "reduced": true,
@@ -2554,25 +2493,6 @@
     "errors": 0
   },
   {
-    "device": "390x734-bar",
-    "locale": "sw",
-    "reduced": true,
-    "section": "ordering",
-    "rating": 10,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
     "device": "412x805-bar",
     "locale": "sw",
     "reduced": true,
@@ -2592,7 +2512,7 @@
     "errors": 0
   },
   {
-    "device": "390x734-bar",
+    "device": "412x805-bar",
     "locale": "en",
     "reduced": true,
     "section": "closing",
@@ -2611,8 +2531,8 @@
     "errors": 0
   },
   {
-    "device": "412x805-bar",
-    "locale": "en",
+    "device": "390x734-bar",
+    "locale": "sw",
     "reduced": true,
     "section": "closing",
     "rating": 10,
@@ -2631,7 +2551,7 @@
   },
   {
     "device": "390x734-bar",
-    "locale": "sw",
+    "locale": "en",
     "reduced": true,
     "section": "closing",
     "rating": 10,
@@ -2687,8 +2607,8 @@
     "errors": 0
   },
   {
-    "device": "412x805-bar",
-    "locale": "en",
+    "device": "390x734-bar",
+    "locale": "sw",
     "reduced": true,
     "section": "footer",
     "rating": 10,
@@ -2706,8 +2626,8 @@
     "errors": 0
   },
   {
-    "device": "390x734-bar",
-    "locale": "sw",
+    "device": "412x805-bar",
+    "locale": "en",
     "reduced": true,
     "section": "footer",
     "rating": 10,
@@ -2748,13 +2668,30 @@
     "locale": "en",
     "reduced": true,
     "section": "shelf",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"View All Products\""
-      ],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "430x822-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
       "tap": [],
       "spacing": [],
       "safe": [],
@@ -2784,27 +2721,6 @@
     "errors": 0
   },
   {
-    "device": "430x822-bar",
-    "locale": "sw",
-    "reduced": true,
-    "section": "shelf",
-    "rating": 9,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [
-        "a.loading-link 13px (<14) \"Tazama Bidhaa Zote\""
-      ],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
     "device": "768x914-bar",
     "locale": "sw",
     "reduced": true,
@@ -2942,19 +2858,13 @@
     "locale": "en",
     "reduced": true,
     "section": "ordering",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
       "text": [],
       "tap": [],
-      "spacing": [
-        "five steps squeezed into 123px columns on a tablet",
-        "five steps squeezed into 123px columns on a tablet",
-        "five steps squeezed into 123px columns on a tablet",
-        "five steps squeezed into 123px columns on a tablet",
-        "five steps squeezed into 123px columns on a tablet"
-      ],
+      "spacing": [],
       "safe": [],
       "pictures": [],
       "motion": [],
@@ -2967,19 +2877,13 @@
     "locale": "sw",
     "reduced": true,
     "section": "ordering",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
       "text": [],
       "tap": [],
-      "spacing": [
-        "five steps squeezed into 123px columns on a tablet",
-        "five steps squeezed into 123px columns on a tablet",
-        "five steps squeezed into 123px columns on a tablet",
-        "five steps squeezed into 123px columns on a tablet",
-        "five steps squeezed into 123px columns on a tablet"
-      ],
+      "spacing": [],
       "safe": [],
       "pictures": [],
       "motion": [],
@@ -3083,6 +2987,25 @@
     "errors": 0
   },
   {
+    "device": "430x822-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
     "device": "768x914-bar",
     "locale": "en",
     "reduced": true,
@@ -3103,25 +3026,6 @@
   },
   {
     "device": "768x914-bar",
-    "locale": "sw",
-    "reduced": true,
-    "section": "footer",
-    "rating": 10,
-    "findings": {
-      "overflow": [],
-      "cut": [],
-      "text": [],
-      "tap": [],
-      "spacing": [],
-      "safe": [],
-      "pictures": [],
-      "motion": [],
-      "landscape": []
-    },
-    "errors": 0
-  },
-  {
-    "device": "430x822-bar",
     "locale": "sw",
     "reduced": true,
     "section": "footer",
@@ -3220,19 +3124,13 @@
     "locale": "sw",
     "reduced": true,
     "section": "ordering",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
       "text": [],
       "tap": [],
-      "spacing": [
-        "five steps squeezed into 134px columns on a tablet",
-        "five steps squeezed into 134px columns on a tablet",
-        "five steps squeezed into 134px columns on a tablet",
-        "five steps squeezed into 134px columns on a tablet",
-        "five steps squeezed into 134px columns on a tablet"
-      ],
+      "spacing": [],
       "safe": [],
       "pictures": [],
       "motion": [],
@@ -3245,19 +3143,13 @@
     "locale": "en",
     "reduced": true,
     "section": "ordering",
-    "rating": 9,
+    "rating": 10,
     "findings": {
       "overflow": [],
       "cut": [],
       "text": [],
       "tap": [],
-      "spacing": [
-        "five steps squeezed into 134px columns on a tablet",
-        "five steps squeezed into 134px columns on a tablet",
-        "five steps squeezed into 134px columns on a tablet",
-        "five steps squeezed into 134px columns on a tablet",
-        "five steps squeezed into 134px columns on a tablet"
-      ],
+      "spacing": [],
       "safe": [],
       "pictures": [],
       "motion": [],

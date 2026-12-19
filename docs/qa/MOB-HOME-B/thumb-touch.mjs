@@ -21,10 +21,11 @@ for (const [w, h] of [[390, 844], [320, 568], [844, 390]]) {
   await page.waitForTimeout(400);
   const after = await rail();
   // swipe the cards horizontally
-  const cardBox = await page.evaluate(() => { const r = document.querySelector(".showroom-shelf-card").getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
   await page.evaluate(() => document.querySelector(".showroom-shelf-rail").scrollTo({ left: 0, behavior: "instant" }));
-  await send("touchStart", cardBox.x + 80, cardBox.y);
-  for (let i = 1; i <= 10; i++) { await send("touchMove", cardBox.x + 80 - i * 14, cardBox.y); await new Promise((r) => setTimeout(r, 16)); }
+  await page.waitForTimeout(300);
+  const cardBox = await page.evaluate(() => { const r = document.querySelector(".showroom-shelf-card").getBoundingClientRect(); return { x: r.x + r.width / 2, y: Math.min(innerHeight - 60, Math.max(110, r.y + r.height / 2)) }; });
+  await send("touchStart", cardBox.x + 100, cardBox.y);
+  for (let i = 1; i <= 10; i++) { await send("touchMove", cardBox.x + 100 - i * 22, cardBox.y); await new Promise((r) => setTimeout(r, 16)); }
   await send("touchEnd", 0, 0);
   await page.waitForTimeout(600);
   const swiped = await rail();
