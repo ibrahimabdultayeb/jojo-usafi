@@ -2,7 +2,7 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { useLocale } from "@/lib/i18n/client";
 import RubberSegment from "./RubberSegment";
-import { Spinner } from "./Spinner";
+import { PendingContent } from "./Loader";
 import "./FilterTabs.css";
 
 export function FilterTabs({ items, value, onChange, onReselect, label, busy, locked, className = "" }: {
@@ -33,9 +33,15 @@ export function FilterTabs({ items, value, onChange, onReselect, label, busy, lo
     return () => observer.disconnect();
   }, [value, items]);
 
-  return <div className={`filter-tabs ${className}`} aria-busy={busy || undefined}>
-    <div ref={stripRef} className="filter-tabs-scroll no-scrollbar"><RubberSegment value={value} onChange={onChange} onReselect={onReselect} aria-label={label} pending={busy || locked}
-      items={items.map(item => ({value:item.value,label:<>{item.label}{item.count !== undefined && <span className="filter-count">{item.count}</span>}</>}))}/></div>
-    {busy && <span className="filter-tabs-pending" role="status"><Spinner/><span className="sr-only">{t.common.loading}</span></span>}
+  return <div className={`filter-tabs ${className}`}>
+    <div ref={stripRef} aria-busy={busy || undefined} className="filter-tabs-scroll no-scrollbar"><RubberSegment value={value} onChange={onChange} onReselect={onReselect} aria-label={label} pending={busy || locked}
+      items={items.map(item => ({
+        value: item.value,
+        // RubberSegment renders the same label in the button and its sliding overlay.
+        label: <PendingContent pending={!!busy && item.value === value}>
+          {item.label}{item.count !== undefined && <span className="filter-count">{item.count}</span>}
+        </PendingContent>,
+      }))}/></div>
+    <span className="sr-only" role="status">{busy ? t.common.loading : ""}</span>
   </div>;
 }

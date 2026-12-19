@@ -1,6 +1,6 @@
 "use client";
 
-import { StarBorder } from "@/components/ui/StarBorder";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 
 
@@ -52,6 +52,7 @@ export function TrackOrderView() {
 
   return (
     <div className="shell py-8 md:py-14">
+      <Breadcrumbs label={t.a11y.breadcrumb} links={[{ href: path("/"), label: t.shop.breadcrumbHome }]} current={t.track.title} />
       <div className="mx-auto max-w-2xl">
         <header className="text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-[11px] font-bold tracking-widest text-brand-700 uppercase">
@@ -218,14 +219,14 @@ export function TrackOrderView() {
 function TrackButton({ label, checking }: { label: string; checking: string }) {
   const { pending } = useFormStatus();
   return (
-    <StarBorder
+    <button
       type="submit"
       disabled={pending}
       aria-busy={pending}
-      className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 font-display text-base font-bold text-white shadow-lg transition-colors hover:bg-brand-600 disabled:opacity-60"
+      className="storefront-action flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 font-display text-base font-bold text-white shadow-lg transition-colors hover:bg-brand-600 disabled:opacity-60"
     >
       <PendingContent pending={pending}>{label}<Icon name="arrowRight" className="h-5 w-5" /></PendingContent>
       <span className="sr-only" role="status">{pending ? checking : ""}</span>
-    </StarBorder>
+    </button>
   );
 }

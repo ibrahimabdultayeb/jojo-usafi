@@ -2,7 +2,6 @@
 
 import { useCallback, useId, useRef, useState, type MouseEvent } from "react";
 
-import GlideSelect from "@/components/ui/GlideSelect";
 
 import { PendingContent } from "@/components/ui/Loader";
 import { Spinner } from "@/components/ui/Spinner";
@@ -120,7 +119,17 @@ export function AddToCartButton({ product }: { product: Product }) {
   const quantity = hydrated ? quantityOf(product.sku) : 0;
   const [requested, setRequested] = useState(1);
   const limit = cartQuantityLimit(product);
-  const count = Math.min(requested, limit, PAGE_QUANTITY_CAP);
+  const maxQty = Math.min(limit, PAGE_QUANTITY_CAP);
+  const count = Math.max(1, Math.min(requested, maxQty));
+  // What the customer is typing; null when the box simply shows the committed number.
+  const [draft, setDraft] = useState<string | null>(null);
+  /** Clamp a typed number into 1..max; empty or invalid text goes back to the last good value. */
+  function commitDraft() {
+    if (draft === null) return;
+    const typed = parseInt(draft, 10);
+    if (Number.isFinite(typed)) setRequested(Math.max(1, Math.min(maxQty, typed)));
+    setDraft(null);
+  }
   const stockLimited = limit > 0 && limit < PAGE_QUANTITY_CAP;
   const stockNoteId = useId();
   const brand = useBrand(product.brandId);
@@ -137,23 +146,46 @@ export function AddToCartButton({ product }: { product: Product }) {
 
   const control = quantity === 0 ? (
     <div className="flex flex-wrap items-center gap-3">
-      <div className="flex flex-col gap-1">
-        <GlideSelect
-          ariaLabel={t.product.quantity}
-          className="w-24 [&_.glide-select__trigger]:min-h-14 [&_.glide-select__trigger]:rounded-2xl [&_.glide-select__trigger]:border-slate-400 [&_.glide-select__trigger]:text-base [&_.glide-select__trigger]:font-bold"
-          value={String(count)}
-          disabled={!hydrated || !limit}
-          onChange={value => setRequested(Number(value))}
-          options={Array.from({ length: Math.min(limit, PAGE_QUANTITY_CAP) }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }))}
-          aria-describedby={stockLimited ? `${stockNoteId}` : undefined}
+      <div className="flex h-14 w-40 shrink-0 items-center overflow-hidden rounded-full border border-brand-200 bg-brand-100 focus-within:ring-2 focus-within:ring-brand-600">
+        <button type="button" aria-label={t.product.qtyDecrease} disabled={!hydrated || count <= 1}
+          onClick={() => { setRequested(count - 1); setDraft(null); }}
+          className="flex h-full w-14 shrink-0 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40">
+          <Icon name="minus" className="h-4 w-4" />
+        </button>
+        <input
+          type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off"
+          aria-label={t.product.quantity}
+          aria-describedby={stockLimited ? stockNoteId : undefined}
+          disabled={!hydrated || !maxQty}
+          value={draft ?? String(count)}
+          onChange={event => setDraft(event.target.value.replace(/\D/g, "").slice(0, 3))}
+          onFocus={event => event.target.select()}
+          onBlur={commitDraft}
+          onKeyDown={event => {
+            if (event.key === "Enter") { event.preventDefault(); commitDraft(); }
+            if (event.key === "ArrowUp") { event.preventDefault(); setRequested(Math.min(maxQty, count + 1)); setDraft(null); }
+            if (event.key === "ArrowDown") { event.preventDefault(); setRequested(Math.max(1, count - 1)); setDraft(null); }
+          }}
+          className="h-full min-w-0 flex-1 bg-transparent text-center font-display text-lg font-black text-brand-900 outline-none"
         />
+        <button type="button" aria-label={t.product.qtyIncrease} disabled={!hydrated || count >= maxQty}
+          onClick={() => { setRequested(count + 1); setDraft(null); }}
+          className="flex h-full w-14 shrink-0 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40">
+          <Icon name="plus" className="h-4 w-4" />
+        </button>
       </div>
       <button ref={feedback.focusControl}
         type="button"
-        onClick={event => feedback.change(event, count, () => {
-          add(product.sku, count);
-          setRequested(1);
-        })}
+        onClick={event => {
+          // A number still being typed counts: commit it before adding.
+          const typed = draft === null ? NaN : parseInt(draft, 10);
+          const amount = Number.isFinite(typed) ? Math.max(1, Math.min(maxQty, typed)) : count;
+          setDraft(null);
+          feedback.change(event, amount, () => {
+            add(product.sku, amount);
+            setRequested(1);
+          });
+        }}
         disabled={!hydrated || quantity >= cartQuantityLimit(product)} aria-busy={!hydrated}
         className="instant-action flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full bg-slate-900 px-6 font-display text-base font-bold text-white shadow-lg transition-colors hover:bg-brand-600"
       >

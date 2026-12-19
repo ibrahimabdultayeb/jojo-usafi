@@ -1,6 +1,5 @@
 "use client";
 
-import { StarBorder } from "@/components/ui/StarBorder";
 import { useState } from "react";
 import type { Product } from "@/lib/catalogue/types";
 
@@ -45,7 +44,7 @@ export function CartDrawer() {
             type="button"
             onClick={closeCart}
             aria-label={t.cart.closeCart}
-            className="drawer-close instant-action flex min-h-11 items-center gap-2 font-bold text-slate-900 hover:text-brand-700 focus-visible:text-brand-700"
+            className="drawer-close rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 flex min-h-11 items-center gap-2 font-bold text-slate-900 hover:text-brand-700 focus-visible:text-brand-700"
           >
             {t.header.closeDrawer}
             <Icon name="close" className="size-6" />
@@ -61,13 +60,13 @@ export function CartDrawer() {
               <p className="font-display text-lg font-bold text-slate-900">{t.cart.emptyTitle}</p>
               <p className="mt-1 text-sm font-medium text-slate-500">{t.cart.emptyBody}</p>
             </div>
-            <StarBorder as={Link}
+            <Link
               href={path("/shop")}
               onClick={closeCart}
-              className="mt-2 flex min-h-12 items-center rounded-full bg-slate-900 px-6 font-display text-sm font-bold text-white transition-colors hover:bg-brand-600"
+              className="storefront-action mt-2 flex min-h-12 items-center rounded-full bg-slate-900 px-6 font-display text-sm font-bold text-white transition-colors hover:bg-brand-600"
             >
               {t.cart.startShopping}
-            </StarBorder>
+            </Link>
           </div>
         ) : (
           <ul className="cart-drawer-items min-h-0 flex-1 divide-y divide-slate-100 overflow-y-auto overscroll-contain px-4 sm:px-5">
@@ -159,14 +158,14 @@ export function CartDrawer() {
               <Icon name="truck" className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
               {t.cart.deliveryNote}
             </p>
-            <StarBorder as={Link}
+            <Link
               href={path("/checkout")}
               onClick={closeCart}
-              className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 font-display text-base font-bold text-white shadow-lg transition-colors hover:bg-brand-600"
+              className="storefront-action flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 font-display text-base font-bold text-white shadow-lg transition-colors hover:bg-brand-600"
             >
               {t.cart.checkout}
               <Icon name="arrowRight" className="h-5 w-5" />
-            </StarBorder>
+            </Link>
             <Link
               href={path("/cart")}
               onClick={closeCart}

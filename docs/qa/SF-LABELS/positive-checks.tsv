@@ -1,0 +1,32 @@
+PASS	/en/product/multix-multipurpose-detergent-lemon-fresh-5lt	Price &amp; Size
+PASS	/en/product/multix-multipurpose-detergent-lemon-fresh-5lt	Delivery &amp; Payment
+PASS	/en/product/multix-multipurpose-detergent-lemon-fresh-5lt	Key Benefits
+PASS	/en/product/multix-multipurpose-detergent-lemon-fresh-5lt	How To Use
+PASS	/en/product/multix-multipurpose-detergent-lemon-fresh-5lt	Safety &amp; Storage
+PASS	/en/product/multix-multipurpose-detergent-lemon-fresh-5lt	Goes Well With
+PASS	/en/	Laundry Care
+PASS	/en/	Personal Care
+PASS	/en/	Skip To Content
+FAIL	/en/	Shop By Category
+PASS	/en/shop	Housekeeping
+PASS	/en/shop	Laundry Care
+PASS	/en/shop	Vehicle Care
+PASS	/en/shop	All Products
+PASS	/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt	Bei Na Ukubwa
+PASS	/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt	Usafirishaji Na Malipo
+PASS	/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt	Faida Kuu
+PASS	/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt	Jinsi Ya Kutumia
+PASS	/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt	Usalama Na Uhifadhi
+PASS	/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt	Huenda Pamoja Na
+PASS	/sw/	Usafi Wa Nyumba
+PASS	/sw/	Kujitunza
+PASS	/sw/	Rukia Kwenda Kwenye Maudhui
+FAIL	/sw/	Nunua Kwa Aina
+PASS	/sw/shop?category=housekeeping	Usafi Wa Nyumba
+PASS	/sw/shop?category=housekeeping	Bidhaa Zote
+PASS	/sw/checkout	Taarifa Zako
+PASS	/sw/checkout	Jina Kamili
+PASS	/sw/checkout	Namba Ya Simu
+PASS	/en/checkout	Your Details
+PASS	/en/checkout	Full Name
+PASS	/en/checkout	Phone Number

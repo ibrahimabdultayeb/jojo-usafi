@@ -1,5 +1,6 @@
 "use client";
 
+import { ShopReturnLink } from "@/components/shop/ShopReturn";
 import NextLink, { useLinkStatus } from "next/link";
 import { useLayoutEffect, useId, type ComponentProps } from "react";
 import { createPortal } from "react-dom";
@@ -24,6 +25,7 @@ function NavigationStatus() {
 }
 
 /** Next owns the pending lifecycle; no click timers or sticky local flags. */
-export default function LoadingLink({ children, className = "", ...props }: ComponentProps<typeof NextLink>) {
-  return <NextLink {...props} className={`loading-link ${className}`}>{children}<NavigationStatus /></NextLink>;
+export default function LoadingLink({ children, className = "", returnToShop, ...props }: ComponentProps<typeof NextLink> & { returnToShop?: boolean }) {
+  const Link = returnToShop ? ShopReturnLink : NextLink;
+  return <Link {...props} className={`loading-link ${className}`}>{children}<NavigationStatus /></Link>;
 }

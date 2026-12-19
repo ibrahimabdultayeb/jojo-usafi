@@ -1,4 +1,5 @@
-import { StarBorder } from "@/components/ui/StarBorder";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { ShopResults } from "@/components/shop/ShopReturn";
 import { getSiteContent } from "@/lib/site-content";
 import { SearchMeasured } from "@/lib/analytics/StorefrontEvents";
 import { searchLabel } from "@/lib/analytics/search";
@@ -61,24 +62,14 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
   return (
     <div className="shell py-8 md:py-12">
       {query && <SearchMeasured key={query} term={searchLabel(query)} results={list.length} />}
-      <nav
-        aria-label={t.a11y.breadcrumb}
-        className="mb-5 flex items-center gap-1.5 text-xs font-bold text-slate-600"
-      >
-        <Link href={localePath(locale, "/")} className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700">
-          {t.shop.breadcrumbHome}
-        </Link>
-        <Icon name="chevronRight" className="h-3 w-3" />
-        <Link href={shop} className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700">
-          {t.shop.breadcrumbShop}
-        </Link>
-        {(category || brand || kitchen) && (
-          <>
-            <Icon name="chevronRight" className="h-3 w-3" />
-            <span className="text-slate-700">{heading}</span>
-          </>
-        )}
-      </nav>
+      <Breadcrumbs
+        label={t.a11y.breadcrumb}
+        links={[
+          { href: localePath(locale, "/"), label: t.shop.breadcrumbHome },
+          ...(category || brand || kitchen ? [{ href: shop, label: t.shop.breadcrumbShop }] : []),
+        ]}
+        current={category || brand || kitchen ? heading : t.shop.breadcrumbShop}
+      />
 
       <header className="mb-6">
         <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 md:text-5xl">
@@ -110,7 +101,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
       </h2>
 
       {list.length > 0 ? (
-        <ProductGrid products={list} locale={locale} priorityCount={4} />
+        <ShopResults><ProductGrid products={list} locale={locale} priorityCount={4} /></ShopResults>
       ) : (
         <div className="flex flex-col items-center gap-4 rounded-3xl border border-dashed border-slate-200 px-6 py-16 text-center">
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-slate-600">
@@ -120,12 +111,12 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
             <p className="font-display text-lg font-bold text-slate-900">{t.shop.emptyTitle}</p>
             <p className="mt-1 max-w-sm text-sm font-medium text-slate-500">{t.shop.emptyBody}</p>
           </div>
-          <StarBorder as={Link}
+          <Link
             href={shop}
-            className="flex min-h-12 items-center rounded-full bg-slate-900 px-6 font-display text-sm font-bold text-white transition-colors hover:bg-brand-600"
+            className="storefront-action flex min-h-12 items-center rounded-full bg-slate-900 px-6 font-display text-sm font-bold text-white transition-colors hover:bg-brand-600"
           >
             {t.shop.emptyCta}
-          </StarBorder>
+          </Link>
         </div>
       )}
     </div>
