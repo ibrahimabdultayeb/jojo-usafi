@@ -78,7 +78,7 @@ export function AddToCartControl({ product }: { product: Product }) {
         onClick={event => feedback.change(event, Math.min(quantity + 1, cartQuantityLimit(product)), () => add(product.sku))}
         disabled={!hydrated || atLimit} aria-busy={!hydrated}
         aria-label={fill(t.product.addAria, { name })}
-        className={`instant-action absolute inset-y-0 left-0 flex w-11 items-center justify-center text-white transition-[opacity,background-color] duration-200 hover:bg-brand-600 motion-reduce:transition-none ${open ? "pointer-events-none opacity-0" : "opacity-100"}`}
+        className={`instant-action absolute inset-y-0 left-0 flex w-11 items-center justify-center text-white transition-[opacity,background-color]! duration-200! hover:bg-brand-600 motion-reduce:transition-none! ${open ? "pointer-events-none opacity-0" : "opacity-100"}`}
       >
         {!hydrated ? <Spinner /> : <Icon name="plus" className="h-4 w-4" />}
       </button>
@@ -224,7 +224,7 @@ export function AddToCartButton({ product }: { product: Product }) {
           });
         }}
         disabled={!hydrated || (!inCart && quantity >= limit)} aria-busy={!hydrated}
-        className={`instant-action relative h-14 shrink-0 overflow-hidden rounded-full bg-slate-900 font-display text-base font-bold whitespace-nowrap text-white shadow-lg transition-[width,background-color] ${glide} hover:bg-brand-600`}
+        className={`instant-action relative h-14 shrink-0 overflow-hidden rounded-full bg-slate-900 font-display text-base font-bold whitespace-nowrap text-white shadow-lg transition-[width,background-color,scale]! duration-[380ms]! ease-[cubic-bezier(0.32,0.72,0,1)]! motion-reduce:transition-none! hover:bg-brand-600`}
       >
         <span aria-hidden={inCart} className={`${fade} gap-2 px-3 ${inCart ? "opacity-0" : "opacity-100"}`}>
           <PendingContent pending={!hydrated}><Icon name="cart" className="h-5 w-5 shrink-0" />{t.product.addToCart}</PendingContent>

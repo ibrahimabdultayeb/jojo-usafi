@@ -55,7 +55,25 @@ export function VariantScroll() {
     const top = area.getBoundingClientRect().top + window.scrollY - offset;
     if (window.scrollY <= top + 4) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.hasAttribute("data-showroom-reduced");
-    window.scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" });
+    const target = Math.max(0, top);
+    if (reduced) { window.scrollTo({ top: target, behavior: "auto" }); return; }
+    // Our own eased glide (same speed curve in every browser); any wheel/touch/key press stops it.
+    const from = window.scrollY, distance = target - from;
+    const duration = Math.min(700, Math.max(380, Math.abs(distance) * 0.45));
+    const start = performance.now();
+    let frame = 0, live = true;
+    const stop = () => { live = false; cancelAnimationFrame(frame); cleanup(); };
+    const cleanup = () => ["wheel", "touchstart", "keydown", "mousedown"].forEach(type => window.removeEventListener(type, stop));
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(type => window.addEventListener(type, stop, { passive: true, once: true }));
+    const step = (now: number) => {
+      if (!live) return;
+      const p = Math.min(1, (now - start) / duration);
+      const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      window.scrollTo(0, from + distance * eased);
+      if (p < 1) frame = requestAnimationFrame(step); else cleanup();
+    };
+    frame = requestAnimationFrame(step);
+    return () => { live = false; cancelAnimationFrame(frame); cleanup(); };
   }, []);
   return null;
 }
