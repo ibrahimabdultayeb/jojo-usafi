@@ -13,10 +13,10 @@
 | SF-SHOP — product cards, scroll return, buttons, category loading, breadcrumbs | 3, 17, 18, 20, 21 | Accessibility & Performance | ✅ merged (`ef3c326`); homepage-shelf part of item 3 queued to SF-HOME-A |
 | SF-LABELS — Title Case labels across the website (EN + SW), incl. category titles | 6, 11 | Content & Localisation | sent |
 | SF-ASSETS — new Multix hero cutout; five Shop-by-need pictures | 22, 25 (pictures) | Backend | ✅ merged (`6ca0a00`) |
-| SF-HOME-A — featured products, Surfex video, remove Three moments, ordering progress, remove ordering text | 26, 27, 28, 29, 30 | SEO Researcher | built ✅ (5 commits); queued: (1) item 3 shelf hover + merge main, (2) item 27 on phones/tablets/short laptops (Lead review: was large screens only) |
+| SF-HOME-A — featured products, Surfex video, remove Three moments, ordering progress, remove ordering text | 26, 27, 28, 29, 30 (+ item 3 shelf) | SEO Researcher | ✅ merged (`a628075`) incl. item 3 shelf hover; item 27 small-screen rework running |
 | SF-HOME-B — Shop-by-need colours and scroll-driven tilt carousel | 24, 25 | QA | ✅ merged (`c132273`): SF-ASSETS pictures + palette, contrast 12.9–14.0:1 |
 | SF-HERO — hero product buttons | 23 (+ item 11 browser check) | Frontend | ✅ merged (`6e7449b`) |
-| SF-VERIFY — independent check of all 30 items on the combined build | 1–30 | to assign after merges | waiting |
+| SF-VERIFY — independent check of all 30 items on the combined build | 1–30 | Backend (built only the pictures) | running (item 27 rechecked after its rework) |
 
 ## Item tracker
 
@@ -24,7 +24,7 @@
 |---|---|---|---|---|---|---|
 | 1 | Animate product-page dropdowns | SF-PDP | ✅ merged | ✅ rechecked after merge | | |
 | 2 | Product-page quantity stepper (type, − left, + right) | SF-PDP | ✅ merged | ✅ rechecked after merge | | |
-| 3 | Product cards: keep glow, no lift | SF-SHOP | ✅ shop + related merged; homepage shelf queued (SF-HOME-A) | ✅ shop part | | |
+| 3 | Product cards: keep glow, no lift | SF-SHOP | ✅ merged (shop, related, homepage shelf) | ✅ shop + shelf rechecked | | |
 | 4 | Less space between brand and product name | SF-PDP | ✅ merged | ✅ rechecked after merge | | |
 | 5 | Image bottom aligns with Delivery & Payment card | SF-PDP | ✅ merged (frame follows info column; thumbs below) | ✅ 5 product types × 4 widths × EN/SW; Lead viewed | | |
 | 6 | Title Case labels site-wide | SF-LABELS | ✅ merged (~340 labels EN+SW, guard test) | ✅ pass 2 scan | | |
@@ -47,11 +47,11 @@
 | 23 | Hero: circular buttons that grow to "View Product" | SF-HERO | ✅ merged | ✅ two passes + post-merge recheck EN/SW; Lead viewed hover frame | | |
 | 24 | Shop by need: better colour scheme | SF-HOME-B | ✅ merged (blue, yellow, lavender, mint, pink) | ✅ two bilingual passes | | |
 | 25 | Shop by need: five pictured cards, scroll-driven tilt carousel | SF-HOME-B + SF-ASSETS | ✅ merged (pictures + scroll-driven tilt, arrows, bars) | ✅ two bilingual passes; Lead viewed tilt frames | | |
-| 26 | Featured products: pinned horizontal scroll | SF-HOME-A | ✅ built (merge pending) | ✅ recheck PASS | | |
+| 26 | Featured products: pinned horizontal scroll | SF-HOME-A | ✅ merged | ✅ recheck PASS | | |
 | 27 | Surfex: bigger video, expand, centred text, hold | SF-HOME-A | ⚠️ built for large screens only — rework queued | | | |
-| 28 | Remove "Three moments from an order" | SF-HOME-A | ✅ built (merge pending) | ✅ recheck PASS | | |
-| 29 | Ordering progress: start visible, finish earlier | SF-HOME-A | ✅ built (merge pending) | ✅ recheck PASS | | |
-| 30 | Remove "No account or card details needed…" | SF-HOME-A | ✅ built (merge pending) | ✅ recheck PASS | | |
+| 28 | Remove "Three moments from an order" | SF-HOME-A | ✅ merged | ✅ recheck PASS | | |
+| 29 | Ordering progress: start visible, finish earlier | SF-HOME-A | ✅ merged | ✅ recheck PASS | | |
+| 30 | Remove "No account or card details needed…" | SF-HOME-A | ✅ merged | ✅ recheck PASS | | |
 
 ## Notes and decisions
 - **Title Case rule** (items 6, 11): the same rule as the admin (`src/lib/admin/page-title.ts`) — capitalise every word of a label in English and Kiswahili; keep units, acronyms and brand casing (5L, TSh, EcoPlus). Sentences, help text, messages and product content stay sentence case.
