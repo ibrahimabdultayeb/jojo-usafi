@@ -500,6 +500,8 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                 </p>
               </div>
 
+            </div>
+            <div className={`mt-4 space-y-4 lg:hidden ${bodyHide(1)}`}>
               <div className="rounded-2xl bg-slate-50 p-3 lg:hidden">
                 <label className="flex min-h-11 items-start gap-3 text-base font-bold text-slate-900">
                   <input type="checkbox" checked={remember} onChange={(event) => toggleRemember(event.target.checked)} disabled={placingOrder}
@@ -586,9 +588,9 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                     earlier={t.checkout.timeEarlier} later={t.checkout.timeLater} /></div>
                   {notesTooLong && <p className="mt-2 text-sm text-slate-700">{t.checkout.shortenNotes}</p>}
                 </div>
-                {continueButton(2)}
               </div>
             )}
+            <div className={`mt-4 lg:hidden ${bodyHide(2)}`}>{continueButton(2)}</div>
           </section>
 
           {/* ---------------------------------------------------- payment */}

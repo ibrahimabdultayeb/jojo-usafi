@@ -1,0 +1,52 @@
+[
+ {
+  "name": "track JU-000006 en prefilled from link",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "track JU-000006 en lookup works",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "track JU-000006 en offers saved order",
+  "pass": true,
+  "info": "{\"text\":\"Check Order JU-000006\",\"h\":56,\"forget\":true,\"sideways\":false}"
+ },
+ {
+  "name": "track JU-000006 en one-tap check runs",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "track JU-000006 en forgetting clears it",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "track JU-000007 sw prefilled from link",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "track JU-000007 sw lookup works",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "track JU-000007 sw offers saved order",
+  "pass": true,
+  "info": "{\"text\":\"Angalia Agizo JU-000007\",\"h\":56,\"forget\":true,\"sideways\":false}"
+ },
+ {
+  "name": "track JU-000007 sw one-tap check runs",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "track JU-000007 sw forgetting clears it",
+  "pass": true,
+  "info": ""
+ }
+]

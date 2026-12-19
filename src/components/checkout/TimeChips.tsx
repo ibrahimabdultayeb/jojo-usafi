@@ -10,7 +10,7 @@ export function TimeChips({ value, onChange, empty, label, disabled }: {
   label: string;
   disabled: boolean;
 }) {
-  const options = ["", ...deliverySlots];
+  const options = ["", ...deliverySlots.filter(Boolean)];
   return (
     <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2 lg:hidden">
       {options.map((slot) => {
