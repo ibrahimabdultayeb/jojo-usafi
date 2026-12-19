@@ -618,6 +618,8 @@ export const en = {
     originalPrice: "Original Price",
     quantity: "Quantity",
     onlyLeft: "Only {count} left",
+    qtyDecrease: "Decrease Quantity",
+    qtyIncrease: "Increase Quantity",
     chooseSize: "Choose A Size",
     itemCode: "Item Code",
     packSize: "Pack Size",

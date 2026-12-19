@@ -36,7 +36,7 @@ export async function ProductCard({ product, locale, priority = false }: Product
   });
 
   return (
-    <article className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-300/80 bg-slate-50 shadow-[0_1px_2px_rgb(15_23_42/0.06),0_6px_16px_-4px_rgb(15_23_42/0.10),0_18px_36px_-12px_rgb(15_23_42/0.12)] motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:hover:-translate-y-1 hover:border-brand-300 hover:shadow-[0_2px_4px_rgb(15_23_42/0.06),0_12px_24px_-6px_rgb(15_23_42/0.14),0_28px_48px_-14px_rgb(15_23_42/0.18)]">
+    <article className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-300/80 bg-slate-50 shadow-[0_1px_2px_rgb(15_23_42/0.06),0_6px_16px_-4px_rgb(15_23_42/0.10),0_18px_36px_-12px_rgb(15_23_42/0.12)] motion-safe:transition-[border-color,box-shadow] motion-safe:duration-300 hover:border-brand-300 hover:shadow-[0_2px_4px_rgb(15_23_42/0.06),0_12px_24px_-6px_rgb(15_23_42/0.14),0_28px_48px_-14px_rgb(15_23_42/0.18)]">
       <div className="pointer-events-none absolute left-3 top-3 z-10 flex max-w-[calc(100%-1.5rem)] items-start whitespace-nowrap sm:left-4 sm:top-4">
         {badge ? (
           <span

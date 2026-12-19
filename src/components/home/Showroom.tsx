@@ -11,6 +11,7 @@ import type { Catalogue, Product } from "@/lib/catalogue/types";
 import { formatPrice } from "@/lib/format";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import type { SiteContent } from "@/lib/site-content";
+import { NeedCarousel } from "./NeedCarousel";
 import { showroomCopy } from "./showroom-copy";
 
 const showroomProducts = [
@@ -30,11 +31,11 @@ const brandLogos = [
 ] as const;
 
 const needTiles = [
-  { slug: "laundry-care", theme: "laundry", label: "Ozone · Tashu", images: ["ozone-15l", "tashu-15l"] },
-  { slug: null, theme: "kitchen", label: "Chap Chap · Multix", images: ["chap-chap-750ml"] },
-  { slug: "washroom-and-surface-care", theme: "washroom", label: "Quack · Zero Stain", images: ["quack-750ml"] },
-  { slug: "housekeeping", theme: "housekeeping", label: "Multix · Flax", images: ["multix-5l"] },
-  { slug: "personal-care", theme: "personal", label: "Softi · Bubbles", images: ["softi-500ml"] },
+  { slug: "laundry-care", theme: "laundry", label: "Ozone · Tashu" },
+  { slug: null, theme: "kitchen", label: "Chap Chap · Multix" },
+  { slug: "washroom-and-surface-care", theme: "washroom", label: "Quack · Zero Stain" },
+  { slug: "housekeeping", theme: "housekeeping", label: "Multix · Flax" },
+  { slug: "personal-care", theme: "personal", label: "Softi · Bubbles" },
 ] as const;
 
 export function showroomAsset(name: string) {
@@ -130,11 +131,6 @@ export function BrandMarquee({ locale, brands }: { locale: Locale; brands: Catal
       src: showroomAsset(slug), href: `${localePath(locale, "/shop")}?brand=${slug}` }))} />;
 }
 
-function NeedTileCta({ label }: { label: string }) {
-  const lastWord = label.lastIndexOf(" ") + 1;
-  return <span className="showroom-tile-link">{label.slice(0, lastWord)}<span className="showroom-tile-link-tail">{label.slice(lastWord)}<Icon name="arrowRight" /></span></span>;
-}
-
 export function ShopByNeed({ locale, categories, order, kitchenAvailable = true }: {
   locale: Locale;
   categories: Catalogue["categories"];
@@ -153,35 +149,39 @@ export function ShopByNeed({ locale, categories, order, kitchenAvailable = true 
     .filter((tile) => tile.slug === null ? kitchenAvailable : !!tile.category);
   const visible = orderCategories(available, tile => tile.slug ?? "kitchen", order);
 
+  if (!visible.length) {
+    return (
+      <section className="showroom-needs" id="shop-by-need" aria-labelledby="showroom-needs-title">
+        <div className="showroom-wrap need-pin">
+          <h2 id="showroom-needs-title">{copy.needs}</h2>
+          <Link className="showroom-text-link" href={shop}>{copy.shopAll}<Icon name="arrowRight" /></Link>
+        </div>
+      </section>
+    );
+  }
   return (
-    <section className="showroom-needs" id="shop-by-need" aria-labelledby="showroom-needs-title">
-      <div className="showroom-wrap showroom-needs-layout">
-        <div className="showroom-needs-intro">
-          <ShowroomLabel>{copy.needs}</ShowroomLabel>
-          <h2 id="showroom-needs-title">{copy.needsTitle[0]}<br />{copy.needsTitle[1]}</h2>
-          <p>{copy.needsBody}</p>
-          <div className="showroom-needs-count"><strong>{visible.length}</strong><span>{copy.shoppingPaths}</span></div>
-        </div>
-        <div className="showroom-need-tiles">
-          {visible.map(({ slug, theme, label, images, index, category }, number) => (
-            <Link className={`showroom-need-tile showroom-need-${theme}`} key={theme}
-              href={slug ? `${shop}?category=${slug}` : `${shop}?need=kitchen`}>
-              <div className="showroom-tile-copy">
-                <span>{String(number + 1).padStart(2, "0")} · {category ? categoryLabel(category, locale) : copy.categories[1][0]}</span>
-                <h3>{copy.categories[index][1]}</h3>
-                <p>{label}</p>
-              </div>
-              <NeedTileCta label={copy.categories[index][2]} />
-              <div className="showroom-tile-art" aria-hidden="true">
-                {images.map((image) => (
-                  <Image src={showroomAsset(image)} alt="" key={image} width={155} height={224} />
-                ))}
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
+    <NeedCarousel locale={locale} labels={visible.map(({ index }) => copy.categories[index][0])}
+      intro={<>
+        <ShowroomLabel>{copy.needs}</ShowroomLabel>
+        <h2 id="showroom-needs-title">{copy.needsTitle[0]}{" "}<br />{copy.needsTitle[1]}</h2>
+        <p>{copy.needsBody}</p>
+      </>}>
+      {visible.map(({ slug, theme, label, index, category }) => (
+        <Link key={theme} className={`need-card need-${theme}`}
+          href={slug ? `${shop}?category=${slug}` : `${shop}?need=kitchen`}>
+          <div className="need-copy">
+            <span>{category ? categoryLabel(category, locale) : copy.categories[1][0]}</span>
+            <h3>{copy.categories[index][1]}</h3>
+            <p>{label}</p>
+            <span className="need-cta">{copy.categories[index][2]}<Icon name="arrowRight" /></span>
+          </div>
+          <picture className="need-picture">
+            <source media="(max-width: 767px)" srcSet={showroomAsset(`needs/${theme}-720`)} />
+            <Image src={showroomAsset(`needs/${theme}`)} alt="" width={1440} height={847} unoptimized />
+          </picture>
+        </Link>
+      ))}
+    </NeedCarousel>
   );
 }
 

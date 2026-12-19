@@ -39,11 +39,31 @@ const common = {
   "@/lib/i18n": { getDictionary, localePath },
   "./showroom-copy": { showroomCopy },
 };
+const carousel = loadSource("src/components/home/NeedCarousel.tsx", {
+  ...common, "./need-carousel.css": {},
+  "@/components/layout/ShowroomMotion": { useShowroomMotion: () => ({ reduced: true }) },
+});
+const { needIndex } = carousel as unknown as typeof import("@/components/home/NeedCarousel");
+
+describe("Shop by Need scroll stops", () => {
+  it("advances at the midpoint and clamps before entry and after release", () => {
+    expect([-1, 0, 0.124, 0.125, 0.25, 0.5, 0.75, 0.875, 1, 2].map(p => needIndex(p, 5)))
+      .toEqual([0, 0, 0, 1, 1, 2, 3, 4, 4, 4]);
+  });
+
+  it("uses the published category count", () => {
+    expect([0, 0.5, 1].map(p => needIndex(p, 3))).toEqual([0, 1, 2]);
+    expect(needIndex(1, 1)).toBe(0);
+    expect(needIndex(1, 0)).toBe(0);
+  });
+});
+
 const showroom = loadSource("src/components/home/Showroom.tsx", {
   ...common,
   "@/components/ui/ArrowSwap": loadSource("src/components/ui/ArrowSwap.tsx", {
     "./ArrowSwap.module.css": { default: { arrow: "arrow" } },
   }),
+  "./NeedCarousel": carousel,
   "./LogoLoop": { LogoLoop: () => React.createElement("section", { className: "showroom-brands" }) },
 });
 const shelf = loadSource("src/components/home/FeaturedShelf.tsx", {
@@ -157,6 +177,10 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
         ...common,
         "@/components/product/ProductGrid": { ProductGrid: () => React.createElement("div", { "data-testid": "products" }) },
         "@/components/shop/ShopControls": controls(),
+        "@/components/shop/ShopReturn": { ShopResults: leaf("div") },
+        "@/components/ui/Breadcrumbs": loadSource("src/components/ui/Breadcrumbs.tsx", {
+          react: React, "./LoadingLink": { default: leaf("a") }, "./Icon": { Icon: () => null },
+        }),
         "@/lib/catalogue/collections": { hasKitchenCollection, kitchenProducts },
         "@/lib/catalogue/queries": {
           getCatalogue: async () => catalogue,
