@@ -52,6 +52,15 @@
 | 28 | Remove "Three moments from an order" | SF-HOME-A | ✅ merged | ✅ recheck PASS | ✅ PASS (SF-VERIFY) | ✅ verifier evidence reviewed |
 | 29 | Ordering progress: start visible, finish earlier | SF-HOME-A | ✅ merged | ✅ recheck PASS | ✅ PASS on independent recheck (0% at first visibility → 100% at the band) | ✅ 374/374 measurements true |
 | 30 | Remove "No account or card details needed…" | SF-HOME-A | ✅ merged | ✅ recheck PASS | ✅ PASS (SF-VERIFY) | ✅ verifier evidence reviewed |
+## Owner feedback round 2 — after seeing the live site (19 Dec)
+
+| Package | Owner's words | Worker | Status |
+|---|---|---|---|
+| OWNER-R2-A | "revert these sections to what it was before, the curated shelf, just update it so that it has a nice proper scroll bar" — Featured products shelf and Surfex back to the pre-audit versions (undo items 26 and 27); shelf gets a nicely designed visible scrollbar; keep item 3 (no lift), 28, 29, 30 and Title Case text | SEO Researcher | sent |
+| OWNER-R2-B | "what if it was full screen and the text would sit on the left with the mockups on the right and it switches. use a better colour scheme please that matches the theme" — Shop by need as a full-screen scroll-switching showcase, navy/blue theme palette | QA | sent |
+
+Plan: both are checked by their workers, then independently, then by the Lead, then released (Owner prefers going live directly).
+
 ## Notes and decisions
 - **Title Case rule** (items 6, 11): the same rule as the admin (`src/lib/admin/page-title.ts`) — capitalise every word of a label in English and Kiswahili; keep units, acronyms and brand casing (5L, TSh, EcoPlus). Sentences, help text, messages and product content stay sentence case.
 - **Start shopping animation** (item 18): the animated border stays only on the homepage hero "Start Shopping" button.
