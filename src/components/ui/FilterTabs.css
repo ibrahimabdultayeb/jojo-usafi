@@ -11,8 +11,13 @@
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--tabs-fade-l), #000 calc(100% - var(--tabs-fade-r)), transparent 100%);
     mask-image: linear-gradient(to right, transparent 0, #000 var(--tabs-fade-l), #000 calc(100% - var(--tabs-fade-r)), transparent 100%); }
 }
-.shop-filter-tabs { display:flex; align-items:center; gap:12px; padding-right:20px; }
+.shop-filter-tabs { display:flex; align-items:center; }
 .shop-filter-tabs .filter-tabs-scroll { min-width:0; }
-.filter-tabs-pending { position:absolute; right:0; display:grid; place-items:center; width:16px; color:var(--showroom-blue); }
+.shop-filter-tabs .rubber-segment__item { opacity:1; }
+@media (prefers-reduced-motion:no-preference) {
+  .shop-filter-tabs .pending-content-label { transition:opacity 120ms ease; }
+  .shop-filter-tabs .pending-content-indicator { animation:filter-loader-enter 120ms ease; }
+}
+@keyframes filter-loader-enter { from { opacity:0; } to { opacity:1; } }
 .shop-filter-tabs .rubber-segment[aria-disabled=true] { opacity:1; }
 .filter-tabs-scroll:focus-within { mask-image:none; }
