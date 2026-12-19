@@ -65,7 +65,7 @@
 
 | SF-VERIFY-R2 | independent check of R2-A/B/C/D + regression of audit items on the combined build | Backend | ✅ done (`249eb76`): 15 PASS, 2 FAIL → Lead ruling: R2-A Surfex sticky stage = faithful revert (cd16185 has the same sticky rule; "no pinning" was a Lead brief error) → PASS; R2-D reduced-motion blank frame → fix sent to Design Critic, then recheck |
 
-**Round 2 LIVE** (Owner: "JUST PUSH WHAT YOU CAN RIGHT NOW AND THEN POST THE NEXT UPDATE TOO"): `dpl_HFZQk7ca7EPWfgSLwiXxm5YWbbC6`, commit `7aa1561` — R2-A, R2-B, R2-C, R2-D live; live homepage checked (Shop By Need + Curated Shelf present, Why Jojo and Surfex expand gone). Next update: R2-D reduced-motion blank-frame fix, released as soon as it is merged and checked.
+**Round 2 LIVE** (Owner: "JUST PUSH WHAT YOU CAN RIGHT NOW AND THEN POST THE NEXT UPDATE TOO"): `dpl_HFZQk7ca7EPWfgSLwiXxm5YWbbC6`, commit `7aa1561` — R2-A, R2-B, R2-C, R2-D live; live homepage checked (Shop By Need + Curated Shelf present, Why Jojo and Surfex expand gone). Next update LIVE: R2-D reduced-motion blank-frame fix via `dpl_Eybr7mn2AWh72Trh9kCuojwRBPZ1` (commit `5617ea6`); product page 200 on the new build; independent after-release recheck running.
 
 Plan: all are checked by their workers, then independently, then by the Lead, then released (Owner prefers going live directly).
 
