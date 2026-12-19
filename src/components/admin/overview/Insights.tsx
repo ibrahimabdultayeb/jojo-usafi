@@ -1,3 +1,4 @@
+import { formatPeriod } from "@/lib/admin/format";
 import Link from "@/components/ui/LoadingLink";
 import type { DashboardDay, DashboardSummary } from "@/lib/admin/dashboard";
 import { alignDays, formatStageTime, trendSeries } from "@/lib/admin/dashboard-trend";
@@ -12,9 +13,7 @@ type Band = { range: OverviewRange; locale: Locale };
 
 // Format once on the server. Browser ICU versions can disagree on range spacing.
 export function periodLabel(range: OverviewRange, locale: Locale) {
-  return new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB", {
-    month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
-  }).formatRange(new Date(range.start), new Date(range.end));
+  return formatPeriod(range.start, range.end, locale);
 }
 
 export async function Trend({ range, locale, role, days, previous }: Band & {

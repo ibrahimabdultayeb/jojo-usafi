@@ -3,7 +3,8 @@ import { journeyPath } from "@/lib/admin/journey";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import Link from "@/components/ui/LoadingLink";
 import { AdminPage } from "@/components/admin/AdminShell";
-import { Badge, Card, SectionTitle, StatTile } from "@/components/admin/ui";
+import { getDictionary } from "@/lib/i18n";
+import { Badge, Card, SectionTitle } from "@/components/admin/ui";
 import { Icon } from "@/components/ui/Icon";
 import { formatTsh } from "@/lib/admin/format";
 import { can } from "@/lib/admin/permissions";
@@ -15,19 +16,9 @@ export const metadata = { title: "Reports" };
 /** Reads orders and stock as the caller. Never prerendered. */
 export const dynamic = "force-dynamic";
 
-/**
- * Reports.
- *
- * Eight numbers and three short lists, all computed on the server. No chart
- * library: every figure here is one line of text, and a sparkline would cost
- * more kilobytes than the entire screen.
- *
- * The order is the order a person asks in — what did we take today, how is the
- * week going, where are the orders now, what is selling, what is running out,
- * what still has no photograph. The last of those is the largest piece of
- * catalogue work left before launch, which is why it is on this screen at all.
- */
-export default async function AdminReportsPage() {
+export default async function AdminReportsPage({ searchParams }: {
+  searchParams: Promise<{lang?: string}>;
+}) {
   const staff = await currentStaff();
   const role = staff?.role ?? "order_staff";
 
@@ -46,47 +37,49 @@ export default async function AdminReportsPage() {
   }
 
   const [reports, media] = await Promise.all([getReports(), getMediaReport()]);
-  const { today, week, month, endings, payment } = reports;
+  const { today, week, month, ninetyDays, endings, payment } = reports;
+  const sw = (await searchParams).lang === "sw";
+  const { journey: t, adminOverview: copy } = getDictionary(sw ? "sw" : "en");
+  const periods = [
+    [copy.ranges.today, today], [copy.ranges["7d"], week], [copy.ranges["30d"], month],
+    [sw ? "Siku 90" : "90 days", ninetyDays],
+  ] as const;
 
   return (
     <AdminPage
       title="Reports"
-      action={<NextLink className="admin-back" href={journeyPath}>Website Journey →</NextLink>}
-      subtitle="Everything here counts completed orders only — money the shop actually took."
+      action={<NextLink className="admin-back" href={journeyPath + (sw ? "?lang=sw" : "")}>{t.title} →</NextLink>}
+      subtitle={sw ? "Vipindi vinajumuisha leo · Afrika Mashariki (UTC+3)" : "Rolling periods include today · Dar es Salaam (UTC+3)"}
       back={{ href: "/admin/more", label: "More" }}
     >
-      {reports.neverSoldAnything && (
-        <Card className="mb-5 border-amber-200 bg-amber-50 p-4">
-          <p className="text-sm font-bold text-amber-900">No order has been completed yet</p>
-          <p className="mt-1 text-sm font-medium text-amber-800">
-            Every figure below is a real zero rather than a missing number. They start moving with
-            the first completed order.
-          </p>
-        </Card>
-      )}
-
-      <SectionTitle>Today</SectionTitle>
-      <div className="mb-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-        <StatTile label="Sales" value={formatTsh(today.salesTzs)} sub="Completed today" />
-        <StatTile label="Orders" value={String(today.orders)} sub="Placed today" />
-        <StatTile label="Average order" value={formatTsh(today.averageTzs)} sub="Per completed order" />
-      </div>
-
-      <SectionTitle>The last seven days</SectionTitle>
-      <div className="mb-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-        <StatTile label="Sales" value={formatTsh(week.salesTzs)} sub="Completed" />
-        <StatTile label="Orders" value={String(week.orders)} sub="Placed" />
-        <StatTile label="Average order" value={formatTsh(week.averageTzs)} />
-      </div>
-
-      <SectionTitle>The last thirty days</SectionTitle>
-      <div className="mb-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-        <StatTile label="Sales" value={formatTsh(month.salesTzs)} sub="Completed" />
-        <StatTile label="Orders" value={String(month.orders)} sub="Placed" />
-        <StatTile label="Average order" value={formatTsh(month.averageTzs)} />
-      </div>
-
-      <SectionTitle>How orders have ended</SectionTitle>
+      <details className="mb-4 text-sm text-[var(--admin-secondary)]">
+        <summary className="cursor-pointer font-bold text-[var(--admin-blue)]">{t.definitions}</summary>
+        <p className="mt-2 max-w-prose">{t.salesDef}</p>
+      </details>
+      {periods.map(([label, period]) => (
+        <section key={label} className="mb-5">
+          <SectionTitle>{label}</SectionTitle>
+          {period ? <Card className="p-4">
+            <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+              {[
+                [copy.revenue, t.paymentBasis, formatTsh(period.revenueTzs)],
+                [t.sales, t.completionBasis, formatTsh(period.productSalesTzs)],
+                [t.placement, t.placementBasis, String(period.orders)],
+                [t.completed, t.completionBasis, String(period.completed)],
+                [t.average, t.completionBasis, period.averageTzs == null ? "—" : formatTsh(period.averageTzs)],
+              ].map(([metric, basis, value]) => (
+                <div key={metric} className="flex items-center justify-between gap-2 sm:flex-col sm:items-start">
+                  <dt className="text-sm font-semibold text-[var(--admin-secondary)]">
+                    {metric}<span className="block text-xs font-normal text-[var(--admin-muted)]">{basis}</span>
+                  </dt>
+                  <dd className="shrink-0 font-display text-base font-bold tabular-nums text-[var(--admin-ink)]">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Card> : <p role="status">{copy.error} <a className="underline" href={sw ? "?lang=sw" : "?"}>{copy.retry}</a></p>}
+        </section>
+      ))}
+      <SectionTitle>Order status · All time</SectionTitle>
       <Card className="mb-5 divide-y divide-slate-100">
         <Row label="Completed" value={endings.completed} tone="good" />
         <Row label="Still being worked on" value={endings.open} tone="neutral" />
@@ -94,7 +87,7 @@ export default async function AdminReportsPage() {
         <Row label="Delivery failed" value={endings.deliveryFailed} tone="bad" />
       </Card>
 
-      <SectionTitle>How people paid</SectionTitle>
+      <SectionTitle>Payment methods · Completed orders, all time</SectionTitle>
       <Card className="mb-5 divide-y divide-slate-100">
         <Row label="Cash on delivery" value={payment.cash} tone="neutral" />
         <Row label="Paid digitally" value={payment.digital} tone="neutral" />
@@ -103,7 +96,7 @@ export default async function AdminReportsPage() {
         )}
       </Card>
 
-      <SectionTitle>What is selling</SectionTitle>
+      <SectionTitle>Completed items · All time, before discounts</SectionTitle>
       <Card className="mb-5">
         {reports.topProducts.length === 0 ? (
           <p className="p-4 text-sm font-medium text-slate-500">

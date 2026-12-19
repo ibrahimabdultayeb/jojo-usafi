@@ -1,36 +1,19 @@
 import { allRows } from "@/lib/admin/pagination";
 import "server-only";
-import { shopDayStart } from "./format";
+import { parseOverviewRange, shopDate } from "./dashboard-range";
+import { getDashboardSummary } from "./dashboard";
+import { getAnalyticsOverview } from "./analytics";
 
 import { getServerSupabase } from "@/lib/supabase/server";
 
-/**
- * The numbers a person running this shop actually asks for.
- *
- * Deliberately small. The temptation with a reports screen is to build the
- * analytics product first and find out later which two figures anybody looks
- * at; this is the two figures. Sales today, sales this week and month, how many
- * orders and what they averaged, how the endings split, what is selling, and
- * what is about to run out.
- *
- * NO CHART LIBRARY. Every number here is one line of text, and a sparkline
- * would cost more kilobytes than the whole screen. If a trend is ever genuinely
- * needed, that is the point to reconsider — not before.
- *
- * READ THROUGH THE CALLER'S OWN SESSION, so Row Level Security answers. An
- * Order staff account has no `analytics.view` in the matrix and never reaches
- * the screen; if it somehow did, the database would return what an Order staff
- * account may see rather than the shop's revenue.
- *
- * AGGREGATED, NOT ITEMISED. Nothing here returns a customer's name, phone or
- * address. The top-selling list is SKUs and quantities. A reports screen is not
- * a reason to put the customer list somewhere new.
- */
-
+/** Use the same two staff-only aggregates as Overview. Never derive sales
+ * or an average from receipts, which include fees and prepayments. */
 export interface MoneyWindow {
   readonly orders: number;
-  readonly salesTzs: number;
-  readonly averageTzs: number;
+  readonly completed: number;
+  readonly revenueTzs: number;
+  readonly productSalesTzs: number;
+  readonly averageTzs: number | null;
 }
 
 export interface TopProduct {
@@ -47,9 +30,10 @@ export interface StockWarning {
 }
 
 export interface Reports {
-  readonly today: MoneyWindow;
-  readonly week: MoneyWindow;
-  readonly month: MoneyWindow;
+  readonly today: MoneyWindow | null;
+  readonly week: MoneyWindow | null;
+  readonly month: MoneyWindow | null;
+  readonly ninetyDays: MoneyWindow | null;
   /** Every order ever placed, by how it ended. */
   readonly endings: {
     readonly completed: number;
@@ -57,7 +41,7 @@ export interface Reports {
     readonly deliveryFailed: number;
     readonly open: number;
   };
-  /** What was actually collected, across completed orders. */
+  /** All-time completed order counts by payment method. */
   readonly payment: { readonly cash: number; readonly digital: number; readonly unrecorded: number };
   readonly topProducts: readonly TopProduct[];
   readonly outOfStock: readonly StockWarning[];
@@ -66,64 +50,45 @@ export interface Reports {
   readonly neverSoldAnything: boolean;
 }
 
-const EMPTY_WINDOW: MoneyWindow = { orders: 0, salesTzs: 0, averageTzs: 0 };
-
-/** Midnight this morning, in the shop's own day rather than in UTC. */
-function startOfToday(): Date {
-  return new Date(shopDayStart(new Date()));
-}
-
-function windowFrom(rows: { total_tzs: number; state: string; placed_at: string; paid_at: string | null; payment_status: string }[], from: Date): MoneyWindow {
-  // Sales means money the shop actually took. An order placed today and
-  // cancelled this afternoon is not a sale, and counting it would make the
-  // revenue tile disagree with the till.
-  const completed = rows.filter((row) => row.state === "completed" && row.payment_status === "paid" && row.paid_at !== null && new Date(row.paid_at) >= from);
-  const salesTzs = completed.reduce((sum, row) => sum + row.total_tzs, 0);
-
+export async function reportWindow(now: Date, days: 1 | 7 | 30 | 90): Promise<MoneyWindow | null> {
+  const to = shopDate(now);
+  const from = shopDate(new Date(now.getTime() - (days - 1) * 86_400_000));
+  const { query } = parseOverviewRange({ from, to }, now);
+  const [dashboard, journey] = await Promise.all([
+    getDashboardSummary(query), getAnalyticsOverview(query),
+  ]);
+  const counts = dashboard?.current;
+  const sales = journey?.current;
+  if (!counts || !sales || counts.revenue_collected == null || counts.product_sales == null ||
+      counts.orders == null || sales.aov_tzs === undefined) return null;
   return {
-    orders: rows.filter(row => new Date(row.placed_at) >= from).length,
-    salesTzs,
-    averageTzs: completed.length > 0 ? Math.round(salesTzs / completed.length) : 0,
+    orders: counts.orders,
+    completed: sales.completed_orders,
+    revenueTzs: counts.revenue_collected,
+    productSalesTzs: counts.product_sales,
+    averageTzs: sales.aov_tzs,
   };
 }
 
 export async function getReports(): Promise<Reports> {
   const supabase = await getServerSupabase();
-
-  const today = startOfToday();
-  const week = new Date(today);
-  week.setUTCDate(week.getUTCDate() - 6); // today plus the six days before it
-  const month = new Date(today);
-  month.setUTCDate(month.getUTCDate() - 29);
-
-  /*
-   * One read of the last thirty days, sliced three ways here.
-   *
-   * Three separate range queries would be three round trips to Mumbai for data
-   * that overlaps almost entirely. Thirty days of a small shop's orders is a
-   * few hundred rows at most.
-   */
-  const [recent, all, items, shelf] = await Promise.all([
-    allRows((from, to) => supabase
-      .from("orders")
-      .select("total_tzs, state, placed_at, paid_at, payment_status, payment_method", { count: "exact" })
-      .or(`placed_at.gte.${month.toISOString()},paid_at.gte.${month.toISOString()}`).order("id").range(from, to)),
+  const now = new Date();
+  const [today, week, month, ninetyDays, all, items, shelf] = await Promise.all([
+    reportWindow(now, 1), reportWindow(now, 7), reportWindow(now, 30), reportWindow(now, 90),
     allRows((from, to) => supabase.from("orders").select("state, payment_method", { count: "exact" }).order("id").range(from, to)),
     allRows((from, to) => supabase
       .from("order_items")
-      .select("sku, product_name, quantity, line_total_tzs, orders!inner ( state )", { count: "exact" })
-      .eq("orders.state", "completed").order("id").range(from, to)),
+      .select("sku, product_name, quantity, line_total_tzs, orders!inner ( state, payment_status )", { count: "exact" })
+      .eq("orders.state", "completed").eq("orders.payment_status", "paid").order("id").range(from, to)),
     allRows((from, to) => supabase
       .from("product_shelf")
       .select("sku, display_name, available, low_stock, in_stock", { count: "exact" })
       .order("available").order("sku").range(from, to)),
   ]);
 
-  for (const result of [recent, all, items, shelf]) {
+  for (const result of [all, items, shelf]) {
     if (result.error || !result.data) throw new Error("Could not load reports. Please try again.");
   }
-  const recentRows = recent.data ?? [];
-
 
   const allOrders = all.data ?? [];
 
@@ -156,9 +121,7 @@ export async function getReports(): Promise<Reports> {
   });
 
   return {
-    today: windowFrom(recentRows, today),
-    week: windowFrom(recentRows, week),
-    month: windowFrom(recentRows, month),
+    today, week, month, ninetyDays,
     endings: {
       completed: allOrders.filter((row) => row.state === "completed").length,
       cancelled: allOrders.filter((row) => row.state === "cancelled").length,
@@ -168,8 +131,8 @@ export async function getReports(): Promise<Reports> {
       ).length,
     },
     payment: {
-      cash: allOrders.filter((row) => row.payment_method === "cash").length,
-      digital: allOrders.filter((row) => row.payment_method === "digital").length,
+      cash: allOrders.filter((row) => row.state === "completed" && row.payment_method === "cash").length,
+      digital: allOrders.filter((row) => row.state === "completed" && row.payment_method === "digital").length,
       // A completed order with no method recorded should be impossible — the
       // database refuses it — so this is here to show a zero, and to be loud if
       // it ever is not.
@@ -184,17 +147,6 @@ export async function getReports(): Promise<Reports> {
   };
 }
 
-export const EMPTY_REPORTS: Reports = {
-  today: EMPTY_WINDOW,
-  week: EMPTY_WINDOW,
-  month: EMPTY_WINDOW,
-  endings: { completed: 0, cancelled: 0, deliveryFailed: 0, open: 0 },
-  payment: { cash: 0, digital: 0, unrecorded: 0 },
-  topProducts: [],
-  outOfStock: [],
-  lowStock: [],
-  neverSoldAnything: true,
-};
 
 /* -------------------------------------------------------------- media */
 

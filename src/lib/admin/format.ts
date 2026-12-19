@@ -59,3 +59,10 @@ export function whenWords(iso: string | null | undefined): string {
 export function whenExactly(iso: string): string {
   return new Date(iso).toLocaleString("en-GB", { timeZone: "Africa/Dar_es_Salaam", dateStyle: "medium", timeStyle: "short" });
 }
+
+/** Inclusive shop calendar dates. UTC prevents a host timezone from shifting the date strings. */
+export function formatPeriod(start: string, end: string, locale: "en" | "sw") {
+  return new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB", {
+    day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+  }).formatRange(new Date(start), new Date(end));
+}

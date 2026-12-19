@@ -1,3 +1,4 @@
+import { formatPeriod, formatTsh } from "@/lib/admin/format";
 import { adminTitle } from "@/lib/admin/page-title";
 import { Suspense, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
@@ -65,10 +66,7 @@ async function LiveBands({ role, locale, range, summary: request, trends, traffi
   const summary = await request;
   const web = getDictionary(locale).journey;
   const actions = summary?.now && actionsFor(role, summary.now);
-  const period = new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB", {
-    month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
-  });
-  const label = (from: string, to: string) => period.formatRange(new Date(from), new Date(to));
+  const label = (from: string, to: string) => formatPeriod(from, to, locale);
   const retry = overviewHref(range, locale);
   const empty = summary?.current?.orders === 0 && summary.current.completed_orders === 0;
   const finance = can(role, "analytics.view");
@@ -100,6 +98,10 @@ async function LiveBands({ role, locale, range, summary: request, trends, traffi
           <TrafficCards {...{traffic, range, locale, role, retry}}/>
         </Suspense>
       </TotalsRow>
+      {summary?.current && <p className={styles.note}>
+        {web.placement} · {web.placementBasis} <strong>{summary.current.orders.toLocaleString("en-TZ")}</strong>
+        {finance && summary.current.product_sales != null && <> · {web.sales} · {web.completionBasis} <strong>{formatTsh(summary.current.product_sales)}</strong></>}
+      </p>}
       <Suspense fallback={null}><OverviewDefinitions {...{range, locale, traffic}}/></Suspense>
       {empty && <p className={styles.note}>
         {finance && summary.current.revenue_collected === 0

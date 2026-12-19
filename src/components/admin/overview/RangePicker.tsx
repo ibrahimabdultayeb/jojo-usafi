@@ -1,5 +1,7 @@
 "use client";
 
+import { formatPeriod } from "@/lib/admin/format";
+
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { journeyHref } from "@/lib/admin/journey";
@@ -62,7 +64,7 @@ export function RangePicker({ range, locale, filters, labels: t }: {
         {([...presets, "custom"] as const).map(p => <option key={p} value={p}>{t[p]}</option>)}
       </select>
       {range.preset === "custom" && !editing &&
-        <button type="button" onClick={() => select("custom")}>{t.from} {range.start} – {range.end}</button>}
+        <button type="button" onClick={() => select("custom")}>{t.from} {formatPeriod(range.start, range.end, locale)}</button>}
     </div>
     {editing && <form className={styles.custom} onSubmit={event => {
       event.preventDefault();

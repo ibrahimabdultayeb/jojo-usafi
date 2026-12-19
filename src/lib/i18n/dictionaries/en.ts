@@ -16,6 +16,11 @@ export const en = {
     loading: "Loading…",
   },
   journey: {
+    placement: "Orders placed (excl. cancelled)",
+    placementBasis: "By placement date",
+    paymentBasis: "By payment date",
+    completionBasis: "By completion date",
+    sales: "Product sales (completed)",
     title: "Website Journey",
     glance: "At a glance",
     overview: "Overview",
@@ -74,7 +79,7 @@ export const en = {
     unknown: "Uncategorised",
     linked: "Source and device limit sales to linked orders. A zone limits traffic to sessions with a matching order.",
     trafficDef: "A session represents a tracked browser tab. Conversion is the share of tracked sessions with an order placed, even if later cancelled. The funnel requires steps in sequence.",
-    salesDef: "Collected revenue includes delivery fees at payment. Average order value is merchandise after discounts divided by completed, paid orders. It excludes delivery fees, cancellations and refunds.",
+    salesDef: "Orders placed exclude cancellations. Revenue collected includes delivery fees and prepayments on the payment date, excluding cancelled orders. Product sales count completed, paid orders by completion date, after discounts and excluding delivery fees, cancellations and refunds. Average order value divides those product sales by completed orders. A prepayment contributes to product sales only on completion. There is no separate partial-refund ledger.",
     buyerDef: "Purchasers are estimated by phone on completed, paid orders. Returning buyers bought before this period. Repeat buyers bought at least twice within it. A dash means no denominator.",
   },
   adminOverview: {

@@ -22,5 +22,7 @@ it("keeps customer and report totals beyond the API cap", async () => {
   expect(people).toHaveLength(1002);
   expect(people.at(-1)).toMatchObject({orders:1251,spendTzs:2502000});
   const report = await getReports();
-  expect(report.today.salesTzs).toBe(2502000);
+  // Period totals now come from aggregate RPCs. The all-time lists still paginate.
+  expect(report.endings.completed).toBe(1251);
+  expect(report.topProducts[0]).toMatchObject({quantity:1251,salesTzs:2502000});
 });

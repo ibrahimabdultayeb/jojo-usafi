@@ -4,7 +4,7 @@ import { formatPercentValue, formatTsh } from "@/lib/admin/format";
 import type { DashboardDay, DashboardPeriod, DashboardSummary } from "@/lib/admin/dashboard";
 import { metricSeries, type CompletionCounts, type Metric } from "@/lib/admin/dashboard-metrics";
 import type { OverviewRange } from "@/lib/admin/dashboard-range";
-import { fill, type Locale } from "@/lib/i18n";
+import { fill, getDictionary, type Locale } from "@/lib/i18n";
 import { ActivityRibbon } from "../ActivityRibbon";
 import { DashboardCard, DeltaChip, Retry, type Copy } from "./DashboardCard";
 import { MetricNumber } from "./DashboardMotion";
@@ -63,7 +63,7 @@ export function KpiCard({ summary, ...props }: ChartProps & { summary: Dashboard
     (metric !== "profit" || current.cost_coverage_pct != null);
   const exact = value == null ? "" : money ? formatTsh(value) : value.toLocaleString("en-TZ");
 
-  return <DashboardCard className={styles.kpi} title={t[metric]} period={t.ranges[range.preset]}
+  return <DashboardCard className={styles.kpi} title={t[metric]} period={metric === "revenue" ? getDictionary(props.locale).journey.paymentBasis : t.ranges[range.preset]}
     action={range.compare && available && !noCosts &&
       <DeltaChip href={`/admin/orders?by=${by[metric]}&from=${range.previousStart}&to=${range.previousEnd}`}
         value={value} previous={previous} money={money} t={t}/>}>

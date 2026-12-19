@@ -2,7 +2,7 @@ import { getDictionary, type Locale } from "@/lib/i18n";
 import { coverage, journeyHref, rate, salesFor, type Traffic, type Coverage } from "@/lib/admin/journey";
 import type { OverviewRange } from "@/lib/admin/dashboard-range";
 import type { Role } from "@/lib/admin/permissions";
-import { formatTsh } from "@/lib/admin/format";
+import { formatTsh, formatPeriod } from "@/lib/admin/format";
 import { DashboardCard, Retry } from "./DashboardCard";
 import css from "./journey.module.css";
 
@@ -30,7 +30,7 @@ export function Definitions({ range, locale, meta }: Omit<Props,"retry"> & { met
     </div>}
     <details>
       <summary>{t.definitions}</summary>
-      <p>{range.start} – {range.end} · {zone} · {t.refresh} {meta ? stamp(new Date(meta.refreshed_at),locale) : "—"}</p>
+      <p>{formatPeriod(range.start, range.end, locale)} · {zone} · {t.refresh} {meta ? stamp(new Date(meta.refreshed_at),locale) : "—"}</p>
       <p>{t.trafficDef}</p><p>{t.salesDef}</p><p>{t.buyerDef}</p>
     </details>
   </div>;
@@ -61,9 +61,9 @@ export function JourneyTotals({ range, locale, report, role, retry, detail = fal
   const money = (n?: number | null) => n == null ? "—" : formatTsh(n);
   const count = (n: number) => n.toLocaleString("en-TZ");
   return <>
-    {tile(t.completed,count(sales.completed),count(previous.completed),orders,attributed)}
+    {tile(t.completed,count(sales.completed),count(previous.completed),orders,attributed,t.completionBasis)}
     {"average" in sales && (sales.average === undefined ? <Retry href={retry} t={copy}/>
-      : tile(t.average,money(sales.average),money(previous.average),orders,attributed))}
+      : tile(t.average,money(sales.average),money(previous.average),orders,attributed,t.completionBasis))}
     {tile(t.sessions,count(report.current.sessions),count(report.previous.sessions),base+"#sources",true)}
     {tile(t.conversion,rate(report.current.conversion),rate(report.previous.conversion),base+"#funnel",true,
       t.converted+" · "+count(report.current.sessions_with_order))}

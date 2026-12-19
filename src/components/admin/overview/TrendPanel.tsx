@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import { formatTsh } from "@/lib/admin/format";
-import type { Locale } from "@/lib/i18n";
+import { getDictionary, type Locale } from "@/lib/i18n";
 import type { TrendMetric, TrendSeries } from "@/lib/admin/dashboard-trend";
 import { ActivityRibbon } from "../ActivityRibbon";
 import { DashboardCard, type Copy } from "./DashboardCard";
@@ -38,6 +38,9 @@ export function TrendPanel({ periodLabel, current, previous, compare, locale, co
   const [choice, setChoice] = useContext(Choice)!;
   const selected = current.series.find(s => s.metric === choice) ?? current.series[0];
   const { metric, values, best, total } = selected;
+  const { journey, adminOverview } = getDictionary(locale);
+  const caption = { revenue: adminOverview.revenue + " · " + journey.paymentBasis,
+    orders: journey.placement + " · " + journey.placementBasis, profit: journey.completionBasis };
   const prior = previous?.series.find(s => s.metric === metric);
   const money = metric !== "orders";
   const format = (n: number | null) => n == null ? missing : money ? formatTsh(n) : n.toLocaleString("en-TZ");
@@ -57,7 +60,7 @@ export function TrendPanel({ periodLabel, current, previous, compare, locale, co
     </div> : <span className={styles.single}>{labels[metric]}</span>;
 
   return <DashboardCard className={styles.trend} title={copy.title}
-    period={periodLabel}
+    period={periodLabel + " · " + caption[metric]}
     action={controls} footer={<div className={styles.stats}>
       <div>
         <span>{copy.total}</span>

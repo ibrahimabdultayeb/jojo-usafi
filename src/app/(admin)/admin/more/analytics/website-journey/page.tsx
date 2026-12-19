@@ -1,3 +1,4 @@
+import { formatPeriod } from "@/lib/admin/format";
 import { redirect } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
 import { currentStaff } from "@/lib/admin/authorize";
@@ -123,8 +124,8 @@ export default async function WebsiteJourney({searchParams}: Props) {
       {(filters.zone || attributed) && <p>{t.linked}</p>}
     </section>
     <section>
-      <div className={styles.heading}><h2>{range.start} – {range.end}</h2>
-        {range.compare && <p>{copy.versus} {range.previousStart} – {range.previousEnd}</p>}</div>
+      <div className={styles.heading}><h2>{formatPeriod(range.start, range.end, locale)}</h2>
+        {range.compare && <p>{copy.versus} {formatPeriod(range.previousStart, range.previousEnd, locale)}</p>}</div>
       <TotalsRow><JourneyTotals detail {...{range,locale,report,attributed}} role={staff.role} retry={href()}/></TotalsRow>
       <Definitions {...{meta,range,locale}}/>
     </section>
