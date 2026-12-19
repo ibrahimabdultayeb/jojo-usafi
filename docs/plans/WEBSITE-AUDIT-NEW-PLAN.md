@@ -9,7 +9,7 @@
 | Package | Items | Worker | Status |
 |---|---|---|---|
 | SF-NAV — header, side menu, search, cart close, shared arrow animation | 7, 8, 9, 10, 12, 13, 14, 15, 16, 19 (+ verifies 11) | Frontend | ✅ merged (`93f6174`) |
-| SF-PDP — product detail page | 1, 2, 4, 5 | Design Critic | rework: merge conflict with SF-LABELS + item 5 redo (Lead review found a ~100 px gap above the Delivery card) |
+| SF-PDP — product detail page | 1, 2, 4, 5 | Design Critic | ✅ merged after rework (item 5 redone, labels reconciled) |
 | SF-SHOP — product cards, scroll return, buttons, category loading, breadcrumbs | 3, 17, 18, 20, 21 | Accessibility & Performance | ✅ merged (`ef3c326`); homepage-shelf part of item 3 queued to SF-HOME-A |
 | SF-LABELS — Title Case labels across the website (EN + SW), incl. category titles | 6, 11 | Content & Localisation | sent |
 | SF-ASSETS — new Multix hero cutout; five Shop-by-need pictures | 22, 25 (pictures) | Backend | ✅ merged (`6ca0a00`) |
@@ -22,11 +22,11 @@
 
 | # | Item (short) | Package | Built | Worker recheck | QA verify | Lead recheck |
 |---|---|---|---|---|---|---|
-| 1 | Animate product-page dropdowns | SF-PDP | | | | |
-| 2 | Product-page quantity stepper (type, − left, + right) | SF-PDP | | | | |
+| 1 | Animate product-page dropdowns | SF-PDP | ✅ merged | ✅ rechecked after merge | | |
+| 2 | Product-page quantity stepper (type, − left, + right) | SF-PDP | ✅ merged | ✅ rechecked after merge | | |
 | 3 | Product cards: keep glow, no lift | SF-SHOP | ✅ shop + related merged; homepage shelf queued (SF-HOME-A) | ✅ shop part | | |
-| 4 | Less space between brand and product name | SF-PDP | | | | |
-| 5 | Image bottom aligns with Delivery & Payment card | SF-PDP | | | | |
+| 4 | Less space between brand and product name | SF-PDP | ✅ merged | ✅ rechecked after merge | | |
+| 5 | Image bottom aligns with Delivery & Payment card | SF-PDP | ✅ merged (frame follows info column; thumbs below) | ✅ 5 product types × 4 widths × EN/SW; Lead viewed | | |
 | 6 | Title Case labels site-wide | SF-LABELS | ✅ merged (~340 labels EN+SW, guard test) | ✅ pass 2 scan | | |
 | 7 | Search dropdown scrollbar flash | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
 | 8 | Menu icon: circle always visible, own hover colour | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
@@ -61,4 +61,5 @@
 - **Scroll-driven sections** (items 25, 26, 27, 29) all fall back to calm, non-pinned versions for visitors who turn off animations.
 - **Open question for the Owner (item 6):** Swahili connecting words are capitalised too ("Jinsi Ya Kuagiza"), same as the admin. Keeping "ya", "na", "wa" lowercase is a one-line change if preferred.
 - **Lead finding for SF-VERIFY:** Shop-by-need card titles are not fully Title Case ("Dishwashing & degreasing" → "Dishwashing & Degreasing"); sweep `showroom-copy.ts` card titles and any other stray labels.
+- **Lead finding (outside the audit):** the live Simba Car Wash 5L photo (EP16-A02) shows white streaks at the base of the can — an Image Studio photo defect, not code. Report to the Owner; fix only with approval.
 - **Workers:** Sonnet, medium effort. Each task is checked by its worker, rechecked by the worker, verified again by an independent pass, and rechecked by the Lead.
