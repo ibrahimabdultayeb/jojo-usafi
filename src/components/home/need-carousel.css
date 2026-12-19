@@ -127,11 +127,11 @@
   inset: 86% 6% 0;
   background: radial-gradient(ellipse, #03153888, transparent 70%);
 }
-.need-motif {
+.need-picture .need-motif {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
   color: var(--accent);
   opacity: .32;
   mask-image: radial-gradient(circle, black 50%, transparent 74%);

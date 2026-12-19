@@ -25,7 +25,7 @@ const motifs = {
     <>
       {Array.from({ length: 10 }, (_, i) => (
         <path key={i} transform={`translate(0 ${i * 15})`}
-          d={`M-30 ${140 + i * 9} C160 ${-30 + i * 6} 370 ${640 - i * 28} 685 ${220 - i * 8}`} />
+          d={`M-30 ${140 + i * 9} C160 ${-30 + i * 6} 370 ${640 - i * 28} 685 ${192 - i * 4}`} />
       ))}
       <path d="M0 436Q130 555 320 458T665 485" />
     </>
@@ -54,13 +54,13 @@ const motifs = {
   housekeeping: (
     <>
       {Array.from({ length: 5 }, (_, i) => (
-        <ellipse key={i} cx="320" cy="345" rx={328 - i * 15} ry={154 - i * 9}
-          transform={`rotate(${-26 + i * 2} 320 345)`} />
+        <ellipse key={i} cx="320" cy="278" rx={328 - i * 15} ry={154 - i * 9}
+          transform={`rotate(${-26 + i * 2} 320 278)`} />
       ))}
-      <Glint x={110} y={238} size={34} />
-      <Glint x={148} y={204} size={13} />
-      <Glint x={558} y={378} size={24} />
-      <Glint x={532} y={412} size={10} />
+      <Glint x={139} y={134} size={34} />
+      <Glint x={181} y={101} size={13} />
+      <Glint x={583} y={379} size={24} />
+      <Glint x={567} y={422} size={10} />
     </>
   ),
   personal: (
