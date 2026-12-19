@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { LoadingPhoto } from "./LoadingPhoto";
 import type { Product } from "@/lib/catalogue/types";
 
 /**
@@ -59,7 +59,8 @@ export function ProductPhoto({
 
   return (
     <div className={`relative aspect-square w-full overflow-hidden bg-white ${className}`}>
-      <Image
+      <LoadingPhoto
+        key={image.src}
         src={image.src}
         alt={alt}
         width={image.width}
