@@ -15,6 +15,7 @@ export interface RubberSegmentProps {
   items: RubberSegmentItem[];
   value?: string;
   defaultValue?: string;
+  onReselect?: (value: string) => void;
   onChange?: (value: string, index: number) => void;
   trackColor?: string;
   thumbColor?: string;
@@ -91,6 +92,7 @@ const RubberSegment: React.FC<RubberSegmentProps> = ({
   value,
   defaultValue,
   onChange,
+  onReselect,
   trackColor = 'var(--admin-surface,#f1f5fa)',
   thumbColor = 'var(--admin-hover,#2563db)',
   textColor = 'var(--admin-muted,#526780)',
@@ -400,7 +402,11 @@ const RubberSegment: React.FC<RubberSegmentProps> = ({
           onKeyDown={handleKeyDown}
           onClick={e => {
             // Click covers keyboard Enter/Space and assistive technology too.
-            if (disabled || pending || (draggable && e.detail > 0) || i === committed.current) return;
+            if (disabled || pending || (draggable && e.detail > 0)) return;
+            if (i === committed.current) {
+              onReselect?.(item.value);
+              return;
+            }
             const from = committed.current;
             commit(i);
             travel(from, i);

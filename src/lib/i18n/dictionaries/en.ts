@@ -335,6 +335,8 @@ export const en = {
     sortName: "Alphabetical (A–Z)",
     countOne: "{count} product",
     countMany: "{count} products",
+    resultsFor: "Showing results for",
+    clearResults: "Clear",
     matching: "matching",
     emptyTitle: "Nothing here yet",
     emptyBody:

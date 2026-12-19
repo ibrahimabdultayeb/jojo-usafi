@@ -48,6 +48,7 @@ export function ShopControls({ categories, activeCategory, activeBrand, kitchen,
         next.delete("category");
         next.delete("need");
         next.delete("brand");
+        if (!value) next.delete("q");
       }
       if (value) next.set(key, value);
       else next.delete(key);
@@ -65,6 +66,14 @@ export function ShopControls({ categories, activeCategory, activeBrand, kitchen,
     ...localeVariants((d) => d.shop.sortName),
   ];
 
+  function selectFilter(value: string) {
+    startFilter(() => {
+      setOptimisticFilter(value);
+      const [key, slug] = value.split(":");
+      router.push(hrefWith(key === "need" ? "need" : "category", slug), { scroll: false });
+    });
+  }
+
   const filters = [
     {value:"all",label:<StableText pick={d=>d.shop.filterAll}>{t.shop.filterAll}</StableText>},
     ...orderCategories([
@@ -75,11 +84,12 @@ export function ShopControls({ categories, activeCategory, activeBrand, kitchen,
   ];
   return <div className="mb-8 flex flex-col gap-4 border-y border-slate-100 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
     <div data-qa-anchor="shop-filters" className="min-w-0 flex-1">
-      <FilterTabs className="shop-filter-tabs" label={t.shop.filterAll} value={optimisticFilter} busy={filtering} locked={sorting} items={filters} onChange={value=>startFilter(()=>{
-        setOptimisticFilter(value);
-        const [key,slug] = value.split(":");
-        router.push(hrefWith(key === "need" ? "need" : "category",value === "all" ? undefined : slug),{scroll:false});
-      })}/>
+      <FilterTabs className="shop-filter-tabs" label={t.shop.filterAll} value={optimisticFilter} busy={filtering} locked={sorting} items={filters}
+        onChange={selectFilter}
+        onReselect={value => {
+          if (value === "all" && params.has("q")) selectFilter(value);
+        }}
+      />
     </div>
     <div data-qa-anchor="shop-sort" className="shop-sort relative grid w-full shrink-0 grid-cols-1 grid-rows-1 xl:w-auto">
       <GlideSelect id="sort" ariaLabel={t.shop.sortLabel} value={optimisticSort} onChange={value => startSort(() => {

@@ -87,14 +87,22 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
         <ShopControls categoryOrder={content.categoryOrder} categories={categories} activeCategory={categorySlug} activeBrand={brandSlug} kitchen={kitchen} kitchenAvailable={hasKitchenCollection({ products: allProducts, brands })} activeSort={sort} />
       </Suspense>
 
+      {query && (
+        <div className="mb-4 inline-flex max-w-full items-center gap-3 rounded-3xl border border-blue-100 bg-blue-50 pl-4 pr-1 text-sm text-slate-800">
+          <span className="min-w-0 py-2 [overflow-wrap:anywhere]">
+            {t.shop.resultsFor} <strong>&ldquo;{query}&rdquo;</strong>
+          </span>
+          <Link href={shop} scroll={false} aria-label={t.header.clearSearch}
+            className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-3 font-bold text-blue-800 hover:underline">
+            {t.shop.clearResults}
+            <Icon name="close" className="size-4" />
+          </Link>
+        </div>
+      )}
+
       <h2 aria-live="polite" aria-atomic="true" className="mb-5 text-xs font-bold text-slate-600">
         {fill(list.length === 1 ? t.shop.countOne : t.shop.countMany, { count: list.length })}
-        {query && (
-          <>
-            {" "}
-            {t.shop.matching} <span className="text-slate-700">&ldquo;{query}&rdquo;</span>
-          </>
-        )}
+        {query && <span className="sr-only"> {t.shop.matching} {query}</span>}
       </h2>
 
       {list.length > 0 ? (

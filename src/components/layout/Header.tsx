@@ -81,6 +81,16 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
     setSearchOpen(false);
   }
 
+  function clearSearch() {
+    setTerm("");
+    if (stripLocale(pathname) === "/shop" && new URLSearchParams(window.location.search).has("q")) {
+      dismiss();
+      startSearch(() => router.push(path("/shop"), { scroll: false }));
+    } else {
+      input.current?.focus();
+    }
+  }
+
   function submitSearch(event: FormEvent) {
     event.preventDefault();
     const q = term.trim();
@@ -137,7 +147,7 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
               />
               {searching ? <Spinner /> : term ? (
                 <button type="button" aria-label={t.header.clearSearch}
-                  onClick={() => { setTerm(""); input.current?.focus(); }}
+                  onClick={clearSearch}
                   className="grid size-9 place-items-center rounded-full hover:bg-slate-100">
                   <Icon name="close" className="size-4" />
                 </button>
