@@ -1,3 +1,4 @@
+import type { SocialLinks } from "./socials";
 import { unstable_cache } from "next/cache";
 import { getPublicSupabase } from "@/lib/supabase/public";
 import { site } from "@/lib/site";
@@ -22,6 +23,7 @@ import { site } from "@/lib/site";
 export interface Contact {
   /** Digits only, as `wa.me` wants them. Never carries a `+`. */
   readonly whatsappNumber: string;
+  readonly socials: SocialLinks;
   readonly phone: string;
   readonly email: string;
   readonly addressLine: string;
@@ -39,7 +41,7 @@ const loadContact = unstable_cache(
   async () => {
     const { data, error } = await getPublicSupabase()
       .from("shop_settings")
-      .select("whatsapp_e164, phone_e164, contact_email, address_line")
+      .select("whatsapp_e164, phone_e164, contact_email, address_line, instagram_url, facebook_url, tiktok_url")
       .eq("id", true)
       .maybeSingle();
 
@@ -66,6 +68,7 @@ export async function getContact(): Promise<Contact> {
   return {
     // `wa.me` takes digits with no punctuation; the column is E.164 with a `+`.
     whatsappNumber: whatsapp ? whatsapp.replace(/[^0-9]/g, "") : site.whatsappNumber,
+    socials: { Instagram: text(row?.instagram_url), Facebook: text(row?.facebook_url), TikTok: text(row?.tiktok_url) },
     phone: phone ?? site.phone,
     email: email ?? site.email,
     addressLine: address ?? site.addressLine,

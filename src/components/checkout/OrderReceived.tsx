@@ -124,7 +124,7 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
           <p className="mt-2 text-sm font-medium text-slate-600">{t.returns.damaged}</p>
           <p className="mt-2 text-sm font-medium text-slate-600">{t.returns.opened}</p>
           <p className="mt-2 text-sm font-medium text-slate-600">{t.returns.confirm} {t.returns.refundWay}</p>
-          <p className="mt-2 text-sm font-medium text-slate-600">{t.returns.contact}</p>
+          <p className="mt-2 text-sm font-medium text-slate-600"><Link href={path("/contact") + "#report"} className="underline">{t.returns.contact}</Link></p>
         </section>
 
         <div className="mt-6 space-y-3">

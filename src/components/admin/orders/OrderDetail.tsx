@@ -1,3 +1,4 @@
+import { OrderIssues } from "./OrderIssues";
 import { StaffNoteEditor } from "./StaffNoteEditor";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import Image from "next/image";
@@ -26,6 +27,7 @@ export function OrderDetail({order,timeline,role,catalogue,images}: {order:Admin
     </>} sidebar={<>
       <Card><div className="admin-card-heading"><h2>Customer & delivery</h2></div><div className="admin-customer-body"><dl><dt>Name</dt><dd><strong>{order.customer.id?<Link href={`/admin/customers/${order.customer.id}`}>{order.customer.name}</Link>:order.customer.name}</strong></dd><dt>Phone</dt><dd><a href={`tel:${order.customer.phone.replace(/\s/g,"")}`}>{order.customer.phone}</a></dd><dt>Zone</dt><dd>{order.delivery.zone}</dd><dt>Address</dt><dd>{order.delivery.address}</dd>{order.delivery.landmark && <><dt>Landmark</dt><dd>{order.delivery.landmark}</dd></>}{order.delivery.instructions && <><dt>Instructions</dt><dd>{order.delivery.instructions}</dd></>}</dl>{order.note && <p className="admin-customer-note"><strong>Customer note:</strong> {order.note}</p>}<div className="admin-contact-actions"><a href={waHref} target="_blank" rel="noopener noreferrer" className="admin-link-button admin-link-secondary"><WhatsAppIcon/>WhatsApp</a><a href={`tel:${order.customer.phone.replace(/\s/g,"")}`} className="admin-link-button admin-link-secondary"><Icon name="phone"/>Call customer</a></div></div></Card>
       <Card><div className="admin-card-heading"><h2>Payment</h2><Badge tone={payment?"good":"warn"}>{payment?"Paid":"Not paid yet"}</Badge></div><dl className="admin-detail-totals"><div><dt>Customer chose</dt><dd>{order.payment.preference}</dd></div>{payment && <><div><dt>Collected</dt><dd>{formatTsh(payment.amount)} · {payment.method}</dd></div>{payment.reference && <div><dt>Reference</dt><dd className="break-all">{payment.reference}</dd></div>}</>}</dl></Card>
+      <OrderIssues orderId={order.id}/>
       <StaffNoteEditor orderId={order.id} note={order.staffNote} updatedAt={order.staffNoteUpdatedAt}/>
     </>}/>
   </AdminPage>;

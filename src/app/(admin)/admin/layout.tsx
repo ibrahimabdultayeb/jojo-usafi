@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import localFont from "next/font/local";
 import "../../globals.css";
 import "./admin.css";
+import { countOpenIssues } from "@/lib/admin/issues";
 import { getNewOrderCount, readTile } from "@/lib/admin/orders";
 import { AdminBackground } from "@/components/admin/AdminBackground";
 import { AdminShell } from "@/components/admin/AdminShell";
@@ -46,9 +47,10 @@ export const viewport: Viewport = {
 
 async function AdminFrame({ children }: { children: React.ReactNode }) {
   const staff = await currentStaff();
-  const newOrders = staff ? (await readTile(getNewOrderCount)) ?? undefined : undefined;
+  const [newOrders, openIssues] = staff
+    ? await Promise.all([readTile(getNewOrderCount), readTile(countOpenIssues)]) : [null, null];
   const initialCollapsed = (await cookies()).get("jojo_admin_sidebar_collapsed")?.value === "true";
-  return <AdminShell staff={staff && { name: staff.name, role: staff.role }} newOrders={newOrders} initialCollapsed={initialCollapsed}>{children}</AdminShell>;
+  return <AdminShell staff={staff && { name: staff.name, role: staff.role }} newOrders={newOrders ?? undefined} openIssues={openIssues ?? undefined} initialCollapsed={initialCollapsed}>{children}</AdminShell>;
 }
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

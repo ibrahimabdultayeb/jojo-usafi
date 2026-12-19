@@ -13,6 +13,20 @@ for (const table of noteSchema.tables) {
   snapshot.tables = snapshot.tables.filter(t => t.table !== table.table);
   snapshot.tables.push(table);
 }
+// Local AUDIT2-C overlay. Leave the historical hosted snapshot unchanged.
+const contactSql = fs.readFileSync("supabase/migrations/20261219090000_contact_and_order_issues.sql", "utf8").replaceAll("\r\n", "\n");
+const issueColumns = contactSql.split("create table public.order_issues (")[1].split("\n);")[0]
+  .trim().split("\n").map(line => line.trim().split(" ")[0]).filter(column => column !== "check");
+snapshot.tables.push({ table: "order_issues", columns: issueColumns, authenticated_table_privileges: ["SELECT"] });
+snapshot.tables.find(t => t.table === "product_content")!.columns.push(
+  ...Array.from(contactSql.split("alter table public.shop_settings")[0].matchAll(/add column (\w+) text/g), match => match[1]));
+snapshot.tables.find(t => t.table === "shop_settings")!.columns.push(
+  ...Array.from(contactSql.matchAll(/add column (\w+_url) text/g), match => match[1]));
+for (const name of ["jojo_save_social_links", "jojo_report_order_issue"]) {
+  const signature = contactSql.split("create function public." + name + "(")[1].split(")")[0];
+  const roles = contactSql.split("grant execute on function public." + name + "(")[1].split(";")[0].split(" to ")[1];
+  snapshot.functions.push({ name, args: signature, authenticated_can_run: roles.includes("authenticated"), service_can_run: false });
+}
 // D1 postdates the saved snapshot. Read the pending table and column grant from its migration.
 const dashboardSql = fs.readFileSync("supabase/migrations/20261218120000_dashboard.sql", "utf8").replaceAll("\r\n", "\n");
 const costColumns = dashboardSql.split("create table public.product_costs (")[1].split("\n);")[0]
@@ -23,7 +37,7 @@ if (!snapshot.tables.some(t => t.table === "product_costs")) {
 }
 function files(dir:string):string[]{return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):/\.(ts|tsx)$/.test(e.name)&&!e.name.includes(".test.")?[path.join(dir,e.name)]:[]);}
 const paths = [...files("src/lib/admin"),...files("src/lib/sheets"),...files("src/lib/catalogue"),
-  ...files("src/app/(admin)"),"src/lib/commerce/actions.ts","src/lib/commerce/checkout.ts"];
+  ...files("src/app/(admin)"),"src/lib/commerce/actions.ts","src/lib/commerce/checkout.ts","src/lib/commerce/report-issue.ts"];
 function tableOf(node:ts.Node):string|undefined{
   if(ts.isCallExpression(node)&&ts.isPropertyAccessExpression(node.expression)){
     if(node.expression.name.text==="from"&&node.arguments[0]&&ts.isStringLiteral(node.arguments[0]))return node.arguments[0].text;
@@ -88,6 +102,7 @@ describe("ADM-01 saved live-schema contract (offline only)",()=>{
             while(body&&(ts.isAsExpression(body)||ts.isParenthesizedExpression(body)))body=body.expression;
             if(body&&ts.isObjectLiteralExpression(body))for(const p of body.properties){
               if(p.name&&(ts.isIdentifier(p.name)||ts.isStringLiteral(p.name))){
+                if (table === "order_issues") expect(p.name.text).toBe("status");
                 if (table === "product_costs") expect(costInsert).toContain(p.name.text);
                 expect(schema!.columns,file+":"+table+"."+p.name.text).toContain(p.name.text);checked++;
               }

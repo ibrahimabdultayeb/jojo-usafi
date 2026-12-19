@@ -1,3 +1,5 @@
+import { ReportIssue } from "@/components/checkout/ReportIssue";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { Icon } from "@/components/ui/Icon";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { fill, getDictionary, localePath, type Locale } from "@/lib/i18n";
@@ -51,18 +53,13 @@ export async function ContactView({ locale }: { locale: Locale }) {
           <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 md:text-5xl">
             {t.contact.title}
           </h1>
-          <p className="mt-3 text-sm font-medium text-slate-500 md:text-base">
+          {channels.length > 0 && <p className="mt-3 text-sm font-medium text-slate-700 md:text-base">
             {t.contact.subtitle}
-          </p>
+          </p>}
         </header>
 
-        {channels.length === 0 && <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-8 text-center">
-          <Icon name="mail" className="mx-auto mb-4 h-8 w-8 text-brand-700" />
-          <h2 className="font-display text-xl font-bold">{t.contact.pendingTitle}</h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">{t.contact.pendingBody}</p>
-          <Link href={localePath(locale, "/track-order")} className="mt-5 inline-flex min-h-12 items-center rounded-full bg-slate-900 px-6 font-bold text-white">{t.footer.trackOrder}</Link>
-        </section>}
-        <ul className="mt-8 grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
+        {channels.length === 0 && <ReportIssue />}
+        {channels.length > 0 && <ul className="mt-8 grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
           {channels.map((channel) => (
             <li
               key={channel.key}
@@ -78,7 +75,7 @@ export async function ContactView({ locale }: { locale: Locale }) {
               <h2 className="mt-4 font-display text-base font-bold text-slate-900">
                 {channel.title}
               </h2>
-              <p className="mt-1 flex-1 text-sm font-medium text-slate-500">{channel.body}</p>
+              <p className="mt-1 flex-1 text-sm font-medium text-slate-600">{channel.body}</p>
               <a
                 href={channel.action.href}
                 {...(channel.action.external
@@ -90,13 +87,16 @@ export async function ContactView({ locale }: { locale: Locale }) {
               </a>
             </li>
           ))}
-        </ul>
+        </ul>}
+        <SocialLinks links={reach.socials} />
+        {channels.length > 0 && <ReportIssue />}
+        <Link href={localePath(locale, "/track-order")} className="mt-3 inline-flex min-h-11 items-center font-bold text-slate-800 underline">{t.footer.trackOrder}</Link>
 
         <section id="delivery-areas" className="scroll-target mt-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 md:p-8">
           <h2 className="font-display text-xl font-bold text-slate-900 md:text-2xl">
             {t.contact.areaTitle}
           </h2>
-          <p className="mt-2 text-sm leading-relaxed font-medium text-slate-500 md:text-base">
+          <p className="mt-2 text-sm leading-relaxed font-medium text-slate-600 md:text-base">
             {fill(t.contact.areaBody, { area: t.serviceArea })}
           </p>
           {zones.length === 0 && <p className="mt-4 text-sm text-slate-600">{t.checkout.zoneNone}</p>}
@@ -105,10 +105,10 @@ export async function ContactView({ locale }: { locale: Locale }) {
               <span className="font-semibold">{zone.name}</span><strong>{zone.freeDelivery ? t.checkout.free : formatPrice(zone.feeTzs)}</strong>
             </li>)}
           </ul>}
-          <p className="mt-4 flex items-center gap-2 text-sm font-bold text-slate-700">
+          {!reach.placeholder.address && <p className="mt-4 flex items-center gap-2 text-sm font-bold text-slate-700">
             <Icon name="mapPin" className="h-4 w-4 text-brand-600" />
             {reach.addressLine}
-          </p>
+          </p>}
         </section>
 
         <section id="returns" className="scroll-target mt-8 rounded-3xl border border-slate-200 bg-white p-6 md:p-8">
@@ -117,6 +117,7 @@ export async function ContactView({ locale }: { locale: Locale }) {
           <p className="mt-2 text-sm leading-relaxed font-medium text-slate-600">{t.returns.opened}</p>
           <p className="mt-2 text-sm leading-relaxed font-medium text-slate-600">{t.returns.confirm} {t.returns.refundWay}</p>
           <p className="mt-2 text-sm leading-relaxed font-medium text-slate-600">{t.returns.contact}</p>
+          <a href="#report" className="mt-3 inline-flex min-h-11 items-center font-bold text-slate-900 underline">{t.issue.title}</a>
         </section>
       </div>
     </div>
