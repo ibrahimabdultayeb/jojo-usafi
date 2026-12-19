@@ -144,39 +144,76 @@ export function AddToCartButton({ product }: { product: Product }) {
     );
   }
 
-  const control = quantity === 0 ? (
-    <div className="flex flex-wrap items-center gap-3">
-      <div className="flex h-14 w-40 shrink-0 items-center overflow-hidden rounded-full border border-brand-200 bg-brand-100 focus-within:ring-2 focus-within:ring-brand-600">
-        <button type="button" aria-label={t.product.qtyDecrease} disabled={!hydrated || count <= 1}
-          onClick={() => { setRequested(count - 1); setDraft(null); }}
-          className="flex h-full w-14 shrink-0 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40">
-          <Icon name="minus" className="h-4 w-4" />
-        </button>
-        <input
-          type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off"
-          aria-label={t.product.quantity}
-          aria-describedby={stockLimited ? stockNoteId : undefined}
-          disabled={!hydrated || !maxQty}
-          value={draft ?? String(count)}
-          onChange={event => setDraft(event.target.value.replace(/\D/g, "").slice(0, 3))}
-          onFocus={event => event.target.select()}
-          onBlur={commitDraft}
-          onKeyDown={event => {
-            if (event.key === "Enter") { event.preventDefault(); commitDraft(); }
-            if (event.key === "ArrowUp") { event.preventDefault(); setRequested(Math.min(maxQty, count + 1)); setDraft(null); }
-            if (event.key === "ArrowDown") { event.preventDefault(); setRequested(Math.max(1, count - 1)); setDraft(null); }
+  /*
+   * One persistent row, never swapped for another: the stepper and the black button share
+   * the width between them (their widths always add up to 100% minus the gap) and both
+   * widths glide together. Labels and icons cross-fade inside fixed-height, nowrap,
+   * clipped boxes, so nothing squashes, wraps or moves the content below. Reduced
+   * motion (system or the site toggle) = instant.
+   */
+  const inCart = quantity > 0;
+  const addId = `${stockNoteId}-add`;
+  const glide = "duration-[380ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none";
+  const fade = "absolute inset-0 flex items-center justify-center transition-opacity duration-200 ease-out motion-reduce:transition-none";
+  const trashShown = inCart && quantity === 1;
+  const control = (
+    <div data-in-cart={inCart} className="flex w-full flex-nowrap items-center gap-3">
+      <div
+        style={{ width: inCart ? "calc(100% - 8rem - 0.75rem)" : "9rem" }}
+        className={`flex h-14 shrink-0 items-center overflow-hidden rounded-full border border-brand-200 bg-brand-100 transition-[width] ${glide} focus-within:ring-2 focus-within:ring-brand-600`}
+      >
+        <button type="button"
+          aria-label={inCart ? fill(t.product.reduceAria, { name }) : t.product.qtyDecrease}
+          disabled={!hydrated || (!inCart && count <= 1)}
+          onClick={event => {
+            if (!inCart) { setRequested(count - 1); setDraft(null); return; }
+            const removing = quantity === 1;
+            feedback.change(event, quantity - 1, () => setQuantity(product.sku, quantity - 1));
+            if (removing) window.setTimeout(() => document.getElementById(addId)?.focus({ preventScroll: true }), 0);
           }}
-          className="h-full min-w-0 flex-1 bg-transparent text-center font-display text-lg font-black text-brand-900 outline-none"
-        />
-        <button type="button" aria-label={t.product.qtyIncrease} disabled={!hydrated || count >= maxQty}
-          onClick={() => { setRequested(count + 1); setDraft(null); }}
-          className="flex h-full w-14 shrink-0 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40">
+          className="relative h-full w-14 shrink-0 text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <span aria-hidden className={`${fade} ${trashShown ? "opacity-0" : "opacity-100"}`}><Icon name="minus" className="h-4 w-4" /></span>
+          <span aria-hidden className={`${fade} ${trashShown ? "opacity-100" : "opacity-0"}`}><Icon name="trash" className="h-4 w-4" /></span>
+        </button>
+        <div className="relative h-full min-w-0 flex-1">
+          <input
+            type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off"
+            aria-label={t.product.quantity}
+            aria-describedby={stockLimited ? stockNoteId : undefined}
+            inert={inCart}
+            disabled={!hydrated || !maxQty}
+            value={draft ?? String(count)}
+            onChange={event => setDraft(event.target.value.replace(/\D/g, "").slice(0, 3))}
+            onFocus={event => event.target.select()}
+            onBlur={commitDraft}
+            onKeyDown={event => {
+              if (event.key === "Enter") { event.preventDefault(); commitDraft(); }
+              if (event.key === "ArrowUp") { event.preventDefault(); setRequested(Math.min(maxQty, count + 1)); setDraft(null); }
+              if (event.key === "ArrowDown") { event.preventDefault(); setRequested(Math.max(1, count - 1)); setDraft(null); }
+            }}
+            className={`absolute inset-0 h-full w-full min-w-0 bg-transparent text-center font-display text-lg font-black text-brand-900 outline-none transition-opacity duration-200 motion-reduce:transition-none ${inCart ? "opacity-0" : "opacity-100"}`}
+          />
+          <span aria-hidden className={`${fade} font-display text-lg font-black text-brand-900 tabular-nums ${inCart ? "opacity-100" : "opacity-0"}`}>{quantity || ""}</span>
+        </div>
+        <button type="button"
+          aria-label={inCart ? fill(t.product.increaseAria, { name }) : t.product.qtyIncrease}
+          disabled={!hydrated || (inCart ? quantity >= limit : count >= maxQty)}
+          aria-busy={!hydrated}
+          onClick={event => {
+            if (!inCart) { setRequested(count + 1); setDraft(null); return; }
+            feedback.change(event, Math.min(quantity + 1, limit), () => add(product.sku));
+          }}
+          className="flex h-full w-14 shrink-0 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
+        >
           <Icon name="plus" className="h-4 w-4" />
         </button>
       </div>
-      <button ref={feedback.focusControl}
+      <button id={addId}
         type="button"
+        style={{ width: inCart ? "8rem" : "calc(100% - 9rem - 0.75rem)" }}
         onClick={event => {
+          if (inCart) { openCart(); return; }
           // A number still being typed counts: commit it before adding.
           const typed = draft === null ? NaN : parseInt(draft, 10);
           const amount = Number.isFinite(typed) ? Math.max(1, Math.min(maxQty, typed)) : count;
@@ -186,44 +223,13 @@ export function AddToCartButton({ product }: { product: Product }) {
             setRequested(1);
           });
         }}
-        disabled={!hydrated || quantity >= cartQuantityLimit(product)} aria-busy={!hydrated}
-        className="instant-action flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full bg-slate-900 px-6 font-display text-base font-bold text-white shadow-lg transition-colors hover:bg-brand-600"
+        disabled={!hydrated || (!inCart && quantity >= limit)} aria-busy={!hydrated}
+        className={`instant-action relative h-14 shrink-0 overflow-hidden rounded-full bg-slate-900 font-display text-base font-bold whitespace-nowrap text-white shadow-lg transition-[width,background-color] ${glide} hover:bg-brand-600`}
       >
-        <PendingContent pending={!hydrated}><Icon name="cart" className="h-5 w-5" />{t.product.addToCart}</PendingContent>
-      </button>
-    </div>
-  ) : (
-    <div className="flex w-full flex-wrap items-center gap-3">
-      <div className="flex h-14 min-w-36 flex-1 items-center overflow-hidden rounded-full border border-brand-200 bg-brand-100">
-        <button ref={feedback.focusControl}
-          type="button"
-          onClick={event => feedback.change(event, quantity - 1, () => setQuantity(product.sku, quantity - 1))}
-          aria-label={fill(t.product.reduceAria, { name })}
-          className="instant-action flex h-full w-14 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <Icon name={quantity === 1 ? "trash" : "minus"} className="h-4 w-4" />
-        </button>
-        <span
-          className="flex-1 text-center font-display text-lg font-black text-brand-900"
-        >
-          {quantity}
+        <span aria-hidden={inCart} className={`${fade} gap-2 px-3 ${inCart ? "opacity-0" : "opacity-100"}`}>
+          <PendingContent pending={!hydrated}><Icon name="cart" className="h-5 w-5 shrink-0" />{t.product.addToCart}</PendingContent>
         </span>
-        <button
-          type="button"
-          onClick={event => feedback.change(event, Math.min(quantity + 1, cartQuantityLimit(product)), () => add(product.sku))}
-        disabled={!hydrated || quantity >= cartQuantityLimit(product)} aria-busy={!hydrated}
-          aria-label={fill(t.product.increaseAria, { name })}
-          className="instant-action flex h-full w-14 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          {!hydrated ? <Spinner /> : <Icon name="plus" className="h-4 w-4" />}
-        </button>
-      </div>
-      <button
-        type="button"
-        onClick={openCart}
-        className="instant-action flex h-14 shrink-0 items-center justify-center gap-2 rounded-full bg-slate-900 px-6 font-display text-base font-bold text-white transition-colors hover:bg-brand-600"
-      >
-        {t.product.viewCart}
+        <span aria-hidden={!inCart} className={`${fade} px-3 ${inCart ? "opacity-100" : "opacity-0"}`}>{t.product.viewCart}</span>
       </button>
     </div>
   );

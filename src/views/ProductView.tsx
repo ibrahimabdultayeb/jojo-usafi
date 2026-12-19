@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { AddToCartButton } from "@/components/product/AddToCartControl";
 import { ProductAccordion } from "@/components/product/ProductAccordion";
 import { ProductGrid } from "@/components/product/ProductGrid";
+import { ProductHeroPhoto } from "@/components/product/ProductHeroPhoto";
+import { VariantLink, VariantProvider, VariantScroll } from "@/components/product/ProductVariants";
 import { ProductPhoto } from "@/components/product/ProductPhoto";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -92,27 +94,27 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
           are row 2, under the frame, and are not part of the alignment. Mobile stays stacked
           in DOM order: photo, thumbnails, info.
         */}
-        <div className="grid gap-y-4 lg:grid-cols-2 lg:gap-x-14">
+        <VariantProvider activeSku={product.sku}>
+        <VariantScroll />
+        <div data-pdp="area" className="grid gap-y-4 lg:grid-cols-2 lg:gap-x-14">
           <div data-pdp="frame" className="relative aspect-square overflow-hidden rounded-[2rem] border border-slate-200 bg-white lg:aspect-auto lg:min-h-[26rem]">
-            <ProductPhoto product={product} className="lg:absolute lg:inset-0 lg:aspect-auto lg:h-full" alt={altFor(product)} size="detail" soldOutLabel={product.inStock ? undefined : t.product.soldOut} priority />
+            <ProductHeroPhoto image={product.image} className="lg:absolute lg:inset-0 lg:aspect-auto lg:h-full" alt={altFor(product)} soldOutLabel={product.inStock ? undefined : t.product.soldOut} />
           </div>
 
           {sizes.length > 1 && (
               <ul data-pdp="thumbs" className="grid grid-cols-4 gap-2 lg:col-start-1 lg:row-start-2">
                 {sizes.slice(0, 4).map((size) => (
                   <li key={size.sku}>
-                    <Link
+                    <VariantLink
+                      sku={size.sku}
                       href={localePath(locale, `/product/${size.slug}`)}
-                      aria-current={size.sku === product.sku ? "true" : undefined}
                       aria-label={`${size.packSize} — ${altFor(size)}`}
-                      className={`block overflow-hidden rounded-2xl border-2 bg-white transition-colors ${
-                        size.sku === product.sku
-                          ? "border-brand-500"
-                          : "border-slate-200 hover:border-slate-300"
-                      }`}
+                      className="block overflow-hidden rounded-2xl border-2 bg-white transition-colors"
+                      activeClassName="border-brand-500"
+                      inactiveClassName="border-slate-200 hover:border-slate-300"
                     >
                       <ProductPhoto product={size} alt="" size="thumb" />
-                    </Link>
+                    </VariantLink>
                   </li>
                 ))}
               </ul>
@@ -173,17 +175,14 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
                   </legend>
                   <div className="flex flex-wrap gap-2.5">
                     {sizes.map((size) => {
-                      const active = size.sku === product.sku;
                       return (
-                        <Link
+                        <VariantLink
                           key={size.sku}
+                          sku={size.sku}
                           href={localePath(locale, `/product/${size.slug}`)}
-                          aria-current={active ? "true" : undefined}
-                          className={`flex min-h-14 min-w-[6rem] flex-col justify-center rounded-2xl border-2 px-4 py-2 transition-all ${
-                            active
-                              ? "border-brand-600 bg-brand-50"
-                              : "border-slate-200 bg-white hover:border-slate-300"
-                          }`}
+                          className="flex min-h-14 min-w-[6rem] flex-col justify-center rounded-2xl border-2 px-4 py-2 transition-colors duration-200"
+                          activeClassName="border-brand-600 bg-brand-50"
+                          inactiveClassName="border-slate-200 bg-white hover:border-slate-300"
                         >
                           <span className="font-display text-sm font-bold text-slate-900">
                             {size.packSize}
@@ -196,7 +195,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
                               {t.product.soldOut}
                             </span>
                           )}
-                        </Link>
+                        </VariantLink>
                       );
                     })}
                   </div>
@@ -227,6 +226,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
             </section>
           </div>
         </div>
+        </VariantProvider>
 
         <ProductAccordion
           label={t.product.details}
