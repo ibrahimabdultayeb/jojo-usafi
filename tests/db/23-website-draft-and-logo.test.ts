@@ -69,7 +69,7 @@ describe.runIf(local)("ADM-WEBSITE website draft", () => {
 
   afterAll(async () => {
     await clearDraft();
-    await db.from("shop_settings").update(snapshot).eq("id", true);
+    await db.from("shop_settings").update(snapshot as never).eq("id", true);
     expect(await live(), "shop_settings was not restored").toEqual(snapshot);
     if (createdMedia.length) await db.from("media_assets").delete().in("id", createdMedia);
   });
@@ -183,7 +183,7 @@ describe.runIf(local)("ADM-WEBSITE shop logo", () => {
   });
 
   afterAll(async () => {
-    await db.from("shop_settings").update(snapshot).eq("id", true);
+    await db.from("shop_settings").update(snapshot as never).eq("id", true);
     if (createdMedia.length) await db.from("media_assets").delete().in("id", createdMedia);
   });
 

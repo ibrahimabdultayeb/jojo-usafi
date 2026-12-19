@@ -12,34 +12,30 @@ import { authorize } from "@/lib/admin/authorize";
  * Anybody else is sent to sign in and no cookie is set. Turning it OFF needs
  * nothing: clearing a cookie grants no access. Drafts are protected a second
  * time on every read — see `src/lib/site-preview.ts`.
+ *
+ * REDIRECTS ARE RELATIVE ON PURPOSE. The preview cookie belongs to the address
+ * the staff member used; an absolute redirect built from the server's own idea
+ * of its host (often `localhost`) would send the browser to a different host
+ * than the one holding the cookie, and the preview would silently show nothing.
  */
 export const dynamic = "force-dynamic";
+
+const go = (location: string) => new NextResponse(null, { status: 307, headers: { Location: location } });
 
 export async function GET(request: NextRequest) {
   const mode = request.nextUrl.searchParams.get("mode");
   const lang = request.nextUrl.searchParams.get("lang") === "sw" ? "sw" : "en";
-  const to = (path: string) => {
-    const url = request.nextUrl.clone();
-    url.pathname = path;
-    url.search = "";
-    return NextResponse.redirect(url);
-  };
 
   const draft = await draftMode();
 
   if (mode === "off") {
     draft.disable();
-    return to("/admin/more/website");
+    return go("/admin/more/website");
   }
 
   const auth = await authorize("website.manage");
-  if (!auth.ok) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/admin/sign-in";
-    url.search = `?next=${encodeURIComponent("/admin/more/website")}`;
-    return NextResponse.redirect(url);
-  }
+  if (!auth.ok) return go(`/admin/sign-in?next=${encodeURIComponent("/admin/more/website")}`);
 
   draft.enable();
-  return to(lang === "sw" ? "/sw" : "/");
+  return go(lang === "sw" ? "/sw" : "/");
 }

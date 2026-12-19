@@ -1,0 +1,125 @@
+{
+  "base": "http://127.0.0.1:3111",
+  "results": [
+    {
+      "name": "page no longer claims changes appear straight away",
+      "ok": true
+    },
+    {
+      "name": "clean state says live, no unpublished changes",
+      "ok": true
+    },
+    {
+      "name": "Publish is disabled with no draft",
+      "ok": true
+    },
+    {
+      "name": "editing shows Unpublished changes",
+      "ok": true
+    },
+    {
+      "name": "the status names what is waiting (he live website. Waiting to go live: Announcement (English).)",
+      "ok": true
+    },
+    {
+      "name": "customers do NOT see the draft (home page HTML)",
+      "ok": true
+    },
+    {
+      "name": "preview opens the homepage",
+      "ok": true
+    },
+    {
+      "name": "preview shows the draft announcement",
+      "ok": true
+    },
+    {
+      "name": "preview shows the 'Preview — not live' bar",
+      "ok": true
+    },
+    {
+      "name": "Kiswahili preview bar",
+      "ok": true
+    },
+    {
+      "name": "a customer still never sees the draft or the bar",
+      "ok": true
+    },
+    {
+      "name": "a copied preview cookie without a staff login shows no draft and no bar",
+      "ok": true
+    },
+    {
+      "name": "leaving preview returns to the Website page",
+      "ok": true
+    },
+    {
+      "name": "confirm dialog lists what will change",
+      "ok": true
+    },
+    {
+      "name": "publish reports success",
+      "ok": true
+    },
+    {
+      "name": "status returns to live",
+      "ok": true
+    },
+    {
+      "name": "customers now see the published announcement",
+      "ok": true
+    },
+    {
+      "name": "discard restores the live words",
+      "ok": true
+    },
+    {
+      "name": "discard leaves the website untouched",
+      "ok": true
+    },
+    {
+      "name": "misleading media-screen copy is gone",
+      "ok": true
+    },
+    {
+      "name": "an upload control exists",
+      "ok": true
+    },
+    {
+      "name": "the chosen file is previewed before saving",
+      "ok": true
+    },
+    {
+      "name": "an SVG is refused",
+      "ok": true
+    },
+    {
+      "name": "logo saved",
+      "ok": true
+    },
+    {
+      "name": "the storefront header uses the uploaded logo",
+      "ok": true
+    },
+    {
+      "name": "the storefront footer uses the uploaded logo",
+      "ok": true
+    },
+    {
+      "name": "after removal the built-in logo returns",
+      "ok": true
+    },
+    {
+      "name": "a Manager can use the logo control",
+      "ok": true
+    },
+    {
+      "name": "a Manager cannot edit or publish the website",
+      "ok": true
+    },
+    {
+      "name": "a Manager cannot switch the preview on",
+      "ok": true
+    }
+  ]
+}
