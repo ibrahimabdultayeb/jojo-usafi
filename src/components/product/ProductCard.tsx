@@ -41,18 +41,13 @@ export async function ProductCard({ product, locale, priority = false }: Product
         {badge ? (
           <span
             className={`rounded-full whitespace-nowrap px-2.5 py-0.5 sm:py-1 text-[10px] font-black tracking-widest uppercase ${
-              badgeStyles[badge.kind] ?? badgeStyles.bulk
+              product.inStock ? badgeStyles[badge.kind] ?? badgeStyles.bulk : badgeStyles.bulk
             }`}
           >
             {badgeLabel(badge, locale)}
           </span>
         ) : (
           <span />
-        )}
-        {!product.inStock && (
-          <span className="rounded-full whitespace-nowrap bg-white px-2.5 py-0.5 sm:py-1 text-[10px] font-black tracking-widest text-slate-700 uppercase ring-1 ring-slate-200">
-            {t.product.soldOut}
-          </span>
         )}
       </div>
 
@@ -67,7 +62,8 @@ export async function ProductCard({ product, locale, priority = false }: Product
           alt={alt}
           size="card"
           priority={priority}
-          className="transition-transform duration-500 group-hover:scale-105"
+          soldOutLabel={product.inStock ? undefined : t.product.soldOut}
+          className={product.inStock ? "motion-safe:transition-transform duration-500 motion-safe:group-hover:scale-105" : ""}
         />
       </Link>
 

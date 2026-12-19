@@ -345,6 +345,17 @@ export const en = {
   },
 
   product: {
+    priceSize: "Price & size",
+    inStock: "In stock",
+    deliveryPayment: "Delivery & payment",
+    description: "Description",
+    benefits: "Key benefits",
+    directions: "How to use",
+    safety: "Safety & storage",
+    details: "Product details",
+    brand: "Brand",
+    originalPrice: "Original price",
+    quantity: "Quantity",
     chooseSize: "Choose a size",
     itemCode: "Item code",
     packSize: "Pack size",

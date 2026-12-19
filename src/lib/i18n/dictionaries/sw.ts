@@ -354,6 +354,17 @@ export const sw: Dictionary = {
   },
 
   product: {
+    priceSize: "Bei na ukubwa",
+    inStock: "Inapatikana",
+    deliveryPayment: "Usafirishaji na malipo",
+    description: "Maelezo",
+    benefits: "Faida kuu",
+    directions: "Jinsi ya kutumia",
+    safety: "Usalama na uhifadhi",
+    details: "Taarifa za bidhaa",
+    brand: "Chapa",
+    originalPrice: "Bei ya awali",
+    quantity: "Idadi",
     chooseSize: "Chagua ukubwa",
     itemCode: "Namba ya bidhaa",
     packSize: "Ukubwa",
