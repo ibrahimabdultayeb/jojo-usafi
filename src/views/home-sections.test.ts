@@ -170,6 +170,7 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
       const available = brandSlug !== null;
       const homepage = await home(resolveContent(null, locale), catalogue, locale);
       expect(homepage.includes(`href="${localePath(locale, "/shop")}?need=kitchen"`)).toBe(available);
+      expect(homepage.includes("<p>Chap Chap</p>")).toBe(available);
 
       const view = loadSource("src/views/ShopView.tsx", {
         "@/lib/analytics/StorefrontEvents": { SearchMeasured: () => null },

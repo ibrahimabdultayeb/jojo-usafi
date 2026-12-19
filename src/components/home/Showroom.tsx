@@ -32,9 +32,9 @@ const brandLogos = [
 
 const needTiles = [
   { slug: "laundry-care", theme: "laundry", label: "Ozone · Tashu" },
-  { slug: null, theme: "kitchen", label: "Chap Chap · Multix" },
+  { slug: null, theme: "kitchen", label: "Chap Chap" },
   { slug: "washroom-and-surface-care", theme: "washroom", label: "Quack · Zero Stain" },
-  { slug: "housekeeping", theme: "housekeeping", label: "Multix · Flax" },
+  { slug: "housekeeping", theme: "housekeeping", label: "Flax · Multix" },
   { slug: "personal-care", theme: "personal", label: "Softi · Bubbles" },
 ] as const;
 
