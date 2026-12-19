@@ -205,11 +205,13 @@ export function OrderingJourney({ locale }: { locale: Locale }) {
         </header>
         <ol className="showroom-order-steps">
           {copy.steps.map(([title, body], index) => (
-            <li key={title}>
+            <li key={title} data-current={index === 0 ? "" : undefined}>
               <span className="showroom-step-icon"><Icon name={stepIcons[index]} /></span>
               <span aria-hidden="true" className="showroom-step-line"><i /></span>
-              <span className="showroom-step-number">{copy.stepLabel} {String(index + 1).padStart(2, "0")}</span>
-              <h3>{title}</h3><p>{body}</p>
+              <div className="showroom-step-text">
+                <span className="showroom-step-number">{copy.stepLabel} {String(index + 1).padStart(2, "0")}</span>
+                <h3>{title}</h3><p>{body}</p>
+              </div>
             </li>
           ))}
         </ol>

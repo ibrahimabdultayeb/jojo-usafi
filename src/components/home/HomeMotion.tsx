@@ -36,7 +36,23 @@ export function HomeMotion({ children }: { children: ReactNode }) {
         step.style.setProperty("--fill", String(Math.min(1, Math.max(0, position - index))));
       });
       list.style.setProperty("--order-progress", progress.toFixed(4));
+      // Phone stepper: the step whose text is shown. A tap pins a step until scrolling moves on.
+      const derived = Math.min(steps.length - 1, Math.floor(position + 1e-6));
+      derivedIndex = derived;
+      if (pin !== null && pin.base !== derived) pin = null;
+      const current = pin ? pin.index : derived;
+      steps.forEach((step, index) => step.toggleAttribute("data-current", index === current));
     };
+    let pin: { index: number; base: number } | null = null;
+    let derivedIndex = 0;
+    const onTap = (event: Event) => {
+      const item = (event.target as HTMLElement).closest("li");
+      const index = item ? steps.indexOf(item) : -1;
+      if (index < 0 || !(event.target as HTMLElement).closest(".showroom-step-icon, .showroom-step-line")) return;
+      pin = { index, base: derivedIndex };
+      steps.forEach((step, i) => step.toggleAttribute("data-current", i === index));
+    };
+    list.addEventListener("click", onTap);
     const schedule = () => { if (!frame) frame = window.requestAnimationFrame(render); };
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
@@ -46,10 +62,12 @@ export function HomeMotion({ children }: { children: ReactNode }) {
       window.removeEventListener("resize", schedule);
       if (frame) window.cancelAnimationFrame(frame);
       list.style.removeProperty("--order-progress");
+      list.removeEventListener("click", onTap);
     };
     return () => {
       stop();
-      steps.forEach(step => {
+      steps.forEach((step, index) => {
+        step.toggleAttribute("data-current", index === 0);
         step.removeAttribute("data-upcoming");
         step.style.removeProperty("--fill");
       });
