@@ -108,7 +108,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
     <header className={styles.header}>
       <div><a className="admin-back" href={overviewHref(range,locale)}>← {t.overview}</a>
         <h1>{t.title}</h1></div>
-      <RangePicker range={range} locale={locale} labels={copy.ranges} filters={filters}/>
+      <RangePicker period={formatPeriod(range.start, range.end, locale)} range={range} locale={locale} labels={copy.ranges} filters={filters}/>
     </header>
     <section className={styles.card}>
       <form key={href()} className={css.form} method="get" action={journeyPath}>

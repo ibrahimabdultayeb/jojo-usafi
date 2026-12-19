@@ -1,7 +1,5 @@
 "use client";
 
-import { formatPeriod } from "@/lib/admin/format";
-
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { journeyHref } from "@/lib/admin/journey";
@@ -11,8 +9,9 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./overview.module.css";
 
-export function RangePicker({ range, locale, filters, labels: t }: {
+export function RangePicker({ range, locale, filters, period, labels: t }: {
   range: OverviewRange;
+  period: string;
   filters?: AnalyticsFilters;
   locale: Locale;
   labels: Dictionary["adminOverview"]["ranges"];
@@ -64,7 +63,7 @@ export function RangePicker({ range, locale, filters, labels: t }: {
         {([...presets, "custom"] as const).map(p => <option key={p} value={p}>{t[p]}</option>)}
       </select>
       {range.preset === "custom" && !editing &&
-        <button type="button" onClick={() => select("custom")}>{t.from} {formatPeriod(range.start, range.end, locale)}</button>}
+        <button type="button" onClick={() => select("custom")}>{t.from} {period}</button>}
     </div>
     {editing && <form className={styles.custom} onSubmit={event => {
       event.preventDefault();

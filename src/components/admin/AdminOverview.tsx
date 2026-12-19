@@ -129,7 +129,7 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
         <time dateTime={now.toISOString()}>{now.toLocaleDateString(language, { timeZone, dateStyle: "full" })}</time>
         <h1>{adminTitle(greeting)}{name.trim() && ", " + adminTitle(name.trim().split(/\s+/)[0])}</h1>
       </div>
-      <RangePicker range={range} locale={locale} labels={t.ranges}/>
+      <RangePicker period={formatPeriod(range.start, range.end, locale)} range={range} locale={locale} labels={t.ranges}/>
     </header>
     {can(role, "analytics.view") && <Suspense fallback={null}>
       <DemoNotice role={role} locale={locale} range={range}/>
