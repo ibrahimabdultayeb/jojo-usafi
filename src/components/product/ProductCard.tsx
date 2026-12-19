@@ -10,7 +10,7 @@ import { resolveLocalised } from "@/lib/i18n/content";
 import { site } from "@/lib/site";
 
 const badgeStyles: Record<string, string> = {
-  bestseller: "bg-gradient-to-r from-brand-600 to-brand-700 text-white ring-2 ring-white shadow-[0_4px_14px_rgb(0_0_0/0.22),0_0_0_4px_rgb(34_197_94/0.18)]",
+  bestseller: "bg-gradient-to-r from-brand-600 to-brand-700 text-white ring-2 ring-white shadow-[0_4px_14px_rgb(0_0_0/0.22),0_0_0_4px_rgb(37_99_235/0.20)]",
   value: "bg-brand-100 text-brand-900 ring-1 ring-brand-300 shadow-sm",
   new: "bg-amber-400 text-amber-950 ring-2 ring-white shadow-md",
   bulk: "bg-white text-slate-700 ring-1 ring-slate-300 shadow-sm",

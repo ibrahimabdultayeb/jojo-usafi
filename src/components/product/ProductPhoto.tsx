@@ -39,7 +39,7 @@ const SIZES: Record<NonNullable<ProductPhotoProps["size"]>, string> = {
 const QUALITY: Record<NonNullable<ProductPhotoProps["size"]>, number> = {
   thumb: 80,
   card: 85,
-  detail: 85,
+  detail: 90,
 };
 
 const PADDING: Record<NonNullable<ProductPhotoProps["size"]>, string> = {

@@ -124,7 +124,7 @@ const nextConfig: NextConfig = {
     // a card is ~195-280 CSS px (x2-x3 DPR) and the product page image ~560 CSS px
     // (x2 = 1120). Sources are at most 1024px, so nothing is ever upscaled.
     formats: ["image/avif", "image/webp"],
-    qualities: [75, 80, 85],
+    qualities: [75, 80, 85, 90],
     deviceSizes: [390, 480, 640, 768, 828, 1080, 1200, 1440, 1920],
     imageSizes: [96, 128, 192, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30,
