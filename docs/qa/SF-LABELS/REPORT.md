@@ -8,7 +8,7 @@ Capitalise the first letter of **every word** in a label, English and Kiswahili.
 
 ## What changed
 
-Full before and after lists (EN and SW), one row per label: `changes-dictionaries.tsv` in this folder (316 rows). Highlights:
+Full before and after lists (EN and SW), one row per label: `changes-dictionaries.tsv` in this folder (about 340 rows). Highlights:
 
 | Where | Before (EN) | After (EN) | Before (SW) | After (SW) |
 | --- | --- | --- | --- | --- |
