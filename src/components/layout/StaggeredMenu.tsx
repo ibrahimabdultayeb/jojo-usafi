@@ -56,7 +56,7 @@ export function StaggeredMenu({ open, onClose, categoryOrder }: StaggeredMenuPro
         </button>
       </div>
 
-      <nav className="flex-1 overflow-y-auto overscroll-contain px-6 py-5 sm:px-8" aria-label={t.a11y.mainNav}>
+      <nav className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-6 py-5 sm:px-8" aria-label={t.a11y.mainNav}>
         <ul className="space-y-1">
           {nav.map((item, index) => (
             <li key={item.href}>
@@ -79,11 +79,11 @@ export function StaggeredMenu({ open, onClose, categoryOrder }: StaggeredMenuPro
         <p data-drawer-item className="mt-7 mb-2 border-t border-slate-200 pt-5 text-[11px] font-black tracking-widest text-brand-700 uppercase">
           {t.header.shopByCategory}
         </p>
-        <AnimatedList as="ul" navigation fade="self" className="grid max-h-[36dvh] grid-cols-2 gap-x-3 overflow-y-auto py-1">
+        <AnimatedList as="ul" stationary navigation fade="self" className="grid max-h-[36dvh] grid-cols-2 gap-x-3 overflow-x-hidden overflow-y-auto py-1">
           {orderCategories(links, link => link.key, categoryOrder).map(item => (
-            <li key={item.key}>
+            <li key={item.key} className="min-w-0 [overflow-wrap:anywhere]">
               <Link href={path("/shop") + "?" + item.query} onClick={onClose}
-                className="drawer-link rounded-lg px-1 hover:bg-blue-50 focus:bg-blue-50 focus-visible:-outline-offset-2 flex min-h-11 items-center gap-2 text-sm font-bold text-slate-800">
+                className="rounded-lg px-1 hover:bg-blue-50 focus:bg-blue-50 focus-visible:-outline-offset-2 flex min-h-11 items-center gap-2 text-sm font-bold text-slate-800">
                 <span aria-hidden className="size-2 shrink-0 rounded-full bg-[#78c030]" />
                 {item.label}
               </Link>
