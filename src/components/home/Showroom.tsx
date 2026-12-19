@@ -8,7 +8,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { productName } from "@/lib/catalogue/format";
 import type { Catalogue, Product } from "@/lib/catalogue/types";
 import { formatPrice } from "@/lib/format";
-import { getDictionary, localePath, type Locale } from "@/lib/i18n";
+import { localePath, type Locale } from "@/lib/i18n";
 import type { SiteContent } from "@/lib/site-content";
 import { showroomCopy } from "./showroom-copy";
 
@@ -187,9 +187,8 @@ export function ShopByNeed({ locale, categories, order, kitchenAvailable = true 
 const benefitIcons: IconName[] = ["package", "wallet", "truck"];
 const stepIcons: IconName[] = ["store", "cart", "check", "truck", "wallet"];
 
-export function WhyJojo({ locale, ozone }: { locale: Locale; ozone?: Product }) {
+export function WhyJojo({ locale }: { locale: Locale }) {
   const copy = showroomCopy(locale);
-  const t = getDictionary(locale);
   return (
     <>
       <section className="showroom-why">
@@ -206,47 +205,6 @@ export function WhyJojo({ locale, ozone }: { locale: Locale; ozone?: Product }) 
           </ul>
         </div>
       </section>
-      <section className="showroom-proof">
-        <div className="showroom-wrap showroom-proof-layout">
-          <div className="showroom-proof-intro">
-            <ShowroomLabel>{copy.proof}</ShowroomLabel>
-            <h2>{copy.proofTitle[0]}<br />{copy.proofTitle[1]}</h2>
-          </div>
-          <div className="showroom-proof-cards">
-            <article>
-              <header><strong>{copy.benefits[0][0]}</strong><span className="showroom-warehouse">{copy.warehouse}</span></header>
-              {ozone && (
-                <Link className="showroom-proof-box showroom-proof-product" href={localePath(locale, `/product/${ozone.slug}`)}>
-                  <Image src={showroomAsset("ozone-15l")} width={29} height={60} alt="" />
-                  <span><b>{productName(ozone)}</b><small>{ozone.packSize} · {formatPrice(ozone.price)}</small></span>
-                  <Icon name="arrowUpRight" />
-                </Link>
-              )}
-              <p>{copy.stockProof}</p>
-            </article>
-            <article>
-              <header><strong>Lipa ukipokea</strong></header>
-              <div className="showroom-proof-box showroom-proof-pay">
-                <span aria-hidden="true" className="showroom-radio" />
-                <span><b>{copy.benefits[1][0]}</b><small>{copy.benefits[1][1]}</small></span>
-                <Icon name="wallet" />
-              </div>
-              <p>{copy.payProof}</p>
-            </article>
-            <article>
-              <header><strong>{copy.benefits[2][0]}</strong><span>{copy.sampleTracking}</span></header>
-              <div className="showroom-proof-status">
-                <span><Icon name="check" />{t.orderStatus.confirmed}</span>
-                <span><Icon name="truck" />{t.orderStatus.out_for_delivery}</span>
-                <span><Icon name="house" />{t.orderStatus.completed}</span>
-              </div>
-              <Link className="showroom-proof-box showroom-proof-zone" href={localePath(locale, "/checkout")}>
-                <span>{t.checkout.zone}</span><b>{copy.selectAtCheckout}</b><Icon name="arrowUpRight" />
-              </Link>
-            </article>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
@@ -258,7 +216,6 @@ export function OrderingJourney({ locale }: { locale: Locale }) {
       <div className="showroom-wrap">
         <header className="showroom-section-heading">
           <div><ShowroomLabel>{copy.ordering}</ShowroomLabel><h2>{copy.orderingTitle}</h2></div>
-          <p>{copy.orderingBody}</p>
         </header>
         <ol className="showroom-order-steps">
           {copy.steps.map(([title, body], index) => (
