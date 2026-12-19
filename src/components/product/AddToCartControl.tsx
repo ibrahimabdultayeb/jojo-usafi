@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useId, useRef, useState, type MouseEvent } from "react";
+import { useCallback, useId, useRef, useState, type MouseEvent, type RefObject } from "react"; ; import { PdpAddBar } from "./PdpAddBar";
 
 
 import { PendingContent } from "@/components/ui/Loader";
@@ -144,12 +144,16 @@ export function AddToCartButton({ product }: { product: Product }) {
   const brand = useBrand(product.brandId);
   const name = fullProductNameWith(product, brand);
   const feedback = useControlFeedback(name, t.product.quantityStatus, quantity);
+  const rowRef = useRef<HTMLElement | null>(null);
 
   if (!product.inStock) {
     return (
-      <button type="button" disabled className="w-full cursor-not-allowed rounded-full bg-slate-200 font-bold text-slate-900 min-h-14 px-6 text-base">
-        {t.product.outOfStock}
-      </button>
+      <>
+        <button ref={rowRef as RefObject<HTMLButtonElement>} type="button" disabled className="w-full cursor-not-allowed rounded-full bg-slate-200 font-bold text-slate-900 min-h-14 px-6 text-base">
+          {t.product.outOfStock}
+        </button>
+        <PdpAddBar target={rowRef} price={product.price} packSize={product.packSize} quantity={0} count={1} inCart={false} soldOut hydrated={hydrated} disabled onAdd={() => {}} onView={openCart} />
+      </>
     );
   }
 
@@ -166,7 +170,7 @@ export function AddToCartButton({ product }: { product: Product }) {
   const fade = "absolute inset-0 flex items-center justify-center transition-opacity duration-200 ease-out motion-reduce:transition-none";
   const trashShown = inCart && quantity === 1;
   const control = (
-    <div data-in-cart={inCart} className="pdp-add-row flex w-full flex-nowrap items-center gap-3">
+    <div ref={rowRef as RefObject<HTMLDivElement>} data-in-cart={inCart} className="pdp-add-row flex w-full flex-nowrap items-center gap-3">
       <div
         style={{ width: inCart ? "calc(100% - var(--pdp-btn, 8rem) - 0.75rem)" : "var(--pdp-stp, 9rem)" }}
         className={`flex h-14 shrink-0 items-center overflow-hidden rounded-full border border-brand-200 bg-brand-100 transition-[width] ${glide} focus-within:ring-2 focus-within:ring-brand-600`}
@@ -247,5 +251,17 @@ export function AddToCartButton({ product }: { product: Product }) {
       {fill(t.product.onlyLeft, { count: limit })}
     </p>
   );
-  return <>{control}{note}{feedback.status}</>;
+  function addFromBar(event: MouseEvent<HTMLButtonElement>) {
+    const typed = draft === null ? NaN : parseInt(draft, 10);
+    const amount = Number.isFinite(typed) ? Math.max(1, Math.min(maxQty, typed)) : count;
+    setDraft(null);
+    feedback.change(event, amount, () => {
+      add(product.sku, amount);
+      setRequested(1);
+    });
+  }
+  return <>
+    {control}{note}{feedback.status}
+    <PdpAddBar target={rowRef} price={product.price} packSize={product.packSize} quantity={quantity} count={count} inCart={inCart} soldOut={false} hydrated={hydrated} disabled={!inCart && quantity >= limit} onAdd={addFromBar} onView={openCart} />
+  </>;
 }
