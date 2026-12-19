@@ -1,0 +1,273 @@
+lang	key	before	after
+en	meta.siteTitle	Jojo Usafi — Household essentials, delivered in Dar	Jojo Usafi — Household Essentials, Delivered In Dar
+en	meta.shopTitle	Shop all products	Shop All Products
+en	meta.cartTitle	Your cart	Your Cart
+en	meta.trackTitle	Track your order	Track Your Order
+en	meta.contactTitle	Contact us	Contact Us
+en	meta.notFoundTitle	Page not found	Page Not Found
+en	header.clearSearch	Clear search	Clear Search
+en	header.searchLabel	Search products	Search Products
+en	header.openMenu	Open menu	Open Menu
+en	header.closeMenu	Close menu	Close Menu
+en	header.homeLabel	Jojo Usafi home	Jojo Usafi Home
+en	header.shopByCategory	Shop by category	Shop By Category
+en	header.chatWithSupport	Chat with support	Chat With Support
+en	hero.badge	Household essentials, delivered	Household Essentials, Delivered
+en	hero.proofGenuine	Genuine products	Genuine Products
+en	hero.proofDelivered	Delivered in Dar	Delivered In Dar
+en	hero.proofPay	Pay on delivery	Pay On Delivery
+en	hero.ctaShop	Shop all products	Shop All Products
+en	hero.ctaTrack	Track my order	Track My Order
+en	hero.scrollToShop	Jump to the shelf	Jump To The Shelf
+en	categories.title	Shop by category	Shop By Category
+en	categories.viewAll	View all	View All
+en	home.bestSellers	Best sellers	Best Sellers
+en	home.thisMonth	This month	This Month
+en	home.shopAll	Shop all	Shop All
+en	home.viewAll	View all	View All
+en	home.deliveryCta	Check my area	Check My Area
+en	trust.title	The Jojo Usafi standard.	The Jojo Usafi Standard.
+en	trust.pillarPriceTitle	Honest prices	Honest Prices
+en	trust.pillarSafeTitle	Safe around the family	Safe Around The Family
+en	trust.pillarHeavyTitle	We carry the heavy ones	We Carry The Heavy Ones
+en	brands.title	Brands we stock.	Brands We Stock.
+en	how.title	How ordering works.	How Ordering Works.
+en	how.step1Title	Add what you need	Add What You Need
+en	how.step2Title	We confirm your delivery	We Confirm Your Delivery
+en	how.step3Title	Pay when it arrives	Pay When It Arrives
+en	how.ctaStart	Start an order	Start An Order
+en	how.ctaAsk	Ask a question	Ask A Question
+en	footer.whatsappCta	Chat on WhatsApp	Chat On WhatsApp
+en	returns.title	Returns and refunds	Returns And Refunds
+en	shop.allProducts	All products	All Products
+en	shop.filterAll	All products	All Products
+en	shop.sortLabel	Sort products	Sort Products
+en	shop.sortFeatured	Best sellers first	Best Sellers First
+en	shop.sortPriceAsc	Price: low to high	Price: Low To High
+en	shop.sortPriceDesc	Price: high to low	Price: High To Low
+en	shop.emptyTitle	Nothing here yet	Nothing Here Yet
+en	shop.emptyCta	Browse all products	Browse All Products
+en	product.priceSize	Price & size	Price & Size
+en	product.inStock	In stock	In Stock
+en	product.deliveryPayment	Delivery & payment	Delivery & Payment
+en	product.benefits	Key benefits	Key Benefits
+en	product.directions	How to use	How To Use
+en	product.safety	Safety & storage	Safety & Storage
+en	product.details	Product details	Product Details
+en	product.originalPrice	Original price	Original Price
+en	product.chooseSize	Choose a size	Choose A Size
+en	product.itemCode	Item code	Item Code
+en	product.packSize	Pack size	Pack Size
+en	product.suppliedBy	Supplied by	Supplied By
+en	product.goesWith	Goes well with	Goes Well With
+en	product.viewAll	View all	View All
+en	product.addToCart	Add to cart	Add To Cart
+en	product.outOfStock	Out of stock	Out Of Stock
+en	product.soldOut	Sold out	Sold Out
+en	product.viewCart	View cart	View Cart
+en	cart.title	Your cart	Your Cart
+en	cart.emptyTitle	Your cart is empty	Your Cart Is Empty
+en	cart.startShopping	Start shopping	Start Shopping
+en	cart.continueShopping	Continue shopping	Continue Shopping
+en	cart.viewFullCart	View full cart	View Full Cart
+en	cart.closeCart	Close cart	Close Cart
+en	cart.viewCartWithCount	View cart · {items}	View Cart · {items}
+en	cart.orderSummary	Order summary	Order Summary
+en	cart.totalSoFar	Total so far	Total So Far
+en	checkout.yourDetails	Your details	Your Details
+en	checkout.fullName	Full name	Full Name
+en	checkout.phone	Phone number	Phone Number
+en	checkout.area	Area in Dar es Salaam	Area In Dar es Salaam
+en	checkout.directions	Street and directions	Street And Directions
+en	checkout.placeOrder	Place order	Place Order
+en	checkout.orderSummary	Order summary	Order Summary
+en	checkout.addSomething	Add something first	Add Something First
+en	checkout.email	Email address	Email Address
+en	checkout.zone	Delivery area	Delivery Area
+en	checkout.zoneChoose	Choose your area	Choose Your Area
+en	checkout.notes	Delivery notes	Delivery Notes
+en	checkout.preferredTime	Preferred delivery time	Preferred Delivery Time
+en	checkout.noPreference	No preference	No Preference
+en	checkout.payment	How would you like to pay?	How Would You Like To Pay?
+en	checkout.paymentCash	Cash on delivery	Cash On Delivery
+en	checkout.paymentDigital	Pay digitally on delivery	Pay Digitally On Delivery
+en	checkout.placeOrderWithTotal	Place order — {total}	Place Order — {total}
+en	checkout.fixBasket	Change my cart	Change My Cart
+en	checkout.tryAgain	Try again	Try Again
+en	confirmation.title	Order received	Order Received
+en	confirmation.orderNumberLabel	Your order number	Your Order Number
+en	confirmation.items	What you ordered	What You Ordered
+en	confirmation.deliveringTo	Delivering to	Delivering To
+en	confirmation.paying	Paying by	Paying By
+en	confirmation.trackMyOrder	Track my order	Track My Order
+en	confirmation.whatsappUs	Have a question? WhatsApp us	Have A Question? WhatsApp Us
+en	confirmation.keepShopping	Keep shopping	Keep Shopping
+en	orderStatus.new	Order received	Order Received
+en	orderStatus.awaiting_confirmation	Waiting for confirmation	Waiting For Confirmation
+en	orderStatus.preparing	Being prepared	Being Prepared
+en	orderStatus.out_for_delivery	Out for delivery	Out For Delivery
+en	orderStatus.delivery_failed	Delivery did not succeed	Delivery Did Not Succeed
+en	track.title	Track your order	Track Your Order
+en	track.orderNumber	Order number	Order Number
+en	track.phone	Phone number	Phone Number
+en	track.submit	Track order	Track Order
+en	track.stagesTitle	What the stages mean	What The Stages Mean
+en	track.stage1	Order received	Order Received
+en	track.stage2	Being prepared	Being Prepared
+en	track.stage3	Out for delivery	Out For Delivery
+en	track.stage4	Delivered & paid	Delivered & Paid
+en	track.helpCta	Ask on WhatsApp	Ask On WhatsApp
+en	track.backToShopping	Back to shopping	Back To Shopping
+en	track.itemsTitle	What you ordered	What You Ordered
+en	track.deliveryLabel	Delivering to	Delivering To
+en	track.another	Track another order	Track Another Order
+en	issue.title	Report a problem with your order	Report A Problem With Your Order
+en	issue.kind	What went wrong?	What Went Wrong?
+en	issue.choose	Choose a problem	Choose A Problem
+en	issue.damaged	Damaged item	Damaged Item
+en	issue.wrong_item	Wrong item	Wrong Item
+en	issue.missing_item	Missing item	Missing Item
+en	issue.other	Something else	Something Else
+en	issue.message	Details (up to 1,000 characters)	Details (Up To 1,000 Characters)
+en	issue.send	Send report	Send Report
+en	contact.title	Talk to us	Talk To Us
+en	contact.pendingTitle	Contact details coming soon	Contact Details Coming Soon
+en	contact.callTitle	Call us	Call Us
+en	contact.areaTitle	Where we deliver	Where We Deliver
+en	language.switchLabel	Change language	Change Language
+en	language.chooserTitle	Choose your language	Choose Your Language
+en	language.continueEnglish	Continue in English	Continue In English
+en	language.continueSwahili	Endelea kwa Kiswahili	Endelea Kwa Kiswahili
+en	websitePreview.label	Preview — not live	Preview — Not Live
+en	websitePreview.exit	Back to the Website page	Back To The Website Page
+sw	meta.siteTitle	Jojo Usafi — Bidhaa za nyumbani, zinaletwa Dar	Jojo Usafi — Bidhaa Za Nyumbani, Zinaletwa Dar
+sw	meta.shopTitle	Bidhaa zote	Bidhaa Zote
+sw	meta.cartTitle	Kikapu chako	Kikapu Chako
+sw	meta.trackTitle	Fuatilia agizo lako	Fuatilia Agizo Lako
+sw	meta.contactTitle	Wasiliana nasi	Wasiliana Nasi
+sw	meta.notFoundTitle	Ukurasa haukupatikana	Ukurasa Haukupatikana
+sw	header.clearSearch	Futa utafutaji	Futa Utafutaji
+sw	header.searchLabel	Tafuta bidhaa	Tafuta Bidhaa
+sw	header.openMenu	Fungua menyu	Fungua Menyu
+sw	header.closeMenu	Funga menyu	Funga Menyu
+sw	header.homeLabel	Mwanzo wa Jojo Usafi	Mwanzo Wa Jojo Usafi
+sw	header.shopByCategory	Nunua kwa aina	Nunua Kwa Aina
+sw	header.chatWithSupport	Ongea na huduma kwa wateja	Ongea Na Huduma Kwa Wateja
+sw	hero.badge	Bidhaa za nyumbani, zinaletwa	Bidhaa Za Nyumbani, Zinaletwa
+sw	hero.proofGenuine	Bidhaa halisi	Bidhaa Halisi
+sw	hero.proofPay	Lipa unapopokea	Lipa Unapopokea
+sw	hero.ctaShop	Nunua bidhaa zote	Nunua Bidhaa Zote
+sw	hero.ctaTrack	Fuatilia agizo langu	Fuatilia Agizo Langu
+sw	hero.scrollToShop	Nenda kwenye bidhaa	Nenda Kwenye Bidhaa
+sw	categories.title	Nunua kwa aina	Nunua Kwa Aina
+sw	categories.viewAll	Ona zote	Ona Zote
+sw	home.bestSellers	Zinazouzwa zaidi	Zinazouzwa Zaidi
+sw	home.thisMonth	Mwezi huu	Mwezi Huu
+sw	home.shopAll	Nunua zote	Nunua Zote
+sw	home.viewAll	Ona zote	Ona Zote
+sw	home.deliveryCta	Angalia eneo langu	Angalia Eneo Langu
+sw	trust.title	Kiwango cha Jojo Usafi.	Kiwango Cha Jojo Usafi.
+sw	trust.pillarPriceTitle	Bei za haki	Bei Za Haki
+sw	trust.pillarSafeTitle	Salama kwa familia	Salama Kwa Familia
+sw	trust.pillarHeavyTitle	Tunabeba nzito	Tunabeba Nzito
+sw	brands.title	Chapa tunazouza.	Chapa Tunazouza.
+sw	how.title	Jinsi ya kuagiza.	Jinsi Ya Kuagiza.
+sw	how.step1Title	Ongeza unachohitaji	Ongeza Unachohitaji
+sw	how.step2Title	Tunathibitisha usafirishaji	Tunathibitisha Usafirishaji
+sw	how.step3Title	Lipa linapowasili	Lipa Linapowasili
+sw	how.ctaStart	Anza agizo	Anza Agizo
+sw	how.ctaAsk	Uliza swali	Uliza Swali
+sw	footer.whatsappCta	Ongea kwenye WhatsApp	Ongea Kwenye WhatsApp
+sw	returns.title	Kurudisha bidhaa na kurejeshewa pesa	Kurudisha Bidhaa Na Kurejeshewa Pesa
+sw	shop.allProducts	Bidhaa zote	Bidhaa Zote
+sw	shop.filterAll	Bidhaa zote	Bidhaa Zote
+sw	shop.sortLabel	Panga bidhaa	Panga Bidhaa
+sw	shop.sortFeatured	Zinazouzwa zaidi kwanza	Zinazouzwa Zaidi Kwanza
+sw	shop.sortPriceAsc	Bei: chini kwenda juu	Bei: Chini Kwenda Juu
+sw	shop.sortPriceDesc	Bei: juu kwenda chini	Bei: Juu Kwenda Chini
+sw	shop.emptyTitle	Hakuna kitu hapa bado	Hakuna Kitu Hapa Bado
+sw	shop.emptyCta	Vinjari bidhaa zote	Vinjari Bidhaa Zote
+sw	product.priceSize	Bei na ukubwa	Bei Na Ukubwa
+sw	product.deliveryPayment	Usafirishaji na malipo	Usafirishaji Na Malipo
+sw	product.benefits	Faida kuu	Faida Kuu
+sw	product.directions	Jinsi ya kutumia	Jinsi Ya Kutumia
+sw	product.safety	Usalama na uhifadhi	Usalama Na Uhifadhi
+sw	product.details	Taarifa za bidhaa	Taarifa Za Bidhaa
+sw	product.originalPrice	Bei ya awali	Bei Ya Awali
+sw	product.chooseSize	Chagua ukubwa	Chagua Ukubwa
+sw	product.itemCode	Namba ya bidhaa	Namba Ya Bidhaa
+sw	product.suppliedBy	Imeletwa na	Imeletwa Na
+sw	product.goesWith	Huenda pamoja na	Huenda Pamoja Na
+sw	product.viewAll	Ona zote	Ona Zote
+sw	product.addToCart	Weka kikapuni	Weka Kikapuni
+sw	product.viewCart	Ona kikapu	Ona Kikapu
+sw	cart.title	Kikapu chako	Kikapu Chako
+sw	cart.emptyTitle	Kikapu chako ni kitupu	Kikapu Chako Ni Kitupu
+sw	cart.startShopping	Anza kununua	Anza Kununua
+sw	cart.continueShopping	Endelea kununua	Endelea Kununua
+sw	cart.subtotal	Jumla ndogo	Jumla Ndogo
+sw	cart.viewFullCart	Ona kikapu kizima	Ona Kikapu Kizima
+sw	cart.closeCart	Funga kikapu	Funga Kikapu
+sw	cart.viewCartWithCount	Ona kikapu · {items}	Ona Kikapu · {items}
+sw	cart.orderSummary	Muhtasari wa agizo	Muhtasari Wa Agizo
+sw	cart.totalSoFar	Jumla hadi sasa	Jumla Hadi Sasa
+sw	checkout.yourDetails	Taarifa zako	Taarifa Zako
+sw	checkout.fullName	Jina kamili	Jina Kamili
+sw	checkout.phone	Namba ya simu	Namba Ya Simu
+sw	checkout.directions	Mtaa na maelekezo	Mtaa Na Maelekezo
+sw	checkout.placeOrder	Weka agizo	Weka Agizo
+sw	checkout.orderSummary	Muhtasari wa agizo	Muhtasari Wa Agizo
+sw	checkout.addSomething	Ongeza kitu kwanza	Ongeza Kitu Kwanza
+sw	checkout.subtotal	Jumla ndogo	Jumla Ndogo
+sw	checkout.optional	Si lazima	Si Lazima
+sw	checkout.email	Barua pepe	Barua Pepe
+sw	checkout.zone	Eneo la usafirishaji	Eneo La Usafirishaji
+sw	checkout.zoneChoose	Chagua eneo lako	Chagua Eneo Lako
+sw	checkout.notes	Maelezo ya usafirishaji	Maelezo Ya Usafirishaji
+sw	checkout.preferredTime	Muda unaopendelea wa kuletewa	Muda Unaopendelea Wa Kuletewa
+sw	checkout.noPreference	Wakati wowote	Wakati Wowote
+sw	checkout.payment	Ungependa kulipa vipi?	Ungependa Kulipa Vipi?
+sw	checkout.paymentCash	Lipa fedha taslimu ukipokea	Lipa Fedha Taslimu Ukipokea
+sw	checkout.paymentDigital	Lipa kwa simu ukipokea	Lipa Kwa Simu Ukipokea
+sw	checkout.placeOrderWithTotal	Weka agizo — {total}	Weka Agizo — {total}
+sw	checkout.fixBasket	Badilisha kikapu changu	Badilisha Kikapu Changu
+sw	checkout.tryAgain	Jaribu tena	Jaribu Tena
+sw	confirmation.title	Agizo limepokelewa	Agizo Limepokelewa
+sw	confirmation.orderNumberLabel	Namba ya agizo lako	Namba Ya Agizo Lako
+sw	confirmation.subtotal	Jumla ndogo	Jumla Ndogo
+sw	confirmation.paying	Unalipa kwa	Unalipa Kwa
+sw	confirmation.trackMyOrder	Fuatilia agizo langu	Fuatilia Agizo Langu
+sw	confirmation.whatsappUs	Una swali? Tuandikie WhatsApp	Una Swali? Tuandikie WhatsApp
+sw	confirmation.keepShopping	Endelea kununua	Endelea Kununua
+sw	orderStatus.new	Agizo limepokelewa	Agizo Limepokelewa
+sw	orderStatus.awaiting_confirmation	Tunasubiri uthibitisho	Tunasubiri Uthibitisho
+sw	orderStatus.delivery_failed	Usafirishaji haukufanikiwa	Usafirishaji Haukufanikiwa
+sw	track.title	Fuatilia agizo lako	Fuatilia Agizo Lako
+sw	track.orderNumber	Namba ya agizo	Namba Ya Agizo
+sw	track.phone	Namba ya simu	Namba Ya Simu
+sw	track.submit	Fuatilia agizo	Fuatilia Agizo
+sw	track.stagesTitle	Maana ya kila hatua	Maana Ya Kila Hatua
+sw	track.stage1	Agizo limepokelewa	Agizo Limepokelewa
+sw	track.stage4	Limefikishwa na kulipwa	Limefikishwa Na Kulipwa
+sw	track.helpCta	Uliza kwenye WhatsApp	Uliza Kwenye WhatsApp
+sw	track.backToShopping	Rudi kununua	Rudi Kununua
+sw	track.another	Fuatilia agizo lingine	Fuatilia Agizo Lingine
+sw	issue.title	Ripoti tatizo la agizo lako	Ripoti Tatizo La Agizo Lako
+sw	issue.kind	Tatizo ni lipi?	Tatizo Ni Lipi?
+sw	issue.choose	Chagua tatizo	Chagua Tatizo
+sw	issue.damaged	Bidhaa imeharibika	Bidhaa Imeharibika
+sw	issue.wrong_item	Nimeletewa bidhaa tofauti	Nimeletewa Bidhaa Tofauti
+sw	issue.missing_item	Bidhaa imepungua	Bidhaa Imepungua
+sw	issue.other	Tatizo jingine	Tatizo Jingine
+sw	issue.message	Maelezo (hadi herufi 1,000)	Maelezo (Hadi Herufi 1,000)
+sw	issue.send	Tuma taarifa	Tuma Taarifa
+sw	contact.title	Ongea nasi	Ongea Nasi
+sw	contact.pendingTitle	Mawasiliano yatapatikana hivi karibuni	Mawasiliano Yatapatikana Hivi Karibuni
+sw	contact.callTitle	Tupigie simu	Tupigie Simu
+sw	contact.emailTitle	Barua pepe	Barua Pepe
+sw	language.switchLabel	Badilisha lugha	Badilisha Lugha
+sw	language.chooserTitle	Chagua lugha yako	Chagua Lugha Yako
+sw	language.continueEnglish	Continue in English	Continue In English
+sw	language.continueSwahili	Endelea kwa Kiswahili	Endelea Kwa Kiswahili
+sw	websitePreview.label	Hakiki — bado haijachapishwa	Hakiki — Bado Haijachapishwa
+sw	websitePreview.exit	Rudi kwenye ukurasa wa Tovuti	Rudi Kwenye Ukurasa Wa Tovuti
