@@ -7,6 +7,7 @@
 
 import React, { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './LogoLoop.css';
+import { cancelsLogoDrag } from './logo-drag';
 import Link from './LoadingLink';
 
 export type LogoItem =
@@ -850,6 +851,7 @@ const createEngine = (
   };
 
   const onDown = (e: PointerEvent) => {
+    st.suppressUntil = 0; // A new press can be a tap immediately after a drag.
     st.pressedAt = performance.now();
     if (!config.current.draggable || (e.pointerType === 'mouse' && e.button !== 0)) return;
     const [x, y] = local(e);
@@ -928,7 +930,9 @@ const createEngine = (
   };
 
   const onUp = (e: PointerEvent) => endDrag(e, false);
-  const onCancel = (e: PointerEvent) => endDrag(e, true);
+  const onCancel = (e: PointerEvent) => {
+    if (cancelsLogoDrag(e)) endDrag(e, true);
+  };
 
   const onClick = (e: MouseEvent) => {
     if (performance.now() < st.suppressUntil) {
