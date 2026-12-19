@@ -1,0 +1,17 @@
+/*
+ * Product page — phone and tablet rules ONLY. Everything here sits inside a max-width
+ * media query below the desktop breakpoint (1024px), so laptops and desktops are untouched.
+ */
+
+/* Very narrow phones: a compact add-to-cart row so "Add To Cart" / "Weka Kikapuni" is never clipped. */
+@media (max-width: 389.98px) {
+  .pdp-add-row { --pdp-stp: 8.25rem; --pdp-btn: 7rem; }
+  .pdp-add-row > div > button { width: 2.75rem; }
+}
+
+@media (max-width: 1023.98px) {
+  /* Breadcrumb links: 44px tap height on touch screens. */
+  .pdp-page .storefront-breadcrumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  /* "View all" on the related products rail: readable size. */
+  .pdp-related a[class*="min-h-11"] { font-size: 0.875rem; }
+}

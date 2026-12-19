@@ -5,6 +5,7 @@ import { AddToCartButton } from "@/components/product/AddToCartControl";
 import { ProductAccordion } from "@/components/product/ProductAccordion";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { ProductHeroPhoto } from "@/components/product/ProductHeroPhoto";
+import "@/components/product/pdp-mobile.css";
 import { VariantLink, VariantProvider, VariantScroll } from "@/components/product/ProductVariants";
 import { ProductPhoto } from "@/components/product/ProductPhoto";
 import { Icon } from "@/components/ui/Icon";
@@ -62,7 +63,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
 
   return (
     <>
-      <div className="shell py-6 md:py-10">
+      <div className="pdp-page shell py-6 md:py-10">
         <nav
           aria-label={t.a11y.breadcrumb}
           className="storefront-breadcrumbs"
@@ -96,13 +97,13 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
         */}
         <VariantProvider activeSku={product.sku}>
         <VariantScroll />
-        <div data-pdp="area" className="grid gap-y-4 lg:grid-cols-2 lg:gap-x-14">
-          <div data-pdp="frame" className="relative aspect-square overflow-hidden rounded-[2rem] border border-slate-200 bg-white lg:aspect-auto lg:min-h-[26rem]">
-            <ProductHeroPhoto image={product.image} className="lg:absolute lg:inset-0 lg:aspect-auto lg:h-full" alt={altFor(product)} soldOutLabel={product.inStock ? undefined : t.product.soldOut} />
+        <div data-pdp="area" className="grid gap-y-4 sm:grid-cols-2 sm:gap-x-8 lg:gap-x-14">
+          <div data-pdp="frame" className="relative aspect-square overflow-hidden rounded-[2rem] border border-slate-200 bg-white sm:sticky sm:top-24 sm:max-h-[calc(100svh-7rem)] sm:self-start lg:static lg:aspect-auto lg:max-h-none lg:min-h-[26rem] lg:self-auto">
+            <ProductHeroPhoto image={product.image} className="sm:absolute sm:inset-0 sm:aspect-auto sm:h-full" alt={altFor(product)} soldOutLabel={product.inStock ? undefined : t.product.soldOut} />
           </div>
 
           {sizes.length > 1 && (
-              <ul data-pdp="thumbs" className="grid grid-cols-4 gap-2 lg:col-start-1 lg:row-start-2">
+              <ul data-pdp="thumbs" className="grid grid-cols-4 gap-2 sm:col-start-1 sm:row-start-2">
                 {sizes.slice(0, 4).map((size) => (
                   <li key={size.sku}>
                     <VariantLink
@@ -120,25 +121,25 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
               </ul>
           )}
 
-          <div data-pdp="info" className="mt-4 lg:col-start-2 lg:row-start-1 lg:mt-0">
+          <div data-pdp="info" className="mt-4 sm:col-start-2 sm:row-start-1 sm:mt-0">
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href={`${shop}?brand=${brand?.slug ?? ""}`}
-                className="inline-flex min-h-8 items-center text-xs font-black tracking-widest text-brand-700 uppercase hover:text-brand-800"
+                className="inline-flex min-h-8 items-center text-xs font-black tracking-widest text-brand-700 uppercase hover:text-brand-800 max-lg:min-h-11 max-lg:text-sm"
               >
                 {brand?.name}
               </Link>
               {product.badges.map((badge) => (
                 <span
                   key={badge.label}
-                  className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-black tracking-widest text-slate-700 uppercase"
+                  className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-black tracking-widest text-slate-700 uppercase max-lg:px-3 max-lg:text-sm max-lg:tracking-wider"
                 >
                   {badgeLabel(badge, locale)}
                 </span>
               ))}
             </div>
 
-            <h1 className="mt-0.5 font-display text-3xl leading-tight font-bold tracking-tight text-slate-900 md:text-5xl">
+            <h1 className="mt-0.5 max-lg:-mt-1 font-display text-3xl leading-tight font-bold tracking-tight text-slate-900 md:text-5xl">
               {name}
             </h1>
 
@@ -147,7 +148,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
               {t.product.promiseGenuine}
             </div>
 
-            <section className="mt-6 rounded-3xl border border-brand-200 bg-brand-50/60 p-5 sm:p-6">
+            <section className="mt-6 rounded-3xl border border-brand-200 bg-brand-50/60 p-5 max-sm:p-4 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-bold text-brand-800">{t.product.priceSize}</h2>
                 <span className={`rounded-full px-3 py-1 text-sm font-bold ${product.inStock
@@ -170,7 +171,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
 
               {sizes.length > 1 && (
                 <fieldset className="mt-5">
-                  <legend className="mb-3 text-xs font-black tracking-widest text-slate-600 uppercase">
+                  <legend className="mb-3 text-xs font-black tracking-widest text-slate-600 uppercase max-lg:text-sm">
                     {t.product.chooseSize}
                   </legend>
                   <div className="flex flex-wrap gap-2.5">
@@ -187,11 +188,11 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
                           <span className="font-display text-sm font-bold text-slate-900">
                             {size.packSize}
                           </span>
-                          <span className="text-xs font-bold text-slate-600">
+                          <span className="text-xs font-bold text-slate-600 max-lg:text-sm">
                             {site.currency} {formatAmount(size.price)}
                           </span>
                           {!size.inStock && (
-                            <span className="mt-1 text-xs font-bold text-slate-700">
+                            <span className="mt-1 text-xs font-bold text-slate-700 max-lg:text-sm">
                               {t.product.soldOut}
                             </span>
                           )}
@@ -257,7 +258,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
       </div>
 
       {related.length > 0 && (
-        <section className="shell pt-4 pb-14 md:pb-20">
+        <section className="pdp-related shell pt-4 pb-14 md:pb-20">
           <SectionHeading title={t.product.goesWith} action={{ label: t.product.viewAll, href: shop }} />
           <ProductGrid products={related} locale={locale} variant="grid" />
         </section>
