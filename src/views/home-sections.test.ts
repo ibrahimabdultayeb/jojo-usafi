@@ -1,3 +1,4 @@
+import { shopCategories } from "@/components/shop/shop-categories";
 import { orderCategories } from "@/lib/catalogue/category-order";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
 import React from "react";
@@ -108,6 +109,7 @@ describe.each(["en", "sw"] as const)("homepage contract %s", locale => {
 describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
   function controls() {
     return loadSource("src/components/shop/ShopControls.tsx", {
+      "./shop-categories": { shopCategories },
       "@/lib/catalogue/category-labels": { categoryLabel },
   "@/lib/catalogue/category-order": { orderCategories },
   react: React,

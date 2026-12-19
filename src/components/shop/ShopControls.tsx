@@ -1,7 +1,6 @@
 "use client";
 
-import { orderCategories } from "@/lib/catalogue/category-order";
-import { categoryLabel } from "@/lib/catalogue/category-labels";
+import { shopCategories } from "./shop-categories";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useOptimistic, useTransition } from "react";
 import GlideSelect from "@/components/ui/GlideSelect";
@@ -10,7 +9,6 @@ import { StableText, WidthReserver } from "@/components/ui/StableText";
 import type { Category } from "@/lib/catalogue/types";
 import { localeVariants } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
-import { showroomCopy } from "@/components/home/showroom-copy";
 
 interface ShopControlsProps {
   categories: Category[];
@@ -76,10 +74,9 @@ export function ShopControls({ categories, activeCategory, activeBrand, kitchen,
 
   const filters = [
     {value:"all",label:<StableText pick={d=>d.shop.filterAll}>{t.shop.filterAll}</StableText>},
-    ...orderCategories([
-    ...categories.map(category=>({key:category.slug,value:`category:${category.slug}`,label:categoryLabel(category, locale)})),
-    ...(kitchenAvailable ? [{key:"kitchen",value:"need:kitchen",label:showroomCopy(locale).categories[1][0]}] : []),
-    ], item => item.key, categoryOrder),
+    ...shopCategories(categories, locale, kitchenAvailable, categoryOrder).map(({ key, label, filter }) => ({
+      value: filter + ":" + key, label,
+    })),
     ...(activeBrand ? [{value:`brand:${activeBrand}`,label:activeBrand}] : []),
   ];
   return <div className="mb-8 flex flex-col gap-4 border-y border-slate-100 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
