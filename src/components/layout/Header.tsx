@@ -223,7 +223,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
               aria-expanded={menuOpen}
               aria-haspopup="dialog"
               data-qa-anchor="menu"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#dbeafe] text-[#163f7d] transition-colors hover:bg-[#b7d6ff] focus-visible:bg-[#b7d6ff] motion-reduce:transition-none"
             >
               <Icon name="menu" className="h-5 w-5" />
             </button>
