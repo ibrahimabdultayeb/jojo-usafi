@@ -8,7 +8,7 @@ import { SignInForm } from "./SignInForm";
 import { signOutAction } from "./actions";
 import { AuthPanel as Panel } from "../AuthPanel";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata: Metadata = { title: "Sign In" };
 
 /** Reads cookies and the database, so it is never prerendered. */
 export const dynamic = "force-dynamic";

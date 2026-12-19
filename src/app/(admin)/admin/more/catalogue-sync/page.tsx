@@ -4,7 +4,7 @@ import { getOpenConflicts, getSyncOverview } from "@/lib/sheets/status";
 import { authorize } from "@/lib/admin/authorize";
 import { AdminState } from "@/components/admin/AdminState";
 
-export const metadata = { title: "Catalogue sync" };
+export const metadata = { title: "Catalogue Sync" };
 
 export default async function CatalogueSyncPage() {
   const access = await authorize("catalogue.sync");

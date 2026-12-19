@@ -1,10 +1,11 @@
+import { adminTitle } from "@/lib/admin/page-title";
 import type { Metadata } from "next";
 import Link from "@/components/ui/LoadingLink";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getAdminSession, ownerExists } from "@/lib/admin/session";
 import { ClaimOwnerForm } from "./ClaimOwnerForm";
 
-export const metadata: Metadata = { title: "Set up the Owner account" };
+export const metadata: Metadata = { title: "Set Up The Owner Account" };
 
 /**
  * The one-time first-Owner screen.
@@ -104,7 +105,7 @@ function Panel({
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-5 py-10">
       <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="font-display text-2xl font-bold text-slate-900">{title}</h1>
+        <h1 className="font-display text-2xl font-bold text-slate-900">{adminTitle(title)}</h1>
         {subtitle ? (
           <p className="mt-1.5 mb-6 text-sm text-slate-600">{subtitle}</p>
         ) : (

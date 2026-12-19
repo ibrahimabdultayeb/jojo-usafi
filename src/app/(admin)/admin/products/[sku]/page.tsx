@@ -32,7 +32,7 @@ export default async function AdminProductPage({ params, searchParams }: {
   // every write goes through `authorize()` and then Row Level Security, so a
   // control that should not exist would still be refused if it were forced.
   return (
-    <AdminPage title="Edit product" back={{ href: locale === "sw" ? "/admin/products?lang=sw" : "/admin/products", label: "All products" }}>
+    <AdminPage title={locale === "sw" ? "Hariri Bidhaa" : "Edit Product"} back={{ href: locale === "sw" ? "/admin/products?lang=sw" : "/admin/products", label: "All products" }}>
       {/*
         The photograph comes first. 106 of the 201 products are held off the
         website for want of one, so for most products this is the only thing on
