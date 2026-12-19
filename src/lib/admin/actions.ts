@@ -358,6 +358,7 @@ export async function saveZoneAction(
   zoneId: string | null,
   patch: ZonePatch,
   expectedUpdatedAt?: string,
+  activate = false,
 ): Promise<ActionResult> {
   const auth = await authorize("delivery.manage");
   if (!auth.ok) return failed(auth.message);
@@ -380,12 +381,15 @@ export async function saveZoneAction(
     name,
     fee_tzs: fee,
     free_delivery: patch.freeDelivery,
-    active: patch.active,
+    active: zoneId ? patch.active : false,
     sort_priority: patch.sortPriority,
   };
 
+  // The ordinary edit path can switch a zone off but cannot activate one.
+  const { active, ...details } = row;
+  const update = activate ? { active: true } : active ? details : row;
   const { data: rows, error } = zoneId
-    ? await supabase.from("delivery_zones").update(row).eq("id", zoneId).eq("updated_at", expectedUpdatedAt!).select("id, updated_at")
+    ? await supabase.from("delivery_zones").update(update).eq("id", zoneId).eq("updated_at", expectedUpdatedAt!).select("id, updated_at")
     : await supabase.from("delivery_zones").insert({ ...row, slug: zoneSlug(name) }).select("id");
 
   if (error) return failed(readable(error));

@@ -27,6 +27,18 @@ describe("ADM-01 honest write results", () => {
     expect(getServiceRoleSupabase).not.toHaveBeenCalled();
     expect(revalidateTag).not.toHaveBeenCalled();
   });
+  it("creates inactive even when a caller sends active", async () => {
+    const q = session([{id:"zone"}]);
+    expect((await saveZoneAction(null, zone)).ok).toBe(true);
+    expect(q.insert).toHaveBeenCalledWith(expect.objectContaining({active:false}));
+  });
+  it("keeps activation separate from ordinary edits", async () => {
+    const q = session([{id:"zone"}]);
+    await saveZoneAction("zone", zone, "version");
+    expect(q.update).toHaveBeenCalledWith(expect.not.objectContaining({active:true}));
+    await saveZoneAction("zone", zone, "version", true);
+    expect(q.update).toHaveBeenLastCalledWith({active:true});
+  });
   it.each(["zone",null])("refuses empty zone write results (%s)", async id => {
     session([]);
     expect((await saveZoneAction(id, zone, "2026-12-10T10:00:00Z")).ok).toBe(false);

@@ -87,3 +87,9 @@ create trigger zones_audit_changes after update on public.delivery_zones
   for each row execute function public.jojo_audit_admin_changes();
 create trigger settings_audit_changes after update on public.shop_settings
   for each row execute function public.jojo_audit_admin_changes();
+
+-- Existing rows keep their current state. A reviewed update activates a zone.
+alter table public.delivery_zones alter column active set default false;
+
+create policy delivery_zones_start_inactive on public.delivery_zones
+  as restrictive for insert to authenticated with check (not active);
