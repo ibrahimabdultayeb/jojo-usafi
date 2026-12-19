@@ -28,7 +28,7 @@ for (const locale of ["en", "sw"]) for (const width of [1440, 390]) {
   const context = await browser.newContext({ viewport: { width, height } });
   const page = await context.newPage();
   await page.goto(base + (locale === "sw" ? "/sw" : "/"), { waitUntil: "networkidle" });
-  const gate = page.getByRole("button", { name: locale === "sw" ? /Endelea kwa Kiswahili/ : /Continue in English/ });
+  const gate = page.getByRole("button", { name: locale === "sw" ? /Endelea kwa Kiswahili/i : /Continue in English/i });
   if (await gate.count()) await gate.first().click().catch(() => {});
   await page.locator("#featured-products").scrollIntoViewIfNeeded();
   await page.waitForTimeout(1800);
@@ -36,7 +36,10 @@ for (const locale of ["en", "sw"]) for (const width of [1440, 390]) {
   const pinY = await page.evaluate(() => { const o = document.querySelector(".showroom-shelf-pin") ?? document.querySelector("#featured-products"); const nav = parseFloat(getComputedStyle(document.querySelector(".showroom-home")).getPropertyValue("--showroom-nav-height")) || 78; return o.getBoundingClientRect().top + scrollY - nav + 2; });
   await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), pinY);
   await page.waitForTimeout(700);
-  const card = page.locator(".showroom-shelf-card").first();
+  await page.waitForTimeout(1200);
+  const idx = await page.evaluate(() => [...document.querySelectorAll(".showroom-shelf-card")].findIndex((el) => { const r = el.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; }));
+  note(`${tag} a fully visible card exists at pin start`, idx, idx >= 0);
+  const card = page.locator(".showroom-shelf-card").nth(Math.max(0, idx));
   const read = () => card.evaluate((el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return { top: Math.round(r.top * 10) / 10, left: Math.round(r.left * 10) / 10, w: Math.round(r.width), h: Math.round(r.height), transform: cs.transform, shadow: cs.boxShadow, transition: cs.transitionProperty }; });
   const rest = await read();
   const box = await card.boundingBox();
@@ -44,6 +47,9 @@ for (const locale of ["en", "sw"]) for (const width of [1440, 390]) {
   await jpeg(page, `item3-${tag}-rest`, clip);
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 3);
   await page.waitForTimeout(500);
+  const hit = await card.evaluate((el) => el.matches(":hover"));
+  const chain = await page.evaluate(([x, y]) => { const out = []; for (let n = document.elementFromPoint(x, y); n && n !== document.body; n = n.parentElement) out.push(n.tagName + "." + String(n.className).slice(0, 40)); return out.slice(0, 6); }, [box.x + box.width / 2, box.y + box.height / 3]);
+  note(`${tag} pointer really is over the card`, { hit, box, chain }, hit);
   const hover = await read();
   await jpeg(page, `item3-${tag}-hover`, clip);
   await page.mouse.move(2, 2);

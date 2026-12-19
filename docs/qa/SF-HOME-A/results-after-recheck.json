@@ -7,7 +7,7 @@
       "item": 26,
       "name": "390x844-en before-pin",
       "value": {
-        "scrollY": 1891,
+        "scrollY": 3405,
         "tx": 0,
         "lastRight": 1485,
         "vw": 390,
@@ -21,7 +21,7 @@
       "item": 26,
       "name": "390x844-en pinned-start",
       "value": {
-        "scrollY": 2153,
+        "scrollY": 3667,
         "tx": -2,
         "lastRight": 1483,
         "vw": 390,
@@ -35,9 +35,9 @@
       "item": 26,
       "name": "390x844-en middle",
       "value": {
-        "scrollY": 2714,
-        "tx": -563,
-        "lastRight": 922,
+        "scrollY": 4229,
+        "tx": -564,
+        "lastRight": 921,
         "vw": 390,
         "stickyTop": 60,
         "scrollbar": "none",
@@ -49,7 +49,7 @@
       "item": 26,
       "name": "390x844-en end",
       "value": {
-        "scrollY": 3278,
+        "scrollY": 4792,
         "tx": -1127,
         "lastRight": 358,
         "vw": 390,
@@ -63,7 +63,7 @@
       "item": 26,
       "name": "390x844-en hold",
       "value": {
-        "scrollY": 3425,
+        "scrollY": 4940,
         "tx": -1127,
         "lastRight": 358,
         "vw": 390,
@@ -77,7 +77,7 @@
       "item": 26,
       "name": "390x844-en released",
       "value": {
-        "scrollY": 3933,
+        "scrollY": 5448,
         "tx": -1127,
         "lastRight": 358,
         "vw": 390,
@@ -98,7 +98,7 @@
       "name": "390x844-en moves right-to-left while pinned",
       "value": [
         -2,
-        -563,
+        -564,
         -1127
       ],
       "ok": true
@@ -198,7 +198,7 @@
       "item": 29,
       "name": "390x844-en well-before",
       "value": {
-        "scrollY": 4821,
+        "scrollY": 6336,
         "progress": 0,
         "upcoming": 5,
         "filled": [
@@ -210,8 +210,8 @@
         ],
         "lineTop": 1004,
         "vh": 844,
-        "sectionBottom": 1570,
-        "closingTop": 1570
+        "sectionBottom": 1569,
+        "closingTop": 1569
       },
       "ok": true
     },
@@ -219,11 +219,11 @@
       "item": 29,
       "name": "390x844-en line-enters-viewport",
       "value": {
-        "scrollY": 4982,
-        "progress": 0.0011,
+        "scrollY": 6497,
+        "progress": 0.0019,
         "upcoming": 4,
         "filled": [
-          0.004532515269601746,
+          0.007517342398363873,
           0,
           0,
           0,
@@ -231,8 +231,8 @@
         ],
         "lineTop": 843,
         "vh": 844,
-        "sectionBottom": 1409,
-        "closingTop": 1409
+        "sectionBottom": 1408,
+        "closingTop": 1408
       },
       "ok": true
     },
@@ -240,17 +240,17 @@
       "item": 29,
       "name": "390x844-en a-quarter",
       "value": {
-        "scrollY": 5123,
-        "progress": 0.2505,
-        "upcoming": 3,
+        "scrollY": 6637,
+        "progress": 0.2495,
+        "upcoming": 4,
         "filled": [
-          1,
-          0.002128071193654435,
+          0.9980377525357212,
+          0,
           0,
           0,
           0
         ],
-        "lineTop": 702,
+        "lineTop": 703,
         "vh": 844,
         "sectionBottom": 1268,
         "closingTop": 1268
@@ -261,20 +261,20 @@
       "item": 29,
       "name": "390x844-en half",
       "value": {
-        "scrollY": 5264,
-        "progress": 0.4999,
-        "upcoming": 3,
+        "scrollY": 6779,
+        "progress": 0.5007,
+        "upcoming": 2,
         "filled": [
           1,
-          0.9997236271177072,
-          0,
+          1,
+          0.0027084542464694827,
           0,
           0
         ],
         "lineTop": 561,
         "vh": 844,
-        "sectionBottom": 1127,
-        "closingTop": 1127
+        "sectionBottom": 1126,
+        "closingTop": 1126
       },
       "ok": true
     },
@@ -282,7 +282,7 @@
       "item": 29,
       "name": "390x844-en section-fully-in-view",
       "value": {
-        "scrollY": 5547,
+        "scrollY": 7061,
         "progress": 1,
         "upcoming": 0,
         "filled": [
@@ -292,7 +292,7 @@
           1,
           0
         ],
-        "lineTop": 278,
+        "lineTop": 279,
         "vh": 844,
         "sectionBottom": 844,
         "closingTop": 844
@@ -303,7 +303,7 @@
       "item": 29,
       "name": "390x844-en 0% when the line enters the viewport",
       "value": [
-        0.0011,
+        0.0019,
         4
       ],
       "ok": true
@@ -324,9 +324,9 @@
       "name": "390x844-en progress rises monotonically",
       "value": [
         0,
-        0.0011,
-        0.2505,
-        0.4999,
+        0.0019,
+        0.2495,
+        0.5007,
         1
       ],
       "ok": true
@@ -335,11 +335,11 @@
       "item": 26,
       "name": "1440x900-en before-pin",
       "value": {
-        "scrollY": 1655,
+        "scrollY": 3475,
         "tx": 0,
         "lastRight": 1829,
         "vw": 1440,
-        "stickyTop": 349,
+        "stickyTop": 350,
         "scrollbar": "none",
         "railScrollLeft": 0
       },
@@ -349,7 +349,7 @@
       "item": 26,
       "name": "1440x900-en pinned-start",
       "value": {
-        "scrollY": 1917,
+        "scrollY": 3737,
         "tx": -2,
         "lastRight": 1827,
         "vw": 1440,
@@ -363,7 +363,7 @@
       "item": 26,
       "name": "1440x900-en middle",
       "value": {
-        "scrollY": 2165,
+        "scrollY": 3985,
         "tx": -250,
         "lastRight": 1579,
         "vw": 1440,
@@ -377,7 +377,7 @@
       "item": 26,
       "name": "1440x900-en end",
       "value": {
-        "scrollY": 2415,
+        "scrollY": 4235,
         "tx": -500,
         "lastRight": 1329,
         "vw": 1440,
@@ -391,7 +391,7 @@
       "item": 26,
       "name": "1440x900-en hold",
       "value": {
-        "scrollY": 2573,
+        "scrollY": 4393,
         "tx": -500,
         "lastRight": 1329,
         "vw": 1440,
@@ -405,7 +405,7 @@
       "item": 26,
       "name": "1440x900-en released",
       "value": {
-        "scrollY": 3090,
+        "scrollY": 4910,
         "tx": -500,
         "lastRight": 1329,
         "vw": 1440,
@@ -475,7 +475,7 @@
       "item": 27,
       "name": "1440x900-en start",
       "value": {
-        "scrollY": 3554,
+        "scrollY": 5374,
         "textOpacity": 0,
         "textVisibility": "hidden",
         "time": 0,
@@ -495,7 +495,7 @@
       "item": 27,
       "name": "1440x900-en early",
       "value": {
-        "scrollY": 3777,
+        "scrollY": 5597,
         "textOpacity": 0,
         "textVisibility": "hidden",
         "time": 0.89,
@@ -515,7 +515,7 @@
       "item": 27,
       "name": "1440x900-en middle",
       "value": {
-        "scrollY": 4047,
+        "scrollY": 5867,
         "textOpacity": 0,
         "textVisibility": "hidden",
         "time": 1.96,
@@ -535,7 +535,7 @@
       "item": 27,
       "name": "1440x900-en end",
       "value": {
-        "scrollY": 4380,
+        "scrollY": 6200,
         "textOpacity": 1,
         "textVisibility": "visible",
         "time": 3.03,
@@ -555,7 +555,7 @@
       "item": 27,
       "name": "1440x900-en text-hold",
       "value": {
-        "scrollY": 4587,
+        "scrollY": 6407,
         "textOpacity": 1,
         "textVisibility": "visible",
         "time": 3.03,
@@ -575,7 +575,7 @@
       "item": 27,
       "name": "1440x900-en hold-late",
       "value": {
-        "scrollY": 4767,
+        "scrollY": 6587,
         "textOpacity": 1,
         "textVisibility": "visible",
         "time": 3.03,
@@ -595,7 +595,7 @@
       "item": 27,
       "name": "1440x900-en released",
       "value": {
-        "scrollY": 5834,
+        "scrollY": 7654,
         "textOpacity": 1,
         "textVisibility": "visible",
         "time": 3.03,
@@ -719,7 +719,7 @@
       "item": 29,
       "name": "1440x900-en well-before",
       "value": {
-        "scrollY": 5360,
+        "scrollY": 7180,
         "progress": 0,
         "upcoming": 5,
         "filled": [
@@ -731,8 +731,8 @@
         ],
         "lineTop": 1060,
         "vh": 900,
-        "sectionBottom": 1305,
-        "closingTop": 1305
+        "sectionBottom": 1306,
+        "closingTop": 1306
       },
       "ok": true
     },
@@ -740,11 +740,11 @@
       "item": 29,
       "name": "1440x900-en line-enters-viewport",
       "value": {
-        "scrollY": 5521,
-        "progress": 0.0043,
+        "scrollY": 7341,
+        "progress": 0.0027,
         "upcoming": 4,
         "filled": [
-          0.017316017316017316,
+          0.0106951871657754,
           0,
           0,
           0,
@@ -752,8 +752,8 @@
         ],
         "lineTop": 899,
         "vh": 900,
-        "sectionBottom": 1144,
-        "closingTop": 1144
+        "sectionBottom": 1145,
+        "closingTop": 1145
       },
       "ok": true
     },
@@ -761,17 +761,17 @@
       "item": 29,
       "name": "1440x900-en a-quarter",
       "value": {
-        "scrollY": 5581,
-        "progress": 0.2488,
-        "upcoming": 4,
+        "scrollY": 7402,
+        "progress": 0.2512,
+        "upcoming": 3,
         "filled": [
-          0.995161701044054,
-          0,
+          1,
+          0.004838298955946119,
           0,
           0,
           0
         ],
-        "lineTop": 839,
+        "lineTop": 838,
         "vh": 900,
         "sectionBottom": 1084,
         "closingTop": 1084
@@ -782,20 +782,20 @@
       "item": 29,
       "name": "1440x900-en half",
       "value": {
-        "scrollY": 5643,
-        "progress": 0.5014,
-        "upcoming": 2,
+        "scrollY": 7463,
+        "progress": 0.4997,
+        "upcoming": 3,
         "filled": [
           1,
-          1,
-          0.0056022408963585235,
+          0.9989814107461166,
+          0,
           0,
           0
         ],
         "lineTop": 777,
         "vh": 900,
-        "sectionBottom": 1022,
-        "closingTop": 1022
+        "sectionBottom": 1023,
+        "closingTop": 1023
       },
       "ok": true
     },
@@ -803,7 +803,7 @@
       "item": 29,
       "name": "1440x900-en section-fully-in-view",
       "value": {
-        "scrollY": 5765,
+        "scrollY": 7586,
         "progress": 1,
         "upcoming": 0,
         "filled": [
@@ -813,7 +813,7 @@
           1,
           0
         ],
-        "lineTop": 655,
+        "lineTop": 654,
         "vh": 900,
         "sectionBottom": 900,
         "closingTop": 900
@@ -824,7 +824,7 @@
       "item": 29,
       "name": "1440x900-en 0% when the line enters the viewport",
       "value": [
-        0.0043,
+        0.0027,
         4
       ],
       "ok": true
@@ -845,9 +845,9 @@
       "name": "1440x900-en progress rises monotonically",
       "value": [
         0,
-        0.0043,
-        0.2488,
-        0.5014,
+        0.0027,
+        0.2512,
+        0.4997,
         1
       ],
       "ok": true
@@ -924,7 +924,7 @@
       "item": 29,
       "name": "390x844-en-reduced well-before",
       "value": {
-        "scrollY": 3280,
+        "scrollY": 2762,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -945,7 +945,7 @@
       "item": 29,
       "name": "390x844-en-reduced line-enters-viewport",
       "value": {
-        "scrollY": 3441,
+        "scrollY": 2923,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -966,7 +966,7 @@
       "item": 29,
       "name": "390x844-en-reduced a-quarter",
       "value": {
-        "scrollY": 3581,
+        "scrollY": 3063,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -987,7 +987,7 @@
       "item": 29,
       "name": "390x844-en-reduced half",
       "value": {
-        "scrollY": 3722,
+        "scrollY": 3204,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -1008,7 +1008,7 @@
       "item": 29,
       "name": "390x844-en-reduced section-fully-in-view",
       "value": {
-        "scrollY": 4005,
+        "scrollY": 3487,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -1117,7 +1117,7 @@
       "item": 29,
       "name": "1440x900-en-reduced well-before",
       "value": {
-        "scrollY": 3487,
+        "scrollY": 3153,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -1138,7 +1138,7 @@
       "item": 29,
       "name": "1440x900-en-reduced line-enters-viewport",
       "value": {
-        "scrollY": 3648,
+        "scrollY": 3314,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -1159,7 +1159,7 @@
       "item": 29,
       "name": "1440x900-en-reduced a-quarter",
       "value": {
-        "scrollY": 3708,
+        "scrollY": 3374,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -1180,7 +1180,7 @@
       "item": 29,
       "name": "1440x900-en-reduced half",
       "value": {
-        "scrollY": 3770,
+        "scrollY": 3435,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -1190,10 +1190,10 @@
           1,
           1
         ],
-        "lineTop": 777,
+        "lineTop": 778,
         "vh": 900,
-        "sectionBottom": 1022,
-        "closingTop": 1022
+        "sectionBottom": 1023,
+        "closingTop": 1023
       },
       "ok": true
     },
@@ -1201,7 +1201,7 @@
       "item": 29,
       "name": "1440x900-en-reduced section-fully-in-view",
       "value": {
-        "scrollY": 3892,
+        "scrollY": 3558,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -1242,7 +1242,7 @@
       "item": 26,
       "name": "390x844-sw before-pin",
       "value": {
-        "scrollY": 1907,
+        "scrollY": 3405,
         "tx": 0,
         "lastRight": 1485,
         "vw": 390,
@@ -1256,7 +1256,7 @@
       "item": 26,
       "name": "390x844-sw pinned-start",
       "value": {
-        "scrollY": 2169,
+        "scrollY": 3667,
         "tx": -2,
         "lastRight": 1483,
         "vw": 390,
@@ -1270,7 +1270,7 @@
       "item": 26,
       "name": "390x844-sw middle",
       "value": {
-        "scrollY": 2731,
+        "scrollY": 4229,
         "tx": -564,
         "lastRight": 921,
         "vw": 390,
@@ -1284,7 +1284,7 @@
       "item": 26,
       "name": "390x844-sw end",
       "value": {
-        "scrollY": 3294,
+        "scrollY": 4792,
         "tx": -1127,
         "lastRight": 358,
         "vw": 390,
@@ -1298,7 +1298,7 @@
       "item": 26,
       "name": "390x844-sw hold",
       "value": {
-        "scrollY": 3442,
+        "scrollY": 4940,
         "tx": -1127,
         "lastRight": 358,
         "vw": 390,
@@ -1312,7 +1312,7 @@
       "item": 26,
       "name": "390x844-sw released",
       "value": {
-        "scrollY": 3949,
+        "scrollY": 5448,
         "tx": -1127,
         "lastRight": 358,
         "vw": 390,
@@ -1433,7 +1433,7 @@
       "item": 29,
       "name": "390x844-sw well-before",
       "value": {
-        "scrollY": 4899,
+        "scrollY": 6397,
         "progress": 0,
         "upcoming": 5,
         "filled": [
@@ -1454,11 +1454,11 @@
       "item": 29,
       "name": "390x844-sw line-enters-viewport",
       "value": {
-        "scrollY": 5060,
-        "progress": 0.0014,
+        "scrollY": 6558,
+        "progress": 0.0012,
         "upcoming": 4,
         "filled": [
-          0.005416908492938673,
+          0.004864162728353094,
           0,
           0,
           0,
@@ -1475,12 +1475,12 @@
       "item": 29,
       "name": "390x844-sw a-quarter",
       "value": {
-        "scrollY": 5201,
-        "progress": 0.2508,
+        "scrollY": 6699,
+        "progress": 0.2506,
         "upcoming": 3,
         "filled": [
           1,
-          0.003012464416991323,
+          0.0024597186524057957,
           0,
           0,
           0
@@ -1496,13 +1496,13 @@
       "item": 29,
       "name": "390x844-sw half",
       "value": {
-        "scrollY": 5342,
-        "progress": 0.5002,
+        "scrollY": 6840,
+        "progress": 0.5,
         "upcoming": 2,
         "filled": [
           1,
           1,
-          0.0006080203410441243,
+          0.000055274576458597124,
           0,
           0
         ],
@@ -1517,7 +1517,7 @@
       "item": 29,
       "name": "390x844-sw section-fully-in-view",
       "value": {
-        "scrollY": 5625,
+        "scrollY": 7123,
         "progress": 1,
         "upcoming": 0,
         "filled": [
@@ -1538,7 +1538,7 @@
       "item": 29,
       "name": "390x844-sw 0% when the line enters the viewport",
       "value": [
-        0.0014,
+        0.0012,
         4
       ],
       "ok": true
@@ -1559,9 +1559,9 @@
       "name": "390x844-sw progress rises monotonically",
       "value": [
         0,
-        0.0014,
-        0.2508,
-        0.5002,
+        0.0012,
+        0.2506,
+        0.5,
         1
       ],
       "ok": true
@@ -1570,11 +1570,11 @@
       "item": 26,
       "name": "1440x900-sw before-pin",
       "value": {
-        "scrollY": 1686,
+        "scrollY": 3475,
         "tx": 0,
         "lastRight": 1829,
         "vw": 1440,
-        "stickyTop": 349,
+        "stickyTop": 350,
         "scrollbar": "none",
         "railScrollLeft": 0
       },
@@ -1584,7 +1584,7 @@
       "item": 26,
       "name": "1440x900-sw pinned-start",
       "value": {
-        "scrollY": 1948,
+        "scrollY": 3737,
         "tx": -2,
         "lastRight": 1827,
         "vw": 1440,
@@ -1598,7 +1598,7 @@
       "item": 26,
       "name": "1440x900-sw middle",
       "value": {
-        "scrollY": 2196,
+        "scrollY": 3985,
         "tx": -250,
         "lastRight": 1579,
         "vw": 1440,
@@ -1612,7 +1612,7 @@
       "item": 26,
       "name": "1440x900-sw end",
       "value": {
-        "scrollY": 2446,
+        "scrollY": 4235,
         "tx": -500,
         "lastRight": 1329,
         "vw": 1440,
@@ -1626,7 +1626,7 @@
       "item": 26,
       "name": "1440x900-sw hold",
       "value": {
-        "scrollY": 2604,
+        "scrollY": 4393,
         "tx": -500,
         "lastRight": 1329,
         "vw": 1440,
@@ -1640,7 +1640,7 @@
       "item": 26,
       "name": "1440x900-sw released",
       "value": {
-        "scrollY": 3121,
+        "scrollY": 4910,
         "tx": -500,
         "lastRight": 1329,
         "vw": 1440,
@@ -1710,7 +1710,7 @@
       "item": 27,
       "name": "1440x900-sw start",
       "value": {
-        "scrollY": 3585,
+        "scrollY": 5374,
         "textOpacity": 0,
         "textVisibility": "hidden",
         "time": 0,
@@ -1730,7 +1730,7 @@
       "item": 27,
       "name": "1440x900-sw early",
       "value": {
-        "scrollY": 3808,
+        "scrollY": 5597,
         "textOpacity": 0,
         "textVisibility": "hidden",
         "time": 0.89,
@@ -1750,7 +1750,7 @@
       "item": 27,
       "name": "1440x900-sw middle",
       "value": {
-        "scrollY": 4078,
+        "scrollY": 5867,
         "textOpacity": 0,
         "textVisibility": "hidden",
         "time": 1.96,
@@ -1770,7 +1770,7 @@
       "item": 27,
       "name": "1440x900-sw end",
       "value": {
-        "scrollY": 4411,
+        "scrollY": 6200,
         "textOpacity": 1,
         "textVisibility": "visible",
         "time": 3.03,
@@ -1790,7 +1790,7 @@
       "item": 27,
       "name": "1440x900-sw text-hold",
       "value": {
-        "scrollY": 4618,
+        "scrollY": 6407,
         "textOpacity": 1,
         "textVisibility": "visible",
         "time": 3.03,
@@ -1810,7 +1810,7 @@
       "item": 27,
       "name": "1440x900-sw hold-late",
       "value": {
-        "scrollY": 4798,
+        "scrollY": 6587,
         "textOpacity": 1,
         "textVisibility": "visible",
         "time": 3.03,
@@ -1830,7 +1830,7 @@
       "item": 27,
       "name": "1440x900-sw released",
       "value": {
-        "scrollY": 5865,
+        "scrollY": 7654,
         "textOpacity": 1,
         "textVisibility": "visible",
         "time": 3.03,
@@ -1893,7 +1893,7 @@
       "value": {
         "textOpacity": 0,
         "textVisibility": "hidden",
-        "time": 1.78,
+        "time": 1.79,
         "duration": 3.07,
         "videoW": 1425,
         "videoH": 822,
@@ -1954,7 +1954,7 @@
       "item": 29,
       "name": "1440x900-sw well-before",
       "value": {
-        "scrollY": 5391,
+        "scrollY": 7180,
         "progress": 0,
         "upcoming": 5,
         "filled": [
@@ -1966,8 +1966,8 @@
         ],
         "lineTop": 1060,
         "vh": 900,
-        "sectionBottom": 1305,
-        "closingTop": 1305
+        "sectionBottom": 1306,
+        "closingTop": 1306
       },
       "ok": true
     },
@@ -1975,11 +1975,11 @@
       "item": 29,
       "name": "1440x900-sw line-enters-viewport",
       "value": {
-        "scrollY": 5552,
-        "progress": 0.0041,
+        "scrollY": 7341,
+        "progress": 0.0027,
         "upcoming": 4,
         "filled": [
-          0.016297428062133943,
+          0.0106951871657754,
           0,
           0,
           0,
@@ -1987,8 +1987,8 @@
         ],
         "lineTop": 899,
         "vh": 900,
-        "sectionBottom": 1144,
-        "closingTop": 1144
+        "sectionBottom": 1145,
+        "closingTop": 1145
       },
       "ok": true
     },
@@ -1996,17 +1996,17 @@
       "item": 29,
       "name": "1440x900-sw a-quarter",
       "value": {
-        "scrollY": 5612,
-        "progress": 0.2485,
-        "upcoming": 4,
+        "scrollY": 7402,
+        "progress": 0.2512,
+        "upcoming": 3,
         "filled": [
-          0.9941431117901706,
-          0,
+          1,
+          0.004838298955946119,
           0,
           0,
           0
         ],
-        "lineTop": 839,
+        "lineTop": 838,
         "vh": 900,
         "sectionBottom": 1084,
         "closingTop": 1084
@@ -2017,20 +2017,20 @@
       "item": 29,
       "name": "1440x900-sw half",
       "value": {
-        "scrollY": 5674,
-        "progress": 0.5011,
-        "upcoming": 2,
+        "scrollY": 7463,
+        "progress": 0.4997,
+        "upcoming": 3,
         "filled": [
           1,
-          1,
-          0.004583651642475317,
+          0.9989814107461166,
+          0,
           0,
           0
         ],
         "lineTop": 777,
         "vh": 900,
-        "sectionBottom": 1022,
-        "closingTop": 1022
+        "sectionBottom": 1023,
+        "closingTop": 1023
       },
       "ok": true
     },
@@ -2038,7 +2038,7 @@
       "item": 29,
       "name": "1440x900-sw section-fully-in-view",
       "value": {
-        "scrollY": 5796,
+        "scrollY": 7586,
         "progress": 1,
         "upcoming": 0,
         "filled": [
@@ -2048,7 +2048,7 @@
           1,
           0
         ],
-        "lineTop": 655,
+        "lineTop": 654,
         "vh": 900,
         "sectionBottom": 900,
         "closingTop": 900
@@ -2059,7 +2059,7 @@
       "item": 29,
       "name": "1440x900-sw 0% when the line enters the viewport",
       "value": [
-        0.0041,
+        0.0027,
         4
       ],
       "ok": true
@@ -2080,9 +2080,9 @@
       "name": "1440x900-sw progress rises monotonically",
       "value": [
         0,
-        0.0041,
-        0.2485,
-        0.5011,
+        0.0027,
+        0.2512,
+        0.4997,
         1
       ],
       "ok": true
@@ -2159,7 +2159,7 @@
       "item": 29,
       "name": "390x844-sw-reduced well-before",
       "value": {
-        "scrollY": 3393,
+        "scrollY": 2858,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -2171,8 +2171,8 @@
         ],
         "lineTop": 1004,
         "vh": 844,
-        "sectionBottom": 1569,
-        "closingTop": 1569
+        "sectionBottom": 1570,
+        "closingTop": 1570
       },
       "ok": true
     },
@@ -2180,7 +2180,7 @@
       "item": 29,
       "name": "390x844-sw-reduced line-enters-viewport",
       "value": {
-        "scrollY": 3554,
+        "scrollY": 3019,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -2192,8 +2192,8 @@
         ],
         "lineTop": 843,
         "vh": 844,
-        "sectionBottom": 1408,
-        "closingTop": 1408
+        "sectionBottom": 1409,
+        "closingTop": 1409
       },
       "ok": true
     },
@@ -2201,7 +2201,7 @@
       "item": 29,
       "name": "390x844-sw-reduced a-quarter",
       "value": {
-        "scrollY": 3694,
+        "scrollY": 3160,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -2211,7 +2211,7 @@
           1,
           1
         ],
-        "lineTop": 703,
+        "lineTop": 702,
         "vh": 844,
         "sectionBottom": 1268,
         "closingTop": 1268
@@ -2222,7 +2222,7 @@
       "item": 29,
       "name": "390x844-sw-reduced half",
       "value": {
-        "scrollY": 3836,
+        "scrollY": 3301,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -2234,8 +2234,8 @@
         ],
         "lineTop": 561,
         "vh": 844,
-        "sectionBottom": 1126,
-        "closingTop": 1126
+        "sectionBottom": 1127,
+        "closingTop": 1127
       },
       "ok": true
     },
@@ -2243,7 +2243,7 @@
       "item": 29,
       "name": "390x844-sw-reduced section-fully-in-view",
       "value": {
-        "scrollY": 4118,
+        "scrollY": 3584,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -2253,7 +2253,7 @@
           1,
           1
         ],
-        "lineTop": 279,
+        "lineTop": 278,
         "vh": 844,
         "sectionBottom": 844,
         "closingTop": 844
@@ -2273,7 +2273,7 @@
           1,
           1
         ],
-        "lineTop": 279,
+        "lineTop": 278,
         "vh": 844,
         "sectionBottom": 844,
         "closingTop": 844
@@ -2352,7 +2352,7 @@
       "item": 29,
       "name": "1440x900-sw-reduced well-before",
       "value": {
-        "scrollY": 3542,
+        "scrollY": 3177,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -2364,8 +2364,8 @@
         ],
         "lineTop": 1060,
         "vh": 900,
-        "sectionBottom": 1306,
-        "closingTop": 1306
+        "sectionBottom": 1305,
+        "closingTop": 1305
       },
       "ok": true
     },
@@ -2373,7 +2373,7 @@
       "item": 29,
       "name": "1440x900-sw-reduced line-enters-viewport",
       "value": {
-        "scrollY": 3703,
+        "scrollY": 3338,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -2385,8 +2385,8 @@
         ],
         "lineTop": 899,
         "vh": 900,
-        "sectionBottom": 1145,
-        "closingTop": 1145
+        "sectionBottom": 1144,
+        "closingTop": 1144
       },
       "ok": true
     },
@@ -2394,7 +2394,7 @@
       "item": 29,
       "name": "1440x900-sw-reduced a-quarter",
       "value": {
-        "scrollY": 3764,
+        "scrollY": 3398,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -2404,7 +2404,7 @@
           1,
           1
         ],
-        "lineTop": 838,
+        "lineTop": 839,
         "vh": 900,
         "sectionBottom": 1084,
         "closingTop": 1084
@@ -2415,7 +2415,7 @@
       "item": 29,
       "name": "1440x900-sw-reduced half",
       "value": {
-        "scrollY": 3825,
+        "scrollY": 3460,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -2427,8 +2427,8 @@
         ],
         "lineTop": 777,
         "vh": 900,
-        "sectionBottom": 1023,
-        "closingTop": 1023
+        "sectionBottom": 1022,
+        "closingTop": 1022
       },
       "ok": true
     },
@@ -2436,7 +2436,7 @@
       "item": 29,
       "name": "1440x900-sw-reduced section-fully-in-view",
       "value": {
-        "scrollY": 3948,
+        "scrollY": 3582,
         "progress": null,
         "upcoming": 0,
         "filled": [
@@ -2446,7 +2446,7 @@
           1,
           1
         ],
-        "lineTop": 654,
+        "lineTop": 655,
         "vh": 900,
         "sectionBottom": 900,
         "closingTop": 900
@@ -2466,7 +2466,7 @@
           1,
           1
         ],
-        "lineTop": 654,
+        "lineTop": 655,
         "vh": 900,
         "sectionBottom": 900,
         "closingTop": 900

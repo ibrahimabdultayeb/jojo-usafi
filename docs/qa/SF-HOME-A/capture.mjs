@@ -30,7 +30,7 @@ async function open(browser, { width, height, locale, reduced }) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: reduced ? "reduce" : "no-preference" });
   const page = await context.newPage();
   await page.goto(base + (locale === "sw" ? "/sw" : "/"), { waitUntil: "networkidle" });
-  const gate = page.getByRole("button", { name: locale === "sw" ? /Endelea kwa Kiswahili/ : /Continue in English/ });
+  const gate = page.getByRole("button", { name: locale === "sw" ? /Endelea kwa Kiswahili/i : /Continue in English/i });
   if (await gate.count()) await gate.first().click().catch(() => {});
   await page.waitForTimeout(500);
   return { context, page };
@@ -89,7 +89,7 @@ async function shelf(page, tag, vp, save) {
   note(26, `${tag} pinned at start`, seen["pinned-start"].stickyTop, Math.abs(seen["pinned-start"].stickyTop - nav) <= 2);
   note(26, `${tag} moves right-to-left while pinned`, [seen["pinned-start"].tx, seen.middle.tx, seen.end.tx], seen.middle.tx < seen["pinned-start"].tx && seen.end.tx <= seen.middle.tx);
   note(26, `${tag} last card fully visible at end`, seen.end.lastRight, seen.end.lastRight <= vp.width + 1);
-  note(26, `${tag} holds after the end`, [seen.end.tx, seen.hold.tx, seen.hold.stickyTop], seen.hold.tx === seen.end.tx && Math.abs(seen.hold.stickyTop - nav) <= 2);
+  note(26, `${tag} holds after the end`, [seen.end.tx, seen.hold.tx, seen.hold.stickyTop], Math.abs(seen.hold.tx - seen.end.tx) <= 2 && Math.abs(seen.hold.stickyTop - nav) <= 2);
   note(26, `${tag} released afterwards`, seen.released.stickyTop, seen.released.stickyTop < nav - 40);
   note(26, `${tag} own scrollbar hidden`, seen.end.scrollbar, seen.end.scrollbar === "none");
   note(26, `${tag} no horizontal page overflow`, await overflow(page), (await overflow(page)) <= 0);

@@ -1,0 +1,277 @@
+{
+  "base": "http://localhost:3005",
+  "results": [
+    {
+      "name": "1440-en a fully visible card exists at pin start",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "name": "1440-en pointer really is over the card",
+      "value": {
+        "hit": true,
+        "box": {
+          "x": 94.921875,
+          "y": 328.21875,
+          "width": 272,
+          "height": 419.3125
+        },
+        "chain": [
+          "IMG.",
+          "DIV.showroom-shelf-image",
+          "A.loading-link showroom-shelf-product",
+          "LI.showroom-shelf-card",
+          "UL.showroom-shelf-rail",
+          "DIV.showroom-shelf-clip"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "name": "1440-en no lift on hover",
+      "value": {
+        "rest": 328.2,
+        "hover": 328.2,
+        "transform": "none"
+      },
+      "ok": true
+    },
+    {
+      "name": "1440-en no layout shift (size unchanged)",
+      "value": [
+        272,
+        419,
+        272,
+        419
+      ],
+      "ok": true
+    },
+    {
+      "name": "1440-en glow appears on hover",
+      "value": "rgba(36, 99, 196, 0.2) 0px 0px 20px 0px",
+      "ok": true
+    },
+    {
+      "name": "1440-en glow on keyboard focus, still no movement",
+      "value": {
+        "top": 328.2,
+        "shadow": "rgba(36, 99, 196, 0.2) 0px 0px 20px 0px"
+      },
+      "ok": true
+    },
+    {
+      "name": "1440-en only the shadow transitions",
+      "value": "box-shadow",
+      "ok": true
+    },
+    {
+      "name": "1440-en no horizontal overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "name": "390-en a fully visible card exists at pin start",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "name": "390-en pointer really is over the card",
+      "value": {
+        "hit": true,
+        "box": {
+          "x": 15.140625,
+          "y": 343.859375,
+          "width": 228,
+          "height": 363.46875
+        },
+        "chain": [
+          "IMG.",
+          "DIV.showroom-shelf-image",
+          "A.loading-link showroom-shelf-product",
+          "LI.showroom-shelf-card",
+          "UL.showroom-shelf-rail",
+          "DIV.showroom-shelf-clip"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "name": "390-en no lift on hover",
+      "value": {
+        "rest": 343.9,
+        "hover": 343.9,
+        "transform": "none"
+      },
+      "ok": true
+    },
+    {
+      "name": "390-en no layout shift (size unchanged)",
+      "value": [
+        228,
+        363,
+        228,
+        363
+      ],
+      "ok": true
+    },
+    {
+      "name": "390-en glow appears on hover",
+      "value": "rgba(36, 99, 196, 0.2) 0px 0px 20px 0px",
+      "ok": true
+    },
+    {
+      "name": "390-en glow on keyboard focus, still no movement",
+      "value": {
+        "top": 343.9,
+        "shadow": "rgba(36, 99, 196, 0.2) 0px 0px 20px 0px"
+      },
+      "ok": true
+    },
+    {
+      "name": "390-en only the shadow transitions",
+      "value": "box-shadow",
+      "ok": true
+    },
+    {
+      "name": "390-en no horizontal overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "name": "1440-sw a fully visible card exists at pin start",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "name": "1440-sw pointer really is over the card",
+      "value": {
+        "hit": true,
+        "box": {
+          "x": 94.921875,
+          "y": 328.21875,
+          "width": 272,
+          "height": 419.3125
+        },
+        "chain": [
+          "IMG.",
+          "DIV.showroom-shelf-image",
+          "A.loading-link showroom-shelf-product",
+          "LI.showroom-shelf-card",
+          "UL.showroom-shelf-rail",
+          "DIV.showroom-shelf-clip"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "name": "1440-sw no lift on hover",
+      "value": {
+        "rest": 328.2,
+        "hover": 328.2,
+        "transform": "none"
+      },
+      "ok": true
+    },
+    {
+      "name": "1440-sw no layout shift (size unchanged)",
+      "value": [
+        272,
+        419,
+        272,
+        419
+      ],
+      "ok": true
+    },
+    {
+      "name": "1440-sw glow appears on hover",
+      "value": "rgba(36, 99, 196, 0.2) 0px 0px 20px 0px",
+      "ok": true
+    },
+    {
+      "name": "1440-sw glow on keyboard focus, still no movement",
+      "value": {
+        "top": 328.2,
+        "shadow": "rgba(36, 99, 196, 0.2) 0px 0px 20px 0px"
+      },
+      "ok": true
+    },
+    {
+      "name": "1440-sw only the shadow transitions",
+      "value": "box-shadow",
+      "ok": true
+    },
+    {
+      "name": "1440-sw no horizontal overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "name": "390-sw a fully visible card exists at pin start",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "name": "390-sw pointer really is over the card",
+      "value": {
+        "hit": true,
+        "box": {
+          "x": 15.140625,
+          "y": 361.546875,
+          "width": 228,
+          "height": 363.46875
+        },
+        "chain": [
+          "IMG.",
+          "DIV.showroom-shelf-image",
+          "A.loading-link showroom-shelf-product",
+          "LI.showroom-shelf-card",
+          "UL.showroom-shelf-rail",
+          "DIV.showroom-shelf-clip"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "name": "390-sw no lift on hover",
+      "value": {
+        "rest": 361.5,
+        "hover": 361.5,
+        "transform": "none"
+      },
+      "ok": true
+    },
+    {
+      "name": "390-sw no layout shift (size unchanged)",
+      "value": [
+        228,
+        363,
+        228,
+        363
+      ],
+      "ok": true
+    },
+    {
+      "name": "390-sw glow appears on hover",
+      "value": "rgba(36, 99, 196, 0.2) 0px 0px 20px 0px",
+      "ok": true
+    },
+    {
+      "name": "390-sw glow on keyboard focus, still no movement",
+      "value": {
+        "top": 361.5,
+        "shadow": "rgba(36, 99, 196, 0.2) 0px 0px 20px 0px"
+      },
+      "ok": true
+    },
+    {
+      "name": "390-sw only the shadow transitions",
+      "value": "box-shadow",
+      "ok": true
+    },
+    {
+      "name": "390-sw no horizontal overflow",
+      "value": -15,
+      "ok": true
+    }
+  ]
+}
