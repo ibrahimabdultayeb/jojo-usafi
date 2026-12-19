@@ -34,5 +34,36 @@ Builds on the responsiveness work (docs/plans/MOBILE-RESPONSIVE-PLAN.md), which 
 
 | Page | Round 1 before | Round 1 after | Round 2 after |
 |---|---|---|---|
+| Home | 7.8 | | |
+| Shop (all products) | 6.8 | | |
+| Category / brand filtered | 6.9 | | |
+| Search | 6.8 | | |
+| Product page | 7.2 | | |
+| Cart drawer | 8.1 | | |
+| Cart page | 7.8 | | |
+| Checkout | 6.4 | | |
+| Track order | 7.3 | | |
+| Contact | 6.2 | | |
+| Menu + language | 7.4 | | |
+| 404 | 7.8 | | |
+| **Whole site** | **7.2** | | |
+
+Review: docs/qa/MOB-UX-R1-REVIEW/REPORT.md (74 screenshots, P1/P2/P3 list, mobile design rules).
+
+## Round 1 build (all below 1024 px; laptop pixel-identical)
+
+| Area | Items | Worker | Status |
+|---|---|---|---|
+| NAV | P1-5 bottom dock (Home · Shop · Search · Cart · Help), P1-6 search that sells, P1-10 one bottom-bar system + richer menu; P2: cart badge bump, swipe-down to close, dismissible announcement | Frontend | sent |
+| PDP | P1-1 price + Add on first screen, sticky Add bar; P2: photo zoom, "Goes Well With" rail, collapsed delivery card | Design Critic | sent |
+| SHOP | P1-2 sticky filter bar + Filter & Sort bottom sheet, P1-3 24 at a time + Show More + back-to-top, P1-4 better cards; P2: skeletons, image sizes | Accessibility & Performance | sent |
+| HOME-B | P2: shelf 2.3 cards + progress + 44 px arrows, Surfex poster + no preload, compact ordering stepper, footer accordions, full-width closing CTA | SEO Researcher | sent |
+| FLOW | P1-7 checkout sticky total + steps + time chips + keyboard hints + remember details (opt-in), P1-8 contact leads with ways to talk; P2: cart sticky checkout, order received, track remembers | Content & Localisation | queued (after keyboard fix) |
+| HOME-A | P1-9 category chips + trust row in the first screen; P2: larger slide dots | QA | queued (after Shop By Need gap fix) |
+| R1-RATE | Independent re-rating with the same rubric | Backend | after build |
 
 ## Decisions
+- **One bottom bar at a time** on phones: shared contract `src/components/layout/bottom-bar.ts` (Lead) — dock by default; product-page Add bar and checkout total bar claim the slot.
+- **WhatsApp / Call buttons** only appear when a real number is set in admin (never the placeholder).
+- **"Remember my details on this phone"** at checkout is **opt-in** (unticked by default) because phones are often shared.
+- Search "popular" chips come from real best sellers and categories, never invented terms.
