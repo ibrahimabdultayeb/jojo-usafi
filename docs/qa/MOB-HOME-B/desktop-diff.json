@@ -1,6 +1,6 @@
 {
   "a": "base",
-  "b": "base2",
+  "b": "after",
   "files": 48,
   "totalDifferingPixels": 0,
   "out": [
