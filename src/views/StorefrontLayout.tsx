@@ -8,7 +8,6 @@ import { Footer } from "@/components/layout/Footer";
 import { StorefrontNavigation } from "@/components/ui/StorefrontNavigation";
 import { Header } from "@/components/layout/Header";
 import { LanguageGate } from "@/components/layout/LanguageGate";
-import { MobileDock } from "@/components/layout/MobileDock";
 import { SupportButton } from "@/components/layout/SupportButton";
 import { ShowroomMotion } from "@/components/layout/ShowroomMotion";
 import { CartDrawer } from "@/components/cart/CartDrawer";
@@ -104,7 +103,6 @@ export async function StorefrontLayout({
               <Fragment key="route-content">{children}</Fragment>
             </main>
             <Footer locale={locale} />
-            <MobileDock />
             {!contact.placeholder.whatsapp && <SupportButton />}
             <CartDrawer />
             <LanguageGate />

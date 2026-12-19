@@ -458,6 +458,21 @@ export const en = {
     notFoundTitle: "Page Not Found",
   },
 
+  mobileNav: {
+    popular: "Popular Searches",
+    recent: "Recent Searches",
+    clear: "Clear",
+    none: "No Match For “{query}”",
+    one: "See {count} Result",
+    all: "See All {count} Results",
+    chat: "Chat On WhatsApp",
+    also: "You May Also Need",
+    dismiss: "Dismiss Announcement",
+    shop: "Shop",
+    search: "Search",
+    cart: "Cart",
+    help: "Help",
+  },
   nav: {
     home: "Home",
     shop: "Shop All",
@@ -581,6 +596,16 @@ export const en = {
   },
 
   shop: {
+    filters: "Filter & Sort",
+    closeFilters: "Close Filters",
+    brand: "Brand",
+    category: "Category",
+    showMany: "Show {count} Products",
+    showOne: "Show {count} Product",
+    more: "Show More Products ({count} Left)",
+    top: "Back To Top",
+    added: "Added To Cart",
+    view: "View",
     breadcrumbHome: "Home",
     breadcrumbShop: "Shop",
     allProducts: "All Products",

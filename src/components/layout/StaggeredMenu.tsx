@@ -16,10 +16,13 @@ import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { useLocale } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n";
+import { useCart } from "@/lib/cart";
 import { useWhatsAppLink } from "@/lib/ContactContext";
 
 
 interface StaggeredMenuProps {
+  mobile: boolean;
+  onSearch: () => void;
   categoryOrder: readonly string[] | null;
   logo?: SiteLogo | null;
   restoreLanguage?: boolean;
@@ -28,8 +31,9 @@ interface StaggeredMenuProps {
 }
 
 /** Floating layer: `z-60` — a modal surface, above the header and the dock. */
-export function StaggeredMenu({ open, onClose, categoryOrder, logo, restoreLanguage }: StaggeredMenuProps) {
+export function StaggeredMenu({ mobile, onSearch, open, onClose, categoryOrder, logo, restoreLanguage }: StaggeredMenuProps) {
   const { locale, t, path } = useLocale();
+  const { count, openCart } = useCart();
   const helpHref = useWhatsAppLink(t.support.orderHelpMessage);
 
   const { categories, brands, products } = useCatalogue();
@@ -63,7 +67,22 @@ export function StaggeredMenu({ open, onClose, categoryOrder, logo, restoreLangu
       </div>
 
       <nav className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-6 py-5 sm:px-8" aria-label={t.a11y.mainNav}>
-        <ul className="space-y-1">
+        {mobile ? <>
+          <button type="button" className="flex h-12 w-full items-center gap-3 rounded-xl border border-slate-300 bg-slate-50 px-4 text-base text-slate-700"
+            onClick={() => { onClose(); onSearch(); }}>
+            <Icon name="search" className="size-5" />{t.header.searchLabel}
+          </button>
+          <div className="menu-tiles">
+            <Link href={path("/track-order")} onClick={onClose}><Icon name="truck" />{t.nav.track}</Link>
+            <button type="button" onClick={() => { onClose(); openCart(); }}>
+              <Icon name="cart" />{t.mobileNav.cart} ({count})
+            </button>
+            {helpHref ? <a href={helpHref} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon className="size-5" />{t.mobileNav.chat}
+            </a> : <Link href={path("/contact")} onClick={onClose}><Icon name="message" />{t.nav.contact}</Link>}
+            <Link href={path("/shop")} onClick={onClose}><Icon name="store" />{t.nav.shop}</Link>
+          </div>
+        </> : <ul className="space-y-1">
           {nav.map((item, index) => (
             <li key={item.href}>
               <Link
@@ -80,7 +99,7 @@ export function StaggeredMenu({ open, onClose, categoryOrder, logo, restoreLangu
               </Link>
             </li>
           ))}
-        </ul>
+        </ul>}
 
         <div className="mt-5 rounded-2xl bg-[#edf4ff] px-3 py-3 sm:px-4">
           <p data-drawer-item className="mb-1 px-1 text-[11px] font-black tracking-widest text-brand-700 uppercase">
@@ -99,15 +118,18 @@ export function StaggeredMenu({ open, onClose, categoryOrder, logo, restoreLangu
           </AnimatedList>
         </div>
 
+        {mobile ? <p className="mt-4 text-center font-medium text-slate-600">{t.announcements[0]}</p> :
         <div data-drawer-item className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#234f94] px-4 py-3">
           <span className="text-[11px] font-black tracking-widest text-white uppercase">
             {t.language.current}
           </span>
           <LanguageSwitcher fromMenu className="inline-flex" />
-        </div>
+        </div>}
       </nav>
 
-      <div className="shrink-0 border-t border-slate-100 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      {mobile ? <div className="shrink-0 border-t border-slate-100">
+        <LanguageSwitcher fromMenu className="flex w-full [&>button]:flex-1 [&>button]:text-sm" />
+      </div> : <div className="shrink-0 border-t border-slate-100 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         {helpHref && <a
           href={helpHref}
           target="_blank"
@@ -120,7 +142,7 @@ export function StaggeredMenu({ open, onClose, categoryOrder, logo, restoreLangu
         <p className="mt-3 text-center text-xs font-medium text-slate-500">
           {fill(t.footer.delivering, { area: t.serviceArea })}
         </p>
-      </div>
+      </div>}
     </SlideOver>
   );
 }

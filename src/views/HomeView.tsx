@@ -10,15 +10,16 @@ import { getSiteContent } from "@/lib/site-content";
 
 export async function HomeView({ locale }: { locale: Locale }) {
   const [content, { categories, brands, products }] = await Promise.all([getSiteContent(locale), getCatalogue()]);
+  const kitchenAvailable = hasKitchenCollection({ products, brands });
   const surfex = products.find((product) => product.sku === "EP18-A07");
 
   return (
     <HomeMotion>
-      <ShowroomHero locale={locale} content={content} products={products} />
+      <ShowroomHero locale={locale} content={content} products={products} categories={categories} kitchenAvailable={kitchenAvailable} />
       {content.showPromo && content.promo && <p className="showroom-promo">{content.promo}</p>}
       {content.sections.brands && <BrandMarquee locale={locale} brands={brands} />}
       {content.sections.categories && (
-        <ShopByNeed locale={locale} categories={categories} order={content.categoryOrder} kitchenAvailable={hasKitchenCollection({ products, brands })} />
+        <ShopByNeed locale={locale} categories={categories} order={content.categoryOrder} kitchenAvailable={kitchenAvailable} />
       )}
       {content.sections.featured && (
         <FeaturedShelf locale={locale} products={products} />

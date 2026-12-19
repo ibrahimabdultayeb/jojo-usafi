@@ -1,6 +1,11 @@
 "use client";
 
 import "./mobile-navigation.css";
+import { useMobileNavigation } from "./useMobileNavigation";
+import { containModal } from "@/lib/a11y/modal-focus";
+import { MobileSearch, rememberSearch } from "./MobileSearch";
+import { useSwipeClose } from "./useSwipeClose";
+import { MobileDock } from "./MobileDock";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, useTransition, type FormEvent } from "react";
@@ -35,7 +40,7 @@ function SearchTermSync({ onChange }: { onChange: (term: string) => void }) {
 export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly string[] | null; logo?: SiteLogo | null }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { count, openCart, hydrated } = useCart();
+  const { count, openCart, hydrated, isOpen } = useCart();
   const { t, path, locale } = useLocale();
   const catalogue = useCatalogue();
   const input = useRef<HTMLInputElement>(null);
@@ -44,8 +49,24 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   const [menuOpen, setMenuOpen] = useState<boolean | "language">(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const lastPath = useRef<string | null>(null);
+  const searchOpener = useRef<HTMLButtonElement | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searching, startSearch] = useTransition();
+  const mobile = useMobileNavigation();
+  const sheet = mobile && searchOpen;
+  const swipe = useSwipeClose(() => setSearchOpen(false));
+  useEffect(() => {
+    if (!sheet || !form.current) return;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const restore = containModal(form.current, input.current);
+    return () => {
+      document.body.style.overflow = overflow;
+      restore();
+      searchOpener.current?.focus({ preventScroll: true });
+      searchOpener.current = null;
+    };
+  }, [sheet]);
   const [term, setTerm] = useState("");
 
   useEffect(() => {
@@ -82,8 +103,8 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   }, []);
 
   useEffect(() => {
-    if (searchOpen) input.current?.focus();
-  }, [searchOpen]);
+    if (searchOpen && !mobile) input.current?.focus();
+  }, [searchOpen, mobile]);
 
   // A phone keyboard can resize just the visual viewport, leaving dvh unchanged.
   useEffect(() => {
@@ -111,7 +132,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   }, [searchOpen]);
 
   const query = term.trim();
-  const links = !searchOpen ? [] : query
+  const links = !searchOpen ? [] : query && !mobile
     ? searchProducts([...catalogue.products], query, catalogue.brandsById, catalogue.categories)
       .slice(0, 8).map(product => ({
         key: product.sku, label: fullProductNameWith(product, catalogue.brandsById.get(product.brandId)),
@@ -121,6 +142,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
       .map(({ key, label, filter }) => ({ key, label, href: path("/shop") + "?" + filter + "=" + encodeURIComponent(key) }));
 
   function dismiss() {
+    if (mobile) return setSearchOpen(false);
     if (toggle.current?.offsetWidth) toggle.current.focus();
     else input.current?.focus();
     setSearchOpen(false);
@@ -128,7 +150,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
 
   function clearSearch() {
     setTerm("");
-    if (stripLocale(pathname) === "/shop" && new URLSearchParams(window.location.search).has("q")) {
+    if (!sheet && stripLocale(pathname) === "/shop" && new URLSearchParams(window.location.search).has("q")) {
       dismiss();
       startSearch(() => router.push(path("/shop"), { scroll: false }));
     } else {
@@ -139,6 +161,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   function submitSearch(event: FormEvent) {
     event.preventDefault();
     const q = term.trim();
+    if (sheet) rememberSearch(q);
     startSearch(() => {
       router.push(q ? `${path("/shop")}?q=${encodeURIComponent(q)}` : path("/shop"));
       setSearchOpen(false);
@@ -154,12 +177,16 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
 
           <form
             ref={form}
+            {...swipe}
+            aria-modal={sheet || undefined}
+            aria-label={sheet ? t.header.searchLabel : undefined}
             onSubmit={submitSearch}
             data-qa-anchor="search"
             className="showroom-header-search"
             data-open={searchOpen || undefined}
-            role="search" aria-busy={searching}
+            role={sheet ? "dialog" : "search"} aria-busy={searching}
             onBlur={event => {
+              if (sheet) return;
               if (!event.currentTarget.contains(event.relatedTarget) && event.relatedTarget !== toggle.current)
                 setSearchOpen(false);
             }}
@@ -172,7 +199,14 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
               if (event.defaultPrevented || event.nativeEvent.isComposing) return;
               event.preventDefault();
               setSearchOpen(true);
-              const links = Array.from(event.currentTarget.querySelectorAll("a"));
+              const links = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(sheet ? ".mobile-results a, .mobile-results button:enabled" : "a"));
+              if (sheet) {
+                const index = links.indexOf(event.target as HTMLElement);
+                const step = event.key === "ArrowDown" ? 1 : -1;
+                (index < 0 ? links.at(step === 1 ? 0 : -1) : links[index + step])?.focus();
+                if (index >= 0 && !links[index + step]) input.current?.focus();
+                return;
+              }
               (event.key === "ArrowDown" ? links[0] : links.at(-1))?.focus();
             }}
           >
@@ -200,7 +234,10 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
               className="grid size-11 shrink-0 place-items-center rounded-full bg-slate-100 md:hidden">
               <Icon name="close" className="size-5" />
             </button>
-            {links.length > 0 && (
+            {sheet ? (
+              <MobileSearch key={query} query={query} categories={links} close={dismiss}
+                choose={value => { setTerm(value); input.current?.focus(); }} />
+            ) : links.length > 0 && (
               <nav className="search-categories" aria-label={query ? t.header.searchLabel : t.header.shopByCategory}>
                 {!query && <p className="px-3 py-2 text-xs font-bold text-slate-600">{t.header.shopByCategory}</p>}
                 <AnimatedList stationary navigation fade="self" className="max-h-[calc(100dvh-215px)] overflow-y-auto overscroll-contain">
@@ -224,7 +261,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
             <button
               type="button"
               ref={toggle}
-              onClick={() => setSearchOpen((v) => !v)}
+              onClick={event => { searchOpener.current = event.currentTarget; setSearchOpen(v => !v); }}
               aria-expanded={searchOpen}
               aria-label={t.header.searchLabel}
               data-qa-anchor="search-toggle"
@@ -264,7 +301,9 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
         </div>
       </header>
 
-      <StaggeredMenu logo={logo} categoryOrder={categoryOrder} open={Boolean(menuOpen)} restoreLanguage={menuOpen === "language"} onClose={() => setMenuOpen(false)} />
+      <MobileDock onSearch={button => { searchOpener.current = button; setSearchOpen(true); }} />
+      <StaggeredMenu key={sheet || isOpen ? "transferred" : "menu"} mobile={mobile}
+        onSearch={() => { searchOpener.current = menuButton.current; setSearchOpen(true); }} logo={logo} categoryOrder={categoryOrder} open={Boolean(menuOpen)} restoreLanguage={menuOpen === "language"} onClose={() => setMenuOpen(false)} />
     </>
   );
 }

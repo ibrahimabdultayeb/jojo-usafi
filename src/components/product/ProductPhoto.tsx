@@ -31,7 +31,7 @@ interface ProductPhotoProps {
 /** Rendered width hints so the browser picks a sensible source. */
 const SIZES: Record<NonNullable<ProductPhotoProps["size"]>, string> = {
   thumb: "96px",
-  card: "(min-width: 1280px) 280px, (min-width: 1024px) 260px, (min-width: 768px) 33vw, 50vw",
+  card: "(min-width: 1280px) 280px, (min-width: 1024px) 260px, 50vw",
   detail: "(min-width: 1024px) 560px, 100vw",
 };
 
@@ -72,6 +72,7 @@ export function ProductPhoto({
     <div className={`relative aspect-square w-full overflow-hidden bg-white ${className}`}>
       <LoadingPhoto
         key={image.src}
+        card={size === "card"}
         src={image.src}
         alt={alt}
         width={image.width}
