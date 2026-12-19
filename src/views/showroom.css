@@ -460,11 +460,11 @@
 .showroom-surfex[data-expanded] .showroom-surfex-frame { position: absolute; inset: 0; width: auto; }
 .showroom-surfex[data-expanded] .showroom-surfex-media { z-index: 4; }
 .showroom-surfex[data-expanded] .showroom-surfex-media { height: 100%; border-radius: 0; box-shadow: none; }
-.showroom-surfex[data-expanded] video { height: 100%; aspect-ratio: auto; }
+.showroom-surfex[data-expanded] video { height: 100%; aspect-ratio: auto; object-fit: contain; }
 .showroom-surfex[data-expanded] .showroom-surfex-toggle { top: 16px; right: 16px; }
 .showroom-surfex[data-expanded] .showroom-surfex-copy { z-index: 5; }
 .showroom-surfex[data-expanded]:not([data-scroll-video]) .showroom-surfex-copy { display: none; }
-@media (orientation: portrait) { .showroom-surfex[data-expanded] video { object-fit: contain; } }
+
 
 @media (max-width: 600px) { .showroom-surfex-stage { --surfex-pad: 12px; } .showroom-surfex-media { border-radius: 14px; } }
 @media (max-height: 520px) { .showroom-surfex-copy > p { font-size: 13.5px; line-height: 1.45; } .showroom-surfex h2 { margin-top: 8px; } .showroom-surfex .showroom-actions { margin-top: 12px; padding-top: 12px; } }
