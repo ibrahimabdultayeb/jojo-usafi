@@ -231,7 +231,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
         </div>
       </header>
 
-      <StaggeredMenu categoryOrder={categoryOrder} open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <StaggeredMenu logo={logo} categoryOrder={categoryOrder} open={menuOpen} onClose={() => setMenuOpen(false)} />
     </>
   );
 }

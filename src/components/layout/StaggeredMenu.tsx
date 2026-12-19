@@ -9,6 +9,8 @@ import Link from "@/components/ui/LoadingLink";
 import { SlideOver } from "@/components/ui/SlideOver";
 import { Icon } from "@/components/ui/Icon";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { Logo } from "./Logo";
+import type { SiteLogo } from "@/lib/site-logo";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { useLocale } from "@/lib/i18n/client";
@@ -18,12 +20,13 @@ import { useWhatsAppLink } from "@/lib/ContactContext";
 
 interface StaggeredMenuProps {
   categoryOrder: readonly string[] | null;
+  logo?: SiteLogo | null;
   open: boolean;
   onClose: () => void;
 }
 
 /** Floating layer: `z-60` — a modal surface, above the header and the dock. */
-export function StaggeredMenu({ open, onClose, categoryOrder }: StaggeredMenuProps) {
+export function StaggeredMenu({ open, onClose, categoryOrder, logo }: StaggeredMenuProps) {
   const { locale, t, path } = useLocale();
   const helpHref = useWhatsAppLink(t.support.orderHelpMessage);
 
@@ -44,7 +47,8 @@ export function StaggeredMenu({ open, onClose, categoryOrder }: StaggeredMenuPro
 
   return (
     <SlideOver open={open} onClose={onClose} label={t.header.menuTitle} closeLabel={t.header.closeMenu}>
-      <div className="flex shrink-0 justify-end px-6 pt-3 sm:px-8">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 px-6 pt-3 sm:px-8">
+        <Logo compact logo={logo} onClick={onClose} />
         <button
           type="button"
           onClick={onClose}

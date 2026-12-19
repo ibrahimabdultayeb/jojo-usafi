@@ -10,13 +10,14 @@ import type { SiteLogo } from "@/lib/site-logo";
  * (uploaded in Admin → Settings) it is that picture instead, at a fixed height
  * so a wide wordmark cannot push the header around.
  */
-export function Logo({ compact = false, logo = null }: { compact?: boolean; logo?: SiteLogo | null }) {
+export function Logo({ compact = false, logo = null, onClick }: { compact?: boolean; logo?: SiteLogo | null; onClick?: () => void }) {
   const { t, path } = useLocale();
   const height = compact ? 36 : 42;
 
   return (
     <Link
       href={path("/")}
+      onClick={onClick}
       data-qa-anchor={compact ? undefined : "logo"}
       className="showroom-logo flex min-h-11 shrink-0 items-center gap-2 lg:gap-2.5"
       aria-label={t.header.homeLabel}
