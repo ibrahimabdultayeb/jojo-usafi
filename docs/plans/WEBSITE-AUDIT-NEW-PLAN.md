@@ -89,6 +89,17 @@ Owner: "I LOVE THE ANIMATION IT IS ALMOST PERFECT" — keep layout and motion.
 
 **Round 4 LIVE**: `dpl_9q36faqrH5HcAuwxGHMFcpcYGSFn`, commit `c525e98`; tsc, eslint, i18n, 1,026 tests and build passed. Combined after-release check SF-VERIFY-R4 ✅ PASS 40/40 (`4e2fa3f`), min contrast 8.42:1, ArrowSwap hover/unhover/keyboard pass; Lead viewed the combined strip. Round 4 complete.
 
+## Owner feedback round 5 — angled packs (19 Dec)
+
+Owner loves the patterns and colours; arrangement "still looks off".
+
+| Package | What | Worker | Status |
+|---|---|---|---|
+| OWNER-R5-A | Gentle 3D yaw (≈8–18°) on packs, varied compositions per slide (V, open V, one turned…), overlap reduced ~5–8 points (Kitchen ≈42%), realistic turned shading and shadows | Backend | sent |
+| OWNER-R5-B | Brighter Kitchen orange accent (AA); larger background patterns filling more empty space, still behind products only | QA | sent |
+
+Release: combined check, then put live.
+
 ## Notes and decisions
 - **Title Case rule** (items 6, 11): the same rule as the admin (`src/lib/admin/page-title.ts`) — capitalise every word of a label in English and Kiswahili; keep units, acronyms and brand casing (5L, TSh, EcoPlus). Sentences, help text, messages and product content stay sentence case.
 - **Start shopping animation** (item 18): the animated border stays only on the homepage hero "Start Shopping" button.
