@@ -225,14 +225,17 @@
     --art-limit: calc(100vw - 2 * var(--edge) - 16px);
   }
   .need-card {
-    height: calc(100svh - var(--showroom-nav-height));
-    height: calc(100dvh - var(--showroom-nav-height));
+    /* Keep the viewport minimum, but let long copy grow the deck. */
+    height: auto;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    /* At least 18px above raised arrows: 68 + 6 + 52 - 64 - 44. */
+    grid-template-rows: auto minmax(68px, 1fr);
     padding-block: calc(var(--space) + 4px) calc(var(--bottom) + 52px);
     row-gap: clamp(6px, 1.4svh, 16px);
   }
   .need-copy { padding: 0; }
+  /* Fade mobile copy without sliding the CTA into the controls. */
+  .showroom-needs[data-pin=true] [aria-hidden=true] .need-copy { transform: none; }
   .need-heading { gap: 8px; margin-bottom: clamp(6px, 1.3svh, 14px); letter-spacing: .01em; }
   .need-heading::before { width: clamp(16px, 6vw, 36px); }
   .need-heading > span:last-child { padding-left: 8px; white-space: nowrap; }
@@ -267,7 +270,7 @@
 /* When seven 44px targets won't fit in one row, flank the picture with arrows. */
 @media (max-width: 349.98px) {
   .need-layout { --rail: 12px; --art-limit: calc(100vw - 105px); }
-  .need-controls > button { position: absolute; bottom: 88px; }
+  .need-controls > button { position: absolute; bottom: 64px; }
   .need-controls > button:last-child { right: 0; }
   .need-controls > button:not(:last-child) { left: 0; }
 }
@@ -277,7 +280,7 @@
     --art-limit: calc(100vw - 106px);
   }
   .jojo-storefront:has([data-qa="support-button"]) .need-bars { margin-right: 66px; }
-  .jojo-storefront:has([data-qa="support-button"]) .need-controls > button { position: absolute; bottom: 88px; }
+  .jojo-storefront:has([data-qa="support-button"]) .need-controls > button { position: absolute; bottom: 64px; }
   .jojo-storefront:has([data-qa="support-button"]) .need-controls > button:last-child { right: 0; }
   .jojo-storefront:has([data-qa="support-button"]) .need-controls > button:not(:last-child) { left: 0; }
 }
@@ -297,7 +300,7 @@
     grid-template-rows: minmax(0, 1fr);
     padding-block: var(--space) var(--bottom);
   }
-  .need-copy { padding-bottom: 50px; }
+  .need-copy { padding-bottom: 60px; }
   .need-picture { max-height: min(36vw, 100%); }
   .need-card h3 { font-size: clamp(22px, 7.4svh, 44px); }
   .need-controls { left: var(--edge); width: clamp(320px, 45vw, 420px); }
