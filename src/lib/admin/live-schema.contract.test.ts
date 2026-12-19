@@ -18,6 +18,8 @@ const contactSql = fs.readFileSync("supabase/migrations/20261219090000_contact_a
 const issueColumns = contactSql.split("create table public.order_issues (")[1].split("\n);")[0]
   .trim().split("\n").map(line => line.trim().split(" ")[0]).filter(column => column !== "check");
 snapshot.tables.push({ table: "order_issues", columns: issueColumns, authenticated_table_privileges: ["SELECT"] });
+snapshot.tables.find(t => t.table === "product_content")!.columns.push(
+  ...Array.from(contactSql.split("alter table public.shop_settings")[0].matchAll(/add column (\w+) text/g), match => match[1]));
 snapshot.tables.find(t => t.table === "shop_settings")!.columns.push(
   ...Array.from(contactSql.matchAll(/add column (\w+_url) text/g), match => match[1]));
 for (const name of ["jojo_save_social_links", "jojo_report_order_issue"]) {
