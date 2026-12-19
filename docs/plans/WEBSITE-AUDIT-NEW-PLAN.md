@@ -10,7 +10,7 @@
 |---|---|---|---|
 | SF-NAV — header, side menu, search, cart close, shared arrow animation | 7, 8, 9, 10, 12, 13, 14, 15, 16, 19 (+ verifies 11) | Frontend | ✅ merged (`93f6174`) |
 | SF-PDP — product detail page | 1, 2, 4, 5 | Design Critic | rework: merge conflict with SF-LABELS + item 5 redo (Lead review found a ~100 px gap above the Delivery card) |
-| SF-SHOP — product cards, scroll return, buttons, category loading, breadcrumbs | 3, 17, 18, 20, 21 | Accessibility & Performance | sent |
+| SF-SHOP — product cards, scroll return, buttons, category loading, breadcrumbs | 3, 17, 18, 20, 21 | Accessibility & Performance | ✅ merged (`ef3c326`); homepage-shelf part of item 3 queued to SF-HOME-A |
 | SF-LABELS — Title Case labels across the website (EN + SW), incl. category titles | 6, 11 | Content & Localisation | sent |
 | SF-ASSETS — new Multix hero cutout; five Shop-by-need pictures | 22, 25 (pictures) | Backend | ✅ merged (`6ca0a00`) |
 | SF-HOME-A — featured products, Surfex video, remove Three moments, ordering progress, remove ordering text | 26, 27, 28, 29, 30 | SEO Researcher | sent |
@@ -24,7 +24,7 @@
 |---|---|---|---|---|---|---|
 | 1 | Animate product-page dropdowns | SF-PDP | | | | |
 | 2 | Product-page quantity stepper (type, − left, + right) | SF-PDP | | | | |
-| 3 | Product cards: keep glow, no lift | SF-SHOP | | | | |
+| 3 | Product cards: keep glow, no lift | SF-SHOP | ✅ shop + related merged; homepage shelf queued (SF-HOME-A) | ✅ shop part | | |
 | 4 | Less space between brand and product name | SF-PDP | | | | |
 | 5 | Image bottom aligns with Delivery & Payment card | SF-PDP | | | | |
 | 6 | Title Case labels site-wide | SF-LABELS | ✅ merged (~340 labels EN+SW, guard test) | ✅ pass 2 scan | | |
@@ -38,11 +38,11 @@
 | 14 | Menu: underline words only on hover, no wide rectangle | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
 | 15 | Menu: up-right arrows with forward swap animation | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
 | 16 | Menu stays open after language change | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
-| 17 | Shop: return to previous scroll position | SF-SHOP | | | | |
-| 18 | Start-shopping animation only on Start shopping | SF-SHOP | | | | |
+| 17 | Shop: return to previous scroll position | SF-SHOP | ✅ merged | ✅ two bilingual passes | | |
+| 18 | Start-shopping animation only on Start shopping | SF-SHOP | ✅ merged | ✅ two bilingual passes | | |
 | 19 | Cart: no outline flash on Close | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
-| 20 | Category filter: loader inside clicked button | SF-SHOP | | | | |
-| 21 | Breadcrumbs: larger, links, subtle hover | SF-SHOP | | | | |
+| 20 | Category filter: loader inside clicked button | SF-SHOP | ✅ merged | ✅ two bilingual passes | | |
+| 21 | Breadcrumbs: larger, links, subtle hover | SF-SHOP | ✅ merged | ✅ two bilingual passes | | |
 | 22 | Hero: new Multix can | SF-ASSETS | ✅ merged (approved Lemon Fresh v5 cutout) | ✅ repeat checks | | |
 | 23 | Hero: circular buttons that grow to "View Product" | SF-HERO | | | | |
 | 24 | Shop by need: better colour scheme | SF-HOME-B | ✅ merged (five palettes); final palette in follow-up | ✅ two bilingual passes | | |
