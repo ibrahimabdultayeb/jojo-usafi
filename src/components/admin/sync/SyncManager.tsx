@@ -41,6 +41,7 @@ export function SyncManager({
   // conditional, and the value is needed by one tile.
   const lastRunWhen = useShortWhen(overview.lastRun?.at);
 
+  const lastCheckWhen = useShortWhen(overview.lastCheck?.at);
   const maySync = can(role, "catalogue.sync");
 
   function run(operation: () => Promise<SyncActionResult>, key: string) {
@@ -66,12 +67,12 @@ export function SyncManager({
             <p className="text-sm font-bold text-slate-900">Google Sheet</p>
             <p className="mt-0.5 text-sm font-medium text-slate-500">
               {overview.connected
-                ? `Connected · sheet ${overview.spreadsheetHint}`
+                ? `Configured · sheet ${overview.spreadsheetHint}`
                 : "Not connected yet."}
             </p>
           </div>
           <Badge tone={overview.connected ? "good" : "warn"}>
-            {overview.connected ? "Connected" : "Not connected"}
+            {overview.connected ? "Configured" : "Not connected"}
           </Badge>
         </div>
 
@@ -87,24 +88,23 @@ export function SyncManager({
       <SectionTitle>Where things stand</SectionTitle>
       <div className="mb-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         <StatTile label="Products" value={String(overview.productCount)} sub="In Jojo Usafi" />
-        <StatTile
-          label={overview.lastRun?.checkOnly ? "Last checked" : "Last sync"}
-          value={lastRunWhen}
-          sub={
-            overview.lastRun
-              ? overview.lastRun.checkOnly
-                ? "Checked, nothing changed"
-                : outcomeWord(overview.lastRun.status)
-              : "Not run yet"
-          }
-        />
+        <StatTile label="Last sync" value={lastRunWhen}
+          sub={overview.lastRun ? outcomeWord(overview.lastRun.status) : "Not run yet"} />
         <StatTile label="Need a decision" value={String(overview.openConflicts)} sub="Sheet and shop disagree" />
         <StatTile label="Sync issues" value={String(overview.recentIssues)} sub="Rows to fix" />
       </div>
 
+      <Card className="mb-5 p-4">
+        <p>Last check · {lastCheckWhen}</p>
+        {overview.lastCheck && <p>{overview.lastCheck.status === "failed"
+          ? "Check failed. " + (overview.lastCheck.error ?? "") + " Nothing was changed."
+          : overview.lastCheck.status === "applied" ? "Check finished. Nothing was changed."
+          : outcomeWord(overview.lastCheck.status)}</p>}
+        <p>Last successful sync · {overview.lastSuccess ? whenExactly(overview.lastSuccess) : "None recorded"}</p>
+      </Card>
       {overview.lastRun?.error && (
         <div className="mb-5"><AdminNotice>
-          <p className="font-bold">The last sync did not finish</p>
+          <p className="font-bold">Last attempted catalogue update failed · {lastRunWhen}</p>
           <p className="mt-1">{overview.lastRun.error}</p>
         </AdminNotice></div>
       )}
