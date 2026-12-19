@@ -329,49 +329,17 @@
   background: radial-gradient(86% 58% at 14% 0%, #1b4fa8, transparent 62%), linear-gradient(#0e2a5c, #0a1f45 62%, #0a1b3d);
 }
 
-.showroom-needs-layout { display: grid; grid-template-columns: minmax(0, 392px) minmax(0, 1fr); align-items: start; gap: clamp(34px, 5vw, 72px); padding-block: var(--showroom-spacing) calc(var(--showroom-spacing) + 26px); }
-.showroom-needs-intro, .showroom-proof-intro { position: sticky; top: calc(var(--showroom-nav-height) + 32px); }
-.showroom-needs-intro > p:not(.showroom-label) { max-width: 290px; margin-top: 21px; color: #bdd3ee; font-size: 16px; line-height: 1.62; }
+.showroom-proof-intro { position: sticky; top: calc(var(--showroom-nav-height) + 32px); }
 .showroom-needs .showroom-label, .showroom-proof .showroom-label, .showroom-surfex .showroom-label, .showroom-closing .showroom-label { color: #9bc2f0; }
-.showroom-needs-count { display: grid; gap: 4px; margin-top: 30px; color: #8fb6e8; font-size: 12.5px; }
-.showroom-needs-count strong { color: #fff; font: 800 62px/1 Archivo, sans-serif; }
-.showroom-need-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-.showroom-need-tile {
-  position: relative;
-  display: flex;
-  min-height: 224px;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 28px;
-  overflow: hidden;
-  border-radius: 20px;
-  background: linear-gradient(132deg, var(--tile-color), var(--tile-deep) 76%);
-  box-shadow: inset 0 1px rgb(255 255 255 / 14%), 0 20px 40px -22px rgb(0 0 0 / 60%);
-  isolation: isolate;
-  transition: transform 220ms;
-}
-
-.showroom-need-tile:hover { transform: translateY(-3px); }
-.showroom-need-laundry { --tile-color: #14417f; --tile-deep: #0a2249; --tile-note: #a9c4e6; grid-column: 1 / -1; min-height: 262px; padding: 34px; }
-.showroom-need-kitchen { --tile-color: #12513f; --tile-deep: #092722; --tile-note: #9bc4b2; }
-.showroom-need-washroom { --tile-color: #1c3e82; --tile-deep: #101a40; --tile-note: #a6b7de; }
-.showroom-need-housekeeping { --tile-color: #22568f; --tile-deep: #0e2547; --tile-note: #a9c4e6; }
-.showroom-need-personal { --tile-color: #1b6b4a; --tile-deep: #0a2c26; --tile-note: #9bc9b0; }
 .showroom-tile-copy { max-width: 62%; }
 .showroom-tile-copy > span { color: var(--tile-note); text-transform: uppercase; font-size: 10px; font-weight: 800; line-height: 1.25; letter-spacing: 0.15em; }
 .showroom-tile-copy h3 { margin-top: 12px; font-size: clamp(19px, 2vw, 26px); line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
-.showroom-need-laundry h3 { max-width: 240px; font-size: clamp(24px, 2.8vw, 34px); }
 .showroom-tile-copy p { margin-top: 10px; color: var(--tile-note); font-size: 12.5px; font-weight: 620; }
 .showroom-tile-link { display: block; font-size: 12px; font-weight: 800; }
 .showroom-tile-link-tail { white-space: nowrap; }
 .showroom-tile-link svg { display: inline-block; width: 16px; height: 16px; margin-left: 8px; vertical-align: middle; }
 .showroom-tile-art { position: absolute; z-index: -1; right: clamp(14px, 2vw, 32px); bottom: 20px; display: flex; align-items: end; gap: 15px; width: 39%; height: 81%; justify-content: end; }
 .showroom-tile-art img { width: auto; max-width: 100%; height: 100%; object-fit: contain; object-position: bottom right; filter: drop-shadow(10px 8px 5px rgb(0 0 0 / 32%)); }
-.showroom-need-laundry .showroom-tile-art { right: 8%; max-width: 45%; height: 86%; }
-.showroom-need-laundry img { max-width: 49%; }
-.showroom-need-laundry img:first-child { height: 92%; }
-.showroom-need-housekeeping img { height: 92%; }
 
 .showroom-shelf { position: relative; z-index: 1; background: #f5f8f7; }
 .showroom-needs + .showroom-shelf { margin-top: -32px; box-shadow: 0 -18px 40px -14px rgb(0 0 0 / 45%); }
@@ -509,8 +477,6 @@
   .jojo-storefront { --showroom-nav-height: 66px; }
   .showroom-header-row { gap: 12px; justify-content: space-between; }
   .showroom-header-search { flex: 1; max-width: 370px; margin-inline: auto; }
-  .showroom-needs-layout { grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 27px; }
-  .showroom-need-tile { padding: 21px; }
 }
 
 @media (min-width: 900px) and (max-width: 1199px) {
@@ -541,32 +507,14 @@
 
 @media (max-width: 899px) {
   .showroom-brands { margin-top: -12px; }
-  .showroom-needs-layout, .showroom-proof-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .showroom-needs-intro, .showroom-proof-intro { position: static; }
-  .showroom-needs-count { display: none; }
-  .showroom-needs-intro > p:not(.showroom-label) { max-width: none; margin-top: 13px; }
+  .showroom-proof-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .showroom-proof-intro { position: static; }
   .showroom-surfex-layout { grid-template-columns: minmax(0, 1fr); max-width: 580px; }
   .showroom-surfex-stage { padding-block: 58px; }
   .showroom-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 
-/* Half-width tablet/laptop tiles use separate text and cut-out tracks. */
-@media (min-width: 640px) and (max-width: 1279px) {
-  .showroom-need-tile:not(.showroom-need-laundry) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto 110px auto;
-    gap: 12px;
-    padding: 20px;
-  }
-  .showroom-need-tile:not(.showroom-need-laundry) .showroom-tile-copy { display: contents; }
-  .showroom-need-tile:not(.showroom-need-laundry) .showroom-tile-copy > span { grid-column: 1 / -1; min-height: 2lh; }
-  .showroom-need-tile:not(.showroom-need-laundry) h3 { grid-column: 1 / -1; margin-top: 0; min-height: 3lh; }
-  .showroom-need-tile:not(.showroom-need-laundry) .showroom-tile-copy p { grid-column: 1; grid-row: 3; min-width: 0; margin-top: 0; }
-  .showroom-need-tile:not(.showroom-need-laundry) .showroom-tile-art { position: static; grid-column: 2; grid-row: 3; width: 100%; height: 110px; }
-  .showroom-need-tile:not(.showroom-need-laundry) .showroom-tile-link { grid-column: 1 / -1; grid-row: 4; }
-}
 
 @media (max-width: 639px) {
   .jojo-storefront { --showroom-nav-height: 60px; }
@@ -585,23 +533,14 @@
   .showroom-stand-cue { right: -12px; min-height: 24px; }
   .showroom-section-heading { align-items: start; flex-direction: column; }
   .showroom-shelf-nav { width: 100%; justify-content: space-between; }
-  .showroom-need-tiles { gap: 12px; }
   /* Keep mobile headings above cut-outs; brand copy and art share separate columns. */
-  .showroom-need-tile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 110px auto; gap: 10px; min-height: 205px; padding: 16px 13px; border-radius: 14px; }
   .showroom-tile-copy { display: contents; }
   .showroom-tile-copy > span, .showroom-tile-copy h3 { grid-column: 1 / -1; }
   .showroom-tile-copy h3 { margin-top: 0; font-size: 18px; }
   /* Reserve two eyebrow and three heading lines so paired mobile tiles align. */
-  .showroom-need-tile:not(.showroom-need-laundry) .showroom-tile-copy > span { min-height: 2lh; }
-  .showroom-need-tile:not(.showroom-need-laundry) .showroom-tile-copy h3 { min-height: 3lh; }
   .showroom-tile-copy p { grid-column: 1; grid-row: 3; max-width: 100%; margin-top: 0; font-size: 11px; }
   .showroom-tile-art { position: static; grid-column: 2; grid-row: 3; height: 110px; width: 100%; }
   .showroom-tile-link { grid-column: 1 / -1; font-size: 11px; }
-  .showroom-need-laundry { display: flex; min-height: 215px; padding: 19px 16px; }
-  .showroom-need-laundry .showroom-tile-copy { display: block; max-width: 58%; }
-  .showroom-need-laundry h3 { margin-top: 12px; font-size: 24px; }
-  .showroom-need-laundry .showroom-tile-copy p { margin-top: 10px; }
-  .showroom-need-laundry .showroom-tile-art { position: absolute; right: 15px; bottom: 19px; height: 72%; width: 38%; gap: 5px; }
   .showroom-why-layout { grid-template-columns: 1fr; gap: 24px; }
   .showroom-proof-cards article { padding: 16px; }
   .showroom-proof-cards article:nth-child(n) { margin-left: 0; }
