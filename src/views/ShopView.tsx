@@ -1,5 +1,7 @@
 import { StarBorder } from "@/components/ui/StarBorder";
 import { getSiteContent } from "@/lib/site-content";
+import { SearchMeasured } from "@/lib/analytics/StorefrontEvents";
+import { searchLabel } from "@/lib/analytics/search";
 import { categoryBlurb, categoryLabel } from "@/lib/catalogue/category-labels";
 import Link from "@/components/ui/LoadingLink";
 import { Suspense } from "react";
@@ -58,6 +60,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
 
   return (
     <div className="shell py-8 md:py-12">
+      {query && <SearchMeasured key={query} term={searchLabel(query)} results={list.length} />}
       <nav
         aria-label={t.a11y.breadcrumb}
         className="mb-5 flex items-center gap-1.5 text-xs font-bold text-slate-600"

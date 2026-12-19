@@ -12,6 +12,7 @@ import GlideSelect from "@/components/ui/GlideSelect";
 import { Spinner } from "@/components/ui/Spinner";
 import { PendingContent, SectionLoader } from "@/components/ui/Loader";
 import { Icon } from "@/components/ui/Icon";
+import { track } from "@/lib/analytics/tracker";
 import { useCart } from "@/lib/cart";
 import { productName } from "@/lib/catalogue/format";
 import { formatPrice } from "@/lib/format";
@@ -176,6 +177,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   // The basket has done its job once the order exists in the database.
   useEffect(() => {
     if (state.placed) {
+      if (state.placed.orderId) track({ event: "order_placed", order_id: state.placed.orderId });
       // Confirmation has rendered before the completed attempt/cart are cleared.
       try { if (attempt) clearAttempt(window.sessionStorage, attempt.key); } catch { /* Keep recovery record if storage fails. */ }
       clear();
