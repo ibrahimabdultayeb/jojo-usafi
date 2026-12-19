@@ -832,6 +832,45 @@ export type Database = {
           referencedColumns: ["id"]
         }]
       }
+      order_issues: {
+        Row: {
+          id: string
+          order_id: string
+          kind: Database["public"]["Enums"]["order_issue_kind"]
+          message: string
+          created_at: string
+          status: string
+          resolved_at: string | null
+          resolved_by: string | null
+        }
+        Insert: {
+          id?: string
+          order_id: string
+          kind: Database["public"]["Enums"]["order_issue_kind"]
+          message: string
+          created_at?: string
+          status?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+        }
+        Update: {
+          id?: string
+          order_id?: string
+          kind?: Database["public"]["Enums"]["order_issue_kind"]
+          message?: string
+          created_at?: string
+          status?: string
+          resolved_at?: string | null
+          resolved_by?: string | null
+        }
+        Relationships: [{
+          foreignKeyName: "order_issues_order_id_fkey"
+          columns: ["order_id"]
+          isOneToOne: false
+          referencedRelation: "orders"
+          referencedColumns: ["id"]
+        }]
+      }
       order_items: {
         Row: {
           brand_name: string | null
@@ -1109,6 +1148,9 @@ export type Database = {
           product_id: string
           updated_at: string
           usage_notes: string | null
+          benefits: string | null
+          directions: string | null
+          safety: string | null
         }
         Insert: {
           created_at?: string
@@ -1118,6 +1160,9 @@ export type Database = {
           product_id: string
           updated_at?: string
           usage_notes?: string | null
+          benefits?: string | null
+          directions?: string | null
+          safety?: string | null
         }
         Update: {
           created_at?: string
@@ -1127,6 +1172,9 @@ export type Database = {
           product_id?: string
           updated_at?: string
           usage_notes?: string | null
+          benefits?: string | null
+          directions?: string | null
+          safety?: string | null
         }
         Relationships: [
           {
@@ -1542,6 +1590,9 @@ export type Database = {
       shop_settings: {
         Row: {
           address_line: string | null
+          instagram_url: string | null
+          facebook_url: string | null
+          tiktok_url: string | null
           announcement_en: string | null
           announcement_sw: string | null
           category_order: string[] | null
@@ -1576,6 +1627,9 @@ export type Database = {
         }
         Insert: {
           address_line?: string | null
+          instagram_url?: string | null
+          facebook_url?: string | null
+          tiktok_url?: string | null
           announcement_en?: string | null
           announcement_sw?: string | null
           category_order?: string[] | null
@@ -1610,6 +1664,9 @@ export type Database = {
         }
         Update: {
           address_line?: string | null
+          instagram_url?: string | null
+          facebook_url?: string | null
+          tiktok_url?: string | null
           announcement_en?: string | null
           announcement_sw?: string | null
           category_order?: string[] | null
@@ -2070,6 +2127,14 @@ export type Database = {
       }
     }
     Functions: {
+      jojo_save_social_links: {
+        Args: { p_version: string; p_instagram: string | null; p_facebook: string | null; p_tiktok: string | null }
+        Returns: string | null
+      }
+      jojo_report_order_issue: {
+        Args: { p_order_number: string; p_phone: string; p_kind: Database["public"]["Enums"]["order_issue_kind"]; p_message: string }
+        Returns: boolean
+      }
       jojo_dashboard_summary: {
         Args: { p_from: string; p_to: string }
         Returns: Json
@@ -2255,6 +2320,7 @@ export type Database = {
         | "note_added"
         | "whatsapp_opened"
         | "staff_action"
+      order_issue_kind: "damaged" | "wrong_item" | "missing_item" | "other"
       order_state:
         | "new"
         | "awaiting_confirmation"
@@ -2455,6 +2521,7 @@ export const Constants = {
         "whatsapp_opened",
         "staff_action",
       ],
+      order_issue_kind: ["damaged", "wrong_item", "missing_item", "other"],
       order_state: [
         "new",
         "awaiting_confirmation",
