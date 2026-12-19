@@ -1,32 +1,36 @@
 # Product details draft (benefits, directions, safety)
 
-`product-details.csv` has draft English and Kiswahili text for all **95 public products**. It is for the Owner to check before anything is loaded. Nothing has been loaded into any database.
+`product-details.csv` has draft English and Kiswahili text for all **95 public products**. Nothing has been loaded into any database; the Lead reloads with the existing loaders.
 
-Columns: `sku, benefits_en, benefits_sw, directions_en, directions_sw, safety_en, safety_sw, source`. Benefits are short phrases separated by ` | ` (at most 4).
+Columns: `sku, benefits_en, benefits_sw, directions_en, directions_sw, safety_en, safety_sw, source, claims_used`. Benefits are short phrases separated by ` | ` (at most 5), with the label's headline claims first and printed claims shown in “quotes”.
+
+**Label claims included per Owner decision 19 Dec 2026; claims quoted from each product's own label.**
 
 ## Where the wording comes from
 
-- **source = label** (93 products): the benefits come from what is printed on the product's label image (`public/products/*.webp`). Where a label makes a cleaning claim, the text says "Label says: ..." so it is clearly a quote. Directions and safety are general, conservative household-chemical guidance.
-- **source = category-standard** (2 products: `EP20` Zaptic Antiseptic, `EP19-B02` Satixa Original Liquid 5L): the label gave no usable detail, so the text is generic. Zaptic directions say to follow the pack.
-- **I opened one label image per product line** (the 5L pack of each of the 20 lines), not all 95. Other sizes and scents of the same line reuse that line's wording. Please check the other sizes (750ML, 500ML, 1500ML, 1LT, 800ML, 250ML, 100ML) and scents carry the same label text.
+- **Benefits**: the claims printed on that product's own label image (`public/products/*.webp`), quoted as printed, plus a few plain facts (product type, "choice of scents"). `claims_used` lists exactly which printed claims were used.
+- **Every one of the 95 label images was opened** for this version. Claims were **not** carried from one product to another. Examples of why that matters:
+  - Satixa gel (`EP19-A02`, `EP19-A07`) prints "Kills 99.9% of Germs without water", but Satixa Original Liquid (`EP19-B02`) prints "Kills 99.99% of harmful germs", "15 seconds fast acting" and "Moisturizes". Each has its own text.
+  - Tashu 5L labels print "200 loads"; the 1.5 Litre labels print "More than 60 loads".
+  - Soapy Soaker 5L prints "Cleans softens and freshens"; the 1 Litre bottle prints "Bring Every Fibre Back To Life".
+  - Ozone White Breeze also prints "Safe on all colours"; the other Ozone scents do not.
+  - Each Bubbles scent has its own slogan.
+- **Directions and safety** are unchanged from the earlier draft: general, conservative wording (apply, scrub, rinse; keep out of reach of children; avoid eyes; do not mix with other cleaners; store cool and dry). The labels print almost no directions or warnings, so no printed wording replaced them. The exceptions already used: Satixa gel ("For external use only. Avoid contact with eyes"), Zero Stain (gloves symbol), Surfex ("No rinse required").
+- No dilution ratios, concentrations or ingredients were added.
 
-## Deliberately left out
+## What was NOT copied
 
-Several labels print germ-killing, antibacterial, skin or "trusted by doctors" claims (Flax, Quack, Win, Oxy, Surfex, Softi, Satixa, Zaptic, Bubbles, Tashu). **None of these were copied** unless it is a plain cleaning or use statement. If you want any of them shown, the Owner must confirm the claim is true and permitted in Tanzania first.
-
-Also left out: dilution ratios, concentrations, ingredients and "number of loads" claims. The directions say "follow the dosing printed on the pack" instead.
+- Pack promotions such as "600ML +150ML FREE", "200ML +50ML FREE" and "75ML +25ML FREE". These are offers, not product claims, and may be out of date.
+- The `NEW & IMPROVED FORMULA` badge and the "Scan me" QR code.
+- Marketing paragraphs on the Lumira label beyond its five bullet points and headline (only four printed phrases are used).
 
 ## What the Owner should check
 
-1. **Directions are general.** They say things like "apply, scrub, rinse". Check them against the real bottle or the supplier's data sheet, especially for drain cleaner (Drainex), degreaser, bleach and fabric softener.
-2. **Safety text** is standard household-chemical advice (keep away from children, avoid eyes, do not mix, store cool and dry). Bleach, toilet cleaner, drain cleaner, tile cleaner and degreaser also say "never mix with other cleaners / bleach, wear gloves". Confirm with the supplier.
-3. **Zaptic Antiseptic** has the least information. Ask the supplier for what it is used for and how.
-4. **Kiswahili** is a draft by the team, not a native-speaker sign-off. Please have someone fluent read it.
-5. **Hand sanitizer (Satixa)** safety text quotes the label ("for external use only; avoid contact with eyes"). The "keep away from heat and flames" line is standard advice for sanitizers, not on the label.
+1. **Quoted claims** are exact English text from the label. The Kiswahili next to each is a team translation, not a native-speaker sign-off. Please have someone fluent read it, especially the claim translations.
+2. **Small print**: on the 750ML Win and Oxy bottles the bottom line is cut off by the bottle edge. The wording used ("Gentle on Clothes") is taken from the larger 5L label of the same product and is partly visible on the bottle. Please confirm.
+3. **Sources**: all 95 rows are now `label`. Directions and safety are still category-standard guidance. Please confirm them with the supplier, especially for drain cleaner, degreaser, bleach and fabric softener.
+4. **Responsibility for claims**: per your decision these are shown as printed. They remain the supplier's claims, so keep the wording in quotes.
 
-## Also in this change
+## Also
 
-- Track-order stages (EN and SW) rewritten. Stage 3 now reads "Liko njiani kuletwa kwako ndani ya muda uliopangwa." Stage 4 now describes what happened ("Your order has arrived and payment is complete.") instead of telling the customer to pay.
-- Category subtitles and brand taglines on Swahili pages now show in Kiswahili (`src/lib/catalogue/category-labels.ts`). Product names stay in English by policy.
-
-`scripts/build-product-details.mjs` regenerates the CSV from the wording in the script.
+`scripts/build-product-details.mjs` regenerates both `product-details.csv` and `descriptions-final.csv` from the per-line claims written in the script. The older "Also in this change" items (track-order wording, Swahili category subtitles) are unchanged.
