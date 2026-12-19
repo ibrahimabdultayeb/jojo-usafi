@@ -34,7 +34,7 @@ describe("storefront label casing (SF-LABELS)", () => {
     for (const locale of ["en", "sw"] as const) {
       const copy = showroomCopy(locale);
       for (const value of [
-        copy.heroLabel, copy.needs, copy.why, copy.shoppingPaths, copy.needPosition, copy.surfexVideo,
+        copy.heroLabel, copy.needs, copy.shoppingPaths, copy.needPosition, copy.surfexVideo,
         ...copy.categories.flat(),
       ]) expect(value).toBe(labelCase(value));
     }

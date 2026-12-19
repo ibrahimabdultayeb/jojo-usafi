@@ -37,10 +37,10 @@ function toggles(overrides: Partial<WebsiteContent> = {}) {
   return captured;
 }
 it("shows only the two bands and six real sections in page order",()=>{
- expect(toggles().map(t=>t.label)).toEqual(["Show the strip","Show the promotion band","Brand logos","Shop by need","Featured products and Surfex video","Why Jojo","How ordering works","Closing band"]);
+ expect(toggles().map(t=>t.label)).toEqual(["Show the strip","Show the promotion band","Brand logos","Shop by need","Featured products and Surfex video","How ordering works","Closing band"]);
 });
 it("binds each section switch to the matching stored field",()=>{
- const keys=["showBrands","showCategories","showFeatured","showTrust","showHowItWorks","showDeliveryBanner"] as const;
+ const keys=["showBrands","showCategories","showFeatured","showHowItWorks","showDeliveryBanner"] as const;
  for(const [index,key] of keys.entries()){
   const controls=toggles({[key]:false}).slice(2);
   expect(controls.map(t=>t.checked)).toEqual(keys.map((_,i)=>i!==index));

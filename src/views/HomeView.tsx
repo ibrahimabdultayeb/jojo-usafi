@@ -1,6 +1,6 @@
 import { HomeMotion } from "@/components/home/HomeMotion";
 import { FeaturedShelf } from "@/components/home/FeaturedShelf";
-import { BrandMarquee, ClosingShowroom, OrderingJourney, ShopByNeed, ShowroomHero, WhyJojo } from "@/components/home/Showroom";
+import { BrandMarquee, ClosingShowroom, OrderingJourney, ShopByNeed, ShowroomHero } from "@/components/home/Showroom";
 import { SurfexStory } from "@/components/home/SurfexStory";
 import { hasKitchenCollection } from "@/lib/catalogue/collections";
 import { productName } from "@/lib/catalogue/format";
@@ -24,7 +24,6 @@ export async function HomeView({ locale }: { locale: Locale }) {
         <FeaturedShelf locale={locale} products={products} />
       )}
       {content.sections.featured && surfex && <SurfexStory locale={locale} slug={surfex.slug} name={[brands.find((brand) => brand.id === surfex.brandId)?.name, productName(surfex)].filter(Boolean).join(" ")} packSize={surfex.packSize} />}
-      {content.sections.trust && <WhyJojo locale={locale} />}
       {content.sections.howItWorks && <OrderingJourney locale={locale} />}
       {content.sections.deliveryBanner && <ClosingShowroom locale={locale} />}
     </HomeMotion>

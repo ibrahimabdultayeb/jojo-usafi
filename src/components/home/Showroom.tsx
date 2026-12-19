@@ -185,30 +185,7 @@ export function ShopByNeed({ locale, categories, order, kitchenAvailable = true 
   );
 }
 
-const benefitIcons: IconName[] = ["package", "wallet", "truck"];
 const stepIcons: IconName[] = ["store", "cart", "check", "truck", "wallet"];
-
-export function WhyJojo({ locale }: { locale: Locale }) {
-  const copy = showroomCopy(locale);
-  return (
-    <>
-      <section className="showroom-why">
-        <div className="showroom-wrap showroom-why-layout">
-          <div>
-            <ShowroomLabel>{copy.why}</ShowroomLabel>
-            <h2>{copy.whyTitle[0]}<br />{copy.whyTitle[1]}</h2>
-            <p className="showroom-section-lede">{copy.whyBody}</p>
-          </div>
-          <ul className="showroom-benefits">
-            {copy.benefits.map(([title, text], index) => (
-              <li key={title}><span><Icon name={benefitIcons[index]} /></span><div><h3>{title}</h3><p>{text}</p></div></li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </>
-  );
-}
 
 export function OrderingJourney({ locale }: { locale: Locale }) {
   const copy = showroomCopy(locale);
