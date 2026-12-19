@@ -1,0 +1,398 @@
+[
+ {
+  "id": "320-458-en",
+  "chip": [
+   144,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   180,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ },
+ {
+  "id": "320-458-sw",
+  "chip": [
+   148,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   180,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ },
+ {
+  "id": "360-640-en",
+  "chip": [
+   144,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   180,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ },
+ {
+  "id": "360-640-sw",
+  "chip": [
+   148,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   180,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ },
+ {
+  "id": "375-557-en",
+  "chip": [
+   144,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   180,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ },
+ {
+  "id": "375-557-sw",
+  "chip": [
+   148,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   180,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ },
+ {
+  "id": "390-844-en",
+  "chip": [
+   144,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   180,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ },
+ {
+  "id": "390-844-sw",
+  "chip": [
+   148,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   180,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ },
+ {
+  "id": "412-805-en",
+  "chip": [
+   144,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   180,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ },
+ {
+  "id": "412-805-sw",
+  "chip": [
+   148,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   180,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ },
+ {
+  "id": "430-932-en",
+  "chip": [
+   144,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   180,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ },
+ {
+  "id": "430-932-sw",
+  "chip": [
+   148,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   180,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ },
+ {
+  "id": "768-914-en",
+  "chip": [
+   144,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   180,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ },
+ {
+  "id": "768-914-sw",
+  "chip": [
+   148,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   180,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ },
+ {
+  "id": "820-1180-en",
+  "chip": [
+   144,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   180,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ },
+ {
+  "id": "820-1180-sw",
+  "chip": [
+   148,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   180,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ },
+ {
+  "id": "844-280-en",
+  "chip": [
+   144,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   94,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ },
+ {
+  "id": "844-280-sw",
+  "chip": [
+   148,
+   44,
+   true
+  ],
+  "stable": [
+   true,
+   true
+  ],
+  "settled": "true",
+  "overflow": 0,
+  "menu": [
+   true,
+   94,
+   180,
+   44
+  ],
+  "end": true,
+  "back": 0
+ }
+]
