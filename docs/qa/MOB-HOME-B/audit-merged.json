@@ -1,0 +1,1150 @@
+[
+  {
+    "device": "320x568",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "sw",
+    "reduced": false,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "en",
+    "reduced": false,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "sw",
+    "reduced": false,
+    "section": "surfex",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "en",
+    "reduced": false,
+    "section": "surfex",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "sw",
+    "reduced": false,
+    "section": "ordering",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "en",
+    "reduced": false,
+    "section": "ordering",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "sw",
+    "reduced": false,
+    "section": "closing",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "en",
+    "reduced": false,
+    "section": "closing",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "sw",
+    "reduced": false,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "320x568",
+    "locale": "en",
+    "reduced": false,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "sw",
+    "reduced": false,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "en",
+    "reduced": false,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [
+        "gap between text and video -309"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [
+        "gap between text and video -257"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "sw",
+    "reduced": false,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [
+        "gap between text and video -309"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "en",
+    "reduced": false,
+    "section": "surfex",
+    "rating": 9,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [
+        "gap between text and video -257"
+      ],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "sw",
+    "reduced": false,
+    "section": "ordering",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "en",
+    "reduced": false,
+    "section": "ordering",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "sw",
+    "reduced": false,
+    "section": "closing",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "en",
+    "reduced": false,
+    "section": "closing",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "sw",
+    "reduced": false,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "844x390-landscape",
+    "locale": "en",
+    "reduced": false,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "sw",
+    "reduced": false,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "en",
+    "reduced": false,
+    "section": "shelf",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "sw",
+    "reduced": false,
+    "section": "surfex",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "surfex",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "en",
+    "reduced": false,
+    "section": "surfex",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "ordering",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "sw",
+    "reduced": false,
+    "section": "ordering",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "en",
+    "reduced": false,
+    "section": "ordering",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "closing",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "closing",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "sw",
+    "reduced": false,
+    "section": "closing",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "en",
+    "reduced": false,
+    "section": "closing",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "en",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "sw",
+    "reduced": true,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "sw",
+    "reduced": false,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  },
+  {
+    "device": "390x734-bar",
+    "locale": "en",
+    "reduced": false,
+    "section": "footer",
+    "rating": 10,
+    "findings": {
+      "overflow": [],
+      "cut": [],
+      "text": [],
+      "tap": [],
+      "spacing": [],
+      "safe": [],
+      "pictures": [],
+      "motion": [],
+      "landscape": []
+    },
+    "errors": 0
+  }
+]

@@ -1,7 +1,272 @@
 {
-  "a": "merged",
-  "b": "merged2",
-  "files": 0,
-  "totalDifferingPixels": 0,
-  "out": []
+  "a": "pre",
+  "b": "pre2",
+  "files": 66,
+  "totalDifferingPixels": 70960,
+  "out": [
+    {
+      "file": "1280x800-normal-closing.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-normal-footer.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-normal-hero.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-normal-needs-mid.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-normal-needs-top.png",
+      "differingPixels": 21681
+    },
+    {
+      "file": "1280x800-normal-ordering-end.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-normal-ordering-top.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-normal-shelf.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-normal-surfex-0.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-normal-surfex-50.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-normal-surfex-97.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-reduced-closing.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-reduced-footer.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-reduced-hero.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-reduced-needs-mid.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-reduced-needs-top.png",
+      "differingPixels": 5615
+    },
+    {
+      "file": "1280x800-reduced-ordering-end.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-reduced-ordering-top.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-reduced-shelf.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-reduced-surfex-0.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-reduced-surfex-50.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1280x800-reduced-surfex-97.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-normal-closing.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-normal-footer.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-normal-hero.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-normal-needs-mid.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-normal-needs-top.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-normal-ordering-end.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-normal-ordering-top.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-normal-shelf.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-normal-surfex-0.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-normal-surfex-50.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-normal-surfex-97.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-reduced-closing.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-reduced-footer.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-reduced-hero.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-reduced-needs-mid.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-reduced-needs-top.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-reduced-ordering-end.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-reduced-ordering-top.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-reduced-shelf.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-reduced-surfex-0.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-reduced-surfex-50.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1440x900-reduced-surfex-97.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-normal-closing.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-normal-footer.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-normal-hero.png",
+      "differingPixels": 22
+    },
+    {
+      "file": "1920x1080-normal-needs-mid.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-normal-needs-top.png",
+      "differingPixels": 35393
+    },
+    {
+      "file": "1920x1080-normal-ordering-end.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-normal-ordering-top.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-normal-shelf.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-normal-surfex-0.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-normal-surfex-50.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-normal-surfex-97.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-reduced-closing.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-reduced-footer.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-reduced-hero.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-reduced-needs-mid.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-reduced-needs-top.png",
+      "differingPixels": 8249
+    },
+    {
+      "file": "1920x1080-reduced-ordering-end.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-reduced-ordering-top.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-reduced-shelf.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-reduced-surfex-0.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-reduced-surfex-50.png",
+      "differingPixels": 0
+    },
+    {
+      "file": "1920x1080-reduced-surfex-97.png",
+      "differingPixels": 0
+    }
+  ]
 }

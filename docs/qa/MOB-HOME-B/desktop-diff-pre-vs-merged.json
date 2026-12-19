@@ -1,8 +1,8 @@
 {
   "a": "pre",
-  "b": "pre2",
+  "b": "merged",
   "files": 66,
-  "totalDifferingPixels": 70960,
+  "totalDifferingPixels": 28035,
   "out": [
     {
       "file": "1280x800-normal-closing.png",
@@ -14,7 +14,7 @@
     },
     {
       "file": "1280x800-normal-hero.png",
-      "differingPixels": 0
+      "differingPixels": 32
     },
     {
       "file": "1280x800-normal-needs-mid.png",
@@ -66,7 +66,7 @@
     },
     {
       "file": "1280x800-reduced-needs-top.png",
-      "differingPixels": 5615
+      "differingPixels": 0
     },
     {
       "file": "1280x800-reduced-ordering-end.png",
@@ -102,7 +102,7 @@
     },
     {
       "file": "1440x900-normal-hero.png",
-      "differingPixels": 0
+      "differingPixels": 23
     },
     {
       "file": "1440x900-normal-needs-mid.png",
@@ -154,7 +154,7 @@
     },
     {
       "file": "1440x900-reduced-needs-top.png",
-      "differingPixels": 0
+      "differingPixels": 6277
     },
     {
       "file": "1440x900-reduced-ordering-end.png",
@@ -198,7 +198,7 @@
     },
     {
       "file": "1920x1080-normal-needs-top.png",
-      "differingPixels": 35393
+      "differingPixels": 0
     },
     {
       "file": "1920x1080-normal-ordering-end.png",
@@ -242,7 +242,7 @@
     },
     {
       "file": "1920x1080-reduced-needs-top.png",
-      "differingPixels": 8249
+      "differingPixels": 0
     },
     {
       "file": "1920x1080-reduced-ordering-end.png",

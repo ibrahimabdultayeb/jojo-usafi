@@ -185,7 +185,7 @@ async function auditDevice(dev, locale, reduced) {
 }
 
 const queue = [];
-for (const dev of DEVICES) for (const locale of ["en", "sw"]) for (const reduced of [false, true]) queue.push([dev, locale, reduced]);
+for (const dev of DEVICES.filter((d) => !process.env.DEV || process.env.DEV.split(",").includes(d.name))) for (const locale of ["en", "sw"]) for (const reduced of [false, true]) queue.push([dev, locale, reduced]);
 const mine = queue.filter((_, i) => PART === "all" || (PART === "a" ? i % 2 === 0 : i % 2 === 1));
 for (let i = 0; i < mine.length; i += 4) await Promise.all(mine.slice(i, i + 4).map((args) => auditDevice(...args).catch((e) => out.push({ error: String(e).slice(0, 200), args: [args[0].name, args[1], args[2]] }))));
 await browser.close();
