@@ -5,6 +5,7 @@ import Link from "@/components/ui/LoadingLink";
 import { getContact } from "@/lib/contact";
 import { getSiteLogo } from "@/lib/site-logo";
 import { SocialLinks } from "./SocialLinks";
+import { FooterGroups } from "./FooterGroups";
 import { Logo } from "./Logo";
 import { MotionPreference } from "./ShowroomMotion";
 import { showroomCopy } from "@/components/home/showroom-copy";
@@ -37,31 +38,32 @@ export async function Footer({ locale }: { locale: Locale }) {
           <Logo compact logo={logo} />
           <p>{fill(t.footer.blurb, { area: t.serviceArea })}</p>
         </div>
-        <div>
-          <h2>{t.footer.shop}</h2>
-          <ul>
-            {shopLinks.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}
-          </ul>
-        </div>
-        <div>
-          <h2>{copy.information}</h2>
-          <ul>
-            <li><Link href={localePath(locale, "/track-order")}>{t.footer.trackOrder}</Link></li>
-            <li><Link href={contact}>{t.footer.contactUs}</Link></li>
-            <li><Link href={`${contact}#delivery-areas`}>{copy.deliveryAreas}</Link></li>
-            <li><Link href={`${home}#how-ordering-works`}>{copy.ordering}</Link></li>
-          </ul>
-        </div>
-        <div>
-          <h2>{t.footer.company}</h2>
-          <ul>
-            <li>Dar es Salaam, Tanzania</li>
-            <li><Link href={contact}>{t.footer.contactUs}</Link></li>
-            <li><Link href={`${contact}#returns`}>{t.returns.title}</Link></li>
-          </ul>
-          <SocialLinks links={contactInfo.socials} />
-          <MotionPreference label={copy.reduceMotion} />
-        </div>
+        <FooterGroups groups={[
+          { id: "shop", title: t.footer.shop, content: (
+            <ul>
+              {shopLinks.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}
+            </ul>
+          ) },
+          { id: "information", title: copy.information, content: (
+            <ul>
+              <li><Link href={localePath(locale, "/track-order")}>{t.footer.trackOrder}</Link></li>
+              <li><Link href={contact}>{t.footer.contactUs}</Link></li>
+              <li><Link href={`${contact}#delivery-areas`}>{copy.deliveryAreas}</Link></li>
+              <li><Link href={`${home}#how-ordering-works`}>{copy.ordering}</Link></li>
+            </ul>
+          ) },
+          { id: "company", title: t.footer.company, content: (
+            <>
+              <ul>
+                <li>Dar es Salaam, Tanzania</li>
+                <li><Link href={contact}>{t.footer.contactUs}</Link></li>
+                <li><Link href={`${contact}#returns`}>{t.returns.title}</Link></li>
+              </ul>
+              <SocialLinks links={contactInfo.socials} />
+              <MotionPreference label={copy.reduceMotion} />
+            </>
+          ) },
+        ]} />
       </div>
       <div className="showroom-wrap showroom-footer-bottom">
         <span>{fill(t.footer.rights, { year: new Date().getFullYear() })}</span>

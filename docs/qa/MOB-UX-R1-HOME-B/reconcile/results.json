@@ -1,0 +1,364 @@
+[
+  {
+    "tag": "360x640-en",
+    "errors": [],
+    "a": {
+      "gapBelowFooter": 56,
+      "dockShown": true,
+      "dockHeight": 56,
+      "dockTop": 646,
+      "barVar": "56px",
+      "barAttr": "dock",
+      "storefrontPadBottom": "56px",
+      "footerPadBottom": "0px",
+      "pageEndGap": 56
+    },
+    "b": {
+      "accordions": [
+        {
+          "covered": false,
+          "open": 1
+        },
+        {
+          "covered": false,
+          "open": 1
+        },
+        {
+          "covered": false,
+          "open": 1
+        }
+      ],
+      "cta": {
+        "w": 326,
+        "h": 56,
+        "hit": true,
+        "aboveDock": true,
+        "inViewport": true
+      }
+    },
+    "c": {
+      "radius": "16px",
+      "shadow": "rgba(11, 40, 84, 0.06) 0px 1px 2px 0px, rgba(11, 40, 84, 0.2",
+      "bg": "rgb(255, 255, 255)",
+      "w": 139,
+      "h": 322,
+      "imgW": 115,
+      "imgH": 120,
+      "visible": 2.3,
+      "railOverflow": false
+    },
+    "d": {
+      "chips": {
+        "h": 64,
+        "chips": 7
+      },
+      "proof": {
+        "h": 72,
+        "chips": 3
+      },
+      "needs": {
+        "dockTop": 646,
+        "lowestControlBottom": 644,
+        "clears": true
+      }
+    }
+  },
+  {
+    "tag": "360x640-sw",
+    "errors": [],
+    "a": {
+      "gapBelowFooter": 56,
+      "dockShown": true,
+      "dockHeight": 56,
+      "dockTop": 646,
+      "barVar": "56px",
+      "barAttr": "dock",
+      "storefrontPadBottom": "56px",
+      "footerPadBottom": "0px",
+      "pageEndGap": 56
+    },
+    "b": {
+      "accordions": [
+        {
+          "covered": false,
+          "open": 1
+        },
+        {
+          "covered": false,
+          "open": 1
+        },
+        {
+          "covered": false,
+          "open": 1
+        }
+      ],
+      "cta": {
+        "w": 326,
+        "h": 56,
+        "hit": true,
+        "aboveDock": true,
+        "inViewport": true
+      }
+    },
+    "c": {
+      "radius": "16px",
+      "shadow": "rgba(11, 40, 84, 0.06) 0px 1px 2px 0px, rgba(11, 40, 84, 0.2",
+      "bg": "rgb(255, 255, 255)",
+      "w": 139,
+      "h": 322,
+      "imgW": 115,
+      "imgH": 120,
+      "visible": 2.3,
+      "railOverflow": false
+    },
+    "d": {
+      "chips": {
+        "h": 64,
+        "chips": 7
+      },
+      "proof": {
+        "h": 72,
+        "chips": 3
+      },
+      "needs": {
+        "dockTop": 646,
+        "lowestControlBottom": 644,
+        "clears": true
+      }
+    }
+  },
+  {
+    "tag": "390x844-en",
+    "errors": [],
+    "a": {
+      "gapBelowFooter": 56,
+      "dockShown": true,
+      "dockHeight": 56,
+      "dockTop": 850,
+      "barVar": "56px",
+      "barAttr": "dock",
+      "storefrontPadBottom": "56px",
+      "footerPadBottom": "0px",
+      "pageEndGap": 56
+    },
+    "b": {
+      "accordions": [
+        {
+          "covered": false,
+          "open": 1
+        },
+        {
+          "covered": false,
+          "open": 1
+        },
+        {
+          "covered": false,
+          "open": 1
+        }
+      ],
+      "cta": {
+        "w": 356,
+        "h": 56,
+        "hit": true,
+        "aboveDock": true,
+        "inViewport": true
+      }
+    },
+    "c": {
+      "radius": "16px",
+      "shadow": "rgba(11, 40, 84, 0.06) 0px 1px 2px 0px, rgba(11, 40, 84, 0.2",
+      "bg": "rgb(255, 255, 255)",
+      "w": 152,
+      "h": 336,
+      "imgW": 128,
+      "imgH": 134,
+      "visible": 2.3,
+      "railOverflow": false
+    },
+    "d": {
+      "chips": {
+        "h": 64,
+        "chips": 7
+      },
+      "proof": {
+        "h": 72,
+        "chips": 3
+      },
+      "needs": {
+        "dockTop": 850,
+        "lowestControlBottom": 848,
+        "clears": true
+      }
+    }
+  },
+  {
+    "tag": "390x844-sw",
+    "errors": [],
+    "a": {
+      "gapBelowFooter": 56,
+      "dockShown": true,
+      "dockHeight": 56,
+      "dockTop": 850,
+      "barVar": "56px",
+      "barAttr": "dock",
+      "storefrontPadBottom": "56px",
+      "footerPadBottom": "0px",
+      "pageEndGap": 56
+    },
+    "b": {
+      "accordions": [
+        {
+          "covered": false,
+          "open": 1
+        },
+        {
+          "covered": false,
+          "open": 1
+        },
+        {
+          "covered": false,
+          "open": 1
+        }
+      ],
+      "cta": {
+        "w": 356,
+        "h": 56,
+        "hit": true,
+        "aboveDock": true,
+        "inViewport": true
+      }
+    },
+    "c": {
+      "radius": "16px",
+      "shadow": "rgba(11, 40, 84, 0.06) 0px 1px 2px 0px, rgba(11, 40, 84, 0.2",
+      "bg": "rgb(255, 255, 255)",
+      "w": 152,
+      "h": 336,
+      "imgW": 128,
+      "imgH": 134,
+      "visible": 2.3,
+      "railOverflow": false
+    },
+    "d": {
+      "chips": {
+        "h": 64,
+        "chips": 7
+      },
+      "proof": {
+        "h": 52,
+        "chips": 3
+      },
+      "needs": {
+        "dockTop": 850,
+        "lowestControlBottom": 848,
+        "clears": true
+      }
+    }
+  },
+  {
+    "tag": "844x390-en",
+    "errors": [],
+    "a": {
+      "gapBelowFooter": 0,
+      "dockShown": false,
+      "dockHeight": 0,
+      "dockTop": 0,
+      "barVar": "",
+      "barAttr": null,
+      "storefrontPadBottom": "0px",
+      "footerPadBottom": "0px",
+      "pageEndGap": 0
+    },
+    "b": {
+      "accordions": "n/a (two-column footer at this width)",
+      "cta": {
+        "w": 207,
+        "h": 54,
+        "hit": true,
+        "aboveDock": true,
+        "inViewport": true
+      }
+    },
+    "c": {
+      "radius": "18px",
+      "shadow": "rgba(11, 40, 84, 0.06) 0px 1px 2px 0px, rgba(11, 40, 84, 0.2",
+      "bg": "rgb(255, 255, 255)",
+      "w": 228,
+      "h": 397,
+      "imgW": 188,
+      "imgH": 197,
+      "visible": 3.33,
+      "railOverflow": false
+    },
+    "d": {
+      "chips": {
+        "h": 64,
+        "chips": 7
+      },
+      "proof": {
+        "h": 52,
+        "chips": 3
+      },
+      "needs": {
+        "dockTop": null,
+        "lowestControlBottom": 388,
+        "clears": true
+      }
+    }
+  },
+  {
+    "tag": "844x390-sw",
+    "errors": [],
+    "a": {
+      "gapBelowFooter": 0,
+      "dockShown": false,
+      "dockHeight": 0,
+      "dockTop": 0,
+      "barVar": "",
+      "barAttr": null,
+      "storefrontPadBottom": "0px",
+      "footerPadBottom": "0px",
+      "pageEndGap": 0
+    },
+    "b": {
+      "accordions": "n/a (two-column footer at this width)",
+      "cta": {
+        "w": 216,
+        "h": 54,
+        "hit": true,
+        "aboveDock": true,
+        "inViewport": true
+      }
+    },
+    "c": {
+      "radius": "18px",
+      "shadow": "rgba(11, 40, 84, 0.06) 0px 1px 2px 0px, rgba(11, 40, 84, 0.2",
+      "bg": "rgb(255, 255, 255)",
+      "w": 228,
+      "h": 397,
+      "imgW": 188,
+      "imgH": 197,
+      "visible": 3.33,
+      "railOverflow": false
+    },
+    "d": {
+      "chips": {
+        "h": 64,
+        "chips": 7
+      },
+      "proof": {
+        "h": 52,
+        "chips": 3
+      },
+      "needs": {
+        "dockTop": null,
+        "lowestControlBottom": 404,
+        "clears": true
+      }
+    }
+  },
+  {
+    "tag": "shop-card-390",
+    "shop": null
+  }
+]
