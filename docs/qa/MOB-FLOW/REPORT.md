@@ -90,3 +90,13 @@ The shared breadcrumb links were 42 x 36 px. Fixed once in src/app/globals.css (
 - Link boxes checked at 320x568, 390x844, 844x390 and 768x1024 on shop, product, cart, checkout, track order and contact, EN and SW: **48 combinations, 0 under 44 x 44 px, no sideways scroll** (before: 32 of 48 failed).
 - Desktop (1280, 1440, 1920, six pages, EN): **18 of 18 screenshots identical** before and after.
 - All five required checks pass. The Cart, Checkout, Track Order and Contact ratings above are now 10.
+
+## Follow-up: focused field hidden by the phone keyboard
+
+Independent check (MOB-VERIFY) found the focused checkout field partly hidden when the screen shrinks for the keyboard (Checkout 8/10). Fix: new src/components/checkout/KeepFieldVisible.tsx, used on Checkout, Track Order and Contact (which holds Report A Problem). On phones and tablets with a touch screen (under 1024 px), when a text field, select or textarea gets focus, and again whenever the visible area resizes while it stays focused, the page scrolls so the field and its hint text sit in the middle of what is really visible. It uses the visual viewport and leaves out the sticky header and any fixed bottom bar (the mobile navigation, which covered fields in landscape). It only runs on focus and resize, never while the person scrolls by hand; reduced motion scrolls instantly.
+
+- Method (the verifier's): centre the field, tap it, shrink the screen to 55 percent, wait 850 ms. All fields on Checkout, Track Order and Contact at 320x568, 360x640, 375x667, 320x458, 390x734 and 844x390, EN and SW, normal and reduced motion: **264 runs. Before: 0 fully visible (strict check including not covered by any bar). After: 264 of 264 fully visible, and the hint text under each field also visible in 264 of 264.**
+- First attempt left 20 runs failing in landscape (844x390), covered by the fixed bottom bar; fixed by subtracting fixed bottom bars.
+- Laptop: Checkout, Track Order and Contact at 1280, 1440, 1920: **9 of 9 screenshots identical** before and after (the component does nothing at 1024 px and above, and on mouse devices).
+- The forms have no per-field error messages of their own (the browser shows its validation bubble); hints and notes under each field are covered by the check.
+- Checkout rating after this fix: 10.

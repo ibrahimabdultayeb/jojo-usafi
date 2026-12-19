@@ -1,5 +1,6 @@
 "use client";
 
+import { KeepFieldVisible } from "@/components/checkout/KeepFieldVisible";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 
@@ -52,6 +53,7 @@ export function TrackOrderView() {
 
   return (
     <div className="shell py-8 md:py-14">
+      <KeepFieldVisible />
       <Breadcrumbs label={t.a11y.breadcrumb} links={[{ href: path("/"), label: t.shop.breadcrumbHome }]} current={t.track.title} />
       <div className="mx-auto max-w-2xl">
         <header className="text-center">

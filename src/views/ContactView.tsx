@@ -1,3 +1,4 @@
+import { KeepFieldVisible } from "@/components/checkout/KeepFieldVisible";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ReportIssue } from "@/components/checkout/ReportIssue";
 import { SocialLinks } from "@/components/layout/SocialLinks";
@@ -49,6 +50,7 @@ export async function ContactView({ locale }: { locale: Locale }) {
 
   return (
     <div className="shell py-8 md:py-14">
+      <KeepFieldVisible />
       <Breadcrumbs label={t.a11y.breadcrumb} links={[{ href: localePath(locale, "/"), label: t.shop.breadcrumbHome }]} current={t.contact.title} />
       <div className="mx-auto max-w-3xl">
         <header className="text-center">
