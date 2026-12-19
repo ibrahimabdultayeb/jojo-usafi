@@ -247,6 +247,9 @@
 .showroom-stand-multix { left: 62.5%; top: 64.15%; width: 7.83%; height: 37.6%; }
 .showroom-stand-ozone { left: 74.85%; top: 70.4%; width: 4.45%; height: 30.9%; }
 .showroom-stand-softi { left: 52.05%; top: 76.1%; width: 3.24%; height: 22.9%; }
+/* Opt in only to the transitions below. Global reduced-motion styles set a
+   nonzero duration even for elements with the default transition-property. */
+.showroom-stand-product, .showroom-stand-product * { transition-property: none; }
 .showroom-stand-cue {
   --diameter: 36px;
   position: absolute;
