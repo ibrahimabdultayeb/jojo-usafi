@@ -54,7 +54,7 @@ Review: docs/qa/MOB-UX-R1-REVIEW/REPORT.md (74 screenshots, P1/P2/P3 list, mobil
 
 | Area | Items | Worker | Status |
 |---|---|---|---|
-| NAV | P1-5 bottom dock (Home · Shop · Search · Cart · Help), P1-6 search that sells, P1-10 one bottom-bar system + richer menu; P2: cart badge bump, swipe-down to close, dismissible announcement | Frontend | sent |
+| NAV | P1-5 bottom dock (Home · Shop · Search · Cart · Help), P1-6 search that sells, P1-10 one bottom-bar system + richer menu; P2: cart badge bump, swipe-down to close, dismissible announcement | Frontend | **merged**. Worker's own scores: Menu 7.4→9.0, Search 6.8→9.2, Cart drawer 8.1→9.1. 24/24 touch runs EN/SW, laptop 0 px difference on 15 pairs. Report: `docs/qa/MOB-UX-R1-NAV/REPORT.md` |
 | PDP | P1-1 price + Add on first screen, sticky Add bar; P2: photo zoom, "Goes Well With" rail, collapsed delivery card | Design Critic | sent |
 | SHOP | P1-2 sticky filter bar + Filter & Sort bottom sheet, P1-3 24 at a time + Show More + back-to-top, P1-4 better cards; P2: skeletons, image sizes | Accessibility & Performance | **merged**. Worker's own scores: Shop 6.8→9.0, Category/brand 6.9→9.1. First page is 5,755 px tall (was 21,056), 24/24 touch checks pass, Back restores the exact spot, laptop 0 px difference. Report: `docs/qa/MOB-UX-R1-SHOP/REPORT.md` |
 | HOME-B | P2: shelf 2.3 cards + progress + 44 px arrows, Surfex poster + no preload, compact ordering stepper, footer accordions, full-width closing CTA | SEO Researcher | sent |
