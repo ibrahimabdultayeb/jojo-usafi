@@ -11,7 +11,9 @@ export function HomeMotion({ children }: { children: ReactNode }) {
     const list = root.current?.querySelector<HTMLOListElement>(".showroom-order-steps");
     if (!list || reduced || systemReduced) return;
     const steps = Array.from(list.querySelectorAll("li"));
-    const line = list.querySelector<HTMLElement>(".showroom-step-line") ?? list;
+    // The PAINTED track (the 2px bar, horizontal on desktop, vertical on phones), not its taller wrapper.
+    const line = list.querySelector<HTMLElement>(".showroom-step-line i") ?? list;
+    const VISIBLE_MARGIN = 24;
     const section = list.closest("section") ?? list;
     /*
      * 0% when the progress line's top edge enters the bottom of the viewport,
@@ -24,9 +26,10 @@ export function HomeMotion({ children }: { children: ReactNode }) {
       frame = 0;
       const height = window.innerHeight;
       const lineTop = line.getBoundingClientRect().top;
-      const distance = Math.max(1, section.getBoundingClientRect().bottom - lineTop);
-      const raw = Math.min(1, Math.max(0, (height - lineTop) / distance));
-      const progress = raw > 0.995 ? 1 : raw;
+      const distance = Math.max(1, section.getBoundingClientRect().bottom - lineTop - VISIBLE_MARGIN);
+      const raw = Math.min(1, Math.max(0, (height - VISIBLE_MARGIN - lineTop) / distance));
+      // Snap the first and last half-percent so sub-pixel scroll positions cannot show a sliver of fill early or leave the last step unlit.
+      const progress = raw > 0.995 ? 1 : raw < 0.005 ? 0 : raw;
       const position = progress * (steps.length - 1);
       steps.forEach((step, index) => {
         step.toggleAttribute("data-upcoming", position < index || progress === 0);

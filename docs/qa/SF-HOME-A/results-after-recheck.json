@@ -195,10 +195,10 @@
       "name": "390x844-en line-enters-viewport",
       "value": {
         "scrollY": 7882,
-        "progress": 0.0018,
-        "upcoming": 4,
+        "progress": 0,
+        "upcoming": 5,
         "filled": [
-          0.007075145786695409,
+          0,
           0,
           0,
           0,
@@ -216,10 +216,10 @@
       "name": "390x844-en a-quarter",
       "value": {
         "scrollY": 8022,
-        "progress": 0.2494,
+        "progress": 0.2161,
         "upcoming": 4,
         "filled": [
-          0.9975955559240527,
+          0.8644904320720409,
           0,
           0,
           0,
@@ -237,12 +237,12 @@
       "name": "390x844-en half",
       "value": {
         "scrollY": 8164,
-        "progress": 0.5006,
-        "upcoming": 2,
+        "progress": 0.4784,
+        "upcoming": 3,
         "filled": [
           1,
-          1,
-          0.0022662576348007057,
+          0.9137010419372529,
+          0,
           0,
           0
         ],
@@ -278,8 +278,8 @@
       "item": 29,
       "name": "390x844-en 0% when the line enters the viewport",
       "value": [
-        0.0018,
-        4
+        0,
+        5
       ],
       "ok": true
     },
@@ -299,9 +299,9 @@
       "name": "390x844-en progress rises monotonically",
       "value": [
         0,
-        0.0018,
-        0.2494,
-        0.5006,
+        0,
+        0.2161,
+        0.4784,
         1
       ],
       "ok": true
@@ -498,10 +498,10 @@
       "name": "1440x900-en line-enters-viewport",
       "value": {
         "scrollY": 7341,
-        "progress": 0.0027,
-        "upcoming": 4,
+        "progress": 0,
+        "upcoming": 5,
         "filled": [
-          0.0106951871657754,
+          0,
           0,
           0,
           0,
@@ -519,11 +519,11 @@
       "name": "1440x900-en a-quarter",
       "value": {
         "scrollY": 7402,
-        "progress": 0.2512,
-        "upcoming": 3,
+        "progress": 0.1349,
+        "upcoming": 4,
         "filled": [
-          1,
-          0.004838298955946119,
+          0.539570461900559,
+          0,
           0,
           0,
           0
@@ -540,11 +540,11 @@
       "name": "1440x900-en half",
       "value": {
         "scrollY": 7463,
-        "progress": 0.4997,
+        "progress": 0.422,
         "upcoming": 3,
         "filled": [
           1,
-          0.9989814107461166,
+          0.6881435716387172,
           0,
           0,
           0
@@ -581,8 +581,8 @@
       "item": 29,
       "name": "1440x900-en 0% when the line enters the viewport",
       "value": [
-        0.0027,
-        4
+        0,
+        5
       ],
       "ok": true
     },
@@ -602,9 +602,9 @@
       "name": "1440x900-en progress rises monotonically",
       "value": [
         0,
-        0.0027,
-        0.2512,
-        0.4997,
+        0,
+        0.1349,
+        0.422,
         1
       ],
       "ok": true
@@ -1137,10 +1137,10 @@
       "name": "390x844-sw line-enters-viewport",
       "value": {
         "scrollY": 7861,
-        "progress": 0.0016,
-        "upcoming": 4,
+        "progress": 0,
+        "upcoming": 5,
         "filled": [
-          0.006522400022109831,
+          0,
           0,
           0,
           0,
@@ -1158,10 +1158,10 @@
       "name": "390x844-sw a-quarter",
       "value": {
         "scrollY": 8001,
-        "progress": 0.2493,
+        "progress": 0.216,
         "upcoming": 4,
         "filled": [
-          0.9970428101594672,
+          0.8639131815164373,
           0,
           0,
           0,
@@ -1179,12 +1179,12 @@
       "name": "390x844-sw half",
       "value": {
         "scrollY": 8143,
-        "progress": 0.5004,
-        "upcoming": 2,
+        "progress": 0.4783,
+        "upcoming": 3,
         "filled": [
           1,
-          1,
-          0.0017135118702151786,
+          0.9131237913816492,
+          0,
           0,
           0
         ],
@@ -1220,8 +1220,8 @@
       "item": 29,
       "name": "390x844-sw 0% when the line enters the viewport",
       "value": [
-        0.0016,
-        4
+        0,
+        5
       ],
       "ok": true
     },
@@ -1241,9 +1241,9 @@
       "name": "390x844-sw progress rises monotonically",
       "value": [
         0,
-        0.0016,
-        0.2493,
-        0.5004,
+        0,
+        0.216,
+        0.4783,
         1
       ],
       "ok": true
@@ -1440,10 +1440,10 @@
       "name": "1440x900-sw line-enters-viewport",
       "value": {
         "scrollY": 7341,
-        "progress": 0.0027,
-        "upcoming": 4,
+        "progress": 0,
+        "upcoming": 5,
         "filled": [
-          0.0106951871657754,
+          0,
           0,
           0,
           0,
@@ -1461,11 +1461,11 @@
       "name": "1440x900-sw a-quarter",
       "value": {
         "scrollY": 7402,
-        "progress": 0.2512,
-        "upcoming": 3,
+        "progress": 0.1349,
+        "upcoming": 4,
         "filled": [
-          1,
-          0.004838298955946119,
+          0.539570461900559,
+          0,
           0,
           0,
           0
@@ -1482,11 +1482,11 @@
       "name": "1440x900-sw half",
       "value": {
         "scrollY": 7463,
-        "progress": 0.4997,
+        "progress": 0.422,
         "upcoming": 3,
         "filled": [
           1,
-          0.9989814107461166,
+          0.6881435716387172,
           0,
           0,
           0
@@ -1523,8 +1523,8 @@
       "item": 29,
       "name": "1440x900-sw 0% when the line enters the viewport",
       "value": [
-        0.0027,
-        4
+        0,
+        5
       ],
       "ok": true
     },
@@ -1544,9 +1544,9 @@
       "name": "1440x900-sw progress rises monotonically",
       "value": [
         0,
-        0.0027,
-        0.2512,
-        0.4997,
+        0,
+        0.1349,
+        0.422,
         1
       ],
       "ok": true

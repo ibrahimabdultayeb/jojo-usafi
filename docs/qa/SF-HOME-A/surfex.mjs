@@ -48,6 +48,24 @@ async function swipe(cdp, x, y, distance) {
   for (let i = 1; i <= 14; i++) { await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: point((distance * i) / 14) }); await new Promise((r) => setTimeout(r, 16)); }
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
 }
+async function expandTest(page, tag, frame, reducedMode) {
+  const media = page.locator(".showroom-surfex-media");
+  const before = await state(page);
+  if (reducedMode) await page.locator(".showroom-surfex-toggle").click(); else await media.click();
+  await page.waitForTimeout(800);
+  const x = await state(page);
+  const nat = await page.evaluate(() => { const v = document.querySelector(".showroom-surfex video"); return { fit: getComputedStyle(v).objectFit, vw: v.videoWidth, vh: v.videoHeight }; });
+  note(tag, "expand keeps the section at full size (no collapse)", [before.stageH, x.stageH], Math.abs(before.stageH - x.stageH) <= 2);
+  note(tag, "expanded video covers the whole section, aspect preserved, controls on", { video: [x.video.w, x.video.h], stage: [x.stageW, x.stageH], fit: nat.fit }, x.expanded && x.video.w >= x.stageW - 2 && x.video.h >= x.stageH - 2 && x.controls && nat.fit === "contain");
+  await frame(reducedMode ? "reduced-expanded" : "expanded");
+  await page.keyboard.press("Escape"); await page.waitForTimeout(600);
+  const back = await state(page);
+  note(tag, "Escape restores the original size", [before.stageH, back.stageH, before.video.w, back.video.w, before.video.h, back.video.h], !back.expanded && Math.abs(back.stageH - before.stageH) <= 2 && Math.abs(back.video.w - before.video.w) <= 2 && Math.abs(back.video.h - before.video.h) <= 2);
+  await page.locator(".showroom-surfex-toggle").click(); await page.waitForTimeout(500);
+  await page.locator(".showroom-surfex-toggle").click(); await page.waitForTimeout(500);
+  const closed = await state(page);
+  note(tag, "Close Video restores the original size", [before.stageH, closed.stageH], !closed.expanded && Math.abs(closed.stageH - before.stageH) <= 2 && Math.abs(closed.video.h - before.video.h) <= 2);
+}
 const browser = await chromium.launch();
 
 async function run(vp, locale, reduced, save, touch) {
@@ -68,7 +86,8 @@ async function run(vp, locale, reduced, save, touch) {
       await scrollTo(page, sec.top - nav + 10, 600);
       const s = await state(page);
       note(tag, "reduced: not pinned, text visible, video has controls", s, !s.pinned && s.opacity === 1 && s.visibility === "visible" && s.controls && s.overflowX <= 0);
-      await frame("reduced");
+      await frame("reduced-before");
+      await expandTest(page, tag, frame, true);
       return;
     }
     const plan = [["start", 2], ["middle", 0.45 * vh], ["end", 0.9 * vh], ["text-hold", 1.1 * vh], ["hold-late", 1.35 * vh], ["released", sec.height - 0 + 200 - (vh - nav)]];
@@ -99,10 +118,12 @@ async function run(vp, locale, reduced, save, touch) {
     note(tag, "Escape collapses", (await state(page)).expanded, !(await state(page)).expanded);
     await page.locator(".showroom-surfex-media").focus(); await page.keyboard.press("Space"); await page.waitForTimeout(500);
     const viaSpace = (await state(page)).expanded;
-    await page.getByRole("button", { name: /Close Video|Funga Video/i }).click(); await page.waitForTimeout(400);
+    await page.locator(".showroom-surfex-toggle").click(); await page.waitForTimeout(400);
     note(tag, "Space expands, Close Video collapses", viaSpace, viaSpace && !(await state(page)).expanded);
     note(tag, "no horizontal page overflow", (await state(page)).overflowX, (await state(page)).overflowX <= 0);
 
+    await scrollTo(page, sec.top - nav + 0.3 * vh, 800);
+    await expandTest(page, tag, frame, false);
     if (touch) {
       // Real touch-gesture scrolling through CDP: no jump at pin or release, clip keeps advancing.
       await scrollTo(page, sec.top - nav - 0.6 * vh, 500);
@@ -126,16 +147,22 @@ async function run(vp, locale, reduced, save, touch) {
   await context.close();
 }
 
+const PART = process.env.PART ?? "all";
 if (mode === "frames") {
+  if (PART !== "reduced") {
   for (const vp of VIEWPORTS) await run(vp, "en", false, true, TOUCH.has(vp[0]));
   for (const vp of [[390, 844], [1440, 900]]) await run(vp, "sw", false, true, TOUCH.has(vp[0]));
-  for (const vp of [[390, 844], [768, 1024], [1440, 900]]) await run(vp, "en", true, true, false);
+  }
+  if (PART !== "normal") {
+  for (const vp of VIEWPORTS) await run(vp, "en", true, true, false);
+  for (const vp of [[390, 844], [1440, 900], [1440, 1200]]) await run(vp, "sw", true, true, false);
+  }
 } else {
   for (const locale of ["en", "sw"]) {
-    for (const vp of VIEWPORTS) await run(vp, locale, false, false, TOUCH.has(vp[0]));
-    for (const vp of [[390, 844], [1440, 900]]) await run(vp, locale, true, false, false);
+    if (PART !== "reduced") for (const vp of VIEWPORTS) await run(vp, locale, false, false, TOUCH.has(vp[0]));
+    if (PART !== "normal") for (const vp of VIEWPORTS) await run(vp, locale, true, false, false);
   }
 }
-writeFileSync(join(here, `results-item27-${mode}.json`), JSON.stringify({ base, results }, null, 2));
+writeFileSync(join(here, `results-item27-${mode}${PART === "all" ? "" : "-" + PART}.json`), JSON.stringify({ base, results }, null, 2));
 await browser.close();
 console.log(`\n${results.length} checks, ${results.filter((r) => !r.ok).length} failed`);

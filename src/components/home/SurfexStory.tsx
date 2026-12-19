@@ -51,11 +51,14 @@ export function SurfexStory({ locale, slug, name, packSize }: { locale: Locale; 
   }, []);
 
   const collapse = useCallback(() => {
+    if (stage.current) stage.current.style.minHeight = "";
     setExpanded(false);
     video.current?.pause();
   }, []);
 
   function expand() {
+    // The expanded video is taken out of flow to fill the section; hold the section at its current size so it cannot collapse around it.
+    if (stage.current) stage.current.style.minHeight = `${stage.current.offsetHeight}px`;
     setExpanded(true);
     setFinished(false);
     const clip = video.current;
