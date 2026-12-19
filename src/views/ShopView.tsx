@@ -33,7 +33,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
   const categorySlug = first(params.category);
   const brandSlug = first(params.brand);
   const kitchen = first(params.need) === "kitchen" && !categorySlug && !brandSlug;
-  const query = first(params.q) ?? "";
+  const query = first(params.q)?.trim() ?? "";
   const sort = (first(params.sort) ?? "featured") as SortKey;
 
   const { categories, brands, products: allProducts } = await getCatalogue();
@@ -44,7 +44,10 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
   if (category) list = list.filter((p) => p.categoryId === category.id);
   if (brand) list = list.filter((p) => p.brandId === brand.id);
   if (kitchen) list = kitchenProducts(list, brands);
-  list = sortProducts(searchProducts(list, query, new Map(brands.map((b) => [b.id, b]))), sort);
+  // Stable relevance ranking breaks ties in featured order. Explicit sorts take priority.
+  if (sort === "featured") list = sortProducts(list, sort);
+  list = searchProducts(list, query, new Map(brands.map(b => [b.id, b])), categories);
+  if (sort !== "featured") list = sortProducts(list, sort);
 
   const heading = (category ? categoryLabel(category, locale) : undefined) ?? brand?.name ?? (kitchen ? showroomCopy(locale).categories[1][0] : t.shop.allProducts);
   const blurb =
@@ -84,14 +87,22 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
         <ShopControls categoryOrder={content.categoryOrder} categories={categories} activeCategory={categorySlug} activeBrand={brandSlug} kitchen={kitchen} kitchenAvailable={hasKitchenCollection({ products: allProducts, brands })} activeSort={sort} />
       </Suspense>
 
+      {query && (
+        <div className="mb-4 inline-flex max-w-full items-center gap-3 rounded-3xl border border-blue-100 bg-blue-50 pl-4 pr-1 text-sm text-slate-800">
+          <span className="min-w-0 py-2 [overflow-wrap:anywhere]">
+            {t.shop.resultsFor} <strong>&ldquo;{query}&rdquo;</strong>
+          </span>
+          <Link href={shop} scroll={false} aria-label={t.header.clearSearch}
+            className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-3 font-bold text-blue-800 hover:underline">
+            {t.shop.clearResults}
+            <Icon name="close" className="size-4" />
+          </Link>
+        </div>
+      )}
+
       <h2 aria-live="polite" aria-atomic="true" className="mb-5 text-xs font-bold text-slate-600">
         {fill(list.length === 1 ? t.shop.countOne : t.shop.countMany, { count: list.length })}
-        {query && (
-          <>
-            {" "}
-            {t.shop.matching} <span className="text-slate-700">&ldquo;{query}&rdquo;</span>
-          </>
-        )}
+        {query && <span className="sr-only"> {t.shop.matching} {query}</span>}
       </h2>
 
       {list.length > 0 ? (

@@ -344,6 +344,8 @@ export const sw: Dictionary = {
     sortName: "Kialfabeti (A–Z)",
     countOne: "Bidhaa {count}",
     countMany: "Bidhaa {count}",
+    resultsFor: "Matokeo ya utafutaji wa",
+    clearResults: "Futa",
     matching: "zinazolingana na",
     emptyTitle: "Hakuna kitu hapa bado",
     emptyBody:

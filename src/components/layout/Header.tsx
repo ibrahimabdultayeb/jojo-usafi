@@ -3,8 +3,8 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import Link from "@/components/ui/LoadingLink";
-import { categoryLabel } from "@/lib/catalogue/category-labels";
-import { orderCategories } from "@/lib/catalogue/category-order";
+import { shopCategories } from "@/components/shop/shop-categories";
+import { hasKitchenCollection } from "@/lib/catalogue/collections";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { Spinner } from "@/components/ui/Spinner";
 import { Icon } from "@/components/ui/Icon";
@@ -33,7 +33,7 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
   const router = useRouter();
   const { count, openCart, hydrated } = useCart();
   const { t, path, locale } = useLocale();
-  const { categories } = useCatalogue();
+  const catalogue = useCatalogue();
   const input = useRef<HTMLInputElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const form = useRef<HTMLFormElement>(null);
@@ -75,10 +75,24 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
     if (searchOpen) input.current?.focus();
   }, [searchOpen]);
 
+  const links = searchOpen && !term.trim()
+    ? shopCategories(catalogue.categories, locale, hasKitchenCollection(catalogue), categoryOrder)
+    : [];
+
   function dismiss() {
     if (toggle.current?.offsetWidth) toggle.current.focus();
     else input.current?.focus();
     setSearchOpen(false);
+  }
+
+  function clearSearch() {
+    setTerm("");
+    if (stripLocale(pathname) === "/shop" && new URLSearchParams(window.location.search).has("q")) {
+      dismiss();
+      startSearch(() => router.push(path("/shop"), { scroll: false }));
+    } else {
+      input.current?.focus();
+    }
   }
 
   function submitSearch(event: FormEvent) {
@@ -137,7 +151,7 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
               />
               {searching ? <Spinner /> : term ? (
                 <button type="button" aria-label={t.header.clearSearch}
-                  onClick={() => { setTerm(""); input.current?.focus(); }}
+                  onClick={clearSearch}
                   className="grid size-9 place-items-center rounded-full hover:bg-slate-100">
                   <Icon name="close" className="size-4" />
                 </button>
@@ -147,14 +161,14 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
               className="grid size-11 shrink-0 place-items-center rounded-full bg-slate-100 md:hidden">
               <Icon name="close" className="size-5" />
             </button>
-            {searchOpen && !term.trim() && categories.length > 0 && (
+            {links.length > 0 && (
               <nav className="search-categories" aria-label={t.header.shopByCategory}>
                 <p className="px-3 py-2 text-xs font-bold text-slate-600">{t.header.shopByCategory}</p>
-                {orderCategories(categories, c => c.slug, categoryOrder).slice(0, 6).map(category => (
-                  <Link key={category.id} href={path("/shop") + "?category=" + encodeURIComponent(category.slug)}
+                {links.map(({ key, filter, label }) => (
+                  <Link key={key} href={path("/shop") + "?" + filter + "=" + encodeURIComponent(key)}
                     onClick={() => setSearchOpen(false)}
                     className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold hover:bg-blue-50 focus-visible:bg-blue-50">
-                    {categoryLabel(category, locale)}
+                    {label}
                   </Link>
                 ))}
               </nav>

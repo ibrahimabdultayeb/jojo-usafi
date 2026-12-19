@@ -1,4 +1,6 @@
-import type { Brand, Product } from "./types";
+import { categoryLabel } from "./category-labels";
+import { normalizeSearch, searchGroups } from "./search-synonyms";
+import type { Brand, Category, Product } from "./types";
 
 /**
  * Catalogue presentation, as pure functions.
@@ -36,11 +38,29 @@ export function sortProducts(list: Product[], sort: SortKey): Product[] {
   }
 }
 
-export function searchProducts(list: Product[], term: string, brandsById: Map<string, Brand>): Product[] {
-  const q = term.trim().toLowerCase();
-  if (!q) return list;
-  return list.filter((p) => {
-    const brand = brandsById.get(p.brandId)?.name ?? "";
-    return `${brand} ${p.family} ${p.variant} ${p.packSize} ${p.sku}`.toLowerCase().includes(q);
-  });
+export function searchProducts(
+  list: Product[], term: string, brandsById: ReadonlyMap<string, Brand>, categories: readonly Category[] = [],
+): Product[] {
+  const groups = searchGroups(term);
+  if (!groups.length) return list;
+  const labels = new Map(categories.map(c => [c.id, [categoryLabel(c, "en"), categoryLabel(c, "sw")]]));
+  const ranked: { product: Product; score: number }[] = [];
+  for (const product of list) {
+    const title = normalizeSearch([brandsById.get(product.brandId)?.name, productName(product)].join(" "));
+    const fields = normalizeSearch([
+      title, product.sku, product.packSize, ...(labels.get(product.categoryId) ?? []),
+      product.description, product.descriptions?.en, product.descriptions?.sw,
+    ].join(" "));
+    let score = 0;
+    const matches = groups.every(options => {
+      const inTitle = options.findIndex(words => words.every(word => title.includes(word)));
+      if (inTitle >= 0) {
+        score += inTitle === 0 ? 2 : 1;
+        return true;
+      }
+      return options.some(words => words.every(word => fields.includes(word)));
+    });
+    if (matches) ranked.push({ product, score });
+  }
+  return ranked.sort((a, b) => b.score - a.score).map(hit => hit.product);
 }
