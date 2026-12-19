@@ -1,3 +1,4 @@
+import { summarize, withoutStock, readBreakdown } from "./breakdown";
 import { describe, expect, it } from "vitest";
 import { planSync, type DbProduct, type PlanInput } from "./plan";
 import { toSnapshot } from "./rows";
@@ -755,4 +756,37 @@ describe("BE-15 description import versus subsequent sync", () => {
     expect(result.toDatabase).toHaveLength(0);
     expect(result.toSheet.some(change => change.fields.includes("description"))).toBe(false);
   });
+});
+
+it("counts all 201 rows, limits examples per column and drops demo-only stamps", () => {
+  const products = Array.from({ length: 201 }, (_, i) => dbProduct(
+    i < 95 ? { description: "Website copy " + i } : {},
+    i ? "TEST-" + (1000 + i) : "EP01-A02",
+  ));
+  const input = makeInput({
+    products,
+    base: new Map(products.map(p => [p.sku, DB_FIELDS])),
+    rows: products.map((p, i) => sheetRow({
+      SKU: p.sku, "PRICE TZS": i ? 34000 : 34001, "SHORT NAME": ".",
+      "SYSTEM IMAGE": "Photo on file", "SYSTEM ON WEBSITE": "On the website",
+      "SYSTEM LAST SYNCED": "2026-12-01 10:00", "SYSTEM AVAILABLE STOCK": 0,
+    })),
+  });
+  const plan = planSync(input);
+  const regular = summarize(plan, input.snapshot, "allow", true);
+  expect(regular.reports[0].count).toBe(201);
+  expect(regular.reports[0].examples).toHaveLength(20);
+  const safe = withoutStock(plan, input.snapshot);
+  expect(safe.toSheet).toHaveLength(95);
+  const result = summarize(safe, input.snapshot, "demo", true);
+  expect(result.reports[0].count).toBe(0);
+  expect(result.reports.find(c => c.header === "SYSTEM LAST SYNCED")?.count).toBe(95);
+  const description = result.outgoing.find(c => c.header === "DESCRIPTION")!;
+  expect(description.count).toBe(95);
+  expect(description.examples).toHaveLength(20);
+  expect(description.examples.at(-1)?.sku).toBe(products[19].sku);
+  expect(result.incoming.filter(c => c.count)).toEqual([{ header: "PRICE TZS", count: 1,
+    examples: [{ sku: "EP01-A02", before: "34000", after: "34001" }] }]);
+  expect(readBreakdown(JSON.parse(JSON.stringify({ breakdown: result })))).toEqual(result);
+  expect(readBreakdown({ detail: "older entry" })).toBeNull();
 });

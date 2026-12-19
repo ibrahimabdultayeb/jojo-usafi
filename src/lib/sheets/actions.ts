@@ -4,7 +4,8 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { authorize } from "@/lib/admin/authorize";
 import { getServerSupabase } from "@/lib/supabase/server";
 import type { Json } from "@/lib/supabase/types";
-import { runCatalogueSync, type RunReport } from "./run";
+import { readBreakdown, type Breakdown } from "./breakdown";
+import { ENTITY_TABLE, runCatalogueSync, type RunReport } from "./run";
 
 /**
  * The two things a person can do to the catalogue sync, as authorised server
@@ -16,6 +17,7 @@ import { runCatalogueSync, type RunReport } from "./run";
  */
 
 export interface SyncActionResult {
+  readonly breakdown?: RunReport["breakdown"];
   readonly ok: boolean;
   readonly headline: string;
   readonly detail: string[];
@@ -54,7 +56,7 @@ export async function runSyncAction(dryRun: boolean): Promise<SyncActionResult> 
 
   if (!dryRun) afterSync();
 
-  return { ok: report.ok, headline: report.headline, detail: report.detail };
+  return { ok: report.ok, headline: report.headline, detail: report.detail, breakdown: report.breakdown };
 }
 
 export type ConflictSide = "sheet" | "database";
@@ -112,4 +114,25 @@ export async function resolveConflictAction(
       ? "The Google Sheet's value is now the one Jojo Usafi uses."
       : "Jojo Usafi keeps its value. The sheet is updated on the next sync."],
   };
+}
+
+// History is read on demand through the caller's RLS session. Fetch one snapshot,
+// never the entire catalogue history or diagnostics from unrelated jobs.
+export type HistoryEntry = { id: string; at: string; failed: boolean; breakdown: Breakdown };
+export async function syncHistoryAction(index: number): Promise<{ entry: HistoryEntry | null; total: number }> {
+  const auth = await authorize("catalogue.sync");
+  if (!auth.ok || !Number.isSafeInteger(index) || index < 0) throw new Error("History unavailable.");
+  const db = await getServerSupabase();
+  const { data, error, count } = await db.from("sync_jobs")
+    .select("id, created_at, status, error_detail", { count: "exact" })
+    .eq("entity_table", ENTITY_TABLE)
+    .eq("error_detail->breakdown->>version", "1")
+    .order("created_at", { ascending: false }).order("id", { ascending: false })
+    .range(index, index);
+  if (error || !data || count === null) throw new Error("Could not load sync history.");
+  const row = data[0];
+  if (!row && count === 0) return { entry: null, total: 0 };
+  const breakdown = readBreakdown(row?.error_detail);
+  if (!row || !breakdown) throw new Error("Invalid sync snapshot.");
+  return { entry: { id: row.id, at: row.created_at, failed: row.status === "failed", breakdown }, total: count };
 }

@@ -1,3 +1,4 @@
+import { MemorySheet } from "./memory-gateway";
 import { describe, expect, it, vi } from "vitest";
 import { writeDescription } from "./descriptions";
 import { createNewProducts } from "./create";
@@ -47,6 +48,14 @@ function memory() {
     constructor(private table: string) {}
     select() { return this; }
     order() { return this; }
+    limit(n: number) { return this.range(0, n - 1); }
+    or(filter: string) {
+      this.filters.push(row => filter.split(",").some(term => {
+        const [key, operator, pattern] = term.split(".");
+        return operator === "ilike" && String(row[key]).toLowerCase().includes(pattern.replaceAll("*", "").toLowerCase());
+      }));
+      return this;
+    }
     range(from: number, to: number) { this.from=from; this.to=to; return this; }
     eq(key: string, value: unknown) { this.filters.push(row => row[key] === value); return this; }
     lt(key: string, value: string) { this.filters.push(row => String(row[key]) < value); return this; }
@@ -280,5 +289,69 @@ describe("BE-12 offline sync orchestration", () => {
       expect(store.writes.filter(w => w.table === "product_content")).toEqual([]);
       expect(store.tables.product_content[1].description).toBe("SW fixture");
     }
+  });
+});
+
+describe("Sheet clarity with a memory gateway", () => {
+  async function fixture() {
+    const store = memory();
+    vi.mocked(getServiceRoleSupabase).mockReturnValue(store.db);
+    const [product] = await loadProducts(store.db);
+    store.tables.sync_events.push({ entity_table: "products", entity_key: "TEST-01",
+      operation: "upsert", status: "applied", field_changes: { base: product.fields } });
+    store.tables.product_content[0].description = "Website description";
+    const columns = [...headers, "SYSTEM AVAILABLE STOCK"];
+    const values = { ...cells, "PRICE TZS": 2001, "SHORT NAME": ".", "SYSTEM AVAILABLE STOCK": 99 } as Row;
+    const gateway = new MemorySheet([columns, columns.map(h => String(values[h] ?? ""))]);
+    return { store, gateway, run: (dryRun: boolean) => runCatalogueSync({ dryRun, requestedBy: null, gateway }) };
+  }
+
+  it("separates both directions and report cells, saves the check and confirms writes", async () => {
+    const { store, gateway, run } = await fixture();
+    const check = (await run(true)).breakdown!;
+    expect(gateway.writes).toEqual([]);
+    expect(store.tables.sync_jobs[0].error_detail).toEqual({ breakdown: check });
+    expect(check.incoming.filter(c => c.count)).toEqual([{ header: "PRICE TZS", count: 1,
+      examples: [{ sku: "TEST-01", before: "2000", after: "2001" }] }]);
+    expect(check.outgoing.filter(c => c.count)).toEqual([{ header: "DESCRIPTION", count: 1,
+      examples: [{ sku: "TEST-01", before: "EN fixture", after: "Website description" }] }]);
+    expect(check.outgoing.find(c => c.header === "PRICE TZS")?.count).toBe(0);
+    expect(check.reports[0].count).toBe(1);
+    const live = (await run(false)).breakdown!;
+    expect(live.incoming).toEqual(check.incoming);
+    expect(live.outgoing).toEqual(check.outgoing);
+    expect(live.stock).toBe("allow");
+    expect(store.tables.products[0].price_tzs).toBe(2001);
+    expect(store.tables.sync_jobs[1].error_detail).toEqual({ breakdown: live });
+    const [names, row] = await gateway.readGrid();
+    expect(row[names.indexOf("SYSTEM AVAILABLE STOCK")]).toBe(0);
+  });
+
+  it.each([
+    ["orders", { channel: "demo" }],
+    ["inventory_movements", { reason: "before [DEMO] after" }],
+    ["inventory_movements", { reference: "[DEMO] created" }],
+  ] as const)("skips only stock for %s markers", async (table, marker) => {
+    const { store, gateway, run } = await fixture();
+    store.tables[table] = [marker];
+    for (const dry of [true, false]) {
+      const report = (await run(dry)).breakdown!;
+      expect(report.stock).toBe("demo");
+      expect(report.reports[0]).toEqual({ header: "SYSTEM AVAILABLE STOCK", count: 0, examples: [] });
+      expect(report.reports.some(c => c.count > 0)).toBe(true);
+    }
+    const [names, row] = await gateway.readGrid();
+    expect(row[names.indexOf("SYSTEM AVAILABLE STOCK")]).toBe("99");
+    expect(row[names.indexOf("DESCRIPTION")]).toBe("Website description");
+    expect(gateway.writes.flat().some(w => w.column === names.indexOf("SYSTEM AVAILABLE STOCK"))).toBe(false);
+  });
+
+  it("does not claim unconfirmed exports on a failed batch", async () => {
+    const { gateway, run } = await fixture();
+    vi.spyOn(gateway, "writeCells").mockRejectedValue(new Error("offline"));
+    const report = await run(false);
+    expect(report.ok).toBe(false);
+    expect(report.breakdown?.outgoing.every(c => !c.count)).toBe(true);
+    expect(report.breakdown?.incoming.some(c => c.count)).toBe(true);
   });
 });

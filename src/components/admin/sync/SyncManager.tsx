@@ -1,5 +1,6 @@
 "use client";
 
+import { SyncResults } from "./SyncResults";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Card, PrimaryAction, SectionTitle, StatTile } from "@/components/admin/ui";
@@ -27,11 +28,14 @@ export function SyncManager({
   overview,
   conflicts,
   role,
+  initialSw = false,
 }: {
+  initialSw?: boolean;
   overview: SyncOverview;
   conflicts: OpenConflict[];
   role: Role;
 }) {
+  const [sw, setSw] = useState(initialSw);
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const inFlight = useRef(false);
@@ -126,6 +130,8 @@ export function SyncManager({
           </p>
         </Card>
       )}
+
+      {maySync && <SyncResults key={workingKey + String(pending)} result={result} sw={sw} setSw={setSw}/>}
 
       {result && (
         <div className="mb-5"><AdminNotice tone={result.ok ? "success" : "error"}>
