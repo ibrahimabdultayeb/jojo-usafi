@@ -1,0 +1,98 @@
+[
+  {
+    "id": "1280-800-en-1-0",
+    "q": "",
+    "count": 95,
+    "hash": "c9aec8c3f59d2e3304def536305b2e9da55ddb6ad44c66c7737a113440a06dff"
+  },
+  {
+    "id": "1280-800-en-1-1",
+    "q": "?category=laundry-care",
+    "count": 18,
+    "hash": "73a9d0bf619c7850ce310d4f6f067dff7dc8aa4d2888303fa7e5d9295059d80a"
+  },
+  {
+    "id": "1280-800-en-1-2",
+    "q": "?brand=multix",
+    "count": 8,
+    "hash": "3116de81970e5716d5591f2b203c1dc19b0e17d7a328bbe9af403b3567468363"
+  },
+  {
+    "id": "1280-800-en-1-3",
+    "q": "?q=lemon",
+    "count": 8,
+    "hash": "5a2f0c603f60f0061125695f9d72b792990273da1cb346822c3c57ce9e3ddb20"
+  },
+  {
+    "id": "1280-800-en-1-4",
+    "q": "?q=no-such-product-98765",
+    "count": 0,
+    "hash": "ff1217d8e511859ecfb617c06d7730801f259b629962eb4a94231627e2fa2204"
+  },
+  {
+    "id": "1440-900-en-1-0",
+    "q": "",
+    "count": 95,
+    "hash": "cb81f5da1cbf46a72327bc0ee6cd5011ee391d0916b58451ac99d1af550eb3db"
+  },
+  {
+    "id": "1440-900-en-1-1",
+    "q": "?category=laundry-care",
+    "count": 18,
+    "hash": "ba83907cb03b26043507e97ea266ab14b4521bb740c5a39056493952c84b55fe"
+  },
+  {
+    "id": "1440-900-en-1-2",
+    "q": "?brand=multix",
+    "count": 8,
+    "hash": "99e3643baa96f114d489d3b4e6d323b096519fc1dc5d7994b54240feef8b1e47"
+  },
+  {
+    "id": "1440-900-en-1-3",
+    "q": "?q=lemon",
+    "count": 8,
+    "hash": "f4c7d63bd4dbdf2c24f76cf78e0e219c45c6afe28b9a0794ad69e453c8e0ab2b"
+  },
+  {
+    "id": "1440-900-en-1-4",
+    "q": "?q=no-such-product-98765",
+    "count": 0,
+    "hash": "29ed20a7a6f38aea6d95c8b299d34c491a6133a29c6ae29fa2dbae143a1113e3"
+  },
+  {
+    "id": "1920-1080-en-1-0",
+    "q": "",
+    "count": 95,
+    "hash": "0b89a10055f433744e84577f964d90d221007d295080862ef5559dd8bfa3c527"
+  },
+  {
+    "id": "1920-1080-en-1-1",
+    "q": "?category=laundry-care",
+    "count": 18,
+    "hash": "705edea02ffcdb123350a94b7c2512b9f9543d18b2236def6d9ad4e15118e9e6"
+  },
+  {
+    "id": "1920-1080-en-1-2",
+    "q": "?brand=multix",
+    "count": 8,
+    "hash": "d33076f0735358a0cf7ae1b2e63ea548b4f4b7b72fff94273b09345dc46c945c"
+  },
+  {
+    "id": "1920-1080-en-1-3",
+    "q": "?q=lemon",
+    "count": 8,
+    "hash": "2e4ef52cfd28e254d9b07f9b6260b09af9f10d80d64de91b3a73fc9acfb704e2"
+  },
+  {
+    "id": "1920-1080-en-1-4",
+    "q": "?q=no-such-product-98765",
+    "count": 0,
+    "hash": "0a86534625ebfe61210b78d004319c0888ca01a81ce8eea7045d0bafcd37d145"
+  },
+  {
+    "id": "1024-768",
+    "q": "",
+    "count": 95,
+    "hash": "0c671fe55587fa3e56539de44a7460e4453ecf32bfc15678bb0e2b20d9b259be"
+  }
+]
