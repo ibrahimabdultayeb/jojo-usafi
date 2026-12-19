@@ -108,6 +108,27 @@ async function proof() {
     .replace("commit;","rollback;");
   assert.throws(()=>sql(probe),/Non-demo records reference demo rows/);
   assert.ok(loaded===snapshot(),"Guard changed data");
+  // Simulate a later non-demo receipt. The projection must keep it. Roll the
+  // entire probe back to allow an exact comparison against the first snapshot.
+  const receiptProbe = remove.replace("begin;",`begin;
+    create temp table restock on commit drop as
+      select product_id, sum(on_hand_delta) filter(where reason is distinct from '[DEMO]') as baseline
+      from public.inventory_movements where location_code='main'
+      group by product_id having bool_or(reason='[DEMO]') order by product_id limit 1;
+    insert into public.inventory_movements(product_id,kind,on_hand_delta,reference)
+      select product_id,'receipt',13,'Local receipt probe' from restock;
+    update public.inventory set on_hand=on_hand+13
+      where product_id in (select product_id from restock) and location_code='main';`)
+    .replace("commit;",()=>`do $$ begin
+      if not exists(select from public.inventory join restock using(product_id)
+        where location_code='main' and on_hand=coalesce(baseline,0)+13)
+        or not exists(select from public.inventory_movements where reference='Local receipt probe')
+      then raise exception 'Later receipt was lost'; end if;
+    end $$;
+    rollback;`);
+  sql(receiptProbe);
+  assert.ok(loaded===snapshot(),"Receipt probe changed data");
+  console.log("Unmarked dependency refused and later receipt preserved");
   console.log(sql(remove));
   assert.ok(before===snapshot(),"Non-demo bytes changed");
   sql(remove);

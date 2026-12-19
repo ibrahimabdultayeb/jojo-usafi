@@ -1,5 +1,6 @@
 -- DEMO-1. Run as postgres in ONE request. Errors roll back data and DDL.
 begin;
+set local datestyle = 'ISO, YMD';
 set local timezone = 'Africa/Dar_es_Salaam';
 set local lock_timeout = '5s';
 set local search_path = pg_catalog, pg_temp;
@@ -32,6 +33,7 @@ begin
   perform 1 from auth.users where id=resolver and raw_app_meta_data->>'fixture'='jojo-demo-1'
     and banned_until>now() and email is null and phone is null and encrypted_password is null for update;
   if not found or exists(select from public.admin_profiles where auth_user_id=resolver)
+     or exists(select from public.customers where auth_user_id=resolver)
      or exists(select from auth.identities where user_id=resolver)
      or exists(select from auth.sessions where user_id=resolver)
      or (select count(*) from demo_buyers)<>52 or (select count(*) from demo_orders)<>260
