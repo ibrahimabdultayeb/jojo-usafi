@@ -1,13 +1,14 @@
 "use client";
 
-import { getDictionary, type Locale } from "@/lib/i18n";
-import { ListToolbar, useListFilter } from "../ListToolbar";
+import { type Locale } from "@/lib/i18n";
+import { AdminToolbar, Pager } from "@/components/admin/toolbar/AdminToolbar";
+import { useAdminList, useToolbarCopy } from "@/components/admin/toolbar/useAdminList";
+import { options, paginate } from "@/components/admin/toolbar/model";
 import Image from "next/image";
 import { CatalogueEmpty } from "../CatalogueStates";
 import Link from "@/components/ui/LoadingLink";
-import { FilterTabs } from "@/components/ui/FilterTabs";
 import { AnimatedList } from "@/components/ui/AnimatedList";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Badge, Button, Card, EmptyState } from "@/components/admin/ui";
 import { formatTsh } from "@/lib/admin/format";
 import { Icon } from "@/components/ui/Icon";
@@ -23,11 +24,10 @@ import type { AdminProduct } from "@/lib/admin/model";
  * opening anything.
  */
 
-import { FILTERS, badgesFor, matchesFilter, productFilter } from "./productFilters";
+import { FILTERS, badgesFor, matchesFilter } from "./productFilters";
 
 export function ProductsBrowser({
   products,
-  initialFilter,
   missingCosts,
   locale = "en",
 }: {
@@ -36,33 +36,38 @@ export function ProductsBrowser({
   missingCosts?: string[];
   locale?: Locale;
 }) {
-  const [requested, setFilter] = useListFilter("filter", initialFilter);
+  const copy = useToolbarCopy();
+  const t = copy.adminToolbar;
   const missing = useMemo(() => missingCosts && new Set(missingCosts), [missingCosts]);
-  const filter = productFilter(requested, !!missing);
-  const filters = missing ? [...FILTERS, { key: "no-cost" as const, label: getDictionary(locale).adminCosts.missing }] : FILTERS;
-  const [term, setTerm] = useState("");
-
-  const visible = useMemo(() => {
-    const q = term.trim().toLowerCase();
-    return products.filter((product) => {
-      if (!matchesFilter(product, filter, missing)) return false;
-      if (!q) return true;
-      // Name, SKU, barcode and brand — the four things printed on a shelf label.
-      const brand = product.brandName ?? "";
-      const haystack = `${product.name} ${product.sku} ${brand} ${product.packSize} ${product.ean ?? ""} ${product.itf14 ?? ""}`.toLowerCase();
-      return haystack.includes(q);
-    });
-  }, [products, filter, term, missing]);
-
+  const labels = { all: "", attention: t.attention, "low-stock": t.low, "out-of-stock": t.out,
+    hidden: t.hidden, "missing-image": t.missingImage };
+  const statuses = FILTERS.filter(f => f.key !== "all").map(f => ({value: f.key, label: labels[f.key]}));
+  const list = useAdminList([
+    { key: "filter", label: t.status, options: [
+      ...statuses, ...missing ? [{ value: "no-cost", label: copy.adminCosts.missing }] : [],
+    ] },
+    { key: "brand", label: t.brand, options: options(products.map(p => p.brandName)) },
+  ], [
+    { value: "catalogue", label: t.catalogue }, { value: "name", label: t.name },
+    { value: "sku", label: t.sku }, { value: "price", label: t.price }, { value: "available", label: t.available },
+  ]);
+  const visible = products.filter(p => {
+    const filter: string[] = statuses.filter(f => matchesFilter(p, f.value, missing)).map(f => f.value);
+    if (missing?.has(p.sku)) filter.push("no-cost");
+    return list.matches([p.name,p.sku,p.brandName,p.packSize,p.ean,p.itf14].join(" "), {brand:p.brandName ?? "", filter});
+  });
+  switch (list.sort) {
+    case "name": visible.sort((a,b) => a.name.localeCompare(b.name)); break;
+    case "sku": visible.sort((a,b) => a.sku.localeCompare(b.sku)); break;
+    case "price": visible.sort((a,b) => a.price - b.price); break;
+    case "available": visible.sort((a,b) => a.available - b.available); break;
+  }
+  const result = paginate(visible, list.page);
   if (products.length === 0) return <CatalogueEmpty mode="products" filtered={false} clear={() => {}}/>;
 
   return (
     <>
-      <ListToolbar term={term} onSearch={setTerm} label="Search products" placeholder="Product, SKU, barcode or brand">
-        <FilterTabs label="Filter products" value={filter} onChange={setFilter}
-          items={filters.map(item => ({ value: item.key, label: item.label,
-            count: products.filter(product => matchesFilter(product, item.key, missing)).length }))}/>
-      </ListToolbar>
+      <AdminToolbar list={list} label={t.product}/>
       <p className="admin-result-count" role="status">
         {visible.length} {visible.length === 1 ? "product" : "products"}
       </p>
@@ -72,11 +77,11 @@ export function ProductsBrowser({
           title={products.length ? "No products match" : "Your catalogue is empty"}
           body={products.length ? "Try another filter or clear your search to see the rest of your catalogue." : "Products will appear here once your catalogue has been connected."}
           icon={products.length ? "search" : "package"}
-          action={products.length ? <Button variant="secondary" onClick={() => {setTerm("");setFilter("all");}}>Clear filters</Button> : undefined}
+          action={products.length ? <Button variant="secondary" onClick={list.clear}>Clear filters</Button> : undefined}
         />
       ) : (
-        <Card><AnimatedList className="divide-y divide-slate-100" resetKey={`${filter}:${term}`}>
-          {visible.map((product) => {
+        <Card><AnimatedList className="divide-y divide-slate-100" resetKey={list.resetKey}>
+          {result.rows.map((product) => {
             const badges = badgesFor(product);
             const brand = product.brandName;
             return (
@@ -137,6 +142,7 @@ export function ProductsBrowser({
           })}
         </AnimatedList></Card>
       )}
+      <Pager list={list} result={result}/>
     </>
   );
 }
