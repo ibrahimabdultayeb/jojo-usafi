@@ -9,9 +9,36 @@
 .need-intro .showroom-label { color: #b5d6ff; }
 .need-intro > p:last-child { margin-top: 20px; max-width: 33ch; color: #d6e5fb; line-height: 1.65; }
 .need-deck { min-width: 0; container-type: inline-size; }
-.need-stage { display: grid; perspective: 1000px; }
+.need-stage { display: grid; perspective: 1000px; overflow: clip; overflow-clip-margin: 8px; }
 .need-slide { grid-area: 1/1; min-width: 0; }
-.need-slide[aria-hidden="true"] { visibility: hidden; }
+.need-slide[aria-hidden="true"] { opacity: 0; }
+.need-laundry { --tint: #badcff; }
+.need-kitchen { --tint: #ffdb8e; }
+.need-washroom { --tint: #d5c6ff; }
+.need-housekeeping { --tint: #9ce7d4; }
+.need-personal { --tint: #ffbfc7; }
+
+/* Let short landscape screens scroll through the content without trapping controls. */
+@media (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  .showroom-needs[data-pin=true]::after {
+    content: "";
+    display: block;
+    height: calc(var(--steps) * clamp(300px, 55svh, 620px));
+  }
+  .showroom-needs[data-pin=true] .need-pin {
+    position: sticky;
+    top: var(--showroom-nav-height);
+    min-height: calc(100svh - var(--showroom-nav-height));
+    display: grid;
+    align-items: center;
+    padding-block: 24px 46px;
+  }
+  .showroom-needs[data-pin=true] .need-slide {
+    transform: translate3d(calc(var(--offset) * (100% + 20px)), 0, 0) rotateY(calc(-90deg * var(--offset)));
+    transition: transform 620ms cubic-bezier(.32,.05,.22,1), opacity 420ms ease;
+  }
+  .showroom-needs[data-pin=true] .need-slide[aria-hidden=true] { transition-delay: 0ms, 200ms; }
+}
 .need-card {
   position: relative;
   isolation: isolate;

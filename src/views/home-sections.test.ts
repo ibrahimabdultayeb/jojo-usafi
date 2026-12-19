@@ -41,6 +41,10 @@ const common = {
 };
 const showroom = loadSource("src/components/home/Showroom.tsx", {
   ...common,
+  "./NeedCarousel": loadSource("src/components/home/NeedCarousel.tsx", {
+    ...common, "./need-carousel.css": {},
+    "@/components/layout/ShowroomMotion": { useShowroomMotion: () => ({ reduced: true }) },
+  }),
   "./LogoLoop": { LogoLoop: () => React.createElement("section", { className: "showroom-brands" }) },
 });
 const shelf = loadSource("src/components/home/FeaturedShelf.tsx", {

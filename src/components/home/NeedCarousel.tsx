@@ -32,11 +32,25 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. */
 
-import { Children, useRef, useState, type ReactNode } from "react";
+import { Children, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 import { Icon } from "@/components/ui/Icon";
 import type { Locale } from "@/lib/i18n";
 import { showroomCopy } from "./showroom-copy";
 import "./need-carousel.css";
+
+/** Halfway between two stops the next category becomes current. */
+export function needIndex(progress: number, count: number) {
+  return Math.round(Math.max(0, Math.min(1, progress)) * Math.max(0, count - 1));
+}
+
+function scrollRange(section: HTMLElement) {
+  const pin = section.firstElementChild as HTMLElement;
+  const distance = section.offsetHeight - pin.offsetHeight;
+  if (distance <= 0) return null;
+  const top = section.getBoundingClientRect().top - parseFloat(getComputedStyle(pin).top);
+  return { top, distance };
+}
 
 export function NeedCarousel({ children, intro, labels, locale }: {
   children: ReactNode;
@@ -47,15 +61,45 @@ export function NeedCarousel({ children, intro, labels, locale }: {
   const copy = showroomCopy(locale);
   const count = labels.length;
   const [active, setActive] = useState(0);
+  const { reduced } = useShowroomMotion();
+  const section = useRef<HTMLElement>(null);
   const deck = useRef<HTMLDivElement>(null);
   const position = (i: number) => copy.needPosition.replace("{n}", String(i + 1)).replace("{total}", String(count));
+  useEffect(() => {
+    const root = section.current;
+    if (!root || reduced || count < 2) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const range = scrollRange(root);
+      if (range) setActive(needIndex(-range.top / range.distance, count));
+    };
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const observer = new ResizeObserver(request);
+    observer.observe(root);
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    request();
+    return () => {
+      window.removeEventListener("scroll", request);
+      window.removeEventListener("resize", request);
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [count, reduced]);
+
   function move(index: number) {
     if (index < 0 || index >= count) return;
-    setActive(index);
+    const range = section.current && scrollRange(section.current);
+    if (!range || reduced || count < 2) setActive(index);
+    else window.scrollBy({ top: range.top + range.distance * index / (count - 1), behavior: "smooth" });
   }
 
   return (
-    <section className="showroom-needs" id="shop-by-need" aria-labelledby="showroom-needs-title">
+    <section className="showroom-needs" ref={section} style={{ "--steps": count - 1 } as CSSProperties}
+      data-pin={!reduced && count > 1} id="shop-by-need" aria-labelledby="showroom-needs-title">
       <div className="need-pin">
         <div className="showroom-wrap need-layout">
           <div className="need-intro">{intro}</div>
@@ -63,12 +107,16 @@ export function NeedCarousel({ children, intro, labels, locale }: {
             if (event.altKey || event.ctrlKey || event.metaKey) return;
             if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
               event.preventDefault();
+              if ((event.target as HTMLElement).closest(".need-slide")) {
+                deck.current?.querySelector<HTMLButtonElement>("[aria-current]")?.focus({ preventScroll: true });
+              }
               move(active + (event.key === "ArrowLeft" ? -1 : 1));
             }
           }}>
             <div className="need-stage">
               {Children.map(children, (card, i) => (
-                <div className="need-slide" role="group" aria-label={position(i)}
+                <div className="need-slide" style={{ "--offset": Math.sign(i - active) } as CSSProperties}
+                  role="group" aria-label={position(i)}
                   inert={i !== active} aria-hidden={i !== active}>
                   {card}
                 </div>
