@@ -80,7 +80,7 @@ describe("guest checkout validation", () => {
     const result = await placeOrderAction(emptyCheckoutState, form);
     expect(result).toMatchObject({ error: null, code: null, replayed,
       attemptKey: "550e8400-e29b-41d4-a716-446655440000",
-      placed: { orderNumber: "JU-000123", zoneName: "Saved fixture zone",
+      placed: { orderId: "550e8400-e29b-41d4-a716-446655440001", orderNumber: "JU-000123", zoneName: "Saved fixture zone",
         address: "Saved fixture address", totalTzs: 14000,
         items: [{ name: "Saved fixture name", lineTotal: 10000 }] },
     });

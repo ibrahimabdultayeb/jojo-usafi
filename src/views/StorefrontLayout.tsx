@@ -12,6 +12,7 @@ import { MobileDock } from "@/components/layout/MobileDock";
 import { SupportButton } from "@/components/layout/SupportButton";
 import { ShowroomMotion } from "@/components/layout/ShowroomMotion";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { StorefrontEvents } from "@/lib/analytics/StorefrontEvents";
 import { CartProvider } from "@/lib/cart";
 import { CatalogueProvider } from "@/lib/catalogue/CatalogueContext";
 import { ContactProvider } from "@/lib/ContactContext";
@@ -81,6 +82,7 @@ export async function StorefrontLayout({
         <LocaleProvider locale={locale}>
         <ShowroomMotion>
           <CatalogueProvider catalogue={catalogue}>
+          <StorefrontEvents />
           <ContactProvider contact={contact}>
           <CartProvider><StorefrontNavigation>
             <a
