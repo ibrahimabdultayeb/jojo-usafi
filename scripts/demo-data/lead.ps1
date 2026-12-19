@@ -25,6 +25,9 @@ function Invoke-JojoDemoQuery([string]$Query, [bool]$ReadOnly) {
 $check = "select current_user as db_role, (select count(*) from public.product_shelf) as shelf, (select count(*) from public.delivery_zones where active) as zones, (select count(*) from public.orders where channel='demo') as demo_orders, (select count(*) from public.inventory_ledger_check where matches is not true) as ledger_errors"
 $before = Invoke-JojoDemoQuery $check $true
 if ($Action -eq 'Check') { return $before }
+# The read-only endpoint reports supabase_read_only_user, so confirm the write role
+# with the same (SELECT-only) check on the normal endpoint before changing anything.
+$before = Invoke-JojoDemoQuery $check $false
 if ($before.db_role -ne 'postgres' -or $before.ledger_errors -ne 0) { throw 'Check role and ledger before proceeding.' }
 if ($Action -eq 'Seed') {
     if ($before.zones -ne 4 -or $before.shelf -lt 6) { throw 'Check delivery zones and public shelf.' }
