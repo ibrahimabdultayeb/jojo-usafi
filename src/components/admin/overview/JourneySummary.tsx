@@ -22,6 +22,7 @@ export function Definitions({ range, locale, meta }: Omit<Props,"retry"> & { met
       <span>{c.state === "partial" && c.since
         ? (Date.parse(meta.retained_from) > Date.parse(meta.tracking_since!) ? t.retained : t.since)
           + " " + stamp(c.since,locale) : t[c.state]}</span>
+      {c.state === "untracked" && meta.tracking_since && <span>{t.since} {stamp(new Date(meta.tracking_since),locale)}</span>}
       <div className={css.timeline} aria-hidden="true">
         {c.spans.map((duration,i) => duration > 0 && <i key={i} data-covered={i===1} style={{flex:duration}}/>)}
       </div>

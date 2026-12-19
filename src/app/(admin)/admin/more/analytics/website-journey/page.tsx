@@ -101,6 +101,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
         {gate(products,bars(rows),metric!=="purchased_units" || attributed)}</div>;
     })}</div>;
   }
+  const prefix = locale === "sw" ? "/sw" : "";
   const dates = new URLSearchParams(overviewHref(range,locale).split("?")[1]);
   return <div lang={locale} className={styles.dashboard}>
     <header className={styles.header}>
@@ -142,16 +143,18 @@ export default async function WebsiteJourney({searchParams}: Props) {
     </div>),"funnel")}
     {panel(t.pages,gate(pages,pages && bars(pages.pages.map(row=>({
       label:row.locale.toUpperCase()+" · "+row.path,value:row.sessions,
+      href:/^\/[a-z0-9/-]*$/.test(row.path) && !row.path.startsWith("//")
+        ? (row.locale === "sw" ? "/sw" : "") + row.path : undefined,
     })))))}
     <div className={css.grid}>
       {panel(t.searches,gate(searches,searches && <>
         <p>{t.total} · {count(searches.total)} · {t.unlabelled} · {count(searches.unlabelled)}</p>
-        {searches.top.length || !searches.total ? bars(searches.top.map(row=>({label:row.query,value:row.searches}))) : null}
+        {searches.top.length || !searches.total ? bars(searches.top.map(row=>({label:row.query,value:row.searches,href:prefix+"/shop?q="+encodeURIComponent(row.query)}))) : null}
       </>))}
       {panel(t.misses,gate(searches,searches && <>
         <p>{t.total} · {count(searches.zero_total)}</p>
         {searches.zero_results.length || !searches.zero_total
-          ? bars(searches.zero_results.map(row=>({label:row.query,value:row.searches}))) : null}
+          ? bars(searches.zero_results.map(row=>({label:row.query,value:row.searches,href:prefix+"/shop?q="+encodeURIComponent(row.query)}))) : null}
       </>))}
     </div>
     {panel(t.products,rankings("products"))}

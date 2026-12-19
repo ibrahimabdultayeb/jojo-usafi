@@ -41,10 +41,10 @@ export function coverage(meta: Coverage, from: string, to: string) {
   const before = Math.min(end, Math.max(start, available));
   const until = Math.max(before, Math.min(end, last));
   return {
-    state: state as "partial" | "expired" | "covered" | "untracked", observed: state === "covered" || state === "partial",
+    state, observed: state === "covered" || state === "partial",
     since: available === Infinity ? null : new Date(available),
     spans: [before - start, until - before, end - until],
-  };
+  } as const;
 }
 
 export function salesFor(role: Role, period: Traffic["current"]) {
