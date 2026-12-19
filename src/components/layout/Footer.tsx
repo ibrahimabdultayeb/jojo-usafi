@@ -3,6 +3,7 @@ import { getSiteContent } from "@/lib/site-content";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
 import Link from "@/components/ui/LoadingLink";
 import { getContact } from "@/lib/contact";
+import { getSiteLogo } from "@/lib/site-logo";
 import { SocialLinks } from "./SocialLinks";
 import { Logo } from "./Logo";
 import { MotionPreference } from "./ShowroomMotion";
@@ -15,7 +16,7 @@ export async function Footer({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const copy = showroomCopy(locale);
   const { categories, brands, products } = await getCatalogue();
-  const [content, contactInfo] = await Promise.all([getSiteContent(locale), getContact()]);
+  const [content, contactInfo, logo] = await Promise.all([getSiteContent(locale), getContact(), getSiteLogo()]);
   const kitchen = hasKitchenCollection({ products, brands });
   const home = localePath(locale, "/");
   const shop = localePath(locale, "/shop");
@@ -33,7 +34,7 @@ export async function Footer({ locale }: { locale: Locale }) {
     <footer className="showroom-footer">
       <div className="showroom-wrap showroom-footer-grid">
         <div className="showroom-footer-brand">
-          <Logo compact />
+          <Logo compact logo={logo} />
           <p>{fill(t.footer.blurb, { area: t.serviceArea })}</p>
         </div>
         <div>

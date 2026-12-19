@@ -1709,6 +1709,30 @@ export type Database = {
           },
         ]
       }
+      site_content_drafts: {
+        Row: {
+          content: Json
+          edited_at: string
+          edited_by: string | null
+          edited_by_label: string | null
+          id: boolean
+        }
+        Insert: {
+          content: Json
+          edited_at?: string
+          edited_by?: string | null
+          edited_by_label?: string | null
+          id?: boolean
+        }
+        Update: {
+          content?: Json
+          edited_at?: string
+          edited_by?: string | null
+          edited_by_label?: string | null
+          id?: boolean
+        }
+        Relationships: []
+      }
       suppliers: {
         Row: {
           active: boolean
@@ -2189,6 +2213,23 @@ export type Database = {
       }
     }
     Functions: {
+      // ADM-WEBSITE authored from the pending migration; regenerate after Lead applies.
+      jojo_save_website_draft: {
+        Args: { p_content: Json; p_version: string | null }
+        Returns: string | null
+      }
+      jojo_discard_website_draft: {
+        Args: { p_version: string }
+        Returns: boolean
+      }
+      jojo_publish_website_draft: {
+        Args: { p_version: string }
+        Returns: string[] | null
+      }
+      jojo_set_shop_logo: {
+        Args: { p_media_id: string | null }
+        Returns: string
+      }
       jojo_analytics_overview: {
         Args: {
           p_category?: string

@@ -187,6 +187,7 @@ describe.each(["en", "sw"] as const)("footer labels and Owner ordering %s", loca
       ...common,
       "./Logo": { Logo: () => null },
       "@/lib/contact": { getContact: async () => ({ socials: {} }) },
+      "@/lib/site-logo": { getSiteLogo: async () => null },
       "./SocialLinks": { SocialLinks: () => null },
       "./ShowroomMotion": { MotionPreference: () => null },
       "@/lib/i18n": { fill, getDictionary, localePath },

@@ -4,6 +4,7 @@ import ts from "typescript";
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import type { WebsiteContent } from "@/lib/admin/settings";
+import * as websiteDraft from "@/lib/admin/website-draft";
 
 type ToggleProps = { label: string; hint: string; checked: boolean };
 function toggles(overrides: Partial<WebsiteContent> = {}) {
@@ -17,8 +18,13 @@ function toggles(overrides: Partial<WebsiteContent> = {}) {
     "../AdminState": { AdminNotice: Container },
     "@/components/ui/Icon": { Icon: () => null },
     "@/lib/admin/permissions": { can: () => true },
-    "@/lib/admin/owner-actions": { saveWebsiteAction: () => { throw new Error("No writes permitted in render test"); } },
-    "@/components/admin/ui": { Card: Container, Field: Container, SaveState: () => null, SectionTitle: Container,
+    "@/lib/admin/website-actions": {
+      saveWebsiteDraftAction: () => { throw new Error("No writes permitted in render test"); },
+      publishWebsiteAction: () => { throw new Error("No writes permitted in render test"); },
+      discardWebsiteDraftAction: () => { throw new Error("No writes permitted in render test"); },
+    },
+    "@/lib/admin/website-draft": websiteDraft,
+    "@/components/admin/ui": { Badge: Container, Button: Container, Sheet: Container, Card: Container, Field: Container, SaveState: () => null, SectionTitle: Container,
       Toggle: (props: ToggleProps) => { captured.push(props); return null; }, inputClass: "" },
   };
   const code=ts.transpileModule(readFileSync("src/components/admin/website/WebsiteSettings.tsx","utf8"),{compilerOptions:{jsx:ts.JsxEmit.React,module:ts.ModuleKind.CommonJS,esModuleInterop:false}}).outputText;

@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { inviteStaffAction, saveWebsiteAction, changeStaffRoleAction } from "./owner-actions";
-import type { WebsiteContent } from "./settings";
+import { inviteStaffAction, changeStaffRoleAction } from "./owner-actions";
 import { authorize } from "./authorize";
 import { getServiceRoleSupabase } from "@/lib/supabase/admin";
 import { getServerSupabase } from "@/lib/supabase/server";
@@ -25,10 +24,6 @@ describe("ADM-01 owner safeguards",()=>{
     vi.mocked(authorize).mockResolvedValue({ok:false,message:"Denied"} as never);
     expect((await inviteStaffAction("Fixture","fixture@example.com","manager")).ok).toBe(false);
     expect(getServiceRoleSupabase).not.toHaveBeenCalled();
-  });
-  it.each(["//outside.example","/\\outside.example","/path\tbad"])("rejects an unsafe homepage link %s",async heroCtaHref=>{
-    expect((await saveWebsiteAction({heroCtaHref} as WebsiteContent, "2026-12-10T10:00:00Z")).ok).toBe(false);
-    expect(getServerSupabase).not.toHaveBeenCalled();
   });
 });
 

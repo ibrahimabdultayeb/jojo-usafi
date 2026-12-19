@@ -730,4 +730,10 @@ export const sw: Dictionary = {
   },
 
   skipToContent: "Rukia kwenda kwenye maudhui",
+  websitePreview: {
+    label: "Hakiki — bado haijachapishwa",
+    withDraft: "Unaona mabadiliko ambayo hayajachapishwa. Wateja hawawezi kuyaona.",
+    noDraft: "Hakuna mabadiliko ambayo hayajachapishwa, kwa hiyo hii ndiyo ya moja kwa moja.",
+    exit: "Rudi kwenye ukurasa wa Tovuti",
+  },
 };
