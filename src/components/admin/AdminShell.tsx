@@ -1,8 +1,10 @@
 "use client";
 
+import { getDictionary } from "@/lib/i18n";
+import { adminTitle } from "@/lib/admin/page-title";
 import Image from "next/image";
 import Link from "@/components/ui/LoadingLink";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { createContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -18,19 +20,19 @@ interface NavItem { href: string; label: string; icon: IconName; capability?: Ca
 const OPERATIONS: NavItem[] = [
   { href: "/admin", label: "Overview", icon: "dashboard" },
   { href: "/admin/orders", label: "Orders", icon: "bag", capability: "orders.view" },
-  { href: "/admin/order-issues", label: "Order issues", icon: "message", capability: "orders.view" },
+  { href: "/admin/order-issues", label: "Order Issues", icon: "message", capability: "orders.view" },
   { href: "/admin/products", label: "Products", icon: "package", capability: "products.view" },
   { href: "/admin/inventory", label: "Inventory", icon: "store", capability: "products.view" },
   { href: "/admin/customers", label: "Customers", icon: "users", capability: "customers.view" },
   { href: "/admin/more/analytics", label: "Reports", icon: "chart", capability: "analytics.view" },
 ];
 const MANAGEMENT: NavItem[] = [
-  { href: "/admin/more/delivery-zones", label: "Delivery zones", icon: "mapPin", capability: "delivery.manage" },
-  { href: "/admin/more/catalogue-sync", label: "Catalogue sync", icon: "sync", capability: "catalogue.sync" },
-  { href: "/admin/more/media", label: "Media library", icon: "image", capability: "products.view" },
-  { href: "/admin/more/staff", label: "Team & permissions", icon: "shield", capability: "staff.manage" },
-  { href: "/admin/more/settings", label: "Store settings", icon: "settings", capability: "settings.socials" },
-  { href: "/admin/more/activity", label: "Activity log", icon: "clock", capability: "orders.view" },
+  { href: "/admin/more/delivery-zones", label: "Delivery Zones", icon: "mapPin", capability: "delivery.manage" },
+  { href: "/admin/more/catalogue-sync", label: "Catalogue Sync", icon: "sync", capability: "catalogue.sync" },
+  { href: "/admin/more/media", label: "Media Library", icon: "image", capability: "products.view" },
+  { href: "/admin/more/staff", label: "Team & Permissions", icon: "shield", capability: "staff.manage" },
+  { href: "/admin/more/settings", label: "Store Settings", icon: "settings", capability: "settings.socials" },
+  { href: "/admin/more/activity", label: "Activity Log", icon: "clock", capability: "orders.view" },
   { href: "/admin/more/website", label: "Website", icon: "house", capability: "website.manage" },
 ];
 const BARE_ROUTES = ["/admin/sign-in", "/admin/setup", "/admin/forgot-password", "/admin/set-password"];
@@ -73,7 +75,11 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
     {label:"Management",items:MANAGEMENT},
   ].map(section => ({...section,items:section.items.filter(item => !item.capability || can(role,item.capability)).map(item => ({...item,count:item.href === "/admin/orders" ? newOrders : item.href === "/admin/order-issues" ? openIssues : undefined}))})).filter(section => section.items.length), [role,newOrders,openIssues]);
   const mobile = [...allowed(OPERATIONS).filter(item => !["/admin/order-issues", "/admin/inventory", "/admin/more/analytics"].includes(item.href)), {href:"/admin/more",label:"More",icon:"menu" as const}];
-  const title = [...OPERATIONS, ...MANAGEMENT].filter(item => isActive(pathname, item.href)).at(-1)?.label ?? "More";
+  const sw = useSearchParams().get("lang") === "sw";
+  const section = [...OPERATIONS, ...MANAGEMENT].filter(item => isActive(pathname, item.href)).at(-1);
+  const title = pathname === "/admin/products/cost-prices" ? adminTitle(getDictionary(sw ? "sw" : "en").adminCosts.bulk)
+    : pathname.startsWith("/admin/products/") ? (sw ? "Hariri Bidhaa" : "Edit Product")
+    : adminTitle(section?.label ?? "More");
   const toggleSidebar = () => {
     const next = !collapsed;
     setCollapsed(next);
@@ -85,8 +91,8 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
     <a className="admin-skip" href="#admin-content">Skip to content</a>
     <aside className="admin-sidebar" aria-label="Workspace sidebar">
       <div className="admin-sidebar-top">
-        <Link href="/admin" className="admin-brand" aria-label="Jojo Usafi Staff workspace"><Image src="/showroom/jojo-usafi.webp" alt="" width={40} height={40}/><span><strong>JOJO <b>USAFI</b></strong>{" "}<small>STAFF WORKSPACE</small></span></Link>
         <button type="button" className="admin-sidebar-toggle" onClick={toggleSidebar} aria-expanded={!collapsed} aria-controls="admin-sidebar-navigation" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"}><Icon name={collapsed ? "panelExpand" : "panelCollapse"}/></button>
+        <Link href="/admin" className="admin-brand" aria-label="Jojo Usafi Staff workspace"><Image src="/showroom/jojo-usafi.webp" alt="" width={40} height={40}/><span><strong>JOJO <b>USAFI</b></strong>{" "}<small>STAFF WORKSPACE</small></span></Link>
       </div>
       <nav id="admin-sidebar-navigation" aria-label="Admin navigation" className="admin-sidebar-nav">
         <div className="admin-expanded-navigation">{overview}<BranchedMenu sections={sections} pathname={pathname}/></div>
@@ -95,7 +101,7 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
       {staff && <div className="admin-staff"><Link href="/admin/more" className="admin-staff-profile" title={`${staff.name} · ${ROLE_LABELS[staff.role]}`} aria-label={`${initialsOf(staff.name)} ${staff.name} ${ROLE_LABELS[staff.role]} account`}><span className="admin-avatar">{initialsOf(staff.name)}</span>{" "}<span className="admin-staff-details"><strong>{staff.name}</strong>{" "}<small>{ROLE_LABELS[staff.role]}</small></span></Link><form action={signOutAction}><SignOutButton/></form></div>}
     </aside>
     <div className="admin-main-column">
-      <header className="admin-desktop-header"><nav aria-label="Breadcrumb"><span>Workspace</span><Icon name="chevronRight"/><strong>{title}</strong></nav><Link href="/" className="admin-store-link"><Icon name="store"/>View store</Link></header>
+      <header className="admin-desktop-header"><nav aria-label="Breadcrumb"><span>Workspace</span><Icon name="chevronRight"/><strong aria-current="page">{title}</strong></nav><Link href="/" className="admin-store-link"><Icon name="store"/>View store</Link></header>
       <header className="admin-mobile-header"><button className="admin-mobile-menu" type="button" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><Icon name="menu"/></button><strong>{title}</strong>{staff && <Link href="/admin/more" className="admin-avatar" aria-label={`${initialsOf(staff.name)} ${staff.name} ${ROLE_LABELS[staff.role]} account`}>{initialsOf(staff.name)}</Link>}</header>
       <main id="admin-content" className="admin-content" aria-busy={navigation?.pending || undefined}><div className="admin-route-content" inert={navigation?.pending || undefined}><AdminRoleContext.Provider value={role}>{children}</AdminRoleContext.Provider></div></main>
     </div>
@@ -107,5 +113,5 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
   </div>;
 }
 export function AdminPage({title,subtitle,back,action,children}: {title:string;subtitle?:string;back?:{href:string;label:string};action?:ReactNode;children:ReactNode}) {
-  return <div className="admin-page">{back && <Link href={back.href} className="admin-back"><Icon name="arrowLeft"/>{back.label}</Link>}<div className="admin-page-header"><div><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</div>{action}</div>{children}</div>;
+  return <div className="admin-page">{back && <Link href={back.href} className="admin-back"><Icon name="arrowLeft"/>{back.label}</Link>}<div className="admin-page-header"><div><h1>{adminTitle(title)}</h1>{subtitle && <p>{subtitle}</p>}</div>{action}</div>{children}</div>;
 }

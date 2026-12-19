@@ -23,3 +23,5 @@
 @keyframes gs-close { to { opacity:0; transform:scale(.97); } }
 @keyframes gs-swap { from { opacity:.6; } to { opacity:1; } }
 @media(prefers-reduced-motion:reduce) { .glide-select__menu,.glide-select__label { animation:none; } .glide-select__menu[data-state=closing] { opacity:0; } .glide-select__pill,.glide-select__chevron { transition:none; } }
+
+[data-showroom-reduced] :is(.glide-select__menu,.glide-select__label,.glide-select__pill,.glide-select__chevron) { animation:none; transition:none; }

@@ -1,4 +1,7 @@
+import { StarBorder } from "@/components/ui/StarBorder";
 import { getSiteContent } from "@/lib/site-content";
+import { SearchMeasured } from "@/lib/analytics/StorefrontEvents";
+import { searchLabel } from "@/lib/analytics/search";
 import { categoryBlurb, categoryLabel } from "@/lib/catalogue/category-labels";
 import Link from "@/components/ui/LoadingLink";
 import { Suspense } from "react";
@@ -57,6 +60,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
 
   return (
     <div className="shell py-8 md:py-12">
+      {query && <SearchMeasured key={query} term={searchLabel(query)} results={list.length} />}
       <nav
         aria-label={t.a11y.breadcrumb}
         className="mb-5 flex items-center gap-1.5 text-xs font-bold text-slate-600"
@@ -84,7 +88,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
       </header>
 
       <Suspense fallback={<div className="mb-8 h-24 border-y border-slate-100" />}>
-        <ShopControls categoryOrder={content.categoryOrder} categories={categories} activeCategory={categorySlug} activeBrand={brandSlug} kitchen={kitchen} kitchenAvailable={hasKitchenCollection({ products: allProducts, brands })} activeSort={sort} />
+        <ShopControls categoryOrder={content.categoryOrder} categories={categories} activeCategory={categorySlug} activeBrand={brandSlug} brandName={brand?.name}kitchen={kitchen} kitchenAvailable={hasKitchenCollection({ products: allProducts, brands })} activeSort={sort} />
       </Suspense>
 
       {query && (
@@ -116,12 +120,12 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
             <p className="font-display text-lg font-bold text-slate-900">{t.shop.emptyTitle}</p>
             <p className="mt-1 max-w-sm text-sm font-medium text-slate-500">{t.shop.emptyBody}</p>
           </div>
-          <Link
+          <StarBorder as={Link}
             href={shop}
             className="flex min-h-12 items-center rounded-full bg-slate-900 px-6 font-display text-sm font-bold text-white transition-colors hover:bg-brand-600"
           >
             {t.shop.emptyCta}
-          </Link>
+          </StarBorder>
         </div>
       )}
     </div>

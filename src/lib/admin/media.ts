@@ -81,7 +81,7 @@ const startsWith = (bytes: Uint8Array, signature: number[], at = 0) =>
   signature.every((byte, index) => bytes[at + index] === byte);
 
 /** PNG: an 8-byte signature, then an IHDR chunk carrying two big-endian sizes. */
-function readPng(bytes: Uint8Array): { width: number; height: number } | null {
+export function readPng(bytes: Uint8Array): { width: number; height: number } | null {
   if (!startsWith(bytes, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return null;
   if (bytes.length < 24) return null;
   // Bytes 12-15 are the chunk type; it must be IHDR for the sizes to be there.
@@ -140,7 +140,7 @@ function readJpeg(bytes: Uint8Array): { width: number; height: number } | null {
  * VP8L — lossless, 14 bits each packed into a little-endian word
  * VP8X — extended, 24-bit sizes minus one
  */
-function readWebp(bytes: Uint8Array): { width: number; height: number } | null {
+export function readWebp(bytes: Uint8Array): { width: number; height: number } | null {
   if (!startsWith(bytes, [0x52, 0x49, 0x46, 0x46])) return null; // RIFF
   if (!startsWith(bytes, [0x57, 0x45, 0x42, 0x50], 8)) return null; // WEBP
   if (bytes.length < 30) return null;

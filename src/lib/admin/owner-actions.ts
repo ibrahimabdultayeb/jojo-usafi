@@ -7,7 +7,7 @@ import { getServerSupabase } from "@/lib/supabase/server";
 import { platforms, validSocial, type SocialLinks } from "@/lib/socials";
 import { site } from "@/lib/site";
 import type { Role } from "./permissions";
-import type { BusinessSettings, ReservationSettings, WebsiteContent } from "./settings";
+import type { BusinessSettings, ReservationSettings } from "./settings";
 
 /**
  * The things only an Owner does: staff, the shop's own details, and the words
@@ -200,76 +200,8 @@ export async function setStaffActiveAction(staffId: string, active: boolean): Pr
 
 /* --------------------------------------------------------------- settings */
 
-export async function saveWebsiteAction(content: WebsiteContent, expectedUpdatedAt?: string): Promise<ActionResult> {
-  const auth = await authorize("website.manage");
-  if (!auth.ok) return failed(auth.message);
-  if (!expectedUpdatedAt) return failed("Reload these settings before saving.");
-
-  const clean = (value: string | null) => {
-    const trimmed = (value ?? "").trim();
-    return trimmed === "" ? null : trimmed;
-  };
-
-  const href = clean(content.heroCtaHref);
-  if (href && (!href.startsWith("/") || href.startsWith("//") || href.includes("\\") || /[\r\n\t]/.test(href))) {
-    return failed("The button link has to be a page on this website, starting with /.");
-  }
-
-  const supabase = await getServerSupabase();
-  const { data: rows, error } = await supabase
-    .from("shop_settings")
-    .update({
-      announcement_en: clean(content.announcementEn),
-      announcement_sw: clean(content.announcementSw),
-      show_announcement: content.showAnnouncement,
-      hero_heading_en: clean(content.heroHeadingEn),
-      hero_heading_sw: clean(content.heroHeadingSw),
-      hero_sub_en: clean(content.heroSubEn),
-      hero_sub_sw: clean(content.heroSubSw),
-      hero_cta_label_en: clean(content.heroCtaLabelEn),
-      hero_cta_label_sw: clean(content.heroCtaLabelSw),
-      hero_cta_href: href,
-      promo_banner_en: clean(content.promoBannerEn),
-      promo_banner_sw: clean(content.promoBannerSw),
-      promo_banner_visible: content.promoBannerVisible,
-      show_categories: content.showCategories,
-      show_best_sellers: content.showBestSellers,
-      show_featured: content.showFeatured,
-      show_category_grids: content.showCategoryGrids,
-      show_trust: content.showTrust,
-      show_delivery_banner: content.showDeliveryBanner,
-      show_brands: content.showBrands,
-      show_how_it_works: content.showHowItWorks,
-    })
-    .eq("id", true)
-    .eq("updated_at", expectedUpdatedAt)
-    .select("id, updated_at");
-
-  if (error) return failed(`It could not be saved: ${error.message}`);
-
-  /*
-   * A REFUSED WRITE IS NOT AN ERROR, AND THAT IS THE TRAP.
-   *
-   * `shop_settings` admits only an Owner. A Manager passes the grant, is stopped
-   * by the policy, and PostgREST reports that as an update which matched no rows
-   * — `error` is null. Without this check the screen said "Saved. The website is
-   * updated." to somebody whose change never happened.
-   *
-   * `changeStaffRoleAction` has always counted rows for exactly this reason;
-   * these two did not.
-   */
-  if (!rows || rows.length === 0) {
-    return failed("Someone else changed this — reload to see their changes. Your access may also have changed.");
-  }
-
-  // The storefront reads these, and a homepage that is a few minutes behind the
-  // person who just edited it reads as broken.
-  revalidateTag("catalogue");
-  revalidatePath("/", "layout");
-  revalidatePath("/admin/more/website");
-
-  return { ok: true, message: "Saved. The website is updated.", updatedAt: rows[0].updated_at };
-}
+// The Website page's words and switches are no longer saved here: they go
+// through a draft and an explicit publish in ./website-actions.ts.
 
 export async function saveBusinessAction(
   business: BusinessSettings,

@@ -4,12 +4,12 @@ import { ShopSettingsEditor } from "@/components/admin/settings/ShopSettingsEdit
 import { getShopSettings, launchGaps } from "@/lib/admin/settings";
 import { currentStaff } from "@/lib/admin/authorize";
 
-export const metadata = { title: "Settings" };
+export const metadata = { title: "Store Settings" };
 
 export default function AdminSettingsPage() {
   return (
     <AdminPage
-      title="Settings"
+      title="Store Settings"
       subtitle="The shop's own details, and how long an order holds stock."
       back={{ href: "/admin/more", label: "More" }}
     >

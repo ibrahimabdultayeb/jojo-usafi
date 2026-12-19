@@ -116,7 +116,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .rubber-segment__item {
-    transition: opacity 160ms ease;
+    transition: none;
   }
 }
 
@@ -125,3 +125,5 @@
 .rubber-segment__item { font-weight:650; }
 .rubber-segment__item > .filter-count { font-size:11px; font-variant-numeric:tabular-nums; opacity:.75; }
 .rubber-segment[data-draggable] { touch-action:pan-y; }
+
+.rubber-segment[data-reduced] .rubber-segment__item { transition:none; }

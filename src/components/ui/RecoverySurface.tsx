@@ -1,3 +1,4 @@
+import { StarBorder } from "@/components/ui/StarBorder";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -29,7 +30,7 @@ export function RecoverySurface({ locale, error = false, action }: {
           <h1 id="recovery-title">{error ? t.recovery.title : t.notFound.title}</h1>
           <p className="recovery-body" role={error ? "alert" : undefined}>{error ? t.recovery.body : t.notFound.body}</p>
           <div className="recovery-actions">
-            {action ?? <Link className="recovery-primary" href={path("/shop")}>{t.notFound.cta}<Icon name="arrowRight"/></Link>}
+            {action ?? <StarBorder as={Link} className="recovery-primary" href={path("/shop")}>{t.notFound.cta}<Icon name="arrowRight"/></StarBorder>}
             <Link className="recovery-secondary" href={path("/")}>{t.recovery.home}<Icon name="arrowUpRight"/></Link>
           </div>
           <Link className="recovery-contact" href={path("/contact")}>{t.recovery.contact}<Icon name="arrowUpRight"/></Link>

@@ -15,7 +15,4 @@
 .shop-filter-tabs .filter-tabs-scroll { min-width:0; }
 .filter-tabs-pending { position:absolute; right:0; display:grid; place-items:center; width:16px; color:var(--showroom-blue); }
 .shop-filter-tabs .rubber-segment[aria-disabled=true] { opacity:1; }
-.shop-filter-tabs[aria-busy=true] .rubber-segment__thumb { visibility:hidden; }
-.shop-filter-tabs[aria-busy=true] [aria-checked=true] {
-  color:var(--rs-ink-active); background:var(--rs-thumb); opacity:1;
-}
+.filter-tabs-scroll:focus-within { mask-image:none; }

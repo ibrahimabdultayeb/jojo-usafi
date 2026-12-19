@@ -1,3 +1,4 @@
+import { StarBorder } from "@/components/ui/StarBorder";
 import { orderCategories } from "@/lib/catalogue/category-order";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
 import Image from "next/image";
@@ -94,9 +95,9 @@ export function ShowroomHero({ locale, content, products }: {
             </h1>
             <p className="showroom-hero-lede">{content.heroSub ?? copy.heroBody}</p>
             <div className="showroom-actions">
-              <Link className="showroom-button" href={shopHref}>
+              <StarBorder as={Link} className="showroom-button" href={shopHref}>
                 {content.heroCtaLabel ?? copy.shopAll}<Icon name="arrowRight" />
-              </Link>
+              </StarBorder>
               <Link className="showroom-text-link" href={content.sections.categories ? "#shop-by-need" : shop}>
                 {copy.browseCategories}<Icon name="arrowUpRight" />
               </Link>

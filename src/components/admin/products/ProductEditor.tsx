@@ -1,18 +1,9 @@
 "use client";
 
-import Image from "next/image";
-import { AdminNotice } from "../AdminState";
+import Link from "next/link";
 import { type ReactNode, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Button,
-  Card,
-  Field,
-  SaveState,
-  SectionTitle,
-  Toggle,
-  inputClass,
-} from "@/components/admin/ui";
+import { Button, SaveState, inputClass } from "@/components/admin/ui";
 import { Icon } from "@/components/ui/Icon";
 import { can, type Role } from "@/lib/admin/permissions";
 import {
@@ -22,37 +13,35 @@ import {
   type ActionResult,
   type ProductPatch,
 } from "@/lib/admin/actions";
-
+import { fill, getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { parseStockInput } from "@/lib/domain/inventory";
 import { parseMoneyInput } from "@/lib/domain/money";
 import type { AdminProduct } from "@/lib/admin/model";
+import { EditorCard, EditorField, EditorSwitch, Fold } from "./EditorParts";
+import styles from "./productEditor.module.css";
 
 /**
  * The product editor.
  *
- * The six things an operator changes weekly — price, offer price, stock, show
- * on website, featured, best seller — are the whole first screen. Everything
- * else is behind "More product details", because a shopkeeper editing a price
- * should not have to scroll past a supplier field to find it.
+ * Layout, top to bottom:
+ *   1. a header that says which product this is and what state it is in;
+ *   2. four cards — PHOTO, PRICE, STOCK, WEBSITE VISIBILITY — holding everything
+ *      an operator changes weekly (the photo card is passed in as `photo`);
+ *   3. "More details", folded sections for the rarely-used and read-only things.
  *
- * Stock is changed by *adding* or *counting*, never by typing over a number.
+ * Stock is changed by *receiving* or *counting*, never by typing over a number.
  * Both go through the ledger-backed database functions, so every movement
- * carries who, when, how many and why — and `on_hand` is never overwritten by
- * the screen.
+ * carries who, when, how many and why — `on_hand` is never overwritten here.
  *
- * The SKU is read-only for the same reason it always was: past orders point at
- * it. There is no delete button; a product that is gone is archived.
+ * The SKU is read-only because past orders point at it. There is no delete
+ * button; a product that is gone is archived. The role only decides which
+ * controls are drawn; every write is authorised again on the server.
  */
 
-/** Why a counted number differs from the system's. The database insists on one. */
-const COUNT_REASONS = [
-  "Stock take",
-  "Damaged or expired items removed",
-  "Found extra stock",
-  "Correcting an earlier mistake",
-];
-
-export function ProductEditor({ product, role, receive, costSection }: { product: AdminProduct; role: Role; receive?: boolean; costSection?: ReactNode }) {
+export function ProductEditor({ product, role, receive, photo, costSection, locale = "en" }: {
+  product: AdminProduct; role: Role; receive?: boolean; photo?: ReactNode; costSection?: ReactNode; locale?: Locale;
+}) {
+  const t = getDictionary(locale).adminProduct;
   const router = useRouter();
   const inFlight = useRef(false);
   const version = useRef(product.updatedAt);
@@ -81,6 +70,9 @@ export function ProductEditor({ product, role, receive, costSection }: { product
 
   const offerInvalid = offerPrice !== "" && Number(offerPrice) >= Number(price);
 
+  /** Why a counted number differs from the system's. The database insists on one. */
+  const countReasons = [t.reasonStockTake, t.reasonDamaged, t.reasonExtra, t.reasonMistake];
+
   /**
    * One shape for every write: ask the server, show what it said, and refresh
    * so the numbers on screen come back from the database rather than from the
@@ -96,7 +88,7 @@ export function ProductEditor({ product, role, receive, costSection }: { product
       let result;
       try { result = await operation(); } catch {
         setSave("failed");
-        setProblem("Could not save the change. Check your connection and try again.");
+        setProblem(t.saveFailed);
         inFlight.current = false;
         return;
       }
@@ -115,25 +107,25 @@ export function ProductEditor({ product, role, receive, costSection }: { product
   }
 
   /**
-   * Everything on the everyday card is saved as one patch. The alternative —
-   * a save per field — could leave a price written and a visibility toggle not,
-   * which is exactly the half-applied state the operator cannot see.
+   * Price, offer, visibility and badges are saved as one patch. The alternative
+   * — a save per field — could leave a price written and a visibility toggle
+   * not, which is exactly the half-applied state the operator cannot see.
    */
   function saveEveryday(overrides: Partial<ProductPatch> = {}) {
     if (offerInvalid) {
       setSave("failed");
-      setProblem("The offer price must be lower than the price.");
+      setProblem(t.offerInvalid);
       return;
     }
     const parsedPrice = parseMoneyInput(price);
     const parsedOffer = offerPrice.trim() === "" ? { ok: true as const, value: null } : parseMoneyInput(offerPrice);
     if (!parsedPrice.ok || !parsedOffer.ok) {
       setSave("failed");
-      setProblem(!parsedPrice.ok ? parsedPrice.reason : !parsedOffer.ok ? parsedOffer.reason : "Check the price.");
+      setProblem(!parsedPrice.ok ? parsedPrice.reason : !parsedOffer.ok ? parsedOffer.reason : t.checkPrice);
       return;
     }
     if (parsedOffer.value !== null && parsedOffer.value >= parsedPrice.value) {
-      setSave("failed"); setProblem("The offer price must be lower than the price."); return;
+      setSave("failed"); setProblem(t.offerInvalid); return;
     }
     const patch: ProductPatch = {
       priceTzs: parsedPrice.value,
@@ -154,11 +146,11 @@ export function ProductEditor({ product, role, receive, costSection }: { product
   function applyStock() {
     const parsed = parseStockInput(stockAmount, stockMode);
     if (!parsed.ok) { setProblem(parsed.reason); setSave("failed"); return; }
-    if (stockMode === "count" && !countReason) { setProblem("Choose a reason for the count."); return; }
+    if (stockMode === "count" && !countReason) { setProblem(t.chooseReason); return; }
     const n = parsed.value;
 
     if (stockMode === "add") {
-      run(() => addStockAction(product.id, n, stockNote.trim() || "Added in the dashboard"), reset);
+      run(() => addStockAction(product.id, n, stockNote.trim() || t.receivedDefault), reset);
     } else {
       const reason = [countReason, stockNote.trim()].filter(Boolean).join(" — ");
       run(() => countStockAction(product.id, n, reason), reset);
@@ -175,133 +167,114 @@ export function ProductEditor({ product, role, receive, costSection }: { product
   const stockEntry = parseStockInput(stockAmount, stockMode);
   const canApplyStock = stockEntry.ok && !pending && (stockMode === "add" || countReason !== "");
 
+  const live = product.visible && product.lifecycle === "active" && !product.missingImage;
+  const outOfStock = product.available <= 0;
+  const lowStock = !outOfStock && product.available <= product.lowStockThreshold;
+  const statusLabel = product.lifecycle === "active" ? t.statusActive : product.lifecycle === "archived" ? t.statusArchived : product.lifecycle;
+  const notSet = t.notSet;
+
   return (
-    <>
-      {/* Identity */}
-      <Card className="mb-5 flex items-center gap-4 p-4">
-        <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-white ring-1 ring-slate-200">
-          {product.image ? (
-            <Image
-              src={product.image.src}
-              alt={product.name}
-              fill
-              sizes="80px"
-              className="object-contain"
-            />
+    <div className={styles.page} lang={locale}>
+      {/* 1 — Header: which product, and what state it is in */}
+      <header className={styles.header}>
+        <div className={styles.identity}>
+          <h2 className={styles.name}>{product.name}</h2>
+          <p className={styles.meta}>
+            <b>{t.sku} {product.sku}</b> · {product.brandName} · {product.packSize}
+          </p>
+          <ul className={styles.chips} aria-label={t.statusActive}>
+            <li className={`${styles.chip} ${product.lifecycle === "active" ? styles.chipGood : styles.chipWarn}`}>{statusLabel}</li>
+            <li className={`${styles.chip} ${product.visible ? styles.chipGood : ""}`}>{product.visible ? t.shown : t.hidden}</li>
+            {product.missingImage && <li className={`${styles.chip} ${styles.chipWarn}`}>{t.noPhoto}</li>}
+            {outOfStock && <li className={`${styles.chip} ${styles.chipBad}`}>{t.outOfStock}</li>}
+            {lowStock && <li className={`${styles.chip} ${styles.chipWarn}`}>{t.lowStock}</li>}
+            {product.suspiciousPrice && <li className={`${styles.chip} ${styles.chipBad}`}>{t.priceUnconfirmed}</li>}
+          </ul>
+        </div>
+        <div className={styles.headerSide}>
+          {live ? (
+            <Link className={styles.viewLink} href={localePath(locale, `/product/${product.slug}`)} target="_blank" rel="noopener noreferrer">
+              <Icon name="arrowUpRight" className="h-4 w-4" />{t.viewOnWebsite}
+            </Link>
           ) : (
-            <span className="flex h-full w-full items-center justify-center text-slate-300">
-              <Icon name="package" className="h-6 w-6" />
-            </span>
+            <span className={styles.muted}>{t.notLive}</span>
           )}
-        </span>
-        <div className="min-w-0">
-          <p className="font-display text-base font-bold text-slate-900">{product.name}</p>
-          <p className="text-sm font-medium text-slate-500">
-            {product.brandName} · {product.packSize}
-          </p>
-          <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-slate-400">
-            <Icon name="shield" className="h-3 w-3" />
-            {product.sku} · cannot be changed
-          </p>
+          <SaveState state={save} />
         </div>
-      </Card>
+      </header>
 
-      {/* Everyday controls */}
-      <SectionTitle action={<SaveState state={save} />}>Everyday settings</SectionTitle>
-      <Card className="mb-5 space-y-4 p-4">
-        {problem && (
-          <AdminNotice>{problem}</AdminNotice>
-        )}
+      {problem && <p role="alert" className={styles.notice}>{problem}</p>}
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Price" hint="What the customer pays.">
-            <div className="relative">
-              <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-sm font-bold text-slate-400">
-                TSh
-              </span>
-              <input
-                value={price}
-                onChange={(e) => setPrice(e.target.value)}
-                onBlur={() => price !== String(product.price) && saveEveryday()}
-                disabled={!editPricing || pending}
-                inputMode="numeric"
-                className={`${inputClass} pl-12 tabular-nums`}
-              />
-            </div>
-          </Field>
+      {/* 2 — The four primary cards */}
+      <div className={styles.grid}>
+        {photo}
 
-          <Field
-            label="Offer price"
-            hint={offerInvalid ? "The offer price must be lower than the price." : "Leave empty for no offer."}
-          >
-            <div className="relative">
-              <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-sm font-bold text-slate-400">
-                TSh
-              </span>
-              <input
-                value={offerPrice}
-                onChange={(e) => setOfferPrice(e.target.value)}
-                onBlur={() =>
-                  offerPrice !== (product.offerPrice ? String(product.offerPrice) : "") && saveEveryday()
-                }
-                disabled={!editPricing || pending}
-                inputMode="numeric"
-                placeholder="—"
-                className={`${inputClass} pl-12 tabular-nums ${offerInvalid ? "border-rose-400" : ""}`}
-              />
-            </div>
-          </Field>
-        </div>
-
-        {/* Stock is an action, not a text box. */}
-        <div id="receive-stock" className="scroll-mt-24 rounded-xl border border-slate-200 p-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-sm font-bold text-slate-900">Available stock</p>
-              <p className="font-display text-2xl font-black text-slate-900 tabular-nums">
-                {product.available}
-              </p>
-              {product.reserved > 0 && (
-                <p className="text-xs font-semibold text-slate-500 tabular-nums">
-                  {product.stock} on the shelf · {product.reserved} set aside for orders
-                </p>
-              )}
-            </div>
-            {editStock && (
-              <div className="flex gap-2">
-                <Button
-                  variant="secondary"
-                  disabled={pending}
-                  onClick={() => {
-                    setStockMode("add");
-                    setStockOpen(true);
-                  }}
-                >
-                  Add stock
-                </Button>
-                <Button
-                  variant="secondary"
-                  disabled={pending}
-                  onClick={() => {
-                    setStockMode("count");
-                    setStockOpen(true);
-                  }}
-                >
-                  Set counted stock
-                </Button>
+        <EditorCard id="price" title={t.priceTitle}>
+          <div className={styles.fields}>
+            <EditorField label={t.sellingPrice} hint={t.sellingHint}>
+              <div className={styles.money}>
+                <span className={styles.moneyPrefix}>{t.moneyPrefix}</span>
+                <input
+                  value={price}
+                  onChange={(e) => setPrice(e.target.value)}
+                  onBlur={() => price !== String(product.price) && saveEveryday()}
+                  disabled={!editPricing || pending}
+                  inputMode="numeric"
+                  className={`${inputClass} ${styles.moneyInput}`}
+                />
               </div>
-            )}
+            </EditorField>
+            <EditorField label={t.offerPrice} hint={offerInvalid ? t.offerInvalid : t.offerHint} bad={offerInvalid}>
+              <div className={styles.money}>
+                <span className={styles.moneyPrefix}>{t.moneyPrefix}</span>
+                <input
+                  value={offerPrice}
+                  onChange={(e) => setOfferPrice(e.target.value)}
+                  onBlur={() => offerPrice !== (product.offerPrice ? String(product.offerPrice) : "") && saveEveryday()}
+                  disabled={!editPricing || pending}
+                  inputMode="numeric"
+                  placeholder="—"
+                  aria-invalid={offerInvalid}
+                  className={`${inputClass} ${styles.moneyInput} ${offerInvalid ? styles.invalid : ""}`}
+                />
+              </div>
+            </EditorField>
+          </div>
+          {editPricing && costSection}
+        </EditorCard>
+
+        <EditorCard id="receive-stock" title={t.stockTitle} sub={fill(t.lowAt, { count: product.lowStockThreshold })}>
+          <div className={styles.figures}>
+            <div className={`${styles.figure} ${styles.figureMain}`}>
+              <span className={styles.figureLabel}>{t.available}</span>
+              <span className={styles.figureValue}>{product.available}</span>
+            </div>
+            <div className={styles.figure}>
+              <span className={styles.figureLabel}>{t.onHand}</span>
+              <span className={styles.figureValue}>{product.stock}</span>
+            </div>
+            <div className={styles.figure}>
+              <span className={styles.figureLabel}>{t.reserved}</span>
+              <span className={styles.figureValue}>{product.reserved}</span>
+            </div>
           </div>
 
+          {editStock && (
+            <div className={styles.actions}>
+              <Button variant="secondary" icon="plus" disabled={pending} onClick={() => { setStockMode("add"); setStockOpen(true); }}>
+                {t.receiveStock}
+              </Button>
+              <Button variant="secondary" icon="check" disabled={pending} onClick={() => { setStockMode("count"); setStockOpen(true); }}>
+                {t.countStock}
+              </Button>
+            </div>
+          )}
+
           {stockOpen && (
-            <div className="mt-3 space-y-3 border-t border-slate-100 pt-3">
-              <Field
-                label={stockMode === "add" ? "How many are you adding?" : "How many did you count?"}
-                hint={
-                  stockMode === "add"
-                    ? "This is added to what is already here."
-                    : "Enter the total physically on the shelf, including units reserved for orders. Available stock is recalculated."
-                }
+            <div className={styles.panel}>
+              <EditorField
+                label={stockMode === "add" ? t.receiveAmount : t.countAmount}
+                hint={stockMode === "add" ? t.receiveAmountHint : t.countAmountHint}
               >
                 <input
                   autoFocus
@@ -313,192 +286,147 @@ export function ProductEditor({ product, role, receive, costSection }: { product
                   inputMode="numeric"
                   className={`${inputClass} tabular-nums`}
                 />
-              </Field>
+              </EditorField>
 
-              {stockAmount !== "" && !stockEntry.ok && <p id="stock-entry-feedback" role="status" className="text-sm font-semibold text-rose-700">{stockEntry.reason}</p>}
+              {stockAmount !== "" && !stockEntry.ok && <p id="stock-entry-feedback" role="status" className={styles.hintBad}>{stockEntry.reason}</p>}
 
-              {/*
-                A count has to say why it differs — otherwise a missing item and
-                a mistyped number look identical a month later. Tap, don't type.
-              */}
+              {/* A count has to say why it differs; tap, don't type. */}
               {stockMode === "count" && (
-                <div>
-                  <p className="mb-1.5 text-sm font-bold text-slate-900">Why is it different?</p>
-                  <div className="grid gap-2">
-                    {COUNT_REASONS.map((option) => (
+                <div className={styles.field}>
+                  <p className={styles.label}>{t.countWhy}</p>
+                  <div className={styles.reasons}>
+                    {countReasons.map((option) => (
                       <button
                         key={option}
                         type="button"
                         disabled={pending}
                         onClick={() => setCountReason(option)}
                         aria-pressed={countReason === option}
-                        className={`flex min-h-12 items-center justify-between rounded-xl border-2 px-4 text-left text-sm font-bold transition-colors ${
-                          countReason === option
-                            ? "border-brand-500 bg-brand-50 text-brand-900"
-                            : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                        }`}
+                        className={`${styles.reason} ${countReason === option ? styles.reasonOn : ""}`}
                       >
                         {option}
-                        {countReason === option && <Icon name="check" className="h-4 w-4 text-brand-600" />}
+                        {countReason === option && <Icon name="check" className="h-4 w-4" />}
                       </button>
                     ))}
                   </div>
                 </div>
               )}
 
-              <Field
-                label={stockMode === "add" ? "Delivery note or invoice number" : "Anything to add?"}
-                hint="Optional. Kept with the stock record."
-              >
+              <EditorField label={stockMode === "add" ? t.receiveNote : t.countNote} hint={t.noteHint}>
                 <input
                   disabled={pending}
                   value={stockNote}
                   onChange={(e) => setStockNote(e.target.value)}
                   className={inputClass}
-                  placeholder={stockMode === "add" ? "e.g. INV-4821" : "e.g. two bottles leaked"}
+                  placeholder={stockMode === "add" ? t.receivePlaceholder : t.countPlaceholder}
                 />
-              </Field>
+              </EditorField>
 
-              <div className="grid gap-2 sm:grid-cols-2">
-                <Button variant="secondary" disabled={pending} onClick={() => setStockOpen(false)} full>
-                  Cancel
-                </Button>
+              <div className={styles.pair}>
+                <Button variant="secondary" disabled={pending} onClick={() => setStockOpen(false)} full>{t.cancel}</Button>
                 <Button busy={pending && workingKey === "stock"} variant="accent" onClick={applyStock} disabled={!canApplyStock} full>
-                  {stockMode === "add" ? "Add to stock" : "Save count"}
+                  {stockMode === "add" ? t.addToStock : t.saveCount}
                 </Button>
               </div>
             </div>
           )}
-        </div>
+        </EditorCard>
 
-        <div className="grid gap-2">
-          <Toggle
-            label="Show on website"
-            busy={pending && workingKey === "storefrontVisible"}
-            hint={visible ? "Shown when active, in stock and approved for sale." : "Hidden from the shop."}
-            checked={visible}
-            disabled={!editVisibility || pending}
-            onChange={(v) => {
-              saveEveryday({ storefrontVisible: v });
-            }}
-          />
-          <Toggle
-            label="Featured"
-            busy={pending && workingKey === "featured"}
-            hint="Adds a Featured label on the product card. The homepage shelf is chosen separately."
-            checked={featured}
-            disabled={!editVisibility || pending}
-            onChange={(v) => {
-              saveEveryday({ featured: v });
-            }}
-          />
-          <Toggle
-            label="Best seller"
-            busy={pending && workingKey === "bestSeller"}
-            hint="Adds a Best Seller label and lists it first in the shop's default order."
-            checked={bestSeller}
-            disabled={!editVisibility || pending}
-            onChange={(v) => {
-              saveEveryday({ bestSeller: v });
-            }}
-          />
-        </div>
-
-        {/*
-          Only the sync workspace can report whether a Sheet run completed.
-        */}
-        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-xs font-medium text-slate-500">
-          <Icon name="shield" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
-          Saved straight to the shop, and the website updates immediately. Review catalogue sync status and disagreements under More → Catalogue sync.
-        </p>
-      </Card>
-
-      {editPricing && costSection}
-
-      {/* Everything else, folded away */}
-      <details className="group mb-5">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 font-display text-sm font-bold text-slate-700">
-          More product details
-          <Icon name="chevronDown" className="h-4 w-4 transition-transform group-open:rotate-180" />
-        </summary>
-        <Card className="mt-2 space-y-4 p-4">
-          <p className="rounded-xl bg-slate-50 p-3 text-xs font-medium text-slate-500">
-            These fields are read-only here. Edit the Product Master and review the changes in Catalogue sync.
-          </p>
-
-          <Field label="Product name">
-            <input defaultValue={product.name} className={inputClass} readOnly />
-          </Field>
-          <Field label="Description" hint="Descriptions are managed through Catalogue sync; this editor does not load them.">
-            <textarea
-              defaultValue={product.description}
-              rows={3}
-              placeholder="No description yet"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-semibold placeholder:font-medium placeholder:text-slate-400 focus:border-brand-500 focus:outline-none"
-              readOnly
+        <EditorCard id="visibility" title={t.visibilityTitle}>
+          <div className={styles.switches}>
+            <EditorSwitch
+              label={t.showOnWebsite}
+              busy={pending && workingKey === "storefrontVisible"}
+              hint={visible ? t.showOnHint : t.showOffHint}
+              checked={visible}
+              disabled={!editVisibility || pending}
+              onChange={(v) => saveEveryday({ storefrontVisible: v })}
             />
-          </Field>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Brand">
-              <input defaultValue={product.brandName ?? ""} className={inputClass} readOnly />
-            </Field>
-            <Field label="Size">
-              <input defaultValue={product.packSize} className={inputClass} readOnly />
-            </Field>
-            <Field label="Category">
-              <input defaultValue={product.categoryName} className={inputClass} readOnly />
-            </Field>
-            <Field label="Low stock warning at">
-              <input defaultValue={String(product.lowStockThreshold)} className={`${inputClass} tabular-nums`} readOnly />
-            </Field>
+            <EditorSwitch
+              label={t.featured}
+              busy={pending && workingKey === "featured"}
+              hint={t.featuredHint}
+              checked={featured}
+              disabled={!editVisibility || pending}
+              onChange={(v) => saveEveryday({ featured: v })}
+            />
+            <EditorSwitch
+              label={t.bestSeller}
+              busy={pending && workingKey === "bestSeller"}
+              hint={t.bestSellerHint}
+              checked={bestSeller}
+              disabled={!editVisibility || pending}
+              onChange={(v) => saveEveryday({ bestSeller: v })}
+            />
           </div>
-          <Field label="SKU" locked hint="The SKU never changes once a product has been ordered.">
-            <input defaultValue={product.sku} className={inputClass} readOnly disabled />
-          </Field>
-          <Field label="Web address" hint="Used in the product link customers share.">
-            <input defaultValue={`/product/${product.slug}`} className={inputClass} readOnly />
-          </Field>
-        </Card>
-      </details>
+          <p className={styles.hint}>{t.saveStatus}</p>
+        </EditorCard>
+      </div>
 
-      {/* No delete: products are archived, never destroyed. */}
-      <Card className="p-4">
-        <p className="text-sm font-bold text-slate-900">Retiring a product</p>
-        <p className="mt-1 text-sm font-medium text-slate-500">
-          Products are never deleted, because past orders refer to them. Switch off{" "}
-          <span className="font-bold text-slate-700">Show on website</span> to take one off the shop,
-          or archive it when it is gone for good.
-        </p>
-        <div className="mt-3">
-          {lifecycle === "archived" ? (
-            <Button
-              variant="secondary"
-              icon="package"
-              busy={pending && workingKey === "lifecycle"}
-              disabled={!editVisibility || pending}
-              onClick={() => {
-                saveEveryday({ lifecycle: "active" });
-              }}
-            >
-              Bring back from the archive
-            </Button>
-          ) : (
-            <Button
-              variant="secondary"
-              icon="package"
-              busy={pending && workingKey === "lifecycle"}
-              disabled={!editVisibility || pending}
-              onClick={() => {
+      {/* 3 — Less-used details, folded but one click away */}
+      <section className={styles.more} aria-labelledby="more-details-title">
+        <div className={styles.moreHead}>
+          <h2 id="more-details-title" className={styles.cardTitle}>{t.moreTitle}</h2>
+          <p className={styles.cardSub}>{t.moreIntro}</p>
+        </div>
+
+        <Fold title={t.descriptionTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+          <EditorField label={t.descriptionTitle} hint={t.descriptionHint}>
+            <textarea className={styles.textarea} defaultValue={product.description} rows={4} placeholder={t.descriptionNone} readOnly />
+          </EditorField>
+        </Fold>
+
+        <Fold title={t.detailsTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+          <p className={styles.hint}>{t.detailsHint}</p>
+          <div className={styles.twoCol}>
+            <EditorField label={t.name}><input defaultValue={product.name} className={inputClass} readOnly /></EditorField>
+            <EditorField label={t.category}><input defaultValue={product.categoryName} className={inputClass} readOnly /></EditorField>
+            <EditorField label={t.brand}><input defaultValue={product.brandName ?? ""} className={inputClass} readOnly /></EditorField>
+            <EditorField label={t.size}><input defaultValue={product.packSize} className={inputClass} readOnly /></EditorField>
+            <EditorField label={t.lowThreshold}><input defaultValue={String(product.lowStockThreshold)} className={`${inputClass} tabular-nums`} readOnly /></EditorField>
+          </div>
+        </Fold>
+
+        <Fold title={t.identifiersTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+          <p className={styles.hint}>{t.identifiersHint}</p>
+          <div className={styles.twoCol}>
+            <EditorField label={t.sku}><input defaultValue={product.sku} className={inputClass} readOnly disabled /></EditorField>
+            <EditorField label={t.webAddress}><input defaultValue={`/product/${product.slug}`} className={inputClass} readOnly /></EditorField>
+            <EditorField label={t.barcode}><input defaultValue={product.ean ?? notSet} className={inputClass} readOnly /></EditorField>
+            <EditorField label={t.carton}><input defaultValue={product.itf14 ?? notSet} className={inputClass} readOnly /></EditorField>
+          </div>
+        </Fold>
+
+        <Fold title={t.syncTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+          <p className={styles.hint}>{t.syncText}</p>
+          <Link className={styles.textLink} href="/admin/more/catalogue-sync">{t.syncLink}</Link>
+        </Fold>
+
+        <Fold title={t.historyTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+          <p className={styles.hint}>{t.historyText}</p>
+          <Link className={styles.textLink} href="/admin/more/activity">{t.historyLink}</Link>
+        </Fold>
+
+        {/* No delete: products are archived, never destroyed. */}
+        <Fold title={t.retireTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+          <p className={styles.hint}>{t.retireText}</p>
+          <div className={styles.actions}>
+            {lifecycle === "archived" ? (
+              <Button variant="secondary" icon="package" busy={pending && workingKey === "lifecycle"} disabled={!editVisibility || pending}
+                onClick={() => saveEveryday({ lifecycle: "active" })}>
+                {t.unarchive}
+              </Button>
+            ) : (
+              <Button variant="secondary" icon="package" busy={pending && workingKey === "lifecycle"} disabled={!editVisibility || pending}
                 // Archiving also takes it off the shop: an archived product that
                 // is still buyable is a contradiction the customer would find.
-                saveEveryday({ lifecycle: "archived", storefrontVisible: false });
-              }}
-            >
-              Archive product
-            </Button>
-          )}
-        </div>
-      </Card>
-    </>
+                onClick={() => saveEveryday({ lifecycle: "archived", storefrontVisible: false })}>
+                {t.archive}
+              </Button>
+            )}
+          </div>
+        </Fold>
+      </section>
+    </div>
   );
 }

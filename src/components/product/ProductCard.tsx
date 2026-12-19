@@ -10,10 +10,10 @@ import { resolveLocalised } from "@/lib/i18n/content";
 import { site } from "@/lib/site";
 
 const badgeStyles: Record<string, string> = {
-  bestseller: "bg-slate-900 text-white",
-  value: "bg-brand-600 text-white",
-  new: "bg-amber-400 text-amber-950",
-  bulk: "bg-white text-slate-700 ring-1 ring-slate-200",
+  bestseller: "bg-gradient-to-r from-brand-600 to-brand-700 text-white ring-2 ring-white shadow-[0_4px_14px_rgb(0_0_0/0.22),0_0_0_4px_rgb(37_99_235/0.20)]",
+  value: "bg-brand-100 text-brand-900 ring-1 ring-brand-300 shadow-sm",
+  new: "bg-amber-400 text-amber-950 ring-2 ring-white shadow-md",
+  bulk: "bg-white text-slate-700 ring-1 ring-slate-300 shadow-sm",
 };
 
 interface ProductCardProps {
@@ -36,12 +36,12 @@ export async function ProductCard({ product, locale, priority = false }: Product
   });
 
   return (
-    <article className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-white shadow-[0_8px_30px_rgb(0_0_0/0.08)] transition-shadow duration-300 hover:shadow-2xl">
-      <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex flex-wrap items-start justify-between gap-0.5 whitespace-nowrap sm:gap-1 sm:inset-x-4 sm:top-4">
+    <article className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-300/80 bg-slate-50 shadow-[0_1px_2px_rgb(15_23_42/0.06),0_6px_16px_-4px_rgb(15_23_42/0.10),0_18px_36px_-12px_rgb(15_23_42/0.12)] motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:hover:-translate-y-1 hover:border-brand-300 hover:shadow-[0_2px_4px_rgb(15_23_42/0.06),0_12px_24px_-6px_rgb(15_23_42/0.14),0_28px_48px_-14px_rgb(15_23_42/0.18)]">
+      <div className="pointer-events-none absolute left-3 top-3 z-10 flex max-w-[calc(100%-1.5rem)] items-start whitespace-nowrap sm:left-4 sm:top-4">
         {badge ? (
           <span
-            className={`rounded-full whitespace-nowrap px-2.5 py-0.5 sm:py-1 text-[10px] font-black tracking-widest uppercase ${
-              product.inStock ? badgeStyles[badge.kind] ?? badgeStyles.bulk : badgeStyles.bulk
+            className={`rounded-full whitespace-nowrap px-2.5 py-1 text-[10px] font-black tracking-widest uppercase ${
+              badgeStyles[badge.kind] ?? badgeStyles.bulk
             }`}
           >
             {badgeLabel(badge, locale)}
@@ -63,16 +63,16 @@ export async function ProductCard({ product, locale, priority = false }: Product
           size="card"
           priority={priority}
           soldOutLabel={product.inStock ? undefined : t.product.soldOut}
-          className={product.inStock ? "motion-safe:transition-transform duration-500 motion-safe:group-hover:scale-105" : ""}
+          badgeInset={Boolean(badge)}
         />
       </Link>
 
-      <div className="flex flex-1 flex-col border-t border-slate-100 p-4 md:p-5">
+      <div className="flex flex-1 flex-col border-t border-slate-200 p-4 md:p-5">
         <div className="mb-2.5 flex items-center justify-between gap-2">
           <span className="shrink-0 text-[11px] font-black tracking-widest text-brand-700 uppercase">
             {brand?.name}
           </span>
-          <span className="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600">
+          <span className="shrink-0 rounded-md bg-white px-2 py-0.5 text-[11px] font-bold text-slate-700 ring-1 ring-slate-300">
             {product.packSize}
           </span>
         </div>
@@ -86,7 +86,7 @@ export async function ProductCard({ product, locale, priority = false }: Product
 
 
         {description && (
-          <p lang={description.locale} className="mb-4 line-clamp-2 text-xs leading-relaxed font-medium text-slate-500">
+          <p lang={description.locale} className="mb-4 line-clamp-2 text-xs leading-relaxed font-medium text-slate-600">
             {description.text}
           </p>
         )}

@@ -93,6 +93,7 @@ export async function placeOrderAction(
     replayed: result.order.replayed,
     problems: [],
     placed: {
+      orderId: result.order.order_id,
       orderNumber: result.order.order_number,
       totalTzs: result.order.total_tzs,
       subtotalTzs: result.order.subtotal_tzs,

@@ -27,6 +27,7 @@ function loadSource(path: string, modules: Record<string, unknown>): Record<stri
 }
 const leaf = (tag: string): Component => function FixtureLeaf({ children, ...props }) { return React.createElement(tag, props, children as React.ReactNode); };
 const common = {
+  "@/components/ui/StarBorder": { StarBorder: ({ as, ...props }: Record<string, unknown>) => React.createElement(as as Component, props) },
   "@/lib/catalogue/category-labels": { categoryLabel },
   "@/lib/catalogue/category-order": { orderCategories },
   react: React,
@@ -125,7 +126,9 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
             React.createElement("button", { key: item.value, value: item.value }, item.label))),
       },
       "@/components/ui/StableText": { StableText: ({ children }: { children: React.ReactNode }) => React.createElement("span", null, children), WidthReserver: () => null },
-      "@/lib/i18n": { localeVariants },
+      "@/lib/i18n": { localeVariants, fill },
+      "@/components/ui/LoadingLink": { default: leaf("a") },
+      "@/components/ui/Icon": { Icon: () => null },
       "@/lib/i18n/client": { useLocale: () => ({ locale, t: getDictionary(locale) }) },
       "@/components/home/showroom-copy": { showroomCopy },
     });
@@ -145,6 +148,8 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
       expect(homepage.includes(`href="${localePath(locale, "/shop")}?need=kitchen"`)).toBe(available);
 
       const view = loadSource("src/views/ShopView.tsx", {
+        "@/lib/analytics/StorefrontEvents": { SearchMeasured: () => null },
+        "@/lib/analytics/search": { searchLabel: () => null },
         "@/lib/site-content": { getSiteContent: async () => resolveContent(null, locale) },
         ...common,
         "@/components/product/ProductGrid": { ProductGrid: () => React.createElement("div", { "data-testid": "products" }) },
@@ -184,6 +189,7 @@ describe.each(["en", "sw"] as const)("footer labels and Owner ordering %s", loca
       ...common,
       "./Logo": { Logo: () => null },
       "@/lib/contact": { getContact: async () => ({ socials: {} }) },
+      "@/lib/site-logo": { getSiteLogo: async () => null },
       "./SocialLinks": { SocialLinks: () => null },
       "./ShowroomMotion": { MotionPreference: () => null },
       "@/lib/i18n": { fill, getDictionary, localePath },

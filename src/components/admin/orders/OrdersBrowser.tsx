@@ -1,4 +1,5 @@
 "use client";
+import { DemoChip } from "@/components/admin/DemoChip";
 import Link from "@/components/ui/LoadingLink";
 import { AdminToolbar, Pager } from "@/components/admin/toolbar/AdminToolbar";
 import { useAdminList, useToolbarCopy } from "@/components/admin/toolbar/useAdminList";
@@ -98,7 +99,7 @@ export function OrdersBrowser({orders: allOrders}: {orders:AdminOrder[];initialS
               const totals = orderTotals(order);
               return <tr key={order.id}>
                 <td>
-                  <Link className="admin-order-number" href={`/admin/orders/${order.id}`}>{order.number}</Link>
+                  <Link className="admin-order-number" href={`/admin/orders/${order.id}`}>{order.number}</Link> {order.channel === "demo" && <DemoChip/>}
                   <time className="admin-order-placed" dateTime={order.placed}>{whenExactly(order.placed)}</time>
                 </td>
                 <td><OrderCustomer order={order}/></td>
@@ -121,7 +122,7 @@ export function OrdersBrowser({orders: allOrders}: {orders:AdminOrder[];initialS
           return <li key={order.id}>
             <Card className="admin-order-card">
               <div className="admin-order-card-heading">
-                <Link className="admin-order-number" href={`/admin/orders/${order.id}`}>{order.number}</Link>
+                <Link className="admin-order-number" href={`/admin/orders/${order.id}`}>{order.number}</Link> {order.channel === "demo" && <DemoChip/>}
                 <Badge tone={STAGE_TONE[order.stage]}>{STAGE_LABEL[order.stage]}</Badge>
               </div>
               <OrderCustomer order={order}/>

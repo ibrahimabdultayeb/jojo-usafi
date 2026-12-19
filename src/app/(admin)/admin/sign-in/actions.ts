@@ -1,5 +1,7 @@
 "use server";
 
+import { touchStaff } from "@/lib/admin/session";
+
 import { redirect } from "next/navigation";
 import { getServerSupabase } from "@/lib/supabase/server";
 
@@ -33,6 +35,7 @@ export async function signInAction(
   try {
     const supabase = await getServerSupabase();
     ({ error } = await supabase.auth.signInWithPassword({ email, password }));
+    if (!error) await touchStaff(supabase);
   } catch {
     return { error: "Could not connect to sign in. Please try again." };
   }

@@ -1,5 +1,6 @@
 "use client";
 
+import { StarBorder } from "@/components/ui/StarBorder";
 import { useState, type FormEvent } from "react";
 import { useLocale } from "@/lib/i18n/client";
 import { reportIssue } from "@/lib/commerce/report-issue";
@@ -46,9 +47,9 @@ export function ReportIssue() {
           <textarea required name="message" maxLength={1000} rows={3} className={field}/>
         </label>
       </fieldset>
-      <button type="submit" disabled={state === "pending"} className="min-h-12 rounded-full bg-slate-900 px-6 text-white sm:justify-self-start">
+      <StarBorder type="submit" disabled={state === "pending"} className="min-h-12 rounded-full bg-slate-900 px-6 text-white sm:justify-self-start">
         {state === "pending" ? copy.pending : copy.send}
-      </button>
+      </StarBorder>
       <div id="issue-response" role="status" className={state === "sent" ? "text-green-800" : "text-red-800"}>
         {state === "phone" ? t.track.invalidPhone : state === "sent" || state === "invalid" || state === "failed" ? copy[state] : null}
       </div>

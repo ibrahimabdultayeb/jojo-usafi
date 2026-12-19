@@ -10,7 +10,7 @@ export function ContextMeter({ share, label }: { share: number | null; label: st
     <span aria-hidden className="flex h-3 min-w-0 flex-1 gap-px">
       {Array.from({ length: ticks }, (_, i) => <span key={i}
         className="flex-1 rounded-sm motion-safe:transition-colors"
-        style={{ background: i < filled ? "var(--admin-blue)" : "var(--admin-edge)" }}/>)}
+        style={{ background: i < filled ? "var(--admin-green)" : "var(--admin-edge)" }}/>)}
     </span>
     <span className="text-xs tabular-nums">{percent}</span>
   </span>;

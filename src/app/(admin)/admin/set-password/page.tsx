@@ -4,7 +4,7 @@ import { getAdminSession } from "@/lib/admin/session";
 import { SetPasswordForm } from "./SetPasswordForm";
 import { AuthPanel } from "../AuthPanel";
 
-export const metadata: Metadata = { title: "Choose a password" };
+export const metadata: Metadata = { title: "Choose A Password" };
 
 /** Reads cookies, and the answer changes per person. Never prerendered. */
 export const dynamic = "force-dynamic";

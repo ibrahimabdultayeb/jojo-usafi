@@ -1,5 +1,6 @@
 "use client";
 
+import { StarBorder } from "@/components/ui/StarBorder";
 import { TimeWheel } from "@/components/ui/TimeWheel";
 import { notesWithTimeLimit, splitDeliveryTime, withDeliveryTime } from "@/lib/commerce/delivery-time";
 import { AnimatedList } from "@/components/ui/AnimatedList";
@@ -11,6 +12,7 @@ import GlideSelect from "@/components/ui/GlideSelect";
 import { Spinner } from "@/components/ui/Spinner";
 import { PendingContent, SectionLoader } from "@/components/ui/Loader";
 import { Icon } from "@/components/ui/Icon";
+import { track } from "@/lib/analytics/tracker";
 import { useCart } from "@/lib/cart";
 import { productName } from "@/lib/catalogue/format";
 import { formatPrice } from "@/lib/format";
@@ -175,6 +177,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   // The basket has done its job once the order exists in the database.
   useEffect(() => {
     if (state.placed) {
+      if (state.placed.orderId) track({ event: "order_placed", order_id: state.placed.orderId });
       // Confirmation has rendered before the completed attempt/cart are cleared.
       try { if (attempt) clearAttempt(window.sessionStorage, attempt.key); } catch { /* Keep recovery record if storage fails. */ }
       clear();
@@ -191,7 +194,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       <Icon name="cart" className="h-12 w-12 text-slate-600" />
       <h1 className="font-display text-3xl font-bold text-slate-900">{t.cart.emptyTitle}</h1>
       <p className="max-w-sm text-slate-600">{t.cart.emptyBody}</p>
-      <Link href={path("/shop")} className="inline-flex min-h-14 items-center rounded-full bg-slate-900 px-7 font-bold text-white">{t.cart.startShopping}</Link>
+      <StarBorder as={Link} href={path("/shop")} className="inline-flex min-h-14 items-center rounded-full bg-slate-900 px-7 font-bold text-white">{t.cart.startShopping}</StarBorder>
     </div>;
   }
 
@@ -378,7 +381,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   <label htmlFor="zoneSlug" className={label}>
                     {t.checkout.zone} <Required text={t.checkout.required} />
                   </label>
-                  <GlideSelect id="zoneSlug" name="zoneSlug" ariaLabel={t.checkout.zone} required value={zoneSlug} onChange={setZoneSlug}
+                  <GlideSelect animateOptions id="zoneSlug" name="zoneSlug" ariaLabel={t.checkout.zone} required value={zoneSlug} onChange={setZoneSlug}
                     className="w-full" disabled={placingOrder} busy={quoting && !!zoneSlug}
                     options={[{value:"",label:t.checkout.zoneChoose},...zones.map(zone=>({value:zone.slug,label:`${zone.name} — ${zone.freeDelivery ? t.checkout.free : formatPrice(zone.feeTzs)}`}))]}/>
 
@@ -668,7 +671,7 @@ function PlaceOrderButton({
 
 
   return (
-    <button
+    <StarBorder
       type="submit"
       disabled={disabled || pending || quoting}
       aria-busy={pending || quoting}
@@ -677,6 +680,6 @@ function PlaceOrderButton({
     >
       <PendingContent pending={pending || quoting}>{total ? fill(label, { total }) : fallback}<Icon name="arrowRight" className="h-5 w-5" /></PendingContent>
       <span className="sr-only" role="status">{pending ? placing : quoting ? checking : ""}</span>
-    </button>
+    </StarBorder>
   );
 }

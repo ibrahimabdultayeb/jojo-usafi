@@ -1,8 +1,10 @@
 "use client";
 
+import { AnimatedList } from "@/components/ui/AnimatedList";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import Link from "@/components/ui/LoadingLink";
+import { fullProductNameWith, searchProducts } from "@/lib/catalogue/format";
 import { shopCategories } from "@/components/shop/shop-categories";
 import { hasKitchenCollection } from "@/lib/catalogue/collections";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
@@ -10,6 +12,7 @@ import { Spinner } from "@/components/ui/Spinner";
 import { Icon } from "@/components/ui/Icon";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Logo } from "@/components/layout/Logo";
+import type { SiteLogo } from "@/lib/site-logo";
 import { StaggeredMenu } from "@/components/layout/StaggeredMenu";
 import { useCart } from "@/lib/cart";
 import { useLocale } from "@/lib/i18n/client";
@@ -28,7 +31,7 @@ function SearchTermSync({ onChange }: { onChange: (term: string) => void }) {
 /**
  * Floating layer: `z-40` — sticky, and below anything that floats over content.
  */
-export function Header({ categoryOrder }: { categoryOrder: readonly string[] | null }) {
+export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly string[] | null; logo?: SiteLogo | null }) {
   const pathname = usePathname();
   const router = useRouter();
   const { count, openCart, hydrated } = useCart();
@@ -75,9 +78,15 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
     if (searchOpen) input.current?.focus();
   }, [searchOpen]);
 
-  const links = searchOpen && !term.trim()
-    ? shopCategories(catalogue.categories, locale, hasKitchenCollection(catalogue), categoryOrder)
-    : [];
+  const query = term.trim();
+  const links = !searchOpen ? [] : query
+    ? searchProducts([...catalogue.products], query, catalogue.brandsById, catalogue.categories)
+      .slice(0, 8).map(product => ({
+        key: product.sku, label: fullProductNameWith(product, catalogue.brandsById.get(product.brandId)),
+        href: path(`/product/${product.slug}`),
+      }))
+    : shopCategories(catalogue.categories, locale, hasKitchenCollection(catalogue), categoryOrder)
+      .map(({ key, label, filter }) => ({ key, label, href: path("/shop") + "?" + filter + "=" + encodeURIComponent(key) }));
 
   function dismiss() {
     if (toggle.current?.offsetWidth) toggle.current.focus();
@@ -109,7 +118,7 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
       <Suspense fallback={null}><SearchTermSync onChange={setTerm} /></Suspense>
       <header className="showroom-header sticky top-0 z-40 w-full">
         <div className="showroom-wrap showroom-header-row flex items-center">
-          <Logo />
+          <Logo logo={logo} />
 
           <form
             ref={form}
@@ -128,13 +137,11 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
                 dismiss();
               }
               if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-              if (term.trim()) return;
+              if (event.defaultPrevented || event.nativeEvent.isComposing) return;
               event.preventDefault();
               setSearchOpen(true);
               const links = Array.from(event.currentTarget.querySelectorAll("a"));
-              const index = links.findIndex(link => link === event.target);
-              const next = index + (event.key === "ArrowDown" ? 1 : -1);
-              (links[next] ?? input.current)?.focus();
+              (event.key === "ArrowDown" ? links[0] : links.at(-1))?.focus();
             }}
           >
             <div className="search-pill">
@@ -162,15 +169,17 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
               <Icon name="close" className="size-5" />
             </button>
             {links.length > 0 && (
-              <nav className="search-categories" aria-label={t.header.shopByCategory}>
-                <p className="px-3 py-2 text-xs font-bold text-slate-600">{t.header.shopByCategory}</p>
-                {links.map(({ key, filter, label }) => (
-                  <Link key={key} href={path("/shop") + "?" + filter + "=" + encodeURIComponent(key)}
-                    onClick={() => setSearchOpen(false)}
-                    className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold hover:bg-blue-50 focus-visible:bg-blue-50">
-                    {label}
-                  </Link>
-                ))}
+              <nav className="search-categories" aria-label={query ? t.header.searchLabel : t.header.shopByCategory}>
+                {!query && <p className="px-3 py-2 text-xs font-bold text-slate-600">{t.header.shopByCategory}</p>}
+                <AnimatedList navigation fade="self" className="max-h-[calc(100dvh-215px)] overflow-y-auto overscroll-contain">
+                  {links.map(({ key, href, label }) => (
+                    <Link key={key} href={href}
+                      onClick={() => setSearchOpen(false)}
+                      className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold hover:bg-blue-50 focus:bg-blue-50 focus-visible:-outline-offset-2">
+                      {label}
+                    </Link>
+                  ))}
+                </AnimatedList>
               </nav>
             )}
           </form>

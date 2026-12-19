@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from "vitest";
-import { getDashboardSummary, getDashboardTimeseries, getDashboardBestSellers } from "./dashboard";
+import { getDemoOrderCount, getDashboardSummary, getDashboardTimeseries, getDashboardBestSellers } from "./dashboard";
 import { getServerSupabase } from "@/lib/supabase/server";
 
 vi.mock("server-only", () => ({}));
@@ -10,6 +10,23 @@ const rpc = vi.fn();
 beforeEach(() => {
   rpc.mockReset();
   vi.mocked(getServerSupabase).mockResolvedValue({ rpc } as never);
+});
+
+it("only counts demo orders for finance roles and distinguishes errors from zero", async () => {
+  const eq = vi.fn().mockResolvedValueOnce({ count: 260, error: null })
+    .mockResolvedValueOnce({ count: 0, error: null })
+    .mockResolvedValueOnce({ count: 0, error: { code: "42501" } });
+  const select = vi.fn(() => ({ eq }));
+  const from = vi.fn(() => ({ select }));
+  vi.mocked(getServerSupabase).mockResolvedValue({ from } as never);
+  expect(await getDemoOrderCount("order_staff")).toBeNull();
+  expect(from).not.toHaveBeenCalled();
+  expect(await getDemoOrderCount("owner")).toBe(260);
+  expect(await getDemoOrderCount("manager")).toBe(0);
+  expect(await getDemoOrderCount("owner")).toBeNull();
+  expect(from).toHaveBeenCalledWith("orders");
+  expect(select).toHaveBeenCalledWith("id", { count: "exact", head: true });
+  expect(eq).toHaveBeenCalledWith("channel", "demo");
 });
 
 it("uses session RPCs and preserves missing financial fields and genuine empty results", async () => {

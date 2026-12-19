@@ -8,6 +8,7 @@ import { Badge, Card, Field, SaveState, SectionTitle, inputClass } from "@/compo
 import { Icon } from "@/components/ui/Icon";
 import { can, type Role } from "@/lib/admin/permissions";
 import { platforms } from "@/lib/socials";
+import { LogoUploader } from "./LogoUploader";
 import { saveBusinessAction, saveSocialLinks } from "@/lib/admin/owner-actions";
 import type { BusinessSettings, ReservationSettings } from "@/lib/admin/settings";
 
@@ -165,14 +166,11 @@ export function ShopSettingsEditor({
           />
         </Field>
 
-        <div className="rounded-xl bg-slate-50 p-3">
-          <p className="text-xs font-bold text-slate-700">Logo</p>
-          <p className="mt-0.5 text-xs font-medium text-slate-500">
-            {business.logoMediaId
-              ? "A logo is on file."
-              : "Not set yet — the website shows the JOJO USAFI wordmark instead. Uploading one comes with the media screen."}
-          </p>
-        </div>
+        <LogoUploader
+          logoUrl={business.logoUrl ?? null}
+          mayEdit={can(role, "settings.logo")}
+          onVersion={(next) => { version.current = next; }}
+        />
       </Card>
 
       <SectionTitle>How long an order holds stock</SectionTitle>
