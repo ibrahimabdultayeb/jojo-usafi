@@ -18,7 +18,7 @@ This answers admin audit item 6: more delivery areas, with the price to reach ea
 | --- | --- | --- | --- |
 | A | 0 to 3 km | 3,000 | 7 |
 | B | 3 to 7 km | 4,000 | 10 |
-| C | 7 to 12 km | 6,000 | 17 |
+| C | 7 to 12 km | 6,000 | 18 |
 | D | 12 to 20 km | 8,000 | 10 |
 | E | 20 to 30 km | 11,000 | 5 |
 | F | over 30 km | quote by hand (about 15,000 or more) | none yet |
@@ -34,7 +34,7 @@ A rider can carry about two 5L jerrycans (about 10 kg) safely along with other i
 
 ## Where to start
 
-1. **Start with bands A to C (34 areas, up to 12 km).** These are close, quick and easy to check.
+1. **Start with bands A to C (35 areas, up to 12 km).** These are close, quick and easy to check.
 2. **Add band D once you have quotes**, mainly Mbezi Beach, Kimara, Mbagala and Kawe.
 3. **Leave band E and anything beyond 30 km** (for example Kibaha, Kimbiji) for orders confirmed by phone, with a hand-quoted fee.
 
