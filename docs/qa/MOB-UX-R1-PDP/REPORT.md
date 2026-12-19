@@ -63,3 +63,31 @@ Below the ≥ 9 target by 0.3: the size chips are not on the first screen at 360
 `before-*-first.jpg` / `after-*-first.jpg` (first screens at 360×640, 390×844, 390×734, 844×390, multi and sold-out), `after-390x844-en-first-screen`, `-row-in-view`, `-bar-scrolled`, `-bar-in-cart`, `-zoom-open`, `-zoom-2x`, `-delivery-collapsed`, `-related-rail`. All under 150 KB.
 
 Checks: `npx tsc --noEmit`, `npx eslint src --quiet`, `npm run i18n:check`, `npm test --silent` (1033 passed), `npm run build` — pass.
+
+## Reconcile with main (`setup/granular-workspace-2026-12-09` at `fe061c4d`: SHOP, NAV dock, HOME-A)
+
+**Conflict.** One file, `src/components/product/AddToCartControl.tsx`, and only in its import lines. The two sides changed different components in it: SHOP changed `AddToCartControl` (the product-card control: `firstAdd`, the one-time "Added To Cart · View" pill via `createPortal`, `mobile-card.css`), and this branch changed `AddToCartButton` (the PDP inline row: `rowRef` as the IntersectionObserver target on `.pdp-add-row` / the sold-out button, `addFromBar`, and the two `<PdpAddBar … />` mounts). Both bodies auto-merged. The imports were resolved as the union (`./mobile-card.css`, `createPortal`, `useEffect`, plus `RefObject` and `PdpAddBar`), and a stray `; ;` from this branch was tidied onto its own line. No other file conflicted (the EN/SW dictionaries auto-merged; `i18n:check` 882 keys in sync). Merge commit `5b40daa3`.
+
+**Contract fit.** `PdpAddBar` claims `"pdp-add"` (64 px) with `useBottomBarSlot` only while visible. The NAV dock claims `"dock"` (56 px) and is shown only by `html[data-bottom-bar="dock"]`, and `claimBottomBar` hands the slot back to `"dock"` when the bar releases it. NAV's `.jojo-storefront` padding and this branch's `body` padding target the same element with the same value, so nothing doubles. The older `html[data-bottom-bar="pdp-add"] [data-qa="mobile-dock"] { display: none }` rule is now redundant but harmless, and was kept.
+
+**Integrated dock check.** Production build against the local Supabase (`127.0.0.1:54321`; nothing reset). Chromium with touch, product `multix-multipurpose-detergent-lemon-fresh-5lt`. Runs: 390×844 EN, 390×844 SW, 360×640 EN, 360×640 SW, plus 390×844 EN with reduced motion. All five runs gave the same result:
+
+| Check | Result (all 5 runs) |
+|---|---|
+| (a) inline Add row in view | `data-bottom-bar="dock"`, `--bottom-bar-h` 56 px, dock shown, sticky bar hidden — **pass** |
+| (b) scrolled past the row | `data-bottom-bar="pdp-add"`, 64 px, sticky bar shown, dock `display: none` — **pass** |
+| (c) scrolled back up to the row | slot back to `"dock"`, dock shown, bar hidden; same again after closing the drawer and zoom — **pass** |
+| (d) nothing covered | Page bottom (bar owns the slot): last footer line ends 21 px above the bar top (758 vs 779 at 844; 554 vs 575 at 640). Row with the dock: row bottom 478 / 376 vs dock top 788 / 584. Body padding follows the owner (64 / 56) — **pass** |
+| (e) overlays above both | Cart drawer (native modal `<dialog>`, top layer, z-60 in CSS) and photo zoom (`z-60`) are the topmost element at the bottom edge, both over the sticky bar and over the dock: 20/20 — **pass** |
+
+Note: on arrival at both phone sizes the inline row starts below the fold, so the sticky bar (not the dock) owns the slot on the first screen. The dock appears once the row is in view. NAV's own hide-on-scroll-down is unchanged. No page errors in any run.
+
+**Shop card feedback (390×844, EN, /shop).** Tapping a card's "+" turns the card into the quantity stepper, and the one-time "Added To Cart · View" pill appears 12 px above the dock (pill bottom 776, dock top 788, 44 px tall); the dock's cart badge shows 1 — **pass**.
+
+**Laptop parity vs main HEAD `fe061c4d`.** Both builds use the local DB. Screenshots are full page, EN, with the language chooser answered and every image loaded. Product page and /shop at 1280×800, 1440×900 and 1920×1080: **0 changed pixels in 6/6 views** (byte-identical PNGs). Each side was also captured twice to confirm the capture is stable: 0/6 differences.
+
+**Checks after the merge.** `npx tsc --noEmit`, `npx eslint src --quiet`, `npm run i18n:check`, `npm test --silent` (1033 passed), `npm run build`: all pass.
+
+**New evidence (this folder, each < 150 KB).** `reconcile-390x844-en-a-row-dock.jpg`, `-b-bar.jpg`, `-d-bottom.jpg`, `-e-cart-over-bar.jpg`, `-e-zoom.jpg`, `-shop-card-added.jpg`.
+
+This closes the open item in the rating note above (the bar is now verified with the new navigation dock).
