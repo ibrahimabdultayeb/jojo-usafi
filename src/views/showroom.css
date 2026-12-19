@@ -723,8 +723,8 @@
   .showroom-hero h1 br:first-of-type { display: none; }
   .showroom-hero .showroom-actions { margin-block: 10px; }
   .showroom-hero-lede { font-size: 14px; }
-  .showroom-scene { height: 274px; }
-  .showroom-canvas { width: max(100cqw, 1060px); }
+  .showroom-scene { height: 252px; }
+  .showroom-canvas { width: max(100cqw, 940px); }
 }
 
 @media (max-width: 1023.98px) {
@@ -737,4 +737,18 @@
 }
 @media (max-width: 1023.98px) and (hover: none) {
   .showroom-logo-strip .logoloop__item:hover img { transform: none; }
+}
+
+/* Reduced motion keeps all brands reachable by native swipe and keyboard focus. */
+@media (max-width: 1023.98px) {
+  :root[data-showroom-reduced] .showroom-logo-strip .logoloop { touch-action: auto; }
+  :root[data-showroom-reduced] .showroom-logo-strip .logoloop__track {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-inline: 6%;
+    transform: none !important;
+  }
+  :root[data-showroom-reduced] .showroom-logo-strip .logoloop__list[aria-hidden] { display: none; }
 }
