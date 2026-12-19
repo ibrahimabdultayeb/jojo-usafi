@@ -309,7 +309,7 @@ Next image optimisation serves ~20 KB WebP from the 600 KB originals. Script: tm
 
 Owner disliked the navy ADM-THEME-3 look and approved restoring the previous charcoal admin (commit `e9c7033` look) with all
 new features kept. LIVE via `dpl_DADZHBSYMs87EcRujoWctyNaTXSG` (commit `cd16185`, Owner asked to skip the preview). Evidence:
-`docs/qa/ADMIN-DESIGN-RESTORE/`. Website audit (30 storefront items) LIVE via `dpl_Dpo8mgEKZy2vqop3CWn2Y2aArJAF` (commit `96c16d4`, Owner said go live at 28/30 independently passed); follow-up with items 27/29 LIVE via `dpl_CwPnQ8bTYBpf5bLjuarevAQnu9EF` (commit `13f06d5`) — all 30 items independently verified PASS — plan `docs/plans/WEBSITE-AUDIT-NEW-PLAN.md`.
+`docs/qa/ADMIN-DESIGN-RESTORE/`. Website audit (30 storefront items) LIVE via `dpl_Dpo8mgEKZy2vqop3CWn2Y2aArJAF` (commit `96c16d4`, Owner said go live at 28/30 independently passed); follow-up with items 27/29 LIVE via `dpl_CwPnQ8bTYBpf5bLjuarevAQnu9EF` (commit `13f06d5`) — all 30 items independently verified PASS. Owner round 2 LIVE (`5617ea6`): shelf + Surfex reverted to pre-audit (shelf has a custom brand scrollbar), full-screen blue Shop by need, Why Jojo removed (admin switch gone, DB untouched), smooth product-page add-to-cart width glide and size switching — independently verified — plan `docs/plans/WEBSITE-AUDIT-NEW-PLAN.md`.
 
 ## QA-03a isolated local database — 10 December 2026
 Owner-authorised Docker route completed in granular/jojo-qa-902893; tested runner 74c9255.
