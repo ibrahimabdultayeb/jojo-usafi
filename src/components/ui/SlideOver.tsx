@@ -7,11 +7,12 @@ import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 
 /** Keeps the modal mounted through its exit. Native dialog provides focus trapping
  * and restores focus to the opener; page scroll stays locked until exit finishes. */
-export function SlideOver({ open, onClose, label, closeLabel, children }: {
+export function SlideOver({ open, onClose, label, closeLabel, restoreLanguage = false, children }: {
   open: boolean;
   onClose: () => void;
   label: string;
   closeLabel: string;
+  restoreLanguage?: boolean;
   children: ReactNode;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -20,7 +21,7 @@ export function SlideOver({ open, onClose, label, closeLabel, children }: {
   const [mounted, setMounted] = useState(open);
   const [entered, setEntered] = useState(false);
   const motion = useShowroomMotion();
-  const reduced = motion.reduced || motion.systemReduced;
+  const reduced = restoreLanguage || motion.reduced || motion.systemReduced;
   const present = open || (mounted && !reduced);
 
   // React Bits StaggeredMenu reveal. Keep the dialog and its focus targets mounted.
@@ -48,8 +49,9 @@ export function SlideOver({ open, onClose, label, closeLabel, children }: {
     root.style.setProperty("--drawer-gutter", Math.max(0, gutter) + "px");
     document.body.style.overflow = "hidden";
     dialog.showModal();
-    // Focus the visible close control, rather than the non-tabbable backdrop.
-    const restoreFocus = containModal(dialog, dialog.querySelector<HTMLButtonElement>(".slide-over-panel button"));
+    const selection = restoreLanguage ? dialog.querySelector<HTMLButtonElement>('nav button[aria-pressed="true"]') : null;
+    const restoreFocus = containModal(dialog, selection ?? dialog.querySelector<HTMLButtonElement>(".slide-over-panel button"));
+    selection?.scrollIntoView({ block: "nearest", behavior: "instant" });
     return () => {
       dialog.close();
       root.style.removeProperty("--drawer-gutter");
@@ -59,7 +61,7 @@ export function SlideOver({ open, onClose, label, closeLabel, children }: {
       // browser may already have cleared its native focus restoration target.
       if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
-  }, [present]);
+  }, [present, restoreLanguage]);
 
   useEffect(() => {
     if (!present) {

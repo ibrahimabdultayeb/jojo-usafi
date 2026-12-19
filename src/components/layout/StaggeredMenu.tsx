@@ -22,12 +22,13 @@ import { useWhatsAppLink } from "@/lib/ContactContext";
 interface StaggeredMenuProps {
   categoryOrder: readonly string[] | null;
   logo?: SiteLogo | null;
+  restoreLanguage?: boolean;
   open: boolean;
   onClose: () => void;
 }
 
 /** Floating layer: `z-60` — a modal surface, above the header and the dock. */
-export function StaggeredMenu({ open, onClose, categoryOrder, logo }: StaggeredMenuProps) {
+export function StaggeredMenu({ open, onClose, categoryOrder, logo, restoreLanguage }: StaggeredMenuProps) {
   const { locale, t, path } = useLocale();
   const helpHref = useWhatsAppLink(t.support.orderHelpMessage);
 
@@ -47,7 +48,7 @@ export function StaggeredMenu({ open, onClose, categoryOrder, logo }: StaggeredM
   ];
 
   return (
-    <SlideOver open={open} onClose={onClose} label={t.header.menuTitle} closeLabel={t.header.closeMenu}>
+    <SlideOver restoreLanguage={restoreLanguage} open={open} onClose={onClose} label={t.header.menuTitle} closeLabel={t.header.closeMenu}>
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 px-6 pt-3 sm:px-8">
         <Logo compact logo={logo} onClick={onClose} />
         <button
@@ -102,7 +103,7 @@ export function StaggeredMenu({ open, onClose, categoryOrder, logo }: StaggeredM
           <span className="text-[11px] font-black tracking-widest text-white uppercase">
             {t.language.current}
           </span>
-          <LanguageSwitcher className="inline-flex" />
+          <LanguageSwitcher fromMenu className="inline-flex" />
         </div>
       </nav>
 
