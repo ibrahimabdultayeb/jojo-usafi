@@ -1,0 +1,186 @@
+{
+  "sources": {
+    "18e794d/public/showroom/needs/washroom.webp": "8121e5f4ee4b0b552f2ab9201663ec1834067ea885b216eca61bf91686a09ad3",
+    "18e794d/public/showroom/needs/washroom-720.webp": "d623dc9c80911f435bcb5d195ec74fbb8d7b9fff2cce95a99c9a0a99dc6f7b6a",
+    "Image Studio/masters/multix-reference-v5/body-plastic-mask.png": "757bb3d748152bf455596529f1e8285e1c5e829f87db35ce8ad9c28888076cce",
+    "Image Studio/masters/multix-reference-v5/cap-mask.png": "b037ac327ea1534588f8c58e7af7151723a59dd7dd85cad1adb422e058946c49",
+    "Image Studio/5l-lime-and-lotion/detail/EP06-C02.webp": "ccff11c645cd27c7f25436c2433718d16b1ca952f197f7e362e0a4bedf92343a",
+    "public/showroom/ozone-15l.webp": "88a3840a1816d87ea3f767648c52ab032c33fa7f65045265a549920e0fb294c6",
+    "Image Studio/5l-lime-and-lotion/detail/EP02-C02.webp": "45af8fa2a425446455630dd2875aec967251635748e03c3073e8417522a90935",
+    "Image Studio/catalogue-v3/retail/1600/EP02-C06.webp": "adaf73bacd8d8aba6bed4c96ec8a77b6f4d2d100ac4ae5d87de59ae8b9b93722",
+    "Image Studio/5l-lime-and-lotion/detail/EP01-D02.webp": "8f9fe83ff35f7456d7b5404b1c4283991039e353c135d322aee163491c2ab689",
+    "Image Studio/catalogue-v3/retail-recovered/2048/EP03-A04.webp": "0330eea2774755f105fdeabb4863a49972f106af5109b53dbafc00f3e98075f7",
+    "Image Studio/5l-lime-and-lotion/detail/EP10-A02.webp": "a4b1fbcced155cc269f7833d15c8556ef399dc984e582b1abcee1815739e5b4f",
+    "Image Studio/catalogue-v3/retail/1600/EP09-C07.webp": "9f94516c026b6e34e6ebc77b52856f05fc27d16dd9e18a62a4986e5b0f5b5c9c"
+  },
+  "outputs": {
+    "public/showroom/needs/washroom.webp": [
+      126828,
+      "8121e5f4ee4b0b552f2ab9201663ec1834067ea885b216eca61bf91686a09ad3"
+    ],
+    "public/showroom/needs/washroom-720.webp": [
+      45386,
+      "d623dc9c80911f435bcb5d195ec74fbb8d7b9fff2cce95a99c9a0a99dc6f7b6a"
+    ],
+    "public/showroom/needs/laundry.webp": [
+      140022,
+      "be61dfc10cbfaecd976f7254ca546f9ee1369e2f58000c5a2466ae6fad57f43f"
+    ],
+    "public/showroom/needs/laundry-720.webp": [
+      50030,
+      "5a2e7f36e71c01d2e08618f0e5088b6311d527a9ab09189cbdbcf4a8b6e21366"
+    ],
+    "public/showroom/needs/kitchen.webp": [
+      136078,
+      "2b616c0374344744e11543de3ce17a299e7f6cc6fe0888a55635abfab6864128"
+    ],
+    "public/showroom/needs/kitchen-720.webp": [
+      53148,
+      "b6535820afb017893b760a4ae573056987d232309797ddbc7ca4147df0b9f62e"
+    ],
+    "public/showroom/needs/housekeeping.webp": [
+      143822,
+      "6d2af36f772746aebe57778097a133251fb17ab770f9de046e25816e937cd6ef"
+    ],
+    "public/showroom/needs/housekeeping-720.webp": [
+      53668,
+      "ab15ccc2905e6e94ee9a7ff9d6e724cc4c5d4d14a951016ccb113379ca99f64a"
+    ],
+    "public/showroom/needs/personal.webp": [
+      101772,
+      "6862ce2bc888cd5fa8dcca83b57bea67da3e74dc792a2dd2ba6f87a12f8881e3"
+    ],
+    "public/showroom/needs/personal-720.webp": [
+      39256,
+      "b815dfb9237e1f7af42363a8aec64f7ea74ee8b8c55ac8d394b9313c6a6143d9"
+    ]
+  },
+  "geom": {
+    "washroom": [
+      {
+        "n": "EP14-A04",
+        "mm": 243,
+        "w": 291,
+        "h": 561,
+        "left": 1015,
+        "base": 772
+      },
+      {
+        "n": "quack-750ml",
+        "mm": 278,
+        "w": 253,
+        "h": 642,
+        "left": 738,
+        "base": 786
+      }
+    ],
+    "laundry": [
+      {
+        "n": "EP06-C02",
+        "mm": 310,
+        "w": 459,
+        "h": 716,
+        "left": 878,
+        "base": 772
+      },
+      {
+        "n": "ozone-15l",
+        "mm": 279,
+        "w": 278,
+        "h": 644,
+        "left": 708,
+        "base": 786
+      },
+      {
+        "width": 278,
+        "overlap": 107,
+        "peak": 107,
+        "percent": 38.5
+      }
+    ],
+    "kitchen": [
+      {
+        "n": "EP02-C02",
+        "mm": 310,
+        "w": 459,
+        "h": 716,
+        "left": 844,
+        "base": 772
+      },
+      {
+        "n": "EP02-C06",
+        "mm": 247,
+        "w": 204,
+        "h": 571,
+        "left": 742,
+        "base": 786
+      },
+      {
+        "width": 184,
+        "overlap": 91,
+        "peak": 91,
+        "percent": 49.5
+      }
+    ],
+    "housekeeping": [
+      {
+        "n": "EP01-D02",
+        "mm": 310,
+        "w": 459,
+        "h": 716,
+        "left": 869,
+        "base": 772
+      },
+      {
+        "n": "EP03-A04",
+        "mm": 226,
+        "w": 251,
+        "h": 522,
+        "left": 716,
+        "base": 786
+      },
+      {
+        "width": 247,
+        "overlap": 95,
+        "peak": 95,
+        "percent": 38.5
+      }
+    ],
+    "personal": [
+      {
+        "n": "EP10-A02",
+        "mm": 310,
+        "w": 459,
+        "h": 716,
+        "left": 852,
+        "base": 772
+      },
+      {
+        "n": "EP09-C07",
+        "mm": 202,
+        "w": 199,
+        "h": 467,
+        "left": 733,
+        "base": 786
+      },
+      {
+        "width": 197,
+        "overlap": 78,
+        "peak": 78,
+        "percent": 39.6
+      }
+    ]
+  },
+  "before": {
+    "housekeeping-720.webp": "dba33334d9273d01f80745043ff491d7fa39a9b7103f25c2b613ace418d29216",
+    "housekeeping.webp": "1d710fd1f251643c30937c58202b21ef27b0e81fbaa09ef2dd028bfb62a4213a",
+    "kitchen-720.webp": "492696ffbc9cc15ad4233fcce826d637cdf61d1a29bec094bf78a2e7ec793abc",
+    "kitchen.webp": "549d688d61ae02ef7ad970d4e696bb66785ed4c0939d24e1bc85cee998208ebc",
+    "laundry-720.webp": "2d35d573c8a9ba406b126d18990fc79f4d9db55d57bff2e8d55d0c53679d85df",
+    "laundry.webp": "9191e93f1272b61d8facede6d69808d2a27535d099f35f3c500a24974b7df0ef",
+    "personal-720.webp": "95865bb4626de7c0b5b4395ce8c37fd936c52e3cc5fdb1eab8f024e25b72b018",
+    "personal.webp": "ba3676eab20b7648caf6ce5eafb288475249d91c1edd750d476c01c390866468",
+    "washroom-720.webp": "d623dc9c80911f435bcb5d195ec74fbb8d7b9fff2cce95a99c9a0a99dc6f7b6a",
+    "washroom.webp": "8121e5f4ee4b0b552f2ab9201663ec1834067ea885b216eca61bf91686a09ad3"
+  }
+}
