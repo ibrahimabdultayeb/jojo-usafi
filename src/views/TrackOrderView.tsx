@@ -28,6 +28,8 @@ import type { OrderState } from "@/lib/domain/orders";
  * could be read by counting upward. The projection the server returns carries
  * nothing internal: no staff notes, no actor identities, no payment reference.
  */
+const LAST_ORDER_KEY = "jojo-usafi.last-order.v1";
+
 export function TrackOrderView() {
   const { t, path, locale } = useLocale();
   const helpHref = useWhatsAppLink(t.support.trackHelpMessage);
@@ -37,6 +39,35 @@ export function TrackOrderView() {
   const order = checking ? null : state.order;
   const phoneInvalid = !checking && state.error === t.track.invalidPhone;
   const resultRef = useRef<HTMLElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  // Phones: remember the last order looked up, on this phone only.
+  const [saved, setSaved] = useState<{ order: string; phone: string } | null>(null);
+  const [autoCheck, setAutoCheck] = useState(false);
+  useEffect(() => {
+    const queryOrder = new URLSearchParams(window.location.search).get("order");
+    if (queryOrder) setOrderNumber(queryOrder.toUpperCase().slice(0, 40));
+    if (!window.matchMedia("(max-width: 1023.98px)").matches) return;
+    try {
+      const raw = window.localStorage.getItem(LAST_ORDER_KEY);
+      if (raw) setSaved(JSON.parse(raw));
+    } catch { /* ignore unreadable storage */ }
+  }, []);
+  useEffect(() => {
+    if (!state.order || !window.matchMedia("(max-width: 1023.98px)").matches) return;
+    try {
+      const next = { order: state.order.order_number, phone };
+      window.localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(next));
+      setSaved(next);
+    } catch { /* storage may be blocked */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.order]);
+  useEffect(() => {
+    if (autoCheck && orderNumber && phone) { setAutoCheck(false); formRef.current?.requestSubmit(); }
+  }, [autoCheck, orderNumber, phone]);
+  function forgetSaved() {
+    try { window.localStorage.removeItem(LAST_ORDER_KEY); } catch { /* ignore */ }
+    setSaved(null);
+  }
   useEffect(() => {
     if (state.order) resultRef.current?.focus();
   }, [state]);
@@ -67,7 +98,22 @@ export function TrackOrderView() {
           <p className="mt-3 text-sm font-medium text-slate-500 md:text-base">{t.track.subtitle}</p>
         </header>
 
+        {saved && !order && (
+          <div className="mt-6 rounded-3xl border border-brand-200 bg-brand-50 p-4 lg:hidden">
+            <button type="button" disabled={checking}
+              onClick={() => { setOrderNumber(saved.order); setPhone(saved.phone); setAutoCheck(true); }}
+              className="flex min-h-14 w-full items-center justify-center rounded-full bg-slate-900 px-6 font-display text-base font-bold text-white disabled:opacity-60">
+              {fill(t.track.checkSaved, { order: saved.order })}
+            </button>
+            <div className="mt-2 flex items-center justify-between gap-3">
+              <p className="text-sm font-semibold text-slate-700">{t.track.savedHint}</p>
+              <button type="button" onClick={forgetSaved} className="min-h-11 shrink-0 px-2 text-base font-bold text-brand-700 underline">{t.track.forgetSaved}</button>
+            </div>
+          </div>
+        )}
+
         <form
+          ref={formRef}
           action={formAction}
           className="mt-8 space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:p-7"
         >

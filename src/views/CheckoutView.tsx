@@ -26,6 +26,10 @@ import { emptyCheckoutState } from "@/lib/commerce/state";
 import type { CartLine, CheckoutZone, Quote } from "@/lib/commerce/checkout";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 import { OrderReceived } from "@/components/checkout/OrderReceived";
+import { CheckoutBar } from "@/components/checkout/CheckoutBar";
+import { TimeChips } from "@/components/checkout/TimeChips";
+
+const REMEMBER_KEY = "jojo-usafi.checkout-details.v1";
 
 /**
  * Guest checkout. No account, four required fields, one button.
@@ -57,6 +61,13 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   const [time, setTime] = useState("");
   const [details, setDetails] = useState({ fullName: "", phone: "", email: "", address: "", instructions: "" });
   const [paymentPreference, setPaymentPreference] = useState("cash_on_delivery");
+  // Phones: three steps, opt-in "remember my details" (local to this phone).
+  const formRef = useRef<HTMLFormElement>(null);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [done, setDone] = useState<[boolean, boolean, boolean]>([false, false, false]);
+  const [areaMissing, setAreaMissing] = useState(false);
+  const [remember, setRemember] = useState(false);
+  const [prefilled, setPrefilled] = useState(false);
   const [quoteAttempt, setQuoteAttempt] = useState(0);
   const [state, setState] = useState(emptyCheckoutState);
   const [placingOrder, setPlacingOrder] = useState(false);
@@ -78,9 +89,26 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
         setDetails({ fullName, phone, email, address, instructions: restored.notes });
         setZoneSlug(saved.intent.zoneSlug);
         setPaymentPreference(saved.intent.paymentPreference);
+        setDone([true, true, false]);
+        setStep(3);
       }
       setStorageReady(true);
     } catch { setStorageError(true); }
+  }, []);
+
+  useEffect(() => {
+    if (!window.matchMedia("(max-width: 1023.98px)").matches) return;
+    try {
+      const raw = window.localStorage.getItem(REMEMBER_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw) as Partial<typeof details>;
+      setDetails((previous) =>
+        previous.fullName || previous.phone || previous.address || previous.email
+          ? previous
+          : { ...previous, fullName: saved.fullName ?? "", phone: saved.phone ?? "", email: saved.email ?? "", address: saved.address ?? "" });
+      setRemember(true);
+      setPrefilled(true);
+    } catch { /* unreadable storage is simply ignored */ }
   }, []);
 
   useEffect(() => {
@@ -181,6 +209,14 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       if (state.placed.orderId) track({ event: "order_placed", order_id: state.placed.orderId });
       // Confirmation has rendered before the completed attempt/cart are cleared.
       try { if (attempt) clearAttempt(window.sessionStorage, attempt.key); } catch { /* Keep recovery record if storage fails. */ }
+      try {
+        if (remember) {
+          const { fullName, phone, email, address } = details;
+          window.localStorage.setItem(REMEMBER_KEY, JSON.stringify({ fullName, phone, email, address }));
+        } else {
+          window.localStorage.removeItem(REMEMBER_KEY);
+        }
+      } catch { /* storage may be blocked */ }
       clear();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -211,8 +247,96 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   const notesTooLong = details.instructions.length > notesWithTimeLimit;
   const canOrder = storageReady && (!attempt || attempt.status === "correctable") && hydrated && count > 0 && Boolean(zoneSlug && quote?.ok && quote.zone?.slug === zoneSlug);
 
+  const stepTitle = [t.checkout.yourDetails, t.checkout.delivery, t.checkout.stepPayment];
+  const zoneName = zones.find((zone) => zone.slug === zoneSlug)?.name ?? "";
+  const summaries = [
+    [details.fullName, details.phone].filter(Boolean).join(" · "),
+    [zoneName, details.address].filter(Boolean).join(" · "),
+    paymentPreference === "digital_on_delivery" ? t.checkout.paymentDigital : t.checkout.paymentCash,
+  ];
+  const doneCount = done.filter(Boolean).length;
+  const bodyHide = (n: number) => (step === n ? "" : "max-lg:hidden");
+
+  function goStep(n: 1 | 2 | 3) {
+    setStep(n);
+    setTimeout(() => document.getElementById("step-" + n)?.scrollIntoView({ block: "start", behavior: reduced ? "instant" : "smooth" }), 60);
+  }
+
+  function advance(n: 1 | 2) {
+    const form = formRef.current;
+    if (!form) return;
+    for (const id of n === 1 ? ["fullName", "phone", "email"] : ["address"]) {
+      const el = form.querySelector<HTMLInputElement | HTMLTextAreaElement>("#" + id);
+      if (el && !el.checkValidity()) { el.reportValidity(); return; }
+    }
+    if (n === 2 && !zoneSlug) {
+      setAreaMissing(true);
+      document.getElementById("zoneSlug")?.focus();
+      return;
+    }
+    setAreaMissing(false);
+    setDone((previous) => previous.map((value, index) => (index === n - 1 ? true : value)) as [boolean, boolean, boolean]);
+    goStep((n + 1) as 2 | 3);
+  }
+
+  function placeFromBar() {
+    const form = formRef.current;
+    if (!form || !canOrder || inFlight.current) return;
+    if (form.checkValidity()) { form.requestSubmit(); return; }
+    const bad = form.querySelector(":invalid");
+    const n = Number(bad?.closest("[data-step]")?.getAttribute("data-step"));
+    if (n === 1 || n === 2 || n === 3) setStep(n);
+    setTimeout(() => form.reportValidity(), 80);
+  }
+
+  function toggleRemember(on: boolean) {
+    setRemember(on);
+    if (!on) { try { window.localStorage.removeItem(REMEMBER_KEY); } catch { /* ignore */ } }
+  }
+
+  function forgetDetails() {
+    try { window.localStorage.removeItem(REMEMBER_KEY); } catch { /* ignore */ }
+    setRemember(false);
+    setPrefilled(false);
+    setDetails((previous) => ({ ...previous, fullName: "", phone: "", email: "", address: "" }));
+  }
+
+  function stepHeader(n: 1 | 2 | 3) {
+    const finished = done[n - 1] && step !== n;
+    const open = step === n;
+    return (
+      <div className="flex min-h-12 items-center gap-3 lg:hidden">
+        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-black ${finished ? "bg-brand-600 text-white" : open ? "bg-slate-900 text-white" : "bg-slate-200 text-slate-700"}`}>
+          {finished ? <Icon name="check" className="h-4 w-4" /> : n}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="font-display text-lg font-bold text-slate-900">{stepTitle[n - 1]}</p>
+          {finished && summaries[n - 1] && <p className="truncate text-sm font-semibold text-slate-600">{summaries[n - 1]}</p>}
+        </div>
+        {finished && (
+          <button type="button" onClick={() => goStep(n)} aria-label={`${t.checkout.stepEdit}: ${stepTitle[n - 1]}`}
+            className="min-h-11 min-w-11 px-2 text-base font-bold text-brand-700 underline">
+            {t.checkout.stepEdit}
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  function continueButton(n: 1 | 2) {
+    return (
+      <div className="lg:hidden">
+        {n === 2 && areaMissing && !zoneSlug && <p role="alert" className="mb-2 text-base font-bold text-red-700">{t.checkout.zoneChoose}</p>}
+        <button type="button" onClick={() => advance(n)}
+          className="flex min-h-12 w-full items-center justify-center rounded-full border-2 border-slate-900 bg-white px-6 font-display text-base font-bold text-slate-900">
+          {t.checkout.stepContinue}
+        </button>
+      </div>
+    );
+  }
+
   return (
-    <div className="shell py-8 md:py-12">
+    <div className="shell py-8 md:py-12 max-lg:pb-[calc(var(--bottom-bar-h,0px)+env(safe-area-inset-bottom)+16px)]">
       <KeepFieldVisible />
       <Breadcrumbs label={t.a11y.breadcrumb} links={[
         { href: path("/"), label: t.shop.breadcrumbHome },
@@ -225,6 +349,19 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       <p className="mt-1.5 text-sm font-semibold text-slate-600 md:text-base">
         {t.checkout.subtitle}
       </p>
+
+      <div className="mt-4 lg:hidden" role="group" aria-label={t.checkout.stepsProgress}>
+        <div className="h-1 overflow-hidden rounded-full bg-slate-200">
+          <div className="h-full rounded-full bg-brand-600 transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${Math.round((doneCount / 3) * 100)}%` }} />
+        </div>
+        <ol className="mt-2 flex justify-between gap-2 text-sm font-bold text-slate-600">
+          {stepTitle.map((title, index) => (
+            <li key={title} aria-current={step === index + 1 ? "step" : undefined} className={step === index + 1 ? "text-slate-900" : ""}>
+              {index + 1} {title}
+            </li>
+          ))}
+        </ol>
+      </div>
 
 
       {storageError && <p role="alert" className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-900">{t.checkout.attempt.storageUnavailable}</p>}
@@ -255,6 +392,8 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         <form
+          ref={formRef}
+          id="checkout-form"
           onSubmit={(event) => {
             event.preventDefault();
             if (!canOrder || inFlight.current) return;
@@ -292,12 +431,13 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
           )}
 
           {/* ---------------------------------------------------- contact */}
-          <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="font-display text-lg font-bold text-slate-900">
+          <section id="step-1" data-step="1" className="scroll-mt-20 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+            {stepHeader(1)}
+            <h2 className="max-lg:hidden font-display text-lg font-bold text-slate-900">
               {t.checkout.yourDetails}
             </h2>
 
-            <div className="mt-4 space-y-4">
+            <div className={`mt-4 space-y-4 ${bodyHide(1)}`}>
               <div>
                 <label htmlFor="fullName" className={label}>
                   {t.checkout.fullName} <Required text={t.checkout.required} />
@@ -359,12 +499,30 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   {t.checkout.emailHelp}
                 </p>
               </div>
+
+            </div>
+            <div className={`mt-4 space-y-4 lg:hidden ${bodyHide(1)}`}>
+              <div className="rounded-2xl bg-slate-50 p-3 lg:hidden">
+                <label className="flex min-h-11 items-start gap-3 text-base font-bold text-slate-900">
+                  <input type="checkbox" checked={remember} onChange={(event) => toggleRemember(event.target.checked)} disabled={placingOrder}
+                    className="mt-0.5 h-6 w-6 shrink-0 accent-brand-600" />
+                  {t.checkout.rememberLabel}
+                </label>
+                <p className="mt-1 pl-9 text-sm font-semibold text-slate-600">{t.checkout.rememberHint}</p>
+                {prefilled && (
+                  <button type="button" onClick={forgetDetails} className="mt-1 ml-9 min-h-11 text-base font-bold text-brand-700 underline">
+                    {t.checkout.forgetDetails}
+                  </button>
+                )}
+              </div>
+              {continueButton(1)}
             </div>
           </section>
 
           {/* --------------------------------------------------- delivery */}
-          <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="font-display text-lg font-bold text-slate-900">
+          <section id="step-2" data-step="2" className="scroll-mt-20 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+            {stepHeader(2)}
+            <h2 className="max-lg:hidden font-display text-lg font-bold text-slate-900">
               {t.checkout.delivery}
             </h2>
 
@@ -373,7 +531,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                 {t.checkout.zoneNone}
               </p>
             ) : (
-              <div className="mt-4 space-y-4">
+              <div className={`mt-4 space-y-4 ${bodyHide(2)}`}>
                 <div>
                   <label htmlFor="zoneSlug" className={label}>
                     {t.checkout.zone} <Required text={t.checkout.required} />
@@ -424,22 +582,25 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                     {t.checkout.preferredTime}{" "}
                     <span className="text-xs max-lg:text-sm font-semibold text-slate-600">{t.checkout.optional}</span>
                   </p>
-                  <TimeWheel label={t.checkout.preferredTime} empty={t.checkout.noPreference}
+                  <TimeChips label={t.checkout.timeSlots} empty={t.checkout.noPreference} value={time} onChange={setTime} disabled={placingOrder || notesTooLong} />
+                  <div className="max-lg:hidden"><TimeWheel label={t.checkout.preferredTime} empty={t.checkout.noPreference}
                     value={time} onChange={setTime} disabled={placingOrder || notesTooLong}
-                    earlier={t.checkout.timeEarlier} later={t.checkout.timeLater} />
+                    earlier={t.checkout.timeEarlier} later={t.checkout.timeLater} /></div>
                   {notesTooLong && <p className="mt-2 text-sm text-slate-700">{t.checkout.shortenNotes}</p>}
                 </div>
               </div>
             )}
+            <div className={`mt-4 lg:hidden ${bodyHide(2)}`}>{continueButton(2)}</div>
           </section>
 
           {/* ---------------------------------------------------- payment */}
-          <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="font-display text-lg font-bold text-slate-900">
+          <section id="step-3" data-step="3" className="scroll-mt-20 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+            {stepHeader(3)}
+            <h2 className="max-lg:hidden font-display text-lg font-bold text-slate-900">
               {t.checkout.payment}
             </h2>
 
-            <div className="mt-4 space-y-3">
+            <div className={`mt-4 space-y-3 ${bodyHide(3)}`}>
               <PaymentChoice
                 value="cash_on_delivery"
                 checked={paymentPreference === "cash_on_delivery"}
@@ -459,7 +620,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
             </div>
           </section>
 
-          <PlaceOrderButton
+          <div className="max-lg:hidden"><PlaceOrderButton
             pending={placingOrder}
             disabled={!canOrder}
             quoting={quoting}
@@ -468,7 +629,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
             label={t.checkout.placeOrderWithTotal}
             placing={t.checkout.placing}
             fallback={t.checkout.placeOrder}
-          />
+          /></div>
         </form>
 
         {/* ---------------------------------------------------- summary */}
@@ -580,6 +741,15 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
           </p>
         </aside>
       </div>
+      <CheckoutBar
+        visible={hydrated && items.length > 0}
+        totalLabel={t.checkout.total}
+        total={canOrder && quote ? formatPrice(quote.total_tzs) : "—"}
+        label={placingOrder ? t.checkout.placing : zoneSlug ? t.checkout.placeOrder : t.checkout.chooseAreaBar}
+        disabled={!canOrder || placingOrder}
+        busy={placingOrder}
+        onPress={placeFromBar}
+      />
     </div>
   );
 }

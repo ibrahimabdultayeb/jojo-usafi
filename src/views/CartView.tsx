@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import { CheckoutBar } from "@/components/checkout/CheckoutBar";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionLoader } from "@/components/ui/Loader";
 import { AnimatedList } from "@/components/ui/AnimatedList";
@@ -21,8 +23,19 @@ export function CartView() {
 
   const itemsLabel = fill(count === 1 ? t.cart.itemsOne : t.cart.itemsMany, { count });
 
+  // Phones: a sticky Checkout bar appears while the real Checkout button is scrolled out of view.
+  const checkoutSlot = useRef<HTMLDivElement>(null);
+  const [checkoutInView, setCheckoutInView] = useState(true);
+  useEffect(() => {
+    const el = checkoutSlot.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setCheckoutInView(entry.isIntersecting), { threshold: 0.6 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hydrated, items.length]);
+
   return (
-    <div className="shell py-8 md:py-12">
+    <div className="shell py-8 md:py-12 max-lg:pb-[calc(var(--bottom-bar-h,0px)+env(safe-area-inset-bottom)+16px)]">
       <Breadcrumbs label={t.a11y.breadcrumb} links={[{ href: path("/"), label: t.shop.breadcrumbHome }]} current={t.cart.title} />
       <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 md:text-5xl">
         {t.cart.title}
@@ -154,6 +167,7 @@ export function CartView() {
               </span>
             </div>
 
+            <div ref={checkoutSlot}>
             <Link
               href={path("/checkout")}
               className="storefront-action mt-5 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 font-display text-base font-bold text-white shadow-lg transition-colors hover:bg-brand-600"
@@ -161,10 +175,11 @@ export function CartView() {
               {t.cart.checkout}
               <Icon name="arrowRight" className="h-5 w-5" />
             </Link>
+            </div>
 
             <Link
               href={path("/shop")}
-              className="mt-2 flex min-h-12 w-full items-center justify-center rounded-full text-sm font-bold text-slate-600 transition-colors hover:text-slate-900"
+              className="mt-2 flex min-h-12 w-full items-center justify-center rounded-full text-sm font-bold text-slate-600 transition-colors hover:text-slate-900 max-lg:border-2 max-lg:border-slate-200 max-lg:bg-white max-lg:text-base max-lg:text-slate-800"
             >
               {t.cart.continueShopping}
             </Link>
@@ -176,6 +191,13 @@ export function CartView() {
           </aside>
         </div>
       )}
+      <CheckoutBar
+        visible={hydrated && items.length > 0 && !checkoutInView}
+        totalLabel={t.cart.totalSoFar}
+        total={formatPrice(subtotal)}
+        label={t.cart.checkout}
+        href={path("/checkout")}
+      />
     </div>
   );
 }

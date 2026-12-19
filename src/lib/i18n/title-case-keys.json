@@ -22,5 +22,5 @@
   "notFound.cta",
   "shop.countOne", "shop.countMany", "categories.productCount", "recovery.browse", "recovery.retry", "recovery.home", "recovery.contact",
   "language.switchLabel", "language.chooserTitle", "language.continueEnglish", "language.continueSwahili", "language.current",
-  "skipToContent", "websitePreview.label", "websitePreview.exit"
+  "checkout.stepsProgress", "checkout.stepPayment", "checkout.stepContinue", "checkout.stepEdit", "checkout.chooseAreaBar", "checkout.rememberLabel", "checkout.forgetDetails", "checkout.timeSlots", "confirmation.copy", "confirmation.copied", "confirmation.trackThis", "confirmation.shareWhatsapp", "track.checkSaved", "track.forgetSaved", "skipToContent", "websitePreview.label", "websitePreview.exit"
 ]

@@ -1,0 +1,1085 @@
+{
+ "results": [
+  {
+   "name": "checkout 360x640 en bar claims slot",
+   "pass": true,
+   "info": "{\"bar\":true,\"barH\":69,\"barBottom\":640,\"ih\":640,\"attr\":\"checkout-total\",\"disabled\":true,\"btnText\":\"Choose Your Area To See Delivery\",\"step2Hidden\":true,\"chips\":[],\"wheelVisible\":false}"
+  },
+  {
+   "name": "checkout 360x640 en bar disabled until area",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 360x640 en step 2 collapsed first",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 360x640 en continue opens step 2 + edit link",
+   "pass": true,
+   "info": "{\"s2Open\":true,\"s1Collapsed\":true,\"edit\":true}"
+  },
+  {
+   "name": "checkout 360x640 en chips >=44 and No Preference first",
+   "pass": true,
+   "info": "[[\"No Preference\",44],[\"08:00\",44]]"
+  },
+  {
+   "name": "checkout 360x640 en bar enabled after area",
+   "pass": true,
+   "info": "{\"disabled\":false,\"text\":\"Place Order\",\"total\":\"TSh 412,200\"}"
+  },
+  {
+   "name": "checkout 360x640 en no sideways, fields>=16, taps>=44",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "checkout 360x640 en keyboard: bar hides, field visible",
+   "pass": true,
+   "info": "{\"barGone\":true,\"visible\":true,\"covered\":false}"
+  },
+  {
+   "name": "checkout 360x640 sw bar claims slot",
+   "pass": true,
+   "info": "{\"bar\":true,\"barH\":69,\"barBottom\":640,\"ih\":640,\"attr\":\"checkout-total\",\"disabled\":true,\"btnText\":\"Chagua Eneo Lako Kuona Usafirishaji\",\"step2Hidden\":true,\"chips\":[],\"wheelVisible\":false}"
+  },
+  {
+   "name": "checkout 360x640 sw bar disabled until area",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 360x640 sw step 2 collapsed first",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 360x640 sw continue opens step 2 + edit link",
+   "pass": true,
+   "info": "{\"s2Open\":true,\"s1Collapsed\":true,\"edit\":true}"
+  },
+  {
+   "name": "checkout 360x640 sw chips >=44 and No Preference first",
+   "pass": true,
+   "info": "[[\"Wakati Wowote\",44],[\"08:00\",44]]"
+  },
+  {
+   "name": "checkout 360x640 sw bar enabled after area",
+   "pass": true,
+   "info": "{\"disabled\":false,\"text\":\"Weka Agizo\",\"total\":\"TSh 412,200\"}"
+  },
+  {
+   "name": "checkout 360x640 sw no sideways, fields>=16, taps>=44",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "checkout 360x640 sw keyboard: bar hides, field visible",
+   "pass": true,
+   "info": "{\"barGone\":true,\"visible\":true,\"covered\":false}"
+  },
+  {
+   "name": "checkout 390x844 en bar claims slot",
+   "pass": true,
+   "info": "{\"bar\":true,\"barH\":69,\"barBottom\":844,\"ih\":844,\"attr\":\"checkout-total\",\"disabled\":true,\"btnText\":\"Choose Your Area To See Delivery\",\"step2Hidden\":true,\"chips\":[],\"wheelVisible\":false}"
+  },
+  {
+   "name": "checkout 390x844 en bar disabled until area",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 390x844 en step 2 collapsed first",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 390x844 en continue opens step 2 + edit link",
+   "pass": true,
+   "info": "{\"s2Open\":true,\"s1Collapsed\":true,\"edit\":true}"
+  },
+  {
+   "name": "checkout 390x844 en chips >=44 and No Preference first",
+   "pass": true,
+   "info": "[[\"No Preference\",44],[\"08:00\",44]]"
+  },
+  {
+   "name": "checkout 390x844 en bar enabled after area",
+   "pass": true,
+   "info": "{\"disabled\":false,\"text\":\"Place Order\",\"total\":\"TSh 412,200\"}"
+  },
+  {
+   "name": "checkout 390x844 en no sideways, fields>=16, taps>=44",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "checkout 390x844 en keyboard: bar hides, field visible",
+   "pass": true,
+   "info": "{\"barGone\":true,\"visible\":true,\"covered\":false}"
+  },
+  {
+   "name": "checkout 390x844 sw bar claims slot",
+   "pass": true,
+   "info": "{\"bar\":true,\"barH\":69,\"barBottom\":844,\"ih\":844,\"attr\":\"checkout-total\",\"disabled\":true,\"btnText\":\"Chagua Eneo Lako Kuona Usafirishaji\",\"step2Hidden\":true,\"chips\":[],\"wheelVisible\":false}"
+  },
+  {
+   "name": "checkout 390x844 sw bar disabled until area",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 390x844 sw step 2 collapsed first",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 390x844 sw continue opens step 2 + edit link",
+   "pass": true,
+   "info": "{\"s2Open\":true,\"s1Collapsed\":true,\"edit\":true}"
+  },
+  {
+   "name": "checkout 390x844 sw chips >=44 and No Preference first",
+   "pass": true,
+   "info": "[[\"Wakati Wowote\",44],[\"08:00\",44]]"
+  },
+  {
+   "name": "checkout 390x844 sw bar enabled after area",
+   "pass": true,
+   "info": "{\"disabled\":false,\"text\":\"Weka Agizo\",\"total\":\"TSh 412,200\"}"
+  },
+  {
+   "name": "checkout 390x844 sw no sideways, fields>=16, taps>=44",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "checkout 390x844 sw keyboard: bar hides, field visible",
+   "pass": true,
+   "info": "{\"barGone\":true,\"visible\":true,\"covered\":false}"
+  },
+  {
+   "name": "checkout 390x734 en bar claims slot",
+   "pass": true,
+   "info": "{\"bar\":true,\"barH\":69,\"barBottom\":734,\"ih\":734,\"attr\":\"checkout-total\",\"disabled\":true,\"btnText\":\"Choose Your Area To See Delivery\",\"step2Hidden\":true,\"chips\":[],\"wheelVisible\":false}"
+  },
+  {
+   "name": "checkout 390x734 en bar disabled until area",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 390x734 en step 2 collapsed first",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 390x734 en continue opens step 2 + edit link",
+   "pass": true,
+   "info": "{\"s2Open\":true,\"s1Collapsed\":true,\"edit\":true}"
+  },
+  {
+   "name": "checkout 390x734 en chips >=44 and No Preference first",
+   "pass": true,
+   "info": "[[\"No Preference\",44],[\"08:00\",44]]"
+  },
+  {
+   "name": "checkout 390x734 en bar enabled after area",
+   "pass": true,
+   "info": "{\"disabled\":false,\"text\":\"Place Order\",\"total\":\"TSh 412,200\"}"
+  },
+  {
+   "name": "checkout 390x734 en no sideways, fields>=16, taps>=44",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "checkout 390x734 en keyboard: bar hides, field visible",
+   "pass": true,
+   "info": "{\"barGone\":true,\"visible\":true,\"covered\":false}"
+  },
+  {
+   "name": "checkout 390x734 sw bar claims slot",
+   "pass": true,
+   "info": "{\"bar\":true,\"barH\":69,\"barBottom\":734,\"ih\":734,\"attr\":\"checkout-total\",\"disabled\":true,\"btnText\":\"Chagua Eneo Lako Kuona Usafirishaji\",\"step2Hidden\":true,\"chips\":[],\"wheelVisible\":false}"
+  },
+  {
+   "name": "checkout 390x734 sw bar disabled until area",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 390x734 sw step 2 collapsed first",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 390x734 sw continue opens step 2 + edit link",
+   "pass": true,
+   "info": "{\"s2Open\":true,\"s1Collapsed\":true,\"edit\":true}"
+  },
+  {
+   "name": "checkout 390x734 sw chips >=44 and No Preference first",
+   "pass": true,
+   "info": "[[\"Wakati Wowote\",44],[\"08:00\",44]]"
+  },
+  {
+   "name": "checkout 390x734 sw bar enabled after area",
+   "pass": true,
+   "info": "{\"disabled\":false,\"text\":\"Weka Agizo\",\"total\":\"TSh 412,200\"}"
+  },
+  {
+   "name": "checkout 390x734 sw no sideways, fields>=16, taps>=44",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "checkout 390x734 sw keyboard: bar hides, field visible",
+   "pass": true,
+   "info": "{\"barGone\":true,\"visible\":true,\"covered\":false}"
+  },
+  {
+   "name": "checkout 412x915 en bar claims slot",
+   "pass": true,
+   "info": "{\"bar\":true,\"barH\":69,\"barBottom\":915,\"ih\":915,\"attr\":\"checkout-total\",\"disabled\":true,\"btnText\":\"Choose Your Area To See Delivery\",\"step2Hidden\":true,\"chips\":[],\"wheelVisible\":false}"
+  },
+  {
+   "name": "checkout 412x915 en bar disabled until area",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 412x915 en step 2 collapsed first",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 412x915 en continue opens step 2 + edit link",
+   "pass": true,
+   "info": "{\"s2Open\":true,\"s1Collapsed\":true,\"edit\":true}"
+  },
+  {
+   "name": "checkout 412x915 en chips >=44 and No Preference first",
+   "pass": true,
+   "info": "[[\"No Preference\",44],[\"08:00\",44]]"
+  },
+  {
+   "name": "checkout 412x915 en bar enabled after area",
+   "pass": true,
+   "info": "{\"disabled\":false,\"text\":\"Place Order\",\"total\":\"TSh 412,200\"}"
+  },
+  {
+   "name": "checkout 412x915 en no sideways, fields>=16, taps>=44",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "checkout 412x915 en keyboard: bar hides, field visible",
+   "pass": true,
+   "info": "{\"barGone\":true,\"visible\":true,\"covered\":false}"
+  },
+  {
+   "name": "checkout 412x915 sw bar claims slot",
+   "pass": true,
+   "info": "{\"bar\":true,\"barH\":69,\"barBottom\":915,\"ih\":915,\"attr\":\"checkout-total\",\"disabled\":true,\"btnText\":\"Chagua Eneo Lako Kuona Usafirishaji\",\"step2Hidden\":true,\"chips\":[],\"wheelVisible\":false}"
+  },
+  {
+   "name": "checkout 412x915 sw bar disabled until area",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 412x915 sw step 2 collapsed first",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 412x915 sw continue opens step 2 + edit link",
+   "pass": true,
+   "info": "{\"s2Open\":true,\"s1Collapsed\":true,\"edit\":true}"
+  },
+  {
+   "name": "checkout 412x915 sw chips >=44 and No Preference first",
+   "pass": true,
+   "info": "[[\"Wakati Wowote\",44],[\"08:00\",44]]"
+  },
+  {
+   "name": "checkout 412x915 sw bar enabled after area",
+   "pass": true,
+   "info": "{\"disabled\":false,\"text\":\"Weka Agizo\",\"total\":\"TSh 412,200\"}"
+  },
+  {
+   "name": "checkout 412x915 sw no sideways, fields>=16, taps>=44",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "checkout 412x915 sw keyboard: bar hides, field visible",
+   "pass": true,
+   "info": "{\"barGone\":true,\"visible\":true,\"covered\":false}"
+  },
+  {
+   "name": "checkout 844x390 en bar claims slot",
+   "pass": true,
+   "info": "{\"bar\":true,\"barH\":69,\"barBottom\":390,\"ih\":390,\"attr\":\"checkout-total\",\"disabled\":true,\"btnText\":\"Choose Your Area To See Delivery\",\"step2Hidden\":true,\"chips\":[],\"wheelVisible\":false}"
+  },
+  {
+   "name": "checkout 844x390 en bar disabled until area",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 844x390 en step 2 collapsed first",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 844x390 en continue opens step 2 + edit link",
+   "pass": true,
+   "info": "{\"s2Open\":true,\"s1Collapsed\":true,\"edit\":true}"
+  },
+  {
+   "name": "checkout 844x390 en chips >=44 and No Preference first",
+   "pass": true,
+   "info": "[[\"No Preference\",44],[\"08:00\",44]]"
+  },
+  {
+   "name": "checkout 844x390 en bar enabled after area",
+   "pass": true,
+   "info": "{\"disabled\":false,\"text\":\"Place Order\",\"total\":\"TSh 412,200\"}"
+  },
+  {
+   "name": "checkout 844x390 en no sideways, fields>=16, taps>=44",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "checkout 844x390 en keyboard: bar hides, field visible",
+   "pass": true,
+   "info": "{\"barGone\":true,\"visible\":true,\"covered\":false}"
+  },
+  {
+   "name": "checkout 844x390 sw bar claims slot",
+   "pass": true,
+   "info": "{\"bar\":true,\"barH\":69,\"barBottom\":390,\"ih\":390,\"attr\":\"checkout-total\",\"disabled\":true,\"btnText\":\"Chagua Eneo Lako Kuona Usafirishaji\",\"step2Hidden\":true,\"chips\":[],\"wheelVisible\":false}"
+  },
+  {
+   "name": "checkout 844x390 sw bar disabled until area",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 844x390 sw step 2 collapsed first",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 844x390 sw continue opens step 2 + edit link",
+   "pass": true,
+   "info": "{\"s2Open\":true,\"s1Collapsed\":true,\"edit\":true}"
+  },
+  {
+   "name": "checkout 844x390 sw chips >=44 and No Preference first",
+   "pass": true,
+   "info": "[[\"Wakati Wowote\",44],[\"08:00\",44]]"
+  },
+  {
+   "name": "checkout 844x390 sw bar enabled after area",
+   "pass": true,
+   "info": "{\"disabled\":false,\"text\":\"Weka Agizo\",\"total\":\"TSh 412,200\"}"
+  },
+  {
+   "name": "checkout 844x390 sw no sideways, fields>=16, taps>=44",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "checkout 844x390 sw keyboard: bar hides, field visible",
+   "pass": true,
+   "info": "{\"barGone\":true,\"visible\":true,\"covered\":false}"
+  },
+  {
+   "name": "checkout 768x1024 en bar claims slot",
+   "pass": true,
+   "info": "{\"bar\":true,\"barH\":69,\"barBottom\":1024,\"ih\":1024,\"attr\":\"checkout-total\",\"disabled\":true,\"btnText\":\"Choose Your Area To See Delivery\",\"step2Hidden\":true,\"chips\":[],\"wheelVisible\":false}"
+  },
+  {
+   "name": "checkout 768x1024 en bar disabled until area",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 768x1024 en step 2 collapsed first",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 768x1024 en continue opens step 2 + edit link",
+   "pass": true,
+   "info": "{\"s2Open\":true,\"s1Collapsed\":true,\"edit\":true}"
+  },
+  {
+   "name": "checkout 768x1024 en chips >=44 and No Preference first",
+   "pass": true,
+   "info": "[[\"No Preference\",44],[\"08:00\",44]]"
+  },
+  {
+   "name": "checkout 768x1024 en bar enabled after area",
+   "pass": true,
+   "info": "{\"disabled\":false,\"text\":\"Place Order\",\"total\":\"TSh 412,200\"}"
+  },
+  {
+   "name": "checkout 768x1024 en no sideways, fields>=16, taps>=44",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "checkout 768x1024 en keyboard: bar hides, field visible",
+   "pass": true,
+   "info": "{\"barGone\":true,\"visible\":true,\"covered\":false}"
+  },
+  {
+   "name": "checkout 768x1024 sw bar claims slot",
+   "pass": true,
+   "info": "{\"bar\":true,\"barH\":69,\"barBottom\":1024,\"ih\":1024,\"attr\":\"checkout-total\",\"disabled\":true,\"btnText\":\"Chagua Eneo Lako Kuona Usafirishaji\",\"step2Hidden\":true,\"chips\":[],\"wheelVisible\":false}"
+  },
+  {
+   "name": "checkout 768x1024 sw bar disabled until area",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 768x1024 sw step 2 collapsed first",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "checkout 768x1024 sw continue opens step 2 + edit link",
+   "pass": true,
+   "info": "{\"s2Open\":true,\"s1Collapsed\":true,\"edit\":true}"
+  },
+  {
+   "name": "checkout 768x1024 sw chips >=44 and No Preference first",
+   "pass": true,
+   "info": "[[\"Wakati Wowote\",44],[\"08:00\",44]]"
+  },
+  {
+   "name": "checkout 768x1024 sw bar enabled after area",
+   "pass": true,
+   "info": "{\"disabled\":false,\"text\":\"Weka Agizo\",\"total\":\"TSh 412,200\"}"
+  },
+  {
+   "name": "checkout 768x1024 sw no sideways, fields>=16, taps>=44",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "checkout 768x1024 sw keyboard: bar hides, field visible",
+   "pass": true,
+   "info": "{\"barGone\":true,\"visible\":true,\"covered\":false}"
+  },
+  {
+   "name": "cart 360x640 en sticky bar only while button is off screen",
+   "pass": true,
+   "info": "{\"top\":{\"bar\":true,\"long\":true},\"end\":{\"bar\":false}}"
+  },
+  {
+   "name": "cart 360x640 en continue shopping 44px bordered",
+   "pass": true,
+   "info": "{\"h\":48,\"border\":\"2px\"}"
+  },
+  {
+   "name": "cart 360x640 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "cart 360x640 sw sticky bar only while button is off screen",
+   "pass": true,
+   "info": "{\"top\":{\"bar\":true,\"long\":true},\"end\":{\"bar\":false}}"
+  },
+  {
+   "name": "cart 360x640 sw continue shopping 44px bordered",
+   "pass": true,
+   "info": "{\"h\":48,\"border\":\"2px\"}"
+  },
+  {
+   "name": "cart 360x640 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "cart 390x844 en sticky bar only while button is off screen",
+   "pass": true,
+   "info": "{\"top\":{\"bar\":true,\"long\":true},\"end\":{\"bar\":false}}"
+  },
+  {
+   "name": "cart 390x844 en continue shopping 44px bordered",
+   "pass": true,
+   "info": "{\"h\":48,\"border\":\"2px\"}"
+  },
+  {
+   "name": "cart 390x844 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "cart 390x844 sw sticky bar only while button is off screen",
+   "pass": true,
+   "info": "{\"top\":{\"bar\":true,\"long\":true},\"end\":{\"bar\":false}}"
+  },
+  {
+   "name": "cart 390x844 sw continue shopping 44px bordered",
+   "pass": true,
+   "info": "{\"h\":48,\"border\":\"2px\"}"
+  },
+  {
+   "name": "cart 390x844 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "cart 390x734 en sticky bar only while button is off screen",
+   "pass": true,
+   "info": "{\"top\":{\"bar\":true,\"long\":true},\"end\":{\"bar\":false}}"
+  },
+  {
+   "name": "cart 390x734 en continue shopping 44px bordered",
+   "pass": true,
+   "info": "{\"h\":48,\"border\":\"2px\"}"
+  },
+  {
+   "name": "cart 390x734 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "cart 390x734 sw sticky bar only while button is off screen",
+   "pass": true,
+   "info": "{\"top\":{\"bar\":true,\"long\":true},\"end\":{\"bar\":false}}"
+  },
+  {
+   "name": "cart 390x734 sw continue shopping 44px bordered",
+   "pass": true,
+   "info": "{\"h\":48,\"border\":\"2px\"}"
+  },
+  {
+   "name": "cart 390x734 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "cart 412x915 en sticky bar only while button is off screen",
+   "pass": true,
+   "info": "{\"top\":{\"bar\":true,\"long\":true},\"end\":{\"bar\":false}}"
+  },
+  {
+   "name": "cart 412x915 en continue shopping 44px bordered",
+   "pass": true,
+   "info": "{\"h\":48,\"border\":\"2px\"}"
+  },
+  {
+   "name": "cart 412x915 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "cart 412x915 sw sticky bar only while button is off screen",
+   "pass": true,
+   "info": "{\"top\":{\"bar\":true,\"long\":true},\"end\":{\"bar\":false}}"
+  },
+  {
+   "name": "cart 412x915 sw continue shopping 44px bordered",
+   "pass": true,
+   "info": "{\"h\":48,\"border\":\"2px\"}"
+  },
+  {
+   "name": "cart 412x915 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "cart 844x390 en sticky bar only while button is off screen",
+   "pass": true,
+   "info": "{\"top\":{\"bar\":true,\"long\":true},\"end\":{\"bar\":false}}"
+  },
+  {
+   "name": "cart 844x390 en continue shopping 44px bordered",
+   "pass": true,
+   "info": "{\"h\":48,\"border\":\"2px\"}"
+  },
+  {
+   "name": "cart 844x390 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "cart 844x390 sw sticky bar only while button is off screen",
+   "pass": true,
+   "info": "{\"top\":{\"bar\":true,\"long\":true},\"end\":{\"bar\":false}}"
+  },
+  {
+   "name": "cart 844x390 sw continue shopping 44px bordered",
+   "pass": true,
+   "info": "{\"h\":48,\"border\":\"2px\"}"
+  },
+  {
+   "name": "cart 844x390 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "cart 768x1024 en sticky bar only while button is off screen",
+   "pass": true,
+   "info": "{\"top\":{\"bar\":true,\"long\":true},\"end\":{\"bar\":false}}"
+  },
+  {
+   "name": "cart 768x1024 en continue shopping 44px bordered",
+   "pass": true,
+   "info": "{\"h\":48,\"border\":\"2px\"}"
+  },
+  {
+   "name": "cart 768x1024 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "cart 768x1024 sw sticky bar only while button is off screen",
+   "pass": true,
+   "info": "{\"top\":{\"bar\":true,\"long\":true},\"end\":{\"bar\":false}}"
+  },
+  {
+   "name": "cart 768x1024 sw continue shopping 44px bordered",
+   "pass": true,
+   "info": "{\"h\":48,\"border\":\"2px\"}"
+  },
+  {
+   "name": "cart 768x1024 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "contact 360x640 en no fake whatsapp/call cards",
+   "pass": true,
+   "info": "[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 360x640 en track card >=56",
+   "pass": true,
+   "info": "[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 360x640 en accordions closed",
+   "pass": true,
+   "info": "{\"cards\":[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}],\"reportVisible\":false,\"returnsBody\":false}"
+  },
+  {
+   "name": "contact 360x640 en #report opens form",
+   "pass": true,
+   "info": "{\"open\":true,\"inView\":true}"
+  },
+  {
+   "name": "contact 360x640 en #returns opens",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "contact 360x640 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "contact 360x640 sw no fake whatsapp/call cards",
+   "pass": true,
+   "info": "[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 360x640 sw track card >=56",
+   "pass": true,
+   "info": "[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 360x640 sw accordions closed",
+   "pass": true,
+   "info": "{\"cards\":[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}],\"reportVisible\":false,\"returnsBody\":false}"
+  },
+  {
+   "name": "contact 360x640 sw #report opens form",
+   "pass": true,
+   "info": "{\"open\":true,\"inView\":true}"
+  },
+  {
+   "name": "contact 360x640 sw #returns opens",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "contact 360x640 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "contact 390x844 en no fake whatsapp/call cards",
+   "pass": true,
+   "info": "[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 390x844 en track card >=56",
+   "pass": true,
+   "info": "[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 390x844 en accordions closed",
+   "pass": true,
+   "info": "{\"cards\":[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}],\"reportVisible\":false,\"returnsBody\":false}"
+  },
+  {
+   "name": "contact 390x844 en #report opens form",
+   "pass": true,
+   "info": "{\"open\":true,\"inView\":true}"
+  },
+  {
+   "name": "contact 390x844 en #returns opens",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "contact 390x844 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "contact 390x844 sw no fake whatsapp/call cards",
+   "pass": true,
+   "info": "[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 390x844 sw track card >=56",
+   "pass": true,
+   "info": "[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 390x844 sw accordions closed",
+   "pass": true,
+   "info": "{\"cards\":[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}],\"reportVisible\":false,\"returnsBody\":false}"
+  },
+  {
+   "name": "contact 390x844 sw #report opens form",
+   "pass": true,
+   "info": "{\"open\":true,\"inView\":true}"
+  },
+  {
+   "name": "contact 390x844 sw #returns opens",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "contact 390x844 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "contact 390x734 en no fake whatsapp/call cards",
+   "pass": true,
+   "info": "[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 390x734 en track card >=56",
+   "pass": true,
+   "info": "[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 390x734 en accordions closed",
+   "pass": true,
+   "info": "{\"cards\":[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}],\"reportVisible\":false,\"returnsBody\":false}"
+  },
+  {
+   "name": "contact 390x734 en #report opens form",
+   "pass": true,
+   "info": "{\"open\":true,\"inView\":true}"
+  },
+  {
+   "name": "contact 390x734 en #returns opens",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "contact 390x734 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "contact 390x734 sw no fake whatsapp/call cards",
+   "pass": true,
+   "info": "[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 390x734 sw track card >=56",
+   "pass": true,
+   "info": "[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 390x734 sw accordions closed",
+   "pass": true,
+   "info": "{\"cards\":[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}],\"reportVisible\":false,\"returnsBody\":false}"
+  },
+  {
+   "name": "contact 390x734 sw #report opens form",
+   "pass": true,
+   "info": "{\"open\":true,\"inView\":true}"
+  },
+  {
+   "name": "contact 390x734 sw #returns opens",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "contact 390x734 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "contact 412x915 en no fake whatsapp/call cards",
+   "pass": true,
+   "info": "[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 412x915 en track card >=56",
+   "pass": true,
+   "info": "[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 412x915 en accordions closed",
+   "pass": true,
+   "info": "{\"cards\":[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}],\"reportVisible\":false,\"returnsBody\":false}"
+  },
+  {
+   "name": "contact 412x915 en #report opens form",
+   "pass": true,
+   "info": "{\"open\":true,\"inView\":true}"
+  },
+  {
+   "name": "contact 412x915 en #returns opens",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "contact 412x915 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "contact 412x915 sw no fake whatsapp/call cards",
+   "pass": true,
+   "info": "[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 412x915 sw track card >=56",
+   "pass": true,
+   "info": "[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 412x915 sw accordions closed",
+   "pass": true,
+   "info": "{\"cards\":[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}],\"reportVisible\":false,\"returnsBody\":false}"
+  },
+  {
+   "name": "contact 412x915 sw #report opens form",
+   "pass": true,
+   "info": "{\"open\":true,\"inView\":true}"
+  },
+  {
+   "name": "contact 412x915 sw #returns opens",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "contact 412x915 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "contact 844x390 en no fake whatsapp/call cards",
+   "pass": true,
+   "info": "[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 844x390 en track card >=56",
+   "pass": true,
+   "info": "[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 844x390 en accordions closed",
+   "pass": true,
+   "info": "{\"cards\":[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}],\"reportVisible\":false,\"returnsBody\":false}"
+  },
+  {
+   "name": "contact 844x390 en #report opens form",
+   "pass": true,
+   "info": "{\"open\":true,\"inView\":true}"
+  },
+  {
+   "name": "contact 844x390 en #returns opens",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "contact 844x390 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "contact 844x390 sw no fake whatsapp/call cards",
+   "pass": true,
+   "info": "[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 844x390 sw track card >=56",
+   "pass": true,
+   "info": "[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 844x390 sw accordions closed",
+   "pass": true,
+   "info": "{\"cards\":[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}],\"reportVisible\":false,\"returnsBody\":false}"
+  },
+  {
+   "name": "contact 844x390 sw #report opens form",
+   "pass": true,
+   "info": "{\"open\":true,\"inView\":true}"
+  },
+  {
+   "name": "contact 844x390 sw #returns opens",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "contact 844x390 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "contact 768x1024 en no fake whatsapp/call cards",
+   "pass": true,
+   "info": "[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 768x1024 en track card >=56",
+   "pass": true,
+   "info": "[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 768x1024 en accordions closed",
+   "pass": true,
+   "info": "{\"cards\":[{\"t\":\"Track Your Order\",\"href\":\"/track-order\",\"h\":56}],\"reportVisible\":false,\"returnsBody\":false}"
+  },
+  {
+   "name": "contact 768x1024 en #report opens form",
+   "pass": true,
+   "info": "{\"open\":true,\"inView\":true}"
+  },
+  {
+   "name": "contact 768x1024 en #returns opens",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "contact 768x1024 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "contact 768x1024 sw no fake whatsapp/call cards",
+   "pass": true,
+   "info": "[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 768x1024 sw track card >=56",
+   "pass": true,
+   "info": "[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}]"
+  },
+  {
+   "name": "contact 768x1024 sw accordions closed",
+   "pass": true,
+   "info": "{\"cards\":[{\"t\":\"Fuatilia Agizo Lako\",\"href\":\"/sw/track-order\",\"h\":56}],\"reportVisible\":false,\"returnsBody\":false}"
+  },
+  {
+   "name": "contact 768x1024 sw #report opens form",
+   "pass": true,
+   "info": "{\"open\":true,\"inView\":true}"
+  },
+  {
+   "name": "contact 768x1024 sw #returns opens",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "contact 768x1024 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "track 360x640 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "track 360x640 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "track 390x844 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "track 390x844 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "track 390x734 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "track 390x734 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "track 412x915 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "track 412x915 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "track 844x390 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "track 844x390 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "track 768x1024 en metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  },
+  {
+   "name": "track 768x1024 sw metrics",
+   "pass": true,
+   "info": "{\"sideways\":false,\"tap\":[],\"fields\":[],\"text\":[]}"
+  }
+ ],
+ "orders": []
+}
