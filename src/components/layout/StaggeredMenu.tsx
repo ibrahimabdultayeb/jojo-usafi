@@ -95,11 +95,11 @@ export function StaggeredMenu({ open, onClose, categoryOrder, logo }: StaggeredM
           ))}
         </AnimatedList>
 
-        <div data-drawer-item className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-slate-50 px-4 py-3">
-          <span className="text-[11px] font-black tracking-widest text-brand-700 uppercase">
+        <div data-drawer-item className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#234f94] px-4 py-3">
+          <span className="text-[11px] font-black tracking-widest text-white uppercase">
             {t.language.current}
           </span>
-          <LanguageSwitcher className="inline-flex bg-white" />
+          <LanguageSwitcher className="inline-flex" />
         </div>
       </nav>
 
