@@ -1,0 +1,823 @@
+{
+  "base": "http://localhost:3005",
+  "label": "after",
+  "mode": "frames",
+  "results": [
+    {
+      "tag": "390x844-en",
+      "name": "shelf is a normal horizontal scroller, not pinned",
+      "value": {
+        "pinned": false,
+        "overflowX": "auto",
+        "nativeBar": "none"
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-en",
+      "name": "custom bar visible, slim rounded track, brand-blue pill thumb",
+      "value": {
+        "h": 28,
+        "thumbH": 30,
+        "thumbW": 85,
+        "trackW": 341,
+        "thumbBg": "rgb(43, 95, 174)",
+        "trackBg": "rgb(232, 238, 246)"
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-en",
+      "name": "thumb width reflects visible share",
+      "value": {
+        "thumbW": 85,
+        "trackW": 341,
+        "expected": 79
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-en",
+      "name": "decorative bar hidden from AT, shelf focusable",
+      "value": {
+        "ariaHidden": "true",
+        "tabindex": "0"
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-en",
+      "name": "at start thumb is at the left edge",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "tag": "390x844-en",
+      "name": "wheel scroll moves rail and thumb together",
+      "value": {
+        "scrollLeft": 496,
+        "thumbLeft": 113
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-en",
+      "name": "thumb position is in sync with scrollLeft",
+      "value": {
+        "expectedMid": 113,
+        "thumbLeft": 113
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-en",
+      "name": "dragging the thumb scrolls to the end, thumb touches the right edge",
+      "value": {
+        "scrollLeft": 1127,
+        "max": 1127,
+        "gap": 0
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-en",
+      "name": "clicking the track jumps there",
+      "value": {
+        "before": 1127,
+        "after": 0
+      },
+      "ok": false
+    },
+    {
+      "tag": "390x844-en",
+      "name": "card hover: glow, no lift",
+      "value": {
+        "rest": {
+          "top": 295.34375,
+          "shadow": "rgba(11, 40, 84, 0.06) 0px 1px 2px 0px, rgba(11, 40, 84, 0.24) 0px 12px 26px -16px",
+          "transform": "none"
+        },
+        "hov": {
+          "top": 295.34375,
+          "shadow": "rgba(36, 99, 196, 0.2) 0px 0px 20px 0px",
+          "transform": "none"
+        }
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-en",
+      "name": "arrow keys scroll the focused shelf and the bar follows",
+      "value": {
+        "scrollLeft": 80,
+        "thumbLeft": 18
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-en",
+      "name": "Surfex is the pre-audit layout (two-column text + video, scroll-scrub only on wide screens, no expand/overlay)",
+      "value": {
+        "scrub": false,
+        "layout": true,
+        "newCopy": false,
+        "controls": true,
+        "h2": "See Surfex In Action.",
+        "body": 3
+      },
+      "ok": false
+    },
+    {
+      "tag": "390x844-en",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "tag": "390x844-en",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "shelf is a normal horizontal scroller, not pinned",
+      "value": {
+        "pinned": false,
+        "overflowX": "auto",
+        "nativeBar": "none"
+      },
+      "ok": true
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "custom bar visible, slim rounded track, brand-blue pill thumb",
+      "value": {
+        "h": 28,
+        "thumbH": 30,
+        "thumbW": 346,
+        "trackW": 705,
+        "thumbBg": "rgb(43, 95, 174)",
+        "trackBg": "rgb(232, 238, 246)"
+      },
+      "ok": true
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "thumb width reflects visible share",
+      "value": {
+        "thumbW": 346,
+        "trackW": 705,
+        "expected": 339
+      },
+      "ok": true
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "decorative bar hidden from AT, shelf focusable",
+      "value": {
+        "ariaHidden": "true",
+        "tabindex": "0"
+      },
+      "ok": true
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "at start thumb is at the left edge",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "wheel scroll moves rail and thumb together",
+      "value": {
+        "scrollLeft": 496,
+        "thumbLeft": 233
+      },
+      "ok": true
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "thumb position is in sync with scrollLeft",
+      "value": {
+        "expectedMid": 233,
+        "thumbLeft": 233
+      },
+      "ok": true
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "dragging the thumb scrolls to the end, thumb touches the right edge",
+      "value": {
+        "scrollLeft": 763,
+        "max": 763,
+        "gap": 0
+      },
+      "ok": true
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "clicking the track jumps there",
+      "value": {
+        "before": 763,
+        "after": 0
+      },
+      "ok": false
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "card hover: glow, no lift",
+      "value": {
+        "rest": {
+          "top": 236.703125,
+          "shadow": "rgba(11, 40, 84, 0.06) 0px 1px 2px 0px, rgba(11, 40, 84, 0.24) 0px 12px 26px -16px",
+          "transform": "none"
+        },
+        "hov": {
+          "top": 236.703125,
+          "shadow": "rgba(36, 99, 196, 0.2) 0px 0px 20px 0px",
+          "transform": "none"
+        }
+      },
+      "ok": true
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "arrow keys scroll the focused shelf and the bar follows",
+      "value": {
+        "scrollLeft": 80,
+        "thumbLeft": 38
+      },
+      "ok": true
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "Surfex is the pre-audit layout (two-column text + video, scroll-scrub only on wide screens, no expand/overlay)",
+      "value": {
+        "scrub": false,
+        "layout": true,
+        "newCopy": false,
+        "controls": true,
+        "h2": "See Surfex In Action.",
+        "body": 3
+      },
+      "ok": false
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "shelf is a normal horizontal scroller, not pinned",
+      "value": {
+        "pinned": false,
+        "overflowX": "auto",
+        "nativeBar": "none"
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "custom bar visible, slim rounded track, brand-blue pill thumb",
+      "value": {
+        "h": 28,
+        "thumbH": 30,
+        "thumbW": 883,
+        "trackW": 1232,
+        "thumbBg": "rgb(43, 95, 174)",
+        "trackBg": "rgb(232, 238, 246)"
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "thumb width reflects visible share",
+      "value": {
+        "thumbW": 883,
+        "trackW": 1232,
+        "expected": 876
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "decorative bar hidden from AT, shelf focusable",
+      "value": {
+        "ariaHidden": "true",
+        "tabindex": "0"
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "at start thumb is at the left edge",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "wheel scroll moves rail and thumb together",
+      "value": {
+        "scrollLeft": 292,
+        "thumbLeft": 204
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "thumb position is in sync with scrollLeft",
+      "value": {
+        "expectedMid": 204,
+        "thumbLeft": 204
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "dragging the thumb scrolls to the end, thumb touches the right edge",
+      "value": {
+        "scrollLeft": 500,
+        "max": 500,
+        "gap": 0
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "clicking the track jumps there",
+      "value": {
+        "before": 500,
+        "after": 0
+      },
+      "ok": false
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "card hover: glow, no lift",
+      "value": {
+        "rest": {
+          "top": 288.171875,
+          "shadow": "rgba(11, 40, 84, 0.06) 0px 1px 2px 0px, rgba(11, 40, 84, 0.24) 0px 12px 26px -16px",
+          "transform": "none"
+        },
+        "hov": {
+          "top": 288.171875,
+          "shadow": "rgba(36, 99, 196, 0.2) 0px 0px 20px 0px",
+          "transform": "none"
+        }
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "arrow keys scroll the focused shelf and the bar follows",
+      "value": {
+        "scrollLeft": 292,
+        "thumbLeft": 204
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "Surfex is the pre-audit layout (two-column text + video, scroll-scrub only on wide screens, no expand/overlay)",
+      "value": {
+        "scrub": true,
+        "layout": true,
+        "newCopy": false,
+        "controls": false,
+        "h2": "See Surfex In Action.",
+        "body": 3
+      },
+      "ok": false
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "shelf is a normal horizontal scroller, not pinned",
+      "value": {
+        "pinned": false,
+        "overflowX": "auto",
+        "nativeBar": "none"
+      },
+      "ok": true
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "custom bar visible, slim rounded track, brand-blue pill thumb",
+      "value": {
+        "h": 28,
+        "thumbH": 30,
+        "thumbW": 883,
+        "trackW": 1232,
+        "thumbBg": "rgb(43, 95, 174)",
+        "trackBg": "rgb(232, 238, 246)"
+      },
+      "ok": true
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "thumb width reflects visible share",
+      "value": {
+        "thumbW": 883,
+        "trackW": 1232,
+        "expected": 876
+      },
+      "ok": true
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "decorative bar hidden from AT, shelf focusable",
+      "value": {
+        "ariaHidden": "true",
+        "tabindex": "0"
+      },
+      "ok": true
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "at start thumb is at the left edge",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "wheel scroll moves rail and thumb together",
+      "value": {
+        "scrollLeft": 292,
+        "thumbLeft": 204
+      },
+      "ok": true
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "thumb position is in sync with scrollLeft",
+      "value": {
+        "expectedMid": 204,
+        "thumbLeft": 204
+      },
+      "ok": true
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "dragging the thumb scrolls to the end, thumb touches the right edge",
+      "value": {
+        "scrollLeft": 500,
+        "max": 500,
+        "gap": 0
+      },
+      "ok": true
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "clicking the track jumps there",
+      "value": {
+        "before": 500,
+        "after": 0
+      },
+      "ok": false
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "card hover: glow, no lift",
+      "value": {
+        "rest": {
+          "top": 287.75,
+          "shadow": "rgba(11, 40, 84, 0.06) 0px 1px 2px 0px, rgba(11, 40, 84, 0.24) 0px 12px 26px -16px",
+          "transform": "none"
+        },
+        "hov": {
+          "top": 287.75,
+          "shadow": "rgba(36, 99, 196, 0.2) 0px 0px 20px 0px",
+          "transform": "none"
+        }
+      },
+      "ok": true
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "arrow keys scroll the focused shelf and the bar follows",
+      "value": {
+        "scrollLeft": 292,
+        "thumbLeft": 204
+      },
+      "ok": true
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "Surfex is the pre-audit layout (two-column text + video, scroll-scrub only on wide screens, no expand/overlay)",
+      "value": {
+        "scrub": true,
+        "layout": true,
+        "newCopy": false,
+        "controls": false,
+        "h2": "See Surfex In Action.",
+        "body": 3
+      },
+      "ok": false
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "shelf is a normal horizontal scroller, not pinned",
+      "value": {
+        "pinned": false,
+        "overflowX": "auto",
+        "nativeBar": "none"
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "custom bar visible, slim rounded track, brand-blue pill thumb",
+      "value": {
+        "h": 28,
+        "thumbH": 30,
+        "thumbW": 85,
+        "trackW": 341,
+        "thumbBg": "rgb(36, 79, 147)",
+        "trackBg": "rgb(232, 238, 246)"
+      },
+      "ok": false
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "thumb width reflects visible share",
+      "value": {
+        "thumbW": 85,
+        "trackW": 341,
+        "expected": 79
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "decorative bar hidden from AT, shelf focusable",
+      "value": {
+        "ariaHidden": "true",
+        "tabindex": "0"
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "at start thumb is at the left edge",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "wheel scroll moves rail and thumb together",
+      "value": {
+        "scrollLeft": 496,
+        "thumbLeft": 113
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "thumb position is in sync with scrollLeft",
+      "value": {
+        "expectedMid": 113,
+        "thumbLeft": 113
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "dragging the thumb scrolls to the end, thumb touches the right edge",
+      "value": {
+        "scrollLeft": 1127,
+        "max": 1127,
+        "gap": 0
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "clicking the track jumps there",
+      "value": {
+        "before": 1127,
+        "after": 0
+      },
+      "ok": false
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "card hover: glow, no lift",
+      "value": {
+        "rest": {
+          "top": 330.703125,
+          "shadow": "rgba(11, 40, 84, 0.06) 0px 1px 2px 0px, rgba(11, 40, 84, 0.24) 0px 12px 26px -16px",
+          "transform": "none"
+        },
+        "hov": {
+          "top": 330.703125,
+          "shadow": "rgba(36, 99, 196, 0.2) 0px 0px 20px 0px",
+          "transform": "none"
+        }
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "arrow keys scroll the focused shelf and the bar follows",
+      "value": {
+        "scrollLeft": 80,
+        "thumbLeft": 18
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "Surfex is the pre-audit layout (two-column text + video, scroll-scrub only on wide screens, no expand/overlay)",
+      "value": {
+        "scrub": false,
+        "layout": true,
+        "newCopy": false,
+        "controls": true,
+        "h2": "Ona Surfex Ikitumika.",
+        "body": 3
+      },
+      "ok": false
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "shelf is a normal horizontal scroller, not pinned",
+      "value": {
+        "pinned": false,
+        "overflowX": "auto",
+        "nativeBar": "none"
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "custom bar visible, slim rounded track, brand-blue pill thumb",
+      "value": {
+        "h": 28,
+        "thumbH": 30,
+        "thumbW": 883,
+        "trackW": 1232,
+        "thumbBg": "rgb(43, 95, 174)",
+        "trackBg": "rgb(232, 238, 246)"
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "thumb width reflects visible share",
+      "value": {
+        "thumbW": 883,
+        "trackW": 1232,
+        "expected": 876
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "decorative bar hidden from AT, shelf focusable",
+      "value": {
+        "ariaHidden": "true",
+        "tabindex": "0"
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "at start thumb is at the left edge",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "wheel scroll moves rail and thumb together",
+      "value": {
+        "scrollLeft": 292,
+        "thumbLeft": 204
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "thumb position is in sync with scrollLeft",
+      "value": {
+        "expectedMid": 204,
+        "thumbLeft": 204
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "dragging the thumb scrolls to the end, thumb touches the right edge",
+      "value": {
+        "scrollLeft": 500,
+        "max": 500,
+        "gap": 0
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "clicking the track jumps there",
+      "value": {
+        "before": 500,
+        "after": 0
+      },
+      "ok": false
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "card hover: glow, no lift",
+      "value": {
+        "rest": {
+          "top": 288.171875,
+          "shadow": "rgba(11, 40, 84, 0.06) 0px 1px 2px 0px, rgba(11, 40, 84, 0.24) 0px 12px 26px -16px",
+          "transform": "none"
+        },
+        "hov": {
+          "top": 288.171875,
+          "shadow": "rgba(36, 99, 196, 0.2) 0px 0px 20px 0px",
+          "transform": "none"
+        }
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "arrow keys scroll the focused shelf and the bar follows",
+      "value": {
+        "scrollLeft": 292,
+        "thumbLeft": 204
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "Surfex is the pre-audit layout (two-column text + video, scroll-scrub only on wide screens, no expand/overlay)",
+      "value": {
+        "scrub": true,
+        "layout": true,
+        "newCopy": false,
+        "controls": false,
+        "h2": "Ona Surfex Ikitumika.",
+        "body": 3
+      },
+      "ok": false
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    }
+  ]
+}

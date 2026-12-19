@@ -50,6 +50,8 @@ async function run([width, height], locale, save) {
     const tr = thumb?.getBoundingClientRect(), br = bar?.getBoundingClientRect();
     return { scrollLeft: Math.round(r.scrollLeft), max: r.scrollWidth - r.clientWidth, overflowX: getComputedStyle(r).overflowX, nativeBar: getComputedStyle(r).scrollbarWidth, pinned: !!document.querySelector(".showroom-shelf-pin, [data-pinned]"), barVisible: !!bar && !bar.hidden && br.height > 0, barH: br ? Math.round(br.height) : 0, thumbW: tr ? Math.round(tr.width) : 0, trackW: br ? Math.round(br.width) : 0, thumbLeft: tr ? Math.round(tr.left - br.left) : 0, thumbRightGap: tr ? Math.round(br.right - tr.right) : 0, thumbBg: thumb ? getComputedStyle(thumb).backgroundColor : null, trackBg: bar ? getComputedStyle(bar.querySelector(".showroom-shelf-track")).backgroundColor : null, thumbH: tr ? Math.round(tr.height) : 0, tabindex: r.getAttribute("tabindex"), ariaHidden: bar?.getAttribute("aria-hidden") };
   });
+  await page.mouse.move(2, 2);
+  await settle(page, 300);
   const start = await railInfo();
   if (label === "before") {
     note(tag, "BEFORE (live) shelf", { pinned: start.pinned, hasCustomBar: start.barVisible, nativeBar: start.nativeBar }, true);
@@ -112,7 +114,7 @@ async function run([width, height], locale, save) {
   /* ----------------------------------------------------------- Surfex (pre-audit behaviour) */
   const sx = await page.evaluate(() => {
     const s = document.querySelector(".showroom-surfex");
-    return { scrub: s.hasAttribute("data-scroll-video"), layout: !!s.querySelector(".showroom-surfex-layout"), newCopy: !!s.querySelector(".showroom-surfex-copy, .showroom-surfex-toggle, .showroom-surfex-frame"), controls: s.querySelector("video").controls, h2: s.querySelector("h2")?.textContent, body: s.querySelectorAll(".showroom-surfex-layout > div > p").length };
+    return { scrub: s.hasAttribute("data-scroll-video"), layout: !!s.querySelector(".showroom-surfex-layout"), newCopy: !!s.querySelector(".showroom-surfex-copy, .showroom-surfex-toggle, .showroom-surfex-frame"), controls: s.querySelector("video").controls, h2: s.querySelector("h2")?.textContent, body: s.querySelectorAll(".showroom-surfex-layout > div > p:not(.showroom-label)").length };
   });
   const wantScrub = width >= 900 && height >= 610;
   if (label === "after") note(tag, "Surfex is the pre-audit layout (two-column text + video, scroll-scrub only on wide screens, no expand/overlay)", sx, sx.layout && !sx.newCopy && sx.scrub === wantScrub && sx.controls === !wantScrub && sx.body === 2);

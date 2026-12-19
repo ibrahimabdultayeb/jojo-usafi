@@ -1,0 +1,217 @@
+{
+  "base": "http://localhost:3005",
+  "label": "before",
+  "mode": "frames",
+  "results": [
+    {
+      "tag": "390x844-en",
+      "name": "BEFORE (live) shelf",
+      "value": {
+        "pinned": true,
+        "hasCustomBar": false,
+        "nativeBar": "none"
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-en",
+      "name": "BEFORE (live) Surfex",
+      "value": {
+        "scrub": true,
+        "layout": false,
+        "newCopy": true,
+        "controls": false,
+        "h2": "See Surfex In Action.",
+        "body": 0
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-en",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "tag": "390x844-en",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "BEFORE (live) shelf",
+      "value": {
+        "pinned": true,
+        "hasCustomBar": false,
+        "nativeBar": "none"
+      },
+      "ok": true
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "BEFORE (live) Surfex",
+      "value": {
+        "scrub": true,
+        "layout": false,
+        "newCopy": true,
+        "controls": false,
+        "h2": "See Surfex In Action.",
+        "body": 0
+      },
+      "ok": true
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "tag": "768x1024-en",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "BEFORE (live) shelf",
+      "value": {
+        "pinned": true,
+        "hasCustomBar": false,
+        "nativeBar": "none"
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "BEFORE (live) Surfex",
+      "value": {
+        "scrub": true,
+        "layout": false,
+        "newCopy": true,
+        "controls": false,
+        "h2": "See Surfex In Action.",
+        "body": 0
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "BEFORE (live) shelf",
+      "value": {
+        "pinned": true,
+        "hasCustomBar": false,
+        "nativeBar": "none"
+      },
+      "ok": true
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "BEFORE (live) Surfex",
+      "value": {
+        "scrub": true,
+        "layout": false,
+        "newCopy": true,
+        "controls": false,
+        "h2": "See Surfex In Action.",
+        "body": 0
+      },
+      "ok": true
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "tag": "1920x1080-en",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "BEFORE (live) shelf",
+      "value": {
+        "pinned": true,
+        "hasCustomBar": false,
+        "nativeBar": "none"
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "BEFORE (live) Surfex",
+      "value": {
+        "scrub": true,
+        "layout": false,
+        "newCopy": true,
+        "controls": false,
+        "h2": "Ona Surfex Ikitumika.",
+        "body": 0
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "BEFORE (live) shelf",
+      "value": {
+        "pinned": true,
+        "hasCustomBar": false,
+        "nativeBar": "none"
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "BEFORE (live) Surfex",
+      "value": {
+        "scrub": true,
+        "layout": false,
+        "newCopy": true,
+        "controls": false,
+        "h2": "Ona Surfex Ikitumika.",
+        "body": 0
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    }
+  ]
+}

@@ -423,14 +423,17 @@
 .showroom-shelf-buttons button { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgb(10 27 61 / 14%); border-radius: 12px; background: #fff; cursor: pointer; }
 .showroom-shelf-buttons button:disabled { opacity: 0.35; cursor: default; }
 .showroom-shelf-buttons button:not(:disabled):hover { background: var(--showroom-ink); color: #fff; }
-.showroom-shelf-rail { display: flex; gap: 20px; margin: 29px -16px 0; padding: 8px 16px 24px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 16px; }
+.showroom-shelf-rail { display: flex; gap: 20px; margin: 29px -16px 0; padding: 8px 16px 24px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-padding: 16px; }
+/* Snapping is for touch only: with a mouse it would fight the scrollbar thumb and track clicks. */
+@media (pointer: coarse) { .showroom-shelf-rail { scroll-snap-type: x proximity; } }
 .showroom-shelf-rail::-webkit-scrollbar { display: none; }
 .showroom-shelf-rail:focus-visible { outline: 3px solid #9bc2f0; outline-offset: 2px; border-radius: 12px; }
 /* Custom scrollbar: slim rounded track, pill thumb, generous hit area. */
 .showroom-shelf-bar { position: relative; display: block; height: 28px; margin-top: 2px; cursor: pointer; touch-action: none; user-select: none; }
 .showroom-shelf-bar[hidden] { display: none; }
 .showroom-shelf-track { position: absolute; inset: 9px 0; border-radius: 99px; background: #e8eef6; box-shadow: inset 0 0 0 1px rgb(43 95 174 / 8%); }
-.showroom-shelf-thumb { position: absolute; top: -1px; bottom: -1px; left: 0; min-width: 48px; border-radius: 99px; background: #2b5fae; cursor: grab; will-change: transform; transition: background-color 150ms; }
+.showroom-shelf-thumb { position: absolute; top: 8px; bottom: 8px; left: 0; min-width: 48px; border-radius: 99px; background: #2b5fae; cursor: grab; will-change: transform; transition: background-color 150ms; }
+.showroom-shelf-thumb::before { content: ""; position: absolute; inset: -8px -4px; }
 .showroom-shelf-bar:hover .showroom-shelf-thumb { background: #244f93; }
 .showroom-shelf-bar[data-dragging] .showroom-shelf-thumb { background: #1d4079; cursor: grabbing; }
 .showroom-shelf-card { flex: 0 0 clamp(228px, 21.8vw, 272px); display: flex; min-width: 0; flex-direction: column; padding: 20px; border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgb(11 40 84 / 6%), 0 12px 26px -16px rgb(11 40 84 / 24%); scroll-snap-align: start; transition: box-shadow 220ms; }
