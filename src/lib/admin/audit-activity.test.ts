@@ -29,3 +29,27 @@ it("formats only recorded pairs, including cleared offers and visibility", () =>
   ]);
   expect(auditChanges(null, null, { price_tzs: 2000 })).toEqual([]);
 });
+
+it("resolves an older product UUID to its name and SKU without inventing a before value", async () => {
+  vi.mocked(authorize).mockResolvedValue({ ok: true } as never);
+  const event = {
+    id: "entry", action: "product.updated", entity_table: "products", entity_id: "product-id",
+    entity_key: null, occurred_at: "2026-12-10", changed_fields: null,
+    before_data: null, after_data: { price_tzs: 11000 },
+  };
+  const audit = {
+    select: () => audit, order: () => audit,
+    range: async () => ({ data: [event], count: 1, error: null }),
+  };
+  const lookup = vi.fn().mockResolvedValue({
+    data: [{ id: "product-id", sku: "TEST-01", display_name: "Fixture detergent" }], error: null,
+  });
+  vi.mocked(getServerSupabase).mockResolvedValue({
+    from: (table: string) => table === "audit_events" ? audit : { select: () => ({ in: lookup }) },
+  } as never);
+  const [entry] = await getRecentAuditActivity();
+  expect(lookup).toHaveBeenCalledWith("id", ["product-id"]);
+  expect(entry.text).toContain("Fixture detergent · TEST-01");
+  expect(entry.href).toBe("/admin/products/TEST-01");
+  expect(entry.changes).toEqual([]);
+});
