@@ -143,14 +143,22 @@
   .need-card {
     grid-template-columns: 100%;
     grid-template-rows: auto 1fr;
-    padding-block: calc(var(--space) + 46px) calc(var(--space) + 54px);
+    padding-block: calc(var(--space) + 46px) calc(var(--space) + 54px + var(--dock, 0px));
   }
   .need-copy { padding: 0; }
   .need-copy > span:first-child, .need-copy p { font-size: clamp(15px, 2.4vw, 20px); }
   .need-card h3 { font-size: clamp(32px, min(10vw, 5.8svh), 60px); }
   .need-cta { margin-top: 16px; padding: 12px 18px; }
-  .need-picture { width: min(100%, 44svh); max-height: 100%; }
-  .need-controls { width: calc(100% - 2 * var(--edge)); }
+  .need-controls { width: min(420px, calc(100% - var(--edge) - 88px)); }
+  .need-picture { width: min(100%, calc(44svh - var(--dock, 0px))); }
+}
+
+/* Leave room for storefront support and the optional cart bar. */
+@media (max-width: 1023px) {
+  .jojo-storefront:has([data-qa="mobile-dock"]) .need-layout {
+    --dock: calc(81px + env(safe-area-inset-bottom));
+  }
+  .need-controls { bottom: calc(var(--space) + var(--dock, 0px)); }
 }
 
 @media (min-height: 680px) and (prefers-reduced-motion: no-preference) {
