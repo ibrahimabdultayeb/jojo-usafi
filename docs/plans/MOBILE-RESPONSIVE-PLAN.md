@@ -75,4 +75,6 @@
 *Scores are the worst result across all tested phones/tablets (incl. browser-bar and landscape), EN + SW, normal + reduced motion.*
 
 ## Release
+
+**Release 1 LIVE** (Owner: "now?"): `dpl_xtYDGmxK5kYUXnYazFWupv4cNq47`, commit `dbcb567` — MOB-NAV, MOB-SHOP, MOB-PDP, MOB-FLOW (+ breadcrumbs), MOB-HOME-A. tsc, eslint, i18n, 1,026 tests, build passed; 8 pages 200 after release. Follow-up: MOB-HOME-B (reconcile, resent after a session restart) and the logo touch-drag fix (resent), then MOB-VERIFY.
 Combine → full checks → desktop pixel check → live → independent re-audit on the live build.
