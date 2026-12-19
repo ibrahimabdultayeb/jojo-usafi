@@ -11,7 +11,7 @@
   --admin-surface:#16263d;
   --admin-raised:#213550;
   --admin-hover:#2d4462;
-  --admin-panel:linear-gradient(125deg,rgb(34 55 81 / 76%),rgb(20 35 57 / 91%));
+  --admin-panel:linear-gradient(125deg,rgb(39 63 91 / 70%),rgb(20 35 57 / 87%));
   --admin-depth:inset 0 1px 0 rgb(255 255 255 / 5%),0 8px 22px rgb(3 10 26 / 14%);
   --admin-radius:16px;
   --admin-control-radius:10px;
@@ -56,10 +56,11 @@
   --color-indigo-50:var(--admin-hover); --color-indigo-200:var(--admin-edge); --color-indigo-800:var(--admin-secondary);
   color-scheme:dark;
   background:
-    radial-gradient(ellipse 62% 55% at 67% 14%,rgb(32 170 143 / 18%),transparent),
+    radial-gradient(ellipse 62% 55% at 67% 14%,rgb(38 185 147 / 22%),transparent),
     radial-gradient(ellipse 60% 68% at 28% 0%,rgb(47 111 206 / 20%),transparent),
     radial-gradient(ellipse 48% 58% at 92% 95%,rgb(92 78 164 / 11%),transparent),
     linear-gradient(160deg,#0e1729,var(--admin-page)) fixed;
+  background-color:var(--admin-page);
   background-attachment:fixed;
   color:var(--admin-ink);
   font-variant-numeric:tabular-nums;
@@ -140,7 +141,7 @@
 .admin-route-content { display:flex; flex-direction:column; flex:1; min-width:0; }
 /* Keep the breadcrumb and pending cover in the same viewport coordinates. */
 .admin-desktop-header,.admin-mobile-header { position:sticky; top:0; z-index:40; min-height:var(--admin-header-height); }
-.admin-desktop-header { display:flex; align-items:center; justify-content:space-between; padding:0 clamp(20px,2.5vw,44px); border-bottom:1px solid var(--admin-line); background:var(--admin-veil); }
+.admin-desktop-header { display:flex; align-items:center; justify-content:space-between; padding:0 clamp(20px,2vw,36px); border-bottom:1px solid var(--admin-line); background:var(--admin-veil); }
 .admin-desktop-header nav { display:flex; align-items:center; gap:12px; font-size:14px; color:var(--admin-muted); }
 .admin-desktop-header nav strong { color:var(--admin-ink); font-weight:600; }
 .admin-desktop-header svg { width:16px; height:16px; }
@@ -261,6 +262,7 @@
 .admin-order-search,.admin-refine { display:flex; align-items:center; height:52px; border:1px solid var(--admin-line); border-radius:10px; background:var(--admin-surface); color:var(--admin-muted); }
 .admin-order-search { gap:9px; padding-inline:14px 4px; flex:none; width:clamp(320px,24vw,380px); }
 .admin-order-search svg,.admin-refine svg { width:17px; height:17px; flex:none; }
+.admin-order-search:focus-within { border-color:var(--admin-blue); }
 .admin-order-search input { border:0; min-width:0; flex:1; background:transparent; color:var(--admin-ink); font-size:14px; height:100%; }
 .admin-workspace input[type="search"]::placeholder { color:var(--admin-muted); opacity:1; }
 .admin-order-search input::-webkit-search-cancel-button { display:none; }
@@ -463,7 +465,7 @@
 .admin-order-filters > .glide-select { min-width:160px; max-width:100%; }
 .admin-dialog { scrollbar-gutter:stable; }
 /* Native scrollbar shape on the dark staff workspace: graphite thumb, near-black track. */
-html:has(body.admin-root) { scrollbar-color:#4d6584 #0b1220; }
+html:has(body.admin-root) { background:#0b1220; scrollbar-color:#4d6584 #0b1220; }
 @media(max-width:640px) { .admin-order-filters > .glide-select { flex:1; min-width:140px; } }
 
 
@@ -570,7 +572,7 @@ html:has(body.admin-root) { scrollbar-color:#4d6584 #0b1220; }
   outline:2px solid var(--admin-blue);
   outline-offset:3px;
 }
-.admin-root :is(input,textarea,select):not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden]) {
+.admin-root :is(input,textarea,select):not([type=search],[type=checkbox],[type=radio],[type=range],[type=file],[type=hidden]) {
   border-color:var(--admin-edge);
   border-radius:var(--admin-control-radius);
   color:var(--admin-ink);
