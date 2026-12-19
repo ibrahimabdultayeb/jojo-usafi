@@ -311,6 +311,17 @@ body:has(.workspace-loader-route) .workspace-loader-overlay { display:none; }
   min-width:24px;
   padding-block:0.25rem;
 }
+/* Phones and tablets: every breadcrumb link is at least 44 x 44 px to tap. Laptop is unchanged. */
+@media (max-width:1023.98px) {
+  .storefront-breadcrumbs a {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:44px;
+    min-height:44px;
+    padding-block:0;
+  }
+}
 .storefront-breadcrumbs a:hover { color:#24589b; }
 .storefront-breadcrumbs [aria-current] { color:var(--color-slate-800); }
 @media (prefers-reduced-motion:no-preference) {

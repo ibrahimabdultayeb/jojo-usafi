@@ -6,11 +6,11 @@ Customer website only. Nothing in the admin was touched. Built and tested on the
 
 | Page | Before | After | Notes |
 | --- | --- | --- | --- |
-| Cart | 8 | 9 | the remaining point is the breadcrumb link (see below) |
-| Checkout | 8 | 9 | same |
+| Cart | 8 | 10 | breadcrumb fixed in follow-up |
+| Checkout | 8 | 10 | breadcrumb fixed in follow-up |
 | Order received | 9 | 10 | measured on a real order; one link fixed after the last measurement |
-| Track order | 8 | 9 | same breadcrumb point |
-| Contact (with Report A Problem form) | 9 | 9 | same breadcrumb point |
+| Track order | 8 | 10 | breadcrumb fixed in follow-up |
+| Contact (with Report A Problem form) | 9 | 10 | breadcrumb fixed in follow-up |
 | 404 / error | 10 | 10 | |
 
 **Why not 9.5 everywhere:** the one remaining deduction is the breadcrumb links at the top of each page ("Home", "Cart", 42 x 36 px, under the 44 px tap size). They come from the shared `src/components/ui/Breadcrumbs.tsx`, which belongs to the shop-page worker (MOB-SHOP), so I left it. Once that is fixed these pages score 10.
@@ -82,3 +82,11 @@ These are the only two test orders I made. They are in the local Docker database
 - The error page (`error.tsx`) cannot be triggered on demand; it uses the same recovery layout as the 404 page, which scored 10.
 - A real device was not available; everything is emulated Chromium (touch, 3x scale, small screens).
 - Safe-area (notch) behaviour cannot be checked in emulation; these pages have no fixed bars.
+
+## Follow-up: breadcrumb tap targets
+
+The shared breadcrumb links were 42 x 36 px. Fixed once in src/app/globals.css (.storefront-breadcrumbs a, only under 1024 px): every link is now at least 44 x 44 px, same text size. The shop and product page overrides were left as they are.
+
+- Link boxes checked at 320x568, 390x844, 844x390 and 768x1024 on shop, product, cart, checkout, track order and contact, EN and SW: **48 combinations, 0 under 44 x 44 px, no sideways scroll** (before: 32 of 48 failed).
+- Desktop (1280, 1440, 1920, six pages, EN): **18 of 18 screenshots identical** before and after.
+- All five required checks pass. The Cart, Checkout, Track Order and Contact ratings above are now 10.
