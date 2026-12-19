@@ -1,0 +1,56 @@
+# Website audit (new version) — 30-item checklist
+
+*Lead, 19 December 2026. Source (read-only): `Jojo Usafi User Website Audit — New.txt`. Every item is checked by the worker that builds it, rechecked by the worker after finishing, verified again in a separate QA pass on the combined build, and finally rechecked by the Lead.*
+
+**Release rule:** prepare and test locally. Nothing is pushed or deployed until the Owner approves. The admin design restore (ADMIN-DESIGN-RESTORE) is also waiting for approval in the same local copy.
+
+## Work packages
+
+| Package | Items | Worker | Status |
+|---|---|---|---|
+| SF-NAV — header, side menu, search, cart close, shared arrow animation | 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 19 | Frontend | sent |
+| SF-PDP — product detail page | 1, 2, 4, 5 | Design Critic | sent |
+| SF-SHOP — product cards, scroll return, buttons, category loading, breadcrumbs | 3, 17, 18, 20, 21 | Accessibility & Performance | sent |
+| SF-LABELS — Title Case labels across the website (EN + SW) | 6 | Content & Localisation | sent |
+| SF-ASSETS — new Multix hero cutout; five Shop-by-need pictures | 22, 25 (pictures) | Backend | sent |
+| SF-HOME-A — featured products, Surfex video, remove Three moments, ordering progress, remove ordering text | 26, 27, 28, 29, 30 | SEO Researcher | sent |
+| SF-HOME-B — Shop-by-need colours and scroll-driven tilt carousel | 24, 25 | QA | sent |
+| SF-HERO — hero product buttons (needs SF-NAV arrow) | 23 | Frontend (after SF-NAV) | queued |
+| SF-VERIFY — independent check of all 30 items on the combined build | 1–30 | to assign after merges | waiting |
+
+## Item tracker
+
+| # | Item (short) | Package | Built | Worker recheck | QA verify | Lead recheck |
+|---|---|---|---|---|---|---|
+| 1 | Animate product-page dropdowns | SF-PDP | | | | |
+| 2 | Product-page quantity stepper (type, − left, + right) | SF-PDP | | | | |
+| 3 | Product cards: keep glow, no lift | SF-SHOP | | | | |
+| 4 | Less space between brand and product name | SF-PDP | | | | |
+| 5 | Image bottom aligns with Delivery & Payment card | SF-PDP | | | | |
+| 6 | Title Case labels site-wide | SF-LABELS | | | | |
+| 7 | Search dropdown scrollbar flash | SF-NAV | | | | |
+| 8 | Menu icon: circle always visible, own hover colour | SF-NAV | | | | |
+| 9 | Menu: no horizontal scrollbar on category hover | SF-NAV | | | | |
+| 10 | Menu: fill empty top-left beside Close | SF-NAV | | | | |
+| 11 | Menu: Title Case category titles | SF-NAV | | | | |
+| 12 | Menu: language section background | SF-NAV | | | | |
+| 13 | Menu: category section background | SF-NAV | | | | |
+| 14 | Menu: underline words only on hover, no wide rectangle | SF-NAV | | | | |
+| 15 | Menu: up-right arrows with forward swap animation | SF-NAV | | | | |
+| 16 | Menu stays open after language change | SF-NAV | | | | |
+| 17 | Shop: return to previous scroll position | SF-SHOP | | | | |
+| 18 | Start-shopping animation only on Start shopping | SF-SHOP | | | | |
+| 19 | Cart: no outline flash on Close | SF-NAV | | | | |
+| 20 | Category filter: loader inside clicked button | SF-SHOP | | | | |
+| 21 | Breadcrumbs: larger, links, subtle hover | SF-SHOP | | | | |
+| 22 | Hero: new Multix can | SF-ASSETS | | | | |
+| 23 | Hero: circular buttons that grow to "View Product" | SF-HERO | | | | |
+| 24 | Shop by need: better colour scheme | SF-HOME-B | | | | |
+| 25 | Shop by need: five pictured cards, scroll-driven tilt carousel | SF-HOME-B + SF-ASSETS | | | | |
+| 26 | Featured products: pinned horizontal scroll | SF-HOME-A | | | | |
+| 27 | Surfex: bigger video, expand, centred text, hold | SF-HOME-A | | | | |
+| 28 | Remove "Three moments from an order" | SF-HOME-A | | | | |
+| 29 | Ordering progress: start visible, finish earlier | SF-HOME-A | | | | |
+| 30 | Remove "No account or card details needed…" | SF-HOME-A | | | | |
+
+## Notes and decisions
