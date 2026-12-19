@@ -33,7 +33,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
   const categorySlug = first(params.category);
   const brandSlug = first(params.brand);
   const kitchen = first(params.need) === "kitchen" && !categorySlug && !brandSlug;
-  const query = first(params.q) ?? "";
+  const query = first(params.q)?.trim() ?? "";
   const sort = (first(params.sort) ?? "featured") as SortKey;
 
   const { categories, brands, products: allProducts } = await getCatalogue();
@@ -44,7 +44,10 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
   if (category) list = list.filter((p) => p.categoryId === category.id);
   if (brand) list = list.filter((p) => p.brandId === brand.id);
   if (kitchen) list = kitchenProducts(list, brands);
-  list = sortProducts(searchProducts(list, query, new Map(brands.map((b) => [b.id, b]))), sort);
+  // Stable relevance ranking breaks ties in featured order. Explicit sorts take priority.
+  if (sort === "featured") list = sortProducts(list, sort);
+  list = searchProducts(list, query, new Map(brands.map(b => [b.id, b])), categories);
+  if (sort !== "featured") list = sortProducts(list, sort);
 
   const heading = (category ? categoryLabel(category, locale) : undefined) ?? brand?.name ?? (kitchen ? showroomCopy(locale).categories[1][0] : t.shop.allProducts);
   const blurb =
