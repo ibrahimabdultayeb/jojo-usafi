@@ -1,3 +1,4 @@
+import { ArrowSwap } from "@/components/ui/ArrowSwap";
 import { StarBorder } from "@/components/ui/StarBorder";
 import { orderCategories } from "@/lib/catalogue/category-order";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
@@ -75,12 +76,12 @@ export function ShowroomHero({ locale, content, products }: {
             <span className={`showroom-bubble showroom-bubble-${position}`} aria-hidden="true" key={position} />
           ))}
           {stands.map(({ name, image, width, height, product }) => (
-            <Link key={name} className={`showroom-stand-product showroom-stand-${name}`}
+            <Link key={name} className={`group showroom-stand-product showroom-stand-${name}`}
               href={localePath(locale, `/product/${product.slug}`)}
               aria-label={`${copy.viewProduct} · ${productName(product)} · ${product.packSize}`}>
               <Image src={showroomAsset(image)} width={width} height={height} alt="" priority />
               <span className="showroom-stand-cue" aria-hidden="true">
-                <span>{copy.viewProduct}</span><Icon name="arrowUpRight" />
+                <span>{copy.viewProduct}</span><ArrowSwap />
               </span>
             </Link>
           ))}
