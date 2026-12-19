@@ -1,5 +1,8 @@
 "use client";
 
+import { AdminToolbar, Pager } from "@/components/admin/toolbar/AdminToolbar";
+import { useAdminList, useToolbarCopy } from "@/components/admin/toolbar/useAdminList";
+import { paginate } from "@/components/admin/toolbar/model";
 import { AdminState, AdminNotice } from "../AdminState";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import GlideSelect from "@/components/ui/GlideSelect";
@@ -64,12 +67,22 @@ export function StaffManager({
     });
   }
 
+  const t = useToolbarCopy().adminToolbar;
+  const list = useAdminList([
+    {key:"role", label:t.role, options:(["owner","manager","order_staff"] as const).map(value => ({value,label:t[value]}))},
+    {key:"status", label:t.status, options:[{value:"active",label:t.active},{value:"off",label:t.off}]},
+  ], [{value:"name",label:t.name},{value:"newest",label:t.newest},{value:"oldest",label:t.oldest}]);
+  const visible = staff.filter(person => list.matches([person.name,person.email].join(" "), {
+    role:person.role, status:person.active ? "active" : "off",
+  })).sort((a,b) => Number(b.active) - Number(a.active) || (list.sort === "name" ? a.name.localeCompare(b.name)
+    : (list.sort === "newest" ? -1 : 1) * (Date.parse(a.createdAt) - Date.parse(b.createdAt))));
+  const resultPage = paginate(visible,list.page);
   if (!isOwner) {
     return <AdminState icon="shield" title="Owner access required" body="Only the Owner can add staff or change permissions. Ask your Owner if you need access to this page."/>;
   }
 
   const active = staff.filter((person) => person.active);
-  const inactive = staff.filter((person) => !person.active);
+  const inactive = resultPage.rows.filter((person) => !person.active);
 
   return (
     <>
@@ -86,9 +99,11 @@ export function StaffManager({
         <div className="mb-4"><AdminNotice tone={result.ok ? "success" : "error"}>{result.message}</AdminNotice></div>
       )}
 
+      <AdminToolbar list={list} label={t.team}/>
+      {!!staff.length && !visible.length && <p role="status">{t.empty}</p>}
       {!staff.length && <AdminState icon="users" title="No staff members to display" body="Add a team member to give them access to the workspace." action={<Button onClick={() => {setResult(null);setInviteOpen(true);}}>Add someone</Button>}/>}
       <AnimatedList as="ul" className="mb-5 grid min-w-0 grid-cols-1 gap-2.5">
-        {active.map((person) => (
+        {resultPage.rows.filter(person => person.active).map((person) => (
           <li key={person.id} className="min-w-0">
             <StaffCard
               person={person}
@@ -122,6 +137,7 @@ export function StaffManager({
         </>
       )}
 
+      <Pager list={list} result={resultPage}/>
       <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
         <Icon name="shield" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
         Nobody can sign up on their own — an account exists only because you added it. Each
