@@ -84,7 +84,7 @@ Owner: "I LOVE THE ANIMATION IT IS ALMOST PERFECT" — keep layout and motion.
 
 | Package | What | Worker | Status |
 |---|---|---|---|
-| OWNER-R4-A | Pictures: Laundry = Tashu Ocean Paradise 5 L + Ozone further right, more overlap, cast shadow; Kitchen = Chap Chap Orange Fresh 5 L + 750 ml half-overlapping (matching Orange 750 ml if a real photo exists); Housekeeping = Multix Blue Fresh 5 L + Flax right, more overlap, ~6–10% smaller; Personal = Softi right, more overlap; all extremely realistic, subtle shadows | Backend | sent |
+| OWNER-R4-A | Pictures: Laundry = Tashu Ocean Paradise 5 L + Ozone further right, more overlap, cast shadow; Kitchen = Chap Chap Orange Fresh 5 L + 750 ml half-overlapping (matching Orange 750 ml if a real photo exists); Housekeeping = Multix Blue Fresh 5 L + Flax right, more overlap, ~6–10% smaller; Personal = Softi right, more overlap; all extremely realistic, subtle shadows | Backend | ✅ merged (`dbb66b5`) — overlaps 38.5 / 49.5 / 38.5 / 39.6 %, matching Orange Fresh 750 ml, Flax −8.1%; Lead viewed contact sheet |
 | OWNER-R4-B | Unique-but-related background effect per category behind the products; ArrowSwap hover on the CTA; tighter text spacing; per-slide accent colours from the products for label, brand line, button, progress bar and glow (AA) | QA | sent |
 
 Release: check, then put live (Owner prefers direct release).
