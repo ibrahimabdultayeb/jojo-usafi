@@ -865,3 +865,20 @@
   .showroom-hero-copy .showroom-label { margin-top: clamp(8px, 4svh - 16px, 22px); }
   .showroom-hero .showroom-button { width: 100%; }
 }
+@media (max-width: 699.98px) and (max-height: 520px) {
+  .showroom-hero h1 { font-size: 28px; line-height: 1.08; margin-top: 8px; }
+  .showroom-hero h1 br:first-of-type { display: none; }
+  .showroom-hero-lede { margin-top: 8px; font-size: 14px; line-height: 20px; }
+  .showroom-hero .showroom-actions { margin-block: 12px 4px; }
+}
+@media (min-width: 700px) and (max-width: 1023.98px) and (max-height: 500px) {
+  .showroom-hero .showroom-actions {
+    grid-area: 1 / 2 / 3;
+    align-self: end;
+    margin: 0 var(--hero-gutter) 8px 16px;
+  }
+  .showroom-hero .showroom-button { width: 100%; }
+  .showroom-hero-copy .showroom-chips { grid-area: 3 / 2; padding-left: 16px; scroll-padding-left: 16px; }
+  .showroom-hero-lede { margin-bottom: 16px; }
+  .showroom-stand-list { grid-area: auto / 1 / auto / -1; margin: 16px var(--hero-gutter); }
+}
