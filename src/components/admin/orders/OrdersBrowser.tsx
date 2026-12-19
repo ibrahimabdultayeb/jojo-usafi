@@ -1,4 +1,5 @@
 "use client";
+import { DemoChip } from "@/components/admin/DemoChip";
 import Link from "@/components/ui/LoadingLink";
 import { ListToolbar, useListFilter } from "../ListToolbar";
 import GlideSelect from "@/components/ui/GlideSelect";
@@ -132,7 +133,7 @@ export function OrdersBrowser({orders: allOrders,initialStage}: {orders:AdminOrd
               const totals = orderTotals(order);
               return <tr key={order.id}>
                 <td>
-                  <Link className="admin-order-number" href={`/admin/orders/${order.id}`}>{order.number}</Link>
+                  <Link className="admin-order-number" href={`/admin/orders/${order.id}`}>{order.number}</Link> {order.channel === "demo" && <DemoChip/>}
                   <time className="admin-order-placed" dateTime={order.placed}>{whenExactly(order.placed)}</time>
                 </td>
                 <td><OrderCustomer order={order}/></td>
@@ -155,7 +156,7 @@ export function OrdersBrowser({orders: allOrders,initialStage}: {orders:AdminOrd
           return <li key={order.id}>
             <Card className="admin-order-card">
               <div className="admin-order-card-heading">
-                <Link className="admin-order-number" href={`/admin/orders/${order.id}`}>{order.number}</Link>
+                <Link className="admin-order-number" href={`/admin/orders/${order.id}`}>{order.number}</Link> {order.channel === "demo" && <DemoChip/>}
                 <Badge tone={STAGE_TONE[order.stage]}>{STAGE_LABEL[order.stage]}</Badge>
               </div>
               <OrderCustomer order={order}/>

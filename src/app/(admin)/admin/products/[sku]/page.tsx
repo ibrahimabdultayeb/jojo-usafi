@@ -32,31 +32,23 @@ export default async function AdminProductPage({ params, searchParams }: {
   // every write goes through `authorize()` and then Row Level Security, so a
   // control that should not exist would still be refused if it were forced.
   return (
-    <AdminPage title="Edit product" back={{ href: locale === "sw" ? "/admin/products?lang=sw" : "/admin/products", label: "All products" }}>
+    <AdminPage title={locale === "sw" ? "Hariri Bidhaa" : "Edit Product"} back={{ href: locale === "sw" ? "/admin/products?lang=sw" : "/admin/products", label: "All products" }}>
       {/*
-        The photograph comes first. 106 of the 201 products are held off the
-        website for want of one, so for most products this is the only thing on
-        the screen that changes anything.
+        The photograph is one of the four primary cards. 106 of the 201 products
+        are held off the website for want of one, so it stays in the first screen.
       */}
-      <ProductPhoto
-        sku={product.sku}
-        name={product.name}
-        image={product.image}
-        isPublic={!product.missingImage && product.visible && product.lifecycle === "active"}
-        blockedReason={
-          product.suspiciousPrice
-            ? "The price has not been confirmed, so it is held back."
-            : !product.visible
-              ? "It is switched off for the website."
-              : product.lifecycle !== "active"
-                ? `Its status is ${product.lifecycle}.`
-                : null
-        }
-        role={staff.role}
-      />
-
-      <ProductEditor receive={(await searchParams).receive === "1"} product={product} role={staff.role}
-        costSection={history && <CostEditor key={product.id} sku={sku} locale={locale}
+      <ProductEditor receive={(await searchParams).receive === "1"} product={product} role={staff.role} locale={locale}
+        photo={<ProductPhoto
+          sku={product.sku}
+          name={product.name}
+          image={product.image}
+          locale={locale}
+          isPublic={!product.missingImage && product.visible && product.lifecycle === "active"}
+          blocked={product.suspiciousPrice ? "price" : !product.visible ? "hidden" : product.lifecycle !== "active" ? "status" : null}
+          status={product.lifecycle}
+          role={staff.role}
+        />}
+        costSection={history && <CostEditor key={product.id} sku={sku} locale={locale} embedded
           selling={product.offerPrice ?? product.price} history={history} />} />
     </AdminPage>
   );

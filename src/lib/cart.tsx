@@ -6,9 +6,11 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
+import { track } from "./analytics/tracker";
 import { useCatalogue } from "./catalogue/CatalogueContext";
 import type { CartLine, Product } from "./catalogue/types";
 import { MAX_PER_LINE, normalizeCartLines, cartQuantityLimit } from "./cart-lines";
@@ -55,6 +57,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // The cart stores SKUs; the catalogue turns them back into products to draw.
   const { productsBySku } = useCatalogue();
   const [lines, setLines] = useState<CartLine[]>([]);
+  const previous = useRef<CartLine[] | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -65,12 +68,23 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!hydrated) return;
+    // Compare committed state, never run side effects in React state updaters.
+    if (previous.current) {
+      const delta = new Map(previous.current.map(l => [l.sku, -l.quantity]));
+      for (const line of lines) delta.set(line.sku, (delta.get(line.sku) ?? 0) + line.quantity);
+      for (const [sku, change] of delta) {
+        if (change && productsBySku.has(sku)) track({
+          event: change > 0 ? "cart_add" : "cart_remove", sku, quantity: Math.abs(change),
+        });
+      }
+    }
+    previous.current = lines;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
     } catch {
       // A full or blocked storage quota must never break the storefront.
     }
-  }, [lines, hydrated]);
+  }, [lines, hydrated, productsBySku]);
 
   const setQuantity = useCallback((sku: string, quantity: number) => {
     if (!Number.isFinite(quantity) || !sku.trim()) return;
@@ -122,7 +136,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       add,
       setQuantity,
       remove,
-      clear: () => setLines([]),
+      // Clearing after a successful order is not a shopper removing items.
+      clear: () => { previous.current = null; setLines([]); },
     };
   }, [lines, hydrated, isOpen, add, setQuantity, remove, productsBySku]);
 

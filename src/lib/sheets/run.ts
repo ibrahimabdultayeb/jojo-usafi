@@ -8,6 +8,8 @@ import { KNOWN_HEADERS, type CatalogueFields } from "./columns";
 import { toSnapshot, type SheetSnapshot } from "./rows";
 import { planSync, descriptionWarnings, reportCells, sheetCellsFor, type DbProduct, type SyncPlan } from "./plan";
 import { createNewProducts } from "./create";
+import { stockPolicy } from "./stock-policy";
+import { summarize, withoutStock, type Breakdown } from "./breakdown";
 import { writeDescription } from "./descriptions";
 
 /**
@@ -62,6 +64,7 @@ export interface RunOptions {
 }
 
 export interface RunReport {
+  readonly breakdown?: Breakdown;
   readonly ok: boolean;
   readonly dryRun: boolean;
   readonly jobId: string | null;
@@ -292,16 +295,19 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
         : { message: "Could not read the Google Sheet.", detail: "" };
 
     await finishJob(db, jobId, "failed", { errorMessage: problem.message, detail: problem.detail });
-    return failed(problem.message, [problem.detail, "The shop is unaffected — nothing was changed."].filter(Boolean), options.dryRun, jobId);
+    return failed(options.dryRun ? "Check failed. " + problem.message : problem.message,
+      [problem.detail, "Nothing was changed."].filter(Boolean), options.dryRun, jobId);
   }
 
+  let stock = await stockPolicy(db);
   const [products, { state, base }, blockedByConflict] = await Promise.all([
     loadProducts(db),
     loadState(db),
     openConflictSkus(db),
   ]);
 
-  const plan = planSync({ snapshot, products, state, base, blockedByConflict });
+  let plan = planSync({ snapshot, products, state, base, blockedByConflict });
+  if (stock !== "allow") plan = withoutStock(plan, snapshot);
 
   if (!plan.ok) {
     await finishJob(db, jobId, "failed", {
@@ -318,11 +324,17 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
   }
 
   if (options.dryRun) {
+    if (stock === "allow") {
+      stock = await stockPolicy(db);
+      if (stock !== "allow") plan = withoutStock(plan, snapshot);
+    }
+    const breakdown = summarize(plan, snapshot, stock, true);
     await finishJob(db, jobId, "applied", {
+      breakdown,
       rowsSeen: plan.sheetRowsSeen,
       rowsSkipped: plan.sheetRowsSeen,
     });
-    return describe(plan, true, jobId, null);
+    return { ...describe(plan, true, jobId, null), breakdown };
   }
 
   /* ----------------------------------------------------------- apply */
@@ -363,14 +375,18 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
   // Everything downstream — the agreement included — sees only what was applied.
   let effective: SyncPlan = { ...plan, toDatabase: toApply };
 
+  const saved: SyncPlan["toDatabase"] = [];
+  const savedSw: SyncPlan["swDescriptions"] = [];
   for (const change of toApply) {
     const patch = toColumnPatch(change.changes);
+    let columnsSaved = false;
     let problem: string | null = null;
     try {
       if (Object.keys(patch.columns).length > 0) {
         const { error } = await db.from("products")
           .update(patch.columns as never).eq("id", change.productId);
         if (error) throw new Error(error.message);
+        columnsSaved = true;
       }
       if (patch.description !== undefined) {
         await writeDescription(db, change.productId, change.sku, patch.description, "en");
@@ -379,6 +395,12 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
       problem = error instanceof Error ? error.message : "Description update failed.";
     }
 
+    if (!problem) saved.push(change);
+    else if (columnsSaved) {
+      const changes = { ...change.changes };
+      delete changes.description;
+      saved.push({ ...change, changes });
+    }
     if (problem) {
       failures += 1;
       notes.push(`${change.sku} could not be updated: ${problem}`);
@@ -419,6 +441,7 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
     let problem: string | null = null;
     try {
       await writeDescription(db, change.productId, change.sku, change.description, "sw");
+      savedSw.push(change);
       if (!appliedSkus.has(change.sku)) applied += 1;
       appliedSkus.add(change.sku);
     } catch (error) {
@@ -540,6 +563,14 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
     }
   }
 
+  // Recheck immediately before dispatch. A demo may have started during the database work.
+  if (stock === "allow") {
+    stock = await stockPolicy(db);
+    if (stock !== "allow") {
+      plan = withoutStock(plan, snapshot);
+      effective = { ...effective, toSheet: plan.toSheet };
+    }
+  }
   const updates = plan.toSheet.flatMap((change) =>
     Object.entries(change.cells).flatMap(([header, value]) => {
       const column = headerIndex.get(header);
@@ -610,7 +641,16 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
 
   const failedOverall = failures > 0 || sheetIsBehind !== null;
 
+  // Only confirmed writes belong in the receipt. Missing headers and failed batches
+  // must not look like completed exports, even when the database half succeeded.
+  const written = sheetCellsWritten ? plan.toSheet.flatMap(row => {
+    const cells = Object.fromEntries(Object.entries(row.cells).filter(([header]) => headerIndex.has(header)));
+    return Object.keys(cells).length ? [{ ...row, cells }] : [];
+  }) : [];
+  const receipt = { ...effective, toDatabase: saved, swDescriptions: savedSw, toSheet: written };
+  const breakdown = summarize(receipt, snapshot, stock, false);
   await finishJob(db, jobId, failedOverall ? "failed" : "applied", {
+    breakdown,
     rowsSeen: plan.sheetRowsSeen,
     rowsApplied: applied,
     rowsSkipped: plan.unchanged + plan.echoes,
@@ -621,12 +661,12 @@ export async function runCatalogueSync(options: RunOptions): Promise<RunReport> 
         : (sheetIsBehind ?? undefined),
   });
 
-  return describe(effective, false, jobId, sheetIsBehind, {
+  return { breakdown, ...describe(receipt, false, jobId, sheetIsBehind, {
     applied,
     sheetCellsWritten,
     notes,
     failures,
-  });
+  }) };
 }
 
 /* ---------------------------------------------------------------- writes */
@@ -905,6 +945,7 @@ async function finishJob(
   jobId: string | null,
   status: "applied" | "failed",
   counts: {
+    breakdown?: Breakdown;
     rowsSeen?: number;
     rowsApplied?: number;
     rowsSkipped?: number;
@@ -923,7 +964,8 @@ async function finishJob(
       rows_skipped: counts.rowsSkipped ?? 0,
       rows_failed: counts.rowsFailed ?? 0,
       error_message: counts.errorMessage ?? null,
-      error_detail: counts.detail ? ({ detail: counts.detail } as never) : null,
+      // Existing per-job JSONB holds versioned receipts alongside any diagnostic.
+      error_detail: counts.breakdown ? { breakdown: counts.breakdown } : counts.detail ? { detail: counts.detail } : null,
       finished_at: new Date().toISOString(),
     })
     .eq("id", jobId);
@@ -971,16 +1013,12 @@ export function describe(
         ? "Nothing in the sheet needs to come across."
         : `${products(plannedProducts)} would be updated from the sheet.`,
     );
-    if (plan.toSheet.length > 0) detail.push(`${products(plan.toSheet.length)} would be updated in the sheet.`);
   } else {
     detail.push(
       applied && applied.applied > 0
         ? `${products(applied.applied)} updated from the sheet.`
         : "Nothing in the sheet needed to come across.",
     );
-    if (applied && applied.sheetCellsWritten > 0) {
-      detail.push(`${products(plan.toSheet.length)} updated in the sheet.`);
-    }
   }
 
   if (plan.conflicts.length > 0) {
@@ -1008,7 +1046,7 @@ export function describe(
     jobId,
     headline: dryRun
       ? "Checked the sheet — nothing was changed."
-      : trouble === 0
+      : sheetWriteFailed ? "Sheet write could not be confirmed." : trouble === 0
         ? "Sync complete."
         : `Sync complete, with ${trouble} ${trouble === 1 ? "thing" : "things"} needing attention.`,
     detail,

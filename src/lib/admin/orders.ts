@@ -27,7 +27,7 @@ const PREFERENCE_LABEL = {
 
 /** The columns every list card and detail screen needs. */
 const ORDER_SELECT = `
-  id, order_number, state, placed_at, customer_id,
+  id, order_number, channel, state, placed_at, customer_id,
   customer_name, customer_phone_e164, customer_phone_display, customer_email,
   delivery_zone_name, delivery_address, delivery_landmark, delivery_instructions,
   delivery_fee_tzs, subtotal_tzs, discount_tzs, total_tzs,
@@ -41,6 +41,7 @@ const ORDER_SELECT = `
 type OrderRow = {
   id: string;
   order_number: string;
+  channel: string;
   state: string;
   reservation_released_at: string | null;
   placed_at: string;
@@ -84,6 +85,7 @@ function toAdminOrder(row: OrderRow): AdminOrder {
   return {
     id: row.id,
     number: row.order_number,
+    channel: row.channel,
     stage: row.state as OrderStage,
     stockReservationReleased: row.reservation_released_at !== null,
     placed: row.placed_at,
@@ -373,6 +375,7 @@ export async function getRecentActivity(limit = 8): Promise<ActivityEntry[]> {
 /* -------------------------------------------------------------- customers */
 
 export interface AdminCustomerRow {
+  isDemo: boolean;
   id: string;
   name: string;
   phone: string;
@@ -410,6 +413,7 @@ export async function getAdminCustomers(): Promise<AdminCustomerRow[]> {
   return (customers ?? []).map((customer) => ({
     id: customer.id,
     name: customer.full_name,
+    isDemo: customer.full_name.startsWith("DEMO · ") && /^\+2557000000[0-9]{2}$/.test(customer.phone_e164),
     phone: customer.phone_display ?? customer.phone_e164,
     email: customer.email,
     orders: byCustomer.get(customer.id)?.orders ?? 0,

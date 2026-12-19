@@ -235,12 +235,13 @@ describe("customers and delivery zones", () => {
     const created = await db
       .from("delivery_zones")
       .insert({ slug: NAMES.slug("zone-default"), name: `ZZ${NAMES.token} Default Fee` })
-      .select("fee_tzs, free_delivery")
+      .select("fee_tzs, free_delivery, active")
       .single();
 
     expect(created.error).toBeNull();
     expect(created.data?.fee_tzs).toBe(4000);
     expect(created.data?.free_delivery).toBe(false);
+    expect(created.data?.active).toBe(false);
   });
 });
 

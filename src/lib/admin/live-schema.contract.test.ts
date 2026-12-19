@@ -69,9 +69,9 @@ describe("ADM-01 saved live-schema contract (offline only)",()=>{
           if (pending) expect(fs.readFileSync("supabase/migrations/20261210100000_sheet_conflict_resolve_atomic.sql", "utf8")).toContain("create function public." + name);
           const dashboard = ["jojo_dashboard_summary", "jojo_dashboard_timeseries", "jojo_dashboard_best_sellers"].includes(name);
           // Pending D1 functions are checked against their migration until Lead refreshes the snapshot.
-          const d1 = dashboard ? fs.readFileSync("supabase/migrations/20261218120000_dashboard.sql", "utf8") : "";
+          const d1 = name === "jojo_touch_staff" ? fs.readFileSync("supabase/migrations/20261220100000_admin_activity_and_zones.sql", "utf8") : dashboard ? fs.readFileSync("supabase/migrations/20261218120000_dashboard.sql", "utf8") : "";
           const signature = d1.split("create function public." + name + "(")[1]?.split(")")[0];
-          const contract = signature ? {
+          const contract = signature !== undefined ? {
             name, args: signature,
             authenticated_can_run: d1.includes("grant execute on function public." + name + "(")
               && d1.split("grant execute on function public." + name + "(")[1].split(";")[0].endsWith(" to authenticated"),

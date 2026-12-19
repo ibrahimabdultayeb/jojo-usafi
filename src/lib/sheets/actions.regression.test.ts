@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { runSyncAction, resolveConflictAction } from "./actions";
+import { stockPolicy } from "./stock-policy";
+import { syncHistoryAction, runSyncAction, resolveConflictAction } from "./actions";
 import { runCatalogueSync } from "./run";
 import { authorize } from "@/lib/admin/authorize";
 import { getServerSupabase } from "@/lib/supabase/server";
@@ -7,7 +8,7 @@ import { revalidateTag, revalidatePath } from "next/cache";
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/admin/authorize", () => ({ authorize: vi.fn() }));
 vi.mock("@/lib/supabase/server", () => ({ getServerSupabase: vi.fn() }));
-vi.mock("./run", () => ({ runCatalogueSync: vi.fn() }));
+vi.mock("./run", () => ({ ENTITY_TABLE: "products", runCatalogueSync: vi.fn() }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn(), revalidateTag: vi.fn() }));
 const rpc = vi.fn();
 beforeEach(() => {
@@ -63,5 +64,31 @@ describe("sync actions", () => {
   it("rejects invalid choices before RPC", async () => {
     expect((await resolveConflictAction("c", "bad" as "sheet", null)).ok).toBe(false);
     expect(rpc).not.toHaveBeenCalled();
+  });
+});
+
+describe("saved sync results", () => {
+  it("requires catalogue access before reading an entry", async () => {
+    vi.mocked(authorize).mockResolvedValue({ ok: false } as never);
+    await expect(syncHistoryAction(0)).rejects.toThrow();
+    expect(authorize).toHaveBeenCalledWith("catalogue.sync");
+    expect(getServerSupabase).not.toHaveBeenCalled();
+  });
+
+  it("selects just the requested snapshot and excludes diagnostics", async () => {
+    const breakdown = { version: 1, dryRun: true, stock: "demo", incoming: [], outgoing: [], reports: [] };
+    const row = { id: "j", created_at: "now", status: "failed", error_detail: { breakdown, diagnostics: "private" } };
+    const query = {
+      select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(), order: vi.fn().mockReturnThis(),
+      range: vi.fn().mockResolvedValue({ data: [row], count: 3, error: null }),
+    };
+    vi.mocked(getServerSupabase).mockResolvedValue({ from: () => query } as never);
+    expect(await syncHistoryAction(1)).toEqual({ entry: { id: "j", at: "now", failed: true, breakdown }, total: 3 });
+    expect(query.range).toHaveBeenCalledWith(1, 1);
+    expect(query.eq).toHaveBeenCalledWith("error_detail->breakdown->>version", "1");
+  });
+
+  it("blocks stock export when demo detection is unavailable", async () => {
+    expect(await stockPolicy({ from() { throw Error("offline"); } } as never)).toBe("unknown");
   });
 });

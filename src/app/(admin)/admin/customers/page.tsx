@@ -4,6 +4,7 @@ import { AdminPage } from "@/components/admin/AdminShell";
 import { Card, EmptyState } from "@/components/admin/ui";
 import { formatTsh, whenWords } from "@/lib/admin/format";
 import { Icon } from "@/components/ui/Icon";
+import { DemoChip } from "@/components/admin/DemoChip";
 import { getAdminCustomers } from "@/lib/admin/orders";
 
 export const metadata = { title: "Customers" };
@@ -33,7 +34,7 @@ export default async function AdminCustomersPage() {
                 {customer.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block break-words text-sm font-semibold text-slate-900">{customer.name}</span>
+                <span className="block break-words text-sm font-semibold text-slate-900">{customer.name} {customer.isDemo && <DemoChip/>}</span>
                 <span className="block break-words text-[13px] font-medium text-slate-500 tabular-nums">
                   {customer.phone}
                 </span>

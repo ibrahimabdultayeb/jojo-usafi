@@ -145,6 +145,8 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
       expect(homepage.includes(`href="${localePath(locale, "/shop")}?need=kitchen"`)).toBe(available);
 
       const view = loadSource("src/views/ShopView.tsx", {
+        "@/lib/analytics/StorefrontEvents": { SearchMeasured: () => null },
+        "@/lib/analytics/search": { searchLabel: () => null },
         "@/lib/site-content": { getSiteContent: async () => resolveContent(null, locale) },
         ...common,
         "@/components/product/ProductGrid": { ProductGrid: () => React.createElement("div", { "data-testid": "products" }) },

@@ -116,6 +116,7 @@ export interface TimelineEntry {
 export interface AdminOrder {
   id: string;
   number: string;
+  channel: string;
   stage: OrderStage;
   stockReservationReleased: boolean;
   placed: string;

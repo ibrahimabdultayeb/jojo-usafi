@@ -15,7 +15,7 @@ function memory() {
 }
 const response = (code:CheckoutErrorCode): CheckoutState => ({...emptyCheckoutState,code,error:code,attemptKey:key});
 const success: CheckoutState = {...emptyCheckoutState,attemptKey:key,replayed:true,placed:{
-  orderNumber:"TEST-001",totalTzs:1200,subtotalTzs:1000,deliveryFeeTzs:200,zoneName:"Original zone",
+  orderId:other,orderNumber:"TEST-001",totalTzs:1200,subtotalTzs:1000,deliveryFeeTzs:200,zoneName:"Original zone",
   address:"Original address",paymentPreference:"digital_on_delivery",
   items:[{sku:"TEST-A",name:"Original name",packSize:"1L",quantity:2,lineTotal:1000}],
 }};

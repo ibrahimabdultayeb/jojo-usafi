@@ -1,10 +1,12 @@
+import { adminTitle } from "@/lib/admin/page-title";
 import { Suspense, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import { can, type Role } from "@/lib/admin/permissions";
 import { actionsFor, metricsFor } from "@/lib/admin/dashboard-metrics";
 import { overviewHref, type OverviewRange } from "@/lib/admin/dashboard-range";
 import type { DashboardDay, DashboardSummary } from "@/lib/admin/dashboard";
-import { getDictionary, type Locale } from "@/lib/i18n";
+import { getDemoOrderCount } from "@/lib/admin/dashboard";
+import { fill, getDictionary, type Locale } from "@/lib/i18n";
 import { ActionChip, BandsSkeleton, InsightSkeleton, Retry } from "./overview/DashboardCard";
 import { KpiCard, type Trends } from "./overview/KpiCard";
 import { DashboardMotion } from "./overview/DashboardMotion";
@@ -34,6 +36,16 @@ export function DashboardBands({ trend, pipeline, bestSellers, stockWatch, deliv
     {deliveries}
     {(zones || payments || health) && <div className={`${styles.grid} ${payments ? styles.thirds : styles.pair}`}>{zones}{payments}{health}</div>}
   </>;
+}
+
+async function DemoNotice({ role, locale, range }: Pick<OverviewData, "role" | "locale" | "range">) {
+  const count = await getDemoOrderCount(role);
+  const t = getDictionary(locale).adminOverview;
+  if (count == null) return <Retry href={overviewHref(range, locale)} t={t}/>;
+  if (!count) return null;
+  return <p role="status" className="-my-3 rounded-lg bg-[var(--admin-warn-bg)] px-3 py-2 text-sm font-medium text-[var(--admin-warn)]">
+    {fill(t.demoBanner, { count })}
+  </p>;
 }
 
 async function LiveBands({ role, locale, range, summary: request, trends }: OverviewData) {
@@ -96,10 +108,13 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
     <header className={styles.header}>
       <div>
         <time dateTime={now.toISOString()}>{now.toLocaleDateString(language, { timeZone, dateStyle: "full" })}</time>
-        <h1>{greeting}{name.trim() && ", " + name.trim().split(/\s+/)[0]}</h1>
+        <h1>{adminTitle(greeting)}{name.trim() && ", " + adminTitle(name.trim().split(/\s+/)[0])}</h1>
       </div>
       <RangePicker range={range} locale={locale} labels={t.ranges}/>
     </header>
+    {can(role, "analytics.view") && <Suspense fallback={null}>
+      <DemoNotice role={role} locale={locale} range={range}/>
+    </Suspense>}
     <DashboardMotion period={period}>
       <Suspense key={period} fallback={<BandsSkeleton finance={can(role, "analytics.view")}/>}>
         <LiveBands {...data}/>

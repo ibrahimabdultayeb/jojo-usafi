@@ -4,7 +4,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { ForgotPasswordForm } from "./ForgotPasswordForm";
 import { AuthPanel } from "../AuthPanel";
 
-export const metadata: Metadata = { title: "Set a password" };
+export const metadata: Metadata = { title: "Set A Password" };
 
 /** Reads the query string and writes a cookie, so it is never prerendered. */
 export const dynamic = "force-dynamic";

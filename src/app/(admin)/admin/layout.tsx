@@ -33,7 +33,7 @@ const inter = localFont({ src: "../../../../public/showroom/manrope.woff2", vari
 const spaceGrotesk = localFont({ src: "../../../../public/showroom/archivo.woff2", variable: "--font-display", display: "swap", weight: "100 900" });
 
 export const metadata: Metadata = {
-  title: { default: "Jojo Usafi admin", template: "%s · Jojo Usafi admin" },
+  title: { default: "Jojo Usafi Admin", template: "%s · Jojo Usafi Admin" },
   // The shop's back office is never indexed.
   robots: { index: false, follow: false },
 };
@@ -42,7 +42,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0b0c0e",
+  themeColor: "#0b1220",
 };
 
 async function AdminFrame({ children }: { children: React.ReactNode }) {
