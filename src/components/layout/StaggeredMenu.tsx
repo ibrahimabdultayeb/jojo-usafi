@@ -88,9 +88,9 @@ export function StaggeredMenu({ open, onClose, categoryOrder, logo }: StaggeredM
           {orderCategories(links, link => link.key, categoryOrder).map(item => (
             <li key={item.key} className="min-w-0 [overflow-wrap:anywhere]">
               <Link href={path("/shop") + "?" + item.query} onClick={onClose}
-                className="rounded-lg px-1 hover:bg-blue-50 focus:bg-blue-50 focus-visible:-outline-offset-2 flex min-h-11 items-center gap-2 text-sm font-bold text-slate-800">
+                className="group rounded-lg px-1 focus-visible:-outline-offset-2 flex min-h-11 items-center gap-2 text-sm font-bold text-slate-800">
                 <span aria-hidden className="size-2 shrink-0 rounded-full bg-[#78c030]" />
-                {item.label}
+                <span className="underline-offset-4 group-hover:underline group-focus-visible:underline">{item.label}</span>
               </Link>
             </li>
           ))}
