@@ -1,13 +1,29 @@
 "use client";
 
 import Link from "@/components/ui/LoadingLink";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 import { Icon } from "@/components/ui/Icon";
 import { localePath, type Locale } from "@/lib/i18n";
 import { ShowroomLabel, showroomAsset } from "./Showroom";
 import { showroomCopy } from "./showroom-copy";
 
+/** Page scroll (in viewport heights) that plays the clip, then the extra hold with the text on screen. */
+const SCRUB_VH = 0.85;
+const HOLD_VH = 0.55;
+
+/**
+ * "See Surfex in action."
+ *
+ * Wide screens, normal motion: the section is pinned. Scrolling plays the clip
+ * (the "swipe"); when it reaches the end the centred text fades in over the
+ * dimmed video and the section stays pinned for a hold before the page moves on.
+ *
+ * Click, tap, Enter or Space on the video (or the Expand button) makes it fill
+ * the whole section and play normally with native controls; Escape or the Close
+ * button puts it back. Narrow, short or reduced-motion screens never pin or
+ * scrub: the clip is an ordinary video with controls and the text is always shown.
+ */
 export function SurfexStory({ locale, slug, name, packSize }: { locale: Locale; slug: string; name?: string; packSize?: string }) {
   const copy = showroomCopy(locale);
   const { reduced } = useShowroomMotion();
@@ -16,6 +32,8 @@ export function SurfexStory({ locale, slug, name, packSize }: { locale: Locale; 
   const video = useRef<HTMLVideoElement>(null);
   const [canScrub, setCanScrub] = useState(false);
   const [nearby, setNearby] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [finished, setFinished] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 900px) and (min-height: 610px)");
@@ -26,6 +44,9 @@ export function SurfexStory({ locale, slug, name, packSize }: { locale: Locale; 
   }, []);
 
   const scrub = canScrub && !reduced;
+  // Text rules: always visible when not pinned (nothing to wait for); otherwise only at the end.
+  const showText = !scrub || finished;
+
   useEffect(() => {
     if (!section.current) return;
     const observer = new IntersectionObserver(([entry]) => {
@@ -38,21 +59,45 @@ export function SurfexStory({ locale, slug, name, packSize }: { locale: Locale; 
     return () => observer.disconnect();
   }, []);
 
+  const collapse = useCallback(() => {
+    setExpanded(false);
+    video.current?.pause();
+  }, []);
+
+  function expand() {
+    setExpanded(true);
+    setFinished(false);
+    const clip = video.current;
+    if (clip) {
+      if (clip.ended || clip.currentTime >= clip.duration - 0.1) clip.currentTime = 0;
+      void clip.play().catch(() => {});
+    }
+  }
+
+  useEffect(() => {
+    if (!expanded) return;
+    const onKey = (event: globalThis.KeyboardEvent) => { if (event.key === "Escape") collapse(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [expanded, collapse]);
+
+  // Scroll scrubbing: transform-free, only the clip's time changes.
   useEffect(() => {
     const feature = section.current;
     const panel = stage.current;
     const clip = video.current;
-    if (!scrub || !feature || !panel || !clip) return;
+    if (!scrub || expanded || !feature || !panel || !clip) return;
     clip.pause();
     let frame = 0;
     function renderFrame() {
       frame = 0;
-      if (!feature || !panel || !clip || !Number.isFinite(clip.duration) || clip.seeking) return;
+      if (!feature || !panel || !clip) return;
       const bounds = feature.getBoundingClientRect();
       if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
       const top = parseFloat(window.getComputedStyle(panel).top) || 0;
-      const travel = Math.max(1, bounds.height - panel.offsetHeight);
-      const progress = Math.min(1, Math.max(0, (top - bounds.top) / (travel * 0.88)));
+      const progress = Math.min(1, Math.max(0, (top - bounds.top) / (window.innerHeight * SCRUB_VH)));
+      setFinished((current) => (current ? progress > 0.94 : progress >= 0.995));
+      if (!Number.isFinite(clip.duration) || clip.seeking) return;
       const target = progress * Math.max(0, clip.duration - 0.04);
       if (Math.abs(clip.currentTime - target) > 0.04) clip.currentTime = target;
     }
@@ -71,31 +116,59 @@ export function SurfexStory({ locale, slug, name, packSize }: { locale: Locale; 
       clip.removeEventListener("seeked", schedule);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [scrub, nearby]);
+  }, [scrub, nearby, expanded]);
+
+  function onVideoKey(event: KeyboardEvent<HTMLElement>) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      expand();
+    }
+  }
+
+  const clickToExpand = scrub && !expanded;
 
   return (
-    <section className="showroom-surfex" aria-labelledby="showroom-surfex-title" ref={section} data-scroll-video={scrub || undefined}>
+    <section
+      className="showroom-surfex"
+      aria-labelledby="showroom-surfex-title"
+      ref={section}
+      data-scroll-video={scrub || undefined}
+      data-expanded={expanded || undefined}
+      data-finished={finished || undefined}
+      style={scrub ? { height: `calc(100svh - var(--showroom-nav-height) + ${Math.round((SCRUB_VH + HOLD_VH) * 100)}svh)` } : undefined}
+    >
       <div className="showroom-surfex-stage" ref={stage}>
-        <div className="showroom-surfex-layout">
-          <div>
-            <ShowroomLabel>{copy.inAction}</ShowroomLabel>
-            <h2 id="showroom-surfex-title">{copy.surfexTitle}</h2>
-            <p>{copy.surfexBody}</p><p>{copy.surfexScroll}</p>
-            <div className="showroom-actions">
-              <Link className="showroom-button showroom-button-white" href={localePath(locale, `/product/${slug}`)}>
-                {copy.viewSurfex}<Icon name="arrowRight" />
-              </Link>
-              <Link className="showroom-text-link" href={`${localePath(locale, "/shop")}?category=housekeeping`}>
-                {copy.surfaceCare}
-              </Link>
-            </div>
+        <figure
+          className="showroom-surfex-media"
+          onClick={clickToExpand ? expand : undefined}
+          onKeyDown={clickToExpand ? onVideoKey : undefined}
+          role={clickToExpand ? "button" : undefined}
+          tabIndex={clickToExpand ? 0 : undefined}
+          aria-label={clickToExpand ? `${copy.expandVideo}: ${copy.surfexVideo}` : undefined}
+        >
+          <video ref={video} preload={nearby ? (scrub ? "auto" : "metadata") : "none"} poster={showroomAsset("surfex-poster")}
+            src="/showroom/surfex-demo.mp4" muted playsInline controls={!scrub || expanded}
+            onEnded={() => setFinished(true)}
+            aria-label={clickToExpand ? undefined : copy.surfexVideo} />
+          {name && packSize && !expanded ? <figcaption>{name} <span>· {packSize}</span></figcaption> : null}
+        </figure>
+        <button type="button" className="showroom-surfex-toggle" onClick={expanded ? collapse : expand} aria-pressed={expanded}>
+          <Icon name={expanded ? "close" : "arrowUpRight"} />{expanded ? copy.closeVideo : copy.expandVideo}
+        </button>
+        <div className="showroom-surfex-copy" data-visible={showText && !(expanded && !finished) ? "true" : "false"}>
+          <ShowroomLabel>{copy.inAction}</ShowroomLabel>
+          <h2 id="showroom-surfex-title">{copy.surfexTitle}</h2>
+          <p>{copy.surfexBody}</p>
+          <div className="showroom-actions">
+            <Link className="showroom-button showroom-button-white" href={localePath(locale, `/product/${slug}`)}>
+              {copy.viewSurfex}<Icon name="arrowRight" />
+            </Link>
+            <Link className="showroom-text-link" href={`${localePath(locale, "/shop")}?category=housekeeping`}>
+              {copy.surfaceCare}
+            </Link>
           </div>
-          <figure>
-            <video ref={video} preload={nearby && scrub ? "auto" : "none"} poster={showroomAsset("surfex-poster")}
-              src="/showroom/surfex-demo.mp4" muted playsInline controls={!scrub} aria-label={copy.surfexVideo} />
-            {name && packSize ? <figcaption>{name} <span>· {packSize}</span></figcaption> : null}
-          </figure>
         </div>
+        {scrub && !finished && !expanded ? <p className="showroom-surfex-hint">{copy.surfexScroll}</p> : null}
       </div>
     </section>
   );

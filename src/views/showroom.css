@@ -402,21 +402,45 @@
 .showroom-shelf-price > div { border-radius: 12px; }
 
 .showroom-surfex {
+  position: relative;
   color: #fff;
   background: radial-gradient(86% 46% at 68% 34%, #18406f, transparent 66%), linear-gradient(#0c2049, #0b2148);
 }
 
-.showroom-surfex-stage { display: grid; align-items: center; padding: 72px 24px; }
-.showroom-surfex[data-scroll-video] { height: calc(100svh - var(--showroom-nav-height) + 230px); }
-.showroom-surfex[data-scroll-video] .showroom-surfex-stage { position: sticky; top: var(--showroom-nav-height); height: calc(100svh - var(--showroom-nav-height)); padding-block: 20px; }
-.showroom-surfex-layout { display: grid; width: min(100%, 1180px); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(28px, 3.4vw, 54px); margin-inline: auto; }
+.showroom-surfex-stage { --surfex-w: min(calc(100% - 48px), 1280px); position: relative; display: grid; justify-items: center; gap: 30px; padding: 56px 24px 64px; }
+.showroom-surfex-media { position: relative; width: var(--surfex-w); margin: 0; overflow: hidden; border-radius: 18px; box-shadow: 0 32px 70px -40px rgb(0 0 0 / 85%); }
+.showroom-surfex video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #07142b; }
+.showroom-surfex figcaption { position: absolute; left: 16px; bottom: 14px; padding: 4px 10px; border-radius: 8px; background: rgb(7 20 43 / 72%); font: 740 13px/1.4 Archivo, sans-serif; pointer-events: none; }
+.showroom-surfex figcaption span { color: #b9d3f2; font: 550 11px/1.4 Manrope, sans-serif; }
 .showroom-surfex h2 { margin-top: 14px; font-size: var(--showroom-heading-compact); }
-.showroom-surfex-layout > div > p:not(.showroom-label) { margin-top: 13px; color: #c9dbf2; font-size: 14.5px; line-height: 1.62; }
-.showroom-surfex .showroom-actions { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / 14%); }
+.showroom-surfex-copy { display: grid; justify-items: center; max-width: 720px; text-align: center; }
+.showroom-surfex-copy > p { margin-top: 13px; color: #d6e4f6; font-size: 15px; line-height: 1.62; }
+.showroom-surfex .showroom-actions { justify-content: center; margin-top: 20px; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / 14%); }
 .showroom-surfex .showroom-text-link, .showroom-closing .showroom-text-link { color: #fff; border-color: rgb(255 255 255 / 34%); }
-.showroom-surfex video { display: block; width: 100%; aspect-ratio: 16/9; border-radius: 16px; background: #07142b; box-shadow: 0 32px 70px -40px rgb(0 0 0 / 85%); }
-.showroom-surfex figcaption { margin-top: 12px; font: 740 13px/1.4 Archivo, sans-serif; }
-.showroom-surfex figcaption span { color: #8fb6e8; font: 550 11px/1.4 Manrope, sans-serif; }
+.showroom-surfex-toggle { position: absolute; z-index: 7; top: 70px; right: calc((100% - var(--surfex-w)) / 2 + 14px); display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 16px; border: 1px solid rgb(255 255 255 / 40%); border-radius: 12px; background: rgb(7 20 43 / 78%); color: #fff; font: 700 13px/1 Archivo, sans-serif; cursor: pointer; }
+.showroom-surfex-toggle:hover { background: rgb(7 20 43 / 94%); }
+.showroom-surfex-media:focus-visible, .showroom-surfex-toggle:focus-visible { outline: 3px solid #9bc2f0; outline-offset: 3px; }
+.showroom-surfex-hint { margin: 0; }
+
+/* Pinned: scroll plays the clip, the text arrives at the end and the section holds. */
+.showroom-surfex[data-scroll-video] .showroom-surfex-stage { --surfex-w: min(calc(100% - 48px), calc((100svh - var(--showroom-nav-height) - 40px) * 16 / 9)); position: sticky; top: var(--showroom-nav-height); height: calc(100svh - var(--showroom-nav-height)); align-content: center; padding: 20px 24px; }
+.showroom-surfex[data-scroll-video] .showroom-surfex-media { cursor: pointer; }
+.showroom-surfex[data-scroll-video] .showroom-surfex-toggle { top: 34px; }
+.showroom-surfex[data-scroll-video] .showroom-surfex-copy { position: absolute; z-index: 3; inset: 20px 0; width: var(--surfex-w); max-width: none; margin-inline: auto; padding: 24px; align-content: center; border-radius: 18px; background: radial-gradient(90% 90% at 50% 50%, rgb(7 20 43 / 82%), rgb(7 20 43 / 70%)); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 600ms ease 300ms, visibility 0s linear 900ms; }
+.showroom-surfex[data-scroll-video] .showroom-surfex-copy[data-visible="true"] { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 600ms ease 300ms, visibility 0s; }
+.showroom-surfex[data-scroll-video] .showroom-surfex-copy > p { max-width: 62ch; }
+.showroom-surfex[data-scroll-video] .showroom-surfex-hint { position: absolute; z-index: 2; bottom: 34px; left: 50%; padding: 7px 16px; border-radius: 99px; background: rgb(7 20 43 / 78%); color: #fff; font-size: 12.5px; font-weight: 650; transform: translateX(-50%); pointer-events: none; }
+
+/* Expanded: the video fills the whole section. */
+.showroom-surfex[data-expanded] .showroom-surfex-media { position: absolute; z-index: 4; inset: 0; width: auto; border-radius: 0; box-shadow: none; }
+.showroom-surfex[data-expanded] video { height: 100%; aspect-ratio: auto; }
+.showroom-surfex[data-expanded] .showroom-surfex-toggle { top: 16px; right: 16px; }
+.showroom-surfex[data-expanded] .showroom-surfex-copy { position: absolute; z-index: 5; inset: 0; width: auto; border-radius: 0; margin: 0; padding: 24px; }
+.showroom-surfex[data-expanded]:not([data-scroll-video]) .showroom-surfex-copy { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .showroom-surfex[data-scroll-video] .showroom-surfex-copy { transition: none; }
+}
+:root[data-showroom-reduced] .showroom-surfex .showroom-surfex-copy { transition: none; }
 
 .showroom-why { background: radial-gradient(90% 60% at 18% 0%, #fff, transparent 64%), linear-gradient(#f4f8fa, #fafcfc 46%, #f2f7f9); }
 .showroom-why-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; padding-block: clamp(52px, 7vw, 83px); }
@@ -523,7 +547,6 @@
   .showroom-needs-intro { position: static; }
   .showroom-needs-count { display: none; }
   .showroom-needs-intro > p:not(.showroom-label) { max-width: none; margin-top: 13px; }
-  .showroom-surfex-layout { grid-template-columns: minmax(0, 1fr); max-width: 580px; }
   .showroom-surfex-stage { padding-block: 58px; }
   .showroom-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
