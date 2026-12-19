@@ -26,7 +26,7 @@
 | Package | Pages / sections | Worker | Status |
 |---|---|---|---|
 | MOB-HOME-A | Hero, brand logos, Shop By Need (full-screen slides) | QA | ✅ merged (`33b5f24`) — desktop 0 changed pixels in 12 views; logo touch-drag fix ✅ merged (`390e2f0`) |
-| MOB-HOME-B | Curated Shelf, Surfex, How Ordering Works, closing band, footer | SEO Researcher | sent |
+| MOB-HOME-B | Curated Shelf, Surfex, How Ordering Works, closing band, footer | SEO Researcher | ✅ merged (`5461462`) after two reconciles — desktop 0 changed pixels |
 | MOB-NAV | Header, side menu, search, cart drawer, announcement bar, WhatsApp/support button, mobile dock, language picker | Frontend | ✅ merged (`ddc3a21`) — desktop 0 changed pixels in 15 views |
 | MOB-SHOP | Shop page, filters/categories, sort, product cards, breadcrumbs, empty/loading states | Accessibility & Performance | ✅ merged (`0509fc5`) — desktop 0 changed pixels in 15 views |
 | MOB-PDP | Product page (photo, sizes, quantity/add to cart, delivery card, dropdowns, related products) | Design Critic | ✅ merged — desktop 0 changed pixels in 20 views; tablets/landscape now two-column (photo capped to screen height) |
@@ -58,6 +58,11 @@
 | Home — brand logos | 7 | 10 (touch-drag fix `390e2f0`, desktop 0 px) | |
 | Home — Shop By Need (full height) | 4 | 10 | |
 | Home — Shop By Need (browser bar visible) | 4 | 10 | |
+| Home — Curated Shelf | 7 | 10 (fixed a scrollbar touch trap) | |
+| Home — Surfex | 6 | 9 (landscape probe artefact; side-by-side on landscape) | |
+| Home — How Ordering Works | 8 | 10 | |
+| Home — closing band | 8 | 10 | |
+| Footer | 9 | 10 | |
 | Product page — photo + thumbnails | 8 | 9.5 (landscape photo capped to screen height by design) | |
 | Product page — title / brand / badges | 8 | 10 | |
 | Product page — price & sizes | 9 | 10 | |
