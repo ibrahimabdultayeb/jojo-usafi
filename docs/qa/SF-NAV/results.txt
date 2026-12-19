@@ -1,0 +1,114 @@
+﻿before-en-390 menu oklch(0.968 0.007 247.896) oklab(0.968 -0.00263402 -0.00648552)
+before-en-1440 menu oklch(0.968 0.007 247.896) oklab(0.968 -0.00263402 -0.00648552)
+before-en-390 search excess 14 14
+before-en-1440 search excess 14 14
+before-en-390 labels ["Laundry care","Kitchen","Washroom","Housekeeping","Personal care","Vehicle care"]
+before-en-1440 labels ["Laundry care","Kitchen","Washroom","Housekeeping","Personal care","Vehicle care"]
+before-en-390 grid fits false
+before-en-1440 grid fits false
+before-en-390 restored 0
+before-en-1440 restored 0
+before-en-390 pressed rgb(29, 78, 216) 0px 0px 0px 2px inset
+before-en-1440 pressed rgb(29, 78, 216) 0px 0px 0px 2px inset
+before-en-390 DONE
+before-en-1440 DONE
+after-en-768 menu rgb(219, 234, 254) rgb(183, 214, 255)
+after-en-390 menu rgb(219, 234, 254) rgb(183, 214, 255)
+after-en-1440 menu rgb(219, 234, 254) rgb(183, 214, 255)
+after-en-768 search excess 0 0
+after-en-390 search excess 0 0
+after-en-1440 search excess 0 0
+after-en-768 labels ["Laundry care","Kitchen","Washroom","Housekeeping","Personal care","Vehicle care"]
+after-en-768 backgrounds rgb(237, 244, 255) rgb(35, 79, 148)
+after-en-768 grid fits true
+after-en-390 labels ["Laundry care","Kitchen","Washroom","Housekeeping","Personal care","Vehicle care"]
+after-en-390 backgrounds rgb(237, 244, 255) rgb(35, 79, 148)
+after-en-1440 labels ["Laundry care","Kitchen","Washroom","Housekeeping","Personal care","Vehicle care"]
+after-en-1440 backgrounds rgb(237, 244, 255) rgb(35, 79, 148)
+after-en-390 grid fits true
+after-en-1440 grid fits true
+after-en-768 restored 1
+after-en-390 restored 1
+after-en-768 pressed none
+after-en-1440 restored 1
+after-en-768 DONE
+after-en-390 pressed none
+after-en-1440 pressed none
+after-en-1440 DONE
+after-en-390 touch close passed
+after-en-390 DONE
+after-sw-768 menu rgb(219, 234, 254) rgb(183, 214, 255)
+after-sw-390 menu rgb(219, 234, 254) rgb(183, 214, 255)
+after-sw-1440 menu rgb(219, 234, 254) rgb(183, 214, 255)
+after-sw-768 search excess 0 0
+after-sw-390 search excess 0 0
+after-sw-1440 search excess 0 0
+after-sw-768 labels ["Kufulia","Jikoni","Bafuni","Usafi wa nyumba","Kujitunza","Usafi wa magari"]
+after-sw-768 backgrounds rgb(237, 244, 255) rgb(35, 79, 148)
+after-sw-768 grid fits true
+after-sw-390 labels ["Kufulia","Jikoni","Bafuni","Usafi wa nyumba","Kujitunza","Usafi wa magari"]
+after-sw-390 backgrounds rgb(237, 244, 255) rgb(35, 79, 148)
+after-sw-1440 labels ["Kufulia","Jikoni","Bafuni","Usafi wa nyumba","Kujitunza","Usafi wa magari"]
+after-sw-1440 backgrounds rgb(237, 244, 255) rgb(35, 79, 148)
+after-sw-390 grid fits true
+after-sw-1440 grid fits true
+after-sw-768 restored 1
+after-sw-768 pressed none
+after-sw-390 restored 1
+after-sw-1440 restored 1
+after-sw-768 DONE
+after-sw-390 pressed none
+after-sw-1440 pressed none
+after-sw-1440 DONE
+after-sw-390 touch close passed
+after-sw-390 DONE
+recheck-en-390 menu rgb(219, 234, 254) rgb(183, 214, 255)
+recheck-en-768 menu rgb(219, 234, 254) rgb(183, 214, 255)
+recheck-en-1440 menu rgb(219, 234, 254) rgb(183, 214, 255)
+recheck-en-390 search excess 0 0
+recheck-en-768 search excess 0 0
+recheck-en-1440 search excess 0 0
+recheck-en-390 labels ["Laundry care","Kitchen","Washroom","Housekeeping","Personal care","Vehicle care"]
+recheck-en-390 backgrounds rgb(237, 244, 255) rgb(35, 79, 148)
+recheck-en-768 labels ["Laundry care","Kitchen","Washroom","Housekeeping","Personal care","Vehicle care"]
+recheck-en-768 backgrounds rgb(237, 244, 255) rgb(35, 79, 148)
+recheck-en-1440 labels ["Laundry care","Kitchen","Washroom","Housekeeping","Personal care","Vehicle care"]
+recheck-en-1440 backgrounds rgb(237, 244, 255) rgb(35, 79, 148)
+recheck-en-390 grid fits true
+recheck-en-768 grid fits true
+recheck-en-1440 grid fits true
+recheck-en-390 restored 1
+recheck-en-768 restored 1
+recheck-en-1440 restored 1
+recheck-en-390 pressed none
+recheck-en-768 pressed none
+recheck-en-1440 pressed none
+recheck-en-768 DONE
+recheck-en-1440 DONE
+recheck-en-390 touch close passed
+recheck-en-390 DONE
+recheck-sw-768 menu rgb(219, 234, 254) rgb(183, 214, 255)
+recheck-sw-1440 menu rgb(219, 234, 254) rgb(183, 214, 255)
+recheck-sw-390 menu rgb(219, 234, 254) rgb(183, 214, 255)
+recheck-sw-768 search excess 0 0
+recheck-sw-1440 search excess 0 0
+recheck-sw-390 search excess 0 0
+recheck-sw-768 labels ["Kufulia","Jikoni","Bafuni","Usafi wa nyumba","Kujitunza","Usafi wa magari"]
+recheck-sw-768 backgrounds rgb(237, 244, 255) rgb(35, 79, 148)
+recheck-sw-1440 labels ["Kufulia","Jikoni","Bafuni","Usafi wa nyumba","Kujitunza","Usafi wa magari"]
+recheck-sw-390 labels ["Kufulia","Jikoni","Bafuni","Usafi wa nyumba","Kujitunza","Usafi wa magari"]
+recheck-sw-1440 backgrounds rgb(237, 244, 255) rgb(35, 79, 148)
+recheck-sw-390 backgrounds rgb(237, 244, 255) rgb(35, 79, 148)
+recheck-sw-768 grid fits true
+recheck-sw-1440 grid fits true
+recheck-sw-390 grid fits true
+recheck-sw-768 restored 1
+recheck-sw-390 restored 1
+recheck-sw-1440 restored 1
+recheck-sw-768 pressed none
+recheck-sw-390 pressed none
+recheck-sw-1440 pressed none
+recheck-sw-768 DONE
+recheck-sw-1440 DONE
+recheck-sw-390 touch close passed
+recheck-sw-390 DONE

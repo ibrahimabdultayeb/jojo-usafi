@@ -87,14 +87,16 @@
   position: absolute;
   inset: calc(100% + 10px) 0 auto;
   max-height: calc(100dvh - 155px);
-  overflow: auto;
+  overflow: hidden;
   padding: 8px;
   border: 1px solid #dbe4ef;
   border-radius: 22px;
   background: white;
   box-shadow: 0 16px 40px #0a1b3d20;
-  scrollbar-width: thin;
-  scrollbar-color: #468ea999 transparent;
+}
+.search-categories .animated-list {
+  overflow-x: hidden;
+  scrollbar-color: #2b5fae #e8eef6;
 }
 @media (width < 768px) {
   .showroom-header-search {

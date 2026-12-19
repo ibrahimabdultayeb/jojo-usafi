@@ -7,7 +7,9 @@ import { Children, createElement, isValidElement, useLayoutEffect, useRef, type 
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 
 const SPRING = 'linear(0, 0.0603, 0.2033, 0.3821, 0.5633, 0.7258, 0.8584, 0.9574, 1.0242, 1.0634, 1.0809, 1.0828, 1.0747, 1.0613, 1.046, 1.0313, 1.0186, 1.0085, 1.0012, 0.9965, 0.994, 0.9931, 0.9933, 0.9941, 0.9953, 0.9966, 0.9978, 0.9988, 1)';
-export function AnimatedList({ children, as = "div", className = "", resetKey = "", label, navigation, fade, ...attributes }: {
+export function AnimatedList({ children, as = "div", className = "", resetKey = "", label, navigation, fade, stationary = false, ...attributes }: {
+  /** Fade in place inside auto-sized scroll containers. */
+  stationary?: boolean;
   navigation?: boolean; fade?: "self" | "parent";
   children: ReactNode; as?: "div" | "ul" | "ol" | "tbody"; className?: string; resetKey?: string; label?: string; "data-qa"?: string; "data-qa-variant"?: string;
 }) {
@@ -60,7 +62,7 @@ export function AnimatedList({ children, as = "div", className = "", resetKey = 
     const animations = new Set<Animation>();
     function reveal(node: Element, index: number) {
       if (node.matches(":focus-within")) return;
-      const animation = node.animate([
+      const animation = node.animate(stationary ? [{ opacity:0 }, { opacity:1 }] : [
         { opacity:0, transform:"translate3d(0, 14px, 0) scale(.99)" },
         { opacity:1, transform:"translate3d(0, 0, 0) scale(1)" },
       ], {duration:380, delay:Math.min(index, 6) * 22, easing:ease, fill:"backwards"});
@@ -77,6 +79,6 @@ export function AnimatedList({ children, as = "div", className = "", resetKey = 
     if (navigation) element.addEventListener("focusin", stop);
     reduce.addEventListener("change", stop);
     return () => { stop(); element.removeEventListener("focusin", stop); reduce.removeEventListener("change", stop); };
-  }, [signature, resetKey, reduced, navigation]);
+  }, [signature, resetKey, reduced, navigation, stationary]);
   return createElement(as, { ...attributes, ref:root, onKeyDown:navigation ? navigate : undefined, className:`animated-list ${className}`, "aria-label":label }, children);
 }
