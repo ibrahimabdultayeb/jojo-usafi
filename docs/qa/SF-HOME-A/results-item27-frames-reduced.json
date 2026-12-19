@@ -1,0 +1,940 @@
+{
+  "base": "http://localhost:3005",
+  "results": [
+    {
+      "item": 27,
+      "tag": "390x844-en-reduced",
+      "name": "reduced: not pinned, text visible, video has controls",
+      "value": {
+        "nav": 60,
+        "scrollY": 2307,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 50,
+        "stageH": 621,
+        "stageW": 375,
+        "video": {
+          "l": 12,
+          "r": 363,
+          "t": 108,
+          "b": 306,
+          "w": 351,
+          "h": 197
+        },
+        "blockCentreX": 187,
+        "blockCentreY": 500,
+        "stageCentreY": 361,
+        "stageCentreX": 188,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": false,
+        "controls": true,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-reduced",
+      "name": "expand keeps the section at full size (no collapse)",
+      "value": [
+        621,
+        621
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-reduced",
+      "name": "expanded video covers the whole section, aspect preserved, controls on",
+      "value": {
+        "video": [
+          375,
+          621
+        ],
+        "stage": [
+          375,
+          621
+        ],
+        "fit": "contain"
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-reduced",
+      "name": "Escape restores the original size",
+      "value": [
+        621,
+        621,
+        351,
+        351,
+        197,
+        197
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-reduced",
+      "name": "Close Video restores the original size",
+      "value": [
+        621,
+        621
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-reduced",
+      "name": "reduced: not pinned, text visible, video has controls",
+      "value": {
+        "nav": 60,
+        "scrollY": 2282,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 50,
+        "stageH": 644,
+        "stageW": 415,
+        "video": {
+          "l": 12,
+          "r": 403,
+          "t": 108,
+          "b": 328,
+          "w": 391,
+          "h": 220
+        },
+        "blockCentreX": 207,
+        "blockCentreY": 523,
+        "stageCentreY": 372,
+        "stageCentreX": 208,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": false,
+        "controls": true,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-reduced",
+      "name": "expand keeps the section at full size (no collapse)",
+      "value": [
+        644,
+        644
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-reduced",
+      "name": "expanded video covers the whole section, aspect preserved, controls on",
+      "value": {
+        "video": [
+          415,
+          644
+        ],
+        "stage": [
+          415,
+          644
+        ],
+        "fit": "contain"
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-reduced",
+      "name": "Escape restores the original size",
+      "value": [
+        644,
+        644,
+        391,
+        391,
+        220,
+        220
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-reduced",
+      "name": "Close Video restores the original size",
+      "value": [
+        644,
+        644
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-reduced",
+      "name": "reduced: not pinned, text visible, video has controls",
+      "value": {
+        "nav": 66,
+        "scrollY": 2642,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 56,
+        "stageH": 778,
+        "stageW": 753,
+        "video": {
+          "l": 24,
+          "r": 729,
+          "t": 114,
+          "b": 511,
+          "w": 705,
+          "h": 397
+        },
+        "blockCentreX": 377,
+        "blockCentreY": 684,
+        "stageCentreY": 445,
+        "stageCentreX": 377,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": false,
+        "controls": true,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-reduced",
+      "name": "expand keeps the section at full size (no collapse)",
+      "value": [
+        778,
+        778
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-reduced",
+      "name": "expanded video covers the whole section, aspect preserved, controls on",
+      "value": {
+        "video": [
+          753,
+          778
+        ],
+        "stage": [
+          753,
+          778
+        ],
+        "fit": "contain"
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-reduced",
+      "name": "Escape restores the original size",
+      "value": [
+        778,
+        778,
+        705,
+        705,
+        397,
+        397
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-reduced",
+      "name": "Close Video restores the original size",
+      "value": [
+        778,
+        778
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en-reduced",
+      "name": "reduced: not pinned, text visible, video has controls",
+      "value": {
+        "nav": 78,
+        "scrollY": 1931,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 68,
+        "stageH": 926,
+        "stageW": 1009,
+        "video": {
+          "l": 24,
+          "r": 985,
+          "t": 124,
+          "b": 664,
+          "w": 961,
+          "h": 541
+        },
+        "blockCentreX": 505,
+        "blockCentreY": 838,
+        "stageCentreY": 531,
+        "stageCentreX": 505,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": false,
+        "controls": true,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en-reduced",
+      "name": "expand keeps the section at full size (no collapse)",
+      "value": [
+        926,
+        926
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en-reduced",
+      "name": "expanded video covers the whole section, aspect preserved, controls on",
+      "value": {
+        "video": [
+          1009,
+          926
+        ],
+        "stage": [
+          1009,
+          926
+        ],
+        "fit": "contain"
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en-reduced",
+      "name": "Escape restores the original size",
+      "value": [
+        926,
+        926,
+        961,
+        961,
+        541,
+        541
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en-reduced",
+      "name": "Close Video restores the original size",
+      "value": [
+        926,
+        926
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en-reduced",
+      "name": "reduced: not pinned, text visible, video has controls",
+      "value": {
+        "nav": 78,
+        "scrollY": 2322,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 68,
+        "stageH": 1115,
+        "stageW": 1425,
+        "video": {
+          "l": 73,
+          "r": 1353,
+          "t": 124,
+          "b": 844,
+          "w": 1280,
+          "h": 720
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 1022,
+        "stageCentreY": 625,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": false,
+        "controls": true,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en-reduced",
+      "name": "expand keeps the section at full size (no collapse)",
+      "value": [
+        1115,
+        1115
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en-reduced",
+      "name": "expanded video covers the whole section, aspect preserved, controls on",
+      "value": {
+        "video": [
+          1425,
+          1115
+        ],
+        "stage": [
+          1425,
+          1115
+        ],
+        "fit": "contain"
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en-reduced",
+      "name": "Escape restores the original size",
+      "value": [
+        1115,
+        1115,
+        1280,
+        1280,
+        720,
+        720
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en-reduced",
+      "name": "Close Video restores the original size",
+      "value": [
+        1115,
+        1115
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en-reduced",
+      "name": "reduced: not pinned, text visible, video has controls",
+      "value": {
+        "nav": 78,
+        "scrollY": 2322,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 68,
+        "stageH": 1115,
+        "stageW": 1425,
+        "video": {
+          "l": 73,
+          "r": 1353,
+          "t": 124,
+          "b": 844,
+          "w": 1280,
+          "h": 720
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 1022,
+        "stageCentreY": 625,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": false,
+        "controls": true,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en-reduced",
+      "name": "expand keeps the section at full size (no collapse)",
+      "value": [
+        1115,
+        1115
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en-reduced",
+      "name": "expanded video covers the whole section, aspect preserved, controls on",
+      "value": {
+        "video": [
+          1425,
+          1115
+        ],
+        "stage": [
+          1425,
+          1115
+        ],
+        "fit": "contain"
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en-reduced",
+      "name": "Escape restores the original size",
+      "value": [
+        1115,
+        1115,
+        1280,
+        1280,
+        720,
+        720
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en-reduced",
+      "name": "Close Video restores the original size",
+      "value": [
+        1115,
+        1115
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en-reduced",
+      "name": "reduced: not pinned, text visible, video has controls",
+      "value": {
+        "nav": 78,
+        "scrollY": 2322,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 68,
+        "stageH": 1115,
+        "stageW": 1425,
+        "video": {
+          "l": 73,
+          "r": 1353,
+          "t": 124,
+          "b": 844,
+          "w": 1280,
+          "h": 720
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 1022,
+        "stageCentreY": 625,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": false,
+        "controls": true,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en-reduced",
+      "name": "expand keeps the section at full size (no collapse)",
+      "value": [
+        1115,
+        1115
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en-reduced",
+      "name": "expanded video covers the whole section, aspect preserved, controls on",
+      "value": {
+        "video": [
+          1425,
+          1115
+        ],
+        "stage": [
+          1425,
+          1115
+        ],
+        "fit": "contain"
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en-reduced",
+      "name": "Escape restores the original size",
+      "value": [
+        1115,
+        1115,
+        1280,
+        1280,
+        720,
+        720
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en-reduced",
+      "name": "Close Video restores the original size",
+      "value": [
+        1115,
+        1115
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en-reduced",
+      "name": "reduced: not pinned, text visible, video has controls",
+      "value": {
+        "nav": 78,
+        "scrollY": 2457,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 68,
+        "stageH": 1115,
+        "stageW": 1905,
+        "video": {
+          "l": 313,
+          "r": 1593,
+          "t": 124,
+          "b": 844,
+          "w": 1280,
+          "h": 720
+        },
+        "blockCentreX": 952,
+        "blockCentreY": 1022,
+        "stageCentreY": 625,
+        "stageCentreX": 953,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": false,
+        "controls": true,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en-reduced",
+      "name": "expand keeps the section at full size (no collapse)",
+      "value": [
+        1115,
+        1115
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en-reduced",
+      "name": "expanded video covers the whole section, aspect preserved, controls on",
+      "value": {
+        "video": [
+          1905,
+          1115
+        ],
+        "stage": [
+          1905,
+          1115
+        ],
+        "fit": "contain"
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en-reduced",
+      "name": "Escape restores the original size",
+      "value": [
+        1115,
+        1115,
+        1280,
+        1280,
+        720,
+        720
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en-reduced",
+      "name": "Close Video restores the original size",
+      "value": [
+        1115,
+        1115
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-reduced",
+      "name": "reduced: not pinned, text visible, video has controls",
+      "value": {
+        "nav": 60,
+        "scrollY": 2343,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 50,
+        "stageH": 703,
+        "stageW": 375,
+        "video": {
+          "l": 12,
+          "r": 363,
+          "t": 108,
+          "b": 305,
+          "w": 351,
+          "h": 197
+        },
+        "blockCentreX": 188,
+        "blockCentreY": 541,
+        "stageCentreY": 401,
+        "stageCentreX": 188,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": false,
+        "controls": true,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-reduced",
+      "name": "expand keeps the section at full size (no collapse)",
+      "value": [
+        703,
+        703
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-reduced",
+      "name": "expanded video covers the whole section, aspect preserved, controls on",
+      "value": {
+        "video": [
+          375,
+          703
+        ],
+        "stage": [
+          375,
+          703
+        ],
+        "fit": "contain"
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-reduced",
+      "name": "Escape restores the original size",
+      "value": [
+        703,
+        703,
+        351,
+        351,
+        197,
+        197
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-reduced",
+      "name": "Close Video restores the original size",
+      "value": [
+        703,
+        703
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw-reduced",
+      "name": "reduced: not pinned, text visible, video has controls",
+      "value": {
+        "nav": 78,
+        "scrollY": 2322,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 68,
+        "stageH": 1139,
+        "stageW": 1425,
+        "video": {
+          "l": 73,
+          "r": 1353,
+          "t": 124,
+          "b": 844,
+          "w": 1280,
+          "h": 720
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 1034,
+        "stageCentreY": 638,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": false,
+        "controls": true,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw-reduced",
+      "name": "expand keeps the section at full size (no collapse)",
+      "value": [
+        1139,
+        1139
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw-reduced",
+      "name": "expanded video covers the whole section, aspect preserved, controls on",
+      "value": {
+        "video": [
+          1425,
+          1139
+        ],
+        "stage": [
+          1425,
+          1139
+        ],
+        "fit": "contain"
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw-reduced",
+      "name": "Escape restores the original size",
+      "value": [
+        1139,
+        1139,
+        1280,
+        1280,
+        720,
+        720
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw-reduced",
+      "name": "Close Video restores the original size",
+      "value": [
+        1139,
+        1139
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-sw-reduced",
+      "name": "reduced: not pinned, text visible, video has controls",
+      "value": {
+        "nav": 78,
+        "scrollY": 2322,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 68,
+        "stageH": 1139,
+        "stageW": 1425,
+        "video": {
+          "l": 73,
+          "r": 1353,
+          "t": 124,
+          "b": 844,
+          "w": 1280,
+          "h": 720
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 1034,
+        "stageCentreY": 638,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": false,
+        "controls": true,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-sw-reduced",
+      "name": "expand keeps the section at full size (no collapse)",
+      "value": [
+        1139,
+        1139
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-sw-reduced",
+      "name": "expanded video covers the whole section, aspect preserved, controls on",
+      "value": {
+        "video": [
+          1425,
+          1139
+        ],
+        "stage": [
+          1425,
+          1139
+        ],
+        "fit": "contain"
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-sw-reduced",
+      "name": "Escape restores the original size",
+      "value": [
+        1139,
+        1139,
+        1280,
+        1280,
+        720,
+        720
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-sw-reduced",
+      "name": "Close Video restores the original size",
+      "value": [
+        1139,
+        1139
+      ],
+      "ok": true
+    }
+  ]
+}

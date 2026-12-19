@@ -130,15 +130,15 @@
           "scrollY": 8571,
           "trackTop": 999.6,
           "vh": 1024,
-          "progress": 0.0018,
-          "upcoming": 4,
-          "firstConnectorFill": 0.007323324789454412,
+          "progress": 0,
+          "upcoming": 5,
+          "firstConnectorFill": 0,
           "lastUpcoming": true,
           "closingTop": 1237,
           "sectionBottom": 1237
         }
       },
-      "ok": false
+      "ok": true
     },
     {
       "item": 29,
@@ -570,15 +570,15 @@
           "scrollY": 8550,
           "trackTop": 999.7,
           "vh": 1024,
-          "progress": 0.0013,
-          "upcoming": 4,
-          "firstConnectorFill": 0.0053354675203414696,
+          "progress": 0,
+          "upcoming": 5,
+          "firstConnectorFill": 0,
           "lastUpcoming": true,
           "closingTop": 1258,
           "sectionBottom": 1258
         }
       },
-      "ok": false
+      "ok": true
     },
     {
       "item": 29,

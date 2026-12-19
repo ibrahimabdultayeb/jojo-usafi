@@ -51,7 +51,7 @@ async function swipe(cdp, x, y, distance) {
 async function expandTest(page, tag, frame, reducedMode) {
   const media = page.locator(".showroom-surfex-media");
   const before = await state(page);
-  if (reducedMode) await page.getByRole("button", { name: /Expand Video|Kuza Video/i }).click(); else await media.click();
+  if (reducedMode) await page.locator(".showroom-surfex-toggle").click(); else await media.click();
   await page.waitForTimeout(800);
   const x = await state(page);
   const nat = await page.evaluate(() => { const v = document.querySelector(".showroom-surfex video"); return { fit: getComputedStyle(v).objectFit, vw: v.videoWidth, vh: v.videoHeight }; });
@@ -61,8 +61,8 @@ async function expandTest(page, tag, frame, reducedMode) {
   await page.keyboard.press("Escape"); await page.waitForTimeout(600);
   const back = await state(page);
   note(tag, "Escape restores the original size", [before.stageH, back.stageH, before.video.w, back.video.w, before.video.h, back.video.h], !back.expanded && Math.abs(back.stageH - before.stageH) <= 2 && Math.abs(back.video.w - before.video.w) <= 2 && Math.abs(back.video.h - before.video.h) <= 2);
-  await page.getByRole("button", { name: /Expand Video|Kuza Video/i }).click(); await page.waitForTimeout(500);
-  await page.getByRole("button", { name: /Close Video|Funga Video/i }).click(); await page.waitForTimeout(500);
+  await page.locator(".showroom-surfex-toggle").click(); await page.waitForTimeout(500);
+  await page.locator(".showroom-surfex-toggle").click(); await page.waitForTimeout(500);
   const closed = await state(page);
   note(tag, "Close Video restores the original size", [before.stageH, closed.stageH], !closed.expanded && Math.abs(closed.stageH - before.stageH) <= 2 && Math.abs(closed.video.h - before.video.h) <= 2);
 }
@@ -118,7 +118,7 @@ async function run(vp, locale, reduced, save, touch) {
     note(tag, "Escape collapses", (await state(page)).expanded, !(await state(page)).expanded);
     await page.locator(".showroom-surfex-media").focus(); await page.keyboard.press("Space"); await page.waitForTimeout(500);
     const viaSpace = (await state(page)).expanded;
-    await page.getByRole("button", { name: /Close Video|Funga Video/i }).click(); await page.waitForTimeout(400);
+    await page.locator(".showroom-surfex-toggle").click(); await page.waitForTimeout(400);
     note(tag, "Space expands, Close Video collapses", viaSpace, viaSpace && !(await state(page)).expanded);
     note(tag, "no horizontal page overflow", (await state(page)).overflowX, (await state(page)).overflowX <= 0);
 
@@ -159,10 +159,10 @@ if (mode === "frames") {
   }
 } else {
   for (const locale of ["en", "sw"]) {
-    for (const vp of VIEWPORTS) await run(vp, locale, false, false, TOUCH.has(vp[0]));
-    for (const vp of VIEWPORTS) await run(vp, locale, true, false, false);
+    if (PART !== "reduced") for (const vp of VIEWPORTS) await run(vp, locale, false, false, TOUCH.has(vp[0]));
+    if (PART !== "normal") for (const vp of VIEWPORTS) await run(vp, locale, true, false, false);
   }
 }
-writeFileSync(join(here, `results-item27-${mode}.json`), JSON.stringify({ base, results }, null, 2));
+writeFileSync(join(here, `results-item27-${mode}${PART === "all" ? "" : "-" + PART}.json`), JSON.stringify({ base, results }, null, 2));
 await browser.close();
 console.log(`\n${results.length} checks, ${results.filter((r) => !r.ok).length} failed`);
