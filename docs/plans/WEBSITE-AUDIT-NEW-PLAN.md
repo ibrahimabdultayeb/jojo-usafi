@@ -75,10 +75,10 @@ Owner: "I LOVE THE ANIMATION IT IS ALMOST PERFECT" — keep layout and motion.
 
 | Package | What | Worker | Status |
 |---|---|---|---|
-| OWNER-R3-A | Recompose all five pictures as real product groups on one surface, true relative sizes, own contact shadows, one light direction, small depth offset, labels/caps visible; Kitchen = Chap Chap Lemon 5 L + small Chap Chap; Laundry = Ozone + Tashu 5 L (behind-right); Washroom = Quack + Zero Stain close with breathing room; Housekeeping = Flax + Multix 5 L (behind-right); Handwash = non-green Softi + Bubbles 5 L (behind-right). Same file names. | Backend | sent |
+| OWNER-R3-A | Recompose all five pictures as real product groups on one surface, true relative sizes, own contact shadows, one light direction, small depth offset, labels/caps visible; Kitchen = Chap Chap Lemon 5 L + small Chap Chap; Laundry = Ozone + Tashu 5 L (behind-right); Washroom = Quack + Zero Stain close with breathing room; Housekeeping = Flax + Multix 5 L (behind-right); Handwash = non-green Softi + Bubbles 5 L (behind-right). Same file names. | Backend | ✅ merged (`9c73659`) — Tashu 5 L, Chap Chap Lemon 5 L + 750 ml Lemon, Quack + Zero Stain, Flax + Multix 5 L, Rose Softi + Bubbles 5 L Bubblegum; Lead viewed contact sheet |
 | OWNER-R3-B | Five slide backgrounds/glows as one cohesive navy→brand-blue family ("shouldn't look very different"), AA contrast, no layout/motion change | QA | ✅ merged (`17ac388`) — navy→brand-blue family, min contrast 5.37:1; Lead viewed strip. Follow-up ✅ merged (`c0ab85e`): brand lines Ozone · Tashu / Chap Chap / Quack · Zero Stain / Flax · Multix / Softi · Bubbles (EN+SW) |
 
-Release: check both, then put live (Owner prefers direct release).
+**Round 3 LIVE**: `dpl_HHiewqqwP6jmrAP6tCHbyijj2ju6`, commit `6d21ebe` (pictures + cohesive palette + brand lines); tsc, eslint, i18n, 1,026 tests, build passed; live homepage shows the new brand lines. Independent after-release check (SF-VERIFY-R3) running.
 
 ## Notes and decisions
 - **Title Case rule** (items 6, 11): the same rule as the admin (`src/lib/admin/page-title.ts`) — capitalise every word of a label in English and Kiswahili; keep units, acronyms and brand casing (5L, TSh, EcoPlus). Sentences, help text, messages and product content stay sentence case.
