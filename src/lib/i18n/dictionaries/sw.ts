@@ -888,7 +888,7 @@ export const sw: Dictionary = {
     current: "Lugha",
   },
 
-  skipToContent: "Rukia kwenda kwenye maudhui",
+  skipToContent: "Rukia Kwenda Kwenye Maudhui",
   websitePreview: {
     label: "Hakiki — Bado Haijachapishwa",
     withDraft: "Unaona mabadiliko ambayo hayajachapishwa. Wateja hawawezi kuyaona.",

@@ -876,7 +876,7 @@ export const en = {
     current: "Language",
   },
 
-  skipToContent: "Skip to content",
+  skipToContent: "Skip To Content",
   websitePreview: {
     label: "Preview — Not Live",
     withDraft: "You are seeing unpublished changes. Customers cannot see them.",

@@ -22,5 +22,5 @@
   "notFound.cta",
   "recovery.retry", "recovery.home", "recovery.contact",
   "language.switchLabel", "language.chooserTitle", "language.continueEnglish", "language.continueSwahili", "language.current",
-  "websitePreview.label", "websitePreview.exit"
+  "skipToContent", "websitePreview.label", "websitePreview.exit"
 ]
