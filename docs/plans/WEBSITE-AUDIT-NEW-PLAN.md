@@ -100,6 +100,12 @@ Owner loves the patterns and colours; arrangement "still looks off".
 
 **Round 5 LIVE**: `dpl_2AoyjbJ9REGtrZohBtetmtJUGVS9`, commit `84fb78b`; tsc, eslint, 1,026 tests, build passed. Combined after-release check SF-VERIFY-R5 ✅ PASS 40/40 (`cd77114`), Kitchen button 7.73:1, no collisions/cropping; Lead viewed the combined strip. Round 5 complete.
 
+## Owner feedback round 6 (19 Dec)
+
+| Package | What | Worker | Status |
+|---|---|---|---|
+| OWNER-R6-A | "no the angled products dont look good, just put them straight" — straight, front-facing packs again (R4 style), keeping the R5 reduced overlaps; brighter orange and larger patterns stay | Backend | sent |
+
 ## Notes and decisions
 - **Title Case rule** (items 6, 11): the same rule as the admin (`src/lib/admin/page-title.ts`) — capitalise every word of a label in English and Kiswahili; keep units, acronyms and brand casing (5L, TSh, EcoPlus). Sentences, help text, messages and product content stay sentence case.
 - **Start shopping animation** (item 18): the animated border stays only on the homepage hero "Start Shopping" button.
