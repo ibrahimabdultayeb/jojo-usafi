@@ -271,3 +271,74 @@ sw	language.continueEnglish	Continue in English	Continue In English
 sw	language.continueSwahili	Endelea kwa Kiswahili	Endelea Kwa Kiswahili
 sw	websitePreview.label	Hakiki — bado haijachapishwa	Hakiki — Bado Haijachapishwa
 sw	websitePreview.exit	Rudi kwenye ukurasa wa Tovuti	Rudi Kwenye Ukurasa Wa Tovuti
+en	showroom.needsTitle	Start with the job,	Start With The Job,
+en	showroom.needsTitle	not the aisle.	Not The Aisle.
+en	showroom.categories[0]	Laundry care	Laundry Care
+en	showroom.categories[0]	Personal care	Personal Care
+en	showroom.whyTitle	Ordering the way	Ordering The Way
+en	showroom.whyTitle	Dar shops.	Dar Shops.
+en	showroom.benefits[0]	Stock-checked before dispatch	Stock-Checked Before Dispatch
+en	showroom.benefits[0]	Pay on delivery	Pay On Delivery
+en	showroom.benefits[0]	Delivery across selected Dar areas	Delivery Across Selected Dar Areas
+en	showroom.steps[0]	Add to cart	Add To Cart
+en	showroom.steps[0]	Confirm order	Confirm Order
+en	showroom.steps[0]	Pay on arrival	Pay On Arrival
+en	showroom.closeTitle	One order.	One Order.
+en	showroom.closeTitle	Whole house sorted.	Whole House Sorted.
+sw	showroom.needsTitle	Anza na kazi	Anza Na Kazi
+sw	showroom.needsTitle	unayotaka kufanya.	Unayotaka Kufanya.
+sw	showroom.categories[0]	Usafi wa nyumba	Usafi Wa Nyumba
+sw	showroom.whyTitle	inavyoagiza.	Inavyoagiza.
+sw	showroom.benefits[0]	Tunakagua bidhaa kabla ya kutuma	Tunakagua Bidhaa Kabla Ya Kutuma
+sw	showroom.benefits[0]	Lipa ukipokea	Lipa Ukipokea
+sw	showroom.benefits[0]	Tunafikisha maeneo teule ya Dar	Tunafikisha Maeneo Teule Ya Dar
+sw	showroom.steps[0]	Tazama bidhaa	Tazama Bidhaa
+sw	showroom.steps[0]	Weka kikapuni	Weka Kikapuni
+sw	showroom.steps[0]	Thibitisha agizo	Thibitisha Agizo
+sw	showroom.steps[0]	Lipa ukipokea	Lipa Ukipokea
+sw	showroom.closeTitle	Agizo moja.	Agizo Moja.
+sw	showroom.closeTitle	Mahitaji ya nyumba nzima.	Mahitaji Ya Nyumba Nzima.
+en	showroom.shopAll	Shop all products	Shop All Products
+en	showroom.browseCategories	Browse categories	Browse Categories
+en	showroom.onStand	On the stand	On The Stand
+en	showroom.viewProduct	View product	View Product
+en	showroom.brandFamily	The EcoPlus family of brands	The EcoPlus Family Of Brands
+en	showroom.browseAll	View all products	View All Products
+en	showroom.categories[2]	Shop laundry	Shop Laundry
+en	showroom.categories[2]	Shop kitchen	Shop Kitchen
+en	showroom.categories[2]	Shop washroom	Shop Washroom
+en	showroom.categories[2]	Shop housekeeping	Shop Housekeeping
+en	showroom.categories[2]	Shop personal care	Shop Personal Care
+en	showroom.featured	Featured products	Featured Products
+en	showroom.featuredTitle	A curated shelf.	A Curated Shelf.
+en	showroom.previous	Previous products	Previous Products
+en	showroom.more	More products	More Products
+en	showroom.inAction	Featured in action	Featured In Action
+en	showroom.surfexTitle	See Surfex in action.	See Surfex In Action.
+en	showroom.surfaceCare	Explore surface care	Explore Surface Care
+en	showroom.orderingTitle	From your cart to your doorstep.	From Your Cart To Your Doorstep.
+en	showroom.trackOrder	Track an order	Track An Order
+en	showroom.deliveryAreas	Delivery areas	Delivery Areas
+en	showroom.reduceMotion	Reduce motion	Reduce Motion
+sw	showroom.shopAll	Nunua bidhaa zote	Nunua Bidhaa Zote
+sw	showroom.browseCategories	Tazama aina za bidhaa	Tazama Aina Za Bidhaa
+sw	showroom.onStand	Bidhaa kwenye jukwaa	Bidhaa Kwenye Jukwaa
+sw	showroom.viewProduct	Tazama bidhaa	Tazama Bidhaa
+sw	showroom.brandFamily	Familia ya chapa za EcoPlus	Familia Ya Chapa Za EcoPlus
+sw	showroom.browseAll	Tazama bidhaa zote	Tazama Bidhaa Zote
+sw	showroom.categories[2]	Nunua za kufulia	Nunua Za Kufulia
+sw	showroom.categories[2]	Nunua za jikoni	Nunua Za Jikoni
+sw	showroom.categories[2]	Nunua za bafuni	Nunua Za Bafuni
+sw	showroom.categories[2]	Nunua za usafi wa nyumba	Nunua Za Usafi Wa Nyumba
+sw	showroom.categories[2]	Nunua za kujitunza	Nunua Za Kujitunza
+sw	showroom.featured	Bidhaa zilizochaguliwa	Bidhaa Zilizochaguliwa
+sw	showroom.featuredTitle	Bidhaa tulizokuchagulia.	Bidhaa Tulizokuchagulia.
+sw	showroom.previous	Bidhaa zilizotangulia	Bidhaa Zilizotangulia
+sw	showroom.more	Bidhaa zaidi	Bidhaa Zaidi
+sw	showroom.inAction	Bidhaa ikitumika	Bidhaa Ikitumika
+sw	showroom.surfexTitle	Ona Surfex ikitumika.	Ona Surfex Ikitumika.
+sw	showroom.surfaceCare	Tazama bidhaa za kusafisha sehemu	Tazama Bidhaa Za Kusafisha Sehemu
+sw	showroom.orderingTitle	Kutoka kikapuni hadi mlangoni kwako.	Kutoka Kikapuni Hadi Mlangoni Kwako.
+sw	showroom.trackOrder	Fuatilia agizo	Fuatilia Agizo
+sw	showroom.deliveryAreas	Maeneo ya usafirishaji	Maeneo Ya Usafirishaji
+sw	showroom.reduceMotion	Punguza mwendo	Punguza Mwendo
