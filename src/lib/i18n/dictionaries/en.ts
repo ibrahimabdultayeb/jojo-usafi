@@ -458,6 +458,12 @@ export const en = {
     notFoundTitle: "Page Not Found",
   },
 
+  mobileNav: {
+    shop: "Shop",
+    search: "Search",
+    cart: "Cart",
+    help: "Help",
+  },
   nav: {
     home: "Home",
     shop: "Shop All",

@@ -1,6 +1,7 @@
 "use client";
 
 import "./mobile-navigation.css";
+import { MobileDock } from "./MobileDock";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, useTransition, type FormEvent } from "react";
@@ -264,6 +265,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
         </div>
       </header>
 
+      <MobileDock onSearch={() => setSearchOpen(true)} />
       <StaggeredMenu logo={logo} categoryOrder={categoryOrder} open={Boolean(menuOpen)} restoreLanguage={menuOpen === "language"} onClose={() => setMenuOpen(false)} />
     </>
   );

@@ -1,49 +1,85 @@
 "use client";
 
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import Link from "@/components/ui/LoadingLink";
 import { Icon } from "@/components/ui/Icon";
 import { useCart } from "@/lib/cart";
-import { formatPrice } from "@/lib/format";
 import { useLocale } from "@/lib/i18n/client";
-import { fill } from "@/lib/i18n";
 import { stripLocale } from "@/lib/i18n/config";
+import { useWhatsAppLink } from "@/lib/ContactContext";
+import { BOTTOM_BAR_ATTR, claimBottomBar, currentBottomBar } from "./bottom-bar";
 
-/**
- * Sticky mobile cart bar. It only appears once there is something in the cart,
- * so it never steals space from the catalogue while browsing, and it hides on
- * the cart and checkout pages where it would duplicate the on-page action.
- *
- * Floating layer: `z-50` — it owns the bottom edge, and the WhatsApp support
- * button lifts above it while it is showing.
- */
-export function MobileDock() {
-  const { count, subtotal, openCart, hydrated } = useCart();
-  const { t } = useLocale();
-  const pathname = usePathname();
+export function MobileDock({ onSearch }: { onSearch: () => void }) {
+  const { count, openCart } = useCart();
+  const { t, path } = useLocale();
+  const help = useWhatsAppLink(t.support.message);
+  const here = stripLocale(usePathname());
+  const eligible = here !== "/cart" && !here.startsWith("/checkout");
 
-  const here = stripLocale(pathname);
-  const hiddenHere = here === "/cart" || here.startsWith("/checkout");
-  if (!hydrated || count === 0 || hiddenHere) return null;
+  useEffect(() => {
+    const root = document.documentElement;
+    const phone = matchMedia("(max-width: 767.98px)");
+    let release: (() => void) | undefined;
+    // A page bar can mount first, or restore a previous dock after a route change.
+    function sync() {
+      const owner = currentBottomBar();
+      if (owner && owner !== "dock") return;
+      if (eligible && phone.matches) {
+        if (!owner) release = claimBottomBar("dock", 56);
+      } else if (owner === "dock") {
+        (release ?? claimBottomBar("dock", 56))();
+        release = undefined;
+      }
+    }
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: [BOTTOM_BAR_ATTR] });
+    phone.addEventListener("change", sync);
+    sync();
 
-  const items = fill(count === 1 ? t.cart.itemsOne : t.cart.itemsMany, { count });
+    let last = scrollY;
+    function scroll() {
+      const y = Math.max(0, scrollY);
+      if (Math.abs(y - last) < 6 && y > 56) return;
+      root.toggleAttribute("data-dock-away", phone.matches && y > 56 && y > last);
+      last = y;
+    }
+    function keyboard() {
+      root.toggleAttribute("data-dock-keyboard", !!visualViewport && innerHeight - visualViewport.height > 120);
+    }
+    keyboard();
+    visualViewport?.addEventListener("resize", keyboard);
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      phone.removeEventListener("change", sync);
+      visualViewport?.removeEventListener("resize", keyboard);
+      window.removeEventListener("scroll", scroll);
+      root.removeAttribute("data-dock-away");
+      root.removeAttribute("data-dock-keyboard");
+      release?.();
+    };
+  }, [eligible, here]);
 
+  if (!eligible) return null;
   return (
-    <div data-qa="mobile-dock" className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgb(15_23_42/0.08)] backdrop-blur-lg lg:hidden">
-      <div className="shell py-3">
-        <button
-          type="button"
-          onClick={openCart}
-          className="flex min-h-14 w-full items-center justify-between gap-3 rounded-full bg-slate-900 px-5 text-white transition-colors hover:bg-brand-600"
-        >
-          <span className="flex min-w-0 items-center gap-2.5">
-            <Icon name="cart" className="h-5 w-5 shrink-0" />
-            <span className="truncate font-display text-base font-bold">
-              {fill(t.cart.viewCartWithCount, { items })}
-            </span>
-          </span>
-          <span className="text-base font-black whitespace-nowrap">{formatPrice(subtotal)}</span>
-        </button>
-      </div>
-    </div>
+    <nav data-qa="mobile-dock" aria-label={t.a11y.mainNav} className="fixed inset-x-0 bottom-0 z-50 hidden bg-white shadow-[0_-4px_20px_rgb(15_23_42/0.09)]">
+      <Link href={path("/")} aria-current={here === "/" ? "page" : undefined}>
+        <Icon name="house" className="size-6" />{t.nav.home}
+      </Link>
+      <Link href={path("/shop")} aria-current={here === "/shop" || here.startsWith("/product/") ? "page" : undefined}>
+        <Icon name="store" className="size-6" />{t.mobileNav.shop}
+      </Link>
+      <button type="button" onClick={onSearch} aria-haspopup="dialog">
+        <Icon name="search" className="size-6" />{t.mobileNav.search}
+      </button>
+      <button type="button" onClick={openCart} aria-haspopup="dialog">
+        <Icon name="cart" className="size-6" />{t.mobileNav.cart}
+        {count > 0 && <span className="absolute top-0 left-[55%] min-w-5 rounded-full bg-brand-700 px-1 text-white">{count}</span>}
+      </button>
+      <a href={help ?? path("/contact")} aria-current={!help && here === "/contact" ? "page" : undefined}>
+        <Icon name="message" className="size-6" />{t.mobileNav.help}
+      </a>
+    </nav>
   );
 }

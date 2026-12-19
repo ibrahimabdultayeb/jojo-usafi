@@ -466,6 +466,12 @@ export const sw: Dictionary = {
     notFoundTitle: "Ukurasa Haukupatikana",
   },
 
+  mobileNav: {
+    shop: "Duka",
+    search: "Tafuta",
+    cart: "Kikapu",
+    help: "Msaada",
+  },
   nav: {
     home: "Mwanzo",
     shop: "Bidhaa Zote",

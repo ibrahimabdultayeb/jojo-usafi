@@ -220,49 +220,43 @@
   html:has(.jojo-storefront) {
     scroll-padding-top: calc(78px + env(safe-area-inset-top));
   }
-  html:has([data-qa="mobile-dock"]) {
-    scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  html[data-bottom-bar] {
+    scroll-padding-bottom: calc(var(--bottom-bar-h, 0px) + env(safe-area-inset-bottom));
   }
-  .jojo-storefront:has([data-qa="mobile-dock"]) {
-    padding-bottom: calc(72px + var(--nav-bottom));
+  .jojo-storefront {
+    padding-bottom: calc(var(--bottom-bar-h, 0px) + env(safe-area-inset-bottom));
   }
-  .jojo-storefront [data-qa="mobile-dock"] {
-    padding: 8px var(--nav-right) calc(8px + var(--nav-bottom)) var(--nav-left);
-  }
-  .jojo-storefront [data-qa="mobile-dock"] .shell { padding: 0; }
-  [data-qa="mobile-dock"] button {
-    min-height: 52px;
-    gap: 6px;
-    padding: 4px 14px;
-  }
-  [data-qa="mobile-dock"] button span { font-size: 14px; line-height: 1.3; }
-  [data-qa="mobile-dock"] .truncate { white-space: normal; overflow: visible; text-align: left; }
-  [data-qa="mobile-dock"] button > span:first-child { gap: 6px; }
-
-  /* Reserve a distinct seat for support instead of floating it over product links.
-     Without a dock it stays in flow after the footer, clear of checkout controls. */
-  .jojo-storefront [data-qa="support-button"] {
-    position: static;
-    height: 52px;
-    width: 52px;
-    margin: 12px var(--nav-right) calc(12px + var(--nav-bottom)) auto;
-    transition: none;
-  }
-  [data-qa="mobile-dock"]:has(~ [data-qa="support-button"]) .shell { padding-right: 60px; }
-  .jojo-storefront [data-qa="mobile-dock"] ~ [data-qa="support-button"] {
-    position: fixed;
-    right: var(--nav-right);
-    bottom: calc(8px + var(--nav-bottom));
-    margin: 0;
-    z-index: 51;
-  }
+  .jojo-storefront [data-qa="support-button"] { display: none; }
 }
-@media (max-width: 479.98px) {
-  [data-qa="mobile-dock"] button { padding-inline: 9px; }
-  [data-qa="mobile-dock"] button svg { display: none; }
-  [data-qa="mobile-dock"]:has(~ [data-qa="support-button"]) button {
+@media (max-width: 767.98px) {
+  html[data-bottom-bar="dock"] [data-qa="mobile-dock"] {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding-bottom: env(safe-area-inset-bottom);
+    transition: transform 150ms ease-out;
+  }
+  html[data-dock-away] [data-qa="mobile-dock"]:not(:focus-within) {
+    transform: translateY(110%);
+    pointer-events: none;
+  }
+  html[data-dock-keyboard] [data-qa="mobile-dock"],
+  body:has(:is(input,textarea,[contenteditable=true]):focus) [data-qa="mobile-dock"] { visibility: hidden; }
+  [data-qa="mobile-dock"] > * {
+    position: relative;
+    height: 56px;
+    display: flex;
     flex-direction: column;
-    gap: 0;
+    align-items: center;
     justify-content: center;
+    gap: 2px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+    color: var(--color-slate-700);
+    outline-offset: -3px;
+  }
+  [data-qa="mobile-dock"] > [aria-current] {
+    color: var(--color-brand-700);
+    box-shadow: inset 0 3px var(--color-brand-600);
   }
 }
