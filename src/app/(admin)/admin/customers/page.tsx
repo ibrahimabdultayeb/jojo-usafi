@@ -1,7 +1,7 @@
-import { AnimatedList } from "@/components/ui/AnimatedList";
+import { RecordList } from "@/components/admin/toolbar/RecordList";
 import Link from "@/components/ui/LoadingLink";
 import { AdminPage } from "@/components/admin/AdminShell";
-import { Card, EmptyState } from "@/components/admin/ui";
+import { EmptyState } from "@/components/admin/ui";
 import { formatTsh, whenWords } from "@/lib/admin/format";
 import { Icon } from "@/components/ui/Icon";
 import { getAdminCustomers } from "@/lib/admin/orders";
@@ -22,8 +22,11 @@ export default async function AdminCustomersPage() {
           body="A customer appears here the moment they place their first order."
         />
       ) : (
-        <Card><AnimatedList className="divide-y divide-slate-100">
-          {customers.map((customer) => (
+        <RecordList mode="customer" entries={customers.map(customer => ({
+          id: customer.id, text: customer.name + " " + customer.phone,
+          at: customer.lastOrder, orders: customer.orders,
+          group: customer.orders > 1 ? "repeat" : customer.orders === 1 ? "first" : "none",
+          row: (
             <Link
               key={customer.id}
               href={"/admin/customers/" + customer.id}
@@ -50,8 +53,8 @@ export default async function AdminCustomersPage() {
               </span>
               <Icon name="chevronRight" className="h-4 w-4 shrink-0 text-slate-300" />
             </Link>
-          ))}
-        </AnimatedList></Card>
+          ),
+        }))}/>
       )}
     </AdminPage>
   );
