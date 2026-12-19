@@ -1,6 +1,8 @@
 "use client";
 
-import { useCallback, useRef, useState, type MouseEvent } from "react";
+import { useCallback, useId, useRef, useState, type MouseEvent } from "react";
+
+import GlideSelect from "@/components/ui/GlideSelect";
 
 import { PendingContent } from "@/components/ui/Loader";
 import { Spinner } from "@/components/ui/Spinner";
@@ -13,6 +15,9 @@ import type { Product } from "@/lib/catalogue/types";
 import { fill } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 
+
+/** The most the product-page picker offers at once; the cart itself allows up to 99 (and never more than is in stock). */
+const PAGE_QUANTITY_CAP = 20;
 
 /** Event-owned feedback: no effects/subscriptions and no background-cart announcements. */
 function useControlFeedback(name: string, template: string, quantity: number) {
@@ -53,38 +58,56 @@ export function AddToCartControl({ product }: { product: Product }) {
     );
   }
 
-  const control = quantity === 0 ? (
-      <button ref={feedback.focusControl}
+  /*
+   * One pill that never unmounts: the round "+" grows sideways into [ - qty + ]
+   * with a springy width curve and shrinks back at zero. The hidden half is
+   * `inert` so it cannot be tabbed to or read out. Under reduced motion the site
+   * rule (and motion-reduce) makes the change instant.
+   */
+  const open = quantity > 0;
+  const atLimit = quantity >= cartQuantityLimit(product);
+  const control = (
+    <div
+      data-open={open}
+      className={`ml-auto relative h-11 shrink-0 overflow-hidden rounded-full border motion-safe:transition-[width,background-color,border-color] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.45,0.64,1)] ${
+        open ? "w-[7.5rem] border-brand-200 bg-brand-100" : "w-11 border-slate-900 bg-slate-900 shadow-sm"
+      }`}
+    >
+      <button ref={open ? undefined : feedback.focusControl}
         type="button"
+        inert={open}
         onClick={event => feedback.change(event, Math.min(quantity + 1, cartQuantityLimit(product)), () => add(product.sku))}
-        disabled={!hydrated || quantity >= cartQuantityLimit(product)} aria-busy={!hydrated}
+        disabled={!hydrated || atLimit} aria-busy={!hydrated}
         aria-label={fill(t.product.addAria, { name })}
-        className="instant-action ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white shadow-sm transition-colors hover:bg-brand-600"
+        className={`instant-action absolute inset-y-0 left-0 flex w-11 items-center justify-center text-white transition-[opacity,background-color] duration-200 hover:bg-brand-600 motion-reduce:transition-none ${open ? "pointer-events-none opacity-0" : "opacity-100"}`}
       >
         {!hydrated ? <Spinner /> : <Icon name="plus" className="h-4 w-4" />}
       </button>
-  ) : (
-    <div className="ml-auto flex h-11 w-[7.5rem] shrink-0 items-center overflow-hidden rounded-full border border-brand-200 bg-brand-100">
-      <button ref={feedback.focusControl}
-        type="button"
-        onClick={event => feedback.change(event, quantity - 1, () => setQuantity(product.sku, quantity - 1))}
-        aria-label={fill(t.product.reduceAria, { name })}
-        className="instant-action flex h-full w-11 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
+      <div
+        inert={!open}
+        className={`absolute inset-0 flex items-center transition-opacity duration-200 motion-reduce:transition-none ${open ? "opacity-100 delay-100" : "pointer-events-none opacity-0"}`}
       >
-        <Icon name={quantity === 1 ? "trash" : "minus"} className="h-3.5 w-3.5" />
-      </button>
-      <span className="flex-1 text-center text-sm font-black text-brand-900">
-        {quantity}
-      </span>
-      <button
-        type="button"
-        onClick={event => feedback.change(event, Math.min(quantity + 1, cartQuantityLimit(product)), () => add(product.sku))}
-        disabled={!hydrated || quantity >= cartQuantityLimit(product)} aria-busy={!hydrated}
-        aria-label={fill(t.product.increaseAria, { name })}
-        className="instant-action flex h-full w-11 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
-      >
-        <Icon name="plus" className="h-3.5 w-3.5" />
-      </button>
+        <button ref={open ? feedback.focusControl : undefined}
+          type="button"
+          onClick={event => feedback.change(event, quantity - 1, () => setQuantity(product.sku, quantity - 1))}
+          aria-label={fill(t.product.reduceAria, { name })}
+          className="instant-action flex h-full w-11 shrink-0 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <Icon name={quantity === 1 ? "trash" : "minus"} className="h-3.5 w-3.5" />
+        </button>
+        <span className="flex-1 text-center text-sm font-black text-brand-900">
+          {quantity}
+        </span>
+        <button
+          type="button"
+          onClick={event => feedback.change(event, Math.min(quantity + 1, cartQuantityLimit(product)), () => add(product.sku))}
+          disabled={!hydrated || atLimit} aria-busy={!hydrated}
+          aria-label={fill(t.product.increaseAria, { name })}
+          className="instant-action flex h-full w-11 shrink-0 items-center justify-center text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <Icon name="plus" className="h-3.5 w-3.5" />
+        </button>
+      </div>
     </div>
   );
   return <>{control}{feedback.status}</>;
@@ -97,7 +120,9 @@ export function AddToCartButton({ product }: { product: Product }) {
   const quantity = hydrated ? quantityOf(product.sku) : 0;
   const [requested, setRequested] = useState(1);
   const limit = cartQuantityLimit(product);
-  const count = Math.min(requested, limit);
+  const count = Math.min(requested, limit, PAGE_QUANTITY_CAP);
+  const stockLimited = limit > 0 && limit < PAGE_QUANTITY_CAP;
+  const stockNoteId = useId();
   const brand = useBrand(product.brandId);
   const name = fullProductNameWith(product, brand);
   const feedback = useControlFeedback(name, t.product.quantityStatus, quantity);
@@ -112,15 +137,17 @@ export function AddToCartButton({ product }: { product: Product }) {
 
   const control = quantity === 0 ? (
     <div className="flex flex-wrap items-center gap-3">
-      <select
-        aria-label={t.product.quantity}
-        className="min-h-14 rounded-2xl border border-slate-400 bg-white px-4 font-bold text-slate-900"
-        value={count}
-        disabled={!hydrated || !limit}
-        onChange={event => setRequested(Number(event.target.value))}
-      >
-        {Array.from({ length: limit }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
-      </select>
+      <div className="flex flex-col gap-1">
+        <GlideSelect
+          ariaLabel={t.product.quantity}
+          className="w-24 [&_.glide-select__trigger]:min-h-14 [&_.glide-select__trigger]:rounded-2xl [&_.glide-select__trigger]:border-slate-400 [&_.glide-select__trigger]:text-base [&_.glide-select__trigger]:font-bold"
+          value={String(count)}
+          disabled={!hydrated || !limit}
+          onChange={value => setRequested(Number(value))}
+          options={Array.from({ length: Math.min(limit, PAGE_QUANTITY_CAP) }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }))}
+          aria-describedby={stockLimited ? `${stockNoteId}` : undefined}
+        />
+      </div>
       <button ref={feedback.focusControl}
         type="button"
         onClick={event => feedback.change(event, count, () => {
@@ -168,5 +195,10 @@ export function AddToCartButton({ product }: { product: Product }) {
       </button>
     </div>
   );
-  return <>{control}{feedback.status}</>;
+  const note = stockLimited && (
+    <p id={stockNoteId} className="mt-2 text-sm font-bold text-amber-800">
+      {fill(t.product.onlyLeft, { count: limit })}
+    </p>
+  );
+  return <>{control}{note}{feedback.status}</>;
 }

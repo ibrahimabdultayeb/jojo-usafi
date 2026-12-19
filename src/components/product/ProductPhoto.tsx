@@ -22,14 +22,24 @@ interface ProductPhotoProps {
   /** Renders the first screenful of images eagerly instead of lazily. */
   priority?: boolean;
   className?: string;
+  /** Read by screen readers only; the photograph itself is never dimmed. */
   soldOutLabel?: string;
+  /** Leaves a strip above the picture for a badge so a tall pack never sits under it. */
+  badgeInset?: boolean;
 }
 
 /** Rendered width hints so the browser picks a sensible source. */
 const SIZES: Record<NonNullable<ProductPhotoProps["size"]>, string> = {
-  thumb: "80px",
-  card: "(min-width: 1280px) 250px, (min-width: 1024px) 230px, (min-width: 768px) 33vw, 50vw",
+  thumb: "96px",
+  card: "(min-width: 1280px) 280px, (min-width: 1024px) 260px, (min-width: 768px) 33vw, 50vw",
   detail: "(min-width: 1024px) 560px, 100vw",
+};
+
+/** Sweet spot between crispness and bytes for product photography (see next.config.ts `qualities`). */
+const QUALITY: Record<NonNullable<ProductPhotoProps["size"]>, number> = {
+  thumb: 80,
+  card: 85,
+  detail: 85,
 };
 
 const PADDING: Record<NonNullable<ProductPhotoProps["size"]>, string> = {
@@ -45,6 +55,7 @@ export function ProductPhoto({
   priority = false,
   className = "",
   soldOutLabel,
+  badgeInset = false,
 }: ProductPhotoProps) {
   const image = product.image;
 
@@ -68,13 +79,11 @@ export function ProductPhoto({
         sizes={SIZES[size]}
         priority={priority}
         loading={priority ? undefined : "lazy"}
-        className={`h-full w-full object-contain ${PADDING[size]} ${soldOutLabel ? "saturate-50 brightness-95" : ""}`}
+        quality={QUALITY[size]}
+        className={`h-full w-full object-contain ${PADDING[size]} ${badgeInset ? "pt-10 sm:pt-11" : ""}`}
       />
-      {soldOutLabel && (
-        <span className={`absolute inset-x-0 bottom-0 bg-slate-950/90 py-2 text-center font-bold tracking-wide text-white ${size === "detail" ? "text-lg md:py-3" : "text-sm"}`}>
-          {soldOutLabel}
-        </span>
-      )}
+      {/* Sold out is said in words (and by the Out of stock button), never by dimming the photograph. */}
+      {soldOutLabel && <span className="sr-only">{soldOutLabel}</span>}
     </div>
   );
 }
