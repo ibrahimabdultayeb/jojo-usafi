@@ -839,10 +839,13 @@
     font-size: 14px;
     font-weight: 700;
     scroll-snap-align: start;
+    touch-action: manipulation;
   }
   .showroom-chips a:first-child { background: #103665; border-color: #103665; color: white; }
   .showroom-chips a:active { background: #15549c; color: white; }
-  .showroom-chips a:focus-visible { outline: 2px solid #103665; outline-offset: 2px; }
+  /* Avoid snapping a partially visible keyboard target back off the edge. */
+  .showroom-hero-copy .showroom-chips:has(:focus-visible) { scroll-snap-type: none; }
+  .showroom-chips a:focus-visible { scroll-margin-inline: 8px; outline: 2px solid #103665; outline-offset: 2px; }
   .showroom-hero-copy .showroom-proof {
     display: grid;
     order: 1;
