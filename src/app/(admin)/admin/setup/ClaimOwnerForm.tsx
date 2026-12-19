@@ -13,7 +13,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending} aria-busy={pending}
-      className="min-h-12 w-full rounded-full bg-brand-600 px-6 text-base font-bold text-white transition hover:bg-brand-700 disabled:opacity-60"
+      className="min-h-12 w-full admin-setup-action px-6 text-base font-bold"
     >
       <PendingContent pending={pending}>Make this the Owner account</PendingContent>
     </button>
@@ -39,7 +39,7 @@ export function ClaimOwnerForm({ suggestedName }: { suggestedName: string }) {
         </p>
         <Link
           href="/admin"
-          className="flex min-h-12 items-center justify-center rounded-full bg-slate-900 px-6 text-base font-bold text-white"
+          className="flex min-h-12 items-center justify-center admin-setup-action px-6 text-base font-bold"
         >
           Go to the dashboard
         </Link>
@@ -52,7 +52,7 @@ export function ClaimOwnerForm({ suggestedName }: { suggestedName: string }) {
       {state.error && (
         <p
           role="alert"
-          className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800"
+          className="rounded-2xl border border-[var(--admin-line)] bg-[var(--admin-bad-bg)] px-4 py-3 text-sm font-semibold text-[var(--admin-bad)]"
         >
           {state.error}
         </p>
@@ -69,7 +69,7 @@ export function ClaimOwnerForm({ suggestedName }: { suggestedName: string }) {
           required
           defaultValue={suggestedName}
           autoComplete="name"
-          className="min-h-12 w-full rounded-2xl border border-slate-300 bg-white px-4 text-base text-slate-900 outline-none placeholder:text-slate-400 focus-visible:border-brand-600 focus-visible:ring-2 focus-visible:ring-brand-600/30"
+          className="min-h-12 w-full rounded-2xl border border-[var(--admin-edge)] bg-[var(--admin-page)] px-4 text-base text-slate-900 outline-none placeholder:text-slate-400 focus-visible:border-brand-600 focus-visible:ring-2 focus-visible:ring-brand-600/30"
         />
         <p className="text-xs text-slate-500">
           This is the name that appears beside everything you do in the shop&rsquo;s records.

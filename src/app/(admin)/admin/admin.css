@@ -599,3 +599,24 @@ html:has(body.admin-root) { background:#0b1220; scrollbar-color:#4d6584 #0b1220;
     transition:background-color 170ms,color 170ms,border-color 170ms,box-shadow 170ms;
   }
 }
+
+/* Setup is outside the authenticated workspace, including its focus rules. */
+.admin-setup-panel {
+  color: var(--admin-ink);
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-line);
+  border-radius: var(--admin-radius);
+  box-shadow: var(--admin-depth);
+  overflow-wrap: anywhere;
+}
+.admin-setup-action {
+  background: var(--admin-action);
+  color: var(--admin-ink);
+  border-radius: var(--admin-control-radius);
+}
+.admin-setup-action:hover { background: var(--admin-action-hover); }
+.admin-setup-action:disabled { background: var(--admin-raised); cursor: wait; }
+.admin-setup-panel :is(a, button, input):focus-visible {
+  outline: 3px solid var(--admin-green);
+  outline-offset: 3px;
+}

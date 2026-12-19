@@ -32,7 +32,7 @@ export default async function AdminSetupPage() {
   if (!isSupabaseConfigured()) {
     return (
       <Panel title="Not connected yet">
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-[var(--admin-secondary)]">
           This copy of Jojo Usafi has no Supabase settings, so there is no shop to set up.
         </p>
       </Panel>
@@ -44,13 +44,13 @@ export default async function AdminSetupPage() {
   if (hasOwner) {
     return (
       <Panel title="Already set up">
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-[var(--admin-secondary)]">
           Jojo Usafi already has an Owner, so this screen has nothing left to do. New staff are
           added by the Owner from inside the dashboard.
         </p>
         <Link
           href="/admin/sign-in"
-          className="mt-5 flex min-h-12 items-center justify-center rounded-full bg-slate-900 px-6 text-base font-bold text-white"
+          className="mt-5 flex min-h-12 items-center justify-center admin-setup-action px-6 text-base font-bold"
         >
           Sign in
         </Link>
@@ -61,13 +61,13 @@ export default async function AdminSetupPage() {
   if (!session) {
     return (
       <Panel title="Sign in first">
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-[var(--admin-secondary)]">
           The Owner account is given to whoever is signed in, so sign in with the email address
           Jojo Usafi should be owned by — then come back here.
         </p>
         <Link
           href="/admin/sign-in"
-          className="mt-5 flex min-h-12 items-center justify-center rounded-full bg-slate-900 px-6 text-base font-bold text-white"
+          className="mt-5 flex min-h-12 items-center justify-center admin-setup-action px-6 text-base font-bold"
         >
           Sign in
         </Link>
@@ -85,7 +85,7 @@ export default async function AdminSetupPage() {
       subtitle="This happens once. The Owner can then add every other staff member."
     >
       <p className="mb-5 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
-        You are signed in as <span className="font-bold text-slate-900">{session.email}</span>.
+        You are signed in as <span className="font-bold text-[var(--admin-ink)]">{session.email}</span>.
         This is the account that will own the shop.
       </p>
       <ClaimOwnerForm suggestedName={suggestedName} />
@@ -104,10 +104,10 @@ function Panel({
 }) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-5 py-10">
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="font-display text-2xl font-bold text-slate-900">{adminTitle(title)}</h1>
+      <div className="admin-setup-panel p-6">
+        <h1 className="font-display text-2xl font-bold text-[var(--admin-ink)]">{adminTitle(title)}</h1>
         {subtitle ? (
-          <p className="mt-1.5 mb-6 text-sm text-slate-600">{subtitle}</p>
+          <p className="mt-1.5 mb-6 text-sm text-[var(--admin-secondary)]">{subtitle}</p>
         ) : (
           <div className="mb-5" />
         )}
