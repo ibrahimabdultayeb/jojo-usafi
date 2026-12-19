@@ -16,7 +16,7 @@
 | SF-HOME-A — featured products, Surfex video, remove Three moments, ordering progress, remove ordering text | 26, 27, 28, 29, 30 (+ item 3 shelf) | SEO Researcher | ✅ merged (`a628075`) incl. item 3 shelf hover; item 27 small-screen rework running |
 | SF-HOME-B — Shop-by-need colours and scroll-driven tilt carousel | 24, 25 | QA | ✅ merged (`c132273`): SF-ASSETS pictures + palette, contrast 12.9–14.0:1 |
 | SF-HERO — hero product buttons | 23 (+ item 11 browser check) | Frontend | ✅ merged (`6e7449b`) |
-| SF-VERIFY — independent check of all 30 items on the combined build | 1–30 | Backend | ✅ done (`fe3b91f`): 27 PASS, 3 FAIL (20, 27, 29) — fixes sent; label strays fixed; no regressions |
+| SF-VERIFY — independent check of all 30 items on the combined build | 1–30 | Backend | ✅ done (`fe3b91f`), item 20 rechecked PASS: now 28 PASS, 2 FAIL (27, 29 — fixes queued); label strays fixed; no regressions |
 
 ## Item tracker
 
@@ -41,7 +41,7 @@
 | 17 | Shop: return to previous scroll position | SF-SHOP | ✅ merged | ✅ two bilingual passes | ✅ PASS (SF-VERIFY) | |
 | 18 | Start-shopping animation only on Start shopping | SF-SHOP | ✅ merged | ✅ two bilingual passes | ✅ PASS (SF-VERIFY) | |
 | 19 | Cart: no outline flash on Close | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | ✅ PASS (SF-VERIFY) | |
-| 20 | Category filter: loader inside clicked button | SF-SHOP | ✅ merged | ✅ two bilingual passes | ❌ FAIL → ✅ fixed (`46d93ae`, 48 normal clicks 965–1000 ms visible); independent recheck running | |
+| 20 | Category filter: loader inside clicked button | SF-SHOP | ✅ merged | ✅ two bilingual passes | ✅ PASS on independent recheck (32 trials, `09cb367`) after fix `46d93ae` | |
 | 21 | Breadcrumbs: larger, links, subtle hover | SF-SHOP | ✅ merged | ✅ two bilingual passes | ✅ PASS (SF-VERIFY) | |
 | 22 | Hero: new Multix can | SF-ASSETS | ✅ merged (approved Lemon Fresh v5 cutout) | ✅ repeat checks | ✅ PASS (SF-VERIFY) | |
 | 23 | Hero: circular buttons that grow to "View Product" | SF-HERO | ✅ merged | ✅ two passes + post-merge recheck EN/SW; Lead viewed hover frame | ✅ PASS (SF-VERIFY) | |
