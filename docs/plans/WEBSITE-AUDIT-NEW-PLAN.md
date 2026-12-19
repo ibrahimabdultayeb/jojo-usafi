@@ -9,7 +9,7 @@
 | Package | Items | Worker | Status |
 |---|---|---|---|
 | SF-NAV — header, side menu, search, cart close, shared arrow animation | 7, 8, 9, 10, 12, 13, 14, 15, 16, 19 (+ verifies 11) | Frontend | ✅ merged (`93f6174`) |
-| SF-PDP — product detail page | 1, 2, 4, 5 | Design Critic | sent |
+| SF-PDP — product detail page | 1, 2, 4, 5 | Design Critic | rework: merge conflict with SF-LABELS + item 5 redo (Lead review found a ~100 px gap above the Delivery card) |
 | SF-SHOP — product cards, scroll return, buttons, category loading, breadcrumbs | 3, 17, 18, 20, 21 | Accessibility & Performance | sent |
 | SF-LABELS — Title Case labels across the website (EN + SW), incl. category titles | 6, 11 | Content & Localisation | sent |
 | SF-ASSETS — new Multix hero cutout; five Shop-by-need pictures | 22, 25 (pictures) | Backend | ✅ merged (`6ca0a00`) |
