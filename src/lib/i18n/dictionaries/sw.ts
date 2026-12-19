@@ -327,7 +327,7 @@ export const sw: Dictionary = {
       "Hatupokei bidhaa za usafi zilizofunguliwa au kutumika, isipokuwa zikiwa na hitilafu.",
     confirm: "Duka litakuthibitishia kwa simu au WhatsApp.",
     refundWay: "Pesa hurejeshwa kwa njia ile ile uliyolipa.",
-    contact: "Kuripoti tatizo, wasiliana na duka kwa kutumia mawasiliano yaliyo kwenye tovuti hii.",
+    contact: "Tumia fomu ya kuripoti tatizo kwenye ukurasa wa Mawasiliano ndani ya saa 24 baada ya kuletewa, au wasiliana na duka moja kwa moja ikiwa mawasiliano yameorodheshwa.",
   },
 
   shop: {
@@ -543,6 +543,22 @@ export const sw: Dictionary = {
     another: "Fuatilia agizo lingine",
   },
 
+  issue: {
+    title: "Ripoti tatizo la agizo lako",
+    help: "Tumia namba ya simu uliyotumia kuagiza. Fomu hii ni kwa maagizo ya siku 14 zilizopita. Kwa marejesho, ripoti bidhaa iliyoharibika au isiyo sahihi ndani ya saa 24 baada ya kuletewa.",
+    kind: "Tatizo ni lipi?",
+    choose: "Chagua tatizo",
+    damaged: "Bidhaa imeharibika",
+    wrong_item: "Nimeletewa bidhaa tofauti",
+    missing_item: "Bidhaa imepungua",
+    other: "Tatizo jingine",
+    message: "Maelezo (hadi herufi 1,000)",
+    send: "Tuma taarifa",
+    pending: "Inatuma…",
+    sent: "Taarifa imetumwa. Kwa usiri, hatuthibitishi hapa kama taarifa zinafanana na agizo. Zikilingana, duka linaweza kupitia hadi taarifa tatu kwa agizo moja kwa siku.",
+    invalid: "Hakiki namba ya agizo na uandike maelezo mafupi.",
+    failed: "Imeshindikana kutuma taarifa. Tafadhali jaribu tena.",
+  },
   contact: {
     title: "Ongea nasi",
     subtitle: "Una swali kuhusu bidhaa, eneo la usafirishaji au agizo lako? Pata mawasiliano yetu hapa.",

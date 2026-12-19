@@ -318,7 +318,7 @@ export const en = {
       "We cannot take back cleaning products that have been opened or used, unless they are faulty.",
     confirm: "The shop will confirm with you by phone or WhatsApp.",
     refundWay: "Refunds go back the same way you paid.",
-    contact: "To report a problem, contact the shop using the contact details on this site.",
+    contact: "Use the Report a problem form on the Contact page within 24 hours of delivery, or contact the shop directly if details are listed.",
   },
 
   shop: {
@@ -531,6 +531,22 @@ export const en = {
     another: "Track another order",
   },
 
+  issue: {
+    title: "Report a problem with your order",
+    help: "Use the phone number you ordered with. This form accepts orders placed in the last 14 days. For returns, report damage or a wrong item within 24 hours of delivery.",
+    kind: "What went wrong?",
+    choose: "Choose a problem",
+    damaged: "Damaged item",
+    wrong_item: "Wrong item",
+    missing_item: "Missing item",
+    other: "Something else",
+    message: "Details (up to 1,000 characters)",
+    send: "Send report",
+    pending: "Sending…",
+    sent: "Report submitted. For privacy, we cannot confirm a match here. The shop can review up to three reports per order per day if the details match.",
+    invalid: "Check your order number and include a short description.",
+    failed: "We could not send your report. Please try again.",
+  },
   contact: {
     title: "Talk to us",
     subtitle: "Questions about a product, a delivery area or an existing order? Find our contact details here.",
