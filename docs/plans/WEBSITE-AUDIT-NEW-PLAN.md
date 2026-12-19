@@ -85,9 +85,9 @@ Owner: "I LOVE THE ANIMATION IT IS ALMOST PERFECT" — keep layout and motion.
 | Package | What | Worker | Status |
 |---|---|---|---|
 | OWNER-R4-A | Pictures: Laundry = Tashu Ocean Paradise 5 L + Ozone further right, more overlap, cast shadow; Kitchen = Chap Chap Orange Fresh 5 L + 750 ml half-overlapping (matching Orange 750 ml if a real photo exists); Housekeeping = Multix Blue Fresh 5 L + Flax right, more overlap, ~6–10% smaller; Personal = Softi right, more overlap; all extremely realistic, subtle shadows | Backend | ✅ merged (`dbb66b5`) — overlaps 38.5 / 49.5 / 38.5 / 39.6 %, matching Orange Fresh 750 ml, Flax −8.1%; Lead viewed contact sheet |
-| OWNER-R4-B | Unique-but-related background effect per category behind the products; ArrowSwap hover on the CTA; tighter text spacing; per-slide accent colours from the products for label, brand line, button, progress bar and glow (AA) | QA | sent |
+| OWNER-R4-B | Unique-but-related background effect per category behind the products; ArrowSwap hover on the CTA; tighter text spacing; per-slide accent colours from the products for label, brand line, button, progress bar and glow (AA) | QA | ✅ merged (`582bc17`) — tinted linework per category, accents (aqua/orange/yellow/lavender/pink), tighter copy, forward ArrowSwap CTA, min contrast 4.74:1 |
 
-Release: check, then put live (Owner prefers direct release).
+**Round 4 LIVE**: `dpl_9q36faqrH5HcAuwxGHMFcpcYGSFn`, commit `c525e98`; tsc, eslint, i18n, 1,026 tests and build passed. Combined after-release check (SF-VERIFY-R4) running.
 
 ## Notes and decisions
 - **Title Case rule** (items 6, 11): the same rule as the admin (`src/lib/admin/page-title.ts`) — capitalise every word of a label in English and Kiswahili; keep units, acronyms and brand casing (5L, TSh, EcoPlus). Sentences, help text, messages and product content stay sentence case.
