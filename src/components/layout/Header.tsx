@@ -171,7 +171,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
             {links.length > 0 && (
               <nav className="search-categories" aria-label={query ? t.header.searchLabel : t.header.shopByCategory}>
                 {!query && <p className="px-3 py-2 text-xs font-bold text-slate-600">{t.header.shopByCategory}</p>}
-                <AnimatedList navigation fade="self" className="max-h-[calc(100dvh-215px)] overflow-y-auto overscroll-contain">
+                <AnimatedList stationary navigation fade="self" className="max-h-[calc(100dvh-215px)] overflow-y-auto overscroll-contain">
                   {links.map(({ key, href, label }) => (
                     <Link key={key} href={href}
                       onClick={() => setSearchOpen(false)}
