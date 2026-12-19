@@ -61,6 +61,8 @@
 
 | OWNER-R2-C | "please remove the why jojo section, we dont need it" — remove Why Jojo section, its copy and its admin Website switch (DB column and draft key untouched) | SEO Researcher (after R2-A) | queued |
 
+| OWNER-R2-D | "the transition where the button change widths … extremely smooth … switch between variants … smooth, if the picture needs to load … a loader in the center and instead of snapping me back to the top, simply slide me up smoothly" — product page add-to-cart width animation and variant switching | Design Critic | sent |
+
 Plan: all are checked by their workers, then independently, then by the Lead, then released (Owner prefers going live directly).
 
 ## Notes and decisions
