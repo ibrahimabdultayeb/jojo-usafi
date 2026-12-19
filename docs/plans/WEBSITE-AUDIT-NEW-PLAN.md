@@ -63,7 +63,7 @@
 
 | OWNER-R2-D | "the transition where the button change widths … extremely smooth … switch between variants … smooth, if the picture needs to load … a loader in the center and instead of snapping me back to the top, simply slide me up smoothly" — product page add-to-cart width animation and variant switching | Design Critic | ✅ merged — coordinated width glide, prefetch + cross-fade + centred loader + eased scroll; items 1, 2, 4, 5 rechecked |
 
-| SF-VERIFY-R2 | independent check of R2-A/B/C/D + regression of audit items on the combined build | Backend | running |
+| SF-VERIFY-R2 | independent check of R2-A/B/C/D + regression of audit items on the combined build | Backend | ✅ done (`249eb76`): 15 PASS, 2 FAIL → Lead ruling: R2-A Surfex sticky stage = faithful revert (cd16185 has the same sticky rule; "no pinning" was a Lead brief error) → PASS; R2-D reduced-motion blank frame → fix sent to Design Critic, then recheck |
 
 Plan: all are checked by their workers, then independently, then by the Lead, then released (Owner prefers going live directly).
 
