@@ -14,9 +14,15 @@
 .shop-filter-tabs { display:flex; align-items:center; }
 .shop-filter-tabs .filter-tabs-scroll { min-width:0; }
 .shop-filter-tabs .rubber-segment__item { opacity:1; }
+.shop-filter-tabs [data-restoring] .pending-content-label { opacity:1; }
+.shop-filter-tabs [data-restoring] .pending-content-indicator { opacity:0; }
 @media (prefers-reduced-motion:no-preference) {
-  .shop-filter-tabs .pending-content-label { transition:opacity 120ms ease; }
-  .shop-filter-tabs .pending-content-indicator { animation:filter-loader-enter 120ms ease; }
+  .shop-filter-tabs .rubber-segment:not([data-reduced]) :is(.pending-content-label,.pending-content-indicator) {
+    transition:opacity 120ms ease;
+  }
+  .shop-filter-tabs .filter-tabs-scroll:not([data-restoring]) .rubber-segment:not([data-reduced]) .pending-content-indicator {
+    animation:filter-loader-enter 120ms ease;
+  }
 }
 @keyframes filter-loader-enter { from { opacity:0; } to { opacity:1; } }
 .shop-filter-tabs .rubber-segment[aria-disabled=true] { opacity:1; }
