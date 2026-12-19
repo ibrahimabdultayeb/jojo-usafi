@@ -2,6 +2,10 @@
 
 Prepared 9 December 2026 (Africa/Nairobi). Read [[WORKFLOW]] before changing code.
 
+## Five-litre product photography
+
+19 December 2026. The [local photo handoff](../image-studio/CHECKPOINT.md) contains 45 upload-ready photos with product-specific reflected light. Eleven products need identifiable fronts and two need liquid-colour confirmation. The website upload is pending.
+
 ## Verified repository context
 
 - Repository: https://github.com/ibrahimabdultayeb/jojo-usafi
@@ -278,6 +282,14 @@ No live writes, SQL execution or storefront wiring. See
   ibrahimtmlp+jojo-admin@gmail.com (Order staff). Passwords were shared in chat — change them.
 - STILL PLACEHOLDER: delivery zones/fees (Upanga, Mikocheni, Masaki, Kariakoo — dev fixtures), shop phone/WhatsApp/email/address,
   opening stock (all 0), Sheet `DESCRIPTION` / `DESCRIPTION SW` columns (fill from docs/content/descriptions-final.csv).
+
+## Product photos — 19 December 2026
+
+45 Image Studio 5L photos (image-studio/5l-lime-and-lotion/5L-website-photos.zip, 1024x1024 lossless WebP,
+incl. refined Lime colours and Lumira lotion) are LIVE as the primary photo of every 5L SKU (EP01-A02 ... EP21-A02).
+Uploaded to bucket product-media at new content-addressed paths `<SKU>/<sku>-primary-<sha8>.webp`, new media_assets
+rows, and each product's primary product_media link repointed. Old assets were KEPT (rollback = repoint the link).
+Next image optimisation serves ~20 KB WebP from the 600 KB originals. Script: tmp/db-setup/replace-5l-photos.mjs.
 
 ## QA-03a isolated local database — 10 December 2026
 Owner-authorised Docker route completed in granular/jojo-qa-902893; tested runner 74c9255.
