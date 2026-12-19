@@ -46,9 +46,13 @@ async function readBody(request: Request) {
 const empty = () => new Response(null, { status: 204 });
 export async function POST(request: Request) {
   const h = request.headers;
+  // Next may normalise the request URL to a server-local hostname. A browser
+  // sends its actual authority (including the port) in Host and Origin.
+  const url = new URL(request.url);
+  const origin = url.protocol + "//" + (h.get("host") ?? url.host);
   if (h.get("dnt") === "1" || h.get("sec-gpc") === "1" || h.get("save-data") === "on" ||
     (h.has("sec-fetch-site") && h.get("sec-fetch-site") !== "same-origin") ||
-    (h.has("origin") && h.get("origin") !== new URL(request.url).origin) ||
+    (h.has("origin") && h.get("origin") !== origin) ||
     h.get("content-type")?.split(";")[0].trim() !== "application/json" ||
     Number(h.get("content-length")) > 4096) return empty();
   try {
