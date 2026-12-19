@@ -215,3 +215,54 @@
   .cart-drawer-items + div > div { position: sticky; top: -4px; background: white; }
   .cart-drawer-items + div > a:first-of-type { position: sticky; bottom: 0; }
 }
+
+@media (max-width: 1023.98px) {
+  html:has(.jojo-storefront) {
+    scroll-padding-top: calc(78px + env(safe-area-inset-top));
+  }
+  html:has([data-qa="mobile-dock"]) {
+    scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  .jojo-storefront:has([data-qa="mobile-dock"]) {
+    padding-bottom: calc(72px + var(--nav-bottom));
+  }
+  .jojo-storefront [data-qa="mobile-dock"] {
+    padding: 8px var(--nav-right) calc(8px + var(--nav-bottom)) var(--nav-left);
+  }
+  .jojo-storefront [data-qa="mobile-dock"] .shell { padding: 0; }
+  [data-qa="mobile-dock"] button {
+    min-height: 52px;
+    gap: 6px;
+    padding: 4px 14px;
+  }
+  [data-qa="mobile-dock"] button span { font-size: 14px; line-height: 1.3; }
+  [data-qa="mobile-dock"] .truncate { white-space: normal; overflow: visible; text-align: left; }
+  [data-qa="mobile-dock"] button > span:first-child { gap: 6px; }
+
+  /* Reserve a distinct seat for support instead of floating it over product links.
+     Without a dock it stays in flow after the footer, clear of checkout controls. */
+  .jojo-storefront [data-qa="support-button"] {
+    position: static;
+    height: 52px;
+    width: 52px;
+    margin: 12px var(--nav-right) calc(12px + var(--nav-bottom)) auto;
+    transition: none;
+  }
+  [data-qa="mobile-dock"]:has(~ [data-qa="support-button"]) .shell { padding-right: 60px; }
+  .jojo-storefront [data-qa="mobile-dock"] ~ [data-qa="support-button"] {
+    position: fixed;
+    right: var(--nav-right);
+    bottom: calc(8px + var(--nav-bottom));
+    margin: 0;
+    z-index: 51;
+  }
+}
+@media (max-width: 479.98px) {
+  [data-qa="mobile-dock"] button { padding-inline: 9px; }
+  [data-qa="mobile-dock"] button svg { display: none; }
+  [data-qa="mobile-dock"]:has(~ [data-qa="support-button"]) button {
+    flex-direction: column;
+    gap: 0;
+    justify-content: center;
+  }
+}
