@@ -1,12 +1,12 @@
 # SF-VERIFY · Combined storefront
 
-**28 PASS · 2 FAIL** across the 30 Owner items. Items 27 and 29 need attention. The 1440×1200 Surfex result determines item 27. Its smaller sizes remain **pending rework** and are excluded from the count.
+**30 PASS · 0 FAIL** across the Owner audit. Items 27 and 29 passed the fix 3 recheck. Counts combine the original audit and the targeted rechecks below.
 
 Source was the Owner's read-only "Jojo Usafi User Website Audit — New.txt" in Documents/Skydive. The short excerpts below follow the original numbering. Tested the combined setup branch at a4856ff4bf4abbe67dcfc3af6fe2920f2edb5c17 with label-only commits c652cdc and 8db2112.
 
 ## Item 20 recheck · PASS
 
-I reran the original Laundry Care, Kitchen and Washroom sequence in EN and SW at 390×844 and 1440×900 on combined commit 8f73a663e69ac87815c2071a2f8a587884ac3f14, including 46d93ae. A fresh npm run build and Next production server used local Docker on port 54321. Chromium ran at local speed without request delays. Server PID 70232 stopped after testing. The other 29 item results carry forward.
+I reran the original Laundry Care, Kitchen and Washroom sequence in EN and SW at 390×844 and 1440×900 on combined commit 8f73a663e69ac87815c2071a2f8a587884ac3f14, including 46d93ae. A fresh npm run build and Next production server used local Docker on port 54321. Chromium ran at local speed without request delays. Server PID 70232 stopped after testing. This run covered item 20 only.
 
 The loader and its animated copy reached opacity 1 while both labels reached 0. The spinner stayed within the clicked button. Full-opacity samples spanned 967–1,018 ms with normal fades and 988–1,016 ms with reduced motion and instantaneous swaps. No width change, stray sort indicator, stuck loader or console error occurred. The category URL changed in 34–62 ms for single clicks. No request outlasted the minimum interval, so the longer-request path remains unobserved.
 
@@ -14,10 +14,21 @@ Eight additional Laundry Care → Kitchen pairs were 150–169 ms apart. Only on
 
 Frame logs named recheck20-*.json record elapsed ms, selected index, loader indices, sort indicator count, outside indicator count, query and one array per tested button. Each array records width, label and loader opacity, their overlay equivalents and spinner containment. A null loader means it was absent. Times use the first and last consecutive fully opaque frames.
 
-## Where the experience falls short
+## Items 27 and 29 recheck · PASS
 
-- **27 · Surfex.** With reduced motion and the section fully on screen, Expand Video shrank 1280×720 to 1425×120 in both languages. The stage itself collapsed from 1114.8 to 120 px. The video was playing at 1.44 s. Closing restored 1280×720. The Owner wants the enlarged video to cover the original section. Compare [before](repeat-en1440x1200r-before.jpg) and [after](repeat-en1440x1200r-after.jpg).
-- **29 · Ordering progress.** At 1440×900, scrollY 7349, the line wrapper began at y=891.34 but the painted 2 px track began at 900.34. Progress was already 3.53%. At scrollY 7350 the first visible fraction had 3.93% progress. The wrapper starts 9 px above the painted track. Both languages showed the early start at 768, 1440×800 and 1440×900. At 390 the vertical track starts at the wrapper edge. All sizes reached 100% by the blue band.
+Independently tested combined commit 7904c652f2a19dbca49f4e093b2e86028746282f after a fresh npm run build. Chromium used Next production on port 3002 with the shared local Docker API on port 54321. No resets, seeds, admin edits or hosted services. Only PID 70940 was stopped and the port was confirmed closed. The [48-run results](items27-29-recheck.json) reference each measurement file and supersede the original failures in assertions.json.
+
+**27 · Surfex.** Tested EN and SW at 390×844, 430×932, 768×1024, 1024×768, 1440×800, 1440×900, 1440×1200 and 1920×1080, with normal and reduced motion. All 32 runs had larger video boxes than the original two-column or stacked layout measured in Chromium using f1ec636 showroom CSS. Click and Enter expanded the video element to the stage bounds, preserving stage height within 1 CSS pixel. The player keeps the clip aspect ratio. Close and Escape restored the original dimensions.
+
+At 1440×1200 with reduced motion, the [1280×720 player](recheck27-en1440x1200r-rest.jpg) expanded to [1425×1115](recheck27-en1440x1200r-expand.jpg) in English and [1425×1139](recheck27-sw1440x1200r-expand.jpg) in Kiswahili. The earlier height was 120 px. Reduced motion uses the Expand button, native controls and static centred copy below the video. It skips scroll playback and pinning.
+
+In normal motion the copy was [hidden mid-clip](recheck27-en390x844-mid.jpg), [centred at the end](recheck27-en390x844-hold.jpg) and still pinned after 392–612 additional scroll pixels before [release](recheck27-en390x844-release.jpg). The copy group centre was within 7 px of the stage centre. In five continuous emulated touch swipes per language at 390×844, 16 px finger increments moved the stage at most 17 px between samples, with no reverse jump. The uninterrupted [EN](touch27continuous-en390x844.json) and [SW](touch27continuous-sw390x844.json) traces exclude screenshot capture, which changed the scroll offset in an exploratory run.
+
+**29 · Ordering progress.** Normal motion in EN and SW at 390×844, 768×1024, 1440×800, 1440×900 and 1440×1200. In all ten runs the first visible pixel of the 2 px painted track showed 0%. Progress and all four painted fills rose monotonically. The final step was active at 100% when the band was still 0.36–0.97 px below the viewport. The next integer scroll position showed the section bottom inside the viewport with progress still at 100%.
+
+At 1440×900, scrollY 7349 and 7350 now both report 0% instead of 3.53% and 3.93%. The [first visible track](recheck29-en1440x900-first.jpg) began at y=899.34. At scrollY 7585 the blue band began at y=900.78 with [all steps complete](recheck29-en1440x900-end.jpg).
+
+**Homepage regression check.** [EN desktop](home27-en1440x900.json) and [SW phone](home27-sw390x844.json) plus the opposite language at both sizes retained the new Multix, forward cue on hover and leave, five distinct loaded card images and colours, scroll-driven tilt, pinned shelf, end pause and release. The removed section and ordering sentence remain absent. No horizontal overflow or unexpected page or console errors in the recheck.
 
 ## Browser checks
 
@@ -51,9 +62,9 @@ Every row covers English and Kiswahili. **B** covers 390×844 and 1440×900. **S
 |24|Better color scheme|S M · computed backgrounds|[scroll-en1440x900.json](scroll-en1440x900.json) [strip-sw390x844-cards.jpg](strip-sw390x844-cards.jpg)|PASS|Five colours including amber, lavender and rose.|
 |25|Five cards … slides and tilts|S M · scroll through stops|[strip-en1440x900-cards.jpg](strip-en1440x900-cards.jpg) [scroll-sw768x1024.json](scroll-sw768x1024.json)|PASS|Five distinct decoded pictures. Active index 0 → 4 without swipes. Outgoing translation and Y rotation, incoming card settles. Reduced mode lists cards.|
 |26|Keep it in place … pause briefly|S M · pin to release|[strip-en390x844-rail.jpg](strip-en390x844-rail.jpg) [scroll-sw1440x800.json](scroll-sw1440x800.json)|PASS|End reached after 500–1127 px horizontal travel. Still pinned after another 100 px, then released. No visible scrollbar. Reduced mode uses a horizontal row.|
-|27|Expand … cover the whole section|T M · click, scrub, hold|[strip-en1440x1200-video.jpg](strip-en1440x1200-video.jpg) [video-sw1440x1200.json](video-sw1440x1200.json) [repeat-sw1440x1200r.json](repeat-sw1440x1200r.json)|FAIL|Normal mode 1329×748 → 1425×1122. Centred text near the end stayed pinned for at least 550 more scroll pixels. Reduced mode collapsed. Other sizes pending rework.|
+|27|Expand … cover the whole section|8 sizes · EN/SW · both motion modes · touch at 390|[Results](items27-29-recheck.json) [Phone](recheck27-sw390x844.json) [Reduced](recheck27-en1440x1200r.json)|PASS|32/32. Expansion preserves the stage. Both dismissal paths restore it. Normal motion reveals centred copy at the end and holds before release.|
 |28|Remove this section|S M · section order and headings|[scroll-en390x844.json](scroll-en390x844.json) [scroll-sw1440x900.json](scroll-sw1440x900.json)|PASS|No Three Moments section in either language.|
-|29|Delay the start until the progress line is visible|S M · track edge and closing band|[edge-en1440x900.json](edge-en1440x900.json) [edge-sw768x1024.json](edge-sw768x1024.json) [strip-en1440x900-line.jpg](strip-en1440x900-line.jpg)|FAIL|Progress starts before the horizontal track appears. Final step active by the band. Reduced mode has static steps.|
+|29|Delay the start until the progress line is visible|5 sizes · EN/SW · normal motion|[Desktop](recheck29-en1440x900.json) [Tablet](recheck29-sw768x1024.json) [Phone](recheck29-en390x844.json)|PASS|10/10. Painted track starts at 0%, advances monotonically and reaches 100% by the blue band.|
 |30|Remove the text "No account or card details needed…"|S M · read ordering copy|[scroll-en1440x800.json](scroll-en1440x800.json) [scroll-sw390x844.json](scroll-sw390x844.json)|PASS|Removed in both languages.|
 
 ## Regressions
@@ -78,4 +89,4 @@ The first build supplied the interaction matrix. The second build supplied the f
 
 **Reading the evidence.** Film and strip JPEGs read left to right, then top to bottom. JSON frame pairs contain elapsed milliseconds and measured values. In fast trials the fields are button width, then label and indicator opacities for the original and overlay. Null means no indicator. Edge start rows give scrollY, wrapper top, painted track top, progress, section top and bottom, and whether the last step is upcoming. Repeat rows give scrollY, video readiness, playback time, then stage, video and toggle rectangles as x, y, width and height. All JPEGs are below 150,000 bytes.
 
-Next, recheck item 29 after correction and item 27 after the responsive rework, including reduced motion at 1440×1200.
+Original evidence remains available for comparison. No production rollout was performed.

@@ -1,0 +1,1134 @@
+{
+  "tested": "7904c652f2a19dbca49f4e093b2e86028746282f",
+  "results": [
+    {
+      "file": "recheck27-en1024x768.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "mid": true,
+        "end": true,
+        "hold": true
+      },
+      "old": [
+        470.59375,
+        264.703125
+      ],
+      "rest": [
+        961,
+        540.56
+      ],
+      "expanded": [
+        1009,
+        690
+      ],
+      "holdPx": 392
+    },
+    {
+      "file": "recheck27-en1024x768r.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "static": true
+      },
+      "old": [
+        470.59375,
+        264.703125
+      ],
+      "rest": [
+        961,
+        540.56
+      ],
+      "expanded": [
+        1009,
+        926
+      ]
+    },
+    {
+      "file": "recheck27-en1440x1200.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "mid": true,
+        "end": true,
+        "hold": true
+      },
+      "old": [
+        565.515625,
+        318.09375
+      ],
+      "rest": [
+        1377,
+        774.56
+      ],
+      "expanded": [
+        1425,
+        1122
+      ],
+      "holdPx": 612
+    },
+    {
+      "file": "recheck27-en1440x1200r.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "static": true
+      },
+      "old": [
+        565.515625,
+        318.09375
+      ],
+      "rest": [
+        1280,
+        720
+      ],
+      "expanded": [
+        1425,
+        1115
+      ]
+    },
+    {
+      "file": "recheck27-en1440x800.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "mid": true,
+        "end": true,
+        "hold": true
+      },
+      "old": [
+        565.515625,
+        318.09375
+      ],
+      "rest": [
+        1212.44,
+        681.98
+      ],
+      "expanded": [
+        1425,
+        722
+      ],
+      "holdPx": 408
+    },
+    {
+      "file": "recheck27-en1440x800r.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "static": true
+      },
+      "old": [
+        565.515625,
+        318.09375
+      ],
+      "rest": [
+        1280,
+        720
+      ],
+      "expanded": [
+        1425,
+        1115
+      ]
+    },
+    {
+      "file": "recheck27-en1440x900.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "mid": true,
+        "end": true,
+        "hold": true
+      },
+      "old": [
+        565.515625,
+        318.09375
+      ],
+      "rest": [
+        1377,
+        774.56
+      ],
+      "expanded": [
+        1425,
+        822
+      ],
+      "holdPx": 459
+    },
+    {
+      "file": "recheck27-en1440x900r.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "static": true
+      },
+      "old": [
+        565.515625,
+        318.09375
+      ],
+      "rest": [
+        1280,
+        720
+      ],
+      "expanded": [
+        1425,
+        1115
+      ]
+    },
+    {
+      "file": "recheck27-en1920x1080.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "mid": true,
+        "end": true,
+        "hold": true
+      },
+      "old": [
+        563,
+        316.6875
+      ],
+      "rest": [
+        1710.22,
+        961.98
+      ],
+      "expanded": [
+        1905,
+        1002
+      ],
+      "holdPx": 551
+    },
+    {
+      "file": "recheck27-en1920x1080r.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "static": true
+      },
+      "old": [
+        563,
+        316.6875
+      ],
+      "rest": [
+        1280,
+        720
+      ],
+      "expanded": [
+        1905,
+        1115
+      ]
+    },
+    {
+      "file": "recheck27-en390x844.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "mid": true,
+        "end": true,
+        "hold": true
+      },
+      "old": [
+        342,
+        192.375
+      ],
+      "rest": [
+        351,
+        197.44
+      ],
+      "expanded": [
+        375,
+        784
+      ],
+      "holdPx": 431
+    },
+    {
+      "file": "recheck27-en390x844r.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "static": true
+      },
+      "old": [
+        342,
+        192.375
+      ],
+      "rest": [
+        351,
+        197.44
+      ],
+      "expanded": [
+        375,
+        621
+      ]
+    },
+    {
+      "file": "recheck27-en430x932.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "mid": true,
+        "end": true,
+        "hold": true
+      },
+      "old": [
+        382,
+        214.875
+      ],
+      "rest": [
+        391,
+        219.94
+      ],
+      "expanded": [
+        415,
+        872
+      ],
+      "holdPx": 475
+    },
+    {
+      "file": "recheck27-en430x932r.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "static": true
+      },
+      "old": [
+        382,
+        214.875
+      ],
+      "rest": [
+        391,
+        219.94
+      ],
+      "expanded": [
+        415,
+        644
+      ]
+    },
+    {
+      "file": "recheck27-en768x1024.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "mid": true,
+        "end": true,
+        "hold": true
+      },
+      "old": [
+        580,
+        326.25
+      ],
+      "rest": [
+        705,
+        396.56
+      ],
+      "expanded": [
+        753,
+        958
+      ],
+      "holdPx": 522
+    },
+    {
+      "file": "recheck27-en768x1024r.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "static": true
+      },
+      "old": [
+        580,
+        326.25
+      ],
+      "rest": [
+        705,
+        396.56
+      ],
+      "expanded": [
+        753,
+        778
+      ]
+    },
+    {
+      "file": "recheck27-sw1024x768.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "mid": true,
+        "end": true,
+        "hold": true
+      },
+      "old": [
+        470.59375,
+        264.703125
+      ],
+      "rest": [
+        961,
+        540.56
+      ],
+      "expanded": [
+        1009,
+        690
+      ],
+      "holdPx": 392
+    },
+    {
+      "file": "recheck27-sw1024x768r.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "static": true
+      },
+      "old": [
+        470.59375,
+        264.703125
+      ],
+      "rest": [
+        961,
+        540.56
+      ],
+      "expanded": [
+        1009,
+        950
+      ]
+    },
+    {
+      "file": "recheck27-sw1440x1200.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "mid": true,
+        "end": true,
+        "hold": true
+      },
+      "old": [
+        565.515625,
+        318.09375
+      ],
+      "rest": [
+        1377,
+        774.56
+      ],
+      "expanded": [
+        1425,
+        1122
+      ],
+      "holdPx": 612
+    },
+    {
+      "file": "recheck27-sw1440x1200r.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "static": true
+      },
+      "old": [
+        565.515625,
+        318.09375
+      ],
+      "rest": [
+        1280,
+        720
+      ],
+      "expanded": [
+        1425,
+        1139
+      ]
+    },
+    {
+      "file": "recheck27-sw1440x800.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "mid": true,
+        "end": true,
+        "hold": true
+      },
+      "old": [
+        565.515625,
+        318.09375
+      ],
+      "rest": [
+        1212.44,
+        681.98
+      ],
+      "expanded": [
+        1425,
+        722
+      ],
+      "holdPx": 408
+    },
+    {
+      "file": "recheck27-sw1440x800r.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "static": true
+      },
+      "old": [
+        565.515625,
+        318.09375
+      ],
+      "rest": [
+        1280,
+        720
+      ],
+      "expanded": [
+        1425,
+        1139
+      ]
+    },
+    {
+      "file": "recheck27-sw1440x900.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "mid": true,
+        "end": true,
+        "hold": true
+      },
+      "old": [
+        565.515625,
+        318.09375
+      ],
+      "rest": [
+        1377,
+        774.56
+      ],
+      "expanded": [
+        1425,
+        822
+      ],
+      "holdPx": 459
+    },
+    {
+      "file": "recheck27-sw1440x900r.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "static": true
+      },
+      "old": [
+        565.515625,
+        318.09375
+      ],
+      "rest": [
+        1280,
+        720
+      ],
+      "expanded": [
+        1425,
+        1139
+      ]
+    },
+    {
+      "file": "recheck27-sw1920x1080.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "mid": true,
+        "end": true,
+        "hold": true
+      },
+      "old": [
+        563,
+        316.6875
+      ],
+      "rest": [
+        1710.22,
+        961.98
+      ],
+      "expanded": [
+        1905,
+        1002
+      ],
+      "holdPx": 551
+    },
+    {
+      "file": "recheck27-sw1920x1080r.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "static": true
+      },
+      "old": [
+        563,
+        316.6875
+      ],
+      "rest": [
+        1280,
+        720
+      ],
+      "expanded": [
+        1905,
+        1140
+      ]
+    },
+    {
+      "file": "recheck27-sw390x844.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "mid": true,
+        "end": true,
+        "hold": true
+      },
+      "old": [
+        342,
+        192.375
+      ],
+      "rest": [
+        351,
+        197.44
+      ],
+      "expanded": [
+        375,
+        784
+      ],
+      "holdPx": 431
+    },
+    {
+      "file": "recheck27-sw390x844r.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "static": true
+      },
+      "old": [
+        342,
+        192.375
+      ],
+      "rest": [
+        351,
+        197.44
+      ],
+      "expanded": [
+        375,
+        703
+      ]
+    },
+    {
+      "file": "recheck27-sw430x932.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "mid": true,
+        "end": true,
+        "hold": true
+      },
+      "old": [
+        382,
+        214.875
+      ],
+      "rest": [
+        391,
+        219.94
+      ],
+      "expanded": [
+        415,
+        872
+      ],
+      "holdPx": 475
+    },
+    {
+      "file": "recheck27-sw430x932r.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "static": true
+      },
+      "old": [
+        382,
+        214.875
+      ],
+      "rest": [
+        391,
+        219.94
+      ],
+      "expanded": [
+        415,
+        702
+      ]
+    },
+    {
+      "file": "recheck27-sw768x1024.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "mid": true,
+        "end": true,
+        "hold": true
+      },
+      "old": [
+        580,
+        326.25
+      ],
+      "rest": [
+        705,
+        396.56
+      ],
+      "expanded": [
+        753,
+        958
+      ],
+      "holdPx": 522
+    },
+    {
+      "file": "recheck27-sw768x1024r.json",
+      "checks": {
+        "clean": true,
+        "larger": true,
+        "click": true,
+        "enter": true,
+        "close": true,
+        "escape": true,
+        "noOverflow": true,
+        "static": true
+      },
+      "old": [
+        580,
+        326.25
+      ],
+      "rest": [
+        705,
+        396.56
+      ],
+      "expanded": [
+        753,
+        802
+      ]
+    },
+    {
+      "file": "recheck29-en1440x1200.json",
+      "checks": {
+        "clean": true,
+        "first": true,
+        "finish": true,
+        "rise": true,
+        "noOverflow": true
+      },
+      "start": [
+        8975,
+        1199.34375,
+        0
+      ],
+      "end": [
+        9210,
+        1200.78125,
+        1
+      ],
+      "steps": 28
+    },
+    {
+      "file": "recheck29-en1440x800.json",
+      "checks": {
+        "clean": true,
+        "first": true,
+        "finish": true,
+        "rise": true,
+        "noOverflow": true
+      },
+      "start": [
+        6755,
+        799.34375,
+        0
+      ],
+      "end": [
+        6990,
+        800.78125,
+        1
+      ],
+      "steps": 28
+    },
+    {
+      "file": "recheck29-en1440x900.json",
+      "checks": {
+        "clean": true,
+        "first": true,
+        "finish": true,
+        "rise": true,
+        "noOverflow": true
+      },
+      "start": [
+        7350,
+        899.34375,
+        0
+      ],
+      "end": [
+        7585,
+        900.78125,
+        1
+      ],
+      "steps": 28
+    },
+    {
+      "file": "recheck29-en390x844.json",
+      "checks": {
+        "clean": true,
+        "first": true,
+        "finish": true,
+        "rise": true,
+        "noOverflow": true
+      },
+      "start": [
+        7882,
+        843,
+        0
+      ],
+      "end": [
+        8446,
+        844.359375,
+        1
+      ],
+      "steps": 28
+    },
+    {
+      "file": "recheck29-en768x1024.json",
+      "checks": {
+        "clean": true,
+        "first": true,
+        "finish": true,
+        "rise": true,
+        "noOverflow": true
+      },
+      "start": [
+        8547,
+        1023.609375,
+        0
+      ],
+      "end": [
+        8783,
+        1024.96875,
+        1
+      ],
+      "steps": 28
+    },
+    {
+      "file": "recheck29-sw1440x1200.json",
+      "checks": {
+        "clean": true,
+        "first": true,
+        "finish": true,
+        "rise": true,
+        "noOverflow": true
+      },
+      "start": [
+        8975,
+        1199.34375,
+        0
+      ],
+      "end": [
+        9210,
+        1200.78125,
+        1
+      ],
+      "steps": 28
+    },
+    {
+      "file": "recheck29-sw1440x800.json",
+      "checks": {
+        "clean": true,
+        "first": true,
+        "finish": true,
+        "rise": true,
+        "noOverflow": true
+      },
+      "start": [
+        6755,
+        799.34375,
+        0
+      ],
+      "end": [
+        6990,
+        800.78125,
+        1
+      ],
+      "steps": 28
+    },
+    {
+      "file": "recheck29-sw1440x900.json",
+      "checks": {
+        "clean": true,
+        "first": true,
+        "finish": true,
+        "rise": true,
+        "noOverflow": true
+      },
+      "start": [
+        7350,
+        899.34375,
+        0
+      ],
+      "end": [
+        7585,
+        900.78125,
+        1
+      ],
+      "steps": 28
+    },
+    {
+      "file": "recheck29-sw390x844.json",
+      "checks": {
+        "clean": true,
+        "first": true,
+        "finish": true,
+        "rise": true,
+        "noOverflow": true
+      },
+      "start": [
+        7861,
+        843.078125,
+        0
+      ],
+      "end": [
+        8425,
+        844.4375,
+        1
+      ],
+      "steps": 28
+    },
+    {
+      "file": "recheck29-sw768x1024.json",
+      "checks": {
+        "clean": true,
+        "first": true,
+        "finish": true,
+        "rise": true,
+        "noOverflow": true
+      },
+      "start": [
+        8526,
+        1023.6875,
+        0
+      ],
+      "end": [
+        8783,
+        1024.96875,
+        1
+      ],
+      "steps": 28
+    },
+    {
+      "file": "touch27continuous-en390x844.json",
+      "checks": {
+        "clean": true,
+        "smooth": true,
+        "pinRelease": true,
+        "noOverflow": true
+      },
+      "maxScrollStep": 17,
+      "maxStageStep": 16
+    },
+    {
+      "file": "touch27continuous-sw390x844.json",
+      "checks": {
+        "clean": true,
+        "smooth": true,
+        "pinRelease": true,
+        "noOverflow": true
+      },
+      "maxScrollStep": 17,
+      "maxStageStep": 17
+    },
+    {
+      "file": "home27-en1440x900.json",
+      "checks": {
+        "clean": true,
+        "can": true,
+        "cue": true,
+        "cards": true,
+        "rail": true,
+        "sections": true,
+        "noOverflow": true
+      }
+    },
+    {
+      "file": "home27-en390x844.json",
+      "checks": {
+        "clean": true,
+        "can": true,
+        "cue": true,
+        "cards": true,
+        "rail": true,
+        "sections": true,
+        "noOverflow": true
+      }
+    },
+    {
+      "file": "home27-sw1440x900.json",
+      "checks": {
+        "clean": true,
+        "can": true,
+        "cue": true,
+        "cards": true,
+        "rail": true,
+        "sections": true,
+        "noOverflow": true
+      }
+    },
+    {
+      "file": "home27-sw390x844.json",
+      "checks": {
+        "clean": true,
+        "can": true,
+        "cue": true,
+        "cards": true,
+        "rail": true,
+        "sections": true,
+        "noOverflow": true
+      }
+    }
+  ],
+  "problems": []
+}
