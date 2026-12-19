@@ -1,6 +1,6 @@
 .admin-auth {
   --auth-muted: var(--admin-muted);
-  --auth-blue: var(--admin-blue);
+  --auth-blue: var(--admin-ink);
   min-height: 100svh;
   display: grid;
   place-items: center;
@@ -15,9 +15,9 @@
   grid-template-columns: 1fr 1.05fr;
   overflow: hidden;
   border: 1px solid var(--admin-line);
-  border-radius: var(--admin-radius);
-  background: var(--admin-panel);
-  box-shadow: var(--admin-depth), 0 28px 70px -24px rgb(0 0 0 / 55%);
+  border-radius: 18px;
+  background: var(--admin-surface);
+  box-shadow: 0 28px 70px -24px rgb(0 0 0 / 55%);
   animation: admin-auth-enter 500ms cubic-bezier(.22,.75,.24,1) both;
 }
 .admin-auth-brand {
@@ -29,7 +29,7 @@
   justify-content: space-between;
   gap: 58px;
   padding: 42px 44px 36px;
-  background:linear-gradient(150deg,rgb(40 100 147 / 35%),rgb(28 122 108 / 21%));
+  background:var(--admin-raised);
   border-right: 1px solid var(--admin-line);
   overflow: hidden;
 }

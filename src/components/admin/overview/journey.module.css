@@ -5,13 +5,10 @@
 .totals > article > header {flex-wrap:wrap}
 .totals > article {min-height:155px;padding:16px}
 .tile {position:relative;overflow:hidden;color:var(--admin-secondary);font-size:13px}
-.tile::before {content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--admin-blue),transparent)}
-.tile:nth-last-child(2)::before {background:linear-gradient(90deg,var(--admin-purple),transparent)}
-.tile:last-child::before {background:linear-gradient(90deg,var(--admin-green),transparent)}
 .tile small,.meta,.panel p,.panel small,.form label {font-size:13px;color:var(--admin-muted)}
 .tile small {margin-top:auto}
 .value {display:block;color:var(--admin-ink);font:700 clamp(21px,2.15cqi,32px)/1.2 var(--font-display),sans-serif;letter-spacing:-.035em;margin-block:6px}
-.tile:last-child .value,.funnel b {color:var(--admin-green)}
+.tile:last-child .value,.funnel b {color:var(--admin-blue)}
 .untracked {color:var(--admin-muted);font-weight:600}
 .meta {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;padding-top:12px}
 .meta details[open] {width:100%}
@@ -19,13 +16,13 @@
 .meta p {margin:8px 0;max-width:95ch}
 .coverage {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .coverage small {font-size:12px}
-.timeline,.coverage small::before {border-radius:4px;background:repeating-linear-gradient(125deg,var(--admin-line) 0 3px,#91a5bd 3px 4px)}
+.timeline,.coverage small::before {border-radius:4px;background:repeating-linear-gradient(125deg,var(--admin-line) 0 3px,var(--admin-subtle) 3px 4px)}
 .coverage small::before {display:inline-block;width:15px;height:10px;margin-right:5px;content:""}
 .timeline {display:flex;width:clamp(96px,22cqi,260px);height:10px;overflow:hidden}
-.timeline [data-covered=true] {background:var(--admin-green);min-width:3px}
+.timeline [data-covered=true] {background:var(--admin-blue);min-width:3px}
 .form {align-items:end;grid-template-columns:repeat(4,minmax(0,1fr)) auto auto}
 .form select,.form button {display:block;width:100%;min-height:44px;margin-top:5px;padding:8px 12px;border:1px solid var(--admin-line);border-radius:var(--admin-control-radius);color:var(--admin-ink);background:var(--admin-surface);font-size:14px}
-.form button {background:var(--admin-green);color:#0b192a;font-weight:700;cursor:pointer}
+.form button {background:var(--admin-action);color:#fff;font-weight:700;cursor:pointer}
 .form a {line-height:44px}
 .panel {min-width:0;scroll-margin:90px}
 .panel h2 {font-size:17px;font-weight:700;letter-spacing:-.02em}
@@ -34,15 +31,15 @@
 .row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 2px;color:var(--admin-secondary)}
 .row b {color:var(--admin-ink)}
 .row i {grid-column:1/-1;background:var(--admin-line);height:6px;border-radius:6px;overflow:hidden}
-.row i::before {display:block;content:"";height:100%;width:var(--size);border-radius:inherit;background:linear-gradient(90deg,var(--admin-blue),var(--admin-green))}
-.panel:nth-child(even) .row i::before {background:linear-gradient(90deg,var(--admin-blue),var(--admin-purple))}
+.row i::before {display:block;content:"";height:100%;width:var(--size);border-radius:inherit;background:var(--admin-blue)}
+.panel:nth-child(even) .row i::before {background:var(--admin-secondary)}
 .funnel,.buyers {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .funnel > div,.buyers > div {padding:14px;border:1px solid var(--admin-line);border-radius:12px;background:var(--admin-surface)}
 .funnel b,.buyers b {display:block;font-size:24px}
 .rankings {grid-template-columns:repeat(3,minmax(0,1fr))}
 .rankings > div {min-width:0}
 .rankings .row {font-size:13px}
-.panel :focus-visible,.meta :focus-visible,.totals :focus-visible {outline:2px solid var(--admin-green);outline-offset:2px}
+.panel :focus-visible,.meta :focus-visible,.totals :focus-visible {outline:2px solid var(--admin-blue);outline-offset:2px}
 @container overview (max-width:1020px) {
   .totals,.form {grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
   .totals > :last-child:nth-child(odd) {grid-column:1/-1}
@@ -58,5 +55,5 @@
 }
 
 .rankings .row {padding-block:6px;gap:5px}
-.panel ol {scrollbar-width:thin;scrollbar-color:var(--admin-subtle) transparent}
+.panel ol {scrollbar-width:thin;scrollbar-color:#3b4048 #0b0c0e}
 .totals > article:first-child > header {flex-direction:column;gap:4px}

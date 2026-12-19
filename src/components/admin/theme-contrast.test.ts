@@ -28,3 +28,10 @@ it("keeps status and action text readable", () => {
   for (const tone of ["good", "bad", "warn"]) readable(tone, tone + "-bg");
   for (const action of ["action", "action-hover"]) readable("white", action);
 });
+
+it("guards the charcoal palette and primary UI contrast", () => {
+  expect(palette.get("page")).toBe("0b0c0e");
+  expect(palette.get("surface")).toBe("121417");
+  expect(css).toContain("--admin-panel:var(--admin-surface)");
+  expect((luminance("action") + 0.05) / (luminance("surface") + 0.05)).toBeGreaterThanOrEqual(3);
+});
