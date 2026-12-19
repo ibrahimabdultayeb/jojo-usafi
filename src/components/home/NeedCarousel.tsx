@@ -101,8 +101,15 @@ export function NeedCarousel({ children, intro, labels, locale }: {
     <section className="showroom-needs" ref={section} style={{ "--steps": count - 1 } as CSSProperties}
       data-pin={!reduced && count > 1} id="shop-by-need" aria-labelledby="showroom-needs-title">
       <div className="need-pin">
-        <div className="showroom-wrap need-layout">
-          <div className="need-intro">{intro}</div>
+        <div className="need-layout">
+          <div className="sr-only">{intro}</div>
+          <div className="need-heading">
+            <span>{copy.needs}</span>
+            <span aria-live="polite" aria-atomic="true">
+              <span className="sr-only">{position(active)} · {labels[active]}</span>
+              <span aria-hidden="true">{String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
+            </span>
+          </div>
           <div className="need-deck" ref={deck} onKeyDown={event => {
             if (event.altKey || event.ctrlKey || event.metaKey) return;
             if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -122,11 +129,7 @@ export function NeedCarousel({ children, intro, labels, locale }: {
                 </div>
               ))}
             </div>
-            <div className="need-controls">
-              <span aria-live="polite" aria-atomic="true">
-                <span className="sr-only">{position(active)} · {labels[active]}</span>
-                <span aria-hidden="true">{String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
-              </span>
+            <div className="need-controls" hidden={count < 2}>
               {count > 1 && <>
                 <div className="need-bars">
                   {labels.map((label, i) => (
