@@ -1,8 +1,10 @@
 "use client";
 
+import { ShopSheet } from "./ShopSheet";
+import "./shop.css";
 import { shopCategories } from "./shop-categories";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useOptimistic, useState, useTransition } from "react";
+import { useRef, useCallback, useEffect, useOptimistic, useState, useTransition } from "react";
 import GlideSelect from "@/components/ui/GlideSelect";
 import { FilterTabs } from "@/components/ui/FilterTabs";
 import { StableText, WidthReserver } from "@/components/ui/StableText";
@@ -15,9 +17,7 @@ import { useLocale } from "@/lib/i18n/client";
 interface ShopControlsProps {
   categories: Category[];
   activeCategory?: string;
-  activeBrand?: string;
-  /** Display name of the active brand (never the raw slug). */
-  brandName?: string;
+  selected: { slug: string; name: string }[];
   kitchen: boolean;
   kitchenAvailable: boolean;
   activeSort: string;
@@ -25,7 +25,7 @@ interface ShopControlsProps {
 }
 
 // All-products and sort labels reserve their widest translation; categories use canonical localized names.
-export function ShopControls({ categories, activeCategory, activeBrand, brandName, kitchen, kitchenAvailable, activeSort, categoryOrder }: ShopControlsProps) {
+export function ShopControls({ categories, activeCategory, selected, kitchen, kitchenAvailable, activeSort, categoryOrder }: ShopControlsProps) {
   const router = useRouter();
   const [sorting, startSort] = useTransition();
   const [filtering, startFilter] = useTransition();
@@ -61,6 +61,21 @@ export function ShopControls({ categories, activeCategory, activeBrand, brandNam
   const params = useSearchParams();
   const { locale, t } = useLocale();
 
+  const bar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>(".showroom-header");
+    if (!header) return;
+    const measure = () => bar.current?.style.setProperty("--shop-top", header.offsetHeight + "px");
+    const observer = new ResizeObserver(measure);
+    measure();
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+
+  function resetPosition() {
+    if (matchMedia("(max-width: 1023.98px)").matches) window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
   const sortOptions = [
     { value: "featured", label: t.shop.sortFeatured },
     { value: "price-asc", label: t.shop.sortPriceAsc },
@@ -71,13 +86,15 @@ export function ShopControls({ categories, activeCategory, activeBrand, brandNam
   const hrefWith = useCallback(
     (key: string, value?: string) => {
       const next = new URLSearchParams(params.toString());
+      next.delete("page");
       if (key === "category" || key === "need") {
         next.delete("category");
         next.delete("need");
         next.delete("brand");
         if (!value) next.delete("q");
       }
-      if (value) next.set(key, value);
+      if (key === "brand" && value) next.delete("brand", value);
+      else if (value) next.set(key, value);
       else next.delete(key);
       const qs = next.toString();
       return qs ? `${pathname}?${qs}` : pathname;
@@ -94,6 +111,7 @@ export function ShopControls({ categories, activeCategory, activeBrand, brandNam
   ];
 
   function selectFilter(value: string) {
+    resetPosition();
     setFeedback({ value, elapsed: false });
     startFilter(() => {
       const [key, slug] = value.split(":");
@@ -101,23 +119,26 @@ export function ShopControls({ categories, activeCategory, activeBrand, brandNam
     });
   }
 
+  const choices = shopCategories(categories, locale, kitchenAvailable, categoryOrder);
   const filters = [
     {value:"all",label:<StableText pick={d=>d.shop.filterAll}>{t.shop.filterAll}</StableText>},
-    ...shopCategories(categories, locale, kitchenAvailable, categoryOrder).map(({ key, label, filter }) => ({
+    ...choices.map(({ key, label, filter }) => ({
       value: filter + ":" + key, label,
     })),
   ];
-  return <div className="mb-8 max-lg:mb-4 max-lg:py-3 max-lg:gap-3 flex flex-col gap-4 border-y border-slate-100 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
-    <div data-qa-anchor="shop-filters" className="min-w-0 flex-1">
-      {activeBrand && (
-        <p className="mb-3">
-          <Link href={hrefWith("brand")} scroll={false} aria-label={fill(t.shop.removeBrand, { brand: brandName ?? activeBrand })}
+  const chips = selected.map(({ slug, name }) => (
+        <p key={slug} className="mb-3">
+          <Link href={hrefWith("brand", slug)} scroll={false} aria-label={fill(t.shop.removeBrand, { brand: name })}
             className="inline-flex min-h-11 max-lg:max-w-full max-lg:[overflow-wrap:anywhere] items-center gap-2 rounded-full bg-brand-50 px-4 text-sm font-bold text-brand-900 ring-1 ring-brand-300 transition-colors hover:bg-brand-100">
-            {fill(t.shop.brandChip, { brand: brandName ?? activeBrand })}
+            {fill(t.shop.brandChip, { brand: name })}
             <Icon name="close" className="h-3.5 w-3.5" />
           </Link>
         </p>
-      )}
+      ));
+  return <>
+  <div ref={bar} className="shop-bar mb-8 flex flex-col gap-4 border-y border-slate-100 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
+    <div data-qa-anchor="shop-filters" className="min-w-0 flex-1">
+      {chips.length > 0 && <div className="max-lg:hidden">{chips}</div>}
       <FilterTabs className="shop-filter-tabs" label={t.shop.filterAll} value={feedback?.value ?? active} busy={!!feedback} restoring={restoring}
         locked={sorting} items={filters}
         onChange={selectFilter}
@@ -126,6 +147,13 @@ export function ShopControls({ categories, activeCategory, activeBrand, brandNam
         }}
       />
     </div>
+    <ShopSheet active={active} selected={selected.map(b => b.slug)} sort={activeSort} options={sortOptions}
+      categories={[{ value: "all", label: t.shop.filterAll }, ...choices.map(c => ({ value: c.filter + ":" + c.key, label: c.label }))]}
+      pending={sorting || filtering} apply={next => {
+        resetPosition();
+        setFeedback(null);
+        startSort(() => router.push(next.size ? pathname + "?" + next : pathname, { scroll: false }));
+      }} />
     <div data-qa-anchor="shop-sort" className="shop-sort relative grid w-full shrink-0 grid-cols-1 grid-rows-1 xl:w-auto">
       <GlideSelect animateOptions id="sort" ariaLabel={t.shop.sortLabel} value={optimisticSort} onChange={value => startSort(() => {
         setOptimisticSort(value);
@@ -134,5 +162,7 @@ export function ShopControls({ categories, activeCategory, activeBrand, brandNam
         options={sortOptions} busy={sorting} disabled={filtering} className="col-start-1 row-start-1 w-full"/>
       <WidthReserver className="h-12 rounded-xl border border-transparent pr-12 pl-4 text-sm font-bold" variants={sortReserveVariants}/>
     </div>
-  </div>;
+  </div>
+  {chips.length > 0 && <div className="flex flex-wrap gap-x-2 lg:hidden">{chips}</div>}
+  </>;
 }

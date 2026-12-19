@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useId, useRef, useState, type MouseEvent } from "react";
+import { createPortal } from "react-dom";
+import { useEffect, useCallback, useId, useRef, useState, type MouseEvent } from "react";
 
 
 import { PendingContent } from "@/components/ui/Loader";
@@ -42,12 +43,29 @@ function useControlFeedback(name: string, template: string, quantity: number) {
  * the card never shifts height and the target stays thumb-sized.
  */
 export function AddToCartControl({ product }: { product: Product }) {
-  const { quantityOf, add, setQuantity, hydrated } = useCart();
+  const { quantityOf, add, setQuantity, openCart, hydrated } = useCart();
   const { t } = useLocale();
   const quantity = hydrated ? quantityOf(product.sku) : 0;
   const brand = useBrand(product.brandId);
   const name = fullProductNameWith(product, brand);
   const feedback = useControlFeedback(name, t.product.quantityStatus, quantity);
+
+  const [toast, setToast] = useState(false);
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(false), 1600);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  function firstAdd() {
+    add(product.sku);
+    if (!matchMedia("(max-width: 1023.98px)").matches) return;
+    try {
+      if (sessionStorage.getItem("jojo.card-added")) return;
+      sessionStorage.setItem("jojo.card-added", "1");
+      setToast(true);
+    } catch { /* The quantity pill still confirms the addition. */ }
+  }
 
   if (!product.inStock) {
     return (
@@ -76,7 +94,7 @@ export function AddToCartControl({ product }: { product: Product }) {
       <button ref={open ? undefined : feedback.focusControl}
         type="button"
         inert={open}
-        onClick={event => feedback.change(event, Math.min(quantity + 1, cartQuantityLimit(product)), () => add(product.sku))}
+        onClick={event => feedback.change(event, Math.min(quantity + 1, cartQuantityLimit(product)), firstAdd)}
         disabled={!hydrated || atLimit} aria-busy={!hydrated}
         aria-label={fill(t.product.addAria, { name })}
         className={`instant-action absolute inset-y-0 left-0 flex w-11 items-center justify-center text-white transition-[opacity,background-color]! duration-200! hover:bg-brand-600 motion-reduce:transition-none! ${open ? "pointer-events-none opacity-0" : "opacity-100"}`}
@@ -112,11 +130,17 @@ export function AddToCartControl({ product }: { product: Product }) {
   );
   return <>
     {limit > 0 && limit < PAGE_QUANTITY_CAP && (
-      <span className="hidden max-lg:block max-lg:order-first text-sm font-bold text-amber-800">
+      <span className="hidden max-lg:block max-lg:order-first max-lg:w-full text-sm font-bold text-amber-800">
         {fill(t.product.onlyLeft, { count: limit })}
       </span>
     )}
     {control}
+    {toast && createPortal(
+      <button type="button" className="shop-float left-4 min-h-11 max-w-[calc(100%-5rem)] rounded-full bg-slate-900 px-4 text-sm font-bold text-white shadow-lg lg:hidden"
+        onClick={() => { setToast(false); openCart(); }}>
+        {t.shop.added} · <span className="underline">{t.shop.view}</span>
+      </button>, document.body)}
+
     {feedback.status}
   </>;
 }
