@@ -2,6 +2,14 @@
 
 The pinned section fills the space below the sticky header. Each scroll stop pairs one category with its products. The headline and product move independently. On portrait devices the picture sits below the call to action. Reduced motion keeps the arrows and bars and removes pinning and transitions.
 
+## Built storefront
+
+![English storefront at 1440×900](storefront-1440.jpg)
+
+[Kiswahili storefront at 390×844](storefront-390.jpg)
+
+A clean Next.js build in a temporary project subfolder used the checked-in catalogue snapshot through a local read-only fixture. Both routes rendered five categories. The hero hash target lined up below the actual 60px and 78px headers to within half a pixel. No horizontal overflow or browser errors appeared. The fixture omitted catalogue photo records, so the build logged missing-image SEO warnings. The showcase uses the real transparent artwork.
+
 ## Before and after
 
 The comparisons use the actual ShopByNeed component, product artwork, fonts and showroom styles in local Chromium. The header is a height-matched fixture. The baseline uses the source from live revision `43f5f96` verified by Git, without visiting production. The test catalogue enables Kitchen. Links and images use native elements in this isolated rendering.
@@ -43,3 +51,17 @@ Playwright Chromium on 127.0.0.1 port 3003. Each pass covered EN and SW, normal 
 ## Project checks and limitations
 
 Only `src/components/home/NeedCarousel.tsx` and `src/components/home/need-carousel.css` changed in the application. Category order, Kitchen availability, toggle, translations, hero anchor and neighbouring components retain their existing logic.
+
+At `98de730` the following checks passed locally.
+
+| Check | Result |
+| --- | --- |
+| `npx tsc --noEmit` | Exit 0 |
+| `npx eslint src --quiet` | Exit 0 |
+| `npm run i18n:check` | 857 keys in sync |
+| `npm test --silent` | 1,023 tests in 100 files passed |
+| `npm run build` | Exit 0 with local HTTP fixtures |
+
+The initial build without an available data endpoint failed during checkout prerendering. The passing build used a temporary loopback REST fixture with empty delivery zones and no hosted credentials. The empty shelf produced the expected Shop All Products fallback in the built EN and SW storefront. The existing Next cache reused the empty catalogue on the first stocked attempt.
+
+No hosted data, shared database, authentication, push or deployment was involved. Before integration, check the combined homepage after the parallel Featured and Surfex changes.
