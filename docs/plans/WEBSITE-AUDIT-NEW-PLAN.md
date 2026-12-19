@@ -16,43 +16,42 @@
 | SF-HOME-A — featured products, Surfex video, remove Three moments, ordering progress, remove ordering text | 26, 27, 28, 29, 30 (+ item 3 shelf) | SEO Researcher | ✅ merged (`a628075`) incl. item 3 shelf hover; item 27 small-screen rework running |
 | SF-HOME-B — Shop-by-need colours and scroll-driven tilt carousel | 24, 25 | QA | ✅ merged (`c132273`): SF-ASSETS pictures + palette, contrast 12.9–14.0:1 |
 | SF-HERO — hero product buttons | 23 (+ item 11 browser check) | Frontend | ✅ merged (`6e7449b`) |
-| SF-VERIFY — independent check of all 30 items on the combined build | 1–30 | Backend (built only the pictures) | running (item 27 rechecked after its rework) |
+| SF-VERIFY — independent check of all 30 items on the combined build | 1–30 | Backend | ✅ done (`fe3b91f`): 27 PASS, 3 FAIL (20, 27, 29) — fixes sent; label strays fixed; no regressions |
 
 ## Item tracker
 
 | # | Item (short) | Package | Built | Worker recheck | QA verify | Lead recheck |
 |---|---|---|---|---|---|---|
-| 1 | Animate product-page dropdowns | SF-PDP | ✅ merged | ✅ rechecked after merge | | |
-| 2 | Product-page quantity stepper (type, − left, + right) | SF-PDP | ✅ merged | ✅ rechecked after merge | | |
-| 3 | Product cards: keep glow, no lift | SF-SHOP | ✅ merged (shop, related, homepage shelf) | ✅ shop + shelf rechecked | | |
-| 4 | Less space between brand and product name | SF-PDP | ✅ merged | ✅ rechecked after merge | | |
-| 5 | Image bottom aligns with Delivery & Payment card | SF-PDP | ✅ merged (frame follows info column; thumbs below) | ✅ 5 product types × 4 widths × EN/SW; Lead viewed | | |
-| 6 | Title Case labels site-wide | SF-LABELS | ✅ merged (~340 labels EN+SW, guard test) | ✅ pass 2 scan | | |
-| 7 | Search dropdown scrollbar flash | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
-| 8 | Menu icon: circle always visible, own hover colour | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
-| 9 | Menu: no horizontal scrollbar on category hover | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
-| 10 | Menu: fill empty top-left beside Close | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
-| 11 | Menu: Title Case category titles | SF-LABELS (SF-NAV verifies) | ✅ merged (category-labels.ts) | ✅ menu checked in browser EN+SW (SF-HERO) | | |
-| 12 | Menu: language section background | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
-| 13 | Menu: category section background | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
-| 14 | Menu: underline words only on hover, no wide rectangle | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
-| 15 | Menu: up-right arrows with forward swap animation | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
-| 16 | Menu stays open after language change | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
-| 17 | Shop: return to previous scroll position | SF-SHOP | ✅ merged | ✅ two bilingual passes | | |
-| 18 | Start-shopping animation only on Start shopping | SF-SHOP | ✅ merged | ✅ two bilingual passes | | |
-| 19 | Cart: no outline flash on Close | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
-| 20 | Category filter: loader inside clicked button | SF-SHOP | ✅ merged | ✅ two bilingual passes | | |
-| 21 | Breadcrumbs: larger, links, subtle hover | SF-SHOP | ✅ merged | ✅ two bilingual passes | | |
-| 22 | Hero: new Multix can | SF-ASSETS | ✅ merged (approved Lemon Fresh v5 cutout) | ✅ repeat checks | | |
-| 23 | Hero: circular buttons that grow to "View Product" | SF-HERO | ✅ merged | ✅ two passes + post-merge recheck EN/SW; Lead viewed hover frame | | |
-| 24 | Shop by need: better colour scheme | SF-HOME-B | ✅ merged (blue, yellow, lavender, mint, pink) | ✅ two bilingual passes | | |
-| 25 | Shop by need: five pictured cards, scroll-driven tilt carousel | SF-HOME-B + SF-ASSETS | ✅ merged (pictures + scroll-driven tilt, arrows, bars) | ✅ two bilingual passes; Lead viewed tilt frames | | |
-| 26 | Featured products: pinned horizontal scroll | SF-HOME-A | ✅ merged | ✅ recheck PASS | | |
-| 27 | Surfex: bigger video, expand, centred text, hold | SF-HOME-A | ⚠️ built for large screens only — rework queued | | | |
-| 28 | Remove "Three moments from an order" | SF-HOME-A | ✅ merged | ✅ recheck PASS | | |
-| 29 | Ordering progress: start visible, finish earlier | SF-HOME-A | ✅ merged | ✅ recheck PASS | | |
-| 30 | Remove "No account or card details needed…" | SF-HOME-A | ✅ merged | ✅ recheck PASS | | |
-
+| 1 | Animate product-page dropdowns | SF-PDP | ✅ merged | ✅ rechecked after merge | ✅ PASS (SF-VERIFY) | |
+| 2 | Product-page quantity stepper (type, − left, + right) | SF-PDP | ✅ merged | ✅ rechecked after merge | ✅ PASS (SF-VERIFY) | |
+| 3 | Product cards: keep glow, no lift | SF-SHOP | ✅ merged (shop, related, homepage shelf) | ✅ shop + shelf rechecked | ✅ PASS (SF-VERIFY) | |
+| 4 | Less space between brand and product name | SF-PDP | ✅ merged | ✅ rechecked after merge | ✅ PASS (SF-VERIFY) | |
+| 5 | Image bottom aligns with Delivery & Payment card | SF-PDP | ✅ merged (frame follows info column; thumbs below) | ✅ 5 product types × 4 widths × EN/SW; Lead viewed | ✅ PASS (SF-VERIFY) | |
+| 6 | Title Case labels site-wide | SF-LABELS | ✅ merged (~340 labels EN+SW, guard test) | ✅ pass 2 scan | ✅ PASS (SF-VERIFY) | |
+| 7 | Search dropdown scrollbar flash | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | ✅ PASS (SF-VERIFY) | |
+| 8 | Menu icon: circle always visible, own hover colour | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | ✅ PASS (SF-VERIFY) | |
+| 9 | Menu: no horizontal scrollbar on category hover | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | ✅ PASS (SF-VERIFY) | |
+| 10 | Menu: fill empty top-left beside Close | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | ✅ PASS (SF-VERIFY) | |
+| 11 | Menu: Title Case category titles | SF-LABELS (SF-NAV verifies) | ✅ merged (category-labels.ts) | ✅ menu checked in browser EN+SW (SF-HERO) | ✅ PASS (SF-VERIFY) | |
+| 12 | Menu: language section background | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | ✅ PASS (SF-VERIFY) | |
+| 13 | Menu: category section background | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | ✅ PASS (SF-VERIFY) | |
+| 14 | Menu: underline words only on hover, no wide rectangle | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | ✅ PASS (SF-VERIFY) | |
+| 15 | Menu: up-right arrows with forward swap animation | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | ✅ PASS (SF-VERIFY) | |
+| 16 | Menu stays open after language change | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | ✅ PASS (SF-VERIFY) | |
+| 17 | Shop: return to previous scroll position | SF-SHOP | ✅ merged | ✅ two bilingual passes | ✅ PASS (SF-VERIFY) | |
+| 18 | Start-shopping animation only on Start shopping | SF-SHOP | ✅ merged | ✅ two bilingual passes | ✅ PASS (SF-VERIFY) | |
+| 19 | Cart: no outline flash on Close | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | ✅ PASS (SF-VERIFY) | |
+| 20 | Category filter: loader inside clicked button | SF-SHOP | ✅ merged | ✅ two bilingual passes | ❌ FAIL: loader never visible on fast loads → fix sent (min ~1 s) | |
+| 21 | Breadcrumbs: larger, links, subtle hover | SF-SHOP | ✅ merged | ✅ two bilingual passes | ✅ PASS (SF-VERIFY) | |
+| 22 | Hero: new Multix can | SF-ASSETS | ✅ merged (approved Lemon Fresh v5 cutout) | ✅ repeat checks | ✅ PASS (SF-VERIFY) | |
+| 23 | Hero: circular buttons that grow to "View Product" | SF-HERO | ✅ merged | ✅ two passes + post-merge recheck EN/SW; Lead viewed hover frame | ✅ PASS (SF-VERIFY) | |
+| 24 | Shop by need: better colour scheme | SF-HOME-B | ✅ merged (blue, yellow, lavender, mint, pink) | ✅ two bilingual passes | ✅ PASS (SF-VERIFY) | |
+| 25 | Shop by need: five pictured cards, scroll-driven tilt carousel | SF-HOME-B + SF-ASSETS | ✅ merged (pictures + scroll-driven tilt, arrows, bars) | ✅ two bilingual passes; Lead viewed tilt frames | ✅ PASS (SF-VERIFY) | |
+| 26 | Featured products: pinned horizontal scroll | SF-HOME-A | ✅ merged | ✅ recheck PASS | ✅ PASS (SF-VERIFY) | |
+| 27 | Surfex: bigger video, expand, centred text, hold | SF-HOME-A | ⚠️ built for large screens only — rework queued | | ❌ FAIL: reduced-motion expand collapses to 120 px; small screens pending → fixes queued | |
+| 28 | Remove "Three moments from an order" | SF-HOME-A | ✅ merged | ✅ recheck PASS | ✅ PASS (SF-VERIFY) | |
+| 29 | Ordering progress: start visible, finish earlier | SF-HOME-A | ✅ merged | ✅ recheck PASS | ❌ FAIL: 3.5% filled before track visible → fix queued | |
+| 30 | Remove "No account or card details needed…" | SF-HOME-A | ✅ merged | ✅ recheck PASS | ✅ PASS (SF-VERIFY) | |
 ## Notes and decisions
 - **Title Case rule** (items 6, 11): the same rule as the admin (`src/lib/admin/page-title.ts`) — capitalise every word of a label in English and Kiswahili; keep units, acronyms and brand casing (5L, TSh, EcoPlus). Sentences, help text, messages and product content stay sentence case.
 - **Start shopping animation** (item 18): the animated border stays only on the homepage hero "Start Shopping" button.
