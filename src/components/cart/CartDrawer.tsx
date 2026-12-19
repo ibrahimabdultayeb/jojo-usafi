@@ -45,7 +45,7 @@ export function CartDrawer() {
             type="button"
             onClick={closeCart}
             aria-label={t.cart.closeCart}
-            className="drawer-close instant-action flex min-h-11 items-center gap-2 font-bold text-slate-900 hover:text-brand-700 focus-visible:text-brand-700"
+            className="drawer-close rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 flex min-h-11 items-center gap-2 font-bold text-slate-900 hover:text-brand-700 focus-visible:text-brand-700"
           >
             {t.header.closeDrawer}
             <Icon name="close" className="size-6" />
