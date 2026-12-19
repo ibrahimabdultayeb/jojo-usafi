@@ -11,8 +11,9 @@ describe("product page motion", () => {
     expect(source).toContain('data-in-cart={inCart}');
     // The storefront's global button rule sets its own transition; the width glide must win over it.
     expect(source).toMatch(/transition-\[width,background-color,scale\]!/);
-    expect(source).toContain("calc(100% - 8rem - 0.75rem)");
-    expect(source).toContain("calc(100% - 9rem - 0.75rem)");
+    // Widths come from CSS variables (compact on very narrow phones); the fallbacks are the desktop values.
+    expect(source).toContain("calc(100% - var(--pdp-btn, 8rem) - 0.75rem)");
+    expect(source).toContain("calc(100% - var(--pdp-stp, 9rem) - 0.75rem)");
   });
 
   it("size links stay on the page until the sibling is ready and never use the instant scroll-to-top", () => {

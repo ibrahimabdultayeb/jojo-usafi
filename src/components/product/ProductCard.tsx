@@ -36,11 +36,11 @@ export async function ProductCard({ product, locale, priority = false }: Product
   });
 
   return (
-    <article className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-300/80 bg-slate-50 shadow-[0_1px_2px_rgb(15_23_42/0.06),0_6px_16px_-4px_rgb(15_23_42/0.10),0_18px_36px_-12px_rgb(15_23_42/0.12)] motion-safe:transition-[border-color,box-shadow] motion-safe:duration-300 hover:border-brand-300 hover:shadow-[0_2px_4px_rgb(15_23_42/0.06),0_12px_24px_-6px_rgb(15_23_42/0.14),0_28px_48px_-14px_rgb(15_23_42/0.18)]">
+    <article className="group relative max-lg:min-w-0 flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-300/80 bg-slate-50 shadow-[0_1px_2px_rgb(15_23_42/0.06),0_6px_16px_-4px_rgb(15_23_42/0.10),0_18px_36px_-12px_rgb(15_23_42/0.12)] motion-safe:transition-[border-color,box-shadow] motion-safe:duration-300 hover:border-brand-300 hover:shadow-[0_2px_4px_rgb(15_23_42/0.06),0_12px_24px_-6px_rgb(15_23_42/0.14),0_28px_48px_-14px_rgb(15_23_42/0.18)]">
       <div className="pointer-events-none absolute left-3 top-3 z-10 flex max-w-[calc(100%-1.5rem)] items-start whitespace-nowrap sm:left-4 sm:top-4">
         {badge ? (
           <span
-            className={`rounded-full whitespace-nowrap px-2.5 py-1 text-[10px] font-black tracking-widest uppercase ${
+            className={`rounded-full whitespace-nowrap max-lg:tracking-normal max-lg:px-2 px-2.5 py-1 text-[10px] font-black tracking-widest uppercase ${
               badgeStyles[badge.kind] ?? badgeStyles.bulk
             }`}
           >
@@ -67,17 +67,17 @@ export async function ProductCard({ product, locale, priority = false }: Product
         />
       </Link>
 
-      <div className="flex flex-1 flex-col border-t border-slate-200 p-4 md:p-5">
-        <div className="mb-2.5 flex items-center justify-between gap-2">
-          <span className="shrink-0 text-[11px] font-black tracking-widest text-brand-700 uppercase">
+      <div className="flex flex-1 flex-col border-t border-slate-200 p-4 md:p-5 max-lg:p-2! max-lg:pt-3! max-lg:sm:p-3!">
+        <div className="mb-2.5 flex items-center justify-between gap-2 max-lg:flex-wrap max-lg:gap-1 max-lg:mb-2">
+          <span className="shrink-0 max-lg:max-w-full max-lg:[overflow-wrap:anywhere] max-lg:text-sm max-lg:tracking-normal text-[11px] font-black tracking-widest text-brand-700 uppercase">
             {brand?.name}
           </span>
-          <span className="shrink-0 rounded-md bg-white px-2 py-0.5 text-[11px] font-bold text-slate-700 ring-1 ring-slate-300">
+          <span className="shrink-0 max-lg:max-w-full max-lg:[overflow-wrap:anywhere] max-lg:text-sm max-lg:px-1 rounded-md bg-white px-2 py-0.5 text-[11px] font-bold text-slate-700 ring-1 ring-slate-300">
             {product.packSize}
           </span>
         </div>
 
-        <h3 className="mb-2 line-clamp-3 font-display sm:line-clamp-2 text-base leading-tight font-bold text-slate-900 lg:text-lg">
+        <h3 className="mb-2 max-lg:[overflow-wrap:anywhere] line-clamp-3 font-display sm:line-clamp-2 text-base leading-tight font-bold text-slate-900 lg:text-lg">
           <Link href={href} className="product-card-title-link transition-colors hover:text-brand-700">
             <span className="absolute inset-0 z-0" aria-hidden />
             {name}
@@ -86,14 +86,14 @@ export async function ProductCard({ product, locale, priority = false }: Product
 
 
         {description && (
-          <p lang={description.locale} className="mb-4 line-clamp-2 text-xs leading-relaxed font-medium text-slate-600">
+          <p lang={description.locale} className="mb-4 line-clamp-2 text-xs max-lg:text-sm leading-relaxed font-medium text-slate-600">
             {description.text}
           </p>
         )}
 
-        <div className="relative z-10 mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div className="relative z-10 mt-auto max-lg:flex-col max-lg:items-start max-lg:gap-1 flex flex-wrap items-center justify-between gap-2 pt-1">
           <p className="min-w-0 leading-none whitespace-nowrap">
-            <span className="text-[11px] font-bold text-slate-600">{site.currency} </span>
+            <span className="max-lg:text-sm text-[11px] font-bold text-slate-600">{site.currency} </span>
             <span className="text-lg font-black text-slate-900">{formatAmount(product.price)}</span>
           </p>
           <AddToCartControl product={product} />

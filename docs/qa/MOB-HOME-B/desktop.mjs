@@ -27,7 +27,9 @@ if (cmd === "capture") {
       const top = (sel) => document.querySelector(sel).getBoundingClientRect().top + scrollY;
       const h = (sel) => document.querySelector(sel).getBoundingClientRect().height;
       const surfexTravel = Math.max(0, h(".showroom-surfex") - innerHeight + nav);
+      const extra = process.env.HERO_NEEDS ? [["hero", 0], ["needs-top", top("#shop-by-need") - nav], ["needs-mid", top("#shop-by-need") - nav + h("#shop-by-need") * 0.5]] : [];
       return [
+        ...extra,
         ["shelf", top("#featured-products") - nav],
         ["surfex-0", top(".showroom-surfex") - nav + 2],
         ["surfex-50", top(".showroom-surfex") - nav + surfexTravel * 0.5],

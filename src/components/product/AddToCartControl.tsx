@@ -64,11 +64,12 @@ export function AddToCartControl({ product }: { product: Product }) {
    * rule (and motion-reduce) makes the change instant.
    */
   const open = quantity > 0;
-  const atLimit = quantity >= cartQuantityLimit(product);
+  const limit = cartQuantityLimit(product);
+  const atLimit = quantity >= limit;
   const control = (
     <div
       data-open={open}
-      className={`ml-auto relative h-11 shrink-0 overflow-hidden rounded-full border motion-safe:transition-[width,background-color,border-color] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.45,0.64,1)] ${
+      className={`ml-auto relative h-11 max-lg:max-w-full max-lg:border-0 shrink-0 overflow-hidden rounded-full border motion-safe:transition-[width,background-color,border-color] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.45,0.64,1)] ${
         open ? "w-[7.5rem] border-brand-200 bg-brand-100" : "w-11 border-slate-900 bg-slate-900 shadow-sm"
       }`}
     >
@@ -109,7 +110,15 @@ export function AddToCartControl({ product }: { product: Product }) {
       </div>
     </div>
   );
-  return <>{control}{feedback.status}</>;
+  return <>
+    {limit > 0 && limit < PAGE_QUANTITY_CAP && (
+      <span className="hidden max-lg:block max-lg:order-first text-sm font-bold text-amber-800">
+        {fill(t.product.onlyLeft, { count: limit })}
+      </span>
+    )}
+    {control}
+    {feedback.status}
+  </>;
 }
 
 /** Full-width variant for the product detail page. */
@@ -157,9 +166,9 @@ export function AddToCartButton({ product }: { product: Product }) {
   const fade = "absolute inset-0 flex items-center justify-center transition-opacity duration-200 ease-out motion-reduce:transition-none";
   const trashShown = inCart && quantity === 1;
   const control = (
-    <div data-in-cart={inCart} className="flex w-full flex-nowrap items-center gap-3">
+    <div data-in-cart={inCart} className="pdp-add-row flex w-full flex-nowrap items-center gap-3">
       <div
-        style={{ width: inCart ? "calc(100% - 8rem - 0.75rem)" : "9rem" }}
+        style={{ width: inCart ? "calc(100% - var(--pdp-btn, 8rem) - 0.75rem)" : "var(--pdp-stp, 9rem)" }}
         className={`flex h-14 shrink-0 items-center overflow-hidden rounded-full border border-brand-200 bg-brand-100 transition-[width] ${glide} focus-within:ring-2 focus-within:ring-brand-600`}
       >
         <button type="button"
@@ -171,7 +180,7 @@ export function AddToCartButton({ product }: { product: Product }) {
             feedback.change(event, quantity - 1, () => setQuantity(product.sku, quantity - 1));
             if (removing) window.setTimeout(() => document.getElementById(addId)?.focus({ preventScroll: true }), 0);
           }}
-          className="relative h-full w-14 shrink-0 text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
+          className="relative h-full w-14 shrink-0 max-lg:w-12 text-brand-700 transition-colors hover:bg-brand-200 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <span aria-hidden className={`${fade} ${trashShown ? "opacity-0" : "opacity-100"}`}><Icon name="minus" className="h-4 w-4" /></span>
           <span aria-hidden className={`${fade} ${trashShown ? "opacity-100" : "opacity-0"}`}><Icon name="trash" className="h-4 w-4" /></span>
@@ -211,7 +220,7 @@ export function AddToCartButton({ product }: { product: Product }) {
       </div>
       <button id={addId}
         type="button"
-        style={{ width: inCart ? "8rem" : "calc(100% - 9rem - 0.75rem)" }}
+        style={{ width: inCart ? "var(--pdp-btn, 8rem)" : "calc(100% - var(--pdp-stp, 9rem) - 0.75rem)" }}
         onClick={event => {
           if (inCart) { openCart(); return; }
           // A number still being typed counts: commit it before adding.
@@ -226,10 +235,10 @@ export function AddToCartButton({ product }: { product: Product }) {
         disabled={!hydrated || (!inCart && quantity >= limit)} aria-busy={!hydrated}
         className={`instant-action relative h-14 shrink-0 overflow-hidden rounded-full bg-slate-900 font-display text-base font-bold whitespace-nowrap text-white shadow-lg transition-[width,background-color,scale]! duration-[380ms]! ease-[cubic-bezier(0.32,0.72,0,1)]! motion-reduce:transition-none! hover:bg-brand-600`}
       >
-        <span aria-hidden={inCart} className={`${fade} gap-2 px-3 ${inCart ? "opacity-0" : "opacity-100"}`}>
-          <PendingContent pending={!hydrated}><Icon name="cart" className="h-5 w-5 shrink-0" />{t.product.addToCart}</PendingContent>
+        <span aria-hidden={inCart} className={`${fade} gap-2 px-3 pdp-label ${inCart ? "opacity-0" : "opacity-100"}`}>
+          <PendingContent pending={!hydrated}><Icon name="cart" className="h-5 w-5 shrink-0 max-lg:hidden" />{t.product.addToCart}</PendingContent>
         </span>
-        <span aria-hidden={!inCart} className={`${fade} px-3 ${inCart ? "opacity-100" : "opacity-0"}`}>{t.product.viewCart}</span>
+        <span aria-hidden={!inCart} className={`${fade} px-3 pdp-label ${inCart ? "opacity-100" : "opacity-0"}`}>{t.product.viewCart}</span>
       </button>
     </div>
   );
