@@ -68,7 +68,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
             {t.shop.breadcrumbHome}
           </Link>
           <Icon name="chevronRight" className="h-3 w-3" />
-          <Link href={shop} className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700">
+          <Link returnToShop href={shop} className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700">
             {t.shop.breadcrumbShop}
           </Link>
           {category && (

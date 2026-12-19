@@ -1,3 +1,4 @@
+import { ShopResults } from "@/components/shop/ShopReturn";
 import { getSiteContent } from "@/lib/site-content";
 import { SearchMeasured } from "@/lib/analytics/StorefrontEvents";
 import { searchLabel } from "@/lib/analytics/search";
@@ -109,7 +110,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
       </h2>
 
       {list.length > 0 ? (
-        <ProductGrid products={list} locale={locale} priorityCount={4} />
+        <ShopResults><ProductGrid products={list} locale={locale} priorityCount={4} /></ShopResults>
       ) : (
         <div className="flex flex-col items-center gap-4 rounded-3xl border border-dashed border-slate-200 px-6 py-16 text-center">
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-slate-600">
