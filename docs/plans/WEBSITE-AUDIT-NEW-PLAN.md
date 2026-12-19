@@ -98,7 +98,7 @@ Owner loves the patterns and colours; arrangement "still looks off".
 | OWNER-R5-A | Gentle 3D yaw (≈8–18°) on packs, varied compositions per slide (V, open V, one turned…), overlap reduced ~5–8 points (Kitchen ≈42%), realistic turned shading and shadows | Backend | ✅ merged (`722ccff`) — turned packs, varied compositions (incl. open V for Washroom), overlaps ~32–42%; Lead viewed laundry + kitchen |
 | OWNER-R5-B | Brighter Kitchen orange accent (AA); larger background patterns filling more empty space, still behind products only | QA | ✅ merged (`9342972`) — vivid Kitchen orange (min contrast 4.58:1), patterns 112%→132% desktop / 122% phone with soft fades; Lead viewed Kitchen slide |
 
-**Round 5 LIVE**: `dpl_2AoyjbJ9REGtrZohBtetmtJUGVS9`, commit `84fb78b`; tsc, eslint, 1,026 tests, build passed. Combined after-release check (SF-VERIFY-R5) running.
+**Round 5 LIVE**: `dpl_2AoyjbJ9REGtrZohBtetmtJUGVS9`, commit `84fb78b`; tsc, eslint, 1,026 tests, build passed. Combined after-release check SF-VERIFY-R5 ✅ PASS 40/40 (`cd77114`), Kitchen button 7.73:1, no collisions/cropping; Lead viewed the combined strip. Round 5 complete.
 
 ## Notes and decisions
 - **Title Case rule** (items 6, 11): the same rule as the admin (`src/lib/admin/page-title.ts`) — capitalise every word of a label in English and Kiswahili; keep units, acronyms and brand casing (5L, TSh, EcoPlus). Sentences, help text, messages and product content stay sentence case.
