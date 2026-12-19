@@ -28,7 +28,8 @@ export function HomeMotion({ children }: { children: ReactNode }) {
       const lineTop = line.getBoundingClientRect().top;
       const distance = Math.max(1, section.getBoundingClientRect().bottom - lineTop - VISIBLE_MARGIN);
       const raw = Math.min(1, Math.max(0, (height - VISIBLE_MARGIN - lineTop) / distance));
-      const progress = raw > 0.995 ? 1 : raw;
+      // Snap the first and last half-percent so sub-pixel scroll positions cannot show a sliver of fill early or leave the last step unlit.
+      const progress = raw > 0.995 ? 1 : raw < 0.005 ? 0 : raw;
       const position = progress * (steps.length - 1);
       steps.forEach((step, index) => {
         step.toggleAttribute("data-upcoming", position < index || progress === 0);

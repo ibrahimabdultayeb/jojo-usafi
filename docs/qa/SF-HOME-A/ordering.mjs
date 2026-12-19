@@ -43,22 +43,34 @@ for (const locale of mode === "frames" ? ["en", "sw"] : ["en", "sw"]) for (const
       const fills = lis.map((l) => +(l.style.getPropertyValue("--fill") || "1"));
       return { scrollY: Math.round(scrollY), trackTop: Math.round(track.top * 10) / 10, vh: innerHeight, progress: +(list.style.getPropertyValue("--order-progress") || "NaN"), upcoming: lis.filter((l) => l.hasAttribute("data-upcoming")).length, firstConnectorFill: fills[0], lastUpcoming: lis.at(-1).hasAttribute("data-upcoming"), closingTop: closing ? Math.round(closing.top) : null, sectionBottom: Math.round(document.querySelector("#how-ordering-works").getBoundingClientRect().bottom) };
     });
-    const at = async (y) => { await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), Math.max(0, Math.round(y))); await page.waitForTimeout(400); return read(); };
+    // Layout can shift after load (pinned sections size themselves), so every stop is placed by measuring the live position, never from a stale document offset.
+    const place = async (which, target) => {
+      for (let i = 0; i < 6; i++) {
+        const cur = await page.evaluate((w) => (w === "track" ? document.querySelector(".showroom-order-steps .showroom-step-line i") : document.querySelector("#how-ordering-works")).getBoundingClientRect()[w === "track" ? "top" : "bottom"], which);
+        const delta = cur - target;
+        if (Math.abs(delta) < 0.6) break;
+        await page.evaluate((dy) => window.scrollBy({ top: dy, behavior: "instant" }), delta);
+        await page.waitForTimeout(250);
+      }
+      await page.waitForTimeout(300);
+      return read();
+    };
     const vh = height;
     const painted = await page.evaluate(() => { const i = document.querySelector(".showroom-order-steps .showroom-step-line i"); const cs = getComputedStyle(i); return { h: cs.height, w: cs.width }; });
-    note(tag, "painted track measured (2px bar)", { painted, geo }, true);
-    // Track top exactly at the bottom edge (just entering) and a few px below it: nothing filled.
-    const below = await at(geo.trackTop - vh - 10);
-    const edge = await at(geo.trackTop - vh + 1);
-    const visible = await at(geo.trackTop - vh + 24);   // track fully on screen, 24 px above the bottom edge
-    note(tag, "first visible frame shows 0%", { below, edge, visible }, [below, edge, visible].every((s) => s.progress === 0 && s.upcoming === 5 && s.firstConnectorFill === 0));
-    const first = await at(geo.trackTop - vh + 24 + 80);
-    note(tag, "progress starts only after the track is visible", { trackTop: first.trackTop, progress: first.progress }, first.progress > 0 && first.trackTop < vh - 24);
-    if (locale === "en") { await at(geo.trackTop - vh + 24); await jpeg(page, `item29-${tag}-first-visible`); }
-    const quarter = await at(geo.trackTop - vh + 24 + 0.25 * (geo.sectionBottom - geo.trackTop - 24));
-    const half = await at(geo.trackTop - vh + 24 + 0.5 * (geo.sectionBottom - geo.trackTop - 24));
+    note(tag, "painted track measured (2px bar)", painted, true);
+    await place("track", vh + 400);
+    const below = await place("track", vh + 10);
+    const edge = await place("track", vh - 2);
+    const visible = await place("track", vh - 24);
+    note(tag, "first visible frame shows 0% (track just visible, nothing filled)", { below, edge, visible }, [below, edge, visible].every((s) => s.progress === 0 && s.upcoming === 5 && s.firstConnectorFill === 0));
+    if (locale === "en") await jpeg(page, `item29-${tag}-first-visible`);
+    const distance = visible.sectionBottom - visible.trackTop - 24;
+    const first = await place("track", vh - 24 - 0.05 * distance);
+    note(tag, "progress starts once the track is visible", { trackTop: first.trackTop, progress: first.progress }, first.progress > 0 && first.trackTop < vh - 24);
+    const quarter = await place("track", vh - 24 - 0.25 * distance);
+    const half = await place("track", vh - 24 - 0.5 * distance);
     note(tag, "rises monotonically", [first.progress, quarter.progress, half.progress], first.progress < quarter.progress && quarter.progress < half.progress);
-    const full = await at(geo.sectionBottom - vh);
+    const full = await place("section", vh);
     note(tag, "100% when the whole section is in view, blue band starts below", { scrollY: full.scrollY, trackTop: full.trackTop, progress: full.progress, upcoming: full.upcoming, lastUpcoming: full.lastUpcoming, sectionBottom: full.sectionBottom, closingTop: full.closingTop, vh: full.vh }, full.progress === 1 && full.upcoming === 0 && !full.lastUpcoming && full.sectionBottom <= vh + 1 && full.closingTop >= vh - 2);
     if (locale === "en") await jpeg(page, `item29-${tag}-fully-in-view`);
   } catch (error) { note(tag, "run", String(error).slice(0, 300), false); }
