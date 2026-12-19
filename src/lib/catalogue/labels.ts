@@ -29,7 +29,7 @@ const en = {
 };
 
 const sw: typeof en = {
-  bestSeller: "Inayouzwa zaidi",
+  bestSeller: "Inayouzwa Zaidi",
   featured: "Imechaguliwa",
 };
 

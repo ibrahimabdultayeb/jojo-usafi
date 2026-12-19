@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowSwap } from "@/components/ui/ArrowSwap";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
 import { orderCategories } from "@/lib/catalogue/category-order";
@@ -9,6 +10,8 @@ import Link from "@/components/ui/LoadingLink";
 import { SlideOver } from "@/components/ui/SlideOver";
 import { Icon } from "@/components/ui/Icon";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { Logo } from "./Logo";
+import type { SiteLogo } from "@/lib/site-logo";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { useLocale } from "@/lib/i18n/client";
@@ -18,12 +21,14 @@ import { useWhatsAppLink } from "@/lib/ContactContext";
 
 interface StaggeredMenuProps {
   categoryOrder: readonly string[] | null;
+  logo?: SiteLogo | null;
+  restoreLanguage?: boolean;
   open: boolean;
   onClose: () => void;
 }
 
 /** Floating layer: `z-60` — a modal surface, above the header and the dock. */
-export function StaggeredMenu({ open, onClose, categoryOrder }: StaggeredMenuProps) {
+export function StaggeredMenu({ open, onClose, categoryOrder, logo, restoreLanguage }: StaggeredMenuProps) {
   const { locale, t, path } = useLocale();
   const helpHref = useWhatsAppLink(t.support.orderHelpMessage);
 
@@ -43,8 +48,9 @@ export function StaggeredMenu({ open, onClose, categoryOrder }: StaggeredMenuPro
   ];
 
   return (
-    <SlideOver open={open} onClose={onClose} label={t.header.menuTitle} closeLabel={t.header.closeMenu}>
-      <div className="flex shrink-0 justify-end px-6 pt-3 sm:px-8">
+    <SlideOver restoreLanguage={restoreLanguage} open={open} onClose={onClose} label={t.header.menuTitle} closeLabel={t.header.closeMenu}>
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 px-6 pt-3 sm:px-8">
+        <Logo compact logo={logo} onClick={onClose} />
         <button
           type="button"
           onClick={onClose}
@@ -56,7 +62,7 @@ export function StaggeredMenu({ open, onClose, categoryOrder }: StaggeredMenuPro
         </button>
       </div>
 
-      <nav className="flex-1 overflow-y-auto overscroll-contain px-6 py-5 sm:px-8" aria-label={t.a11y.mainNav}>
+      <nav className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-6 py-5 sm:px-8" aria-label={t.a11y.mainNav}>
         <ul className="space-y-1">
           {nav.map((item, index) => (
             <li key={item.href}>
@@ -76,26 +82,28 @@ export function StaggeredMenu({ open, onClose, categoryOrder }: StaggeredMenuPro
           ))}
         </ul>
 
-        <p data-drawer-item className="mt-7 mb-2 border-t border-slate-200 pt-5 text-[11px] font-black tracking-widest text-brand-700 uppercase">
-          {t.header.shopByCategory}
-        </p>
-        <AnimatedList as="ul" navigation fade="self" className="grid max-h-[36dvh] grid-cols-2 gap-x-3 overflow-y-auto py-1">
-          {orderCategories(links, link => link.key, categoryOrder).map(item => (
-            <li key={item.key}>
-              <Link href={path("/shop") + "?" + item.query} onClick={onClose}
-                className="drawer-link rounded-lg px-1 hover:bg-blue-50 focus:bg-blue-50 focus-visible:-outline-offset-2 flex min-h-11 items-center gap-2 text-sm font-bold text-slate-800">
-                <span aria-hidden className="size-2 shrink-0 rounded-full bg-[#78c030]" />
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </AnimatedList>
+        <div className="mt-5 rounded-2xl bg-[#edf4ff] px-3 py-3 sm:px-4">
+          <p data-drawer-item className="mb-1 px-1 text-[11px] font-black tracking-widest text-brand-700 uppercase">
+            {t.header.shopByCategory}
+          </p>
+          <AnimatedList as="ul" stationary navigation fade="self" className="grid max-h-[36dvh] grid-cols-2 gap-x-1 sm:gap-x-3 overflow-x-hidden overflow-y-auto py-1">
+            {orderCategories(links, link => link.key, categoryOrder).map(item => (
+              <li key={item.key} className="min-w-0 [overflow-wrap:anywhere]">
+                <Link href={path("/shop") + "?" + item.query} onClick={onClose}
+                  className="group rounded-lg px-1 focus-visible:-outline-offset-2 flex min-h-11 items-center gap-2 text-sm font-bold text-slate-800">
+                  <ArrowSwap size={16} className="text-[#2b5fae]" />
+                  <span className="underline-offset-4 group-hover:underline group-focus-visible:underline">{item.label}</span>
+                </Link>
+              </li>
+            ))}
+          </AnimatedList>
+        </div>
 
-        <div data-drawer-item className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-slate-50 px-4 py-3">
-          <span className="text-[11px] font-black tracking-widest text-brand-700 uppercase">
+        <div data-drawer-item className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#234f94] px-4 py-3">
+          <span className="text-[11px] font-black tracking-widest text-white uppercase">
             {t.language.current}
           </span>
-          <LanguageSwitcher className="inline-flex bg-white" />
+          <LanguageSwitcher fromMenu className="inline-flex" />
         </div>
       </nav>
 

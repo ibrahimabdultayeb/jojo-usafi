@@ -23,16 +23,31 @@ import {
  * survives the switch.
  */
 
+const menuKey = "jojo-usafi.menu-locale";
+
+export function consumeMenuReturn() {
+  try {
+    const destination = sessionStorage.getItem(menuKey);
+    sessionStorage.removeItem(menuKey);
+    return destination === location.pathname + location.search;
+  } catch {
+    return false;
+  }
+}
+
 /** Remember the choice, then move to the same page in the chosen language. */
-export function switchLocale(locale: Locale, pathname: string) {
+export function switchLocale(locale: Locale, pathname: string, fromMenu = false) {
   try {
     window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
   } catch {
     // A blocked storage quota must never stop the shopper changing language.
   }
-  const search = window.location.search;
+  const destination = localePath(locale, stripLocale(pathname)) + window.location.search;
+  if (fromMenu) {
+    try { sessionStorage.setItem(menuKey, destination); } catch { /* Storage is optional. */ }
+  }
   // Each language has its own root layout, so this is a full navigation.
-  window.location.assign(`${localePath(locale, stripLocale(pathname))}${search}`);
+  window.location.assign(destination);
 }
 
 /**
@@ -44,10 +59,12 @@ export function switchLocale(locale: Locale, pathname: string) {
 export function LanguageSwitcher({
   className = "",
   anchor,
+  fromMenu = false,
 }: {
   className?: string;
   /** Names this control for the QA locale-stability comparison. */
   anchor?: string;
+  fromMenu?: boolean;
 }) {
   const { locale, t } = useLocale();
   const pathname = usePathname();
@@ -73,7 +90,7 @@ export function LanguageSwitcher({
             key={option}
             type="button"
             lang={option}
-            onClick={() => { if (!active && !changing) { setChanging(option); try { switchLocale(option, pathname); } catch { setChanging(null); } } }}
+            onClick={() => { if (!active && !changing) { setChanging(option); try { switchLocale(option, pathname, fromMenu); } catch { setChanging(null); } } }}
             disabled={Boolean(changing)}
             aria-busy={changing === option}
             aria-label={localeShortName[option]}

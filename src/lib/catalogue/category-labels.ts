@@ -38,19 +38,19 @@ import type { Locale } from "@/lib/i18n";
  */
 
 const en = {
-  "laundry-care": "Laundry care",
+  "laundry-care": "Laundry Care",
   "washroom-and-surface-care": "Washroom",
   housekeeping: "Housekeeping",
-  "personal-care": "Personal care",
-  "vehicle-care": "Vehicle care",
+  "personal-care": "Personal Care",
+  "vehicle-care": "Vehicle Care",
 };
 
 const sw: typeof en = {
   "laundry-care": "Kufulia",
   "washroom-and-surface-care": "Bafuni",
-  housekeeping: "Usafi wa nyumba",
+  housekeeping: "Usafi Wa Nyumba",
   "personal-care": "Kujitunza",
-  "vehicle-care": "Usafi wa magari",
+  "vehicle-care": "Usafi Wa Magari",
 };
 
 /**

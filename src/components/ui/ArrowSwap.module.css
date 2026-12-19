@@ -1,0 +1,19 @@
+.arrow {
+  display: block;
+  overflow: hidden;
+  flex: none;
+  pointer-events: none;
+}
+
+/* Distinct names restart the same forward travel on both edges. */
+@keyframes enter {
+  to { transform: translate(100%, -100%); }
+}
+@keyframes leave {
+  to { transform: translate(100%, -100%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(.group) .arrow > g { animation: leave 340ms ease-in-out; }
+  :global(.group:is(:hover, :focus-visible)) .arrow > g { animation-name: enter; }
+  :global([data-showroom-reduced]) .arrow > g { animation: none; }
+}
