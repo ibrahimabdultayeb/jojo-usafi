@@ -103,13 +103,9 @@ export function NeedCarousel({ children, intro, labels, locale }: {
       <div className="need-pin">
         <div className="need-layout">
           <div className="sr-only">{intro}</div>
-          <div className="need-heading">
-            <span>{copy.needs}</span>
-            <span aria-live="polite" aria-atomic="true">
-              <span className="sr-only">{position(active)} · {labels[active]}</span>
-              <span aria-hidden="true">{String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
-            </span>
-          </div>
+          <span className="sr-only" aria-live="polite" aria-atomic="true">
+            {position(active)} · {labels[active]}
+          </span>
           <div className="need-deck" ref={deck} onKeyDown={event => {
             if (event.altKey || event.ctrlKey || event.metaKey) return;
             if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
