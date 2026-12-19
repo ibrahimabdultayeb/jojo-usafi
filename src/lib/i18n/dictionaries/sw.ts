@@ -590,6 +590,16 @@ export const sw: Dictionary = {
   },
 
   shop: {
+    filters: "Chuja Na Panga",
+    closeFilters: "Funga Vichujio",
+    brand: "Chapa",
+    category: "Kategoria",
+    showMany: "Onyesha Bidhaa {count}",
+    showOne: "Onyesha Bidhaa {count}",
+    more: "Onyesha Zaidi (Zimebaki {count})",
+    top: "Rudi Juu",
+    added: "Imeongezwa Kwenye Kikapu",
+    view: "Angalia",
     breadcrumbHome: "Mwanzo",
     breadcrumbShop: "Bidhaa",
     allProducts: "Bidhaa Zote",

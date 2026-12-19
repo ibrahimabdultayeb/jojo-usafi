@@ -43,12 +43,14 @@ interface ProductGridProps {
   locale: Locale;
   /** How many cards to load eagerly — the ones likely above the fold. */
   priorityCount?: number;
+  shop?: boolean;
   variant?: keyof typeof VARIANTS;
 }
 
 export function ProductGrid({
   products,
   locale,
+  shop = false,
   priorityCount = 0,
   variant = "grid",
 }: ProductGridProps) {
@@ -56,7 +58,7 @@ export function ProductGrid({
     <AnimatedList
       data-qa="product-grid"
       data-qa-variant={variant}
-      className={`grid max-lg:auto-rows-fr grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6 xl:grid-cols-5 ${VARIANTS[variant]}`}
+      className={`grid max-lg:auto-rows-fr grid-cols-2 gap-3 sm:gap-4 ${shop ? "" : "md:grid-cols-3"} lg:grid-cols-4 lg:gap-6 xl:grid-cols-5 ${VARIANTS[variant]}`}
     >
       {products.map((product, i) => (
         <ProductCard

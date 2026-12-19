@@ -581,6 +581,16 @@ export const en = {
   },
 
   shop: {
+    filters: "Filter & Sort",
+    closeFilters: "Close Filters",
+    brand: "Brand",
+    category: "Category",
+    showMany: "Show {count} Products",
+    showOne: "Show {count} Product",
+    more: "Show More Products ({count} Left)",
+    top: "Back To Top",
+    added: "Added To Cart",
+    view: "View",
     breadcrumbHome: "Home",
     breadcrumbShop: "Shop",
     allProducts: "All Products",
