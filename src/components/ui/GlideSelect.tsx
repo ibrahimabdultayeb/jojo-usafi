@@ -3,6 +3,7 @@
 // Adapted from React Bits Glide Select by David Haz. See THIRD_PARTY_NOTICES.md.
 // Keeps the corner pop and gliding highlight; adds form validation, scrollable
 // options and a viewport-positioned portal so menus cannot be clipped by cards.
+import { AnimatedList } from "@/components/ui/AnimatedList";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "./Icon";
@@ -11,6 +12,7 @@ import "./GlideSelect.css";
 
 export interface GlideSelectOption { value: string; label: ReactNode; textValue?: string; disabled?: boolean; tag?: string }
 interface Props {
+  animateOptions?: boolean;
   options: GlideSelectOption[];
   value: string;
   onChange: (value: string) => void;
@@ -26,7 +28,7 @@ interface Props {
 }
 const textOf = (option: GlideSelectOption) => option.textValue ?? (typeof option.label === "string" ? option.label : option.value);
 
-export default function GlideSelect({ options, value, onChange, ariaLabel, id, name, required, disabled, busy, placeholder = "Select…", className = "", "aria-describedby": describedBy }: Props) {
+export default function GlideSelect({ animateOptions, options, value, onChange, ariaLabel, id, name, required, disabled, busy, placeholder = "Select…", className = "", "aria-describedby": describedBy }: Props) {
   const generatedId = useId();
   const triggerId = id ?? generatedId;
   const listId = `${triggerId}-options`;
@@ -170,6 +172,12 @@ export default function GlideSelect({ options, value, onChange, ariaLabel, id, n
     }
   }
 
+  const rows = phase !== "closed" && options.map((option, index) => <div key={option.value} id={`${listId}-${index}`} role="option" aria-selected={value === option.value} aria-disabled={option.disabled || undefined}
+    data-index={index} className="glide-select__option" onPointerMove={event => { if (event.pointerType !== "touch" && !option.disabled) setActive(index); }} onClick={() => pick(index)}>
+    <span className="glide-select__name">{option.label}</span>{option.tag && <span className="glide-select__tag">{option.tag}</span>}
+    <Icon name="check" className={`glide-select__check ${value === option.value ? "" : "invisible"}`}/>
+  </div>);
+
   return <div ref={root} className={`glide-select ${className}`} data-disabled={blocked || undefined}>
     <button ref={trigger} id={triggerId} type="button" role="combobox" aria-haspopup="listbox" aria-expanded={phase === "open"}
       aria-controls={phase !== "closed" ? listId : undefined} aria-activedescendant={phase === "open" && active >= 0 ? `${listId}-${active}` : undefined}
@@ -187,11 +195,7 @@ export default function GlideSelect({ options, value, onChange, ariaLabel, id, n
       <div ref={menu} className="glide-select__menu" data-state={phase} style={position} onPointerDown={event => { if (event.pointerType !== "touch") event.preventDefault(); }}>
         <div ref={list} id={listId} role="listbox" aria-label={ariaLabel} className="glide-select__list">
           <span className="glide-select__pill" aria-hidden="true"/>
-          {options.map((option, index) => <div key={option.value} id={`${listId}-${index}`} role="option" aria-selected={value === option.value} aria-disabled={option.disabled || undefined}
-            data-index={index} className="glide-select__option" onPointerMove={event => { if (event.pointerType !== "touch" && !option.disabled) setActive(index); }} onClick={() => pick(index)}>
-            <span className="glide-select__name">{option.label}</span>{option.tag && <span className="glide-select__tag">{option.tag}</span>}
-            <Icon name="check" className={`glide-select__check ${value === option.value ? "" : "invisible"}`}/>
-          </div>)}
+          {animateOptions ? <AnimatedList fade="parent">{rows}</AnimatedList> : rows}
         </div>
       </div>, document.body)}
   </div>;

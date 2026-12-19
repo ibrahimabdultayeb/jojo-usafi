@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatedList } from "@/components/ui/AnimatedList";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
 import { orderCategories } from "@/lib/catalogue/category-order";
 import { hasKitchenCollection } from "@/lib/catalogue/collections";
@@ -78,17 +79,17 @@ export function StaggeredMenu({ open, onClose, categoryOrder }: StaggeredMenuPro
         <p data-drawer-item className="mt-7 mb-2 border-t border-slate-200 pt-5 text-[11px] font-black tracking-widest text-brand-700 uppercase">
           {t.header.shopByCategory}
         </p>
-        <ul data-drawer-item className="grid grid-cols-2 gap-x-3">
+        <AnimatedList as="ul" navigation fade="self" data-drawer-item className="grid max-h-[36dvh] grid-cols-2 gap-x-3 overflow-y-auto py-1">
           {orderCategories(links, link => link.key, categoryOrder).map(item => (
             <li key={item.key}>
               <Link href={path("/shop") + "?" + item.query} onClick={onClose}
-                className="drawer-link flex min-h-11 items-center gap-2 text-sm font-bold text-slate-800">
+                className="drawer-link rounded-lg px-1 hover:bg-blue-50 focus:bg-blue-50 focus-visible:-outline-offset-2 flex min-h-11 items-center gap-2 text-sm font-bold text-slate-800">
                 <span aria-hidden className="size-2 shrink-0 rounded-full bg-[#78c030]" />
                 {item.label}
               </Link>
             </li>
           ))}
-        </ul>
+        </AnimatedList>
 
         <div data-drawer-item className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-slate-50 px-4 py-3">
           <span className="text-[11px] font-black tracking-widest text-brand-700 uppercase">

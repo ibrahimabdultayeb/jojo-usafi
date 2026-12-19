@@ -89,7 +89,7 @@ export function ShopControls({ categories, activeCategory, activeBrand, kitchen,
       />
     </div>
     <div data-qa-anchor="shop-sort" className="shop-sort relative grid w-full shrink-0 grid-cols-1 grid-rows-1 xl:w-auto">
-      <GlideSelect id="sort" ariaLabel={t.shop.sortLabel} value={optimisticSort} onChange={value => startSort(() => {
+      <GlideSelect animateOptions id="sort" ariaLabel={t.shop.sortLabel} value={optimisticSort} onChange={value => startSort(() => {
         setOptimisticSort(value);
         router.push(hrefWith("sort", value), { scroll: false });
       })}
