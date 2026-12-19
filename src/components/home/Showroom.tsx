@@ -151,12 +151,21 @@ export function ShopByNeed({ locale, categories, order, kitchenAvailable = true 
     .filter((tile) => tile.slug === null ? kitchenAvailable : !!tile.category);
   const visible = orderCategories(available, tile => tile.slug ?? "kitchen", order);
 
-  if (!visible.length) return null;
+  if (!visible.length) {
+    return (
+      <section className="showroom-needs" id="shop-by-need" aria-labelledby="showroom-needs-title">
+        <div className="showroom-wrap need-pin">
+          <h2 id="showroom-needs-title">{copy.needs}</h2>
+          <Link className="showroom-text-link" href={shop}>{copy.shopAll}<Icon name="arrowRight" /></Link>
+        </div>
+      </section>
+    );
+  }
   return (
     <NeedCarousel locale={locale} labels={visible.map(({ index }) => copy.categories[index][0])}
       intro={<>
         <ShowroomLabel>{copy.needs}</ShowroomLabel>
-        <h2 id="showroom-needs-title">{copy.needsTitle[0]}<br />{copy.needsTitle[1]}</h2>
+        <h2 id="showroom-needs-title">{copy.needsTitle[0]}{" "}<br />{copy.needsTitle[1]}</h2>
         <p>{copy.needsBody}</p>
       </>}>
       {visible.map(({ slug, theme, label, images, index, category }) => (
@@ -169,8 +178,10 @@ export function ShopByNeed({ locale, categories, order, kitchenAvailable = true 
             <span className="need-cta">{copy.categories[index][2]}<Icon name="arrowRight" /></span>
           </div>
           {useNeedPictures ? (
-            <Image className="need-picture" src={showroomAsset(`needs/${theme}`)} alt=""
-              width={1440} height={847} sizes="(max-width: 768px) 100vw, 720px" />
+            <picture className="need-picture">
+              <source media="(max-width: 639px)" srcSet={showroomAsset(`needs/${theme}-720`)} />
+              <Image src={showroomAsset(`needs/${theme}`)} alt="" width={1440} height={847} unoptimized />
+            </picture>
           ) : (
             <div className="need-art" aria-hidden="true">
               {images.map(image => (
