@@ -224,7 +224,6 @@
   z-index: 2;
   display: block;
   transform: translate(-50%, -100%);
-  transition: filter 180ms;
   isolation: isolate;
 }
 
@@ -244,30 +243,71 @@
 
 .showroom-stand-product img { width: 100%; height: 100%; object-fit: contain; }
 /* Invisible 44x44 minimum hit area for small cut-outs on phones (UX-06 F5); no visual change. */
-.showroom-stand-product::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+.showroom-stand-product::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(calc(100% + 12px), 44px); transform: translate(-50%, -50%); }
 .showroom-stand-multix { left: 62.5%; top: 64.15%; width: 7.83%; height: 37.6%; }
 .showroom-stand-ozone { left: 74.85%; top: 70.4%; width: 4.45%; height: 30.9%; }
 .showroom-stand-softi { left: 52.05%; top: 76.1%; width: 3.24%; height: 22.9%; }
-.showroom-stand-product:hover, .showroom-stand-product:focus-visible { filter: brightness(1.06) drop-shadow(0 0 10px rgb(255 255 255 / 54%)); }
+/* Opt in only to the transitions below. Global reduced-motion styles set a
+   nonzero duration even for elements with the default transition-property. */
+.showroom-stand-product, .showroom-stand-product * { transition-property: none; }
 .showroom-stand-cue {
+  --diameter: 36px;
   position: absolute;
-  top: 5%;
-  right: -17px;
+  right: 0;
+  bottom: calc(100% + 4px);
   display: flex;
   align-items: center;
-  gap: 4px;
-  min-height: 30px;
-  padding: 0 7px;
-  border-radius: 15px;
-  background: rgb(255 255 255 / 92%);
-  color: var(--showroom-blue);
-  box-shadow: 0 2px 7px rgb(12 42 92 / 20%);
+  width: max-content;
+  height: var(--diameter);
+  padding: 0 calc((var(--diameter) - 18px) / 2) 0 13px;
+  background: white;
+  color: #174983;
   white-space: nowrap;
+  /* Keep the arrow centred in the exposed end cap; the label never reflows. */
+  clip-path: inset(0 0 0 var(--cut, calc(100% - var(--diameter))) round 100px);
+  transform: translateX(var(--travel, 0px));
 }
-
-.showroom-stand-cue span { max-width: 0; overflow: hidden; font-size: 11px; font-weight: 800; }
-.showroom-stand-cue svg { width: 16px; height: 16px; }
-.showroom-stand-product:hover .showroom-stand-cue span, .showroom-stand-product:focus-visible .showroom-stand-cue span { max-width: 130px; padding-left: 3px; }
+.showroom-stand-cue span {
+  font-size: 12px;
+  font-weight: 800;
+  margin-right: 4px;
+  opacity: var(--shown, 0);
+}
+/* Make room between the headline and Multix as Softi opens. */
+.showroom-stand-softi { --room: 56px; }
+@media (max-width: 899px) {
+  .showroom-stand-softi { --room: 24px; }
+}
+@media (max-width: 639px) {
+  .showroom-stand-cue { --diameter: 30px; right: -6px; padding-left: 10px; }
+  .showroom-stand-cue span { font-size: 11px; }
+  .showroom-stand-ozone { --room: 42px; }
+}
+.showroom-stand-product:focus-visible {
+  --shown: 1;
+  --cut: 0%;
+  --travel: var(--room, 0px);
+  outline: 3px solid #123967;
+  outline-offset: 2px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 6px white;
+}
+@media (hover: hover) {
+  .showroom-stand-product:hover {
+    --shown: 1;
+    --cut: 0%;
+    --travel: var(--room, 0px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-showroom-reduced]) .showroom-stand-cue {
+    transition: clip-path 340ms ease-in-out, transform 340ms ease-in-out;
+  }
+  :root:not([data-showroom-reduced]) .showroom-stand-cue span { transition: opacity 340ms ease-in-out; }
+}
+@media (hover: none) {
+  .showroom-stand-product:not(:focus-visible) .showroom-stand-cue svg > g { animation: none; }
+}
 .showroom-bubble { position: absolute; width: 24px; aspect-ratio: 1; border-radius: 50%; animation: showroom-float 16s infinite ease-in-out; background: radial-gradient(circle at 30% 27%, rgb(255 255 255 / 45%), transparent 40%); box-shadow: inset 0 0 4px rgb(255 255 255 / 60%); }
 .showroom-bubble-one { top: 14%; left: 74%; width: 35px; }
 .showroom-bubble-two { top: 23%; left: 83%; width: 19px; animation-duration: 13s; }
@@ -484,7 +524,6 @@
 @media (min-width: 900px) and (max-width: 1199px) {
   .showroom-hero { min-height: 600px; }
   .showroom-canvas { top: 50%; bottom: auto; left: calc(50% - 40px); width: max(100cqw, 300cqh); transform: translate(-50%, -50%); }
-  .showroom-stand-ozone .showroom-stand-cue { right: 0; }
   .showroom-hero-copy { width: 40%; padding-block: 32px; }
   .showroom-hero h1 { font-size: 52px; }
   .showroom-hero-lede { font-size: 15px; }
@@ -531,8 +570,6 @@
   .showroom-button { padding-inline: 16px; font-size: 13px; min-height: 48px; }
   .showroom-text-link { font-size: 13px; }
   .showroom-stand-list a { min-height: 44px; }
-  .showroom-stand-cue span { display: none; }
-  .showroom-stand-cue { right: -12px; min-height: 24px; }
   .showroom-section-heading { align-items: start; flex-direction: column; }
   .showroom-shelf-nav { width: 100%; justify-content: space-between; }
   /* Keep mobile headings above cut-outs; brand copy and art share separate columns. */

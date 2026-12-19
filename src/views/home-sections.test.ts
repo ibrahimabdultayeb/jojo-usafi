@@ -60,6 +60,9 @@ describe("Shop by Need scroll stops", () => {
 
 const showroom = loadSource("src/components/home/Showroom.tsx", {
   ...common,
+  "@/components/ui/ArrowSwap": loadSource("src/components/ui/ArrowSwap.tsx", {
+    "./ArrowSwap.module.css": { default: { arrow: "arrow" } },
+  }),
   "./NeedCarousel": carousel,
   "./LogoLoop": { LogoLoop: () => React.createElement("section", { className: "showroom-brands" }) },
 });
