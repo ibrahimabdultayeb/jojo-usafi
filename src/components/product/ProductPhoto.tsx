@@ -22,6 +22,7 @@ interface ProductPhotoProps {
   /** Renders the first screenful of images eagerly instead of lazily. */
   priority?: boolean;
   className?: string;
+  soldOutLabel?: string;
 }
 
 /** Rendered width hints so the browser picks a sensible source. */
@@ -43,6 +44,7 @@ export function ProductPhoto({
   size = "card",
   priority = false,
   className = "",
+  soldOutLabel,
 }: ProductPhotoProps) {
   const image = product.image;
 
@@ -65,8 +67,13 @@ export function ProductPhoto({
         sizes={SIZES[size]}
         priority={priority}
         loading={priority ? undefined : "lazy"}
-        className={`h-full w-full object-contain ${PADDING[size]}`}
+        className={`h-full w-full object-contain ${PADDING[size]} ${soldOutLabel ? "saturate-50 brightness-95" : ""}`}
       />
+      {soldOutLabel && (
+        <span className={`absolute inset-x-0 bottom-0 bg-slate-950/90 py-2 text-center font-bold tracking-wide text-white ${size === "detail" ? "text-lg md:py-3" : "text-sm"}`}>
+          {soldOutLabel}
+        </span>
+      )}
     </div>
   );
 }

@@ -74,7 +74,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white">
-              <ProductPhoto product={product} alt={altFor(product)} size="detail" priority />
+              <ProductPhoto product={product} alt={altFor(product)} size="detail" soldOutLabel={product.inStock ? undefined : t.product.soldOut} priority />
             </div>
 
             {sizes.length > 1 && (
@@ -110,7 +110,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
               {product.badges.map((badge) => (
                 <span
                   key={badge.label}
-                  className="rounded-full bg-slate-900 px-2.5 py-1 text-[10px] font-black tracking-widest text-white uppercase"
+                  className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-black tracking-widest text-slate-700 uppercase"
                 >
                   {badgeLabel(badge, locale)}
                 </span>

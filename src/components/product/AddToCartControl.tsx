@@ -47,9 +47,9 @@ export function AddToCartControl({ product }: { product: Product }) {
 
   if (!product.inStock) {
     return (
-      <span className="ml-auto inline-flex h-11 shrink-0 items-center rounded-full bg-slate-100 px-4 text-xs font-bold text-slate-700">
+      <button type="button" disabled className="w-full cursor-not-allowed rounded-full bg-slate-200 font-bold text-slate-900 min-h-11 px-2 text-sm">
         {t.product.outOfStock}
-      </span>
+      </button>
     );
   }
 
@@ -101,9 +101,9 @@ export function AddToCartButton({ product }: { product: Product }) {
 
   if (!product.inStock) {
     return (
-      <div className="flex min-h-14 w-full items-center justify-center rounded-full bg-slate-100 px-6 font-display text-base font-bold text-slate-700">
+      <button type="button" disabled className="w-full cursor-not-allowed rounded-full bg-slate-200 font-bold text-slate-900 min-h-14 px-6 text-base">
         {t.product.outOfStock}
-      </div>
+      </button>
     );
   }
 
