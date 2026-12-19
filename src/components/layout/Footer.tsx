@@ -2,6 +2,8 @@ import { orderCategories } from "@/lib/catalogue/category-order";
 import { getSiteContent } from "@/lib/site-content";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
 import Link from "@/components/ui/LoadingLink";
+import { getContact } from "@/lib/contact";
+import { SocialLinks } from "./SocialLinks";
 import { Logo } from "./Logo";
 import { MotionPreference } from "./ShowroomMotion";
 import { showroomCopy } from "@/components/home/showroom-copy";
@@ -13,7 +15,7 @@ export async function Footer({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const copy = showroomCopy(locale);
   const { categories, brands, products } = await getCatalogue();
-  const content = await getSiteContent(locale);
+  const [content, contactInfo] = await Promise.all([getSiteContent(locale), getContact()]);
   const kitchen = hasKitchenCollection({ products, brands });
   const home = localePath(locale, "/");
   const shop = localePath(locale, "/shop");
@@ -56,6 +58,7 @@ export async function Footer({ locale }: { locale: Locale }) {
             <li><Link href={contact}>{t.footer.contactUs}</Link></li>
             <li><Link href={`${contact}#returns`}>{t.returns.title}</Link></li>
           </ul>
+          <SocialLinks links={contactInfo.socials} />
           <MotionPreference label={copy.reduceMotion} />
         </div>
       </div>
