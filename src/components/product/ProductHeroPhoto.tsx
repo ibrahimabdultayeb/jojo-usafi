@@ -61,7 +61,7 @@ export function ProductHeroPhoto({ image, alt, soldOutLabel, className = "" }: {
   }, [stack.length, newestLoaded]);
 
   const layer = "absolute inset-0 h-full w-full object-contain p-6 md:p-10";
-  const sizes = "(min-width: 1024px) 560px, 100vw";
+  const sizes = "(min-width: 1024px) 560px, (min-width: 640px) 46vw, 100vw";
   return (
     <div className={`relative aspect-square w-full overflow-hidden bg-white ${className}`}>
       {stack.length === 0 && <div aria-hidden className="absolute inset-0 bg-slate-100" />}

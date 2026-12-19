@@ -1,0 +1,84 @@
+320x568-en-multi: OK
+320x568-en-long: OK
+320x568-en-sold: OK
+320x568-en-single: OK
+320x458bar-en-multi: OK
+360x640-en-multi: OK
+360x640-en-long: OK
+360x640-en-sold: OK
+360x640-en-single: OK
+360x530bar-en-multi: OK
+375x667-en-multi: OK
+375x667-en-long: OK
+375x667-en-sold: OK
+375x667-en-single: OK
+375x557bar-en-multi: OK
+390x844-en-multi: OK
+390x844-en-long: OK
+390x844-en-sold: OK
+390x844-en-single: OK
+390x734bar-en-multi: OK
+412x915-en-multi: OK
+412x915-en-long: OK
+412x915-en-sold: OK
+412x915-en-single: OK
+412x805bar-en-multi: OK
+430x932-en-multi: OK
+430x932-en-long: OK
+430x932-en-sold: OK
+430x932-en-single: OK
+430x822bar-en-multi: OK
+844x390-en-multi: photo narrow 278
+844x390-en-long: photo narrow 278
+844x390-en-sold: photo narrow 278
+844x390-en-single: photo narrow 278
+768x1024-en-multi: photo narrow 344
+768x1024-en-long: photo narrow 344
+768x1024-en-sold: photo narrow 344
+768x1024-en-single: photo narrow 344
+820x1180-en-multi: photo narrow 370
+820x1180-en-long: photo narrow 370
+820x1180-en-sold: photo narrow 370
+820x1180-en-single: photo narrow 370
+320x568-sw-multi: OK
+320x568-sw-long: OK
+320x568-sw-sold: OK
+320x568-sw-single: OK
+320x458bar-sw-multi: OK
+360x640-sw-multi: OK
+360x640-sw-long: OK
+360x640-sw-sold: OK
+360x640-sw-single: OK
+360x530bar-sw-multi: OK
+375x667-sw-multi: OK
+375x667-sw-long: OK
+375x667-sw-sold: OK
+375x667-sw-single: OK
+375x557bar-sw-multi: OK
+390x844-sw-multi: OK
+390x844-sw-long: OK
+390x844-sw-sold: OK
+390x844-sw-single: OK
+390x734bar-sw-multi: OK
+412x915-sw-multi: OK
+412x915-sw-long: OK
+412x915-sw-sold: OK
+412x915-sw-single: OK
+412x805bar-sw-multi: OK
+430x932-sw-multi: OK
+430x932-sw-long: OK
+430x932-sw-sold: OK
+430x932-sw-single: OK
+430x822bar-sw-multi: OK
+844x390-sw-multi: photo narrow 278
+844x390-sw-long: photo narrow 278
+844x390-sw-sold: photo narrow 278
+844x390-sw-single: photo narrow 278
+768x1024-sw-multi: photo narrow 344
+768x1024-sw-long: photo narrow 344
+768x1024-sw-sold: photo narrow 344
+768x1024-sw-single: photo narrow 344
+820x1180-sw-multi: photo narrow 370
+820x1180-sw-long: photo narrow 370
+820x1180-sw-sold: photo narrow 370
+820x1180-sw-single: photo narrow 370
