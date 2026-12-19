@@ -2,7 +2,10 @@ import { adminTitle } from "@/lib/admin/page-title";
 import { Suspense, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import { can, type Role } from "@/lib/admin/permissions";
-import { actionsFor, metricsFor } from "@/lib/admin/dashboard-metrics";
+import type { Traffic } from "@/lib/admin/journey";
+import { journeyHref } from "@/lib/admin/journey";
+import { Definitions, JourneyTotals, TotalsRow } from "./overview/JourneySummary";
+import { actionsFor } from "@/lib/admin/dashboard-metrics";
 import { overviewHref, type OverviewRange } from "@/lib/admin/dashboard-range";
 import type { DashboardDay, DashboardSummary } from "@/lib/admin/dashboard";
 import { getDemoOrderCount } from "@/lib/admin/dashboard";
@@ -20,6 +23,7 @@ type OverviewData = {
   role: Role;
   locale: Locale;
   range: OverviewRange;
+  traffic: Promise<Traffic | null>;
   summary: Promise<DashboardSummary | null>;
   trends: Trends & { previous: Promise<DashboardDay[] | null> | null };
 };
@@ -48,9 +52,18 @@ async function DemoNotice({ role, locale, range }: Pick<OverviewData, "role" | "
   </p>;
 }
 
-async function LiveBands({ role, locale, range, summary: request, trends }: OverviewData) {
+async function TrafficCards({ traffic, ...props }: Pick<OverviewData,"traffic" | "range" | "locale" | "role"> & { retry: string }) {
+  return <JourneyTotals {...props} report={await traffic}/>;
+}
+
+async function OverviewDefinitions({ traffic, ...props }: Pick<OverviewData,"traffic" | "range" | "locale">) {
+  return <Definitions {...props} meta={await traffic}/>;
+}
+
+async function LiveBands({ role, locale, range, summary: request, trends, traffic }: OverviewData) {
   const t = getDictionary(locale).adminOverview;
   const summary = await request;
+  const web = getDictionary(locale).journey;
   const actions = summary?.now && actionsFor(role, summary.now);
   const period = new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB", {
     month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
@@ -75,15 +88,19 @@ async function LiveBands({ role, locale, range, summary: request, trends }: Over
     </section>
     <section aria-labelledby="dashboard-performance">
       <div className={styles.heading}>
-        <h2 id="dashboard-performance">{t.performance}</h2>
+        <h2 id="dashboard-performance">{web.glance}</h2>
+        <a href={journeyHref(range, locale)}>{web.title} →</a>
         <p>{label(range.start, range.end)}
           {range.compare && <span> {t.versus} {label(range.previousStart, range.previousEnd)}</span>}
         </p>
       </div>
-      <div className={styles.grid}>
-        {metricsFor(role).map(metric => <KpiCard key={metric} metric={metric}
-          {...{ summary, trends, t, range, locale, retry }}/>)}
-      </div>
+      <TotalsRow>
+        {finance && <KpiCard metric="revenue" {...{summary, trends, t, range, locale, retry}}/>}
+        <Suspense fallback={<div className={styles.placeholder} aria-busy="true"/>}>
+          <TrafficCards {...{traffic, range, locale, role, retry}}/>
+        </Suspense>
+      </TotalsRow>
+      <Suspense fallback={null}><OverviewDefinitions {...{range, locale, traffic}}/></Suspense>
       {empty && <p className={styles.note}>
         {finance && summary.current.revenue_collected === 0
           ? <>{t.noSales} <Link href="/admin/inventory">{t.stock} →</Link></> : t.noOrders}

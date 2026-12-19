@@ -29,7 +29,7 @@ it("keeps every navigation title ready for the current breadcrumb", () => {
 it.each(["en", "sw"] as const)("capitalises all localised page titles in %s", locale => {
   const t = getDictionary(locale);
   const { morning, afternoon, evening } = t.adminOverview;
-  for (const value of [morning, afternoon, evening, t.adminCosts.bulk, t.recovery.adminMissingTitle, t.meta.notFoundTitle]) {
+  for (const value of [morning, afternoon, evening, t.adminCosts.bulk, t.journey.title, t.recovery.adminMissingTitle, t.meta.notFoundTitle]) {
     expect(adminTitle(value)).not.toMatch(lowerInitial);
   }
   expect(adminTitle(morning)).toBe(locale === "sw" ? "Habari Za Asubuhi" : "Good Morning");

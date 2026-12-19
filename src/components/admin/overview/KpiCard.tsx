@@ -12,7 +12,7 @@ import styles from "./overview.module.css";
 
 export type Trends = {
   days: Promise<DashboardDay[] | null>;
-  completions: Promise<CompletionCounts | null>;
+  completions?: Promise<CompletionCounts | null>;
 };
 
 type ChartProps = {
@@ -21,7 +21,7 @@ type ChartProps = {
 
 async function Sparkline({ metric, trends, range, t, locale, retry }: ChartProps) {
   const [days, counts] = await Promise.all([trends.days, metric === "average" ? trends.completions : null]);
-  const points = metricSeries(metric, days, counts);
+  const points = metricSeries(metric, days, counts ?? null);
   if (!days || days.length !== range.days || !points) return <Retry href={retry} t={t} trend/>;
   const date = new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB",
     { day: "numeric", month: "short", timeZone: "UTC" });

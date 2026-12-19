@@ -49,7 +49,7 @@ export function DeltaChip({ href, value, previous, money, t }: {
   value: number; previous: number | null | undefined; money: boolean; t: Copy;
 }) {
   if (previous == null || !Number.isFinite(previous)) return <span className={styles.delta}>{t.noComparison}</span>;
-  const delta = deltaPercent(value, previous);
+  const delta = value === previous ? 0 : deltaPercent(value, previous);
   const direction = value > previous ? "up" : value < previous ? "down" : "flat";
   const before = money ? formatTsh(previous) : previous.toLocaleString("en-TZ");
   const change = formatDelta(delta, t.noBase);
@@ -69,7 +69,7 @@ export function BandsSkeleton({ finance }: { finance: boolean }) {
     </div>
     <div><div className={styles.heading}><b className={styles.placeholder}/></div>
       <div className={styles.grid}>
-        {Array.from({ length: finance ? 4 : 1 }, (_, i) =>
+        {Array.from({ length: finance ? 5 : 3 }, (_, i) =>
           <div key={i} className={`${styles.card} ${styles.kpi}`}>
             <div className={styles.placeholder}/>
             <div className={styles.placeholder} style={{ height: 44, width: "90%" }}/>
