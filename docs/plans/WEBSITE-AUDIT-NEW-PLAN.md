@@ -48,7 +48,7 @@
 | 24 | Shop by need: better colour scheme | SF-HOME-B | ✅ merged (blue, yellow, lavender, mint, pink) | ✅ two bilingual passes | ✅ PASS (SF-VERIFY) | |
 | 25 | Shop by need: five pictured cards, scroll-driven tilt carousel | SF-HOME-B + SF-ASSETS | ✅ merged (pictures + scroll-driven tilt, arrows, bars) | ✅ two bilingual passes; Lead viewed tilt frames | ✅ PASS (SF-VERIFY) | |
 | 26 | Featured products: pinned horizontal scroll | SF-HOME-A | ✅ merged | ✅ recheck PASS | ✅ PASS (SF-VERIFY) | |
-| 27 | Surfex: bigger video, expand, centred text, hold | SF-HOME-A | ⚠️ built for large screens only — rework queued | | ❌ FAIL: reduced-motion expand collapses to 120 px; small screens pending → fixes queued | |
+| 27 | Surfex: bigger video, expand, centred text, hold | SF-HOME-A | ✅ merged: pinned on every viewport (390–1920), touch scroll chains | ✅ worker recheck 8 viewports EN/SW | | ❌ FAIL (reduced-motion expand collapse) → fix running; then independent recheck | |
 | 28 | Remove "Three moments from an order" | SF-HOME-A | ✅ merged | ✅ recheck PASS | ✅ PASS (SF-VERIFY) | |
 | 29 | Ordering progress: start visible, finish earlier | SF-HOME-A | ✅ merged | ✅ recheck PASS | ❌ FAIL: 3.5% filled before track visible → fix queued | |
 | 30 | Remove "No account or card details needed…" | SF-HOME-A | ✅ merged | ✅ recheck PASS | ✅ PASS (SF-VERIFY) | |
