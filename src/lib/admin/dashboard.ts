@@ -59,6 +59,18 @@ async function read<T>(query: (db: Awaited<ReturnType<typeof getServerSupabase>>
   }
 }
 
+export async function getDemoOrderCount(role: Role) {
+  if (!can(role, "analytics.view")) return null;
+  try {
+    const db = await getServerSupabase();
+    const { count, error } = await db.from("orders")
+      .select("id", { count: "exact", head: true }).eq("channel", "demo");
+    return error ? null : count;
+  } catch {
+    return null;
+  }
+}
+
 export function getDashboardSummary({ from, to }: DashboardRange) {
   return read<DashboardSummary>(db => db.rpc("jojo_dashboard_summary", { p_from: from, p_to: to }));
 }

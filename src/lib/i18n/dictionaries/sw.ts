@@ -24,6 +24,7 @@ export const sw: Dictionary = {
     loading: "Inapakia…",
   },
   adminOverview: {
+    demoBanner: "Data ya majaribio imepakiwa - maagizo {count} ya majaribio. Ondoa data hii kabla ya uzinduzi.",
     sellers: {
       title: "Bidhaa zinazouzwa zaidi", rank: "Panga kwa", units: "Idadi", available: "Zilizopo", share: "Sehemu",
       more: "Onyesha 10 bora", less: "Onyesha 5 bora", cover: "Siku za akiba", daily: "Idadi iliyouzwa kila siku",

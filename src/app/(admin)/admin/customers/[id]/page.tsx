@@ -7,6 +7,7 @@ import { formatTsh, whenExactly, whenWords } from "@/lib/admin/format";
 import { Icon } from "@/components/ui/Icon";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { orderTotals, STAGE_LABEL, STAGE_TONE } from "@/lib/admin/model";
+import { DemoChip } from "@/components/admin/DemoChip";
 import { getAdminCustomer } from "@/lib/admin/orders";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
@@ -43,6 +44,7 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
   return (
     <AdminPage
       title={customer.name}
+      action={customer.isDemo && <DemoChip/>}
       subtitle={customer.phone}
       back={{ href: "/admin/customers", label: "All customers" }}
     >
@@ -116,6 +118,7 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-2">
                     <span className="font-display text-sm font-bold text-slate-900">{order.number}</span>
+                    {order.channel === "demo" && <DemoChip/>}
                     <Badge tone={STAGE_TONE[order.stage]}>{STAGE_LABEL[order.stage]}</Badge>
                   </span>
                   <span className="mt-0.5 block text-xs font-medium text-slate-500">

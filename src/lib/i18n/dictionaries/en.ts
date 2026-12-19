@@ -16,6 +16,7 @@ export const en = {
     loading: "Loading…",
   },
   adminOverview: {
+    demoBanner: "Demo data is loaded - {count} demo orders. Remove before launch.",
     sellers: {
       title: "Best sellers", rank: "Rank by", units: "Units", available: "Available", share: "Share",
       more: "Show top 10", less: "Show top 5", cover: "Days of cover", daily: "Daily units sold",
