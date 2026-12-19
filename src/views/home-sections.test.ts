@@ -135,6 +135,8 @@ describe.each(["en", "sw"] as const)("homepage contract %s", locale => {
 describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
   function controls() {
     return loadSource("src/components/shop/ShopControls.tsx", {
+      "./ShopSheet": { ShopSheet: () => null },
+      "./shop.css": {},
       "./shop-categories": { shopCategories },
       "@/lib/catalogue/category-labels": { categoryLabel },
   "@/lib/catalogue/category-order": { orderCategories },
@@ -178,7 +180,7 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
         "@/lib/analytics/search": { searchLabel: () => null },
         "@/lib/site-content": { getSiteContent: async () => resolveContent(null, locale) },
         ...common,
-        "@/components/product/ProductGrid": { ProductGrid: () => React.createElement("div", { "data-testid": "products" }) },
+        "@/components/shop/ShopGrid": { ShopGrid: () => React.createElement("div", { "data-testid": "products" }) },
         "@/components/shop/ShopControls": controls(),
         "@/components/shop/ShopReturn": { ShopResults: leaf("div") },
         "@/components/ui/Breadcrumbs": loadSource("src/components/ui/Breadcrumbs.tsx", {

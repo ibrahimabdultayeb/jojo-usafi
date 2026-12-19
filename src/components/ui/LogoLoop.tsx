@@ -136,6 +136,7 @@ interface Drag {
   x: number;
   y: number;
   active: boolean;
+  pauseOnTouch: boolean;
   samples: [number, number][];
   scale: number;
   anchor: number;
@@ -749,7 +750,7 @@ const createEngine = (
       if (Math.abs(st.scrollVel) > 1) busy = true;
       target += clamp(st.scrollVel * cfg.scrollBoost, -3000, 3000) * travel * cfg.dirSign;
     }
-    if (st.drag?.active) {
+    if (st.drag?.active || st.drag?.pauseOnTouch) {
       busy = true;
     } else if (st.seek) {
       st.seek.t = Math.min(1, st.seek.t + dt / st.seek.dur);
@@ -856,7 +857,9 @@ const createEngine = (
     if (!config.current.draggable || (e.pointerType === 'mouse' && e.button !== 0)) return;
     const [x, y] = local(e);
     if (e.pointerType !== 'touch') st.pointer = [x, y];
-    st.drag = { id: e.pointerId, x, y, active: false, samples: [], scale: dragScale(), anchor: 0, offset: 0 };
+    // Freeze travel during a phone press, before the drag threshold is reached.
+    const pauseOnTouch = e.pointerType === 'touch' && window.innerWidth < 1024;
+    st.drag = { id: e.pointerId, x, y, active: false, pauseOnTouch, samples: [], scale: dragScale(), anchor: 0, offset: 0 };
   };
 
   const onMove = (e: PointerEvent) => {

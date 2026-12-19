@@ -184,9 +184,9 @@
 .need-slide[aria-hidden=true] .need-card::before { opacity: 0; }
 
 /* Leave room for storefront support and the optional cart bar. */
-@media (max-width: 1023px) {
+@media (max-width: 1023.98px) {
   .jojo-storefront:has([data-qa="mobile-dock"]) .need-layout {
-    --dock: calc(81px + env(safe-area-inset-bottom));
+    --legacy-dock: 81px;
   }
 }
 
@@ -215,24 +215,31 @@
 
 /* Reserve the copy and navigation first. The remaining grid row sizes the art. */
 @media (max-width: 1023.98px) {
+  /* The mobile root already applies 78px plus the top inset to hash links. */
+  .showroom-home #shop-by-need {
+    scroll-margin-top: calc(var(--showroom-nav-height) - 78px - env(safe-area-inset-top));
+  }
   /* Offset the following shelf's negative margin so it cannot cover controls. */
   .showroom-needs:has(+ .showroom-shelf) { margin-bottom: 32px; }
   .need-layout {
     --edge: max(5vw, env(safe-area-inset-left), env(safe-area-inset-right));
     --space: clamp(8px, 2svh, 24px);
-    --bottom: calc(var(--space) + env(safe-area-inset-bottom) + var(--dock, 0px));
-    --rail: min(5vw, (100% - 320px) / 2);
+    --bottom: calc(var(--space) + var(--bottom-bar-h, var(--legacy-dock, 0px)) + env(safe-area-inset-bottom));
+    --rail: min(5vw, (100% - 324px) / 2);
     --art-limit: calc(100vw - 2 * var(--edge) - 16px);
   }
   .need-card {
-    height: calc(100svh - var(--showroom-nav-height));
-    height: calc(100dvh - var(--showroom-nav-height));
+    /* Keep the viewport minimum, but let long copy grow the deck. */
+    height: auto;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    /* At least 18px above raised arrows: 68 + 6 + 52 - 64 - 44. */
+    grid-template-rows: auto minmax(68px, 1fr);
     padding-block: calc(var(--space) + 4px) calc(var(--bottom) + 52px);
     row-gap: clamp(6px, 1.4svh, 16px);
   }
   .need-copy { padding: 0; }
+  /* Fade mobile copy without sliding the CTA into the controls. */
+  .showroom-needs[data-pin=true] [aria-hidden=true] .need-copy { transform: none; }
   .need-heading { gap: 8px; margin-bottom: clamp(6px, 1.3svh, 14px); letter-spacing: .01em; }
   .need-heading::before { width: clamp(16px, 6vw, 36px); }
   .need-heading > span:last-child { padding-left: 8px; white-space: nowrap; }
@@ -245,10 +252,10 @@
     left: var(--rail);
     bottom: var(--bottom);
     width: min(440px, calc(100% - 2 * var(--rail)));
-    gap: 6px;
+    gap: 8px;
   }
   .need-bars { margin-right: 0; }
-  .need-bars button { min-width: 44px; }
+  .need-bars button { min-width: 44px; min-height: 44px; padding-inline: 4px; }
   .need-controls > button { flex: 0 0 44px; }
   .need-picture .need-motif {
     inset: -7%;
@@ -267,7 +274,7 @@
 /* When seven 44px targets won't fit in one row, flank the picture with arrows. */
 @media (max-width: 349.98px) {
   .need-layout { --rail: 12px; --art-limit: calc(100vw - 105px); }
-  .need-controls > button { position: absolute; bottom: 88px; }
+  .need-controls > button { position: absolute; bottom: 64px; }
   .need-controls > button:last-child { right: 0; }
   .need-controls > button:not(:last-child) { left: 0; }
 }
@@ -277,7 +284,7 @@
     --art-limit: calc(100vw - 106px);
   }
   .jojo-storefront:has([data-qa="support-button"]) .need-bars { margin-right: 66px; }
-  .jojo-storefront:has([data-qa="support-button"]) .need-controls > button { position: absolute; bottom: 88px; }
+  .jojo-storefront:has([data-qa="support-button"]) .need-controls > button { position: absolute; bottom: 64px; }
   .jojo-storefront:has([data-qa="support-button"]) .need-controls > button:last-child { right: 0; }
   .jojo-storefront:has([data-qa="support-button"]) .need-controls > button:not(:last-child) { left: 0; }
 }
@@ -297,10 +304,10 @@
     grid-template-rows: minmax(0, 1fr);
     padding-block: var(--space) var(--bottom);
   }
-  .need-copy { padding-bottom: 50px; }
+  .need-copy { padding-bottom: 60px; }
   .need-picture { max-height: min(36vw, 100%); }
   .need-card h3 { font-size: clamp(22px, 7.4svh, 44px); }
-  .need-controls { left: var(--edge); width: clamp(320px, 45vw, 420px); }
+  .need-controls { left: var(--edge); width: clamp(324px, 45vw, 420px); }
   .need-heading { margin-bottom: 5px; }
   .need-category, .need-copy p { font-size: clamp(14px, 4svh, 18px); }
   .need-cta { margin-top: 7px; font-size: 14px; }

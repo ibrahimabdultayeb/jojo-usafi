@@ -466,6 +466,21 @@ export const sw: Dictionary = {
     notFoundTitle: "Ukurasa Haukupatikana",
   },
 
+  mobileNav: {
+    popular: "Utafutaji Maarufu",
+    recent: "Utafutaji Wa Hivi Karibuni",
+    clear: "Futa",
+    none: "Hakuna Matokeo Ya “{query}”",
+    one: "Ona Tokeo {count}",
+    all: "Ona Matokeo Yote {count}",
+    chat: "Ongea Kwa WhatsApp",
+    also: "Unaweza Pia Kuhitaji",
+    dismiss: "Funga Tangazo",
+    shop: "Duka",
+    search: "Tafuta",
+    cart: "Kikapu",
+    help: "Msaada",
+  },
   nav: {
     home: "Mwanzo",
     shop: "Bidhaa Zote",
@@ -590,6 +605,16 @@ export const sw: Dictionary = {
   },
 
   shop: {
+    filters: "Chuja Na Panga",
+    closeFilters: "Funga Vichujio",
+    brand: "Chapa",
+    category: "Kategoria",
+    showMany: "Onyesha Bidhaa {count}",
+    showOne: "Onyesha Bidhaa {count}",
+    more: "Onyesha Zaidi (Zimebaki {count})",
+    top: "Rudi Juu",
+    added: "Imeongezwa Kwenye Kikapu",
+    view: "Angalia",
     breadcrumbHome: "Mwanzo",
     breadcrumbShop: "Bidhaa",
     allProducts: "Bidhaa Zote",

@@ -87,3 +87,22 @@ Matched local English pages on `e802edf` and `e65263af`. The browser used reduce
 | `npm run build` | Passed with the local fixture |
 
 No hosted database, shared Docker database, Vault, push or deployment was used. Local listeners on port 3003 were stopped by process ID.
+
+## Short phones with a cart dock | 19 December 2026
+
+Reproduced the -1.25 px gap on merged baseline a134a394. Below 1024 px, need-carousel.css lowers the side arrows by 24 px and reserves at least 68 px for the picture row. Longer copy can grow the deck. Mobile copy fades in place so the CTA stays clear during transitions. Landscape copy has 60 px of bottom padding for the 44 px controls.
+
+Playwright Chromium on port 3003 used the local catalogue and an empty cart or one EP01-A02 in browser storage. Each size covered five active slides, EN and SW, normal and reduced motion, with dock visibility checked. After aligning the section below the header, the test measured from the CTA bottom to the highest of all seven control targets and checked the text, CTA, picture box and control bounds. All 160 cases passed without clipping.
+
+| Viewport | Minimum gap (CSS px) |
+| --- | ---: |
+| 320 x 458 | 22.75 |
+| 360 x 530 | 151.84 |
+| 375 x 557 | 175.69 |
+| 320 x 568 | 121.81 |
+
+The minimum occurred with the dock on Kitchen in both languages and on Washroom and Personal Care in SW, in both motion settings. [Kitchen screenshot](short-cart-sw.png) and [measurements](short-phone-gaps.csv) (i is the zero-based slide index, art is picture height in px).
+
+The first laptop comparison differed at two widths with inconsistent scroll alignment. Repeating both captures at the same offset after image decoding produced byte-identical section PNGs at 1280 x 800, 1440 x 900 and 1920 x 1080 (English, first slide, reduced motion). Browser emulation only. No physical-device or authenticated checkout test.
+
+Checks passed on this fix: npx tsc --noEmit, npx eslint src --quiet, npm run i18n:check (853 keys), npm test --silent (1,027 tests) and npm run build (436 pages, local Supabase).

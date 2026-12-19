@@ -9,7 +9,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { productName } from "@/lib/catalogue/format";
 import type { Catalogue, Product } from "@/lib/catalogue/types";
 import { formatPrice } from "@/lib/format";
-import { localePath, type Locale } from "@/lib/i18n";
+import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import type { SiteContent } from "@/lib/site-content";
 import { NeedMotif } from "./NeedMotif";
 import { NeedCarousel } from "./NeedCarousel";
@@ -47,13 +47,22 @@ export function ShowroomLabel({ children }: { children: string }) {
   return <p className="showroom-label">{children}</p>;
 }
 
-export function ShowroomHero({ locale, content, products }: {
+export function ShowroomHero({ locale, content, products, categories, kitchenAvailable }: {
+  categories: Catalogue["categories"];
+  kitchenAvailable: boolean;
   locale: Locale;
   content: SiteContent;
   products: Product[];
 }) {
   const copy = showroomCopy(locale);
   const shop = localePath(locale, "/shop");
+  const proof = getDictionary(locale).hero;
+  const links = categories
+    .filter(c => c.slug !== "vehicle-care" || products.some(p => p.categoryId === c.id))
+    .map(c => ({ key: c.slug, label: categoryLabel(c, locale), query: "category=" + c.slug }));
+  if (kitchenAvailable) {
+    links.push({ key: "kitchen", label: copy.categories[1][0], query: "need=kitchen" });
+  }
   const stands = showroomProducts.flatMap((item) => {
     const product = products.find((candidate) => candidate.sku === item.sku);
     return product ? [{ ...item, product }] : [];
@@ -105,6 +114,17 @@ export function ShowroomHero({ locale, content, products }: {
                 {copy.browseCategories}<Icon name="arrowUpRight" />
               </Link>
             </div>
+            <nav className="showroom-chips" aria-label={copy.browseCategories}>
+              <a href={content.sections.categories ? "#shop-by-need" : shop}>{copy.allCategories}</a>
+              {orderCategories(links, link => link.key, content.categoryOrder).map(link => (
+                <Link key={link.key} href={`${shop}?${link.query}`} prefetch={false}>{link.label}</Link>
+              ))}
+            </nav>
+            <ul className="showroom-proof">
+              <li>{proof.proofPay}</li>
+              <li>{proof.proofGenuine}</li>
+              <li>{proof.proofDelivered}</li>
+            </ul>
             {stands.length > 0 && (
               <div className="showroom-stand-list">
                 <div className="showroom-stand-label">{copy.onStand}</div>

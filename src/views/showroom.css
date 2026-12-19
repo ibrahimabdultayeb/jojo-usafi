@@ -819,8 +819,8 @@
 .showroom-step-text { display: contents; }
 
 @media (max-width: 1023.98px) {
-  /* The last thing on the page clears the phone bottom bar (contract: components/layout/bottom-bar.ts). */
-  .showroom-footer { padding-bottom: calc(var(--bottom-bar-h, 0px) + env(safe-area-inset-bottom, 0px)); }
+  /* Single page-end reserve: NAV's `.jojo-storefront` padding-bottom (mobile-navigation.css, shared contract in components/layout/bottom-bar.ts). The footer adds none, so the dock height + safe area is reserved once. */
+  .showroom-footer { padding-bottom: 0; }
 }
 
 @media (max-width: 639px) {
@@ -897,4 +897,81 @@
   }
   html:not([data-showroom-reduced]) .showroom-order-steps li[data-current] .showroom-step-text { opacity: 1; pointer-events: auto; }
   html:not([data-showroom-reduced]) .showroom-order-steps h3 { font-size: 18px; }
+}
+
+/* MOB-UX R1 HOME-A (from main): hero chips, trust row, Shop By Need dock space, logo pause. */
+.showroom-chips, .showroom-proof { display: none; }
+@media (max-width: 1023.98px) {
+  .showroom-hero .showroom-text-link { display: none; }
+  .showroom-hero .showroom-actions { margin-bottom: 8px; }
+  .showroom-hero-copy .showroom-chips {
+    display: flex;
+    grid-column: 1 / -1;
+    min-width: 0;
+    gap: 8px;
+    margin: 0;
+    padding: 4px var(--hero-gutter) 16px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--hero-gutter);
+    scrollbar-width: none;
+  }
+  .showroom-chips a {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    min-height: 44px;
+    padding-inline: 16px;
+    border: 1px solid #6986a3;
+    border-radius: 999px;
+    background: white;
+    color: #103665;
+    font-size: 14px;
+    font-weight: 700;
+    scroll-snap-align: start;
+    touch-action: manipulation;
+  }
+  .showroom-chips a:first-child { background: #103665; border-color: #103665; color: white; }
+  .showroom-chips a:active { background: #15549c; color: white; }
+  /* Avoid snapping a partially visible keyboard target back off the edge. */
+  .showroom-hero-copy .showroom-chips:has(:focus-visible) { scroll-snap-type: none; }
+  .showroom-chips a:focus-visible { scroll-margin-inline: 8px; outline: 2px solid #103665; outline-offset: 2px; }
+  .showroom-hero-copy .showroom-proof {
+    display: grid;
+    order: 1;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 16px 4px;
+    background: #103665;
+    color: white;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 700;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .showroom-proof li { align-content: center; padding-inline: 4px; overflow-wrap: anywhere; }
+  .showroom-proof li + li { border-left: 1px solid #ffffff66; }
+}
+@media (max-width: 699.98px) {
+  .showroom-hero-copy .showroom-label { margin-top: clamp(8px, 4svh - 16px, 22px); }
+  .showroom-hero .showroom-button { width: 100%; }
+}
+@media (max-width: 699.98px) and (max-height: 520px) {
+  .showroom-hero h1 { font-size: 28px; line-height: 1.08; margin-top: 8px; }
+  .showroom-hero h1 br:first-of-type { display: none; }
+  .showroom-hero-lede { margin-top: 8px; font-size: 14px; line-height: 20px; }
+  .showroom-hero .showroom-actions { margin-block: 12px 4px; }
+}
+@media (min-width: 700px) and (max-width: 1023.98px) and (max-height: 500px) {
+  .showroom-hero .showroom-actions {
+    grid-area: 1 / 2 / 3;
+    align-self: end;
+    margin: 0 var(--hero-gutter) 8px 16px;
+  }
+  .showroom-hero .showroom-button { width: 100%; }
+  .showroom-hero-copy .showroom-chips { grid-area: 3 / 2; padding-left: 16px; scroll-padding-left: 16px; }
+  .showroom-hero-lede { margin-bottom: 16px; }
+  .showroom-stand-list { grid-area: auto / 1 / auto / -1; margin: 16px var(--hero-gutter); }
 }
