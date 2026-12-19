@@ -2,7 +2,7 @@
 
 import { shopCategories } from "./shop-categories";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useOptimistic, useTransition } from "react";
+import { useCallback, useEffect, useOptimistic, useState, useTransition } from "react";
 import GlideSelect from "@/components/ui/GlideSelect";
 import { FilterTabs } from "@/components/ui/FilterTabs";
 import { StableText, WidthReserver } from "@/components/ui/StableText";
@@ -29,6 +29,30 @@ export function ShopControls({ categories, activeCategory, activeBrand, brandNam
   const router = useRouter();
   const [sorting, startSort] = useTransition();
   const [filtering, startFilter] = useTransition();
+  // The router can finish before the first paint. Keep visual feedback local
+  // so a fast response never delays results or prevents another selection.
+  const [feedback, setFeedback] = useState<{ value: string; elapsed: boolean } | null>(null);
+  const restoring = !!feedback?.elapsed && !filtering;
+  useEffect(() => {
+    if (!feedback) return;
+    if (restoring) {
+      const timer = window.setTimeout(() => setFeedback(null), 120);
+      return () => window.clearTimeout(timer);
+    }
+    if (feedback.elapsed) return; // Still waiting for the request.
+    let timer: number;
+    const frame = requestAnimationFrame(() => {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        document.documentElement.hasAttribute("data-showroom-reduced");
+      // Allow the 120ms entry fade, then a full second at full opacity.
+      timer = window.setTimeout(() => setFeedback({ ...feedback, elapsed: true }), reduced ? 1000 : 1120);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
+  }, [feedback, restoring]);
+
   const active = kitchen ? "need:kitchen" : activeCategory ? `category:${activeCategory}` : "all";
   const [optimisticFilter, setOptimisticFilter] = useOptimistic(active);
   const [optimisticSort, setOptimisticSort] = useOptimistic(activeSort);
@@ -69,6 +93,7 @@ export function ShopControls({ categories, activeCategory, activeBrand, brandNam
   ];
 
   function selectFilter(value: string) {
+    setFeedback({ value, elapsed: false });
     startFilter(() => {
       setOptimisticFilter(value);
       const [key, slug] = value.split(":");
@@ -93,7 +118,8 @@ export function ShopControls({ categories, activeCategory, activeBrand, brandNam
           </Link>
         </p>
       )}
-      <FilterTabs className="shop-filter-tabs" label={t.shop.filterAll} value={optimisticFilter} busy={filtering} locked={sorting} items={filters}
+      <FilterTabs className="shop-filter-tabs" label={t.shop.filterAll} value={optimisticFilter} loadingValue={feedback?.value} restoring={restoring}
+        locked={sorting} items={filters}
         onChange={selectFilter}
         onReselect={value => {
           if (value === "all" && params.has("q")) selectFilter(value);
