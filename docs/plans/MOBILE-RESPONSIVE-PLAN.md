@@ -28,7 +28,7 @@
 | MOB-HOME-A | Hero, brand logos, Shop By Need (full-screen slides) | QA | sent |
 | MOB-HOME-B | Curated Shelf, Surfex, How Ordering Works, closing band, footer | SEO Researcher | sent |
 | MOB-NAV | Header, side menu, search, cart drawer, announcement bar, WhatsApp/support button, mobile dock, language picker | Frontend | ✅ merged (`ddc3a21`) — desktop 0 changed pixels in 15 views |
-| MOB-SHOP | Shop page, filters/categories, sort, product cards, breadcrumbs, empty/loading states | Accessibility & Performance | sent |
+| MOB-SHOP | Shop page, filters/categories, sort, product cards, breadcrumbs, empty/loading states | Accessibility & Performance | ✅ merged (`0509fc5`) — desktop 0 changed pixels in 15 views |
 | MOB-PDP | Product page (photo, sizes, quantity/add to cart, delivery card, dropdowns, related products) | Design Critic | sent |
 | MOB-FLOW | Cart page, checkout, order received, track order, contact, 404/error pages | Content & Localisation | sent |
 | MOB-VERIFY | Independent re-audit and final ratings of every page on the combined build | Backend | after the six above |
@@ -45,6 +45,15 @@
 | WhatsApp/support button | 8 | 10 | |
 | Mobile dock | 7 | 10 | |
 | Language picker | 5 | 10 | |
+| Shop — breadcrumbs | 9 | 10 | |
+| Shop — title / intro | 10 | 10 | |
+| Shop — category filters | 9 | 10 | |
+| Shop — brand chip / sort | 10 | 10 | |
+| Shop — product grid and cards | 6 | 10 | |
+| Shop — add to cart on cards | 7 | 10 | |
+| Shop — results count | 9 | 10 | |
+| Shop — loading / empty | 9 | 10 | |
+| Shop — Back keeps scroll position | 10 | 10 | |
 
 *Scores are the worst result across all tested phones/tablets (incl. browser-bar and landscape), EN + SW, normal + reduced motion.*
 
