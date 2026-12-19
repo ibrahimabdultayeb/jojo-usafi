@@ -1,12 +1,21 @@
 # SF-VERIFY · Combined storefront
 
-**27 PASS · 3 FAIL** across the 30 Owner items. Items 20, 27 and 29 need attention. The 1440×1200 Surfex result determines item 27. Its smaller sizes remain **pending rework** and are excluded from the count.
+**28 PASS · 2 FAIL** across the 30 Owner items. Items 27 and 29 need attention. The 1440×1200 Surfex result determines item 27. Its smaller sizes remain **pending rework** and are excluded from the count.
 
 Source was the Owner's read-only "Jojo Usafi User Website Audit — New.txt" in Documents/Skydive. The short excerpts below follow the original numbering. Tested the combined setup branch at a4856ff4bf4abbe67dcfc3af6fe2920f2edb5c17 with label-only commits c652cdc and 8db2112.
 
+## Item 20 recheck · PASS
+
+I reran the original Laundry Care, Kitchen and Washroom sequence in EN and SW at 390×844 and 1440×900 on combined commit 8f73a663e69ac87815c2071a2f8a587884ac3f14, including 46d93ae. A fresh npm run build and Next production server used local Docker on port 54321. Chromium ran at local speed without request delays. Server PID 70232 stopped after testing. The other 29 item results carry forward.
+
+The loader and its animated copy reached opacity 1 while both labels reached 0. The spinner stayed within the clicked button. Full-opacity samples spanned 967–1,018 ms with normal fades and 988–1,016 ms with reduced motion and instantaneous swaps. No width change, stray sort indicator, stuck loader or console error occurred. The category URL changed in 34–62 ms for single clicks. No request outlasted the minimum interval, so the longer-request path remains unobserved.
+
+Eight additional Laundry Care → Kitchen pairs were 150–169 ms apart. Only one category held a loader per frame. Kitchen won in the URL and selected button, then both labels returned. The [recheck results](item20-recheck.json) supersede the original fast-click failures in assertions.json. The [original trial](fast-en390x844.json) is retained for comparison.
+
+Frame logs named recheck20-*.json record elapsed ms, selected index, loader indices, sort indicator count, outside indicator count, query and one array per tested button. Each array records width, label and loader opacity, their overlay equivalents and spinner containment. A null loader means it was absent. Times use the first and last consecutive fully opaque frames.
+
 ## Where the experience falls short
 
-- **20 · Category loader.** At normal speed, 10 of 12 clicks never showed the indicator. The other two peaked below 17% opacity. In English at 390, Laundry Care had two pending frames. The label stayed at opacity 1 and the indicator stayed at 0 in both the button and its animated copy. The Owner asks for a visible replacement for about a second and immediate restoration on completion. The result depends on latency. With a one-second response delay the transition worked and the width stayed fixed.
 - **27 · Surfex.** With reduced motion and the section fully on screen, Expand Video shrank 1280×720 to 1425×120 in both languages. The stage itself collapsed from 1114.8 to 120 px. The video was playing at 1.44 s. Closing restored 1280×720. The Owner wants the enlarged video to cover the original section. Compare [before](repeat-en1440x1200r-before.jpg) and [after](repeat-en1440x1200r-after.jpg).
 - **29 · Ordering progress.** At 1440×900, scrollY 7349, the line wrapper began at y=891.34 but the painted 2 px track began at 900.34. Progress was already 3.53%. At scrollY 7350 the first visible fraction had 3.93% progress. The wrapper starts 9 px above the painted track. Both languages showed the early start at 768, 1440×800 and 1440×900. At 390 the vertical track starts at the wrapper edge. All sizes reached 100% by the blue band.
 
@@ -35,7 +44,7 @@ Every row covers English and Kiswahili. **B** covers 390×844 and 1440×900. **S
 |17|Restore the previous scroll position|B M · open 16th card, Back|[shop-en390x844-before.jpg](shop-en390x844-before.jpg) [shop-en390x844-back.jpg](shop-en390x844-back.jpg) [shop-sw1440x900.json](shop-sw1440x900.json)|PASS|Returned to y=3057 at 390 and y=1705 at 1440. Card top unchanged.|
 |18|Remove … animation from normal buttons|B plus 768 and 1920 · inspect star tracks|[final-en390x844.json](final-en390x844.json) [final-sw1440x900.json](final-sw1440x900.json)|PASS|Only the hero shopping CTA retains StarBorder.|
 |19|Rectangular outline … when closing the cart|B M · empty and populated|[film-en1440x900-close.jpg](film-en1440x900-close.jpg) [cart-sw390x844.json](cart-sw390x844.json) [nav-en1440x900.json](nav-en1440x900.json)|PASS|No outline style or shadow on Close during exit.|
-|20|For about a second, replace the label|B M · fast and delayed category clicks|[fast-en390x844.json](fast-en390x844.json) [fast-sw1440x900.json](fast-sw1440x900.json) [slow-en1440x900.json](slow-en1440x900.json) [film-en1440x900-load.jpg](film-en1440x900-load.jpg)|FAIL|Fast clicks never fully replaced the label. Delayed loader lasted 1012–1034 ms, inside the clicked category only. Kitchen stayed 87.953 px, Jikoni 75.141 px.|
+|20|For about a second, replace the label|B M · independent real-speed recheck of 46d93ae|[All trials](item20-recheck.json) [EN frames](recheck20-en1440x900.json) [SW phone](recheck20-sw390x844-full.jpg) [Reduced](recheck20-sw1440x900r.json)|PASS|12/12 normal clicks and 12/12 reduced clicks. Full opacity 967–1,018 ms. Width unchanged, labels restored and sort clear. Latest selection won 8/8 rapid switches.|
 |21|Larger … links, not buttons|B M · inspect and hover breadcrumb|[shop-en1440x900.json](shop-en1440x900.json) [shop-sw390x844.json](shop-sw390x844.json)|PASS|15 px vs former 12 px. Real anchors, zero buttons. Slate to blue.|
 |22|Replace the old Multix can|B · verify decoded asset and Git blob|[final-en1440x900-home.jpg](final-en1440x900-home.jpg) [nav-en390x844.json](nav-en390x844.json)|PASS|737 px source. Git blob e5c8052a0de492f54d2e87ca74beb8240201374d matches approved v5 cutout commit ee00b61.|
 |23|Circular at rest … smoothly grow out|B M · all three cues, enter and leave|[edge-en1440x900.json](edge-en1440x900.json) [film-en1440x900-enter.jpg](film-en1440x900-enter.jpg) [film-en1440x900-leave.jpg](film-en1440x900-leave.jpg)|PASS|30/36 px exposed circle. Centres within 0.5 px. Localised text fades in. Both arrow sweeps move forward.|
@@ -69,4 +78,4 @@ The first build supplied the interaction matrix. The second build supplied the f
 
 **Reading the evidence.** Film and strip JPEGs read left to right, then top to bottom. JSON frame pairs contain elapsed milliseconds and measured values. In fast trials the fields are button width, then label and indicator opacities for the original and overlay. Null means no indicator. Edge start rows give scrollY, wrapper top, painted track top, progress, section top and bottom, and whether the last step is upcoming. Repeat rows give scrollY, video readiness, playback time, then stage, video and toggle rectangles as x, y, width and height. All JPEGs are below 150,000 bytes.
 
-Next, recheck items 20 and 29 after correction and item 27 after the responsive rework, including reduced motion at 1440×1200.
+Next, recheck item 29 after correction and item 27 after the responsive rework, including reduced motion at 1440×1200.

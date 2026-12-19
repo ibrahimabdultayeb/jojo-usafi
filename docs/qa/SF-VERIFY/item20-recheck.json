@@ -1,0 +1,329 @@
+{
+  "build": "8f73a663e69ac87815c2071a2f8a587884ac3f14",
+  "fix": "46d93ae",
+  "artificialDelay": false,
+  "pass": true,
+  "errors": [],
+  "rows": [
+    {
+      "file": "recheck20-en1440x900.json",
+      "category": "Laundry Care",
+      "double": false,
+      "gap": null,
+      "fullMs": 1000,
+      "width": 125.203125,
+      "resultAfterClickMs": 56,
+      "failed": []
+    },
+    {
+      "file": "recheck20-en1440x900.json",
+      "category": "Kitchen",
+      "double": false,
+      "gap": null,
+      "fullMs": 1002,
+      "width": 87.953125,
+      "resultAfterClickMs": 51,
+      "failed": []
+    },
+    {
+      "file": "recheck20-en1440x900.json",
+      "category": "Washroom",
+      "double": false,
+      "gap": null,
+      "fullMs": 1000,
+      "width": 108.21875,
+      "resultAfterClickMs": 40,
+      "failed": []
+    },
+    {
+      "file": "recheck20-en1440x900.json",
+      "category": "Kitchen",
+      "double": true,
+      "gap": 166,
+      "fullMs": 1017,
+      "width": 87.953125,
+      "resultAfterClickMs": 47,
+      "failed": []
+    },
+    {
+      "file": "recheck20-en1440x900r.json",
+      "category": "Laundry Care",
+      "double": false,
+      "gap": null,
+      "fullMs": 1016,
+      "width": 125.203125,
+      "resultAfterClickMs": 47,
+      "failed": []
+    },
+    {
+      "file": "recheck20-en1440x900r.json",
+      "category": "Kitchen",
+      "double": false,
+      "gap": null,
+      "fullMs": 988,
+      "width": 87.953125,
+      "resultAfterClickMs": 41,
+      "failed": []
+    },
+    {
+      "file": "recheck20-en1440x900r.json",
+      "category": "Washroom",
+      "double": false,
+      "gap": null,
+      "fullMs": 994,
+      "width": 108.21875,
+      "resultAfterClickMs": 36,
+      "failed": []
+    },
+    {
+      "file": "recheck20-en1440x900r.json",
+      "category": "Kitchen",
+      "double": true,
+      "gap": 169,
+      "fullMs": 986,
+      "width": 87.953125,
+      "resultAfterClickMs": 41,
+      "failed": []
+    },
+    {
+      "file": "recheck20-en390x844.json",
+      "category": "Laundry Care",
+      "double": false,
+      "gap": null,
+      "fullMs": 984,
+      "width": 125.203125,
+      "resultAfterClickMs": 46,
+      "failed": []
+    },
+    {
+      "file": "recheck20-en390x844.json",
+      "category": "Kitchen",
+      "double": false,
+      "gap": null,
+      "fullMs": 1016,
+      "width": 87.953125,
+      "resultAfterClickMs": 47,
+      "failed": []
+    },
+    {
+      "file": "recheck20-en390x844.json",
+      "category": "Washroom",
+      "double": false,
+      "gap": null,
+      "fullMs": 1003,
+      "width": 108.21875,
+      "resultAfterClickMs": 41,
+      "failed": []
+    },
+    {
+      "file": "recheck20-en390x844.json",
+      "category": "Kitchen",
+      "double": true,
+      "gap": 169,
+      "fullMs": 982,
+      "width": 87.953125,
+      "resultAfterClickMs": 45,
+      "failed": []
+    },
+    {
+      "file": "recheck20-en390x844r.json",
+      "category": "Laundry Care",
+      "double": false,
+      "gap": null,
+      "fullMs": 1001,
+      "width": 125.203125,
+      "resultAfterClickMs": 42,
+      "failed": []
+    },
+    {
+      "file": "recheck20-en390x844r.json",
+      "category": "Kitchen",
+      "double": false,
+      "gap": null,
+      "fullMs": 993,
+      "width": 87.953125,
+      "resultAfterClickMs": 36,
+      "failed": []
+    },
+    {
+      "file": "recheck20-en390x844r.json",
+      "category": "Washroom",
+      "double": false,
+      "gap": null,
+      "fullMs": 991,
+      "width": 108.21875,
+      "resultAfterClickMs": 39,
+      "failed": []
+    },
+    {
+      "file": "recheck20-en390x844r.json",
+      "category": "Kitchen",
+      "double": true,
+      "gap": 150,
+      "fullMs": 988,
+      "width": 87.953125,
+      "resultAfterClickMs": 42,
+      "failed": []
+    },
+    {
+      "file": "recheck20-sw1440x900.json",
+      "category": "Kufulia",
+      "double": false,
+      "gap": null,
+      "fullMs": 967,
+      "width": 82.71875,
+      "resultAfterClickMs": 42,
+      "failed": []
+    },
+    {
+      "file": "recheck20-sw1440x900.json",
+      "category": "Jikoni",
+      "double": false,
+      "gap": null,
+      "fullMs": 999,
+      "width": 75.140625,
+      "resultAfterClickMs": 35,
+      "failed": []
+    },
+    {
+      "file": "recheck20-sw1440x900.json",
+      "category": "Bafuni",
+      "double": false,
+      "gap": null,
+      "fullMs": 998,
+      "width": 79.25,
+      "resultAfterClickMs": 46,
+      "failed": []
+    },
+    {
+      "file": "recheck20-sw1440x900.json",
+      "category": "Jikoni",
+      "double": true,
+      "gap": 166,
+      "fullMs": 1001,
+      "width": 75.140625,
+      "resultAfterClickMs": 36,
+      "failed": []
+    },
+    {
+      "file": "recheck20-sw1440x900r.json",
+      "category": "Kufulia",
+      "double": false,
+      "gap": null,
+      "fullMs": 1000,
+      "width": 82.71875,
+      "resultAfterClickMs": 41,
+      "failed": []
+    },
+    {
+      "file": "recheck20-sw1440x900r.json",
+      "category": "Jikoni",
+      "double": false,
+      "gap": null,
+      "fullMs": 990,
+      "width": 75.140625,
+      "resultAfterClickMs": 41,
+      "failed": []
+    },
+    {
+      "file": "recheck20-sw1440x900r.json",
+      "category": "Bafuni",
+      "double": false,
+      "gap": null,
+      "fullMs": 993,
+      "width": 79.25,
+      "resultAfterClickMs": 36,
+      "failed": []
+    },
+    {
+      "file": "recheck20-sw1440x900r.json",
+      "category": "Jikoni",
+      "double": true,
+      "gap": 150,
+      "fullMs": 1001,
+      "width": 75.140625,
+      "resultAfterClickMs": 57,
+      "failed": []
+    },
+    {
+      "file": "recheck20-sw390x844.json",
+      "category": "Kufulia",
+      "double": false,
+      "gap": null,
+      "fullMs": 984,
+      "width": 82.71875,
+      "resultAfterClickMs": 43,
+      "failed": []
+    },
+    {
+      "file": "recheck20-sw390x844.json",
+      "category": "Jikoni",
+      "double": false,
+      "gap": null,
+      "fullMs": 1018,
+      "width": 75.140625,
+      "resultAfterClickMs": 41,
+      "failed": []
+    },
+    {
+      "file": "recheck20-sw390x844.json",
+      "category": "Bafuni",
+      "double": false,
+      "gap": null,
+      "fullMs": 1000,
+      "width": 79.25,
+      "resultAfterClickMs": 47,
+      "failed": []
+    },
+    {
+      "file": "recheck20-sw390x844.json",
+      "category": "Jikoni",
+      "double": true,
+      "gap": 169,
+      "fullMs": 1001,
+      "width": 75.140625,
+      "resultAfterClickMs": 37,
+      "failed": []
+    },
+    {
+      "file": "recheck20-sw390x844r.json",
+      "category": "Kufulia",
+      "double": false,
+      "gap": null,
+      "fullMs": 1000,
+      "width": 82.71875,
+      "resultAfterClickMs": 44,
+      "failed": []
+    },
+    {
+      "file": "recheck20-sw390x844r.json",
+      "category": "Jikoni",
+      "double": false,
+      "gap": null,
+      "fullMs": 997,
+      "width": 75.140625,
+      "resultAfterClickMs": 62,
+      "failed": []
+    },
+    {
+      "file": "recheck20-sw390x844r.json",
+      "category": "Bafuni",
+      "double": false,
+      "gap": null,
+      "fullMs": 994,
+      "width": 79.25,
+      "resultAfterClickMs": 34,
+      "failed": []
+    },
+    {
+      "file": "recheck20-sw390x844r.json",
+      "category": "Jikoni",
+      "double": true,
+      "gap": 152,
+      "fullMs": 995,
+      "width": 75.140625,
+      "resultAfterClickMs": 33,
+      "failed": []
+    }
+  ]
+}
