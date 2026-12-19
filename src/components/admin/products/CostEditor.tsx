@@ -53,7 +53,7 @@ export function CostEditor({ sku, selling, history, locale, embedded = false }: 
             <dd className="text-lg font-bold tabular-nums">{value}</dd>
           </div>)}
       </dl>
-      <form className={`mt-4 grid items-end gap-4 ${embedded ? "" : "md:grid-cols-[1fr_1.6fr_auto]"}`}
+      <form className={`mt-4 grid items-end gap-4 ${embedded ? "sm:grid-cols-2" : "md:grid-cols-[1fr_1.6fr_auto]"}`}
         onSubmit={event => { event.preventDefault(); save(); }}>
         <Field label={t.next}>
           <input className={inputClass} inputMode="numeric" required disabled={busy}
@@ -64,7 +64,7 @@ export function CostEditor({ sku, selling, history, locale, embedded = false }: 
           <input className={inputClass} value={note} disabled={busy}
             onChange={event => { setNote(event.target.value); setResult(undefined); }} />
         </Field>
-        <Button type="submit" busy={busy} disabled={cost === null || cost === current}>{t.save}</Button>
+        <Button type="submit" busy={busy} className={embedded ? "sm:col-span-2" : ""} disabled={cost === null || cost === current}>{t.save}</Button>
       </form>
       <p role="status" className="mt-2 text-sm text-(--admin-secondary)">
         {result ? t[result] : !input ? t.hint : cost === null ? t.invalid :
