@@ -1,3 +1,4 @@
+import { complements } from "./complements";
 import { unstable_cache } from "next/cache";
 import { getPublicSupabase, publicStorageUrl } from "@/lib/supabase/public";
 import type { Brand, Catalogue, Category, Product, ProductBadge, Tone } from "./types";
@@ -215,17 +216,7 @@ export async function getFamilySizes(familyId: string): Promise<Product[]> {
 
 /** Other products a shopper is likely to add alongside this one. */
 export async function getRelatedProducts(product: Product, limit = 4): Promise<Product[]> {
-  const products = await getProducts();
-  const sameCategory = products.filter(
-    (p) => p.categoryId === product.categoryId && p.familyId !== product.familyId,
-  );
-  const seenFamilies = new Set<string>();
-  const unique = sameCategory.filter((p) => {
-    if (seenFamilies.has(p.familyId)) return false;
-    seenFamilies.add(p.familyId);
-    return true;
-  });
-  return unique.slice(0, limit);
+  return complements(product, await getCatalogue(), limit);
 }
 
 /** The master's BEST SELLER column, one pack size per family so the row varies. */

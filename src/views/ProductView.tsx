@@ -211,15 +211,8 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
 
       {related.length > 0 && (
         <section className="shell pt-4 pb-14 md:pb-20">
-          <SectionHeading
-            title={t.product.goesWith}
-            action={
-              category
-                ? { label: t.product.viewAll, href: `${shop}?category=${category.slug}` }
-                : undefined
-            }
-          />
-          <ProductGrid products={related} locale={locale} variant="rail" />
+          <SectionHeading title={t.product.goesWith} action={{ label: t.product.viewAll, href: shop }} />
+          <ProductGrid products={related} locale={locale} variant="grid" />
         </section>
       )}
     </>
