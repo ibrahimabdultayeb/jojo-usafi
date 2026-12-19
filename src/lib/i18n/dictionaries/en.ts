@@ -841,15 +841,15 @@ export const en = {
   notFound: {
   "title": "We couldn’t find that page",
   "body": "The link may have changed. Let’s help you find what you need.",
-  "cta": "Back to the shop"
+  "cta": "Back To The Shop"
 },
   recovery: {
   "pause": "A brief pause",
   "title": "This page couldn’t load",
   "body": "Please try again, or return home to continue shopping.",
-  "retry": "Try again",
-  "home": "Back home",
-  "contact": "Need a hand? Contact us",
+  "retry": "Try Again",
+  "home": "Back Home",
+  "contact": "Need A Hand? Contact Us",
   "browse": "Find your way to the right shelf",
   "adminTitle": "We couldn’t load this page",
   "adminBody": "Try again to load the latest workspace information.",

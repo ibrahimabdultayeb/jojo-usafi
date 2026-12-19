@@ -34,15 +34,15 @@ describe("category labels", () => {
     expect(Object.keys(CATEGORY_LABELS.en).sort()).toEqual(snapshot.categories.map((c) => c.slug).sort());
   });
 
-  it("uses one canonical English spelling, sentence case, short washroom name", () => {
+  it("uses one canonical English spelling, Title Case, short washroom name", () => {
     expect(CATEGORY_LABELS.en).toEqual({
-      "laundry-care": "Laundry care",
+      "laundry-care": "Laundry Care",
       "washroom-and-surface-care": "Washroom",
       housekeeping: "Housekeeping",
-      "personal-care": "Personal care",
-      "vehicle-care": "Vehicle care",
+      "personal-care": "Personal Care",
+      "vehicle-care": "Vehicle Care",
     });
-    expect(categoryLabel(category("laundry-care"), "en")).toBe("Laundry care");
+    expect(categoryLabel(category("laundry-care"), "en")).toBe("Laundry Care");
     expect(categoryLabel(category("washroom-and-surface-care"), "en")).toBe("Washroom");
   });
 
@@ -55,7 +55,7 @@ describe("category labels", () => {
       expect(label.trim()).toBe(label);
       expect(label).not.toBe("");
     }
-    expect(categoryLabel(category("vehicle-care"), "sw")).toBe("Usafi wa magari");
+    expect(categoryLabel(category("vehicle-care"), "sw")).toBe("Usafi Wa Magari");
   });
 
   it("matches the footer and homepage tile words, so one category has one name per language", () => {

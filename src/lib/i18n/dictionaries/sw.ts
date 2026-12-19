@@ -853,15 +853,15 @@ export const sw: Dictionary = {
   notFound: {
   "title": "Ukurasa haukupatikana",
   "body": "Huenda kiungo kimebadilika. Tukusaidie kupata unachohitaji.",
-  "cta": "Rudi dukani"
+  "cta": "Rudi Dukani"
 },
   recovery: {
   "pause": "Subiri kidogo",
   "title": "Ukurasa haujapakia",
   "body": "Jaribu tena, au rudi mwanzo kuendelea kununua.",
-  "retry": "Jaribu tena",
-  "home": "Rudi mwanzo",
-  "contact": "Unahitaji msaada? Wasiliana nasi",
+  "retry": "Jaribu Tena",
+  "home": "Rudi Mwanzo",
+  "contact": "Unahitaji Msaada? Wasiliana Nasi",
   "browse": "Tafuta bidhaa unazohitaji",
   "adminTitle": "Ukurasa haujapakia",
   "adminBody": "Jaribu tena kupakia taarifa za sasa.",
