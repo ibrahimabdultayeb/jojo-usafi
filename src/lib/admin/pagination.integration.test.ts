@@ -2,6 +2,7 @@ import { expect, it, vi } from "vitest";
 import { getAdminCustomers } from "./orders";
 import { getReports } from "./reports";
 import { getServerSupabase } from "@/lib/supabase/server";
+vi.mock("./authorize", () => ({ authorize: async () => ({ ok: true, staff: { role: "owner" } }) }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase/server", () => ({ getServerSupabase: vi.fn() }));
 it("keeps customer and report totals beyond the API cap", async () => {

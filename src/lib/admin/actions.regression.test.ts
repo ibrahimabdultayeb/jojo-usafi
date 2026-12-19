@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { saveProductAction, saveZoneAction, advanceOrderAction, addStockAction, countStockAction } from "./actions";
+import { nextOrderAction } from "./model";
 import { authorize } from "./authorize";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { getServiceRoleSupabase } from "@/lib/supabase/admin";
@@ -55,6 +56,25 @@ describe("ADM-01 honest write results", () => {
     vi.mocked(authorize).mockResolvedValue({ok:false,message:"Denied"} as never);
     expect((await saveProductAction("p",patch, "2026-12-10T10:00:00Z")).ok).toBe(false);
     expect(getServerSupabase).not.toHaveBeenCalled();
+    expect(getServiceRoleSupabase).not.toHaveBeenCalled();
+  });
+  it("offers a retry only for a held reservation and sends the exact failure key", async () => {
+    const next = nextOrderAction({ stage: "delivery_failed", stockReservationReleased: false });
+    expect(next).toEqual({ label: "Send out again", becomes: "out_for_delivery" });
+    expect(nextOrderAction({ stage: "delivery_failed", stockReservationReleased: true })).toBeUndefined();
+    const rpc = vi.fn().mockResolvedValue({ data: { order_number: "FIXTURE", already: false }, error: null });
+    vi.mocked(getServiceRoleSupabase).mockReturnValue({ rpc } as never);
+    const key = "2026-12-18T08:02:03.456789+00:00";
+    expect((await advanceOrderAction("order", next!.becomes, key)).ok).toBe(true);
+    expect(authorize).toHaveBeenCalledWith("orders.advance");
+    expect(rpc).toHaveBeenCalledWith("jojo_dispatch_order", {
+      p_actor_admin_id: "staff", p_order_id: "order", p_failed_at: key,
+    });
+    expect(revalidatePath).toHaveBeenCalledWith("/admin/orders/order");
+  });
+  it("denies dispatch without authorization before calling the service role", async () => {
+    vi.mocked(authorize).mockResolvedValue({ ok: false, reason: "not_staff", message: "Denied" });
+    expect((await advanceOrderAction("order", "out_for_delivery")).ok).toBe(false);
     expect(getServiceRoleSupabase).not.toHaveBeenCalled();
   });
   it("invalidates catalogue and all admin consumers after a lifecycle change", async () => {

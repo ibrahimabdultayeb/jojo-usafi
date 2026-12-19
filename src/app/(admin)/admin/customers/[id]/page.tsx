@@ -68,9 +68,9 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
         </a>
       </div>
 
-      <div className="mb-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+      <div className={`mb-5 grid grid-cols-2 gap-2.5 ${customer.spendTzs !== undefined ? "sm:grid-cols-3" : ""}`}>
         <StatTile label="Orders" value={String(customer.orders)} />
-        <StatTile label="Total spent" value={formatTsh(customer.spendTzs)} />
+        {customer.spendTzs !== undefined && <StatTile label="Total spent" value={formatTsh(customer.spendTzs)} />}
         <StatTile label="Last order" value={whenWords(customer.lastOrder)} />
       </div>
 

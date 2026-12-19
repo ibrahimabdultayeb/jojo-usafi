@@ -46,12 +46,12 @@ export default async function AdminCustomersPage() {
                   {whenWords(customer.lastOrder).toLowerCase()}
                 </span>
               </span>
-              <span className="shrink-0 text-right">
+              {customer.spendTzs !== undefined && <span className="admin-customer-spend shrink-0 text-right">
                 <span className="block text-sm font-semibold text-slate-900 tabular-nums">
                   {formatTsh(customer.spendTzs)}
                 </span>
                 <span className="block text-[13px] font-medium text-slate-400">spent</span>
-              </span>
+              </span>}
               <Icon name="chevronRight" className="h-4 w-4 shrink-0 text-slate-300" />
             </Link>
           ),

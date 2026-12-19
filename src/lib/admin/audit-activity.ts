@@ -29,6 +29,8 @@ export async function getRecentAuditActivity() {
   const db = await getServerSupabase();
   const { data, error } = await allRows((from, to) => db.from("audit_events")
     .select("id, action, entity_table, entity_id, entity_key, actor_label, occurred_at, changed_fields, before_data, after_data", { count: "exact" })
+    // The combined feed already includes the dispatch from order_events.
+    .neq("action", "order.delivery_retry")
     .order("occurred_at", { ascending: false }).order("id").range(from, to), 50);
   if (error || !data) throw new Error("Could not load audit activity. Please reload.");
 

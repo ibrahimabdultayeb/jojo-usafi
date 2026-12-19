@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useTransition, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { useToolbarCopy } from "../toolbar/useAdminList";
 import { AdminNotice } from "../AdminState";
 import { useRouter } from "next/navigation";
 import { Button, Field, PrimaryAction, Sheet, useSheetPresence, inputClass } from "@/components/admin/ui";
@@ -20,7 +21,7 @@ import { AmendSheet, type AmendableProduct } from "@/components/admin/orders/Ame
 import {
   CANCELLATION_REASONS,
   DELIVERY_FAILURE_REASONS,
-  NEXT_ACTION,
+  nextOrderAction,
   orderTotals,
   type AdminOrder,
   type OrderStage,
@@ -59,6 +60,7 @@ export function OrderActions({
   sidebar?: ReactNode;
 }) {
   const router = useRouter();
+  const delivery = useToolbarCopy().adminDelivery;
   const [pending, startTransition] = useTransition();
   const inFlight = useRef(false);
   const [workingKey, setWorkingKey] = useState("");
@@ -83,7 +85,7 @@ export function OrderActions({
   // is exactly the disagreement these operations exist to prevent.
   const stage: OrderStage = order.stage;
   const writtenOff = stage === "delivery_failed" && order.stockReservationReleased;
-  const next = writtenOff ? undefined : NEXT_ACTION[stage];
+  const next = nextOrderAction(order);
   const mayCancel = stage !== "completed" && stage !== "cancelled" && stage !== "out_for_delivery";
   const mayFailDelivery = stage === "out_for_delivery";
   const mayAmend = AMENDABLE.includes(stage) && can(role, "orders.advance");
@@ -118,7 +120,8 @@ export function OrderActions({
       setPayOpen(true);
       return;
     }
-    run(() => advanceOrderAction(order.id, next.becomes));
+    const retryAt = stage === "delivery_failed" ? order.failedAt : undefined;
+    run(() => advanceOrderAction(order.id, next.becomes, retryAt ?? undefined));
   }
 
   return (
@@ -127,11 +130,11 @@ export function OrderActions({
         <div className="admin-stack">
           {next && can(role, "orders.advance") && <section className="admin-card admin-next-step">
             <p className="admin-eyebrow">NEXT STEP</p>
-            <div><p>{stage === "new" || stage === "awaiting_confirmation" ? "Contact the customer and confirm the items, address and total before proceeding." : stage === "confirmed" ? "Pick the items and check the quantities before packing the order." : stage === "preparing" ? "Check the packed items and delivery address, then hand the order to the rider." : "Confirm delivery and record the payment actually collected."}</p>
-            <PrimaryAction busy={pending && workingKey === "advance"} onClick={advance} disabled={pending}>{next.label}</PrimaryAction></div>
+            <div><p>{stage === "delivery_failed" ? delivery.next : stage === "new" || stage === "awaiting_confirmation" ? "Contact the customer and confirm the items, address and total before proceeding." : stage === "confirmed" ? "Pick the items and check the quantities before packing the order." : stage === "preparing" ? "Check the packed items and delivery address, then hand the order to the rider." : "Confirm delivery and record the payment actually collected."}</p>
+            <PrimaryAction busy={pending && workingKey === "advance"} onClick={advance} disabled={pending}>{stage === "delivery_failed" ? delivery.retry : next.label}</PrimaryAction></div>
             {error && !payOpen && !amendOpen && !cancelOpen && !failedOpen && <div className="mt-4"><AdminNotice>{error}</AdminNotice></div>}
           </section>}
-          {writtenOff && <p className="admin-exception">The items were written off. Cancel this order before arranging a replacement.</p>}
+          {writtenOff && <p className="admin-exception">{delivery.lostNext}</p>}
           {details}
         </div>
         <div className="admin-stack">
@@ -149,6 +152,7 @@ export function OrderActions({
 
       {cancelPresent && <CancelSheet
         open={cancelOpen}
+        explanation={writtenOff ? delivery.cancelLost : delivery.cancelHeld}
         pending={pending}
         error={error}
         onClose={() => setCancelOpen(false)}
@@ -204,6 +208,7 @@ export function OrderActions({
 /* -------------------------------------------------------------- sheets */
 
 function CancelSheet({
+  explanation,
   open,
   onClose,
   onConfirm,
@@ -214,6 +219,7 @@ function CancelSheet({
   pending: boolean;
   error: string | null;
   onClose: () => void;
+  explanation: string;
   onConfirm: (reason: string) => void;
 }) {
   const [reason, setReason] = useState("");
@@ -223,8 +229,7 @@ function CancelSheet({
   return (
     <Sheet open={open} onClose={onClose} busy={pending} error={error} title="Cancel this order">
       <p className="mb-4 text-sm font-medium text-slate-600">
-        The customer will not receive this order, and the stock goes back on the shelf. Tell us why,
-        so the shop can see the pattern later.
+        {explanation}
       </p>
 
       <div className="mb-4 grid gap-2">
@@ -291,6 +296,7 @@ function DeliveryFailedSheet({
   onConfirm: (reason: string, returned: boolean) => void;
 }) {
   const [reason, setReason] = useState("");
+  const delivery = useToolbarCopy().adminDelivery;
   const [returned, setReturned] = useState<boolean | null>(null);
 
   return (
@@ -322,7 +328,7 @@ function DeliveryFailedSheet({
       <div className="mb-4 rounded-2xl border-2 border-amber-200 bg-amber-50 p-4">
         <p className="text-sm font-black text-amber-900">Were the items returned to the shop?</p>
         <p className="mt-1 text-xs font-medium text-amber-800">
-          This decides whether the stock goes back on the shelf.
+          {delivery.choose}
         </p>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <button
@@ -333,8 +339,8 @@ function DeliveryFailedSheet({
               returned === true ? "border-brand-600 bg-brand-600 text-white" : "border-slate-300 bg-white text-slate-800"
             }`}
           >
-            Yes, we have them
-            <span className="mt-0.5 block text-[11px] font-semibold opacity-80">Stock goes back</span>
+            {delivery.returned}
+            <span className="mt-0.5 block text-[11px] font-semibold opacity-80">{delivery.reserved}</span>
           </button>
           <button
             type="button"
@@ -344,8 +350,8 @@ function DeliveryFailedSheet({
               returned === false ? "border-rose-600 bg-rose-600 text-white" : "border-slate-300 bg-white text-slate-800"
             }`}
           >
-            No, they are gone
-            <span className="mt-0.5 block text-[11px] font-semibold opacity-80">Stock written off</span>
+            {delivery.lost}
+            <span className="mt-0.5 block text-[11px] font-semibold opacity-80">{delivery.writeOff}</span>
           </button>
         </div>
       </div>

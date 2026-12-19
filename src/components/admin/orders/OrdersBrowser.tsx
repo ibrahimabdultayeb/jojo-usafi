@@ -12,7 +12,7 @@ import { Badge, Button, Card, EmptyState } from "@/components/admin/ui";
 import { formatTsh, whenExactly } from "@/lib/admin/format";
 import { formatPhoneE164 } from "@/lib/domain/phone";
 
-import { orderTotals, NEXT_ACTION, STAGE_LABEL, STAGE_TONE, type AdminOrder, type OrderStage } from "@/lib/admin/model";
+import { orderTotals, nextOrderAction, STAGE_LABEL, STAGE_TONE, type AdminOrder, type OrderStage } from "@/lib/admin/model";
 
 function OrderCustomer({ order }: { order: AdminOrder }) {
   return <div className="admin-order-customer">
@@ -22,7 +22,9 @@ function OrderCustomer({ order }: { order: AdminOrder }) {
 }
 
 function OrderButton({ order }: { order: AdminOrder }) {
-  const label = NEXT_ACTION[order.stage]?.label ?? "View order";
+  const copy = useToolbarCopy().adminDelivery;
+  const next = nextOrderAction(order);
+  const label = next && order.stage === "delivery_failed" ? copy.retry : next?.label ?? "View order";
   return <Link href={`/admin/orders/${order.id}`} className="admin-order-open" aria-label={`${label} ${order.number}`}>
     <span>{label}</span>
   </Link>;

@@ -14,9 +14,10 @@ it("does not query audit events for Order staff or signed-out visitors",async()=
 it("shows recorded audit activity and surfaces failures",async()=>{
   vi.mocked(authorize).mockResolvedValue({ok:true} as never);
   const range=vi.fn().mockResolvedValue({data:[{id:"a",action:"product.updated",entity_table:"products",entity_key:"SKU",actor_label:"Fixture",occurred_at:"2026-12-10"}],error:null,count:1});
-  const q={select:()=>q,order:()=>q,range};
+  const q={select:()=>q,neq:vi.fn(()=>q),order:()=>q,range};
   vi.mocked(getServerSupabase).mockResolvedValue({from:()=>q} as never);
   expect(await getRecentAuditActivity()).toEqual([{id:"a",changes:[],text:"product updated — SKU",by:"Fixture",at:"2026-12-10",href:"/admin/products/SKU"}]);
+  expect(q.neq).toHaveBeenCalledWith("action", "order.delivery_retry");
   range.mockResolvedValue({data:null,error:{message:"offline"},count:null});
   await expect(getRecentAuditActivity()).rejects.toThrow("Could not load audit activity");
 });
@@ -38,7 +39,7 @@ it("resolves an older product UUID to its name and SKU without inventing a befor
     before_data: null, after_data: { price_tzs: 11000 },
   };
   const audit = {
-    select: () => audit, order: () => audit,
+    select: () => audit, neq: () => audit, order: () => audit,
     range: async () => ({ data: [event], count: 1, error: null }),
   };
   const lookup = vi.fn().mockResolvedValue({

@@ -2406,6 +2406,10 @@ export type Database = {
         Returns: Json
       }
       jojo_customer_id: { Args: never; Returns: string }
+      jojo_dispatch_order: {
+        Args: { p_actor_admin_id: string; p_failed_at?: string; p_order_id: string }
+        Returns: Json
+      }
       jojo_expire_reservations: { Args: { p_limit?: number }; Returns: Json }
       jojo_fail_delivery: {
         Args: {
