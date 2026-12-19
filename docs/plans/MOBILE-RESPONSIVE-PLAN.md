@@ -27,7 +27,7 @@
 |---|---|---|---|
 | MOB-HOME-A | Hero, brand logos, Shop By Need (full-screen slides) | QA | sent |
 | MOB-HOME-B | Curated Shelf, Surfex, How Ordering Works, closing band, footer | SEO Researcher | sent |
-| MOB-NAV | Header, side menu, search, cart drawer, announcement bar, WhatsApp/support button, mobile dock, language picker | Frontend | sent |
+| MOB-NAV | Header, side menu, search, cart drawer, announcement bar, WhatsApp/support button, mobile dock, language picker | Frontend | ✅ merged (`ddc3a21`) — desktop 0 changed pixels in 15 views |
 | MOB-SHOP | Shop page, filters/categories, sort, product cards, breadcrumbs, empty/loading states | Accessibility & Performance | sent |
 | MOB-PDP | Product page (photo, sizes, quantity/add to cart, delivery card, dropdowns, related products) | Design Critic | sent |
 | MOB-FLOW | Cart page, checkout, order received, track order, contact, 404/error pages | Content & Localisation | sent |
@@ -37,6 +37,16 @@
 
 | Page / section | Before | After | Independent |
 |---|---|---|---|
+| Header | 8 | 10 | |
+| Side menu | 7 | 10 | |
+| Search (incl. phone keyboard) | 4 | 10 | |
+| Cart drawer | 5 | 10 | |
+| Announcement bar | 9 | 10 | |
+| WhatsApp/support button | 8 | 10 | |
+| Mobile dock | 7 | 10 | |
+| Language picker | 5 | 10 | |
+
+*Scores are the worst result across all tested phones/tablets (incl. browser-bar and landscape), EN + SW, normal + reduced motion.*
 
 ## Release
 Combine → full checks → desktop pixel check → live → independent re-audit on the live build.
