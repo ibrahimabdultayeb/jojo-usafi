@@ -695,7 +695,7 @@
   .showroom-surfex video { max-height: calc(100svh - var(--showroom-nav-height) - 64px); width: auto; max-width: 100%; margin-inline: auto; }
   .showroom-surfex h2 { font-size: 26px; }
   .showroom-closing > .showroom-wrap { padding-block: 48px; }
-
+}
 
 /* Let the products follow the shopping actions before the detailed stand list. */
 @media (max-width: 1023.98px) {

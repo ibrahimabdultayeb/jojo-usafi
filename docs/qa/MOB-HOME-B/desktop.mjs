@@ -27,7 +27,7 @@ if (cmd === "capture") {
       const top = (sel) => document.querySelector(sel).getBoundingClientRect().top + scrollY;
       const h = (sel) => document.querySelector(sel).getBoundingClientRect().height;
       const surfexTravel = Math.max(0, h(".showroom-surfex") - innerHeight + nav);
-      const extra = process.env.HERO_NEEDS ? [["hero", 0], ["needs-top", top("#shop-by-need") - nav], ["needs-mid", top("#shop-by-need") - nav + h("#shop-by-need") * 0.5]] : [];
+      const extra = [["hero", 0], ["needs-top", top("#shop-by-need") - nav], ["needs-mid", top("#shop-by-need") - nav + h("#shop-by-need") * 0.5]];
       return [
         ...extra,
         ["shelf", top("#featured-products") - nav],
@@ -42,7 +42,7 @@ if (cmd === "capture") {
     });
     for (const [name, y] of stops) {
       await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), Math.round(y));
-      await page.waitForTimeout(1300);
+      await page.waitForTimeout(name.startsWith("needs") ? 3500 : 1300);
       await page.screenshot({ path: join(dir, `${width}x${height}-${reduced ? "reduced" : "normal"}-${name}.png`), animations: "disabled" });
     }
     await ctx.close();
