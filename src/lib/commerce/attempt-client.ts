@@ -103,7 +103,6 @@ export function attemptOutcome(attempt: CheckoutAttempt, response: CheckoutState
 }
 
 const confirmationSchema = z.object({
-  orderId: z.string().uuid(),
   orderNumber: z.string().min(1), totalTzs: z.number().int().nonnegative(),
   subtotalTzs: z.number().int().nonnegative(), deliveryFeeTzs: z.number().int().nonnegative(),
   zoneName: z.string(), address: z.string(), paymentPreference: z.string(),

@@ -2019,6 +2019,68 @@ export type Database = {
         }
         Relationships: []
       }
+      web_events: {
+        Row: {
+          category: string | null
+          device: string
+          event: string
+          id: number
+          locale: string
+          occurred_at: string
+          order_id: string | null
+          path: string
+          product_id: string | null
+          quantity: number | null
+          search_query: string | null
+          search_results: number | null
+          session_id: string
+          sku: string | null
+          source: string
+        }
+        Insert: {
+          category?: string | null
+          device: string
+          event: string
+          id?: number
+          locale: string
+          occurred_at?: string
+          order_id?: string | null
+          path: string
+          product_id?: string | null
+          quantity?: number | null
+          search_query?: string | null
+          search_results?: number | null
+          session_id: string
+          sku?: string | null
+          source: string
+        }
+        Update: {
+          category?: string | null
+          device?: string
+          event?: string
+          id?: number
+          locale?: string
+          occurred_at?: string
+          order_id?: string | null
+          path?: string
+          product_id?: string | null
+          quantity?: number | null
+          search_query?: string | null
+          search_results?: number | null
+          session_id?: string
+          sku?: string | null
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "web_events_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       jojo_dashboard_lines: {
@@ -2127,6 +2189,93 @@ export type Database = {
       }
     }
     Functions: {
+      jojo_analytics_overview: {
+        Args: {
+          p_category?: string
+          p_device?: string
+          p_from: string
+          p_source?: string
+          p_to: string
+          p_zone?: string
+        }
+        Returns: Json
+      }
+      jojo_analytics_sources_devices: {
+        Args: {
+          p_category?: string
+          p_device?: string
+          p_from: string
+          p_source?: string
+          p_to: string
+          p_zone?: string
+        }
+        Returns: Json
+      }
+      jojo_analytics_top_pages: {
+        Args: {
+          p_category?: string
+          p_device?: string
+          p_from: string
+          p_source?: string
+          p_to: string
+          p_zone?: string
+        }
+        Returns: Json
+      }
+      jojo_analytics_searches: {
+        Args: {
+          p_category?: string
+          p_device?: string
+          p_from: string
+          p_source?: string
+          p_to: string
+          p_zone?: string
+        }
+        Returns: Json
+      }
+      jojo_analytics_funnel: {
+        Args: {
+          p_category?: string
+          p_device?: string
+          p_from: string
+          p_source?: string
+          p_to: string
+          p_zone?: string
+        }
+        Returns: Json
+      }
+      jojo_analytics_products: {
+        Args: {
+          p_category?: string
+          p_device?: string
+          p_from: string
+          p_source?: string
+          p_to: string
+          p_zone?: string
+        }
+        Returns: Json
+      }
+      jojo_analytics_customers: {
+        Args: {
+          p_category?: string
+          p_device?: string
+          p_from: string
+          p_source?: string
+          p_to: string
+          p_zone?: string
+        }
+        Returns: Json
+      }
+      jojo_cleanup_web_events: { Args: never; Returns: number }
+      jojo_ingest_web_events: {
+        Args: {
+          p_device: string
+          p_events: Json
+          p_session_id: string
+          p_source: string
+        }
+        Returns: undefined
+      }
       jojo_save_social_links: {
         Args: { p_version: string; p_instagram: string | null; p_facebook: string | null; p_tiktok: string | null }
         Returns: string | null

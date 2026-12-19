@@ -176,7 +176,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   // The basket has done its job once the order exists in the database.
   useEffect(() => {
     if (state.placed) {
-      track({ event: "order_placed", order_id: state.placed.orderId });
+      if (state.placed.orderId) track({ event: "order_placed", order_id: state.placed.orderId });
       // Confirmation has rendered before the completed attempt/cart are cleared.
       try { if (attempt) clearAttempt(window.sessionStorage, attempt.key); } catch { /* Keep recovery record if storage fails. */ }
       clear();
