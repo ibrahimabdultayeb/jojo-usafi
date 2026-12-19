@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getAdminCustomers, getRecentActivity } from "./orders";
 import { getServerSupabase } from "@/lib/supabase/server";
+vi.mock("./authorize", () => ({ authorize: async () => ({ ok: true, staff: { role: "owner" } }) }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase/server", () => ({ getServerSupabase: vi.fn() }));
 

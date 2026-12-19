@@ -1,5 +1,7 @@
 import { allRows } from "@/lib/admin/pagination";
 import "server-only";
+import { authorize } from "./authorize";
+import { can } from "./permissions";
 import { shopDayStart } from "./format";
 import { STAGE_LABEL } from "./model";
 
@@ -381,11 +383,20 @@ export interface AdminCustomerRow {
   phone: string;
   email: string | null;
   orders: number;
-  spendTzs: number;
+  /** Absent for roles without monetary analytics, including on detail pages. */
+  spendTzs?: number;
   lastOrder: string | null;
 }
 
+type CustomerOrder = Pick<OrderRow, "customer_id"> & (
+  | Pick<OrderRow, "state" | "total_tzs">
+  | { state?: never; total_tzs?: never }
+);
+
 export async function getAdminCustomers(): Promise<AdminCustomerRow[]> {
+  const auth = await authorize("customers.view");
+  if (!auth.ok) throw new Error(auth.message);
+  const showSpend = can(auth.staff.role, "analytics.view");
   const supabase = await getServerSupabase();
 
   const [{ data: customers, error }, { data: orders, error: ordersError }] = await Promise.all([
@@ -393,7 +404,10 @@ export async function getAdminCustomers(): Promise<AdminCustomerRow[]> {
       .from("customers")
       .select("id, full_name, phone_e164, phone_display, email, last_ordered_at", { count: "exact" })
       .order("last_ordered_at", { ascending: false, nullsFirst: false }).order("id").range(from, to)),
-    allRows((from, to) => supabase.from("orders").select("customer_id, total_tzs, state", { count: "exact" }).order("id").range(from, to)),
+    // Order staff need counts only. Never fetch all customers' prices for this role.
+    showSpend
+      ? allRows<CustomerOrder>((from, to) => supabase.from("orders").select("customer_id, total_tzs, state", { count: "exact" }).order("id").range(from, to))
+      : allRows<CustomerOrder>((from, to) => supabase.from("orders").select("customer_id", { count: "exact" }).order("id").range(from, to)),
   ]);
 
   if (error) throw new Error(`Could not read the customers: ${error.message}`);
@@ -406,7 +420,7 @@ export async function getAdminCustomers(): Promise<AdminCustomerRow[]> {
     const entry = byCustomer.get(order.customer_id) ?? { orders: 0, spend: 0 };
     entry.orders += 1;
     // Spend counts what was actually collected, not what was hoped for.
-    if (order.state === "completed") entry.spend += order.total_tzs;
+    if (showSpend && order.state === "completed") entry.spend += order.total_tzs;
     byCustomer.set(order.customer_id, entry);
   }
 
@@ -417,7 +431,7 @@ export async function getAdminCustomers(): Promise<AdminCustomerRow[]> {
     phone: customer.phone_display ?? customer.phone_e164,
     email: customer.email,
     orders: byCustomer.get(customer.id)?.orders ?? 0,
-    spendTzs: byCustomer.get(customer.id)?.spend ?? 0,
+    ...(showSpend && { spendTzs: byCustomer.get(customer.id)?.spend ?? 0 }),
     lastOrder: customer.last_ordered_at,
   }));
 }

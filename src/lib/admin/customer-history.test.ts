@@ -1,6 +1,7 @@
 import { expect, it, vi } from "vitest";
 import { getAdminCustomer } from "./orders";
 import { getServerSupabase } from "@/lib/supabase/server";
+vi.mock("./authorize", () => ({ authorize: async () => ({ ok: true, staff: { role: "owner" } }) }));
 vi.mock("server-only",()=>({}));
 vi.mock("@/lib/supabase/server",()=>({getServerSupabase:vi.fn()}));
 it("does not show no orders after the customer's detailed history query fails",async()=>{
