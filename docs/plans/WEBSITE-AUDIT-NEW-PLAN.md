@@ -15,7 +15,7 @@
 | SF-ASSETS — new Multix hero cutout; five Shop-by-need pictures | 22, 25 (pictures) | Backend | ✅ merged (`6ca0a00`) |
 | SF-HOME-A — featured products, Surfex video, remove Three moments, ordering progress, remove ordering text | 26, 27, 28, 29, 30 | SEO Researcher | sent |
 | SF-HOME-B — Shop-by-need colours and scroll-driven tilt carousel | 24, 25 | QA | ✅ merged (`c132273`): SF-ASSETS pictures + palette, contrast 12.9–14.0:1 |
-| SF-HERO — hero product buttons (needs SF-NAV arrow) | 23 (+ item 11 browser check) | Frontend | sent |
+| SF-HERO — hero product buttons (needs SF-NAV arrow) | 23 (+ item 11 browser check) | Frontend | built ✅ (`6a3d067`); reconciling a test-file conflict before merge |
 | SF-VERIFY — independent check of all 30 items on the combined build | 1–30 | to assign after merges | waiting |
 
 ## Item tracker
@@ -32,7 +32,7 @@
 | 8 | Menu icon: circle always visible, own hover colour | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
 | 9 | Menu: no horizontal scrollbar on category hover | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
 | 10 | Menu: fill empty top-left beside Close | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
-| 11 | Menu: Title Case category titles | SF-LABELS (SF-NAV verifies) | ✅ merged (category-labels.ts) | ⏳ menu needs a browser look | | |
+| 11 | Menu: Title Case category titles | SF-LABELS (SF-NAV verifies) | ✅ merged (category-labels.ts) | ✅ menu checked in browser EN+SW (SF-HERO) | | |
 | 12 | Menu: language section background | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
 | 13 | Menu: category section background | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
 | 14 | Menu: underline words only on hover, no wide rectangle | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
