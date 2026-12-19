@@ -87,10 +87,11 @@ async function run([width, height], locale, save) {
     if (save) await jpeg(page, `after-shelf-${tag}-end`, clip);
     // click on the empty track near the left jumps there
     const bar2 = await rectOf(page, ".showroom-shelf-bar");
-    await page.mouse.click(bar2.x + bar2.w * 0.2, bar2.y + bar2.h / 2);
+    const clickAt = end.thumbLeft / 2; // empty track to the left of the thumb
+    await page.mouse.click(bar2.x + clickAt, bar2.y + bar2.h / 2);
     await settle(page, 900);
     const jumped = await railInfo();
-    note(tag, "clicking the track jumps there", { before: end.scrollLeft, after: jumped.scrollLeft }, jumped.scrollLeft < end.scrollLeft - 40 && jumped.scrollLeft > 0);
+    note(tag, "clicking the track jumps there", { before: end.scrollLeft, after: jumped.scrollLeft }, jumped.scrollLeft < end.scrollLeft - 40 && Math.abs(jumped.scrollLeft - Math.min(1, Math.max(0, (clickAt - end.thumbW / 2) / (end.trackW - end.thumbW))) * jumped.max) <= 0.06 * jumped.max + 2);
     // hover: soft glow, no lift
     const card = page.locator(".showroom-shelf-card").first();
     await card.scrollIntoViewIfNeeded();

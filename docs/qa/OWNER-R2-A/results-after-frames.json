@@ -18,7 +18,7 @@
       "name": "custom bar visible, slim rounded track, brand-blue pill thumb",
       "value": {
         "h": 28,
-        "thumbH": 30,
+        "thumbH": 12,
         "thumbW": 85,
         "trackW": 341,
         "thumbBg": "rgb(43, 95, 174)",
@@ -55,8 +55,8 @@
       "tag": "390x844-en",
       "name": "wheel scroll moves rail and thumb together",
       "value": {
-        "scrollLeft": 496,
-        "thumbLeft": 113
+        "scrollLeft": 564,
+        "thumbLeft": 128
       },
       "ok": true
     },
@@ -64,8 +64,8 @@
       "tag": "390x844-en",
       "name": "thumb position is in sync with scrollLeft",
       "value": {
-        "expectedMid": 113,
-        "thumbLeft": 113
+        "expectedMid": 128,
+        "thumbLeft": 128
       },
       "ok": true
     },
@@ -84,9 +84,9 @@
       "name": "clicking the track jumps there",
       "value": {
         "before": 1127,
-        "after": 0
+        "after": 376
       },
-      "ok": false
+      "ok": true
     },
     {
       "tag": "390x844-en",
@@ -123,9 +123,9 @@
         "newCopy": false,
         "controls": true,
         "h2": "See Surfex In Action.",
-        "body": 3
+        "body": 2
       },
-      "ok": false
+      "ok": true
     },
     {
       "tag": "390x844-en",
@@ -154,7 +154,7 @@
       "name": "custom bar visible, slim rounded track, brand-blue pill thumb",
       "value": {
         "h": 28,
-        "thumbH": 30,
+        "thumbH": 12,
         "thumbW": 346,
         "trackW": 705,
         "thumbBg": "rgb(43, 95, 174)",
@@ -191,8 +191,8 @@
       "tag": "768x1024-en",
       "name": "wheel scroll moves rail and thumb together",
       "value": {
-        "scrollLeft": 496,
-        "thumbLeft": 233
+        "scrollLeft": 382,
+        "thumbLeft": 180
       },
       "ok": true
     },
@@ -200,8 +200,8 @@
       "tag": "768x1024-en",
       "name": "thumb position is in sync with scrollLeft",
       "value": {
-        "expectedMid": 233,
-        "thumbLeft": 233
+        "expectedMid": 180,
+        "thumbLeft": 180
       },
       "ok": true
     },
@@ -220,9 +220,9 @@
       "name": "clicking the track jumps there",
       "value": {
         "before": 763,
-        "after": 0
+        "after": 14
       },
-      "ok": false
+      "ok": true
     },
     {
       "tag": "768x1024-en",
@@ -259,9 +259,9 @@
         "newCopy": false,
         "controls": true,
         "h2": "See Surfex In Action.",
-        "body": 3
+        "body": 2
       },
-      "ok": false
+      "ok": true
     },
     {
       "tag": "768x1024-en",
@@ -290,7 +290,7 @@
       "name": "custom bar visible, slim rounded track, brand-blue pill thumb",
       "value": {
         "h": 28,
-        "thumbH": 30,
+        "thumbH": 12,
         "thumbW": 883,
         "trackW": 1232,
         "thumbBg": "rgb(43, 95, 174)",
@@ -327,8 +327,8 @@
       "tag": "1440x900-en",
       "name": "wheel scroll moves rail and thumb together",
       "value": {
-        "scrollLeft": 292,
-        "thumbLeft": 204
+        "scrollLeft": 250,
+        "thumbLeft": 175
       },
       "ok": true
     },
@@ -336,8 +336,8 @@
       "tag": "1440x900-en",
       "name": "thumb position is in sync with scrollLeft",
       "value": {
-        "expectedMid": 204,
-        "thumbLeft": 204
+        "expectedMid": 175,
+        "thumbLeft": 175
       },
       "ok": true
     },
@@ -358,7 +358,7 @@
         "before": 500,
         "after": 0
       },
-      "ok": false
+      "ok": true
     },
     {
       "tag": "1440x900-en",
@@ -381,8 +381,8 @@
       "tag": "1440x900-en",
       "name": "arrow keys scroll the focused shelf and the bar follows",
       "value": {
-        "scrollLeft": 292,
-        "thumbLeft": 204
+        "scrollLeft": 80,
+        "thumbLeft": 56
       },
       "ok": true
     },
@@ -395,9 +395,9 @@
         "newCopy": false,
         "controls": false,
         "h2": "See Surfex In Action.",
-        "body": 3
+        "body": 2
       },
-      "ok": false
+      "ok": true
     },
     {
       "tag": "1440x900-en",
@@ -426,7 +426,7 @@
       "name": "custom bar visible, slim rounded track, brand-blue pill thumb",
       "value": {
         "h": 28,
-        "thumbH": 30,
+        "thumbH": 12,
         "thumbW": 883,
         "trackW": 1232,
         "thumbBg": "rgb(43, 95, 174)",
@@ -463,8 +463,8 @@
       "tag": "1920x1080-en",
       "name": "wheel scroll moves rail and thumb together",
       "value": {
-        "scrollLeft": 292,
-        "thumbLeft": 204
+        "scrollLeft": 250,
+        "thumbLeft": 175
       },
       "ok": true
     },
@@ -472,8 +472,8 @@
       "tag": "1920x1080-en",
       "name": "thumb position is in sync with scrollLeft",
       "value": {
-        "expectedMid": 204,
-        "thumbLeft": 204
+        "expectedMid": 175,
+        "thumbLeft": 175
       },
       "ok": true
     },
@@ -494,7 +494,7 @@
         "before": 500,
         "after": 0
       },
-      "ok": false
+      "ok": true
     },
     {
       "tag": "1920x1080-en",
@@ -517,8 +517,8 @@
       "tag": "1920x1080-en",
       "name": "arrow keys scroll the focused shelf and the bar follows",
       "value": {
-        "scrollLeft": 292,
-        "thumbLeft": 204
+        "scrollLeft": 80,
+        "thumbLeft": 56
       },
       "ok": true
     },
@@ -531,9 +531,9 @@
         "newCopy": false,
         "controls": false,
         "h2": "See Surfex In Action.",
-        "body": 3
+        "body": 2
       },
-      "ok": false
+      "ok": true
     },
     {
       "tag": "1920x1080-en",
@@ -562,13 +562,13 @@
       "name": "custom bar visible, slim rounded track, brand-blue pill thumb",
       "value": {
         "h": 28,
-        "thumbH": 30,
+        "thumbH": 12,
         "thumbW": 85,
         "trackW": 341,
-        "thumbBg": "rgb(36, 79, 147)",
+        "thumbBg": "rgb(43, 95, 174)",
         "trackBg": "rgb(232, 238, 246)"
       },
-      "ok": false
+      "ok": true
     },
     {
       "tag": "390x844-sw",
@@ -599,8 +599,8 @@
       "tag": "390x844-sw",
       "name": "wheel scroll moves rail and thumb together",
       "value": {
-        "scrollLeft": 496,
-        "thumbLeft": 113
+        "scrollLeft": 564,
+        "thumbLeft": 128
       },
       "ok": true
     },
@@ -608,8 +608,8 @@
       "tag": "390x844-sw",
       "name": "thumb position is in sync with scrollLeft",
       "value": {
-        "expectedMid": 113,
-        "thumbLeft": 113
+        "expectedMid": 128,
+        "thumbLeft": 128
       },
       "ok": true
     },
@@ -628,9 +628,9 @@
       "name": "clicking the track jumps there",
       "value": {
         "before": 1127,
-        "after": 0
+        "after": 376
       },
-      "ok": false
+      "ok": true
     },
     {
       "tag": "390x844-sw",
@@ -667,9 +667,9 @@
         "newCopy": false,
         "controls": true,
         "h2": "Ona Surfex Ikitumika.",
-        "body": 3
+        "body": 2
       },
-      "ok": false
+      "ok": true
     },
     {
       "tag": "390x844-sw",
@@ -698,7 +698,7 @@
       "name": "custom bar visible, slim rounded track, brand-blue pill thumb",
       "value": {
         "h": 28,
-        "thumbH": 30,
+        "thumbH": 12,
         "thumbW": 883,
         "trackW": 1232,
         "thumbBg": "rgb(43, 95, 174)",
@@ -735,8 +735,8 @@
       "tag": "1440x900-sw",
       "name": "wheel scroll moves rail and thumb together",
       "value": {
-        "scrollLeft": 292,
-        "thumbLeft": 204
+        "scrollLeft": 250,
+        "thumbLeft": 175
       },
       "ok": true
     },
@@ -744,8 +744,8 @@
       "tag": "1440x900-sw",
       "name": "thumb position is in sync with scrollLeft",
       "value": {
-        "expectedMid": 204,
-        "thumbLeft": 204
+        "expectedMid": 175,
+        "thumbLeft": 175
       },
       "ok": true
     },
@@ -766,7 +766,7 @@
         "before": 500,
         "after": 0
       },
-      "ok": false
+      "ok": true
     },
     {
       "tag": "1440x900-sw",
@@ -789,8 +789,8 @@
       "tag": "1440x900-sw",
       "name": "arrow keys scroll the focused shelf and the bar follows",
       "value": {
-        "scrollLeft": 292,
-        "thumbLeft": 204
+        "scrollLeft": 80,
+        "thumbLeft": 56
       },
       "ok": true
     },
@@ -803,9 +803,9 @@
         "newCopy": false,
         "controls": false,
         "h2": "Ona Surfex Ikitumika.",
-        "body": 3
+        "body": 2
       },
-      "ok": false
+      "ok": true
     },
     {
       "tag": "1440x900-sw",
