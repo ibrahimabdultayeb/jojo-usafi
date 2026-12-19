@@ -36,8 +36,8 @@
 .need-kitchen, .need-layout:has(.need-slide[aria-hidden=false] .need-kitchen) {
   --sea: #0c2147;
   --light: #25579e;
-  --accent: #ffca85;
-  --brand: #ffe1bd;
+  --accent: #ff9514;
+  --brand: #ffcf80;
 }
 .need-washroom, .need-layout:has(.need-slide[aria-hidden=false] .need-washroom) {
   --sea: #0f2752;
@@ -83,6 +83,8 @@
   font-weight: 650;
 }
 .need-category { color: var(--accent); font-weight: 800; }
+/* A lighter orange keeps small type legible even on the blue end of the gradient. */
+.need-kitchen .need-category { color: #ffc64f; }
 .need-copy p { color: var(--brand); }
 .need-card h3 {
   margin-block: .14em .2em;
@@ -129,12 +131,16 @@
 }
 .need-picture .need-motif {
   position: absolute;
-  inset: -6%;
-  width: 112%;
-  height: 112%;
+  inset: -16%;
+  width: 132%;
+  height: 132%;
   color: var(--accent);
   opacity: .32;
-  mask-image: radial-gradient(circle, black 50%, transparent 74%);
+  /* Fade the enlarged drawing inside the product column on the copy side. */
+  mask-image:
+    radial-gradient(ellipse 49% 45%, black 72%, transparent 100%),
+    linear-gradient(to right, transparent 12.5%, black 21%, black 82%, transparent 94%);
+  mask-composite: intersect;
 }
 .need-picture img {
   position: absolute;
@@ -190,6 +196,12 @@
   .need-card h3 { font-size: clamp(32px, min(10vw, 5.8svh), 60px); }
   .need-cta { margin-top: 14px; padding: 12px 18px; }
   .need-controls { width: min(420px, calc(100% - var(--edge) - 88px)); }
+  .need-picture .need-motif {
+    inset: -11%;
+    width: 122%;
+    height: 122%;
+    mask-image: radial-gradient(circle closest-side, black 69%, transparent 92%);
+  }
   .need-picture { width: min(100%, calc(44svh - var(--dock, 0px))); }
 }
 
