@@ -104,7 +104,7 @@ Owner loves the patterns and colours; arrangement "still looks off".
 
 | Package | What | Worker | Status |
 |---|---|---|---|
-| OWNER-R6-A | "no the angled products dont look good, just put them straight" — straight, front-facing packs again (R4 style), keeping the R5 reduced overlaps; brighter orange and larger patterns stay | Backend | sent |
+| OWNER-R6-A | "no the angled products dont look good, just put them straight" — straight, front-facing packs again (R4 style), keeping the R5 reduced overlaps; brighter orange and larger patterns stay | Backend | ✅ LIVE — `dpl_9V4XTazZiueTBaUvjnkfecjRALPX`, commit `2abeebc`: straight packs, overlaps 32.0 / 42.4 / 0 / 32.0 / 33.0 %; verified on the combined build at 1440 + 390; tsc, 1,026 tests, build passed; Lead viewed Housekeeping |
 
 ## Notes and decisions
 - **Title Case rule** (items 6, 11): the same rule as the admin (`src/lib/admin/page-title.ts`) — capitalise every word of a label in English and Kiswahili; keep units, acronyms and brand casing (5L, TSh, EcoPlus). Sentences, help text, messages and product content stay sentence case.
