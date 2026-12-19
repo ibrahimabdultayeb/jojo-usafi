@@ -17,37 +17,37 @@
       "name": "first visible frame shows 0% (track just visible, nothing filled)",
       "value": {
         "below": {
-          "scrollY": 7871,
-          "trackTop": 854,
+          "scrollY": 4483,
+          "trackTop": 854.4,
           "vh": 844,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1419,
-          "sectionBottom": 1419
+          "closingTop": 1420,
+          "sectionBottom": 1420
         },
         "edge": {
-          "scrollY": 7883,
-          "trackTop": 842,
+          "scrollY": 4495,
+          "trackTop": 842.4,
           "vh": 844,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1407,
-          "sectionBottom": 1407
+          "closingTop": 1408,
+          "sectionBottom": 1408
         },
         "visible": {
-          "scrollY": 7905,
-          "trackTop": 820,
+          "scrollY": 4517,
+          "trackTop": 820.4,
           "vh": 844,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1385,
-          "sectionBottom": 1385
+          "closingTop": 1386,
+          "sectionBottom": 1386
         }
       },
       "ok": true
@@ -57,8 +57,8 @@
       "tag": "390x844-en",
       "name": "progress starts once the track is visible",
       "value": {
-        "trackTop": 793,
-        "progress": 0.0499
+        "trackTop": 793.4,
+        "progress": 0.0492
       },
       "ok": true
     },
@@ -67,9 +67,9 @@
       "tag": "390x844-en",
       "name": "rises monotonically",
       "value": [
-        0.0499,
-        0.2494,
-        0.5006
+        0.0492,
+        0.2506,
+        0.4999
       ],
       "ok": true
     },
@@ -78,8 +78,8 @@
       "tag": "390x844-en",
       "name": "100% when the whole section is in view, blue band starts below",
       "value": {
-        "scrollY": 8446,
-        "trackTop": 279,
+        "scrollY": 5059,
+        "trackTop": 278.4,
         "progress": 1,
         "upcoming": 0,
         "lastUpcoming": false,
@@ -105,37 +105,37 @@
       "name": "first visible frame shows 0% (track just visible, nothing filled)",
       "value": {
         "below": {
-          "scrollY": 8537,
-          "trackTop": 1033.6,
+          "scrollY": 5089,
+          "trackTop": 1034.4,
           "vh": 1024,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1271,
-          "sectionBottom": 1271
+          "closingTop": 1272,
+          "sectionBottom": 1272
         },
         "edge": {
-          "scrollY": 8549,
-          "trackTop": 1021.6,
+          "scrollY": 5101,
+          "trackTop": 1022.4,
           "vh": 1024,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1259,
-          "sectionBottom": 1259
+          "closingTop": 1260,
+          "sectionBottom": 1260
         },
         "visible": {
-          "scrollY": 8571,
-          "trackTop": 999.6,
+          "scrollY": 5123,
+          "trackTop": 1000.4,
           "vh": 1024,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1237,
-          "sectionBottom": 1237
+          "closingTop": 1238,
+          "sectionBottom": 1238
         }
       },
       "ok": true
@@ -145,8 +145,8 @@
       "tag": "768x1024-en",
       "name": "progress starts once the track is visible",
       "value": {
-        "trackTop": 989.6,
-        "progress": 0.0487
+        "trackTop": 989.4,
+        "progress": 0.0499
       },
       "ok": true
     },
@@ -155,9 +155,9 @@
       "tag": "768x1024-en",
       "name": "rises monotonically",
       "value": [
-        0.0487,
-        0.2502,
-        0.4986
+        0.0499,
+        0.2514,
+        0.4998
       ],
       "ok": true
     },
@@ -166,8 +166,8 @@
       "tag": "768x1024-en",
       "name": "100% when the whole section is in view, blue band starts below",
       "value": {
-        "scrollY": 8784,
-        "trackTop": 786.6,
+        "scrollY": 5337,
+        "trackTop": 786.4,
         "progress": 1,
         "upcoming": 0,
         "lastUpcoming": false,
@@ -193,37 +193,37 @@
       "name": "first visible frame shows 0% (track just visible, nothing filled)",
       "value": {
         "below": {
-          "scrollY": 6744,
-          "trackTop": 810.3,
+          "scrollY": 4715,
+          "trackTop": 810,
           "vh": 800,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1047,
-          "sectionBottom": 1047
+          "closingTop": 1046,
+          "sectionBottom": 1046
         },
         "edge": {
-          "scrollY": 6756,
-          "trackTop": 798.3,
+          "scrollY": 4727,
+          "trackTop": 798,
           "vh": 800,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1035,
-          "sectionBottom": 1035
+          "closingTop": 1034,
+          "sectionBottom": 1034
         },
         "visible": {
-          "scrollY": 6778,
-          "trackTop": 776.3,
+          "scrollY": 4749,
+          "trackTop": 776,
           "vh": 800,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1013,
-          "sectionBottom": 1013
+          "closingTop": 1012,
+          "sectionBottom": 1012
         }
       },
       "ok": true
@@ -233,8 +233,8 @@
       "tag": "1440x800-en",
       "name": "progress starts once the track is visible",
       "value": {
-        "trackTop": 765.3,
-        "progress": 0.0502
+        "trackTop": 765,
+        "progress": 0.0516
       },
       "ok": true
     },
@@ -243,9 +243,9 @@
       "tag": "1440x800-en",
       "name": "rises monotonically",
       "value": [
-        0.0502,
-        0.2526,
-        0.5021
+        0.0516,
+        0.2493,
+        0.4988
       ],
       "ok": true
     },
@@ -254,8 +254,8 @@
       "tag": "1440x800-en",
       "name": "100% when the whole section is in view, blue band starts below",
       "value": {
-        "scrollY": 6991,
-        "trackTop": 563.3,
+        "scrollY": 4961,
+        "trackTop": 564,
         "progress": 1,
         "upcoming": 0,
         "lastUpcoming": false,
@@ -281,37 +281,37 @@
       "name": "first visible frame shows 0% (track just visible, nothing filled)",
       "value": {
         "below": {
-          "scrollY": 7339,
-          "trackTop": 910.3,
+          "scrollY": 5035,
+          "trackTop": 910,
           "vh": 900,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1147,
-          "sectionBottom": 1147
+          "closingTop": 1146,
+          "sectionBottom": 1146
         },
         "edge": {
-          "scrollY": 7351,
-          "trackTop": 898.3,
+          "scrollY": 5047,
+          "trackTop": 898,
           "vh": 900,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1135,
-          "sectionBottom": 1135
+          "closingTop": 1134,
+          "sectionBottom": 1134
         },
         "visible": {
-          "scrollY": 7373,
-          "trackTop": 876.3,
+          "scrollY": 5069,
+          "trackTop": 876,
           "vh": 900,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1113,
-          "sectionBottom": 1113
+          "closingTop": 1112,
+          "sectionBottom": 1112
         }
       },
       "ok": true
@@ -321,8 +321,8 @@
       "tag": "1440x900-en",
       "name": "progress starts once the track is visible",
       "value": {
-        "trackTop": 865.3,
-        "progress": 0.0502
+        "trackTop": 865,
+        "progress": 0.0516
       },
       "ok": true
     },
@@ -331,9 +331,9 @@
       "tag": "1440x900-en",
       "name": "rises monotonically",
       "value": [
-        0.0502,
-        0.2526,
-        0.5021
+        0.0516,
+        0.2493,
+        0.4988
       ],
       "ok": true
     },
@@ -342,8 +342,8 @@
       "tag": "1440x900-en",
       "name": "100% when the whole section is in view, blue band starts below",
       "value": {
-        "scrollY": 7586,
-        "trackTop": 663.3,
+        "scrollY": 5281,
+        "trackTop": 664,
         "progress": 1,
         "upcoming": 0,
         "lastUpcoming": false,
@@ -369,37 +369,37 @@
       "name": "first visible frame shows 0% (track just visible, nothing filled)",
       "value": {
         "below": {
-          "scrollY": 8964,
-          "trackTop": 1210.3,
+          "scrollY": 5835,
+          "trackTop": 1210,
           "vh": 1200,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1447,
-          "sectionBottom": 1447
+          "closingTop": 1446,
+          "sectionBottom": 1446
         },
         "edge": {
-          "scrollY": 8976,
-          "trackTop": 1198.3,
+          "scrollY": 5847,
+          "trackTop": 1198,
           "vh": 1200,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1435,
-          "sectionBottom": 1435
+          "closingTop": 1434,
+          "sectionBottom": 1434
         },
         "visible": {
-          "scrollY": 8998,
-          "trackTop": 1176.3,
+          "scrollY": 5869,
+          "trackTop": 1176,
           "vh": 1200,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1413,
-          "sectionBottom": 1413
+          "closingTop": 1412,
+          "sectionBottom": 1412
         }
       },
       "ok": true
@@ -409,8 +409,8 @@
       "tag": "1440x1200-en",
       "name": "progress starts once the track is visible",
       "value": {
-        "trackTop": 1165.3,
-        "progress": 0.0502
+        "trackTop": 1165,
+        "progress": 0.0516
       },
       "ok": true
     },
@@ -419,9 +419,9 @@
       "tag": "1440x1200-en",
       "name": "rises monotonically",
       "value": [
-        0.0502,
-        0.2526,
-        0.5021
+        0.0516,
+        0.2493,
+        0.4988
       ],
       "ok": true
     },
@@ -430,8 +430,8 @@
       "tag": "1440x1200-en",
       "name": "100% when the whole section is in view, blue band starts below",
       "value": {
-        "scrollY": 9211,
-        "trackTop": 963.3,
+        "scrollY": 6081,
+        "trackTop": 964,
         "progress": 1,
         "upcoming": 0,
         "lastUpcoming": false,
@@ -457,37 +457,37 @@
       "name": "first visible frame shows 0% (track just visible, nothing filled)",
       "value": {
         "below": {
-          "scrollY": 7850,
-          "trackTop": 854.1,
+          "scrollY": 4600,
+          "trackTop": 854.2,
           "vh": 844,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1419,
-          "sectionBottom": 1419
+          "closingTop": 1420,
+          "sectionBottom": 1420
         },
         "edge": {
-          "scrollY": 7862,
-          "trackTop": 842.1,
+          "scrollY": 4612,
+          "trackTop": 842.2,
           "vh": 844,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1407,
-          "sectionBottom": 1407
+          "closingTop": 1408,
+          "sectionBottom": 1408
         },
         "visible": {
-          "scrollY": 7884,
-          "trackTop": 820.1,
+          "scrollY": 4634,
+          "trackTop": 820.2,
           "vh": 844,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1385,
-          "sectionBottom": 1385
+          "closingTop": 1386,
+          "sectionBottom": 1386
         }
       },
       "ok": true
@@ -497,8 +497,8 @@
       "tag": "390x844-sw",
       "name": "progress starts once the track is visible",
       "value": {
-        "trackTop": 793.1,
-        "progress": 0.0497
+        "trackTop": 793.2,
+        "progress": 0.0495
       },
       "ok": true
     },
@@ -507,9 +507,9 @@
       "tag": "390x844-sw",
       "name": "rises monotonically",
       "value": [
-        0.0497,
-        0.2492,
-        0.5004
+        0.0495,
+        0.2508,
+        0.5002
       ],
       "ok": true
     },
@@ -518,8 +518,8 @@
       "tag": "390x844-sw",
       "name": "100% when the whole section is in view, blue band starts below",
       "value": {
-        "scrollY": 8425,
-        "trackTop": 279.1,
+        "scrollY": 5176,
+        "trackTop": 278.2,
         "progress": 1,
         "upcoming": 0,
         "lastUpcoming": false,
@@ -545,8 +545,8 @@
       "name": "first visible frame shows 0% (track just visible, nothing filled)",
       "value": {
         "below": {
-          "scrollY": 8516,
-          "trackTop": 1033.7,
+          "scrollY": 5148,
+          "trackTop": 1034.2,
           "vh": 1024,
           "progress": 0,
           "upcoming": 5,
@@ -556,8 +556,8 @@
           "sectionBottom": 1292
         },
         "edge": {
-          "scrollY": 8528,
-          "trackTop": 1021.7,
+          "scrollY": 5160,
+          "trackTop": 1022.2,
           "vh": 1024,
           "progress": 0,
           "upcoming": 5,
@@ -567,8 +567,8 @@
           "sectionBottom": 1280
         },
         "visible": {
-          "scrollY": 8550,
-          "trackTop": 999.7,
+          "scrollY": 5182,
+          "trackTop": 1000.2,
           "vh": 1024,
           "progress": 0,
           "upcoming": 5,
@@ -585,8 +585,8 @@
       "tag": "768x1024-sw",
       "name": "progress starts once the track is visible",
       "value": {
-        "trackTop": 988.7,
-        "progress": 0.0483
+        "trackTop": 988.2,
+        "progress": 0.0504
       },
       "ok": true
     },
@@ -595,9 +595,9 @@
       "tag": "768x1024-sw",
       "name": "rises monotonically",
       "value": [
-        0.0483,
-        0.2489,
-        0.5007
+        0.0504,
+        0.251,
+        0.4985
       ],
       "ok": true
     },
@@ -606,8 +606,8 @@
       "tag": "768x1024-sw",
       "name": "100% when the whole section is in view, blue band starts below",
       "value": {
-        "scrollY": 8784,
-        "trackTop": 765.7,
+        "scrollY": 5416,
+        "trackTop": 766.2,
         "progress": 1,
         "upcoming": 0,
         "lastUpcoming": false,
@@ -633,37 +633,37 @@
       "name": "first visible frame shows 0% (track just visible, nothing filled)",
       "value": {
         "below": {
-          "scrollY": 6744,
-          "trackTop": 810.3,
+          "scrollY": 4715,
+          "trackTop": 810,
           "vh": 800,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1047,
-          "sectionBottom": 1047
+          "closingTop": 1046,
+          "sectionBottom": 1046
         },
         "edge": {
-          "scrollY": 6756,
-          "trackTop": 798.3,
+          "scrollY": 4727,
+          "trackTop": 798,
           "vh": 800,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1035,
-          "sectionBottom": 1035
+          "closingTop": 1034,
+          "sectionBottom": 1034
         },
         "visible": {
-          "scrollY": 6778,
-          "trackTop": 776.3,
+          "scrollY": 4749,
+          "trackTop": 776,
           "vh": 800,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1013,
-          "sectionBottom": 1013
+          "closingTop": 1012,
+          "sectionBottom": 1012
         }
       },
       "ok": true
@@ -673,8 +673,8 @@
       "tag": "1440x800-sw",
       "name": "progress starts once the track is visible",
       "value": {
-        "trackTop": 765.3,
-        "progress": 0.0502
+        "trackTop": 765,
+        "progress": 0.0516
       },
       "ok": true
     },
@@ -683,9 +683,9 @@
       "tag": "1440x800-sw",
       "name": "rises monotonically",
       "value": [
-        0.0502,
-        0.2526,
-        0.5021
+        0.0516,
+        0.2493,
+        0.4988
       ],
       "ok": true
     },
@@ -694,8 +694,8 @@
       "tag": "1440x800-sw",
       "name": "100% when the whole section is in view, blue band starts below",
       "value": {
-        "scrollY": 6991,
-        "trackTop": 563.3,
+        "scrollY": 4961,
+        "trackTop": 564,
         "progress": 1,
         "upcoming": 0,
         "lastUpcoming": false,
@@ -721,37 +721,37 @@
       "name": "first visible frame shows 0% (track just visible, nothing filled)",
       "value": {
         "below": {
-          "scrollY": 7339,
-          "trackTop": 910.3,
+          "scrollY": 5035,
+          "trackTop": 910,
           "vh": 900,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1147,
-          "sectionBottom": 1147
+          "closingTop": 1146,
+          "sectionBottom": 1146
         },
         "edge": {
-          "scrollY": 7351,
-          "trackTop": 898.3,
+          "scrollY": 5047,
+          "trackTop": 898,
           "vh": 900,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1135,
-          "sectionBottom": 1135
+          "closingTop": 1134,
+          "sectionBottom": 1134
         },
         "visible": {
-          "scrollY": 7373,
-          "trackTop": 876.3,
+          "scrollY": 5069,
+          "trackTop": 876,
           "vh": 900,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1113,
-          "sectionBottom": 1113
+          "closingTop": 1112,
+          "sectionBottom": 1112
         }
       },
       "ok": true
@@ -761,8 +761,8 @@
       "tag": "1440x900-sw",
       "name": "progress starts once the track is visible",
       "value": {
-        "trackTop": 865.3,
-        "progress": 0.0502
+        "trackTop": 865,
+        "progress": 0.0516
       },
       "ok": true
     },
@@ -771,9 +771,9 @@
       "tag": "1440x900-sw",
       "name": "rises monotonically",
       "value": [
-        0.0502,
-        0.2526,
-        0.5021
+        0.0516,
+        0.2493,
+        0.4988
       ],
       "ok": true
     },
@@ -782,8 +782,8 @@
       "tag": "1440x900-sw",
       "name": "100% when the whole section is in view, blue band starts below",
       "value": {
-        "scrollY": 7586,
-        "trackTop": 663.3,
+        "scrollY": 5281,
+        "trackTop": 664,
         "progress": 1,
         "upcoming": 0,
         "lastUpcoming": false,
@@ -809,37 +809,37 @@
       "name": "first visible frame shows 0% (track just visible, nothing filled)",
       "value": {
         "below": {
-          "scrollY": 8964,
-          "trackTop": 1210.3,
+          "scrollY": 5835,
+          "trackTop": 1210,
           "vh": 1200,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1447,
-          "sectionBottom": 1447
+          "closingTop": 1446,
+          "sectionBottom": 1446
         },
         "edge": {
-          "scrollY": 8976,
-          "trackTop": 1198.3,
+          "scrollY": 5847,
+          "trackTop": 1198,
           "vh": 1200,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1435,
-          "sectionBottom": 1435
+          "closingTop": 1434,
+          "sectionBottom": 1434
         },
         "visible": {
-          "scrollY": 8998,
-          "trackTop": 1176.3,
+          "scrollY": 5869,
+          "trackTop": 1176,
           "vh": 1200,
           "progress": 0,
           "upcoming": 5,
           "firstConnectorFill": 0,
           "lastUpcoming": true,
-          "closingTop": 1413,
-          "sectionBottom": 1413
+          "closingTop": 1412,
+          "sectionBottom": 1412
         }
       },
       "ok": true
@@ -849,8 +849,8 @@
       "tag": "1440x1200-sw",
       "name": "progress starts once the track is visible",
       "value": {
-        "trackTop": 1165.3,
-        "progress": 0.0502
+        "trackTop": 1165,
+        "progress": 0.0516
       },
       "ok": true
     },
@@ -859,9 +859,9 @@
       "tag": "1440x1200-sw",
       "name": "rises monotonically",
       "value": [
-        0.0502,
-        0.2526,
-        0.5021
+        0.0516,
+        0.2493,
+        0.4988
       ],
       "ok": true
     },
@@ -870,8 +870,8 @@
       "tag": "1440x1200-sw",
       "name": "100% when the whole section is in view, blue band starts below",
       "value": {
-        "scrollY": 9211,
-        "trackTop": 963.3,
+        "scrollY": 6081,
+        "trackTop": 964,
         "progress": 1,
         "upcoming": 0,
         "lastUpcoming": false,

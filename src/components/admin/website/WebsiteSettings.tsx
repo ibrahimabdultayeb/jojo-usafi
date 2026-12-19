@@ -356,7 +356,6 @@ export function WebsiteSettings({
             ["showBrands","Brand logos","The moving strip of brand logos under the top of the page."],
             ["showCategories","Shop by need","The “Shop by need” tiles: Laundry, Kitchen, Washroom, Housekeeping and Personal care. When off, the “Browse categories” link at the top opens the shop instead."],
             ["showFeatured","Featured products and Surfex video","The shelf of six hand-picked products and the Surfex video below it. These products are chosen in the website design, not by the Featured or Best seller switches on a product."],
-            ["showTrust","Why Jojo","The “Why Jojo” promises and the dark “How it looks” band below them."],
             ["showHowItWorks","How ordering works","The five steps from cart to doorstep."],
             ["showDeliveryBanner","Closing band","The dark-blue “One order. Whole house sorted.” band at the bottom, with Shop all and Track an order."],
           ] as const

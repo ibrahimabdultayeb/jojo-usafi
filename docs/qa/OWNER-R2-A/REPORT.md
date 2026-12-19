@@ -38,6 +38,15 @@ First check: 84 assertions. Recheck: 112 assertions. Before capture: 24 observat
 
 Standard checks: `tsc`, `eslint src --quiet`, `i18n:check`, `npm test` (100 files / 1023 tests), `npm run build` all pass.
 
+## OWNER-R2-C — "Why Jojo" section removed
+
+Owner: "please remove the why jojo section, we dont need it".
+
+- **Removed:** `WhyJojo` markup (`Showroom.tsx`) and its use in `HomeView.tsx`; `.showroom-why*` / `.showroom-benefits*` CSS (incl. the mobile rule); `why`, `whyTitle`, `whyBody`, `benefits` copy in EN and SW (the product page's "Key Benefits" label is a separate dictionary key and is untouched); the "Why Jojo" switch in Website settings (`WebsiteSettings.tsx` + its test); the label-case guard entry; the test fixtures' expected `why` section.
+- **Deliberately left:** the `show_trust` column, `showTrust` in the draft/publish key list (`website-draft.ts`), the publish RPC and migrations — saving and publishing a Website draft is unchanged (existing `website-draft` and `website-actions` tests still pass, including the 21-key SQL/TS match). No anchors pointed at the section.
+- **Before/after** (`frames/why-before-*` = main, `frames/why-after-*`): at 390×844 and 1440×900, EN and SW, the section is gone and Surfex flows straight into How Ordering Works (gap 0, was 398–576 px of Why Jojo); no overflow, no console errors. 8 checks first pass, 8 on a fresh-load recheck.
+- **Regression:** item 29 ordering progress (0% when the track appears, 100% when the section is fully in view) 50/50 checks, and the shelf/scrollbar/Surfex checks 112/112 on the same build.
+
 ## Notes
 - With a mouse the shelf no longer snaps to cards (snap is touch-only); that is what makes dragging and track clicks land exactly where you put them.
 - Surfex was compared with the audit's own "before" capture (`docs/qa/SF-HOME-A` before-frames) and by structural assertions, not by building a second tree.

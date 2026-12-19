@@ -466,13 +466,6 @@
 .showroom-surfex figcaption { margin-top: 12px; font: 740 13px/1.4 Archivo, sans-serif; }
 .showroom-surfex figcaption span { color: #8fb6e8; font: 550 11px/1.4 Manrope, sans-serif; }
 
-.showroom-why { background: radial-gradient(90% 60% at 18% 0%, #fff, transparent 64%), linear-gradient(#f4f8fa, #fafcfc 46%, #f2f7f9); }
-.showroom-why-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; padding-block: clamp(52px, 7vw, 83px); }
-.showroom-benefits { display: grid; align-content: center; gap: 20px; }
-.showroom-benefits li { display: flex; gap: 14px; }
-.showroom-benefits li > span { display: grid; flex: 0 0 38px; height: 38px; place-items: center; border-radius: 11px; color: var(--showroom-blue); background: rgb(30 95 208 / 9%); }
-.showroom-benefits h3 { font-size: 15px; }
-.showroom-benefits p { margin-top: 4px; color: #22355c; font-size: 13.5px; line-height: 1.55; }
 
 
 .showroom-ordering { background: #f6fbfe; }
@@ -594,7 +587,6 @@
   .showroom-tile-copy p { grid-column: 1; grid-row: 3; max-width: 100%; margin-top: 0; font-size: 11px; }
   .showroom-tile-art { position: static; grid-column: 2; grid-row: 3; height: 110px; width: 100%; }
   .showroom-tile-link { grid-column: 1 / -1; font-size: 11px; }
-  .showroom-why-layout { grid-template-columns: 1fr; gap: 24px; }
   .showroom-order-steps { grid-template-columns: 1fr; gap: 20px; }
   .showroom-order-steps li { position: relative; padding: 0 0 0 61px; }
   .showroom-step-icon { position: absolute; left: 0; top: 0; margin: 0; }
