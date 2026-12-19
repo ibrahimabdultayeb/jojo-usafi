@@ -467,6 +467,15 @@ export const sw: Dictionary = {
   },
 
   mobileNav: {
+    popular: "Utafutaji Maarufu",
+    recent: "Utafutaji Wa Hivi Karibuni",
+    clear: "Futa",
+    none: "Hakuna Matokeo Ya “{query}”",
+    one: "Ona Tokeo {count}",
+    all: "Ona Matokeo Yote {count}",
+    chat: "Ongea Kwa WhatsApp",
+    also: "Unaweza Pia Kuhitaji",
+    dismiss: "Funga Tangazo",
     shop: "Duka",
     search: "Tafuta",
     cart: "Kikapu",

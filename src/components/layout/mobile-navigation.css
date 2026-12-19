@@ -58,16 +58,24 @@
   .showroom-header-search[data-open] .search-pill button { width: 44px; height: 44px; }
   .showroom-header-search[data-open] > button { display: grid; }
   .showroom-header-search[data-open] kbd { display: none; }
-  .showroom-header-search[data-open] .search-categories {
-    inset: 100% 0 auto;
-    display: flex;
-    flex-direction: column;
-    max-height: calc(var(--keyboard-height, 100dvh) - 56px - env(safe-area-inset-top) - var(--nav-bottom));
-    padding: 4px var(--nav-right) 6px var(--nav-left);
-    border-radius: 0 0 20px 20px;
+  .showroom-header .showroom-header-search[data-open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    grid-template-rows: 48px minmax(0, 1fr);
+    height: var(--keyboard-height, 100dvh);
+    overflow: hidden;
+    padding-bottom: var(--nav-bottom);
   }
-  .showroom-header-search[data-open] .search-categories p { font-size: 14px; }
-  .showroom-header-search[data-open] .animated-list { min-height: 0; max-height: none; }
+  .mobile-results {
+    grid-column: 1 / -1;
+    align-self: stretch;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    padding: 8px 4px 24px;
+  }
+  .mobile-results h2 { font-size: 18px; line-height: 24px; font-weight: 800; }
+  .jojo-storefront .showroom-header:has(.mobile-results) { z-index: 60; }
   .jojo-storefront:has(.showroom-header-search[data-open]) :is([data-qa="mobile-dock"], [data-qa="support-button"]) {
     visibility: hidden;
     pointer-events: none;
