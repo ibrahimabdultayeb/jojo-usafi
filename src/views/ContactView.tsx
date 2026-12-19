@@ -3,6 +3,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ReportIssue } from "@/components/checkout/ReportIssue";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 import { Icon } from "@/components/ui/Icon";
+import { MobileDisclosure } from "@/components/ui/MobileDisclosure";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { fill, getDictionary, localePath, type Locale } from "@/lib/i18n";
 import Link from "@/components/ui/LoadingLink";
@@ -48,6 +49,17 @@ export async function ContactView({ locale }: { locale: Locale }) {
     },
   ].filter((channel) => channel.available);
 
+  const whatsapp = channels.find((channel) => channel.key === "whatsapp");
+  const phone = channels.find((channel) => channel.key === "phone");
+  const mail = channels.find((channel) => channel.key === "mail");
+  const actionCard = "flex min-h-14 items-center gap-3 rounded-2xl px-4 font-display text-base font-bold";
+  // The form sits in an accordion on phones (open when the address ends in #report); laptops are unchanged.
+  const report = (
+    <MobileDisclosure title={t.issue.title} hashIds={["report"]} className="max-lg:mt-4 max-lg:rounded-2xl max-lg:border max-lg:border-slate-200 max-lg:bg-white max-lg:px-4">
+      <ReportIssue />
+    </MobileDisclosure>
+  );
+
   return (
     <div className="shell py-8 md:py-14">
       <KeepFieldVisible />
@@ -62,8 +74,34 @@ export async function ContactView({ locale }: { locale: Locale }) {
           </p>}
         </header>
 
-        {channels.length === 0 && <ReportIssue />}
-        {channels.length > 0 && <ul className="mt-8 grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
+        {/* Phones: the quickest ways to talk to us come first. Real contact details only. */}
+        <div className="mt-6 grid gap-3 lg:hidden">
+          {whatsapp && (
+            <a href={whatsapp.action.href} target="_blank" rel="noopener noreferrer" className={`${actionCard} bg-[#25D366] text-white`}>
+              <WhatsAppIcon className="h-6 w-6 shrink-0" />
+              {t.footer.whatsappCta}
+            </a>
+          )}
+          {phone && (
+            <a href={phone.action.href} className={`${actionCard} bg-slate-900 text-white`}>
+              <Icon name="phone" className="h-6 w-6 shrink-0" />
+              <span className="min-w-0">{t.contact.callTitle} <span className="font-semibold">· {phone.action.label}</span></span>
+            </a>
+          )}
+          {mail && (
+            <a href={mail.action.href} className={`${actionCard} border-2 border-slate-200 bg-white text-slate-900`}>
+              <Icon name="mail" className="h-6 w-6 shrink-0" />
+              <span className="min-w-0 break-all">{t.contact.emailTitle} <span className="font-semibold">· {mail.action.label}</span></span>
+            </a>
+          )}
+          <Link href={localePath(locale, "/track-order")} className={`${actionCard} border-2 border-slate-900 bg-white text-slate-900`}>
+            <Icon name="package" className="h-6 w-6 shrink-0" />
+            {t.footer.trackOrder}
+          </Link>
+        </div>
+
+        {channels.length === 0 && report}
+        {channels.length > 0 && <ul className="mt-8 grid gap-4 max-lg:hidden sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
           {channels.map((channel) => (
             <li
               key={channel.key}
@@ -93,11 +131,11 @@ export async function ContactView({ locale }: { locale: Locale }) {
           ))}
         </ul>}
         <SocialLinks links={reach.socials} />
-        {channels.length > 0 && <ReportIssue />}
-        <Link href={localePath(locale, "/track-order")} className="mt-3 inline-flex min-h-11 items-center font-bold text-slate-800 underline">{t.footer.trackOrder}</Link>
+        {channels.length > 0 && report}
+        <Link href={localePath(locale, "/track-order")} className="mt-3 inline-flex min-h-11 items-center font-bold text-slate-800 underline max-lg:hidden">{t.footer.trackOrder}</Link>
 
-        <section id="delivery-areas" className="scroll-target mt-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 md:p-8">
-          <h2 className="font-display text-xl font-bold text-slate-900 md:text-2xl">
+        <MobileDisclosure id="delivery-areas" title={t.contact.areaTitle} className="scroll-target mt-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 md:p-8 max-lg:px-4! max-lg:py-1!">
+          <h2 className="font-display text-xl font-bold text-slate-900 max-lg:hidden md:text-2xl">
             {t.contact.areaTitle}
           </h2>
           <p className="mt-2 text-sm leading-relaxed font-medium text-slate-600 md:text-base">
@@ -113,16 +151,16 @@ export async function ContactView({ locale }: { locale: Locale }) {
             <Icon name="mapPin" className="h-4 w-4 text-brand-600" />
             {reach.addressLine}
           </p>}
-        </section>
+        </MobileDisclosure>
 
-        <section id="returns" className="scroll-target mt-8 rounded-3xl border border-slate-200 bg-white p-6 md:p-8">
-          <h2 className="font-display text-xl font-bold text-slate-900 md:text-2xl">{t.returns.title}</h2>
+        <MobileDisclosure id="returns" title={t.returns.title} className="scroll-target mt-8 rounded-3xl border border-slate-200 bg-white p-6 md:p-8 max-lg:px-4! max-lg:py-1!">
+          <h2 className="font-display text-xl font-bold text-slate-900 max-lg:hidden md:text-2xl">{t.returns.title}</h2>
           <p className="mt-2 text-sm leading-relaxed font-medium text-slate-600">{t.returns.damaged}</p>
           <p className="mt-2 text-sm leading-relaxed font-medium text-slate-600">{t.returns.opened}</p>
           <p className="mt-2 text-sm leading-relaxed font-medium text-slate-600">{t.returns.confirm} {t.returns.refundWay}</p>
           <p className="mt-2 text-sm leading-relaxed font-medium text-slate-600">{t.returns.contact}</p>
           <a href="#report" className="mt-3 inline-flex min-h-11 items-center font-bold text-slate-900 underline">{t.issue.title}</a>
-        </section>
+        </MobileDisclosure>
       </div>
     </div>
   );

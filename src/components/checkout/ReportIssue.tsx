@@ -23,8 +23,8 @@ export function ReportIssue() {
       setState("failed");
     }
   }
-  return <section id="report" className="scroll-target mt-7 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
-    <h2 className="font-display text-xl font-bold text-slate-900 md:text-2xl">{copy.title}</h2>
+  return <section id="report" className="scroll-target mt-7 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8 max-lg:mt-0! max-lg:border-0! max-lg:p-0! max-lg:pb-4! max-lg:shadow-none!">
+    <h2 className="font-display text-xl font-bold text-slate-900 max-lg:hidden md:text-2xl">{copy.title}</h2>
     <p className="mt-2 text-sm leading-relaxed text-slate-700">{copy.help}</p>
     <form method="post" onSubmit={submit} className="mt-5 grid gap-4 text-sm font-bold text-slate-800">
       <fieldset disabled={state === "pending"} className="grid min-w-0 gap-4 sm:grid-cols-2">

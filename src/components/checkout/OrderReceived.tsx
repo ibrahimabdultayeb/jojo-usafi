@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 
 
@@ -25,6 +25,15 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
   const { t, path } = useLocale();
   const helpHref = useWhatsAppLink(fill(t.confirmation.whatsappMessage, { order: order.orderNumber }));
 
+  const [copied, setCopied] = useState(false);
+  async function copyNumber() {
+    try {
+      await navigator.clipboard.writeText(order.orderNumber);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch { /* copying can be blocked; the number is still on screen */ }
+  }
+  const shareHref = "https://wa.me/?text=" + encodeURIComponent(fill(t.confirmation.shareMessage, { order: order.orderNumber }));
   const heading = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => {
     // The short receipt replaces a long form. Reset before the footer can paint.
@@ -41,8 +50,8 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
     <div className="shell py-10 md:py-16">
       <div className="mx-auto max-w-2xl">
         <div className="rounded-3xl border border-brand-200 bg-brand-50 p-6 text-center md:p-8">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-600">
-            <Icon name="check" className="h-7 w-7 text-white" />
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-600 max-lg:h-20 max-lg:w-20">
+            <Icon name="check" className="h-7 w-7 text-white max-lg:h-10 max-lg:w-10" />
           </span>
 
           <p className="mt-4 text-xs font-black tracking-widest text-brand-700 uppercase">
@@ -61,6 +70,10 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
           >
             {order.orderNumber}
           </p>
+          <button type="button" onClick={copyNumber} aria-live="polite"
+            className="mt-3 inline-flex min-h-11 items-center justify-center rounded-full border-2 border-slate-300 bg-white px-6 text-base font-bold text-slate-900 lg:hidden">
+            {copied ? t.confirmation.copied : t.confirmation.copy}
+          </button>
           <p className="mt-2 text-xs max-lg:text-sm font-semibold text-slate-600">{t.confirmation.keepSafe}</p>
         </div>
 
@@ -129,12 +142,23 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
 
         <div className="mt-6 space-y-3">
           <Link
-            href={path("/track-order")}
+            href={path("/track-order") + "?order=" + encodeURIComponent(order.orderNumber)}
             className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 text-base font-bold text-white transition hover:bg-slate-800"
           >
-            {t.confirmation.trackMyOrder}
+            <span className="lg:hidden">{t.confirmation.trackThis}</span>
+            <span className="max-lg:hidden">{t.confirmation.trackMyOrder}</span>
             <Icon name="arrowRight" className="h-5 w-5" />
           </Link>
+
+          {helpHref && <a
+            href={shareHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-slate-200 bg-white px-6 text-base font-bold text-slate-800 lg:hidden"
+          >
+            <WhatsAppIcon className="h-5 w-5" />
+            {t.confirmation.shareWhatsapp}
+          </a>}
 
           {helpHref && <a
             href={helpHref}

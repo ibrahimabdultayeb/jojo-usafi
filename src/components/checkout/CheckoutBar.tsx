@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useBottomBarSlot } from "@/components/layout/bottom-bar";
 import { Spinner } from "@/components/ui/Spinner";
+import Link from "@/components/ui/LoadingLink";
 
 /** True while the on-screen keyboard is probably open (a text field is focused and the screen is much shorter). */
 export function useKeyboardOpen() {
@@ -68,7 +69,7 @@ export function CheckoutBar({
           <p className="font-display text-lg font-black whitespace-nowrap text-slate-900">{total}</p>
         </div>
         {href ? (
-          <a href={href} className={buttonClass}>{hrefLabel ?? label}</a>
+          <Link href={href} className={buttonClass}>{hrefLabel ?? label}</Link>
         ) : (
           <button type="button" disabled={disabled} onClick={onPress} aria-busy={busy} className={buttonClass}>
             {busy && <Spinner />}
