@@ -48,9 +48,9 @@
 | 24 | Shop by need: better colour scheme | SF-HOME-B | ✅ merged (blue, yellow, lavender, mint, pink) | ✅ two bilingual passes | ✅ PASS (SF-VERIFY) | |
 | 25 | Shop by need: five pictured cards, scroll-driven tilt carousel | SF-HOME-B + SF-ASSETS | ✅ merged (pictures + scroll-driven tilt, arrows, bars) | ✅ two bilingual passes; Lead viewed tilt frames | ✅ PASS (SF-VERIFY) | |
 | 26 | Featured products: pinned horizontal scroll | SF-HOME-A | ✅ merged | ✅ recheck PASS | ✅ PASS (SF-VERIFY) | |
-| 27 | Surfex: bigger video, expand, centred text, hold | SF-HOME-A | ✅ merged: pinned on every viewport (390–1920), touch scroll chains | ✅ worker recheck 8 viewports EN/SW | | ❌ FAIL (reduced-motion expand collapse) → fix running; then independent recheck | |
+| 27 | Surfex: bigger video, expand, centred text, hold | SF-HOME-A | ✅ merged: pinned on every viewport (390–1920), touch scroll chains | ✅ worker recheck 8 viewports EN/SW | | ❌ FAIL → fix merged (expand keeps section size); independent recheck running | |
 | 28 | Remove "Three moments from an order" | SF-HOME-A | ✅ merged | ✅ recheck PASS | ✅ PASS (SF-VERIFY) | |
-| 29 | Ordering progress: start visible, finish earlier | SF-HOME-A | ✅ merged | ✅ recheck PASS | ❌ FAIL: 3.5% filled before track visible → fix queued | |
+| 29 | Ordering progress: start visible, finish earlier | SF-HOME-A | ✅ merged | ✅ recheck PASS | ❌ FAIL → fix merged (progress from painted track); independent recheck running | |
 | 30 | Remove "No account or card details needed…" | SF-HOME-A | ✅ merged | ✅ recheck PASS | ✅ PASS (SF-VERIFY) | |
 ## Notes and decisions
 - **Title Case rule** (items 6, 11): the same rule as the admin (`src/lib/admin/page-title.ts`) — capitalise every word of a label in English and Kiswahili; keep units, acronyms and brand casing (5L, TSh, EcoPlus). Sentences, help text, messages and product content stay sentence case.
