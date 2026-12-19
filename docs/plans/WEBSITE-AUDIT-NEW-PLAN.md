@@ -69,6 +69,17 @@
 
 Plan: all are checked by their workers, then independently, then by the Lead, then released (Owner prefers going live directly).
 
+## Owner feedback round 3 — Shop by need pictures and colours (19 Dec)
+
+Owner: "I LOVE THE ANIMATION IT IS ALMOST PERFECT" — keep layout and motion.
+
+| Package | What | Worker | Status |
+|---|---|---|---|
+| OWNER-R3-A | Recompose all five pictures as real product groups on one surface, true relative sizes, own contact shadows, one light direction, small depth offset, labels/caps visible; Kitchen = Chap Chap Lemon 5 L + small Chap Chap; Laundry = Ozone + Tashu 5 L (behind-right); Washroom = Quack + Zero Stain close with breathing room; Housekeeping = Flax + Multix 5 L (behind-right); Handwash = non-green Softi + Bubbles 5 L (behind-right). Same file names. | Backend | sent |
+| OWNER-R3-B | Five slide backgrounds/glows as one cohesive navy→brand-blue family ("shouldn't look very different"), AA contrast, no layout/motion change | QA | sent |
+
+Release: check both, then put live (Owner prefers direct release).
+
 ## Notes and decisions
 - **Title Case rule** (items 6, 11): the same rule as the admin (`src/lib/admin/page-title.ts`) — capitalise every word of a label in English and Kiswahili; keep units, acronyms and brand casing (5L, TSh, EcoPlus). Sentences, help text, messages and product content stay sentence case.
 - **Start shopping animation** (item 18): the animated border stays only on the homepage hero "Start Shopping" button.
