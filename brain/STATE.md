@@ -305,6 +305,12 @@ Next image optimisation serves ~20 KB WebP from the 600 KB originals. Script: tm
   delivery zones (fees are estimates), add real contacts/Instagram, change staff passwords, decide the analytics privacy
   notice. Label-claims DB reload (CONTENT-12) was interrupted — rerun only with Owner approval.
 
+## Admin charcoal design restored — 19 December 2026
+
+Owner disliked the navy ADM-THEME-3 look and approved restoring the previous charcoal admin (commit `e9c7033` look) with all
+new features kept. LIVE via `dpl_DADZHBSYMs87EcRujoWctyNaTXSG` (commit `cd16185`, Owner asked to skip the preview). Evidence:
+`docs/qa/ADMIN-DESIGN-RESTORE/`. Website audit (30 storefront items) is in progress — plan `docs/plans/WEBSITE-AUDIT-NEW-PLAN.md`.
+
 ## QA-03a isolated local database — 10 December 2026
 Owner-authorised Docker route completed in granular/jojo-qa-902893; tested runner 74c9255.
 Local PostgreSQL 17 applied all 25 migrations; 18 DB suites / 325 tests PASS, zero failures.

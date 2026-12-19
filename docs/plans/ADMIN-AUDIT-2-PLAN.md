@@ -29,7 +29,7 @@
 
 ## ADMIN-DESIGN-RESTORE — Owner request, 19 December 2026
 - Owner prefers the previous admin look. Restore the charcoal design from `e9c7033` across the admin; keep every feature added since, the Title Case text, the sidebar-toggle fix, AA contrast and all data (no database work).
-- Worker: Accessibility & Performance. Status: **ready for Owner review** — merged into the LOCAL main copy only (worker commit `897f8b6`); Lead re-ran tsc, eslint, i18n, tests and build (all pass). Evidence: `docs/qa/ADMIN-DESIGN-RESTORE/REPORT.md` (58 screenshots, 4 before/after pairs, 87 axe scans with zero contrast failures). One token nudged for AA: selected background `#203958` → `#183150`. **Not pushed, not deployed — wait for Owner approval.**
+- Worker: Accessibility & Performance. Status: **ready for Owner review** — merged into the LOCAL main copy only (worker commit `897f8b6`); Lead re-ran tsc, eslint, i18n, tests and build (all pass). Evidence: `docs/qa/ADMIN-DESIGN-RESTORE/REPORT.md` (58 screenshots, 4 before/after pairs, 87 axe scans with zero contrast failures). One token nudged for AA: selected background `#203958` → `#183150`. **Owner approved (19 Dec) and asked for production directly, no preview. LIVE: deployment `dpl_DADZHBSYMs87EcRujoWctyNaTXSG`, commit `cd16185`.** Checked: /, /shop, /sw, /checkout, /track-order, /admin/sign-in all 200; live admin CSS has `--admin-page:#0b0c0e`, theme-color `#0b0c0e`, no navy glow; sign-in renders charcoal. No database change.
 
 ## Coordination rules
 - Theme worker owns `admin.css`, AdminShell and overview styles; everyone else styles only with `--admin-*` tokens in their own CSS modules.
