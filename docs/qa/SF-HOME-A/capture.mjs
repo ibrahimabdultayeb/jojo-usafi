@@ -216,7 +216,7 @@ async function ordering(page, tag, vp, save) {
 
 /* ------------------------------------------------------------ runs */
 const browser = await chromium.launch();
-async function run(vp, locale, reduced, save, items = [26, 27, 28, 29]) {
+async function run(vp, locale, reduced, save, items = [26, 28, 29]) {
   const tag = `${vp.width}x${vp.height}-${locale}${reduced ? "-reduced" : ""}`;
   const { context, page } = await open(browser, { ...vp, locale, reduced });
   const steps = [[26, reduced ? shelfReduced : shelf], [27, surfex], [28, removed], [29, ordering]];

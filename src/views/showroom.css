@@ -416,39 +416,59 @@
   background: radial-gradient(86% 46% at 68% 34%, #18406f, transparent 66%), linear-gradient(#0c2049, #0b2148);
 }
 
-.showroom-surfex-stage { --surfex-w: min(calc(100% - 48px), 1280px); position: relative; display: grid; justify-items: center; gap: 30px; padding: 56px 24px 64px; }
-.showroom-surfex-media { position: relative; width: var(--surfex-w); margin: 0; overflow: hidden; border-radius: 18px; box-shadow: 0 32px 70px -40px rgb(0 0 0 / 85%); }
+/* Reduced motion / fallback: an ordinary video with controls, text always shown. */
+.showroom-surfex-stage { --surfex-pad: 24px; --surfex-w: min(100%, 1280px); position: relative; display: grid; justify-items: center; gap: 30px; padding: 56px var(--surfex-pad) 64px; }
+.showroom-surfex-frame { position: relative; width: var(--surfex-w); }
+.showroom-surfex-media { position: relative; width: 100%; margin: 0; overflow: hidden; border-radius: 18px; box-shadow: 0 32px 70px -40px rgb(0 0 0 / 85%); }
 .showroom-surfex video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #07142b; }
-.showroom-surfex figcaption { position: absolute; left: 16px; bottom: 14px; padding: 4px 10px; border-radius: 8px; background: rgb(7 20 43 / 72%); font: 740 13px/1.4 Archivo, sans-serif; pointer-events: none; }
+.showroom-surfex figcaption { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 8px; background: rgb(7 20 43 / 72%); font: 740 13px/1.4 Archivo, sans-serif; pointer-events: none; }
 .showroom-surfex figcaption span { color: #b9d3f2; font: 550 11px/1.4 Manrope, sans-serif; }
 .showroom-surfex h2 { margin-top: 14px; font-size: var(--showroom-heading-compact); }
 .showroom-surfex-copy { display: grid; justify-items: center; max-width: 720px; text-align: center; }
 .showroom-surfex-copy > p { margin-top: 13px; color: #d6e4f6; font-size: 15px; line-height: 1.62; }
 .showroom-surfex .showroom-actions { justify-content: center; margin-top: 20px; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / 14%); }
 .showroom-surfex .showroom-text-link, .showroom-closing .showroom-text-link { color: #fff; border-color: rgb(255 255 255 / 34%); }
-.showroom-surfex-toggle { position: absolute; z-index: 7; top: 70px; right: calc((100% - var(--surfex-w)) / 2 + 14px); display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 16px; border: 1px solid rgb(255 255 255 / 40%); border-radius: 12px; background: rgb(7 20 43 / 78%); color: #fff; font: 700 13px/1 Archivo, sans-serif; cursor: pointer; }
+.showroom-surfex-toggle { position: absolute; z-index: 7; top: 12px; right: 12px; display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 0 14px; border: 1px solid rgb(255 255 255 / 40%); border-radius: 12px; background: rgb(7 20 43 / 78%); color: #fff; font: 700 13px/1 Archivo, sans-serif; cursor: pointer; }
 .showroom-surfex-toggle:hover { background: rgb(7 20 43 / 94%); }
 .showroom-surfex-media:focus-visible, .showroom-surfex-toggle:focus-visible { outline: 3px solid #9bc2f0; outline-offset: 3px; }
-.showroom-surfex-hint { margin: 0; }
 
-/* Pinned: scroll plays the clip, the text arrives at the end and the section holds. */
-.showroom-surfex[data-scroll-video] .showroom-surfex-stage { --surfex-w: min(calc(100% - 48px), calc((100svh - var(--showroom-nav-height) - 40px) * 16 / 9)); position: sticky; top: var(--showroom-nav-height); height: calc(100svh - var(--showroom-nav-height)); align-content: center; padding: 20px 24px; }
-.showroom-surfex[data-scroll-video] .showroom-surfex-media { cursor: pointer; }
-.showroom-surfex[data-scroll-video] .showroom-surfex-toggle { top: 34px; }
-.showroom-surfex[data-scroll-video] .showroom-surfex-copy { position: absolute; z-index: 3; inset: 20px 0; width: var(--surfex-w); max-width: none; margin-inline: auto; padding: 24px; align-content: center; border-radius: 18px; background: radial-gradient(90% 90% at 50% 50%, rgb(7 20 43 / 82%), rgb(7 20 43 / 70%)); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 600ms ease 300ms, visibility 0s linear 900ms; }
+/*
+ * Pinned (every size, unless the visitor asked for reduced motion): scrolling
+ * plays the clip, the text arrives at the end and the section holds before the
+ * page moves on. All heights use svh, the stable "small viewport", so a phone's
+ * collapsing address bar never resizes the pin.
+ */
+.showroom-surfex[data-scroll-video] .showroom-surfex-stage {
+  --surfex-w: min(100%, calc((100svh - var(--showroom-nav-height) - 40px) * 16 / 9));
+  position: sticky; top: var(--showroom-nav-height); height: calc(100svh - var(--showroom-nav-height)); align-content: center; gap: 0; padding: 20px var(--surfex-pad);
+}
+.showroom-surfex[data-scroll-video] .showroom-surfex-media { cursor: pointer; touch-action: pan-y; }
+.showroom-surfex[data-scroll-video] .showroom-surfex-copy {
+  position: absolute; z-index: 3; inset: 0; max-width: none; padding: 24px var(--surfex-pad); align-content: center; overflow-y: auto;
+  background: rgb(7 20 43 / 80%); pointer-events: none; opacity: 0; visibility: hidden;
+  transition: opacity 600ms ease 300ms, visibility 0s linear 900ms;
+}
 .showroom-surfex[data-scroll-video] .showroom-surfex-copy[data-visible="true"] { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 600ms ease 300ms, visibility 0s; }
-.showroom-surfex[data-scroll-video] .showroom-surfex-copy > p { max-width: 62ch; }
-.showroom-surfex[data-scroll-video] .showroom-surfex-hint { position: absolute; z-index: 2; bottom: 34px; left: 50%; padding: 7px 16px; border-radius: 99px; background: rgb(7 20 43 / 78%); color: #fff; font-size: 12.5px; font-weight: 650; transform: translateX(-50%); pointer-events: none; }
+.showroom-surfex[data-scroll-video] .showroom-surfex-copy > * { max-width: 62ch; }
+.showroom-surfex-hint { position: absolute; z-index: 2; bottom: 20px; left: 50%; max-width: calc(100% - 32px); margin: 0; padding: 7px 16px; border-radius: 99px; background: rgb(7 20 43 / 78%); color: #fff; font-size: 12.5px; font-weight: 650; text-align: center; transform: translateX(-50%); pointer-events: none; }
+
+/* While the end text is on screen the corner button and caption would sit under it, so they step aside (the video is expandable again on the way back up). */
+.showroom-surfex[data-scroll-video][data-finished]:not([data-expanded]) .showroom-surfex-toggle { visibility: hidden; }
+.showroom-surfex[data-scroll-video][data-finished]:not([data-expanded]) figcaption { opacity: 0; }
 
 /* Expanded: the video fills the whole section. */
-.showroom-surfex[data-expanded] .showroom-surfex-media { position: absolute; z-index: 4; inset: 0; width: auto; border-radius: 0; box-shadow: none; }
+.showroom-surfex[data-expanded] .showroom-surfex-frame { position: absolute; inset: 0; width: auto; }
+.showroom-surfex[data-expanded] .showroom-surfex-media { z-index: 4; }
+.showroom-surfex[data-expanded] .showroom-surfex-media { height: 100%; border-radius: 0; box-shadow: none; }
 .showroom-surfex[data-expanded] video { height: 100%; aspect-ratio: auto; }
 .showroom-surfex[data-expanded] .showroom-surfex-toggle { top: 16px; right: 16px; }
-.showroom-surfex[data-expanded] .showroom-surfex-copy { position: absolute; z-index: 5; inset: 0; width: auto; border-radius: 0; margin: 0; padding: 24px; }
+.showroom-surfex[data-expanded] .showroom-surfex-copy { z-index: 5; }
 .showroom-surfex[data-expanded]:not([data-scroll-video]) .showroom-surfex-copy { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .showroom-surfex[data-scroll-video] .showroom-surfex-copy { transition: none; }
-}
+@media (orientation: portrait) { .showroom-surfex[data-expanded] video { object-fit: contain; } }
+
+@media (max-width: 600px) { .showroom-surfex-stage { --surfex-pad: 12px; } .showroom-surfex-media { border-radius: 14px; } }
+@media (max-height: 520px) { .showroom-surfex-copy > p { font-size: 13.5px; line-height: 1.45; } .showroom-surfex h2 { margin-top: 8px; } .showroom-surfex .showroom-actions { margin-top: 12px; padding-top: 12px; } }
+@media (prefers-reduced-motion: reduce) { .showroom-surfex[data-scroll-video] .showroom-surfex-copy { transition: none; } }
 :root[data-showroom-reduced] .showroom-surfex .showroom-surfex-copy { transition: none; }
 
 .showroom-why { background: radial-gradient(90% 60% at 18% 0%, #fff, transparent 64%), linear-gradient(#f4f8fa, #fafcfc 46%, #f2f7f9); }

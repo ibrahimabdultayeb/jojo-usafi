@@ -1,0 +1,3627 @@
+{
+  "base": "http://localhost:3005",
+  "results": [
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "start",
+      "value": {
+        "off": 2,
+        "nav": 60,
+        "scrollY": 5801,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 60,
+        "stageH": 784,
+        "stageW": 390,
+        "video": {
+          "l": 12,
+          "r": 378,
+          "t": 349,
+          "b": 555,
+          "w": 366,
+          "h": 206
+        },
+        "blockCentreX": 195,
+        "blockCentreY": 478,
+        "stageCentreY": 452,
+        "stageCentreX": 195,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "middle",
+      "value": {
+        "off": 380,
+        "nav": 60,
+        "scrollY": 6178,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 1.6,
+        "duration": 3.07,
+        "stageTop": 60,
+        "stageH": 784,
+        "stageW": 390,
+        "video": {
+          "l": 12,
+          "r": 378,
+          "t": 349,
+          "b": 555,
+          "w": 366,
+          "h": 206
+        },
+        "blockCentreX": 195,
+        "blockCentreY": 478,
+        "stageCentreY": 452,
+        "stageCentreX": 195,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "end",
+      "value": {
+        "off": 760,
+        "nav": 60,
+        "scrollY": 6558,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 60,
+        "stageH": 784,
+        "stageW": 390,
+        "video": {
+          "l": 12,
+          "r": 378,
+          "t": 349,
+          "b": 555,
+          "w": 366,
+          "h": 206
+        },
+        "blockCentreX": 195,
+        "blockCentreY": 478,
+        "stageCentreY": 452,
+        "stageCentreX": 195,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "text-hold",
+      "value": {
+        "off": 928,
+        "nav": 60,
+        "scrollY": 6727,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 60,
+        "stageH": 784,
+        "stageW": 390,
+        "video": {
+          "l": 12,
+          "r": 378,
+          "t": 349,
+          "b": 555,
+          "w": 366,
+          "h": 206
+        },
+        "blockCentreX": 195,
+        "blockCentreY": 478,
+        "stageCentreY": 452,
+        "stageCentreX": 195,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "hold-late",
+      "value": {
+        "off": 1139,
+        "nav": 60,
+        "scrollY": 6938,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 60,
+        "stageH": 784,
+        "stageW": 390,
+        "video": {
+          "l": 12,
+          "r": 378,
+          "t": 349,
+          "b": 555,
+          "w": 366,
+          "h": 206
+        },
+        "blockCentreX": 195,
+        "blockCentreY": 478,
+        "stageCentreY": 452,
+        "stageCentreX": 195,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "released",
+      "value": {
+        "off": 1382,
+        "nav": 60,
+        "scrollY": 7180,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": -140,
+        "stageH": 784,
+        "stageW": 390,
+        "video": {
+          "l": 12,
+          "r": 378,
+          "t": 149,
+          "b": 355,
+          "w": 366,
+          "h": 206
+        },
+        "blockCentreX": 195,
+        "blockCentreY": 278,
+        "stageCentreY": 252,
+        "stageCentreX": 195,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "pinned scroll-driven mode on this viewport",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "panel pinned at the header and fits the viewport",
+      "value": [
+        60,
+        60,
+        784,
+        844
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "video fits (not cropped, no overflow) and is as large as fits",
+      "value": {
+        "l": 12,
+        "r": 378,
+        "t": 349,
+        "b": 555,
+        "w": 366,
+        "h": 206
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "clip scrubs with scroll",
+      "value": [
+        0,
+        1.6,
+        3.03,
+        3.07
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "text hidden before the end",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "text centred and fully inside the panel at the end",
+      "value": {
+        "x": [
+          195,
+          195
+        ],
+        "y": [
+          478,
+          452
+        ],
+        "inside": true
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "text and pin hold afterwards",
+      "value": [
+        1,
+        1,
+        60
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "released after the hold",
+      "value": -140,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "tap/click expands to cover the whole section",
+      "value": [
+        390,
+        784,
+        390,
+        784
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "Escape collapses",
+      "value": false,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "Space expands, Close Video collapses",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "no horizontal page overflow",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "touch scroll: panel stays pinned while pinned (no jump)",
+      "value": {
+        "pinnedSamples": 7,
+        "offPin": 0,
+        "scrollY": [
+          5463,
+          5633,
+          5804,
+          5975,
+          6145,
+          6316,
+          6487,
+          6657,
+          6828,
+          6999,
+          7169
+        ],
+        "range": [
+          5799,
+          6980
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "touch scroll: clip time never goes backwards",
+      "value": [
+        0,
+        0,
+        0,
+        0.74,
+        1.46,
+        2.18,
+        2.9,
+        3.01,
+        3.01,
+        3.01,
+        3.01
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-touch",
+      "name": "touch scroll: text appears at the end and the section is then released",
+      "value": {
+        "sawText": true,
+        "last": -129
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "start",
+      "value": {
+        "off": 2,
+        "nav": 60,
+        "scrollY": 6165,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 60,
+        "stageH": 872,
+        "stageW": 430,
+        "video": {
+          "l": 12,
+          "r": 418,
+          "t": 382,
+          "b": 610,
+          "w": 406,
+          "h": 228
+        },
+        "blockCentreX": 215,
+        "blockCentreY": 522,
+        "stageCentreY": 496,
+        "stageCentreX": 215,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "middle",
+      "value": {
+        "off": 419,
+        "nav": 60,
+        "scrollY": 6582,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 1.6,
+        "duration": 3.07,
+        "stageTop": 60,
+        "stageH": 872,
+        "stageW": 430,
+        "video": {
+          "l": 12,
+          "r": 418,
+          "t": 382,
+          "b": 610,
+          "w": 406,
+          "h": 228
+        },
+        "blockCentreX": 215,
+        "blockCentreY": 522,
+        "stageCentreY": 496,
+        "stageCentreX": 215,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "end",
+      "value": {
+        "off": 839,
+        "nav": 60,
+        "scrollY": 7002,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 60,
+        "stageH": 872,
+        "stageW": 430,
+        "video": {
+          "l": 12,
+          "r": 418,
+          "t": 382,
+          "b": 610,
+          "w": 406,
+          "h": 228
+        },
+        "blockCentreX": 215,
+        "blockCentreY": 522,
+        "stageCentreY": 496,
+        "stageCentreX": 215,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "text-hold",
+      "value": {
+        "off": 1025,
+        "nav": 60,
+        "scrollY": 7188,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 60,
+        "stageH": 872,
+        "stageW": 430,
+        "video": {
+          "l": 12,
+          "r": 418,
+          "t": 382,
+          "b": 610,
+          "w": 406,
+          "h": 228
+        },
+        "blockCentreX": 215,
+        "blockCentreY": 522,
+        "stageCentreY": 496,
+        "stageCentreX": 215,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "hold-late",
+      "value": {
+        "off": 1258,
+        "nav": 60,
+        "scrollY": 7421,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 60,
+        "stageH": 872,
+        "stageW": 430,
+        "video": {
+          "l": 12,
+          "r": 418,
+          "t": 382,
+          "b": 610,
+          "w": 406,
+          "h": 228
+        },
+        "blockCentreX": 215,
+        "blockCentreY": 522,
+        "stageCentreY": 496,
+        "stageCentreX": 215,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "released",
+      "value": {
+        "off": 1505,
+        "nav": 60,
+        "scrollY": 7668,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": -140,
+        "stageH": 872,
+        "stageW": 430,
+        "video": {
+          "l": 12,
+          "r": 418,
+          "t": 181,
+          "b": 410,
+          "w": 406,
+          "h": 228
+        },
+        "blockCentreX": 215,
+        "blockCentreY": 321,
+        "stageCentreY": 296,
+        "stageCentreX": 215,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "pinned scroll-driven mode on this viewport",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "panel pinned at the header and fits the viewport",
+      "value": [
+        60,
+        60,
+        872,
+        932
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "video fits (not cropped, no overflow) and is as large as fits",
+      "value": {
+        "l": 12,
+        "r": 418,
+        "t": 382,
+        "b": 610,
+        "w": 406,
+        "h": 228
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "clip scrubs with scroll",
+      "value": [
+        0,
+        1.6,
+        3.03,
+        3.07
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "text hidden before the end",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "text centred and fully inside the panel at the end",
+      "value": {
+        "x": [
+          215,
+          215
+        ],
+        "y": [
+          522,
+          496
+        ],
+        "inside": true
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "text and pin hold afterwards",
+      "value": [
+        1,
+        1,
+        60
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "released after the hold",
+      "value": -140,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "tap/click expands to cover the whole section",
+      "value": [
+        430,
+        872,
+        430,
+        872
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "Escape collapses",
+      "value": false,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "Space expands, Close Video collapses",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "no horizontal page overflow",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "touch scroll: panel stays pinned while pinned (no jump)",
+      "value": {
+        "pinnedSamples": 7,
+        "offPin": 0,
+        "scrollY": [
+          5794,
+          5984,
+          6174,
+          6364,
+          6554,
+          6744,
+          6934,
+          7124,
+          7314,
+          7504
+        ],
+        "range": [
+          6163,
+          7468
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "touch scroll: clip time never goes backwards",
+      "value": [
+        0,
+        0,
+        0.04,
+        0.77,
+        1.49,
+        2.22,
+        2.95,
+        3,
+        3,
+        3
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "430x932-en-touch",
+      "name": "touch scroll: text appears at the end and the section is then released",
+      "value": {
+        "sawText": true,
+        "last": 24
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "start",
+      "value": {
+        "off": 2,
+        "nav": 66,
+        "scrollY": 6508,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 66,
+        "stageH": 958,
+        "stageW": 768,
+        "video": {
+          "l": 24,
+          "r": 744,
+          "t": 343,
+          "b": 748,
+          "w": 720,
+          "h": 405
+        },
+        "blockCentreX": 384,
+        "blockCentreY": 571,
+        "stageCentreY": 545,
+        "stageCentreX": 384,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "middle",
+      "value": {
+        "off": 461,
+        "nav": 66,
+        "scrollY": 6967,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 1.6,
+        "duration": 3.07,
+        "stageTop": 66,
+        "stageH": 958,
+        "stageW": 768,
+        "video": {
+          "l": 24,
+          "r": 744,
+          "t": 343,
+          "b": 748,
+          "w": 720,
+          "h": 405
+        },
+        "blockCentreX": 384,
+        "blockCentreY": 571,
+        "stageCentreY": 545,
+        "stageCentreX": 384,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "end",
+      "value": {
+        "off": 922,
+        "nav": 66,
+        "scrollY": 7427,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 66,
+        "stageH": 958,
+        "stageW": 768,
+        "video": {
+          "l": 24,
+          "r": 744,
+          "t": 343,
+          "b": 748,
+          "w": 720,
+          "h": 405
+        },
+        "blockCentreX": 384,
+        "blockCentreY": 571,
+        "stageCentreY": 545,
+        "stageCentreX": 384,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "text-hold",
+      "value": {
+        "off": 1126,
+        "nav": 66,
+        "scrollY": 7632,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 66,
+        "stageH": 958,
+        "stageW": 768,
+        "video": {
+          "l": 24,
+          "r": 744,
+          "t": 343,
+          "b": 748,
+          "w": 720,
+          "h": 405
+        },
+        "blockCentreX": 384,
+        "blockCentreY": 571,
+        "stageCentreY": 545,
+        "stageCentreX": 384,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "hold-late",
+      "value": {
+        "off": 1382,
+        "nav": 66,
+        "scrollY": 7888,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 66,
+        "stageH": 958,
+        "stageW": 768,
+        "video": {
+          "l": 24,
+          "r": 744,
+          "t": 343,
+          "b": 748,
+          "w": 720,
+          "h": 405
+        },
+        "blockCentreX": 384,
+        "blockCentreY": 571,
+        "stageCentreY": 545,
+        "stageCentreX": 384,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "released",
+      "value": {
+        "off": 1634,
+        "nav": 66,
+        "scrollY": 8139,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": -134,
+        "stageH": 958,
+        "stageW": 768,
+        "video": {
+          "l": 24,
+          "r": 744,
+          "t": 143,
+          "b": 548,
+          "w": 720,
+          "h": 405
+        },
+        "blockCentreX": 384,
+        "blockCentreY": 371,
+        "stageCentreY": 345,
+        "stageCentreX": 384,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "pinned scroll-driven mode on this viewport",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "panel pinned at the header and fits the viewport",
+      "value": [
+        66,
+        66,
+        958,
+        1024
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "video fits (not cropped, no overflow) and is as large as fits",
+      "value": {
+        "l": 24,
+        "r": 744,
+        "t": 343,
+        "b": 748,
+        "w": 720,
+        "h": 405
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "clip scrubs with scroll",
+      "value": [
+        0,
+        1.6,
+        3.03,
+        3.07
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "text hidden before the end",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "text centred and fully inside the panel at the end",
+      "value": {
+        "x": [
+          384,
+          384
+        ],
+        "y": [
+          571,
+          545
+        ],
+        "inside": true
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "text and pin hold afterwards",
+      "value": [
+        1,
+        1,
+        66
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "released after the hold",
+      "value": -134,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "tap/click expands to cover the whole section",
+      "value": [
+        768,
+        958,
+        768,
+        958
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "Escape collapses",
+      "value": false,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "Space expands, Close Video collapses",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "no horizontal page overflow",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "touch scroll: panel stays pinned while pinned (no jump)",
+      "value": {
+        "pinnedSamples": 7,
+        "offPin": 0,
+        "scrollY": [
+          6101,
+          6312,
+          6522,
+          6732,
+          6942,
+          7153,
+          7363,
+          7573,
+          7784,
+          7994
+        ],
+        "range": [
+          6506,
+          7939
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "touch scroll: clip time never goes backwards",
+      "value": [
+        0,
+        0,
+        0.06,
+        0.79,
+        1.52,
+        2.25,
+        2.98,
+        3.03,
+        3.03,
+        3.03
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-touch",
+      "name": "touch scroll: text appears at the end and the section is then released",
+      "value": {
+        "sawText": true,
+        "last": 11
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "start",
+      "value": {
+        "off": 2,
+        "nav": 78,
+        "scrollY": 4570,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 690,
+        "stageW": 1009,
+        "video": {
+          "l": 24,
+          "r": 985,
+          "t": 153,
+          "b": 693,
+          "w": 961,
+          "h": 541
+        },
+        "blockCentreX": 505,
+        "blockCentreY": 449,
+        "stageCentreY": 423,
+        "stageCentreX": 505,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "middle",
+      "value": {
+        "off": 346,
+        "nav": 78,
+        "scrollY": 4914,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 1.6,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 690,
+        "stageW": 1009,
+        "video": {
+          "l": 24,
+          "r": 985,
+          "t": 153,
+          "b": 693,
+          "w": 961,
+          "h": 541
+        },
+        "blockCentreX": 505,
+        "blockCentreY": 449,
+        "stageCentreY": 423,
+        "stageCentreX": 505,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "end",
+      "value": {
+        "off": 691,
+        "nav": 78,
+        "scrollY": 5260,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 690,
+        "stageW": 1009,
+        "video": {
+          "l": 24,
+          "r": 985,
+          "t": 153,
+          "b": 693,
+          "w": 961,
+          "h": 541
+        },
+        "blockCentreX": 505,
+        "blockCentreY": 449,
+        "stageCentreY": 423,
+        "stageCentreX": 505,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "text-hold",
+      "value": {
+        "off": 845,
+        "nav": 78,
+        "scrollY": 5413,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 690,
+        "stageW": 1009,
+        "video": {
+          "l": 24,
+          "r": 985,
+          "t": 153,
+          "b": 693,
+          "w": 961,
+          "h": 541
+        },
+        "blockCentreX": 505,
+        "blockCentreY": 449,
+        "stageCentreY": 423,
+        "stageCentreX": 505,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "hold-late",
+      "value": {
+        "off": 1037,
+        "nav": 78,
+        "scrollY": 5605,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 690,
+        "stageW": 1009,
+        "video": {
+          "l": 24,
+          "r": 985,
+          "t": 153,
+          "b": 693,
+          "w": 961,
+          "h": 541
+        },
+        "blockCentreX": 505,
+        "blockCentreY": 449,
+        "stageCentreY": 423,
+        "stageCentreX": 505,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "released",
+      "value": {
+        "off": 1275,
+        "nav": 78,
+        "scrollY": 5844,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": -122,
+        "stageH": 690,
+        "stageW": 1009,
+        "video": {
+          "l": 24,
+          "r": 985,
+          "t": -48,
+          "b": 493,
+          "w": 961,
+          "h": 541
+        },
+        "blockCentreX": 505,
+        "blockCentreY": 248,
+        "stageCentreY": 223,
+        "stageCentreX": 505,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "pinned scroll-driven mode on this viewport",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "panel pinned at the header and fits the viewport",
+      "value": [
+        78,
+        78,
+        690,
+        768
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "video fits (not cropped, no overflow) and is as large as fits",
+      "value": {
+        "l": 24,
+        "r": 985,
+        "t": 153,
+        "b": 693,
+        "w": 961,
+        "h": 541
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "clip scrubs with scroll",
+      "value": [
+        0,
+        1.6,
+        3.03,
+        3.07
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "text hidden before the end",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "text centred and fully inside the panel at the end",
+      "value": {
+        "x": [
+          505,
+          505
+        ],
+        "y": [
+          449,
+          423
+        ],
+        "inside": true
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "text and pin hold afterwards",
+      "value": [
+        1,
+        1,
+        78
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "released after the hold",
+      "value": -122,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "tap/click expands to cover the whole section",
+      "value": [
+        1009,
+        690,
+        1009,
+        690
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "Escape collapses",
+      "value": false,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "Space expands, Close Video collapses",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1024x768-en",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "start",
+      "value": {
+        "off": 2,
+        "nav": 78,
+        "scrollY": 4919,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 722,
+        "stageW": 1425,
+        "video": {
+          "l": 106,
+          "r": 1319,
+          "t": 98,
+          "b": 780,
+          "w": 1212,
+          "h": 682
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 465,
+        "stageCentreY": 439,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "middle",
+      "value": {
+        "off": 360,
+        "nav": 78,
+        "scrollY": 5277,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 1.6,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 722,
+        "stageW": 1425,
+        "video": {
+          "l": 106,
+          "r": 1319,
+          "t": 98,
+          "b": 780,
+          "w": 1212,
+          "h": 682
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 465,
+        "stageCentreY": 439,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "end",
+      "value": {
+        "off": 720,
+        "nav": 78,
+        "scrollY": 5637,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 722,
+        "stageW": 1425,
+        "video": {
+          "l": 106,
+          "r": 1319,
+          "t": 98,
+          "b": 780,
+          "w": 1212,
+          "h": 682
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 465,
+        "stageCentreY": 439,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "text-hold",
+      "value": {
+        "off": 880,
+        "nav": 78,
+        "scrollY": 5797,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 722,
+        "stageW": 1425,
+        "video": {
+          "l": 106,
+          "r": 1319,
+          "t": 98,
+          "b": 780,
+          "w": 1212,
+          "h": 682
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 465,
+        "stageCentreY": 439,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "hold-late",
+      "value": {
+        "off": 1080,
+        "nav": 78,
+        "scrollY": 5997,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 722,
+        "stageW": 1425,
+        "video": {
+          "l": 106,
+          "r": 1319,
+          "t": 98,
+          "b": 780,
+          "w": 1212,
+          "h": 682
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 465,
+        "stageCentreY": 439,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "released",
+      "value": {
+        "off": 1320,
+        "nav": 78,
+        "scrollY": 6237,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": -122,
+        "stageH": 722,
+        "stageW": 1425,
+        "video": {
+          "l": 106,
+          "r": 1319,
+          "t": -102,
+          "b": 580,
+          "w": 1212,
+          "h": 682
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 265,
+        "stageCentreY": 239,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "pinned scroll-driven mode on this viewport",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "panel pinned at the header and fits the viewport",
+      "value": [
+        78,
+        78,
+        722,
+        800
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "video fits (not cropped, no overflow) and is as large as fits",
+      "value": {
+        "l": 106,
+        "r": 1319,
+        "t": 98,
+        "b": 780,
+        "w": 1212,
+        "h": 682
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "clip scrubs with scroll",
+      "value": [
+        0,
+        1.6,
+        3.03,
+        3.07
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "text hidden before the end",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "text centred and fully inside the panel at the end",
+      "value": {
+        "x": [
+          713,
+          713
+        ],
+        "y": [
+          465,
+          439
+        ],
+        "inside": true
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "text and pin hold afterwards",
+      "value": [
+        1,
+        1,
+        78
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "released after the hold",
+      "value": -122,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "tap/click expands to cover the whole section",
+      "value": [
+        1425,
+        722,
+        1425,
+        722
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "Escape collapses",
+      "value": false,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "Space expands, Close Video collapses",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x800-en",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "start",
+      "value": {
+        "off": 2,
+        "nav": 78,
+        "scrollY": 5374,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 822,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": 102,
+          "b": 876,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 515,
+        "stageCentreY": 489,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "middle",
+      "value": {
+        "off": 405,
+        "nav": 78,
+        "scrollY": 5777,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 1.6,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 822,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": 102,
+          "b": 876,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 515,
+        "stageCentreY": 489,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "end",
+      "value": {
+        "off": 810,
+        "nav": 78,
+        "scrollY": 6182,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 822,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": 102,
+          "b": 876,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 515,
+        "stageCentreY": 489,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "text-hold",
+      "value": {
+        "off": 990,
+        "nav": 78,
+        "scrollY": 6362,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 822,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": 102,
+          "b": 876,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 515,
+        "stageCentreY": 489,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "hold-late",
+      "value": {
+        "off": 1215,
+        "nav": 78,
+        "scrollY": 6587,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 822,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": 102,
+          "b": 876,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 515,
+        "stageCentreY": 489,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "released",
+      "value": {
+        "off": 1460,
+        "nav": 78,
+        "scrollY": 6832,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": -122,
+        "stageH": 822,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": -98,
+          "b": 677,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 315,
+        "stageCentreY": 289,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "pinned scroll-driven mode on this viewport",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "panel pinned at the header and fits the viewport",
+      "value": [
+        78,
+        78,
+        822,
+        900
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "video fits (not cropped, no overflow) and is as large as fits",
+      "value": {
+        "l": 24,
+        "r": 1401,
+        "t": 102,
+        "b": 876,
+        "w": 1377,
+        "h": 775
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "clip scrubs with scroll",
+      "value": [
+        0,
+        1.6,
+        3.03,
+        3.07
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "text hidden before the end",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "text centred and fully inside the panel at the end",
+      "value": {
+        "x": [
+          713,
+          713
+        ],
+        "y": [
+          515,
+          489
+        ],
+        "inside": true
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "text and pin hold afterwards",
+      "value": [
+        1,
+        1,
+        78
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "released after the hold",
+      "value": -122,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "tap/click expands to cover the whole section",
+      "value": [
+        1425,
+        822,
+        1425,
+        822
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "Escape collapses",
+      "value": false,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "Space expands, Close Video collapses",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "start",
+      "value": {
+        "off": 2,
+        "nav": 78,
+        "scrollY": 6579,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 1122,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": 252,
+          "b": 1026,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 665,
+        "stageCentreY": 639,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "middle",
+      "value": {
+        "off": 540,
+        "nav": 78,
+        "scrollY": 7117,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 1.6,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 1122,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": 252,
+          "b": 1026,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 665,
+        "stageCentreY": 639,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "end",
+      "value": {
+        "off": 1080,
+        "nav": 78,
+        "scrollY": 7657,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 1122,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": 252,
+          "b": 1026,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 665,
+        "stageCentreY": 639,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "text-hold",
+      "value": {
+        "off": 1320,
+        "nav": 78,
+        "scrollY": 7897,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 1122,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": 252,
+          "b": 1026,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 665,
+        "stageCentreY": 639,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "hold-late",
+      "value": {
+        "off": 1620,
+        "nav": 78,
+        "scrollY": 8197,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 1122,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": 252,
+          "b": 1026,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 665,
+        "stageCentreY": 639,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "released",
+      "value": {
+        "off": 1880,
+        "nav": 78,
+        "scrollY": 8457,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": -122,
+        "stageH": 1122,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": 52,
+          "b": 827,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 465,
+        "stageCentreY": 439,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "pinned scroll-driven mode on this viewport",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "panel pinned at the header and fits the viewport",
+      "value": [
+        78,
+        78,
+        1122,
+        1200
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "video fits (not cropped, no overflow) and is as large as fits",
+      "value": {
+        "l": 24,
+        "r": 1401,
+        "t": 252,
+        "b": 1026,
+        "w": 1377,
+        "h": 775
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "clip scrubs with scroll",
+      "value": [
+        0,
+        1.6,
+        3.03,
+        3.07
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "text hidden before the end",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "text centred and fully inside the panel at the end",
+      "value": {
+        "x": [
+          713,
+          713
+        ],
+        "y": [
+          665,
+          639
+        ],
+        "inside": true
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "text and pin hold afterwards",
+      "value": [
+        1,
+        1,
+        78
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "released after the hold",
+      "value": -122,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "tap/click expands to cover the whole section",
+      "value": [
+        1425,
+        1122,
+        1425,
+        1122
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "Escape collapses",
+      "value": false,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "Space expands, Close Video collapses",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x1200-en",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "start",
+      "value": {
+        "off": 2,
+        "nav": 78,
+        "scrollY": 6328,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 1002,
+        "stageW": 1905,
+        "video": {
+          "l": 97,
+          "r": 1808,
+          "t": 98,
+          "b": 1060,
+          "w": 1710,
+          "h": 962
+        },
+        "blockCentreX": 952,
+        "blockCentreY": 605,
+        "stageCentreY": 579,
+        "stageCentreX": 953,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "middle",
+      "value": {
+        "off": 486,
+        "nav": 78,
+        "scrollY": 6812,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 1.6,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 1002,
+        "stageW": 1905,
+        "video": {
+          "l": 97,
+          "r": 1808,
+          "t": 98,
+          "b": 1060,
+          "w": 1710,
+          "h": 962
+        },
+        "blockCentreX": 952,
+        "blockCentreY": 605,
+        "stageCentreY": 579,
+        "stageCentreX": 953,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "end",
+      "value": {
+        "off": 972,
+        "nav": 78,
+        "scrollY": 7298,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 1002,
+        "stageW": 1905,
+        "video": {
+          "l": 97,
+          "r": 1808,
+          "t": 98,
+          "b": 1060,
+          "w": 1710,
+          "h": 962
+        },
+        "blockCentreX": 952,
+        "blockCentreY": 605,
+        "stageCentreY": 579,
+        "stageCentreX": 953,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "text-hold",
+      "value": {
+        "off": 1188,
+        "nav": 78,
+        "scrollY": 7514,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 1002,
+        "stageW": 1905,
+        "video": {
+          "l": 97,
+          "r": 1808,
+          "t": 98,
+          "b": 1060,
+          "w": 1710,
+          "h": 962
+        },
+        "blockCentreX": 952,
+        "blockCentreY": 605,
+        "stageCentreY": 579,
+        "stageCentreX": 953,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "hold-late",
+      "value": {
+        "off": 1458,
+        "nav": 78,
+        "scrollY": 7784,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 1002,
+        "stageW": 1905,
+        "video": {
+          "l": 97,
+          "r": 1808,
+          "t": 98,
+          "b": 1060,
+          "w": 1710,
+          "h": 962
+        },
+        "blockCentreX": 952,
+        "blockCentreY": 605,
+        "stageCentreY": 579,
+        "stageCentreX": 953,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "released",
+      "value": {
+        "off": 1712,
+        "nav": 78,
+        "scrollY": 8038,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": -122,
+        "stageH": 1002,
+        "stageW": 1905,
+        "video": {
+          "l": 97,
+          "r": 1808,
+          "t": -102,
+          "b": 860,
+          "w": 1710,
+          "h": 962
+        },
+        "blockCentreX": 952,
+        "blockCentreY": 405,
+        "stageCentreY": 379,
+        "stageCentreX": 953,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "pinned scroll-driven mode on this viewport",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "panel pinned at the header and fits the viewport",
+      "value": [
+        78,
+        78,
+        1002,
+        1080
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "video fits (not cropped, no overflow) and is as large as fits",
+      "value": {
+        "l": 97,
+        "r": 1808,
+        "t": 98,
+        "b": 1060,
+        "w": 1710,
+        "h": 962
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "clip scrubs with scroll",
+      "value": [
+        0,
+        1.6,
+        3.03,
+        3.07
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "text hidden before the end",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "text centred and fully inside the panel at the end",
+      "value": {
+        "x": [
+          952,
+          953
+        ],
+        "y": [
+          605,
+          579
+        ],
+        "inside": true
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "text and pin hold afterwards",
+      "value": [
+        1,
+        1,
+        78
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "released after the hold",
+      "value": -122,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "tap/click expands to cover the whole section",
+      "value": [
+        1905,
+        1002,
+        1905,
+        1002
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "Escape collapses",
+      "value": false,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "Space expands, Close Video collapses",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1920x1080-en",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "start",
+      "value": {
+        "off": 2,
+        "nav": 60,
+        "scrollY": 5859,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 60,
+        "stageH": 784,
+        "stageW": 390,
+        "video": {
+          "l": 12,
+          "r": 378,
+          "t": 349,
+          "b": 555,
+          "w": 366,
+          "h": 206
+        },
+        "blockCentreX": 195,
+        "blockCentreY": 478,
+        "stageCentreY": 452,
+        "stageCentreX": 195,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "middle",
+      "value": {
+        "off": 380,
+        "nav": 60,
+        "scrollY": 6236,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 1.6,
+        "duration": 3.07,
+        "stageTop": 60,
+        "stageH": 784,
+        "stageW": 390,
+        "video": {
+          "l": 12,
+          "r": 378,
+          "t": 349,
+          "b": 555,
+          "w": 366,
+          "h": 206
+        },
+        "blockCentreX": 195,
+        "blockCentreY": 478,
+        "stageCentreY": 452,
+        "stageCentreX": 195,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "end",
+      "value": {
+        "off": 760,
+        "nav": 60,
+        "scrollY": 6616,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 60,
+        "stageH": 784,
+        "stageW": 390,
+        "video": {
+          "l": 12,
+          "r": 378,
+          "t": 349,
+          "b": 555,
+          "w": 366,
+          "h": 206
+        },
+        "blockCentreX": 195,
+        "blockCentreY": 478,
+        "stageCentreY": 452,
+        "stageCentreX": 195,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "text-hold",
+      "value": {
+        "off": 928,
+        "nav": 60,
+        "scrollY": 6785,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 60,
+        "stageH": 784,
+        "stageW": 390,
+        "video": {
+          "l": 12,
+          "r": 378,
+          "t": 349,
+          "b": 555,
+          "w": 366,
+          "h": 206
+        },
+        "blockCentreX": 195,
+        "blockCentreY": 478,
+        "stageCentreY": 452,
+        "stageCentreX": 195,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "hold-late",
+      "value": {
+        "off": 1139,
+        "nav": 60,
+        "scrollY": 6996,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 60,
+        "stageH": 784,
+        "stageW": 390,
+        "video": {
+          "l": 12,
+          "r": 378,
+          "t": 349,
+          "b": 555,
+          "w": 366,
+          "h": 206
+        },
+        "blockCentreX": 195,
+        "blockCentreY": 478,
+        "stageCentreY": 452,
+        "stageCentreX": 195,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "released",
+      "value": {
+        "off": 1382,
+        "nav": 60,
+        "scrollY": 7238,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": -140,
+        "stageH": 784,
+        "stageW": 390,
+        "video": {
+          "l": 12,
+          "r": 378,
+          "t": 149,
+          "b": 355,
+          "w": 366,
+          "h": 206
+        },
+        "blockCentreX": 195,
+        "blockCentreY": 278,
+        "stageCentreY": 252,
+        "stageCentreX": 195,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": 0
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "pinned scroll-driven mode on this viewport",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "panel pinned at the header and fits the viewport",
+      "value": [
+        60,
+        60,
+        784,
+        844
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "video fits (not cropped, no overflow) and is as large as fits",
+      "value": {
+        "l": 12,
+        "r": 378,
+        "t": 349,
+        "b": 555,
+        "w": 366,
+        "h": 206
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "clip scrubs with scroll",
+      "value": [
+        0,
+        1.6,
+        3.03,
+        3.07
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "text hidden before the end",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "text centred and fully inside the panel at the end",
+      "value": {
+        "x": [
+          195,
+          195
+        ],
+        "y": [
+          478,
+          452
+        ],
+        "inside": true
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "text and pin hold afterwards",
+      "value": [
+        1,
+        1,
+        60
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "released after the hold",
+      "value": -140,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "tap/click expands to cover the whole section",
+      "value": [
+        390,
+        784,
+        390,
+        784
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "Escape collapses",
+      "value": false,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "Space expands, Close Video collapses",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "no horizontal page overflow",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "touch scroll: panel stays pinned while pinned (no jump)",
+      "value": {
+        "pinnedSamples": 7,
+        "offPin": 0,
+        "scrollY": [
+          5521,
+          5691,
+          5862,
+          6033,
+          6203,
+          6374,
+          6545,
+          6715,
+          6886,
+          7057,
+          7227
+        ],
+        "range": [
+          5857,
+          7038
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "touch scroll: clip time never goes backwards",
+      "value": [
+        0,
+        0,
+        0,
+        0.74,
+        1.46,
+        2.18,
+        2.9,
+        3.01,
+        3.01,
+        3.01,
+        3.01
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-sw-touch",
+      "name": "touch scroll: text appears at the end and the section is then released",
+      "value": {
+        "sawText": true,
+        "last": -129
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "start",
+      "value": {
+        "off": 2,
+        "nav": 78,
+        "scrollY": 5374,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 822,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": 102,
+          "b": 876,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 515,
+        "stageCentreY": 489,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "middle",
+      "value": {
+        "off": 405,
+        "nav": 78,
+        "scrollY": 5777,
+        "opacity": 0,
+        "visibility": "hidden",
+        "time": 1.6,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 822,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": 102,
+          "b": 876,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 515,
+        "stageCentreY": 489,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "end",
+      "value": {
+        "off": 810,
+        "nav": 78,
+        "scrollY": 6182,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 822,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": 102,
+          "b": 876,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 515,
+        "stageCentreY": 489,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "text-hold",
+      "value": {
+        "off": 990,
+        "nav": 78,
+        "scrollY": 6362,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 822,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": 102,
+          "b": 876,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 515,
+        "stageCentreY": 489,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "hold-late",
+      "value": {
+        "off": 1215,
+        "nav": 78,
+        "scrollY": 6587,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": 78,
+        "stageH": 822,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": 102,
+          "b": 876,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 515,
+        "stageCentreY": 489,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "released",
+      "value": {
+        "off": 1460,
+        "nav": 78,
+        "scrollY": 6832,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 3.03,
+        "duration": 3.07,
+        "stageTop": -122,
+        "stageH": 822,
+        "stageW": 1425,
+        "video": {
+          "l": 24,
+          "r": 1401,
+          "t": -98,
+          "b": 677,
+          "w": 1377,
+          "h": 775
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 315,
+        "stageCentreY": 289,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": true,
+        "controls": false,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "pinned scroll-driven mode on this viewport",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "panel pinned at the header and fits the viewport",
+      "value": [
+        78,
+        78,
+        822,
+        900
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "video fits (not cropped, no overflow) and is as large as fits",
+      "value": {
+        "l": 24,
+        "r": 1401,
+        "t": 102,
+        "b": 876,
+        "w": 1377,
+        "h": 775
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "clip scrubs with scroll",
+      "value": [
+        0,
+        1.6,
+        3.03,
+        3.07
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "text hidden before the end",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "text centred and fully inside the panel at the end",
+      "value": {
+        "x": [
+          713,
+          713
+        ],
+        "y": [
+          515,
+          489
+        ],
+        "inside": true
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "text and pin hold afterwards",
+      "value": [
+        1,
+        1,
+        78
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "released after the hold",
+      "value": -122,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "tap/click expands to cover the whole section",
+      "value": [
+        1425,
+        822,
+        1425,
+        822
+      ],
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "Escape collapses",
+      "value": false,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "Space expands, Close Video collapses",
+      "value": true,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-sw",
+      "name": "no horizontal page overflow",
+      "value": -15,
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "390x844-en-reduced",
+      "name": "reduced: not pinned, text visible, video has controls",
+      "value": {
+        "nav": 60,
+        "scrollY": 2307,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 50,
+        "stageH": 621,
+        "stageW": 375,
+        "video": {
+          "l": 12,
+          "r": 363,
+          "t": 108,
+          "b": 306,
+          "w": 351,
+          "h": 197
+        },
+        "blockCentreX": 187,
+        "blockCentreY": 500,
+        "stageCentreY": 361,
+        "stageCentreX": 188,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": false,
+        "controls": true,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "768x1024-en-reduced",
+      "name": "reduced: not pinned, text visible, video has controls",
+      "value": {
+        "nav": 66,
+        "scrollY": 2642,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 56,
+        "stageH": 778,
+        "stageW": 753,
+        "video": {
+          "l": 24,
+          "r": 729,
+          "t": 114,
+          "b": 511,
+          "w": 705,
+          "h": 397
+        },
+        "blockCentreX": 377,
+        "blockCentreY": 684,
+        "stageCentreY": 445,
+        "stageCentreX": 377,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": false,
+        "controls": true,
+        "overflowX": -15
+      },
+      "ok": true
+    },
+    {
+      "item": 27,
+      "tag": "1440x900-en-reduced",
+      "name": "reduced: not pinned, text visible, video has controls",
+      "value": {
+        "nav": 78,
+        "scrollY": 2322,
+        "opacity": 1,
+        "visibility": "visible",
+        "time": 0,
+        "duration": 3.07,
+        "stageTop": 68,
+        "stageH": 1115,
+        "stageW": 1425,
+        "video": {
+          "l": 73,
+          "r": 1353,
+          "t": 124,
+          "b": 844,
+          "w": 1280,
+          "h": 720
+        },
+        "blockCentreX": 713,
+        "blockCentreY": 1022,
+        "stageCentreY": 625,
+        "stageCentreX": 713,
+        "blockInside": true,
+        "expanded": false,
+        "pinned": false,
+        "controls": true,
+        "overflowX": -15
+      },
+      "ok": true
+    }
+  ]
+}

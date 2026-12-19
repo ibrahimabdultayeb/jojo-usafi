@@ -144,31 +144,6 @@
       "ok": true
     },
     {
-      "item": 27,
-      "name": "390x844-en static: text visible, video has controls",
-      "value": {
-        "textOpacity": 1,
-        "textVisibility": "visible",
-        "time": 0,
-        "duration": 3.07,
-        "videoW": 279,
-        "videoH": 157,
-        "stageTop": 40,
-        "expanded": false,
-        "copyCentreX": 188,
-        "vwCentre": 195,
-        "controls": true,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "390x844-en no horizontal page overflow",
-      "value": -15,
-      "ok": true
-    },
-    {
       "item": 28,
       "name": "390x844-en Three moments gone, Why Jojo kept",
       "value": {
@@ -198,7 +173,7 @@
       "item": 29,
       "name": "390x844-en well-before",
       "value": {
-        "scrollY": 6336,
+        "scrollY": 7721,
         "progress": 0,
         "upcoming": 5,
         "filled": [
@@ -219,11 +194,11 @@
       "item": 29,
       "name": "390x844-en line-enters-viewport",
       "value": {
-        "scrollY": 6497,
-        "progress": 0.0019,
+        "scrollY": 7882,
+        "progress": 0.0018,
         "upcoming": 4,
         "filled": [
-          0.007517342398363873,
+          0.007075145786695409,
           0,
           0,
           0,
@@ -240,11 +215,11 @@
       "item": 29,
       "name": "390x844-en a-quarter",
       "value": {
-        "scrollY": 6637,
-        "progress": 0.2495,
+        "scrollY": 8022,
+        "progress": 0.2494,
         "upcoming": 4,
         "filled": [
-          0.9980377525357212,
+          0.9975955559240527,
           0,
           0,
           0,
@@ -261,13 +236,13 @@
       "item": 29,
       "name": "390x844-en half",
       "value": {
-        "scrollY": 6779,
-        "progress": 0.5007,
+        "scrollY": 8164,
+        "progress": 0.5006,
         "upcoming": 2,
         "filled": [
           1,
           1,
-          0.0027084542464694827,
+          0.0022662576348007057,
           0,
           0
         ],
@@ -282,7 +257,7 @@
       "item": 29,
       "name": "390x844-en section-fully-in-view",
       "value": {
-        "scrollY": 7061,
+        "scrollY": 8446,
         "progress": 1,
         "upcoming": 0,
         "filled": [
@@ -303,7 +278,7 @@
       "item": 29,
       "name": "390x844-en 0% when the line enters the viewport",
       "value": [
-        0.0019,
+        0.0018,
         4
       ],
       "ok": true
@@ -324,9 +299,9 @@
       "name": "390x844-en progress rises monotonically",
       "value": [
         0,
-        0.0019,
-        0.2495,
-        0.5007,
+        0.0018,
+        0.2494,
+        0.5006,
         1
       ],
       "ok": true
@@ -472,31 +447,6 @@
       "ok": true
     },
     {
-      "item": 27,
-      "name": "768x1024-en static: text visible, video has controls",
-      "value": {
-        "textOpacity": 1,
-        "textVisibility": "visible",
-        "time": 0,
-        "duration": 3.07,
-        "videoW": 657,
-        "videoH": 370,
-        "stageTop": 46,
-        "expanded": false,
-        "copyCentreX": 377,
-        "vwCentre": 384,
-        "controls": true,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "768x1024-en no horizontal page overflow",
-      "value": -15,
-      "ok": true
-    },
-    {
       "item": 28,
       "name": "768x1024-en Three moments gone, Why Jojo kept",
       "value": {
@@ -526,7 +476,7 @@
       "item": 29,
       "name": "768x1024-en well-before",
       "value": {
-        "scrollY": 6737,
+        "scrollY": 8378,
         "progress": 0,
         "upcoming": 5,
         "filled": [
@@ -547,11 +497,11 @@
       "item": 29,
       "name": "768x1024-en line-enters-viewport",
       "value": {
-        "scrollY": 6898,
-        "progress": 0.0058,
+        "scrollY": 8539,
+        "progress": 0.0056,
         "upcoming": 4,
         "filled": [
-          0.023086192680915836,
+          0.02257880383078582,
           0,
           0,
           0,
@@ -568,11 +518,11 @@
       "item": 29,
       "name": "768x1024-en a-quarter",
       "value": {
-        "scrollY": 6958,
-        "progress": 0.2493,
+        "scrollY": 8599,
+        "progress": 0.2492,
         "upcoming": 4,
         "filled": [
-          0.9972727849305512,
+          0.9967653960804211,
           0,
           0,
           0,
@@ -589,13 +539,13 @@
       "item": 29,
       "name": "768x1024-en half",
       "value": {
-        "scrollY": 7020,
-        "progress": 0.501,
+        "scrollY": 8661,
+        "progress": 0.5009,
         "upcoming": 2,
         "filled": [
           1,
           1,
-          0.003932263588507734,
+          0.0034248747383776035,
           0,
           0
         ],
@@ -610,7 +560,7 @@
       "item": 29,
       "name": "768x1024-en section-fully-in-view",
       "value": {
-        "scrollY": 7143,
+        "scrollY": 8784,
         "progress": 1,
         "upcoming": 0,
         "filled": [
@@ -631,7 +581,7 @@
       "item": 29,
       "name": "768x1024-en 0% when the line enters the viewport",
       "value": [
-        0.0058,
+        0.0056,
         4
       ],
       "ok": true
@@ -652,9 +602,9 @@
       "name": "768x1024-en progress rises monotonically",
       "value": [
         0,
-        0.0058,
-        0.2493,
-        0.501,
+        0.0056,
+        0.2492,
+        0.5009,
         1
       ],
       "ok": true
@@ -797,224 +747,6 @@
       "item": 26,
       "name": "1440x900-en keyboard focus brings last card into view",
       "value": 1329,
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x900-en start",
-      "value": {
-        "scrollY": 5374,
-        "textOpacity": 0,
-        "textVisibility": "hidden",
-        "time": 0,
-        "duration": 3.07,
-        "videoW": 1329,
-        "videoH": 748,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x900-en early",
-      "value": {
-        "scrollY": 5597,
-        "textOpacity": 0,
-        "textVisibility": "hidden",
-        "time": 0.89,
-        "duration": 3.07,
-        "videoW": 1329,
-        "videoH": 748,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x900-en middle",
-      "value": {
-        "scrollY": 5867,
-        "textOpacity": 0,
-        "textVisibility": "hidden",
-        "time": 1.96,
-        "duration": 3.07,
-        "videoW": 1329,
-        "videoH": 748,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x900-en end",
-      "value": {
-        "scrollY": 6200,
-        "textOpacity": 1,
-        "textVisibility": "visible",
-        "time": 3.03,
-        "duration": 3.07,
-        "videoW": 1329,
-        "videoH": 748,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x900-en text-hold",
-      "value": {
-        "scrollY": 6407,
-        "textOpacity": 1,
-        "textVisibility": "visible",
-        "time": 3.03,
-        "duration": 3.07,
-        "videoW": 1329,
-        "videoH": 748,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x900-en hold-late",
-      "value": {
-        "scrollY": 6587,
-        "textOpacity": 1,
-        "textVisibility": "visible",
-        "time": 3.03,
-        "duration": 3.07,
-        "videoW": 1329,
-        "videoH": 748,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x900-en released",
-      "value": {
-        "scrollY": 7654,
-        "textOpacity": 1,
-        "textVisibility": "visible",
-        "time": 3.03,
-        "duration": 3.07,
-        "videoW": 1329,
-        "videoH": 748,
-        "stageTop": -944,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x900-en video is large",
-      "value": [
-        1329,
-        748
-      ],
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x900-en text hidden before the end",
-      "value": 0,
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x900-en text centred and visible at the end",
-      "value": [
-        1,
-        713,
-        720
-      ],
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x900-en text still visible during the hold",
-      "value": [
-        1,
-        1,
-        78
-      ],
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x900-en section released afterwards",
-      "value": -944,
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x900-en click expands to fill the section",
-      "value": {
-        "textOpacity": 0,
-        "textVisibility": "hidden",
-        "time": 1.77,
-        "duration": 3.07,
-        "videoW": 1425,
-        "videoH": 822,
-        "stageTop": 78,
-        "expanded": true,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": true,
-        "paused": false
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x900-en Escape collapses",
-      "value": false,
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x900-en Enter expands, Close button collapses",
-      "value": true,
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x900-en no horizontal page overflow",
-      "value": -15,
       "ok": true
     },
     {
@@ -1321,224 +1053,6 @@
       "ok": true
     },
     {
-      "item": 27,
-      "name": "1440x800-en start",
-      "value": {
-        "scrollY": 4919,
-        "textOpacity": 0,
-        "textVisibility": "hidden",
-        "time": 0,
-        "duration": 3.07,
-        "videoW": 1212,
-        "videoH": 682,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x800-en early",
-      "value": {
-        "scrollY": 5117,
-        "textOpacity": 0,
-        "textVisibility": "hidden",
-        "time": 0.89,
-        "duration": 3.07,
-        "videoW": 1212,
-        "videoH": 682,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x800-en middle",
-      "value": {
-        "scrollY": 5357,
-        "textOpacity": 0,
-        "textVisibility": "hidden",
-        "time": 1.96,
-        "duration": 3.07,
-        "videoW": 1212,
-        "videoH": 682,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x800-en end",
-      "value": {
-        "scrollY": 5653,
-        "textOpacity": 1,
-        "textVisibility": "visible",
-        "time": 3.03,
-        "duration": 3.07,
-        "videoW": 1212,
-        "videoH": 682,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x800-en text-hold",
-      "value": {
-        "scrollY": 5837,
-        "textOpacity": 1,
-        "textVisibility": "visible",
-        "time": 3.03,
-        "duration": 3.07,
-        "videoW": 1212,
-        "videoH": 682,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x800-en hold-late",
-      "value": {
-        "scrollY": 5997,
-        "textOpacity": 1,
-        "textVisibility": "visible",
-        "time": 3.03,
-        "duration": 3.07,
-        "videoW": 1212,
-        "videoH": 682,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x800-en released",
-      "value": {
-        "scrollY": 6959,
-        "textOpacity": 1,
-        "textVisibility": "visible",
-        "time": 3.03,
-        "duration": 3.07,
-        "videoW": 1212,
-        "videoH": 682,
-        "stageTop": -844,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x800-en video is large",
-      "value": [
-        1212,
-        682
-      ],
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x800-en text hidden before the end",
-      "value": 0,
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x800-en text centred and visible at the end",
-      "value": [
-        1,
-        713,
-        720
-      ],
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x800-en text still visible during the hold",
-      "value": [
-        1,
-        1,
-        78
-      ],
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x800-en section released afterwards",
-      "value": -844,
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x800-en click expands to fill the section",
-      "value": {
-        "textOpacity": 0,
-        "textVisibility": "hidden",
-        "time": 1.77,
-        "duration": 3.07,
-        "videoW": 1425,
-        "videoH": 722,
-        "stageTop": 78,
-        "expanded": true,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": true,
-        "paused": false
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x800-en Escape collapses",
-      "value": false,
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x800-en Enter expands, Close button collapses",
-      "value": true,
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x800-en no horizontal page overflow",
-      "value": -15,
-      "ok": true
-    },
-    {
       "item": 28,
       "name": "1440x800-en Three moments gone, Why Jojo kept",
       "value": {
@@ -1842,224 +1356,6 @@
       "ok": true
     },
     {
-      "item": 27,
-      "name": "1440x1200-en start",
-      "value": {
-        "scrollY": 6579,
-        "textOpacity": 0,
-        "textVisibility": "hidden",
-        "time": 0,
-        "duration": 3.07,
-        "videoW": 1329,
-        "videoH": 748,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x1200-en early",
-      "value": {
-        "scrollY": 6877,
-        "textOpacity": 0,
-        "textVisibility": "hidden",
-        "time": 0.89,
-        "duration": 3.07,
-        "videoW": 1329,
-        "videoH": 748,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x1200-en middle",
-      "value": {
-        "scrollY": 7237,
-        "textOpacity": 0,
-        "textVisibility": "hidden",
-        "time": 1.96,
-        "duration": 3.07,
-        "videoW": 1329,
-        "videoH": 748,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x1200-en end",
-      "value": {
-        "scrollY": 7681,
-        "textOpacity": 1,
-        "textVisibility": "visible",
-        "time": 3.03,
-        "duration": 3.07,
-        "videoW": 1329,
-        "videoH": 748,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x1200-en text-hold",
-      "value": {
-        "scrollY": 7957,
-        "textOpacity": 1,
-        "textVisibility": "visible",
-        "time": 3.03,
-        "duration": 3.07,
-        "videoW": 1329,
-        "videoH": 748,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x1200-en hold-late",
-      "value": {
-        "scrollY": 8197,
-        "textOpacity": 1,
-        "textVisibility": "visible",
-        "time": 3.03,
-        "duration": 3.07,
-        "videoW": 1329,
-        "videoH": 748,
-        "stageTop": 78,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x1200-en released",
-      "value": {
-        "scrollY": 9579,
-        "textOpacity": 1,
-        "textVisibility": "visible",
-        "time": 3.03,
-        "duration": 3.07,
-        "videoW": 1329,
-        "videoH": 748,
-        "stageTop": -1244,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": false,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x1200-en video is large",
-      "value": [
-        1329,
-        748
-      ],
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x1200-en text hidden before the end",
-      "value": 0,
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x1200-en text centred and visible at the end",
-      "value": [
-        1,
-        713,
-        720
-      ],
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x1200-en text still visible during the hold",
-      "value": [
-        1,
-        1,
-        78
-      ],
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x1200-en section released afterwards",
-      "value": -1244,
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x1200-en click expands to fill the section",
-      "value": {
-        "textOpacity": 0,
-        "textVisibility": "hidden",
-        "time": 1.78,
-        "duration": 3.07,
-        "videoW": 1425,
-        "videoH": 1122,
-        "stageTop": 78,
-        "expanded": true,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": true,
-        "paused": false
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x1200-en Escape collapses",
-      "value": false,
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x1200-en Enter expands, Close button collapses",
-      "value": true,
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x1200-en no horizontal page overflow",
-      "value": -15,
-      "ok": true
-    },
-    {
       "item": 28,
       "name": "1440x1200-en Three moments gone, Why Jojo kept",
       "value": {
@@ -2235,31 +1531,6 @@
     },
     {
       "item": 26,
-      "name": "1440x900-en-reduced no horizontal page overflow",
-      "value": -15,
-      "ok": true
-    },
-    {
-      "item": 27,
-      "name": "1440x900-en-reduced static: text visible, video has controls",
-      "value": {
-        "textOpacity": 1,
-        "textVisibility": "visible",
-        "time": 0,
-        "duration": 3.07,
-        "videoW": 1280,
-        "videoH": 720,
-        "stageTop": 58,
-        "expanded": false,
-        "copyCentreX": 713,
-        "vwCentre": 720,
-        "controls": true,
-        "paused": true
-      },
-      "ok": true
-    },
-    {
-      "item": 27,
       "name": "1440x900-en-reduced no horizontal page overflow",
       "value": -15,
       "ok": true

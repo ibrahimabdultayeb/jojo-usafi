@@ -30,20 +30,11 @@ export function SurfexStory({ locale, slug, name, packSize }: { locale: Locale; 
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const [canScrub, setCanScrub] = useState(false);
   const [nearby, setNearby] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [finished, setFinished] = useState(false);
 
-  useEffect(() => {
-    const media = window.matchMedia("(min-width: 900px) and (min-height: 610px)");
-    const update = () => setCanScrub(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
-
-  const scrub = canScrub && !reduced;
+  const scrub = !reduced;
   // Text rules: always visible when not pinned (nothing to wait for); otherwise only at the end.
   const showText = !scrub || finished;
 
@@ -94,8 +85,11 @@ export function SurfexStory({ locale, slug, name, packSize }: { locale: Locale; 
       if (!feature || !panel || !clip) return;
       const bounds = feature.getBoundingClientRect();
       if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
+      // Distances come from the layout itself (svh-based), not from innerHeight, so a collapsing mobile address bar cannot move the finish line.
+      const travel = Math.max(1, feature.offsetHeight - panel.offsetHeight);
+      const scrubDistance = travel * (SCRUB_VH / (SCRUB_VH + HOLD_VH));
       const top = parseFloat(window.getComputedStyle(panel).top) || 0;
-      const progress = Math.min(1, Math.max(0, (top - bounds.top) / (window.innerHeight * SCRUB_VH)));
+      const progress = Math.min(1, Math.max(0, (top - bounds.top) / scrubDistance));
       setFinished((current) => (current ? progress > 0.94 : progress >= 0.995));
       if (!Number.isFinite(clip.duration) || clip.seeking) return;
       const target = progress * Math.max(0, clip.duration - 0.04);
@@ -138,6 +132,7 @@ export function SurfexStory({ locale, slug, name, packSize }: { locale: Locale; 
       style={scrub ? { height: `calc(100svh - var(--showroom-nav-height) + ${Math.round((SCRUB_VH + HOLD_VH) * 100)}svh)` } : undefined}
     >
       <div className="showroom-surfex-stage" ref={stage}>
+        <div className="showroom-surfex-frame">
         <figure
           className="showroom-surfex-media"
           onClick={clickToExpand ? expand : undefined}
@@ -155,6 +150,7 @@ export function SurfexStory({ locale, slug, name, packSize }: { locale: Locale; 
         <button type="button" className="showroom-surfex-toggle" onClick={expanded ? collapse : expand} aria-pressed={expanded}>
           <Icon name={expanded ? "close" : "arrowUpRight"} />{expanded ? copy.closeVideo : copy.expandVideo}
         </button>
+        </div>
         <div className="showroom-surfex-copy" data-visible={showText && !(expanded && !finished) ? "true" : "false"}>
           <ShowroomLabel>{copy.inAction}</ShowroomLabel>
           <h2 id="showroom-surfex-title">{copy.surfexTitle}</h2>
