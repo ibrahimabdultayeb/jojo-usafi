@@ -81,5 +81,5 @@
 
 ## Release
 
-**Release 1 LIVE** (Owner: "now?"): `dpl_xtYDGmxK5kYUXnYazFWupv4cNq47`, commit `dbcb567` — MOB-NAV, MOB-SHOP, MOB-PDP, MOB-FLOW (+ breadcrumbs), MOB-HOME-A. tsc, eslint, i18n, 1,026 tests, build passed; 8 pages 200 after release. **Release 2 LIVE**: `dpl_9XL3g4APZkNJJ2HzZDCbse1F8u3P`, commit `80397ba` — MOB-HOME-B + logo touch-drag fix; 1,027 tests and build passed. MOB-VERIFY (independent re-audit of every page) running.
+**Release 1 LIVE** (Owner: "now?"): `dpl_xtYDGmxK5kYUXnYazFWupv4cNq47`, commit `dbcb567` — MOB-NAV, MOB-SHOP, MOB-PDP, MOB-FLOW (+ breadcrumbs), MOB-HOME-A. tsc, eslint, i18n, 1,026 tests, build passed; 8 pages 200 after release. **Release 2 LIVE**: `dpl_9XL3g4APZkNJJ2HzZDCbse1F8u3P`, commit `80397ba` — MOB-HOME-B + logo touch-drag fix; 1,027 tests and build passed. MOB-VERIFY ✅ done (`d2cac675`): **9.91/10 overall**, laptop parity 15/15 zero pixels vs 2abeebc. Below 10: Checkout 8 (focused field partly hidden by the keyboard) → fix sent to Content; Shop By Need 9 (arrow touches CTA at 320×458 with cart) → fix sent to QA.
 Combine → full checks → desktop pixel check → live → independent re-audit on the live build.
