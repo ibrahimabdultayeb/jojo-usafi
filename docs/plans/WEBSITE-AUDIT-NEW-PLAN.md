@@ -96,7 +96,7 @@ Owner loves the patterns and colours; arrangement "still looks off".
 | Package | What | Worker | Status |
 |---|---|---|---|
 | OWNER-R5-A | Gentle 3D yaw (≈8–18°) on packs, varied compositions per slide (V, open V, one turned…), overlap reduced ~5–8 points (Kitchen ≈42%), realistic turned shading and shadows | Backend | sent |
-| OWNER-R5-B | Brighter Kitchen orange accent (AA); larger background patterns filling more empty space, still behind products only | QA | sent |
+| OWNER-R5-B | Brighter Kitchen orange accent (AA); larger background patterns filling more empty space, still behind products only | QA | ✅ merged (`9342972`) — vivid Kitchen orange (min contrast 4.58:1), patterns 112%→132% desktop / 122% phone with soft fades; Lead viewed Kitchen slide |
 
 Release: combined check, then put live.
 
