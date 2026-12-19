@@ -1,6 +1,7 @@
 "use client";
 
 import NextLink from "next/link";
+import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 
 type Visit = { list: string; product: string; y: number };
@@ -16,6 +17,10 @@ export function ShopResults({ children }: { children: ReactNode }) {
   const grid = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const visit: Visit | undefined = returning ?? history.state?.shopVisit;
+    lastVisit = undefined;
+    if (returning?.list === currentList()) {
+      history.replaceState({ ...history.state, shopVisit: returning }, "");
+    }
     returning = undefined;
     if (!visit || visit.list !== currentList() || !Number.isFinite(visit.y)) return;
 
@@ -40,11 +45,19 @@ export function ShopResults({ children }: { children: ReactNode }) {
 
 /** A direct product visit still gets the ordinary localised Shop link. */
 export function ShopReturnLink({ href, ...props }: ComponentProps<typeof NextLink>) {
+  const pathname = usePathname();
   const [visit, setVisit] = useState<Visit>();
   useLayoutEffect(() => {
-    if (lastVisit?.product === location.pathname && lastVisit.list.split("?")[0] === href) {
-      setVisit(lastVisit);
+    // Bind the source list to this product entry, so later direct visits do
+    // not inherit an old search. Forward navigation can reuse the entry.
+    const source: Visit | undefined = lastVisit ?? history.state?.shopSource;
+    lastVisit = undefined;
+    if (source?.product !== pathname || source.list.split("?")[0] !== href) {
+      setVisit(undefined);
+      return;
     }
-  }, [href]);
+    history.replaceState({ ...history.state, shopSource: source }, "");
+    setVisit(source);
+  }, [href, pathname]);
   return <NextLink {...props} href={visit?.list ?? href} onNavigate={() => { returning = visit; }} />;
 }
