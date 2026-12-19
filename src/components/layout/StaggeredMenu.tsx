@@ -80,10 +80,11 @@ export function StaggeredMenu({ open, onClose, categoryOrder, logo }: StaggeredM
           ))}
         </ul>
 
-        <p data-drawer-item className="mt-7 mb-2 border-t border-slate-200 pt-5 text-[11px] font-black tracking-widest text-brand-700 uppercase">
+        <div className="mt-5 rounded-2xl bg-[#edf4ff] px-3 py-3 sm:px-4">
+        <p data-drawer-item className="mb-1 px-1 text-[11px] font-black tracking-widest text-brand-700 uppercase">
           {t.header.shopByCategory}
         </p>
-        <AnimatedList as="ul" stationary navigation fade="self" className="grid max-h-[36dvh] grid-cols-2 gap-x-3 overflow-x-hidden overflow-y-auto py-1">
+        <AnimatedList as="ul" stationary navigation fade="self" className="grid max-h-[36dvh] grid-cols-2 gap-x-1 sm:gap-x-3 overflow-x-hidden overflow-y-auto py-1">
           {orderCategories(links, link => link.key, categoryOrder).map(item => (
             <li key={item.key} className="min-w-0 [overflow-wrap:anywhere]">
               <Link href={path("/shop") + "?" + item.query} onClick={onClose}
@@ -94,6 +95,7 @@ export function StaggeredMenu({ open, onClose, categoryOrder, logo }: StaggeredM
             </li>
           ))}
         </AnimatedList>
+        </div>
 
         <div data-drawer-item className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#234f94] px-4 py-3">
           <span className="text-[11px] font-black tracking-widest text-white uppercase">
