@@ -283,3 +283,14 @@ body:has(.workspace-loader-route) .workspace-loader-overlay { display:none; }
  * buttons were painted as empty dark circles (their icon skipped) in full-page
  * captures and could flash empty on fast scroll / Back navigation.
  */
+
+/* Keep the former CTA colours without the hero's moving border. */
+.jojo-storefront .storefront-action {
+  background: linear-gradient(115deg, #102f63, #1458ad);
+  color: white;
+  justify-content: center;
+}
+.jojo-storefront .storefront-action:focus-visible {
+  outline: 3px solid #1871ce;
+  outline-offset: 3px;
+}

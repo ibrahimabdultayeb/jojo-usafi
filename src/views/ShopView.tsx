@@ -1,4 +1,3 @@
-import { StarBorder } from "@/components/ui/StarBorder";
 import { getSiteContent } from "@/lib/site-content";
 import { SearchMeasured } from "@/lib/analytics/StorefrontEvents";
 import { searchLabel } from "@/lib/analytics/search";
@@ -120,12 +119,12 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
             <p className="font-display text-lg font-bold text-slate-900">{t.shop.emptyTitle}</p>
             <p className="mt-1 max-w-sm text-sm font-medium text-slate-500">{t.shop.emptyBody}</p>
           </div>
-          <StarBorder as={Link}
+          <Link
             href={shop}
-            className="flex min-h-12 items-center rounded-full bg-slate-900 px-6 font-display text-sm font-bold text-white transition-colors hover:bg-brand-600"
+            className="storefront-action flex min-h-12 items-center rounded-full bg-slate-900 px-6 font-display text-sm font-bold text-white transition-colors hover:bg-brand-600"
           >
             {t.shop.emptyCta}
-          </StarBorder>
+          </Link>
         </div>
       )}
     </div>

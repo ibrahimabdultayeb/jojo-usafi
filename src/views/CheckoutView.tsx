@@ -1,6 +1,5 @@
 "use client";
 
-import { StarBorder } from "@/components/ui/StarBorder";
 import { TimeWheel } from "@/components/ui/TimeWheel";
 import { notesWithTimeLimit, splitDeliveryTime, withDeliveryTime } from "@/lib/commerce/delivery-time";
 import { AnimatedList } from "@/components/ui/AnimatedList";
@@ -194,7 +193,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       <Icon name="cart" className="h-12 w-12 text-slate-600" />
       <h1 className="font-display text-3xl font-bold text-slate-900">{t.cart.emptyTitle}</h1>
       <p className="max-w-sm text-slate-600">{t.cart.emptyBody}</p>
-      <StarBorder as={Link} href={path("/shop")} className="inline-flex min-h-14 items-center rounded-full bg-slate-900 px-7 font-bold text-white">{t.cart.startShopping}</StarBorder>
+      <Link href={path("/shop")} className="storefront-action inline-flex min-h-14 items-center rounded-full bg-slate-900 px-7 font-bold text-white">{t.cart.startShopping}</Link>
     </div>;
   }
 
@@ -671,15 +670,15 @@ function PlaceOrderButton({
 
 
   return (
-    <StarBorder
+    <button
       type="submit"
       disabled={disabled || pending || quoting}
       aria-busy={pending || quoting}
       data-qa-anchor="checkout-place-order"
-      className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-6 text-base font-bold text-white shadow-lg shadow-brand-600/20 transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
+      className="storefront-action flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-6 text-base font-bold text-white shadow-lg shadow-brand-600/20 transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
     >
       <PendingContent pending={pending || quoting}>{total ? fill(label, { total }) : fallback}<Icon name="arrowRight" className="h-5 w-5" /></PendingContent>
       <span className="sr-only" role="status">{pending ? placing : quoting ? checking : ""}</span>
-    </StarBorder>
+    </button>
   );
 }
