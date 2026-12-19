@@ -30,7 +30,7 @@
 | MOB-NAV | Header, side menu, search, cart drawer, announcement bar, WhatsApp/support button, mobile dock, language picker | Frontend | ✅ merged (`ddc3a21`) — desktop 0 changed pixels in 15 views |
 | MOB-SHOP | Shop page, filters/categories, sort, product cards, breadcrumbs, empty/loading states | Accessibility & Performance | ✅ merged (`0509fc5`) — desktop 0 changed pixels in 15 views |
 | MOB-PDP | Product page (photo, sizes, quantity/add to cart, delivery card, dropdowns, related products) | Design Critic | ✅ merged — desktop 0 changed pixels in 20 views; tablets/landscape now two-column (photo capped to screen height) |
-| MOB-FLOW | Cart page, checkout, order received, track order, contact, 404/error pages | Content & Localisation | ✅ merged — desktop 15/15 identical; time wheel no longer traps touch scroll; 2 local test orders (JU-000004, JU-000005, local DB only); breadcrumb follow-up running |
+| MOB-FLOW | Cart page, checkout, order received, track order, contact, 404/error pages | Content & Localisation | ✅ merged — desktop 15/15 identical; time wheel no longer traps touch scroll; 2 local test orders (JU-000004, JU-000005, local DB only); breadcrumb follow-up ✅ merged (shared component, desktop 18/18 identical) |
 | MOB-VERIFY | Independent re-audit and final ratings of every page on the combined build | Backend | after the six above |
 
 ## Ratings
@@ -65,11 +65,11 @@
 | Product page — breadcrumbs | 9 | 10 | |
 | Product page — delivery card / dropdowns | 10 | 10 | |
 | Product page — related products heading | 9 | 10 | |
-| Cart page | 8 | 9 → breadcrumb fix in progress | |
-| Checkout | 8 | 9 → breadcrumb fix in progress | |
+| Cart page | 8 | 10 | |
+| Checkout | 8 | 10 | |
 | Order received | 9 | 10 | |
-| Track order | 8 | 9 → breadcrumb fix in progress | |
-| Contact (incl. Report A Problem) | 9 | 9 → breadcrumb fix in progress | |
+| Track order | 8 | 10 | |
+| Contact (incl. Report A Problem) | 9 | 10 | |
 | 404 / error pages | 10 | 10 | |
 
 *Scores are the worst result across all tested phones/tablets (incl. browser-bar and landscape), EN + SW, normal + reduced motion.*
