@@ -1,5 +1,6 @@
 "use client";
 
+import "./mobile-navigation.css";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, useTransition, type FormEvent } from "react";
@@ -82,6 +83,31 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
 
   useEffect(() => {
     if (searchOpen) input.current?.focus();
+  }, [searchOpen]);
+
+  // A phone keyboard can resize just the visual viewport, leaving dvh unchanged.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const element = form.current;
+    if (!searchOpen || !element || !viewport) return;
+    const mobile = matchMedia("(max-width: 1023.98px)");
+    const clear = () => {
+      element.style.removeProperty("--keyboard-height");
+      element.style.removeProperty("--keyboard-top");
+    };
+    const measure = () => {
+      if (!mobile.matches) return clear();
+      element.style.setProperty("--keyboard-height", viewport.height + "px");
+      element.style.setProperty("--keyboard-top", viewport.offsetTop + "px");
+    };
+    measure();
+    viewport.addEventListener("resize", measure);
+    viewport.addEventListener("scroll", measure);
+    return () => {
+      viewport.removeEventListener("resize", measure);
+      viewport.removeEventListener("scroll", measure);
+      clear();
+    };
   }, [searchOpen]);
 
   const query = term.trim();
