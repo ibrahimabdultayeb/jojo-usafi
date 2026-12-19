@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Product } from "@/lib/catalogue/types";
 
 import Link from "@/components/ui/LoadingLink";
+import { QuickProduct } from "@/components/layout/QuickProduct";
 import { SlideOver } from "@/components/ui/SlideOver";
 import { Icon } from "@/components/ui/Icon";
 import { ProductPhoto } from "@/components/product/ProductPhoto";
@@ -19,7 +20,18 @@ import { cartQuantityLimit } from "@/lib/cart-lines";
 export function CartDrawer() {
   const { isOpen, closeCart: close, items, count, subtotal, add, setQuantity, remove } = useCart();
   const { t, path } = useLocale();
-  const { brandsById } = useCatalogue();
+  const { brandsById, products } = useCatalogue();
+  const families = new Set(items.map(item => item.product.familyId));
+  const suggestions: Product[] = [];
+  if (isOpen && items.length && items.length <= 2) {
+    for (const product of products) {
+      if (!product.bestSeller || !cartQuantityLimit(product) || families.has(product.familyId) ||
+        !items.some(item => item.product.categoryId === product.categoryId)) continue;
+      suggestions.push(product);
+      families.add(product.familyId);
+      if (suggestions.length === 2) break;
+    }
+  }
   const [announcement, setAnnouncement] = useState({ text: "", revision: 0 });
   function closeCart() {
     setAnnouncement(current => ({ text: "", revision: current.revision + 1 }));
@@ -141,6 +153,14 @@ export function CartDrawer() {
                 </li>
               );
             })}
+            {suggestions.length > 0 && <li className="lg:hidden">
+              <h3 className="mb-1 font-display text-base font-bold">{t.mobileNav.also}</h3>
+              {suggestions.map(product => <QuickProduct key={product.sku} product={product}
+                visit={closeCart} added={() => setAnnouncement(current => ({
+                  text: fill(t.product.quantityStatus, { name: productName(product), count: 1 }),
+                  revision: current.revision + 1,
+                }))} />)}
+            </li>}
           </ul>
         )}
 

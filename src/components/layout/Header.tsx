@@ -39,7 +39,7 @@ function SearchTermSync({ onChange }: { onChange: (term: string) => void }) {
 export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly string[] | null; logo?: SiteLogo | null }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { count, openCart, hydrated } = useCart();
+  const { count, openCart, hydrated, isOpen } = useCart();
   const { t, path, locale } = useLocale();
   const catalogue = useCatalogue();
   const input = useRef<HTMLInputElement>(null);
@@ -305,7 +305,8 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
       </header>
 
       <MobileDock onSearch={() => setSearchOpen(true)} />
-      <StaggeredMenu logo={logo} categoryOrder={categoryOrder} open={Boolean(menuOpen)} restoreLanguage={menuOpen === "language"} onClose={() => setMenuOpen(false)} />
+      <StaggeredMenu key={sheet || isOpen ? "transferred" : "menu"} mobile={mobile}
+        onSearch={() => setSearchOpen(true)} logo={logo} categoryOrder={categoryOrder} open={Boolean(menuOpen)} restoreLanguage={menuOpen === "language"} onClose={() => setMenuOpen(false)} />
     </>
   );
 }

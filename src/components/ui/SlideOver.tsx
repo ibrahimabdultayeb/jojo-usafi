@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useSwipeClose } from "@/components/layout/useSwipeClose";
 import { gsap } from "gsap";
 import { containModal } from "@/lib/a11y/modal-focus";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
@@ -15,6 +16,7 @@ export function SlideOver({ open, onClose, label, closeLabel, restoreLanguage = 
   restoreLanguage?: boolean;
   children: ReactNode;
 }) {
+  const swipe = useSwipeClose(onClose);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const backdropPress = useRef(false);
@@ -49,7 +51,7 @@ export function SlideOver({ open, onClose, label, closeLabel, restoreLanguage = 
     root.style.setProperty("--drawer-gutter", Math.max(0, gutter) + "px");
     document.body.style.overflow = "hidden";
     dialog.showModal();
-    const selection = restoreLanguage ? dialog.querySelector<HTMLButtonElement>('nav button[aria-pressed="true"]') : null;
+    const selection = restoreLanguage ? dialog.querySelector<HTMLButtonElement>('button[aria-pressed="true"]') : null;
     const restoreFocus = containModal(dialog, selection ?? dialog.querySelector<HTMLButtonElement>(".slide-over-panel button"));
     selection?.scrollIntoView({ block: "nearest", behavior: "instant" });
     return () => {
@@ -134,7 +136,7 @@ export function SlideOver({ open, onClose, label, closeLabel, restoreLanguage = 
         <div aria-hidden className="drawer-layer drawer-blue" />
         <div aria-hidden className="drawer-layer drawer-green" />
       </>}
-      <div ref={panelRef} className="slide-over-panel"
+      <div {...swipe} ref={panelRef} className="slide-over-panel"
         onTransitionEnd={(event) => {
           if (event.target === event.currentTarget && event.propertyName === "transform" && !open) setMounted(false);
         }}>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Icon } from "@/components/ui/Icon";
 import { showroomCopy } from "@/components/home/showroom-copy";
 import { useLocale } from "@/lib/i18n/client";
 import { useShowroomMotion } from "./ShowroomMotion";
@@ -20,6 +21,11 @@ export function AnnouncementBar({ override }: { override?: string | null }) {
   const { t, locale } = useLocale();
   const { reduced } = useShowroomMotion();
   const announcements = override ? [override] : t.announcements;
+  const [dismissed, setDismissed] = useState(false);
+  const storageKey = "jojo-usafi.announcement.v1";
+  useEffect(() => {
+    try { setDismissed(sessionStorage.getItem(storageKey) === "1"); } catch { /* Storage blocked */ }
+  }, []);
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -31,7 +37,7 @@ export function AnnouncementBar({ override }: { override?: string | null }) {
   }, [announcements.length, reduced]);
 
   return (
-    <div role="region" aria-label={`${t.footer.company} · ${showroomCopy(locale).information}`} className="showroom-utility relative z-10">
+    <div role="region" aria-label={`${t.footer.company} · ${showroomCopy(locale).information}`} data-dismissed={dismissed || undefined} className="showroom-utility relative z-10">
       <div className="showroom-wrap flex h-[38px] items-center justify-center overflow-hidden">
         {/* Modulo, not the raw index: an Owner saving an override takes the
             list from three messages to one while the timer may be on 2. */}
@@ -47,6 +53,14 @@ export function AnnouncementBar({ override }: { override?: string | null }) {
           ))}
         </div>
       </div>
+      <button type="button" aria-label={t.mobileNav.dismiss}
+        className="absolute top-1/2 right-0 grid size-11 -translate-y-1/2 place-items-center lg:hidden"
+        onClick={() => {
+          setDismissed(true);
+          try { sessionStorage.setItem(storageKey, "1"); } catch { /* Storage blocked */ }
+        }}>
+        <Icon name="close" className="size-4" />
+      </button>
     </div>
   );
 }
