@@ -1,0 +1,136 @@
+"use client";
+
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { Icon } from "@/components/ui/Icon";
+import { useToolbarCopy, type AdminList } from "./useAdminList";
+import styles from "./AdminToolbar.module.css";
+
+export function AdminToolbar({ list, label }: { list: AdminList; label: string }) {
+  const { adminToolbar: t, adminCatalogue } = useToolbarCopy();
+  const id = useId();
+  const input = useRef<HTMLInputElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState(list.q);
+  useEffect(() => {
+    setDraft(list.q);
+    return () => clearTimeout(timer.current);
+  }, [list.q]);
+
+  function search(value: string, delay = false) {
+    setDraft(value);
+    clearTimeout(timer.current);
+    if (delay && value) timer.current = window.setTimeout(() => list.change({ q: value }), 180);
+    else list.change({ q: value });
+  }
+
+  function close() {
+    setOpen(false);
+    trigger.current?.focus({ preventScroll: true });
+  }
+  useEffect(() => {
+    if (!open) return;
+    const node = panel.current!;
+    node.scrollTop = 0;
+    node.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
+    function outside(event: PointerEvent) {
+      const target = event.target as Node;
+      if (!node.contains(target) && !trigger.current?.contains(target)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", outside, true);
+    return () => document.removeEventListener("pointerdown", outside, true);
+  }, [open]);
+
+  function navigate(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+      return;
+    }
+    const tab = event.key === "Tab";
+    if (!tab && !["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    const target = event.target as HTMLInputElement;
+    if (!tab && target.type === "radio") return; // native radio selection
+    event.preventDefault();
+    const nodes = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(
+      tab ? "button,input[type=checkbox],input:checked" : "button,input",
+    ));
+    const step = (tab ? event.shiftKey : ["ArrowUp","ArrowLeft"].includes(event.key)) ? -1 : 1;
+    nodes[(nodes.indexOf(target) + step + nodes.length) % nodes.length]?.focus();
+  }
+
+  const chips = list.facets.flatMap(f => f.options.filter(o => list.selected[f.key].includes(o.value))
+    .map(o => ({ label: o.label, key: f.key + ":" + o.value, remove: () => list.toggle(f.key, o.value) })));
+  for (const scope of list.scopes) chips.push({
+    label: scope.label, key: scope.keys.join(":"),
+    remove: () => list.change(Object.fromEntries(scope.keys.map(k => [k, ""]))),
+  });
+  const count = chips.length;
+  if (list.sort !== list.sorts[0].value) chips.push({
+    label: list.sorts.find(s => s.value === list.sort)!.label, key: "sort", remove: () => list.change({ sort: "" }),
+  });
+
+  return <div className={styles.root} data-admin-toolbar="">
+    <div className={styles.bar}>
+      <label className={styles.search}>
+        <Icon name="search" />
+        <input ref={input} type="search" aria-label={label} placeholder={label} value={draft}
+          onChange={e => search(e.target.value, true)}
+          onBlur={() => { if (draft !== list.q) search(draft); }}
+          onKeyDown={e => { if (e.key === "Enter") search(draft); }} />
+      </label>
+      {draft && <button className={styles.erase} type="button" aria-label={adminCatalogue.clearSearch}
+        onClick={() => { search(""); input.current?.focus(); }}><Icon name="close"/></button>}
+      <button ref={trigger} type="button" className={styles.trigger} aria-haspopup="dialog" aria-controls={id}
+        aria-expanded={open} aria-label={count ? t.filters + " (" + count + ")" : t.filters}
+        onClick={() => setOpen(!open)}>
+        <Icon name="settings"/>{count > 0 && <span>{count}</span>}
+      </button>
+      <div ref={panel} role="dialog" aria-label={t.filters} id={id} inert={!open}
+        className={styles.panel} data-open={open} onKeyDown={navigate}>
+        <div className={styles.head}>
+          <strong>{t.filters}</strong>
+          <button type="button" onClick={list.clear}>{t.clear}</button>
+          <button type="button" aria-label={t.close} onClick={close}><Icon name="close"/></button>
+        </div>
+        {list.facets.map(f => f.options.length > 0 && <fieldset key={f.key}>
+          <legend>{f.label}</legend>
+          <div className={styles.choices}>{f.options.map(o => <label key={o.value}>
+            <input type="checkbox" checked={list.selected[f.key].includes(o.value)}
+              onChange={() => list.toggle(f.key, o.value)}/>{o.label}
+          </label>)}</div>
+        </fieldset>)}
+        <fieldset>
+          <legend>{t.sort}</legend>
+          <div className={styles.choices}>{list.sorts.map((o,i) => <label key={o.value}>
+            <input type="radio" name={id} checked={list.sort === o.value}
+              onChange={() => list.change({ sort: i ? o.value : "" })}/>{o.label}
+          </label>)}</div>
+        </fieldset>
+      </div>
+    </div>
+    {chips.length > 0 && <div className={styles.chips}>
+      {chips.map(chip => <button type="button" key={chip.key} aria-label={t.remove + " " + chip.label}
+        onClick={() => { chip.remove(); trigger.current?.focus(); }}>{chip.label}<Icon name="close"/></button>)}
+      <button type="button" onClick={() => { list.clear(); input.current?.focus(); }}>{t.clear}</button>
+    </div>}
+  </div>;
+}
+
+export function Pager({ list, result }: { list: AdminList; result: {page: number; pages: number} }) {
+  const t = useToolbarCopy().adminToolbar;
+  const {page, pages} = result;
+  if (pages <= 1) return null;
+  function go(next: number) {
+    list.change({page: next === 1 ? "" : String(next)});
+    document.querySelector<HTMLElement>("[data-admin-toolbar] button[aria-haspopup]")?.focus({preventScroll:true});
+    document.querySelector("[data-admin-toolbar]")?.scrollIntoView({block:"start",behavior:"instant"});
+  }
+  return <nav className={styles.pager} aria-label={t.page}>
+    <button type="button" disabled={page === 1} onClick={() => go(page-1)}>{t.prev}</button>
+    <span aria-live="polite">{page} / {pages}</span>
+    <button type="button" disabled={page === pages} onClick={() => go(page+1)}>{t.next}</button>
+  </nav>;
+}
