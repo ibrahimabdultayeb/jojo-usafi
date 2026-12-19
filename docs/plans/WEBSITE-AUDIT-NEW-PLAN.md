@@ -76,7 +76,7 @@ Owner: "I LOVE THE ANIMATION IT IS ALMOST PERFECT" — keep layout and motion.
 | Package | What | Worker | Status |
 |---|---|---|---|
 | OWNER-R3-A | Recompose all five pictures as real product groups on one surface, true relative sizes, own contact shadows, one light direction, small depth offset, labels/caps visible; Kitchen = Chap Chap Lemon 5 L + small Chap Chap; Laundry = Ozone + Tashu 5 L (behind-right); Washroom = Quack + Zero Stain close with breathing room; Housekeeping = Flax + Multix 5 L (behind-right); Handwash = non-green Softi + Bubbles 5 L (behind-right). Same file names. | Backend | sent |
-| OWNER-R3-B | Five slide backgrounds/glows as one cohesive navy→brand-blue family ("shouldn't look very different"), AA contrast, no layout/motion change | QA | ✅ merged (`17ac388`) — navy→brand-blue family, min contrast 5.37:1; Lead viewed strip. Follow-up: Kitchen brand line → "Chap Chap" |
+| OWNER-R3-B | Five slide backgrounds/glows as one cohesive navy→brand-blue family ("shouldn't look very different"), AA contrast, no layout/motion change | QA | ✅ merged (`17ac388`) — navy→brand-blue family, min contrast 5.37:1; Lead viewed strip. Follow-up ✅ merged (`c0ab85e`): brand lines Ozone · Tashu / Chap Chap / Quack · Zero Stain / Flax · Multix / Softi · Bubbles (EN+SW) |
 
 Release: check both, then put live (Owner prefers direct release).
 
