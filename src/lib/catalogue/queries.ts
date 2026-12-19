@@ -69,15 +69,18 @@ function badgesFor(row: { best_seller: boolean | null; featured: boolean | null 
  * dedupes within a single render, which would still mean one database round
  * trip per page view. This survives between requests.
  */
+type Guidance = Partial<Record<"benefits" | "directions" | "safety", { en?: string; sw?: string }>>;
+
 const loadCatalogue = unstable_cache(
-  async (): Promise<Catalogue> => {
+  async (): Promise<{ catalogue: Catalogue; guidance: Record<string, Guidance> }> => {
     const db = getPublicSupabase();
 
     const [shelf, brandRows, categoryRows, contentRows] = await Promise.all([
       db.from("product_shelf").select("*").order("sort_priority").order("sku"),
       db.from("brands").select("*").eq("active", true).order("sort_priority").order("name"),
       db.from("categories").select("*").eq("active", true).order("sort_priority").order("name"),
-      db.from("product_content").select("product_id,locale,description").in("locale", ["en", "sw"]),
+      // Read available columns during the staged rollout. Only approved fields are mapped below.
+      db.from("product_content").select("*").in("locale", ["en", "sw"]),
     ]);
 
     if (shelf.error) throw new Error(`Could not read the shelf: ${shelf.error.message}`);
@@ -85,12 +88,19 @@ const loadCatalogue = unstable_cache(
     if (categoryRows.error) throw new Error(`Could not read categories: ${categoryRows.error.message}`);
 
     if (contentRows.error) throw new Error("Could not read product descriptions");
+    const guidance: Record<string, Guidance> = {};
     const descriptions = new Map<string, { en?: string | null; sw?: string | null }>();
     for (const row of contentRows.data ?? []) {
       if (row.locale !== "en" && row.locale !== "sw") continue;
       const text = descriptions.get(row.product_id) ?? {};
       text[row.locale] = row.description;
       descriptions.set(row.product_id, text);
+      for (const field of ["benefits", "directions", "safety"] as const) {
+        const value: unknown = Reflect.get(row, field);
+        if (typeof value !== "string" || !value.trim()) continue;
+        const entry = guidance[row.product_id] ??= {};
+        (entry[field] ??= {})[row.locale] = value.trim();
+      }
     }
 
     const brands: Brand[] = (brandRows.data ?? []).map((row) => ({
@@ -158,19 +168,25 @@ const loadCatalogue = unstable_cache(
     const stockedBrands = new Set(products.map((p) => p.brandId));
     const stockedCategories = new Set(products.map((p) => p.categoryId));
 
-    return {
+    const catalogue: Catalogue = {
       suppliers: [],
       brands: brands.filter((b) => stockedBrands.has(b.id)),
       categories: categories.filter((c) => stockedCategories.has(c.id)),
       products,
     };
+    return { catalogue, guidance };
   },
-  ["jojo-catalogue-v2-descriptions"],
+  ["jojo-catalogue-v3-guidance"],
   { revalidate: REVALIDATE_SECONDS, tags: ["catalogue"] },
 );
 
 export async function getCatalogue(): Promise<Catalogue> {
-  return loadCatalogue();
+  return (await loadCatalogue()).catalogue;
+}
+
+// Keep detailed instructions out of the catalogue sent to cart and search clients.
+export async function getGuidance(productId: string): Promise<Guidance> {
+  return (await loadCatalogue()).guidance[productId] ?? {};
 }
 
 /* ------------------------------------------------------------------ reads */

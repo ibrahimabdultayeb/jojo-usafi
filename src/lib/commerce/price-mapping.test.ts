@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { getCatalogue } from "@/lib/catalogue/queries";
+import { getCatalogue, getGuidance } from "@/lib/catalogue/queries";
 import { productOfferFields } from "./price";
 
-const fixture = vi.hoisted(() => ({ offer: null as number | null, stock: 5, contentError: false, content: [] as { product_id: string; locale: string; description: string | null }[] }));
+const fixture = vi.hoisted(() => ({ offer: null as number | null, stock: 5, contentError: false, content: [] as { product_id: string; locale: string; description: string | null; benefits?: string; directions?: string; safety?: string }[] }));
 vi.mock("next/cache", () => ({ unstable_cache: (fn: unknown) => fn }));
 vi.mock("@/lib/supabase/public", () => ({
   publicStorageUrl: () => "https://fixture.invalid/image.webp",
@@ -64,6 +64,15 @@ describe("BE-15 actual public catalogue mapping", () => {
     expect(product.descriptions).toEqual({ en: "English description", sw: "Kiswahili description" });
     expect(product.family).toBe("CAT-01 isolated fixture");
     expect(product).not.toHaveProperty("usage_notes");
+  });
+  it("keeps only populated guidance fields for each product and locale", async () => {
+    fixture.content = [
+      { product_id: "fixture-product", locale: "en", description: null, benefits: " Verified ", safety: " " },
+      { product_id: "fixture-product", locale: "sw", description: null, directions: "Example" },
+      { product_id: "other", locale: "en", description: null, safety: "Unrelated" },
+    ];
+    expect(await getGuidance("fixture-product")).toEqual({ benefits: { en: "Verified" }, directions: { sw: "Example" } });
+    expect(await getGuidance("absent")).toEqual({});
   });
   it("missing content remains genuinely empty", async () => {
     expect((await getCatalogue()).products[0].descriptions).toEqual({});
