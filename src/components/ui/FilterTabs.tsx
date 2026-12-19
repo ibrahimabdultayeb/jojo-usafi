@@ -17,6 +17,15 @@ export function FilterTabs({ items, value, onChange, onReselect, label, busy, re
     const strip = stripRef.current;
     const active = strip?.querySelector<HTMLElement>('[aria-checked="true"]');
     if (!strip || !active) return;
+    // Supply edge hints on mobile browsers without scroll timelines.
+    const fallback = window.matchMedia("(max-width: 1023.98px)").matches &&
+      strip.parentElement?.classList.contains("shop-filter-tabs") &&
+      !CSS.supports("animation-timeline: scroll(x)");
+    const updateEdges = () => {
+      strip.toggleAttribute("data-left", strip.scrollLeft > 1);
+      strip.toggleAttribute("data-right", strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 1);
+    };
+    if (fallback) strip.addEventListener("scroll", updateEdges, { passive: true });
     const revealActive = () => {
       const bounds = strip.getBoundingClientRect();
       const item = active.getBoundingClientRect();
@@ -26,12 +35,16 @@ export function FilterTabs({ items, value, onChange, onReselect, label, busy, re
       // Change only this strip's horizontal offset; never scroll the page.
       if (item.left < left) strip.scrollLeft += Math.floor(item.left - left);
       else if (item.right > right) strip.scrollLeft += Math.ceil(item.right - right);
+      if (fallback) updateEdges();
     };
     revealActive();
     const observer = new ResizeObserver(revealActive);
     observer.observe(strip);
     observer.observe(active);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      strip.removeEventListener("scroll", updateEdges);
+    };
   }, [value, items]);
 
   return <div className={`filter-tabs ${className}`}>

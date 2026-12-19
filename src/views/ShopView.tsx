@@ -60,7 +60,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
   const shop = localePath(locale, "/shop");
 
   return (
-    <div className="shell py-8 md:py-12">
+    <div className="shell py-8 md:py-12 max-lg:py-4! max-lg:[&_.storefront-breadcrumbs]:mb-3! max-lg:[&_.storefront-breadcrumbs_a]:min-w-11! max-lg:[&_.storefront-breadcrumbs_a]:py-2!">
       {query && <SearchMeasured key={query} term={searchLabel(query)} results={list.length} />}
       <Breadcrumbs
         label={t.a11y.breadcrumb}
@@ -71,8 +71,8 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
         current={category || brand || kitchen ? heading : t.shop.breadcrumbShop}
       />
 
-      <header className="mb-6">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 md:text-5xl">
+      <header className="mb-6 max-lg:mb-4">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 md:text-5xl max-lg:[overflow-wrap:anywhere]">
           {heading}
         </h1>
         <p className="mt-2 max-w-2xl text-sm font-medium text-slate-500 md:text-base">{blurb}</p>
@@ -95,7 +95,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
         </div>
       )}
 
-      <h2 aria-live="polite" aria-atomic="true" className="mb-5 text-xs font-bold text-slate-600">
+      <h2 aria-live="polite" aria-atomic="true" className="mb-5 text-xs max-lg:mb-3 max-lg:text-sm font-bold text-slate-600">
         {fill(list.length === 1 ? t.shop.countOne : t.shop.countMany, { count: list.length })}
         {query && <span className="sr-only"> {t.shop.matching} {query}</span>}
       </h2>
@@ -103,7 +103,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
       {list.length > 0 ? (
         <ShopResults><ProductGrid products={list} locale={locale} priorityCount={4} /></ShopResults>
       ) : (
-        <div className="flex flex-col items-center gap-4 rounded-3xl border border-dashed border-slate-200 px-6 py-16 text-center">
+        <div className="flex flex-col items-center gap-4 rounded-3xl border border-dashed border-slate-200 px-6 py-16 text-center max-lg:px-4 max-lg:py-7 max-lg:gap-3">
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-slate-600">
             <Icon name="search" className="h-7 w-7" />
           </span>

@@ -27,3 +27,16 @@
 @keyframes filter-loader-enter { from { opacity:0; } to { opacity:1; } }
 .shop-filter-tabs .rubber-segment[aria-disabled=true] { opacity:1; }
 .filter-tabs-scroll:focus-within { mask-image:none; }
+
+@media (max-width: 1023.98px) {
+  .filter-tabs.shop-filter-tabs { margin-bottom:0; }
+  .shop-filter-tabs .filter-tabs-scroll { overscroll-behavior-x:contain; }
+  @supports not (animation-timeline: scroll(x)) {
+    .shop-filter-tabs [data-left] { --edge-start:24px; }
+    .shop-filter-tabs [data-right] { --edge-end:24px; }
+    .shop-filter-tabs .filter-tabs-scroll:not(:focus-within) {
+      -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--edge-start,0px),#000 calc(100% - var(--edge-end,0px)),transparent);
+      mask-image:linear-gradient(to right,transparent,#000 var(--edge-start,0px),#000 calc(100% - var(--edge-end,0px)),transparent);
+    }
+  }
+}
