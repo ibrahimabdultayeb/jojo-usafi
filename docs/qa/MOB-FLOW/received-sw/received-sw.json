@@ -1,0 +1,74 @@
+{
+ "order": "JU-000005",
+ "rows": [
+  {
+   "w": 320,
+   "h": 568,
+   "sideways": false,
+   "smallTap": [],
+   "smallText": []
+  },
+  {
+   "w": 360,
+   "h": 640,
+   "sideways": false,
+   "smallTap": [],
+   "smallText": []
+  },
+  {
+   "w": 375,
+   "h": 667,
+   "sideways": false,
+   "smallTap": [],
+   "smallText": []
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "sideways": false,
+   "smallTap": [],
+   "smallText": []
+  },
+  {
+   "w": 412,
+   "h": 915,
+   "sideways": false,
+   "smallTap": [],
+   "smallText": []
+  },
+  {
+   "w": 430,
+   "h": 932,
+   "sideways": false,
+   "smallTap": [],
+   "smallText": []
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "sideways": false,
+   "smallTap": [
+    "Tumia fomu ya kuripoti t 629x39"
+   ],
+   "smallText": []
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "sideways": false,
+   "smallTap": [
+    "Tumia fomu ya kuripoti t 629x39"
+   ],
+   "smallText": []
+  },
+  {
+   "w": 820,
+   "h": 1180,
+   "sideways": false,
+   "smallTap": [
+    "Tumia fomu ya kuripoti t 629x39"
+   ],
+   "smallText": []
+  }
+ ]
+}

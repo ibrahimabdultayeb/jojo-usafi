@@ -55,7 +55,7 @@ export function TrackOrderView() {
       <Breadcrumbs label={t.a11y.breadcrumb} links={[{ href: path("/"), label: t.shop.breadcrumbHome }]} current={t.track.title} />
       <div className="mx-auto max-w-2xl">
         <header className="text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-[11px] font-bold tracking-widest text-brand-700 uppercase">
+          <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-[11px] max-lg:text-sm max-lg:tracking-wider font-bold tracking-widest text-brand-700 uppercase">
             <Icon name="package" className="h-3.5 w-3.5" />
             {t.track.eyebrow}
           </span>
@@ -207,7 +207,7 @@ export function TrackOrderView() {
         </div>}
 
         <p className="mt-6 text-center text-sm font-semibold text-slate-500">
-          <Link href={path("/shop")} className="inline-flex min-h-11 items-center text-brand-700 hover:text-brand-800">
+          <Link href={path("/shop")} className="text-brand-700 hover:text-brand-800 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center">
             {t.track.backToShopping}
           </Link>
         </p>
