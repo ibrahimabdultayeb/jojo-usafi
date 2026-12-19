@@ -14,6 +14,7 @@ export interface CheckoutProblem {
 }
 
 export interface PlacedOrderSummary {
+  readonly orderId?: string;
   readonly orderNumber: string;
   readonly totalTzs: number;
   readonly subtotalTzs: number;
