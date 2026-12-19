@@ -4,6 +4,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { authorize } from "./authorize";
 import { getServiceRoleSupabase } from "@/lib/supabase/admin";
 import { getServerSupabase } from "@/lib/supabase/server";
+import { platforms, validSocial, type SocialLinks } from "@/lib/socials";
 import { site } from "@/lib/site";
 import type { Role } from "./permissions";
 import type { BusinessSettings, ReservationSettings, WebsiteContent } from "./settings";
@@ -333,4 +334,28 @@ export async function saveBusinessAction(
   revalidatePath("/admin/more/settings");
 
   return { ok: true, message: "Saved.", updatedAt: rows[0].updated_at };
+}
+
+/** Only this narrow settings action also accepts managers. */
+export async function saveSocialLinks(links: SocialLinks, version?: string): Promise<ActionResult> {
+  const auth = await authorize("settings.socials");
+  if (!auth.ok) return failed(auth.message);
+  if (!version) return failed("Reload settings before saving.");
+  const clean: SocialLinks = {};
+  for (const platform of platforms) {
+    const raw = links?.[platform];
+    if (typeof raw !== "string" && raw !== null) return failed("Reload settings before saving.");
+    const value = raw?.trim() || null;
+    if (value && !validSocial(platform, value)) return failed("Use an https:// link to " + platform + ".com.");
+    clean[platform] = value;
+  }
+  const db = await getServerSupabase();
+  const { data, error } = await db.rpc("jojo_save_social_links", {
+    p_version: version, p_instagram: clean.Instagram ?? null, p_facebook: clean.Facebook ?? null, p_tiktok: clean.TikTok ?? null,
+  });
+  if (error) return failed("Could not save social links. Check the addresses and try again.");
+  if (!data) return failed("Settings changed. Reload before saving again.");
+  revalidateTag("catalogue");
+  revalidatePath("/", "layout");
+  return { ok: true, updatedAt: data, message: "Saved." };
 }

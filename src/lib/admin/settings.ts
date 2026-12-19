@@ -1,4 +1,5 @@
 import "server-only";
+import type { SocialLinks } from "@/lib/socials";
 
 import { getServerSupabase } from "@/lib/supabase/server";
 
@@ -45,6 +46,7 @@ export interface BusinessSettings {
   phoneE164: string | null;
   contactEmail: string | null;
   addressLine: string | null;
+  socials?: SocialLinks;
   logoMediaId: string | null;
 }
 
@@ -69,7 +71,7 @@ const SELECT = `
   show_categories, show_best_sellers, show_featured, show_category_grids,
   show_trust, show_delivery_banner, show_brands, show_how_it_works,
   category_order,
-  whatsapp_e164, phone_e164, contact_email, address_line, logo_media_id,
+  whatsapp_e164, phone_e164, contact_email, address_line, logo_media_id, instagram_url, facebook_url, tiktok_url,
   reservation_warning_minutes, reservation_expiry_minutes
 `;
 
@@ -110,6 +112,7 @@ export async function getShopSettings(): Promise<ShopSettings> {
       phoneE164: data.phone_e164,
       contactEmail: data.contact_email,
       addressLine: data.address_line,
+      socials: { Instagram: data.instagram_url, Facebook: data.facebook_url, TikTok: data.tiktok_url },
       logoMediaId: data.logo_media_id,
     },
     reservation: {

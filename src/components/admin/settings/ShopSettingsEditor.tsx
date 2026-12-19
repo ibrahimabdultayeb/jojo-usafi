@@ -7,7 +7,8 @@ import { useRouter } from "next/navigation";
 import { Badge, Card, Field, SaveState, SectionTitle, inputClass } from "@/components/admin/ui";
 import { Icon } from "@/components/ui/Icon";
 import { can, type Role } from "@/lib/admin/permissions";
-import { saveBusinessAction } from "@/lib/admin/owner-actions";
+import { platforms } from "@/lib/socials";
+import { saveBusinessAction, saveSocialLinks } from "@/lib/admin/owner-actions";
 import type { BusinessSettings, ReservationSettings } from "@/lib/admin/settings";
 
 /**
@@ -48,11 +49,13 @@ export function ShopSettingsEditor({
   const [save, setSave] = useState<"idle" | "saving" | "saved" | "failed">("idle");
   const [problem, setProblem] = useState<string | null>(null);
 
+  const [savingLinks, setSavingLinks] = useState(false);
   const mayEdit = can(role, "settings.manage");
 
-  function submit() {
+  function submit(social = false) {
     if (inFlight.current) return;
-    if (!warning.ok || !expiry.ok) {
+    setSavingLinks(social);
+    if (!social && (!warning.ok || !expiry.ok)) {
       setSave("failed");
       setProblem("Enter a whole number of minutes greater than zero, or leave it empty.");
       return;
@@ -62,7 +65,10 @@ export function ShopSettingsEditor({
     setProblem(null);
     startTransition(async () => {
       let result;
-      try { result = await saveBusinessAction(draft, times, version.current); } catch {
+      try {
+        result = social ? await saveSocialLinks(draft.socials ?? {}, version.current)
+          : await saveBusinessAction(draft, times, version.current);
+      } catch {
         setSave("failed");
         setProblem("Could not save the change. Check your connection and try again.");
         return;
@@ -98,11 +104,11 @@ export function ShopSettingsEditor({
         </Card>
       )}
 
-      {problem && (
+      {!savingLinks && problem && (
         <div className="mb-4"><AdminNotice>{problem}</AdminNotice></div>
       )}
 
-      <SectionTitle action={<SaveState state={save} />}>How customers reach you</SectionTitle>
+      <SectionTitle action={<SaveState state={savingLinks ? "idle" : save} />}>How customers reach you</SectionTitle>
       <Card className="mb-5 space-y-4 p-4">
         <Field
           label="WhatsApp number"
@@ -111,7 +117,7 @@ export function ShopSettingsEditor({
           <input
             value={draft.whatsappE164 ?? ""}
             onChange={(event) => setDraft({ ...draft, whatsappE164: event.target.value })}
-            onBlur={submit}
+            onBlur={() => submit()}
             disabled={!mayEdit || pending}
             inputMode="tel"
             placeholder="+255712345678"
@@ -126,7 +132,7 @@ export function ShopSettingsEditor({
           <input
             value={draft.phoneE164 ?? ""}
             onChange={(event) => setDraft({ ...draft, phoneE164: event.target.value })}
-            onBlur={submit}
+            onBlur={() => submit()}
             disabled={!mayEdit || pending}
             inputMode="tel"
             placeholder="+255712345678"
@@ -138,7 +144,7 @@ export function ShopSettingsEditor({
           <input
             value={draft.contactEmail ?? ""}
             onChange={(event) => setDraft({ ...draft, contactEmail: event.target.value })}
-            onBlur={submit}
+            onBlur={() => submit()}
             disabled={!mayEdit || pending}
             type="email"
             inputMode="email"
@@ -152,7 +158,7 @@ export function ShopSettingsEditor({
           <input
             value={draft.addressLine ?? ""}
             onChange={(event) => setDraft({ ...draft, addressLine: event.target.value })}
-            onBlur={submit}
+            onBlur={() => submit()}
             disabled={!mayEdit || pending}
             placeholder="Street, area, Dar es Salaam"
             className={inputClass}
@@ -184,7 +190,7 @@ export function ShopSettingsEditor({
             <input
               value={warningInput}
               onChange={(event) => setWarningInput(event.target.value)}
-              onBlur={submit}
+              onBlur={() => submit()}
               disabled={!mayEdit || pending}
               inputMode="numeric"
               placeholder="Not configured"
@@ -199,7 +205,7 @@ export function ShopSettingsEditor({
             <input
               value={expiryInput}
               onChange={(event) => setExpiryInput(event.target.value)}
-              onBlur={submit}
+              onBlur={() => submit()}
               disabled={!mayEdit || pending}
               inputMode="numeric"
               placeholder="Not configured"
@@ -216,10 +222,27 @@ export function ShopSettingsEditor({
         </p>
       </Card>
 
+      {can(role, "settings.socials") && <>
+        <SectionTitle action={<SaveState state={savingLinks ? save : "idle"} />}>Social links</SectionTitle>
+        <Card className="mb-5 space-y-4 p-4">
+          <p className="text-sm text-slate-500">Only add verified shop profiles. Leave a field blank to hide its icon.</p>
+          {platforms.map(name => <Field key={name} label={name}>
+            <input type="url" autoComplete="off" className={inputClass} disabled={pending}
+              placeholder={"https://www." + name.toLowerCase() + ".com/"}
+              value={draft.socials?.[name] ?? ""}
+              onChange={e => {
+                setSave("idle");
+                setDraft({ ...draft, socials: { ...draft.socials, [name]: e.target.value } });
+              }} />
+          </Field>)}
+          {savingLinks && problem && <AdminNotice>{problem}</AdminNotice>}
+          <button type="button" className="admin-link-button" disabled={pending} onClick={() => submit(true)}>Save social links</button>
+        </Card>
+      </>}
       {!mayEdit && (
         <Card className="p-4">
           <p className="text-sm font-medium text-slate-500">
-            Shop settings are the Owner&rsquo;s to change.
+            Only the Owner can change contact details and stock reservation times.
           </p>
         </Card>
       )}

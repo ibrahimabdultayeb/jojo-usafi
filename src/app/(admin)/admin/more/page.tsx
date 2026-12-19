@@ -67,7 +67,7 @@ const ITEMS: {
     label: "Settings",
     hint: "Shop details and preferences",
     icon: "wallet",
-    capability: "settings.manage",
+    capability: "settings.socials",
   },
 ];
 

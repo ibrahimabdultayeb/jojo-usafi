@@ -28,7 +28,7 @@ const MANAGEMENT: NavItem[] = [
   { href: "/admin/more/catalogue-sync", label: "Catalogue sync", icon: "sync", capability: "catalogue.sync" },
   { href: "/admin/more/media", label: "Media library", icon: "image", capability: "products.view" },
   { href: "/admin/more/staff", label: "Team & permissions", icon: "shield", capability: "staff.manage" },
-  { href: "/admin/more/settings", label: "Store settings", icon: "settings", capability: "settings.manage" },
+  { href: "/admin/more/settings", label: "Store settings", icon: "settings", capability: "settings.socials" },
   { href: "/admin/more/activity", label: "Activity log", icon: "clock", capability: "orders.view" },
   { href: "/admin/more/website", label: "Website", icon: "house", capability: "website.manage" },
 ];
