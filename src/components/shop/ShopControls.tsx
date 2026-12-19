@@ -36,7 +36,7 @@ export function ShopControls({ categories, activeCategory, activeBrand, brandNam
   useEffect(() => {
     if (!feedback) return;
     if (restoring) {
-      const timer = window.setTimeout(() => setFeedback(null), 120);
+      const timer = window.setTimeout(() => setFeedback(current => current === feedback ? null : current), 140);
       return () => window.clearTimeout(timer);
     }
     if (feedback.elapsed) return; // Still waiting for the request.
@@ -45,7 +45,9 @@ export function ShopControls({ categories, activeCategory, activeBrand, brandNam
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
         document.documentElement.hasAttribute("data-showroom-reduced");
       // Allow the 120ms entry fade, then a full second at full opacity.
-      timer = window.setTimeout(() => setFeedback({ ...feedback, elapsed: true }), reduced ? 1000 : 1120);
+      timer = window.setTimeout(() => {
+        setFeedback(current => current === feedback ? { ...feedback, elapsed: true } : current);
+      }, reduced ? 1000 : 1120);
     });
     return () => {
       cancelAnimationFrame(frame);
@@ -54,7 +56,6 @@ export function ShopControls({ categories, activeCategory, activeBrand, brandNam
   }, [feedback, restoring]);
 
   const active = kitchen ? "need:kitchen" : activeCategory ? `category:${activeCategory}` : "all";
-  const [optimisticFilter, setOptimisticFilter] = useOptimistic(active);
   const [optimisticSort, setOptimisticSort] = useOptimistic(activeSort);
   const pathname = usePathname();
   const params = useSearchParams();
@@ -95,7 +96,6 @@ export function ShopControls({ categories, activeCategory, activeBrand, brandNam
   function selectFilter(value: string) {
     setFeedback({ value, elapsed: false });
     startFilter(() => {
-      setOptimisticFilter(value);
       const [key, slug] = value.split(":");
       router.push(hrefWith(key === "need" ? "need" : "category", slug), { scroll: false });
     });
@@ -118,7 +118,7 @@ export function ShopControls({ categories, activeCategory, activeBrand, brandNam
           </Link>
         </p>
       )}
-      <FilterTabs className="shop-filter-tabs" label={t.shop.filterAll} value={optimisticFilter} loadingValue={feedback?.value} restoring={restoring}
+      <FilterTabs className="shop-filter-tabs" label={t.shop.filterAll} value={feedback?.value ?? active} busy={!!feedback} restoring={restoring}
         locked={sorting} items={filters}
         onChange={selectFilter}
         onReselect={value => {

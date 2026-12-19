@@ -5,13 +5,13 @@ import RubberSegment from "./RubberSegment";
 import { PendingContent } from "./Loader";
 import "./FilterTabs.css";
 
-export function FilterTabs({ items, value, onChange, onReselect, label, loadingValue, restoring, locked, className = "" }: {
+export function FilterTabs({ items, value, onChange, onReselect, label, busy, restoring, locked, className = "" }: {
   items: { value: string; label: ReactNode; count?: number }[];
   onReselect?: (value: string) => void;
-  value: string; onChange: (value: string) => void; label: string; loadingValue?: string; restoring?: boolean; locked?: boolean; className?: string;
+  value: string; onChange: (value: string) => void; label: string; busy?: boolean; restoring?: boolean; locked?: boolean; className?: string;
 }) {
   const { t } = useLocale();
-  const busy = loadingValue !== undefined && !restoring;
+  const loading = busy && !restoring;
   const stripRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const strip = stripRef.current;
@@ -35,14 +35,14 @@ export function FilterTabs({ items, value, onChange, onReselect, label, loadingV
   }, [value, items]);
 
   return <div className={`filter-tabs ${className}`}>
-    <div ref={stripRef} data-restoring={restoring || undefined} aria-busy={busy || undefined} className="filter-tabs-scroll no-scrollbar"><RubberSegment value={value} onChange={onChange} onReselect={onReselect} aria-label={label} pending={locked}
+    <div ref={stripRef} data-restoring={restoring || undefined} aria-busy={loading || undefined} className="filter-tabs-scroll no-scrollbar"><RubberSegment value={value} onChange={onChange} onReselect={onReselect} aria-label={label} pending={locked}
       items={items.map(item => ({
         value: item.value,
         // RubberSegment renders the same label in the button and its sliding overlay.
-        label: <PendingContent pending={item.value === loadingValue}>
+        label: <PendingContent pending={!!busy && item.value === value}>
           {item.label}{item.count !== undefined && <span className="filter-count">{item.count}</span>}
         </PendingContent>,
       }))}/></div>
-    <span className="sr-only" role="status">{busy ? t.common.loading : ""}</span>
+    <span className="sr-only" role="status">{loading ? t.common.loading : ""}</span>
   </div>;
 }
