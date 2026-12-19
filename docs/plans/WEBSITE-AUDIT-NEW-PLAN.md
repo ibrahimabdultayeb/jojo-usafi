@@ -41,7 +41,7 @@
 | 17 | Shop: return to previous scroll position | SF-SHOP | ✅ merged | ✅ two bilingual passes | ✅ PASS (SF-VERIFY) | |
 | 18 | Start-shopping animation only on Start shopping | SF-SHOP | ✅ merged | ✅ two bilingual passes | ✅ PASS (SF-VERIFY) | |
 | 19 | Cart: no outline flash on Close | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | ✅ PASS (SF-VERIFY) | |
-| 20 | Category filter: loader inside clicked button | SF-SHOP | ✅ merged | ✅ two bilingual passes | ❌ FAIL: loader never visible on fast loads → fix sent (min ~1 s) | |
+| 20 | Category filter: loader inside clicked button | SF-SHOP | ✅ merged | ✅ two bilingual passes | ❌ FAIL → ✅ fixed (`46d93ae`, 48 normal clicks 965–1000 ms visible); independent recheck running | |
 | 21 | Breadcrumbs: larger, links, subtle hover | SF-SHOP | ✅ merged | ✅ two bilingual passes | ✅ PASS (SF-VERIFY) | |
 | 22 | Hero: new Multix can | SF-ASSETS | ✅ merged (approved Lemon Fresh v5 cutout) | ✅ repeat checks | ✅ PASS (SF-VERIFY) | |
 | 23 | Hero: circular buttons that grow to "View Product" | SF-HERO | ✅ merged | ✅ two passes + post-merge recheck EN/SW; Lead viewed hover frame | ✅ PASS (SF-VERIFY) | |
