@@ -1,0 +1,98 @@
+390-sw 01-home-first-screen 64KB
+390-sw 02-home-scroll (sheet of 10, page 7536px) 138KB
+390-sw 03-shop-first-screen 52KB
+390-sw 04-shop-scroll (sheet of 4, page 21058px) 62KB
+390-sw 05-shop-sort-open 52KB
+390-sw 06-category-laundry 54KB
+390-sw 07-brand-filter 50KB
+390-sw search FAILED TimeoutError: locator.tap: Timeout 30000ms exceeded.
+Call lo
+390-sw 09-pdp-first-screen 42KB
+390-sw 10-pdp-scroll (sheet of 5, page 3500px) 64KB
+390-sw 11-pdp-other-size 45KB
+390-sw 12-pdp-added 62KB
+390-sw 13-cart-drawer 32KB
+390-sw 14-cart-page 49KB
+390-sw 15-checkout-first-screen 48KB
+390-sw 16-checkout-filled 48KB
+390-sw 17-checkout-scroll (sheet of 4, page 3152px) 53KB
+390-sw 18-track-order 47KB
+390-sw 19-contact 49KB
+390-sw 20-contact-scroll (sheet of 4, page 2993px) 57KB
+390-sw 21-404 53KB
+390-sw 22-menu-open 36KB
+390-sw 23-after-language-switch 36KB
+390-sw console errors: 1
+
+[
+ {
+  "cfg": "390-sw",
+  "page": "home",
+  "fcp": 1236,
+  "lcp": 2036,
+  "cls": 0.001,
+  "load": 4981,
+  "kb": 829,
+  "height": 7536
+ },
+ {
+  "cfg": "390-sw",
+  "page": "shop",
+  "fcp": 512,
+  "lcp": 1588,
+  "cls": 0,
+  "load": 2275,
+  "kb": 289,
+  "height": 21058
+ },
+ {
+  "cfg": "390-sw",
+  "page": "product",
+  "fcp": 340,
+  "lcp": 476,
+  "cls": 0,
+  "load": 451,
+  "kb": 102,
+  "height": 3500
+ },
+ {
+  "cfg": "390-sw",
+  "page": "cart",
+  "fcp": 400,
+  "lcp": 400,
+  "cls": 0,
+  "load": 521,
+  "kb": 64,
+  "height": 1944
+ },
+ {
+  "cfg": "390-sw",
+  "page": "checkout",
+  "fcp": 344,
+  "lcp": 680,
+  "cls": 0,
+  "load": 455,
+  "kb": 45,
+  "height": 3152
+ },
+ {
+  "cfg": "390-sw",
+  "page": "track",
+  "fcp": 288,
+  "lcp": 288,
+  "cls": 0,
+  "load": 329,
+  "kb": 29,
+  "height": 2302
+ },
+ {
+  "cfg": "390-sw",
+  "page": "contact",
+  "fcp": 336,
+  "lcp": 336,
+  "cls": 0,
+  "load": 397,
+  "kb": 44,
+  "height": 2993
+ }
+]
