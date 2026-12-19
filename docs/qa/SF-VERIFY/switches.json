@@ -1,0 +1,350 @@
+[
+  {
+    "locale": "en",
+    "key": "show_categories",
+    "on": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "off": [
+      "hero",
+      "brands",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "back": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "chromium390": "PASS",
+    "chromium1440": "PASS"
+  },
+  {
+    "locale": "en",
+    "key": "show_featured",
+    "on": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "off": [
+      "hero",
+      "brands",
+      "needs",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "back": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "chromium390": "PASS",
+    "chromium1440": "PASS"
+  },
+  {
+    "locale": "en",
+    "key": "show_trust",
+    "on": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "off": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "ordering",
+      "closing"
+    ],
+    "back": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "chromium390": "PASS",
+    "chromium1440": "PASS"
+  },
+  {
+    "locale": "en",
+    "key": "show_how_it_works",
+    "on": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "off": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "closing"
+    ],
+    "back": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "chromium390": "PASS",
+    "chromium1440": "PASS"
+  },
+  {
+    "locale": "en",
+    "key": "show_delivery_banner",
+    "on": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "off": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering"
+    ],
+    "back": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "chromium390": "PASS",
+    "chromium1440": "PASS"
+  },
+  {
+    "locale": "sw",
+    "key": "show_categories",
+    "on": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "off": [
+      "hero",
+      "brands",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "back": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "chromium390": "PASS",
+    "chromium1440": "PASS"
+  },
+  {
+    "locale": "sw",
+    "key": "show_featured",
+    "on": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "off": [
+      "hero",
+      "brands",
+      "needs",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "back": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "chromium390": "PASS",
+    "chromium1440": "PASS"
+  },
+  {
+    "locale": "sw",
+    "key": "show_trust",
+    "on": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "off": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "ordering",
+      "closing"
+    ],
+    "back": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "chromium390": "PASS",
+    "chromium1440": "PASS"
+  },
+  {
+    "locale": "sw",
+    "key": "show_how_it_works",
+    "on": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "off": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "closing"
+    ],
+    "back": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "chromium390": "PASS",
+    "chromium1440": "PASS"
+  },
+  {
+    "locale": "sw",
+    "key": "show_delivery_banner",
+    "on": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "off": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering"
+    ],
+    "back": [
+      "hero",
+      "brands",
+      "needs",
+      "shelf",
+      "surfex",
+      "why",
+      "ordering",
+      "closing"
+    ],
+    "chromium390": "PASS",
+    "chromium1440": "PASS"
+  }
+]
