@@ -1,0 +1,230 @@
+[
+  {
+    "lang": "en",
+    "w": 390,
+    "rows": [
+      {
+        "locale": "en",
+        "src": "laundry-720.webp",
+        "ctaBottom": 321.125,
+        "copyRight": 264.015625,
+        "left": 5,
+        "top": 424,
+        "count": 8558,
+        "clearance": 102.875
+      },
+      {
+        "locale": "en",
+        "src": "kitchen-720.webp",
+        "ctaBottom": 320.78125,
+        "copyRight": 260.125,
+        "left": 10,
+        "top": 387,
+        "count": 23604,
+        "clearance": 66.21875
+      },
+      {
+        "locale": "en",
+        "src": "washroom-720.webp",
+        "ctaBottom": 320.78125,
+        "copyRight": 239.734375,
+        "left": 5,
+        "top": 360,
+        "count": 76939,
+        "clearance": 39.21875
+      },
+      {
+        "locale": "en",
+        "src": "housekeeping-720.webp",
+        "ctaBottom": 320.78125,
+        "copyRight": 255.875,
+        "left": 5,
+        "top": 391,
+        "count": 9123,
+        "clearance": 70.21875
+      },
+      {
+        "locale": "en",
+        "src": "personal-720.webp",
+        "ctaBottom": 320.78125,
+        "copyRight": 239.78125,
+        "left": 5,
+        "top": 395,
+        "count": 17912,
+        "clearance": 74.21875
+      }
+    ],
+    "errors": []
+  },
+  {
+    "lang": "en",
+    "w": 1440,
+    "rows": [
+      {
+        "locale": "en",
+        "src": "laundry.webp",
+        "ctaBottom": 657.515625,
+        "copyRight": 543.953125,
+        "left": 705,
+        "top": 236,
+        "count": 28314,
+        "clearance": 161.046875
+      },
+      {
+        "locale": "en",
+        "src": "kitchen.webp",
+        "ctaBottom": 657.09375,
+        "copyRight": 536.546875,
+        "left": 705,
+        "top": 159,
+        "count": 91614,
+        "clearance": 168.453125
+      },
+      {
+        "locale": "en",
+        "src": "washroom.webp",
+        "ctaBottom": 657.09375,
+        "copyRight": 497.765625,
+        "left": 705,
+        "top": 113,
+        "count": 308653,
+        "clearance": 207.234375
+      },
+      {
+        "locale": "en",
+        "src": "housekeeping.webp",
+        "ctaBottom": 657.09375,
+        "copyRight": 528.453125,
+        "left": 705,
+        "top": 170,
+        "count": 28609,
+        "clearance": 176.546875
+      },
+      {
+        "locale": "en",
+        "src": "personal.webp",
+        "ctaBottom": 657.09375,
+        "copyRight": 445.109375,
+        "left": 706,
+        "top": 177,
+        "count": 65002,
+        "clearance": 260.890625
+      }
+    ],
+    "errors": []
+  },
+  {
+    "lang": "sw",
+    "w": 390,
+    "rows": [
+      {
+        "locale": "sw-TZ",
+        "src": "laundry-720.webp",
+        "ctaBottom": 321.125,
+        "copyRight": 319.375,
+        "left": 5,
+        "top": 424,
+        "count": 8558,
+        "clearance": 102.875
+      },
+      {
+        "locale": "sw-TZ",
+        "src": "kitchen-720.webp",
+        "ctaBottom": 360.546875,
+        "copyRight": 319.375,
+        "left": 10,
+        "top": 406,
+        "count": 23693,
+        "clearance": 45.453125
+      },
+      {
+        "locale": "sw-TZ",
+        "src": "washroom-720.webp",
+        "ctaBottom": 360.546875,
+        "copyRight": 319.375,
+        "left": 5,
+        "top": 379,
+        "count": 77283,
+        "clearance": 18.453125
+      },
+      {
+        "locale": "sw-TZ",
+        "src": "housekeeping-720.webp",
+        "ctaBottom": 320.78125,
+        "copyRight": 319.375,
+        "left": 5,
+        "top": 391,
+        "count": 9123,
+        "clearance": 70.21875
+      },
+      {
+        "locale": "sw-TZ",
+        "src": "personal-720.webp",
+        "ctaBottom": 320.78125,
+        "copyRight": 327.671875,
+        "left": 5,
+        "top": 395,
+        "count": 17912,
+        "clearance": 74.21875
+      }
+    ],
+    "errors": []
+  },
+  {
+    "lang": "sw",
+    "w": 1440,
+    "rows": [
+      {
+        "locale": "sw-TZ",
+        "src": "laundry.webp",
+        "ctaBottom": 657.515625,
+        "copyRight": 545.671875,
+        "left": 705,
+        "top": 236,
+        "count": 28314,
+        "clearance": 159.328125
+      },
+      {
+        "locale": "sw-TZ",
+        "src": "kitchen.webp",
+        "ctaBottom": 694.90625,
+        "copyRight": 632.359375,
+        "left": 705,
+        "top": 159,
+        "count": 91614,
+        "clearance": 72.640625
+      },
+      {
+        "locale": "sw-TZ",
+        "src": "washroom.webp",
+        "ctaBottom": 694.90625,
+        "copyRight": 481.078125,
+        "left": 705,
+        "top": 113,
+        "count": 308653,
+        "clearance": 223.921875
+      },
+      {
+        "locale": "sw-TZ",
+        "src": "housekeeping.webp",
+        "ctaBottom": 657.09375,
+        "copyRight": 505,
+        "left": 705,
+        "top": 170,
+        "count": 28609,
+        "clearance": 200
+      },
+      {
+        "locale": "sw-TZ",
+        "src": "personal.webp",
+        "ctaBottom": 657.09375,
+        "copyRight": 664.984375,
+        "left": 706,
+        "top": 177,
+        "count": 65002,
+        "clearance": 41.015625
+      }
+    ],
+    "errors": []
+  }
+]

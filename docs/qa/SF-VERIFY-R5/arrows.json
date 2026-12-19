@@ -1,0 +1,1202 @@
+[
+ {
+  "id": "en390n",
+  "errors": [],
+  "events": {
+   "hover": [
+    {
+     "time": 78,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": false,
+     "hover": true,
+     "transform": "matrix(1, 0, 0, 1, 2.59856, 0)",
+     "paths": [
+      [
+       0.608,
+       0.5
+      ],
+      [
+       -0.392,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 170,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": false,
+     "hover": true,
+     "transform": "matrix(1, 0, 0, 1, 12, 0)",
+     "paths": [
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 262,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": false,
+     "hover": true,
+     "transform": "matrix(1, 0, 0, 1, 21.4014, 0)",
+     "paths": [
+      [
+       1.392,
+       0.5
+      ],
+      [
+       0.392,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "unhover": [
+    {
+     "time": 78,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 2.59856, 0)",
+     "paths": [
+      [
+       0.608,
+       0.5
+      ],
+      [
+       -0.392,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 170,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 12, 0)",
+     "paths": [
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 262,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 21.4014, 0)",
+     "paths": [
+      [
+       1.392,
+       0.5
+      ],
+      [
+       0.392,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "focus": [
+    {
+     "time": 78,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": true,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 2.59856, 0)",
+     "paths": [
+      [
+       0.608,
+       0.5
+      ],
+      [
+       -0.392,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 170,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": true,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 12, 0)",
+     "paths": [
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 262,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": true,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 21.4014, 0)",
+     "paths": [
+      [
+       1.392,
+       0.5
+      ],
+      [
+       0.392,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "blur": [
+    {
+     "time": 78,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 2.59856, 0)",
+     "paths": [
+      [
+       0.608,
+       0.5
+      ],
+      [
+       -0.392,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 170,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 12, 0)",
+     "paths": [
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 262,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 21.4014, 0)",
+     "paths": [
+      [
+       1.392,
+       0.5
+      ],
+      [
+       0.392,
+       0.5
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "en1440n",
+  "errors": [],
+  "events": {
+   "hover": [
+    {
+     "time": 78,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": false,
+     "hover": true,
+     "transform": "matrix(1, 0, 0, 1, 2.59856, 0)",
+     "paths": [
+      [
+       0.608,
+       0.5
+      ],
+      [
+       -0.392,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 170,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": false,
+     "hover": true,
+     "transform": "matrix(1, 0, 0, 1, 12, 0)",
+     "paths": [
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 262,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": false,
+     "hover": true,
+     "transform": "matrix(1, 0, 0, 1, 21.4014, 0)",
+     "paths": [
+      [
+       1.392,
+       0.5
+      ],
+      [
+       0.392,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "unhover": [
+    {
+     "time": 78,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 2.59856, 0)",
+     "paths": [
+      [
+       0.608,
+       0.5
+      ],
+      [
+       -0.392,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 170,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 12, 0)",
+     "paths": [
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 262,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 21.4014, 0)",
+     "paths": [
+      [
+       1.392,
+       0.5
+      ],
+      [
+       0.392,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "focus": [
+    {
+     "time": 78,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": true,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 2.59856, 0)",
+     "paths": [
+      [
+       0.608,
+       0.5
+      ],
+      [
+       -0.392,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 170,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": true,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 12, 0)",
+     "paths": [
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 262,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": true,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 21.4014, 0)",
+     "paths": [
+      [
+       1.392,
+       0.5
+      ],
+      [
+       0.392,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "blur": [
+    {
+     "time": 78,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 2.59856, 0)",
+     "paths": [
+      [
+       0.608,
+       0.5
+      ],
+      [
+       -0.392,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 170,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 12, 0)",
+     "paths": [
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 262,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 21.4014, 0)",
+     "paths": [
+      [
+       1.392,
+       0.5
+      ],
+      [
+       0.392,
+       0.5
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sw390n",
+  "errors": [],
+  "events": {
+   "hover": [
+    {
+     "time": 78,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": false,
+     "hover": true,
+     "transform": "matrix(1, 0, 0, 1, 2.59856, 0)",
+     "paths": [
+      [
+       0.608,
+       0.5
+      ],
+      [
+       -0.392,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 170,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": false,
+     "hover": true,
+     "transform": "matrix(1, 0, 0, 1, 12, 0)",
+     "paths": [
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 262,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": false,
+     "hover": true,
+     "transform": "matrix(1, 0, 0, 1, 21.4014, 0)",
+     "paths": [
+      [
+       1.392,
+       0.5
+      ],
+      [
+       0.392,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "unhover": [
+    {
+     "time": 78,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 2.59856, 0)",
+     "paths": [
+      [
+       0.608,
+       0.5
+      ],
+      [
+       -0.392,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 170,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 12, 0)",
+     "paths": [
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 262,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 21.4014, 0)",
+     "paths": [
+      [
+       1.392,
+       0.5
+      ],
+      [
+       0.392,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "focus": [
+    {
+     "time": 78,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": true,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 2.59856, 0)",
+     "paths": [
+      [
+       0.608,
+       0.5
+      ],
+      [
+       -0.392,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 170,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": true,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 12, 0)",
+     "paths": [
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 262,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": true,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 21.4014, 0)",
+     "paths": [
+      [
+       1.392,
+       0.5
+      ],
+      [
+       0.392,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "blur": [
+    {
+     "time": 78,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 2.59856, 0)",
+     "paths": [
+      [
+       0.608,
+       0.5
+      ],
+      [
+       -0.392,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 170,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 12, 0)",
+     "paths": [
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 262,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 21.4014, 0)",
+     "paths": [
+      [
+       1.392,
+       0.5
+      ],
+      [
+       0.392,
+       0.5
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sw1440n",
+  "errors": [],
+  "events": {
+   "hover": [
+    {
+     "time": 78,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": false,
+     "hover": true,
+     "transform": "matrix(1, 0, 0, 1, 2.59856, 0)",
+     "paths": [
+      [
+       0.608,
+       0.5
+      ],
+      [
+       -0.392,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 170,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": false,
+     "hover": true,
+     "transform": "matrix(1, 0, 0, 1, 12, 0)",
+     "paths": [
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 262,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": false,
+     "hover": true,
+     "transform": "matrix(1, 0, 0, 1, 21.4014, 0)",
+     "paths": [
+      [
+       1.392,
+       0.5
+      ],
+      [
+       0.392,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "unhover": [
+    {
+     "time": 78,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 2.59856, 0)",
+     "paths": [
+      [
+       0.608,
+       0.5
+      ],
+      [
+       -0.392,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 170,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 12, 0)",
+     "paths": [
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 262,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 21.4014, 0)",
+     "paths": [
+      [
+       1.392,
+       0.5
+      ],
+      [
+       0.392,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "focus": [
+    {
+     "time": 78,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": true,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 2.59856, 0)",
+     "paths": [
+      [
+       0.608,
+       0.5
+      ],
+      [
+       -0.392,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 170,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": true,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 12, 0)",
+     "paths": [
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 262,
+     "animation": "ArrowSwap_enter__Q2ERu",
+     "focus": true,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 21.4014, 0)",
+     "paths": [
+      [
+       1.392,
+       0.5
+      ],
+      [
+       0.392,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "blur": [
+    {
+     "time": 78,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 2.59856, 0)",
+     "paths": [
+      [
+       0.608,
+       0.5
+      ],
+      [
+       -0.392,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 170,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 12, 0)",
+     "paths": [
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "time": 262,
+     "animation": "ArrowSwap_leave__11A0M",
+     "focus": false,
+     "hover": false,
+     "transform": "matrix(1, 0, 0, 1, 21.4014, 0)",
+     "paths": [
+      [
+       1.392,
+       0.5
+      ],
+      [
+       0.392,
+       0.5
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "en390r",
+  "errors": [],
+  "events": {
+   "hover": [
+    {
+     "time": 0,
+     "animation": "none",
+     "focus": false,
+     "hover": true,
+     "transform": "none",
+     "paths": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "unhover": [
+    {
+     "time": 0,
+     "animation": "none",
+     "focus": false,
+     "hover": false,
+     "transform": "none",
+     "paths": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "focus": [
+    {
+     "time": 0,
+     "animation": "none",
+     "focus": true,
+     "hover": false,
+     "transform": "none",
+     "paths": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "blur": [
+    {
+     "time": 0,
+     "animation": "none",
+     "focus": false,
+     "hover": false,
+     "transform": "none",
+     "paths": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "en1440r",
+  "errors": [],
+  "events": {
+   "hover": [
+    {
+     "time": 0,
+     "animation": "none",
+     "focus": false,
+     "hover": true,
+     "transform": "none",
+     "paths": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "unhover": [
+    {
+     "time": 0,
+     "animation": "none",
+     "focus": false,
+     "hover": false,
+     "transform": "none",
+     "paths": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "focus": [
+    {
+     "time": 0,
+     "animation": "none",
+     "focus": true,
+     "hover": false,
+     "transform": "none",
+     "paths": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "blur": [
+    {
+     "time": 0,
+     "animation": "none",
+     "focus": false,
+     "hover": false,
+     "transform": "none",
+     "paths": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sw390r",
+  "errors": [],
+  "events": {
+   "hover": [
+    {
+     "time": 0,
+     "animation": "none",
+     "focus": false,
+     "hover": true,
+     "transform": "none",
+     "paths": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "unhover": [
+    {
+     "time": 0,
+     "animation": "none",
+     "focus": false,
+     "hover": false,
+     "transform": "none",
+     "paths": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "focus": [
+    {
+     "time": 0,
+     "animation": "none",
+     "focus": true,
+     "hover": false,
+     "transform": "none",
+     "paths": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "blur": [
+    {
+     "time": 0,
+     "animation": "none",
+     "focus": false,
+     "hover": false,
+     "transform": "none",
+     "paths": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sw1440r",
+  "errors": [],
+  "events": {
+   "hover": [
+    {
+     "time": 0,
+     "animation": "none",
+     "focus": false,
+     "hover": true,
+     "transform": "none",
+     "paths": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "unhover": [
+    {
+     "time": 0,
+     "animation": "none",
+     "focus": false,
+     "hover": false,
+     "transform": "none",
+     "paths": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "focus": [
+    {
+     "time": 0,
+     "animation": "none",
+     "focus": true,
+     "hover": false,
+     "transform": "none",
+     "paths": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "blur": [
+    {
+     "time": 0,
+     "animation": "none",
+     "focus": false,
+     "hover": false,
+     "transform": "none",
+     "paths": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       -0.5,
+       0.5
+      ]
+     ]
+    }
+   ]
+  }
+ }
+]
