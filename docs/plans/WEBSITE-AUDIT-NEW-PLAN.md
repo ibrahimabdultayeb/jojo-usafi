@@ -12,7 +12,7 @@
 | SF-PDP — product detail page | 1, 2, 4, 5 | Design Critic | sent |
 | SF-SHOP — product cards, scroll return, buttons, category loading, breadcrumbs | 3, 17, 18, 20, 21 | Accessibility & Performance | sent |
 | SF-LABELS — Title Case labels across the website (EN + SW), incl. category titles | 6, 11 | Content & Localisation | sent |
-| SF-ASSETS — new Multix hero cutout; five Shop-by-need pictures | 22, 25 (pictures) | Backend | sent |
+| SF-ASSETS — new Multix hero cutout; five Shop-by-need pictures | 22, 25 (pictures) | Backend | ✅ merged (`6ca0a00`) |
 | SF-HOME-A — featured products, Surfex video, remove Three moments, ordering progress, remove ordering text | 26, 27, 28, 29, 30 | SEO Researcher | sent |
 | SF-HOME-B — Shop-by-need colours and scroll-driven tilt carousel | 24, 25 | QA | sent |
 | SF-HERO — hero product buttons (needs SF-NAV arrow) | 23 (+ item 11 browser check) | Frontend | sent |
@@ -43,10 +43,10 @@
 | 19 | Cart: no outline flash on Close | SF-NAV | ✅ merged | ✅ fresh-load recheck EN+SW | | |
 | 20 | Category filter: loader inside clicked button | SF-SHOP | | | | |
 | 21 | Breadcrumbs: larger, links, subtle hover | SF-SHOP | | | | |
-| 22 | Hero: new Multix can | SF-ASSETS | | | | |
+| 22 | Hero: new Multix can | SF-ASSETS | ✅ merged (approved Lemon Fresh v5 cutout) | ✅ repeat checks | | |
 | 23 | Hero: circular buttons that grow to "View Product" | SF-HERO | | | | |
 | 24 | Shop by need: better colour scheme | SF-HOME-B | | | | |
-| 25 | Shop by need: five pictured cards, scroll-driven tilt carousel | SF-HOME-B + SF-ASSETS | | | | |
+| 25 | Shop by need: five pictured cards, scroll-driven tilt carousel | SF-HOME-B + SF-ASSETS | pictures ✅ merged; carousel in progress (switch to pictures queued) | | | |
 | 26 | Featured products: pinned horizontal scroll | SF-HOME-A | | | | |
 | 27 | Surfex: bigger video, expand, centred text, hold | SF-HOME-A | | | | |
 | 28 | Remove "Three moments from an order" | SF-HOME-A | | | | |
