@@ -1,0 +1,8 @@
+PASS 320 458 en safe insets, language return, quantity, sticky checkout, typed results, Escape
+PASS 844 280 en safe insets, language return, quantity, sticky checkout, typed results, Escape
+PASS 390 844 en safe insets, language return, quantity, sticky checkout, typed results, Escape
+PASS 768 914 en safe insets, language return, quantity, sticky checkout, typed results, Escape
+PASS 320 458 sw safe insets, language return, quantity, sticky checkout, typed results, Escape
+PASS 844 280 sw safe insets, language return, quantity, sticky checkout, typed results, Escape
+PASS 390 844 sw safe insets, language return, quantity, sticky checkout, typed results, Escape
+PASS 768 914 sw safe insets, language return, quantity, sticky checkout, typed results, Escape

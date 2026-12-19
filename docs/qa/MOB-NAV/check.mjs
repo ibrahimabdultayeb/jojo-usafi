@@ -8,7 +8,8 @@ const origin="http://127.0.0.3:3001";
 const [phase,mode]=process.argv.slice(2);
 assert(["before","after"].includes(phase));
 const desktop=mode==="desktop";
-const b=await chromium.launch();
+const paired=desktop && process.argv[4]==="paired";
+const b=await chromium.launch(paired?{args:["--disable-gpu","--disable-partial-raster","--disable-threaded-animation","--disable-threaded-scrolling","--run-all-compositor-stages-before-draw"]}:{});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const phone=[[320,568],[360,640],[375,667],[390,844],[412,915],[430,932],[844,390]];
 const tablet=[[768,1024],[820,1180]];
@@ -16,17 +17,42 @@ const desktopSizes=[[1280,800],[1440,900],[1920,1080]];
 const output=[];
 const store=(name,row)=>{output.push({name,...row});};
 async function capture(p,name){
+ if(paired){
+   // Force a complete paint after full-page blur layers and cached images settle.
+   await p.evaluate(async()=>{
+     await Promise.all([...document.images].filter(i=>i.complete).map(i=>i.decode().catch(()=>{})));
+     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   });
+   await wait(500);
+   name="paired-"+name;
+ }
  const png=await p.screenshot({scale:"css",type:"png"});
  if(desktop){
    const file="mobnav-"+name+".log";
-   if(phase==="before")fs.writeFileSync(file,png);
+   if(phase==="before"){
+     fs.writeFileSync(file,png);
+     if(paired){
+       const original=await sharp(fs.readFileSync("mobnav-"+name.replace("paired-","")+".log")).removeAlpha().raw().toBuffer();
+       const repeat=await sharp(png).removeAlpha().raw().toBuffer();
+       let n=0;
+       for(let i=0;i<repeat.length;i+=3)if(original[i]!==repeat[i]||original[i+1]!==repeat[i+1]||original[i+2]!==repeat[i+2])n++;
+       console.log("baseline repeat",name,n);
+     }
+   }
    else{
      const [a,c]=await Promise.all([fs.readFileSync(file),png].map(bytes=>sharp(bytes).removeAlpha().raw().toBuffer()));
      assert.equal(a.length,c.length);
      let diff=0;
      for(let i=0;i<a.length;i+=3)if(a[i]!==c[i]||a[i+1]!==c[i+1]||a[i+2]!==c[i+2])diff++;
      console.log("pixels",name,diff);
-     if(diff)process.exitCode=1;
+     if(diff){
+       process.exitCode=1;
+       const bounds=await sharp(png).metadata();
+       const points=[];
+       for(let i=0;i<a.length;i+=3)if(a[i]!==c[i]||a[i+1]!==c[i+1]||a[i+2]!==c[i+2])
+         points.push([i/3%bounds.width,Math.floor(i/3/bounds.width),...a.slice(i,i+3),...c.slice(i,i+3)]);
+       console.log("bounds",name,points[0],points.at(-1),"max channel change",Math.max(...points.slice(0,10000).map(v=>Math.max(...[2,3,4].map(i=>Math.abs(v[i]-v[i+3]))))));
+     }
    }
  }
  for(const quality of [76,62,46,33,22]){
