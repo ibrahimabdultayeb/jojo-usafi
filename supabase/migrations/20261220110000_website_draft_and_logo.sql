@@ -141,7 +141,8 @@ begin
     return false;
   end if;
   if nullif(btrim(p_content ->> 'hero_cta_href'), '') is not null
-     and (p_content ->> 'hero_cta_href') !~ '^/[A-Za-z0-9/_?=&#.-]*$' then
+     and ((p_content ->> 'hero_cta_href') !~ '^/[A-Za-z0-9/_?=&#.-]*$'
+          or btrim(p_content ->> 'hero_cta_href') like '//%') then
     return false;
   end if;
   return true;

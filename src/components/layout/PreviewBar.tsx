@@ -25,6 +25,8 @@ export async function PreviewBar({ locale }: { locale: Locale }) {
     >
       <strong>{t.label}</strong>
       <span style={{ fontWeight: 500 }}>{preview.hasDraft ? t.withDraft : t.noDraft}</span>
+      {/* A plain link on purpose: this is an API route, and <Link> would prefetch it. */}
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
       <a href="/api/website-preview?mode=off" style={{ color: "#fff", textDecoration: "underline" }}>{t.exit}</a>
     </div>
   );
