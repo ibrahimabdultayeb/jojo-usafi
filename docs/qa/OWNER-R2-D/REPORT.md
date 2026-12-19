@@ -38,6 +38,27 @@ No horizontal overflow, no console errors in any run, CLS ≤ 0.0007. Price, nam
 
 Frame strips (12 frames each, JPEG < 150 KB): `before-cart-add-en-{390,1440}.jpg`, `before-cart-remove-…`, `before-variant-en-{390,1440}.jpg`, `after-cart-add-…`, `after-cart-remove-…`, `after-variant-en-{390,1440}.jpg`.
 
+## Follow-up fix: blank white frame with reduced motion (verifier R2-D)
+
+**Cause.** `ProductHeroPhoto` kept the old photo in one `<Image key=old>` and the incoming one in another, and when the new photo was ready it *re-created* the "shown" image with the new src (a different React key) and removed the incoming one in the same commit. A freshly mounted `<img>` is not guaranteed to be decoded/painted in that first frame, so there was a frame with only a not-yet-painted (or zero-opacity) image and no loader; with reduced motion the swap happens after 0 ms, so it was hit on every switch (16/16 in the verifier's run) and was possible, though rarer, on the normal path too.
+
+**Fix** (`src/components/product/ProductHeroPhoto.tsx`). The photo is now a small stack of layers (oldest first). The oldest layer is always fully opaque; a newer photo mounts on top at opacity 0 and becomes visible only after it has loaded (cross-fade normally, instant under reduced motion). The layer beneath is removed only *after* the new one is fully visible, and the new photo's element is never re-created (no remount, so no decode gap). If the new photo is not ready after 150 ms the loader is shown, centred, over the old photo. Scroll under reduced motion stays instant. Normal-motion behaviour (kept photo, cross-fade, centred loader, eased scroll) is unchanged.
+
+**Verification** (`blank.mjs`: production build, network throttled to 120 KB/s + 250 ms latency, size switches 750ML ⇄ 5LT from a scrolled-down position, alternating the "Choose A Size" buttons and the size thumbnails; every animation frame from click to settled is checked: it must contain a fully visible, decoded photo or the loader):
+
+| Mode | Width | Language | Switches | Frames sampled | Frames with no photo and no loader |
+|---|---|---|---|---|---|
+| reduced motion | 390 | EN | 16/16 | 984 | **0** |
+| reduced motion | 390 | SW | 16/16 | 985 | **0** |
+| normal motion | 390 | EN | 16/16 | 1275 | **0** |
+| normal motion | 390 | SW | 16/16 | 1273 | **0** |
+| reduced motion | 1440 | EN | 16/16 | 985 | **0** |
+| reduced motion | 1440 | SW | 16/16 | 989 | **0** |
+| normal motion | 1440 | EN | 16/16 | 1273 | **0** |
+| normal motion | 1440 | SW | 16/16 | 1273 | **0** |
+
+Screen recordings (CDP screencast of the first three switches at 390, each frame's photo area checked for "uniformly white"): reduced motion 6/4/4 frames (EN and SW), normal motion 45/41/23 and 43/41/23 frames — **0 white frames** in every recording (a screencast only emits frames when the screen changes, so the reduced-motion clips are short by nature). No console errors. Add-to-cart width glide re-run at 390/1024/1440 × EN/SW: still monotonic (0 reversals, 0 px shift below, max 3/21/59 px per frame) and items 1, 2, 4, 5 re-run: 40/40 alignment cases OK, brand→name gap 2 px, stepper clamps (99→4, empty keeps 4, 0→1, 3+Enter→3, "Only 4 left"), dropdown closes with fade.
+
 ## Recheck from a fresh load (second full pass) and earlier items
 
 Second full pass on a fresh build/server: all numbers above reproduced (EN and SW, three widths, 0 errors). Product-page audit items re-run (`docs/qa/SF-PDP` script, 40 cases at 1024/1280/1440/1920 × EN/SW × 5 products): item 5 image bottom = Delivery card bottom (0 px, 0 cases off), item 4 brand→name gap 2 px, item 2 stepper typing/clamping (99→4, empty keeps 4, 0→1, 3+Enter→3, "Only 4 left"), item 1 dropdown close animation (46 px → 0 with fade, `aria-expanded` false). All PASS.

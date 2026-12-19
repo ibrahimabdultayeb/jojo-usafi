@@ -1,15 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { InlineLoader } from "@/components/ui/Loader";
 import { peekVariantSwitch, setCurrentHero, type HeroPic } from "./variant-switch";
 
 /**
- * The large product-page photograph. After a size switch the new page starts with the
- * PREVIOUS photo still showing, loads the new one behind it, shows a centred loader if
- * that takes more than a moment, then cross-fades to it. The frame never changes size.
- * On a normal page load there is simply the photo. Reduced motion: instant swap.
+ * The large product-page photograph.
+ *
+ * The frame is NEVER empty. Photos are kept as a small stack, oldest first; the
+ * oldest is always fully opaque. A newer photo is mounted on top at opacity 0 and
+ * only becomes visible once it has loaded - cross-faded normally, instantly under
+ * reduced motion. The photo underneath is removed only AFTER the new one is fully
+ * visible, and the new photo's element is never re-created (no remount, so no
+ * decode gap). If the new photo takes more than ~150 ms the loader is shown,
+ * centred, over the old photo.
  */
 export function ProductHeroPhoto({ image, alt, soldOutLabel, className = "" }: {
   image: { src: string; width: number; height: number } | null;
@@ -18,44 +23,60 @@ export function ProductHeroPhoto({ image, alt, soldOutLabel, className = "" }: {
   className?: string;
 }) {
   const target: HeroPic | null = image ? { ...image, alt } : null;
-  const [shown, setShown] = useState<HeroPic | null>(() => {
+  const [stack, setStack] = useState<HeroPic[]>(() => {
     const note = peekVariantSwitch();
-    return note?.from && target && note.from.src !== target.src ? note.from : target;
+    if (!target) return [];
+    return note?.from && note.from.src !== target.src ? [note.from, target] : [target];
   });
-  const [ready, setReady] = useState(false);
+  const [loaded, setLoaded] = useState<ReadonlySet<string>>(new Set());
   const [slow, setSlow] = useState(false);
-  const incoming = target && shown && target.src !== shown.src ? target : null;
 
-  useEffect(() => { setCurrentHero(incoming ?? shown); }, [incoming, shown]);
+  // A different photo arrived (e.g. another size): add it on top, keep at most 3 layers.
+  const top = stack[stack.length - 1];
+  if (target && top && target.src !== top.src) {
+    setStack(stack.some(p => p.src === target.src) ? stack : [...stack.slice(-2), target]);
+    setSlow(false);
+  } else if (target && top && target.alt !== top.alt) {
+    setStack([...stack.slice(0, -1), target]);
+  }
+
+  const newest = stack[stack.length - 1];
+  const newestLoaded = !!newest && (stack.length === 1 || loaded.has(newest.src));
+  const markLoaded = useCallback((src: string) => setLoaded(prev => (prev.has(src) ? prev : new Set(prev).add(src))), []);
+
+  useEffect(() => { setCurrentHero(newest ?? null); }, [newest]);
 
   useEffect(() => {
-    if (!incoming || ready) return;
-    const timer = setTimeout(() => setSlow(true), 160);
+    if (!newest || newestLoaded) return;
+    const timer = setTimeout(() => setSlow(true), 150);
     return () => clearTimeout(timer);
-  }, [incoming, ready]);
+  }, [newest, newestLoaded]);
 
+  // Once the newest photo is fully visible, drop the ones beneath it (it stays mounted).
   useEffect(() => {
-    if (!incoming || !ready) return;
+    if (stack.length < 2 || !newestLoaded) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.hasAttribute("data-showroom-reduced");
-    const timer = setTimeout(() => { setShown(incoming); setReady(false); setSlow(false); }, reduced ? 0 : 340);
+    const timer = setTimeout(() => { setStack(current => current.slice(-1)); setSlow(false); }, reduced ? 60 : 360);
     return () => clearTimeout(timer);
-  }, [incoming, ready]);
+  }, [stack.length, newestLoaded]);
 
   const layer = "absolute inset-0 h-full w-full object-contain p-6 md:p-10";
   const sizes = "(min-width: 1024px) 560px, 100vw";
   return (
     <div className={`relative aspect-square w-full overflow-hidden bg-white ${className}`}>
-      {shown ? (
-        <Image key={shown.src} src={shown.src} alt={shown.alt} width={shown.width} height={shown.height}
-          sizes={sizes} quality={90} priority className={layer} />
-      ) : <div aria-hidden className="absolute inset-0 bg-slate-100" />}
-      {incoming && (
-        <Image key={incoming.src} src={incoming.src} alt={incoming.alt} width={incoming.width} height={incoming.height}
-          sizes={sizes} quality={90} priority
-          onLoad={() => setReady(true)} onError={() => setReady(true)}
-          className={`${layer} transition-opacity duration-300 ease-out motion-reduce:transition-none ${ready ? "opacity-100" : "opacity-0"}`} />
-      )}
-      {incoming && slow && !ready && (
+      {stack.length === 0 && <div aria-hidden className="absolute inset-0 bg-slate-100" />}
+      {stack.map((pic, index) => {
+        const visible = index === 0 || loaded.has(pic.src);
+        return (
+          <Image key={pic.src} src={pic.src} alt={pic.alt} width={pic.width} height={pic.height}
+            sizes={sizes} quality={90} priority
+            ref={(img: HTMLImageElement | null) => { if (img && img.complete && img.naturalWidth > 0) markLoaded(pic.src); }}
+            onLoad={() => markLoaded(pic.src)} onError={() => markLoaded(pic.src)}
+            aria-hidden={index !== stack.length - 1 || undefined}
+            className={`${layer} transition-opacity duration-300 ease-out motion-reduce:transition-none ${visible ? "opacity-100" : "opacity-0"}`} />
+        );
+      })}
+      {slow && !newestLoaded && (
         <span aria-hidden data-testid="hero-loader" className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <InlineLoader size="large" />
         </span>
