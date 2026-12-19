@@ -654,6 +654,8 @@
   /* Add-to-cart and quantity buttons: comfortable thumb targets. */
   .showroom-shelf-price button { min-width: 44px; min-height: 44px; }
   .showroom-shelf-buttons button { touch-action: manipulation; }
+  /* A vertical swipe that starts on the shelf scrollbar must still scroll the page (it used to be trapped by touch-action: none). Horizontal finger drags still move the thumb. */
+  .showroom-shelf-bar, .showroom-shelf-thumb { touch-action: pan-y; }
   /* Keep the last footer line clear of the home indicator. */
   .showroom-footer { padding-bottom: env(safe-area-inset-bottom, 0px); }
   .showroom-footer li a { min-width: 44px; }
@@ -661,11 +663,20 @@
 
 @media (max-width: 899px) {
   .showroom-footer li, .showroom-footer li a { min-height: 44px; }
+  /* Tablets and phone landscape: the five steps stack like on a phone (five squeezed columns were under 125px wide). */
+  .showroom-order-steps { grid-template-columns: 1fr; gap: 20px; max-width: 640px; margin-inline: auto; }
+  .showroom-order-steps li { position: relative; padding: 0 0 0 61px; }
+  .showroom-step-icon { position: absolute; left: 0; top: 0; margin: 0; }
+  .showroom-step-line { position: absolute; left: 23px; top: 54px; bottom: -15px; height: auto; margin: 0; }
+  .showroom-step-line i { left: -1px; top: 0; width: 2px; height: 100%; }
+  .showroom-step-line i::before { transform-origin: top; transform: scaleY(var(--fill, 1)); }
+  .showroom-step-line::after { top: -8px; }
 }
 
 @media (max-width: 639px) {
   /* About 1.35 cards in view so it is obvious the shelf swipes. */
   .showroom-shelf-card { flex-basis: clamp(200px, calc((100vw - 16px) / 1.35 - 20px), 300px); }
+  .showroom-shelf .showroom-text-link,
   .showroom-surfex .showroom-button, .showroom-surfex .showroom-text-link,
   .showroom-closing .showroom-button, .showroom-closing .showroom-text-link { font-size: 14px; }
   .showroom-surfex-layout > div > p:not(.showroom-label) { font-size: 15px; }
