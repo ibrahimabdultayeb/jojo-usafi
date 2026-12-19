@@ -10,7 +10,7 @@ import { hasKitchenCollection } from "@/lib/catalogue/collections";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { Spinner } from "@/components/ui/Spinner";
 import { Icon } from "@/components/ui/Icon";
-import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { consumeMenuReturn, LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Logo } from "@/components/layout/Logo";
 import type { SiteLogo } from "@/lib/site-logo";
 import { StaggeredMenu } from "@/components/layout/StaggeredMenu";
@@ -40,13 +40,19 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   const input = useRef<HTMLInputElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const form = useRef<HTMLFormElement>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState<boolean | "language">(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const lastPath = useRef<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searching, startSearch] = useTransition();
   const [term, setTerm] = useState("");
 
   useEffect(() => {
-    setMenuOpen(false);
+    if (lastPath.current === pathname) return;
+    const returning = lastPath.current === null && consumeMenuReturn();
+    lastPath.current = pathname;
+    if (returning) menuButton.current?.focus({ preventScroll: true });
+    setMenuOpen(returning ? "language" : false);
     setSearchOpen(false);
   }, [pathname]);
 
@@ -171,7 +177,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
             {links.length > 0 && (
               <nav className="search-categories" aria-label={query ? t.header.searchLabel : t.header.shopByCategory}>
                 {!query && <p className="px-3 py-2 text-xs font-bold text-slate-600">{t.header.shopByCategory}</p>}
-                <AnimatedList navigation fade="self" className="max-h-[calc(100dvh-215px)] overflow-y-auto overscroll-contain">
+                <AnimatedList stationary navigation fade="self" className="max-h-[calc(100dvh-215px)] overflow-y-auto overscroll-contain">
                   {links.map(({ key, href, label }) => (
                     <Link key={key} href={href}
                       onClick={() => setSearchOpen(false)}
@@ -220,10 +226,11 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label={t.header.openMenu}
-              aria-expanded={menuOpen}
+              ref={menuButton}
+              aria-expanded={Boolean(menuOpen)}
               aria-haspopup="dialog"
               data-qa-anchor="menu"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#dbeafe] text-[#163f7d] transition-colors hover:bg-[#b7d6ff] focus-visible:bg-[#b7d6ff] motion-reduce:transition-none"
             >
               <Icon name="menu" className="h-5 w-5" />
             </button>
@@ -231,7 +238,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
         </div>
       </header>
 
-      <StaggeredMenu categoryOrder={categoryOrder} open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <StaggeredMenu logo={logo} categoryOrder={categoryOrder} open={Boolean(menuOpen)} restoreLanguage={menuOpen === "language"} onClose={() => setMenuOpen(false)} />
     </>
   );
 }
