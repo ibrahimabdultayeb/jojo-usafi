@@ -452,6 +452,10 @@
 .showroom-surfex[data-scroll-video] .showroom-surfex-copy > * { max-width: 62ch; }
 .showroom-surfex-hint { position: absolute; z-index: 2; bottom: 20px; left: 50%; max-width: calc(100% - 32px); margin: 0; padding: 7px 16px; border-radius: 99px; background: rgb(7 20 43 / 78%); color: #fff; font-size: 12.5px; font-weight: 650; text-align: center; transform: translateX(-50%); pointer-events: none; }
 
+/* While the end text is on screen the corner button and caption would sit under it, so they step aside (the video is expandable again on the way back up). */
+.showroom-surfex[data-scroll-video][data-finished]:not([data-expanded]) .showroom-surfex-toggle { visibility: hidden; }
+.showroom-surfex[data-scroll-video][data-finished]:not([data-expanded]) figcaption { opacity: 0; }
+
 /* Expanded: the video fills the whole section. */
 .showroom-surfex[data-expanded] .showroom-surfex-frame { position: absolute; inset: 0; width: auto; }
 .showroom-surfex[data-expanded] .showroom-surfex-media { z-index: 4; }
