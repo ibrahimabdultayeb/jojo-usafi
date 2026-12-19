@@ -20,7 +20,7 @@
   "issue.title", "issue.kind", "issue.choose", "issue.damaged", "issue.wrong_item", "issue.missing_item", "issue.other", "issue.message", "issue.send",
   "contact.title", "contact.pendingTitle", "contact.whatsappTitle", "contact.whatsappCta", "contact.callTitle", "contact.emailTitle", "contact.areaTitle",
   "notFound.cta",
-  "recovery.retry", "recovery.home", "recovery.contact",
+  "shop.countOne", "shop.countMany", "categories.productCount", "recovery.browse", "recovery.retry", "recovery.home", "recovery.contact",
   "language.switchLabel", "language.chooserTitle", "language.continueEnglish", "language.continueSwahili", "language.current",
   "skipToContent", "websitePreview.label", "websitePreview.exit"
 ]

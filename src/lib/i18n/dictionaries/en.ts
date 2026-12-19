@@ -501,7 +501,7 @@ export const en = {
   categories: {
     title: "Shop By Category",
     viewAll: "View All",
-    productCount: "{count} products",
+    productCount: "{count} Products",
   },
 
   home: {
@@ -594,8 +594,8 @@ export const en = {
     sortPriceAsc: "Price: Low To High",
     sortPriceDesc: "Price: High To Low",
     sortName: "Alphabetical (A–Z)",
-    countOne: "{count} product",
-    countMany: "{count} products",
+    countOne: "{count} Product",
+    countMany: "{count} Products",
     resultsFor: "Showing results for",
     clearResults: "Clear",
     matching: "matching",
@@ -852,7 +852,7 @@ export const en = {
   "retry": "Try Again",
   "home": "Back Home",
   "contact": "Need A Hand? Contact Us",
-  "browse": "Find your way to the right shelf",
+  "browse": "Find Your Way To The Right Shelf",
   "adminTitle": "We couldn’t load this page",
   "adminBody": "Try again to load the latest workspace information.",
   "adminMissingTitle": "We couldn’t find that page",

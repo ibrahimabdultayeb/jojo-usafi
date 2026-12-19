@@ -864,7 +864,7 @@ export const sw: Dictionary = {
   "retry": "Jaribu Tena",
   "home": "Rudi Mwanzo",
   "contact": "Unahitaji Msaada? Wasiliana Nasi",
-  "browse": "Tafuta bidhaa unazohitaji",
+  "browse": "Tafuta Bidhaa Unazohitaji",
   "adminTitle": "Ukurasa haujapakia",
   "adminBody": "Jaribu tena kupakia taarifa za sasa.",
   "adminMissingTitle": "Ukurasa haukupatikana",
