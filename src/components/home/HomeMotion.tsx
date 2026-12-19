@@ -1,6 +1,5 @@
 "use client";
 
-import { scroll } from "motion";
 import { useEffect, useRef, type ReactNode } from "react";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 
@@ -12,13 +11,38 @@ export function HomeMotion({ children }: { children: ReactNode }) {
     const list = root.current?.querySelector<HTMLOListElement>(".showroom-order-steps");
     if (!list || reduced || systemReduced) return;
     const steps = Array.from(list.querySelectorAll("li"));
-    const stop = scroll((progress) => {
+    const line = list.querySelector<HTMLElement>(".showroom-step-line") ?? list;
+    const section = list.closest("section") ?? list;
+    /*
+     * 0% when the progress line's top edge enters the bottom of the viewport,
+     * 100% when the section's bottom edge reaches the bottom of the viewport
+     * (the blue closing band then starts just below). Measured live, so it holds
+     * at any viewport size and when the layout stacks on phones.
+     */
+    let frame = 0;
+    const render = () => {
+      frame = 0;
+      const height = window.innerHeight;
+      const lineTop = line.getBoundingClientRect().top;
+      const distance = Math.max(1, section.getBoundingClientRect().bottom - lineTop);
+      const progress = Math.min(1, Math.max(0, (height - lineTop) / distance));
       const position = progress * (steps.length - 1);
       steps.forEach((step, index) => {
         step.toggleAttribute("data-upcoming", position < index || progress === 0);
         step.style.setProperty("--fill", String(Math.min(1, Math.max(0, position - index))));
       });
-    }, { target: list, offset: ["start 90%", "end 48%"] });
+      list.style.setProperty("--order-progress", progress.toFixed(4));
+    };
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(render); };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    render();
+    const stop = () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (frame) window.cancelAnimationFrame(frame);
+      list.style.removeProperty("--order-progress");
+    };
     return () => {
       stop();
       steps.forEach(step => {
