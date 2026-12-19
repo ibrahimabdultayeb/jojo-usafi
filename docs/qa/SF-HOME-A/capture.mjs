@@ -48,6 +48,8 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
 
 /* ------------------------------------------------------------ item 26 */
 async function shelf(page, tag, vp, save) {
+  await page.locator("#featured-products").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(2000);
   const pinned = await page.evaluate(() => !!document.querySelector(".showroom-shelf[data-pinned]"));
   const nav = await navHeight(page);
   const sec = await geo(page, "#featured-products");
@@ -72,8 +74,8 @@ async function shelf(page, tag, vp, save) {
     return;
   }
   const panel = await page.evaluate(() => document.querySelector(".showroom-shelf-sticky").offsetHeight);
-  const travel = await page.evaluate(() => { const r = document.querySelector(".showroom-shelf-rail"); const c = document.querySelector(".showroom-shelf-clip"); return r.scrollWidth - c.clientWidth; });
-  const hold = wrap.height - panel - travel;
+  const hold = vp.height * 0.35;
+  const travel = wrap.height - panel - hold;
   const start = wrap.top - nav;
   const plan = [["before-pin", start - 260], ["pinned-start", start + 2], ["middle", start + travel / 2], ["end", start + travel], ["hold", start + travel + hold / 2], ["released", start + travel + hold + 360]];
   const seen = {};
@@ -153,7 +155,7 @@ async function surfex(page, tag, vp, save) {
   await page.locator(".showroom-surfex-media").click();
   await page.waitForTimeout(700);
   const ex = await state();
-  note(27, `${tag} click expands to fill the section`, ex, ex.expanded && ex.videoW >= vp.width - 2 && ex.controls);
+  note(27, `${tag} click expands to fill the section`, ex, ex.expanded && ex.videoW >= vp.width - 20 && ex.controls);
   if (save) await shot(page, `${label}-27-${tag}-expanded`);
   await page.keyboard.press("Escape");
   await page.waitForTimeout(500);

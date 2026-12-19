@@ -78,7 +78,9 @@ export function FeaturedShelf({ products, locale }: { products: Product[]; local
     const render = () => {
       frame = 0;
       const travel = travelRef.current;
-      const scrolled = Math.min(travel, Math.max(0, -outer.getBoundingClientRect().top));
+      // Movement starts when the sticky panel actually pins (its top offset), not when the wrapper touches the viewport top.
+      const pinTop = parseFloat(window.getComputedStyle(outer.firstElementChild as Element).top) || 0;
+      const scrolled = Math.min(travel, Math.max(0, pinTop - outer.getBoundingClientRect().top));
       track.style.transform = `translate3d(${-scrolled}px,0,0)`;
       setEdges((current) => {
         const next = { start: scrolled < 2, end: scrolled >= travel - 2 };

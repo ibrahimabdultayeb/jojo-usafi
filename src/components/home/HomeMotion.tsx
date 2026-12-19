@@ -25,7 +25,8 @@ export function HomeMotion({ children }: { children: ReactNode }) {
       const height = window.innerHeight;
       const lineTop = line.getBoundingClientRect().top;
       const distance = Math.max(1, section.getBoundingClientRect().bottom - lineTop);
-      const progress = Math.min(1, Math.max(0, (height - lineTop) / distance));
+      const raw = Math.min(1, Math.max(0, (height - lineTop) / distance));
+      const progress = raw > 0.995 ? 1 : raw;
       const position = progress * (steps.length - 1);
       steps.forEach((step, index) => {
         step.toggleAttribute("data-upcoming", position < index || progress === 0);
