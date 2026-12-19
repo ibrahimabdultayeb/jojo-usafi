@@ -24,20 +24,34 @@ import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(n, max));
 
 // React Bits TimeWheel with a single bounded column for complete delivery slots.
-export function TimeWheel({ value, onChange, label, empty, disabled }: {
+export function TimeWheel({ value, onChange, label, empty, disabled, earlier, later }: {
   value: string;
   onChange: (time: string) => void;
   label: string;
   empty: string;
   disabled: boolean;
+  earlier?: string;
+  later?: string;
 }) {
   const { reduced } = useShowroomMotion();
+  const index = deliverySlots.indexOf(value);
+  const step = (by: number) => onChange(deliverySlots[clamp(index + by, 0, deliverySlots.length - 1)]);
+  const stepButton = "flex h-11 w-11 items-center justify-center rounded-xl bg-white text-slate-700 shadow-sm active:bg-brand-100 disabled:opacity-40";
   return (
     <div className="relative flex h-36 max-w-xs items-center rounded-2xl border border-slate-200 bg-slate-50 p-1.5 font-bold text-slate-900 tabular-nums select-none">
       <div aria-hidden className="pointer-events-none absolute inset-x-2 h-11 rounded-xl bg-brand-100" />
-      <Wheel label={label} count={deliverySlots.length} index={deliverySlots.indexOf(value)}
+      <Wheel label={label} count={deliverySlots.length} index={index}
         text={i => deliverySlots[i] || empty} change={i => onChange(deliverySlots[i])}
         height={44} rows={3} inertia={0.12} settle={reduced ? 0 : 0.28} disabled={disabled} />
+      {/* Phones and tablets only: the wheel lets the page scroll under a finger, so these buttons step the time. */}
+      <div className="relative ml-1.5 flex h-full shrink-0 flex-col justify-between py-1 lg:hidden">
+        <button type="button" className={stepButton} aria-label={earlier ?? label} disabled={disabled || index <= 0} onClick={() => step(-1)}>
+          <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 15 6-6 6 6" /></svg>
+        </button>
+        <button type="button" className={stepButton} aria-label={later ?? label} disabled={disabled || index >= deliverySlots.length - 1} onClick={() => step(1)}>
+          <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+      </div>
     </div>
   );
 }
@@ -147,7 +161,7 @@ function Wheel({
   };
   return (
     <div
-      className="relative h-full min-w-0 flex-1 touch-none cursor-grab active:cursor-grabbing aria-disabled:cursor-not-allowed overflow-hidden rounded-[14px] [-webkit-tap-highlight-color:transparent] outline-offset-[-3px] focus-visible:outline-2 focus-visible:outline-brand-600"
+      className="relative h-full min-w-0 flex-1 touch-none max-lg:touch-pan-y cursor-grab active:cursor-grabbing aria-disabled:cursor-not-allowed overflow-hidden rounded-[14px] [-webkit-tap-highlight-color:transparent] outline-offset-[-3px] focus-visible:outline-2 focus-visible:outline-brand-600"
       role="spinbutton"
       aria-label={label}
       aria-valuemin={0}

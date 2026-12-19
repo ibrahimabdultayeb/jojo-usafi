@@ -1,0 +1,3584 @@
+[
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  each\"",
+   "12px \"5LT · TSh 40,600  each\"",
+   "12px \"5LT · TSh 46,400  each\"",
+   "12px \"Calculated at checkout\"",
+   "12px \"Lipa ukipokea — pay when your order reac\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"We call or message this number to confir\"",
+   "12px \"Optional contact detail for this order.\"",
+   "12px \"Pay the rider in cash when your order ar\"",
+   "12px \"Pay by mobile money when your order arri\"",
+   "12px \"Prices below are today's, taken from the\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Back To Shopping\" 117x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"The same number you used when placing th\""
+  ],
+  "smallTextN": 1
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [
+   "12px \"5LT · TSh 34,000  kila moja\"",
+   "12px \"5LT · TSh 40,600  kila moja\"",
+   "12px \"5LT · TSh 46,400  kila moja\"",
+   "12px \"Itahesabiwa unapokamilisha agizo\"",
+   "12px \"Lipa ukipokea — lipa agizo lako linapoku\""
+  ],
+  "smallTextN": 5
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "12px \"Tunapiga simu au kutuma ujumbe kwenye na\"",
+   "12px \"Si lazima. Kwa mawasiliano kuhusu agizo \"",
+   "12px \"Mlipe dereva fedha taslimu agizo lako li\"",
+   "12px \"Lipa kwa fedha za simu agizo lako linapo\"",
+   "12px \"Bei zilizo hapa chini ni za leo, zimechu\""
+  ],
+  "smallTextN": 6
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Rudi Kununua\" 92x19"
+  ],
+  "smallTapN": 2,
+  "smallText": [
+   "11px \"Ufuatiliaji wa agizo\"",
+   "12px \"Namba ile ile uliyotumia ulipoweka agizo\""
+  ],
+  "smallTextN": 2
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ }
+]

@@ -1,0 +1,76 @@
+{
+ "loc": "sw",
+ "keyboard": [
+  {
+   "id": "fullName",
+   "visible": true,
+   "covered": false,
+   "coveredBy": "",
+   "font": 16,
+   "sideways": false,
+   "inputmode": null,
+   "autocomplete": "name"
+  },
+  {
+   "id": "phone",
+   "visible": true,
+   "covered": false,
+   "coveredBy": "",
+   "font": 16,
+   "sideways": false,
+   "inputmode": "tel",
+   "autocomplete": "tel"
+  },
+  {
+   "id": "email",
+   "visible": true,
+   "covered": false,
+   "coveredBy": "",
+   "font": 16,
+   "sideways": false,
+   "inputmode": null,
+   "autocomplete": "email"
+  },
+  {
+   "id": "address",
+   "visible": true,
+   "covered": false,
+   "coveredBy": "",
+   "font": 16,
+   "sideways": false,
+   "inputmode": null,
+   "autocomplete": "street-address"
+  },
+  {
+   "id": "instructions",
+   "visible": true,
+   "covered": false,
+   "coveredBy": "",
+   "font": 16,
+   "sideways": false,
+   "inputmode": null,
+   "autocomplete": null
+  }
+ ],
+ "zone": {
+  "options": 6,
+  "fitsViewport": {
+   "n": 6,
+   "minH": 44,
+   "firstBottomInView": true
+  }
+ },
+ "wheel": {
+  "box": [
+   252,
+   130
+  ],
+  "timesSeen": [
+   "08:00",
+   "08:30"
+  ],
+  "pageScrolledDuringWheelSwipe": true
+ },
+ "order": null,
+ "received": []
+}
