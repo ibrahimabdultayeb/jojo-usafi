@@ -1,1 +1,0 @@
-import {spawnSync} from 'node:child_process';import {sanitizedEnvironment} from './scripts/lib/local-db-environment.mjs';for(const cmd of ['npx tsc --noEmit','npx eslint src --quiet','npm run i18n:check','npm test --silent']){let r=spawnSync(cmd,{shell:true,stdio:'inherit',env:sanitizedEnvironment()});console.log(cmd,'EXIT',r.status)}
