@@ -16,6 +16,7 @@ import { runCatalogueSync, type RunReport } from "./run";
  */
 
 export interface SyncActionResult {
+  readonly breakdown?: RunReport["breakdown"];
   readonly ok: boolean;
   readonly headline: string;
   readonly detail: string[];
@@ -54,7 +55,7 @@ export async function runSyncAction(dryRun: boolean): Promise<SyncActionResult> 
 
   if (!dryRun) afterSync();
 
-  return { ok: report.ok, headline: report.headline, detail: report.detail };
+  return { ok: report.ok, headline: report.headline, detail: report.detail, breakdown: report.breakdown };
 }
 
 export type ConflictSide = "sheet" | "database";
