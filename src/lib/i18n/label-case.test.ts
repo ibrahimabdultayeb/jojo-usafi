@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { showroomCopy } from "@/components/home/showroom-copy";
 import keys from "./title-case-keys.json";
 import { en } from "./dictionaries/en";
 import { sw } from "./dictionaries/sw";
@@ -28,6 +29,16 @@ describe("storefront label casing (SF-LABELS)", () => {
       }
     });
   }
+
+  it("keeps homepage labels and every Shop By Need card in Title Case", () => {
+    for (const locale of ["en", "sw"] as const) {
+      const copy = showroomCopy(locale);
+      for (const value of [
+        copy.heroLabel, copy.needs, copy.why, copy.shoppingPaths, copy.needPosition, copy.surfexVideo,
+        ...copy.categories.flat(),
+      ]) expect(value).toBe(labelCase(value));
+    }
+  });
 
   it("keeps category and badge titles in Title Case in both languages", () => {
     for (const locale of ["en", "sw"] as const) {
