@@ -2,13 +2,16 @@
 
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { journeyHref } from "@/lib/admin/journey";
+import type { AnalyticsFilters } from "@/lib/admin/analytics";
 import { overviewHref, presets, type OverviewRange } from "@/lib/admin/dashboard-range";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./overview.module.css";
 
-export function RangePicker({ range, locale, labels: t }: {
+export function RangePicker({ range, locale, filters, labels: t }: {
   range: OverviewRange;
+  filters?: AnalyticsFilters;
   locale: Locale;
   labels: Dictionary["adminOverview"]["ranges"];
 }) {
@@ -27,7 +30,8 @@ export function RangePicker({ range, locale, labels: t }: {
 
   function navigate(changes: Partial<OverviewRange>) {
     if (editing) close();
-    startTransition(() => router.push(overviewHref({ ...range, ...changes }, locale), { scroll: false }));
+    const next = { ...range, ...changes };
+    startTransition(() => router.push(filters ? journeyHref(next,locale,filters) : overviewHref(next,locale), { scroll: false }));
   }
 
   function select(preset: OverviewRange["preset"]) {

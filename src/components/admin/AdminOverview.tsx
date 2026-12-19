@@ -2,7 +2,10 @@ import { adminTitle } from "@/lib/admin/page-title";
 import { Suspense, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import { can, type Role } from "@/lib/admin/permissions";
-import { actionsFor, metricsFor } from "@/lib/admin/dashboard-metrics";
+import { getAnalyticsOverview } from "@/lib/admin/analytics";
+import { journeyHref } from "@/lib/admin/journey";
+import { Definitions, JourneyTotals, TotalsRow } from "./overview/JourneySummary";
+import { actionsFor } from "@/lib/admin/dashboard-metrics";
 import { overviewHref, type OverviewRange } from "@/lib/admin/dashboard-range";
 import type { DashboardDay, DashboardSummary } from "@/lib/admin/dashboard";
 import { getDemoOrderCount } from "@/lib/admin/dashboard";
@@ -50,7 +53,8 @@ async function DemoNotice({ role, locale, range }: Pick<OverviewData, "role" | "
 
 async function LiveBands({ role, locale, range, summary: request, trends }: OverviewData) {
   const t = getDictionary(locale).adminOverview;
-  const summary = await request;
+  const [summary, report] = await Promise.all([request, getAnalyticsOverview(range.query)]);
+  const web = getDictionary(locale).journey;
   const actions = summary?.now && actionsFor(role, summary.now);
   const period = new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB", {
     month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
@@ -75,15 +79,17 @@ async function LiveBands({ role, locale, range, summary: request, trends }: Over
     </section>
     <section aria-labelledby="dashboard-performance">
       <div className={styles.heading}>
-        <h2 id="dashboard-performance">{t.performance}</h2>
+        <h2 id="dashboard-performance">{web.glance}</h2>
+        <Link href={journeyHref(range, locale)}>{web.title} →</Link>
         <p>{label(range.start, range.end)}
           {range.compare && <span> {t.versus} {label(range.previousStart, range.previousEnd)}</span>}
         </p>
       </div>
-      <div className={styles.grid}>
-        {metricsFor(role).map(metric => <KpiCard key={metric} metric={metric}
-          {...{ summary, trends, t, range, locale, retry }}/>)}
-      </div>
+      <TotalsRow>
+        {finance && <KpiCard metric="revenue" {...{summary, trends, t, range, locale, retry}}/>}
+        <JourneyTotals {...{report, range, locale, role, retry}}/>
+      </TotalsRow>
+      <Definitions range={range} locale={locale} meta={report}/>
       {empty && <p className={styles.note}>
         {finance && summary.current.revenue_collected === 0
           ? <>{t.noSales} <Link href="/admin/inventory">{t.stock} →</Link></> : t.noOrders}

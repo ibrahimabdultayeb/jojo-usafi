@@ -69,7 +69,7 @@ export function BandsSkeleton({ finance }: { finance: boolean }) {
     </div>
     <div><div className={styles.heading}><b className={styles.placeholder}/></div>
       <div className={styles.grid}>
-        {Array.from({ length: finance ? 4 : 1 }, (_, i) =>
+        {Array.from({ length: finance ? 5 : 3 }, (_, i) =>
           <div key={i} className={`${styles.card} ${styles.kpi}`}>
             <div className={styles.placeholder}/>
             <div className={styles.placeholder} style={{ height: 44, width: "90%" }}/>

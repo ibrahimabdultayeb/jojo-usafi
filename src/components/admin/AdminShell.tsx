@@ -77,7 +77,8 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
   const mobile = [...allowed(OPERATIONS).filter(item => !["/admin/order-issues", "/admin/inventory", "/admin/more/analytics"].includes(item.href)), {href:"/admin/more",label:"More",icon:"menu" as const}];
   const sw = useSearchParams().get("lang") === "sw";
   const section = [...OPERATIONS, ...MANAGEMENT].filter(item => isActive(pathname, item.href)).at(-1);
-  const title = pathname === "/admin/products/cost-prices" ? adminTitle(getDictionary(sw ? "sw" : "en").adminCosts.bulk)
+  const title = pathname === "/admin/more/analytics/website-journey" ? getDictionary(sw ? "sw" : "en").journey.title
+    : pathname === "/admin/products/cost-prices" ? adminTitle(getDictionary(sw ? "sw" : "en").adminCosts.bulk)
     : pathname.startsWith("/admin/products/") ? (sw ? "Hariri Bidhaa" : "Edit Product")
     : adminTitle(section?.label ?? "More");
   const toggleSidebar = () => {
