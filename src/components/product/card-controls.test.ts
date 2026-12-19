@@ -6,6 +6,12 @@ const root = join(__dirname, "../../..");
 const read = (p: string) => readFileSync(join(root, p), "utf8");
 
 describe("card controls always show their content", () => {
+  it("keeps the card shadow without moving the hover target", () => {
+    const card = read("src/components/product/ProductCard.tsx");
+    expect(card).toContain("hover:shadow-");
+    expect(card).not.toMatch(/hover:-?translate-y/);
+  });
+
   it("never skips rendering of .instant-action controls with content-visibility", () => {
     const css = read("src/app/globals.css").replace(/\/\*[\s\S]*?\*\//g, "");
     expect(css).not.toMatch(/instant-action[^{]*\{[^}]*content-visibility/);

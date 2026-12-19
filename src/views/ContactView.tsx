@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ReportIssue } from "@/components/checkout/ReportIssue";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 import { Icon } from "@/components/ui/Icon";
@@ -48,6 +49,7 @@ export async function ContactView({ locale }: { locale: Locale }) {
 
   return (
     <div className="shell py-8 md:py-14">
+      <Breadcrumbs label={t.a11y.breadcrumb} links={[{ href: localePath(locale, "/"), label: t.shop.breadcrumbHome }]} current={t.contact.title} />
       <div className="mx-auto max-w-3xl">
         <header className="text-center">
           <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 md:text-5xl">

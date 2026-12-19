@@ -62,23 +62,25 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
       <div className="shell py-6 md:py-10">
         <nav
           aria-label={t.a11y.breadcrumb}
-          className="mb-5 flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-600"
+          className="storefront-breadcrumbs"
         >
-          <Link href={localePath(locale, "/")} className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700">
+          <Link href={localePath(locale, "/")}>
             {t.shop.breadcrumbHome}
           </Link>
-          <Icon name="chevronRight" className="h-3 w-3" />
-          <Link href={shop} className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700">
+          <Icon name="chevronRight" className="size-3 shrink-0" />
+          <Link returnToShop href={shop}>
             {t.shop.breadcrumbShop}
           </Link>
           {category && (
             <>
-              <Icon name="chevronRight" className="h-3 w-3" />
-              <Link href={`${shop}?category=${category.slug}`} className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-700">
+              <Icon name="chevronRight" className="size-3 shrink-0" />
+              <Link href={`${shop}?category=${category.slug}`}>
                 {categoryLabel(category, locale)}
               </Link>
             </>
           )}
+          <Icon name="chevronRight" className="size-3 shrink-0" />
+          <span aria-current="page">{name}</span>
         </nav>
 
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
