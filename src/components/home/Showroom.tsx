@@ -11,6 +11,7 @@ import type { Catalogue, Product } from "@/lib/catalogue/types";
 import { formatPrice } from "@/lib/format";
 import { localePath, type Locale } from "@/lib/i18n";
 import type { SiteContent } from "@/lib/site-content";
+import { NeedMotif } from "./NeedMotif";
 import { NeedCarousel } from "./NeedCarousel";
 import { showroomCopy } from "./showroom-copy";
 
@@ -166,19 +167,26 @@ export function ShopByNeed({ locale, categories, order, kitchenAvailable = true 
         <h2 id="showroom-needs-title">{copy.needsTitle[0]}{" "}<br />{copy.needsTitle[1]}</h2>
         <p>{copy.needsBody}</p>
       </>}>
-      {visible.map(({ slug, theme, label, index, category }) => (
+      {visible.map(({ slug, theme, label, index, category }, i) => (
         <Link key={theme} className={`need-card need-${theme}`}
           href={slug ? `${shop}?category=${slug}` : `${shop}?need=kitchen`}>
           <div className="need-copy">
-            <span>{category ? categoryLabel(category, locale) : copy.categories[1][0]}</span>
+            <span className="need-heading" aria-hidden="true">
+              <span>{copy.needs}</span>
+              <span>{String(i + 1).padStart(2, "0")} / {String(visible.length).padStart(2, "0")}</span>
+            </span>
+            <span className="need-category">{category ? categoryLabel(category, locale) : copy.categories[1][0]}</span>
             <h3>{copy.categories[index][1]}</h3>
             <p>{label}</p>
-            <span className="need-cta">{copy.categories[index][2]}<Icon name="arrowRight" /></span>
+            <span className="need-cta group">{copy.categories[index][2]}<ArrowSwap horizontal /></span>
           </div>
-          <picture className="need-picture">
-            <source media="(max-width: 767px)" srcSet={showroomAsset(`needs/${theme}-720`)} />
-            <Image src={showroomAsset(`needs/${theme}`)} alt="" width={1440} height={847} unoptimized />
-          </picture>
+          <div className="need-picture">
+            <NeedMotif theme={theme} />
+            <picture>
+              <source media="(max-width: 767px)" srcSet={showroomAsset(`needs/${theme}-720`)} />
+              <Image src={showroomAsset(`needs/${theme}`)} alt="" width={1440} height={847} unoptimized />
+            </picture>
+          </div>
         </Link>
       ))}
     </NeedCarousel>

@@ -63,6 +63,7 @@ const showroom = loadSource("src/components/home/Showroom.tsx", {
   "@/components/ui/ArrowSwap": loadSource("src/components/ui/ArrowSwap.tsx", {
     "./ArrowSwap.module.css": { default: { arrow: "arrow" } },
   }),
+  "./NeedMotif": loadSource("src/components/home/NeedMotif.tsx", {}),
   "./NeedCarousel": carousel,
   "./LogoLoop": { LogoLoop: () => React.createElement("section", { className: "showroom-brands" }) },
 });
