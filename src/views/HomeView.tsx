@@ -11,7 +11,6 @@ import { getSiteContent } from "@/lib/site-content";
 export async function HomeView({ locale }: { locale: Locale }) {
   const [content, { categories, brands, products }] = await Promise.all([getSiteContent(locale), getCatalogue()]);
   const surfex = products.find((product) => product.sku === "EP18-A07");
-  const ozone = products.find((product) => product.sku === "EP05-A03");
 
   return (
     <HomeMotion>
@@ -25,7 +24,7 @@ export async function HomeView({ locale }: { locale: Locale }) {
         <FeaturedShelf locale={locale} products={products} />
       )}
       {content.sections.featured && surfex && <SurfexStory locale={locale} slug={surfex.slug} name={[brands.find((brand) => brand.id === surfex.brandId)?.name, productName(surfex)].filter(Boolean).join(" ")} packSize={surfex.packSize} />}
-      {content.sections.trust && <WhyJojo locale={locale} ozone={ozone} />}
+      {content.sections.trust && <WhyJojo locale={locale} />}
       {content.sections.howItWorks && <OrderingJourney locale={locale} />}
       {content.sections.deliveryBanner && <ClosingShowroom locale={locale} />}
     </HomeMotion>
