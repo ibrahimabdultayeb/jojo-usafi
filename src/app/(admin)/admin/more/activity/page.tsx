@@ -7,7 +7,7 @@ import { getRecentActivity, getRecentStockActivity } from "@/lib/admin/orders";
 import { currentStaff } from "@/lib/admin/authorize";
 import { can } from "@/lib/admin/permissions";
 import { whenExactly } from "@/lib/admin/format";
-export const metadata={title:"Activity log"};
+export const metadata={title:"Activity Log"};
 export default async function ActivityPage(){
  const staff=await currentStaff();
  const [orders,stock,audit]=await Promise.all([getRecentActivity(50),staff&&can(staff.role,"products.view")?getRecentStockActivity(50):[],getRecentAuditActivity()]);

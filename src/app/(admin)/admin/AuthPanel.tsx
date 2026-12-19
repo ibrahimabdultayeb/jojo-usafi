@@ -1,3 +1,4 @@
+import { adminTitle } from "@/lib/admin/page-title";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "@/components/ui/LoadingLink";
@@ -36,7 +37,7 @@ export function AuthPanel({ title, subtitle, children }: {
                 <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
               </svg>
             </div>
-            <h1 id="admin-auth-title">{title}</h1>
+            <h1 id="admin-auth-title">{adminTitle(title)}</h1>
             {subtitle && <p className="admin-auth-subtitle">{subtitle}</p>}
             <div className="admin-auth-body">{children}</div>
           </section>

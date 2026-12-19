@@ -1,3 +1,4 @@
+import { adminTitle } from "@/lib/admin/page-title";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import Link from "@/components/ui/LoadingLink";
 import { notFound } from "next/navigation";
@@ -13,7 +14,7 @@ import { getAdminCustomer } from "@/lib/admin/orders";
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const found = await getAdminCustomer(id);
-  return { title: found ? found.customer.name : "Customer" };
+  return { title: found ? adminTitle(found.customer.name) : "Customer" };
 }
 
 export default async function AdminCustomerPage({ params }: { params: Promise<{ id: string }> }) {

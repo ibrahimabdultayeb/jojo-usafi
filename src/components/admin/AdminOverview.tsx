@@ -1,3 +1,4 @@
+import { adminTitle } from "@/lib/admin/page-title";
 import { Suspense, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import { can, type Role } from "@/lib/admin/permissions";
@@ -107,7 +108,7 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
     <header className={styles.header}>
       <div>
         <time dateTime={now.toISOString()}>{now.toLocaleDateString(language, { timeZone, dateStyle: "full" })}</time>
-        <h1>{greeting}{name.trim() && ", " + name.trim().split(/\s+/)[0]}</h1>
+        <h1>{adminTitle(greeting)}{name.trim() && ", " + adminTitle(name.trim().split(/\s+/)[0])}</h1>
       </div>
       <RangePicker range={range} locale={locale} labels={t.ranges}/>
     </header>

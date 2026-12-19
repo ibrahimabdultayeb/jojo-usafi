@@ -4,7 +4,7 @@ import { ZonesManager } from "@/components/admin/zones/ZonesManager";
 import { getAdminZones } from "@/lib/admin/orders";
 import { currentStaff } from "@/lib/admin/authorize";
 
-export const metadata = { title: "Delivery zones" };
+export const metadata = { title: "Delivery Zones" };
 
 export default function AdminZonesPage() {
   return (
