@@ -57,15 +57,19 @@ function refreshOrder(orderId: string): void {
 export async function advanceOrderAction(
   orderId: string,
   toState: OrderStateValue,
+  failedAt?: string,
 ): Promise<ActionResult> {
   const auth = await authorize("orders.advance");
   if (!auth.ok) return failed(auth.message);
 
-  const { data, error } = await getServiceRoleSupabase().rpc("jojo_advance_order", {
-    p_order_id: orderId,
-    p_to_state: toState,
-    p_actor_admin_id: auth.staff.adminId,
-  });
+  const db = getServiceRoleSupabase();
+  const { data, error } = toState === "out_for_delivery"
+    ? await db.rpc("jojo_dispatch_order", {
+        p_order_id: orderId, p_actor_admin_id: auth.staff.adminId, p_failed_at: failedAt,
+      })
+    : await db.rpc("jojo_advance_order", {
+        p_order_id: orderId, p_to_state: toState, p_actor_admin_id: auth.staff.adminId,
+      });
 
   if (error) return failed(readable(error));
   refreshOrder(orderId);
@@ -147,10 +151,11 @@ export async function failDeliveryAction(
   if (error) return failed(readable(error));
   refreshOrder(orderId);
 
-  const result = data as { order_number: string; lost: number };
+  const result = data as { order_number: string; lost: number; already: boolean };
+  if (result.already) return done(`${result.order_number} was already marked as failed. Check the order history.`);
   return done(
     itemsReturned
-      ? `${result.order_number} marked failed. The items came back, so the stock is unchanged.`
+      ? `${result.order_number} marked failed. Items stay reserved until you send the order again and complete it, or cancel it.`
       : `${result.order_number} marked failed. ${result.lost} item(s) written off.`,
   );
 }

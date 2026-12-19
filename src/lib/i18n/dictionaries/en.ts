@@ -321,6 +321,18 @@ export const en = {
     empty: "No products available.",
     loading: "Reading file…",
   },
+  adminDelivery: {
+    retry: "Send out again",
+    next: "These items are still reserved for this order. Send them out again to keep the reservation, or cancel the order to make them available to other customers.",
+    choose: "Returned items stay reserved for another delivery until you complete or cancel the order. Missing items are written off and cannot be sent out again.",
+    returned: "Yes, we have them",
+    reserved: "Keep reserved",
+    lost: "No, they are gone",
+    writeOff: "Write off stock",
+    lostNext: "The items were written off. Cancellation will close the order without adding stock. Create a new order for any replacement.",
+    cancelHeld: "Cancelling releases the reserved items for other customers. Choose a reason below.",
+    cancelLost: "The items have already been written off. Cancelling closes this order without returning any stock.",
+  },
   adminToolbar: {
     filters: "Filters and sorting",
     sort: "Sort by",

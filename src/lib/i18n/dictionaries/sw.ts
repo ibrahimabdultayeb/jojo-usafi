@@ -329,6 +329,18 @@ export const sw: Dictionary = {
     empty: "Hakuna bidhaa.",
     loading: "Inasoma faili…",
   },
+  adminDelivery: {
+    retry: "Tuma tena",
+    next: "Bidhaa hizi bado zimetengwa kwa agizo hili. Zitume tena ili ziendelee kutengwa, au ghairi agizo ili zipatikane kwa wateja wengine.",
+    choose: "Bidhaa zilizorudishwa hubaki zimetengwa hadi ukamilishe au ughairi agizo. Bidhaa zilizopotea huondolewa kwenye hesabu na haziwezi kutumwa tena.",
+    returned: "Ndiyo, tunazo",
+    reserved: "Ziache zimetengwa",
+    lost: "Hapana, zimepotea",
+    writeOff: "Ondoa kwenye hesabu",
+    lostNext: "Bidhaa ziliondolewa kwenye hesabu. Kughairi kutafunga agizo bila kuongeza bidhaa. Unda agizo jipya kwa bidhaa mbadala.",
+    cancelHeld: "Ukighairi, bidhaa zilizotengwa zitapatikana kwa wateja wengine. Chagua sababu hapa chini.",
+    cancelLost: "Bidhaa tayari zimeondolewa kwenye hesabu. Kughairi kutafunga agizo bila kurudisha bidhaa kwenye hesabu.",
+  },
   adminToolbar: {
     filters: "Vichujio na mpangilio",
     sort: "Panga kwa",

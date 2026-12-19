@@ -43,6 +43,13 @@ for (const name of ["jojo_save_website_draft", "jojo_discard_website_draft", "jo
   const roles = websiteSql.split("grant  execute on function public." + name + "(")[1].split(";")[0].split(" to ")[1];
   snapshot.functions.push({ name, args: signature, authenticated_can_run: roles.includes("authenticated"), service_can_run: false });
 }
+const dispatchSql = fs.readFileSync("supabase/migrations/20261221100000_admin_delivery_and_audit.sql", "utf8");
+snapshot.functions.push({
+  name: "jojo_dispatch_order",
+  args: dispatchSql.split("create function public.jojo_dispatch_order(")[1].split(")")[0],
+  service_can_run: dispatchSql.includes("grant execute on function public.jojo_dispatch_order(uuid, uuid, timestamptz) to service_role;"),
+  authenticated_can_run: false,
+});
 function files(dir:string):string[]{return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):/\.(ts|tsx)$/.test(e.name)&&!e.name.includes(".test.")?[path.join(dir,e.name)]:[]);}
 const paths = [...files("src/lib/admin"),...files("src/lib/sheets"),...files("src/lib/catalogue"),
   ...files("src/app/(admin)"),"src/lib/commerce/actions.ts","src/lib/commerce/checkout.ts","src/lib/commerce/report-issue.ts"];
@@ -84,7 +91,7 @@ describe("ADM-01 saved live-schema contract (offline only)",()=>{
           if(args&&ts.isObjectLiteralExpression(args))for(const p of args.properties){
             if(p.name&&ts.isIdentifier(p.name))expect(allowed.has(p.name.text),file+":"+name+" "+p.name.text).toBe(true);
           }
-          const serviceOnly=["jojo_advance_order","jojo_cancel_order","jojo_fail_delivery","jojo_amend_order","jojo_place_order_attempt"];
+          const serviceOnly=["jojo_dispatch_order","jojo_advance_order","jojo_cancel_order","jojo_fail_delivery","jojo_amend_order","jojo_place_order_attempt"];
           expect(serviceOnly.includes(name)?fn!.service_can_run:fn!.authenticated_can_run,file+":"+name+" EXECUTE").toBe(true);
           checked.push(name);
         }

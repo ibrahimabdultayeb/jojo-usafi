@@ -67,7 +67,14 @@ export const NEXT_ACTION: Partial<Record<OrderStage, { label: string; becomes: O
   confirmed: { label: "Start preparing", becomes: "preparing" },
   preparing: { label: "Send out for delivery", becomes: "out_for_delivery" },
   out_for_delivery: { label: "Complete order", becomes: "completed" },
+  delivery_failed: { label: "Send out again", becomes: "out_for_delivery" },
 };
+
+/** Keep the list and detail actions aligned, including failed write-offs. */
+export function nextOrderAction(order: Pick<AdminOrder, "stage" | "stockReservationReleased">) {
+  if (order.stage === "delivery_failed" && order.stockReservationReleased) return undefined;
+  return NEXT_ACTION[order.stage];
+}
 
 /* --------------------------------------------------------------- reasons */
 

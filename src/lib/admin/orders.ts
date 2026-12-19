@@ -217,6 +217,7 @@ const SUMMARY_IS_HUMAN = new Set([
 ]);
 
 interface EventRow {
+  from_state: string | null;
   kind: string;
   summary: string | null;
   to_state: string | null;
@@ -226,6 +227,9 @@ interface EventRow {
 }
 
 function sentenceFor(event: EventRow): string {
+  if (event.from_state === "delivery_failed" && event.to_state === "out_for_delivery") {
+    return "Sent out again for delivery";
+  }
   if (SUMMARY_IS_HUMAN.has(event.kind) && event.summary?.trim()) return event.summary.trim();
   if (event.to_state && ARRIVED_AT[event.to_state]) return ARRIVED_AT[event.to_state];
   return EVENT_LABEL[event.kind] ?? "Order updated";
@@ -239,7 +243,7 @@ function actorFor(event: EventRow): string {
   return "Jojo Usafi";
 }
 
-const EVENT_SELECT = "kind, summary, to_state, actor_label, actor_type, occurred_at";
+const EVENT_SELECT = "kind, summary, from_state, to_state, actor_label, actor_type, occurred_at";
 
 export async function getOrderTimeline(orderId: string): Promise<TimelineEntry[]> {
   const supabase = await getServerSupabase();
