@@ -107,12 +107,12 @@ export function ShopControls({ categories, activeCategory, activeBrand, brandNam
       value: filter + ":" + key, label,
     })),
   ];
-  return <div className="mb-8 flex flex-col gap-4 border-y border-slate-100 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
+  return <div className="mb-8 max-lg:mb-4 max-lg:py-3 max-lg:gap-3 flex flex-col gap-4 border-y border-slate-100 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
     <div data-qa-anchor="shop-filters" className="min-w-0 flex-1">
       {activeBrand && (
         <p className="mb-3">
           <Link href={hrefWith("brand")} scroll={false} aria-label={fill(t.shop.removeBrand, { brand: brandName ?? activeBrand })}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-50 px-4 text-sm font-bold text-brand-900 ring-1 ring-brand-300 transition-colors hover:bg-brand-100">
+            className="inline-flex min-h-11 max-lg:max-w-full max-lg:[overflow-wrap:anywhere] items-center gap-2 rounded-full bg-brand-50 px-4 text-sm font-bold text-brand-900 ring-1 ring-brand-300 transition-colors hover:bg-brand-100">
             {fill(t.shop.brandChip, { brand: brandName ?? activeBrand })}
             <Icon name="close" className="h-3.5 w-3.5" />
           </Link>

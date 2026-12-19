@@ -64,11 +64,12 @@ export function AddToCartControl({ product }: { product: Product }) {
    * rule (and motion-reduce) makes the change instant.
    */
   const open = quantity > 0;
-  const atLimit = quantity >= cartQuantityLimit(product);
+  const limit = cartQuantityLimit(product);
+  const atLimit = quantity >= limit;
   const control = (
     <div
       data-open={open}
-      className={`ml-auto relative h-11 shrink-0 overflow-hidden rounded-full border motion-safe:transition-[width,background-color,border-color] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.45,0.64,1)] ${
+      className={`ml-auto relative h-11 max-lg:max-w-full max-lg:border-0 shrink-0 overflow-hidden rounded-full border motion-safe:transition-[width,background-color,border-color] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.34,1.45,0.64,1)] ${
         open ? "w-[7.5rem] border-brand-200 bg-brand-100" : "w-11 border-slate-900 bg-slate-900 shadow-sm"
       }`}
     >
@@ -109,7 +110,15 @@ export function AddToCartControl({ product }: { product: Product }) {
       </div>
     </div>
   );
-  return <>{control}{feedback.status}</>;
+  return <>
+    {limit > 0 && limit < PAGE_QUANTITY_CAP && (
+      <span className="hidden max-lg:block max-lg:order-first text-sm font-bold text-amber-800">
+        {fill(t.product.onlyLeft, { count: limit })}
+      </span>
+    )}
+    {control}
+    {feedback.status}
+  </>;
 }
 
 /** Full-width variant for the product detail page. */
