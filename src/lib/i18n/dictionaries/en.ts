@@ -615,6 +615,12 @@ export const en = {
   },
 
   skipToContent: "Skip to content",
+  websitePreview: {
+    label: "Preview — not live",
+    withDraft: "You are seeing unpublished changes. Customers cannot see them.",
+    noDraft: "There are no unpublished changes, so this is what is live.",
+    exit: "Back to the Website page",
+  },
 };
 
 export type Dictionary = typeof en;

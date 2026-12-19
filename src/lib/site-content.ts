@@ -1,6 +1,8 @@
 import { unstable_cache } from "next/cache";
 import { getPublicSupabase } from "@/lib/supabase/public";
 import type { Locale } from "@/lib/i18n";
+import { DRAFT_COLUMNS } from "@/lib/admin/website-draft";
+import { getPreviewState } from "@/lib/site-preview";
 
 /**
  * The homepage words and switches the Owner controls, as the storefront reads them.
@@ -175,6 +177,35 @@ export function resolveContent(row: RawContent | null, locale: Locale): SiteCont
   };
 }
 
+/**
+ * What the storefront shows. Customers get the live row, cached. A signed-in
+ * staff member who switched on the website preview gets the unpublished draft
+ * laid over it — read through their own session, never through the cache.
+ */
 export async function getSiteContent(locale: Locale): Promise<SiteContent> {
-  return resolveContent(await loadContent(), locale);
+  const live = await loadContent();
+  if (!live) return resolveContent(null, locale);
+
+  const preview = await getPreviewState();
+  if (preview.active && preview.draft) {
+    return resolveContent(applyDraft(live, preview.draft), locale);
+  }
+  return resolveContent(live, locale);
+}
+
+/**
+ * A draft laid over the live row. Only the known website columns are taken, and
+ * only when the value has the right type, so a malformed draft can never blank
+ * the homepage — it simply leaves that field as it is live.
+ */
+export function applyDraft(live: RawContent, draft: Record<string, unknown>): RawContent {
+  const next: Record<string, unknown> = { ...live };
+  for (const column of DRAFT_COLUMNS) {
+    const value = draft[column];
+    const current = next[column];
+    if (typeof current === "boolean" ? typeof value === "boolean" : typeof value === "string" || value === null) {
+      next[column] = value;
+    }
+  }
+  return next as unknown as RawContent;
 }

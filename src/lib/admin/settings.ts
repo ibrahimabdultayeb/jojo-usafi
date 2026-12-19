@@ -2,6 +2,8 @@ import "server-only";
 import type { SocialLinks } from "@/lib/socials";
 
 import { getServerSupabase } from "@/lib/supabase/server";
+import { publicStorageUrl } from "@/lib/supabase/public";
+import { draftToContent } from "./website-draft";
 
 /**
  * The shop's own settings: the words on the homepage, and how to reach the shop.
@@ -48,6 +50,8 @@ export interface BusinessSettings {
   addressLine: string | null;
   socials?: SocialLinks;
   logoMediaId: string | null;
+  /** Public address of the uploaded logo, for the preview. Null when none. */
+  logoUrl?: string | null;
 }
 
 export interface ReservationSettings {
@@ -80,6 +84,16 @@ export async function getShopSettings(): Promise<ShopSettings> {
   const { data, error } = await supabase.from("shop_settings").select(SELECT).eq("id", true).maybeSingle();
 
   if (error || !data) throw new Error("Could not load shop settings. Please try again.");
+
+  let logoUrl: string | null = null;
+  if (data.logo_media_id) {
+    const { data: asset } = await supabase
+      .from("media_assets")
+      .select("storage_bucket, storage_path")
+      .eq("id", data.logo_media_id)
+      .maybeSingle();
+    if (asset) logoUrl = publicStorageUrl(asset.storage_bucket, asset.storage_path);
+  }
 
   return {
     updatedAt: data.updated_at,
@@ -114,12 +128,40 @@ export async function getShopSettings(): Promise<ShopSettings> {
       addressLine: data.address_line,
       socials: { Instagram: data.instagram_url, Facebook: data.facebook_url, TikTok: data.tiktok_url },
       logoMediaId: data.logo_media_id,
+      logoUrl,
     },
     reservation: {
       warningMinutes: data.reservation_warning_minutes,
       expiryMinutes: data.reservation_expiry_minutes,
     },
   };
+}
+
+export interface WebsiteDraftInfo {
+  /** The draft laid over the live content — what the editor shows. */
+  content: WebsiteContent;
+  /** Version token for the next save, publish or discard. */
+  editedAt: string;
+  editedBy: string | null;
+}
+
+/**
+ * The unpublished Website draft, or null when there is none.
+ *
+ * Read through the caller's session: the table admits only an Owner, so for
+ * anyone else this is null whatever is stored.
+ */
+export async function getWebsiteDraft(live: WebsiteContent): Promise<WebsiteDraftInfo | null> {
+  const supabase = await getServerSupabase();
+  const { data, error } = await supabase
+    .from("site_content_drafts")
+    .select("content, edited_at, edited_by_label")
+    .eq("id", true)
+    .maybeSingle();
+
+  if (error) throw new Error("Could not load the website draft. Please try again.");
+  if (!data) return null;
+  return { content: draftToContent(data.content, live), editedAt: data.edited_at, editedBy: data.edited_by_label };
 }
 
 /**

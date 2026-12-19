@@ -21,6 +21,8 @@ import { LocaleProvider } from "@/lib/i18n/client";
 import { getDictionary, localeAlternates, localeTag, type Locale } from "@/lib/i18n";
 import { isStaging } from "@/lib/environment";
 import { getSiteContent } from "@/lib/site-content";
+import { getSiteLogo } from "@/lib/site-logo";
+import { PreviewBar } from "@/components/layout/PreviewBar";
 import { site } from "@/lib/site";
 
 export const viewport: Viewport = {
@@ -74,6 +76,8 @@ export async function StorefrontLayout({
   // The shop's own telephone number and address, or the placeholders in
   // `site.ts` while Ibrahim has not provided them.
   const contact = await getContact();
+  // The uploaded logo, or null for the built-in one.
+  const logo = await getSiteLogo();
 
   return (
     <html lang={localeTag[locale]}>
@@ -89,8 +93,9 @@ export async function StorefrontLayout({
             >
               {t.skipToContent}
             </a>
+            <PreviewBar locale={locale} />
             {content.showAnnouncement && <AnnouncementBar override={content.announcement} />}
-            <Header categoryOrder={content.categoryOrder} />
+            <Header categoryOrder={content.categoryOrder} logo={logo} />
             <main id="main" tabIndex={-1} className="relative z-0 flex min-h-[calc(100svh-var(--showroom-nav-height))] w-full flex-col bg-white">
               {/* Keep streamed children in their own fiber: an unkeyed fragment is flattened.
                   Retrying a suspended child must not reclaim the already hydrated main. */}

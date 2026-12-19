@@ -35,6 +35,14 @@ const costInsert = dashboardSql.match(/grant select, insert \(([^)]+)\)\s+on pub
 if (!snapshot.tables.some(t => t.table === "product_costs")) {
   snapshot.tables.push({ table: "product_costs", columns: costColumns, authenticated_table_privileges: ["SELECT"] });
 }
+// ADM-WEBSITE postdates the saved snapshot. Read its functions from the pending migration.
+const websiteSql = fs.readFileSync("supabase/migrations/20261220110000_website_draft_and_logo.sql", "utf8").replaceAll("\r\n", "\n");
+snapshot.tables.push({ table: "site_content_drafts", columns: ["id", "content", "edited_by", "edited_by_label", "edited_at"], authenticated_table_privileges: ["SELECT"] });
+for (const name of ["jojo_save_website_draft", "jojo_discard_website_draft", "jojo_publish_website_draft", "jojo_set_shop_logo"]) {
+  const signature = websiteSql.split("create function public." + name + "(")[1].split(")")[0];
+  const roles = websiteSql.split("grant  execute on function public." + name + "(")[1].split(";")[0].split(" to ")[1];
+  snapshot.functions.push({ name, args: signature, authenticated_can_run: roles.includes("authenticated"), service_can_run: false });
+}
 function files(dir:string):string[]{return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):/\.(ts|tsx)$/.test(e.name)&&!e.name.includes(".test.")?[path.join(dir,e.name)]:[]);}
 const paths = [...files("src/lib/admin"),...files("src/lib/sheets"),...files("src/lib/catalogue"),
   ...files("src/app/(admin)"),"src/lib/commerce/actions.ts","src/lib/commerce/checkout.ts","src/lib/commerce/report-issue.ts"];

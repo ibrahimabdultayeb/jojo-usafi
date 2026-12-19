@@ -10,6 +10,7 @@ import { Spinner } from "@/components/ui/Spinner";
 import { Icon } from "@/components/ui/Icon";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Logo } from "@/components/layout/Logo";
+import type { SiteLogo } from "@/lib/site-logo";
 import { StaggeredMenu } from "@/components/layout/StaggeredMenu";
 import { useCart } from "@/lib/cart";
 import { useLocale } from "@/lib/i18n/client";
@@ -28,7 +29,7 @@ function SearchTermSync({ onChange }: { onChange: (term: string) => void }) {
 /**
  * Floating layer: `z-40` — sticky, and below anything that floats over content.
  */
-export function Header({ categoryOrder }: { categoryOrder: readonly string[] | null }) {
+export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly string[] | null; logo?: SiteLogo | null }) {
   const pathname = usePathname();
   const router = useRouter();
   const { count, openCart, hydrated } = useCart();
@@ -109,7 +110,7 @@ export function Header({ categoryOrder }: { categoryOrder: readonly string[] | n
       <Suspense fallback={null}><SearchTermSync onChange={setTerm} /></Suspense>
       <header className="showroom-header sticky top-0 z-40 w-full">
         <div className="showroom-wrap showroom-header-row flex items-center">
-          <Logo />
+          <Logo logo={logo} />
 
           <form
             ref={form}
