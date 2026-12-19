@@ -181,6 +181,8 @@ describe.each(["en", "sw"] as const)("footer labels and Owner ordering %s", loca
     const footer = loadSource("src/components/layout/Footer.tsx", {
       ...common,
       "./Logo": { Logo: () => null },
+      "@/lib/contact": { getContact: async () => ({ socials: {} }) },
+      "./SocialLinks": { SocialLinks: () => null },
       "./ShowroomMotion": { MotionPreference: () => null },
       "@/lib/i18n": { fill, getDictionary, localePath },
       "@/components/home/showroom-copy": { showroomCopy },
