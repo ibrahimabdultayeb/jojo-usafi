@@ -58,13 +58,13 @@ Review: docs/qa/MOB-UX-R1-REVIEW/REPORT.md (74 screenshots, P1/P2/P3 list, mobil
 | PDP | P1-1 price + Add on first screen, sticky Add bar; P2: photo zoom, "Goes Well With" rail, collapsed delivery card | Design Critic | **built** (worker's own score 8.7). Its merge clashed with SHOP's changes in `AddToCartControl.tsx`, so Design Critic is reconciling: merge main, keep both sides, check the real dock against the Add bar, laptop parity. Report: `docs/qa/MOB-UX-R1-PDP/REPORT.md` |
 | SHOP | P1-2 sticky filter bar + Filter & Sort bottom sheet, P1-3 24 at a time + Show More + back-to-top, P1-4 better cards; P2: skeletons, image sizes | Accessibility & Performance | **merged**. Worker's own scores: Shop 6.8→9.0, Category/brand 6.9→9.1. First page is 5,755 px tall (was 21,056), 24/24 touch checks pass, Back restores the exact spot, laptop 0 px difference. Report: `docs/qa/MOB-UX-R1-SHOP/REPORT.md` |
 | HOME-B | P2: shelf 2.3 cards + progress + 44 px arrows, Surfex poster + no preload, compact ordering stepper, footer accordions, full-width closing CTA | SEO Researcher | sent |
-| FLOW | P1-7 checkout sticky total + steps + time chips + keyboard hints + remember details (opt-in), P1-8 contact leads with ways to talk; P2: cart sticky checkout, order received, track remembers | Content & Localisation | queued (after keyboard fix) |
+| FLOW | P1-7 checkout sticky total + steps + time chips + keyboard hints + remember details (opt-in), P1-8 contact leads with ways to talk; P2: cart sticky checkout, order received, track remembers | Content & Localisation | building |
 | HOME-A | P1-9 category chips + trust row in the first screen; P2: larger slide dots | QA | **merged**. Worker's own estimate 9.0 (hero + Shop By Need), 28/28 touch checks, laptop 0 px difference. Report: `docs/qa/MOB-UX-R1-HOME-A/REPORT.md` |
 | R1-RATE | Independent re-rating with the same rubric | Backend | after build |
 
 **Earlier fixes from MOB-VERIFY**
 - Shop By Need gap on short phones with the cart open: **merged** (`d1d2a286`). The smallest gap is now 22.75 px (it was −1.25 px), all 160 phone cases are clean, and laptop screens are unchanged. Report: `docs/qa/MOB-HOME-A/REPORT.md`.
-- Checkout field hidden by the phone keyboard: Content is fixing it now.
+- Checkout field hidden by the phone keyboard: **merged**. The focused field stays visible above the keyboard and any bottom bar on Checkout, Track and Contact. Laptop 9/9 identical; the worker rates Checkout's keyboard handling 10. Report: `docs/qa/MOB-FLOW/REPORT.md`.
 - QA's scratch files (`r1.cjs`, `r11280.showroom-hero.png`) were removed in its final commit. Nothing left to clean up.
 - **For the rating step:** HOME-A tested the dock's space with a stand-in. Check the real dock together with the category chips and Shop By Need once NAV is merged.
 
