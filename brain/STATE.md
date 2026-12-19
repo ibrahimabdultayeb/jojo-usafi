@@ -291,6 +291,20 @@ Uploaded to bucket product-media at new content-addressed paths `<SKU>/<sku>-pri
 rows, and each product's primary product_media link repointed. Old assets were KEPT (rollback = repoint the link).
 Next image optimisation serves ~20 KB WebP from the 600 KB originals. Script: tmp/db-setup/replace-5l-photos.mjs.
 
+## Admin audit 2 release — 19 December 2026
+
+- Production deployment `dpl_FxV1UsPUQ2g2HF9sCEbSeCAiB73i` (commit `a381c51`) is LIVE at https://jojo-usafi.vercel.app.
+  Ships: navy Super Admin theme, list toolbars, simplified product editor, activity details, staff last-seen, sync timeout +
+  per-column sync breakdown, logo upload + website draft/preview/publish, first-party analytics (Overview + Website Journey),
+  storefront product/card changes, QA fixes F01–F06 (Order staff no longer see customer spend totals; "Send out again"
+  after failed delivery; one AOV definition and aligned report counts; setup page contrast; single activity entry for
+  publish/logo). Gates: tsc, eslint, i18n 858 keys, 1,014 tests, build; preview + production smoke checks 200.
+- Live migrations applied and recorded: `20261220100000`, `20261220110000`, `20261220120000`, `20261221100000`.
+- Analytics counts from this deploy onward. Plan + status: `docs/plans/ADMIN-AUDIT-2-PLAN.md`.
+- Before launch: remove demo data (`scripts/demo-data/lead.ps1 -Action Remove`), review and activate the 47 inactive
+  delivery zones (fees are estimates), add real contacts/Instagram, change staff passwords, decide the analytics privacy
+  notice. Label-claims DB reload (CONTENT-12) was interrupted — rerun only with Owner approval.
+
 ## QA-03a isolated local database — 10 December 2026
 Owner-authorised Docker route completed in granular/jojo-qa-902893; tested runner 74c9255.
 Local PostgreSQL 17 applied all 25 migrations; 18 DB suites / 325 tests PASS, zero failures.
