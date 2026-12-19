@@ -67,7 +67,7 @@ export function OrdersBrowser({orders: allOrders}: {orders:AdminOrder[];initialS
   ], [
     {value:"newest",label:t.newest},{value:"oldest",label:t.oldest},{value:"total",label:t.total},
   ], [
-    ...range ? [{label: dateLabels[range.by] + " · " + from + " – " + to + " (EAT)", keys:["by","from","to"]}] : [],
+    ...range ? [{label: t[range.by] + " · " + from + " – " + to + " (EAT)", keys:["by","from","to"]}] : [],
     ...sku ? [{label: sku, keys:["sku"]}] : [],
   ]);
   const visible = allOrders.filter(order => {

@@ -20,7 +20,7 @@
   min-height:46px;
 }
 .search { flex:1; min-width:0; color:var(--admin-muted); padding:0 12px; }
-.search input { flex:1; min-width:0; height:44px; color:var(--admin-ink); background:none; }
+.search input { text-overflow:ellipsis; flex:1; min-width:0; height:44px; color:var(--admin-ink); background:none; }
 .search input::-webkit-search-cancel-button { display:none; }
 .search:focus-within { border-color:var(--admin-blue); box-shadow:0 0 0 2px var(--admin-selected); }
 .root .search input:focus-visible { outline:none; }
@@ -82,7 +82,7 @@
 .numbers dt,.numbers dd { text-align:center; font-variant-numeric:tabular-nums; }
 @media (max-width:600px) {
   .search input { font-size:16px; }
-  .panel { padding-inline:12px; max-height:55dvh; }
+  .panel { padding-inline:12px; max-height:min(55dvh, max(160px, 100dvh - 360px)); }
   .choices label,.head { font-size:13px; }
 }
 @media (prefers-reduced-motion:reduce) { .panel { transition:none; } }

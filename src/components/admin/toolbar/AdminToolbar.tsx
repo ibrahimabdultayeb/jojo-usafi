@@ -34,6 +34,10 @@ export function AdminToolbar({ list, label }: { list: AdminList; label: string }
     if (!open) return;
     const node = panel.current!;
     node.scrollTop = 0;
+    // Leave room for the fixed mobile navigation on short screens.
+    if (node.getBoundingClientRect().bottom > window.innerHeight - 80) {
+      trigger.current?.closest("[data-admin-toolbar]")?.scrollIntoView({block:"start",behavior:"instant"});
+    }
     node.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
     function outside(event: PointerEvent) {
       const target = event.target as Node;
