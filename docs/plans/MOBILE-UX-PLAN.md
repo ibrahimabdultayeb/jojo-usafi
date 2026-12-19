@@ -59,8 +59,13 @@ Review: docs/qa/MOB-UX-R1-REVIEW/REPORT.md (74 screenshots, P1/P2/P3 list, mobil
 | SHOP | P1-2 sticky filter bar + Filter & Sort bottom sheet, P1-3 24 at a time + Show More + back-to-top, P1-4 better cards; P2: skeletons, image sizes | Accessibility & Performance | sent |
 | HOME-B | P2: shelf 2.3 cards + progress + 44 px arrows, Surfex poster + no preload, compact ordering stepper, footer accordions, full-width closing CTA | SEO Researcher | sent |
 | FLOW | P1-7 checkout sticky total + steps + time chips + keyboard hints + remember details (opt-in), P1-8 contact leads with ways to talk; P2: cart sticky checkout, order received, track remembers | Content & Localisation | queued (after keyboard fix) |
-| HOME-A | P1-9 category chips + trust row in the first screen; P2: larger slide dots | QA | queued (after Shop By Need gap fix) |
+| HOME-A | P1-9 category chips + trust row in the first screen; P2: larger slide dots | QA | building |
 | R1-RATE | Independent re-rating with the same rubric | Backend | after build |
+
+**Earlier fixes from MOB-VERIFY**
+- Shop By Need gap on short phones with the cart open: **merged** (`d1d2a286`). The smallest gap is now 22.75 px (it was −1.25 px), all 160 phone cases are clean, and laptop screens are unchanged. Report: `docs/qa/MOB-HOME-A/REPORT.md`.
+- Checkout field hidden by the phone keyboard: Content is fixing it now.
+- **Before release:** delete QA's scratch files `r1.cjs` and `r11280.showroom-hero.png` from the project's top folder. An automatic commit pulled them in during the merge.
 
 ## Decisions
 - **One bottom bar at a time** on phones: shared contract `src/components/layout/bottom-bar.ts` (Lead) — dock by default; product-page Add bar and checkout total bar claim the slot.
