@@ -1,5 +1,6 @@
 "use client";
 
+import "./mobile-card.css";
 import { createPortal } from "react-dom";
 import { useEffect, useCallback, useId, useRef, useState, type MouseEvent } from "react";
 

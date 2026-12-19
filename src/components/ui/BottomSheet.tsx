@@ -33,7 +33,7 @@ export function BottomSheet({ open, title, closeLabel, onClose, children, footer
     root.style.overflow = "hidden";
     dialog.showModal();
     dialog.querySelector("button")?.focus({ preventScroll: true });
-    dialog.scrollTop = 0;
+    dialog.querySelector(".overflow-y-auto")?.scrollTo(0, 0);
     dialog.getBoundingClientRect();
     dialog.setAttribute("data-entered", "");
     return () => { root.style.overflow = overflow; };
@@ -41,6 +41,19 @@ export function BottomSheet({ open, title, closeLabel, onClose, children, footer
 
   return (
     <dialog ref={ref} aria-labelledby={id} className="bottom-sheet"
+      onKeyDown={event => {
+        if (event.key !== "Tab") return;
+        // Native dialogs isolate the page but Tab can still reach browser chrome.
+        const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(
+          "button, input, select, textarea, a[href], [tabindex]"
+        )).filter(el => el.tabIndex >= 0 && !el.matches(":disabled") && el.getClientRects().length);
+        const first = controls[0];
+        const last = controls.at(-1);
+        if (event.target === (event.shiftKey ? first : last)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first)?.focus();
+        }
+      }}
       onCancel={event => { event.preventDefault(); onClose(); }}
       onClick={event => {
         if (event.target === event.currentTarget) onClose();

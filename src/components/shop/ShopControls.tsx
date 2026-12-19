@@ -119,6 +119,20 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
     });
   }
 
+  const [loading, setLoading] = useState(false);
+  const pending = filtering || sorting;
+  const shownAt = useRef(0);
+  useEffect(() => {
+    if (!matchMedia("(max-width: 1023.98px)").matches) return;
+    if (loading === pending) return;
+    const delay = pending ? 300 : Math.max(0, 400 - (performance.now() - shownAt.current));
+    const timer = setTimeout(() => {
+      if (pending) shownAt.current = performance.now();
+      setLoading(pending);
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [pending, loading]);
+
   const choices = shopCategories(categories, locale, kitchenAvailable, categoryOrder);
   const filters = [
     {value:"all",label:<StableText pick={d=>d.shop.filterAll}>{t.shop.filterAll}</StableText>},
@@ -163,6 +177,14 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
       <WidthReserver className="h-12 rounded-xl border border-transparent pr-12 pl-4 text-sm font-bold" variants={sortReserveVariants}/>
     </div>
   </div>
+  {loading && <div role="status" className="shop-loading grid grid-cols-2 gap-3 lg:hidden">
+    <span className="sr-only">{t.common.loading}</span>
+    {[0, 1, 2, 3].map(index => <div key={index} className="rounded-2xl border border-slate-200 bg-white p-3">
+      <div className="aspect-square rounded-xl bg-slate-100" />
+      <div className="mt-3 h-4 rounded bg-slate-200" />
+      <div className="mt-2 h-4 w-2/3 rounded bg-slate-200" />
+    </div>)}
+  </div>}
   {chips.length > 0 && <div className="flex flex-wrap gap-x-2 lg:hidden">{chips}</div>}
   </>;
 }

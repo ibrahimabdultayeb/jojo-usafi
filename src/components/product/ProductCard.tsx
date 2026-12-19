@@ -6,7 +6,6 @@ import { ProductPhoto } from "@/components/product/ProductPhoto";
 import { badgeLabel } from "@/lib/catalogue/labels";
 import { productName } from "@/lib/catalogue/format";
 import { useBrand } from "@/lib/catalogue/CatalogueContext";
-import "./mobile-card.css";
 import type { Product } from "@/lib/catalogue/types";
 import { formatAmount } from "@/lib/format";
 import { fill, getDictionary, localePath, type Locale } from "@/lib/i18n";
