@@ -82,16 +82,21 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
           )}
         </nav>
 
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
-          {/* Desktop: the grid row stretches both columns, the photo frame takes the spare height
-              (object-contain, never distorted) so the block ends level with the Delivery card. */}
-          <div data-pdp="media" className="flex flex-col">
-            <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white lg:min-h-0 lg:flex-1">
-              <ProductPhoto product={product} className="lg:aspect-auto lg:h-full lg:min-h-[26rem]" alt={altFor(product)} size="detail" soldOutLabel={product.inStock ? undefined : t.product.soldOut} priority />
-            </div>
+        {/*
+          Desktop: row 1 = [photo frame | info column]. The frame has no height of its own
+          (the photo is absolutely filled inside it, object-contain, never distorted), so it
+          simply takes the row height set by the info column - ending level with the Delivery
+          card - with a minimum so short columns still get a good-sized photo. Size thumbnails
+          are row 2, under the frame, and are not part of the alignment. Mobile stays stacked
+          in DOM order: photo, thumbnails, info.
+        */}
+        <div className="grid gap-y-4 lg:grid-cols-2 lg:gap-x-14">
+          <div data-pdp="frame" className="relative aspect-square overflow-hidden rounded-[2rem] border border-slate-200 bg-white lg:aspect-auto lg:min-h-[26rem]">
+            <ProductPhoto product={product} className="lg:absolute lg:inset-0 lg:aspect-auto lg:h-full" alt={altFor(product)} size="detail" soldOutLabel={product.inStock ? undefined : t.product.soldOut} priority />
+          </div>
 
-            {sizes.length > 1 && (
-              <ul className="mt-4 grid grid-cols-4 gap-2">
+          {sizes.length > 1 && (
+              <ul data-pdp="thumbs" className="grid grid-cols-4 gap-2 lg:col-start-1 lg:row-start-2">
                 {sizes.slice(0, 4).map((size) => (
                   <li key={size.sku}>
                     <Link
@@ -109,10 +114,9 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
                   </li>
                 ))}
               </ul>
-            )}
-          </div>
+          )}
 
-          <div data-pdp="info" className="flex flex-col">
+          <div data-pdp="info" className="mt-4 lg:col-start-2 lg:row-start-1 lg:mt-0">
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href={`${shop}?brand=${brand?.slug ?? ""}`}
@@ -139,7 +143,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
               {t.product.promiseGenuine}
             </div>
 
-            <section className="mt-6 rounded-3xl border border-brand-200 bg-brand-50/60 p-5 sm:p-6 lg:mb-4">
+            <section className="mt-6 rounded-3xl border border-brand-200 bg-brand-50/60 p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-bold text-brand-800">{t.product.priceSize}</h2>
                 <span className={`rounded-full px-3 py-1 text-sm font-bold ${product.inStock
@@ -202,7 +206,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
               </div>
             </section>
 
-            <section data-pdp="delivery" className="mt-4 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 lg:mt-auto lg:pt-6">
+            <section data-pdp="delivery" className="mt-4 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
               <h2 className="font-display text-lg font-bold text-slate-900">{t.product.deliveryPayment}</h2>
               <div className="mt-3 space-y-3 text-sm leading-relaxed font-medium text-slate-700">
                 <p className="flex gap-3">
