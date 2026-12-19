@@ -363,6 +363,7 @@ const RubberSegment: React.FC<RubberSegmentProps> = ({
       aria-label={ariaLabel}
       aria-disabled={disabled || pending || undefined}
       data-equal={equalSlots ? '' : undefined}
+      data-reduced={reduce || undefined}
       data-draggable={draggable && !disabled ? '' : undefined}
       className={`rubber-segment${className ? ` ${className}` : ''}`}
       style={

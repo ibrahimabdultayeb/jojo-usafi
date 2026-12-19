@@ -19,8 +19,9 @@ export function FilterTabs({ items, value, onChange, onReselect, label, busy, lo
     const revealActive = () => {
       const bounds = strip.getBoundingClientRect();
       const item = active.getBoundingClientRect();
-      const left = bounds.left + strip.clientLeft;
-      const right = left + strip.clientWidth;
+      const inset = Math.min(8, Math.max(0, (strip.clientWidth - item.width) / 2));
+      const left = bounds.left + strip.clientLeft + inset;
+      const right = left + strip.clientWidth - 2 * inset;
       // Change only this strip's horizontal offset; never scroll the page.
       if (item.left < left) strip.scrollLeft += Math.floor(item.left - left);
       else if (item.right > right) strip.scrollLeft += Math.ceil(item.right - right);
