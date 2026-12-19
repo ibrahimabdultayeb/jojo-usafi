@@ -27,12 +27,12 @@
 | 3 | Product cards: keep glow, no lift | SF-SHOP | | | | |
 | 4 | Less space between brand and product name | SF-PDP | | | | |
 | 5 | Image bottom aligns with Delivery & Payment card | SF-PDP | | | | |
-| 6 | Title Case labels site-wide | SF-LABELS | | | | |
+| 6 | Title Case labels site-wide | SF-LABELS | ✅ merged (~340 labels EN+SW, guard test) | ✅ pass 2 scan | | |
 | 7 | Search dropdown scrollbar flash | SF-NAV | | | | |
 | 8 | Menu icon: circle always visible, own hover colour | SF-NAV | | | | |
 | 9 | Menu: no horizontal scrollbar on category hover | SF-NAV | | | | |
 | 10 | Menu: fill empty top-left beside Close | SF-NAV | | | | |
-| 11 | Menu: Title Case category titles | SF-LABELS (SF-NAV verifies) | | | | |
+| 11 | Menu: Title Case category titles | SF-LABELS (SF-NAV verifies) | ✅ merged (category-labels.ts) | ⏳ menu needs a browser look | | |
 | 12 | Menu: language section background | SF-NAV | | | | |
 | 13 | Menu: category section background | SF-NAV | | | | |
 | 14 | Menu: underline words only on hover, no wide rectangle | SF-NAV | | | | |
@@ -59,4 +59,5 @@
 - **Shop-by-need pictures** (item 25): designed from real product cutouts only (no AI-made products or altered labels), transparent backgrounds so the card colours (item 24) can change. Easy to swap later if the Owner supplies designed pictures.
 - **New Multix can** (item 22): cutout of the Image Studio Multix Lemon Fresh 5L that is already the live product photo; Image Studio is read only.
 - **Scroll-driven sections** (items 25, 26, 27, 29) all fall back to calm, non-pinned versions for visitors who turn off animations.
+- **Open question for the Owner (item 6):** Swahili connecting words are capitalised too ("Jinsi Ya Kuagiza"), same as the admin. Keeping "ya", "na", "wa" lowercase is a one-line change if preferred.
 - **Workers:** Sonnet, medium effort. Each task is checked by its worker, rechecked by the worker, verified again by an independent pass, and rechecked by the Lead.
