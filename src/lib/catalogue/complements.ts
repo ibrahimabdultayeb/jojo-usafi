@@ -47,6 +47,16 @@ const pairings: Record<Kind, Kind[]> = {
   drain: ["handwash", "surface"],
 };
 
+// Last resort for new ranges without a recognised job. Keep the shortlist
+// narrow: a popular product in the source category can still be a substitute.
+const categoryFallback: Record<string, Kind[]> = {
+  housekeeping: ["handwash", "sanitizer"],
+  "washroom-and-surface-care": ["handwash", "floor", "glass"],
+  "laundry-care": ["softener", "detergent"],
+  "personal-care": ["handwash", "lotion"],
+  "vehicle-care": ["vehicle"],
+};
+
 export function complements(source: Product, catalogue: Catalogue, limit = 4): Product[] {
   const brands = new Map(catalogue.brands.map(b => [b.id, b.slug]));
   const categories = new Map(catalogue.categories.map(c => [c.id, c.slug]));
@@ -56,18 +66,22 @@ export function complements(source: Product, catalogue: Catalogue, limit = 4): P
     return (Object.keys(types) as Kind[]).find(k => types[k].test(words));
   }
   const job = kind(source);
-  if (!job || limit <= 0) return [];
+  if (limit <= 0) return [];
   const scent = (p: Product) => [p.family, p.variant, p.slug].join(" ").toLowerCase()
     .match(/\b(lemon|ocean|lavender|pine|lime|orange|rose|apple|aloe(?:vera)?|floral)\b/)?.[0];
   const preferred = scent(source);
-  const targets = pairings[job];
+  const targets = job ? pairings[job] : [];
+  const fallback = categoryFallback[categories.get(source.categoryId) ?? ""] ?? [];
   const candidates = catalogue.products.flatMap(p => {
     if (!p.publishable || p.sku === source.sku || p.familyId === source.familyId) return [];
     const type = kind(p);
-    if (!type || !targets.includes(type)) return [];
-    return [{ p, type, match: Boolean(preferred && preferred === scent(p)) }];
+    if (!type || type === job) return [];
+    const direct = targets.includes(type);
+    if (!direct && (!p.bestSeller || p.brandId === source.brandId || !fallback.includes(type))) return [];
+    return [{ p, type, direct, match: Boolean(preferred && preferred === scent(p)) }];
   });
-  candidates.sort((a, b) => Number(b.p.inStock) - Number(a.p.inStock)
+  candidates.sort((a, b) => Number(b.direct) - Number(a.direct)
+    || Number(b.p.inStock) - Number(a.p.inStock)
     || targets.indexOf(a.type) - targets.indexOf(b.type)
     || Number(b.match) - Number(a.match)
     || Number(b.p.bestSeller) - Number(a.p.bestSeller)
@@ -75,7 +89,9 @@ export function complements(source: Product, catalogue: Catalogue, limit = 4): P
 
   const result: Product[] = [];
   const seen = new Set<Kind>();
-  for (const { p, type } of candidates) {
+  const hasDirect = candidates.some(item => item.direct);
+  for (const { p, type, direct } of candidates) {
+    if (hasDirect && !direct) break;
     if (seen.has(type) || result.some(other => other.familyId === p.familyId)) continue;
     result.push(p);
     seen.add(type);

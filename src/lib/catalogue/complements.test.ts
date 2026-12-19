@@ -32,6 +32,13 @@ describe("complementary products on the approved shelf", () => {
     expect(complements(source, { ...catalogue, products })).toEqual([ocean]);
   });
 
+  it("uses a complementary best seller if the direct range is unavailable", () => {
+    const source = find("chap-chap");
+    const handCare = { ...find("satixa"), bestSeller: true };
+    const products = [source, handCare, { ...find("chap-chap-dishwashing-liquid-lime"), bestSeller: true }];
+    expect(complements(source, { ...catalogue, products })).toEqual([handCare]);
+  });
+
   it("rejects even a matching type with the source family and never pads with alternatives", () => {
     const source = find("quack");
     const products = [source, find("quack-toilet-cleaner-pine"), { ...find("softi"), familyId: source.familyId }];
