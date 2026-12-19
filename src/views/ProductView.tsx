@@ -2,6 +2,7 @@ import { categoryLabel } from "@/lib/catalogue/category-labels";
 import Link from "@/components/ui/LoadingLink";
 import { notFound } from "next/navigation";
 import { AddToCartButton } from "@/components/product/AddToCartControl";
+import { ProductAccordion } from "@/components/product/ProductAccordion";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { ProductPhoto } from "@/components/product/ProductPhoto";
 import { Icon } from "@/components/ui/Icon";
@@ -82,9 +83,11 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
         </nav>
 
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white">
-              <ProductPhoto product={product} alt={altFor(product)} size="detail" soldOutLabel={product.inStock ? undefined : t.product.soldOut} priority />
+          {/* Desktop: the grid row stretches both columns, the photo frame takes the spare height
+              (object-contain, never distorted) so the block ends level with the Delivery card. */}
+          <div data-pdp="media" className="flex flex-col">
+            <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white lg:min-h-0 lg:flex-1">
+              <ProductPhoto product={product} className="lg:aspect-auto lg:h-full lg:min-h-[26rem]" alt={altFor(product)} size="detail" soldOutLabel={product.inStock ? undefined : t.product.soldOut} priority />
             </div>
 
             {sizes.length > 1 && (
@@ -109,11 +112,11 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
             )}
           </div>
 
-          <div>
+          <div data-pdp="info" className="flex flex-col">
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href={`${shop}?brand=${brand?.slug ?? ""}`}
-                className="inline-flex min-h-11 items-center text-xs font-black tracking-widest text-brand-700 uppercase hover:text-brand-800"
+                className="inline-flex min-h-8 items-center text-xs font-black tracking-widest text-brand-700 uppercase hover:text-brand-800"
               >
                 {brand?.name}
               </Link>
@@ -127,7 +130,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
               ))}
             </div>
 
-            <h1 className="mt-3 font-display text-3xl leading-tight font-bold tracking-tight text-slate-900 md:text-5xl">
+            <h1 className="mt-0.5 font-display text-3xl leading-tight font-bold tracking-tight text-slate-900 md:text-5xl">
               {name}
             </h1>
 
@@ -136,7 +139,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
               {t.product.promiseGenuine}
             </div>
 
-            <section className="mt-6 rounded-3xl border border-brand-200 bg-brand-50/60 p-5 sm:p-6">
+            <section className="mt-6 rounded-3xl border border-brand-200 bg-brand-50/60 p-5 sm:p-6 lg:mb-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-bold text-brand-800">{t.product.priceSize}</h2>
                 <span className={`rounded-full px-3 py-1 text-sm font-bold ${product.inStock
@@ -199,7 +202,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
               </div>
             </section>
 
-            <section className="mt-4 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
+            <section data-pdp="delivery" className="mt-4 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 lg:mt-auto lg:pt-6">
               <h2 className="font-display text-lg font-bold text-slate-900">{t.product.deliveryPayment}</h2>
               <div className="mt-3 space-y-3 text-sm leading-relaxed font-medium text-slate-700">
                 <p className="flex gap-3">
@@ -219,31 +222,32 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
           </div>
         </div>
 
-        <section aria-label={t.product.details} className="mt-8 divide-y divide-slate-200 rounded-3xl border border-slate-200 bg-white px-5 sm:px-7">
-          {description && (
-            <details open>
-              <summary className="cursor-pointer py-5 font-display text-lg font-bold text-slate-900">{t.product.description}</summary>
-              <p lang={description.locale} className="max-w-prose pb-6 leading-relaxed whitespace-pre-line text-slate-700">{description.text}</p>
-            </details>
-          )}
-          {sections.map(([title, content]) => content && (
-            <details key={title}>
-              <summary className="cursor-pointer py-5 font-display text-lg font-bold text-slate-900">{title}</summary>
-              <p lang={content.locale} className="max-w-prose pb-6 leading-relaxed whitespace-pre-line text-slate-700">{content.text}</p>
-            </details>
-          ))}
-          <details open>
-            <summary className="cursor-pointer py-5 font-display text-lg font-bold text-slate-900">{t.product.details}</summary>
-            <dl className="grid grid-cols-2 gap-5 pb-6 text-sm md:grid-cols-4">
-              {facts.map(([label, value]) => value && (
-                <div key={label}>
-                  <dt className="font-medium text-slate-600">{label}</dt>
-                  <dd className="mt-1 font-bold text-slate-900">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </details>
-        </section>
+        <ProductAccordion
+          label={t.product.details}
+          items={[
+            ...(description ? [{
+              id: "description", title: t.product.description, defaultOpen: true,
+              content: <p lang={description.locale} className="max-w-prose pb-6 leading-relaxed whitespace-pre-line text-slate-700">{description.text}</p>,
+            }] : []),
+            ...sections.flatMap(([title, content], index) => content ? [{
+              id: `section-${index}`, title,
+              content: <p lang={content.locale} className="max-w-prose pb-6 leading-relaxed whitespace-pre-line text-slate-700">{content.text}</p>,
+            }] : []),
+            {
+              id: "details", title: t.product.details, defaultOpen: true,
+              content: (
+                <dl className="grid grid-cols-2 gap-5 pb-6 text-sm md:grid-cols-4">
+                  {facts.map(([label, value]) => value && (
+                    <div key={label}>
+                      <dt className="font-medium text-slate-600">{label}</dt>
+                      <dd className="mt-1 font-bold text-slate-900">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ),
+            },
+          ]}
+        />
       </div>
 
       {related.length > 0 && (

@@ -201,7 +201,8 @@ describe("BE-15 approved description parity", () => {
       const source = await readFile(file, "utf8");
       expect(source).toContain("resolveLocalised(product.descriptions ?? {}, locale)");
       expect(source).toContain("lang={description.locale}");
-      expect(source).toContain("{description && (");
+      // The product page passes the description to the animated accordion only when there is one.
+      expect(source.includes("{description && (") || source.includes("...(description ? [")).toBe(true);
       expect(source).not.toContain("usage_notes");
     }
   });
