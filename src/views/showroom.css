@@ -417,7 +417,7 @@
 }
 
 /* Reduced motion / fallback: an ordinary video with controls, text always shown. */
-.showroom-surfex-stage { --surfex-pad: 24px; --surfex-w: min(calc(100% - 2 * var(--surfex-pad)), 1280px); position: relative; display: grid; justify-items: center; gap: 30px; padding: 56px var(--surfex-pad) 64px; }
+.showroom-surfex-stage { --surfex-pad: 24px; --surfex-w: min(100%, 1280px); position: relative; display: grid; justify-items: center; gap: 30px; padding: 56px var(--surfex-pad) 64px; }
 .showroom-surfex-frame { position: relative; width: var(--surfex-w); }
 .showroom-surfex-media { position: relative; width: 100%; margin: 0; overflow: hidden; border-radius: 18px; box-shadow: 0 32px 70px -40px rgb(0 0 0 / 85%); }
 .showroom-surfex video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #07142b; }
@@ -439,12 +439,12 @@
  * collapsing address bar never resizes the pin.
  */
 .showroom-surfex[data-scroll-video] .showroom-surfex-stage {
-  --surfex-w: min(calc(100% - 2 * var(--surfex-pad)), calc((100svh - var(--showroom-nav-height) - 40px) * 16 / 9));
+  --surfex-w: min(100%, calc((100svh - var(--showroom-nav-height) - 40px) * 16 / 9));
   position: sticky; top: var(--showroom-nav-height); height: calc(100svh - var(--showroom-nav-height)); align-content: center; gap: 0; padding: 20px var(--surfex-pad);
 }
 .showroom-surfex[data-scroll-video] .showroom-surfex-media { cursor: pointer; touch-action: pan-y; }
 .showroom-surfex[data-scroll-video] .showroom-surfex-copy {
-  position: absolute; z-index: 3; inset: 0; max-width: none; padding: 24px var(--surfex-pad); align-content: center; overflow-y: auto; overscroll-behavior: contain;
+  position: absolute; z-index: 3; inset: 0; max-width: none; padding: 24px var(--surfex-pad); align-content: center; overflow-y: auto;
   background: rgb(7 20 43 / 80%); pointer-events: none; opacity: 0; visibility: hidden;
   transition: opacity 600ms ease 300ms, visibility 0s linear 900ms;
 }

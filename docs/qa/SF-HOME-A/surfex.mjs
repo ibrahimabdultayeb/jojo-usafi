@@ -42,6 +42,12 @@ const state = (page) => page.evaluate(() => {
   };
 });
 
+async function swipe(cdp, x, y, distance) {
+  const point = (dy) => [{ x, y: y - dy, id: 1 }];
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: point(0) });
+  for (let i = 1; i <= 14; i++) { await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: point((distance * i) / 14) }); await new Promise((r) => setTimeout(r, 16)); }
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+}
 const browser = await chromium.launch();
 
 async function run(vp, locale, reduced, save, touch) {
@@ -76,7 +82,7 @@ async function run(vp, locale, reduced, save, touch) {
     const a = seen.start, m = seen.middle, e = seen.end, h = seen["hold-late"], r = seen.released;
     note(tag, "pinned scroll-driven mode on this viewport", a.pinned, a.pinned);
     note(tag, "panel pinned at the header and fits the viewport", [a.stageTop, a.nav, a.stageH, height], Math.abs(a.stageTop - a.nav) <= 2 && a.stageH <= height - a.nav + 1);
-    note(tag, "video fits (not cropped, no overflow) and is as large as fits", a.video, a.video.l >= 0 && a.video.r <= width && a.video.t >= a.stageTop - 1 && a.video.b <= a.stageTop + a.stageH + 1 && (a.video.w >= Math.min(width - 28, ((a.stageH - 40) * 16) / 9) - 4) && a.overflowX <= 0);
+    note(tag, "video fits (not cropped, no overflow) and is as large as fits", a.video, a.video.l >= 0 && a.video.r <= width && a.video.t >= a.stageTop - 1 && a.video.b <= a.stageTop + a.stageH + 1 && (a.video.w >= Math.min(a.stageW - 2 * (width <= 600 ? 12 : 24), ((a.stageH - 40) * 16) / 9) - 4) && a.overflowX <= 0);
     note(tag, "clip scrubs with scroll", [a.time, m.time, e.time, m.duration], m.time > a.time + 0.2 && e.time >= m.time && m.duration > 0);
     note(tag, "text hidden before the end", m.opacity, m.opacity < 0.05);
     note(tag, "text centred and fully inside the panel at the end", { x: [e.blockCentreX, e.stageCentreX], y: [e.blockCentreY, e.stageCentreY], inside: e.blockInside }, e.opacity > 0.95 && Math.abs(e.blockCentreX - e.stageCentreX) <= 12 && Math.abs(e.blockCentreY - e.stageCentreY) <= 70 && e.blockInside);
@@ -102,15 +108,16 @@ async function run(vp, locale, reduced, save, touch) {
       await scrollTo(page, sec.top - nav - 0.6 * vh, 500);
       const cdp = await context.newCDPSession(page);
       const samples = [];
-      for (let i = 0; i < 16; i++) {
-        await cdp.send("Input.synthesizeScrollGesture", { x: width / 2, y: height * 0.7, yDistance: -0.22 * vh, gestureSourceType: "touch", speed: 900 });
+      for (let i = 0; i < 40; i++) {
+        await swipe(cdp, width / 2, height * 0.78, 0.22 * vh);
         await page.waitForTimeout(450);
         samples.push(await state(page));
+        if (samples.at(-1).stageTop < samples.at(-1).nav - 20 && samples.some((s) => s.opacity > 0.95)) break;
       }
       const pinnedRows = samples.filter((s) => s.scrollY >= sec.top - nav && s.scrollY <= sec.top - nav + sec.height - (vh - nav));
       const jumps = pinnedRows.filter((s) => Math.abs(s.stageTop - s.nav) > 2);
       const times = samples.map((s) => s.time);
-      note(tag, "touch scroll: panel stays pinned while pinned (no jump)", { pinnedSamples: pinnedRows.length, offPin: jumps.length }, pinnedRows.length >= 4 && jumps.length === 0);
+      note(tag, "touch scroll: panel stays pinned while pinned (no jump)", { pinnedSamples: pinnedRows.length, offPin: jumps.length, scrollY: samples.map((s) => s.scrollY), range: [Math.round(sec.top - nav), Math.round(sec.top - nav + sec.height - (vh - nav))] }, pinnedRows.length >= 4 && jumps.length === 0);
       note(tag, "touch scroll: clip time never goes backwards", times, times.every((t, i) => i === 0 || t >= times[i - 1] - 0.05));
       note(tag, "touch scroll: text appears at the end and the section is then released", { sawText: samples.some((s) => s.opacity > 0.95), last: samples.at(-1).stageTop }, samples.some((s) => s.opacity > 0.95) && samples.at(-1).stageTop < samples.at(-1).nav);
       await cdp.detach();
