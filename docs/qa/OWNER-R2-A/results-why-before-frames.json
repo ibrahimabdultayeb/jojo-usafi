@@ -1,0 +1,76 @@
+{
+  "results": [
+    {
+      "tag": "390x844-en",
+      "name": "BEFORE (current main)",
+      "value": {
+        "whySection": 1,
+        "whyText": true,
+        "anchors": 0,
+        "gap": 576,
+        "overflow": -15
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-en",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "BEFORE (current main)",
+      "value": {
+        "whySection": 1,
+        "whyText": true,
+        "anchors": 0,
+        "gap": 398,
+        "overflow": -15
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "BEFORE (current main)",
+      "value": {
+        "whySection": 1,
+        "whyText": true,
+        "anchors": 0,
+        "gap": 555,
+        "overflow": -15
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "BEFORE (current main)",
+      "value": {
+        "whySection": 1,
+        "whyText": true,
+        "anchors": 0,
+        "gap": 398,
+        "overflow": -15
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "results": [
+    {
+      "tag": "390x844-en",
+      "name": "Why Jojo gone; Surfex flows straight into How Ordering Works (no gap); no anchors; no overflow",
+      "value": {
+        "whySection": 0,
+        "whyText": false,
+        "anchors": 0,
+        "gap": 0,
+        "overflow": -15
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-en",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "Why Jojo gone; Surfex flows straight into How Ordering Works (no gap); no anchors; no overflow",
+      "value": {
+        "whySection": 0,
+        "whyText": false,
+        "anchors": 0,
+        "gap": 0,
+        "overflow": -15
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-en",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "Why Jojo gone; Surfex flows straight into How Ordering Works (no gap); no anchors; no overflow",
+      "value": {
+        "whySection": 0,
+        "whyText": false,
+        "anchors": 0,
+        "gap": 0,
+        "overflow": -15
+      },
+      "ok": true
+    },
+    {
+      "tag": "390x844-sw",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "Why Jojo gone; Surfex flows straight into How Ordering Works (no gap); no anchors; no overflow",
+      "value": {
+        "whySection": 0,
+        "whyText": false,
+        "anchors": 0,
+        "gap": 0,
+        "overflow": -15
+      },
+      "ok": true
+    },
+    {
+      "tag": "1440x900-sw",
+      "name": "no console errors",
+      "value": [],
+      "ok": true
+    }
+  ]
+}
