@@ -458,6 +458,21 @@ export const en = {
     notFoundTitle: "Page Not Found",
   },
 
+  mobileNav: {
+    popular: "Popular Searches",
+    recent: "Recent Searches",
+    clear: "Clear",
+    none: "No Match For “{query}”",
+    one: "See {count} Result",
+    all: "See All {count} Results",
+    chat: "Chat On WhatsApp",
+    also: "You May Also Need",
+    dismiss: "Dismiss Announcement",
+    shop: "Shop",
+    search: "Search",
+    cart: "Cart",
+    help: "Help",
+  },
   nav: {
     home: "Home",
     shop: "Shop All",

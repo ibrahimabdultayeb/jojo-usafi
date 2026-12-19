@@ -1,0 +1,15 @@
+1280-en-bottom.png 0
+1280-en-cart.png 0
+1280-en-header.png 0
+1280-en-menu.png 0
+1280-en-search.png 0
+1440-en-bottom.png 0
+1440-en-cart.png 0
+1440-en-header.png 0
+1440-en-menu.png 0
+1440-en-search.png 0
+1920-en-bottom.png 0
+1920-en-cart.png 0
+1920-en-header.png 0
+1920-en-menu.png 0
+1920-en-search.png 0
