@@ -27,6 +27,10 @@
 - Live database migrations applied and recorded: `20261220100000`, `20261220110000`, `20261220120000`, `20261221100000`.
 - Before launch: remove demo data (`scripts/demo-data/lead.ps1 -Action Remove`), review and activate delivery zones, change staff passwords.
 
+## ADMIN-DESIGN-RESTORE — Owner request, 19 December 2026
+- Owner prefers the previous admin look. Restore the charcoal design from `e9c7033` across the admin; keep every feature added since, the Title Case text, the sidebar-toggle fix, AA contrast and all data (no database work).
+- Worker: Accessibility & Performance. Status: running. **Owner review first — do not push or deploy until the Owner approves.**
+
 ## Coordination rules
 - Theme worker owns `admin.css`, AdminShell and overview styles; everyone else styles only with `--admin-*` tokens in their own CSS modules.
 - One migration per task in reserved timestamp slots; Lead reviews and applies each to the live database.
