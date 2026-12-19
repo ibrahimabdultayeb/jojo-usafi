@@ -154,6 +154,10 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
         ...common,
         "@/components/product/ProductGrid": { ProductGrid: () => React.createElement("div", { "data-testid": "products" }) },
         "@/components/shop/ShopControls": controls(),
+        "@/components/shop/ShopReturn": { ShopResults: leaf("div") },
+        "@/components/ui/Breadcrumbs": loadSource("src/components/ui/Breadcrumbs.tsx", {
+          react: React, "./LoadingLink": { default: leaf("a") }, "./Icon": { Icon: () => null },
+        }),
         "@/lib/catalogue/collections": { hasKitchenCollection, kitchenProducts },
         "@/lib/catalogue/queries": {
           getCatalogue: async () => catalogue,
