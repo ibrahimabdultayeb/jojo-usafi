@@ -56,7 +56,7 @@ export function ProductGrid({
     <AnimatedList
       data-qa="product-grid"
       data-qa-variant={variant}
-      className={`grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6 xl:grid-cols-5 ${VARIANTS[variant]}`}
+      className={`grid max-lg:auto-rows-fr grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6 xl:grid-cols-5 ${VARIANTS[variant]}`}
     >
       {products.map((product, i) => (
         <ProductCard
