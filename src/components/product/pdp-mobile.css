@@ -37,5 +37,5 @@
     margin-inline: -1rem; padding: 0.25rem 1rem 1rem; scroll-padding-inline: 1rem; scrollbar-width: none;
   }
   .pdp-related [data-qa="product-grid"]::-webkit-scrollbar { display: none; }
-  .pdp-related [data-qa="product-grid"] > * { flex: 0 0 calc((100% - 2rem - 1.5rem) / 2.3); scroll-snap-align: start; min-width: 0; }
+  .pdp-related [data-qa="product-grid"] > * { flex: 0 0 calc((100% + 0.5rem) / 2.3); scroll-snap-align: start; min-width: 0; }
 }

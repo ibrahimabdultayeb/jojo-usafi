@@ -65,7 +65,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
 
   return (
     <>
-      <div className="pdp-page shell py-6 md:py-10">
+      <div className="pdp-page shell py-6 max-sm:pt-2 md:py-10">
         {/* Phones: one 44 px back link instead of the whole trail. */}
         <Link
           href={category ? `${shop}?category=${category.slug}` : shop}
@@ -111,7 +111,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
         <VariantProvider activeSku={product.sku}>
         <VariantScroll />
         <div data-pdp="area" className="grid gap-y-4 sm:grid-cols-2 sm:gap-x-8 lg:gap-x-14">
-          <div data-pdp="frame" className="relative aspect-square overflow-hidden rounded-[2rem] border border-slate-200 bg-white max-sm:max-h-[max(34svh,15rem)] sm:sticky sm:top-24 sm:max-h-[calc(100svh-7rem)] sm:self-start lg:relative lg:top-auto lg:aspect-auto lg:max-h-none lg:min-h-[26rem] lg:self-auto">
+          <div data-pdp="frame" className="relative aspect-square overflow-hidden rounded-[2rem] border border-slate-200 bg-white max-sm:max-h-[max(32svh,13rem)] max-sm:w-full sm:sticky sm:top-24 sm:max-h-[calc(100svh-7rem)] sm:self-start lg:relative lg:top-auto lg:aspect-auto lg:max-h-none lg:min-h-[26rem] lg:self-auto">
             <ProductHeroPhoto image={product.image} className="max-sm:absolute max-sm:inset-0 max-sm:aspect-auto max-sm:h-full sm:absolute sm:inset-0 sm:aspect-auto sm:h-full" alt={altFor(product)} soldOutLabel={product.inStock ? undefined : t.product.soldOut} />
             <PhotoZoom image={product.image} alt={altFor(product)} />
           </div>
@@ -135,7 +135,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
               </ul>
           )}
 
-          <div data-pdp="info" className="mt-4 sm:col-start-2 sm:row-start-1 sm:mt-0">
+          <div data-pdp="info" className="mt-4 max-sm:mt-0 sm:col-start-2 sm:row-start-1 sm:mt-0">
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href={`${shop}?brand=${brand?.slug ?? ""}`}
