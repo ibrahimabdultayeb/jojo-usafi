@@ -18,6 +18,7 @@ interface NavItem { href: string; label: string; icon: IconName; capability?: Ca
 const OPERATIONS: NavItem[] = [
   { href: "/admin", label: "Overview", icon: "dashboard" },
   { href: "/admin/orders", label: "Orders", icon: "bag", capability: "orders.view" },
+  { href: "/admin/order-issues", label: "Order issues", icon: "message", capability: "orders.view" },
   { href: "/admin/products", label: "Products", icon: "package", capability: "products.view" },
   { href: "/admin/inventory", label: "Inventory", icon: "store", capability: "products.view" },
   { href: "/admin/customers", label: "Customers", icon: "users", capability: "customers.view" },
@@ -40,12 +41,12 @@ function SignOutButton() {
   const { pending } = useFormStatus();
   return <button className="admin-signout" type="submit" aria-label="Sign out" disabled={pending} aria-busy={pending}>{pending ? <Spinner /> : <Icon name="logout" />}</button>;
 }
-export function AdminShell({ children, staff, newOrders = 0, initialCollapsed = false }: { children: ReactNode; staff?: ShellStaff | null; newOrders?: number; initialCollapsed?: boolean }) {
+export function AdminShell({ children, staff, newOrders = 0, openIssues = 0, initialCollapsed = false }: { children: ReactNode; staff?: ShellStaff | null; newOrders?: number; openIssues?: number; initialCollapsed?: boolean }) {
   const pathname = usePathname();
   if (BARE_ROUTES.some(route => pathname === route || pathname.startsWith(`${route}/`))) return <>{children}</>;
-  return <NavigationFeedbackProvider><WorkspaceShell staff={staff} newOrders={newOrders} initialCollapsed={initialCollapsed}>{children}</WorkspaceShell></NavigationFeedbackProvider>;
+  return <NavigationFeedbackProvider><WorkspaceShell staff={staff} newOrders={newOrders} openIssues={openIssues} initialCollapsed={initialCollapsed}>{children}</WorkspaceShell></NavigationFeedbackProvider>;
 }
-function WorkspaceShell({ children, staff, newOrders, initialCollapsed }: { children: ReactNode; staff?: ShellStaff | null; newOrders: number; initialCollapsed: boolean }) {
+function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollapsed }: { children: ReactNode; staff?: ShellStaff | null; newOrders: number; openIssues: number; initialCollapsed: boolean }) {
   const navigation = useNavigationFeedback();
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(initialCollapsed);
@@ -70,8 +71,8 @@ function WorkspaceShell({ children, staff, newOrders, initialCollapsed }: { chil
   const sections = useMemo(() => [
     {label:"Operations",items:OPERATIONS.filter(item => item.href !== "/admin")},
     {label:"Management",items:MANAGEMENT},
-  ].map(section => ({...section,items:section.items.filter(item => !item.capability || can(role,item.capability)).map(item => ({...item,count:item.href === "/admin/orders" ? newOrders : undefined}))})).filter(section => section.items.length), [role,newOrders]);
-  const mobile = [...allowed(OPERATIONS).filter(item => !["/admin/inventory", "/admin/more/analytics"].includes(item.href)), {href:"/admin/more",label:"More",icon:"menu" as const}];
+  ].map(section => ({...section,items:section.items.filter(item => !item.capability || can(role,item.capability)).map(item => ({...item,count:item.href === "/admin/orders" ? newOrders : item.href === "/admin/order-issues" ? openIssues : undefined}))})).filter(section => section.items.length), [role,newOrders,openIssues]);
+  const mobile = [...allowed(OPERATIONS).filter(item => !["/admin/order-issues", "/admin/inventory", "/admin/more/analytics"].includes(item.href)), {href:"/admin/more",label:"More",icon:"menu" as const}];
   const title = [...OPERATIONS, ...MANAGEMENT].filter(item => isActive(pathname, item.href)).at(-1)?.label ?? "More";
   const toggleSidebar = () => {
     const next = !collapsed;
@@ -89,7 +90,7 @@ function WorkspaceShell({ children, staff, newOrders, initialCollapsed }: { chil
       </div>
       <nav id="admin-sidebar-navigation" aria-label="Admin navigation" className="admin-sidebar-nav">
         <div className="admin-expanded-navigation">{overview}<BranchedMenu sections={sections} pathname={pathname}/></div>
-        <div className="admin-rail-navigation">{[...allowed(OPERATIONS),...allowed(MANAGEMENT)].map(item => <Link key={item.href} href={item.href} className="admin-rail-link" aria-label={item.label} title={item.label} aria-current={isActive(pathname,item.href)?"page":undefined}><Icon name={item.icon}/>{item.href === "/admin/orders" && newOrders > 0 && <b className="admin-rail-count">{newOrders > 99 ? "99+" : newOrders}</b>}</Link>)}</div>
+        <div className="admin-rail-navigation">{[...allowed(OPERATIONS),...allowed(MANAGEMENT)].map(item => <Link key={item.href} href={item.href} className="admin-rail-link" aria-label={item.label} title={item.label} aria-current={isActive(pathname,item.href)?"page":undefined}><Icon name={item.icon}/>{item.href === "/admin/order-issues" && openIssues > 0 && <b className="admin-rail-count">{openIssues > 99 ? "99+" : openIssues}</b>}{item.href === "/admin/orders" && newOrders > 0 && <b className="admin-rail-count">{newOrders > 99 ? "99+" : newOrders}</b>}</Link>)}</div>
       </nav>
       {staff && <div className="admin-staff"><Link href="/admin/more" className="admin-staff-profile" title={`${staff.name} · ${ROLE_LABELS[staff.role]}`} aria-label={`${initialsOf(staff.name)} ${staff.name} ${ROLE_LABELS[staff.role]} account`}><span className="admin-avatar">{initialsOf(staff.name)}</span>{" "}<span className="admin-staff-details"><strong>{staff.name}</strong>{" "}<small>{ROLE_LABELS[staff.role]}</small></span></Link><form action={signOutAction}><SignOutButton/></form></div>}
     </aside>

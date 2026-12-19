@@ -19,6 +19,7 @@ import { contactWhatsAppHref } from "@/lib/contact-links";
  */
 
 const FALLBACK: Contact = {
+  socials: {},
   whatsappNumber: site.whatsappNumber,
   phone: site.phone,
   email: site.email,
