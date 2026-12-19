@@ -57,7 +57,7 @@
 | Package | Owner's words | Worker | Status |
 |---|---|---|---|
 | OWNER-R2-A | "revert these sections to what it was before, the curated shelf, just update it so that it has a nice proper scroll bar" — Featured products shelf and Surfex back to the pre-audit versions (undo items 26 and 27); shelf gets a nicely designed visible scrollbar; keep item 3 (no lift), 28, 29, 30 and Title Case text | SEO Researcher | sent |
-| OWNER-R2-B | "what if it was full screen and the text would sit on the left with the mockups on the right and it switches. use a better colour scheme please that matches the theme" — Shop by need as a full-screen scroll-switching showcase, navy/blue theme palette | QA | sent |
+| OWNER-R2-B | "what if it was full screen and the text would sit on the left with the mockups on the right and it switches. use a better colour scheme please that matches the theme" — Shop by need as a full-screen scroll-switching showcase, navy/blue theme palette | QA | ✅ merged (`c821c21`) — full-screen blue scenes, text left / mockup right, phone stacked; Lead viewed 1440 + 390 SW; confirm real header in final check |
 
 | OWNER-R2-C | "please remove the why jojo section, we dont need it" — remove Why Jojo section, its copy and its admin Website switch (DB column and draft key untouched) | SEO Researcher (after R2-A) | queued |
 
