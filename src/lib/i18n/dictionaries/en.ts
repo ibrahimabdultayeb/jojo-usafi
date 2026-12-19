@@ -459,6 +459,7 @@ export const en = {
     brand: "Brand",
     originalPrice: "Original price",
     quantity: "Quantity",
+    onlyLeft: "Only {count} left",
     chooseSize: "Choose a size",
     itemCode: "Item code",
     packSize: "Pack size",

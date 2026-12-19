@@ -468,6 +468,7 @@ export const sw: Dictionary = {
     brand: "Chapa",
     originalPrice: "Bei ya awali",
     quantity: "Idadi",
+    onlyLeft: "Zimebaki {count} tu",
     chooseSize: "Chagua ukubwa",
     itemCode: "Namba ya bidhaa",
     packSize: "Ukubwa",

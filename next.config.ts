@@ -118,6 +118,16 @@ const nextConfig: NextConfig = {
     // Keep hosting cost/quota unchanged until the Owner approves optimization,
     // including local showroom assets. Opt in with NEXT_IMAGE_OPTIMIZATION=on.
     unoptimized: process.env.NEXT_IMAGE_OPTIMIZATION !== "on",
+    // AVIF first, WebP as the fallback. Product photos ask for quality 85 (the
+    // default 75 visibly smears the printed label text on a white pack), so the
+    // optimiser must be told 85 is allowed. Widths are the ones real screens need:
+    // a card is ~195-280 CSS px (x2-x3 DPR) and the product page image ~560 CSS px
+    // (x2 = 1120). Sources are at most 1024px, so nothing is ever upscaled.
+    formats: ["image/avif", "image/webp"],
+    qualities: [75, 80, 85, 90],
+    deviceSizes: [390, 480, 640, 768, 828, 1080, 1200, 1440, 1920],
+    imageSizes: [96, 128, 192, 256, 384],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: process.env.NEXT_IMAGE_OPTIMIZATION === "on" && process.env.NEXT_PUBLIC_SUPABASE_URL
       ? [new URL("/storage/v1/object/public/**", process.env.NEXT_PUBLIC_SUPABASE_URL)]
       : [],
