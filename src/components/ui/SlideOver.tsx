@@ -73,7 +73,9 @@ export function SlideOver({ open, onClose, label, closeLabel, restoreLanguage = 
     let second = 0;
     let timeout: ReturnType<typeof setTimeout> | undefined;
     if (open) {
-      setMounted(true);
+      // Only animated panels need to survive the close. A restored language
+      // menu must not mount a second focus trap as its return flag clears.
+      setMounted(!reduced);
       if (reduced) setEntered(true);
       else first = requestAnimationFrame(() => {
         second = requestAnimationFrame(() => setEntered(true));

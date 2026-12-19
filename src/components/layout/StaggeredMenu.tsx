@@ -83,20 +83,20 @@ export function StaggeredMenu({ open, onClose, categoryOrder, logo, restoreLangu
         </ul>
 
         <div className="mt-5 rounded-2xl bg-[#edf4ff] px-3 py-3 sm:px-4">
-        <p data-drawer-item className="mb-1 px-1 text-[11px] font-black tracking-widest text-brand-700 uppercase">
-          {t.header.shopByCategory}
-        </p>
-        <AnimatedList as="ul" stationary navigation fade="self" className="grid max-h-[36dvh] grid-cols-2 gap-x-1 sm:gap-x-3 overflow-x-hidden overflow-y-auto py-1">
-          {orderCategories(links, link => link.key, categoryOrder).map(item => (
-            <li key={item.key} className="min-w-0 [overflow-wrap:anywhere]">
-              <Link href={path("/shop") + "?" + item.query} onClick={onClose}
-                className="group rounded-lg px-1 focus-visible:-outline-offset-2 flex min-h-11 items-center gap-2 text-sm font-bold text-slate-800">
-                <ArrowSwap size={16} className="text-[#2b5fae]" />
-                <span className="underline-offset-4 group-hover:underline group-focus-visible:underline">{item.label}</span>
-              </Link>
-            </li>
-          ))}
-        </AnimatedList>
+          <p data-drawer-item className="mb-1 px-1 text-[11px] font-black tracking-widest text-brand-700 uppercase">
+            {t.header.shopByCategory}
+          </p>
+          <AnimatedList as="ul" stationary navigation fade="self" className="grid max-h-[36dvh] grid-cols-2 gap-x-1 sm:gap-x-3 overflow-x-hidden overflow-y-auto py-1">
+            {orderCategories(links, link => link.key, categoryOrder).map(item => (
+              <li key={item.key} className="min-w-0 [overflow-wrap:anywhere]">
+                <Link href={path("/shop") + "?" + item.query} onClick={onClose}
+                  className="group rounded-lg px-1 focus-visible:-outline-offset-2 flex min-h-11 items-center gap-2 text-sm font-bold text-slate-800">
+                  <ArrowSwap size={16} className="text-[#2b5fae]" />
+                  <span className="underline-offset-4 group-hover:underline group-focus-visible:underline">{item.label}</span>
+                </Link>
+              </li>
+            ))}
+          </AnimatedList>
         </div>
 
         <div data-drawer-item className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#234f94] px-4 py-3">
