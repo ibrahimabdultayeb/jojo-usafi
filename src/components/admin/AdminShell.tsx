@@ -85,8 +85,8 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
     <a className="admin-skip" href="#admin-content">Skip to content</a>
     <aside className="admin-sidebar" aria-label="Workspace sidebar">
       <div className="admin-sidebar-top">
-        <Link href="/admin" className="admin-brand" aria-label="Jojo Usafi Staff workspace"><Image src="/showroom/jojo-usafi.webp" alt="" width={40} height={40}/><span><strong>JOJO <b>USAFI</b></strong>{" "}<small>STAFF WORKSPACE</small></span></Link>
         <button type="button" className="admin-sidebar-toggle" onClick={toggleSidebar} aria-expanded={!collapsed} aria-controls="admin-sidebar-navigation" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"}><Icon name={collapsed ? "panelExpand" : "panelCollapse"}/></button>
+        <Link href="/admin" className="admin-brand" aria-label="Jojo Usafi Staff workspace"><Image src="/showroom/jojo-usafi.webp" alt="" width={40} height={40}/><span><strong>JOJO <b>USAFI</b></strong>{" "}<small>STAFF WORKSPACE</small></span></Link>
       </div>
       <nav id="admin-sidebar-navigation" aria-label="Admin navigation" className="admin-sidebar-nav">
         <div className="admin-expanded-navigation">{overview}<BranchedMenu sections={sections} pathname={pathname}/></div>
