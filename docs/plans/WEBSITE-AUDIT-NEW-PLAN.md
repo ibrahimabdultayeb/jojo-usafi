@@ -13,9 +13,9 @@
 | SF-SHOP — product cards, scroll return, buttons, category loading, breadcrumbs | 3, 17, 18, 20, 21 | Accessibility & Performance | ✅ merged (`ef3c326`); homepage-shelf part of item 3 queued to SF-HOME-A |
 | SF-LABELS — Title Case labels across the website (EN + SW), incl. category titles | 6, 11 | Content & Localisation | sent |
 | SF-ASSETS — new Multix hero cutout; five Shop-by-need pictures | 22, 25 (pictures) | Backend | ✅ merged (`6ca0a00`) |
-| SF-HOME-A — featured products, Surfex video, remove Three moments, ordering progress, remove ordering text | 26, 27, 28, 29, 30 | SEO Researcher | sent |
+| SF-HOME-A — featured products, Surfex video, remove Three moments, ordering progress, remove ordering text | 26, 27, 28, 29, 30 | SEO Researcher | built ✅ (5 commits); queued: (1) item 3 shelf hover + merge main, (2) item 27 on phones/tablets/short laptops (Lead review: was large screens only) |
 | SF-HOME-B — Shop-by-need colours and scroll-driven tilt carousel | 24, 25 | QA | ✅ merged (`c132273`): SF-ASSETS pictures + palette, contrast 12.9–14.0:1 |
-| SF-HERO — hero product buttons (needs SF-NAV arrow) | 23 (+ item 11 browser check) | Frontend | built ✅ (`6a3d067`); reconciling a test-file conflict before merge |
+| SF-HERO — hero product buttons | 23 (+ item 11 browser check) | Frontend | ✅ merged (`6e7449b`) |
 | SF-VERIFY — independent check of all 30 items on the combined build | 1–30 | to assign after merges | waiting |
 
 ## Item tracker
@@ -44,14 +44,14 @@
 | 20 | Category filter: loader inside clicked button | SF-SHOP | ✅ merged | ✅ two bilingual passes | | |
 | 21 | Breadcrumbs: larger, links, subtle hover | SF-SHOP | ✅ merged | ✅ two bilingual passes | | |
 | 22 | Hero: new Multix can | SF-ASSETS | ✅ merged (approved Lemon Fresh v5 cutout) | ✅ repeat checks | | |
-| 23 | Hero: circular buttons that grow to "View Product" | SF-HERO | | | | |
+| 23 | Hero: circular buttons that grow to "View Product" | SF-HERO | ✅ merged | ✅ two passes + post-merge recheck EN/SW; Lead viewed hover frame | | |
 | 24 | Shop by need: better colour scheme | SF-HOME-B | ✅ merged (blue, yellow, lavender, mint, pink) | ✅ two bilingual passes | | |
 | 25 | Shop by need: five pictured cards, scroll-driven tilt carousel | SF-HOME-B + SF-ASSETS | ✅ merged (pictures + scroll-driven tilt, arrows, bars) | ✅ two bilingual passes; Lead viewed tilt frames | | |
-| 26 | Featured products: pinned horizontal scroll | SF-HOME-A | | | | |
-| 27 | Surfex: bigger video, expand, centred text, hold | SF-HOME-A | | | | |
-| 28 | Remove "Three moments from an order" | SF-HOME-A | | | | |
-| 29 | Ordering progress: start visible, finish earlier | SF-HOME-A | | | | |
-| 30 | Remove "No account or card details needed…" | SF-HOME-A | | | | |
+| 26 | Featured products: pinned horizontal scroll | SF-HOME-A | ✅ built (merge pending) | ✅ recheck PASS | | |
+| 27 | Surfex: bigger video, expand, centred text, hold | SF-HOME-A | ⚠️ built for large screens only — rework queued | | | |
+| 28 | Remove "Three moments from an order" | SF-HOME-A | ✅ built (merge pending) | ✅ recheck PASS | | |
+| 29 | Ordering progress: start visible, finish earlier | SF-HOME-A | ✅ built (merge pending) | ✅ recheck PASS | | |
+| 30 | Remove "No account or card details needed…" | SF-HOME-A | ✅ built (merge pending) | ✅ recheck PASS | | |
 
 ## Notes and decisions
 - **Title Case rule** (items 6, 11): the same rule as the admin (`src/lib/admin/page-title.ts`) — capitalise every word of a label in English and Kiswahili; keep units, acronyms and brand casing (5L, TSh, EcoPlus). Sentences, help text, messages and product content stay sentence case.

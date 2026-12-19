@@ -1,0 +1,144 @@
+﻿before-en-390 menu Laundry Care, Kitchen, Washroom, Housekeeping, Personal Care, Vehicle Care
+before-en-768 menu Laundry Care, Kitchen, Washroom, Housekeeping, Personal Care, Vehicle Care
+before-en-1440 menu Laundry Care, Kitchen, Washroom, Housekeeping, Personal Care, Vehicle Care
+before-en-1920 menu Laundry Care, Kitchen, Washroom, Housekeeping, Personal Care, Vehicle Care
+before-en-768 products [[302,855,118,189],[514,920,67,155],[180,989,49,115]]
+before-en-1920 products [[1105,355,226,361],[1510,480,128,297],[870,611,93,220]]
+before-en-768 multix rest 34,30,15,15
+before-en-1920 multix rest 34,30,15,15
+before-en-390 products [[147,791,65,103],[263,826,37,85],[80,864,27,63]]
+before-en-390 multix rest 30,24,15,12
+before-en-1440 products [[843,321,193,310],[1190,428,110,255],[642,541,80,189]]
+before-en-1440 multix rest 34,30,15,15
+before-en-768 ozone rest 34,30,15,15
+before-en-1920 ozone rest 34,30,15,15
+before-en-390 ozone rest 30,24,15,12
+before-en-1440 ozone rest 34,30,15,15
+before-en-768 softi rest 34,30,15,15
+before-en-1920 softi rest 34,30,15,15
+before-en-390 softi rest 30,24,15,12
+before-en-1920 PASS
+before-en-768 PASS
+before-en-1440 softi rest 34,30,15,15
+before-en-390 PASS
+before-en-1440 PASS
+before-sw-390 menu Kufulia, Jikoni, Bafuni, Usafi Wa Nyumba, Kujitunza, Usafi Wa Magari
+before-sw-1440 menu Kufulia, Jikoni, Bafuni, Usafi Wa Nyumba, Kujitunza, Usafi Wa Magari
+before-sw-768 menu Kufulia, Jikoni, Bafuni, Usafi Wa Nyumba, Kujitunza, Usafi Wa Magari
+before-sw-1920 menu Kufulia, Jikoni, Bafuni, Usafi Wa Nyumba, Kujitunza, Usafi Wa Magari
+before-sw-768 products [[302,855,118,189],[514,920,67,155],[180,989,49,115]]
+before-sw-768 multix rest 34,30,15,15
+before-sw-1920 products [[1105,355,226,361],[1510,480,128,297],[870,611,93,220]]
+before-sw-1920 multix rest 34,30,15,15
+before-sw-390 products [[147,791,65,103],[263,826,37,85],[80,864,27,63]]
+before-sw-390 multix rest 30,24,15,12
+before-sw-1440 products [[843,321,193,310],[1190,428,110,255],[642,541,80,189]]
+before-sw-1440 multix rest 34,30,15,15
+before-sw-768 ozone rest 34,30,15,15
+before-sw-1920 ozone rest 34,30,15,15
+before-sw-390 ozone rest 30,24,15,12
+before-sw-768 softi rest 34,30,15,15
+before-sw-1440 ozone rest 34,30,15,15
+before-sw-1920 softi rest 34,30,15,15
+before-sw-768 PASS
+before-sw-1920 PASS
+before-sw-390 softi rest 30,24,15,12
+before-sw-1440 softi rest 34,30,15,15
+before-sw-390 PASS
+before-sw-1440 PASS
+after-en-1440 menu Laundry Care, Kitchen, Washroom, Housekeeping, Personal Care, Vehicle Care
+after-en-390 menu Laundry Care, Kitchen, Washroom, Housekeeping, Personal Care, Vehicle Care
+after-en-768 menu Laundry Care, Kitchen, Washroom, Housekeeping, Personal Care, Vehicle Care
+after-en-1920 menu Laundry Care, Kitchen, Washroom, Housekeeping, Personal Care, Vehicle Care
+after-en-768 products [[302,855,118,189],[514,920,67,155],[180,989,49,115]]
+after-en-1920 products [[1105,355,226,361],[1510,480,128,297],[870,611,93,220]]
+after-en-1440 products [[843,321,193,310],[1190,428,110,255],[642,541,80,189]]
+after-en-390 products [[147,791,65,103],[263,826,37,85],[80,864,27,63]]
+after-en-768 PASS
+after-en-1920 PASS
+after-en-390 PASS
+after-en-1440 PASS
+after-sw-390 menu Kufulia, Jikoni, Bafuni, Usafi Wa Nyumba, Kujitunza, Usafi Wa Magari
+after-sw-768 menu Kufulia, Jikoni, Bafuni, Usafi Wa Nyumba, Kujitunza, Usafi Wa Magari
+after-sw-1440 menu Kufulia, Jikoni, Bafuni, Usafi Wa Nyumba, Kujitunza, Usafi Wa Magari
+after-sw-1920 menu Kufulia, Jikoni, Bafuni, Usafi Wa Nyumba, Kujitunza, Usafi Wa Magari
+after-sw-768 products [[302,855,118,189],[514,920,67,155],[180,989,49,115]]
+after-sw-1920 products [[1105,355,226,361],[1510,480,128,297],[870,611,93,220]]
+after-sw-390 products [[147,791,65,103],[263,826,37,85],[80,864,27,63]]
+after-sw-1440 products [[843,321,193,310],[1190,428,110,255],[642,541,80,189]]
+after-sw-768 PASS
+after-sw-1920 PASS
+after-sw-390 PASS
+after-sw-1440 PASS
+after en 768 tap multix /product/multix-multipurpose-detergent-lemon-fresh-5lt
+after en 390 tap multix /product/multix-multipurpose-detergent-lemon-fresh-5lt
+after en 1440 tap multix /product/multix-multipurpose-detergent-lemon-fresh-5lt
+after en 1920 tap multix /product/multix-multipurpose-detergent-lemon-fresh-5lt
+after en 768 tap ozone /product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml
+after en 1920 tap ozone /product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml
+after en 1440 tap ozone /product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml
+after en 390 tap ozone /product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml
+after en 768 tap softi /product/softi-handwash-aloevera-500ml
+after en 1920 tap softi /product/softi-handwash-aloevera-500ml
+after en 390 tap softi /product/softi-handwash-aloevera-500ml
+after en 1440 tap softi /product/softi-handwash-aloevera-500ml
+after sw 390 tap multix /sw/product/multix-multipurpose-detergent-lemon-fresh-5lt
+after sw 768 tap multix /sw/product/multix-multipurpose-detergent-lemon-fresh-5lt
+after sw 1440 tap multix /sw/product/multix-multipurpose-detergent-lemon-fresh-5lt
+after sw 1920 tap multix /sw/product/multix-multipurpose-detergent-lemon-fresh-5lt
+after sw 390 tap ozone /sw/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml
+after sw 768 tap ozone /sw/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml
+after sw 1440 tap ozone /sw/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml
+after sw 1920 tap ozone /sw/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml
+after sw 390 tap softi /sw/product/softi-handwash-aloevera-500ml
+after sw 768 tap softi /sw/product/softi-handwash-aloevera-500ml
+after sw 1440 tap softi /sw/product/softi-handwash-aloevera-500ml
+after sw 1920 tap softi /sw/product/softi-handwash-aloevera-500ml
+recheck-en-768 menu Laundry Care, Kitchen, Washroom, Housekeeping, Personal Care, Vehicle Care
+recheck-en-390 menu Laundry Care, Kitchen, Washroom, Housekeeping, Personal Care, Vehicle Care
+recheck-en-1920 menu Laundry Care, Kitchen, Washroom, Housekeeping, Personal Care, Vehicle Care
+recheck-en-1440 menu Laundry Care, Kitchen, Washroom, Housekeeping, Personal Care, Vehicle Care
+recheck-en-768 products [[302,855,118,189],[514,920,67,155],[180,989,49,115]]
+recheck-en-1920 products [[1105,355,226,361],[1510,480,128,297],[870,611,93,220]]
+recheck-en-390 products [[147,791,65,103],[263,826,37,85],[80,864,27,63]]
+recheck-en-1440 products [[843,321,193,310],[1190,428,110,255],[642,541,80,189]]
+recheck-en-768 PASS
+recheck-en-390 PASS
+recheck-en-1920 PASS
+recheck-en-1440 PASS
+recheck-sw-768 menu Kufulia, Jikoni, Bafuni, Usafi Wa Nyumba, Kujitunza, Usafi Wa Magari
+recheck-sw-390 menu Kufulia, Jikoni, Bafuni, Usafi Wa Nyumba, Kujitunza, Usafi Wa Magari
+recheck-sw-1440 menu Kufulia, Jikoni, Bafuni, Usafi Wa Nyumba, Kujitunza, Usafi Wa Magari
+recheck-sw-1920 menu Kufulia, Jikoni, Bafuni, Usafi Wa Nyumba, Kujitunza, Usafi Wa Magari
+recheck-sw-390 products [[147,791,65,103],[263,826,37,85],[80,864,27,63]]
+recheck-sw-768 products [[302,855,118,189],[514,920,67,155],[180,989,49,115]]
+recheck-sw-1440 products [[843,321,193,310],[1190,428,110,255],[642,541,80,189]]
+recheck-sw-1920 products [[1105,355,226,361],[1510,480,128,297],[870,611,93,220]]
+recheck-sw-1920 PASS
+recheck-sw-390 PASS
+recheck-sw-768 PASS
+recheck-sw-1440 PASS
+recheck en 768 tap multix /product/multix-multipurpose-detergent-lemon-fresh-5lt
+recheck en 1920 tap multix /product/multix-multipurpose-detergent-lemon-fresh-5lt
+recheck en 390 tap multix /product/multix-multipurpose-detergent-lemon-fresh-5lt
+recheck en 1440 tap multix /product/multix-multipurpose-detergent-lemon-fresh-5lt
+recheck en 768 tap ozone /product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml
+recheck en 390 tap ozone /product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml
+recheck en 1440 tap ozone /product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml
+recheck en 1920 tap ozone /product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml
+recheck en 768 tap softi /product/softi-handwash-aloevera-500ml
+recheck en 390 tap softi /product/softi-handwash-aloevera-500ml
+recheck en 1440 tap softi /product/softi-handwash-aloevera-500ml
+recheck en 1920 tap softi /product/softi-handwash-aloevera-500ml
+recheck sw 1440 tap multix /sw/product/multix-multipurpose-detergent-lemon-fresh-5lt
+recheck sw 390 tap multix /sw/product/multix-multipurpose-detergent-lemon-fresh-5lt
+recheck sw 768 tap multix /sw/product/multix-multipurpose-detergent-lemon-fresh-5lt
+recheck sw 1920 tap multix /sw/product/multix-multipurpose-detergent-lemon-fresh-5lt
+recheck sw 390 tap ozone /sw/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml
+recheck sw 1440 tap ozone /sw/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml
+recheck sw 768 tap ozone /sw/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml
+recheck sw 1920 tap ozone /sw/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml
+recheck sw 390 tap softi /sw/product/softi-handwash-aloevera-500ml
+recheck sw 1440 tap softi /sw/product/softi-handwash-aloevera-500ml
+recheck sw 768 tap softi /sw/product/softi-handwash-aloevera-500ml
+recheck sw 1920 tap softi /sw/product/softi-handwash-aloevera-500ml
