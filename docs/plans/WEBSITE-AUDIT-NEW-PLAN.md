@@ -2,7 +2,7 @@
 
 *Lead, 19 December 2026. Source (read-only): `Jojo Usafi User Website Audit — New.txt`. Every item is checked by the worker that builds it, rechecked by the worker after finishing, verified again in a separate QA pass on the combined build, and finally rechecked by the Lead.*
 
-**Release rule:** prepare and test locally. Nothing is pushed or deployed until the Owner approves. The admin design restore (ADMIN-DESIGN-RESTORE) is also waiting for approval in the same local copy.
+**Release:** the Owner said "go live" with 28/30 independently passed. LIVE on 19 Dec via `dpl_Dpo8mgEKZy2vqop3CWn2Y2aArJAF` (commit `96c16d4`), straight to production. Smoke-checked: 10 routes/assets 200; homepage shows Title Case need cards and the new pictures; Three Moments and the ordering sentence are gone in EN and SW. Remaining: item 27 reduced-motion expand and item 29 start offset — fix running, then independent recheck, then a small follow-up release.
 
 ## Work packages
 
