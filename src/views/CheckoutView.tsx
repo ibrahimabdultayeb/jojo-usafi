@@ -423,7 +423,8 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                     <span className="text-xs max-lg:text-sm font-semibold text-slate-600">{t.checkout.optional}</span>
                   </p>
                   <TimeWheel label={t.checkout.preferredTime} empty={t.checkout.noPreference}
-                    value={time} onChange={setTime} disabled={placingOrder || notesTooLong} />
+                    value={time} onChange={setTime} disabled={placingOrder || notesTooLong}
+                    earlier={t.checkout.timeEarlier} later={t.checkout.timeLater} />
                   {notesTooLong && <p className="mt-2 text-sm text-slate-700">{t.checkout.shortenNotes}</p>}
                 </div>
               </div>

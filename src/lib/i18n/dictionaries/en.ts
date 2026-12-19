@@ -724,6 +724,8 @@ export const en = {
     notes: "Delivery Notes",
     preferredTime: "Preferred Delivery Time",
     noPreference: "No Preference",
+    timeEarlier: "Earlier Time",
+    timeLater: "Later Time",
     shortenNotes: "Shorten your notes to choose a time.",
     notesPlaceholder: "Gate colour, floor, best time to call",
     payment: "How Would You Like To Pay?",
