@@ -1,4 +1,3 @@
-import Link from "@/components/ui/LoadingLink";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { coverage, journeyHref, rate, salesFor, type Traffic, type Coverage } from "@/lib/admin/journey";
 import type { OverviewRange } from "@/lib/admin/dashboard-range";
@@ -49,9 +48,9 @@ export function JourneyTotals({ range, locale, report, role, retry, detail = fal
   function tile(label: string, value: string, before: string, href: string, traffic = false, note?: string) {
     const observed = !traffic || current.observed;
     return <DashboardCard title={label} className={css.tile}>
-      <Link prefetch={false} className={observed ? css.value : css.untracked} href={href}>
+      <a className={observed ? css.value : css.untracked} href={href}>
         {observed ? value : t[current.state]}
-      </Link>
+      </a>
       {observed && note && <span>{note}</span>}
       {range.compare && <small>{t.prior} · {traffic && !prior.observed ? t[prior.state]
         : before + (traffic && prior.state === "partial" ? " · "+t.partial : "")}</small>}

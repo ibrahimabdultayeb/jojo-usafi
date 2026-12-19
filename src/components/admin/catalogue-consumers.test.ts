@@ -32,12 +32,14 @@ const products = load("src/app/(admin)/admin/products/page.tsx", {
   "@/components/admin/CatalogueStates": { CatalogueForbidden: "aside" },
   "@/components/admin/products/ProductsBrowser": { ProductsBrowser: "article" },
 });
+const traffic = vi.fn();
 const summary = vi.fn();
 const days = vi.fn();
 const completions = vi.fn();
 const staff = vi.fn();
 const overview = load("src/app/(admin)/admin/page.tsx", {
   "next/navigation": { redirect: () => { throw Error("Sign in"); } },
+  "@/lib/admin/analytics": { getAnalyticsOverview: traffic },
   "@/lib/admin/dashboard": {
     getDashboardSummary: summary, getDashboardTimeseries: days, getDashboardCompletions: completions,
   },
@@ -66,7 +68,7 @@ it("rejects a suspicious catalogue read and accepts verified empty stock", async
 it("uses one period across the dashboard and no longer reads the full catalogue", async () => {
   await overview();
   expect(summary).toHaveBeenCalledOnce();
-  for (const read of [days, completions]) expect(read).toHaveBeenCalledWith(summary.mock.calls[0][0]);
+  for (const read of [days, traffic]) expect(read).toHaveBeenCalledWith(summary.mock.calls[0][0]);
   expect(catalogue).not.toHaveBeenCalled();
 });
 
@@ -83,6 +85,7 @@ it("does not request average order data for order staff", async () => {
   staff.mockResolvedValue({ role: "order_staff" });
   await overview();
   expect(completions).not.toHaveBeenCalled();
+  expect(traffic).toHaveBeenCalledWith(summary.mock.calls[0][0]);
   expect(days).toHaveBeenCalledTimes(2);
   expect(summary).toHaveBeenCalledOnce();
 });
@@ -96,7 +99,7 @@ it("does not fetch a previous series when comparison is off", async () => {
 it("checks staff access before requesting any dashboard data", async () => {
   staff.mockResolvedValue(null);
   await expect(overview()).rejects.toThrow("Sign in");
-  for (const read of [summary, days, completions]) expect(read).not.toHaveBeenCalled();
+  for (const read of [summary, days, completions, traffic]) expect(read).not.toHaveBeenCalled();
 });
 
 it("omits cost controls without finance access and never leaks raw costs to the list", async () => {

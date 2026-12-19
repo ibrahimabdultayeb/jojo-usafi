@@ -1,3 +1,5 @@
+import NextLink from "next/link";
+import { journeyPath } from "@/lib/admin/journey";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import Link from "@/components/ui/LoadingLink";
 import { AdminPage } from "@/components/admin/AdminShell";
@@ -49,7 +51,7 @@ export default async function AdminReportsPage() {
   return (
     <AdminPage
       title="Reports"
-      action={<Link className="admin-back" href="/admin/more/analytics/website-journey">Website Journey →</Link>}
+      action={<NextLink className="admin-back" href={journeyPath}>Website Journey →</NextLink>}
       subtitle="Everything here counts completed orders only — money the shop actually took."
       back={{ href: "/admin/more", label: "More" }}
     >

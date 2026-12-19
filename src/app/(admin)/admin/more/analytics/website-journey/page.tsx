@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
-import Link from "@/components/ui/LoadingLink";
 import { currentStaff } from "@/lib/admin/authorize";
 import { can } from "@/lib/admin/permissions";
 import { getServerSupabase } from "@/lib/supabase/server";
@@ -73,7 +72,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
     return <ol>{rows.map(({label,value,href},index)=>{
       const line = <><span>{label}</span><b>{count(value)}</b>
         <i aria-hidden="true" style={{"--size":(100*value/max)+"%"} as CSSProperties}/></>;
-      return <li key={index}>{href ? <Link prefetch={false} className={css.row} href={href}>{line}</Link>
+      return <li key={index}>{href ? <a className={css.row} href={href}>{line}</a>
         : <div className={css.row}>{line}</div>}</li>;
     })}</ol>;
   }
@@ -105,7 +104,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
   const dates = new URLSearchParams(overviewHref(range,locale).split("?")[1]);
   return <div lang={locale} className={styles.dashboard}>
     <header className={styles.header}>
-      <div><Link className="admin-back" href={overviewHref(range,locale)}>← {t.overview}</Link>
+      <div><a className="admin-back" href={overviewHref(range,locale)}>← {t.overview}</a>
         <h1>{t.title}</h1></div>
       <RangePicker range={range} locale={locale} labels={copy.ranges} filters={filters}/>
     </header>
@@ -117,7 +116,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
         {select("source",sources.map(slug=>({slug,name:t[slug]})))}
         {select("device",devices.map(slug=>({slug,name:t[slug]})))}
         <button type="submit">{copy.ranges.apply}</button>
-        <Link href={journeyHref(range,locale)}>{t.reset}</Link>
+        <a href={journeyHref(range,locale)}>{t.reset}</a>
       </form>
       {(!categories || !zones) && retry}
       {(filters.zone || attributed) && <p>{t.linked}</p>}

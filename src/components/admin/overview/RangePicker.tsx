@@ -31,7 +31,8 @@ export function RangePicker({ range, locale, filters, labels: t }: {
   function navigate(changes: Partial<OverviewRange>) {
     if (editing) close();
     const next = { ...range, ...changes };
-    startTransition(() => router.push(filters ? journeyHref(next,locale,filters) : overviewHref(next,locale), { scroll: false }));
+    if (filters) window.location.assign(journeyHref(next,locale,filters));
+    else startTransition(() => router.push(overviewHref(next,locale), { scroll: false }));
   }
 
   function select(preset: OverviewRange["preset"]) {

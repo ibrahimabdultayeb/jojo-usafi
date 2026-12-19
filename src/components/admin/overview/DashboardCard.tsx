@@ -49,7 +49,7 @@ export function DeltaChip({ href, value, previous, money, t }: {
   value: number; previous: number | null | undefined; money: boolean; t: Copy;
 }) {
   if (previous == null || !Number.isFinite(previous)) return <span className={styles.delta}>{t.noComparison}</span>;
-  const delta = deltaPercent(value, previous);
+  const delta = value === previous ? 0 : deltaPercent(value, previous);
   const direction = value > previous ? "up" : value < previous ? "down" : "flat";
   const before = money ? formatTsh(previous) : previous.toLocaleString("en-TZ");
   const change = formatDelta(delta, t.noBase);
