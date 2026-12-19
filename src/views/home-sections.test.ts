@@ -222,6 +222,8 @@ describe.each(["en", "sw"] as const)("footer labels and Owner ordering %s", loca
       "@/lib/site-logo": { getSiteLogo: async () => null },
       "./SocialLinks": { SocialLinks: () => null },
       "./ShowroomMotion": { MotionPreference: () => null },
+      "./FooterGroups": { FooterGroups: ({ groups }: { groups: { id: string; title: string; content: React.ReactNode }[] }) =>
+        groups.map(({ id, title, content }) => React.createElement("div", { key: id }, React.createElement("h2", null, title), content)) },
       "@/lib/i18n": { fill, getDictionary, localePath },
       "@/components/home/showroom-copy": { showroomCopy },
       "@/lib/catalogue/collections": { hasKitchenCollection: () => true },

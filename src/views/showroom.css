@@ -827,8 +827,8 @@
   /* Shelf: about 2.3 cards in view; the slim bar below shows progress. */
   .showroom-shelf-rail { gap: 12px; }
   .showroom-shelf-card { flex-basis: calc((100vw - 41px) / 2.3); padding: 12px; border-radius: 16px; }
-  .showroom-shelf-image { height: clamp(104px, 30vw, 150px); }
-  .showroom-shelf-image img { padding: 6px 8px; }
+  .showroom-shelf-image { height: clamp(132px, 40vw, 176px); }
+  .showroom-shelf-image img { padding: 2px 4px; }
   .showroom-shelf-product h3 { font-size: 14px; line-height: 1.25; }
   .showroom-shelf-price { margin-top: 8px; gap: 6px; }
   .showroom-shelf-price strong { font-size: 16px; }
