@@ -1,5 +1,6 @@
 "use client";
 
+import { StarBorder } from "@/components/ui/StarBorder";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 
 
@@ -217,7 +218,7 @@ export function TrackOrderView() {
 function TrackButton({ label, checking }: { label: string; checking: string }) {
   const { pending } = useFormStatus();
   return (
-    <button
+    <StarBorder
       type="submit"
       disabled={pending}
       aria-busy={pending}
@@ -225,6 +226,6 @@ function TrackButton({ label, checking }: { label: string; checking: string }) {
     >
       <PendingContent pending={pending}>{label}<Icon name="arrowRight" className="h-5 w-5" /></PendingContent>
       <span className="sr-only" role="status">{pending ? checking : ""}</span>
-    </button>
+    </StarBorder>
   );
 }

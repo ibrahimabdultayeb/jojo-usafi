@@ -1,5 +1,6 @@
 "use client";
 
+import { StarBorder } from "@/components/ui/StarBorder";
 import { TimeWheel } from "@/components/ui/TimeWheel";
 import { notesWithTimeLimit, splitDeliveryTime, withDeliveryTime } from "@/lib/commerce/delivery-time";
 import { AnimatedList } from "@/components/ui/AnimatedList";
@@ -191,7 +192,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       <Icon name="cart" className="h-12 w-12 text-slate-600" />
       <h1 className="font-display text-3xl font-bold text-slate-900">{t.cart.emptyTitle}</h1>
       <p className="max-w-sm text-slate-600">{t.cart.emptyBody}</p>
-      <Link href={path("/shop")} className="inline-flex min-h-14 items-center rounded-full bg-slate-900 px-7 font-bold text-white">{t.cart.startShopping}</Link>
+      <StarBorder as={Link} href={path("/shop")} className="inline-flex min-h-14 items-center rounded-full bg-slate-900 px-7 font-bold text-white">{t.cart.startShopping}</StarBorder>
     </div>;
   }
 
@@ -668,7 +669,7 @@ function PlaceOrderButton({
 
 
   return (
-    <button
+    <StarBorder
       type="submit"
       disabled={disabled || pending || quoting}
       aria-busy={pending || quoting}
@@ -677,6 +678,6 @@ function PlaceOrderButton({
     >
       <PendingContent pending={pending || quoting}>{total ? fill(label, { total }) : fallback}<Icon name="arrowRight" className="h-5 w-5" /></PendingContent>
       <span className="sr-only" role="status">{pending ? placing : quoting ? checking : ""}</span>
-    </button>
+    </StarBorder>
   );
 }

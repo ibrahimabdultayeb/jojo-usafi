@@ -1,5 +1,6 @@
 "use client";
 
+import { StarBorder } from "@/components/ui/StarBorder";
 import { SectionLoader } from "@/components/ui/Loader";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import Link from "@/components/ui/LoadingLink";
@@ -38,12 +39,12 @@ export function CartView() {
             <p className="font-display text-lg font-bold text-slate-900">{t.cart.emptyTitle}</p>
             <p className="mt-1 text-sm font-medium text-slate-500">{t.cart.emptyBody}</p>
           </div>
-          <Link
+          <StarBorder as={Link}
             href={path("/shop")}
             className="flex min-h-12 items-center rounded-full bg-slate-900 px-6 font-display text-sm font-bold text-white transition-colors hover:bg-brand-600"
           >
             {t.cart.startShopping}
-          </Link>
+          </StarBorder>
         </div>
       ) : (
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-start lg:gap-10">
@@ -152,13 +153,13 @@ export function CartView() {
               </span>
             </div>
 
-            <Link
+            <StarBorder as={Link}
               href={path("/checkout")}
               className="mt-5 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-6 font-display text-base font-bold text-white shadow-lg transition-colors hover:bg-brand-600"
             >
               {t.cart.checkout}
               <Icon name="arrowRight" className="h-5 w-5" />
-            </Link>
+            </StarBorder>
 
             <Link
               href={path("/shop")}

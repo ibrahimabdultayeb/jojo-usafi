@@ -27,6 +27,7 @@ function loadSource(path: string, modules: Record<string, unknown>): Record<stri
 }
 const leaf = (tag: string): Component => function FixtureLeaf({ children, ...props }) { return React.createElement(tag, props, children as React.ReactNode); };
 const common = {
+  "@/components/ui/StarBorder": { StarBorder: ({ as, ...props }: Record<string, unknown>) => React.createElement(as as Component, props) },
   "@/lib/catalogue/category-labels": { categoryLabel },
   "@/lib/catalogue/category-order": { orderCategories },
   react: React,
