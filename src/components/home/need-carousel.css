@@ -183,34 +183,11 @@
 .need-slide[aria-hidden=true] :is(.need-copy, .need-picture),
 .need-slide[aria-hidden=true] .need-card::before { opacity: 0; }
 
-@media (max-width: 899px) {
-  .need-layout { --space: clamp(16px, 3svh, 36px); }
-  .need-card {
-    grid-template-columns: 100%;
-    grid-template-rows: auto 1fr;
-    padding-block: calc(var(--space) + 8px) calc(var(--space) + 54px + var(--dock, 0px));
-  }
-  .need-copy { padding: 0; }
-  .need-heading { margin-bottom: 12px; }
-  .need-category, .need-copy p { font-size: clamp(15px, 2.4vw, 20px); }
-  .need-card h3 { font-size: clamp(32px, min(10vw, 5.8svh), 60px); }
-  .need-cta { margin-top: 14px; padding: 12px 18px; }
-  .need-controls { width: min(420px, calc(100% - var(--edge) - 88px)); }
-  .need-picture .need-motif {
-    inset: -11%;
-    width: 122%;
-    height: 122%;
-    mask-image: radial-gradient(circle closest-side, black 69%, transparent 92%);
-  }
-  .need-picture { width: min(100%, calc(44svh - var(--dock, 0px))); }
-}
-
 /* Leave room for storefront support and the optional cart bar. */
 @media (max-width: 1023px) {
   .jojo-storefront:has([data-qa="mobile-dock"]) .need-layout {
     --dock: calc(81px + env(safe-area-inset-bottom));
   }
-  .need-controls { bottom: calc(var(--space) + var(--dock, 0px)); }
 }
 
 @media (min-height: 680px) and (prefers-reduced-motion: no-preference),
@@ -238,6 +215,8 @@
 
 /* Reserve the copy and navigation first. The remaining grid row sizes the art. */
 @media (max-width: 1023.98px) {
+  /* Offset the following shelf's negative margin so it cannot cover controls. */
+  .showroom-needs:has(+ .showroom-shelf) { margin-bottom: 32px; }
   .need-layout {
     --edge: max(5vw, env(safe-area-inset-left), env(safe-area-inset-right));
     --space: clamp(8px, 2svh, 24px);
