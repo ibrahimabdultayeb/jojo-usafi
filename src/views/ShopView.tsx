@@ -1,5 +1,5 @@
 import { getSiteContent } from "@/lib/site-content";
-import { categoryLabel } from "@/lib/catalogue/category-labels";
+import { categoryBlurb, categoryLabel } from "@/lib/catalogue/category-labels";
 import Link from "@/components/ui/LoadingLink";
 import { Suspense } from "react";
 import { ProductGrid } from "@/components/product/ProductGrid";
@@ -48,7 +48,7 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
 
   const heading = (category ? categoryLabel(category, locale) : undefined) ?? brand?.name ?? (kitchen ? showroomCopy(locale).categories[1][0] : t.shop.allProducts);
   const blurb =
-    category?.blurb ??
+    (category ? categoryBlurb(category, locale) : undefined) ??
     (brand ? fill(t.shop.brandBlurb, { brand: brand.name }) : kitchen ? showroomCopy(locale).categories[1][1] : t.shop.allBlurb);
   const shop = localePath(locale, "/shop");
 

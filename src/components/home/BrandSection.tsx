@@ -1,4 +1,5 @@
 import Link from "@/components/ui/LoadingLink";
+import { brandTaglineLabel } from "@/lib/catalogue/category-labels";
 import { getBrands } from "@/lib/catalogue/queries";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { toneSet } from "@/lib/tones";
@@ -47,7 +48,7 @@ export async function BrandSection({ locale }: { locale: Locale }) {
                       {brand.name}
                     </span>
                     <span className="text-[10px] leading-tight font-semibold text-slate-400">
-                      {brand.tagline}
+                      {brandTaglineLabel(brand.tagline, locale)}
                     </span>
                   </Link>
                 </li>

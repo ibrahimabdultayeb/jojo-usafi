@@ -53,6 +53,49 @@ const sw: typeof en = {
   "vehicle-care": "Usafi wa magari",
 };
 
+/**
+ * One-line category subtitles shown under the shop heading (AUDIT2 item 4).
+ * The Product Master's own English `blurb` stays the fallback for unknown slugs.
+ */
+const blurbEn: typeof en = {
+  "laundry-care": "Liquid detergents and fabric softeners for machine and hand wash.",
+  "washroom-and-surface-care": "Toilet cleaners, tile cleaners and surface care.",
+  housekeeping: "Multipurpose detergents, dishwashing and floor care.",
+  "personal-care": "Shower gels, handwash and everyday body care.",
+  "vehicle-care": "Shampoo for washing cars and bikes.",
+};
+
+const blurbSw: typeof en = {
+  "laundry-care": "Sabuni za maji na vilainisha nguo kwa kufua kwa mashine na kwa mkono.",
+  "washroom-and-surface-care": "Visafishaji vya choo, vigae na sehemu mbalimbali.",
+  housekeeping: "Sabuni za matumizi mengi, za kuosha vyombo na za kusafisha sakafu.",
+  "personal-care": "Jeli za kuoga, sabuni za kunawa mikono na bidhaa za kila siku za mwili.",
+  "vehicle-care": "Shampoo ya kuosha magari na pikipiki.",
+};
+
+/** Subtitle for the category on this page's language (falls back to the data's `blurb`). */
+export function categoryBlurb(category: { readonly slug: string; readonly blurb: string }, locale: Locale): string {
+  if (!isKnownCategorySlug(category.slug)) return category.blurb;
+  return (locale === "sw" ? blurbSw : blurbEn)[category.slug];
+}
+
+/**
+ * Brand taglines in the catalogue are category names in English ("Personal Care").
+ * Show them in the page's language; anything unrecognised is shown as given.
+ */
+const TAGLINE_SLUGS: Readonly<Record<string, CategorySlug>> = {
+  "Laundry Care": "laundry-care",
+  "Washroom & Surface Care": "washroom-and-surface-care",
+  Housekeeping: "housekeeping",
+  "Personal Care": "personal-care",
+  "Vehicle Care": "vehicle-care",
+};
+
+export function brandTaglineLabel(tagline: string, locale: Locale): string {
+  const slug = TAGLINE_SLUGS[tagline];
+  return slug ? CATEGORY_LABELS[locale][slug] : tagline;
+}
+
 export type CategorySlug = keyof typeof en;
 
 export const CATEGORY_LABELS: Readonly<Record<Locale, typeof en>> = { en, sw };
