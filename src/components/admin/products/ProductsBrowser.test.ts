@@ -1,33 +1,26 @@
-import { expect, it, vi } from "vitest";
+import { expect, it } from "vitest";
 import type { AdminProduct } from "@/lib/admin/model";
 import { FILTERS, productFilter, matchesFilter } from "./productFilters";
-import { useListFilter } from "../useListFilter";
+import { parseList, updateList } from "../toolbar/model";
 
-const query = vi.hoisted(() => ({ current: "" }));
-vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams(query.current) }));
+function readFilter(query: string) {
+  const options = FILTERS.map(item => ({value:item.key,label:item.label}));
+  const state = parseList(new URLSearchParams(query), [{key:"filter",label:"Status",options}], [{value:"catalogue",label:"Catalogue"}]);
+  return state.selected.filter[0] ?? "all";
+}
 
-it("selects Missing image and restricts the count when URL and initial filter differ", () => {
+it("selects Missing image and restricts the count using the current URL", () => {
   const products = [{ sku: "A" }, { sku: "B", image: { src: "/fixture.jpg" } }] as AdminProduct[];
-  query.current = "filter=missing-image";
-  const [value] = useListFilter("filter", "all");
-  const filter = productFilter(value);
+  const filter = productFilter(readFilter("filter=missing-image"));
   expect(FILTERS.find(item => item.key === filter)?.label).toBe("Missing image");
   expect(products.filter(p => matchesFilter(p, filter)).map(p => p.sku)).toEqual(["A"]);
-  query.current = "";
-  expect(useListFilter("filter", "missing-image")[0]).toBe("all");
+  expect(readFilter("")).toBe("all");
   expect(productFilter("unknown")).toBe("all");
 });
 
 it("removes a stale filter on All and preserves unrelated URL parameters", () => {
-  const pushState = vi.fn();
-  vi.stubGlobal("window", { location: { href: "https://example.test/admin/products?filter=missing-image&lang=sw" }, history: { pushState } });
-  try {
-    const [, select] = useListFilter("filter");
-    select("all");
-    expect(pushState).toHaveBeenCalledWith(null, "", "https://example.test/admin/products?lang=sw");
-  } finally {
-    vi.unstubAllGlobals();
-  }
+  const query = new URLSearchParams("filter=missing-image&lang=sw");
+  expect(updateList(query, { filter: [] }).toString()).toBe("lang=sw");
 });
 
 it("enables No cost price only for a permitted list and matches missing SKUs", () => {

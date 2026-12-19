@@ -19,7 +19,7 @@ type Entry = {
   row: ReactNode;
 };
 
-export function RecordList({ mode, entries }: { mode: "customer" | "activity" | "issue"; entries: Entry[] }) {
+export function RecordList({ mode, entries, empty }: { empty?: ReactNode; mode: "customer" | "activity" | "issue"; entries: Entry[] }) {
   const t = useToolbarCopy().adminToolbar;
   const issues = mode === "issue";
   const customer = mode === "customer";
@@ -43,7 +43,7 @@ export function RecordList({ mode, entries }: { mode: "customer" | "activity" | 
   const rows = result.rows.map(entry => entry.row);
   return <>
     <AdminToolbar list={list} label={t[mode]}/>
-    <p className="admin-result-count" role="status">{visible.length ? visible.length + " / " + entries.length : t.empty}</p>
+    {!entries.length ? empty : <p className="admin-result-count" role="status">{visible.length ? visible.length + " / " + entries.length : t.empty}</p>}
     {rows.length > 0 && (issues ? <section aria-label={t.kind} className="mb-5 grid min-w-0 grid-cols-1 gap-3">{rows}</section> :
       <Card><AnimatedList as={customer ? "div" : "ol"} className={customer ? "" : "admin-timeline"} resetKey={list.resetKey}>
         {rows}

@@ -10,7 +10,7 @@ const labels = { damaged: "Damaged item", wrong_item: "Wrong item", missing_item
 export async function OrderIssues({ orderId }: { orderId?: string }) {
   const { data, error } = await getIssues(orderId);
   if (!data) return <p role="alert">{error}</p>;
-  if (!data.length) return orderId ? null : <Card className="p-5">No open order issues.</Card>;
+  if (!data.length && orderId) return null;
   const rows = data.map(issue => <Card key={issue.id} className="p-4">
       <div className="flex flex-wrap items-center gap-3">
         {!orderId && <Link className="font-semibold underline" href={"/admin/orders/" + issue.order_id}>
@@ -27,7 +27,7 @@ export async function OrderIssues({ orderId }: { orderId?: string }) {
     <h2 className="font-display text-lg font-bold">Order issues</h2>
     {rows}
   </section>;
-  return <RecordList mode="issue" entries={data.map((issue, index) => ({
+  return <RecordList mode="issue" empty={<Card className="p-5">No open order issues.</Card>} entries={data.map((issue, index) => ({
     id:issue.id, group:issue.kind, at:issue.created_at, row:rows[index],
     text:[issue.orders?.order_number, labels[issue.kind], issue.message].join(" "),
   }))}/>;
