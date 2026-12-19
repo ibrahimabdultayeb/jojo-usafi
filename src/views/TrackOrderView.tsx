@@ -107,7 +107,7 @@ export function TrackOrderView() {
               placeholder={t.track.phonePlaceholder}
               className={field}
             />
-            <p id="track-phone-help" className="mt-1.5 text-xs font-medium text-slate-600">{t.track.phoneHelp}</p>
+            <p id="track-phone-help" className="mt-1.5 text-xs max-lg:text-sm font-medium text-slate-600">{t.track.phoneHelp}</p>
           </div>
 
           <TrackButton label={t.track.submit} checking={t.track.checking} />
@@ -156,7 +156,7 @@ export function TrackOrderView() {
                 <dd className="font-black text-slate-900">{formatPrice(order.total_tzs)}</dd>
               </div>
               <div>
-                <dt className="text-xs font-bold text-slate-600">{t.track.deliveryLabel}</dt>
+                <dt className="text-xs max-lg:text-sm font-bold text-slate-600">{t.track.deliveryLabel}</dt>
                 <dd className="font-bold text-slate-900">
                   {order.delivery_zone_name}
                   <span className="block font-semibold text-slate-600">
@@ -207,7 +207,7 @@ export function TrackOrderView() {
         </div>}
 
         <p className="mt-6 text-center text-sm font-semibold text-slate-500">
-          <Link href={path("/shop")} className="text-brand-700 hover:text-brand-800">
+          <Link href={path("/shop")} className="inline-flex min-h-11 items-center text-brand-700 hover:text-brand-800">
             {t.track.backToShopping}
           </Link>
         </p>

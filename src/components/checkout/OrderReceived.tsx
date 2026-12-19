@@ -61,7 +61,7 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
           >
             {order.orderNumber}
           </p>
-          <p className="mt-2 text-xs font-semibold text-slate-600">{t.confirmation.keepSafe}</p>
+          <p className="mt-2 text-xs max-lg:text-sm font-semibold text-slate-600">{t.confirmation.keepSafe}</p>
         </div>
 
         <section className="mt-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -104,7 +104,7 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
 
           <dl className="mt-5 space-y-3 border-t border-slate-100 pt-4 text-sm">
             <div>
-              <dt className="text-xs font-bold text-slate-600">
+              <dt className="text-xs max-lg:text-sm font-bold text-slate-600">
                 {t.confirmation.deliveringTo}
               </dt>
               <dd className="font-bold text-slate-900">
@@ -113,7 +113,7 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-bold text-slate-600">{t.confirmation.paying}</dt>
+              <dt className="text-xs max-lg:text-sm font-bold text-slate-600">{t.confirmation.paying}</dt>
               <dd className="font-bold text-slate-900">{payingBy}</dd>
             </div>
           </dl>

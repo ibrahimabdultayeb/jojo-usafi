@@ -304,7 +304,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   id="fullName"
                   name="fullName"
                   required
-                  autoComplete="name"
+                  autoComplete="name" autoCapitalize="words"
                   minLength={2} maxLength={120} disabled={placingOrder}
                   value={details.fullName}
                   onChange={(event) => changeDetail("fullName", event.target.value)}
@@ -330,7 +330,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   className={field}
                   placeholder={t.checkout.phonePlaceholder}
                 />
-                <p className="mt-1.5 text-xs font-semibold text-slate-600">
+                <p className="mt-1.5 text-xs max-lg:text-sm font-semibold text-slate-600">
                   {t.checkout.phoneHelp}
                 </p>
               </div>
@@ -338,7 +338,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
               <div>
                 <label htmlFor="email" className={label}>
                   {t.checkout.email}{" "}
-                  <span className="text-xs font-semibold text-slate-600">
+                  <span className="text-xs max-lg:text-sm font-semibold text-slate-600">
                     {t.checkout.optional}
                   </span>
                 </label>
@@ -353,7 +353,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   className={field}
                   placeholder={t.checkout.emailPlaceholder}
                 />
-                <p className="mt-1.5 text-xs font-semibold text-slate-600">
+                <p className="mt-1.5 text-xs max-lg:text-sm font-semibold text-slate-600">
                   {t.checkout.emailHelp}
                 </p>
               </div>
@@ -389,6 +389,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   <textarea
                     id="address"
                     name="address"
+                    autoComplete="street-address"
                     required
                     rows={3}
                     minLength={4} maxLength={400} disabled={placingOrder}
@@ -402,7 +403,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                 <div>
                   <label htmlFor="instructions" className={label}>
                     {t.checkout.notes}{" "}
-                    <span className="text-xs font-semibold text-slate-600">
+                    <span className="text-xs max-lg:text-sm font-semibold text-slate-600">
                       {t.checkout.optional}
                     </span>
                   </label>
@@ -419,7 +420,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                 <div>
                   <p className={label}>
                     {t.checkout.preferredTime}{" "}
-                    <span className="text-xs font-semibold text-slate-600">{t.checkout.optional}</span>
+                    <span className="text-xs max-lg:text-sm font-semibold text-slate-600">{t.checkout.optional}</span>
                   </p>
                   <TimeWheel label={t.checkout.preferredTime} empty={t.checkout.noPreference}
                     value={time} onChange={setTime} disabled={placingOrder || notesTooLong} />
@@ -500,7 +501,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                         {productName(product)}{" "}
                         <span className="text-slate-600">{product.packSize}</span>
                         {short && (
-                          <span className="mt-0.5 block text-xs font-bold text-amber-700">
+                          <span className="mt-0.5 block text-xs max-lg:text-sm font-bold text-amber-700">
                             {priced!.available === 0
                               ? t.checkout.basketProblem
                               : `${priced!.available} ${t.checkout.free === "FREE" ? "left" : "zimebaki"}`}
@@ -538,7 +539,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                 </div>
               </dl>
 
-              <div className="mt-3 text-xs font-semibold text-slate-600" aria-live="polite">
+              <div className="mt-3 text-xs max-lg:text-sm font-semibold text-slate-600" aria-live="polite">
                 {quoting && <p className="flex items-center gap-2"><Spinner />{t.checkout.checkingPrices}</p>}
                 {currentQuote && !quote && (
                   <div className="rounded-xl bg-amber-50 p-3 text-amber-900">
@@ -570,7 +571,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
             </>
           )}
 
-          <p className="mt-4 flex items-start gap-2 rounded-2xl bg-slate-50 p-3 text-xs leading-relaxed font-semibold text-slate-600">
+          <p className="mt-4 flex items-start gap-2 rounded-2xl bg-slate-50 p-3 text-xs max-lg:text-sm leading-relaxed font-semibold text-slate-600">
             <Icon name="wallet" className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
             {fill(t.checkout.payNote, { area: t.serviceArea })}
           </p>
@@ -581,14 +582,14 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 }
 
 function Required({ text }: { text: string }) {
-  return <span className="text-xs font-bold text-brand-700">{text}</span>;
+  return <span className="text-xs max-lg:text-sm font-bold text-brand-700">{text}</span>;
 }
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-3 font-semibold text-slate-600">
       <dt>{label}</dt>
-      <dd className="text-right font-black whitespace-nowrap text-slate-900">{value}</dd>
+      <dd className="text-right font-black whitespace-nowrap text-slate-900 max-lg:min-w-0 max-lg:whitespace-normal">{value}</dd>
     </div>
   );
 }
@@ -635,7 +636,7 @@ function PaymentChoice({
       </span>
       <span>
         <span className="block text-sm font-bold text-slate-900">{title}</span>
-        <span className="mt-0.5 block text-xs font-semibold text-slate-600">{note}</span>
+        <span className="mt-0.5 block text-xs max-lg:text-sm font-semibold text-slate-600">{note}</span>
       </span>
     </label>
   );

@@ -1,0 +1,22 @@
+{
+ "cart": {
+  "min": 8,
+  "avg": 8
+ },
+ "checkout": {
+  "min": 8,
+  "avg": 8
+ },
+ "track": {
+  "min": 8,
+  "avg": 8
+ },
+ "contact": {
+  "min": 9,
+  "avg": 9
+ },
+ "notfound": {
+  "min": 10,
+  "avg": 10
+ }
+}
