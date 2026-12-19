@@ -1,0 +1,3026 @@
+[
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "320x568",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 320,
+  "vw": 320,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "360x640",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 360,
+  "vw": 360,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "375x667",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 375,
+  "vw": 375,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "390x844",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 390,
+  "vw": 390,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "412x915",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 412,
+  "vw": 412,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "430x932",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 430,
+  "vw": 430,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "844x390-land",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 844,
+  "vw": 844,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "768x1024-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 768,
+  "vw": 768,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "normal",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36",
+   "a \"Cart\" 32x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Home\" 42x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "en",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "cart",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "checkout",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36",
+   "a \"Kikapu\" 48x36"
+  ],
+  "smallTapN": 2,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "track",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "contact",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [
+   "a \"Mwanzo\" 58x36"
+  ],
+  "smallTapN": 1,
+  "smallText": [],
+  "smallTextN": 0
+ },
+ {
+  "device": "820x1180-tab",
+  "variant": "bar",
+  "loc": "sw",
+  "page": "notfound",
+  "sideways": false,
+  "scrollW": 820,
+  "vw": 820,
+  "over": [],
+  "smallField": [],
+  "smallTap": [],
+  "smallTapN": 0,
+  "smallText": [],
+  "smallTextN": 0
+ }
+]

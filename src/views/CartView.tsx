@@ -80,7 +80,7 @@ export function CartView() {
                         >
                           {name}
                         </Link>
-                        <p className="text-xs font-semibold text-slate-500">
+                        <p className="text-xs max-lg:text-sm font-semibold text-slate-500">
                           {product.packSize} · {formatPrice(product.price)} {t.cart.each}
                         </p>
                       </div>
@@ -88,7 +88,7 @@ export function CartView() {
                         type="button"
                         onClick={() => remove(product.sku)}
                         aria-label={fill(t.product.removeAria, { name })}
-                        className="instant-action flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-slate-100 hover:text-slate-600"
+                        className="instant-action flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-300 max-lg:text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-600"
                       >
                         <Icon name="close" className="h-4 w-4" />
                       </button>
@@ -139,7 +139,7 @@ export function CartView() {
               </div>
               <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 font-semibold text-slate-600">
                 <dt>{t.cart.deliveryRow}</dt>
-                <dd className="text-right text-xs font-bold text-slate-500 max-[400px]:basis-full max-[400px]:text-left">
+                <dd className="text-right text-xs max-lg:text-sm font-bold text-slate-500 max-[400px]:basis-full max-[400px]:text-left">
                   {t.cart.deliveryCalculated}
                 </dd>
               </div>
@@ -169,7 +169,7 @@ export function CartView() {
               {t.cart.continueShopping}
             </Link>
 
-            <p className="mt-4 flex items-start gap-2 rounded-2xl bg-slate-50 p-3 text-xs leading-relaxed font-semibold text-slate-500">
+            <p className="mt-4 flex items-start gap-2 rounded-2xl bg-slate-50 p-3 text-xs max-lg:text-sm leading-relaxed font-semibold text-slate-500">
               <Icon name="wallet" className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
               {fill(t.cart.payNoteFull, { area: t.serviceArea })}
             </p>

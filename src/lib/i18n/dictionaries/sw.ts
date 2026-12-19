@@ -736,6 +736,8 @@ export const sw: Dictionary = {
     notes: "Maelezo Ya Usafirishaji",
     preferredTime: "Muda Unaopendelea Wa Kuletewa",
     noPreference: "Wakati Wowote",
+    timeEarlier: "Muda Wa Mapema",
+    timeLater: "Muda Wa Baadaye",
     shortenNotes: "Fupisha maelekezo ili uchague muda.",
     notesPlaceholder: "Rangi ya geti, ghorofa, muda mzuri wa kupiga simu",
     payment: "Ungependa Kulipa Vipi?",
