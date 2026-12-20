@@ -10,7 +10,10 @@ import { getNewOrderCount, readTile } from "@/lib/admin/orders";
 import { AdminBackground } from "@/components/admin/AdminBackground";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminLoadingState } from "@/components/admin/AdminState";
+import { AdminLocaleProvider } from "@/components/admin/AdminLocale";
 import { currentStaff } from "@/lib/admin/authorize";
+import { adminLocale } from "@/lib/admin/locale";
+import { getDictionary, localeTag, type Locale } from "@/lib/i18n";
 
 /**
  * The admin dashboard's own root layout.
@@ -46,21 +49,25 @@ export const viewport: Viewport = {
   themeColor: "#0b0c0e",
 };
 
-async function AdminFrame({ children }: { children: React.ReactNode }) {
+async function AdminFrame({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   const staff = await currentStaff();
   const [newOrders, openIssues] = staff
     ? await Promise.all([readTile(getNewOrderCount), readTile(countOpenIssues)]) : [null, null];
   const initialCollapsed = (await cookies()).get("jojo_admin_sidebar_collapsed")?.value === "true";
-  return <AdminShell staff={staff && { name: staff.name, role: staff.role }} newOrders={newOrders ?? undefined} openIssues={openIssues ?? undefined} initialCollapsed={initialCollapsed}>{children}</AdminShell>;
+  return <AdminLocaleProvider locale={locale}>
+    <AdminShell staff={staff && { name: staff.name, role: staff.role }} newOrders={newOrders ?? undefined} openIssues={openIssues ?? undefined} initialCollapsed={initialCollapsed}>{children}</AdminShell>
+  </AdminLocaleProvider>;
 }
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  // The document declares the admin's language (ADMIN-I18N), chosen with ?lang= and remembered.
+  const locale = await adminLocale();
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    <html lang={localeTag[locale]} className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body className="admin-root font-sans antialiased">
         <AdminBackground />
-        <Suspense fallback={<div className="admin-boot-state"><AdminLoadingState label="Opening workspace"/></div>}>
-          <AdminFrame>{children}</AdminFrame>
+        <Suspense fallback={<div className="admin-boot-state"><AdminLoadingState label={getDictionary(locale).admin.common.opening}/></div>}>
+          <AdminFrame locale={locale}>{children}</AdminFrame>
         </Suspense>
       </body>
     </html>

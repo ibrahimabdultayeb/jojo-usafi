@@ -1,10 +1,14 @@
 import { AdminPage } from "@/components/admin/AdminShell";
 import { OrderIssues } from "@/components/admin/orders/OrderIssues";
+import { adminCopy } from "@/lib/admin/locale";
 
-export const metadata = { title: "Order Issues" };
+export async function generateMetadata() {
+  return { title: (await adminCopy()).admin.issues.metaTitle };
+}
 
-export default function IssuesPage() {
-  return <AdminPage title="Order issues" subtitle="Open customer reports, oldest first. Resolve a report once you have handled it.">
+export default async function IssuesPage() {
+  const t = (await adminCopy()).admin.issues;
+  return <AdminPage title={t.title} subtitle={t.subtitle}>
     <OrderIssues />
   </AdminPage>;
 }

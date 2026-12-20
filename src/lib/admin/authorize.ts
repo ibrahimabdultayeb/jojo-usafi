@@ -2,6 +2,7 @@ import "server-only";
 
 import { getAdminSession, isActiveStaff, type AdminSession } from "./session";
 import { can, type Capability, type Role } from "./permissions";
+import { adminCopy } from "./locale";
 
 /**
  * The gate every admin write goes through.
@@ -37,18 +38,18 @@ export type AuthorizeResult =
 
 export async function authorize(capability: Capability): Promise<AuthorizeResult> {
   const session = await getAdminSession();
+  // Refusals are read by a person, in the admin's language (ADMIN-I18N).
+  const t = async () => (await adminCopy()).admin.auth;
 
   if (!session) {
-    return { ok: false, reason: "signed_out", message: "Please sign in again." };
+    return { ok: false, reason: "signed_out", message: (await t()).signedOut };
   }
 
   if (!isActiveStaff(session)) {
     return {
       ok: false,
       reason: "not_staff",
-      message: session.profile
-        ? "Your account has been switched off. Ask the Owner to switch it back on."
-        : "This account is not a Jojo Usafi staff account.",
+      message: session.profile ? (await t()).switchedOff : (await t()).notStaff,
     };
   }
 
@@ -59,7 +60,7 @@ export async function authorize(capability: Capability): Promise<AuthorizeResult
     return {
       ok: false,
       reason: "forbidden",
-      message: "Your account cannot do that. Ask the Owner or a Manager.",
+      message: (await t()).forbidden,
     };
   }
 

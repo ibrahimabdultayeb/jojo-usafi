@@ -61,12 +61,13 @@ export function ResolveIssue({ id }: { id: string }) {
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const { toast, copy } = useAdminToast();
+  const t = useToolbarCopy().admin.issues;
   function resolve() {
     setError(null);
     start(async () => {
       let message;
       try { message = await resolveIssue(id); }
-      catch { message = "Could not resolve this issue. Check your connection and try again."; }
+      catch { message = t.offline; }
       if (!message) {
         toast({ message: copy.done });
         return;
@@ -76,7 +77,7 @@ export function ResolveIssue({ id }: { id: string }) {
     });
   }
   return <div className="mt-3" id={"resolve-" + id}>
-    <Button state={pending ? "busy" : error ? "failed" : "idle"} onClick={resolve}>Resolve</Button>
+    <Button state={pending ? "busy" : error ? "failed" : "idle"} onClick={resolve}>{t.resolve}</Button>
     <Appear show={!!error}><p className="mt-2" role="alert">{error}</p></Appear>
   </div>;
 }

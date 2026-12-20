@@ -4,6 +4,7 @@ import { authorize } from "./authorize";
 import { can } from "./permissions";
 import { shopDayStart } from "./format";
 import { STAGE_LABEL } from "./model";
+import { getDictionary, type Dictionary, type Locale } from "@/lib/i18n";
 
 import { getServerSupabase } from "@/lib/supabase/server";
 import type { AdminOrder, OrderStage, TimelineEntry } from "@/lib/admin/model";
@@ -226,26 +227,39 @@ interface EventRow {
   occurred_at: string;
 }
 
-function sentenceFor(event: EventRow): string {
+/**
+ * ADMIN-I18N: the sentences above, in the admin's language. The English tables
+ * stay the record of what each event means; the dictionary holds what is shown.
+ * Stored summaries (a cancellation reason, a note) are a person's words and are
+ * shown as written.
+ */
+const ARRIVED_KEY: Record<string, keyof Dictionary["admin"]["history"]> = {
+  new: "arrivedNew", awaiting_confirmation: "arrivedAwaiting", confirmed: "arrivedConfirmed",
+  preparing: "arrivedPreparing", out_for_delivery: "arrivedOut", completed: "arrivedCompleted",
+  cancelled: "arrivedCancelled", delivery_failed: "arrivedFailed",
+};
+
+function sentenceFor(event: EventRow, locale: Locale = "en"): string {
+  const t = getDictionary(locale).admin.history;
   if (event.from_state === "delivery_failed" && event.to_state === "out_for_delivery") {
-    return "Sent out again for delivery";
+    return t.sentAgain;
   }
   if (SUMMARY_IS_HUMAN.has(event.kind) && event.summary?.trim()) return event.summary.trim();
-  if (event.to_state && ARRIVED_AT[event.to_state]) return ARRIVED_AT[event.to_state];
-  return EVENT_LABEL[event.kind] ?? "Order updated";
+  if (event.to_state && ARRIVED_AT[event.to_state]) return t[ARRIVED_KEY[event.to_state]];
+  return EVENT_LABEL[event.kind] ? t[event.kind as keyof typeof t] : t.updated;
 }
 
 /** Who did it. `system` and `checkout` are actor codes, not names. */
-function actorFor(event: EventRow): string {
+function actorFor(event: EventRow, locale: Locale = "en"): string {
   const label = event.actor_label?.trim();
   if (label && label !== "system" && label !== "checkout") return label;
-  if (event.actor_type === "customer" || label === "checkout") return "Website";
+  if (event.actor_type === "customer" || label === "checkout") return getDictionary(locale).admin.history.website;
   return "Jojo Usafi";
 }
 
 const EVENT_SELECT = "kind, summary, from_state, to_state, actor_label, actor_type, occurred_at";
 
-export async function getOrderTimeline(orderId: string): Promise<TimelineEntry[]> {
+export async function getOrderTimeline(orderId: string, locale: Locale = "en"): Promise<TimelineEntry[]> {
   const supabase = await getServerSupabase();
   const { data, error } = await allRows((from, to) => supabase
     .from("order_events")
@@ -256,9 +270,9 @@ export async function getOrderTimeline(orderId: string): Promise<TimelineEntry[]
   if (error) throw new Error(`Could not read the order history: ${error.message}`);
 
   return (data as unknown as EventRow[] | null ?? []).map((event) => ({
-    label: sentenceFor(event),
+    label: sentenceFor(event, locale),
     at: event.occurred_at,
-    by: actorFor(event),
+    by: actorFor(event, locale),
     done: true,
   }));
 }
@@ -348,7 +362,7 @@ export interface ActivityEntry {
  * it, and a feed that silently empties itself for one role is worse than a feed
  * that shows the same thing to everybody.
  */
-export async function getRecentActivity(limit = 8): Promise<ActivityEntry[]> {
+export async function getRecentActivity(limit = 8, locale: Locale = "en"): Promise<ActivityEntry[]> {
   const supabase = await getServerSupabase();
   const { data, error } = await supabase
     .from("order_events")
@@ -368,11 +382,11 @@ export async function getRecentActivity(limit = 8): Promise<ActivityEntry[]> {
 
   return ((data as unknown as ActivityRow[] | null) ?? []).map((event) => {
     const order = Array.isArray(event.orders) ? event.orders[0] : event.orders;
-    const sentence = sentenceFor(event);
+    const sentence = sentenceFor(event, locale);
     return {
       at: event.occurred_at,
       text: order ? `${order.order_number} — ${sentence}` : sentence,
-      by: actorFor(event),
+      by: actorFor(event, locale),
       href: event.order_id ? `/admin/orders/${event.order_id}` : undefined,
     };
   });

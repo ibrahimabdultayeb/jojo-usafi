@@ -9,9 +9,14 @@ import { AdminNotice } from "../AdminState";
 import { saveStaffNoteAction } from "@/lib/admin/staff-note-actions";
 import { whenExactly } from "@/lib/admin/format";
 import { STAFF_NOTE_LIMIT } from "@/lib/admin/staff-note";
+import { useAdminCopy, useAdminLocale } from "@/components/admin/AdminLocale";
+import { fill } from "@/lib/i18n";
 
 export function StaffNoteEditor({ orderId, note, updatedAt }: { orderId: string; note?: string; updatedAt?: string }) {
   const router = useRouter();
+  const copy = useAdminCopy().admin;
+  const t = copy.note;
+  const locale = useAdminLocale();
   const { toast } = useAdminToast();
   const editor = useRef<HTMLTextAreaElement>(null);
   const summary = useRef<HTMLDivElement>(null);
@@ -42,28 +47,28 @@ export function StaffNoteEditor({ orderId, note, updatedAt }: { orderId: string;
         if (!result.ok) { setProblem(result.message); return; }
         toast({ message: result.message }); setMessage(result.message); setEditing(false); router.refresh();
       } catch {
-        setProblem("The save could not be confirmed. Your text is still here. Reload the order before retrying.");
+        setProblem(t.unconfirmed);
       } finally { inFlight.current = false; }
     });
   }
   return <Card>
-    <div className="admin-card-heading"><h2>Staff note</h2></div>
+    <div className="admin-card-heading"><h2>{t.title}</h2></div>
     <div className="order-note p-4">
       <Appear show={!!problem} className="mb-3"><AdminNotice>{problem}</AdminNotice></Appear>
       <Collapse open={editing}><form onSubmit={event => { event.preventDefault(); save(); }}>
-        <Field label="Staff note" hint={`${draft.length}/${STAFF_NOTE_LIMIT} characters.`}>
+        <Field label={t.title} hint={fill(t.characters, { count: draft.length, limit: STAFF_NOTE_LIMIT })}>
           <textarea className={inputClass} rows={5} maxLength={STAFF_NOTE_LIMIT}
             value={draft} onChange={event => setDraft(event.target.value)} disabled={pending} ref={editor} />
         </Field>
         <div className="mt-3 flex gap-3">
-          <Button type="submit" state={pending ? "busy" : problem ? "failed" : "idle"}>Save note</Button>
-          <Button type="button" variant="secondary" disabled={pending} onClick={() => { setEditing(false); setProblem(""); }}>Cancel</Button>
+          <Button type="submit" state={pending ? "busy" : problem ? "failed" : "idle"}>{t.save}</Button>
+          <Button type="button" variant="secondary" disabled={pending} onClick={() => { setEditing(false); setProblem(""); }}>{copy.common.cancel}</Button>
         </div>
       </form></Collapse>
       <Collapse open={!editing}><div ref={summary} className="space-y-3">
-        <p className="whitespace-pre-wrap break-words">{note || "No staff note yet."}</p>
-        {updatedAt && <p className="text-sm text-slate-500">Last edited {whenExactly(updatedAt)}</p>}
-        <Button type="button" variant="secondary" state={message ? "done" : "idle"} onClick={edit}>{note ? "Edit note" : "Add note"}</Button>
+        <p className="whitespace-pre-wrap break-words">{note || t.empty}</p>
+        {updatedAt && <p className="text-sm text-slate-500">{fill(t.edited, { when: whenExactly(updatedAt, locale) })}</p>}
+        <Button type="button" variant="secondary" state={message ? "done" : "idle"} onClick={edit}>{note ? t.edit : t.add}</Button>
       </div></Collapse>
     </div>
   </Card>;

@@ -1,6 +1,28 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { isSupabaseConfigured, readPublicEnv } from "@/lib/supabase/env";
+import { ADMIN_LOCALE_COOKIE, ADMIN_LOCALE_MAX_AGE, readAdminLocale } from "@/lib/admin/locale-cookie";
+import type { Locale } from "@/lib/i18n/config";
+
+/**
+ * The admin's language (ADMIN-I18N): `?lang=sw` / `?lang=en` on any admin page is
+ * remembered, so pages reached afterwards without the parameter keep it. It is
+ * written onto the request first, so the page being opened already sees it.
+ * A prefetch never changes it: a language link must be followed, not just seen.
+ */
+function askedLocale(request: NextRequest): Locale | null {
+  if (request.headers.get("next-router-prefetch") || request.headers.get("purpose") === "prefetch") return null;
+  return readAdminLocale(request.nextUrl.searchParams.get("lang"));
+}
+
+function rememberLocale(response: NextResponse, request: NextRequest, locale: Locale | null) {
+  if (!locale) return response;
+  response.cookies.set(ADMIN_LOCALE_COOKIE, locale, {
+    path: "/admin", maxAge: ADMIN_LOCALE_MAX_AGE, sameSite: "lax", httpOnly: true,
+    secure: request.nextUrl.protocol === "https:",
+  });
+  return response;
+}
 
 /**
  * Keeps the admin session alive.
@@ -20,11 +42,14 @@ import { isSupabaseConfigured, readPublicEnv } from "@/lib/supabase/env";
  * database, for every query — see `docs/DATA_MODEL.md`.
  */
 export async function middleware(request: NextRequest) {
+  const locale = askedLocale(request);
+  if (locale) request.cookies.set(ADMIN_LOCALE_COOKIE, locale);
+
   // A checkout of this repository with no `.env.local` must still be able to
   // open the admin prototype. Supabase not being configured is a normal state
   // for a fresh clone, not an error worth a 500 on every page.
   if (!isSupabaseConfigured()) {
-    return NextResponse.next({ request });
+    return rememberLocale(NextResponse.next({ request }), request, locale);
   }
 
   let response = NextResponse.next({ request });
@@ -94,7 +119,7 @@ export async function middleware(request: NextRequest) {
     const signIn = request.nextUrl.clone();
     signIn.pathname = "/admin/sign-in";
     signIn.search = `?next=${encodeURIComponent(path)}`;
-    return NextResponse.redirect(signIn);
+    return rememberLocale(NextResponse.redirect(signIn), request, locale);
   }
 
   /*
@@ -134,11 +159,11 @@ export async function middleware(request: NextRequest) {
       // dressed up as helpfulness. The sign-in screen explains which of the two
       // situations this is — not staff at all, or switched off.
       signIn.search = "";
-      return NextResponse.redirect(signIn);
+      return rememberLocale(NextResponse.redirect(signIn), request, locale);
     }
   }
 
-  return response;
+  return rememberLocale(response, request, locale);
 }
 
 export const config = {
