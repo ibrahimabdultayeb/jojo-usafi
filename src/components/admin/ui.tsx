@@ -80,6 +80,7 @@ export function Badge({
 /* -------------------------------------------------------------- buttons */
 
 const BUTTONS = {
+  link: "admin-link-button",
   primary: "bg-slate-900 text-white hover:bg-brand-600",
   accent: "bg-brand-600 text-white hover:bg-brand-700",
   secondary: "border-2 border-slate-200 bg-white text-slate-900 hover:bg-slate-50",
@@ -173,7 +174,7 @@ export function Button({
       {...useActionGuard(disabled, busy, onClick)}
       aria-busy={busy}
       title={title}
-      className={`admin-button admin-button-${variant} inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 font-display text-sm font-bold transition-colors disabled:pointer-events-none disabled:opacity-40 ${
+      className={variant === "link" ? "admin-link-button relative" : `admin-button admin-button-${variant} inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 font-display text-sm font-bold transition-colors disabled:pointer-events-none disabled:opacity-40 ${
         BUTTONS[variant]
       } ${full ? "w-full" : ""} ${className}`}
     >
@@ -337,6 +338,7 @@ export function Sheet({
     if (dismiss && !busy) { onClose(); }
   }
   useEffect(() => {
+    if (open) setOffset(0);
     if (!busy && present) return;
     drag.current = null;
     setDragging(false);
@@ -344,22 +346,28 @@ export function Sheet({
   }, [busy, present, open]);
   const close = useRef(onClose);
   const working = useRef(busy);
+  const controls = useRef<HTMLFieldSetElement>(null);
   const focusedControl = useRef<HTMLElement | null>(null);
   const wasBusy = useRef(false);
   useEffect(() => { close.current = onClose; working.current = busy; }, [onClose, busy]);
   useEffect(() => {
     if (!present) return;
-    // Disabling a focused submit button otherwise sends focus to the document.
+    // Keep the active action focusable. Lock other controls, including paste and touch input.
+    const locked = busy ? Array.from(controls.current?.querySelectorAll<HTMLElement>(
+      "input,select,textarea,button,a[href],[contenteditable]"
+    ) ?? []).filter(node => !node.inert && !(node === document.activeElement && node.matches("[data-feedback]"))) : [];
+    locked.forEach(node => { node.inert = true; });
     if (busy && !dialog.current?.contains(document.activeElement)) dialog.current?.focus({ preventScroll: true });
     else if (!busy && wasBusy.current && document.activeElement === dialog.current) focusedControl.current?.focus({ preventScroll: true });
     wasBusy.current = busy;
+    return () => locked.forEach(node => { node.inert = false; });
   }, [busy, present]);
   useEffect(() => {
     if (!present) return;
     const previous = document.body.style.overflow;
     const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = "hidden";
-    const focusable = () => Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]') ?? []).filter(el => el.getClientRects().length > 0);
+    const focusable = () => Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]') ?? []).filter(el => !el.closest("[inert]") && el.getClientRects().length > 0);
     (focusable()[0] ?? dialog.current)?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") { e.preventDefault(); if (!working.current) close.current(); }
@@ -432,12 +440,12 @@ export function Sheet({
             <Icon name="close" className="h-5 w-5" />
           </button>
         </div>
-        <fieldset aria-disabled={busy || undefined} className="min-w-0"
+        <fieldset ref={controls} aria-disabled={busy || undefined} className="min-w-0"
           onClickCapture={busy ? event => { event.preventDefault(); event.stopPropagation(); } : undefined}
           onKeyDownCapture={busy ? event => {
             if (event.key !== "Tab" && event.key !== "Escape") { event.preventDefault(); event.stopPropagation(); }
           } : undefined}
-          onSubmitCapture={busy ? event => event.preventDefault() : undefined}>{children}</fieldset>
+          onSubmitCapture={busy ? event => { event.preventDefault(); event.stopPropagation(); } : undefined}>{children}</fieldset>
         {error && <div className="mt-4"><AdminNotice>{error}</AdminNotice></div>}
       </div>
     </div>, document.body

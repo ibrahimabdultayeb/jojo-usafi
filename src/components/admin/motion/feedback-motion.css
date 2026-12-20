@@ -1,3 +1,4 @@
+[data-feedback].admin-link-button { position: relative; }
 .admin-count { font-variant-numeric: tabular-nums; }
 [data-feedback] .admin-button-content { transition: opacity var(--admin-dur-quick) var(--admin-ease-out); }
 [data-feedback]:not([data-feedback="idle"]) .admin-button-content { opacity: 0; }
@@ -62,14 +63,14 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .admin-chart-line {
-    stroke-dasharray: 1;
+
     animation: admin-line-draw var(--admin-dur-count) var(--admin-ease-out);
   }
   .admin-chart-bar {
     transform-box: fill-box;
     transform-origin: center bottom;
-    animation: admin-bar-grow var(--admin-dur-count) var(--admin-ease-out);
+    animation: admin-bar-grow 240ms var(--admin-ease-out) backwards;
   }
 }
-@keyframes admin-line-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes admin-line-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes admin-bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }

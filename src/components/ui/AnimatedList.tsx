@@ -6,9 +6,18 @@
 import { AnimatePresence, motion, useReducedMotion, useIsPresent } from "motion/react";
 import { ADMIN_DURATION_MS, ADMIN_EASE, seconds } from "@/components/admin/motion/tokens";
 import { Children, useState, type Key, createElement, isValidElement, useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { shouldAnimateLayout } from "./listMotion";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 
 const SPRING = 'linear(0, 0.0603, 0.2033, 0.3821, 0.5633, 0.7258, 0.8584, 0.9574, 1.0242, 1.0634, 1.0809, 1.0828, 1.0747, 1.0613, 1.046, 1.0313, 1.0186, 1.0085, 1.0012, 0.9965, 0.994, 0.9931, 0.9933, 0.9941, 0.9953, 0.9966, 0.9978, 0.9988, 1)';
+// Reuse the storefront curve for keyed entries without changing its CSS easing.
+const samples = SPRING.slice(7, -1).split(",").map(Number);
+function springEase(progress: number) {
+  const position = progress * (samples.length - 1);
+  const i = Math.floor(position);
+  return samples[i] + ((samples[i + 1] ?? 1) - samples[i]) * (position - i);
+}
+
 type ChildrenProps = {
   /** Fade in place inside auto-sized scroll containers. */
   stationary?: boolean;
@@ -112,7 +121,7 @@ function Rows<T>({ as = "ul", items, getKey, children, setKey = "default", exit,
   const Group = as === "ul" ? motion.ul : motion.tbody;
   const [previousSet, setPreviousSet] = useState(setKey);
   useLayoutEffect(() => { setPreviousSet(setKey); }, [setKey]);
-  const layout = !!reorder && items.length <= 60 && !reduced;
+  const layout = !!reorder && shouldAnimateLayout(items.length, reduced);
   const rows = items.map((item, i) => (
     <PresenceRow key={getKey(item)} as={as} index={i} layout={layout} reduced={reduced}
       className={rowClassName?.(item)}>
@@ -133,14 +142,28 @@ function PresenceRow({ as, layout, reduced, index, className, children, ref }: {
   className?: string; children: ReactNode; ref?: React.Ref<HTMLLIElement & HTMLTableRowElement>;
 }) {
   const present = useIsPresent();
+  const focused = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    const row = focused.current;
+    if (present || !row || (!row.contains(document.activeElement) && document.activeElement !== document.body)) return;
+    const siblings = Array.from(row.parentElement?.children ?? []);
+    const pos = siblings.indexOf(row);
+    const next = [...siblings.slice(pos + 1), ...siblings.slice(0, pos).reverse()]
+      .find(node => !node.hasAttribute("inert"));
+    next?.querySelector<HTMLElement>("a[href],button:enabled,input:enabled,[tabindex='0']")?.focus({ preventScroll: true });
+    focused.current = null;
+  }, [present]);
   const Row = as === "ul" ? motion.li : motion.tr;
   const duration = seconds(reduced ? ADMIN_DURATION_MS.quick : ADMIN_DURATION_MS.base);
-  return <Row ref={ref} className={className} layout={layout ? "position" : false}
+  return <Row ref={ref}
+    onFocus={event => { focused.current = event.currentTarget; }}
+    onBlur={event => { if (event.relatedTarget) focused.current = null; }}
+    className={className} layout={layout ? "position" : false}
     aria-hidden={!present || undefined} inert={!present || undefined} data-exiting={!present || undefined}
     initial={{ opacity: 0, y: reduced ? 0 : 14 }}
     animate={{ opacity: 1, y: 0, transition: {
       duration: reduced ? duration : 0.38, delay: reduced ? 0 : Math.min(index, 6) * 0.022,
-      ease: ADMIN_EASE.out,
+      ease: reduced ? ADMIN_EASE.out : springEase,
     } }}
     transition={{ layout: { duration: 0.24, ease: ADMIN_EASE.out } }}
     exit={{ opacity: 0, ...(reduced ? {} : { scaleY: 0, originY: 0 }),

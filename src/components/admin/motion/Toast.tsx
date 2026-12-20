@@ -60,11 +60,12 @@ function Message({ item, dismiss, ref }: {
   return <motion.div ref={ref} layout={reduced ? false : "position"} className="admin-toast"
     initial={{ opacity: 0, y: reduced ? 0 : ADMIN_SHIFT_PX }} animate={{ opacity: 1, y: 0 }}
     transition={{ duration: seconds(ADMIN_DURATION_MS.base), ease: ADMIN_EASE.out }}
-    exit={{ opacity: 0, transition: { duration: seconds(ADMIN_DURATION_MS.exit), ease: ADMIN_EASE.in } }}
+    exit={{ opacity: 0, y: reduced ? 0 : ADMIN_SHIFT_PX / 2, transition: { duration: seconds(ADMIN_DURATION_MS.exit), ease: ADMIN_EASE.in } }}
     onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
     onFocus={() => setFocus(true)} onBlur={e => setFocus(e.currentTarget.contains(e.relatedTarget))}>
     <Icon name={item.error ? "close" : "check"} className="size-5 shrink-0"/>
     <span>{item.message}</span>
+    {item.undo && <button type="button" onClick={() => { dismiss(item.id); item.undo?.(); }}>{copy.undo}</button>}
     {item.retry && <button type="button" onClick={() => { dismiss(item.id); item.retry?.(); }}>{copy.retry}</button>}
     <button type="button" aria-label={copy.dismiss} onClick={() => dismiss(item.id)}>
       <Icon name="close" className="size-4"/>
