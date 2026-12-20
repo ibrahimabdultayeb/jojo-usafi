@@ -1857,6 +1857,7 @@ export const sw: Dictionary = {
   },
 
   language: {
+    nativeName: "Kiswahili",
     switchLabel: "Badilisha Lugha",
     chooserTitle: "Chagua Lugha Yako",
     chooserBody: "Karibu Jojo Usafi. Chagua lugha unayotaka kununulia.",

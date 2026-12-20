@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type HTMLAttributes, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "@/components/ui/LoadingLink";
-import RubberSegment from "@/components/ui/RubberSegment";
-import { Icon } from "@/components/ui/Icon";
+import { Segment } from "@/components/admin/kit/Segment";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { PageHeader } from "@/components/admin/kit/PageHeader";
 import { Button } from "@/components/admin/ui";
 import { useAdminCopy } from "@/components/admin/AdminLocale";
@@ -312,7 +312,7 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
       <i style={{ "--done": `${(doneCount / TOTAL_NEEDED) * 100}%` } as CSSProperties} />
     </span>
     {firstGap && <a className={styles.next} href={`#${GAP_TARGET[firstGap]}`} onClick={jumpLink(GAP_TARGET[firstGap], true)}>
-      {fill(t.progressNext, { item: gapLabels[firstGap] ?? firstGap })}<Icon name="arrowRight" />
+      {fill(t.progressNext, { item: gapLabels[firstGap] ?? firstGap })}<AdminIcon name="arrowRight" size={16} />
     </a>}
   </div>;
 
@@ -321,7 +321,7 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
       <div className={styles.layout}>
         <div className={styles.head}>
           <PageHeader
-            breadcrumb={<Link href="/admin/more"><Icon name="arrowLeft" className="mr-2 h-4 w-4" />{dict.admin.common.more}</Link>}
+            breadcrumb={<Link href="/admin/more"><AdminIcon name="arrowLeft" size={16} className="mr-2" />{dict.admin.common.more}</Link>}
             title={t.title}
             description={t.subtitle}
             actions={progress}
@@ -334,17 +334,15 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
             onClick={jumpLink(section.id, false)}>
             <span>{section.label}</span>
             {section.needed ? <span className={styles.needed}>{fill(section.needed === 1 ? t.neededOne : t.neededCount, { count: section.needed })}</span>
-              : section.needed === 0 ? <span className={styles.done} role="img" aria-label={t.sectionDone}><Icon name="check" /></span> : null}
+              : section.needed === 0 ? <span className={styles.done} role="img" aria-label={t.sectionDone}><AdminIcon name="check" size={16} /></span> : null}
           </a>)}
         </nav>
 
         <div className={styles.form} data-admin-width="form" aria-busy={saving || undefined}>
           <div className={styles.segment}>
-            <RubberSegment size="lg" equalSlots aria-label={t.sectionsLabel} value={active}
+            <Segment label={t.sectionsLabel} value={active}
               items={sections.map(section => ({ value: section.id, label: section.tab }))}
-              onChange={jump} onReselect={jump}
-              trackColor="var(--admin-surface)" thumbColor="var(--admin-selected)"
-              textColor="var(--admin-secondary)" activeTextColor="var(--admin-ink)" />
+              onChange={jump} onReselect={jump} />
           </div>
 
           {lockedContact && <p className={styles.readOnly}>{t.ownerOnly}</p>}
@@ -373,7 +371,7 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
                 {textField("expiry", { input: { inputMode: "numeric", autoComplete: "off" }, unit: t.minutesUnit, disabled: lockedContact,
                   hint: expiry.ok && expiry.value === null ? t.releaseOff : t.releaseHint })}
               </div>
-              <p className={styles.note}><Icon name="clock" />
+              <p className={styles.note}><AdminIcon name="pending" />
                 <span>{expiryShown === null ? t.nothingExpires : fill(t.releasesAfter, { minutes: expiryShown })}</span></p>
             </div>
           </section>

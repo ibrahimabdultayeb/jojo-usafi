@@ -6,7 +6,7 @@ import { Flash, NoticeSlot, useFlash, useG2Copy } from "../settings/motion-parts
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Card, Field, SaveState, SectionTitle, Sheet, Toggle, inputClass } from "@/components/admin/ui";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { can, type Role } from "@/lib/admin/permissions";
 import { discardWebsiteDraftAction, publishWebsiteAction, saveWebsiteDraftAction } from "@/lib/admin/website-actions";
 import { changedColumns, columnLabel, contentToDraft } from "@/lib/admin/website-draft";
@@ -242,7 +242,7 @@ export function WebsiteSettings({
       className="admin-link-button g2-preview"
       style={previewBlocked ? { opacity: 0.4, pointerEvents: "none" } : undefined}
     >
-      <Icon name="arrowUpRight" />{label}
+      <AdminIcon name="arrowUpRight" />{label}
     </a>
   );
 
@@ -267,7 +267,7 @@ export function WebsiteSettings({
           <div className="flex flex-wrap gap-2">
             {previewLink("en", t.previewEn)}
             {previewLink("sw", t.previewSw)}
-            <Button variant="accent" icon="check" disabled={!hasDraft || unsaved || pending} state={triggerState("publish")}
+            <Button variant="accent" icon="publish" disabled={!hasDraft || unsaved || pending} state={triggerState("publish")}
               onClick={() => { setOutcome(null); setConfirm("publish"); }}>{t.publishTrigger}</Button>
             <Button variant="secondary" disabled={!hasDraft || pending} state={triggerState("discard")}
               onClick={() => { setOutcome(null); setConfirm("discard"); }}>{t.discardTrigger}</Button>
@@ -407,7 +407,7 @@ export function WebsiteSettings({
       )}
 
       <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
-        <Icon name="sparkle" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+        <AdminIcon name="info" className="mt-0.5 shrink-0 text-slate-400" size={16} />
         {t.note}
       </p>
 

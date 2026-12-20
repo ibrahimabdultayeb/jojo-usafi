@@ -1,13 +1,13 @@
 "use client";
 
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { useId, useState, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import type { DashboardSeller, Ranking } from "@/lib/admin/dashboard";
 import { completedHref } from "@/lib/admin/dashboard-operations";
 import type { OverviewRange } from "@/lib/admin/dashboard-range";
 import { Figure } from "./Figures";
-import { glideEvents } from "./DashboardMotion";
-import { GlideIndicator } from "../motion/GlideIndicator";
+import { Segment } from "../kit/Segment";
 import { Collapse } from "../motion/Collapse";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { ActivityRibbon } from "../ActivityRibbon";
@@ -42,11 +42,9 @@ export function SellerList({ rankings, trends, dates, range, period, t, money, r
   const metrics: Ranking[] = money ? ["units", "revenue", "profit"] : ["units"];
   const rows = rankings[ranking];
   const label = (metric: Ranking) => metric === "units" ? t.units : money?.[metric];
-  const controls = money ? <div role="group" {...glideEvents} className={insight.segment} aria-label={t.rank}>
-    <GlideIndicator active={ranking} selector='[aria-pressed="true"]'/>
-    {metrics.map(key => <button key={key} type="button" aria-pressed={key === ranking}
-      onClick={() => { setRanking(key); setExpanded(null); }}>{label(key)}</button>)}
-  </div> : <span className={insight.single}>{t.units}</span>;
+  const controls = money ? <Segment size="sm" label={t.rank} value={ranking}
+    items={metrics.map(value => ({ value, label: label(value) }))}
+    onChange={key => { setRanking(key); setExpanded(null); }} onReselect={() => setExpanded(null)}/> : <span className={insight.single}>{t.units}</span>;
 
   function list(items: DashboardSeller[]) {
     return <AnimatedList items={items} className={styles.list} getKey={row => row.sku + ":" + row.product_id} exit reorder>
@@ -78,7 +76,7 @@ export function SellerList({ rankings, trends, dates, range, period, t, money, r
             </div>
             {points && dates.length > 1 && <ActivityRibbon values={points} dates={dates}
               label={t.daily + " · " + row.sku} money={false} missing="—"/>}
-            <Link prefetch={false} href={orders}>{t.details} →</Link>
+            <Link prefetch={false} href={orders}>{t.details} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></Link>
           </div></Collapse>
         </>;
       }}

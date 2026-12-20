@@ -222,7 +222,7 @@ export function OrderWorkspace({ order: current, role, catalogue, openIssues, sl
             <span><Icon name="mapPin" />{current.delivery.zone}</span>
           </span>
         </>}
-        actions={mayAmend ? <Button variant="secondary" icon="pencil" disabled={busy} onClick={() => { setError(null); setAmendOpen(true); }}>{t.amend}</Button> : undefined}
+        actions={mayAmend ? <Button variant="secondary" icon="edit" disabled={busy} onClick={() => { setError(null); setAmendOpen(true); }}>{t.amend}</Button> : undefined}
       />
     </div>
 
@@ -237,7 +237,7 @@ export function OrderWorkspace({ order: current, role, catalogue, openIssues, sl
             {primary}
             {(waiting || stage === "out_for_delivery" || stage === "delivery_failed") &&
               <a className={styles.callLink} href={telHref(current.customer.phone)}><Icon name="phone" />{t.call}</a>}
-            {stage === "new" && <Button variant="quiet" icon="clock" disabled={busy}
+            {stage === "new" && <Button variant="quiet" icon="toConfirm" disabled={busy}
               state={workingKey === "awaiting" && (saving || receipt) ? "busy" : workingKey === "awaiting" && error ? "failed" : "idle"}
               onClick={() => void run(() => advanceOrderAction(current.id, "awaiting_confirmation"), fresh => fresh.stage === "awaiting_confirmation", "awaiting")}>
               {t.awaitConfirmation}</Button>}
@@ -261,7 +261,7 @@ export function OrderWorkspace({ order: current, role, catalogue, openIssues, sl
         {(mayCancel || mayFail) && <section className={`${styles.card} ${styles.danger}`} style={order(8)} aria-labelledby="order-danger">
           <div className={styles.cardHead}><div><h2 id="order-danger">{t.dangerTitle}</h2><p className={styles.sub}>{t.dangerBody}</p></div></div>
           <div className={styles.dangerList}>
-            {mayFail && <div><Button variant="danger" icon="truck" full disabled={busy} onClick={() => { setError(null); setFailedOpen(true); }}>{t.markFailed}</Button>
+            {mayFail && <div><Button variant="danger" icon="deliveryFailed" full disabled={busy} onClick={() => { setError(null); setFailedOpen(true); }}>{t.markFailed}</Button>
               <p className={styles.sub}>{t.failedHint}</p></div>}
             {mayCancel && <div><Button variant="danger" icon="close" full disabled={busy} onClick={() => { setError(null); setCancelOpen(true); }}>{t.cancel}</Button>
               <p className={styles.sub}>{writtenOff ? delivery.cancelLost : t.cancelHint}</p></div>}

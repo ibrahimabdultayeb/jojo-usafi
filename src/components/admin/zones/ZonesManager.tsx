@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 import { Badge, Button, Card, Field, SaveState, Sheet, Toggle, inputClass, useSheetPresence } from "@/components/admin/ui";
 import { parseMoneyInput } from "@/lib/domain/money";
 import { formatTsh } from "@/lib/admin/format";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { can, type Role } from "@/lib/admin/permissions";
 import { saveZoneAction, type ZonePatch } from "@/lib/admin/actions";
 import type { AdminZoneRow } from "@/lib/admin/orders";
@@ -143,7 +143,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
 
       <NoticeSlot message={!editorOpen ? problem : null} gap="pb-3"/>
 
-      {!zones.length && <AdminState icon="mapPin" title={t.emptyTitle} body={t.emptyBody} action={mayEdit ? <Button onClick={() => edit(newZone())}>{t.add}</Button> : undefined}/>}
+      {!zones.length && <AdminState icon="deliveryZones" title={t.emptyTitle} body={t.emptyBody} action={mayEdit ? <Button onClick={() => edit(newZone())}>{t.add}</Button> : undefined}/>}
       {/* Keyed rows: new zones enter, removed ones fold away, a changed position glides. */}
       <AnimatedList as="ul" className="grid gap-2.5" items={zones} getKey={zone => zone.id} exit reorder
         rowClassName={zone => flashed.has(zone.id) ? "g2-flash-row" : ""}>
@@ -189,7 +189,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
       </AnimatedList>
 
       <p className="mt-4 flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
-        <Icon name="truck" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+        <AdminIcon name="info" className="mt-0.5 shrink-0 text-slate-400" size={16} />
         {t.note}
       </p>
 

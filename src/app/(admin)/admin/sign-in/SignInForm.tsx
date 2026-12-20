@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { signInAction, type SignInState } from "./actions";
 import { AuthLink, AuthSubmit, MessageSlot } from "./AuthMotion";
@@ -48,11 +49,7 @@ export function SignInForm() {
               disabled={pending} aria-pressed={showPassword}
               aria-label={showPassword ? "Hide password" : "Show password"}
               onClick={() => setShowPassword((visible) => !visible)}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-                <circle cx="12" cy="12" r="3" />
-                {showPassword && <path d="m3 3 18 18" />}
-              </svg>
+              <AdminIcon name={showPassword ? "hidePassword" : "showPassword"} />
             </button>
           </div>
         </div>

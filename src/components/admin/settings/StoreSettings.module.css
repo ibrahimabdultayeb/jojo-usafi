@@ -24,7 +24,6 @@
 .progress[data-ready] .bar > i { background: var(--admin-good); }
 .next { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: var(--admin-blue); font-weight: 650; border-radius: 8px; }
 .next:hover { text-decoration: underline; text-underline-offset: 3px; }
-.next svg { width: 16px; height: 16px; }
 
 /* Section list with scroll-spy (wide), segment tabs (narrow). */
 .sectionNav { display: none; }
@@ -34,11 +33,10 @@
 .sectionNav a[aria-current] { background: var(--admin-raised); color: var(--admin-ink); box-shadow: inset 2px 0 var(--admin-blue); }
 .needed { flex: none; font-size: 12px; font-weight: 700; color: var(--admin-warn); white-space: nowrap; }
 .done { flex: none; display: inline-grid; color: var(--admin-good); }
-.done svg { width: 16px; height: 16px; }
 
 .segment { position: sticky; top: var(--header); z-index: 12; margin: 0 0 18px; padding: 8px 0; background: var(--admin-page); }
-.segment :global(.rubber-segment) { display: flex; width: 100%; }
-.segment :global(.rubber-segment__item) { flex: 1 1 0; justify-content: center; min-width: 0; }
+.segment > div, .segment :global(.rubber-segment) { min-width: 100%; }
+.segment :global(.rubber-segment), .segment :global(.rubber-segment__thumb) { grid-auto-columns: 1fr; }
 
 @container (min-width: 1000px) {
   .layout { grid-template-columns: var(--nav) minmax(0, var(--admin-width-form)); column-gap: 40px; justify-content: center; }
@@ -85,7 +83,7 @@
 .unit .input { padding-right: 56px; font-variant-numeric: tabular-nums; }
 .unit > span { position: absolute; right: 14px; top: calc(var(--field) / 2); translate: 0 -50%; color: var(--admin-muted); pointer-events: none; }
 .note { display: flex; align-items: flex-start; gap: 10px; margin: 4px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--admin-raised); font-size: 13px; line-height: 1.45; color: var(--admin-secondary); }
-.note svg { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--admin-muted); }
+.note svg { color: var(--admin-muted); }
 
 .socials { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 10px 16px; }
 .socials .label { min-height: var(--field); }

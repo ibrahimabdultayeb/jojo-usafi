@@ -40,7 +40,7 @@ export function IssueList({ entries, empty }: { entries: Entry[]; empty: ReactNo
   }, [entries, result.rows]);
 
   return <>
-    <AdminToolbar list={list} label={t.issue}/>
+    <AdminToolbar segmentedSort list={list} label={t.issue}/>
     {!entries.length && empty}
     <p ref={count} tabIndex={-1} className={entries.length ? "admin-result-count" : "sr-only"} role="status">
       {visible.length || !entries.length

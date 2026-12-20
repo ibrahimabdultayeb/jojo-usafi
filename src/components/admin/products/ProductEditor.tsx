@@ -6,7 +6,7 @@ import { ADMIN_DURATION_MS, ADMIN_EASE, seconds } from "../motion/tokens";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button, SaveState, inputClass } from "@/components/admin/ui";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { can, type Role } from "@/lib/admin/permissions";
 import {
   addStockAction,
@@ -238,7 +238,7 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
         <div className={styles.headerSide}>
           {live ? (
             <Link className={styles.viewLink} href={localePath(locale, `/product/${product.slug}`)} target="_blank" rel="noopener noreferrer">
-              <Icon name="arrowUpRight" className="h-4 w-4" />{t.viewOnWebsite}
+              <AdminIcon name="arrowUpRight" size={16} />{t.viewOnWebsite}
             </Link>
           ) : (
             <span className={styles.muted}>{t.notLive}</span>
@@ -357,7 +357,7 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
                         className={`${styles.reason} ${countReason === option ? styles.reasonOn : ""}`}
                       >
                         {option}
-                        {countReason === option && <Icon name="check" className="h-4 w-4" />}
+                        {countReason === option && <AdminIcon name="check" size={16} />}
                       </button>
                     ))}
                   </div>
@@ -422,13 +422,13 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
           <p className={styles.cardSub}>{t.moreIntro}</p>
         </div>
 
-        <Fold title={t.descriptionTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+        <Fold title={t.descriptionTitle}>
           <EditorField label={t.descriptionTitle} hint={t.descriptionHint}>
             <textarea className={styles.textarea} defaultValue={product.description} rows={4} placeholder={t.descriptionNone} readOnly />
           </EditorField>
         </Fold>
 
-        <Fold title={t.detailsTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+        <Fold title={t.detailsTitle}>
           <p className={styles.hint}>{t.detailsHint}</p>
           <div className={styles.twoCol}>
             <EditorField label={t.name}><input defaultValue={product.name} className={inputClass} readOnly /></EditorField>
@@ -439,7 +439,7 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
           </div>
         </Fold>
 
-        <Fold title={t.identifiersTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+        <Fold title={t.identifiersTitle}>
           <p className={styles.hint}>{t.identifiersHint}</p>
           <div className={styles.twoCol}>
             <EditorField label={t.sku}><input defaultValue={product.sku} className={inputClass} readOnly disabled /></EditorField>
@@ -449,27 +449,27 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
           </div>
         </Fold>
 
-        <Fold title={t.syncTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+        <Fold title={t.syncTitle}>
           <p className={styles.hint}>{t.syncText}</p>
           <Link className={styles.textLink} href="/admin/more/catalogue-sync">{t.syncLink}</Link>
         </Fold>
 
-        <Fold title={t.historyTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+        <Fold title={t.historyTitle}>
           <p className={styles.hint}>{t.historyText}</p>
           <Link className={styles.textLink} href="/admin/more/activity">{t.historyLink}</Link>
         </Fold>
 
         {/* No delete: products are archived, never destroyed. */}
-        <Fold title={t.retireTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+        <Fold title={t.retireTitle}>
           <p className={styles.hint}>{t.retireText}</p>
           <div className={styles.actions}>
             {lifecycle === "archived" ? (
-              <Button variant="secondary" icon="package" state={feedback("lifecycle")} busy={pending && workingKey === "lifecycle"} disabled={!editVisibility || pending}
+              <Button variant="secondary" icon="unarchive" state={feedback("lifecycle")} busy={pending && workingKey === "lifecycle"} disabled={!editVisibility || pending}
                 onClick={() => saveEveryday({ lifecycle: "active" })}>
                 {t.unarchive}
               </Button>
             ) : (
-              <Button variant="secondary" icon="package" state={feedback("lifecycle")} busy={pending && workingKey === "lifecycle"} disabled={!editVisibility || pending}
+              <Button variant="secondary" icon="archive" state={feedback("lifecycle")} busy={pending && workingKey === "lifecycle"} disabled={!editVisibility || pending}
                 // Archiving also takes it off the shop: an archived product that
                 // is still buyable is a contradiction the customer would find.
                 onClick={() => saveEveryday({ lifecycle: "archived", storefrontVisible: false })}>

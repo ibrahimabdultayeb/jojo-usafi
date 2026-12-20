@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { canScrub, keySteps, scrubRange } from "./scrub";
 import styles from "./forms.module.css";
 
@@ -91,7 +91,7 @@ export function ScrubField({
       <div className={styles.scrub}>
         <button type="button" aria-label={decreaseLabel} aria-controls={id}
           disabled={disabled || current <= range.min} onClick={() => commit(range.move(stepFrom, -1))}>
-          <Icon name="minus" width={18} height={18} />
+          <AdminIcon name="minus" />
         </button>
         <span className={styles.grip} aria-hidden="true"
           onPointerDown={begin} onPointerMove={move} onPointerUp={finish}
@@ -116,7 +116,7 @@ export function ScrubField({
         {suffix && <span id={`${id}-unit`} className={styles.unit}>{suffix}</span>}
         <button type="button" aria-label={increaseLabel} aria-controls={id}
           disabled={disabled || (range.max !== undefined && current >= range.max)} onClick={() => commit(range.move(stepFrom, 1))}>
-          <Icon name="plus" width={18} height={18} />
+          <AdminIcon name="plus" />
         </button>
       </div>
       {hint && <p className={styles.description} id={`${id}-hint`}>{hint}</p>}

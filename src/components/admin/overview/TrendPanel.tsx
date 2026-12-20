@@ -1,10 +1,10 @@
 "use client";
 
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import { Figure } from "./Figures";
-import { glideEvents } from "./DashboardMotion";
-import { GlideIndicator } from "../motion/GlideIndicator";
+import { Segment } from "../kit/Segment";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import type { TrendMetric, TrendSeries } from "@/lib/admin/dashboard-trend";
 import { ActivityRibbon } from "../ActivityRibbon";
@@ -56,11 +56,8 @@ export function TrendPanel({ periodLabel, current, previous, compare, locale, co
     return `/admin/orders?by=${basis[metric]}&from=${from}&to=${to}`;
   };
   const controls = current.series.length > 1 ?
-    <div {...glideEvents} className={styles.segment} role="group" aria-label={copy.choose}>
-      <GlideIndicator active={metric} selector='[aria-pressed="true"]'/>
-      {current.series.map(s => <button type="button" key={s.metric}
-        aria-pressed={metric === s.metric} onClick={() => setChoice(s.metric)}>{labels[s.metric]}</button>)}
-    </div> : <span className={styles.single}>{labels[metric]}</span>;
+    <Segment size="sm" label={copy.choose} value={metric} onChange={setChoice}
+      items={current.series.map(s => ({ value: s.metric, label: labels[s.metric] }))}/> : <span className={styles.single}>{labels[metric]}</span>;
 
   return <DashboardCard className={styles.trend} title={copy.title}
     period={periodLabel + " · " + caption[metric]}
@@ -85,7 +82,7 @@ export function TrendPanel({ periodLabel, current, previous, compare, locale, co
       previous={previous && prior ? { dates: previous.dates, values: prior.values } : undefined}
       copy={copy} locale={locale} missing={missing}/>
     {compare && !prior && <p className={styles.hint} role="status">{copy.unavailable} <a href={retry}>{retryLabel}</a></p>}
-    {total === null ? <Link className={styles.hint} href="/admin/products?filter=missing-cost">{costs} →</Link>
+    {total === null ? <Link className={styles.hint} href="/admin/products?filter=missing-cost">{costs} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></Link>
       : best === null ? <p className={styles.hint}>{copy.quiet}</p>
       : metric === "profit" && <p className={styles.hint}>{copy.covered}</p>}
   </DashboardCard>;

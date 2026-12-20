@@ -12,7 +12,7 @@ import GlideSelect from "@/components/ui/GlideSelect";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Card, Field, Sheet, inputClass, useSheetPresence } from "@/components/admin/ui";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { type Role } from "@/lib/admin/permissions";
 import { useLocale } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n";
@@ -93,7 +93,7 @@ export function StaffManager({
     : (list.sort === "newest" ? -1 : 1) * (Date.parse(a.createdAt) - Date.parse(b.createdAt))));
   const resultPage = paginate(visible,list.page);
   if (!isOwner) {
-    return <AdminState icon="shield" title={tm.ownerRequiredTitle} body={tm.ownerRequiredBody}/>;
+    return <AdminState icon="security" title={tm.ownerRequiredTitle} body={tm.ownerRequiredBody}/>;
   }
 
   const active = staff.filter((person) => person.active);
@@ -119,9 +119,9 @@ export function StaffManager({
         </Button>
       </div>
 
-      <AdminToolbar list={list} label={t.team}/>
+      <AdminToolbar segmentedSort list={list} label={t.team}/>
       {!!staff.length && !visible.length && <p role="status" className="admin-list-fade">{t.empty}</p>}
-      {!staff.length && <AdminState icon="users" title={tm.emptyTitle} body={tm.emptyBody} action={<Button onClick={() => {setResult(null);setInviteOpen(true);}}>{tm.add}</Button>}/>}
+      {!staff.length && <AdminState icon="team" title={tm.emptyTitle} body={tm.emptyBody} action={<Button onClick={() => {setResult(null);setInviteOpen(true);}}>{tm.add}</Button>}/>}
       <AnimatedList as="ul" className="mb-5 grid min-w-0 grid-cols-1 gap-2.5" items={resultPage.rows.filter(person => person.active)}
         getKey={person => person.id} setKey={resultPage.page} exit reorder rowClassName={() => "min-w-0"}>
         {card}
@@ -137,7 +137,7 @@ export function StaffManager({
 
       <Pager list={list} result={resultPage}/>
       <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
-        <Icon name="shield" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+        <AdminIcon name="security" className="mt-0.5 shrink-0 text-slate-400" size={16} />
         {tm.privacy}
       </p>
 
@@ -304,7 +304,7 @@ function InviteSheet({
                     {option === "order_staff" ? tm.orderStaffHint : tm.managerHint}
                   </span>
                 </span>
-                {role === option && <Icon name="check" className="mt-1 h-4 w-4 text-brand-600" />}
+                {role === option && <AdminIcon name="check" className="mt-1 text-brand-600" size={16} />}
               </button>
             ))}
           </div>

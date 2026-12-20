@@ -7,7 +7,7 @@
   padding: 8px 8px 8px 14px;
   line-height: 1.45;
   font-weight: 600;
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--admin-page) 48%, transparent);
+  box-shadow: var(--admin-shadow-pop);
 }
 .admin-toast[data-tone="success"] { --tone: var(--admin-good); --tone-bg: var(--admin-good-bg); }
 .admin-toast[data-tone="error"] { --tone: var(--admin-bad); --tone-bg: var(--admin-bad-bg); }
