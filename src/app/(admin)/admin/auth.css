@@ -46,7 +46,7 @@
   border-right: 1px solid var(--admin-rail-border);
   overflow: hidden;
 }
-.admin-auth-logo { display: inline-flex; align-items: center; gap: 12px; width: fit-content; text-decoration: none; }
+.admin-auth-logo { display: inline-flex; min-height: 44px; align-items: center; gap: 12px; width: fit-content; text-decoration: none; }
 .admin-auth-logo img { flex: none; }
 .admin-auth-logo > span { color: var(--admin-ink); font-size: 25px; font-weight: 800; letter-spacing: -.9px; }
 .admin-auth-logo > span > span { color: var(--auth-blue); }
@@ -59,7 +59,6 @@
 .admin-auth-trust svg { width: 16px; height: 16px; color: var(--admin-blue); }
 .admin-auth-content { min-width: 0; padding: 52px 58px; }
 .admin-auth-lock { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 13px; border: 1px solid var(--admin-line); color: var(--admin-secondary); background: var(--admin-raised); margin-bottom: 24px; }
-.admin-auth-lock svg { width: 21px; height: 21px; }
 .admin-auth-content h1 { color: var(--admin-ink); font-size: 25px; font-weight: 750; letter-spacing: -1px; line-height: 1.25; }
 .admin-auth-subtitle { color: var(--auth-muted); font-size: 14px; line-height: 1.7; margin-top: 7px; }
 .admin-auth-body { margin-top: 30px; }
@@ -74,12 +73,10 @@
 .admin-auth-password input { padding-right: 53px; }
 .admin-auth-reveal { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 7px; background: transparent; color: var(--admin-muted); cursor: pointer; transition: color 180ms, background 180ms; }
 .admin-auth-reveal:hover { color: var(--admin-ink); background: var(--admin-hover); }
-.admin-auth-reveal svg { width: 19px; height: 19px; }
 .admin-auth-link { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; color: var(--admin-blue); font-size: 13px; font-weight: 600; text-decoration: none; transition: color 180ms; }
 .admin-auth-link:hover { color: var(--admin-ink); text-decoration: underline; text-underline-offset: 4px; }
 .admin-auth-forgot { margin-block: -14px -10px; }
 .admin-auth-submit { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 50px; width: 100%; padding: 12px 18px; border: 1px solid transparent; border-radius: 10px; background: var(--admin-action); color: var(--admin-on-action); font-size: 14px; line-height: 1.5; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; transition: background 180ms, transform 180ms, box-shadow 180ms; }
-.admin-auth-submit svg { width: 17px; height: 17px; }
 .admin-auth-submit:hover:not(:disabled) { background: var(--admin-action-hover); box-shadow: 0 6px 22px var(--admin-focus-soft); }
 .admin-auth-submit:active:not(:disabled) { transform: translateY(1px); }
 .admin-auth-submit:disabled { opacity: 1; cursor: wait; }
@@ -123,7 +120,6 @@
 [data-auth-feedback=done] .pending-content-label,
 [data-auth-feedback=failed] .pending-content-label { opacity: 0; }
 .admin-auth-feedback { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; animation: admin-auth-pop var(--admin-dur-quick) var(--admin-ease-out) both; }
-.admin-auth-feedback svg { width: 19px; height: 19px; }
 [data-auth-feedback=failed]::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 0 0 2px var(--admin-bad); pointer-events: none; animation: admin-auth-fade var(--admin-dur-quick) var(--admin-ease-out) both; }
 
 /* Switching sign-in screens: one quick cross-fade (mirrors --admin-dur-base / --admin-ease-out;
