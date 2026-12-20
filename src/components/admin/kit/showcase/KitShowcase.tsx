@@ -13,6 +13,7 @@ import { StatusChip, StatusMark, type StatusGlyph, type StatusTone } from "../St
 import { SquishSwitch, type SquishSwitchProps } from "../SquishSwitch";
 import { FeedbackShowcase } from "./FeedbackShowcase";
 import { FormsShowcase } from "./FormsShowcase";
+import { ChartsShowcase } from "./ChartsShowcase";
 import "./kit-showcase.css";
 
 const headline = (n: number) => formatTsh(n, "headline");
@@ -128,6 +129,8 @@ export function KitShowcase() {
 
   return <div className="admin-kit kit-showcase" data-kit-showcase="">
     <Glance />
+
+    <ChartsShowcase />
 
     <section className="kit-showcase__section" aria-labelledby="kit-states">
       <header><div><h2 id="kit-states">Stat tile states</h2><p>Loading, no data (—), a long Swahili label, up, down, inverted and flat.</p></div></header>
