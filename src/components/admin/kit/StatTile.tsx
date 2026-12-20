@@ -6,7 +6,7 @@
 // Changed for the admin: edge only (no fill, grain or ambient loop), listeners on
 // the card itself (no window-wide tracking or proximity), one position read when
 // the pointer enters, and nothing on touch or with reduced motion.
-import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { memo, useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { Counter } from "./Counter";
 import { changeTone, spotPosition, type StatChange } from "./stat";
 import "./kit.css";
@@ -44,7 +44,7 @@ const ARROWS = {
   flat: "M2.5 6h7",
 };
 
-export function StatTile({ label, hint, hintLabel, value, format, prefix, srSuffix, emptyLabel, change, sparkline,
+export const StatTile = memo(function StatTile({ label, hint, hintLabel, value, format, prefix, srSuffix, emptyLabel, change, sparkline,
   footnote, loading = false, loadingLabel, className = "" }: StatTileProps) {
   const labelId = useId();
   const card = useRef<HTMLElement>(null);
@@ -105,7 +105,7 @@ export function StatTile({ label, hint, hintLabel, value, format, prefix, srSuff
       {loading ? <span className="kit-stat__skeleton" aria-hidden="true"/> : footnote}
     </p>
   </article>;
-}
+});
 
 export function ChangeBadge({ change }: { change: StatChange }) {
   return <span className="kit-change" data-tone={changeTone(change)} data-direction={change.direction}>

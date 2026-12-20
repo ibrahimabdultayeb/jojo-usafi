@@ -7,21 +7,20 @@
 // one width, so each digit is a 0–9 strip moved by a single CSS transform. A
 // re-render with the same value writes the same transform, so nothing re-runs.
 // See docs/qa/ADM-NAV-SPEED/REPORT.md for why measuring counters slowed phones.
-import { useReducedMotion } from "motion/react";
-import type { CSSProperties } from "react";
+import { memo, type CSSProperties } from "react";
 import { counterView, type CounterInput } from "./counter-slots";
 import "./kit.css";
 
-const NUMERALS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+// One text node per strip. CSS preserves its line breaks and handles motion preferences.
+const NUMERALS = "0\n1\n2\n3\n4\n5\n6\n7\n8\n9";
 
 export interface CounterProps extends Omit<CounterInput, "reducedMotion"> {
   className?: string;
   style?: CSSProperties;
 }
 
-export function Counter({ className = "", style, ...input }: CounterProps) {
-  const reducedMotion = !!useReducedMotion();
-  const view = counterView({ ...input, reducedMotion });
+export const Counter = memo(function Counter({ className = "", style, ...input }: CounterProps) {
+  const view = counterView(input);
   if (view.kind === "empty") {
     return <span className={`kit-counter ${className}`} style={style}>
       <span className="kit-sr">{view.spoken}</span>
@@ -33,12 +32,10 @@ export function Counter({ className = "", style, ...input }: CounterProps) {
     <span className="kit-counter__row" aria-hidden="true">
       {view.slots.map(slot => slot.kind === "digit"
         ? <span key={slot.key} className="kit-counter__digit">
-          <span className="kit-counter__sizer">{NUMERALS[slot.digit]}</span>
-          <span className="kit-counter__strip" style={{ "--kit-d": slot.digit } as CSSProperties}>
-            {NUMERALS.map(numeral => <span key={numeral}>{numeral}</span>)}
-          </span>
+          <span className="kit-counter__sizer">0</span>
+          <span className="kit-counter__strip" style={{ transform: `translateY(${-10 * slot.digit}%)` }}>{NUMERALS}</span>
         </span>
         : <span key={slot.key} className="kit-counter__symbol">{slot.text}</span>)}
     </span>
   </span>;
-}
+});

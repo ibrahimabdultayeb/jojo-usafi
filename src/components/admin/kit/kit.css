@@ -73,9 +73,8 @@
 .kit-counter__digit { position: relative; display: inline-block; overflow: hidden; }
 .kit-counter__sizer { visibility: hidden; }
 /* The strip is ten digit-windows tall; moving it by 10 % of its own height moves one numeral. */
-.kit-counter__strip { position: absolute; top: 0; left: 0; right: 0; height: 1000%; display: flex; flex-direction: column;
-  transform: translateY(calc(var(--kit-d, 0) * -10%)); transition: transform var(--kit-count) var(--kit-ease-out); }
-.kit-counter__strip > span { display: block; height: 10%; text-align: center; }
+.kit-counter__strip { position: absolute; top: 0; left: 0; right: 0; height: 1000%; white-space: pre;
+  text-align: center; transition: transform var(--kit-count) var(--kit-ease-out); }
 .kit-counter__digit, .kit-counter__symbol { transition: opacity var(--kit-base) var(--kit-ease-out); }
 @starting-style { .kit-counter__digit, .kit-counter__symbol { opacity: 0; } }
 .kit-counter--still .kit-counter__strip { transition: none; }
@@ -160,14 +159,15 @@
 .kit-mark[data-state="error"] .kit-mark__base { fill-opacity: .14; }
 .kit-mark[data-state="tick"] .kit-mark__tick,
 .kit-mark[data-state="error"] .kit-mark__cross { stroke-dashoffset: 0; opacity: 1; }
+/* Rotating an inner SVG circle invalidates layout every frame in Chromium. */
 @media (prefers-reduced-motion: no-preference) {
-  .kit-mark[data-state="arc"][data-spin] .kit-mark__ring { animation: kit-spin 1.1s linear infinite; }
+  .kit-mark[data-state="arc"][data-spin] { animation: kit-spin 1.1s linear infinite; }
   .kit-mark[data-state="tick"], .kit-mark[data-state="error"] { animation: kit-settle 350ms ease-out; }
 }
 @media (prefers-reduced-motion: reduce) {
   .kit-mark__ring, .kit-mark__tick, .kit-mark__cross, .kit-mark__base { transition: opacity var(--kit-quick) ease; }
 }
-@keyframes kit-spin { to { rotate: 270deg; } }
+@keyframes kit-spin { to { transform: rotate(1turn); } }
 @keyframes kit-settle { 0% { scale: 1; } 25% { scale: .88; } 60% { scale: 1.075; } 100% { scale: 1; } }
 
 .kit-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 28px; padding: 3px 10px 3px 8px; border-radius: var(--kit-radius-sm);
@@ -194,7 +194,7 @@
   background: var(--kit-ink); box-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 3px 6px -2px rgb(0 0 0 / 40%); }
 .kit-switch__spin { width: 12px; height: 12px; border-radius: 999px; border: 2px solid rgb(11 12 14 / 25%); border-top-color: #0b0c0e; }
 @media (prefers-reduced-motion: no-preference) { .kit-switch__spin { animation: kit-rotate .8s linear infinite; } }
-@keyframes kit-rotate { to { rotate: 1turn; } }
+@keyframes kit-rotate { to { transform: rotate(1turn); } }
 .kit-switch__hit:disabled, .kit-switch__hit[aria-disabled="true"] { cursor: not-allowed; }
 .kit-switch__hit[aria-busy="true"] { cursor: wait; }
 .kit-switch__hit:disabled .kit-switch__track { opacity: .45; }

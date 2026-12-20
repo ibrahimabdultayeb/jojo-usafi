@@ -86,9 +86,29 @@ const CYCLE: { glyph: StatusGlyph; tone: StatusTone; text: string }[] = [
   { glyph: "error", tone: "danger", text: "Sync failed" },
 ];
 
-export function KitShowcase() {
+// A range change (including the equal-value probe) only asks the five tiles to render.
+function Glance() {
   const [range, setRange] = useState<"7" | "30">("7");
   const [, setRenders] = useState(0);
+  return <section className="kit-showcase__section" aria-labelledby="kit-glance">
+      <header>
+        <div><h2 id="kit-glance">Stat tiles · At a glance</h2><p>Same data shape as the Overview row. Hover a tile (mouse) to see the edge light.</p></div>
+        <div className="kit-showcase__row">
+          <button type="button" className="kit-showcase__button" data-qa="kit-range" onClick={() => setRange(r => (r === "7" ? "30" : "7"))}>
+            Show {range === "7" ? "30 days" : "7 days"}
+          </button>
+          <button type="button" className="kit-showcase__button" data-qa="kit-rerender" onClick={() => setRenders(n => n + 1)}>
+            Re-render, same values
+          </button>
+        </div>
+      </header>
+      <div className="kit-stat-row" data-qa="kit-glance-row">
+        {GLANCE[range].map(tile => <StatTile key={tile.label} {...tile}/>)}
+      </div>
+    </section>;
+}
+
+export function KitShowcase() {
   const [lone, setLone] = useState(1284);
   const [step, setStep] = useState(1);
   const [switches, setSwitches] = useState({ compare: true, promo: false, website: true, sw: false });
@@ -105,22 +125,7 @@ export function KitShowcase() {
   const current = CYCLE[step % CYCLE.length];
 
   return <div className="admin-kit kit-showcase" data-kit-showcase="">
-    <section className="kit-showcase__section" aria-labelledby="kit-glance">
-      <header>
-        <div><h2 id="kit-glance">Stat tiles · At a glance</h2><p>Same data shape as the Overview row. Hover a tile (mouse) to see the edge light.</p></div>
-        <div className="kit-showcase__row">
-          <button type="button" className="kit-showcase__button" data-qa="kit-range" onClick={() => setRange(r => (r === "7" ? "30" : "7"))}>
-            Show {range === "7" ? "30 days" : "7 days"}
-          </button>
-          <button type="button" className="kit-showcase__button" data-qa="kit-rerender" onClick={() => setRenders(n => n + 1)}>
-            Re-render, same values
-          </button>
-        </div>
-      </header>
-      <div className="kit-stat-row" data-qa="kit-glance-row">
-        {GLANCE[range].map(tile => <StatTile key={tile.label} {...tile}/>)}
-      </div>
-    </section>
+    <Glance />
 
     <section className="kit-showcase__section" aria-labelledby="kit-states">
       <header><div><h2 id="kit-states">Stat tile states</h2><p>Loading, no data (—), a long Swahili label, up, down, inverted and flat.</p></div></header>

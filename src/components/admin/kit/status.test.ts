@@ -24,6 +24,8 @@ describe("kit StatusMark / StatusChip", () => {
     // Normalise Windows line endings (core.autocrlf checkouts) before matching.
     const css = readFileSync(new URL("./kit.css", import.meta.url), "utf8").replace(/\r\n/g, "\n");
     const safe = css.slice(css.indexOf("@media (prefers-reduced-motion: no-preference) {\n  .kit-mark"));
+    expect(safe).toContain('.kit-mark[data-state="arc"][data-spin] { animation: kit-spin');
+    expect(safe).not.toMatch(/\.kit-mark__ring\s*\{\s*animation: kit-spin/);
     expect(safe).toContain("kit-spin 1.1s linear infinite");
     expect(safe).toContain("kit-settle 350ms ease-out");
   });
