@@ -79,6 +79,7 @@ Review: docs/qa/MOB-UX-R1-REVIEW/REPORT.md (74 screenshots, P1/P2/P3 list, mobil
 | R2-POLISH | Search result layout and quantity, a bigger cart drawer remove button and higher-contrast prices, menu scroll hint and language marker, active brand shown in the sticky controls | SEO Researcher | **merged.** Worker's own estimates: Search 8.8→9.2, Cart drawer 8.6→9.1, Menu 8.6→9.0, Category/brand 8.2→8.8–9.0. Laptop 0 new differences. **Deferred:** scent names cut off on two-line product cards (`ProductCard.tsx`); the brand pill overlaps content in landscape. Report: `docs/qa/MOB-UX-R2-POLISH/REPORT.md` |
 | R2-RATE | Independent re-rating after R2 (same rubric, integration checks, laptop parity via `parity.mjs`) | Accessibility & Performance | queued (after its admin reconcile) |
 
+**R2 LIVE:** `dpl_EpfD7YLbaAVuXMqfVLgdYt5VuQJx`, commit `014b415e`. Smoke check passed: all main pages 200 with the dock where expected (EN and SW), 404 for unknown pages, unknown admin pages redirect to sign-in.
 **All R2 merged** at `014b415e`. Checks: tsc, eslint, i18n (906 keys), 1,043 tests, build against the local database. Also includes the admin motion foundation (A1 + A2), which keeps settled screens pixel-identical.
 
 Each R2 build must show zero new laptop differences against main. R2-P0 owns the comparison against the `2abeebc` baseline.
