@@ -1,5 +1,5 @@
 
-## React Bits — Lattice Loader, Logo Loop, Branched Menu, Warm Tooltip, Glide Select, Rubber Segment, Animated List, Star Border, Magic Bento, Activity Ribbon, Context Meter and Pattern Waves
+## React Bits — Lattice Loader, Logo Loop, Branched Menu, Warm Tooltip, Glide Select, Rubber Segment, Animated List, Star Border, Magic Bento, Activity Ribbon, Context Meter, Pattern Waves, Counter, Spotlight Card, Status Mark and Squish Switch
 
 Sources:
 - https://reactbits.dev/micro/lattice-loader
@@ -10,8 +10,14 @@ Sources:
 - https://reactbits.dev/c/micro/rubber-segment
 - https://reactbits.dev/c/components/animated-list
 - https://reactbits.dev/backgrounds/pattern-waves
+- https://reactbits.dev/components/counter
+- https://reactbits.dev/components/spotlight-card
+- https://reactbits.dev/micro/status-mark
+- https://reactbits.dev/micro/squish-switch
 
 Pattern Waves uses the silk surface and dot shading from the saved React Bits source. The admin adaptation draws points in a single WebGL pass and limits animation for power use and motion preferences.
+
+The admin kit (src/components/admin/kit) adapts Counter, Spotlight Card, Status Mark and Squish Switch from the saved React Bits sources: Counter rolls tabular digit strips with CSS and never measures layout; the Spotlight Card edge light (used by StatTile) tracks the pointer on the card only and is off on touch and with reduced motion; Status Mark's states are drawn with CSS; Squish Switch keeps its spring thumb inside an accessible role="switch" button with disabled and pending states.
 
 Adapted for compact action indicators, localization, reduced motion, and optional timers. Logo Loop uses storefront navigation. Branched Menu is adapted to route-aware Next.js links, permission-filtered sections, keyboard access, and the existing icon set.
 
