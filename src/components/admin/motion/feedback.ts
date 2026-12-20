@@ -16,13 +16,25 @@ export const feedbackCopy = {
 
 export { shouldAnimateLayout } from "../../ui/listMotion";
 export const toastLimit = 3;
-export type Toast = { id: number; message: string; error?: boolean; undo?: () => void; retry?: () => void };
+export type Toast = {
+  id: number;
+  message: string;
+  error?: boolean;
+  undo?: () => void;
+  retry?: () => void;
+  tone?: "success" | "error" | "info";
+  action?: { label: string; onClick: () => void };
+};
+
+export function toastTone(item: Toast) {
+  return item.error ? "error" : item.tone ?? "success";
+}
 
 // If every visible slot holds an error, queue further errors until a slot opens.
 export function enqueue(queue: Toast[], item: Toast) {
   if (queue.length < toastLimit) return [...queue, item];
-  const transient = queue.findIndex(entry => !entry.error);
-  if (transient < 0) return item.error ? [...queue, item] : queue;
+  const transient = queue.findIndex(entry => toastTone(entry) !== "error");
+  if (transient < 0) return toastTone(item) === "error" ? [...queue, item] : queue;
   return [...queue.filter((_, i) => i !== transient), item];
 }
 

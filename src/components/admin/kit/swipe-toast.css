@@ -1,0 +1,54 @@
+.admin-toast[data-tone] {
+  --tone: var(--admin-blue);
+  --tone-bg: var(--admin-selected);
+  position: relative;
+  overflow: hidden;
+  touch-action: pinch-zoom;
+  padding: 8px 8px 8px 14px;
+  line-height: 1.45;
+  font-weight: 600;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--admin-page) 48%, transparent);
+}
+.admin-toast[data-tone="success"] { --tone: var(--admin-good); --tone-bg: var(--admin-good-bg); }
+.admin-toast[data-tone="error"] { --tone: var(--admin-bad); --tone-bg: var(--admin-bad-bg); }
+.admin-toast .admin-fuse { height: 2px; color: var(--tone); }
+.admin-toast-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: var(--tone);
+  background: var(--tone-bg);
+}
+.admin-toast-icon svg { width: 19px; height: 19px; }
+.admin-toast-content {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-width: 0;
+}
+.admin-toast .admin-toast-content span { flex: 1 1 105px; }
+.admin-toast[data-tone] button {
+  padding-inline: 10px;
+  border-radius: 8px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--admin-secondary);
+  cursor: pointer;
+}
+.admin-toast[data-tone] .admin-toast-content button {
+  background: var(--admin-selected);
+  color: var(--admin-blue);
+}
+.admin-toast[data-tone] button:hover { color: var(--admin-ink); background: var(--admin-hover); }
+.admin-toast button:focus-visible { outline: 2px solid var(--admin-blue); outline-offset: 2px; }
+@media (width < 768px) {
+  .admin-toast[data-tone] button { min-width: 48px; min-height: 48px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .admin-toast[data-swiping="false"] { transition: transform var(--admin-dur-base) var(--admin-ease-out); }
+}
