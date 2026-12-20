@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type CSSProperties, type HTMLAttributes, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type HTMLAttributes, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "@/components/ui/LoadingLink";
 import RubberSegment from "@/components/ui/RubberSegment";
@@ -80,7 +80,6 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
   const [leaveTo, setLeaveTo] = useState<string | null>(null);
   const inFlight = useRef(false);
   const leaving = useRef(false);
-  const dismissError = useRef<(() => void) | null>(null);
   const saveButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -113,8 +112,6 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
   }
 
   function discard() {
-    dismissError.current?.();
-    dismissError.current = null;
     setDraft(base);
     setErrors({});
     setFailure(null);
@@ -124,9 +121,6 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
 
   async function save() {
     if (inFlight.current || !dirty) return;
-    dismissError.current?.();
-    dismissError.current = null;
-
     const problems = findProblems(draft, editable);
     if (problems.length) {
       const next: Partial<Record<FieldKey, string>> = {};
@@ -146,12 +140,12 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
     setFailure(null);
     setErrors({});
 
+    // A failure stays in the Save bar (announced there), with Retry as its main button.
+    // No toast: on wide screens it would sit on top of the bar and cover Retry.
     const stop = (reason: string) => {
       const field = fieldForMessage(reason, t);
       if (field) setErrors({ [field]: reason });
-      const text = businessSaved ? fill(t.savedPart, { reason }) : fill(t.notSavedBar, { reason });
-      setFailure(text);
-      dismissError.current = toast({ message: text, error: true, retry: () => retry.current() });
+      setFailure(businessSaved ? fill(t.savedPart, { reason }) : fill(t.notSavedBar, { reason }));
       // After the busy state clears, so the field or Retry can take focus.
       window.setTimeout(() => field ? reveal(fieldId(field), true) : saveButton.current?.focus(), 0);
     };
@@ -180,10 +174,6 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
     toast({ message: fill(count === 1 ? t.savedOne : t.savedMany, { count }) });
     router.refresh();
   }
-  // A toast can outlive an edit: Retry always runs the latest draft and version.
-  const retry = useRef(save);
-  useLayoutEffect(() => { retry.current = save; });
-  useEffect(() => () => dismissError.current?.(), []);
 
   /* --------------------------------------------------------- leave warning */
 
@@ -415,7 +405,7 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
             <p className={styles.summary}>
               {fill(changed.length === 1 ? t.unsavedOne : t.unsavedMany, { count: changed.length })}
               {failure
-                ? <span className={styles.problem}>{failure}</span>
+                ? <span className={styles.problem} role="alert">{failure}</span>
                 : <span>{changed.map(key => labels[key]).join(" · ")}</span>}
             </p>
             <div className={styles.actions}>

@@ -122,7 +122,8 @@
 }
 
 /* Leave without saving? */
-.dialog { width: min(440px, calc(100vw - 32px)); padding: 20px; border: 1px solid var(--admin-edge); border-radius: 16px; background: var(--admin-surface); color: var(--admin-ink); box-shadow: 0 24px 48px color-mix(in srgb, var(--admin-page) 80%, transparent); }
+/* The site reset removes the browser's own centring, so set it again. */
+.dialog { position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100dvh - 32px); width: min(440px, calc(100vw - 32px)); padding: 20px; border: 1px solid var(--admin-edge); border-radius: 16px; background: var(--admin-surface); color: var(--admin-ink); box-shadow: 0 24px 48px color-mix(in srgb, var(--admin-page) 80%, transparent); }
 .dialog::backdrop { background: color-mix(in srgb, var(--admin-page) 72%, transparent); backdrop-filter: blur(2px); }
 .dialog h2 { margin: 0; font-family: var(--font-display), sans-serif; font-size: 18px; font-weight: 700; line-height: 1.3; }
 .dialog p { margin: 8px 0 0; color: var(--admin-secondary); line-height: 1.5; }
