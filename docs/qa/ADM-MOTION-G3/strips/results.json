@@ -1,0 +1,5460 @@
+[
+ {
+  "id": "1440-normal-a1-load",
+  "title": "Sign-in first load · 1440-normal",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 252
+   },
+   {
+    "at": 120,
+    "real": 482
+   },
+   {
+    "at": 200,
+    "real": 806
+   },
+   {
+    "at": 400,
+    "real": 1614
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/sign-in",
+  "image": {
+   "file": "1440-normal-a1-load.jpg",
+   "kb": 35
+  },
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-enter",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": ""
+  }
+ },
+ {
+  "id": "1440-normal-a2-to-forgot",
+  "title": "Sign in → forgot password · 1440-normal",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 245
+   },
+   {
+    "at": 120,
+    "real": 490
+   },
+   {
+    "at": 200,
+    "real": 812
+   },
+   {
+    "at": 400,
+    "real": 1610
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/forgot-password",
+  "image": {
+   "file": "1440-normal-a2-to-forgot.jpg",
+   "kb": 40
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-auth-link"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-enter",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-hold",
+    "duration": 300,
+    "delay": 0,
+    "easing": "linear",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-group-anim-root",
+    "duration": 250,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-fade-in",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-mix-blend-mode-plus-lighter",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-fade-out",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": ""
+  }
+ },
+ {
+  "id": "1440-normal-a3-to-sign-in",
+  "title": "Forgot password → sign in · 1440-normal",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 249
+   },
+   {
+    "at": 120,
+    "real": 495
+   },
+   {
+    "at": 200,
+    "real": 807
+   },
+   {
+    "at": 400,
+    "real": 1611
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/sign-in",
+  "image": {
+   "file": "1440-normal-a3-to-sign-in.jpg",
+   "kb": 40
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-auth-link"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-hold",
+    "duration": 300,
+    "delay": 0,
+    "easing": "linear",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-group-anim-root",
+    "duration": 250,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-fade-in",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-mix-blend-mode-plus-lighter",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-fade-out",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": ""
+  }
+ },
+ {
+  "id": "1440-normal-a4-failed",
+  "title": "Failed sign-in (wrong password) · 1440-normal",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 247
+   },
+   {
+    "at": 120,
+    "real": 481
+   },
+   {
+    "at": 200,
+    "real": 800
+   },
+   {
+    "at": 400,
+    "real": 1602
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input#password.admin-auth-input",
+   "after": "input#password.admin-auth-input"
+  },
+  "url": "/admin/sign-in",
+  "image": {
+   "file": "1440-normal-a4-failed.jpg",
+   "kb": 56
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 5.32233250715623,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 5.32233250715623,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 5.32233250715623,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 5.32233250715623,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 5.32233250715623,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-reveal[Show password]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-reveal[Show password]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-hold",
+    "duration": 300,
+    "delay": 0,
+    "easing": "linear",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "p.admin-auth-help"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-pop",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.admin-auth-feedback"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-rise",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "p#sign-in-error.admin-auth-slot-error[alert]"
+   }
+  ],
+  "probe": {
+   "focus": "input#password.admin-auth-input",
+   "email": "proof.manager@example.test"
+  }
+ },
+ {
+  "id": "1440-normal-a5-setup",
+  "title": "Setup (already set up) load · 1440-normal",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 241
+   },
+   {
+    "at": 120,
+    "real": 488
+   },
+   {
+    "at": 200,
+    "real": 802
+   },
+   {
+    "at": 400,
+    "real": 1601
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/setup",
+  "image": {
+   "file": "1440-normal-a5-setup.jpg",
+   "kb": 23
+  },
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-enter",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-setup-panel.admin-auth-enter"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": null
+  }
+ },
+ {
+  "id": "1440-normal-a6-forgot-sent",
+  "title": "Forgot password → check your email · 1440-normal",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 242
+   },
+   {
+    "at": 120,
+    "real": 487
+   },
+   {
+    "at": 200,
+    "real": 810
+   },
+   {
+    "at": 400,
+    "real": 1609
+   }
+  ],
+  "error": null,
+  "cls": 0.0006,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0001,
+    "input": true,
+    "t": 104,
+    "src": [
+     "p.mt-6.text-center",
+     "p.admin-auth-trust"
+    ]
+   },
+   {
+    "v": 0.0001,
+    "input": true,
+    "t": 121,
+    "src": [
+     "p.mt-6.text-center",
+     "p.admin-auth-trust"
+    ]
+   },
+   {
+    "v": 0.0001,
+    "input": true,
+    "t": 138,
+    "src": [
+     "p.mt-6.text-center",
+     "p.admin-auth-trust"
+    ]
+   },
+   {
+    "v": 0.0001,
+    "input": true,
+    "t": 164,
+    "src": [
+     "p.mt-6.text-center",
+     "p.admin-auth-trust"
+    ]
+   },
+   {
+    "v": 0.0001,
+    "input": true,
+    "t": 170,
+    "src": [
+     "p.mt-6.text-center",
+     "p.admin-auth-trust"
+    ]
+   },
+   {
+    "v": 0.0001,
+    "input": true,
+    "t": 186,
+    "src": [
+     "p.mt-6.text-center",
+     "p.admin-auth-trust"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "input#email.admin-auth-input",
+   "after": "div.space-y-3.outline-none"
+  },
+  "url": "/admin/forgot-password",
+  "image": {
+   "file": "1440-normal-a6-forgot-sent.jpg",
+   "kb": 49
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 9.611689123947663,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 9.611689123947663,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 9.611689123947663,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 9.611689123947663,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 9.611689123947663,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-enter",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-pop",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.admin-auth-feedback"
+   },
+   {
+    "type": "Animation",
+    "name": "admin-auth-stack-height",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-stack"
+   }
+  ],
+  "probe": {
+   "focus": "div.space-y-3.outline-none",
+   "email": null
+  }
+ },
+ {
+  "id": "1440-normal-a8-forgot-invalid",
+  "title": "Forgot password: address refused · 1440-normal",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 252
+   },
+   {
+    "at": 120,
+    "real": 485
+   },
+   {
+    "at": 200,
+    "real": 806
+   },
+   {
+    "at": 400,
+    "real": 1604
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input#email.admin-auth-input",
+   "after": "input#email.admin-auth-input"
+  },
+  "url": "/admin/forgot-password",
+  "image": {
+   "file": "1440-normal-a8-forgot-invalid.jpg",
+   "kb": 47
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 5.33662570943129,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 5.33662570943129,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 5.33662570943129,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 5.33662570943129,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 5.33662570943129,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-enter",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "p.admin-auth-subtitle"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-rise",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "p#admin-auth-message.admin-auth-slot-error[alert]"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-pop",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.admin-auth-feedback"
+   }
+  ],
+  "probe": {
+   "focus": "input#email.admin-auth-input",
+   "email": "a@b"
+  }
+ },
+ {
+  "id": "1440-normal-a7-success",
+  "title": "Successful sign-in → workspace · 1440-normal",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 239
+   },
+   {
+    "at": 120,
+    "real": 485
+   },
+   {
+    "at": 200,
+    "real": 812
+   },
+   {
+    "at": 400,
+    "real": 2667
+   },
+   {
+    "at": 800,
+    "real": 3213
+   }
+  ],
+  "error": null,
+  "cls": 0.0001,
+  "clsNoInput": 0.0001,
+  "shifts": [
+   {
+    "v": 0,
+    "input": false,
+    "t": 3359,
+    "src": [
+     "strong"
+    ]
+   },
+   {
+    "v": 0,
+    "input": false,
+    "t": 3423,
+    "src": [
+     "strong"
+    ]
+   },
+   {
+    "v": 0,
+    "input": false,
+    "t": 3719,
+    "src": [
+     "strong"
+    ]
+   },
+   {
+    "v": 0.0001,
+    "input": false,
+    "t": 3948,
+    "src": [
+     "[object Text]"
+    ]
+   },
+   {
+    "v": 0,
+    "input": false,
+    "t": 4309,
+    "src": [
+     "a.loading-link.overview_delta__fK1WZ"
+    ]
+   },
+   {
+    "v": 0,
+    "input": false,
+    "t": 4918,
+    "src": [
+     "a.loading-link.overview_delta__fK1WZ"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "input#password.admin-auth-input",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin",
+  "image": {
+   "file": "1440-normal-a7-success.jpg",
+   "kb": 46
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 5.314299826243232,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 5.314299826243232,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 5.314299826243232,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 5.314299826243232,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 5.314299826243232,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-reveal[Show password]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-reveal[Show password]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-enter",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-fallback"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "overview_pulse__qqQnD",
+    "duration": 1400,
+    "delay": 0,
+    "easing": "ease-in-out",
+    "iterations": null,
+    "target": "span.overview_placeholder__KRo9Q"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "overview_pulse__qqQnD",
+    "duration": 1400,
+    "delay": 0,
+    "easing": "ease-in-out",
+    "iterations": null,
+    "target": "b.overview_placeholder__KRo9Q"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "overview_pulse__qqQnD",
+    "duration": 1400,
+    "delay": 0,
+    "easing": "ease-in-out",
+    "iterations": null,
+    "target": "div.overview_placeholder__KRo9Q"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "overview_pulse__qqQnD",
+    "duration": 1400,
+    "delay": 0,
+    "easing": "ease-in-out",
+    "iterations": null,
+    "target": "div.overview_ribbonPlaceholder__fgzGb"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.65, 0, 0.35, 1)",
+    "iterations": 1,
+    "target": "span.admin-glide"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "small"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "span.flex-1.rounded-sm"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-enter",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.overview_dashboard__pvebo"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "insights_fillIn__l4ssZ",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "path"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "insights_stroke__ZP5lS",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "path"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-bar-grow",
+    "duration": 240,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.insights_bar__MR6Ir.admin-chart-bar"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "insights_grow__qJiJB",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "operations_grow__A_IWu",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-overlay-out",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "div.admin-fallback.admin-fallback-out"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul.operations_list__g1j9u"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li.operations_stock__3oYIs"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "tbody"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "div.admin-placeholder"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-result"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": null
+  }
+ },
+ {
+  "id": "1440-normal-b1-set-load",
+  "title": "Set password load (signed in) · 1440-normal",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 240
+   },
+   {
+    "at": 120,
+    "real": 490
+   },
+   {
+    "at": 200,
+    "real": 808
+   },
+   {
+    "at": 400,
+    "real": 1614
+   }
+  ],
+  "error": null,
+  "cls": 0.0714,
+  "clsNoInput": 0.0714,
+  "shifts": [
+   {
+    "v": 0.0029,
+    "input": false,
+    "t": 727,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   },
+   {
+    "v": 0.0066,
+    "input": false,
+    "t": 743,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   },
+   {
+    "v": 0.0065,
+    "input": false,
+    "t": 760,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   },
+   {
+    "v": 0.0061,
+    "input": false,
+    "t": 783,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   },
+   {
+    "v": 0.0059,
+    "input": false,
+    "t": 793,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   },
+   {
+    "v": 0.0055,
+    "input": false,
+    "t": 811,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   }
+  ],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/set-password",
+  "image": {
+   "file": "1440-normal-b1-set-load.jpg",
+   "kb": 31
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-enter",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear"
+   },
+   {
+    "type": "Animation",
+    "name": "admin-auth-stack-height",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-stack"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": null
+  }
+ },
+ {
+  "id": "1440-normal-b2-set-invalid",
+  "title": "Set password: too short · 1440-normal",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 251
+   },
+   {
+    "at": 120,
+    "real": 483
+   },
+   {
+    "at": 200,
+    "real": 810
+   },
+   {
+    "at": 400,
+    "real": 1613
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input#again.admin-auth-input",
+   "after": "input#password.admin-auth-input"
+  },
+  "url": "/admin/set-password",
+  "image": {
+   "file": "1440-normal-b2-set-invalid.jpg",
+   "kb": 59
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "p.admin-auth-copy"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 2.1478511484648775,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#again.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 2.1478511484648775,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#again.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 2.1478511484648775,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#again.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 2.1478511484648775,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#again.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 2.1478511484648775,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#again.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-enter",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-rise",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "p#set-password-error.admin-auth-slot-error[alert]"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-pop",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.admin-auth-feedback"
+   }
+  ],
+  "probe": {
+   "focus": "input#password.admin-auth-input",
+   "email": null
+  }
+ },
+ {
+  "id": "1440-normal-b3-set-saved",
+  "title": "Set password → saved → dashboard · 1440-normal",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 255
+   },
+   {
+    "at": 120,
+    "real": 487
+   },
+   {
+    "at": 200,
+    "real": 809
+   },
+   {
+    "at": 400,
+    "real": 1610
+   },
+   {
+    "at": 800,
+    "real": 3367
+   }
+  ],
+  "error": null,
+  "cls": 0.0004,
+  "clsNoInput": 0.0004,
+  "shifts": [
+   {
+    "v": 0.0003,
+    "input": false,
+    "t": 2249,
+    "src": [
+     "[object Text]",
+     "strong"
+    ]
+   },
+   {
+    "v": 0,
+    "input": false,
+    "t": 3642,
+    "src": [
+     "strong"
+    ]
+   },
+   {
+    "v": 0,
+    "input": false,
+    "t": 3721,
+    "src": [
+     "strong"
+    ]
+   },
+   {
+    "v": 0,
+    "input": false,
+    "t": 3814,
+    "src": [
+     "strong"
+    ]
+   },
+   {
+    "v": 0.0001,
+    "input": false,
+    "t": 3850,
+    "src": [
+     "[object Text]"
+    ]
+   },
+   {
+    "v": 0,
+    "input": false,
+    "t": 4105,
+    "src": [
+     "strong"
+    ]
+   }
+  ],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin",
+  "image": {
+   "file": "1440-normal-b3-set-saved.jpg",
+   "kb": 41
+  },
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul.operations_list__g1j9u"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li.operations_stock__3oYIs"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "tbody"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "div.admin-placeholder"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-result"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": null
+  }
+ },
+ {
+  "id": "1440-reduced-a1-load",
+  "title": "Sign-in first load · 1440-reduced",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 250
+   },
+   {
+    "at": 120,
+    "real": 495
+   },
+   {
+    "at": 200,
+    "real": 802
+   },
+   {
+    "at": 400,
+    "real": 1603
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0,
+    "input": false,
+    "t": 58,
+    "src": [
+     "span.pending-content-label"
+    ]
+   }
+  ],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/sign-in",
+  "image": {
+   "file": "1440-reduced-a1-load.jpg",
+   "kb": 40
+  },
+  "anims": [],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": ""
+  }
+ },
+ {
+  "id": "1440-reduced-a2-to-forgot",
+  "title": "Sign in → forgot password · 1440-reduced",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 251
+   },
+   {
+    "at": 120,
+    "real": 482
+   },
+   {
+    "at": 200,
+    "real": 806
+   },
+   {
+    "at": 400,
+    "real": 1605
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/forgot-password",
+  "image": {
+   "file": "1440-reduced-a2-to-forgot.jpg",
+   "kb": 40
+  },
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-group-anim-root",
+    "duration": 250,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-fade-in",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-mix-blend-mode-plus-lighter",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-fade-out",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": ""
+  }
+ },
+ {
+  "id": "1440-reduced-a3-to-sign-in",
+  "title": "Forgot password → sign in · 1440-reduced",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 249
+   },
+   {
+    "at": 120,
+    "real": 494
+   },
+   {
+    "at": 200,
+    "real": 805
+   },
+   {
+    "at": 400,
+    "real": 1605
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/sign-in",
+  "image": {
+   "file": "1440-reduced-a3-to-sign-in.jpg",
+   "kb": 40
+  },
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-group-anim-root",
+    "duration": 250,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-fade-in",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-mix-blend-mode-plus-lighter",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-fade-out",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": ""
+  }
+ },
+ {
+  "id": "1440-reduced-a4-failed",
+  "title": "Failed sign-in (wrong password) · 1440-reduced",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 246
+   },
+   {
+    "at": 120,
+    "real": 493
+   },
+   {
+    "at": 200,
+    "real": 802
+   },
+   {
+    "at": 400,
+    "real": 1603
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input#password.admin-auth-input",
+   "after": "input#password.admin-auth-input"
+  },
+  "url": "/admin/sign-in",
+  "image": {
+   "file": "1440-reduced-a4-failed.jpg",
+   "kb": 56
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.admin-auth-feedback"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "p#sign-in-error.admin-auth-slot-error[alert]"
+   }
+  ],
+  "probe": {
+   "focus": "input#password.admin-auth-input",
+   "email": "proof.manager@example.test"
+  }
+ },
+ {
+  "id": "1440-reduced-a5-setup",
+  "title": "Setup (already set up) load · 1440-reduced",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 243
+   },
+   {
+    "at": 120,
+    "real": 488
+   },
+   {
+    "at": 200,
+    "real": 800
+   },
+   {
+    "at": 400,
+    "real": 1616
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/setup",
+  "image": {
+   "file": "1440-reduced-a5-setup.jpg",
+   "kb": 23
+  },
+  "anims": [],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": null
+  }
+ },
+ {
+  "id": "1440-reduced-a6-forgot-sent",
+  "title": "Forgot password → check your email · 1440-reduced",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 245
+   },
+   {
+    "at": 120,
+    "real": 492
+   },
+   {
+    "at": 200,
+    "real": 804
+   },
+   {
+    "at": 400,
+    "real": 1607
+   }
+  ],
+  "error": null,
+  "cls": 0.0297,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0297,
+    "input": true,
+    "t": 57,
+    "src": [
+     "div.admin-auth-wrap"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "input#email.admin-auth-input",
+   "after": "div.space-y-3.outline-none"
+  },
+  "url": "/admin/forgot-password",
+  "image": {
+   "file": "1440-reduced-a6-forgot-sent.jpg",
+   "kb": 48
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   }
+  ],
+  "probe": {
+   "focus": "div.space-y-3.outline-none",
+   "email": null
+  }
+ },
+ {
+  "id": "1440-reduced-a8-forgot-invalid",
+  "title": "Forgot password: address refused · 1440-reduced",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 255
+   },
+   {
+    "at": 120,
+    "real": 484
+   },
+   {
+    "at": 200,
+    "real": 807
+   },
+   {
+    "at": 400,
+    "real": 1606
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input#email.admin-auth-input",
+   "after": "input#email.admin-auth-input"
+  },
+  "url": "/admin/forgot-password",
+  "image": {
+   "file": "1440-reduced-a8-forgot-invalid.jpg",
+   "kb": 47
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "p#admin-auth-message.admin-auth-slot-error[alert]"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.admin-auth-feedback"
+   }
+  ],
+  "probe": {
+   "focus": "input#email.admin-auth-input",
+   "email": "a@b"
+  }
+ },
+ {
+  "id": "1440-reduced-a7-success",
+  "title": "Successful sign-in → workspace · 1440-reduced",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 253
+   },
+   {
+    "at": 120,
+    "real": 484
+   },
+   {
+    "at": 200,
+    "real": 4491
+   },
+   {
+    "at": 400,
+    "real": 4591
+   },
+   {
+    "at": 800,
+    "real": 4690
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input#password.admin-auth-input",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin",
+  "image": {
+   "file": "1440-reduced-a7-success.jpg",
+   "kb": 49
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "div.admin-placeholder"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-result"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "li"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul.operations_list__g1j9u"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "li.operations_stock__3oYIs"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "tbody"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": null
+  }
+ },
+ {
+  "id": "1440-reduced-b1-set-load",
+  "title": "Set password load (signed in) · 1440-reduced",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 254
+   },
+   {
+    "at": 120,
+    "real": 486
+   },
+   {
+    "at": 200,
+    "real": 807
+   },
+   {
+    "at": 400,
+    "real": 1609
+   }
+  ],
+  "error": null,
+  "cls": 0.1095,
+  "clsNoInput": 0.1095,
+  "shifts": [
+   {
+    "v": 0.1095,
+    "input": false,
+    "t": 555,
+    "src": [
+     "div.admin-auth-wrap"
+    ]
+   }
+  ],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/set-password",
+  "image": {
+   "file": "1440-reduced-b1-set-load.jpg",
+   "kb": 34
+  },
+  "anims": [],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": null
+  }
+ },
+ {
+  "id": "1440-reduced-b2-set-invalid",
+  "title": "Set password: too short · 1440-reduced",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 243
+   },
+   {
+    "at": 120,
+    "real": 489
+   },
+   {
+    "at": 200,
+    "real": 813
+   },
+   {
+    "at": 400,
+    "real": 1611
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input#again.admin-auth-input",
+   "after": "input#password.admin-auth-input"
+  },
+  "url": "/admin/set-password",
+  "image": {
+   "file": "1440-reduced-b2-set-invalid.jpg",
+   "kb": 59
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "p.admin-auth-copy"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "p#set-password-error.admin-auth-slot-error[alert]"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.admin-auth-feedback"
+   }
+  ],
+  "probe": {
+   "focus": "input#password.admin-auth-input",
+   "email": null
+  }
+ },
+ {
+  "id": "1440-reduced-b3-set-saved",
+  "title": "Set password → saved → dashboard · 1440-reduced",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 244
+   },
+   {
+    "at": 120,
+    "real": 492
+   },
+   {
+    "at": 200,
+    "real": 799
+   },
+   {
+    "at": 400,
+    "real": 1612
+   },
+   {
+    "at": 800,
+    "real": 5286
+   }
+  ],
+  "error": null,
+  "cls": 0.0016,
+  "clsNoInput": 0.0016,
+  "shifts": [
+   {
+    "v": 0.0016,
+    "input": false,
+    "t": 650,
+    "src": [
+     "div.overview_controls__gUUoX",
+     "button.overview_compare__Xhynw[switch]"
+    ]
+   }
+  ],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin",
+  "image": {
+   "file": "1440-reduced-b3-set-saved.jpg",
+   "kb": 43
+  },
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "li"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul.operations_list__g1j9u"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "li.operations_stock__3oYIs"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "tbody"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": null
+  }
+ },
+ {
+  "id": "390-normal-a1-load",
+  "title": "Sign-in first load · 390-normal",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 254
+   },
+   {
+    "at": 120,
+    "real": 485
+   },
+   {
+    "at": 200,
+    "real": 808
+   },
+   {
+    "at": 400,
+    "real": 1608
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/sign-in",
+  "image": {
+   "file": "390-normal-a1-load.jpg",
+   "kb": 33
+  },
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-enter",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": ""
+  }
+ },
+ {
+  "id": "390-normal-a2-to-forgot",
+  "title": "Sign in → forgot password · 390-normal",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 240
+   },
+   {
+    "at": 120,
+    "real": 490
+   },
+   {
+    "at": 200,
+    "real": 814
+   },
+   {
+    "at": 400,
+    "real": 1603
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/forgot-password",
+  "image": {
+   "file": "390-normal-a2-to-forgot.jpg",
+   "kb": 38
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-auth-link"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-enter",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-hold",
+    "duration": 300,
+    "delay": 0,
+    "easing": "linear",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-group-anim-root",
+    "duration": 250,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-fade-in",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-mix-blend-mode-plus-lighter",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-fade-out",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": ""
+  }
+ },
+ {
+  "id": "390-normal-a3-to-sign-in",
+  "title": "Forgot password → sign in · 390-normal",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 255
+   },
+   {
+    "at": 120,
+    "real": 484
+   },
+   {
+    "at": 200,
+    "real": 808
+   },
+   {
+    "at": 400,
+    "real": 1610
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/sign-in",
+  "image": {
+   "file": "390-normal-a3-to-sign-in.jpg",
+   "kb": 38
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-auth-link"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-hold",
+    "duration": 300,
+    "delay": 0,
+    "easing": "linear",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-group-anim-root",
+    "duration": 250,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-fade-in",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-mix-blend-mode-plus-lighter",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-fade-out",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": ""
+  }
+ },
+ {
+  "id": "390-normal-a4-failed",
+  "title": "Failed sign-in (wrong password) · 390-normal",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 240
+   },
+   {
+    "at": 120,
+    "real": 488
+   },
+   {
+    "at": 200,
+    "real": 807
+   },
+   {
+    "at": 400,
+    "real": 1614
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input#password.admin-auth-input",
+   "after": "input#password.admin-auth-input"
+  },
+  "url": "/admin/sign-in",
+  "image": {
+   "file": "390-normal-a4-failed.jpg",
+   "kb": 47
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 5.314299826242934,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 5.314299826242934,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 5.314299826242934,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 5.314299826242934,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 5.314299826242934,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-reveal[Show password]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-reveal[Show password]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-hold",
+    "duration": 300,
+    "delay": 0,
+    "easing": "linear",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "p.admin-auth-help"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-pop",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.admin-auth-feedback"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-rise",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "p#sign-in-error.admin-auth-slot-error[alert]"
+   }
+  ],
+  "probe": {
+   "focus": "input#password.admin-auth-input",
+   "email": "proof.manager@example.test"
+  }
+ },
+ {
+  "id": "390-normal-a5-setup",
+  "title": "Setup (already set up) load · 390-normal",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 255
+   },
+   {
+    "at": 120,
+    "real": 487
+   },
+   {
+    "at": 200,
+    "real": 812
+   },
+   {
+    "at": 400,
+    "real": 1601
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/setup",
+  "image": {
+   "file": "390-normal-a5-setup.jpg",
+   "kb": 26
+  },
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-enter",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-setup-panel.admin-auth-enter"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": null
+  }
+ },
+ {
+  "id": "390-normal-a6-forgot-sent",
+  "title": "Forgot password → check your email · 390-normal",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 254
+   },
+   {
+    "at": 120,
+    "real": 486
+   },
+   {
+    "at": 200,
+    "real": 809
+   },
+   {
+    "at": 400,
+    "real": 1607
+   }
+  ],
+  "error": null,
+  "cls": 0.074,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.008,
+    "input": true,
+    "t": 76,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   },
+   {
+    "v": 0.0079,
+    "input": true,
+    "t": 92,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   },
+   {
+    "v": 0.0078,
+    "input": true,
+    "t": 108,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   },
+   {
+    "v": 0.0077,
+    "input": true,
+    "t": 124,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   },
+   {
+    "v": 0.0075,
+    "input": true,
+    "t": 141,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   },
+   {
+    "v": 0.0073,
+    "input": true,
+    "t": 157,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "input#email.admin-auth-input",
+   "after": "div.space-y-3.outline-none"
+  },
+  "url": "/admin/forgot-password",
+  "image": {
+   "file": "390-normal-a6-forgot-sent.jpg",
+   "kb": 62
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 5.292014187635235,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 5.292014187635235,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 5.292014187635235,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 5.292014187635235,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 5.292014187635235,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-enter",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-pop",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.admin-auth-feedback"
+   },
+   {
+    "type": "Animation",
+    "name": "admin-auth-stack-height",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-stack"
+   }
+  ],
+  "probe": {
+   "focus": "div.space-y-3.outline-none",
+   "email": null
+  }
+ },
+ {
+  "id": "390-normal-a8-forgot-invalid",
+  "title": "Forgot password: address refused · 390-normal",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 240
+   },
+   {
+    "at": 120,
+    "real": 484
+   },
+   {
+    "at": 200,
+    "real": 803
+   },
+   {
+    "at": 400,
+    "real": 1611
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input#email.admin-auth-input",
+   "after": "input#email.admin-auth-input"
+  },
+  "url": "/admin/forgot-password",
+  "image": {
+   "file": "390-normal-a8-forgot-invalid.jpg",
+   "kb": 51
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 5.33662570943129,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 5.33662570943129,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 5.33662570943129,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 5.33662570943129,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 5.33662570943129,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#email.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-enter",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "p.admin-auth-subtitle"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-rise",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "p#admin-auth-message.admin-auth-slot-error[alert]"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-pop",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.admin-auth-feedback"
+   }
+  ],
+  "probe": {
+   "focus": "input#email.admin-auth-input",
+   "email": "a@b"
+  }
+ },
+ {
+  "id": "390-normal-a7-success",
+  "title": "Successful sign-in → workspace · 390-normal",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 255
+   },
+   {
+    "at": 120,
+    "real": 486
+   },
+   {
+    "at": 200,
+    "real": 2382
+   },
+   {
+    "at": 400,
+    "real": 2565
+   },
+   {
+    "at": 800,
+    "real": 3208
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0,
+    "input": false,
+    "t": 2989,
+    "src": [
+     "strong"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "input#password.admin-auth-input",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin",
+  "image": {
+   "file": "390-normal-a7-success.jpg",
+   "kb": 48
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 5.33662570943129,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 5.33662570943129,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 5.33662570943129,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 5.33662570943129,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 5.33662570943129,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-reveal[Show password]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-reveal[Show password]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-enter",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.65, 0, 0.35, 1)",
+    "iterations": 1,
+    "target": "span.admin-glide"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-fallback"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "overview_pulse__qqQnD",
+    "duration": 1400,
+    "delay": 0,
+    "easing": "ease-in-out",
+    "iterations": null,
+    "target": "span.overview_placeholder__KRo9Q"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "overview_pulse__qqQnD",
+    "duration": 1400,
+    "delay": 0,
+    "easing": "ease-in-out",
+    "iterations": null,
+    "target": "b.overview_placeholder__KRo9Q"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "overview_pulse__qqQnD",
+    "duration": 1400,
+    "delay": 0,
+    "easing": "ease-in-out",
+    "iterations": null,
+    "target": "div.overview_placeholder__KRo9Q"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "overview_pulse__qqQnD",
+    "duration": 1400,
+    "delay": 0,
+    "easing": "ease-in-out",
+    "iterations": null,
+    "target": "div.overview_ribbonPlaceholder__fgzGb"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "div.admin-placeholder"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "small"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "span.flex-1.rounded-sm"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-enter",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.overview_dashboard__pvebo"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "gs-swap",
+    "duration": 160,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "span.glide-select__label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-result"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "insights_fillIn__l4ssZ",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "path"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "insights_stroke__ZP5lS",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "path"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-bar-grow",
+    "duration": 240,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.insights_bar__MR6Ir.admin-chart-bar"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "insights_grow__qJiJB",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "operations_grow__A_IWu",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-overlay-out",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "div.admin-fallback.admin-fallback-out"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul.operations_list__g1j9u"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li.operations_stock__3oYIs"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "tbody"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": null
+  }
+ },
+ {
+  "id": "390-normal-b1-set-load",
+  "title": "Set password load (signed in) · 390-normal",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 248
+   },
+   {
+    "at": 120,
+    "real": 495
+   },
+   {
+    "at": 200,
+    "real": 807
+   },
+   {
+    "at": 400,
+    "real": 1611
+   }
+  ],
+  "error": null,
+  "cls": 0.1645,
+  "clsNoInput": 0.1645,
+  "shifts": [
+   {
+    "v": 0.0088,
+    "input": false,
+    "t": 606,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   },
+   {
+    "v": 0.0091,
+    "input": false,
+    "t": 623,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   },
+   {
+    "v": 0.0095,
+    "input": false,
+    "t": 642,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   },
+   {
+    "v": 0.0092,
+    "input": false,
+    "t": 656,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   },
+   {
+    "v": 0.0092,
+    "input": false,
+    "t": 672,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   },
+   {
+    "v": 0.0094,
+    "input": false,
+    "t": 689,
+    "src": [
+     "div.admin-auth-card"
+    ]
+   }
+  ],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/set-password",
+  "image": {
+   "file": "390-normal-b1-set-load.jpg",
+   "kb": 30
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-enter",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear"
+   },
+   {
+    "type": "Animation",
+    "name": "admin-auth-stack-height",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-stack"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": null
+  }
+ },
+ {
+  "id": "390-normal-b2-set-invalid",
+  "title": "Set password: too short · 390-normal",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 245
+   },
+   {
+    "at": 120,
+    "real": 492
+   },
+   {
+    "at": 200,
+    "real": 812
+   },
+   {
+    "at": 400,
+    "real": 1613
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input#again.admin-auth-input",
+   "after": "input#password.admin-auth-input"
+  },
+  "url": "/admin/set-password",
+  "image": {
+   "file": "390-normal-b2-set-invalid.jpg",
+   "kb": 46
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#password.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "p.admin-auth-copy"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 5.332157312437827,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#again.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 5.332157312437827,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#again.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 5.332157312437827,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#again.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 5.332157312437827,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#again.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 5.332157312437827,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input#again.admin-auth-input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-enter",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-auth-card"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-rise",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "p#set-password-error.admin-auth-slot-error[alert]"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-pop",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.admin-auth-feedback"
+   }
+  ],
+  "probe": {
+   "focus": "input#password.admin-auth-input",
+   "email": null
+  }
+ },
+ {
+  "id": "390-normal-b3-set-saved",
+  "title": "Set password → saved → dashboard · 390-normal",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 240
+   },
+   {
+    "at": 120,
+    "real": 489
+   },
+   {
+    "at": 200,
+    "real": 800
+   },
+   {
+    "at": 400,
+    "real": 1603
+   },
+   {
+    "at": 800,
+    "real": 3212
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0,
+    "input": false,
+    "t": 2144,
+    "src": [
+     "strong"
+    ]
+   },
+   {
+    "v": 0,
+    "input": false,
+    "t": 3895,
+    "src": [
+     "strong"
+    ]
+   }
+  ],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin",
+  "image": {
+   "file": "390-normal-b3-set-saved.jpg",
+   "kb": 47
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.65, 0, 0.35, 1)",
+    "iterations": 1,
+    "target": "span.admin-glide"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-enter",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.overview_dashboard__pvebo"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "gs-swap",
+    "duration": 160,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "span.glide-select__label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "insights_fillIn__l4ssZ",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "path"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "insights_stroke__ZP5lS",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "path"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-bar-grow",
+    "duration": 240,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.insights_bar__MR6Ir.admin-chart-bar"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "insights_grow__qJiJB",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "operations_grow__A_IWu",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "div.admin-placeholder"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-result"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul.operations_list__g1j9u"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li.operations_stock__3oYIs"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "tbody"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": null
+  }
+ },
+ {
+  "id": "390-reduced-a1-load",
+  "title": "Sign-in first load · 390-reduced",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 255
+   },
+   {
+    "at": 120,
+    "real": 485
+   },
+   {
+    "at": 200,
+    "real": 808
+   },
+   {
+    "at": 400,
+    "real": 1609
+   }
+  ],
+  "error": null,
+  "cls": 0.0001,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0001,
+    "input": true,
+    "t": 61,
+    "src": [
+     "span.pending-content-label"
+    ]
+   }
+  ],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/sign-in",
+  "image": {
+   "file": "390-reduced-a1-load.jpg",
+   "kb": 39
+  },
+  "anims": [],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": ""
+  }
+ },
+ {
+  "id": "390-reduced-a2-to-forgot",
+  "title": "Sign in → forgot password · 390-reduced",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 250
+   },
+   {
+    "at": 120,
+    "real": 483
+   },
+   {
+    "at": 200,
+    "real": 808
+   },
+   {
+    "at": 400,
+    "real": 1615
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/forgot-password",
+  "image": {
+   "file": "390-reduced-a2-to-forgot.jpg",
+   "kb": 38
+  },
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-group-anim-root",
+    "duration": 250,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-fade-in",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-mix-blend-mode-plus-lighter",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-fade-out",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": ""
+  }
+ },
+ {
+  "id": "390-reduced-a3-to-sign-in",
+  "title": "Forgot password → sign in · 390-reduced",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 242
+   },
+   {
+    "at": 120,
+    "real": 488
+   },
+   {
+    "at": 200,
+    "real": 811
+   },
+   {
+    "at": 400,
+    "real": 1601
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/sign-in",
+  "image": {
+   "file": "390-reduced-a3-to-sign-in.jpg",
+   "kb": 38
+  },
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-group-anim-root",
+    "duration": 250,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-fade-in",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-mix-blend-mode-plus-lighter",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "-ua-view-transition-fade-out",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "html.__variable_c91aa0.__variable_7f2c80"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": ""
+  }
+ },
+ {
+  "id": "390-reduced-a4-failed",
+  "title": "Failed sign-in (wrong password) · 390-reduced",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 252
+   },
+   {
+    "at": 120,
+    "real": 484
+   },
+   {
+    "at": 200,
+    "real": 807
+   },
+   {
+    "at": 400,
+    "real": 1604
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input#password.admin-auth-input",
+   "after": "input#password.admin-auth-input"
+  },
+  "url": "/admin/sign-in",
+  "image": {
+   "file": "390-reduced-a4-failed.jpg",
+   "kb": 46
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.admin-auth-feedback"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "p#sign-in-error.admin-auth-slot-error[alert]"
+   }
+  ],
+  "probe": {
+   "focus": "input#password.admin-auth-input",
+   "email": "proof.manager@example.test"
+  }
+ },
+ {
+  "id": "390-reduced-a5-setup",
+  "title": "Setup (already set up) load · 390-reduced",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 245
+   },
+   {
+    "at": 120,
+    "real": 494
+   },
+   {
+    "at": 200,
+    "real": 815
+   },
+   {
+    "at": 400,
+    "real": 1605
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/setup",
+  "image": {
+   "file": "390-reduced-a5-setup.jpg",
+   "kb": 29
+  },
+  "anims": [],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": null
+  }
+ },
+ {
+  "id": "390-reduced-a6-forgot-sent",
+  "title": "Forgot password → check your email · 390-reduced",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 255
+   },
+   {
+    "at": 120,
+    "real": 485
+   },
+   {
+    "at": 200,
+    "real": 806
+   },
+   {
+    "at": 400,
+    "real": 1613
+   }
+  ],
+  "error": null,
+  "cls": 0.1512,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.1512,
+    "input": true,
+    "t": 57,
+    "src": [
+     "div.admin-auth-wrap"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "input#email.admin-auth-input",
+   "after": "div.space-y-3.outline-none"
+  },
+  "url": "/admin/forgot-password",
+  "image": {
+   "file": "390-reduced-a6-forgot-sent.jpg",
+   "kb": 63
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   }
+  ],
+  "probe": {
+   "focus": "div.space-y-3.outline-none",
+   "email": null
+  }
+ },
+ {
+  "id": "390-reduced-a8-forgot-invalid",
+  "title": "Forgot password: address refused · 390-reduced",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 252
+   },
+   {
+    "at": 120,
+    "real": 485
+   },
+   {
+    "at": 200,
+    "real": 814
+   },
+   {
+    "at": 400,
+    "real": 1607
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input#email.admin-auth-input",
+   "after": "input#email.admin-auth-input"
+  },
+  "url": "/admin/forgot-password",
+  "image": {
+   "file": "390-reduced-a8-forgot-invalid.jpg",
+   "kb": 50
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "p#admin-auth-message.admin-auth-slot-error[alert]"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.admin-auth-feedback"
+   }
+  ],
+  "probe": {
+   "focus": "input#email.admin-auth-input",
+   "email": "a@b"
+  }
+ },
+ {
+  "id": "390-reduced-a7-success",
+  "title": "Successful sign-in → workspace · 390-reduced",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 241
+   },
+   {
+    "at": 120,
+    "real": 487
+   },
+   {
+    "at": 200,
+    "real": 811
+   },
+   {
+    "at": 400,
+    "real": 4409
+   },
+   {
+    "at": 800,
+    "real": 4499
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input#password.admin-auth-input",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin",
+  "image": {
+   "file": "390-reduced-a7-success.jpg",
+   "kb": 54
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "li"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul.operations_list__g1j9u"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "li.operations_stock__3oYIs"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "tbody"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": null
+  }
+ },
+ {
+  "id": "390-reduced-b1-set-load",
+  "title": "Set password load (signed in) · 390-reduced",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 252
+   },
+   {
+    "at": 120,
+    "real": 484
+   },
+   {
+    "at": 200,
+    "real": 810
+   },
+   {
+    "at": 400,
+    "real": 1608
+   }
+  ],
+  "error": null,
+  "cls": 0.2222,
+  "clsNoInput": 0.2222,
+  "shifts": [
+   {
+    "v": 0.2222,
+    "input": false,
+    "t": 598,
+    "src": [
+     "div.admin-auth-wrap"
+    ]
+   }
+  ],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/set-password",
+  "image": {
+   "file": "390-reduced-b1-set-load.jpg",
+   "kb": 31
+  },
+  "anims": [],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": null
+  }
+ },
+ {
+  "id": "390-reduced-b2-set-invalid",
+  "title": "Set password: too short · 390-reduced",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 247
+   },
+   {
+    "at": 120,
+    "real": 479
+   },
+   {
+    "at": 200,
+    "real": 807
+   },
+   {
+    "at": 400,
+    "real": 1609
+   }
+  ],
+  "error": null,
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input#again.admin-auth-input",
+   "after": "input#password.admin-auth-input"
+  },
+  "url": "/admin/set-password",
+  "image": {
+   "file": "390-reduced-b2-set-invalid.jpg",
+   "kb": 45
+  },
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "p.admin-auth-copy"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.pending-content-label"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "p#set-password-error.admin-auth-slot-error[alert]"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "button.admin-auth-submit"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-auth-fade",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "span.admin-auth-feedback"
+   }
+  ],
+  "probe": {
+   "focus": "input#password.admin-auth-input",
+   "email": null
+  }
+ },
+ {
+  "id": "390-reduced-b3-set-saved",
+  "title": "Set password → saved → dashboard · 390-reduced",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 254
+   },
+   {
+    "at": 120,
+    "real": 489
+   },
+   {
+    "at": 200,
+    "real": 804
+   },
+   {
+    "at": 400,
+    "real": 1601
+   },
+   {
+    "at": 800,
+    "real": 5197
+   }
+  ],
+  "error": null,
+  "cls": 0.0025,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0025,
+    "input": true,
+    "t": 634,
+    "src": [
+     "button.overview_compare__Xhynw[switch]",
+     "a"
+    ]
+   }
+  ],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin",
+  "image": {
+   "file": "390-reduced-b3-set-saved.jpg",
+   "kb": 50
+  },
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "li"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul.operations_list__g1j9u"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "li.operations_stock__3oYIs"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "tbody"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul"
+   }
+  ],
+  "probe": {
+   "focus": "body.admin-root.font-sans",
+   "email": null
+  }
+ }
+]
