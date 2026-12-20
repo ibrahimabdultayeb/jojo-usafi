@@ -1,5 +1,7 @@
 # Lighter admin themes: three options for the Overview
 
+**Chosen: B · Navy rail (20 Dec 2026).** Applied to the real staff admin in ADMIN-THEME-B; see [docs/qa/ADMIN-THEME-B/REPORT.md](../../qa/ADMIN-THEME-B/REPORT.md).
+
 ADMIN-UI THEME-OPTIONS · 20 December 2026 · docs only, nothing under `src/` changed.
 
 The owner approved the Overview layout ("yes it's perfect") and asked for one change: "the theme is too dark, we need something lighter, brighter". That can mean a light theme or a less heavy dark one, so here are three complete options. Each has exactly the same layout, content and sidebar as the approved [overview.html](overview.html); only the colours change. The colours come from the storefront: navy ink `#0A1B3D`, Jojo blue `#1E5FD0`, the navy sections `#0E2A5C` → `#0A1B3D`, logo green `#78C030` and muted `#5C6E8C`.
@@ -32,7 +34,7 @@ Status colours were re-picked for each background, not reused from the dark them
 
 ## Recommendation
 
-**B · Navy rail.**
+**B · Navy rail.** Chosen: B · Navy rail (20 Dec 2026).
 
 1. **It answers the complaint fully.** The working area, where staff read numbers all day, is a true light theme: the same tokens as Daylight. It is clearly "lighter, brighter", not a softer dark.
 2. **It still looks like Jojo Usafi.** A plain white app with a white sidebar (A) is clean but generic. The navy rail is the storefront's own navy band and holds the logo, so the brand frames the workspace. It also gives the page a strong edge, which helps avoid the "washed-out" look the owner disliked.

@@ -42,6 +42,8 @@ const MANAGEMENT: NavItem[] = [
   { href: "/admin/more/website", key: "website", icon: "website", capability: "website.manage" },
 ];
 const BARE_ROUTES = ["/admin/sign-in", "/admin/setup", "/admin/forgot-password", "/admin/set-password"];
+/** Sign-in, setup and password screens: no workspace shell around them. */
+export const isBareAdminRoute = (pathname: string) => BARE_ROUTES.some(route => pathname === route || pathname.startsWith(`${route}/`));
 export const AdminRoleContext = createContext<Role>("order_staff");
 export interface ShellStaff { name: string; role: Role }
 function initialsOf(name: string) { return name.trim().split(/\s+/).map(p => p[0]).slice(0, 2).join("").toUpperCase(); }
@@ -51,7 +53,7 @@ function SignOutButton({ label, showLabel }: { label: string; showLabel: boolean
 }
 export function AdminShell({ children, staff, newOrders = 0, openIssues = 0, initialCollapsed = false }: { children: ReactNode; staff?: ShellStaff | null; newOrders?: number; openIssues?: number; initialCollapsed?: boolean }) {
   const pathname = usePathname();
-  if (BARE_ROUTES.some(route => pathname === route || pathname.startsWith(`${route}/`))) return <>{children}</>;
+  if (isBareAdminRoute(pathname)) return <>{children}</>;
   return <NavigationFeedbackProvider><WorkspaceShell staff={staff} newOrders={newOrders} openIssues={openIssues} initialCollapsed={initialCollapsed}>{children}</WorkspaceShell></NavigationFeedbackProvider>;
 }
 /** Next replaces the route subtree before its data finishes streaming. Retain

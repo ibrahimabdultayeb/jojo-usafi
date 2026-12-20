@@ -5,7 +5,8 @@ import type { ReactNode, PointerEvent } from "react";
 import { AdminIcon, type AdminIconName } from "@/components/admin/kit/AdminIcon";
 
 const falloff = [1, 0.973, 0.837, 0.593, 0.317, 0.104, 0.009];
-const stops = falloff.map((weight, i) => `rgb(255 255 255 / ${weight * 0.045}) ${i * 15}%`).join(", ");
+// The glow is the theme's tint token (Jojo blue on the light admin), faded along the falloff.
+const stops = falloff.map((weight, i) => `color-mix(in srgb, var(--admin-glow-tint) ${Math.round(weight * 100)}%, transparent) ${i * 15}%`).join(", ");
 
 function spotlight({ currentTarget: card, clientX, clientY }: PointerEvent<HTMLElement>) {
   if (!window.matchMedia("(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)").matches) return;
