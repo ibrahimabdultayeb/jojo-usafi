@@ -1,0 +1,1980 @@
+{
+  "before": [
+    {
+      "sha": "5910f3cdc0dc2376acb6dcd727ad50ff50cde50c",
+      "candidate": "d4732f927449c9196e3b781e23c9f168f0136ef1",
+      "chromium": "153.0.8010.12"
+    },
+    {
+      "id": "1280-en-home",
+      "cross": 1021,
+      "oldRepeat": 2266,
+      "newRepeat": 2231,
+      "stable": 0,
+      "rows": [
+        238,
+        584
+      ],
+      "viewport": 604,
+      "viewportRows": [
+        239,
+        584
+      ],
+      "viewRepeats": [
+        1893,
+        1897
+      ],
+      "settled": 348,
+      "transitionsOff": 923,
+      "offRows": [
+        231,
+        584
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1280-en-shop",
+      "cross": 1350183,
+      "oldRepeat": 3021175,
+      "newRepeat": 3177675,
+      "stable": 2,
+      "rows": [
+        497,
+        8373
+      ],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 2717185,
+      "offRows": [
+        497,
+        8373
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "gs-swap"
+        ],
+        [
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1280-en-pdp",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1280-en-drawer",
+      "cross": 0,
+      "oldRepeat": 4757666,
+      "newRepeat": 1215055,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 1032699,
+      "offRows": [
+        5203,
+        8373
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop",
+          "cart-count-pop",
+          "gs-swap"
+        ],
+        [
+          "cart-count-pop",
+          "cart-count-pop",
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1280-en-checkout",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ],
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1280-en-contact",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop"
+        ],
+        [
+          "cart-count-pop"
+        ]
+      ]
+    },
+    {
+      "id": "1440-en-home",
+      "cross": 1474,
+      "oldRepeat": 1522,
+      "newRepeat": 1476,
+      "stable": 5,
+      "rows": [
+        209,
+        623
+      ],
+      "viewport": 900,
+      "viewportRows": [
+        213,
+        623
+      ],
+      "viewRepeats": [
+        1924,
+        1909
+      ],
+      "settled": 1190,
+      "transitionsOff": 1462,
+      "offRows": [
+        213,
+        577
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1440-en-shop",
+      "cross": 3378174,
+      "oldRepeat": 3093113,
+      "newRepeat": 4118165,
+      "stable": 154464,
+      "rows": [
+        497,
+        8936
+      ],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 1189185,
+      "offRows": [
+        497,
+        8936
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "gs-swap"
+        ],
+        [
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1440-en-pdp",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1440-en-drawer",
+      "cross": 909857,
+      "oldRepeat": 4668598,
+      "newRepeat": 4250617,
+      "stable": 0,
+      "rows": [
+        493,
+        9097
+      ],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 1216333,
+      "offRows": [
+        492,
+        8936
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop",
+          "cart-count-pop",
+          "gs-swap"
+        ],
+        [
+          "cart-count-pop",
+          "cart-count-pop",
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1440-en-checkout",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ],
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1440-en-contact",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop"
+        ],
+        [
+          "cart-count-pop"
+        ]
+      ]
+    },
+    {
+      "id": "1920-en-home",
+      "cross": 1517,
+      "oldRepeat": 2825,
+      "newRepeat": 2676,
+      "stable": 0,
+      "rows": [
+        225,
+        694
+      ],
+      "viewport": 1725,
+      "viewportRows": [
+        230,
+        897
+      ],
+      "viewRepeats": [
+        2278,
+        2257
+      ],
+      "settled": 1783,
+      "transitionsOff": 1196,
+      "offRows": [
+        223,
+        668
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1920-en-shop",
+      "cross": 1362725,
+      "oldRepeat": 3470317,
+      "newRepeat": 5541937,
+      "stable": 1963,
+      "rows": [
+        498,
+        8993
+      ],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 2579949,
+      "offRows": [
+        498,
+        8993
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "gs-swap"
+        ],
+        [
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1920-en-pdp",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1920-en-drawer",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop",
+          "cart-count-pop",
+          "gs-swap"
+        ],
+        [
+          "cart-count-pop",
+          "cart-count-pop",
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1920-en-checkout",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ],
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1920-en-contact",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop"
+        ],
+        [
+          "cart-count-pop"
+        ]
+      ]
+    },
+    {
+      "id": "1440-sw-home",
+      "cross": 641,
+      "oldRepeat": 988,
+      "newRepeat": 1388,
+      "stable": 147,
+      "rows": [
+        616,
+        623
+      ],
+      "viewport": 965,
+      "viewportRows": [
+        214,
+        623
+      ],
+      "viewRepeats": [
+        1993,
+        1852
+      ],
+      "settled": 1163,
+      "transitionsOff": 1985,
+      "offRows": [
+        214,
+        623
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1440-sw-shop",
+      "cross": 2350249,
+      "oldRepeat": 3859577,
+      "newRepeat": 4187595,
+      "stable": 79948,
+      "rows": [
+        497,
+        8936
+      ],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 3952835,
+      "offRows": [
+        497,
+        8936
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "gs-swap"
+        ],
+        [
+          "gs-swap"
+        ]
+      ]
+    }
+  ],
+  "parity": [
+    {
+      "sha": "5910f3cdc0dc2376acb6dcd727ad50ff50cde50c",
+      "candidate": "a7fe619059405333be40721023b70059dad9939e",
+      "chromium": "153.0.8010.12"
+    },
+    {
+      "id": "1280-en-home",
+      "cross": 1152,
+      "oldRepeat": 2139,
+      "newRepeat": 2165,
+      "stable": 1,
+      "rows": [
+        238,
+        584
+      ],
+      "viewport": 1045,
+      "viewportRows": [
+        239,
+        584
+      ],
+      "viewRepeats": [
+        2305,
+        2154
+      ],
+      "settled": 524,
+      "transitionsOff": 159,
+      "offRows": [
+        231,
+        584
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1280-en-shop",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "gs-swap"
+        ],
+        [
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1280-en-pdp",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1280-en-drawer",
+      "cross": 1125813,
+      "oldRepeat": 0,
+      "newRepeat": 1125813,
+      "stable": 0,
+      "rows": [
+        494,
+        8866
+      ],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop",
+          "cart-count-pop",
+          "gs-swap"
+        ],
+        [
+          "cart-count-pop",
+          "cart-count-pop",
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1280-en-checkout",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ],
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1280-en-contact",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop"
+        ],
+        [
+          "cart-count-pop"
+        ]
+      ]
+    },
+    {
+      "id": "1440-en-home",
+      "cross": 1210,
+      "oldRepeat": 2372,
+      "newRepeat": 2347,
+      "stable": 1,
+      "rows": [
+        213,
+        623
+      ],
+      "viewport": 1115,
+      "viewportRows": [
+        214,
+        623
+      ],
+      "viewRepeats": [
+        1866,
+        1878
+      ],
+      "settled": 781,
+      "transitionsOff": 1351,
+      "offRows": [
+        207,
+        623
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1440-en-shop",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 2324993,
+      "offRows": [
+        496,
+        8936
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "gs-swap"
+        ],
+        [
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1440-en-pdp",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1440-en-drawer",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop",
+          "cart-count-pop",
+          "gs-swap"
+        ],
+        [
+          "cart-count-pop",
+          "cart-count-pop",
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1440-en-checkout",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ],
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1440-en-contact",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop"
+        ],
+        [
+          "cart-count-pop"
+        ]
+      ]
+    },
+    {
+      "id": "1920-en-home",
+      "cross": 1854,
+      "oldRepeat": 2865,
+      "newRepeat": 2849,
+      "stable": 0,
+      "rows": [
+        229,
+        694
+      ],
+      "viewport": 1592,
+      "viewportRows": [
+        231,
+        897
+      ],
+      "viewRepeats": [
+        2432,
+        2601
+      ],
+      "settled": 1775,
+      "transitionsOff": 942,
+      "offRows": [
+        227,
+        694
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1920-en-shop",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 6092745,
+      "offRows": [
+        498,
+        9486
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "gs-swap"
+        ],
+        [
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1920-en-pdp",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1920-en-drawer",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop",
+          "cart-count-pop",
+          "gs-swap"
+        ],
+        [
+          "cart-count-pop",
+          "cart-count-pop",
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1920-en-checkout",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ],
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1920-en-contact",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop"
+        ],
+        [
+          "cart-count-pop"
+        ]
+      ]
+    },
+    {
+      "id": "1440-sw-home",
+      "cross": 1344,
+      "oldRepeat": 2111,
+      "newRepeat": 2065,
+      "stable": 0,
+      "rows": [
+        213,
+        623
+      ],
+      "viewport": 1215,
+      "viewportRows": [
+        214,
+        622
+      ],
+      "viewRepeats": [
+        2302,
+        2308
+      ],
+      "settled": 634,
+      "transitionsOff": 762,
+      "offRows": [
+        206,
+        622
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1440-sw-shop",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 530450,
+      "offRows": [
+        498,
+        8484
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "gs-swap"
+        ],
+        [
+          "gs-swap"
+        ]
+      ]
+    }
+  ],
+  "repeat": [
+    {
+      "sha": "5910f3cdc0dc2376acb6dcd727ad50ff50cde50c",
+      "candidate": "a7fe619059405333be40721023b70059dad9939e",
+      "chromium": "153.0.8010.12"
+    },
+    {
+      "id": "1280-en-home",
+      "cross": 1380,
+      "oldRepeat": 2146,
+      "newRepeat": 2185,
+      "stable": 1,
+      "rows": [
+        238,
+        584
+      ],
+      "viewport": 1210,
+      "viewportRows": [
+        239,
+        584
+      ],
+      "viewRepeats": [
+        2327,
+        2195
+      ],
+      "settled": 648,
+      "transitionsOff": 898,
+      "offRows": [
+        231,
+        584
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1440-en-home",
+      "cross": 509,
+      "oldRepeat": 2093,
+      "newRepeat": 2152,
+      "stable": 0,
+      "rows": [
+        616,
+        623
+      ],
+      "viewport": 1244,
+      "viewportRows": [
+        214,
+        823
+      ],
+      "viewRepeats": [
+        2381,
+        2214
+      ],
+      "settled": 642,
+      "transitionsOff": 729,
+      "offRows": [
+        206,
+        621
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1440-en-shop",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 4919495,
+      "offRows": [
+        497,
+        8936
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "gs-swap"
+        ],
+        [
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1920-en-shop",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "gs-swap"
+        ],
+        [
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1440-sw-shop",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 4998710,
+      "offRows": [
+        497,
+        8936
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "gs-swap"
+        ],
+        [
+          "gs-swap"
+        ]
+      ]
+    }
+  ],
+  "home": [
+    {
+      "sha": "5910f3cdc0dc2376acb6dcd727ad50ff50cde50c",
+      "candidate": "a7fe619059405333be40721023b70059dad9939e",
+      "chromium": "153.0.8010.12"
+    },
+    {
+      "id": "1280-en-home",
+      "cross": 1175,
+      "oldRepeat": 2143,
+      "newRepeat": 2033,
+      "stable": 0,
+      "rows": [
+        238,
+        584
+      ],
+      "viewport": 1027,
+      "viewportRows": [
+        239,
+        584
+      ],
+      "viewRepeats": [
+        2190,
+        2363
+      ],
+      "settled": 619,
+      "transitionsOff": 795,
+      "offRows": [
+        231,
+        583
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    }
+  ],
+  "still": [
+    {
+      "sha": "5910f3cdc0dc2376acb6dcd727ad50ff50cde50c",
+      "candidate": "a7fe619059405333be40721023b70059dad9939e",
+      "chromium": "153.0.8010.12"
+    },
+    {
+      "id": "1280-en-home",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 32,
+      "viewportRows": [
+        626,
+        787
+      ],
+      "viewRepeats": [
+        32,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "offRepeat": [
+        0,
+        0
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1280-en-shop",
+      "cross": 147465,
+      "oldRepeat": 4259838,
+      "newRepeat": 4407231,
+      "stable": 0,
+      "rows": [
+        3484,
+        3705
+      ],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 697671,
+      "offRows": [
+        497,
+        5003
+      ],
+      "offRepeat": [
+        2364046,
+        3666592
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "gs-swap"
+        ],
+        [
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1280-en-drawer",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "offRepeat": [
+        0,
+        0
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ],
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1440-en-home",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "offRepeat": [
+        0,
+        0
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1440-en-shop",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "offRepeat": [
+        0,
+        0
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "gs-swap"
+        ],
+        [
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1440-en-drawer",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "offRepeat": [
+        0,
+        0
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ],
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1920-en-home",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 22,
+      "viewportRows": [
+        736,
+        897
+      ],
+      "viewRepeats": [
+        0,
+        22
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "offRepeat": [
+        0,
+        0
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1920-en-shop",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "offRepeat": [
+        0,
+        0
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "gs-swap"
+        ],
+        [
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1920-en-drawer",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "offRepeat": [
+        0,
+        1989768
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ],
+        [
+          "cart-count-pop",
+          "gs-swap"
+        ]
+      ]
+    },
+    {
+      "id": "1440-sw-home",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 23,
+      "viewportRows": [
+        662,
+        823
+      ],
+      "viewRepeats": [
+        23,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "offRepeat": [
+        0,
+        0
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1440-sw-shop",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "offRepeat": [
+        0,
+        0
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [
+          "gs-swap"
+        ],
+        [
+          "gs-swap"
+        ]
+      ]
+    }
+  ],
+  "reduce": [
+    {
+      "sha": "5910f3cdc0dc2376acb6dcd727ad50ff50cde50c",
+      "candidate": "a7fe619059405333be40721023b70059dad9939e",
+      "chromium": "153.0.8010.12"
+    },
+    {
+      "id": "1280-en-shop",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "offRepeat": [
+        934518,
+        1573002
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1440-en-shop",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "offRepeat": [
+        0,
+        0
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1920-en-shop",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "offRepeat": [
+        0,
+        0
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "1440-sw-shop",
+      "cross": 0,
+      "oldRepeat": 0,
+      "newRepeat": 0,
+      "stable": 0,
+      "rows": [],
+      "viewport": 0,
+      "viewportRows": [],
+      "viewRepeats": [
+        0,
+        0
+      ],
+      "settled": 0,
+      "transitionsOff": 0,
+      "offRows": [],
+      "offRepeat": [
+        0,
+        0
+      ],
+      "events": [
+        [],
+        []
+      ],
+      "load": [
+        [],
+        []
+      ]
+    }
+  ]
+}
