@@ -86,8 +86,8 @@ export function StaggeredMenu({ mobile, onSearch, open, onClose, categoryOrder, 
       </div>
 
       <nav ref={scroller} data-more={(mobile && more) || undefined}
-        style={mobile ? { scrollPaddingBottom: 56 } : undefined}
-        className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-6 py-5 sm:px-8 data-more:[mask-image:linear-gradient(to_bottom,#000_calc(100%-56px),transparent)]" aria-label={t.a11y.mainNav}>
+        style={mobile ? { scrollPaddingBottom: 40 } : undefined}
+        className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-6 py-5 sm:px-8 data-more:[mask-image:linear-gradient(to_bottom,#000_calc(100%-32px),transparent)]" aria-label={t.a11y.mainNav}>
         {mobile ? <>
           <button type="button" className="flex h-12 w-full items-center gap-3 rounded-xl border border-slate-300 bg-slate-50 px-4 text-base text-slate-700"
             onClick={() => { onClose(); onSearch(); }}>
