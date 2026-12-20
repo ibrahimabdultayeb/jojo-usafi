@@ -3,9 +3,24 @@
   z-index: 50;
   bottom: calc(var(--bottom-bar-h, 0px) + env(safe-area-inset-bottom) + 12px);
 }
+.tile-split-name { display: none; }
 /* Ignore the transient 1px viewport during a compositor resize. Otherwise
    returning to desktop interpolates every card border and shadow. */
 @media (min-width: 2px) and (max-width: 1023.98px) {
+  .product-tile h3:has(.product-card-title-link),
+  .showroom-shelf-card .showroom-shelf-product h3 {
+    display: block;
+    overflow: visible;
+    overflow-wrap: anywhere;
+  }
+  .tile-full-name { display: none; }
+  .tile-split-name { display: block; }
+  .product-tile .tile-family {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .product-tile {
     background: white;
     border-radius: 16px;
@@ -21,7 +36,6 @@
     font-size: 15px;
     font-weight: 700;
     line-height: 20px;
-    -webkit-line-clamp: 2;
   }
   .product-tile p.whitespace-nowrap > span:last-child { font-size: 17px; font-weight: 700; }
   .product-tile [data-open="false"], .showroom-shelf-price [data-open="false"] { box-shadow: 0 0 0 2px white, 0 3px 9px #0f172a40; }
@@ -47,10 +61,6 @@
   .showroom-shelf-card .showroom-shelf-image { height: auto; aspect-ratio: 1 / 1.05; background: white; }
   .showroom-shelf-card .showroom-shelf-image img { padding: 12%; }
   .showroom-shelf-card .showroom-shelf-product h3 {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
     font-size: 15px;
     line-height: 20px;
     font-weight: 700;

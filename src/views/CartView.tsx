@@ -77,7 +77,7 @@ export function CartView() {
               return (
                 <li
                   key={product.sku}
-                  className="flex gap-3 rounded-3xl border border-slate-200 bg-white p-3 shadow-sm sm:gap-4 sm:p-4"
+                  className="flex max-sm:grid max-sm:grid-cols-[4rem_minmax(0,1fr)] gap-3 rounded-3xl border border-slate-200 bg-white p-3 shadow-sm sm:gap-4 sm:p-4"
                 >
                   <Link
                     href={path(`/product/${product.slug}`)}
@@ -90,7 +90,7 @@ export function CartView() {
                     />
                   </Link>
 
-                  <div className="flex min-w-0 flex-1 flex-col">
+                  <div className="flex min-w-0 flex-1 flex-col max-sm:contents">
                     <div className="flex items-start justify-between gap-2 max-lg:gap-4">
                       <div className="min-w-0">
                         <p className="text-[10px] font-black tracking-widest text-brand-700 uppercase">
@@ -116,7 +116,7 @@ export function CartView() {
                       </button>
                     </div>
 
-                    <div className="mt-auto flex flex-wrap items-center gap-3 pt-3">
+                    <div className="mt-auto flex flex-wrap items-center gap-3 pt-3 max-sm:col-span-2 max-sm:pt-0">
                       <div className="flex h-12 shrink-0 items-center overflow-hidden rounded-full border border-slate-200 bg-slate-50">
                         <button
                           type="button"
@@ -188,7 +188,7 @@ export function CartView() {
 
             <Link
               href={path("/shop")}
-              className="mt-2 flex min-h-12 w-full items-center justify-center rounded-full text-sm font-bold text-slate-600 transition-colors hover:text-slate-900 max-lg:border-2 max-lg:border-slate-200 max-lg:bg-white max-lg:text-base max-lg:text-slate-800"
+              className={`${items.length < 3 ? "max-lg:hidden" : ""} mt-2 flex min-h-12 w-full items-center justify-center rounded-full text-sm font-bold text-slate-600 transition-colors hover:text-slate-900 max-lg:border-2 max-lg:border-slate-200 max-lg:bg-white max-lg:text-base max-lg:text-slate-800`}
             >
               {t.cart.continueShopping}
             </Link>

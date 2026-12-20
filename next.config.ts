@@ -112,6 +112,16 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  webpack(config, { dev, isServer }) {
+    if (!dev && !isServer) {
+      config.module.rules.push({
+        test: /[\\/]next[\\/]dist[\\/]compiled[\\/]react-dom[\\/]cjs[\\/]react-dom-client\.production\.js$/,
+        enforce: "pre",
+        loader: require.resolve("./scripts/admin-react-ping.cjs"),
+      });
+    }
+    return config;
+  },
   images: {
     // Originals may be up to 4000px. AP-02's local JPEG thumbnail fixture fell
     // from 276,753 to 1,868 bytes with optimization; live savings are unmeasured.

@@ -72,30 +72,6 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
     return () => observer.disconnect();
   }, []);
 
-  // Phones/tablets: once the removable brand chip has scrolled under the sticky
-  // bar, the bar carries a small "Brand: X" note so the shopper keeps context.
-  const chipRow = useRef<HTMLDivElement>(null);
-  const [chipAway, setChipAway] = useState(false);
-  const branded = selected.length > 0;
-  useEffect(() => {
-    if (!branded) return;
-    const small = matchMedia("(max-width: 1023.98px)");
-    const check = () => {
-      const row = chipRow.current, sticky = bar.current;
-      setChipAway(!!row && !!sticky && small.matches &&
-        row.getBoundingClientRect().bottom <= sticky.getBoundingClientRect().bottom);
-    };
-    check();
-    window.addEventListener("scroll", check, { passive: true });
-    window.addEventListener("resize", check);
-    small.addEventListener("change", check);
-    return () => {
-      window.removeEventListener("scroll", check);
-      window.removeEventListener("resize", check);
-      small.removeEventListener("change", check);
-    };
-  }, [branded]);
-
   function resetPosition() {
     if (matchMedia("(max-width: 1023.98px)").matches) window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -165,7 +141,7 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
     })),
   ];
   const chips = selected.map(({ slug, name }) => (
-        <p key={slug} className="mb-3">
+        <p key={slug} className="mb-3 max-lg:mb-0 max-lg:shrink-0 max-lg:max-w-full">
           <Link href={hrefWith("brand", slug)} scroll={false} aria-label={fill(t.shop.removeBrand, { brand: name })}
             className="inline-flex min-h-11 max-lg:max-w-full max-lg:[overflow-wrap:anywhere] items-center gap-2 rounded-full bg-brand-50 px-4 text-sm font-bold text-brand-900 ring-1 ring-brand-300 transition-colors hover:bg-brand-100">
             {fill(t.shop.brandChip, { brand: name })}
@@ -173,17 +149,13 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
           </Link>
         </p>
       ));
-  const activeLabel = choices.find(c => c.filter + ":" + c.key === active)?.label;
-  const context = [fill(t.shop.brandChip, { brand: selected.map(b => b.name).join(", ") }), activeLabel]
-    .filter(Boolean).join(" · ");
   return <>
-  <div ref={bar} className="shop-bar mb-8 flex flex-col gap-4 border-y border-slate-100 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6">
-    {branded && <div aria-hidden data-shown={chipAway || undefined} data-qa="shop-context"
-      className="pointer-events-none invisible absolute top-full left-0 max-w-full pt-1.5 opacity-0 transition-[opacity,visibility] duration-150 data-shown:visible data-shown:opacity-100 motion-reduce:transition-none lg:hidden [html[data-showroom-reduced]_&]:transition-none">
-      <span className="block truncate rounded-full bg-brand-50 px-3 py-1 text-[13px] leading-5 font-bold text-brand-900 shadow-sm ring-1 ring-brand-300">
-        {context}
-      </span>
-    </div>}
+  <div ref={bar} className={`shop-bar mb-8 flex flex-col gap-4 border-y border-slate-100 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6 ${chips.length ? "max-lg:h-auto! max-lg:flex-wrap! max-lg:gap-y-0!" : ""}`}>
+    {chips.length > 0 && (
+      <div data-qa="shop-context" className="flex min-w-0 basis-full gap-2 overflow-x-auto p-1 lg:hidden">
+        {chips}
+      </div>
+    )}
     <div data-qa-anchor="shop-filters" className="min-w-0 flex-1">
       {chips.length > 0 && <div className="max-lg:hidden">{chips}</div>}
       <FilterTabs className="shop-filter-tabs" label={t.shop.filterAll} value={feedback?.value ?? active} busy={!!feedback} restoring={restoring}
@@ -218,6 +190,5 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
       <div className="mt-2 h-4 w-2/3 rounded bg-slate-200" />
     </div>)}
   </div>}
-  {chips.length > 0 && <div ref={chipRow} className="flex flex-wrap gap-x-2 lg:hidden">{chips}</div>}
   </>;
 }

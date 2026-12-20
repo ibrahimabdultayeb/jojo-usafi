@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/catalogue/types";
 
 import Link from "@/components/ui/LoadingLink";
@@ -35,6 +35,26 @@ export function CartDrawer() {
     }
   }
   const [announcement, setAnnouncement] = useState({ text: "", revision: 0 });
+  const list = useRef<HTMLUListElement>(null);
+  const [overflow, setOverflow] = useState<"none" | "more" | "end">("none");
+  useEffect(() => {
+    const el = list.current;
+    if (!mobile || !isOpen || !el) return;
+    function measure() {
+      if (!el) return;
+      const remaining = el.scrollHeight - el.clientHeight;
+      setOverflow(remaining <= 1 ? "none" : remaining - el.scrollTop > 1 ? "more" : "end");
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    for (const row of el.children) observer.observe(row);
+    el.addEventListener("scroll", measure);
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("scroll", measure);
+    };
+  }, [mobile, isOpen, items.length, suggestions.length]);
+
   function closeCart() {
     setAnnouncement(current => ({ text: "", revision: current.revision + 1 }));
     close();
@@ -83,87 +103,99 @@ export function CartDrawer() {
             </Link>
           </div>
         ) : (
-          <ul className="cart-drawer-items min-h-0 flex-1 divide-y divide-slate-100 overflow-y-auto overscroll-contain px-4 sm:px-5">
-            {items.map(({ product, quantity, lineTotal }) => {
-              const name = productName(product);
-              return (
-                <li key={product.sku} data-drawer-item className="relative grid grid-cols-[4rem_minmax(0,1fr)] gap-3 py-4">
-                  <Link
-                    href={path(`/product/${product.slug}`)}
-                    onClick={closeCart}
-                    className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-slate-100 bg-white"
-                  >
-                    <ProductPhoto
-                      product={product}
-                      alt={fill(t.product.photoAlt, { name, size: product.packSize })}
-                      size="thumb"
-                    />
-                  </Link>
-
-                  <div className="relative flex min-w-0 flex-col pr-10 max-lg:pr-12">
-                    <p className="text-[10px] font-black tracking-widest text-brand-700 uppercase">
-                      {brandsById.get(product.brandId)?.name}
-                    </p>
+          <div className="cart-drawer-items min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 sm:px-5 max-lg:flex max-lg:flex-col">
+            <ul ref={list} className="divide-y divide-slate-100 max-lg:min-h-0 max-lg:flex-1 max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:pb-3">
+              {items.map(({ product, quantity, lineTotal }) => {
+                const name = productName(product);
+                return (
+                  <li key={product.sku} data-drawer-item className="relative grid grid-cols-[4rem_minmax(0,1fr)] gap-3 py-4">
                     <Link
                       href={path(`/product/${product.slug}`)}
                       onClick={closeCart}
-                      className="inline-flex min-h-11 items-center break-words font-display text-sm font-bold text-slate-900 hover:text-brand-700"
+                      className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-slate-100 bg-white"
                     >
-                      {name}
+                      <ProductPhoto
+                        product={product}
+                        alt={fill(t.product.photoAlt, { name, size: product.packSize })}
+                        size="thumb"
+                      />
                     </Link>
-                    <p className="text-xs font-semibold text-slate-500">{product.packSize}</p>
 
-                  </div>
-                  <div className="col-span-2 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2">
-                      <div className="flex h-12 shrink-0 items-center overflow-hidden rounded-full border border-slate-200 bg-slate-50">
-                        <button
-                          type="button"
-                          onClick={() => change(product, quantity - 1, () => setQuantity(product.sku, quantity - 1))}
-                          aria-label={fill(t.product.reduceAria, { name })}
-                          className="instant-action flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
-                        >
-                          <Icon name={quantity === 1 ? "trash" : "minus"} className="h-3.5 w-3.5" />
-                        </button>
-                        <span key={quantity} className="cart-count-feedback w-8 text-center text-sm font-black text-slate-900">
-                          {quantity}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => change(product, Math.min(quantity + 1, cartQuantityLimit(product)), () => add(product.sku))}
-                          disabled={quantity >= cartQuantityLimit(product)}
-                          aria-label={fill(t.product.increaseAria, { name })}
-                          className="instant-action flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
-                        >
-                          <Icon name="plus" className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
+                    <div className="relative flex min-w-0 flex-col pr-10 max-lg:pr-12">
+                      <p className="text-[10px] font-black tracking-widest text-brand-700 uppercase">
+                        {brandsById.get(product.brandId)?.name}
+                      </p>
+                      <Link
+                        href={path(`/product/${product.slug}`)}
+                        onClick={closeCart}
+                        className="inline-flex min-h-11 items-center break-words font-display text-sm font-bold text-slate-900 hover:text-brand-700"
+                      >
+                        {name}
+                      </Link>
+                      <p className="text-xs font-semibold text-slate-500">{product.packSize}</p>
+
                     </div>
-                    <span className="text-base font-black whitespace-nowrap text-slate-900">
-                      {formatPrice(lineTotal)}
-                    </span>
-                  </div>
+                    <div className="col-span-2 flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-2">
+                        <div className="flex h-12 shrink-0 items-center overflow-hidden rounded-full border border-slate-200 bg-slate-50">
+                          <button
+                            type="button"
+                            onClick={() => change(product, quantity - 1, () => setQuantity(product.sku, quantity - 1))}
+                            aria-label={fill(t.product.reduceAria, { name })}
+                            className="instant-action flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                          >
+                            <Icon name={quantity === 1 ? "trash" : "minus"} className="h-3.5 w-3.5" />
+                          </button>
+                          <span key={quantity} className="cart-count-feedback w-8 text-center text-sm font-black text-slate-900">
+                            {quantity}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => change(product, Math.min(quantity + 1, cartQuantityLimit(product)), () => add(product.sku))}
+                            disabled={quantity >= cartQuantityLimit(product)}
+                            aria-label={fill(t.product.increaseAria, { name })}
+                            className="instant-action flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                          >
+                            <Icon name="plus" className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                      <span className="text-base font-black whitespace-nowrap text-slate-900">
+                        {formatPrice(lineTotal)}
+                      </span>
+                    </div>
 
-                  <button
-                    type="button"
-                    onClick={() => change(product, 0, () => remove(product.sku))}
-                    aria-label={fill(t.product.removeAria, { name })}
-                    className="instant-action absolute right-0 top-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-600 max-lg:bg-slate-100 max-lg:text-slate-800 max-lg:ring-1 max-lg:ring-slate-300 max-lg:hover:bg-slate-200 max-lg:hover:text-slate-900"
-                  >
-                    <Icon name="close" className="h-4 w-4 max-lg:size-5" />
-                  </button>
-                </li>
-              );
-            })}
-            {suggestions.length > 0 && <li className="lg:hidden">
-              <h3 className="mb-1 font-display text-base font-bold">{t.mobileNav.also}</h3>
-              {suggestions.map(product => <QuickProduct key={product.sku} product={product}
-                visit={closeCart} added={() => setAnnouncement(current => ({
-                  text: fill(t.product.quantityStatus, { name: productName(product), count: 1 }),
-                  revision: current.revision + 1,
-                }))} />)}
-            </li>}
-          </ul>
+                    <button
+                      type="button"
+                      onClick={() => change(product, 0, () => remove(product.sku))}
+                      aria-label={fill(t.product.removeAria, { name })}
+                      className="instant-action absolute right-0 top-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-600 max-lg:bg-slate-100 max-lg:text-slate-800 max-lg:ring-1 max-lg:ring-slate-300 max-lg:hover:bg-slate-200 max-lg:hover:text-slate-900"
+                    >
+                      <Icon name="close" className="h-4 w-4 max-lg:size-5" />
+                    </button>
+                  </li>
+                );
+              })}
+              {suggestions.length > 0 && <li className="lg:hidden">
+                <h3 className="mb-1 font-display text-base font-bold">{t.mobileNav.also}</h3>
+                {suggestions.map(product => <QuickProduct key={product.sku} product={product}
+                  visit={closeCart} added={() => setAnnouncement(current => ({
+                    text: fill(t.product.quantityStatus, { name: productName(product), count: 1 }),
+                    revision: current.revision + 1,
+                  }))} />)}
+              </li>}
+            </ul>
+            {/* Keep the space at the end so the last price never jumps under the panel. */}
+            {mobile && overflow !== "none" && (
+              <span aria-hidden className="flex h-5 shrink-0 items-center justify-center gap-2 text-brand-700 lg:hidden">
+                {overflow === "more" && <>
+                  <span className="h-px w-10 bg-brand-300" />
+                  <Icon name="chevronDown" className="size-5" />
+                  <span className="h-px w-10 bg-brand-300" />
+                </>}
+              </span>
+            )}
+          </div>
         )}
 
         {items.length > 0 && (
