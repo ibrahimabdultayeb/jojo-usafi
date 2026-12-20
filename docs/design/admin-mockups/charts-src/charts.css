@@ -1,14 +1,16 @@
 :root {
   color-scheme:light;
-  --surface:#fff; --surface-2:#f3f6fb; --border:#d9e1ec; --text:#12233c; --muted:#52637a;
-  --accent:#215fd3; --accent-soft:#e8f0ff; --compare:#7789a3; --grid:#dee5ef;
-  --positive:#08714f; --negative:#b22e47; --warning:#975606;
+  /* Theme B · Navy rail chart tokens (themes.md, chosen 20 Dec 2026) */
+  --surface:#FFFFFF; --surface-2:#EEF2F8; --border:#D6DFEA; --text:#0A1B3D; --muted:#55688A;
+  --accent:#1E5FD0; --accent-soft:#E5EDFB; --compare:#74849F; --grid:#E4EAF2;
+  --positive:#137A3A; --negative:#BE2334; --warning:#8A5000;
 }
 [data-theme=dark] {
   color-scheme:dark;
-  --surface:#121417; --surface-2:#0b0c0e; --border:#30353d; --text:#edeef0; --muted:#acb4c0;
-  --accent:#8bbcff; --accent-soft:#183150; --compare:#909caf; --grid:#303640;
-  --positive:#90d9a5; --negative:#f7a3aa; --warning:#e9c486;
+  /* C · Slate chart tokens (themes.md), the dark alternative */
+  --surface:#1B2742; --surface-2:#22304F; --border:#2E3E62; --text:#F2F5FB; --muted:#A6B4D0;
+  --accent:#7DB2FF; --accent-soft:#213F72; --compare:#9AA8C4; --grid:#2B3A5C;
+  --positive:#72DB9E; --negative:#FFA3AE; --warning:#FFCF78;
 }
 * { box-sizing:border-box }
 html { scrollbar-gutter:stable }
