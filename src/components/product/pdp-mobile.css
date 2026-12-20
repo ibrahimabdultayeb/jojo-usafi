@@ -25,3 +25,17 @@
   /* "View all" on the related products rail: readable size. */
   .pdp-related a[class*="min-h-11"] { font-size: 0.875rem; }
 }
+
+/* Phones: the sticky Add bar owns the bottom edge, the page reserves room for it, and the dock steps aside. */
+@media (max-width: 639.98px) {
+  html[data-bottom-bar="pdp-add"] body { padding-bottom: calc(var(--bottom-bar-h, 0px) + env(safe-area-inset-bottom)); }
+  html[data-bottom-bar="pdp-add"] [data-qa="mobile-dock"] { display: none; }
+
+  /* "Goes Well With": a swipeable rail, about 2.3 cards in view, snapping to each card. */
+  .pdp-related [data-qa="product-grid"] {
+    display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: -1rem; padding: 0.25rem 1rem 1rem; scroll-padding-inline: 1rem; scrollbar-width: none;
+  }
+  .pdp-related [data-qa="product-grid"]::-webkit-scrollbar { display: none; }
+  .pdp-related [data-qa="product-grid"] > * { flex: 0 0 calc((100% + 0.5rem) / 2.3); scroll-snap-align: start; min-width: 0; }
+}
