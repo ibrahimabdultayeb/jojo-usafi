@@ -15,7 +15,8 @@ type Pending = { action: ReturnType<typeof delayedAdvance>; saving: boolean };
 
 function UndoResolve({ action, undo }: { action: Pending["action"]; undo: () => void }) {
   const { orders } = useToolbarCopy().admin;
-  useLayoutEffect(action.attach, [action]);
+  // attach() pauses the background timer while the kit's fuse shows; its return value resumes it.
+  useLayoutEffect(() => action.attach(), [action]);
   return <FuseButton durationMs={action.remaining()} label={orders.undo}
     timeLeft={count => fill(orders.seconds, { count })} undone={orders.undone} expired={orders.saving}
     onExpire={action.flush} onUndo={undo} />;
