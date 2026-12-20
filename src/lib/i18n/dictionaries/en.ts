@@ -682,6 +682,7 @@ export const en = {
     startShopping: "Start Shopping",
     continueShopping: "Continue Shopping",
     subtotal: "Subtotal",
+    pendingFee: "Delivery Fee At Checkout",
     deliveryShort: "Delivery Fee At Checkout",
     deliveryNote: "Delivery is calculated at checkout, based on your area in Dar es Salaam.",
     checkout: "Checkout",
