@@ -1,0 +1,1038 @@
+[
+ {
+  "id": "p01-search",
+  "title": "Products search 'deter'",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 241
+   },
+   {
+    "at": 120,
+    "real": 490
+   },
+   {
+    "at": 200,
+    "real": 801
+   },
+   {
+    "at": 400,
+    "real": 1612
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "a.loading-link.admin-product-row"
+   }
+  ],
+  "events": [],
+  "dom": {
+   "added": 13,
+   "removed": 14,
+   "textEdits": 1,
+   "firstMs": 18,
+   "lastMs": 215
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0,
+    "input": false,
+    "t": 220,
+    "src": [
+     "[object Text]"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "input[Name, SKU or brand]"
+  },
+  "url": "/admin/products?q=deter",
+  "image": {
+   "file": "p01-search.jpg",
+   "kb": 57
+  },
+  "group": "products"
+ },
+ {
+  "id": "p02-open-editor",
+  "title": "Row -> product editor",
+  "viewport": "1440x900",
+  "slow": 1,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 100,
+    "real": 105
+   },
+   {
+    "at": 200,
+    "real": 206
+   },
+   {
+    "at": 400,
+    "real": 402
+   },
+   {
+    "at": 800,
+    "real": 806
+   },
+   {
+    "at": 1600,
+    "real": 1605
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "a.loading-link.admin-product-row"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-page"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-product-row",
+    "t": 45
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "a.loading-link.admin-product-row",
+    "t": 62
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 62
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 162
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-page",
+    "t": 247
+   }
+  ],
+  "dom": {
+   "added": 12,
+   "removed": 10,
+   "textEdits": 2,
+   "firstMs": 36,
+   "lastMs": 230
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input[Name, SKU or brand]",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/products/EP01-A01",
+  "image": {
+   "file": "p02-open-editor.jpg",
+   "kb": 35
+  },
+  "group": "products"
+ },
+ {
+  "id": "p03-edit-dirty",
+  "title": "Editor: type offer price (dirty state)",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 245
+   },
+   {
+    "at": 120,
+    "real": 483
+   },
+   {
+    "at": 200,
+    "real": 811
+   },
+   {
+    "at": 400,
+    "real": 1610
+   }
+  ],
+  "error": null,
+  "anims": [],
+  "events": [],
+  "dom": {
+   "added": 0,
+   "removed": 0,
+   "textEdits": 1,
+   "firstMs": 11,
+   "lastMs": 11
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "input.h-12.w-full"
+  },
+  "url": "/admin/products/EP01-A01",
+  "image": {
+   "file": "p03-edit-dirty.jpg",
+   "kb": 54
+  },
+  "group": "products"
+ },
+ {
+  "id": "p04-editor-save",
+  "title": "Editor: Save",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 249
+   },
+   {
+    "at": 120,
+    "real": 484
+   },
+   {
+    "at": 200,
+    "real": 811
+   },
+   {
+    "at": 400,
+    "real": 1607
+   }
+  ],
+  "error": "action: locator.click: Timeout 8000ms exceeded.",
+  "anims": [],
+  "events": [],
+  "dom": {
+   "added": 0,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": null,
+   "lastMs": null
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input.h-12.w-full",
+   "after": "input.h-12.w-full"
+  },
+  "url": "/admin/products/EP01-A01",
+  "image": {
+   "file": "p04-editor-save.jpg",
+   "kb": 53
+  },
+  "group": "products"
+ },
+ {
+  "id": "p05-toggle-featured",
+  "title": "Editor: Featured switch",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 244
+   },
+   {
+    "at": 120,
+    "real": 493
+   },
+   {
+    "at": 200,
+    "real": 805
+   },
+   {
+    "at": 400,
+    "real": 1600
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-secondary"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-secondary"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-secondary"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-secondary"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-secondary"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 50
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 50
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 50
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 50
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 50
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 50
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 50
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 50
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 50
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 50
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 71
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 71
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 351
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 351
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 351
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 351
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 351
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 351
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 351
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 351
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 351
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 351
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 351
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 351
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 351
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 351
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 352
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 352
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 352
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 352
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 352
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 352
+   }
+  ],
+  "dom": {
+   "added": 10,
+   "removed": 10,
+   "textEdits": 1,
+   "firstMs": 45,
+   "lastMs": 3223
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input.h-12.w-full",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/products/EP01-A01",
+  "image": {
+   "file": "p05-toggle-featured.jpg",
+   "kb": 51
+  },
+  "group": "products"
+ },
+ {
+  "id": "p06-receive-open",
+  "title": "Editor: Receive stock",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 249
+   },
+   {
+    "at": 120,
+    "real": 482
+   },
+   {
+    "at": 200,
+    "real": 813
+   },
+   {
+    "at": 400,
+    "real": 1604
+   }
+  ],
+  "error": null,
+  "anims": [],
+  "events": [],
+  "dom": {
+   "added": 1,
+   "removed": 1,
+   "textEdits": 0,
+   "firstMs": 28,
+   "lastMs": 595
+  },
+  "cls": 0.0236,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0236,
+    "input": true,
+    "t": 40,
+    "src": [
+     "section.productEditor_more__vFdt4"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "input.h-12.w-full"
+  },
+  "url": "/admin/products/EP01-A01",
+  "image": {
+   "file": "p06-receive-open.jpg",
+   "kb": 54
+  },
+  "group": "products"
+ },
+ {
+  "id": "p07-more-details",
+  "title": "Editor: More details fold",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 249
+   },
+   {
+    "at": 120,
+    "real": 485
+   },
+   {
+    "at": 200,
+    "real": 813
+   },
+   {
+    "at": 400,
+    "real": 1611
+   }
+  ],
+  "error": null,
+  "anims": [],
+  "events": [],
+  "dom": {
+   "added": 0,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": null,
+   "lastMs": null
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input.h-12.w-full",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/products/EP01-A01",
+  "image": {
+   "file": "p07-more-details.jpg",
+   "kb": 52
+  },
+  "group": "products"
+ },
+ {
+  "id": "p08-cost-save",
+  "title": "Cost editor: Save cost",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 251
+   },
+   {
+    "at": 120,
+    "real": 484
+   },
+   {
+    "at": 200,
+    "real": 810
+   },
+   {
+    "at": 400,
+    "real": 1606
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-primary"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-primary"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-primary"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-primary"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-primary"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-primary"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 42
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 42
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 63
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 63
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 63
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 228
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 228
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 228
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 228
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 228
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 228
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 228
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 228
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 228
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 228
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 228
+   }
+  ],
+  "dom": {
+   "added": 9,
+   "removed": 9,
+   "textEdits": 3,
+   "firstMs": 31,
+   "lastMs": 214
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input.h-12.w-full",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/products/EP01-A01",
+  "image": {
+   "file": "p08-cost-save.jpg",
+   "kb": 52
+  },
+  "group": "products"
+ },
+ {
+  "id": "p09-photo-upload",
+  "title": "Photo upload (choose file)",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 241
+   },
+   {
+    "at": 120,
+    "real": 492
+   },
+   {
+    "at": 200,
+    "real": 806
+   },
+   {
+    "at": 400,
+    "real": 1612
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   }
+  ],
+  "events": [
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 57
+   }
+  ],
+  "dom": {
+   "added": 2,
+   "removed": 1,
+   "textEdits": 0,
+   "firstMs": 34,
+   "lastMs": 141
+  },
+  "cls": 0.002,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.002,
+    "input": true,
+    "t": 158,
+    "src": [
+     "div.productEditor_actions__kfebk"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/products/EP14-A01",
+  "image": {
+   "file": "p09-photo-upload.jpg",
+   "kb": 53
+  },
+  "group": "products"
+ },
+ {
+  "id": "p10-photo-remove",
+  "title": "Photo remove",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 250
+   },
+   {
+    "at": 120,
+    "real": 483
+   },
+   {
+    "at": 200,
+    "real": 811
+   },
+   {
+    "at": 400,
+    "real": 1605
+   }
+  ],
+  "error": "action: locator.click: Timeout 8000ms exceeded.",
+  "anims": [],
+  "events": [],
+  "dom": {
+   "added": 0,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": null,
+   "lastMs": null
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/products/EP14-A01",
+  "image": {
+   "file": "p10-photo-remove.jpg",
+   "kb": 53
+  },
+  "group": "products"
+ }
+]
