@@ -1,0 +1,37 @@
+/*
+ * ADM-MOTION-E: list & toolbar motion. Only movement is added here; settled
+ * screens must stay pixel-identical (docs/qa/ADM-MOTION-E/REPORT.md).
+ *
+ * The keyed AnimatedList (A2) owns each <li>/<tr>, so rows that used to be the
+ * list's direct children now sit one level deeper. The rules below re-create
+ * the original separators on the same boxes they were drawn on before.
+ */
+
+/* Products: was `divide-y divide-slate-100` on the container plus
+   `.admin-product-row + .admin-product-row { border-color: var(--admin-line) }`.
+   The first row's separator therefore kept the slate-100 (= admin-raised) colour. */
+.admin-product-rows > li:not(:last-child) > .admin-product-row {
+  border-bottom: 1px solid var(--admin-line);
+}
+.admin-product-rows > li:first-child:not(:last-child) > .admin-product-row {
+  border-bottom-color: var(--color-slate-100);
+}
+
+/* Inventory and Media: was `.inventory-card + .inventory-card { border-top }`. */
+.inventory-row + .inventory-row > .inventory-card { border-top: 1px solid var(--admin-line); }
+
+/* Empty results fade in (Appear) and still fill the space below the controls. */
+.admin-list-empty { display: flex; flex-direction: column; flex: 1; }
+
+/* Inline "no matches" text fades in rather than flashing. */
+.admin-list-fade { display: inline-block; animation: admin-fade var(--admin-dur-base) var(--admin-ease-out); }
+
+/* Order status badges cross-fade colour when an order's stage changes. */
+.admin-orders-table .admin-badge,
+.admin-order-card .admin-badge {
+  transition: background-color var(--admin-dur-base) var(--admin-ease-out),
+    color var(--admin-dur-base) var(--admin-ease-out);
+}
+
+/* Toolbar chips: each chip sits in its own Appear wrapper. */
+.admin-chip-appear { display: inline-flex; }
