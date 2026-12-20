@@ -109,7 +109,10 @@ Each worker has its own copy of the project. I check its files and merge them be
   - Every admin page, message and error now follows the chosen language, and the admin remembers it.
   - Translation labels went from 915 to 1,622, with English and Swahili in sync.
   - I combined its change to the "Saved" messages with Kit B's new look by hand.
-- **Sidebar in Swahili (Frontend), running:** the sidebar files were off-limits during the Swahili pass, so Frontend translates them now.
+- **Sidebar in Swahili (Frontend): done and merged** ([report](../qa/ADMIN-I18N-SHELL/REPORT.md)).
+  - What changed: the sidebar, name pop-ups, profile menu, breadcrumb and phone menu.
+  - Fit: nothing is cut off at any size.
+- **Everything the page redesigns need is in place.** They start as soon as you approve the mockups (section 7).
 
 **Wave 2 - shared building blocks (started early, in separate files from the sidebar)**
 - **Survey: done and merged.**
