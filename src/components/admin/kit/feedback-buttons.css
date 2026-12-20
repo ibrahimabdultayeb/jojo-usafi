@@ -1,0 +1,92 @@
+:is(.admin-hold, .admin-undo) {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+  vertical-align: middle;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: 8px 16px;
+  border: 1px solid color-mix(in srgb, currentColor 42%, transparent);
+  border-radius: var(--admin-control-radius);
+  overflow: hidden;
+  background: var(--admin-bad-bg);
+  color: var(--admin-bad);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+:is(.admin-hold, .admin-undo):focus-visible {
+  outline: 2px solid var(--admin-blue);
+  outline-offset: 3px;
+}
+.admin-hold:disabled { opacity: .55; }
+.admin-hold[data-phase="confirmed"] { color: var(--admin-good); background: var(--admin-good-bg); }
+.admin-hold-fill {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform var(--admin-dur-base) var(--admin-ease-out);
+}
+.admin-hold[data-phase="holding"] .admin-hold-fill {
+  transform: scaleX(1);
+  transition-timing-function: linear;
+  transition-duration: var(--hold-time);
+}
+.admin-hold-label {
+  grid-area: 1 / 1;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity var(--admin-dur-quick) var(--admin-ease-out);
+}
+.admin-hold-label[data-show="true"] { opacity: 1; }
+:is(.admin-hold-label, .admin-undo) > svg { width: 18px; height: 18px; flex: none; }
+@media (width < 768px) {
+  :is(.admin-hold, .admin-undo) { min-width: 48px; min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Only the functional time indicator must keep its real duration despite
+     the global reduced-motion rule. Releasing still resets immediately. */
+  .admin-root .admin-hold[data-phase="holding"] .admin-hold-fill {
+    transition-duration: var(--hold-time) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .admin-hold-fill { top: auto; height: 3px; background: currentColor; }
+}
+@media (forced-colors: active) {
+  .admin-hold-fill { forced-color-adjust: none; background: Highlight; }
+}
+
+.admin-undo {
+  display: inline-flex;
+  justify-content: center;
+  gap: 8px;
+  color: var(--admin-blue);
+  background: var(--admin-selected);
+  font-variant-numeric: tabular-nums;
+}
+.admin-undo[aria-disabled="true"] {
+  cursor: default;
+  color: var(--admin-secondary);
+  background: var(--admin-raised);
+}
+.admin-undo-time {
+  font-weight: 500;
+  color: var(--admin-ink);
+  border-left: 1px solid var(--admin-edge);
+  padding-inline-start: 10px;
+}

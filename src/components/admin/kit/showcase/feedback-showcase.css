@@ -1,0 +1,39 @@
+.admin-feedback-demo {
+  display: grid;
+  gap: var(--admin-gap);
+  color: var(--admin-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.admin-feedback-demo > div {
+  border: 1px solid var(--admin-line);
+  border-radius: var(--admin-radius);
+  background: var(--admin-surface);
+  padding: 18px;
+}
+.admin-feedback-demo :is(h2, h3) { font-weight: 700; line-height: 1.3; }
+.admin-feedback-demo h2 { font-size: 21px; }
+.admin-feedback-demo h3 { font-size: 16px; }
+.admin-feedback-demo p { margin-top: 6px; color: var(--admin-secondary); }
+.admin-feedback-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.admin-demo-trigger {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid var(--admin-edge);
+  border-radius: var(--admin-control-radius);
+  color: var(--admin-blue);
+  background: var(--admin-raised);
+  font-weight: 600;
+}
+.admin-demo-trigger:hover { background: var(--admin-hover); }
+.admin-demo-trigger:focus-visible { outline: 2px solid var(--admin-blue); outline-offset: 3px; }
+@media (width < 768px) {
+  .admin-demo-trigger { min-width: 48px; min-height: 48px; }
+}
