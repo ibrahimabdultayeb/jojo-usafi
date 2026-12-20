@@ -3,6 +3,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import Add01Icon from "@hugeicons/core-free-icons/Add01Icon";
 import Album01Icon from "@hugeicons/core-free-icons/Album01Icon";
 import AlertCircleIcon from "@hugeicons/core-free-icons/AlertCircleIcon";
+import ArchiveArrowDownIcon from "@hugeicons/core-free-icons/ArchiveArrowDownIcon";
+import ArchiveArrowUpIcon from "@hugeicons/core-free-icons/ArchiveArrowUpIcon";
 import ArrowDown01Icon from "@hugeicons/core-free-icons/ArrowDown01Icon";
 import ArrowDown02Icon from "@hugeicons/core-free-icons/ArrowDown02Icon";
 import ArrowLeft01Icon from "@hugeicons/core-free-icons/ArrowLeft01Icon";
@@ -128,6 +130,8 @@ export const adminGlyphs = {
   photo: Image02Icon,
   plus: Add01Icon,
   minus: MinusSignIcon,
+  archive: ArchiveArrowDownIcon,
+  unarchive: ArchiveArrowUpIcon,
   trash: Delete02Icon,
   edit: PencilEdit02Icon,
   check: Tick02Icon,

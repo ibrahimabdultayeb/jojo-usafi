@@ -15,7 +15,7 @@ import { Button, EmptyState } from "@/components/admin/ui";
 import { Segment } from "@/components/admin/kit/Segment";
 import { PageHeader } from "@/components/admin/kit/PageHeader";
 import { AdminRoleContext } from "@/components/admin/AdminShell";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { can } from "@/lib/admin/permissions";
 import { saveProductAction, type ActionResult } from "@/lib/admin/actions";
 import type { AdminProduct } from "@/lib/admin/model";
@@ -140,7 +140,7 @@ export function ProductsBrowser({
 
   const header = (toolbar?: ReactNode) => <PageHeader title={heading} description={description} toolbar={toolbar}
     actions={showCosts ? <Link className={styles.action} href="/admin/products/cost-prices">
-      <Icon name="wallet"/>{copy.adminCosts.bulk}
+      <AdminIcon name="money" size={16} />{copy.adminCosts.bulk}
     </Link> : undefined}/>;
 
   if (products.length === 0) {
@@ -226,7 +226,7 @@ function Toolbar({ list, statuses }: {
         {chosen.length > 1 && <option value="__several">{fill(p.selected, { count: chosen.length })}</option>}
         {facet(key).options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
       </select>
-      <Icon name="chevronDown"/>
+      <AdminIcon name="chevronDown" size={16} />
     </span>;
   };
 
@@ -239,18 +239,18 @@ function Toolbar({ list, statuses }: {
   return <div className={styles.toolbar} data-admin-toolbar="">
     <div className={styles.bar}>
       <label className={`${styles.control} ${styles.search}`}>
-        <Icon name="search"/>
+        <AdminIcon name="search" size={16} />
         <input ref={input} type="search" aria-label={t.product} placeholder={t.product} value={draft}
           onChange={event => search(event.target.value, true)}
           onBlur={() => { if (draft !== list.q) search(draft); }}
           onKeyDown={event => { if (event.key === "Enter") search(draft); }}/>
         {draft && <button type="button" className={styles.erase} aria-label={copy.adminCatalogue.clearSearch}
-          onClick={() => { search(""); input.current?.focus(); }}><Icon name="close"/></button>}
+          onClick={() => { search(""); input.current?.focus(); }}><AdminIcon name="close" size={16} /></button>}
       </label>
 
       <button type="button" className={`${styles.filtersButton} ${styles.phoneOnly}`} aria-expanded={open}
         aria-controls={id + "filters"} onClick={() => setOpen(!open)}>
-        <Icon name="settings"/>{t.filters}{activeFilters > 0 && <span className={styles.count}>{activeFilters}</span>}
+        <AdminIcon name="filter" size={16} />{t.filters}{activeFilters > 0 && <span className={styles.count}>{activeFilters}</span>}
       </button>
 
       <div className={styles.filters} id={id + "filters"} data-open={open}>
@@ -262,7 +262,7 @@ function Toolbar({ list, statuses }: {
             onChange={event => list.change({ sort: event.target.value === list.sorts[0].value ? "" : event.target.value })}>
             {list.sorts.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
           </select>
-          <Icon name="chevronDown"/>
+          <AdminIcon name="chevronDown" size={16} />
         </span>
       </div>
       {anything && <button type="button" className={styles.clear}

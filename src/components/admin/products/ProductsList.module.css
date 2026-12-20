@@ -27,7 +27,6 @@
   transition: background-color var(--kit-quick) var(--kit-ease-out);
 }
 .action:hover { background: var(--kit-hover); }
-.action :global(svg) { width: 16px; height: 16px; flex: none; }
 
 .toolbar { display: flex; flex-direction: column; gap: 12px; width: 100%; min-width: 0; }
 .bar { display: flex; gap: 10px; min-width: 0; }
@@ -44,7 +43,7 @@
 .control:focus-within { outline: 2px solid var(--kit-accent); outline-offset: 2px; }
 
 .search { flex: 1 0 216px; gap: 8px; padding: 0 4px 0 12px; min-width: 0; }
-.search > :global(svg) { width: 18px; height: 18px; flex: none; color: var(--kit-muted); }
+.search > :global(svg) { color: var(--kit-muted); }
 .search input {
   flex: 1;
   min-width: 0;
@@ -67,7 +66,6 @@
   color: var(--kit-muted);
 }
 .erase:hover { background: var(--kit-hover); color: var(--kit-ink); }
-.erase :global(svg) { width: 16px; height: 16px; }
 
 .select { position: relative; gap: 6px; padding-left: 12px; flex: 0 1 auto; min-width: 0; }
 .select label { color: var(--kit-muted); font-size: 14px; white-space: nowrap; }
@@ -91,8 +89,6 @@
 .select > :global(svg) {
   position: absolute;
   right: 12px;
-  width: 14px;
-  height: 14px;
   pointer-events: none;
   color: var(--kit-muted);
 }
@@ -108,7 +104,6 @@
   font-weight: 700;
 }
 .filtersButton { border: 1px solid var(--kit-edge); background: var(--kit-surface); color: var(--kit-ink); }
-.filtersButton :global(svg) { width: 16px; height: 16px; }
 .clear { flex: none; color: var(--kit-accent); }
 .clear:hover, .filtersButton:hover { background: var(--kit-hover); }
 .filtersButton:focus-visible, .clear:focus-visible, .erase:focus-visible {
@@ -202,7 +197,6 @@
 }
 .photo img { object-fit: contain; padding: 3px; }
 .photo[data-empty] { border-style: dashed; border-color: var(--kit-edge); }
-.photo :global(svg) { width: 20px; height: 20px; }
 
 .product { grid-area: product; min-width: 0; }
 .name {
@@ -294,7 +288,6 @@
 .open::after { content: ""; position: absolute; inset: 0; z-index: 0; }
 .open:focus-visible { outline: none; }
 .open:focus-visible::after { outline: 2px solid var(--kit-accent); outline-offset: -3px; border-radius: var(--kit-radius-sm); }
-.open :global(svg) { width: 18px; height: 18px; flex: none; }
 .openText { display: none; }
 
 /* Full table: room for the "Open" word. */

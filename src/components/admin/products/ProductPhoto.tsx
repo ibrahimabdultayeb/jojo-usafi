@@ -9,7 +9,7 @@ import { ADMIN_DURATION_MS, ADMIN_EASE, seconds } from "../motion/tokens";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/admin/ui";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { can, type Role } from "@/lib/admin/permissions";
 import { fill, getDictionary, type Locale } from "@/lib/i18n";
 import {
@@ -126,7 +126,7 @@ export function ProductPhoto({
               {source ? <Image src={source} alt={name} fill sizes="112px" className="object-contain"
                 onLoad={() => { if (source !== previousImage.current) setPreview(undefined); }}
                 onError={() => setPreview(undefined)} />
-                : <span className={styles.photoEmpty}><Icon name="package" className="h-7 w-7" /></span>}
+                : <span className={styles.photoEmpty}><AdminIcon name="photo" size={24} /></span>}
             </motion.span>
           </AnimatePresence>
           <AnimatePresence>

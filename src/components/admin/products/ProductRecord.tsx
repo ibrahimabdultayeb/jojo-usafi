@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "@/components/ui/LoadingLink";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { StatusChip } from "@/components/admin/kit/StatusMark";
 import { SquishSwitch } from "@/components/admin/kit/SquishSwitch";
 import { formatTsh } from "@/lib/admin/format";
@@ -44,7 +44,7 @@ export function ProductRecord({ product, locale, missingCost, canEdit, pending, 
       <span className={`${styles.photo} admin-product-thumbnail`} data-empty={product.image ? undefined : ""}>
         {product.image
           ? <Image src={product.image.src} alt="" fill sizes="48px"/>
-          : <Icon name="image"/>}
+          : <AdminIcon name="photo" />}
       </span>
 
       <div className={styles.product}>
@@ -112,7 +112,7 @@ export function ProductRecord({ product, locale, missingCost, canEdit, pending, 
 
       <Link href={href} className={styles.open} aria-label={fill(p.openNamed, { name: product.name })}>
         <span className={styles.openText} aria-hidden="true">{p.open}</span>
-        <Icon name="chevronRight"/>
+        <AdminIcon name="chevronRight" size={16} />
       </Link>
     </div>
   );
