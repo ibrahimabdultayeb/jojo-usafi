@@ -65,6 +65,10 @@ const showroom = loadSource("src/components/home/Showroom.tsx", {
   }),
   "./NeedMotif": loadSource("src/components/home/NeedMotif.tsx", {}),
   "./NeedCarousel": carousel,
+  "./CategoryStrip": loadSource("src/components/home/CategoryStrip.tsx", {
+    ...common,
+    "@/components/layout/ShowroomMotion": { useShowroomMotion: () => ({ reduced: true }) },
+  }),
   "./LogoLoop": { LogoLoop: () => React.createElement("section", { className: "showroom-brands" }) },
 });
 const shelf = loadSource("src/components/home/FeaturedShelf.tsx", {

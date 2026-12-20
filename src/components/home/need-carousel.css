@@ -312,3 +312,9 @@
   .need-category, .need-copy p { font-size: clamp(14px, 4svh, 18px); }
   .need-cta { margin-top: 7px; font-size: 14px; }
 }
+
+/* Overlapping slides all count as in view for native lazy loading.
+   Keep the active image and its neighbours ready without fetching the rest. */
+@media (max-width: 699.98px), (max-width: 1023.98px) and (max-height: 500px) {
+  .need-slide[data-near="false"] picture { display: none; }
+}

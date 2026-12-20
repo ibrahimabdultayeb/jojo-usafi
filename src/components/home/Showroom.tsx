@@ -12,6 +12,7 @@ import { formatPrice } from "@/lib/format";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import type { SiteContent } from "@/lib/site-content";
 import { NeedMotif } from "./NeedMotif";
+import { CategoryStrip } from "./CategoryStrip";
 import { NeedCarousel } from "./NeedCarousel";
 import { showroomCopy } from "./showroom-copy";
 
@@ -114,12 +115,12 @@ export function ShowroomHero({ locale, content, products, categories, kitchenAva
                 {copy.browseCategories}<Icon name="arrowUpRight" />
               </Link>
             </div>
-            <nav className="showroom-chips" aria-label={copy.browseCategories}>
+            <CategoryStrip label={copy.browseCategories} more={copy.moreCategories} start={copy.firstCategories}>
               <a href={content.sections.categories ? "#shop-by-need" : shop}>{copy.allCategories}</a>
               {orderCategories(links, link => link.key, content.categoryOrder).map(link => (
                 <Link key={link.key} href={`${shop}?${link.query}`} prefetch={false}>{link.label}</Link>
               ))}
-            </nav>
+            </CategoryStrip>
             <ul className="showroom-proof">
               <li>{proof.proofPay}</li>
               <li>{proof.proofGenuine}</li>
