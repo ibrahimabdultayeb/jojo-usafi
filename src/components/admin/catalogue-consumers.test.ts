@@ -107,9 +107,12 @@ it("checks staff access before requesting any dashboard data", async () => {
 
 it("omits cost controls without finance access and never leaks raw costs to the list", async () => {
   catalogue.mockResolvedValue({ products: [], complete: true });
-  expect((await products()).props).toMatchObject({ action: null, children: { props: { missingCosts: undefined } } });
-  costs.mockResolvedValue([{ sku: "A", current: null }, { sku: "B", current: 0 }]);
-  expect((await products()).props).toMatchObject({ children: { props: { missingCosts: ["A"] } } });
+  // ADMIN-UI W3: the page wraps the list in the wide tier; the cost link moved into the list as `showCosts`.
+  expect((await products()).props).toMatchObject({ children: { props: { showCosts: false, missingCosts: undefined } } });
+  costs.mockResolvedValue([{ sku: "A", current: null }, { sku: "B", current: 61234 }]);
+  const listed = (await products()) as React.ReactElement<{ children: React.ReactElement<Record<string, unknown>> }>;
+  expect(listed.props).toMatchObject({ children: { props: { showCosts: true, missingCosts: ["A"] } } });
+  expect(JSON.stringify(listed.props.children.props)).not.toContain("61234");
   costs.mockRejectedValue(new Error("Cost catalogue unavailable"));
   await expect(products()).rejects.toThrow("Cost catalogue unavailable");
 });

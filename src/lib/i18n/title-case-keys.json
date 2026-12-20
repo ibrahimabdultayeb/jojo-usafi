@@ -1,4 +1,5 @@
 [
+  "admin.products.all", "admin.products.colHold", "admin.products.colProduct", "admin.products.colSize", "admin.products.colWebsite", "admin.products.hiddenState", "admin.products.open", "admin.products.show", "admin.products.shown",
   "meta.siteTitle", "meta.shopTitle", "meta.cartTitle", "meta.checkoutTitle", "meta.trackTitle", "meta.contactTitle", "meta.notFoundTitle",
   "nav.home", "nav.shop", "nav.track", "nav.contact",
   "header.clearSearch", "header.searchLabel", "header.openMenu", "header.closeDrawer", "header.closeMenu", "header.homeLabel", "header.menuTitle", "header.shopByCategory", "header.chatWithSupport",
