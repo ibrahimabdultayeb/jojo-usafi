@@ -1,0 +1,290 @@
+[
+ {
+  "id": "i01-issues-enter",
+  "title": "Route: Order Issues",
+  "viewport": "1440x900",
+  "slow": 1,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 100,
+    "real": 102
+   },
+   {
+    "at": 200,
+    "real": 212
+   },
+   {
+    "at": 400,
+    "real": 414
+   },
+   {
+    "at": 800,
+    "real": 806
+   },
+   {
+    "at": 1600,
+    "real": 1604
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "stroke-dashoffset",
+    "duration": 400,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "path"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-branch-item"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-branch-item"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-page"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 49
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 49
+   },
+   {
+    "kind": "transitionrun",
+    "name": "stroke-dashoffset",
+    "el": "path",
+    "t": 49
+   },
+   {
+    "kind": "transitionrun",
+    "name": "stroke-dashoffset",
+    "el": "path",
+    "t": 49
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 74
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 74
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 74
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 74
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 83
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 182
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 282
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-page",
+    "t": 399
+   }
+  ],
+  "dom": {
+   "added": 11,
+   "removed": 10,
+   "textEdits": 2,
+   "firstMs": 43,
+   "lastMs": 378
+  },
+  "cls": 0.0149,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0149,
+    "input": true,
+    "t": 383,
+    "src": [
+     "div.admin-route-content"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "a.loading-link.admin-branch-item"
+  },
+  "url": "/admin/order-issues",
+  "image": {
+   "file": "i01-issues-enter.jpg",
+   "kb": 33
+  },
+  "group": "issues"
+ },
+ {
+  "id": "i02-resolve",
+  "title": "Resolve one issue",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 244
+   },
+   {
+    "at": 120,
+    "real": 492
+   },
+   {
+    "at": 200,
+    "real": 804
+   },
+   {
+    "at": 400,
+    "real": 1601
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-primary"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 36
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 53
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 220
+   }
+  ],
+  "dom": {
+   "added": 7,
+   "removed": 7,
+   "textEdits": 3,
+   "firstMs": 26,
+   "lastMs": 209
+  },
+  "cls": 0.0534,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0534,
+    "input": true,
+    "t": 210,
+    "src": [
+     "div.admin-card.p-4",
+     "div.admin-card.p-4"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "a.loading-link.admin-branch-item",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/order-issues",
+  "image": {
+   "file": "i02-resolve.jpg",
+   "kb": 51
+  },
+  "group": "issues"
+ }
+]

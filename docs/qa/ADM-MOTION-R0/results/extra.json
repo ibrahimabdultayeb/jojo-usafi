@@ -1,0 +1,408 @@
+[
+ {
+  "id": "p12-photo-upload-ok",
+  "title": "Photo upload (valid 800px file)",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 252
+   },
+   {
+    "at": 120,
+    "real": 481
+   },
+   {
+    "at": 200,
+    "real": 803
+   },
+   {
+    "at": 400,
+    "real": 1613
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   }
+  ],
+  "events": [
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 46
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 460
+   }
+  ],
+  "dom": {
+   "added": 10,
+   "removed": 9,
+   "textEdits": 3,
+   "firstMs": 40,
+   "lastMs": 481
+  },
+  "cls": 0.0022,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.002,
+    "input": true,
+    "t": 335,
+    "src": [
+     "div.productEditor_actions__kfebk"
+    ]
+   },
+   {
+    "v": 0.0002,
+    "input": true,
+    "t": 495,
+    "src": [
+     "p.productEditor_hint__fjF7e"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/products/EP14-A01",
+  "image": {
+   "file": "p12-photo-upload-ok.jpg",
+   "kb": 53
+  },
+  "group": "extra"
+ },
+ {
+  "id": "p13-photo-remove",
+  "title": "Photo remove",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 246
+   },
+   {
+    "at": 120,
+    "real": 489
+   },
+   {
+    "at": 200,
+    "real": 812
+   },
+   {
+    "at": 400,
+    "real": 1612
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-accent"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-accent"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-accent"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-accent"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-accent"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-accent"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 50
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 50
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 50
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 50
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 50
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 50
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 67
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 383
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 383
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 383
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 383
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 383
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 383
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 383
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 383
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 383
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 383
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 383
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-accent",
+    "t": 383
+   }
+  ],
+  "dom": {
+   "added": 10,
+   "removed": 9,
+   "textEdits": 3,
+   "firstMs": 41,
+   "lastMs": 364
+  },
+  "cls": 0.0042,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.002,
+    "input": true,
+    "t": 68,
+    "src": [
+     "div.productEditor_actions__kfebk"
+    ]
+   },
+   {
+    "v": 0.002,
+    "input": true,
+    "t": 227,
+    "src": [
+     "div.productEditor_actions__kfebk"
+    ]
+   },
+   {
+    "v": 0.0002,
+    "input": true,
+    "t": 370,
+    "src": [
+     "p.productEditor_hint__fjF7e"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/products/EP14-A01",
+  "image": {
+   "file": "p13-photo-remove.jpg",
+   "kb": 52
+  },
+  "group": "extra"
+ },
+ {
+  "id": "p15-receive-stock",
+  "title": "Editor: Receive stock (inline form)",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 251
+   },
+   {
+    "at": 120,
+    "real": 485
+   },
+   {
+    "at": 200,
+    "real": 809
+   },
+   {
+    "at": 400,
+    "real": 1603
+   }
+  ],
+  "error": null,
+  "anims": [],
+  "events": [],
+  "dom": {
+   "added": 1,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": 33,
+   "lastMs": 33
+  },
+  "cls": 0.0262,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0262,
+    "input": true,
+    "t": 48,
+    "src": [
+     "section.productEditor_more__vFdt4"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "input.h-12.w-full"
+  },
+  "url": "/admin/products/EP14-A01",
+  "image": {
+   "file": "p15-receive-stock.jpg",
+   "kb": 55
+  },
+  "group": "extra"
+ }
+]

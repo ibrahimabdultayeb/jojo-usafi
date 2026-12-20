@@ -1,0 +1,113 @@
+[
+ {
+  "stage": "new",
+  "href": "/admin/orders/bcd15bdd-d8ec-4ee9-8471-3cc743bca668",
+  "label": "Confirm order",
+  "changes": [
+   {
+    "t": 43,
+    "scrollY": 0,
+    "step": "New order",
+    "busy": "true",
+    "button": "Confirm order",
+    "toast": null,
+    "focus": "BODY.admin-root font-sans antialias"
+   },
+   {
+    "t": 265,
+    "scrollY": 0,
+    "step": "New order",
+    "busy": "true",
+    "button": "Confirm order",
+    "toast": "JU-000006 updated.",
+    "focus": "BODY.admin-root font-sans antialias"
+   },
+   {
+    "t": 374,
+    "scrollY": 0,
+    "step": "Confirmed",
+    "busy": "false",
+    "button": "Start preparing",
+    "toast": "JU-000006 updated.",
+    "focus": "BODY.admin-root font-sans antialias"
+   }
+  ]
+ },
+ {
+  "stage": "confirmed",
+  "href": "/admin/orders/44295d4c-0935-4142-b26f-725dfb3af2bb",
+  "label": "Start preparing",
+  "changes": [
+   {
+    "t": 51,
+    "scrollY": 0,
+    "step": "Confirmed",
+    "busy": "true",
+    "button": "Start preparing",
+    "toast": null,
+    "focus": "BUTTON.admin-primary-action flex min-"
+   },
+   {
+    "t": 169,
+    "scrollY": 0,
+    "step": "Confirmed",
+    "busy": "true",
+    "button": "Start preparing",
+    "toast": null,
+    "focus": "BODY.admin-root font-sans antialias"
+   },
+   {
+    "t": 278,
+    "scrollY": 0,
+    "step": "Confirmed",
+    "busy": "true",
+    "button": "Start preparing",
+    "toast": "JU-000007 updated.",
+    "focus": "BODY.admin-root font-sans antialias"
+   },
+   {
+    "t": 385,
+    "scrollY": 0,
+    "step": "Preparing",
+    "busy": "false",
+    "button": "Send out for delivery",
+    "toast": "JU-000007 updated.",
+    "focus": "BODY.admin-root font-sans antialias"
+   }
+  ]
+ },
+ {
+  "stage": "awaiting_confirmation",
+  "href": "/admin/orders/d3e00100-0002-4000-8000-000000000258",
+  "label": "Confirm order",
+  "changes": [
+   {
+    "t": 45,
+    "scrollY": 0,
+    "step": "Awaiting confirmation",
+    "busy": "true",
+    "button": "Confirm order",
+    "toast": null,
+    "focus": "BUTTON.admin-primary-action flex min-"
+   },
+   {
+    "t": 151,
+    "scrollY": 0,
+    "step": "Awaiting confirmation",
+    "busy": "true",
+    "button": "Confirm order",
+    "toast": null,
+    "focus": "BODY.admin-root font-sans antialias"
+   },
+   {
+    "t": 264,
+    "scrollY": 0,
+    "step": "Awaiting confirmation",
+    "busy": "true",
+    "button": "Confirm order",
+    "toast": "JU-900258 updated.",
+    "focus": "BODY.admin-root font-sans antialias"
+   }
+  ]
+ }
+]
