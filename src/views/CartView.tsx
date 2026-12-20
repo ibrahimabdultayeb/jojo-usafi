@@ -37,17 +37,19 @@ export function CartView() {
   return (
     <div className="shell py-8 max-lg:pt-5 md:py-12 max-lg:pb-[calc(var(--bottom-bar-h,0px)+env(safe-area-inset-bottom)+16px)]">
       <Breadcrumbs label={t.a11y.breadcrumb} links={[{ href: path("/"), label: t.shop.breadcrumbHome }]} current={t.cart.title} />
-      <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 md:text-5xl">
-        {t.cart.title}
-      </h1>
+      {/* Phones and tablets: Continue Shopping sits beside the title, so it is on screen before the summary. */}
+      <div className="max-lg:flex max-lg:flex-wrap max-lg:items-center max-lg:justify-between max-lg:gap-x-4">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 md:text-5xl">
+          {t.cart.title}
+        </h1>
+        {hydrated && items.length > 0 && (
+          <Link href={path("/shop")} className="inline-flex min-h-11 items-center gap-1.5 text-base font-bold text-brand-700 underline underline-offset-4 lg:hidden">
+            <Icon name="arrowRight" className="h-4 w-4 rotate-180" />
+            {t.cart.continueShopping}
+          </Link>
+        )}
+      </div>
       <p className="mt-2 text-sm font-medium text-slate-500 md:text-base">{t.cart.subtitle}</p>
-      {/* Phones and tablets: Continue Shopping is always on screen, even before the summary. */}
-      {hydrated && items.length > 0 && (
-        <Link href={path("/shop")} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-base font-bold text-brand-700 underline underline-offset-4 lg:hidden">
-          <Icon name="arrowRight" className="h-4 w-4 rotate-180" />
-          {t.cart.continueShopping}
-        </Link>
-      )}
 
       {!hydrated ? (
         <SectionLoader label={t.cart.loading} />

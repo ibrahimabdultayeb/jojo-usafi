@@ -32,7 +32,7 @@ export function TimeChips({ value, onChange, empty, label, hint, groups, disable
   const open = openChoice === undefined ? (value ? groupOf(value) : null) : openChoice;
   const noneOn = !value && explicitNone;
   const chip = (on: boolean) =>
-    `min-h-11 rounded-full border-2 px-3 text-base font-bold tabular-nums transition-colors disabled:opacity-50 ${on ? "border-brand-600 bg-brand-50 text-brand-800" : "border-slate-200 bg-white text-slate-800"}`;
+    `min-h-11 rounded-full border-2 px-3 text-base font-bold tabular-nums transition-colors motion-reduce:transition-none disabled:opacity-50 ${on ? "border-brand-600 bg-brand-50 text-brand-800" : "border-slate-200 bg-white text-slate-800"}`;
 
   return (
     <div className="lg:hidden">
@@ -61,7 +61,7 @@ export function TimeChips({ value, onChange, empty, label, hint, groups, disable
                 aria-controls={`${id}-panel`}
                 disabled={disabled}
                 onClick={() => setOpenChoice(expanded ? null : index)}
-                className={`flex min-h-12 min-w-0 flex-col items-center justify-center rounded-2xl border-2 px-1 py-1 text-sm leading-tight font-bold transition-colors disabled:opacity-50 ${expanded ? "border-slate-900 bg-slate-900 text-white" : chosenHere ? "border-brand-600 bg-brand-50 text-brand-800" : "border-slate-200 bg-white text-slate-800"}`}
+                className={`flex min-h-12 min-w-0 flex-col items-center justify-center rounded-2xl border-2 px-1 py-1 text-sm leading-tight font-bold transition-colors motion-reduce:transition-none disabled:opacity-50 ${expanded ? "border-slate-900 bg-slate-900 text-white" : chosenHere ? "border-brand-600 bg-brand-50 text-brand-800" : "border-slate-200 bg-white text-slate-800"}`}
               >
                 <span className="flex items-center gap-1">
                   {name}
