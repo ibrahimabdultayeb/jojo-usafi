@@ -18,12 +18,17 @@
   border-radius: 18px;
   background: var(--admin-surface);
   box-shadow: 0 28px 70px -24px rgb(0 0 0 / 55%);
+  /* `both`, as before G3: a finished entrance that holds its end state is drawn on its own
+     layer, and the settled card must look exactly as it always has. */
   animation: admin-auth-enter var(--admin-dur-slow) var(--admin-ease-out) both;
 }
-/* Arrived inside a cross-fade between sign-in screens: no second entrance. */
-.admin-auth-card[data-enter=false] { animation: none; }
-/* The setup panel enters the same way as the sign-in card. */
-.admin-auth-enter { animation: admin-auth-enter var(--admin-dur-slow) var(--admin-ease-out) both; }
+/* Arrived inside a cross-fade between sign-in screens: no second entrance. The still "hold"
+   (nothing moves) settles the card on the same layer as one that entered, so it is drawn
+   pixel for pixel like a card that loaded directly. */
+.admin-auth-card[data-enter=false] { animation: admin-auth-hold var(--admin-dur-slow) linear both; }
+/* The setup panel enters the same way as the sign-in card. `backwards`: setup had no entrance
+   before G3, so the finished entrance lets go and the settled panel is drawn exactly as before. */
+.admin-auth-enter { animation: admin-auth-enter var(--admin-dur-slow) var(--admin-ease-out) backwards; }
 .admin-auth-brand {
   position: relative;
   isolation: isolate;
@@ -86,6 +91,7 @@
 .admin-auth-copyright { background:var(--admin-page); width:fit-content; margin-inline:auto; box-shadow:0 0 12px 6px var(--admin-page); margin-top: 21px; text-align: center; color: var(--admin-muted); font-size: 11px; line-height: 1.6; }
 @keyframes admin-auth-enter { from { opacity: 0; transform: translateY(var(--admin-shift)); } to { opacity: 1; transform: none; } }
 @keyframes admin-auth-fade { from { opacity: 0; } }
+@keyframes admin-auth-hold { from, to { opacity: 1; transform: none; } }
 @keyframes admin-auth-rise { from { opacity: 0; transform: translateY(calc(var(--admin-shift) / -2)); } }
 @keyframes admin-auth-pop { from { opacity: 0; transform: scale(.8); } }
 
@@ -146,9 +152,12 @@
   .admin-auth-brand { padding-inline: 20px; }
   .admin-auth-content { padding-inline: 20px; }
 }
-/* Less motion: fades only (no rise, no scale, no glide), and the state cues stay. */
+/* Less motion: fades only (no rise, no scale, no glide), and the state cues stay.
+   The card had no entrance here before G3, so the quick fade lets go when it ends (`backwards`)
+   and nothing holds a card that arrived in a cross-fade: settled screens are drawn as before. */
 @media (prefers-reduced-motion: reduce) {
-  .admin-auth-card:not([data-enter=false]), .admin-auth-enter { animation: admin-auth-fade var(--admin-dur-quick) var(--admin-ease-out) both; }
+  .admin-auth-card:not([data-enter=false]), .admin-auth-enter { animation: admin-auth-fade var(--admin-dur-quick) var(--admin-ease-out) backwards; }
+  .admin-auth-card[data-enter=false] { animation: none; }
   .admin-auth *, .admin-auth-setup * { transition-property: opacity; }
   .admin-auth-slot[data-error] > .admin-auth-slot-error, .admin-auth-feedback { animation-name: admin-auth-fade; }
   :is(.admin-auth, .admin-auth-setup) .admin-appear.admin-appear[data-show] { transition-duration: var(--admin-dur-quick); transform: none; }
