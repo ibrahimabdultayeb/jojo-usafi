@@ -53,6 +53,32 @@ if (mode === "capture") {
   console.log("captured", a, repeats);
 }
 
+// Interleaved A/B: old build on :3006 ("main"), new build on :3007 ("e"). Each
+// screen is shot on both servers back to back, so live changes to the shared
+// local database (other sessions advance demo orders) land on both sides.
+// The browser clock is fixed so client-side "last seen" labels can't tick.
+if (mode === "pair") {
+  const repeats = Number(a ?? 1);
+  const browser = await chromium.launch();
+  const storageState = await signIn(browser);
+  const fixed = new Date("2026-12-20T09:00:00Z");
+  for (let r = 1; r <= repeats; r++) for (const [vpName, viewport] of Object.entries(viewports)) {
+    const context = await browser.newContext({ viewport, storageState, isMobile: vpName === "phone", hasTouch: vpName === "phone", deviceScaleFactor: 1 });
+    await context.clock.setFixedTime(fixed);
+    const page = await context.newPage();
+    for (const [name, path] of Object.entries(routes)) for (const [label, port] of [["main", 3006], ["e", 3007]]) {
+      await page.goto(`http://127.0.0.1:${port}${path}`, { waitUntil: "load" });
+      await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
+      await page.addStyleTag({ content: ".admin-waves{display:none!important}" });
+      await page.waitForTimeout(3000);
+      await page.screenshot({ path: join(work, `${label}${r}-${vpName}-${name}.png`), fullPage: true, animations: "disabled", caret: "hide" });
+    }
+    await context.close();
+  }
+  await browser.close();
+  console.log("paired", repeats);
+}
+
 if (mode === "compare") {
   const rows = [];
   for (const vpName of Object.keys(viewports)) for (const name of Object.keys(routes)) {
@@ -62,13 +88,17 @@ if (mode === "compare") {
     if (ia.info.width !== ib.info.width || ia.info.height !== ib.info.height) {
       rows.push({ vpName, name, result: `size ${ia.info.width}x${ia.info.height} vs ${ib.info.width}x${ib.info.height}` }); continue;
     }
-    let diff = 0;
-    const c = ia.info.channels;
+    let diff = 0, x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
+    const c = ia.info.channels, w = ia.info.width;
     for (let i = 0; i < ia.data.length; i += c) {
-      if (Math.abs(ia.data[i] - ib.data[i]) > 8 || Math.abs(ia.data[i + 1] - ib.data[i + 1]) > 8 || Math.abs(ia.data[i + 2] - ib.data[i + 2]) > 8) diff++;
+      if (Math.abs(ia.data[i] - ib.data[i]) > 8 || Math.abs(ia.data[i + 1] - ib.data[i + 1]) > 8 || Math.abs(ia.data[i + 2] - ib.data[i + 2]) > 8) {
+        diff++;
+        const p = i / c, x = p % w, y = Math.floor(p / w);
+        x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
+      }
     }
-    rows.push({ vpName, name, result: diff, size: `${ia.info.width}x${ia.info.height}` });
+    rows.push({ vpName, name, result: diff, size: `${ia.info.width}x${ia.info.height}`, box: diff ? `[${x0},${y0}]-[${x1},${y1}]` : "" });
   }
-  console.log(rows.map(r => `${r.vpName.padEnd(8)} ${r.name.padEnd(10)} ${r.result} ${r.size ?? ""}`).join("\n"));
+  console.log(rows.map(r => `${r.vpName.padEnd(8)} ${r.name.padEnd(10)} ${r.result} ${r.size ?? ""} ${r.box ?? ""}`).join("\n"));
   writeFileSync(join(here, `parity-${a}-vs-${b}.json`), JSON.stringify(rows, null, 1));
 }

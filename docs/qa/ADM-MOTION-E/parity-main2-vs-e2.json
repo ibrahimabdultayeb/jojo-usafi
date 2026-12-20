@@ -1,0 +1,100 @@
+[
+ {
+  "vpName": "desktop",
+  "name": "orders",
+  "result": 0,
+  "size": "1440x2675",
+  "box": ""
+ },
+ {
+  "vpName": "desktop",
+  "name": "products",
+  "result": 0,
+  "size": "1440x2031",
+  "box": ""
+ },
+ {
+  "vpName": "desktop",
+  "name": "inventory",
+  "result": 0,
+  "size": "1440x2031",
+  "box": ""
+ },
+ {
+  "vpName": "desktop",
+  "name": "media",
+  "result": 0,
+  "size": "1440x2031",
+  "box": ""
+ },
+ {
+  "vpName": "desktop",
+  "name": "customers",
+  "result": 0,
+  "size": "1440x2602",
+  "box": ""
+ },
+ {
+  "vpName": "desktop",
+  "name": "staff",
+  "result": 0,
+  "size": "1440x1726",
+  "box": ""
+ },
+ {
+  "vpName": "desktop",
+  "name": "activity",
+  "result": 0,
+  "size": "1440x1955",
+  "box": ""
+ },
+ {
+  "vpName": "phone",
+  "name": "orders",
+  "result": 0,
+  "size": "390x10207",
+  "box": ""
+ },
+ {
+  "vpName": "phone",
+  "name": "products",
+  "result": 0,
+  "size": "390x3504",
+  "box": ""
+ },
+ {
+  "vpName": "phone",
+  "name": "inventory",
+  "result": 0,
+  "size": "390x4862",
+  "box": ""
+ },
+ {
+  "vpName": "phone",
+  "name": "media",
+  "result": 0,
+  "size": "390x3512",
+  "box": ""
+ },
+ {
+  "vpName": "phone",
+  "name": "customers",
+  "result": 0,
+  "size": "390x4235",
+  "box": ""
+ },
+ {
+  "vpName": "phone",
+  "name": "staff",
+  "result": 0,
+  "size": "390x2213",
+  "box": ""
+ },
+ {
+  "vpName": "phone",
+  "name": "activity",
+  "result": 0,
+  "size": "390x2612",
+  "box": ""
+ }
+]

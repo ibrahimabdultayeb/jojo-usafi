@@ -1,0 +1,8005 @@
+[
+ {
+  "id": "e01-search-typing-1440",
+  "title": "Orders: typing a search · 1440px",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 247
+   },
+   {
+    "at": 120,
+    "real": 479
+   },
+   {
+    "at": 200,
+    "real": 807
+   },
+   {
+    "at": 400,
+    "real": 1604
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [],
+  "dom": {
+   "added": 253,
+   "removed": 252,
+   "textEdits": 3,
+   "firstMs": 37,
+   "lastMs": 3613
+  },
+  "cls": 0.0708,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0708,
+    "input": true,
+    "t": 524,
+    "src": [
+     "td",
+     "td"
+    ]
+   },
+   {
+    "v": 0,
+    "input": false,
+    "t": 2432,
+    "src": [
+     "[object Text]"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "input[Order, name or phone]"
+  },
+  "url": "/admin/orders?q=Mwinyi",
+  "image": {
+   "file": "e01-search-typing-1440.jpg",
+   "kb": 66
+  },
+  "config": "1440",
+  "longTasksMs": []
+ },
+ {
+  "id": "e02-filter-open-1440",
+  "title": "Orders: filter panel opens · 1440px",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 242
+   },
+   {
+    "at": 120,
+    "real": 494
+   },
+   {
+    "at": 200,
+    "real": 806
+   },
+   {
+    "at": 400,
+    "real": 1604
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 170,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div#_R_elubur9fivb_.AdminToolbar_panel__rkxPT[Filters and sorting]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 170,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div#_R_elubur9fivb_.AdminToolbar_panel__rkxPT[Filters and sorting]"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div#_R_elubur9fivb_.AdminToolbar_panel__rkxPT[Filters and sorting]",
+    "t": 67
+   },
+   {
+    "kind": "transitionrun",
+    "name": "transform",
+    "el": "div#_R_elubur9fivb_.AdminToolbar_panel__rkxPT[Filters and sorting]",
+    "t": 68
+   }
+  ],
+  "dom": {
+   "added": 348,
+   "removed": 348,
+   "textEdits": 0,
+   "firstMs": 2,
+   "lastMs": 5785
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input[Order, name or phone]",
+   "after": "button"
+  },
+  "url": "/admin/orders",
+  "image": {
+   "file": "e02-filter-open-1440.jpg",
+   "kb": 44
+  },
+  "config": "1440"
+ },
+ {
+  "id": "e03-filter-change-1440",
+  "title": "Orders: tick a status filter · 1440px",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 242
+   },
+   {
+    "at": 120,
+    "real": 493
+   },
+   {
+    "at": 200,
+    "real": 803
+   },
+   {
+    "at": 400,
+    "real": 1615
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear.admin-chip-appear"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "transform",
+    "el": "div.admin-appear",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear.admin-chip-appear",
+    "t": 53
+   }
+  ],
+  "dom": {
+   "added": 367,
+   "removed": 347,
+   "textEdits": 2,
+   "firstMs": 50,
+   "lastMs": 5777
+  },
+  "cls": 0.0854,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0854,
+    "input": true,
+    "t": 63,
+    "src": [
+     "div.admin-card.admin-orders-table-wrap",
+     "td"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button",
+   "after": "input"
+  },
+  "url": "/admin/orders?stage=new",
+  "image": {
+   "file": "e03-filter-change-1440.jpg",
+   "kb": 65
+  },
+  "config": "1440"
+ },
+ {
+  "id": "e04-sort-switch-1440",
+  "title": "Orders: sort Newest → Oldest (glide + reorder) · 1440px",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 251
+   },
+   {
+    "at": 120,
+    "real": 485
+   },
+   {
+    "at": 200,
+    "real": 811
+   },
+   {
+    "at": 400,
+    "real": 1607
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.65, 0, 0.35, 1)",
+    "iterations": 1,
+    "target": "span.admin-glide"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear.admin-chip-appear"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear.admin-chip-appear",
+    "t": 60
+   },
+   {
+    "kind": "transitionrun",
+    "name": "transform",
+    "el": "span.admin-glide",
+    "t": 60
+   }
+  ],
+  "dom": {
+   "added": 361,
+   "removed": 360,
+   "textEdits": 0,
+   "firstMs": 13,
+   "lastMs": 5764
+  },
+  "cls": 0.0003,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0003,
+    "input": true,
+    "t": 67,
+    "src": [
+     "button.AdminToolbar_clearChip__AFcaa"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "input",
+   "after": "input"
+  },
+  "url": "/admin/orders?stage=new&sort=oldest",
+  "image": {
+   "file": "e04-sort-switch-1440.jpg",
+   "kb": 64
+  },
+  "config": "1440"
+ },
+ {
+  "id": "e05-filter-close-1440",
+  "title": "Orders: filter panel closes · 1440px",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 256
+   },
+   {
+    "at": 120,
+    "real": 490
+   },
+   {
+    "at": 200,
+    "real": 800
+   },
+   {
+    "at": 400,
+    "real": 1613
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 170,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div#_R_elubur9fivb_.AdminToolbar_panel__rkxPT[Filters and sorting]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 170,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div#_R_elubur9fivb_.AdminToolbar_panel__rkxPT[Filters and sorting]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0,
+    "delay": 170,
+    "easing": "linear",
+    "iterations": 1,
+    "target": "div#_R_elubur9fivb_.AdminToolbar_panel__rkxPT[Filters and sorting]"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "tr"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div#_R_elubur9fivb_.AdminToolbar_panel__rkxPT[Filters and sorting]",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "transform",
+    "el": "div#_R_elubur9fivb_.AdminToolbar_panel__rkxPT[Filters and sorting]",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "div#_R_elubur9fivb_.AdminToolbar_panel__rkxPT[Filters and sorting]",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "tr",
+    "t": 29
+   }
+  ],
+  "dom": {
+   "added": 343,
+   "removed": 343,
+   "textEdits": 0,
+   "firstMs": 14,
+   "lastMs": 5715
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input",
+   "after": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]"
+  },
+  "url": "/admin/orders?stage=new&sort=oldest",
+  "image": {
+   "file": "e05-filter-close-1440.jpg",
+   "kb": 67
+  },
+  "config": "1440"
+ },
+ {
+  "id": "e06-chip-remove-1440",
+  "title": "Orders: remove a filter chip · 1440px",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 242
+   },
+   {
+    "at": 120,
+    "real": 493
+   },
+   {
+    "at": 200,
+    "real": 805
+   },
+   {
+    "at": 400,
+    "real": 1602
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear.admin-chip-appear"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "tr",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear.admin-chip-appear",
+    "t": 62
+   }
+  ],
+  "dom": {
+   "added": 405,
+   "removed": 350,
+   "textEdits": 2,
+   "firstMs": 6,
+   "lastMs": 5789
+  },
+  "cls": 0.0653,
+  "clsNoInput": 0.0007,
+  "shifts": [
+   {
+    "v": 0.0646,
+    "input": true,
+    "t": 77,
+    "src": [
+     "td",
+     "td"
+    ]
+   },
+   {
+    "v": 0.0007,
+    "input": false,
+    "t": 709,
+    "src": [
+     "div.admin-appear.admin-chip-appear",
+     "button.AdminToolbar_clearChip__AFcaa"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]",
+   "after": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]"
+  },
+  "url": "/admin/orders?sort=oldest",
+  "image": {
+   "file": "e06-chip-remove-1440.jpg",
+   "kb": 42
+  },
+  "config": "1440"
+ },
+ {
+  "id": "e07-next-page-1440",
+  "title": "Products: next page (set cross-fade) · 1440px",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 244
+   },
+   {
+    "at": 120,
+    "real": 492
+   },
+   {
+    "at": 200,
+    "real": 804
+   },
+   {
+    "at": 400,
+    "real": 1613
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "a.loading-link.admin-product-row"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul.admin-product-rows"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-product-row",
+    "t": 73
+   }
+  ],
+  "dom": {
+   "added": 27,
+   "removed": 27,
+   "textEdits": 1,
+   "firstMs": 55,
+   "lastMs": 1004
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]"
+  },
+  "url": "/admin/products?page=2",
+  "image": {
+   "file": "e07-next-page-1440.jpg",
+   "kb": 69
+  },
+  "config": "1440"
+ },
+ {
+  "id": "e08-empty-result-1440",
+  "title": "Inventory: search with no matches · 1440px",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 254
+   },
+   {
+    "at": 120,
+    "real": 488
+   },
+   {
+    "at": 200,
+    "real": 801
+   },
+   {
+    "at": 400,
+    "real": 1610
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear.admin-list-empty"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear.admin-list-empty",
+    "t": 223
+   }
+  ],
+  "dom": {
+   "added": 143,
+   "removed": 143,
+   "textEdits": 2,
+   "firstMs": 20,
+   "lastMs": 2537
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0,
+    "input": false,
+    "t": 1155,
+    "src": [
+     "[object Text]"
+    ]
+   },
+   {
+    "v": 0,
+    "input": false,
+    "t": 1673,
+    "src": [
+     "[object Text]"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "input[Name, SKU or brand]"
+  },
+  "url": "/admin/inventory?q=zzzzzz",
+  "image": {
+   "file": "e08-empty-result-1440.jpg",
+   "kb": 46
+  },
+  "config": "1440"
+ },
+ {
+  "id": "e09-empty-back-1440",
+  "title": "Inventory: clear search, rows return · 1440px",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 240
+   },
+   {
+    "at": 120,
+    "real": 492
+   },
+   {
+    "at": 200,
+    "real": 805
+   },
+   {
+    "at": 400,
+    "real": 1602
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li.inventory-row"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul.inventory-grid"
+   }
+  ],
+  "events": [],
+  "dom": {
+   "added": 346,
+   "removed": 346,
+   "textEdits": 2,
+   "firstMs": 7,
+   "lastMs": 5723
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input[Name, SKU or brand]",
+   "after": "input[Name, SKU or brand]"
+  },
+  "url": "/admin/inventory",
+  "image": {
+   "file": "e09-empty-back-1440.jpg",
+   "kb": 36
+  },
+  "config": "1440"
+ },
+ {
+  "id": "e10-staff-role-1440",
+  "title": "Staff: role Manager → Order staff (busy, toast) · 1440px",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 252
+   },
+   {
+    "at": 120,
+    "real": 489
+   },
+   {
+    "at": 200,
+    "real": 802
+   },
+   {
+    "at": 400,
+    "real": 1613
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-toast"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "transform",
+    "el": "svg",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "transform",
+    "el": "span.glide-select__pill",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "span.glide-select__pill",
+    "t": 48
+   },
+   {
+    "kind": "animationstart",
+    "name": "gs-open",
+    "el": "div.glide-select__menu",
+    "t": 64
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 981
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 981
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 981
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 981
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 981
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 997
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 1413
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 1847
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 2280
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 2714
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 3146
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 3580
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 4013
+   },
+   {
+    "kind": "animationstart",
+    "name": "gs-swap",
+    "el": "span.glide-select__label",
+    "t": 5163
+   }
+  ],
+  "dom": {
+   "added": 12,
+   "removed": 10,
+   "textEdits": 1,
+   "firstMs": 38,
+   "lastMs": 5147
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]"
+  },
+  "url": "/admin/more/staff",
+  "image": {
+   "file": "e10-staff-role-1440.jpg",
+   "kb": 50
+  },
+  "config": "1440"
+ },
+ {
+  "id": "e01-search-typing-1440-reduced",
+  "title": "Orders: typing a search · 1440px · reduced motion",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 247
+   },
+   {
+    "at": 120,
+    "real": 480
+   },
+   {
+    "at": 200,
+    "real": 810
+   },
+   {
+    "at": 400,
+    "real": 1605
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "outline-offset",
+    "el": "input[Order, name or phone]",
+    "t": 25
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 25
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 25
+   },
+   {
+    "kind": "transitionrun",
+    "name": "box-shadow",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 25
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 25
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 25
+   },
+   {
+    "kind": "transitionrun",
+    "name": "padding-right",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 25
+   }
+  ],
+  "dom": {
+   "added": 65,
+   "removed": 64,
+   "textEdits": 3,
+   "firstMs": 24,
+   "lastMs": 2465
+  },
+  "cls": 0.43,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.43,
+    "input": true,
+    "t": 503,
+    "src": [
+     "tr",
+     "tr"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "input[Order, name or phone]"
+  },
+  "url": "/admin/orders?q=Mwinyi",
+  "image": {
+   "file": "e01-search-typing-1440-reduced.jpg",
+   "kb": 76
+  },
+  "config": "1440-reduced",
+  "longTasksMs": []
+ },
+ {
+  "id": "e02-filter-open-1440-reduced",
+  "title": "Orders: filter panel opens · 1440px · reduced motion",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 244
+   },
+   {
+    "at": 120,
+    "real": 494
+   },
+   {
+    "at": 200,
+    "real": 805
+   },
+   {
+    "at": 400,
+    "real": 1600
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "outline-offset",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input[Order, name or phone]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "svg"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "path"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.AdminToolbar_head__oCqed"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "strong"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button[Close filters]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "svg"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "path"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "fieldset"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "legend"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.AdminToolbar_choices__a_KJ_"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.AdminToolbar_choices__a_KJ_.admin-sort-glide"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-offset",
+    "el": "input[Order, name or phone]",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "box-shadow",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "fieldset",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "div.AdminToolbar_choices__a_KJ_",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "legend",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "div.AdminToolbar_head__oCqed",
+    "t": 52
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "div.AdminToolbar_choices__a_KJ_.admin-sort-glide",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "fieldset",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "legend",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "fieldset",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "div.AdminToolbar_choices__a_KJ_",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "fieldset",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "button[Close filters]",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "div.AdminToolbar_choices__a_KJ_",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "svg",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "strong",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "legend",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "path",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "fieldset",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "legend",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "svg",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "path",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "div.AdminToolbar_choices__a_KJ_",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "button",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "legend",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 53
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "div.AdminToolbar_choices__a_KJ_.admin-sort-glide",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "label",
+    "t": 54
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "visibility",
+    "el": "input",
+    "t": 54
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 68
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 68
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 68
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 68
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 68
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 68
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "div.AdminToolbar_choices__a_KJ_.admin-sort-glide",
+    "t": 68
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 68
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 68
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 68
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 68
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 68
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 68
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 68
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 68
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 68
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 68
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 102
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 102
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 102
+   }
+  ],
+  "dom": {
+   "added": 0,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": null,
+   "lastMs": null
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input[Order, name or phone]",
+   "after": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]"
+  },
+  "url": "/admin/orders",
+  "image": {
+   "file": "e02-filter-open-1440-reduced.jpg",
+   "kb": 56
+  },
+  "config": "1440-reduced"
+ },
+ {
+  "id": "e03-filter-change-1440-reduced",
+  "title": "Orders: tick a status filter · 1440px · reduced motion",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 254
+   },
+   {
+    "at": 120,
+    "real": 487
+   },
+   {
+    "at": 200,
+    "real": 815
+   },
+   {
+    "at": 400,
+    "real": 1608
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear.admin-chip-appear"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]",
+    "t": 63
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "label",
+    "t": 63
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear",
+    "t": 63
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear.admin-chip-appear",
+    "t": 63
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "label",
+    "t": 63
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "label",
+    "t": 63
+   }
+  ],
+  "dom": {
+   "added": 22,
+   "removed": 2,
+   "textEdits": 2,
+   "firstMs": 58,
+   "lastMs": 58
+  },
+  "cls": 0.139,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.139,
+    "input": true,
+    "t": 70,
+    "src": [
+     "div.admin-card.admin-orders-table-wrap",
+     "tr"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+   "after": "input"
+  },
+  "url": "/admin/orders?stage=new",
+  "image": {
+   "file": "e03-filter-change-1440-reduced.jpg",
+   "kb": 71
+  },
+  "config": "1440-reduced"
+ },
+ {
+  "id": "e04-sort-switch-1440-reduced",
+  "title": "Orders: sort Newest → Oldest (glide + reorder) · 1440px · reduced motion",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 251
+   },
+   {
+    "at": 120,
+    "real": 486
+   },
+   {
+    "at": 200,
+    "real": 801
+   },
+   {
+    "at": 400,
+    "real": 1606
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear.admin-chip-appear"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "label",
+    "t": 49
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "label",
+    "t": 49
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear.admin-chip-appear",
+    "t": 49
+   }
+  ],
+  "dom": {
+   "added": 15,
+   "removed": 14,
+   "textEdits": 0,
+   "firstMs": 47,
+   "lastMs": 47
+  },
+  "cls": 0.0426,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0426,
+    "input": true,
+    "t": 54,
+    "src": [
+     "tr",
+     "button.AdminToolbar_clearChip__AFcaa"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "input",
+   "after": "input"
+  },
+  "url": "/admin/orders?stage=new&sort=oldest",
+  "image": {
+   "file": "e04-sort-switch-1440-reduced.jpg",
+   "kb": 72
+  },
+  "config": "1440-reduced"
+ },
+ {
+  "id": "e05-filter-close-1440-reduced",
+  "title": "Orders: filter panel closes · 1440px · reduced motion",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 251
+   },
+   {
+    "at": 120,
+    "real": 485
+   },
+   {
+    "at": 200,
+    "real": 813
+   },
+   {
+    "at": 400,
+    "real": 1603
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "outline-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "outline-offset",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "outline-width",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.AdminToolbar_head__oCqed"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "strong"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button[Close filters]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "svg"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "path"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "fieldset"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "legend"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.AdminToolbar_choices__a_KJ_"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.AdminToolbar_choices__a_KJ_.admin-sort-glide"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "outline-width",
+    "el": "input",
+    "t": 13
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-color",
+    "el": "input",
+    "t": 13
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-offset",
+    "el": "input",
+    "t": 13
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "outline-width",
+    "el": "input",
+    "t": 13
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "outline-color",
+    "el": "input",
+    "t": 13
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "outline-offset",
+    "el": "input",
+    "t": 13
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-color",
+    "el": "input",
+    "t": 13
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-width",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]",
+    "t": 13
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-color",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]",
+    "t": 13
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-offset",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "fieldset",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "div.AdminToolbar_choices__a_KJ_",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "legend",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "div.AdminToolbar_head__oCqed",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "div.AdminToolbar_choices__a_KJ_.admin-sort-glide",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "fieldset",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "legend",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "fieldset",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "div.AdminToolbar_choices__a_KJ_",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "fieldset",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "button[Close filters]",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "div.AdminToolbar_choices__a_KJ_",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "strong",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "legend",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "path",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "fieldset",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "legend",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "svg",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "path",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "div.AdminToolbar_choices__a_KJ_",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "button",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "legend",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "input",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "label",
+    "t": 15
+   }
+  ],
+  "dom": {
+   "added": 0,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": null,
+   "lastMs": null
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input",
+   "after": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]"
+  },
+  "url": "/admin/orders?stage=new&sort=oldest",
+  "image": {
+   "file": "e05-filter-close-1440-reduced.jpg",
+   "kb": 76
+  },
+  "config": "1440-reduced"
+ },
+ {
+  "id": "e06-chip-remove-1440-reduced",
+  "title": "Orders: remove a filter chip · 1440px · reduced motion",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 246
+   },
+   {
+    "at": 120,
+    "real": 496
+   },
+   {
+    "at": 200,
+    "real": 806
+   },
+   {
+    "at": 400,
+    "real": 1605
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "path"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button[Remove New order]",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "tr",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-width",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-color",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-offset",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "svg",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear.admin-chip-appear",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "label",
+    "t": 75
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button[Remove New order]",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button[Remove Oldest first]",
+    "t": 100
+   }
+  ],
+  "dom": {
+   "added": 58,
+   "removed": 3,
+   "textEdits": 2,
+   "firstMs": 69,
+   "lastMs": 88
+  },
+  "cls": 0.0657,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.065,
+    "input": true,
+    "t": 88,
+    "src": [
+     "td",
+     "td"
+    ]
+   },
+   {
+    "v": 0.0007,
+    "input": true,
+    "t": 102,
+    "src": [
+     "div.admin-appear.admin-chip-appear",
+     "button.AdminToolbar_clearChip__AFcaa"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]",
+   "after": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]"
+  },
+  "url": "/admin/orders?sort=oldest",
+  "image": {
+   "file": "e06-chip-remove-1440-reduced.jpg",
+   "kb": 66
+  },
+  "config": "1440-reduced"
+ },
+ {
+  "id": "e07-next-page-1440-reduced",
+  "title": "Products: next page (set cross-fade) · 1440px · reduced motion",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 239
+   },
+   {
+    "at": 120,
+    "real": 485
+   },
+   {
+    "at": 200,
+    "real": 808
+   },
+   {
+    "at": 400,
+    "real": 1608
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul.admin-product-rows"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "ul.admin-product-rows",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 85
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 86
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 87
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 87
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button",
+    "t": 87
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-product-row",
+    "t": 87
+   }
+  ],
+  "dom": {
+   "added": 27,
+   "removed": 27,
+   "textEdits": 1,
+   "firstMs": 59,
+   "lastMs": 720
+  },
+  "cls": 0.2808,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.1403,
+    "input": true,
+    "t": 117,
+    "src": [
+     "a.loading-link.admin-product-row",
+     "a.loading-link.admin-product-row"
+    ]
+   },
+   {
+    "v": 0.1405,
+    "input": true,
+    "t": 117,
+    "src": [
+     "a.loading-link.admin-product-row",
+     "a.loading-link.admin-product-row"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]"
+  },
+  "url": "/admin/products?page=2",
+  "image": {
+   "file": "e07-next-page-1440-reduced.jpg",
+   "kb": 72
+  },
+  "config": "1440-reduced"
+ },
+ {
+  "id": "e08-empty-result-1440-reduced",
+  "title": "Inventory: search with no matches · 1440px · reduced motion",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 247
+   },
+   {
+    "at": 120,
+    "real": 480
+   },
+   {
+    "at": 200,
+    "real": 803
+   },
+   {
+    "at": 400,
+    "real": 1602
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "padding-right",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 19
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 19
+   },
+   {
+    "kind": "transitionrun",
+    "name": "box-shadow",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 19
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 19
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 19
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-offset",
+    "el": "input[Name, SKU or brand]",
+    "t": 19
+   },
+   {
+    "kind": "transitionrun",
+    "name": "padding-right",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 34
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear.admin-list-empty",
+    "t": 221
+   }
+  ],
+  "dom": {
+   "added": 3,
+   "removed": 3,
+   "textEdits": 2,
+   "firstMs": 30,
+   "lastMs": 220
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0,
+    "input": false,
+    "t": 224,
+    "src": [
+     "[object Text]"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "input[Name, SKU or brand]"
+  },
+  "url": "/admin/inventory?q=zzzzzz",
+  "image": {
+   "file": "e08-empty-result-1440-reduced.jpg",
+   "kb": 47
+  },
+  "config": "1440-reduced"
+ },
+ {
+  "id": "e09-empty-back-1440-reduced",
+  "title": "Inventory: clear search, rows return · 1440px · reduced motion",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 243
+   },
+   {
+    "at": 120,
+    "real": 494
+   },
+   {
+    "at": 200,
+    "real": 803
+   },
+   {
+    "at": 400,
+    "real": 1599
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "padding-right",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "li.inventory-row"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul.inventory-grid"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "padding-right",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 26
+   }
+  ],
+  "dom": {
+   "added": 3,
+   "removed": 3,
+   "textEdits": 2,
+   "firstMs": 7,
+   "lastMs": 24
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0,
+    "input": true,
+    "t": 35,
+    "src": [
+     "[object Text]"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "input[Name, SKU or brand]",
+   "after": "input[Name, SKU or brand]"
+  },
+  "url": "/admin/inventory",
+  "image": {
+   "file": "e09-empty-back-1440-reduced.jpg",
+   "kb": 37
+  },
+  "config": "1440-reduced"
+ },
+ {
+  "id": "e01-search-typing-390",
+  "title": "Orders: typing a search · 390px",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 249
+   },
+   {
+    "at": 120,
+    "real": 483
+   },
+   {
+    "at": 200,
+    "real": 811
+   },
+   {
+    "at": 400,
+    "real": 1605
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [],
+  "dom": {
+   "added": 248,
+   "removed": 247,
+   "textEdits": 3,
+   "firstMs": 28,
+   "lastMs": 3509
+  },
+  "cls": 0.0001,
+  "clsNoInput": 0.0001,
+  "shifts": [
+   {
+    "v": 0.0001,
+    "input": false,
+    "t": 2312,
+    "src": [
+     "[object Text]"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "input[Order, name or phone]"
+  },
+  "url": "/admin/orders?q=Mwinyi",
+  "image": {
+   "file": "e01-search-typing-390.jpg",
+   "kb": 47
+  },
+  "config": "390",
+  "longTasksMs": []
+ },
+ {
+  "id": "e02-filter-open-390",
+  "title": "Orders: filter sheet opens · 390px",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 245
+   },
+   {
+    "at": 120,
+    "real": 495
+   },
+   {
+    "at": 200,
+    "real": 809
+   },
+   {
+    "at": 400,
+    "real": 1616
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.65, 0, 0.35, 1)",
+    "iterations": 1,
+    "target": "span.admin-glide"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-workspace.admin-dialog-overlay"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-sheet-in",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-dialog.relative[Filters and sorting]"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "transform",
+    "el": "span.admin-glide",
+    "t": 56
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-sheet-in",
+    "el": "div.admin-dialog.relative[Filters and sorting]",
+    "t": 71
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 71
+   }
+  ],
+  "dom": {
+   "added": 349,
+   "removed": 348,
+   "textEdits": 0,
+   "firstMs": 8,
+   "lastMs": 5790
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input[Order, name or phone]",
+   "after": "button.-mt-1.-mr-1[Close]"
+  },
+  "url": "/admin/orders",
+  "image": {
+   "file": "e02-filter-open-390.jpg",
+   "kb": 37
+  },
+  "config": "390"
+ },
+ {
+  "id": "e03-filter-change-390",
+  "title": "Orders: tick a status filter · 390px",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 244
+   },
+   {
+    "at": 120,
+    "real": 493
+   },
+   {
+    "at": 200,
+    "real": 802
+   },
+   {
+    "at": 400,
+    "real": 1606
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear.admin-chip-appear"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear.admin-chip-appear",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "transform",
+    "el": "div.admin-appear",
+    "t": 76
+   }
+  ],
+  "dom": {
+   "added": 367,
+   "removed": 347,
+   "textEdits": 2,
+   "firstMs": 67,
+   "lastMs": 5790
+  },
+  "cls": 0.0352,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0352,
+    "input": true,
+    "t": 89,
+    "src": [
+     "ul.admin-order-cards",
+     "p.admin-result-count[status]"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.-mt-1.-mr-1[Close]",
+   "after": "input"
+  },
+  "url": "/admin/orders?stage=new",
+  "image": {
+   "file": "e03-filter-change-390.jpg",
+   "kb": 40
+  },
+  "config": "390"
+ },
+ {
+  "id": "e04-sort-switch-390",
+  "title": "Orders: sort Newest → Oldest (glide + reorder) · 390px",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 243
+   },
+   {
+    "at": 120,
+    "real": 494
+   },
+   {
+    "at": 200,
+    "real": 805
+   },
+   {
+    "at": 400,
+    "real": 1600
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear.admin-chip-appear"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.65, 0, 0.35, 1)",
+    "iterations": 1,
+    "target": "span.admin-glide"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear.admin-chip-appear",
+    "t": 56
+   },
+   {
+    "kind": "transitionrun",
+    "name": "transform",
+    "el": "span.admin-glide",
+    "t": 56
+   }
+  ],
+  "dom": {
+   "added": 361,
+   "removed": 360,
+   "textEdits": 0,
+   "firstMs": 8,
+   "lastMs": 5759
+  },
+  "cls": 0.0023,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0023,
+    "input": true,
+    "t": 61,
+    "src": [
+     "button.AdminToolbar_clearChip__AFcaa"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "input",
+   "after": "input"
+  },
+  "url": "/admin/orders?stage=new&sort=oldest",
+  "image": {
+   "file": "e04-sort-switch-390.jpg",
+   "kb": 41
+  },
+  "config": "390"
+ },
+ {
+  "id": "e05-filter-close-390",
+  "title": "Orders: filter sheet closes · 390px",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 253
+   },
+   {
+    "at": 120,
+    "real": 487
+   },
+   {
+    "at": 200,
+    "real": 814
+   },
+   {
+    "at": 400,
+    "real": 1607
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "admin-overlay-out",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "div.admin-workspace.admin-dialog-overlay"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-sheet-out",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "div.admin-dialog.relative[Filters and sorting]"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "animationstart",
+    "name": "admin-sheet-out",
+    "el": "div.admin-dialog.relative[Filters and sorting]",
+    "t": 23
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-overlay-out",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 23
+   }
+  ],
+  "dom": {
+   "added": 342,
+   "removed": 343,
+   "textEdits": 0,
+   "firstMs": 6,
+   "lastMs": 5687
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input",
+   "after": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]"
+  },
+  "url": "/admin/orders?stage=new&sort=oldest",
+  "image": {
+   "file": "e05-filter-close-390.jpg",
+   "kb": 48
+  },
+  "config": "390"
+ },
+ {
+  "id": "e06-chip-remove-390",
+  "title": "Orders: remove a filter chip · 390px",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 252
+   },
+   {
+    "at": 120,
+    "real": 488
+   },
+   {
+    "at": 200,
+    "real": 814
+   },
+   {
+    "at": 400,
+    "real": 1606
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 160,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear.admin-chip-appear"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear.admin-chip-appear",
+    "t": 78
+   }
+  ],
+  "dom": {
+   "added": 404,
+   "removed": 349,
+   "textEdits": 2,
+   "firstMs": 13,
+   "lastMs": 5780
+  },
+  "cls": 0.0044,
+  "clsNoInput": 0.0044,
+  "shifts": [
+   {
+    "v": 0.0044,
+    "input": false,
+    "t": 717,
+    "src": [
+     "div.admin-appear.admin-chip-appear",
+     "button.AdminToolbar_clearChip__AFcaa"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]",
+   "after": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]"
+  },
+  "url": "/admin/orders?sort=oldest",
+  "image": {
+   "file": "e06-chip-remove-390.jpg",
+   "kb": 35
+  },
+  "config": "390"
+ },
+ {
+  "id": "e07-next-page-390",
+  "title": "Products: next page (set cross-fade) · 390px",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 248
+   },
+   {
+    "at": 120,
+    "real": 479
+   },
+   {
+    "at": 200,
+    "real": 803
+   },
+   {
+    "at": 400,
+    "real": 1610
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "a.loading-link.admin-product-row"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul.admin-product-rows"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-product-row",
+    "t": 67
+   }
+  ],
+  "dom": {
+   "added": 27,
+   "removed": 27,
+   "textEdits": 1,
+   "firstMs": 53,
+   "lastMs": 1003
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]"
+  },
+  "url": "/admin/products?page=2",
+  "image": {
+   "file": "e07-next-page-390.jpg",
+   "kb": 56
+  },
+  "config": "390"
+ },
+ {
+  "id": "e08-empty-result-390",
+  "title": "Inventory: search with no matches · 390px",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 241
+   },
+   {
+    "at": 120,
+    "real": 492
+   },
+   {
+    "at": 200,
+    "real": 805
+   },
+   {
+    "at": 400,
+    "real": 1616
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-appear.admin-list-empty"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear.admin-list-empty",
+    "t": 220
+   }
+  ],
+  "dom": {
+   "added": 141,
+   "removed": 141,
+   "textEdits": 2,
+   "firstMs": 19,
+   "lastMs": 2496
+  },
+  "cls": 0.0002,
+  "clsNoInput": 0.0002,
+  "shifts": [
+   {
+    "v": 0.0001,
+    "input": false,
+    "t": 1114,
+    "src": [
+     "[object Text]"
+    ]
+   },
+   {
+    "v": 0.0001,
+    "input": false,
+    "t": 1630,
+    "src": [
+     "[object Text]"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "input[Name, SKU or brand]"
+  },
+  "url": "/admin/inventory?q=zzzzzz",
+  "image": {
+   "file": "e08-empty-result-390.jpg",
+   "kb": 38
+  },
+  "config": "390"
+ },
+ {
+  "id": "e09-empty-back-390",
+  "title": "Inventory: clear search, rows return · 390px",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 243
+   },
+   {
+    "at": 120,
+    "real": 491
+   },
+   {
+    "at": 200,
+    "real": 802
+   },
+   {
+    "at": 400,
+    "real": 1611
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li.inventory-row"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul.inventory-grid"
+   }
+  ],
+  "events": [],
+  "dom": {
+   "added": 347,
+   "removed": 347,
+   "textEdits": 2,
+   "firstMs": 7,
+   "lastMs": 5727
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input[Name, SKU or brand]",
+   "after": "input[Name, SKU or brand]"
+  },
+  "url": "/admin/inventory",
+  "image": {
+   "file": "e09-empty-back-390.jpg",
+   "kb": 31
+  },
+  "config": "390"
+ },
+ {
+  "id": "e10-staff-role-390",
+  "title": "Staff: role Manager → Order staff (busy, toast) · 390px",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 242
+   },
+   {
+    "at": 120,
+    "real": 490
+   },
+   {
+    "at": 200,
+    "real": 802
+   },
+   {
+    "at": 400,
+    "real": 1611
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div.admin-toast"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "gs-swap",
+    "duration": 160,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "span.glide-select__label"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 46
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 46
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 46
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "transform",
+    "el": "svg",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "transform",
+    "el": "span.glide-select__pill",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "span.glide-select__pill",
+    "t": 47
+   },
+   {
+    "kind": "animationstart",
+    "name": "gs-open",
+    "el": "div.glide-select__menu",
+    "t": 63
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 979
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 979
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 979
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 979
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]",
+    "t": 979
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 996
+   },
+   {
+    "kind": "animationstart",
+    "name": "gs-swap",
+    "el": "span.glide-select__label",
+    "t": 1263
+   }
+  ],
+  "dom": {
+   "added": 12,
+   "removed": 10,
+   "textEdits": 1,
+   "firstMs": 40,
+   "lastMs": 5132
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "button#_R_jbnenav5ubur9fivb_.glide-select__trigger[Role for Proof Manager]"
+  },
+  "url": "/admin/more/staff",
+  "image": {
+   "file": "e10-staff-role-390.jpg",
+   "kb": 44
+  },
+  "config": "390"
+ },
+ {
+  "id": "e01-search-typing-390-reduced",
+  "title": "Orders: typing a search · 390px · reduced motion",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 247
+   },
+   {
+    "at": 120,
+    "real": 482
+   },
+   {
+    "at": 200,
+    "real": 807
+   },
+   {
+    "at": 400,
+    "real": 1607
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 26
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 26
+   },
+   {
+    "kind": "transitionrun",
+    "name": "box-shadow",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 26
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 26
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 26
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-offset",
+    "el": "input[Order, name or phone]",
+    "t": 26
+   },
+   {
+    "kind": "transitionrun",
+    "name": "padding-right",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 524
+   }
+  ],
+  "dom": {
+   "added": 65,
+   "removed": 64,
+   "textEdits": 3,
+   "firstMs": 40,
+   "lastMs": 2575
+  },
+  "cls": 0.6042,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.6042,
+    "input": true,
+    "t": 534,
+    "src": [
+     "li",
+     "li"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "input[Order, name or phone]"
+  },
+  "url": "/admin/orders?q=Mwinyi",
+  "image": {
+   "file": "e01-search-typing-390-reduced.jpg",
+   "kb": 47
+  },
+  "config": "390-reduced",
+  "longTasksMs": [
+   58
+  ]
+ },
+ {
+  "id": "e02-filter-open-390-reduced",
+  "title": "Orders: filter sheet opens · 390px · reduced motion",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 244
+   },
+   {
+    "at": 120,
+    "real": 492
+   },
+   {
+    "at": 200,
+    "real": 805
+   },
+   {
+    "at": 400,
+    "real": 1604
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "outline-offset",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input[Order, name or phone]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "svg"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "path"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+    "t": 48
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 48
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 48
+   },
+   {
+    "kind": "transitionrun",
+    "name": "box-shadow",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 48
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 48
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 48
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-offset",
+    "el": "input[Order, name or phone]",
+    "t": 48
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 48
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 48
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 48
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+    "t": 48
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 49
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "svg",
+    "t": 49
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 49
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 49
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "label",
+    "t": 49
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button",
+    "t": 49
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+    "t": 49
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+    "t": 49
+   }
+  ],
+  "dom": {
+   "added": 1,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": 44,
+   "lastMs": 44
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input[Order, name or phone]",
+   "after": "button.-mt-1.-mr-1[Close]"
+  },
+  "url": "/admin/orders",
+  "image": {
+   "file": "e02-filter-open-390-reduced.jpg",
+   "kb": 40
+  },
+  "config": "390-reduced"
+ },
+ {
+  "id": "e03-filter-change-390-reduced",
+  "title": "Orders: tick a status filter · 390px · reduced motion",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 241
+   },
+   {
+    "at": 120,
+    "real": 488
+   },
+   {
+    "at": 200,
+    "real": 815
+   },
+   {
+    "at": 400,
+    "real": 1609
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button",
+    "t": 74
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "label",
+    "t": 74
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear.admin-chip-appear",
+    "t": 74
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "label",
+    "t": 74
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "label",
+    "t": 74
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear",
+    "t": 74
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 74
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 74
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 74
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 74
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 75
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 75
+   }
+  ],
+  "dom": {
+   "added": 22,
+   "removed": 2,
+   "textEdits": 2,
+   "firstMs": 66,
+   "lastMs": 66
+  },
+  "cls": 0.6467,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.6467,
+    "input": true,
+    "t": 89,
+    "src": [
+     "ul.admin-order-cards",
+     "li"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.-mt-1.-mr-1[Close]",
+   "after": "input"
+  },
+  "url": "/admin/orders?stage=new",
+  "image": {
+   "file": "e03-filter-change-390-reduced.jpg",
+   "kb": 41
+  },
+  "config": "390-reduced"
+ },
+ {
+  "id": "e04-sort-switch-390-reduced",
+  "title": "Orders: sort Newest → Oldest (glide + reorder) · 390px · reduced motion",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 241
+   },
+   {
+    "at": 120,
+    "real": 491
+   },
+   {
+    "at": 200,
+    "real": 802
+   },
+   {
+    "at": 400,
+    "real": 1606
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "label",
+    "t": 79
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "label",
+    "t": 79
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear.admin-chip-appear",
+    "t": 79
+   }
+  ],
+  "dom": {
+   "added": 15,
+   "removed": 14,
+   "textEdits": 0,
+   "firstMs": 76,
+   "lastMs": 76
+  },
+  "cls": 0.4172,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.4172,
+    "input": true,
+    "t": 90,
+    "src": [
+     "li",
+     "button.AdminToolbar_clearChip__AFcaa"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "input",
+   "after": "input"
+  },
+  "url": "/admin/orders?stage=new&sort=oldest",
+  "image": {
+   "file": "e04-sort-switch-390-reduced.jpg",
+   "kb": 42
+  },
+  "config": "390-reduced"
+ },
+ {
+  "id": "e05-filter-close-390-reduced",
+  "title": "Orders: filter sheet closes · 390px · reduced motion",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 247
+   },
+   {
+    "at": 120,
+    "real": 480
+   },
+   {
+    "at": 200,
+    "real": 805
+   },
+   {
+    "at": 400,
+    "real": 1613
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "outline-width",
+    "el": "input",
+    "t": 13
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-color",
+    "el": "input",
+    "t": 13
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-offset",
+    "el": "input",
+    "t": 13
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "outline-width",
+    "el": "input",
+    "t": 13
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "outline-color",
+    "el": "input",
+    "t": 13
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "outline-offset",
+    "el": "input",
+    "t": 13
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-color",
+    "el": "input",
+    "t": 13
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-width",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]",
+    "t": 13
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-color",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]",
+    "t": 13
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-offset",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "svg",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "fieldset",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "legend",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "fieldset",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "div.mb-4.flex",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "div.admin-sheet-grip",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "fieldset",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "button.-mt-1.-mr-1[Close]",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "h2.font-display.text-lg",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "div.AdminToolbar_choices__a_KJ_",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "fieldset.min-w-0",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "div.admin-sheet-grip",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "div.AdminToolbar_choices__a_KJ_.admin-sort-glide",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 14
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "legend",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "legend",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "button",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "legend",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "div.AdminToolbar_choices__a_KJ_",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "path",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "div.AdminToolbar_choices__a_KJ_",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "fieldset",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "legend",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "div.AdminToolbar_head__oCqed",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "button.absolute.inset-0[Close]",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "fieldset",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "path",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "div.AdminToolbar_root__e2Qtd.AdminToolbar_sheetBody__PhXfC",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 15
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "div.AdminToolbar_choices__a_KJ_",
+    "t": 16
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 40
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 40
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 40
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 40
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 40
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 40
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 40
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 40
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 40
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "div.AdminToolbar_choices__a_KJ_.admin-sort-glide",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "label",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   },
+   {
+    "kind": "transitionrun",
+    "name": "scrollbar-color",
+    "el": "input",
+    "t": 76
+   }
+  ],
+  "dom": {
+   "added": 0,
+   "removed": 1,
+   "textEdits": 0,
+   "firstMs": 164,
+   "lastMs": 164
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input",
+   "after": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]"
+  },
+  "url": "/admin/orders?stage=new&sort=oldest",
+  "image": {
+   "file": "e05-filter-close-390-reduced.jpg",
+   "kb": 52
+  },
+  "config": "390-reduced"
+ },
+ {
+  "id": "e06-chip-remove-390-reduced",
+  "title": "Orders: remove a filter chip · 390px · reduced motion",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 245
+   },
+   {
+    "at": 120,
+    "real": 491
+   },
+   {
+    "at": 200,
+    "real": 804
+   },
+   {
+    "at": 400,
+    "real": 1613
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "button[Remove Oldest first]"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "tr"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button[Remove New order]",
+    "t": 65
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-width",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+    "t": 65
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-color",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+    "t": 65
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-offset",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+    "t": 65
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear.admin-chip-appear",
+    "t": 65
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+    "t": 65
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+    "t": 65
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "svg",
+    "t": 65
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 65
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 65
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 65
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 65
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 65
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 65
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button[Remove New order]",
+    "t": 74
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 81
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 81
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 81
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 81
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 81
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "path",
+    "t": 81
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button[Remove Oldest first]",
+    "t": 81
+   }
+  ],
+  "dom": {
+   "added": 58,
+   "removed": 3,
+   "textEdits": 2,
+   "firstMs": 60,
+   "lastMs": 76
+  },
+  "cls": 0.0046,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0002,
+    "input": true,
+    "t": 76,
+    "src": [
+     "[object Text]"
+    ]
+   },
+   {
+    "v": 0.0044,
+    "input": true,
+    "t": 82,
+    "src": [
+     "div.admin-appear.admin-chip-appear",
+     "button.AdminToolbar_clearChip__AFcaa"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.AdminToolbar_trigger__GpX5U[Filters and sorting (1)]",
+   "after": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]"
+  },
+  "url": "/admin/orders?sort=oldest",
+  "image": {
+   "file": "e06-chip-remove-390-reduced.jpg",
+   "kb": 48
+  },
+  "config": "390-reduced"
+ },
+ {
+  "id": "e07-next-page-390-reduced",
+  "title": "Products: next page (set cross-fade) · 390px · reduced motion",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 244
+   },
+   {
+    "at": 120,
+    "real": 491
+   },
+   {
+    "at": 200,
+    "real": 814
+   },
+   {
+    "at": 400,
+    "real": 1609
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "iterations": 1,
+    "target": "li"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul.admin-product-rows"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button",
+    "t": 91
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button",
+    "t": 91
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button",
+    "t": 91
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button",
+    "t": 91
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button",
+    "t": 91
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button",
+    "t": 91
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "ul.admin-product-rows",
+    "t": 91
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 91
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 91
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 91
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 91
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 91
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 91
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 91
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 91
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 91
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 91
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 92
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 93
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "li",
+    "t": 93
+   },
+   {
+    "kind": "transitionrun",
+    "name": "left",
+    "el": "li",
+    "t": 93
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-product-row",
+    "t": 93
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button",
+    "t": 93
+   }
+  ],
+  "dom": {
+   "added": 27,
+   "removed": 27,
+   "textEdits": 1,
+   "firstMs": 64,
+   "lastMs": 724
+  },
+  "cls": 0.5635,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.2819,
+    "input": true,
+    "t": 127,
+    "src": [
+     "a.loading-link.admin-product-row",
+     "a.loading-link.admin-product-row"
+    ]
+   },
+   {
+    "v": 0.2816,
+    "input": true,
+    "t": 127,
+    "src": [
+     "a.loading-link.admin-product-row",
+     "a.loading-link.admin-product-row"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]"
+  },
+  "url": "/admin/products?page=2",
+  "image": {
+   "file": "e07-next-page-390-reduced.jpg",
+   "kb": 57
+  },
+  "config": "390-reduced"
+ },
+ {
+  "id": "e08-empty-result-390-reduced",
+  "title": "Inventory: search with no matches · 390px · reduced motion",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 249
+   },
+   {
+    "at": 120,
+    "real": 484
+   },
+   {
+    "at": 200,
+    "real": 812
+   },
+   {
+    "at": 400,
+    "real": 1603
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "box-shadow",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "padding-right",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "label.AdminToolbar_search__n_0g3"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "outline-offset",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "input[Name, SKU or brand]"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 31
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 31
+   },
+   {
+    "kind": "transitionrun",
+    "name": "box-shadow",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 31
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 31
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 31
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-offset",
+    "el": "input[Name, SKU or brand]",
+    "t": 31
+   },
+   {
+    "kind": "transitionrun",
+    "name": "padding-right",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 31
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-appear.admin-list-empty",
+    "t": 225
+   }
+  ],
+  "dom": {
+   "added": 3,
+   "removed": 3,
+   "textEdits": 2,
+   "firstMs": 25,
+   "lastMs": 224
+  },
+  "cls": 0.0002,
+  "clsNoInput": 0.0002,
+  "shifts": [
+   {
+    "v": 0.0002,
+    "input": false,
+    "t": 227,
+    "src": [
+     "[object Text]"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "input[Name, SKU or brand]"
+  },
+  "url": "/admin/inventory?q=zzzzzz",
+  "image": {
+   "file": "e08-empty-result-390-reduced.jpg",
+   "kb": 39
+  },
+  "config": "390-reduced"
+ },
+ {
+  "id": "e09-empty-back-390-reduced",
+  "title": "Inventory: clear search, rows return · 390px · reduced motion",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 254
+   },
+   {
+    "at": 120,
+    "real": 488
+   },
+   {
+    "at": 200,
+    "real": 801
+   },
+   {
+    "at": 400,
+    "real": 1611
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "li.inventory-row"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 120,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "ul.inventory-grid"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "padding-right",
+    "el": "label.AdminToolbar_search__n_0g3",
+    "t": 25
+   }
+  ],
+  "dom": {
+   "added": 3,
+   "removed": 3,
+   "textEdits": 2,
+   "firstMs": 7,
+   "lastMs": 23
+  },
+  "cls": 0.0002,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0002,
+    "input": true,
+    "t": 36,
+    "src": [
+     "[object Text]"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "input[Name, SKU or brand]",
+   "after": "input[Name, SKU or brand]"
+  },
+  "url": "/admin/inventory",
+  "image": {
+   "file": "e09-empty-back-390-reduced.jpg",
+   "kb": 32
+  },
+  "config": "390-reduced"
+ }
+]
