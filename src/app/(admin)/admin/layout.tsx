@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import localFont from "next/font/local";
 import "../../globals.css";
 import "./admin.css";
+import "./admin-motion.css";
 import { countOpenIssues } from "@/lib/admin/issues";
 import { getNewOrderCount, readTile } from "@/lib/admin/orders";
 import { AdminBackground } from "@/components/admin/AdminBackground";
