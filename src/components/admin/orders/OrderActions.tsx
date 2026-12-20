@@ -7,7 +7,7 @@ import { Appear } from "../motion/Appear";
 import { Collapse } from "../motion/Collapse";
 import { GlideIndicator } from "../motion/GlideIndicator";
 import { useAdminToast } from "../motion/Toast";
-import { STAGE_LABEL, STAGE_TONE } from "@/lib/admin/model";
+import { STAGE_TONE } from "@/lib/admin/model";
 import "./orders-motion.css";
 
 import { useToolbarCopy } from "../toolbar/useAdminList";
@@ -35,11 +35,18 @@ import {
   type OrderStage,
 } from "@/lib/admin/model";
 
+/** A stored English reason, shown in the admin's language (the record keeps the English). */
+function reasonLabel(reason: string, english: readonly string[], shown: readonly string[]) {
+  const index = english.indexOf(reason);
+  return index >= 0 ? shown[index] ?? reason : reason;
+}
+
 export function OrderSteps({ stage, path }: { stage: OrderStage; path: OrderStage[] }) {
+  const t = useToolbarCopy().admin;
   const current = path.indexOf(stage);
-  return <ol className="admin-card admin-order-steps order-progress" aria-label="Order progress">
+  return <ol className="admin-card admin-order-steps order-progress" aria-label={t.order.progress}>
     {path.map((step, index) => <li key={step} data-done={index < current}
-      aria-current={step === stage ? "step" : undefined}>{STAGE_LABEL[step]}</li>)}
+      aria-current={step === stage ? "step" : undefined}>{t.stages[step]}</li>)}
     <GlideIndicator active={stage} selector='[aria-current="step"]' className="order-marker" />
   </ol>;
 }
@@ -63,6 +70,7 @@ function Swap({ text }: { text: string }) {
 
 export function OrderBadge({ stage }: { stage: OrderStage }) {
   // Keep the actual badge a direct flex item. Extra boxes change text rasterization.
+  const stages = useToolbarCopy().admin.stages;
   const [last, setLast] = useState(stage);
   const [leaving, setLeaving] = useState<OrderStage | null>(null);
   if (last !== stage) {
@@ -72,9 +80,9 @@ export function OrderBadge({ stage }: { stage: OrderStage }) {
   return <>
     {leaving && <span aria-hidden="true" className="order-badge-out" key={leaving}
       onAnimationEnd={() => setLeaving(null)}>
-      <Badge tone={STAGE_TONE[leaving]}>{STAGE_LABEL[leaving]}</Badge>
+      <Badge tone={STAGE_TONE[leaving]}>{stages[leaving]}</Badge>
     </span>}
-    <Badge className={leaving ? "order-badge-in" : ""} tone={STAGE_TONE[stage]}>{STAGE_LABEL[stage]}</Badge>
+    <Badge className={leaving ? "order-badge-in" : ""} tone={STAGE_TONE[stage]}>{stages[stage]}</Badge>
   </>;
 }
 
@@ -111,7 +119,9 @@ export function OrderActions({
   sidebar?: ReactNode;
 }) {
   const router = useRouter();
-  const delivery = useToolbarCopy().adminDelivery;
+  const dict = useToolbarCopy();
+  const delivery = dict.adminDelivery;
+  const t = dict.admin.order;
   const [transitioning, startTransition] = useTransition();
   const inFlight = useRef(false);
   const [workingKey, setWorkingKey] = useState("");
@@ -215,7 +225,7 @@ export function OrderActions({
       if (!result.ok) return fail(result.message);
       setReceipt({ message: result.message, matches, close });
     } catch {
-      fail("Could not save the change. Check your connection and try again.");
+      fail(dict.adminProduct.saveFailed);
     } finally {
       setSaving(false);
     }
@@ -239,9 +249,9 @@ export function OrderActions({
       <div className="admin-detail-grid" ref={grid} tabIndex={-1} data-order-stage={stage} data-order-saving={saving || undefined}>
         <div className="admin-stack">
           {next && can(role, "orders.advance") && <section className="admin-card admin-next-step">
-            <p className="admin-eyebrow">NEXT STEP</p>
-            <div><p><Swap text={stage === "delivery_failed" ? delivery.next : stage === "new" || stage === "awaiting_confirmation" ? "Contact the customer and confirm the items, address and total before proceeding." : stage === "confirmed" ? "Pick the items and check the quantities before packing the order." : stage === "preparing" ? "Check the packed items and delivery address, then hand the order to the rider." : "Confirm delivery and record the payment actually collected."} /></p>
-            <PrimaryAction state={pending && workingKey === "advance" ? "busy" : error && workingKey === "advance" ? "failed" : done ? "done" : "idle"} onClick={advance} disabled={pending}><Swap text={stage === "delivery_failed" ? delivery.retry : next.label} /></PrimaryAction></div>
+            <p className="admin-eyebrow">{t.nextStep}</p>
+            <div><p><Swap text={stage === "delivery_failed" ? delivery.next : stage === "new" || stage === "awaiting_confirmation" ? t.hintConfirm : stage === "confirmed" ? t.hintPick : stage === "preparing" ? t.hintHandOver : t.hintComplete} /></p>
+            <PrimaryAction state={pending && workingKey === "advance" ? "busy" : error && workingKey === "advance" ? "failed" : done ? "done" : "idle"} onClick={advance} disabled={pending}><Swap text={stage === "delivery_failed" ? delivery.retry : dict.admin.nextAction[stage as keyof typeof dict.admin.nextAction] ?? next.label} /></PrimaryAction></div>
             <Appear show={!!error && !payOpen && !amendOpen && !cancelOpen && !failedOpen}><AdminNotice>{error}</AdminNotice></Appear>
           </section>}
           {writtenOff && <p className="admin-exception">{delivery.lostNext}</p>}
@@ -249,11 +259,11 @@ export function OrderActions({
         </div>
         <div className="admin-stack">
           {sidebar}
-          {(mayAmend || mayCancel || mayFailDelivery) && <section className="admin-card p-4"><p className="admin-eyebrow">OTHER ACTIONS</p><div className="flex flex-col gap-2">
-            {stage === "new" && can(role,"orders.advance") && <Button className="order-retry-awaiting" state={workingKey !== "awaiting" ? "idle" : pending ? "busy" : error ? "failed" : "idle"} variant="quiet" icon="clock" disabled={pending} onClick={()=>run(()=>advanceOrderAction(order.id,"awaiting_confirmation"), fresh => fresh.stage === "awaiting_confirmation", "awaiting")}>Await customer confirmation</Button>}
-            {mayAmend && <Button variant="quiet" icon="pencil" disabled={pending} onClick={()=>{setError(null);setAmendOpen(true);}}>Amend items</Button>}
-            {mayCancel && can(role,"orders.cancel") && <Button variant="danger" icon="close" disabled={pending} onClick={()=>{setError(null);setCancelOpen(true);}}>Cancel order</Button>}
-            {mayFailDelivery && can(role,"orders.cancel") && <Button variant="danger" icon="truck" disabled={pending} onClick={()=>{setError(null);setFailedOpen(true);}}>Delivery failed</Button>}
+          {(mayAmend || mayCancel || mayFailDelivery) && <section className="admin-card p-4"><p className="admin-eyebrow">{t.otherActions}</p><div className="flex flex-col gap-2">
+            {stage === "new" && can(role,"orders.advance") && <Button className="order-retry-awaiting" state={workingKey !== "awaiting" ? "idle" : pending ? "busy" : error ? "failed" : "idle"} variant="quiet" icon="clock" disabled={pending} onClick={()=>run(()=>advanceOrderAction(order.id,"awaiting_confirmation"), fresh => fresh.stage === "awaiting_confirmation", "awaiting")}>{t.awaitConfirmation}</Button>}
+            {mayAmend && <Button variant="quiet" icon="pencil" disabled={pending} onClick={()=>{setError(null);setAmendOpen(true);}}>{t.amend}</Button>}
+            {mayCancel && can(role,"orders.cancel") && <Button variant="danger" icon="close" disabled={pending} onClick={()=>{setError(null);setCancelOpen(true);}}>{t.cancel}</Button>}
+            {mayFailDelivery && can(role,"orders.cancel") && <Button variant="danger" icon="truck" disabled={pending} onClick={()=>{setError(null);setFailedOpen(true);}}>{t.failed}</Button>}
           </div></section>}
         </div>
       </div>
@@ -335,9 +345,10 @@ function CancelSheet({
   const [reason, setReason] = useState("");
   const [note, setNote] = useState("");
   const needsNote = reason === "Other";
+  const t = useToolbarCopy().admin.order;
 
   return (
-    <Sheet open={open} onClose={onClose} busy={pending} title="Cancel this order">
+    <Sheet open={open} onClose={onClose} busy={pending} title={t.cancelTitle}>
       <p className="mb-4 text-sm font-medium text-slate-600">
         {explanation}
       </p>
@@ -355,7 +366,7 @@ function CancelSheet({
                 : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
             }`}
           >
-            {option}
+            {reasonLabel(option, CANCELLATION_REASONS, t.cancelReasons)}
             {reason === option && <Icon name="check" className="h-4 w-4 text-brand-600" />}
           </button>
         ))}
@@ -363,12 +374,12 @@ function CancelSheet({
 
       <Collapse open={needsNote}>
         <div className="mb-4">
-          <Field label="What happened?">
+          <Field label={t.whatHappened}>
             <input
               value={note}
               onChange={(e) => setNote(e.target.value)}
               className={inputClass}
-              placeholder="A short note for the record"
+              placeholder={t.notePlaceholder}
             />
           </Field>
         </div>
@@ -376,7 +387,7 @@ function CancelSheet({
 
       <div className="grid gap-2 sm:grid-cols-2">
         <Button variant="secondary" onClick={onClose} full>
-          Keep the order
+          {t.keep}
         </Button>
         <Button
           variant="danger"
@@ -385,7 +396,7 @@ function CancelSheet({
           state={pending ? "busy" : error ? "failed" : "idle"} className="order-retry-cancel"
           onClick={() => onConfirm(needsNote ? `${reason}: ${note.trim()}` : reason)}
         >
-          Cancel order
+          {t.cancel}
         </Button>
       </div>
       <Appear show={!!error} className="mt-4"><AdminNotice>{error}</AdminNotice></Appear>
@@ -407,13 +418,15 @@ function DeliveryFailedSheet({
   onConfirm: (reason: string, returned: boolean) => void;
 }) {
   const [reason, setReason] = useState("");
-  const delivery = useToolbarCopy().adminDelivery;
+  const dict = useToolbarCopy();
+  const delivery = dict.adminDelivery;
+  const t = dict.admin.order;
   const [returned, setReturned] = useState<boolean | null>(null);
 
   return (
-    <Sheet open={open} onClose={onClose} busy={pending} title="Delivery did not happen">
+    <Sheet open={open} onClose={onClose} busy={pending} title={t.failedTitle}>
       <div className="mb-4 grid gap-2">
-        <p className="text-sm font-bold text-slate-900">What went wrong?</p>
+        <p className="text-sm font-bold text-slate-900">{t.whatWrong}</p>
         {DELIVERY_FAILURE_REASONS.map((option) => (
           <button
             key={option}
@@ -426,7 +439,7 @@ function DeliveryFailedSheet({
                 : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
             }`}
           >
-            {option}
+            {reasonLabel(option, DELIVERY_FAILURE_REASONS, t.failureReasons)}
             {reason === option && <Icon name="check" className="h-4 w-4 text-brand-600" />}
           </button>
         ))}
@@ -438,7 +451,7 @@ function DeliveryFailedSheet({
       */}
       <Collapse open={open}>
       <div className="mb-4 rounded-2xl border-2 border-amber-200 bg-amber-50 p-4">
-        <p className="text-sm font-black text-amber-900">Were the items returned to the shop?</p>
+        <p className="text-sm font-black text-amber-900">{t.returnedQuestion}</p>
         <p className="mt-1 text-xs font-medium text-amber-800">
           {delivery.choose}
         </p>
@@ -471,7 +484,7 @@ function DeliveryFailedSheet({
       </Collapse>
       <div className="grid gap-2 sm:grid-cols-2">
         <Button variant="secondary" onClick={onClose} full>
-          Go back
+          {dict.admin.common.goBack}
         </Button>
         <Button
           variant="danger"
@@ -480,7 +493,7 @@ function DeliveryFailedSheet({
           state={pending ? "busy" : error ? "failed" : "idle"} className="order-retry-failed"
           onClick={() => onConfirm(reason, returned === true)}
         >
-          Save
+          {dict.admin.common.save}
         </Button>
       </div>
       <Appear show={!!error} className="mt-4"><AdminNotice>{error}</AdminNotice></Appear>
@@ -506,13 +519,15 @@ function PaymentSheet({
   const [method, setMethod] = useState<"Cash" | "Digital" | "">("");
   const [reference, setReference] = useState("");
   const needsReference = method === "Digital";
+  const admin = useToolbarCopy().admin;
+  const t = admin.order;
 
   return (
-    <Sheet open={open} onClose={onClose} busy={pending} title="Record payment & complete">
-      <div className="admin-payment-amount"><span>Amount to collect</span><strong>{formatTsh(orderTotals(order).total)}</strong></div>
+    <Sheet open={open} onClose={onClose} busy={pending} title={t.payTitle}>
+      <div className="admin-payment-amount"><span>{t.amountToCollect}</span><strong>{formatTsh(orderTotals(order).total)}</strong></div>
       <p className="mb-4 text-sm font-medium text-slate-600">
-        The customer chose <span className="font-bold text-slate-900">{order.payment.preference}</span>.
-        Record what was actually collected — an order cannot be completed without it.
+        {t.chosePrefix} <span className="font-bold text-slate-900">{order.payment.preference === "Cash on delivery" ? t.preferenceCash : t.preferenceDigital}</span>.
+        {" "}{t.recordActual}
       </p>
 
       <div className="mb-4 grid grid-cols-2 gap-2">
@@ -528,19 +543,19 @@ function PaymentSheet({
                 : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
             }`}
           >
-            {option}
+            {option === "Cash" ? t.payCash : t.payDigital}
           </button>
         ))}
       </div>
 
       <Collapse open={needsReference}>
         <div className="mb-4">
-          <Field label="Transaction reference" hint="Required for a digital payment, so it can be traced later.">
+          <Field label={t.referenceLabel} hint={t.referenceHint}>
             <input
               value={reference}
               onChange={(e) => setReference(e.target.value)}
               className={inputClass}
-              placeholder="e.g. M-Pesa QK4RT77J21"
+              placeholder={t.referencePlaceholder}
               inputMode="text"
             />
           </Field>
@@ -549,7 +564,7 @@ function PaymentSheet({
 
       <div className="grid gap-2 sm:grid-cols-2">
         <Button variant="secondary" onClick={onClose} full>
-          Not yet
+          {t.notYet}
         </Button>
         <Button
           variant="accent"
@@ -558,13 +573,13 @@ function PaymentSheet({
           state={pending ? "busy" : error ? "failed" : "idle"} className="order-retry-payment"
           onClick={() => onConfirm(method, reference.trim())}
         >
-          Complete order
+          {admin.nextAction.out_for_delivery}
         </Button>
       </div>
 
       <p className="mt-3 flex items-start gap-2 text-xs font-medium text-slate-500">
         <Icon name="shield" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
-        Completing the order also takes these items out of stock. It cannot be undone from here.
+        {t.completeWarning}
       </p>
       <Appear show={!!error} className="mt-4"><AdminNotice>{error}</AdminNotice></Appear>
     </Sheet>

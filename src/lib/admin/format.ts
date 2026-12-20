@@ -6,6 +6,8 @@
  * function to the server.
  */
 
+import { fill, getDictionary, type Locale } from "@/lib/i18n";
+
 const compactAmount = new Intl.NumberFormat("en-TZ", {
   minimumFractionDigits: 1, maximumFractionDigits: 1,
 });
@@ -46,18 +48,28 @@ export function shopDayStart(now = new Date()): string {
   const day = new Date(now.getTime() + 3 * 3_600_000).toISOString().slice(0, 10);
   return new Date(`${day}T00:00:00+03:00`).toISOString();
 }
-export function whenWords(iso: string | null | undefined): string {
-  if (!iso) return "Never";
+/** Dates read in the admin's language (ADMIN-I18N); English stays en-GB as before. */
+const dateLocale = (locale: Locale) => (locale === "sw" ? "sw-TZ" : "en-GB");
+
+export function whenWords(iso: string | null | undefined, locale: Locale = "en"): string {
+  const t = getDictionary(locale).admin.common;
+  if (!iso) return t.never;
   const then = new Date(iso);
-  if (Number.isNaN(then.getTime())) return "Unknown";
+  if (Number.isNaN(then.getTime())) return t.unknown;
   const days = Math.round((Date.parse(shopDayStart()) - Date.parse(shopDayStart(then))) / 86_400_000);
-  if (days <= 0) return "Today";
-  if (days === 1) return "Yesterday";
-  if (days < 7) return `${days} days ago`;
-  return then.toLocaleDateString("en-GB", { timeZone: "Africa/Dar_es_Salaam", day: "numeric", month: "short", year: "numeric" });
+  if (days <= 0) return t.today;
+  if (days === 1) return t.yesterday;
+  if (days < 7) return fill(t.daysAgo, { count: days });
+  return then.toLocaleDateString(dateLocale(locale), { timeZone: "Africa/Dar_es_Salaam", day: "numeric", month: "short", year: "numeric" });
 }
-export function whenExactly(iso: string): string {
-  return new Date(iso).toLocaleString("en-GB", { timeZone: "Africa/Dar_es_Salaam", dateStyle: "medium", timeStyle: "short" });
+export function whenExactly(iso: string, locale: Locale = "en"): string {
+  return new Date(iso).toLocaleString(dateLocale(locale), { timeZone: "Africa/Dar_es_Salaam", dateStyle: "medium", timeStyle: "short" });
+}
+
+/** "1 item" / "3 items" (English), "bidhaa 3" (Kiswahili). */
+export function itemCount(count: number, locale: Locale = "en"): string {
+  const t = getDictionary(locale).admin.common;
+  return fill(count === 1 ? t.itemOne : t.itemMany, { count });
 }
 
 /** Inclusive shop calendar dates. UTC prevents a host timezone from shifting the date strings. */

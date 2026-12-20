@@ -4,16 +4,19 @@ import { authorize } from "./authorize";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { STAFF_NOTE_LIMIT } from "./staff-note";
 import type { ActionResult } from "./actions";
+import { adminCopy } from "./locale";
+import { fill } from "@/lib/i18n";
 
 export async function saveStaffNoteAction(orderId: string, note: string, previous: string | null): Promise<ActionResult> {
   const auth = await authorize("orders.advance");
   if (!auth.ok) return { ok: false, message: auth.message };
+  const t = (await adminCopy()).admin.note;
   if (typeof note !== "string" || note.length > STAFF_NOTE_LIMIT) {
-    return { ok: false, message: `Keep the staff note to ${STAFF_NOTE_LIMIT} characters or fewer.` };
+    return { ok: false, message: fill(t.tooLong, { limit: STAFF_NOTE_LIMIT }) };
   }
   const trimmed = note.trim();
-  const conflict = { ok: false as const, message: "The note changed or your access was refused. Reload to see the latest order before trying again." };
-  if (previous === null && !trimmed) return { ok: true, message: "No staff note to clear." };
+  const conflict = { ok: false as const, message: t.conflict };
+  if (previous === null && !trimmed) return { ok: true, message: t.nothing };
   const db = await getServerSupabase();
   // INSERT (never upsert) refuses concurrent adds; update/delete compare timestamps.
   const query = previous === null
@@ -23,9 +26,9 @@ export async function saveStaffNoteAction(orderId: string, note: string, previou
       : db.from("order_staff_notes").delete().eq("order_id", orderId).eq("updated_at", previous);
   const { data, error } = await query.select("order_id");
   if (error?.code === "23505") return conflict;
-  if (error) return { ok: false, message: "The note could not be saved. Your account may no longer have permission. Refresh or ask the Owner." };
+  if (error) return { ok: false, message: t.failed };
   if (!data?.length) return conflict;
   revalidatePath(`/admin/orders/${orderId}`);
   revalidatePath("/admin/orders");
-  return { ok: true, message: "Staff note saved." };
+  return { ok: true, message: t.saved };
 }

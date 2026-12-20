@@ -8,6 +8,8 @@ import { ProductPhoto } from "@/components/admin/products/ProductPhoto";
 import { getAdminCatalogue } from "@/lib/catalogue/admin";
 import { CatalogueForbidden } from "@/components/admin/CatalogueStates";
 import { authorize } from "@/lib/admin/authorize";
+import { adminLocale } from "@/lib/admin/locale";
+import { getDictionary } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ sku: string }> }) {
   const { sku } = await params;
@@ -17,22 +19,23 @@ export async function generateMetadata({ params }: { params: Promise<{ sku: stri
 export default async function AdminProductPage({ params, searchParams }: {
   params: Promise<{ sku: string }>; searchParams: Promise<{ lang?: string; receive?: string }>;
 }) {
+  const locale = await adminLocale();
+  const dict = getDictionary(locale);
   const access = await authorize("products.view");
-  if (!access.ok) return <AdminPage title="Products"><CatalogueForbidden signedOut={access.reason === "signed_out"}/></AdminPage>;
+  if (!access.ok) return <AdminPage title={dict.admin.products.title}><CatalogueForbidden signedOut={access.reason === "signed_out"}/></AdminPage>;
   const { staff } = access;
   const { sku } = await params;
   const { products } = await getAdminCatalogue();
   const product = products.find((p) => p.sku === sku);
   if (!product) notFound();
 
-  const locale = (await searchParams).lang === "sw" ? "sw" : "en";
   const history = can(staff.role, "products.editPricing") ? await costHistory(product.id) : null;
 
   // The role decides which controls are worth drawing. It is not the boundary:
   // every write goes through `authorize()` and then Row Level Security, so a
   // control that should not exist would still be refused if it were forced.
   return (
-    <AdminPage title={locale === "sw" ? "Hariri Bidhaa" : "Edit Product"} back={{ href: locale === "sw" ? "/admin/products?lang=sw" : "/admin/products", label: "All products" }}>
+    <AdminPage title={dict.admin.products.edit} back={{ href: "/admin/products", label: dict.adminCosts.products }}>
       {/*
         The photograph is one of the four primary cards. 106 of the 201 products
         are held off the website for want of one, so it stays in the first screen.

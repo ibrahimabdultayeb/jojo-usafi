@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { useSearchParams } from "next/navigation";
+import { useLocale } from "@/lib/i18n/client";
 import { Appear } from "../motion/Appear";
 import { Collapse } from "../motion/Collapse";
 import { AdminNotice } from "../AdminState";
@@ -35,9 +35,9 @@ export const G2_COPY = {
   },
 } as const;
 
-/** The admin's language follows `?lang=sw`, the same switch the rest of the admin uses. */
+/** The admin's language: `?lang=` or the remembered choice (AdminLocaleProvider). */
 export function useG2Copy() {
-  return G2_COPY[useSearchParams()?.get("lang") === "sw" ? "sw" : "en"];
+  return G2_COPY[useLocale().locale];
 }
 
 /**

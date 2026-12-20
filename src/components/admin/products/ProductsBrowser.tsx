@@ -1,6 +1,6 @@
 "use client";
 
-import { type Locale } from "@/lib/i18n";
+import { fill, type Locale } from "@/lib/i18n";
 import { AdminToolbar, Pager } from "@/components/admin/toolbar/AdminToolbar";
 import { useAdminList, useToolbarCopy } from "@/components/admin/toolbar/useAdminList";
 import { options, paginate } from "@/components/admin/toolbar/model";
@@ -40,6 +40,11 @@ export function ProductsBrowser({
 }) {
   const copy = useToolbarCopy();
   const t = copy.adminToolbar;
+  const p = copy.admin.products;
+  // The badges keep their English record (productFilters); what is shown follows the admin's language.
+  const badgeLabels: Record<string, string> = {
+    "Out of stock": t.out, "Low stock": t.low, Hidden: t.hidden, "Missing image": t.missingImage, "Sync issue": p.syncIssue,
+  };
   const missing = useMemo(() => missingCosts && new Set(missingCosts), [missingCosts]);
   const labels = { all: "", attention: t.attention, "low-stock": t.low, "out-of-stock": t.out,
     hidden: t.hidden, "missing-image": t.missingImage };
@@ -71,15 +76,15 @@ export function ProductsBrowser({
     <>
       <AdminToolbar list={list} label={t.product}/>
       <p className="admin-result-count" role="status">
-        <CountTo value={visible.length} format={String}/> {visible.length === 1 ? "product" : "products"}
+        <CountTo value={visible.length} format={String}/> {visible.length === 1 ? p.one : p.many}
       </p>
 
       {visible.length === 0 ? (
         <Appear show from="none" className="admin-list-empty"><EmptyState
-          title={products.length ? "No products match" : "Your catalogue is empty"}
-          body={products.length ? "Try another filter or clear your search to see the rest of your catalogue." : "Products will appear here once your catalogue has been connected."}
+          title={products.length ? copy.adminCatalogue.filteredTitle : p.emptyTitle}
+          body={products.length ? p.noMatchBody : p.emptyBody}
           icon={products.length ? "search" : "package"}
-          action={products.length ? <Button variant="secondary" onClick={list.clear}>Clear filters</Button> : undefined}
+          action={products.length ? <Button variant="secondary" onClick={list.clear}>{copy.admin.common.clearFilters}</Button> : undefined}
         /></Appear>
       ) : (
         <Card><AnimatedList as="ul" className="admin-product-rows" items={result.rows} getKey={product => product.sku}
@@ -118,10 +123,10 @@ export function ProductsBrowser({
                 </span>
                 <span className="admin-product-status">
                     <span className="flex flex-wrap gap-1">
-                      {product.available > product.lowStockThreshold && <Badge tone="good">In stock</Badge>}
+                      {product.available > product.lowStockThreshold && <Badge tone="good">{t.healthy}</Badge>}
                       {badges.map((badge) => (
                         <Badge key={badge.label} tone={badge.tone}>
-                          {badge.label}
+                          {badgeLabels[badge.label] ?? badge.label}
                         </Badge>
                       ))}
                     </span>
@@ -136,7 +141,7 @@ export function ProductsBrowser({
                       product.available === 0 ? "text-rose-600" : "text-slate-500"
                     }`}
                   >
-                    {product.available} available
+                    {fill(copy.admin.amend.available, { count: product.available })}
                   </span>
                 </span>
               </Link>

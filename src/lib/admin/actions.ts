@@ -4,6 +4,8 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { isMoneyTzs } from "@/lib/domain/money";
 import { parseStockInput } from "@/lib/domain/inventory";
 import { authorize } from "./authorize";
+import { adminCopy } from "./locale";
+import { fill, type Dictionary } from "@/lib/i18n";
 import { getServiceRoleSupabase } from "@/lib/supabase/admin";
 import { getServerSupabase } from "@/lib/supabase/server";
 import type { OrderStateValue, PaymentMethodValue } from "@/lib/supabase/types";
@@ -36,12 +38,21 @@ export interface ActionResult {
 const failed = (message: string): ActionResult => ({ ok: false, message });
 const done = (message: string): ActionResult => ({ ok: true, message });
 
-/** Database messages are already written for a person. Show them as they are. */
-function readable(error: { message: string }): string {
+/**
+ * Database messages are already written for a person. Show them as they are
+ * (they are English; the database owns that wording). The one constraint name
+ * that is NOT a sentence is replaced with the admin's own words.
+ */
+function readable(error: { message: string }, t?: Dictionary["admin"]["messages"]): string {
   if (error.message.includes("orders_dispatch_requires_stock_reservation")) {
-    return "The items were written off. Cancel this order before arranging a replacement.";
+    return t?.writtenOff ?? "The items were written off. Cancel this order before arranging a replacement.";
   }
   return error.message.replace(/^INSUFFICIENT_STOCK:\s*/, "");
+}
+
+/** The action messages (orders, products, stock, zones) in the admin's language (ADMIN-I18N). */
+async function messageCopy() {
+  return (await adminCopy()).admin.messages;
 }
 
 function refreshOrder(orderId: string): void {
@@ -71,15 +82,12 @@ export async function advanceOrderAction(
         p_order_id: orderId, p_to_state: toState, p_actor_admin_id: auth.staff.adminId,
       });
 
-  if (error) return failed(readable(error));
+  const t = await messageCopy();
+  if (error) return failed(readable(error, t));
   refreshOrder(orderId);
 
   const result = data as { order_number: string; already: boolean };
-  return done(
-    result.already
-      ? `${result.order_number} was already there.`
-      : `${result.order_number} updated.`,
-  );
+  return done(fill(result.already ? t.already : t.updated, { order: result.order_number }));
 }
 
 export async function completeOrderAction(
@@ -101,11 +109,12 @@ export async function completeOrderAction(
     p_payment_reference: reference.trim() || undefined,
   });
 
-  if (error) return failed(readable(error));
+  const t = await messageCopy();
+  if (error) return failed(readable(error, t));
   refreshOrder(orderId);
 
   const result = data as { order_number: string; sold: number };
-  return done(`${result.order_number} completed. ${result.sold} item(s) left the shop.`);
+  return done(fill(t.completed, { order: result.order_number, count: result.sold }));
 }
 
 export async function cancelOrderAction(
@@ -122,15 +131,14 @@ export async function cancelOrderAction(
     p_actor_label: auth.staff.name,
   });
 
-  if (error) return failed(readable(error));
+  const t = await messageCopy();
+  if (error) return failed(readable(error, t));
   refreshOrder(orderId);
 
   const result = data as { order_number: string; released: number; already: boolean };
-  return done(
-    result.already
-      ? `${result.order_number} was already cancelled.`
-      : `${result.order_number} cancelled. ${result.released} item(s) back on the shelf.`,
-  );
+  return done(result.already
+    ? fill(t.alreadyCancelled, { order: result.order_number })
+    : fill(t.cancelled, { order: result.order_number, count: result.released }));
 }
 
 export async function failDeliveryAction(
@@ -148,16 +156,15 @@ export async function failDeliveryAction(
     p_actor_admin_id: auth.staff.adminId,
   });
 
-  if (error) return failed(readable(error));
+  const t = await messageCopy();
+  if (error) return failed(readable(error, t));
   refreshOrder(orderId);
 
   const result = data as { order_number: string; lost: number; already: boolean };
-  if (result.already) return done(`${result.order_number} was already marked as failed. Check the order history.`);
-  return done(
-    itemsReturned
-      ? `${result.order_number} marked failed. Items stay reserved until you send the order again and complete it, or cancel it.`
-      : `${result.order_number} marked failed. ${result.lost} item(s) written off.`,
-  );
+  if (result.already) return done(fill(t.alreadyFailed, { order: result.order_number }));
+  return done(itemsReturned
+    ? fill(t.failedHeld, { order: result.order_number })
+    : fill(t.failedLost, { order: result.order_number, count: result.lost }));
 }
 
 /* -------------------------------------------------------------- amendment */
@@ -183,15 +190,16 @@ export async function amendOrderAction(
 ): Promise<ActionResult> {
   const auth = await authorize("orders.advance");
   if (!auth.ok) return failed(auth.message);
+  const t = await messageCopy();
 
   if (reason.trim().length === 0) {
-    return failed("Say why the order is changing — it goes on the record.");
+    return failed(t.amendReason);
   }
   if (lines.length === 0) {
-    return failed("An order cannot be left with nothing in it. Cancel it instead.");
+    return failed(t.amendEmpty);
   }
   if (lines.some((line) => !Number.isInteger(line.quantity) || line.quantity < 1)) {
-    return failed("Every item needs a whole number, one or more. Remove it instead of setting zero.");
+    return failed(t.amendWhole);
   }
 
   const { data, error } = await getServiceRoleSupabase().rpc("jojo_amend_order", {
@@ -201,7 +209,7 @@ export async function amendOrderAction(
     p_actor_admin_id: auth.staff.adminId,
   });
 
-  if (error) return failed(readable(error));
+  if (error) return failed(readable(error, t));
   refreshOrder(orderId);
 
   const result = data as {
@@ -213,13 +221,15 @@ export async function amendOrderAction(
   };
 
   const parts: string[] = [];
-  if (result.added) parts.push(`${result.added} added`);
-  if (result.changed) parts.push(`${result.changed} changed`);
-  if (result.removed) parts.push(`${result.removed} removed`);
+  if (result.added) parts.push(fill(t.partAdded, { count: result.added }));
+  if (result.changed) parts.push(fill(t.partChanged, { count: result.changed }));
+  if (result.removed) parts.push(fill(t.partRemoved, { count: result.removed }));
 
-  return done(
-    `${result.order_number} updated${parts.length ? ` — ${parts.join(", ")}` : ""}. New total TSh ${result.total_tzs.toLocaleString("en-TZ")}.`,
-  );
+  return done(fill(t.amended, {
+    order: result.order_number,
+    parts: parts.length ? ` — ${parts.join(", ")}` : "",
+    total: result.total_tzs.toLocaleString("en-TZ"),
+  }));
 }
 
 /* ---------------------------------------------------------------- products */
@@ -240,18 +250,19 @@ export async function saveProductAction(
 ): Promise<ActionResult> {
   const auth = await authorize("products.editPricing");
   if (!auth.ok) return failed(auth.message);
+  const t = await messageCopy();
 
   if (!isMoneyTzs(patch.priceTzs)) {
-    return failed("A price is a whole number of shillings.");
+    return failed(t.wholePrice);
   }
   if (patch.offerPriceTzs !== null && (!isMoneyTzs(patch.offerPriceTzs) || patch.offerPriceTzs >= patch.priceTzs)) {
-    return failed("An offer price has to be lower than the normal price.");
+    return failed(t.offerLower);
   }
 
   // Written through the CALLER'S session, not the service role: the product
   // policies already say Owner and Manager only, so this is RLS enforcing the
   // rule rather than the application asserting it a second time.
-  if (!expectedUpdatedAt) return failed("Reload this product before saving.");
+  if (!expectedUpdatedAt) return failed(t.reloadProduct);
   const supabase = await getServerSupabase();
   const { data: rows, error } = await supabase
     .from("products")
@@ -267,8 +278,8 @@ export async function saveProductAction(
     .eq("updated_at", expectedUpdatedAt)
     .select("id, updated_at");
 
-  if (error) return failed(readable(error));
-  if (!rows?.length) return failed("Someone else changed this — reload to see their changes. Your access may also have changed.");
+  if (error) return failed(readable(error, t));
+  if (!rows?.length) return failed(t.conflict);
 
   // The database writes the changed fields atomically with this update.
 
@@ -277,7 +288,7 @@ export async function saveProductAction(
   revalidatePath("/admin/products");
 
   revalidatePath("/admin", "layout");
-  return { ok: true, message: "Saved.", updatedAt: rows[0].updated_at };
+  return { ok: true, message: t.saved, updatedAt: rows[0].updated_at };
 }
 
 /* ------------------------------------------------------------------- stock */
@@ -306,7 +317,7 @@ export async function addStockAction(
 
   revalidatePath("/admin", "layout");
   const result = data as { available: number };
-  return done(`Added. ${result.available} now available.`);
+  return done(fill((await messageCopy()).stockAdded, { count: result.available }));
 }
 
 export async function countStockAction(
@@ -319,7 +330,8 @@ export async function countStockAction(
 
   const parsed = parseStockInput(String(counted), "count");
   if (!parsed.ok) return failed(parsed.reason);
-  if (!reason.trim()) return failed("Choose a reason for the stock count.");
+  const t = await messageCopy();
+  if (!reason.trim()) return failed(t.countReason);
 
   const supabase = await getServerSupabase();
   const { data, error } = await supabase.rpc("jojo_count_stock", {
@@ -334,11 +346,9 @@ export async function countStockAction(
 
   revalidatePath("/admin", "layout");
   const result = data as { available: number; delta: number; changed: boolean };
-  return done(
-    result.changed
-      ? `Counted. ${result.delta > 0 ? "+" : ""}${result.delta} recorded, ${result.available} available.`
-      : "The count matched the system. Nothing to record.",
-  );
+  return done(result.changed
+    ? fill(t.counted, { delta: `${result.delta > 0 ? "+" : ""}${result.delta}`, count: result.available })
+    : t.countMatched);
 }
 
 /* ---------------------------------------------------------- delivery zones */
@@ -368,17 +378,18 @@ export async function saveZoneAction(
   const auth = await authorize("delivery.manage");
   if (!auth.ok) return failed(auth.message);
 
-  if (zoneId && !expectedUpdatedAt) return failed("Reload this area before saving.");
+  const t = await messageCopy();
+  if (zoneId && !expectedUpdatedAt) return failed(t.reloadZone);
   const name = patch.name.trim();
-  if (name.length < 2) return failed("Give the area a name.");
-  if (name.length > 60) return failed("Keep the area name to 60 characters or fewer.");
+  if (name.length < 2) return failed(t.zoneName);
+  if (name.length > 60) return failed(t.zoneNameLong);
 
   // A free area charges nothing. The database has the same CHECK, but saying it
   // here means the operator sees a sentence rather than a constraint name.
   const fee = patch.freeDelivery ? 0 : patch.feeTzs;
-  if (!isMoneyTzs(fee)) return failed("Enter a valid delivery fee in whole shillings.");
+  if (!isMoneyTzs(fee)) return failed(t.zoneFee);
   if (!Number.isInteger(patch.sortPriority) || patch.sortPriority < 0 || patch.sortPriority > 2_147_483_647) {
-    return failed("List position must be a whole number, starting at 0.");
+    return failed(t.zonePosition);
   }
 
   const supabase = await getServerSupabase();
@@ -397,9 +408,9 @@ export async function saveZoneAction(
     ? await supabase.from("delivery_zones").update(update).eq("id", zoneId).eq("updated_at", expectedUpdatedAt!).select("id, updated_at")
     : await supabase.from("delivery_zones").insert({ ...row, slug: zoneSlug(name) }).select("id");
 
-  if (error) return failed(readable(error));
+  if (error) return failed(readable(error, t));
 
-  if (!rows?.length) return failed("Someone else changed this — reload to see their changes. Your access may also have changed.");
+  if (!rows?.length) return failed(t.conflict);
 
   revalidatePath("/admin/more/delivery-zones");
   revalidatePath("/checkout");
@@ -407,5 +418,5 @@ export async function saveZoneAction(
   revalidatePath("/contact");
   revalidatePath("/sw/contact");
 
-  return done(zoneId ? "Saved." : `${name} added.`);
+  return done(zoneId ? t.saved : fill(t.zoneAdded, { name }));
 }

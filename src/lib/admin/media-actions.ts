@@ -6,6 +6,8 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { authorize } from "./authorize";
 import { getServiceRoleSupabase } from "@/lib/supabase/admin";
 import { inspectImage, productMediaPath } from "./media";
+import { adminCopy } from "./locale";
+import { fill } from "@/lib/i18n";
 
 /**
  * Putting a photograph on a product.
@@ -68,15 +70,16 @@ export async function uploadProductImageAction(
 ): Promise<MediaResult> {
   const auth = await authorize("products.editVisibility");
   if (!auth.ok) return failed(auth.message);
+  const m = (await adminCopy()).admin.media;
 
   const file = form.get("file");
-  if (!(file instanceof File)) return failed("Choose a picture first.");
+  if (!(file instanceof File)) return failed(m.choose);
 
   const bytes = new Uint8Array(await file.arrayBuffer());
 
   // Read the file rather than believe it. `file.type` and `file.name` are both
   // supplied by the browser and neither is evidence of anything.
-  const inspection = inspectImage(bytes);
+  const inspection = inspectImage(bytes, (await adminCopy()).admin.image);
   if (!inspection.ok) return failed(inspection.problem);
   const facts = inspection.facts;
 
@@ -88,8 +91,8 @@ export async function uploadProductImageAction(
     .eq("sku", sku.toUpperCase())
     .maybeSingle();
 
-  if (productError) return failed("Could not load that product. Please try again.");
-  if (!product) return failed("That product is not in the catalogue.");
+  if (productError) return failed(m.loadFailed);
+  if (!product) return failed(m.notInCatalogue);
 
   /*
    * THE SAME PICTURE TWICE IS NOT AN UPLOAD.
@@ -106,7 +109,7 @@ export async function uploadProductImageAction(
     .select("id, role, media_assets ( checksum )", { count: "exact" })
     .eq("product_id", product.id).order("id").range(from, to));
 
-  if (mediaError || !alreadyHere) return failed("Could not check existing photographs. Please try again.");
+  if (mediaError || !alreadyHere) return failed(m.checkFailed);
 
   const duplicate = (alreadyHere ?? []).find((row) => {
     const asset = Array.isArray(row.media_assets) ? row.media_assets[0] : row.media_assets;
@@ -114,7 +117,7 @@ export async function uploadProductImageAction(
   });
 
   if (duplicate) {
-    return failed("That is the picture this product already has.");
+    return failed(m.same);
   }
 
   /* ------------------------------------------------------ 3. the bytes */
@@ -129,7 +132,7 @@ export async function uploadProductImageAction(
     cacheControl: "31536000",
   });
 
-  if (stored.error) return failed(`The picture could not be stored: ${stored.error.message}`);
+  if (stored.error) return failed(fill(m.notStored, { error: stored.error.message }));
 
   /* --------------------------------------------------- 4. the database */
 
@@ -153,9 +156,7 @@ export async function uploadProductImageAction(
     // Put the bucket back the way it was. A file no row points at is an orphan
     // somebody has to find later.
     const cleanup = await db.storage.from(BUCKET).remove([path]).catch(() => ({ error: { message: "Cleanup unavailable" } }));
-    return failed(cleanup.error
-      ? "The picture could not be recorded, and the uploaded file could not be removed. Ask the Owner to review media storage before retrying."
-      : `The picture could not be recorded: ${asset.error.message}`);
+    return failed(cleanup.error ? m.recordCleanup : fill(m.notRecorded, { error: asset.error.message }));
   }
 
   // Repoint the existing primary in one statement: a rejected replacement
@@ -174,11 +175,9 @@ export async function uploadProductImageAction(
   if (link.error) {
     const cleanup = await db.from("media_assets").delete().eq("id", asset.data.id);
     // Do not remove bytes if the database still references them.
-    if (cleanup.error) return failed("The picture could not be attached and its asset record could not be removed. Ask the Owner to review media before retrying.");
+    if (cleanup.error) return failed(m.attachAsset);
     const removed = await db.storage.from(BUCKET).remove([path]).catch(() => ({ error: { message: "Cleanup unavailable" } }));
-    return failed(removed.error
-      ? "The picture could not be attached, and its uploaded file could not be removed. Ask the Owner to review media storage before retrying."
-      : `The picture could not be attached: ${link.error.message}`);
+    return failed(removed.error ? m.attachCleanup : fill(m.notAttached, { error: link.error.message }));
   }
 
   const { error: auditError } = await db.from("audit_events").insert({
@@ -200,7 +199,7 @@ export async function uploadProductImageAction(
   });
 
   refresh(product.slug);
-  if (auditError) return failed("The photograph was saved, but its audit record could not be written. Ask the Owner to review before retrying.");
+  if (auditError) return failed(m.auditSaved);
 
   /*
    * WHETHER IT IS NOW PUBLIC IS THE DATABASE'S ANSWER, NOT THIS FUNCTION'S.
@@ -211,14 +210,10 @@ export async function uploadProductImageAction(
    * does not unblock a price nobody has confirmed.
    */
   const { data: onShelf, error: shelfError } = await db.from("product_shelf").select("sku").eq("id", product.id);
-  if (shelfError || !onShelf) return done("Photograph saved. Website visibility could not be checked; refresh to check it.");
+  if (shelfError || !onShelf) return done(m.savedUnchecked);
   const isPublic = (onShelf ?? []).length > 0;
 
-  return done(
-    isPublic
-      ? `Photograph saved. ${product.sku} is now on the website.`
-      : `Photograph saved. ${product.sku} still is not on the website — something else is holding it back.`,
-  );
+  return done(fill(isPublic ? m.savedLive : m.savedHeld, { sku: product.sku }));
 }
 
 /**
@@ -233,6 +228,7 @@ export async function uploadProductImageAction(
 export async function removeProductImageAction(sku: string): Promise<MediaResult> {
   const auth = await authorize("products.editVisibility");
   if (!auth.ok) return failed(auth.message);
+  const m = (await adminCopy()).admin.media;
 
   const db = getServiceRoleSupabase();
 
@@ -242,8 +238,8 @@ export async function removeProductImageAction(sku: string): Promise<MediaResult
     .eq("sku", sku.toUpperCase())
     .maybeSingle();
 
-  if (productError) return failed("Could not load that product. Please try again.");
-  if (!product) return failed("That product is not in the catalogue.");
+  if (productError) return failed(m.loadFailed);
+  if (!product) return failed(m.notInCatalogue);
 
   const { data: removed, error } = await db
     .from("product_media")
@@ -252,8 +248,8 @@ export async function removeProductImageAction(sku: string): Promise<MediaResult
     .eq("role", "primary")
     .select("id");
 
-  if (error) return failed(`It could not be removed: ${error.message}`);
-  if (!removed || removed.length === 0) return failed("That product has no photograph to remove.");
+  if (error) return failed(fill(m.notRemoved, { error: error.message }));
+  if (!removed || removed.length === 0) return failed(m.nothingToRemove);
 
   const { error: auditError } = await db.from("audit_events").insert({
     action: "product.media.remove",
@@ -268,7 +264,7 @@ export async function removeProductImageAction(sku: string): Promise<MediaResult
 
   refresh(product.slug);
 
-  if (auditError) return failed("The photograph was removed, but its audit record could not be written. Ask the Owner to review before retrying.");
+  if (auditError) return failed(m.auditRemoved);
 
-  return done(`Photograph removed. ${product.sku} is off the website until it has one again.`);
+  return done(fill(m.removed, { sku: product.sku }));
 }

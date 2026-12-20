@@ -8,6 +8,8 @@ import { platforms, validSocial, type SocialLinks } from "@/lib/socials";
 import { site } from "@/lib/site";
 import type { Role } from "./permissions";
 import type { BusinessSettings, ReservationSettings } from "./settings";
+import { adminCopy } from "./locale";
+import { fill } from "@/lib/i18n";
 
 /**
  * The things only an Owner does: staff, the shop's own details, and the words
@@ -30,11 +32,11 @@ const done = (message: string): ActionResult => ({ ok: true, message });
 
 /* ------------------------------------------------------------------ staff */
 
-const ROLE_LABEL: Record<Role, string> = {
-  owner: "Owner",
-  manager: "Manager",
-  order_staff: "Order staff",
-};
+/** The staff messages and role names, in the admin's language (ADMIN-I18N). */
+async function teamCopy() {
+  const dict = await adminCopy();
+  return { t: dict.admin.team, role: (value: Role) => dict.adminToolbar[value] };
+}
 
 /**
  * Invite somebody.
@@ -55,21 +57,22 @@ export async function inviteStaffAction(
 ): Promise<ActionResult> {
   const auth = await authorize("staff.manage");
   if (!auth.ok) return failed(auth.message);
+  const { t, role: roleLabel } = await teamCopy();
 
   const cleanName = name.trim();
   const cleanEmail = email.trim().toLowerCase();
 
-  if (cleanName.length < 2) return failed("Give the person a name.");
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cleanEmail)) return failed("That is not an email address.");
+  if (cleanName.length < 2) return failed(t.nameNeeded);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cleanEmail)) return failed(t.notEmail);
 
   // An Owner is never created by invitation. The first one is claimed through
   // the bootstrap, and any further one is a deliberate promotion of somebody
   // who already works here.
   if (role === "owner") {
-    return failed("Invite the person as a Manager or Order staff first, then change their role.");
+    return failed(t.noOwnerInvite);
   }
 
-  if (role !== "manager" && role !== "order_staff") return failed("Choose Manager or Order staff.");
+  if (role !== "manager" && role !== "order_staff") return failed(t.chooseRole);
 
   const db = getServiceRoleSupabase();
 
@@ -79,14 +82,10 @@ export async function inviteStaffAction(
     .eq("email", cleanEmail)
     .maybeSingle();
 
-  if (lookupError) return failed("Could not check existing staff. Please try again.");
+  if (lookupError) return failed(t.checkFailed);
 
   if (existing) {
-    return failed(
-      existing.active
-        ? "Somebody with that email address already works here."
-        : "That email address belongs to a switched-off account. Switch it back on instead.",
-    );
+    return failed(existing.active ? t.exists : t.existsOff);
   }
 
   let authUserId: string | null = null;
@@ -115,7 +114,7 @@ export async function inviteStaffAction(
     if (created.data?.user) authUserId = created.data.user.id;
   }
 
-  if (!authUserId) return failed("The sign-in account could not be created. No staff profile was added. Ask the Owner to check the invitation service before retrying.");
+  if (!authUserId) return failed(t.noAccount);
 
   const { error } = await db.from("admin_profiles").insert({
     auth_user_id: authUserId,
@@ -126,7 +125,7 @@ export async function inviteStaffAction(
     invited_at: new Date().toISOString(),
   });
 
-  if (error) return failed("The sign-in account was created, but staff access could not be added. An invitation email may already have been sent. Ask the Owner to review the account before retrying.");
+  if (error) return failed(t.partial);
 
   revalidatePath("/admin/more/staff");
 
@@ -137,18 +136,15 @@ export async function inviteStaffAction(
   // sender configured — and the account still exists, so they can ask for a
   // link themselves from the sign-in screen. Saying which happened is the
   // difference between the Owner waiting and the Owner making a phone call.
-  return done(
-    emailed
-      ? `${cleanName} has been invited as ${ROLE_LABEL[role]}. They will get an email with a link to choose a password.`
-      : `${cleanName} has been added as ${ROLE_LABEL[role]}, but no email could be sent. Ask them to open the sign-in page and use "Set or reset your password".`,
-  );
+  return done(fill(emailed ? t.invited : t.addedNoEmail, { name: cleanName, role: roleLabel(role) }));
 }
 
 export async function changeStaffRoleAction(staffId: string, role: Role): Promise<ActionResult> {
   const auth = await authorize("staff.manage");
   if (!auth.ok) return failed(auth.message);
-  if (staffId === auth.staff.adminId) return failed("You cannot change your own role. Ask another Owner.");
-  if (!["owner", "manager", "order_staff"].includes(role)) return failed("Choose a valid staff role.");
+  const { t, role: roleLabel } = await teamCopy();
+  if (staffId === auth.staff.adminId) return failed(t.ownRole);
+  if (!["owner", "manager", "order_staff"].includes(role)) return failed(t.validRole);
 
   // Written through the CALLER'S session so the Owner-only policy is the thing
   // that decides, not this function. A Manager who reached here is refused by
@@ -165,19 +161,20 @@ export async function changeStaffRoleAction(staffId: string, role: Role): Promis
     return failed(error.message);
   }
   if (!data || data.length === 0) {
-    return failed("That change was not allowed.");
+    return failed(t.notAllowed);
   }
 
   revalidatePath("/admin/more/staff");
-  return done(`${data[0].full_name} is now ${ROLE_LABEL[role]}.`);
+  return done(fill(t.roleChanged, { name: data[0].full_name, role: roleLabel(role) }));
 }
 
 export async function setStaffActiveAction(staffId: string, active: boolean): Promise<ActionResult> {
   const auth = await authorize("staff.manage");
   if (!auth.ok) return failed(auth.message);
+  const { t } = await teamCopy();
 
   if (staffId === auth.staff.adminId && !active) {
-    return failed("You cannot switch off your own account.");
+    return failed(t.selfOff);
   }
 
   const supabase = await getServerSupabase();
@@ -188,14 +185,10 @@ export async function setStaffActiveAction(staffId: string, active: boolean): Pr
     .select("id, full_name");
 
   if (error) return failed(error.message);
-  if (!data || data.length === 0) return failed("That change was not allowed.");
+  if (!data || data.length === 0) return failed(t.notAllowed);
 
   revalidatePath("/admin/more/staff");
-  return done(
-    active
-      ? `${data[0].full_name} can use the dashboard again.`
-      : `${data[0].full_name} can no longer sign in.`,
-  );
+  return done(fill(active ? t.backOn : t.off, { name: data[0].full_name }));
 }
 
 /* --------------------------------------------------------------- settings */
@@ -210,7 +203,9 @@ export async function saveBusinessAction(
 ): Promise<ActionResult> {
   const auth = await authorize("settings.manage");
   if (!auth.ok) return failed(auth.message);
-  if (!expectedUpdatedAt) return failed("Reload these settings before saving.");
+  const dict = await adminCopy();
+  const t = dict.admin.settings;
+  if (!expectedUpdatedAt) return failed(t.reload);
 
   const clean = (value: string | null) => {
     const trimmed = (value ?? "").trim();
@@ -222,20 +217,20 @@ export async function saveBusinessAction(
   const shape = /^\+[1-9][0-9]{7,14}$/;
 
   if (phone && !shape.test(phone)) {
-    return failed("The phone number needs its country code, like +255712345678.");
+    return failed(t.phoneCode);
   }
   if (whatsapp && !shape.test(whatsapp)) {
-    return failed("The WhatsApp number needs its country code, like +255712345678.");
+    return failed(t.whatsappCode);
   }
 
   const { warningMinutes, expiryMinutes } = reservation;
   if ([warningMinutes, expiryMinutes].some(value => value !== null && (!Number.isInteger(value) || value <= 0 || value > 2_147_483_647))) {
-    return failed("Use whole minutes greater than zero, or leave the setting empty.");
+    return failed(t.wholeMinutes);
   }
-  if (warningMinutes !== null && warningMinutes <= 0) return failed("The warning time has to be more than zero minutes.");
-  if (expiryMinutes !== null && expiryMinutes <= 0) return failed("The expiry time has to be more than zero minutes.");
+  if (warningMinutes !== null && warningMinutes <= 0) return failed(t.warningZero);
+  if (expiryMinutes !== null && expiryMinutes <= 0) return failed(t.expiryZero);
   if (warningMinutes !== null && expiryMinutes !== null && expiryMinutes < warningMinutes) {
-    return failed("Stock cannot be released before the warning. Make the expiry the longer of the two.");
+    return failed(t.expiryOrder);
   }
 
   const supabase = await getServerSupabase();
@@ -253,41 +248,43 @@ export async function saveBusinessAction(
     .eq("updated_at", expectedUpdatedAt)
     .select("id, updated_at");
 
-  if (error) return failed(`It could not be saved: ${error.message}`);
+  if (error) return failed(fill(t.notSaved, { error: error.message }));
 
   // The same trap as above: only an Owner may write this row, and a refusal
   // arrives as zero rows rather than as an error.
   if (!rows || rows.length === 0) {
-    return failed("Someone else changed this — reload to see their changes. Your access may also have changed.");
+    return failed(dict.admin.messages.conflict);
   }
 
   revalidateTag("catalogue");
   revalidatePath("/", "layout");
   revalidatePath("/admin/more/settings");
 
-  return { ok: true, message: "Saved.", updatedAt: rows[0].updated_at };
+  return { ok: true, message: dict.admin.messages.saved, updatedAt: rows[0].updated_at };
 }
 
 /** Only this narrow settings action also accepts managers. */
 export async function saveSocialLinks(links: SocialLinks, version?: string): Promise<ActionResult> {
   const auth = await authorize("settings.socials");
   if (!auth.ok) return failed(auth.message);
-  if (!version) return failed("Reload settings before saving.");
+  const dict = await adminCopy();
+  const t = dict.admin.settings;
+  if (!version) return failed(t.reloadShort);
   const clean: SocialLinks = {};
   for (const platform of platforms) {
     const raw = links?.[platform];
-    if (typeof raw !== "string" && raw !== null) return failed("Reload settings before saving.");
+    if (typeof raw !== "string" && raw !== null) return failed(t.reloadShort);
     const value = raw?.trim() || null;
-    if (value && !validSocial(platform, value)) return failed("Use an https:// link to " + platform + ".com.");
+    if (value && !validSocial(platform, value)) return failed(fill(t.socialHttps, { platform }));
     clean[platform] = value;
   }
   const db = await getServerSupabase();
   const { data, error } = await db.rpc("jojo_save_social_links", {
     p_version: version, p_instagram: clean.Instagram ?? null, p_facebook: clean.Facebook ?? null, p_tiktok: clean.TikTok ?? null,
   });
-  if (error) return failed("Could not save social links. Check the addresses and try again.");
-  if (!data) return failed("Settings changed. Reload before saving again.");
+  if (error) return failed(t.socialFailed);
+  if (!data) return failed(t.socialStale);
   revalidateTag("catalogue");
   revalidatePath("/", "layout");
-  return { ok: true, updatedAt: data, message: "Saved." };
+  return { ok: true, updatedAt: data, message: dict.admin.messages.saved };
 }

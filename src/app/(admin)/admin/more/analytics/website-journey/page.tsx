@@ -10,6 +10,7 @@ import { can } from "@/lib/admin/permissions";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
 import { getDictionary } from "@/lib/i18n";
+import { adminCopy, adminLocale } from "@/lib/admin/locale";
 import { parseOverviewRange, overviewHref, type OverviewParams } from "@/lib/admin/dashboard-range";
 import { getAnalyticsOverview, getAnalyticsSourcesDevices, getAnalyticsTopPages, getAnalyticsSearches,
   getAnalyticsFunnel, getAnalyticsProducts, getAnalyticsCustomers, type AnalyticsFilters } from "@/lib/admin/analytics";
@@ -22,8 +23,8 @@ import styles from "@/components/admin/overview/overview.module.css";
 
 type Props = { searchParams: Promise<OverviewParams> };
 type Row = { label: string; value: number; href?: string };
-export async function generateMetadata({searchParams}: Props) {
-  return {title:getDictionary((await searchParams).lang === "sw" ? "sw" : "en").journey.title};
+export async function generateMetadata() {
+  return {title:(await adminCopy()).journey.title};
 }
 
 async function options(table: "categories" | "delivery_zones") {
@@ -46,9 +47,8 @@ async function productNames() {
 }
 
 export default async function WebsiteJourney({searchParams}: Props) {
-  const [staff, params] = await Promise.all([currentStaff(),searchParams]);
+  const [staff, params, locale] = await Promise.all([currentStaff(),searchParams,adminLocale()]);
   if (!staff || !can(staff.role,"orders.view")) redirect("/admin/sign-in");
-  const locale = params.lang === "sw" ? "sw" : "en";
   const {journey:t,adminOverview:copy} = getDictionary(locale);
   const range = parseOverviewRange(params);
   const filters = parseFilters(params);

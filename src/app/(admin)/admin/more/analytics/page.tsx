@@ -4,33 +4,37 @@ import { journeyPath } from "@/lib/admin/journey";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import Link from "@/components/ui/LoadingLink";
 import { AdminPage } from "@/components/admin/AdminShell";
-import { getDictionary } from "@/lib/i18n";
+import { fill } from "@/lib/i18n";
 import { Badge, Card, SectionTitle } from "@/components/admin/ui";
 import { Icon } from "@/components/ui/Icon";
 
 import { can } from "@/lib/admin/permissions";
 import { currentStaff } from "@/lib/admin/authorize";
+import { adminCopy } from "@/lib/admin/locale";
 import { getMediaReport, getReports } from "@/lib/admin/reports";
 
-export const metadata = { title: "Reports" };
+export async function generateMetadata() {
+  return { title: (await adminCopy()).admin.reports.title };
+}
 
 /** Reads orders and stock as the caller. Never prerendered. */
 export const dynamic = "force-dynamic";
 
-export default async function AdminReportsPage({ searchParams }: {
-  searchParams: Promise<{lang?: string}>;
-}) {
+export default async function AdminReportsPage() {
   const staff = await currentStaff();
   const role = staff?.role ?? "order_staff";
+  const dict = await adminCopy();
+  const r = dict.admin.reports;
+  const back = { href: "/admin/more", label: dict.admin.common.more };
 
   // The matrix decides; the database decides again on every query behind this.
   if (!can(role, "analytics.view")) {
     return (
-      <AdminPage title="Reports" back={{ href: "/admin/more", label: "More" }}>
+      <AdminPage title={r.title} back={back}>
         <Card className="p-4">
-          <p className="text-sm font-bold text-slate-900">Reports are not part of your work</p>
+          <p className="text-sm font-bold text-slate-900">{r.notYoursTitle}</p>
           <p className="mt-1 text-sm font-medium text-slate-500">
-            Sales figures are for the Owner and Managers. Your screens are Orders and Customers.
+            {r.notYoursBody}
           </p>
         </Card>
       </AdminPage>
@@ -39,19 +43,18 @@ export default async function AdminReportsPage({ searchParams }: {
 
   const [reports, media] = await Promise.all([getReports(), getMediaReport()]);
   const { today, week, month, ninetyDays, endings, payment } = reports;
-  const sw = (await searchParams).lang === "sw";
-  const { journey: t, adminOverview: copy } = getDictionary(sw ? "sw" : "en");
+  const { journey: t, adminOverview: copy } = dict;
   const periods = [
     [copy.ranges.today, today], [copy.ranges["7d"], week], [copy.ranges["30d"], month],
-    [sw ? "Siku 90" : "90 days", ninetyDays],
+    [r.ninety, ninetyDays],
   ] as const;
 
   return (
     <AdminPage
-      title="Reports"
-      action={<NextLink className="admin-back" href={journeyPath + (sw ? "?lang=sw" : "")}>{t.title} →</NextLink>}
-      subtitle={sw ? "Vipindi vinajumuisha leo · Afrika Mashariki (UTC+3)" : "Rolling periods include today · Dar es Salaam (UTC+3)"}
-      back={{ href: "/admin/more", label: "More" }}
+      title={r.title}
+      action={<NextLink className="admin-back" href={journeyPath}>{t.title} →</NextLink>}
+      subtitle={r.subtitle}
+      back={back}
     >
       <details className="mb-4 text-sm text-[var(--admin-secondary)]">
         <summary className="cursor-pointer font-bold text-[var(--admin-blue)]">{t.definitions}</summary>
@@ -78,31 +81,31 @@ export default async function AdminReportsPage({ searchParams }: {
                 </div>
               ))}
             </dl>
-          </Card> : <p role="status">{copy.error} <a className="underline" href={sw ? "?lang=sw" : "?"}>{copy.retry}</a></p>}
+          </Card> : <p role="status">{copy.error} <a className="underline" href="?">{copy.retry}</a></p>}
         </section>
       ))}
-      <SectionTitle>Order status · All time</SectionTitle>
+      <SectionTitle>{r.statusTitle}</SectionTitle>
       <Card className="mb-5 divide-y divide-slate-100">
-        <Row label="Completed" value={endings.completed} tone="good" />
-        <Row label="Still being worked on" value={endings.open} tone="neutral" />
-        <Row label="Cancelled" value={endings.cancelled} tone="warn" />
-        <Row label="Delivery failed" value={endings.deliveryFailed} tone="bad" />
+        <Row label={r.completed} value={endings.completed} tone="good" />
+        <Row label={r.open} value={endings.open} tone="neutral" />
+        <Row label={r.cancelled} value={endings.cancelled} tone="warn" />
+        <Row label={r.failed} value={endings.deliveryFailed} tone="bad" />
       </Card>
 
-      <SectionTitle>Payment methods · Completed orders, all time</SectionTitle>
+      <SectionTitle>{r.paymentTitle}</SectionTitle>
       <Card className="mb-5 divide-y divide-slate-100">
-        <Row label="Cash on delivery" value={payment.cash} tone="neutral" />
-        <Row label="Paid digitally" value={payment.digital} tone="neutral" />
+        <Row label={r.cash} value={payment.cash} tone="neutral" />
+        <Row label={r.digital} value={payment.digital} tone="neutral" />
         {payment.unrecorded > 0 && (
-          <Row label="Completed with no payment recorded" value={payment.unrecorded} tone="bad" />
+          <Row label={r.unrecorded} value={payment.unrecorded} tone="bad" />
         )}
       </Card>
 
-      <SectionTitle>Completed items · All time, before discounts</SectionTitle>
+      <SectionTitle>{r.itemsTitle}</SectionTitle>
       <Card className="mb-5">
         {reports.topProducts.length === 0 ? (
           <p className="p-4 text-sm font-medium text-slate-500">
-            Nothing has been sold yet, so there is nothing to rank.
+            {r.nothingSold}
           </p>
         ) : (
           <AnimatedList as="ul" className="divide-y divide-slate-100">
@@ -124,11 +127,11 @@ export default async function AdminReportsPage({ searchParams }: {
         )}
       </Card>
 
-      <SectionTitle>Running out</SectionTitle>
+      <SectionTitle>{r.runningOut}</SectionTitle>
       <Card className="mb-5">
         {reports.outOfStock.length === 0 && reports.lowStock.length === 0 ? (
           <p className="p-4 text-sm font-medium text-slate-500">
-            Nothing on the website is low or out of stock.
+            {r.allStocked}
           </p>
         ) : (
           <AnimatedList as="ul" className="divide-y divide-slate-100">
@@ -138,7 +141,7 @@ export default async function AdminReportsPage({ searchParams }: {
                   <span className="block truncate text-sm font-bold text-slate-900">{row.name}</span>
                   <span className="block text-xs font-medium text-slate-500">{row.sku}</span>
                 </span>
-                <Badge tone="bad">Out of stock</Badge>
+                <Badge tone="bad">{dict.adminProduct.outOfStock}</Badge>
               </li>
             ))}
             {reports.lowStock.map((row) => (
@@ -147,29 +150,27 @@ export default async function AdminReportsPage({ searchParams }: {
                   <span className="block truncate text-sm font-bold text-slate-900">{row.name}</span>
                   <span className="block text-xs font-medium text-slate-500">{row.sku}</span>
                 </span>
-                <Badge tone="warn"><span><Figure kind="plain" value={row.available}/> left</span></Badge>
+                <Badge tone="warn"><span><Figure kind="plain" value={row.available}/> {r.left}</span></Badge>
               </li>
             ))}
           </AnimatedList>
         )}
       </Card>
 
-      <SectionTitle>Photography</SectionTitle>
+      <SectionTitle>{r.photography}</SectionTitle>
       <Card className="mb-5">
         {media.missingPhotoCount === 0 ? (
           <p className="p-4 text-sm font-medium text-slate-500">
-            Every product has a photograph.
+            {r.allPhotos}
           </p>
         ) : (
           <>
             <div className="border-b border-slate-100 p-4">
               <p className="text-sm font-bold text-slate-900">
-                {media.missingPhotoCount} product{media.missingPhotoCount === 1 ? "" : "s"} have no
-                photograph
+                {fill(media.missingPhotoCount === 1 ? r.missingOne : r.missingMany, { count: media.missingPhotoCount })}
               </p>
               <p className="mt-1 text-sm font-medium text-slate-500">
-                None of them can go on the website until they do, whatever else is set. This is the
-                largest piece of catalogue work left.
+                {r.missingBody}
               </p>
             </div>
             <AnimatedList as="ul" className="divide-y divide-slate-100">
@@ -182,7 +183,7 @@ export default async function AdminReportsPage({ searchParams }: {
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-bold text-slate-900">{row.name}</span>
                       <span className="block text-xs font-medium text-slate-500">
-                        {row.sku} · {row.lifecycle}
+                        {row.sku} · {r.lifecycle[row.lifecycle as keyof typeof r.lifecycle] ?? row.lifecycle}
                       </span>
                     </span>
                     <Icon name="chevronRight" className="h-4 w-4 shrink-0 text-slate-300" />
@@ -192,7 +193,7 @@ export default async function AdminReportsPage({ searchParams }: {
             </AnimatedList>
             {media.missingPhotoCount > 12 && (
               <p className="border-t border-slate-100 p-4 text-xs font-medium text-slate-500">
-                and {media.missingPhotoCount - 12} more.
+                {fill(r.andMore, { count: media.missingPhotoCount - 12 })}
               </p>
             )}
           </>
@@ -201,12 +202,10 @@ export default async function AdminReportsPage({ searchParams }: {
 
       {media.orphans.length > 0 && (
         <>
-          <SectionTitle>Pictures with no product</SectionTitle>
+          <SectionTitle>{r.orphansTitle}</SectionTitle>
           <Card className="mb-5">
             <p className="border-b border-slate-100 p-4 text-sm font-medium text-slate-500">
-              These are in storage but no product points at them. Nothing is attached
-              automatically — matching a file to a product by its name would be a guess, and a
-              guess puts the wrong photograph on a product.
+              {r.orphansBody}
             </p>
             <AnimatedList as="ul" className="divide-y divide-slate-100">
               {media.orphans.slice(0, 10).map((row) => (
@@ -222,8 +221,7 @@ export default async function AdminReportsPage({ searchParams }: {
 
       <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
         <Icon name="shield" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
-        Every figure is counted from the shop&rsquo;s own orders. No customer names, phone numbers
-        or addresses appear on this screen.
+        {r.privacy}
       </p>
     </AdminPage>
   );

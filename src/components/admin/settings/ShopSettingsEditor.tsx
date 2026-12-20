@@ -12,6 +12,8 @@ import { platforms } from "@/lib/socials";
 import { LogoUploader } from "./LogoUploader";
 import { saveBusinessAction, saveSocialLinks } from "@/lib/admin/owner-actions";
 import type { BusinessSettings, ReservationSettings } from "@/lib/admin/settings";
+import { useAdminCopy } from "@/components/admin/AdminLocale";
+import { fill } from "@/lib/i18n";
 
 /**
  * The shop's own details, and how long an unconfirmed order may hold stock.
@@ -39,6 +41,13 @@ export function ShopSettingsEditor({
   role: Role;
 }) {
   const { toast, copy } = useAdminToast();
+  const dict = useAdminCopy();
+  const t = dict.admin.settings;
+  // The checklist keeps its English record (launchGaps); what is shown follows the admin's language.
+  const gapLabels: Record<string, string> = {
+    "WhatsApp number": t.whatsapp, "Phone number": t.phone, "Email address": t.email,
+    "Shop address": t.address, Logo: t.logo, "How long an unconfirmed order holds stock": t.holdGap,
+  };
   const router = useRouter();
   const version = useRef(updatedAt);
   const [pending, startTransition] = useTransition();
@@ -85,7 +94,7 @@ export function ShopSettingsEditor({
     if (!social && (!warning.ok || !expiry.ok)) {
       setSave("failed");
       setTimesInvalid(true);
-      setProblem("Enter a whole number of minutes greater than zero, or leave it empty.");
+      setProblem(t.timesInvalid);
       return;
     }
     setTimesInvalid(false);
@@ -98,7 +107,7 @@ export function ShopSettingsEditor({
         result = social ? await saveSocialLinks(draft.socials ?? {}, version.current)
           : await saveBusinessAction(draft, times, version.current);
       } catch {
-        fail("Could not save the change. Check your connection and try again.");
+        fail(dict.adminProduct.saveFailed);
         return;
       } finally { inFlight.current = false; }
       if (result.ok) {
@@ -119,13 +128,12 @@ export function ShopSettingsEditor({
       {gaps.length > 0 && (
         <Card className="mb-5 border-amber-200 bg-amber-50 p-4">
           <p className="text-sm font-bold text-amber-900">
-            {gaps.length} {gaps.length === 1 ? "thing is" : "things are"} still needed before the
-            shop opens
+            {fill(gaps.length === 1 ? t.gapsOne : t.gapsMany, { count: gaps.length })}
           </p>
           <ul className="mt-2 flex flex-wrap gap-1.5">
             {gaps.map((gap) => (
               <li key={gap}>
-                <Badge tone="warn">{gap}</Badge>
+                <Badge tone="warn">{gapLabels[gap] ?? gap}</Badge>
               </li>
             ))}
           </ul>
@@ -134,11 +142,11 @@ export function ShopSettingsEditor({
 
       <NoticeSlot message={!savingLinks && !timesInvalid ? problem : null} gap="pb-4"/>
 
-      <SectionTitle action={<SaveState state={savingLinks ? "idle" : save} />}>How customers reach you</SectionTitle>
+      <SectionTitle action={<SaveState state={savingLinks ? "idle" : save} />}>{t.reach}</SectionTitle>
       <Card className="mb-5 space-y-4 p-4">
         <Field
-          label="WhatsApp number"
-          hint={draft.whatsappE164 ? "Used by the WhatsApp button." : "Not set yet — the WhatsApp button has nowhere to go."}
+          label={t.whatsapp}
+          hint={draft.whatsappE164 ? t.whatsappHint : t.whatsappMissing}
         >
           <input
             value={draft.whatsappE164 ?? ""}
@@ -152,8 +160,8 @@ export function ShopSettingsEditor({
         </Field>
 
         <Field
-          label="Phone number"
-          hint={draft.phoneE164 ? "Shown on the contact page." : "Not set yet."}
+          label={t.phone}
+          hint={draft.phoneE164 ? t.phoneHint : t.notSet}
         >
           <input
             value={draft.phoneE164 ?? ""}
@@ -166,7 +174,7 @@ export function ShopSettingsEditor({
           />
         </Field>
 
-        <Field label="Email address" hint={draft.contactEmail ? undefined : "Not set yet."}>
+        <Field label={t.email} hint={draft.contactEmail ? undefined : t.notSet}>
           <input
             value={draft.contactEmail ?? ""}
             onChange={(event) => setDraft({ ...draft, contactEmail: event.target.value })}
@@ -180,13 +188,13 @@ export function ShopSettingsEditor({
           />
         </Field>
 
-        <Field label="Shop address" hint={draft.addressLine ? undefined : "Not set yet."}>
+        <Field label={t.address} hint={draft.addressLine ? undefined : t.notSet}>
           <input
             value={draft.addressLine ?? ""}
             onChange={(event) => setDraft({ ...draft, addressLine: event.target.value })}
             onBlur={() => submit()}
             disabled={!mayEdit || pending}
-            placeholder="Street, area, Dar es Salaam"
+            placeholder={t.addressPlaceholder}
             className={inputClass}
           />
         </Field>
@@ -198,17 +206,16 @@ export function ShopSettingsEditor({
         />
       </Card>
 
-      <SectionTitle>How long an order holds stock</SectionTitle>
+      <SectionTitle>{t.holdTitle}</SectionTitle>
       <Card className="mb-5 space-y-4 p-4">
         <p className="text-sm font-medium text-slate-600">
-          When somebody orders, the items are set aside for them straight away. These two decide
-          how long an order that nobody has confirmed keeps holding them.
+          {t.holdBody}
         </p>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <Field
-            label="Warn after"
-            hint={times.warningMinutes === null ? "Not configured — no warning." : "Minutes."}
+            label={t.warn}
+            hint={times.warningMinutes === null ? t.warnOff : t.minutes}
           >
             <input
               value={warningInput}
@@ -216,14 +223,14 @@ export function ShopSettingsEditor({
               onBlur={() => submit()}
               disabled={!mayEdit || pending}
               inputMode="numeric"
-              placeholder="Not configured"
+              placeholder={t.notConfigured}
               className={`${inputClass} tabular-nums`}
             />
           </Field>
 
           <Field
-            label="Release stock after"
-            hint={times.expiryMinutes === null ? "Not configured — nothing is ever released." : "Minutes. Must be the longer of the two."}
+            label={t.release}
+            hint={times.expiryMinutes === null ? t.releaseOff : t.releaseHint}
           >
             <input
               value={expiryInput}
@@ -231,7 +238,7 @@ export function ShopSettingsEditor({
               onBlur={() => submit()}
               disabled={!mayEdit || pending}
               inputMode="numeric"
-              placeholder="Not configured"
+              placeholder={t.notConfigured}
               className={`${inputClass} tabular-nums`}
             />
           </Field>
@@ -242,15 +249,15 @@ export function ShopSettingsEditor({
         <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-xs font-medium text-slate-500">
           <Icon name="clock" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
           {times.expiryMinutes === null
-            ? "Nothing expires while this is empty. Stock is only released when an order is cancelled."
-            : `An unconfirmed order releases its stock after ${times.expiryMinutes} minutes. Nothing runs this automatically yet.`}
+            ? t.nothingExpires
+            : fill(t.releasesAfter, { minutes: times.expiryMinutes })}
         </p>
       </Card>
 
       {can(role, "settings.socials") && <>
-        <SectionTitle action={<SaveState state={savingLinks ? save : "idle"} />}>Social links</SectionTitle>
+        <SectionTitle action={<SaveState state={savingLinks ? save : "idle"} />}>{t.socials}</SectionTitle>
         <Card className="mb-5 space-y-4 p-4">
-          <p className="text-sm text-slate-500">Only add verified shop profiles. Leave a field blank to hide its icon.</p>
+          <p className="text-sm text-slate-500">{t.socialsHint}</p>
           {platforms.map(name => <Field key={name} label={name}>
             <input type="url" autoComplete="off" className={inputClass} disabled={pending}
               placeholder={"https://www." + name.toLowerCase() + ".com/"}
@@ -263,13 +270,13 @@ export function ShopSettingsEditor({
           <NoticeSlot message={savingLinks ? problem : null} gap="pb-4"/>
           <Button ref={socialButton} variant="link" disabled={pending} busy={savingLinks && save === "saving"}
             state={!savingLinks ? "idle" : save === "saved" ? "done" : save === "failed" ? "failed" : "idle"}
-            onClick={() => submit(true)}>Save social links</Button>
+            onClick={() => submit(true)}>{t.saveSocials}</Button>
         </Card>
       </>}
       {!mayEdit && (
         <Card className="p-4">
           <p className="text-sm font-medium text-slate-500">
-            Only the Owner can change contact details and stock reservation times.
+            {t.ownerOnly}
           </p>
         </Card>
       )}

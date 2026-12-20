@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import type { WebsiteContent } from "@/lib/admin/settings";
 import * as websiteDraft from "@/lib/admin/website-draft";
+import { fill, getDictionary } from "@/lib/i18n";
 
 type ToggleProps = { label: string; hint: string; checked: boolean };
 function toggles(overrides: Partial<WebsiteContent> = {}) {
@@ -31,6 +32,9 @@ function toggles(overrides: Partial<WebsiteContent> = {}) {
     "@/lib/admin/website-draft": websiteDraft,
     "@/components/admin/ui": { Badge: Container, Button: Container, Sheet: Container, Card: Container, Field: Container, SaveState: () => null, SectionTitle: Container,
       Toggle: (props: ToggleProps) => { captured.push(props); return null; }, inputClass: "" },
+    // ADMIN-I18N: the screen reads the admin's language; English here, as before.
+    "@/components/admin/AdminLocale": { useAdminCopy: () => getDictionary("en") },
+    "@/lib/i18n": { fill },
   };
   const code=ts.transpileModule(readFileSync("src/components/admin/website/WebsiteSettings.tsx","utf8"),{compilerOptions:{jsx:ts.JsxEmit.React,module:ts.ModuleKind.CommonJS,esModuleInterop:false}}).outputText;
   const exports: { WebsiteSettings?: React.ComponentType<Record<string,unknown>> } = {};

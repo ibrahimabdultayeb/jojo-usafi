@@ -7,6 +7,8 @@ import { NoticeSlot, Progress, useG2Copy } from "./motion-parts";
 import { Button } from "@/components/admin/ui";
 import { LOGO_MAX_BYTES } from "@/lib/admin/logo-limits";
 import { removeLogoAction, uploadLogoAction } from "@/lib/admin/logo-actions";
+import { useAdminCopy } from "@/components/admin/AdminLocale";
+import { fill } from "@/lib/i18n";
 
 /**
  * The shop logo: see it, add it, replace it, remove it.
@@ -34,6 +36,8 @@ export function LogoUploader({
   const [problem, setProblem] = useState<string | null>(null);
   const { toast } = useAdminToast();
   const copy = useG2Copy();
+  const dict = useAdminCopy();
+  const t = dict.admin.logo;
   // The Save / Remove button leaves once its work is done; focus and the ✓ land on the chooser.
   const chooser = useRef<HTMLButtonElement>(null);
   const [chooserState, setChooserState] = useState<"idle" | "done">("idle");
@@ -63,12 +67,12 @@ export function LogoUploader({
     if (!next) { setFile(null); return; }
     if (next.type !== "image/png" && next.type !== "image/webp") {
       setFile(null);
-      setProblem("Choose a PNG or WebP picture. SVG and JPEG logos are not accepted.");
+      setProblem(t.wrongType);
       return;
     }
     if (next.size > LOGO_MAX_BYTES) {
       setFile(null);
-      setProblem(`That file is ${(next.size / 1024 / 1024).toFixed(1)}MB. A logo may be at most 1MB.`);
+      setProblem(fill(t.tooBig, { size: (next.size / 1024 / 1024).toFixed(1) }));
       return;
     }
     setFile(next);
@@ -81,7 +85,7 @@ export function LogoUploader({
     startTransition(async () => {
       let result;
       try { result = await uploadLogoAction(form); } catch {
-        setProblem("Could not upload the logo. Check your connection and try again.");
+        setProblem(t.uploadFailed);
         return;
       }
       if (!result.ok) { setProblem(result.message); return; }
@@ -99,7 +103,7 @@ export function LogoUploader({
     startTransition(async () => {
       let result;
       try { result = await removeLogoAction(); } catch {
-        setProblem("Could not remove the logo. Check your connection and try again.");
+        setProblem(t.removeFailed);
         return;
       }
       if (!result.ok) { setProblem(result.message); return; }
@@ -117,17 +121,15 @@ export function LogoUploader({
 
   return (
     <div className="rounded-xl bg-slate-50 p-3" data-logo-uploader>
-      <p className="text-xs font-bold text-slate-700">Logo</p>
+      <p className="text-xs font-bold text-slate-700">{dict.admin.settings.logo}</p>
       <p className="mt-0.5 text-xs font-medium text-slate-500">
-        {current
-          ? "This logo shows in the website header and footer."
-          : "Not set yet — the website shows the JOJO USAFI wordmark instead. Add your logo below."}
+        {current ? t.shown : t.missing}
       </p>
 
       <div className="mt-3 flex flex-wrap items-center gap-4">
         <div
           className={`relative flex h-20 w-44 items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-300 bg-white ${pending ? "g2-logo-busy" : ""}`}
-          aria-label={shown ? "Logo preview" : "No logo yet"}
+          aria-label={shown ? t.preview : t.none}
           aria-busy={pending || undefined}
         >
           {[trail.from, shown].map((src, index) => {
@@ -136,10 +138,10 @@ export function LogoUploader({
             return src
               // Same key before and after, so the leaving picture keeps its loaded element.
               // eslint-disable-next-line @next/next/no-img-element
-              ? <img key={src} src={src} alt={leaving ? "" : "Logo preview"} aria-hidden={leaving || undefined}
+              ? <img key={src} src={src} alt={leaving ? "" : t.preview} aria-hidden={leaving || undefined}
                   className={`max-h-16 max-w-40 object-contain ${leaving ? "g2-logo-out" : "g2-logo-in"}`}
                   onAnimationEnd={leaving ? () => setTrail(t => ({ ...t, from: null })) : undefined} />
-              : <span key="empty" className="g2-fade px-2 text-center text-xs font-medium text-slate-400">No logo yet</span>;
+              : <span key="empty" className="g2-fade px-2 text-center text-xs font-medium text-slate-400">{t.none}</span>;
           })}
           {pending && <Progress edge label={copy.uploading}/>}
         </div>
@@ -154,22 +156,22 @@ export function LogoUploader({
               onChange={(event) => choose(event.target.files?.[0] ?? null)}
               className="sr-only"
               id="shop-logo-file"
-              aria-label="Choose a logo picture"
+              aria-label={t.chooseLabel}
             />
             <Button ref={chooser} variant="secondary" disabled={pending} state={chooserState} onClick={() => input.current?.click()}>
-              {current ? "Replace logo" : "Choose a logo"}
+              {current ? t.replace : t.choose}
             </Button>
-            {file && <Button variant="accent" busy={pending} onClick={upload}>Save logo</Button>}
-            {file && <Button variant="quiet" disabled={pending} onClick={() => { setFile(null); if (input.current) input.current.value = ""; }}>Cancel</Button>}
-            {current && !file && <Button variant="danger" disabled={pending} onClick={remove}>Remove logo</Button>}
+            {file && <Button variant="accent" busy={pending} onClick={upload}>{t.save}</Button>}
+            {file && <Button variant="quiet" disabled={pending} onClick={() => { setFile(null); if (input.current) input.current.value = ""; }}>{dict.admin.common.cancel}</Button>}
+            {current && !file && <Button variant="danger" disabled={pending} onClick={remove}>{t.remove}</Button>}
           </div>
         ) : (
-          <p className="text-xs font-medium text-slate-500">Only the Owner or a Manager can change the logo.</p>
+          <p className="text-xs font-medium text-slate-500">{t.ownerOnly}</p>
         )}
       </div>
 
       <p className="mt-2 text-xs font-medium text-slate-500">
-        PNG or WebP, up to 1MB, at least 64 pixels. A transparent background looks best on both the light header and dark footer.
+        {t.rules}
       </p>
       <NoticeSlot message={problem} gap="pt-2"/>
     </div>

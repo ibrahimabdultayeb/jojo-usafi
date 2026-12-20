@@ -3,12 +3,19 @@ import { SyncManager } from "@/components/admin/sync/SyncManager";
 import { getOpenConflicts, getSyncOverview } from "@/lib/sheets/status";
 import { authorize } from "@/lib/admin/authorize";
 import { AdminState } from "@/components/admin/AdminState";
+import { adminLocale } from "@/lib/admin/locale";
+import { getDictionary } from "@/lib/i18n";
 
-export const metadata = { title: "Catalogue Sync" };
+export async function generateMetadata() {
+  return { title: getDictionary(await adminLocale()).admin.sync.metaTitle };
+}
 
-export default async function CatalogueSyncPage({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
+export default async function CatalogueSyncPage() {
+  const locale = await adminLocale();
+  const dict = getDictionary(locale);
+  const t = dict.admin.sync;
   const access = await authorize("catalogue.sync");
-  if (!access.ok) return <AdminPage title="Catalogue sync"><AdminState icon="shield" title="Catalogue access required" body={access.message}/></AdminPage>;
+  if (!access.ok) return <AdminPage title={t.title}><AdminState icon="shield" title={t.accessTitle} body={access.message}/></AdminPage>;
   const [overview, conflicts] = await Promise.all([
     getSyncOverview(),
     getOpenConflicts(),
@@ -16,11 +23,12 @@ export default async function CatalogueSyncPage({ searchParams }: { searchParams
 
   return (
     <AdminPage
-      title="Catalogue sync"
-      subtitle="Keeping the product sheet and Jojo Usafi saying the same thing."
-      back={{ href: "/admin/more", label: "More" }}
+      title={t.title}
+      subtitle={t.subtitle}
+      back={{ href: "/admin/more", label: dict.admin.common.more }}
     >
-      <SyncManager initialSw={(await searchParams).lang === "sw"} overview={overview} conflicts={conflicts} role={access.staff.role} />
+      {/* The breakdown's own English/Kiswahili switch starts in the admin's language. */}
+      <SyncManager initialSw={locale === "sw"} overview={overview} conflicts={conflicts} role={access.staff.role} />
     </AdminPage>
   );
 }

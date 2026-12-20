@@ -11,6 +11,8 @@ import { Badge, Button, Field, Sheet, inputClass } from "@/components/admin/ui";
 import { Icon } from "@/components/ui/Icon";
 import { formatTsh } from "@/lib/admin/format";
 import type { AdminOrder } from "@/lib/admin/model";
+import { useAdminCopy } from "@/components/admin/AdminLocale";
+import { fill } from "@/lib/i18n";
 
 /**
  * Changing what is in an order, before it goes out.
@@ -74,6 +76,7 @@ export function AmendSheet({
     [order.lines],
   );
 
+  const t = useAdminCopy().admin.amend;
   const [lines, setLines] = useState<Line[]>(original);
   const [reason, setReason] = useState("");
   const [search, setSearch] = useState("");
@@ -117,14 +120,14 @@ export function AmendSheet({
   const changes: string[] = [];
   for (const before of original) {
     const now = lines.find((line) => line.sku === before.sku);
-    if (!now) changes.push(`${before.name} removed`);
+    if (!now) changes.push(fill(t.removed, { name: before.name }));
     else if (now.quantity !== before.quantity) {
       changes.push(`${before.name}: ${before.quantity} → ${now.quantity}`);
     }
   }
   for (const line of lines) {
     if (!original.some((before) => before.sku === line.sku)) {
-      changes.push(`${line.name} added (${line.quantity})`);
+      changes.push(fill(t.added, { name: line.name, count: line.quantity }));
     }
   }
 
@@ -143,7 +146,7 @@ export function AmendSheet({
   const ready = changes.length > 0 && reason.trim().length > 0 && lines.length > 0;
 
   return (
-    <Sheet open={open} onClose={onClose} busy={pending} title={`Change ${order.number}`}>
+    <Sheet open={open} onClose={onClose} busy={pending} title={fill(t.title, { order: order.number })}>
       <AnimatedList as="ul" className="mb-4 divide-y divide-slate-100 rounded-xl border border-slate-200">
         {lines.map((line) => (
           <li key={line.sku} className="p-3">
@@ -151,15 +154,15 @@ export function AmendSheet({
               <div className="min-w-0">
                 <p className="text-sm font-bold text-slate-900">{line.name}</p>
                 <p className="text-xs font-medium text-slate-500">
-                  {line.size} · {formatTsh(line.unitPrice)} each
-                  {line.added && <Badge tone="good" className="ml-2">New</Badge>}
+                  {line.size} · {fill(t.each, { price: formatTsh(line.unitPrice) })}
+                  {line.added && <Badge tone="good" className="ml-2">{t.new}</Badge>}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => remove(line.sku)}
                 disabled={pending}
-                aria-label={`Remove ${line.name}`}
+                aria-label={fill(t.remove, { name: line.name })}
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-400 hover:bg-rose-50 hover:text-rose-600"
               >
                 <Icon name="trash" className="h-4 w-4" />
@@ -171,7 +174,7 @@ export function AmendSheet({
                 type="button"
                 onClick={() => setQuantity(line.sku, line.quantity - 1)}
                 disabled={pending || line.quantity <= 1}
-                aria-label="One fewer"
+                aria-label={t.fewer}
                 className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-slate-200 bg-white font-bold text-slate-700 disabled:opacity-40"
               >
                 <Icon name="minus" className="h-4 w-4" />
@@ -183,7 +186,7 @@ export function AmendSheet({
                 type="button"
                 onClick={() => setQuantity(line.sku, line.quantity + 1)}
                 disabled={pending}
-                aria-label="One more"
+                aria-label={t.more}
                 className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-slate-200 bg-white font-bold text-slate-700 disabled:opacity-40"
               >
                 <Icon name="plus" className="h-4 w-4" />
@@ -197,20 +200,20 @@ export function AmendSheet({
 
         {lines.length === 0 && (
           <li className="p-4 text-sm font-medium text-rose-700">
-            An order cannot be empty. Put something back, or cancel the order instead.
+            {t.empty}
           </li>
         )}
       </AnimatedList>
 
       <Collapse open={adding}>
         <div className="mb-4">
-          <Field label="Which product?" hint="Search by name or SKU.">
+          <Field label={t.which} hint={t.whichHint}>
             <input
               ref={searchField}
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               className={inputClass}
-              placeholder="e.g. Multix"
+              placeholder={t.placeholder}
             />
           </Field>
           <AnimatedList as="ul" className="mt-2 grid gap-1.5">
@@ -226,7 +229,7 @@ export function AmendSheet({
                       {product.name}
                     </span>
                     <span className="block text-xs font-medium text-slate-500">
-                      {product.packSize} · {product.available} available
+                      {product.packSize} · {fill(t.available, { count: product.available })}
                     </span>
                   </span>
                   <span className="shrink-0 text-sm font-black text-slate-900 tabular-nums">
@@ -237,20 +240,20 @@ export function AmendSheet({
             ))}
           </AnimatedList>
           <Button variant="quiet" full className="mt-2" onClick={() => setAdding(false)}>
-            Never mind
+            {t.neverMind}
           </Button>
         </div>
       </Collapse>
       <Collapse open={!adding}>
         <Button variant="secondary" icon="plus" full className="mb-4" disabled={pending} onClick={() => setAdding(true)}>
-          Add another product
+          {t.addAnother}
         </Button>
       </Collapse>
 
       {/* What changed, said back before anything is saved. */}
       <Collapse open={changes.length > 0}>
         <div className="mb-4 rounded-xl border-2 border-brand-200 bg-brand-50 p-3">
-          <p className="text-sm font-black text-brand-900">What is changing</p>
+          <p className="text-sm font-black text-brand-900">{t.changing}</p>
           <AnimatedList as="ul" className="mt-1 space-y-0.5">
             {changes.map((change) => (
               <li key={change} className="text-sm font-semibold text-brand-900">
@@ -259,28 +262,28 @@ export function AmendSheet({
             ))}
           </AnimatedList>
           <p className="mt-2 border-t border-brand-200 pt-2 text-sm font-bold text-brand-900">
-            New total about {formatTsh(estimate)}
+            {fill(t.estimate, { total: formatTsh(estimate) })}
             <span className="block text-xs font-medium text-brand-800">
-              The shop works out the exact figure when you save.
+              {t.exact}
             </span>
           </p>
         </div>
       </Collapse>
 
       <div className="mb-4">
-        <Field label="Why is it changing?" hint="Goes on the order's record.">
+        <Field label={t.why} hint={t.whyHint}>
           <input
             value={reason}
             onChange={(event) => setReason(event.target.value)}
             className={inputClass}
-            placeholder="e.g. Customer called and wanted two more"
+            placeholder={t.whyPlaceholder}
           />
         </Field>
       </div>
 
       <div className="grid gap-2 sm:grid-cols-2">
         <Button variant="secondary" onClick={onClose} full disabled={pending}>
-          Leave it as it was
+          {t.leave}
         </Button>
         <Button state={pending ? "busy" : error ? "failed" : "idle"} className="order-retry-amend"
           variant="accent"
@@ -293,7 +296,7 @@ export function AmendSheet({
             )
           }
         >
-          Save the change
+          {t.save}
         </Button>
       </div>
       <Appear show={!!error} className="mt-4"><AdminNotice>{error}</AdminNotice></Appear>

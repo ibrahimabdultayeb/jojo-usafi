@@ -1,14 +1,12 @@
 "use client";
 import { useSearchParams } from "next/navigation";
 import { useLayoutEffect } from "react";
-import { getDictionary } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 import { matches, parseList, updateList, type Facet, type Option } from "./model";
 
+/** The dictionary in the admin's language (AdminLocaleProvider: `?lang=` or the remembered choice). */
 export function useToolbarCopy() {
-  const { locale } = useLocale();
-  const lang = useSearchParams().get("lang");
-  return getDictionary(lang === "sw" || lang === "en" ? lang : locale);
+  return useLocale().t;
 }
 
 function useListPosition() {

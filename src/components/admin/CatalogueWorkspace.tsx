@@ -12,9 +12,13 @@ import styles from "./toolbar/AdminToolbar.module.css";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { Appear } from "./motion/Appear";
 import { CountTo } from "./motion/CountTo";
+import { fill } from "@/lib/i18n";
 
 export function CatalogueWorkspace({ products, mode }: { products: AdminCatalogueProduct[]; mode: "inventory" | "media" }) {
-  const t = useToolbarCopy().adminToolbar;
+  const dict = useToolbarCopy();
+  const t = dict.adminToolbar;
+  const c = dict.admin.catalogue;
+  const p = dict.adminProduct;
   const media = mode === "media";
   const list = useAdminList([
     media ? { key: "filter", label: t.photo, options: [
@@ -41,9 +45,9 @@ export function CatalogueWorkspace({ products, mode }: { products: AdminCatalogu
   const result = paginate(rows, list.page);
   return <>
     <AdminToolbar list={list} label={t.product}/>
-    <div className="inventory-results"><p className="admin-result-count" role="status"><CountTo value={rows.length} format={String}/> of {products.length} products</p>{!media && <span>Stock quantities in units</span>}</div>
+    <div className="inventory-results"><p className="admin-result-count" role="status"><CountTo value={rows.length} format={String}/> {fill(c.countOf, { total: products.length })}</p>{!media && <span>{c.units}</span>}</div>
     {!rows.length ? <Appear show from="none" className="admin-list-empty"><CatalogueEmpty mode={mode} filtered={products.length > 0} clear={clearFilters}/></Appear> :
-      <div role="group" aria-label={media ? "Product photographs" : "Product inventory"} className="contents">
+      <div role="group" aria-label={media ? c.groupPhotos : c.groupInventory} className="contents">
       <AnimatedList as="ul" className="inventory-grid" items={result.rows} getKey={product => product.sku}
         setKey={result.page} exit reorder rowClassName={() => "inventory-row"}>
         {product => {
@@ -61,16 +65,16 @@ export function CatalogueWorkspace({ products, mode }: { products: AdminCatalogu
               </span>
             </Link>
             <div className="inventory-status">
-              {media ? <Badge tone={product.imageUrl ? "good" : "warn"}>{product.imageUrl ? "Approved photo" : "No approved photo"}</Badge>
-                : <Badge tone={empty ? "bad" : low ? "warn" : "good"}>{empty ? "Out of stock" : low ? "Low stock" : "In stock"}</Badge>}
+              {media ? <Badge tone={product.imageUrl ? "good" : "warn"}>{product.imageUrl ? c.approved : c.notApproved}</Badge>
+                : <Badge tone={empty ? "bad" : low ? "warn" : "good"}>{empty ? t.out : low ? t.low : t.healthy}</Badge>}
             </div>
             {!media && <dl className={"inventory-quantities " + styles.numbers}>
-              <div><dt>On hand</dt><dd>{product.stock.toLocaleString("en-GB")}</dd></div>
-              <div><dt>Reserved</dt><dd>{product.reserved.toLocaleString("en-GB")}</dd></div>
-              <div className="inventory-available"><dt>Available</dt><dd>{product.available.toLocaleString("en-GB")}</dd></div>
-              <div><dt>Low at</dt><dd>{product.lowStockThreshold}</dd></div>
+              <div><dt>{p.onHand}</dt><dd>{product.stock.toLocaleString("en-GB")}</dd></div>
+              <div><dt>{p.reserved}</dt><dd>{product.reserved.toLocaleString("en-GB")}</dd></div>
+              <div className="inventory-available"><dt>{p.available}</dt><dd>{product.available.toLocaleString("en-GB")}</dd></div>
+              <div><dt>{c.lowAt}</dt><dd>{product.lowStockThreshold}</dd></div>
             </dl>}
-            <Link href={href} className="inventory-manage">{media ? product.imageUrl ? "Manage photo" : "Add photo" : "Manage stock"}</Link>
+            <Link href={href} className="inventory-manage">{media ? product.imageUrl ? c.managePhoto : c.addPhoto : c.manageStock}</Link>
           </div>;
         }}
       </AnimatedList>

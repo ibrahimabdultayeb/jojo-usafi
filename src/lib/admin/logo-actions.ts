@@ -6,6 +6,8 @@ import { getServiceRoleSupabase } from "@/lib/supabase/admin";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { publicStorageUrl } from "@/lib/supabase/public";
 import { inspectLogo, logoPath } from "./logo";
+import { adminCopy } from "./locale";
+import { fill } from "@/lib/i18n";
 
 /**
  * Adding, replacing and removing the shop logo.
@@ -43,12 +45,14 @@ function refresh() {
 export async function uploadLogoAction(form: FormData): Promise<LogoResult> {
   const auth = await authorize("settings.logo");
   if (!auth.ok) return failed(auth.message);
+  const copy = (await adminCopy()).admin;
+  const t = copy.logo;
 
   const file = form.get("file");
-  if (!(file instanceof File)) return failed("Choose a picture first.");
+  if (!(file instanceof File)) return failed(copy.media.choose);
 
   const bytes = new Uint8Array(await file.arrayBuffer());
-  const inspection = inspectLogo(bytes);
+  const inspection = inspectLogo(bytes, copy);
   if (!inspection.ok) return failed(inspection.problem);
   const facts = inspection.facts;
   const path = logoPath(facts);
@@ -63,7 +67,7 @@ export async function uploadLogoAction(form: FormData): Promise<LogoResult> {
     .eq("storage_bucket", BUCKET)
     .eq("storage_path", path)
     .maybeSingle();
-  if (existing.error) return failed("Could not check existing logos. Please try again.");
+  if (existing.error) return failed(t.checkFailed);
 
   let mediaId = existing.data?.id ?? null;
   let uploaded = false;
@@ -77,7 +81,7 @@ export async function uploadLogoAction(form: FormData): Promise<LogoResult> {
     // An object already at this path with no record is the same bytes by
     // construction (the path is the hash); carry on and record it.
     const already = stored.error && /exists|duplicate/i.test(stored.error.message);
-    if (stored.error && !already) return failed(`The logo could not be stored: ${stored.error.message}`);
+    if (stored.error && !already) return failed(fill(t.notStored, { error: stored.error.message }));
     uploaded = !stored.error;
 
     const asset = await db
@@ -98,27 +102,28 @@ export async function uploadLogoAction(form: FormData): Promise<LogoResult> {
 
     if (asset.error) {
       if (uploaded) await db.storage.from(BUCKET).remove([path]).catch(() => undefined);
-      return failed(`The logo could not be recorded: ${asset.error.message}`);
+      return failed(fill(t.notRecorded, { error: asset.error.message }));
     }
     mediaId = asset.data.id;
   }
 
   const supabase = await getServerSupabase();
   const { data: updatedAt, error } = await supabase.rpc("jojo_set_shop_logo", { p_media_id: mediaId });
-  if (error) return failed("The logo was stored but could not be set. Please try again.");
+  if (error) return failed(t.notSet);
 
   refresh();
-  return { ok: true, message: "Logo saved. It now shows on the website.", logoUrl: publicStorageUrl(BUCKET, path), updatedAt };
+  return { ok: true, message: t.saved, logoUrl: publicStorageUrl(BUCKET, path), updatedAt };
 }
 
 export async function removeLogoAction(): Promise<LogoResult> {
   const auth = await authorize("settings.logo");
   if (!auth.ok) return failed(auth.message);
+  const t = (await adminCopy()).admin.logo;
 
   const supabase = await getServerSupabase();
   const { data: updatedAt, error } = await supabase.rpc("jojo_set_shop_logo", { p_media_id: null });
-  if (error) return failed("The logo could not be removed. Please try again.");
+  if (error) return failed(t.notRemoved);
 
   refresh();
-  return { ok: true, message: "Logo removed. The website shows the JOJO USAFI wordmark again.", logoUrl: null, updatedAt };
+  return { ok: true, message: t.removed, logoUrl: null, updatedAt };
 }
