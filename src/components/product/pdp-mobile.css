@@ -194,3 +194,16 @@
   [data-pdp="frame"] img { height: calc(100% - 38px); padding: 0; }
   .pdp-zoom-label { right: 50%; translate: 50% 0; bottom: 5px; white-space: nowrap; }
 }
+
+/* In a shallow frame, give the label its own space beside the pack. */
+@media (min-width: 640px) and (max-width: 1023.98px) and (max-height: 500px) and (orientation: landscape) {
+  [data-pdp="frame"] img { width: calc(100% - 80px); }
+  .pdp-zoom-label {
+    width: 68px;
+    flex-direction: column;
+    bottom: 50%;
+    translate: 0 50%;
+    line-height: 16px;
+    padding-block: 12px;
+  }
+}
