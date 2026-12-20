@@ -60,6 +60,7 @@ temp/
 /.b[a-z]*/
 /.r[0-9]*/
 /tmp-*/
+/*tmp/
 /*.tar
 
 # TypeScript build info
