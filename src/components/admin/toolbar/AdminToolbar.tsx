@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { usePathname } from "next/navigation";
+import { GlideIndicator } from "../motion/GlideIndicator";
 import { Icon } from "@/components/ui/Icon";
 import { useToolbarCopy, type AdminList } from "./useAdminList";
 import styles from "./AdminToolbar.module.css";
 
 export function AdminToolbar({ list, label }: { list: AdminList; label: string }) {
   const { adminToolbar: t, adminCatalogue } = useToolbarCopy();
+  const orders = usePathname() === "/admin/orders";
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -108,7 +111,9 @@ export function AdminToolbar({ list, label }: { list: AdminList; label: string }
         </fieldset>)}
         <fieldset>
           <legend>{t.sort}</legend>
-          <div className={styles.choices}>{list.sorts.map((o,i) => <label key={o.value}>
+          <div className={orders ? styles.choices + " admin-sort-glide" : styles.choices}>
+            {orders && <GlideIndicator active={list.sort} selector="label:has(:checked)" />}
+            {list.sorts.map((o,i) => <label key={o.value}>
             <input type="radio" name={id} checked={list.sort === o.value}
               onChange={() => list.change({ sort: i ? o.value : "" })}/>{o.label}
           </label>)}</div>
