@@ -91,6 +91,17 @@ export const sw: Dictionary = {
     buyerDef: "Wanunuzi hukadiriwa kwa namba za simu za maagizo yaliyokamilika na kulipwa. Waliorejea walinunua kabla ya kipindi hiki. Walionunua tena walinunua angalau mara mbili ndani ya kipindi. Kistari humaanisha hakuna kigawanyo.",
   },
   adminOverview: {
+    charts: {
+      historyRevenue: "Mapato ya kila siku", historyOrders: "Maagizo ya kila siku",
+      drag: "Buruta ukingo au sogeza kipindi",
+      keys: "Tumia mishale kusogeza siku moja, au Shift na mshale kwa siku saba. Home na End hufikisha kwenye mipaka.",
+      start: "Tarehe ya kwanza", end: "Tarehe ya mwisho", move: "Sogeza kipindi",
+      oneDay: "Siku {count}", days: "Siku {count}",
+      today: "Leo hadi sasa", loss: "Hasara", zero: "Sifuri", change: "Badiliko",
+      explore: "Gusa au tumia mishale", back: "Siku iliyotangulia", next: "Siku inayofuata",
+      table: "Jedwali la kila siku", noShare: "Asilimia haipatikani", noCover: "Akiba haijulikani",
+      sample: "Chati za muhtasari zenye data ya majaribio", language: "English",
+    },
     demoBanner: "Data ya majaribio imepakiwa - maagizo {count} ya majaribio. Ondoa data hii kabla ya uzinduzi.",
     sellers: {
       title: "Bidhaa zinazouzwa zaidi", rank: "Panga kwa", units: "Idadi", available: "Zilizopo", share: "Sehemu",

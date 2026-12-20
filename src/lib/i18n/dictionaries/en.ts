@@ -83,6 +83,17 @@ export const en = {
     buyerDef: "Purchasers are estimated by phone on completed, paid orders. Returning buyers bought before this period. Repeat buyers bought at least twice within it. A dash means no denominator.",
   },
   adminOverview: {
+    charts: {
+      historyRevenue: "Daily revenue", historyOrders: "Daily orders",
+      drag: "Drag either end or move the selection",
+      keys: "Use the arrows for one day or Shift and an arrow for seven. Home and End move to the limits.",
+      start: "Start date", end: "End date", move: "Move selected dates",
+      oneDay: "{count} day", days: "{count} days",
+      today: "Today so far", loss: "Loss", zero: "Zero", change: "Change",
+      explore: "Hover, tap or use the arrow keys", back: "Previous day", next: "Next day",
+      table: "Daily data table", noShare: "Share unavailable", noCover: "Cover unavailable",
+      sample: "Overview charts with sample data", language: "Kiswahili",
+    },
     demoBanner: "Demo data is loaded - {count} demo orders. Remove before launch.",
     sellers: {
       title: "Best sellers", rank: "Rank by", units: "Units", available: "Available", share: "Share",
