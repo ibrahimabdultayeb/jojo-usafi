@@ -10,6 +10,7 @@ import { createPortal, useFormStatus } from "react-dom";
 import { Spinner } from "@/components/ui/Spinner";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { AdminState, AdminNotice } from "./AdminState";
+import { useLocale } from "@/lib/i18n/client";
 
 /**
  * The admin's small design system.
@@ -348,6 +349,7 @@ export function Sheet({
   }, [busy, present, open]);
   const close = useRef(onClose);
   const working = useRef(busy);
+  const closeLabel = useLocale().t.admin.shared.close;
   const controls = useRef<HTMLFieldSetElement>(null);
   const focusedControl = useRef<HTMLElement | null>(null);
   const wasBusy = useRef(false);
@@ -394,7 +396,7 @@ export function Sheet({
     <div data-state={open ? "open" : "closing"} style={!present ? { display: "none" } : undefined} inert={!present || undefined} className="admin-workspace admin-dialog-overlay fixed inset-0 z-60 flex items-end justify-center min-[820px]:items-center">
       <button
         type="button"
-        aria-label="Close"
+        aria-label={closeLabel}
         onClick={onClose}
         disabled={busy}
         tabIndex={-1}
@@ -435,7 +437,7 @@ export function Sheet({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={closeLabel}
             disabled={busy}
             className="-mt-1 -mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700"
           >
@@ -472,11 +474,12 @@ export function SaveState({
 }: {
   state: "idle" | "saving" | "saved" | "pending" | "failed";
 }) {
+  const t = useLocale().t.admin.shared;
   const map = {
-    saving: { tone: "info" as const, icon: "clock" as const, text: "Saving…" },
-    saved: { tone: "good" as const, icon: "check" as const, text: "Saved" },
-    pending: { tone: "warn" as const, icon: "clock" as const, text: "Sync pending" },
-    failed: { tone: "bad" as const, icon: "close" as const, text: "Not saved" },
+    saving: { tone: "info" as const, icon: "clock" as const, text: t.saving },
+    saved: { tone: "good" as const, icon: "check" as const, text: t.saved },
+    pending: { tone: "warn" as const, icon: "clock" as const, text: t.syncPending },
+    failed: { tone: "bad" as const, icon: "close" as const, text: t.notSaved },
   };
   const { tone, icon, text } = map[state === "idle" ? "saved" : state];
   return (

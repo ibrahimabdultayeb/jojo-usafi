@@ -454,6 +454,15 @@ export const sw: Dictionary = {
    *   Delivery → Usafirishaji · Rider → Dereva · Owner → Mmiliki · Manager → Meneja
    */
   admin: {
+    shared: {
+      loadingWorkspace: "Inapakia eneo la kazi",
+      dismissNotice: "Funga taarifa",
+      close: "Funga",
+      saving: "Inahifadhi…",
+      saved: "Imehifadhiwa",
+      syncPending: "Inasubiri usawazishaji",
+      notSaved: "Haijahifadhiwa",
+    },
     common: {
       opening: "Inafungua eneo la kazi",
       viewOrder: "Angalia agizo",

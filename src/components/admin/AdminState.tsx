@@ -22,8 +22,9 @@ export function AdminRouteSkeleton({ shape, children }: {
   </RouteFallback>;
 }
 
-export function AdminLoadingState({ label = "Loading workspace", overlay = false }: { label?: string; overlay?: boolean }) {
+export function AdminLoadingState({ label: given, overlay = false }: { label?: string; overlay?: boolean }) {
   const { t } = useLocale();
+  const label = given ?? t.admin.shared.loadingWorkspace;
   const [lattice, setLattice] = useState(false);
   const [slow, setSlow] = useState(false);
   useEffect(() => {
@@ -56,9 +57,10 @@ export function AdminState({ title, body, icon = "package", tone = "neutral", ac
 }
 
 export function AdminNotice({ children, tone = "error", onDismiss }: { children: ReactNode; tone?: "error" | "success" | "info"; onDismiss?: () => void }) {
+  const dismissLabel = useLocale().t.admin.shared.dismissNotice;
   return <div className="admin-notice" data-tone={tone} role={tone === "error" ? "alert" : "status"}>
     <Icon name={tone === "success" ? "check" : tone === "error" ? "close" : "clock"}/>
     <div>{children}</div>
-    {onDismiss && <button type="button" onClick={onDismiss} aria-label="Dismiss notification"><Icon name="close"/></button>}
+    {onDismiss && <button type="button" onClick={onDismiss} aria-label={dismissLabel}><Icon name="close"/></button>}
   </div>;
 }

@@ -445,6 +445,15 @@ export const en = {
    * to its own namespace. English is moved here unchanged from the screens.
    */
   admin: {
+    shared: {
+      loadingWorkspace: "Loading workspace",
+      dismissNotice: "Dismiss notification",
+      close: "Close",
+      saving: "Saving…",
+      saved: "Saved",
+      syncPending: "Sync pending",
+      notSaved: "Not saved",
+    },
     common: {
       opening: "Opening workspace",
       viewOrder: "View order",
