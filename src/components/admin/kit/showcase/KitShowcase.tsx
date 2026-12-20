@@ -11,6 +11,7 @@ import { Counter } from "../Counter";
 import { StatTile, type StatTileProps } from "../StatTile";
 import { StatusChip, StatusMark, type StatusGlyph, type StatusTone } from "../StatusMark";
 import { SquishSwitch } from "../SquishSwitch";
+import { FeedbackShowcase } from "./FeedbackShowcase";
 import "./kit-showcase.css";
 
 const headline = (n: number) => formatTsh(n, "headline");
@@ -173,11 +174,6 @@ export function KitShowcase() {
       </div>
     </section>
 
-    {/* SLOT (W2-KIT-B): render <FeedbackShowcase /> from "./FeedbackShowcase" here once both kit branches are merged.
-        Intentionally not imported in W2-KIT-A. */}
-    <section className="kit-showcase__section" aria-labelledby="kit-feedback">
-      <header><div><h2 id="kit-feedback">Feedback (Hold Button, Fuse Button, Swipe Toast)</h2></div></header>
-      <p className="kit-showcase__slot">Reserved for FeedbackShowcase (W2-KIT-B).</p>
-    </section>
+    <FeedbackShowcase />
   </div>;
 }
