@@ -48,3 +48,19 @@
   .shop-shell > header { margin-bottom: 10px; }
   .shop-shell > header p { margin-top: 4px; }
 }
+
+/* Keep the removable brand selection beside the counted filter button. */
+@media (min-width: 640px) and (max-width: 1023.98px) and (max-height: 500px) and (orientation: landscape) {
+  .shop-bar [data-qa="shop-context"] {
+    order: 1;
+    flex: 0 1 auto;
+    max-width: 35%;
+    padding-block: 2px;
+  }
+  .shop-bar > button[aria-haspopup="dialog"] { order: 2; }
+
+  /* Only Shop results use this horizontal layout. Keep the two prices aligned. */
+  .shop-shell .product-tile { flex-direction: row; }
+  .shop-shell .product-tile > a[aria-hidden] { width: 36%; align-self: center; }
+  .shop-shell .product-tile > div:last-child { min-width: 0; border-top: 0; border-left: 1px solid #e2e8f0; }
+}
