@@ -1,6 +1,10 @@
 # Staff admin functional audit
 
-In progress on `8b04a401`.
+20 December 2026 · Local test shop · Code checked at `8b04a401d538`
+
+**Two problems deserve attention first.** A stock receipt can be counted twice after a lost confirmation. An invalid shop email can pass the opening checklist and reach customers. Until these are fixed, check Activity and the current stock before repeating a receipt, and verify the email on the shop's Contact page after changing it.
+
+I confirmed **7 problems** across the local checks. None was rated Critical. Two were High, two Medium and three Low. I found no cost or profit figures exposed to Order Staff. The main checkout and delivery flow worked once the local copy had the missing database update.
 
 ## Problems by severity
 
@@ -21,6 +25,18 @@ No critical fault was confirmed in the local checks.
 [Message after the first save](stock-lost-reply.jpg) · [Stock after retry](stock-duplicate.jpg) · [Both receipts in Activity](search-more-activity.jpg)
 
 **Suspected files** — `src/components/admin/products/ProductEditor.tsx` (receive stock), `src/lib/admin/actions.ts` (addStockAction) and `supabase/migrations/20260909140000_commerce.sql` (jojo_add_stock). The request carries a quantity and note but no identifier for the specific attempt.
+
+#### H2. An invalid shop email passes the opening checklist and reaches customers
+
+**Reproduce** — As Owner, clear the email in Store Settings and save. Type `wrong` into Email address, save again, reload and open the storefront Contact page.
+
+**Expected** — Reject the invalid address, keep email on the opening checklist and prevent customers from seeing a broken email link.
+
+**Actual** — The browser recognised the value as invalid, yet the admin saved it. The checklist went from five missing items to four. The local Contact page showed **wrong** as the shop email and both email links pointed to `mailto:wrong`. Customers trying to send invoices or enquiries would have no usable address.
+
+[Before saving](empty-email.jpg) · [Saved value after reload](invalid-email.jpg) · [What customers see](email-storefront.jpg)
+
+**Suspected files** — `src/components/admin/settings/store-settings-model.ts`, `src/lib/admin/owner-actions.ts`, `src/lib/admin/settings.ts` and `src/lib/contact.ts`. The checklist checks whether the field contains text.
 
 ### Medium
 
@@ -74,9 +90,17 @@ No critical fault was confirmed in the local checks.
 
 **Suspected files** — `src/components/admin/overview/Operations.tsx`, `src/components/admin/overview/operations.module.css` and `src/components/admin/orders/OrderDetail.tsx`.
 
-## What the checks established
+#### L3. Zone and invitation errors ask staff to retry without showing a Retry button
 
-The shop took a test order, and staff could finish it and record payment. The missing delivery step in the earlier report came from an older local database. The repository has the change it needs.
+**Reproduce** — Edit a delivery zone or add a staff member. Interrupt the save request before the server receives it.
+
+**Expected** — Keep the draft and show a clear Retry action as Store Settings does.
+
+**Actual** — Both forms kept the entries and said to try again. The buttons still read **Save changes** or **Add them**. Reusing the original button worked in a separate test with a new inactive zone and a test invite. The issue is clarity during recovery.
+
+[Delivery zone](failure-zones.jpg) · [Invitation](failure-invite.jpg) · [Store Settings comparison](failure-settings.jpg)
+
+**Suspected files** — `src/components/admin/zones/ZonesManager.tsx` and `src/components/admin/staff/StaffManager.tsx`.
 
 ## Orders and delivery dispatch
 
@@ -101,3 +125,5 @@ I checked the seven days from 14 through 20 December 2026 in Tanzania time befor
 The session check used the original snapshot before this audit's storefront visits. Tracking started on 19 December. The session totals cover only the recorded part of the week. These are local test figures.
 
 ## Page checks and cleanup
+
+Final verification in progress. [Customer report](issue-received.jpg) · [After resolution](issue-empty.jpg)
