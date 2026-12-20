@@ -17,9 +17,23 @@ export function changeTone({ direction, invert = false }: Pick<StatChange, "dire
   return (direction === "up") !== invert ? "good" : "bad";
 }
 
-/** Pointer position inside a card as CSS percentages for the edge light, from one cached rectangle. */
-export function spotPosition(clientX: number, clientY: number, rect: { left: number; top: number; width: number; height: number }) {
-  const x = rect.width ? ((clientX - rect.left) / rect.width) * 100 : 50;
-  const y = rect.height ? ((clientY - rect.top) / rect.height) * 100 : 0;
-  return { x: x.toFixed(1) + "%", y: y.toFixed(1) + "%" };
+/** Coalesce a burst of pointer events, keeping only the latest viewport point.
+ * The fixed gradient uses client coordinates directly, without reading layout. */
+export function createSpotlight(paint: (position: string) => void) {
+  let frame: number | null = null;
+  let x = 0, y = 0;
+  function move(clientX: number, clientY: number) {
+    x = clientX;
+    y = clientY;
+    if (frame !== null) return;
+    frame = requestAnimationFrame(() => {
+      frame = null;
+      paint(`${x}px ${y}px`);
+    });
+  }
+  function cancel() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+  }
+  return { move, cancel };
 }

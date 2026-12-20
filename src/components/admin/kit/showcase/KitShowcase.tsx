@@ -50,7 +50,7 @@ const GLANCE: Record<"7" | "30", StatTileProps[]> = {
     { label: "Completed orders", value: 87, format: whole,
       change: { direction: "up", label: "8.8%", srLabel: "Up 8.8% on the previous 30 days" }, footnote: "Previous · 80" },
     { label: "Average order value", value: 280460, format: whole, prefix: "TSh",
-      change: { direction: "flat", label: "0.4%", srLabel: "About the same as the previous 30 days" }, footnote: "Previous · TSh 279,350" },
+      change: { direction: "flat", label: "0.4%", srLabel: "0.4%, about the same as the previous 30 days" }, footnote: "Previous · TSh 279,350" },
     { label: "Sessions", value: 14210, format: whole, sparkline: <Spark points={[2900, 3400, 3100, 3800, 3600, 4100, 3336]}/>,
       footnote: "Previous · Not tracked yet" },
     { label: "Purchase conversion", hint: "Sessions that ended in an order.", hintLabel: "About Purchase conversion",
@@ -64,11 +64,11 @@ const STATES: StatTileProps[] = [
   { label: "Wastani wa thamani ya agizo lililokamilika katika kipindi hiki", value: 279797, format: whole, prefix: "TSh",
     change: { direction: "up", label: "3.2%", srLabel: "Imepanda 3.2% ukilinganisha na kipindi kilichopita" },
     footnote: "Kipindi kilichopita · TSh 271,120 (kwa tarehe ya kukamilika)" },
-  { label: "Positive change", value: 87, format: whole, change: { direction: "up", label: "8.8%", srLabel: "Up 8.8%" }, footnote: "Previous · 80" },
-  { label: "Negative change", value: 20, format: whole, change: { direction: "down", label: "4.8%", srLabel: "Down 4.8%" }, footnote: "Previous · 21" },
+  { label: "Positive change", value: 87, format: whole, change: { direction: "up", label: "8.8%", srLabel: "Up 8.8% from the previous period" }, footnote: "Previous · 80" },
+  { label: "Negative change", value: 20, format: whole, change: { direction: "down", label: "4.8%", srLabel: "Down 4.8% from the previous period" }, footnote: "Previous · 21" },
   { label: "Failed deliveries (rise is bad)", value: 11, format: whole,
-    change: { direction: "up", label: "37%", srLabel: "Up 37%, which is worse", invert: true }, footnote: "Previous · 8" },
-  { label: "No change", value: 3, format: whole, change: { direction: "flat", label: "0%", srLabel: "No change" }, footnote: "Previous · 3" },
+    change: { direction: "up", label: "37%", srLabel: "Up 37% from the previous period, which is worse", invert: true }, footnote: "Previous · 8" },
+  { label: "No change", value: 3, format: whole, change: { direction: "flat", label: "0%", srLabel: "No change from the previous period, 0%" }, footnote: "Previous · 3" },
 ];
 
 const TONES: { tone: StatusTone; text: string }[] = [
@@ -142,7 +142,7 @@ export function KitShowcase() {
       </header>
       <div className="kit-showcase__row">
         <span className="kit-showcase__figure" style={{ fontSize: 34 }} data-qa="kit-counter"><Counter value={lone}/></span>
-        <span className="kit-showcase__figure" style={{ fontSize: 22 }}>TSh <Counter value={lone * 250} srPrefix="TSh"/></span>
+        <span className="kit-showcase__figure" style={{ fontSize: 22 }}><span aria-hidden="true">TSh </span><Counter value={lone * 250} srPrefix="TSh"/></span>
         <span className="kit-showcase__figure" style={{ fontSize: 16 }}><Counter value={null} emptyLabel="No data yet"/></span>
       </div>
     </section>

@@ -4,11 +4,11 @@
 // (https://reactbits.dev/components/spotlight-card). See THIRD_PARTY_NOTICES.md.
 // Kept: a soft light that follows the pointer and catches the card's edge.
 // Changed for the admin: edge only (no fill, grain or ambient loop), listeners on
-// the card itself (no window-wide tracking or proximity), one position read when
-// the pointer enters, and nothing on touch or with reduced motion.
-import { memo, useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
+// the card itself (no window-wide tracking or proximity), one write per frame in viewport
+// coordinates, and nothing on touch or with reduced motion.
+import { memo, useCallback, useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { Counter } from "./Counter";
-import { changeTone, spotPosition, type StatChange } from "./stat";
+import { changeTone, createSpotlight, type StatChange } from "./stat";
 import "./kit.css";
 
 export type { StatChange };
@@ -46,49 +46,41 @@ const ARROWS = {
 
 export const StatTile = memo(function StatTile({ label, hint, hintLabel, value, format, prefix, srSuffix, emptyLabel, change, sparkline,
   footnote, loading = false, loadingLabel, className = "" }: StatTileProps) {
-  const labelId = useId();
   const card = useRef<HTMLElement>(null);
-  const rect = useRef<DOMRect | null>(null);
-  const frame = useRef(0);
+  const edge = useRef<HTMLSpanElement>(null);
+  const media = useRef<MediaQueryList | null>(null);
   const hasValue = value !== null && Number.isFinite(value);
+  const [light] = useState(() => createSpotlight(position => {
+    edge.current?.style.setProperty("--kit-point", position);
+  }));
 
-  const lit = useRef(false);
-  const forget = useRef(() => { rect.current = null; });
-  useEffect(() => {
-    const drop = forget.current;
-    return () => { cancelAnimationFrame(frame.current); removeEventListener("scroll", drop, true); };
-  }, []);
-  const lightable = (event: PointerEvent) => event.pointerType !== "touch" &&
-    !matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover)").matches;
+  const leave = useCallback(function stopLight() {
+    light.cancel();
+    media.current?.removeEventListener("change", stopLight);
+    media.current = null;
+    if (card.current) delete card.current.dataset.lit;
+  }, [light]);
+  useEffect(() => leave, [leave]);
+
   function enter(event: PointerEvent<HTMLElement>) {
-    if (!lightable(event)) return;
-    lit.current = true;
+    if (event.pointerType === "touch") return;
+    const allowed = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)");
+    if (!allowed.matches) return;
+    media.current = allowed;
+    allowed.addEventListener("change", leave);
     event.currentTarget.dataset.lit = "";
-    // A scroll moves the card under a resting pointer: re-read once on the next move.
-    addEventListener("scroll", forget.current, { capture: true, passive: true });
-    place(event);
-  }
-  function place(event: PointerEvent<HTMLElement>) {
-    const el = card.current;
-    if (!el || !lit.current) return;
-    rect.current ??= el.getBoundingClientRect(); // one layout read per hover (and per scroll)
-    const { x, y } = spotPosition(event.clientX, event.clientY, rect.current);
-    cancelAnimationFrame(frame.current);
-    frame.current = requestAnimationFrame(() => { el.style.setProperty("--kit-x", x); el.style.setProperty("--kit-y", y); });
-  }
-  function leave(event: PointerEvent<HTMLElement>) {
-    lit.current = false;
-    rect.current = null;
-    removeEventListener("scroll", forget.current, true);
-    delete event.currentTarget.dataset.lit;
+    light.move(event.clientX, event.clientY);
   }
 
-  return <article ref={card} className={`kit-stat kit-spot ${className}`} aria-labelledby={labelId} aria-busy={loading || undefined}
-    onPointerEnter={enter} onPointerMove={place} onPointerLeave={leave}>
-    <span className="kit-spot__edge" aria-hidden="true"/>
+  function place(event: PointerEvent<HTMLElement>) {
+    if (media.current && event.pointerType !== "touch") light.move(event.clientX, event.clientY);
+  }
+
+  return <article ref={card} className={`kit-stat kit-spot ${className}`} aria-busy={loading || undefined}
+    onPointerEnter={enter} onPointerMove={place} onPointerLeave={leave} onPointerCancel={leave}>
+    <span ref={edge} className="kit-spot__edge" aria-hidden="true"/>
     <div className="kit-stat__head">
-      <h3 id={labelId} className="kit-stat__label">{label}</h3>
-      {hint && <Hint label={hintLabel ?? label}>{hint}</Hint>}
+      <h3 className="kit-stat__label">{label}</h3>
     </div>
     <div className="kit-stat__value">
       {loading ? <><span className="kit-stat__skeleton kit-stat__skeleton--figure" aria-hidden="true"/>
@@ -104,6 +96,7 @@ export const StatTile = memo(function StatTile({ label, hint, hintLabel, value, 
     <p className="kit-stat__foot">
       {loading ? <span className="kit-stat__skeleton" aria-hidden="true"/> : footnote}
     </p>
+    {hint && <Hint label={hintLabel ?? label}>{hint}</Hint>}
   </article>;
 });
 
@@ -127,8 +120,10 @@ function Hint({ label, children }: { label: string; children: ReactNode }) {
     document.addEventListener("pointerdown", away);
     return () => document.removeEventListener("pointerdown", away);
   }, [open]);
-  return <span ref={root} className="kit-hint" onKeyDown={event => { if (event.key === "Escape" && open) { event.stopPropagation(); setOpen(false); } }}>
-    <button type="button" className="kit-hint__button" aria-label={label} aria-expanded={open} aria-controls={id}
+  return <span ref={root} className="kit-hint"
+    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}
+    onKeyDown={event => { if (event.key === "Escape" && open) { event.stopPropagation(); setOpen(false); } }}>
+    <button type="button" className="kit-hint__button" aria-label={label} aria-expanded={open} aria-controls={id} aria-describedby={open ? id : undefined}
       onClick={() => setOpen(value => !value)}>
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
         <circle cx="8" cy="8" r="6.25"/><path d="M8 7.25v3.5M8 5.1v.01"/>
