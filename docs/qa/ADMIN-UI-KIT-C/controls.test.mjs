@@ -45,3 +45,18 @@ test("JellyRadio selects with Space, skips disabled choices and wraps with the a
   assert.ok(await page.evaluate(() => document.body.scrollWidth <= document.body.clientWidth));
   assert.ok(await last.evaluate(el => el.getBoundingClientRect().right <= document.body.clientWidth));
 });
+
+test("SpringCheck exposes a native mixed state and Space submits or clears the value", async () => {
+  const all = page.getByRole("checkbox", { name: "Select All", exact: true });
+  assert.equal(await all.evaluate(el => el.indeterminate), true);
+  assert.equal(await all.evaluate(el => document.getElementById(el.getAttribute("aria-describedby")).textContent), "Include all items");
+  await all.focus();
+  for (const expected of [true, false]) {
+    await page.keyboard.press("Space");
+    assert.equal(await all.isChecked(), expected);
+    assert.equal(await all.evaluate(el => el.indeterminate), false);
+    assert.equal(await all.evaluate(el => new FormData(el.form).has("all")), expected);
+  }
+  assert.ok((await all.boundingBox()).height >= 48);
+  assert.ok(await page.getByRole("checkbox", { name: "Locked" }).isDisabled());
+});

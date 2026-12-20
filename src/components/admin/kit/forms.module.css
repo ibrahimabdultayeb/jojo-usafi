@@ -127,3 +127,84 @@
 @media (forced-colors: active) {
   .dot::after { background: Highlight; forced-color-adjust: none; }
 }
+
+.check {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  align-self: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-radius: 6px;
+}
+
+.description {
+  display: block;
+  margin-top: 3px;
+  color: var(--admin-muted);
+}
+
+.box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: var(--admin-page);
+  border: 1.5px solid var(--admin-muted);
+  border-radius: 6px;
+  background: var(--admin-raised);
+  transition: background-color var(--admin-dur-quick), border-color var(--admin-dur-quick);
+}
+
+.native:enabled:hover + .row .box { border-color: var(--admin-blue); }
+
+.native:is(:checked, :indeterminate) + .row .box {
+  border-color: var(--admin-blue);
+  background: var(--admin-blue);
+}
+
+.tick, .dash {
+  grid-area: 1 / 1;
+  width: 18px;
+  height: 18px;
+  stroke-width: 3;
+  opacity: 0;
+  transition: opacity var(--admin-dur-quick) var(--admin-ease-out);
+}
+
+.native:checked:not(:indeterminate) + .row .tick,
+.native:indeterminate + .row .dash { opacity: 1; }
+
+@media (max-width: 639px), (pointer: coarse) {
+  .check { min-height: 48px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .native:checked:focus + .row .box {
+    animation: spring var(--admin-dur-slow) var(--admin-ease-out);
+  }
+}
+
+@keyframes spring {
+  0% { transform: scale(.78); }
+  42% { transform: scale(1.12); }
+  75% { transform: scale(.98); }
+  100% { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .native + .row :is(.box, .tick, .dash) {
+    transition-duration: var(--admin-dur-quick) !important;
+  }
+}
