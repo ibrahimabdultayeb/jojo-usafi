@@ -1,0 +1,329 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-inter), system-ui, sans-serif;
+
+  /* Jojo Usafi brand scale — anchored on the EcoPlus green/emerald reference */
+  --color-brand-50: #f0fdf4;
+  --color-brand-100: #dcfce7;
+  --color-brand-200: #bbf7d0;
+  --color-brand-300: #86efac;
+  --color-brand-400: #4ade80;
+  --color-brand-500: #22c55e;
+  --color-brand-600: #16a34a;
+  --color-brand-700: #15803d;
+  --color-brand-800: #166534;
+  --color-brand-900: #14532d;
+
+  --shadow-card: 0 8px 30px rgb(0 0 0 / 0.08);
+  --shadow-rail: 0 2px 16px rgb(15 23 42 / 0.06);
+  --shadow-dock: 0 -8px 30px rgb(15 23 42 / 0.08);
+}
+
+/* ---------------------------------------------------------------------------
+   FLOATING LAYER CONTRACT
+
+   Every fixed or sticky surface in the storefront sits on exactly one of these
+   layers. Nothing invents its own z-index, so two floating things can never
+   quietly cover each other.
+
+     z-10  announcement bar   in flow, scrolls away under the header
+     z-40  sticky header      stays below anything that floats over content
+     z-50  floating actions   mobile cart dock + WhatsApp support button
+     z-60  modal surfaces     cart drawer, mobile menu, language chooser
+     z-70  skip link          must beat every one of the above when focused
+
+   Within z-50 the dock owns the bottom edge: the support button lifts clear of
+   it whenever the cart has something in it (see SupportButton.tsx).
+
+   The admin dashboard reuses the same layers rather than inventing its own:
+   its sticky top bar is z-40, its mobile bottom navigation is z-50, and its
+   sheets and toasts are z-60.
+   --------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    /* Native scrollbar shape, Jojo colours: navy-blue thumb on a soft blue-grey track. */
+    scrollbar-color: #2b5fae #e8eef6;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans antialiased;
+    overflow-x: clip;
+  }
+
+  /* Never let a phone viewport scroll sideways. */
+  html,
+  body {
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-700);
+    outline-offset: 2px;
+    @apply ring-4 ring-brand-500/25 ring-offset-0;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scroll-target {
+    scroll-margin-top: 5.5rem;
+  }
+
+  .shell {
+    @apply mx-auto w-full max-w-[1400px] px-4 sm:px-6;
+  }
+
+  .edge-fade {
+    mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  }
+
+  /* -------------------------------------------------------------------------
+     COMPLETE SHELF ROWS
+
+     A homepage product shelf is a fixed length, and the grid it sits in changes
+     from 2 to 3 to 4 to 5 columns (see ProductGrid.tsx). Those numbers do not
+     divide the same count, so a shelf sized for the widest row leaves an orphan
+     card dangling under a full row at some narrower width — which reads as a
+     bug rather than as the end of a list.
+
+     So the shelf is always handed enough products for the widest row and the
+     tail is trimmed here to whatever completes the last row:
+
+       .shelf-rail       given  5  shows  4 / 3 / 4 / 5    one row, every width
+       .shelf-two-rows   given 10  shows  8 / 9 / 8 / 10   two rows, every width
+
+     The breakpoints mirror Tailwind's md / lg / xl exactly. `display: flex`
+     restores a card rather than `block` because ProductCard's root is a flex
+     column. Later rules win on equal specificity, so the order below is the
+     behaviour — do not reorder these blocks.
+
+     Shop All deliberately uses neither: a part-full last row there is simply
+     where the catalogue ends.
+     ------------------------------------------------------------------------- */
+  .shelf-rail > :nth-child(n + 5) {
+    display: none;
+  }
+  @media (min-width: 48rem) {
+    .shelf-rail > :nth-child(n + 4) {
+      display: none;
+    }
+  }
+  @media (min-width: 64rem) {
+    .shelf-rail > :nth-child(4) {
+      display: flex;
+    }
+  }
+  @media (min-width: 80rem) {
+    .shelf-rail > :nth-child(5) {
+      display: flex;
+    }
+  }
+
+  .shelf-two-rows > :nth-child(n + 9) {
+    display: none;
+  }
+  @media (min-width: 48rem) {
+    .shelf-two-rows > :nth-child(9) {
+      display: flex;
+    }
+  }
+  @media (min-width: 64rem) {
+    .shelf-two-rows > :nth-child(9) {
+      display: none;
+    }
+  }
+  @media (min-width: 80rem) {
+    .shelf-two-rows > :nth-child(n + 9) {
+      display: flex;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-showroom-motion="full"]) *,
+  :root:not([data-showroom-motion="full"]) *::before,
+  :root:not([data-showroom-motion="full"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.sheet-in {
+  animation: sheet-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.2s ease-out both;
+}
+
+/* Real request feedback, with no layout shift or artificial wait. */
+.action-spinner { display: inline-flex; align-items: center; justify-content: center; min-width: 15px; height: 1.1em; flex: 0 0 auto; vertical-align: middle; }
+.loading-link { position: relative; }
+.loading-link.product-card-title-link { position: static; }
+:root[data-showroom-reduced] *, :root[data-showroom-reduced] *::before, :root[data-showroom-reduced] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+
+/* Shared modal presence: the page stays inert until the exit has finished. */
+html:not([data-liquid-scroll]):has(.slide-over[open]) {
+  scrollbar-gutter: auto;
+  padding-right: var(--drawer-gutter, 0px);
+}
+.slide-over { --drawer-width: 29rem; position: fixed; inset: 0; width: 100vw; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: transparent; color: #0f172a; }
+.slide-over::backdrop { background: transparent; }
+.slide-over-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: rgb(15 23 42 / 40%); backdrop-filter: blur(4px); opacity: 0; transition: opacity 320ms ease-in; }
+.slide-over-panel { position: absolute; inset-block: 0; right: 0; display: flex; flex-direction: column; width: 100%; max-width: var(--drawer-width); background: #fff; box-shadow: -12px 0 48px rgb(10 27 61 / 18%); transform: translateX(105%); transition: transform 420ms cubic-bezier(.4,0,1,1); }
+.drawer-layer { overflow:hidden; position:absolute; inset-block:0; right:0; width:min(100%,var(--drawer-width)); transform:translateX(100%); }
+.drawer-blue { background:#1e5fd0; }
+.drawer-green { background:#78c030; }
+.slide-over[data-entered] .drawer-layer { transform:none; transition:transform 510ms cubic-bezier(.22,.75,.24,1); }
+.slide-over[data-entered] .drawer-green { transition-delay:95ms; }
+.slide-over[data-layered][data-entered] .slide-over-panel { transition:transform 630ms cubic-bezier(.22,.75,.24,1) 180ms; }
+.slide-over[data-instant] :is(.slide-over-panel,.slide-over-backdrop) { transition:none !important; }
+.drawer-link:is(:hover,:focus-visible) { color:var(--showroom-blue); }
+@media (prefers-reduced-motion:no-preference) {
+  .slide-over:not([data-instant]) .drawer-link { transition:color 180ms, translate 200ms; }
+  .slide-over:not([data-instant]) .drawer-link:is(:hover,:focus-visible) { translate:6px; }
+  .slide-over:not([data-instant]) .drawer-close svg { rotate:-135deg; transition:rotate 350ms; }
+  .slide-over[data-entered]:not([data-instant]) .drawer-close svg { rotate:0deg; }
+  .slide-over[data-entered]:not([data-instant]) .drawer-close:is(:hover,:focus-visible) svg { rotate:90deg; }
+}
+/* Motion (UX-07): enter 240ms decelerating, leave 190ms accelerating; the base rules above are the leave. */
+.slide-over[data-entered] .slide-over-backdrop { opacity: 1; transition: opacity 390ms ease-out; }
+.slide-over[data-entered] .slide-over-panel { transform: translateX(0); }
+.cart-count-feedback { animation: cart-count-pop 260ms ease-out; }
+@keyframes cart-count-pop { 0% { transform: scale(.72); } 55% { transform: scale(1.16); } 100% { transform: scale(1); } }
+
+/* Keep classic-scrollbar browsers stable even without scrollbar-gutter support. */
+@supports not (scrollbar-gutter: stable) { html { overflow-y:scroll; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+
+.shop-filter-tabs { margin-bottom:0; }
+
+/* Keep basket content reachable on landscape phones and at browser zoom. */
+.slide-over-panel { overflow: hidden; overscroll-behavior: contain; }
+.slide-over-panel :is(.cart-drawer-items, nav) { scrollbar-gutter: stable; }
+.slide-over:not([data-instant]) .slide-over-panel:not([data-settled]) :is(.cart-drawer-items, nav) {
+  overflow: hidden;
+}
+.cart-drawer-header { position: sticky; top: 0; z-index: 1; background: white; }
+@media (max-height: 620px) {
+  .slide-over-panel { scrollbar-gutter: stable; }
+  .slide-over[data-instant] .slide-over-panel, .slide-over-panel[data-settled] { overflow-y: auto; }
+  .slide-over-panel .cart-drawer-items { flex: 0 0 auto; overflow: visible; scrollbar-gutter: auto; }
+}
+
+/* Shared Lattice API: layout and accessible labels survive pending states. */
+.pending-content { position:relative; display:inline-grid; align-items:center; justify-items:center; width:100%; }
+.pending-content-label { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; }
+.pending-content[data-pending] > .pending-content-label { opacity:0; }
+.pending-content-indicator { position:absolute; inset:0; display:grid; place-items:center; }
+.section-loader { position:relative; display:grid; place-items:center; min-height:12rem; color:var(--admin-blue,#1e5fd0); }
+.section-loader > .action-spinner { width:35px; height:35px; }
+.section-loader-label { position:absolute; top:calc(50% + 38px); left:0; width:100%; text-align:center; font-size:14px; color:inherit; }
+.shop-sort .glide-select__trigger:disabled { opacity:1; cursor:progress; }
+
+.workspace-loader-route { position:relative; display:grid; width:100%; }
+.workspace-loader-route > .section-loader { min-height:100%; }
+.workspace-loader-overlay { position:fixed; inset-inline:0; z-index:39; display:grid; background:#fff; }
+.workspace-loader-overlay > .section-loader { min-height:0; }
+body:has(.workspace-loader-route) .workspace-loader-overlay { display:none; }
+
+.workspace-loader-recovery { position:absolute; top:calc(50% + 86px); inset-inline:16px; display:grid; justify-items:center; gap:12px; font-size:14px; text-align:center; color:#334155; }
+.workspace-loader-recovery button { min-height:44px; padding:8px 20px; border:1px solid #cbd5e1; border-radius:10px; color:#1e5fd0; font-weight:600; }
+
+/*
+ * No content-visibility on card controls: with `auto`, off-screen add-to-cart
+ * buttons were painted as empty dark circles (their icon skipped) in full-page
+ * captures and could flash empty on fast scroll / Back navigation.
+ */
+
+/* Keep the former CTA colours without the hero's moving border. */
+.jojo-storefront .storefront-action {
+  background: linear-gradient(115deg, #102f63, #1458ad);
+  color: white;
+  justify-content: center;
+}
+.jojo-storefront .storefront-action:focus-visible {
+  outline: 3px solid #1871ce;
+  outline-offset: 3px;
+}
+
+.storefront-breadcrumbs {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap: 0 0.5rem;
+  margin-bottom:1.25rem;
+  font-size:0.9375rem;
+  font-weight:600;
+  line-height:1.75rem;
+  color:var(--color-slate-600);
+  overflow-wrap:anywhere;
+}
+.storefront-breadcrumbs a {
+  min-width:24px;
+  padding-block:0.25rem;
+}
+/* Phones and tablets: every breadcrumb link is at least 44 x 44 px to tap. Laptop is unchanged. */
+@media (max-width:1023.98px) {
+  .storefront-breadcrumbs a {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:44px;
+    min-height:44px;
+    padding-block:0;
+  }
+}
+.storefront-breadcrumbs a:hover { color:#24589b; }
+.storefront-breadcrumbs [aria-current] { color:var(--color-slate-800); }
+@media (prefers-reduced-motion:no-preference) {
+  .storefront-breadcrumbs a { transition:color 150ms ease; }
+}

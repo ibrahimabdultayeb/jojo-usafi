@@ -1,0 +1,22 @@
+.arrow {
+  display: block;
+  overflow: hidden;
+  flex: none;
+  pointer-events: none;
+}
+
+.arrow > g[data-horizontal] { --swap-y: 0%; }
+
+/* Distinct names restart the same forward travel on both edges. */
+@keyframes enter {
+  to { transform: translate(100%, var(--swap-y, -100%)); }
+}
+@keyframes leave {
+  to { transform: translate(100%, var(--swap-y, -100%)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(.group) .arrow > g { animation: leave 340ms ease-in-out; }
+  :global(a:focus-visible .group) .arrow > g[data-horizontal],
+  :global(.group:is(:hover, :focus-visible)) .arrow > g { animation-name: enter; }
+  :global([data-showroom-reduced]) .arrow > g { animation: none; }
+}
