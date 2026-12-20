@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { deliverySlots } from "@/lib/commerce/delivery-time";
 import { Icon } from "@/components/ui/Icon";
 
@@ -29,6 +29,30 @@ export function TimeChips({ value, onChange, empty, label, hint, groups, disable
   const [explicitNone, setExplicitNone] = useState(false);
   // undefined = follow the chosen time (so a restored time opens its period); null = all closed.
   const [openChoice, setOpenChoice] = useState<number | null | undefined>(undefined);
+  const periods = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+
+  // When the customer opens a period, scroll just enough that its times clear the
+  // pinned bar at the bottom, without pushing the period buttons under the header.
+  useEffect(() => {
+    if (openChoice === undefined || openChoice === null) return;
+    const frame = requestAnimationFrame(() => {
+      const times = panel.current, row = periods.current;
+      if (!times || !row) return;
+      const barTop = document.querySelector("[data-checkout-bar]")?.getBoundingClientRect().top
+        ?? window.innerHeight - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bottom-bar-h")) || 0);
+      const overflow = times.getBoundingClientRect().bottom - (Math.min(barTop, window.innerHeight) - 12);
+      if (overflow <= 0) return;
+      const header = document.querySelector("header");
+      const pinned = header && ["sticky", "fixed"].includes(getComputedStyle(header).position);
+      const room = row.getBoundingClientRect().top - (pinned ? header.getBoundingClientRect().bottom : 0) - 12;
+      const delta = Math.min(overflow, Math.max(0, room));
+      if (delta < 1) return;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollBy({ top: delta, behavior: reduced ? "auto" : "smooth" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [openChoice]);
   const open = openChoice === undefined ? (value ? groupOf(value) : null) : openChoice;
   const noneOn = !value && explicitNone;
   const chip = (on: boolean) =>
@@ -49,7 +73,7 @@ export function TimeChips({ value, onChange, empty, label, hint, groups, disable
           {noneOn && <Icon name="check" className="h-4 w-4" />}
           {empty}
         </button>
-        <div className="grid grid-cols-3 gap-2">
+        <div ref={periods} className="grid grid-cols-3 gap-2">
           {groups.map((name, index) => {
             const expanded = open === index;
             const chosenHere = !!value && groupOf(value) === index;
@@ -72,7 +96,7 @@ export function TimeChips({ value, onChange, empty, label, hint, groups, disable
             );
           })}
         </div>
-        <div id={`${id}-panel`} hidden={open === null} className="grid grid-cols-4 gap-2 pt-1 max-[360px]:grid-cols-3">
+        <div ref={panel} id={`${id}-panel`} hidden={open === null} className="grid grid-cols-4 gap-2 pt-1 max-[360px]:grid-cols-3">
           {open !== null && slots.filter((slot) => groupOf(slot) === open).map((slot) => {
             const on = slot === value;
             return (
