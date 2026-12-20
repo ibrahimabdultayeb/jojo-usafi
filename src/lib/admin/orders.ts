@@ -274,6 +274,7 @@ export async function getOrderTimeline(orderId: string, locale: Locale = "en"): 
     at: event.occurred_at,
     by: actorFor(event, locale),
     done: true,
+    ...(event.to_state && event.to_state in ARRIVED_KEY ? { stage: event.to_state as TimelineEntry["stage"] } : {}),
   }));
 }
 

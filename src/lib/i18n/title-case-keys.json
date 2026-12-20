@@ -1,4 +1,5 @@
 [
+  "admin.order.customerTitle", "admin.order.historyTitle", "admin.order.holdCancel", "admin.order.holdFailed", "admin.order.markFailed", "admin.order.timelineTitle",
   "admin.orders.all", "admin.orders.amount", "admin.orders.identity", "admin.orders.open", "admin.orders.paid", "admin.orders.undo",
   "admin.products.all", "admin.products.colHold", "admin.products.colProduct", "admin.products.colSize", "admin.products.colWebsite", "admin.products.hiddenState", "admin.products.open", "admin.products.show", "admin.products.shown",
   "admin.settings.changed", "admin.settings.contactTitle", "admin.settings.discard", "admin.settings.holdNav", "admin.settings.leaveGo", "admin.settings.leaveStay", "admin.settings.leaveTitle", "admin.settings.neededTag", "admin.settings.onThisPage", "admin.settings.retry", "admin.settings.saveChanges", "admin.settings.socialNav", "admin.settings.tabContact", "admin.settings.tabHolding", "admin.settings.tabSocial",
