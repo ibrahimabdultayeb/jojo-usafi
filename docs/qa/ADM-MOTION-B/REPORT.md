@@ -78,3 +78,13 @@ All five commands passed. The build retained unrelated warnings.
 - `npm run build`
 
 The scores are a self-assessment. The browser evidence covers Chromium. Other engines, physical phones, live screen-reader announcements and a separate restricted-role session were not verified. Keep the current branch as the visual reference when integrating the next area.
+
+## Reconcile
+
+Merge `60499d49` on B incorporates local setup `5910f3cdc0dc2376acb6dcd727ad50ff50cde50c`. The only conflict was AdminShell. A2’s localized AdminToastProvider now surrounds the entire B workspace, including the navigation sheet. Both production builds used local Supabase at 127.0.0.1:54321.
+
+- Authenticated Chromium at 1440×900 and 390×844. With a deliberate three-second Orders delay, Products remained visible for 105/106 sampled frames before the outgoing layer faded over Orders for 11 frames each. Focus reached H1. Sidebar labels faded before 312→88 px collapse and after expansion. The phone indicator travelled from x=156 to 78. Both 30-day range changes updated the Journey link.
+- Unchanged Store Settings social links saved at both sizes. Settings Saved ended at y=764 above phone navigation at 775. Opening the navigation sheet placed the dialog over the still-mounted toast.
+- **Intermittent stall observed.** Local demo JU-900257 confirmation returned HTTP 200 but phone UI stayed New without a toast for 18 seconds. Desktop replay showed Confirmed and the toast. Advancing to Preparing on desktop showed the real success toast, and replay on phone showed it above navigation. Replays used the same server response without another write. Earlier JU-900254 confirmation timed out waiting for a toast and a subsequent response capture failed. Both demo orders verified Preparing. No stall fix attempted.
+- Settled comparison against local setup only, DPR 1, saved background motion preference, no masks. Orders, JU-900252 detail, Products, Store Settings and admin 404 each had zero differing pixels at both sizes including repeats. Overview initially differed by 29/57 pixels at Journey tile edges. Same-page repeats were stable, but independent reloads varied within each build by up to 158/113 pixels. Exact cross-build matches obtained at both sizes. No persistent build-specific difference isolated.
+- Passed `npx tsc --noEmit`, `npx eslint src --quiet`, `npm run i18n:check` (906 keys), `npm test --silent` (1,043 tests) and `npm run build` (existing warnings). Follow up on the phone refresh stall with Backend.
