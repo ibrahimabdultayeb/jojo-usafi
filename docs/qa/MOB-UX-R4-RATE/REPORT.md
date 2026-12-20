@@ -85,7 +85,7 @@ Scored before consulting any Round 3-FLOW or Round 4 implementation report. The 
 
 - **PDP.** "Zoom Photo" is now an explicit button. The narrow [750ML pack](360-en-pdp-750.jpg) now fills its photo tile, and switching updated the URL and both prices. Sizes stay clear of the Add bar at 360 and in landscape.
 - **Brand view.** In [landscape](844-en-category.jpg) the brand chip and filter count now share the toolbar row. In [portrait 360](360-en-category.jpg) the chip keeps its own row, so the first card titles sit just below the dock.
-- **Home.** The category strip now ends in an explicit → scroll button. At [360](360-en-home.jpg) there is still no product above the dock. Home is the heaviest page: 6,694 px tall at 390, with a cold first paint of about 1.6 s locally against 0.1–0.25 s elsewhere.
+- **Home.** The category strip now ends in an explicit → scroll button. At [360](360-en-home.jpg) the hero pack and its arrow link sit above the dock, but no product name, price or add control does. Home is the heaviest page: 6,694 px tall at 390, with a cold first paint of about 1.6 s locally against 0.1–0.25 s elsewhere.
 - **Menu.** In [landscape](844-en-menu.jpg) all six categories are visible with the language switch below, and no row starts inside the fade.
 - **404.** The [360 page](360-en-404.jpg) shows Back To The Shop, Back Home, the contact link and the first two category tiles above the dock.
 - **Checkout at 768.** The [tablet view](768-en-checkout.jpg) shows both the in-form Continue and the bar's Continue To Delivery at once.
@@ -100,7 +100,7 @@ Scored before consulting any Round 3-FLOW or Round 4 implementation report. The 
 2. **Short landscape first screens show chrome, not content.** At 844×390 the announcement, header and full-size H1 fill the first screen on [Shop](844-en-shop.jpg), [Track](844-en-track.jpg), [brand](844-en-category.jpg), Checkout and Contact. No product, form field or card is visible before a scroll.
    - **Fix:** below 500 px height, collapse the announcement after the first view, use the compact header and cap the H1 around 28 px.
    - **Verify:** the first product row on Shop, the Order Number field on Track and the first checkout field each start above y=390.
-3. **Home is the slowest and least immediate page.** At [360](360-en-home.jpg) a shopper sees the hero but no product or price above the dock. The page is about 6.7k px tall at 390, and its first cold paint was ~1.6 s locally against 0.1–0.25 s for every other surface.
+3. **Home is the slowest and least immediate page.** At [360](360-en-home.jpg) a shopper sees the hero pack and an unlabeled arrow link, but no product name or price above the dock. The page is about 6.7k px tall at 390, and its first cold paint was ~1.6 s locally against 0.1–0.25 s for every other surface.
    - **Fix:** move one "On the stand" item (name, price and add) directly under Shop All Products at widths ≤ 390, and preload only the hero image. Keep offscreen sections lazy, deferring their image decode until they approach the viewport.
    - **Verify:** largest paint under 0.5 s cold, and a price-carrying product above the dock at 360×640.
 
@@ -114,18 +114,37 @@ These are acceptance targets for another review, not guaranteed score changes.
 |[Shop](844-en-shop.jpg)|Apply fix 2 for landscape. At 360, raise the first row so a price shows above the dock as well as the full title.|
 |[Category / brand](360-en-category.jpg)|In portrait, move "Brand: Multix ×" into the toolbar row as landscape already does, so the first two complete cards (title and price) fit above the dock at 390. Keep removal a single 44 px tap.|
 |[PDP](390-en-pdp.jpg)|Add a short path back beyond the category link (for example Shop › Housekeeping) on phones, and keep sizes clear of the bar.|
-|[Cart page](390-en-cart.jpg)|Give quantity changes visible feedback on the affected line (price tween or highlight), and use slightly larger line photos so packs are recognisable.|
-|[Checkout](768-en-checkout.jpg)|Hide the in-form Continue while the bar shows the same action (768). Check that the time picker scrolls clear of the bar, and that later steps name their own action ("Continue To Payment", "Place Order").|
-|[Track](844-en-track.jpg)|Apply fix 2. Bring Track Order above the dock at 360, and give an invalid lookup a clear retry path next to the fields.|
+|[Cart page](390-en-cart.jpg)|Line feedback already exists (verified post-commit: highlighted count, ✓ by the updated price, status message). Remaining: slightly larger line photos so packs are recognisable, and at 360 show the Total So Far next to the pinned Checkout without a scroll.|
+|[Checkout](768-en-checkout.jpg)|Hide the in-form Continue while the bar shows the same action (768). FLOW-A reports later-step labels ("Choose Your Area", "Continue To Payment", "Place Order") and a 12 px time-group clearance. Verify both at 360 in EN and SW. This review checked step 1 only.|
+|[Track](844-en-track.jpg)|Apply fix 2. Bring Track Order above the dock at 360. Verify FLOW-A's failed-lookup actions (Check Your Details, Try Again, Need Help?); this review sent no POST requests.|
 |Contact|Apply fix 1, then verify both destinations and the one-number fallback.|
-|[Menu + language](844-en-menu.jpg)|Keep the selected language and cart count after a switch, and make the category grid a little denser on 360 so Contact and Track tiles are visible together with all categories.|
-|[404](360-en-404.jpg)|Give "Need A Hand? Contact Us" a full 44 px row and keep the category tiles above the dock.|
+|[Menu + language](844-en-menu.jpg)|Make the category grid a little denser on 360 so the shortcut tiles and all six categories show together, and add one product cue (for example a best-seller row) so the menu also helps buying.|
+|[404](360-en-404.jpg)|The Contact row is already 44 px. Lighten the dense dark block at 360 (shorter intro, larger body text), and add a search field so a mistyped product link can be recovered directly.|
 
 The cart drawer and Search are at 9.0.
 
 ## Comparison with the implementation reports
 
-_Added after the scores above were committed._
+The scores above were committed in **`258c3623`** before any of the four reports was opened. Nothing in the score table changed afterwards. Reading the reports led to three post-commit fact checks (client-side only, loopback GETs) and corrections to three *descriptive* lines, disclosed in the last bullet.
+
+|Surface|Their estimate|Mine|Where I agree / disagree|
+|---|---:|---:|---|
+|Checkout ([FLOW-A](../MOB-UX-R3-FLOW-A/REPORT.md))|8.6|8.6|**Agree.** We raised the same two points: findability (the bar names the current step's action) and feedback (a tap focuses Full Name, which I reproduced at 360/390/844, EN and SW). Their later-step labels and the time-group clearance were not re-tested here beyond step 1.|
+|Track (FLOW-A)|8.6|8.4|**Partly.**<br>• Agree on findability and thumb reach: both fields are above the dock at 360 (555 vs 584, matching their figure).<br>• I also credited consistency, since the redundant badge is gone on phones.<br>• Not credited: first impression, purchase path and feedback rest on the failed-lookup flow (Check Your Details / Try Again). This review sent no POST requests, so I could not verify it. If it behaves as described, the feedback point is justified. In landscape the first screen is still header and title.|
+|Home ([FLOW-B](../MOB-UX-R3-FLOW-B/REPORT.md))|8.8|8.4|**Disagree on size of gain.** Their measurement is right that R3's literal 360 target is met: the Multix pack and its arrow link sit above the dock (my capture agrees). I held thumb reach, presentation and purchase path because the only above-dock product action is an unlabeled image arrow, with no name, price or add. I held perceived performance at 7: their win is fewer initial image requests, but Home still measured ~1.6 s cold first paint and 6.7k px at 390, against 0.1–0.25 s on every other surface.|
+|Menu (FLOW-B)|8.9|8.8|**Mostly agree.** Same first-impression gain (landscape rows clear the fade). Their extra purchase-path point I don't share: the menu is still a text list. They verified language and cart-count retention after switching. I did not re-test that, so I removed it from my to-do row.|
+|404 (FLOW-B)|8.9|8.7|**Mostly agree.** Same presentation and purchase-path gains: category rows with images above the dock at 360. I held first impression and readability; the dark block is dense at 360. My original suggestion asked for a 44 px Contact row, but it is already one (328×44, checked post-commit), so I replaced that suggestion.|
+|Shop ([CARDS](../MOB-UX-R4-CARDS/REPORT.md) / [BROWSE](../MOB-UX-R4-BROWSE/REPORT.md))|9.0 / 8.8|8.8|**Agree with BROWSE's total, not CARDS'.**<br>• I see full titles, as CARDS reports: 0/95 clipped, confirmed against the baseline's 14.<br>• But I would not give product presentation 10, nor a first-impression point. The [844 first screen](844-en-shop.jpg) still shows no product.<br>• BROWSE withheld readability only because its branch predated the card fix. After the merge that point is earned, which is where my +1 sits.|
+|Category / brand (CARDS / BROWSE)|8.8 / 8.8|8.7|**Close.** I credited thumb reach for BROWSE's single landscape toolbar row. Neither of us credited feedback. Their extra first-impression point (and CARDS' presentation 10) I don't share: in portrait 360 the chip keeps its own row and the first titles sit below the dock.|
+|Cart drawer (CARDS)|9.0|9.0|**Agree.** Both suggestions are complete at 360 in EN, SW and reduced motion. I did not exercise their two-item disclosure.|
+|Cart page (CARDS)|9.0|8.8|**Partly.** Post-commit I confirmed their line feedback after +1: a highlighted count, a ✓ beside the updated line price and a "2 in cart" status ([screenshot](390-en-cart-plus.jpg)). That supports feedback at 9, which it already was, not 10. I don't share the first-impression point. Line photos are still small, as they also note.|
+|PDP (BROWSE)|9.0|8.8|**Partly.** Agree on presentation: the 750ML pack fills its tile, and Zoom Photo is explicit. Not credited: first impression and findability. Phones still have only a "‹ Housekeeping" back link, with no wider trail.|
+
+- **Laptop:** every report found zero reproducible differences, with Home motion explaining the raw counts. That matches my independent run against `0c216988`. FLOW-A's whole-site projection (1020 → 1027 from its own points) is consistent with my +16 once the other branches are included.
+- **Corrections after reading (descriptive only, scores unchanged):**
+  - Home: "no product above the dock" now reads "pack and link above the dock, but no name or price".
+  - 404 and Cart: the to-do rows asked for things that already exist (the 44 px Contact row and the line feedback), so they were replaced.
+  - Track and Checkout: those rows now say which reported behaviour I could not verify.
 
 ## Laptop verification
 
@@ -141,4 +160,4 @@ _Added after the scores above were committed._
 
 Home's moving hero changes between two captures of the same build, by more than the cross-build difference. "Stable" (changed between builds but not within either build's repeats) is 0 for both languages. The script exits with "needs review" because of those raw Home counts. The same control R3 used (CSS animations and transitions disabled, full page and viewport, EN and SW) matched exactly with 0 changes between repeats. No stable laptop regression reproduced.
 
-All retained JPGs are linked above; there are 34, and the largest is 51 KB. This review covers local Chromium sessions, with simulated touch and no physical handset, live order or configured contact channel.
+All retained JPGs are linked above; there are 35, and the largest is 51 KB. This review covers local Chromium sessions, with simulated touch and no physical handset, live order or configured contact channel.
