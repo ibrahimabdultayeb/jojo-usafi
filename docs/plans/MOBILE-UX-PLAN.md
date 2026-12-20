@@ -73,7 +73,7 @@ Review: docs/qa/MOB-UX-R1-REVIEW/REPORT.md (74 screenshots, P1/P2/P3 list, mobil
 
 | Area | Items | Worker | Status |
 |---|---|---|---|
-| R2-P0 LAPTOP | Find and fix every ≥1024 px difference against `2abeebc`. Commit a reusable comparison script. | Backend | building |
+| R2-P0 LAPTOP | Find and fix every ≥1024 px difference against `2abeebc`. Commit a reusable comparison script. | Backend | **merged: PASS.** All 16 non-Home cases match pixel for pixel (full-page, transitions-off and viewport). Home differs only in the hero animation, matching its own repeat noise. **Cause:** the full-page screenshot briefly squeezes the page to 1 px wide, which made four phone-only rules fire (card shadow, sort fade, checkout area fade, cart-badge bump). Shoppers on a laptop most likely never saw it, but the rules are now guarded anyway. Comparison script: `docs/qa/MOB-UX-R2-LAPTOP/parity.mjs`. Ships with the R2 release. |
 | R2-BARS | Bottom bars hand over cleanly with never two showing at once; product sizes and prices visible above the Add bar; Add on the first screen in short landscape; the Shop up-arrow no longer overlaps "+"; dark footer through the dock space | QA | building |
 | R2-FLOW | Checkout: time not pre-selected (no choice still counts as No Preference), chips grouped, subtotal shown while delivery is pending. Contact: a genuine general contact route (no placeholders). Cart page, Track and 404 polish. | Content | building |
 | R2-POLISH | Search result layout and quantity, a bigger cart drawer remove button and higher-contrast prices, menu scroll hint and language marker, active brand shown in the sticky controls | SEO Researcher | building |
