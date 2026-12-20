@@ -352,3 +352,10 @@
   }
   @keyframes nav-search-in { from { transform: translateY(100%); } }
 }
+
+/* Landscape phones: leave a full category row above the scroll fade. */
+@media (min-width: 600px) and (max-width: 1023.98px) and (max-height: 500px) {
+  .slide-over-panel nav .menu-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .slide-over-panel nav .menu-tiles > * { min-height: 44px; }
+  .slide-over-panel nav:has(.menu-tiles) > div { margin-top: 8px; }
+}
