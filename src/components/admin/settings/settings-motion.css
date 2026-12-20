@@ -50,9 +50,12 @@
 
 /* Catalogue Sync: the English / Kiswahili highlight glides instead of popping. */
 .g2-glide-group { position: relative; isolation: isolate; }
-.g2-glide-group > .admin-glide { z-index: -1; border-radius: 10px; }
-/* The pill paints the pressed background, so the button itself goes clear while the pill is placed. */
-.g2-glide-group:has(> .admin-glide[style]:not([hidden])) > button[aria-pressed=true] { background: transparent; }
+/* The pill only shows while it travels. At rest the pressed button paints its own background,
+   exactly as before, so a settled screen is pixel-identical (a pill under the button's border
+   anti-aliases the rounded edges slightly differently). */
+.g2-glide-group > .admin-glide { z-index: -1; border-radius: 10px; opacity: 0; }
+.g2-glide-group[data-gliding] > .admin-glide { opacity: 1; }
+.g2-glide-group[data-gliding]:has(> .admin-glide[style]:not([hidden])) > button[aria-pressed=true] { background: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   /* Fades only: keep the state cues, drop travel and scale. The shared tokens shrink
