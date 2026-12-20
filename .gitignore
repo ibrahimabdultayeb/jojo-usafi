@@ -54,6 +54,15 @@ imports/
 tmp/
 temp/
 
+# Worker scratch folders (screenshots, before/after builds, capture scripts).
+# Evidence that should be kept belongs in docs/qa/<round>/ instead.
+/.a[0-9]*/
+/.b[a-z]*/
+/.r[0-9]*/
+/tmp-*/
+/*tmp/
+/*.tar
+
 # TypeScript build info
 tsconfig.tsbuildinfo
 

@@ -1,0 +1,45 @@
+.admin-order-steps.order-progress { position: relative; }
+.order-progress li { position: relative; }
+.admin-root .order-progress li:is([data-done=true],[aria-current=step])::before { background: transparent; }
+@keyframes order-badge-fade { from { opacity: 0; } to { opacity: 1; } }
+.admin-page-header div:has(> .order-badge-out) { position: relative; }
+.order-badge-in { animation: order-badge-fade var(--admin-dur-base) var(--admin-ease-out); }
+.order-badge-out {
+  display: inline-flex;
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+  animation: order-badge-fade var(--admin-dur-base) var(--admin-ease-out) reverse both;
+}
+.order-progress li::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--admin-good);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--admin-dur-slow) var(--admin-ease-out);
+}
+.order-progress li[data-done=true]::after { transform: scaleX(1); }
+.order-progress .order-marker {
+  background: var(--admin-blue);
+  height: 4px !important;
+  border-radius: 2px;
+  z-index: 1;
+}
+.order-swap { display: inline-flex; position: relative; }
+.order-swap > span { display: inline-flex; }
+.admin-next-step p .order-swap { display: block; }
+.admin-next-step p .order-swap > span { display: block; }
+.admin-next-step .admin-primary-action:is([data-feedback="done"],[data-feedback="busy"]) .admin-button-content { opacity: 1; }
+.admin-next-step .admin-primary-action:is([data-feedback="done"],[data-feedback="busy"]) .admin-button-progress { left: auto; }
+.admin-next-step .admin-primary-action:is([data-feedback="done"],[data-feedback="busy"]) .admin-button-progress > * { width: 16px; height: 16px; }
+.order-issue-list { position: relative; }
+@media (prefers-reduced-motion: reduce) {
+  .order-progress li::after { transform: none; opacity: 0; transition: opacity var(--admin-dur-quick); }
+  .order-progress li[data-done=true]::after { transform: none; opacity: 1; }
+  .order-progress .order-marker { transition: none; }
+  .order-note .admin-collapse { transition: opacity var(--admin-dur-quick); }
+}

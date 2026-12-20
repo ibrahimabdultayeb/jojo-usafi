@@ -76,6 +76,13 @@ export async function ContactView({ locale }: { locale: Locale }) {
 
         {/* Phones: the quickest ways to talk to us come first. Real contact details only. */}
         <div className="mt-6 grid gap-3 lg:hidden">
+          {/* Nothing configured yet: say so plainly, and lead with the route that works today. */}
+          {channels.length === 0 && (
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <h2 className="font-display text-lg font-bold text-slate-900">{t.contact.pendingTitle}</h2>
+              <p className="mt-1 text-sm leading-relaxed font-medium text-slate-700">{t.contact.pendingBody}</p>
+            </div>
+          )}
           {whatsapp && (
             <a href={whatsapp.action.href} target="_blank" rel="noopener noreferrer" className={`${actionCard} bg-[#25D366] text-white`}>
               <WhatsAppIcon className="h-6 w-6 shrink-0" />
@@ -94,7 +101,7 @@ export async function ContactView({ locale }: { locale: Locale }) {
               <span className="min-w-0 break-all">{t.contact.emailTitle} <span className="font-semibold">· {mail.action.label}</span></span>
             </a>
           )}
-          <Link href={localePath(locale, "/track-order")} className={`${actionCard} border-2 border-slate-900 bg-white text-slate-900`}>
+          <Link href={localePath(locale, "/track-order")} className={`${actionCard} ${channels.length === 0 ? "justify-center bg-slate-900 text-white" : "border-2 border-slate-900 bg-white text-slate-900"}`}>
             <Icon name="package" className="h-6 w-6 shrink-0" />
             {t.footer.trackOrder}
           </Link>

@@ -1,8 +1,10 @@
+import { Figure } from "./Figures";
+import Link from "next/link";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { coverage, journeyHref, rate, salesFor, type Traffic, type Coverage } from "@/lib/admin/journey";
 import type { OverviewRange } from "@/lib/admin/dashboard-range";
 import type { Role } from "@/lib/admin/permissions";
-import { formatTsh, formatPeriod } from "@/lib/admin/format";
+import { formatPeriod } from "@/lib/admin/format";
 import { DashboardCard, Retry } from "./DashboardCard";
 import css from "./journey.module.css";
 
@@ -46,27 +48,28 @@ export function JourneyTotals({ range, locale, report, role, retry, detail = fal
   const sales = salesFor(role,report.current);
   const previous = salesFor(role,report.previous);
   const base = detail ? "" : journeyHref(range,locale);
-  function tile(label: string, value: string, before: string, href: string, traffic = false, note?: string) {
+  function tile(label: string, value: React.ReactNode, before: React.ReactNode, href: string, traffic = false, note?: React.ReactNode) {
     const observed = !traffic || current.observed;
     return <DashboardCard title={label} className={css.tile}>
-      <a className={observed ? css.value : css.untracked} href={href}>
+      <Link prefetch={false} className={observed ? css.value : css.untracked} href={href}>
         {observed ? value : t[current.state]}
-      </a>
+      </Link>
       {observed && note && <span>{note}</span>}
       {range.compare && <small>{t.prior} · {traffic && !prior.observed ? t[prior.state]
-        : before + (traffic && prior.state === "partial" ? " · "+t.partial : "")}</small>}
+        : <>{before}{traffic && prior.state === "partial" ? " · "+t.partial : ""}</>}</small>}
     </DashboardCard>;
   }
   const orders = detail ? "#buyers" : "/admin/orders?by=completed&from="+range.start+"&to="+range.end;
-  const money = (n?: number | null) => n == null ? "—" : formatTsh(n);
-  const count = (n: number) => n.toLocaleString("en-TZ");
+  const money = (n?: number | null) => n == null ? "—" : <Figure value={n} kind="money"/>;
+  const count = (n: number) => <Figure value={n}/>;
+  const conversion = (n: number | null) => n == null ? rate(n) : <Figure value={n} kind="percent"/>;
   return <>
     {tile(t.completed,count(sales.completed),count(previous.completed),orders,attributed,t.completionBasis)}
     {"average" in sales && (sales.average === undefined ? <Retry href={retry} t={copy}/>
       : tile(t.average,money(sales.average),money(previous.average),orders,attributed,t.completionBasis))}
     {tile(t.sessions,count(report.current.sessions),count(report.previous.sessions),base+"#sources",true)}
-    {tile(t.conversion,rate(report.current.conversion),rate(report.previous.conversion),base+"#funnel",true,
-      t.converted+" · "+count(report.current.sessions_with_order))}
+    {tile(t.conversion,conversion(report.current.conversion),conversion(report.previous.conversion),base+"#funnel",true,
+      <Figure prefix={t.converted + " · "} value={report.current.sessions_with_order}/>)}
   </>;
 }
 

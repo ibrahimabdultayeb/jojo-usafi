@@ -8,7 +8,7 @@ import { useCart } from "@/lib/cart";
 import { useLocale } from "@/lib/i18n/client";
 import { stripLocale } from "@/lib/i18n/config";
 import { useWhatsAppLink } from "@/lib/ContactContext";
-import { BOTTOM_BAR_ATTR, claimBottomBar, currentBottomBar } from "./bottom-bar";
+import { claimBottomBar } from "./bottom-bar";
 
 export function MobileDock({ onSearch }: { onSearch: (button: HTMLButtonElement) => void }) {
   const { count, openCart } = useCart();
@@ -21,42 +21,60 @@ export function MobileDock({ onSearch }: { onSearch: (button: HTMLButtonElement)
     const root = document.documentElement;
     const phone = matchMedia("(max-width: 767.98px)");
     let release: (() => void) | undefined;
-    // A page bar can mount first, or restore a previous dock after a route change.
+    const mobile = matchMedia("(max-width: 1023.98px)");
+    let away = false;
+    let last = scrollY;
+    function syncCover() {
+      const covered = mobile.matches && !!document.querySelector(
+        'dialog[open], [role="dialog"][aria-modal="true"], .showroom-header-search[data-open]'
+      );
+      root.toggleAttribute("data-bottom-bar-covered", covered);
+    }
     function sync() {
-      const owner = currentBottomBar();
-      if (owner && owner !== "dock") return;
-      if (eligible && phone.matches) {
-        if (!owner) release = claimBottomBar("dock", 56);
-      } else if (owner === "dock") {
-        (release ?? claimBottomBar("dock", 56))();
+      const typing = document.activeElement?.matches("input, textarea, [contenteditable=true]");
+      const keyboard = visualViewport && innerHeight - visualViewport.height > 120;
+      const focused = document.activeElement?.closest('[data-qa="mobile-dock"]') && document.activeElement.matches(":focus-visible");
+      if (eligible && phone.matches && (!away || focused) && !typing && !keyboard) {
+        release ??= claimBottomBar("dock", 56);
+      } else {
+        release?.();
         release = undefined;
       }
     }
-    const observer = new MutationObserver(sync);
-    observer.observe(root, { attributes: true, attributeFilter: [BOTTOM_BAR_ATTR] });
-    phone.addEventListener("change", sync);
-    sync();
-
-    let last = scrollY;
     function scroll() {
       const y = Math.max(0, scrollY);
       if (Math.abs(y - last) < 6 && y > 56) return;
-      root.toggleAttribute("data-dock-away", phone.matches && y > 56 && y > last);
+      const next = phone.matches && y > 56 && y > last;
       last = y;
+      if (next === away) return;
+      away = next;
+      sync();
     }
-    function keyboard() {
-      root.toggleAttribute("data-dock-keyboard", !!visualViewport && innerHeight - visualViewport.height > 120);
+    const observer = new MutationObserver(syncCover);
+    function observe() {
+      observer.disconnect();
+      if (mobile.matches) observer.observe(document.body, {
+        subtree: true, childList: true, attributes: true, attributeFilter: ["open", "data-open"],
+      });
+      syncCover();
+      sync();
     }
-    keyboard();
-    visualViewport?.addEventListener("resize", keyboard);
+    observe();
+    mobile.addEventListener("change", observe);
+    phone.addEventListener("change", sync);
+    document.addEventListener("focusin", sync);
+    document.addEventListener("focusout", sync);
+    visualViewport?.addEventListener("resize", sync);
     window.addEventListener("scroll", scroll, { passive: true });
     return () => {
       observer.disconnect();
+      mobile.removeEventListener("change", observe);
       phone.removeEventListener("change", sync);
-      visualViewport?.removeEventListener("resize", keyboard);
+      document.removeEventListener("focusin", sync);
+      document.removeEventListener("focusout", sync);
+      visualViewport?.removeEventListener("resize", sync);
       window.removeEventListener("scroll", scroll);
-      root.removeAttribute("data-dock-away");
-      root.removeAttribute("data-dock-keyboard");
+      root.removeAttribute("data-bottom-bar-covered");
       release?.();
     };
   }, [eligible, here]);

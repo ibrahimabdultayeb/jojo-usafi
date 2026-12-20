@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ADMIN_DURATION_MS, ADMIN_EASE, seconds } from "./motion/tokens";
+import { shouldDismissSheet } from "./motion/feedback";
+import { FeedbackContext } from "./motion/copy";
+import "./motion/feedback-motion.css";
+import { useContext, useId, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal, useFormStatus } from "react-dom";
 import { Spinner } from "@/components/ui/Spinner";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -75,6 +80,7 @@ export function Badge({
 /* -------------------------------------------------------------- buttons */
 
 const BUTTONS = {
+  link: "admin-link-button",
   primary: "bg-slate-900 text-white hover:bg-brand-600",
   accent: "bg-brand-600 text-white hover:bg-brand-700",
   secondary: "border-2 border-slate-200 bg-white text-slate-900 hover:bg-slate-50",
@@ -82,7 +88,56 @@ const BUTTONS = {
   danger: "border-2 border-rose-200 bg-white text-rose-700 hover:bg-rose-50",
 } as const;
 
+type ButtonState = "idle" | "busy" | "done" | "failed";
+
+// A save can leave the form pristine (disabled) while its button still has focus.
+function useActionGuard(disabled?: boolean, busy?: boolean, action?: () => void) {
+  const [focused, setFocused] = useState(false);
+  const blocked = !!(busy || disabled);
+  return {
+    disabled: !!disabled && !focused && !busy,
+    "aria-disabled": blocked || undefined,
+    onFocus: () => setFocused(true),
+    onBlur: () => setFocused(false),
+    onClick(event: React.MouseEvent<HTMLButtonElement>) {
+      if (blocked) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      action?.();
+    },
+  };
+}
+
+function useFeedback(state: ButtonState = "idle") {
+  const [expired, setExpired] = useState(false);
+  useEffect(() => {
+    setExpired(false);
+    if (state !== "done" && state !== "failed") return;
+    const timer = setTimeout(() => setExpired(true), ADMIN_DURATION_MS.done);
+    return () => clearTimeout(timer);
+  }, [state]);
+  return expired && state !== "busy" ? "idle" : state;
+}
+
+function Feedback({ state }: { state: ButtonState }) {
+  const copy = useContext(FeedbackContext);
+  const result = state === "done" || state === "failed";
+  return <>
+    <AnimatePresence initial={false}>
+      {state !== "idle" && <motion.span key={state} aria-hidden="true" className="admin-button-progress"
+        initial={{ opacity: 0, scale: result ? 0.8 : 1 }} animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0 }} transition={{ duration: seconds(ADMIN_DURATION_MS.quick), ease: ADMIN_EASE.out }}>
+        {result ? <Icon name={state === "done" ? "check" : "close"} className="h-5 w-5"/> : <Spinner size="medium"/>}
+      </motion.span>}
+    </AnimatePresence>
+    <span className="sr-only" aria-live="polite">{result ? copy[state] : ""}</span>
+  </>;
+}
+
 interface ButtonProps {
+  ref?: React.Ref<HTMLButtonElement>;
   children: ReactNode;
   onClick?: () => void;
   variant?: keyof typeof BUTTONS;
@@ -90,12 +145,14 @@ interface ButtonProps {
   full?: boolean;
   disabled?: boolean;
   busy?: boolean;
+  state?: ButtonState;
   type?: "button" | "submit";
   className?: string;
   title?: string;
 }
 
 export function Button({
+  ref,
   children,
   onClick,
   variant = "primary",
@@ -103,25 +160,28 @@ export function Button({
   full,
   disabled,
   busy,
+  state,
   type = "button",
   className = "",
   title,
 }: ButtonProps) {
   const form = useFormStatus();
   busy = busy || (type === "submit" && form.pending);
+  busy = busy || state === "busy";
+  const labelId = useId();
+  const feedback = useFeedback(busy ? "busy" : state);
   return (
-    <button
+    <button ref={ref} aria-labelledby={labelId} data-feedback={feedback}
       type={type}
-      onClick={onClick}
-      disabled={disabled || busy}
+      {...useActionGuard(disabled, busy, onClick)}
       aria-busy={busy}
       title={title}
-      className={`admin-button admin-button-${variant} inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 font-display text-sm font-bold transition-colors disabled:pointer-events-none disabled:opacity-40 ${
+      className={variant === "link" ? "admin-link-button relative" : `admin-button admin-button-${variant} inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 font-display text-sm font-bold transition-colors disabled:pointer-events-none disabled:opacity-40 ${
         BUTTONS[variant]
       } ${full ? "w-full" : ""} ${className}`}
     >
-      <span className="admin-button-content">{icon && <Icon name={icon} className="h-4 w-4 shrink-0" />}{children}</span>
-      {busy && <span className="admin-button-progress"><Spinner size="medium" /></span>}
+      <span id={labelId} className="admin-button-content">{icon && <Icon name={icon} className="h-4 w-4 shrink-0" />}{children}</span>
+      <Feedback state={feedback}/>
     </button>
   );
 }
@@ -133,23 +193,27 @@ export function PrimaryAction({
   icon,
   disabled,
   busy,
+  state,
 }: {
   children: ReactNode;
   onClick?: () => void;
   icon?: IconName;
   disabled?: boolean;
   busy?: boolean;
+  state?: ButtonState;
 }) {
+  busy = busy || state === "busy";
+  const labelId = useId();
+  const feedback = useFeedback(busy ? "busy" : state);
   return (
-    <button
+    <button aria-labelledby={labelId} data-feedback={feedback}
       type="button"
-      onClick={onClick}
-      disabled={disabled || busy}
+      {...useActionGuard(disabled, busy, onClick)}
       aria-busy={busy}
       className="admin-primary-action flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 px-5 font-display text-base font-bold text-white shadow-sm transition-colors hover:bg-brand-700 disabled:pointer-events-none disabled:opacity-40"
     >
-      <span className="admin-button-content">{icon && <Icon name={icon} className="h-5 w-5" />}{children}</span>
-      {busy && <span className="admin-button-progress"><Spinner size="medium" /></span>}
+      <span id={labelId} className="admin-button-content">{icon && <Icon name={icon} className="h-5 w-5" />}{children}</span>
+      <Feedback state={feedback}/>
     </button>
   );
 }
@@ -208,22 +272,21 @@ export function Toggle({
       type="button"
       role="switch"
       aria-checked={checked}
-      disabled={disabled || busy}
+      {...useActionGuard(disabled, busy, () => onChange(!checked))}
       aria-busy={busy}
-      onClick={() => onChange(!checked)}
       className="flex min-h-14 w-full items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-4 text-left transition-colors hover:bg-slate-50 disabled:opacity-40"
     >
       <span className="min-w-0">
         <span className="block text-sm font-bold text-slate-900">{label}</span>
         {hint && <span className="block text-xs font-medium text-slate-500">{hint}</span>}
       </span>
-      <span className="admin-toggle-control">{busy ? <Spinner size="medium"/> : <span
-        className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${checked ? "bg-brand-600" : "bg-slate-300"}`}
+      <span className="admin-toggle-control relative">{busy && <span className="admin-button-progress"><Spinner size="medium"/></span>}<span
+        className={`relative h-7 w-12 ${busy ? "opacity-0" : ""} shrink-0 rounded-full transition-colors ${checked ? "bg-brand-600" : "bg-slate-300"}`}
       >
         <span
-          className={`admin-switch-thumb absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${checked ? "left-6" : "left-1"}`}
+          className={`admin-switch-thumb absolute left-1 top-1 h-5 w-5 rounded-full bg-white shadow`}
         />
-      </span>}</span>
+      </span></span>
     </button>
   );
 }
@@ -231,7 +294,7 @@ export function Toggle({
 /* ------------------------------------------------------------ overlays */
 
 /**
- * Bottom sheet on phones, centred dialog from `sm` up. Sits on z-60, the modal
+ * Bottom sheet on phones, centred dialog from 820px up. Sits on z-60, the modal
  * layer of the floating-layer contract in `globals.css`.
  */
 /** Keep a conditionally mounted form alive just long enough to finish its exit. */
@@ -239,7 +302,7 @@ export function useSheetPresence(open: boolean) {
   const [mounted, setMounted] = useState(open);
   useEffect(() => {
     if (open) { setMounted(true); return; }
-    const timer = setTimeout(() => setMounted(false), 180);
+    const timer = setTimeout(() => setMounted(false), ADMIN_DURATION_MS.exit);
     return () => clearTimeout(timer);
   }, [open]);
   return open || mounted;
@@ -266,24 +329,47 @@ export function Sheet({
   const [hasOpened, setHasOpened] = useState(open);
   useEffect(() => { if (open) setHasOpened(true); }, [open]);
   const dialog = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ id: number; start: number; time: number } | null>(null);
+  const [offset, setOffset] = useState(0);
+  const [dragging, setDragging] = useState(false);
+
+  function release(dismiss: boolean) {
+    drag.current = null;
+    setDragging(false);
+    if (!dismiss || busy) setOffset(0);
+    if (dismiss && !busy) { onClose(); }
+  }
+  useEffect(() => {
+    if (open) setOffset(0);
+    if (!busy && present) return;
+    drag.current = null;
+    setDragging(false);
+    setOffset(0);
+  }, [busy, present, open]);
   const close = useRef(onClose);
   const working = useRef(busy);
+  const controls = useRef<HTMLFieldSetElement>(null);
   const focusedControl = useRef<HTMLElement | null>(null);
   const wasBusy = useRef(false);
   useEffect(() => { close.current = onClose; working.current = busy; }, [onClose, busy]);
   useEffect(() => {
     if (!present) return;
-    // Disabling a focused submit button otherwise sends focus to the document.
-    if (busy) dialog.current?.focus({ preventScroll: true });
-    else if (wasBusy.current) focusedControl.current?.focus({ preventScroll: true });
+    // Keep the active action focusable. Lock other controls, including paste and touch input.
+    const locked = busy ? Array.from(controls.current?.querySelectorAll<HTMLElement>(
+      "input,select,textarea,button,a[href],[contenteditable]"
+    ) ?? []).filter(node => !node.inert && !(node === document.activeElement && node.matches("[data-feedback]"))) : [];
+    locked.forEach(node => { node.inert = true; });
+    if (busy && !dialog.current?.contains(document.activeElement)) dialog.current?.focus({ preventScroll: true });
+    else if (!busy && wasBusy.current && document.activeElement === dialog.current) focusedControl.current?.focus({ preventScroll: true });
     wasBusy.current = busy;
+    return () => locked.forEach(node => { node.inert = false; });
   }, [busy, present]);
   useEffect(() => {
     if (!present) return;
     const previous = document.body.style.overflow;
     const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = "hidden";
-    const focusable = () => Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]') ?? []).filter(el => el.getClientRects().length > 0);
+    const focusable = () => Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]') ?? []).filter(el => !el.closest("[inert]") && el.getClientRects().length > 0);
     (focusable()[0] ?? dialog.current)?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") { e.preventDefault(); if (!working.current) close.current(); }
@@ -305,7 +391,7 @@ export function Sheet({
   if ((!present && !(keepMounted && hasOpened)) || typeof document === "undefined") return null;
 
   return createPortal(
-    <div data-state={open ? "open" : "closing"} style={!present ? { display: "none" } : undefined} inert={!present || undefined} className="admin-workspace admin-dialog-overlay fixed inset-0 z-60 flex items-end justify-center sm:items-center">
+    <div data-state={open ? "open" : "closing"} style={!present ? { display: "none" } : undefined} inert={!present || undefined} className="admin-workspace admin-dialog-overlay fixed inset-0 z-60 flex items-end justify-center min-[820px]:items-center">
       <button
         type="button"
         aria-label="Close"
@@ -316,14 +402,34 @@ export function Sheet({
       />
       <div
         ref={dialog}
+        data-dragging={dragging || undefined}
+        style={{ translate: offset && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "0 " + offset + "px" : undefined }}
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label={title}
         aria-busy={busy || undefined}
         onFocusCapture={event => { if (event.target !== event.currentTarget) focusedControl.current = event.target as HTMLElement; }}
-        className="admin-dialog relative max-h-[90svh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:max-w-[520px] sm:rounded-3xl sm:pb-5"
+        className="admin-dialog relative max-h-[90svh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl min-[820px]:max-w-[520px] min-[820px]:rounded-3xl min-[820px]:pb-5"
       >
+        <div aria-hidden="true" className="admin-sheet-grip"
+          onPointerDown={event => {
+            if (busy || !open || !event.isPrimary || event.button !== 0) return;
+            event.currentTarget.setPointerCapture(event.pointerId);
+            drag.current = { id: event.pointerId, start: event.clientY, time: event.timeStamp };
+            setDragging(true);
+          }}
+          onPointerMove={event => {
+            if (drag.current?.id === event.pointerId) setOffset(Math.max(0, event.clientY - drag.current.start));
+          }}
+          onPointerUp={event => {
+            if (drag.current?.id !== event.pointerId) return;
+            const distance = event.clientY - drag.current.start;
+            const elapsed = Math.max(1, event.timeStamp - drag.current.time);
+            release(shouldDismissSheet(distance, elapsed, dialog.current?.offsetHeight ?? 0));
+          }}
+          onLostPointerCapture={() => { if (drag.current) release(false); }}
+          onPointerCancel={() => release(false)}/>
         <div className="mb-4 flex items-start justify-between gap-3">
           <h2 className="font-display text-lg font-bold text-slate-900">{title}</h2>
           <button
@@ -336,7 +442,12 @@ export function Sheet({
             <Icon name="close" className="h-5 w-5" />
           </button>
         </div>
-        <fieldset disabled={busy} className="min-w-0">{children}</fieldset>
+        <fieldset ref={controls} aria-disabled={busy || undefined} className="min-w-0"
+          onClickCapture={busy ? event => { event.preventDefault(); event.stopPropagation(); } : undefined}
+          onKeyDownCapture={busy ? event => {
+            if (event.key !== "Tab" && event.key !== "Escape") { event.preventDefault(); event.stopPropagation(); }
+          } : undefined}
+          onSubmitCapture={busy ? event => { event.preventDefault(); event.stopPropagation(); } : undefined}>{children}</fieldset>
         {error && <div className="mt-4"><AdminNotice>{error}</AdminNotice></div>}
       </div>
     </div>, document.body
@@ -370,10 +481,15 @@ export function SaveState({
   const { tone, icon, text } = map[state === "idle" ? "saved" : state];
   return (
     <span className="admin-save-state" role="status" aria-live="polite" data-state={state}>
-    {state !== "idle" && <Badge tone={tone}>
-      {state === "saving" ? <Spinner className="mr-1" /> : <Icon name={icon} className="mr-1 h-3 w-3" />}
-      {text}
-    </Badge>}
+      <AnimatePresence initial={false}>
+        {state !== "idle" && <motion.span key={state} className="admin-save-layer"
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          transition={{ duration: seconds(ADMIN_DURATION_MS.quick), ease: ADMIN_EASE.out }}>
+          <Badge tone={tone}>
+          {state === "saving" ? <Spinner className="mr-1" /> : <Icon name={icon} className="mr-1 h-3 w-3" />}
+          {text}
+        </Badge></motion.span>}
+      </AnimatePresence>
     </span>
   );
 }

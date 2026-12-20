@@ -1,12 +1,8 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode, type TransitionEvent } from "react";
 
-import { formatTsh } from "@/lib/admin/format";
-
-function display(value: number, money: boolean) {
-  return money ? formatTsh(value, "headline") : value.toLocaleString("en-TZ");
-}
+import { CountTo } from "../motion/CountTo";
 
 const FirstRange = createContext(true);
 
@@ -23,22 +19,20 @@ export function useFirstRange() {
 }
 
 export function MetricNumber({ value, money }: { value: number; money: boolean }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const enter = useFirstRange();
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !value || !enter || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const start = performance.now();
-    let frame: number;
-    function tick(now: number) {
-      const progress = Math.min(1, Math.max(0, (now - start) / 360));
-      el!.textContent = display(progress === 1 ? value : Math.round(value * (1 - (1 - progress) ** 3)), money);
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    }
-    frame = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(frame);
-    };
-  }, [value, money, enter]);
-  return <span ref={ref}>{display(value, money)}</span>;
+  return <CountTo value={value} money={money} />;
 }
+
+// The indicator rounds button bounds to device pixels. Hand the fill back
+// to the button at rest so fractional widths and corner radii remain exact.
+function glideState(event: TransitionEvent<HTMLElement>) {
+  const bar = event.target;
+  if (event.propertyName !== "transform" || !(bar instanceof HTMLElement) ||
+      !bar.classList.contains("admin-glide")) return;
+  bar.toggleAttribute("data-moving", event.type === "transitionrun");
+}
+
+export const glideEvents = {
+  onTransitionRun: glideState,
+  onTransitionEnd: glideState,
+  onTransitionCancel: glideState,
+};

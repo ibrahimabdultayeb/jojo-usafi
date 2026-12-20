@@ -229,10 +229,15 @@
   html:has(.jojo-storefront) {
     scroll-padding-top: calc(78px + env(safe-area-inset-top));
   }
+  html { --bottom-bar-h: 0px; }
+  html[data-bottom-bar-covered] :is([data-pdp-bar], [data-qa="mobile-dock"]) {
+    visibility: hidden;
+    pointer-events: none;
+  }
   html[data-bottom-bar] {
     scroll-padding-bottom: calc(var(--bottom-bar-h, 0px) + env(safe-area-inset-bottom));
   }
-  .jojo-storefront {
+  .jojo-storefront:not(:has(.showroom-footer)) {
     padding-bottom: calc(var(--bottom-bar-h, 0px) + env(safe-area-inset-bottom));
   }
   .jojo-storefront [data-qa="support-button"] { display: none; }
@@ -242,14 +247,7 @@
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     padding-bottom: env(safe-area-inset-bottom);
-    transition: transform 150ms ease-out;
   }
-  html[data-dock-away] [data-qa="mobile-dock"]:not(:has(:focus-visible)) {
-    transform: translateY(110%);
-    pointer-events: none;
-  }
-  html[data-dock-keyboard] [data-qa="mobile-dock"],
-  body:has(:is(input,textarea,[contenteditable=true]):focus) [data-qa="mobile-dock"] { visibility: hidden; }
   [data-qa="mobile-dock"] > * {
     position: relative;
     height: 56px;
@@ -333,6 +331,21 @@
     transform: translateY(0);
   }
 }
+/* Language switch in progress: the chosen language looks selected at once and keeps
+   its label; the language being left looks unselected (R2 polish, menu + language). */
+@media (width < 1024px) {
+  [data-language-switch] > button[data-switching] {
+    background: white;
+    color: #0f172a;
+    box-shadow: inset 0 0 0 2px #1d4ed8;
+  }
+  [data-language-switch] > button[data-leaving] { background: transparent; box-shadow: none; color: #475569; }
+  [data-language-switch] > button[data-switching] .pending-content[data-pending] > .pending-content-label { opacity: 1; }
+  [data-language-switch="menu"] > button[data-switching] .pending-content { display: inline-flex; gap: 8px; width: auto; }
+  [data-language-switch="menu"] > button[data-switching] .pending-content-indicator { position: static; }
+  [data-language-switch="bar"] > button[data-switching] .pending-content-indicator { display: none; }
+}
+
 @media (width < 1024px) and (prefers-reduced-motion: no-preference) {
   html:not([data-showroom-reduced]) .showroom-header-search:has(.mobile-results) {
     animation: nav-search-in 280ms cubic-bezier(.32,.72,0,1);

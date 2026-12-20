@@ -819,8 +819,18 @@
 .showroom-step-text { display: contents; }
 
 @media (max-width: 1023.98px) {
-  /* Single page-end reserve: NAV's `.jojo-storefront` padding-bottom (mobile-navigation.css, shared contract in components/layout/bottom-bar.ts). The footer adds none, so the dock height + safe area is reserved once. */
-  .showroom-footer { padding-bottom: 0; }
+  /* Keep the safe area and any active bar reserve on the dark surface. */
+  .jojo-storefront .showroom-footer {
+    padding-bottom: calc(var(--bottom-bar-h, 0px) + env(safe-area-inset-bottom));
+  }
+}
+
+/* A changing document height at the end of a scroll would look like
+   an upward gesture and immediately bring the dock back. */
+@media (max-width: 767.98px) {
+  .jojo-storefront:has([data-qa="mobile-dock"]) .showroom-footer {
+    padding-bottom: calc(max(56px, var(--bottom-bar-h, 0px)) + env(safe-area-inset-bottom));
+  }
 }
 
 @media (max-width: 639px) {

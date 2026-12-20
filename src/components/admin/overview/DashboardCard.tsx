@@ -1,3 +1,4 @@
+import { CardCover, Figure } from "./Figures";
 import type { ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import type { Dictionary } from "@/lib/i18n";
@@ -16,6 +17,7 @@ export function DashboardCard({ title, period, action, children, footer, classNa
   className?: string;
 }) {
   return <article className={`${styles.card} ${className}`}>
+    <CardCover/>
     <header>
       <div><h3>{title}</h3>{period && <p>{period}</p>}</div>
       {action}
@@ -39,7 +41,7 @@ export function ActionChip({ action, t, retry }: {
   if (value == null || !Number.isFinite(value)) return <Retry href={retry} t={t}/>;
   return <Link prefetch={false} className={styles.chip} href={"/admin/orders?stage=" + stage}
     data-tone={value === 0 ? "neutral" : tone} title={hint}>
-    <strong>{key === "collect" ? formatTsh(value) : value.toLocaleString("en-TZ")}</strong>
+    <strong><Figure value={value} kind={key === "collect" ? "money" : undefined}/></strong>
     {t.actions[key]}{hint && <span className="sr-only"> ({hint})</span>}
   </Link>;
 }
@@ -54,7 +56,7 @@ export function DeltaChip({ href, value, previous, money, t }: {
   const before = money ? formatTsh(previous) : previous.toLocaleString("en-TZ");
   const change = formatDelta(delta, t.noBase);
   return <Link href={href} prefetch={false} className={styles.delta} data-direction={direction} title={t.versus + " " + before}>
-    {delta === null ? "" : direction === "up" ? "▲ " : direction === "down" ? "▼ " : ""}{change}
+    {delta === null ? "" : direction === "up" ? "▲ " : direction === "down" ? "▼ " : ""}{delta == null ? change : <Figure kind="delta" value={delta}/>}
     <span className="sr-only"> {t.versus} {before}</span>
   </Link>;
 }

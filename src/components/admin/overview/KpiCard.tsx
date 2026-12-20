@@ -1,13 +1,14 @@
+import { Figure } from "./Figures";
 import { Suspense, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
-import { formatPercentValue, formatTsh } from "@/lib/admin/format";
+import { formatTsh } from "@/lib/admin/format";
 import type { DashboardDay, DashboardPeriod, DashboardSummary } from "@/lib/admin/dashboard";
 import { metricSeries, type CompletionCounts, type Metric } from "@/lib/admin/dashboard-metrics";
 import type { OverviewRange } from "@/lib/admin/dashboard-range";
-import { fill, getDictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, type Locale } from "@/lib/i18n";
 import { ActivityRibbon } from "../ActivityRibbon";
 import { DashboardCard, DeltaChip, Retry, type Copy } from "./DashboardCard";
-import { MetricNumber } from "./DashboardMotion";
+import { CountTo } from "../motion/CountTo";
 import styles from "./overview.module.css";
 
 export type Trends = {
@@ -34,18 +35,23 @@ const field = {
 } as const;
 const by = { revenue: "paid", profit: "completed", orders: "placed", average: "completed" };
 
+function labelled(template: string, token: string, value: ReactNode) {
+  const [before, after] = template.split(token);
+  return <span>{before}{value}{after}</span>;
+}
+
 function detail(metric: Metric, period: DashboardPeriod, t: Copy): ReactNode {
   switch (metric) {
     case "revenue":
-      return period.delivery_fees == null ? t.error : <>{t.fees} <b>{formatTsh(period.delivery_fees)}</b></>;
+      return period.delivery_fees == null ? t.error : <>{t.fees} <b><Figure kind="money" value={period.delivery_fees}/></b></>;
     case "profit":
       return <>
-        {period.margin_pct != null && <span>{t.margin} <b>{formatPercentValue(period.margin_pct)}%</b></span>}
+        {period.margin_pct != null && <span>{t.margin} <b><Figure kind="margin" value={period.margin_pct}/>%</b></span>}
         {period.cost_coverage_pct != null && period.cost_coverage_pct < 100 &&
-          <span className={styles.coverage}>{fill(t.coverage, { percent: formatPercentValue(period.cost_coverage_pct) })}</span>}
+          <span className={styles.coverage}>{labelled(t.coverage, "{percent}", <Figure kind="margin" value={period.cost_coverage_pct}/>)}</span>}
       </>;
     case "orders":
-      return fill(t.completed, { count: period.completed_orders.toLocaleString("en-TZ") });
+      return labelled(t.completed, "{count}", <Figure value={period.completed_orders}/>);
     case "average":
       return t.perOrder;
   }
@@ -71,7 +77,7 @@ export function KpiCard({ summary, ...props }: ChartProps & { summary: Dashboard
       : available ? <>
         <Link prefetch={false} className={styles.amount} href={href} title={exact} aria-label={t[metric] + " · " + exact}>
           {money && <small>TSh</small>}
-          <MetricNumber value={value} money={money}/>
+          <CountTo value={value} money={money}/>
         </Link>
         <Link prefetch={false} className={styles.detail}
           href={metric === "orders" ? `/admin/orders?by=completed&from=${range.start}&to=${range.end}` : href}>

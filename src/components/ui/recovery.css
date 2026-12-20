@@ -35,5 +35,9 @@
 .recovery :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 6px #1e5fd0; }
 @media (max-width: 900px) { .recovery-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .recovery-mark { min-height: 200px; } .recovery-mark i { width: 180px; height: 180px; } }
 @media (max-width: 600px) { .recovery-wrap { padding-inline: 20px; } .recovery-intro { grid-template-columns: minmax(0, 1fr); } .recovery-mark { display: none; } .recovery-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .recovery-tile { padding: 16px; } .recovery-tile:last-child { grid-column: 1 / -1; grid-template-rows: auto auto; } .recovery-tile:last-child img { grid-column: 2; grid-row: 1 / 3; height: 90px; } .recovery-tile:last-child .recovery-tile-label { grid-column: 1; } }
+/* Phones and tablets: the text-only Contact link sits apart from the two recovery buttons. */
+@media (max-width: 1023.98px) { .recovery-contact { display: flex; width: 100%; max-width: 420px; margin-top: 24px; padding-top: 14px; border-top: 1px solid rgb(129 152 185 / .45); } }
+/* Phones: full-width recovery buttons, primary first. */
+@media (max-width: 767.98px) { .recovery-actions { flex-direction: column; } .recovery-primary, .recovery-secondary { width: 100%; min-height: 52px; font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .recovery-tile { transition: none; } .recovery-tile:hover { transform: none; } }
 :root[data-showroom-reduced] .recovery-tile { transition: none; transform: none; }
