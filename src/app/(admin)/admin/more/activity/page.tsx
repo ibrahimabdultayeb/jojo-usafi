@@ -7,19 +7,25 @@ import { getRecentActivity, getRecentStockActivity } from "@/lib/admin/orders";
 import { currentStaff } from "@/lib/admin/authorize";
 import { can } from "@/lib/admin/permissions";
 import { whenExactly } from "@/lib/admin/format";
-export const metadata={title:"Activity Log"};
+import { adminLocale } from "@/lib/admin/locale";
+import { fill, getDictionary } from "@/lib/i18n";
+export async function generateMetadata(){
+ return {title:getDictionary(await adminLocale()).admin.activity.title};
+}
 export default async function ActivityPage(){
- const staff=await currentStaff();
- const [orders,stock,audit]=await Promise.all([getRecentActivity(50),staff&&can(staff.role,"products.view")?getRecentStockActivity(50):[],getRecentAuditActivity()]);
- const rows=[...audit.map(e=>({...e,group:"audit",key:`audit-${e.id}`})),...orders.map(e=>({...e,changes:null,group:"orders",key:`order-${e.at}-${e.text}`})),...stock.map(e=>({changes:null,group:"inventory",key:e.id,at:e.at,text:`${e.name} · ${e.reason} · ${e.delta>0?"+":""}${e.delta} on hand, ${e.reservedDelta>0?"+":""}${e.reservedDelta} reserved`,by:e.by,href:`/admin/products/${encodeURIComponent(e.sku)}`}))].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,50);
- return <AdminPage title="Activity Log" subtitle="The latest 50 recorded events visible to your role.">{rows.length?<RecordList mode="activity" entries={rows.map(e => ({
+ const [staff,locale]=await Promise.all([currentStaff(),adminLocale()]);
+ const t=getDictionary(locale).admin.activity;
+ const signed=(n:number)=>`${n>0?"+":""}${n}`;
+ const [orders,stock,audit]=await Promise.all([getRecentActivity(50,locale),staff&&can(staff.role,"products.view")?getRecentStockActivity(50):[],getRecentAuditActivity(locale)]);
+ const rows=[...audit.map(e=>({...e,group:"audit",key:`audit-${e.id}`})),...orders.map(e=>({...e,changes:null,group:"orders",key:`order-${e.at}-${e.text}`})),...stock.map(e=>({changes:null,group:"inventory",key:e.id,at:e.at,text:fill(t.stock,{name:e.name,reason:e.reason,delta:signed(e.delta),reserved:signed(e.reservedDelta)}),by:e.by,href:`/admin/products/${encodeURIComponent(e.sku)}`}))].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,50);
+ return <AdminPage title={t.title} subtitle={t.subtitle}>{rows.length?<RecordList mode="activity" entries={rows.map(e => ({
    id:e.key, group:e.group, at:e.at, actor:e.by, text:e.text + " " + e.by,
    row: (
      <>
        {e.changes ? (
          <details>
            <summary className="cursor-pointer py-2"><strong>{e.text}</strong></summary>
-           {e.href && <Link href={e.href} className="underline">Open product</Link>}
+           {e.href && <Link href={e.href} className="underline">{t.openProduct}</Link>}
            {e.changes.length ? (
              <dl className="my-2 space-y-2">
                {e.changes.map(change => (
@@ -29,11 +35,11 @@ export default async function ActivityPage(){
                  </div>
                ))}
              </dl>
-           ) : <p>Details were not recorded for this older entry</p>}
+           ) : <p>{t.noDetails}</p>}
          </details>
        ) : e.href ? <Link href={e.href}><strong>{e.text}</strong></Link> : <strong>{e.text}</strong>}
-       <p>{e.by} · {whenExactly(e.at)}</p>
+       <p>{e.by} · {whenExactly(e.at, locale)}</p>
      </>
    ),
- }))}/>:<EmptyState icon="clock" title="No activity yet" body="Order updates and stock movements will appear here as your team works."/>}</AdminPage>;
+ }))}/>:<EmptyState icon="clock" title={t.emptyTitle} body={t.emptyBody}/>}</AdminPage>;
 }

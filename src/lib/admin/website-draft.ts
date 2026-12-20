@@ -87,6 +87,13 @@ export function columnLabel(column: string): string {
   return [...TEXT_KEYS, ...FLAG_KEYS].find((key) => key[1] === column)?.[2] ?? column;
 }
 
+/** The stored columns whose draft value differs from live (the screen names them in its own language). */
+export function changedColumns(live: WebsiteContent, draft: WebsiteContent): string[] {
+  const a = contentToDraft(live);
+  const b = contentToDraft(draft);
+  return [...TEXT_KEYS, ...FLAG_KEYS].map((key) => key[1] as string).filter((column) => a[column] !== b[column]);
+}
+
 /** Plain-English names of the fields whose draft value differs from live. */
 export function changedFieldLabels(live: WebsiteContent, draft: WebsiteContent): string[] {
   const a = contentToDraft(live);

@@ -4,26 +4,29 @@ import { getServerSupabase } from "@/lib/supabase/server";
 import type { Json } from "@/lib/supabase/types";
 import { allRows } from "./pagination";
 import { formatTsh } from "./format";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
-function display(field: string, value: Json | undefined) {
-  if (value == null || value === "") return "Not set";
-  if (typeof value === "boolean") return value ? "Yes" : "No";
+function display(field: string, value: Json | undefined, locale: Locale = "en") {
+  const t = getDictionary(locale).admin.activity;
+  if (value == null || value === "") return t.notSet;
+  if (typeof value === "boolean") return value ? t.yes : t.no;
   if (typeof value === "number" && field.endsWith("_tzs")) return formatTsh(value);
   return String(value);
 }
 
-export function auditChanges(fields: string[] | null, before: Json, after: Json) {
+/** Field names are the database's own words and stay as recorded; the values follow the admin's language. */
+export function auditChanges(fields: string[] | null, before: Json, after: Json, locale: Locale = "en") {
   if (!fields || !before || !after || typeof before !== "object" || typeof after !== "object"
     || Array.isArray(before) || Array.isArray(after)) return [];
   return fields.filter(key => Object.hasOwn(before, key) && Object.hasOwn(after, key))
     .map(key => ({
       label: key.replace(/_tzs$/, "").replaceAll("_", " ").replace(/^./, c => c.toUpperCase()),
-      from: display(key, before[key]),
-      to: display(key, after[key]),
+      from: display(key, before[key], locale),
+      to: display(key, after[key], locale),
     }));
 }
 
-export async function getRecentAuditActivity() {
+export async function getRecentAuditActivity(locale: Locale = "en") {
   const auth = await authorize("products.view");
   if (!auth.ok) return [];
   const db = await getServerSupabase();
@@ -50,10 +53,10 @@ export async function getRecentAuditActivity() {
     return {
       id: row.id, at: row.occurred_at,
       text: row.action.replaceAll(".", " ").replaceAll("_", " ") + (subject ? " — " + subject : ""),
-      by: row.actor_label ?? "Recorded staff/system action",
+      by: row.actor_label ?? getDictionary(locale).admin.activity.systemActor,
       href: key && ["products", "product_media"].includes(row.entity_table)
         ? "/admin/products/" + encodeURIComponent(key) : undefined,
-      changes: auditChanges(row.changed_fields, row.before_data, row.after_data),
+      changes: auditChanges(row.changed_fields, row.before_data, row.after_data, locale),
     };
   });
 }

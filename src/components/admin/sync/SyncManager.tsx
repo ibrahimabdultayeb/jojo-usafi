@@ -16,6 +16,8 @@ import { whenExactly } from "@/lib/admin/format";
 import { can, type Role } from "@/lib/admin/permissions";
 import { runSyncAction, resolveConflictAction, type SyncActionResult } from "@/lib/sheets/actions";
 import type { OpenConflict, SyncOverview } from "@/lib/sheets/status";
+import { useAdminCopy, useAdminLocale } from "@/components/admin/AdminLocale";
+import { fill } from "@/lib/i18n";
 
 /**
  * Catalogue Sync.
@@ -45,11 +47,16 @@ export function SyncManager({
   const inFlight = useRef(false);
   const [workingKey, setWorkingKey] = useState("");
   const [result, setResult] = useState<SyncActionResult | null>(null);
+  const dict = useAdminCopy();
+  const t = dict.admin.sync;
+  const locale = useAdminLocale();
   // Read here rather than at the point of use: hooks cannot be called inside a
   // conditional, and the value is needed by one tile.
   const lastRunWhen = useShortWhen(overview.lastRun?.at);
 
   const lastCheckWhen = useShortWhen(overview.lastCheck?.at);
+  const outcomeWord = (status: string) => status === "applied" ? t.finished : status === "failed" ? t.notFinished
+    : status === "in_progress" ? t.running : t.waitingRun;
   const maySync = can(role, "catalogue.sync");
   const { toast } = useAdminToast();
   const copy = G2_COPY[sw ? "sw" : "en"];
@@ -64,7 +71,7 @@ export function SyncManager({
     setResult(null);
     startTransition(async () => {
       let outcome: SyncActionResult;
-      try { outcome = await operation(); } catch { outcome = {ok:false,headline:"Could not complete the request. Check your connection and try again.",detail:[]}; }
+      try { outcome = await operation(); } catch { outcome = {ok:false,headline:t.offline,detail:[]}; }
       inFlight.current = false;
       setResult(outcome);
       // Same sentence as the result card, so the outcome is announced even if the card is offscreen.
@@ -82,44 +89,43 @@ export function SyncManager({
             <p className="text-sm font-bold text-slate-900">Google Sheet</p>
             <p className="mt-0.5 text-sm font-medium text-slate-500">
               {overview.connected
-                ? `Configured · sheet ${overview.spreadsheetHint}`
-                : "Not connected yet."}
+                ? fill(t.configured, { hint: overview.spreadsheetHint ?? "" })
+                : t.notConnectedYet}
             </p>
           </div>
           <Badge tone={overview.connected ? "good" : "warn"}>
-            {overview.connected ? "Configured" : "Not connected"}
+            {overview.connected ? t.configuredBadge : dict.adminOverview.operations.offline}
           </Badge>
         </div>
 
         {!overview.connected && (
           <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs font-semibold text-amber-900">
-            Jojo Usafi is waiting for the Google settings before it can read the sheet. Nothing is
-            broken — the shop, the orders and the product screens all work exactly as they do now.
+            {t.waiting}
           </p>
         )}
       </Card>
 
       {/* The figures */}
-      <SectionTitle>Where things stand</SectionTitle>
+      <SectionTitle>{t.stand}</SectionTitle>
       <div className="mb-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        <CountTile label="Products" value={overview.productCount} sub="In Jojo Usafi" />
-        <StatTile label="Last sync" value={lastRunWhen}
-          sub={overview.lastRun ? outcomeWord(overview.lastRun.status) : "Not run yet"} />
-        <CountTile label="Need a decision" value={overview.openConflicts} sub="Sheet and shop disagree" />
-        <CountTile label="Sync issues" value={overview.recentIssues} sub="Rows to fix" />
+        <CountTile label={dict.journey.products} value={overview.productCount} sub={t.inShop} />
+        <StatTile label={t.lastSync} value={lastRunWhen}
+          sub={overview.lastRun ? outcomeWord(overview.lastRun.status) : t.notRun} />
+        <CountTile label={t.decision} value={overview.openConflicts} sub={t.disagree} />
+        <CountTile label={t.issues} value={overview.recentIssues} sub={t.rowsToFix} />
       </div>
 
       <Card className="mb-5 p-4">
-        <p>Last check · {lastCheckWhen}</p>
+        <p>{fill(t.lastCheck, { when: lastCheckWhen })}</p>
         {overview.lastCheck && <p>{overview.lastCheck.status === "failed"
-          ? "Check failed. " + (overview.lastCheck.error ?? "") + " Nothing was changed."
-          : overview.lastCheck.status === "applied" ? "Check finished. Nothing was changed."
+          ? fill(t.checkFailed, { error: overview.lastCheck.error ?? "" })
+          : overview.lastCheck.status === "applied" ? t.checkDone
           : outcomeWord(overview.lastCheck.status)}</p>}
-        <p>Last successful sync · {overview.lastSuccess ? whenExactly(overview.lastSuccess) : "None recorded"}</p>
+        <p>{fill(t.lastSuccess, { when: overview.lastSuccess ? whenExactly(overview.lastSuccess, locale) : t.noneRecorded })}</p>
       </Card>
       {overview.lastRun?.error && (
         <div className="mb-5"><AdminNotice>
-          <p className="font-bold">Last attempted catalogue update failed · {lastRunWhen}</p>
+          <p className="font-bold">{fill(t.lastFailed, { when: lastRunWhen })}</p>
           <p className="mt-1">{overview.lastRun.error}</p>
         </AdminNotice></div>
       )}
@@ -128,16 +134,16 @@ export function SyncManager({
       {maySync ? (
         <div className="mb-5 space-y-2.5">
           <PrimaryAction busy={pending && workingKey === "sync"} icon="sparkle" onClick={() => run(() => runSyncAction(false), "sync")} disabled={pending}>
-            Sync now
+            {t.syncNow}
           </PrimaryAction>
           <Button busy={pending && workingKey === "check"} variant="secondary" full disabled={pending} onClick={() => run(() => runSyncAction(true), "check")}>
-            Check first, change nothing
+            {t.checkFirst}
           </Button>
         </div>
       ) : (
         <Card className="mb-5 p-4">
           <p className="text-sm font-medium text-slate-500">
-            Catalogue syncing is looked after by the Owner and Managers.
+            {t.ownersOnly}
           </p>
         </Card>
       )}
@@ -172,10 +178,9 @@ export function SyncManager({
       {/* Conflicts */}
       {conflicts.length > 0 && (
         <>
-          <SectionTitle>Needs a decision</SectionTitle>
+          <SectionTitle>{t.needsDecision}</SectionTitle>
           <p className="mb-3 text-sm font-medium text-slate-500">
-            The Google Sheet and Jojo Usafi were both changed, so neither was applied. Choose which
-            one is right.
+            {t.conflictBody}
           </p>
           {/* A resolved conflict folds away; the rest slide up. */}
           <AnimatedList as="ul" className="mb-5 grid gap-2.5" items={conflicts} getKey={conflict => conflict.id} exit reorder>
@@ -206,7 +211,7 @@ export function SyncManager({
                   </div>
 
                   <p className="mt-2 text-[11px] font-medium text-slate-400">
-                    Noticed {whenExactly(conflict.detectedAt)}
+                    {fill(t.noticed, { when: whenExactly(conflict.detectedAt, locale) })}
                   </p>
                 </Card>
             )}
@@ -216,8 +221,7 @@ export function SyncManager({
 
       <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
         <Icon name="shield" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
-        Stock is never taken from the sheet. What is on the shelf comes from deliveries, stock
-        counts and orders, and the sheet is shown the current figure rather than asked for one.
+        {t.stockNote}
       </p>
     </>
   );
@@ -256,6 +260,7 @@ function ConflictChoice({
   busy: boolean;
   onChoose: () => void;
 }) {
+  const useThis = useAdminCopy().admin.sync.useThis;
   return (
     <button
       type="button"
@@ -267,7 +272,7 @@ function ConflictChoice({
       <span className="admin-conflict-content flex flex-col items-start gap-1">
         <span className="text-sm font-bold tracking-wide text-slate-400 uppercase">{who}</span>
         <span className="font-display text-base font-bold text-slate-900">{value}</span>
-        <span className="text-sm font-semibold text-brand-700">Use this one</span>
+        <span className="text-sm font-semibold text-brand-700">{useThis}</span>
       </span>
       {busy && <span className="admin-button-progress"><Spinner size="medium"/></span>}
     </button>
@@ -296,27 +301,23 @@ function ConflictChoice({
  */
 function useShortWhen(iso: string | null | undefined): string {
   const [local, setLocal] = useState<string | null>(null);
+  const locale = useAdminLocale();
+  const common = useAdminCopy().admin.common;
 
   useEffect(() => {
     if (!iso) return setLocal(null);
     const then = new Date(iso);
-    if (Number.isNaN(then.getTime())) return setLocal("Unknown");
+    if (Number.isNaN(then.getTime())) return setLocal(common.unknown);
 
     const sameDay = new Date().toDateString() === then.toDateString();
+    const tag = locale === "sw" ? "sw-TZ" : "en-GB";
     setLocal(
       sameDay
-        ? then.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })
-        : then.toLocaleDateString("en-GB", { day: "numeric", month: "short" }),
+        ? then.toLocaleTimeString(tag, { hour: "2-digit", minute: "2-digit" })
+        : then.toLocaleDateString(tag, { day: "numeric", month: "short" }),
     );
-  }, [iso]);
+  }, [iso, locale, common]);
 
-  if (!iso) return "Never";
+  if (!iso) return common.never;
   return local ?? "—";
-}
-
-function outcomeWord(status: string): string {
-  if (status === "applied") return "Finished";
-  if (status === "failed") return "Did not finish";
-  if (status === "in_progress") return "Running";
-  return "Waiting";
 }

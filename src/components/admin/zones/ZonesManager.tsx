@@ -16,6 +16,8 @@ import { can, type Role } from "@/lib/admin/permissions";
 import { saveZoneAction, type ZonePatch } from "@/lib/admin/actions";
 import type { AdminZoneRow } from "@/lib/admin/orders";
 import { DEFAULT_ZONE_FEE } from "@/lib/admin/model";
+import { useAdminCopy, useAdminLocale } from "@/components/admin/AdminLocale";
+import { fill } from "@/lib/i18n";
 
 /**
  * Delivery zones.
@@ -55,6 +57,9 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
   const [problem, setProblem] = useState<string | null>(null);
   const { toast } = useAdminToast();
   const copy = useG2Copy();
+  const dict = useAdminCopy();
+  const t = dict.admin.zones;
+  const locale = useAdminLocale();
   const [flashed, flash] = useFlash();
   // The saved row glows once the refreshed list arrives (a new zone only has an id by then).
   const glowNext = useRef<{ id: string | null; name: string; known: Set<string> } | null>(null);
@@ -94,7 +99,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
       let result;
       try { result = await saveZoneAction(draft.id, patch, draft.updatedAt, activating); } catch {
         setSave("failed");
-        setProblem("Could not save the change. Check your connection and try again.");
+        setProblem(dict.adminProduct.saveFailed);
         return;
       } finally {
         inFlight.current = false;
@@ -131,14 +136,14 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
         <SaveState state={save} />
         {mayEdit && (
           <Button variant="accent" icon="plus" disabled={pending} onClick={() => edit(newZone())}>
-            Add a zone
+            {t.add}
           </Button>
         )}
       </div>
 
       <NoticeSlot message={!editorOpen ? problem : null} gap="pb-3"/>
 
-      {!zones.length && <AdminState icon="mapPin" title="No delivery zones yet" body="Add the areas you deliver to and set a delivery fee for each one." action={mayEdit ? <Button onClick={() => edit(newZone())}>Add a zone</Button> : undefined}/>}
+      {!zones.length && <AdminState icon="mapPin" title={t.emptyTitle} body={t.emptyBody} action={mayEdit ? <Button onClick={() => edit(newZone())}>{t.add}</Button> : undefined}/>}
       {/* Keyed rows: new zones enter, removed ones fold away, a changed position glides. */}
       <AnimatedList as="ul" className="grid gap-2.5" items={zones} getKey={zone => zone.id} exit reorder
         rowClassName={zone => flashed.has(zone.id) ? "g2-flash-row" : ""}>
@@ -147,21 +152,22 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="font-display text-base font-bold text-slate-900">
-                    {zone.name || "Untitled zone"}
+                    {zone.name || t.untitled}
                   </p>
                   <p className="mt-1 flex flex-wrap items-center gap-1.5">
                     {/* Keyed by state so a change cross-fades instead of swapping. */}
                     {zone.freeDelivery ? (
-                      <Badge key="free" className="g2-fade" tone="good">Free delivery</Badge>
+                      <Badge key="free" className="g2-fade" tone="good">{t.free}</Badge>
                     ) : (
                       <Badge key={"fee" + zone.feeTzs} className="g2-fade" tone="neutral">{formatTsh(zone.feeTzs)}</Badge>
                     )}
-                    {zone.active ? <Badge key="on" className="g2-fade" tone="info">Active</Badge>
-                      : <Badge key="off" className="g2-fade" tone="warn">Switched off</Badge>}
+                    {zone.active ? <Badge key="on" className="g2-fade" tone="info">{t.active}</Badge>
+                      : <Badge key="off" className="g2-fade" tone="warn">{t.off}</Badge>}
                     {/* Placeholder areas are marked, never quietly passed off as real. */}
-                    {zone.isDevelopmentFixture && <Badge tone="warn">Example area — replace</Badge>}
-                    <span className="text-xs font-medium text-slate-400">Shows {index + 1}
-                      {index + 1 === 1 ? "st" : index + 1 === 2 ? "nd" : index + 1 === 3 ? "rd" : "th"}
+                    {zone.isDevelopmentFixture && <Badge tone="warn">{t.example}</Badge>}
+                    <span className="text-xs font-medium text-slate-400">{fill(t.shows, { position: locale === "en"
+                      ? `${index + 1}${index + 1 === 1 ? "st" : index + 1 === 2 ? "nd" : index + 1 === 3 ? "rd" : "th"}`
+                      : String(index + 1) })}
                     </span>
                   </p>
                 </div>
@@ -169,11 +175,11 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
                   <div className="flex flex-wrap gap-2">
                     {!zone.active && (
                       <Button variant="accent" disabled={pending} onClick={() => edit(toDraft(zone), true)}>
-                        Activate
+                        {t.activate}
                       </Button>
                     )}
                     <Button variant="secondary" disabled={pending} onClick={() => edit(toDraft(zone))}>
-                      Edit
+                      {t.edit}
                     </Button>
                   </div>
                 )}
@@ -184,20 +190,19 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
 
       <p className="mt-4 flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
         <Icon name="truck" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
-        Customers pick their area at checkout and pay the fee shown here. Switching a zone off
-        removes it from checkout but never changes orders already placed.
+        {t.note}
       </p>
 
       {editorPresent && editing && activating && (
-        <Sheet open={editorOpen} busy={pending} error={problem} onClose={() => setEditorOpen(false)} title="Activate delivery zone?">
+        <Sheet open={editorOpen} busy={pending} error={problem} onClose={() => setEditorOpen(false)} title={t.activateTitle}>
           <div className="space-y-4">
             <p className="font-bold [overflow-wrap:anywhere]">{editing.name}</p>
-            <p>{editing.freeDelivery ? "Free delivery" : formatTsh(editing.feeTzs)}</p>
-            <p>Customers will be able to choose this area at checkout with the delivery fee shown above.</p>
+            <p>{editing.freeDelivery ? t.free : formatTsh(editing.feeTzs)}</p>
+            <p>{t.activateBody}</p>
             <div className="grid gap-2 sm:grid-cols-2">
-              <Button variant="secondary" disabled={pending} onClick={() => setEditorOpen(false)}>Keep inactive</Button>
+              <Button variant="secondary" disabled={pending} onClick={() => setEditorOpen(false)}>{t.keepInactive}</Button>
               <Button variant="accent" busy={pending} disabled={pending} state={save === "failed" ? "failed" : "idle"}
-                onClick={() => upsert({ ...editing, active: true })}>Activate</Button>
+                onClick={() => upsert({ ...editing, active: true })}>{t.activate}</Button>
             </div>
           </div>
         </Sheet>
@@ -226,46 +231,43 @@ function ZoneEditor({
   onCancel: () => void;
   onSave: (zone: ZoneDraft) => void;
 }) {
+  const dict = useAdminCopy();
+  const t = dict.admin.zones;
   const [draft, setDraft] = useState(zone);
   const [feeInput, setFeeInput] = useState(String(zone.feeTzs));
   const [priorityInput, setPriorityInput] = useState(String(zone.sortPriority));
   const fee = parseMoneyInput(feeInput);
   const priorityValid = /^\d+$/.test(priorityInput.trim()) && Number(priorityInput) <= 2_147_483_647;
   const invalidFee = !draft.freeDelivery && !fee.ok;
-  const fieldProblem = invalidFee && !fee.ok ? fee.reason : !priorityValid ? "List position must be a whole number, starting at 0." : null;
+  const fieldProblem = invalidFee && !fee.ok ? fee.reason : !priorityValid ? dict.admin.messages.zonePosition : null;
   const isNew = zone.id === null;
   // Keep the last message while the slot closes.
   const [shownProblem, setShownProblem] = useState(fieldProblem);
   if (fieldProblem && fieldProblem !== shownProblem) setShownProblem(fieldProblem);
 
   return (
-    <Sheet open={open} busy={pending} error={problem} onClose={onCancel} title={isNew ? "Add a delivery zone" : `Edit ${zone.name}`}>
+    <Sheet open={open} busy={pending} error={problem} onClose={onCancel} title={isNew ? t.addTitle : fill(t.editTitle, { name: zone.name })}>
       <div className="space-y-4">
         {draft.isDevelopmentFixture && (
           <p className="rounded-xl bg-amber-50 p-3 text-xs font-bold text-amber-900">
-            This is an example area added during development. Rename it to a real one, or switch it
-            off before the shop opens.
+            {t.fixture}
           </p>
         )}
 
-        <Field label="Area name" hint="What customers will see at checkout.">
+        <Field label={t.areaName} hint={t.areaNameHint}>
           <input
             disabled={pending}
             maxLength={60}
             value={draft.name}
             onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-            placeholder="e.g. Mikocheni"
+            placeholder={t.areaPlaceholder}
             className={inputClass}
           />
         </Field>
 
         <Field
-          label="Delivery fee"
-          hint={
-            draft.freeDelivery
-              ? "Free delivery is on, so nothing is charged for this area."
-              : `New zones start at ${formatTsh(DEFAULT_ZONE_FEE)}.`
-          }
+          label={t.fee}
+          hint={draft.freeDelivery ? t.feeFree : fill(t.feeStart, { fee: formatTsh(DEFAULT_ZONE_FEE) })}
         >
           <div className="relative">
             <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-sm font-bold text-slate-400">
@@ -277,29 +279,29 @@ function ZoneEditor({
               disabled={draft.freeDelivery || pending}
               aria-invalid={invalidFee}
               inputMode="numeric"
-              placeholder={draft.freeDelivery ? "No charge" : undefined}
+              placeholder={draft.freeDelivery ? t.noCharge : undefined}
               className={`${inputClass} pl-12 tabular-nums`}
             />
           </div>
         </Field>
 
         <Toggle
-          label="Free delivery"
+          label={t.free}
           disabled={pending}
-          hint="Customers in this area pay nothing for delivery."
+          hint={t.freeHint}
           checked={draft.freeDelivery}
           onChange={(v) => setDraft({ ...draft, freeDelivery: v })}
         />
 
         {zone.active ? <Toggle
-          label="Active"
+          label={t.active}
           disabled={pending}
-          hint={draft.active ? "Customers can choose this area." : "Hidden from checkout."}
+          hint={draft.active ? t.activeOn : t.activeOff}
           checked={draft.active}
           onChange={(v) => setDraft({ ...draft, active: v })}
-        /> : <p>Hidden from checkout. Save the zone, review its fee, then choose Activate.</p>}
+        /> : <p>{t.hiddenNew}</p>}
 
-        <Field label="Where it appears in the list" hint="1 shows first.">
+        <Field label={t.position} hint={t.positionHint}>
           <input
             value={priorityInput}
             onChange={(e) => setPriorityInput(e.target.value)}
@@ -319,7 +321,7 @@ function ZoneEditor({
 
         <div className="grid gap-2 sm:grid-cols-2">
           <Button variant="secondary" disabled={pending} onClick={onCancel} full>
-            Cancel
+            {dict.admin.common.cancel}
           </Button>
           <Button busy={pending} state={failed ? "failed" : "idle"}
             variant="accent"
@@ -327,7 +329,7 @@ function ZoneEditor({
             disabled={draft.name.trim().length < 2 || !!fieldProblem || pending}
             full
           >
-            {isNew ? "Save inactive zone" : "Save changes"}
+            {isNew ? t.saveInactive : t.saveChanges}
           </Button>
         </div>
       </div>

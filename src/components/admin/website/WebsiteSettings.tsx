@@ -9,8 +9,10 @@ import { Badge, Button, Card, Field, SaveState, SectionTitle, Sheet, Toggle, inp
 import { Icon } from "@/components/ui/Icon";
 import { can, type Role } from "@/lib/admin/permissions";
 import { discardWebsiteDraftAction, publishWebsiteAction, saveWebsiteDraftAction } from "@/lib/admin/website-actions";
-import { changedFieldLabels, contentToDraft } from "@/lib/admin/website-draft";
+import { changedColumns, columnLabel, contentToDraft } from "@/lib/admin/website-draft";
 import type { WebsiteContent } from "@/lib/admin/settings";
+import { useAdminCopy } from "@/components/admin/AdminLocale";
+import { fill } from "@/lib/i18n";
 
 /**
  * The words on the homepage, and which parts of it appear — as a DRAFT.
@@ -54,6 +56,8 @@ const Pair = ({
   onEn,
   onSw,
   long,
+  english,
+  emptySw,
 }: {
   disabled: boolean;
   onSave: () => void;
@@ -64,9 +68,12 @@ const Pair = ({
   onEn: (value: string) => void;
   onSw: (value: string) => void;
   long?: boolean;
+  /** "English" in the admin's language, and the hint for an empty Kiswahili box. */
+  english: string;
+  emptySw: string;
 }) => (
   <div className="grid gap-3 sm:grid-cols-2">
-    <Field label={`${label} — English`} hint={hint}>
+    <Field label={`${label} — ${english}`} hint={hint}>
       {long ? (
         <textarea
           value={en ?? ""}
@@ -88,7 +95,7 @@ const Pair = ({
     </Field>
     <Field
       label={`${label} — Kiswahili`}
-      hint={(sw ?? "").trim() === "" ? "Empty, so the English is shown instead." : undefined}
+      hint={(sw ?? "").trim() === "" ? emptySw : undefined}
     >
       {long ? (
         <textarea
@@ -137,6 +144,9 @@ export function WebsiteSettings({
   const [confirm, setConfirm] = useState<"publish" | "discard" | null>(null);
   const { toast } = useAdminToast();
   const copy = useG2Copy();
+  const dict = useAdminCopy();
+  const t = dict.admin.website;
+  const pairCopy = { english: t.english, emptySw: t.emptySw };
   // The Publish… / Discard draft… trigger shows ✓ once its confirmed action lands;
   // the confirm button inside the sheet shows ✕ if the server refuses.
   const [outcome, setOutcome] = useState<{ action: "publish" | "discard"; state: "done" | "failed" } | null>(null);
@@ -144,7 +154,7 @@ export function WebsiteSettings({
 
   const mayEdit = can(role, "website.manage");
 
-  const changes = changedFieldLabels(live, edit);
+  const changes = changedColumns(live, edit).map(column => t.columns[column as keyof typeof t.columns] ?? columnLabel(column));
   const unsaved = JSON.stringify(contentToDraft(edit)) !== JSON.stringify(contentToDraft(saved));
   const unpublished = hasDraft && changes.length > 0;
 
@@ -166,7 +176,7 @@ export function WebsiteSettings({
         toast({ message, error: true, retry: () => submit(next) });
       };
       try { result = await saveWebsiteDraftAction(next, version.current); } catch {
-        failed("Could not save the draft. Check your connection and try again.");
+        failed(t.draftFailed);
         return;
       } finally { inFlight.current = false; }
       if (result.ok) {
@@ -196,7 +206,7 @@ export function WebsiteSettings({
           ? await publishWebsiteAction(version.current)
           : await discardWebsiteDraftAction(version.current);
       } catch {
-        setProblem("That did not go through. Check your connection and try again.");
+        setProblem(t.notThrough);
         setOutcome({ action, state: "failed" });
         return;
       } finally { inFlight.current = false; }
@@ -240,39 +250,39 @@ export function WebsiteSettings({
     <>
       <NoticeSlot message={problem} gap="pb-4"/>
 
-      <SectionTitle>Publishing</SectionTitle>
+      <SectionTitle>{t.publishing}</SectionTitle>
       <Card className="mb-5 space-y-3 p-4">
         <div className="flex flex-wrap items-center gap-2">
           {/* Keyed by state, so draft ↔ live cross-fades instead of swapping. */}
-          {unpublished ? <Badge key="draft" className="g2-fade" tone="warn">Unpublished changes</Badge>
-            : <Badge key="live" className="g2-fade" tone="good">Live — no unpublished changes</Badge>}
-          {unpublished && editedBy && <span className="text-xs font-medium text-slate-500">Last edited by {editedBy}</span>}
+          {unpublished ? <Badge key="draft" className="g2-fade" tone="warn">{t.unpublished}</Badge>
+            : <Badge key="live" className="g2-fade" tone="good">{t.live}</Badge>}
+          {unpublished && editedBy && <span className="text-xs font-medium text-slate-500">{fill(t.lastEditedBy, { name: editedBy })}</span>}
         </div>
         <p className="text-sm font-medium text-slate-600">
           {unpublished
-            ? `Customers still see the live website. Waiting to go live: ${changes.join(", ")}.`
-            : "What you see below is what customers see. Edits are saved as a draft first."}
+            ? fill(t.waitingLive, { changes: changes.join(", ") })
+            : t.whatYouSee}
         </p>
         {mayEdit && (
           <div className="flex flex-wrap gap-2">
-            {previewLink("en", "Preview in English")}
-            {previewLink("sw", "Preview in Kiswahili")}
+            {previewLink("en", t.previewEn)}
+            {previewLink("sw", t.previewSw)}
             <Button variant="accent" icon="check" disabled={!hasDraft || unsaved || pending} state={triggerState("publish")}
-              onClick={() => { setOutcome(null); setConfirm("publish"); }}>Publish…</Button>
+              onClick={() => { setOutcome(null); setConfirm("publish"); }}>{t.publishTrigger}</Button>
             <Button variant="secondary" disabled={!hasDraft || pending} state={triggerState("discard")}
-              onClick={() => { setOutcome(null); setConfirm("discard"); }}>Discard draft…</Button>
+              onClick={() => { setOutcome(null); setConfirm("discard"); }}>{t.discardTrigger}</Button>
           </div>
         )}
         <Appear show={mayEdit && previewBlocked} from="top">
-          <p className="text-xs font-medium text-slate-500">Saving your last change — Preview works as soon as it is saved.</p>
+          <p className="text-xs font-medium text-slate-500">{t.savingLast}</p>
         </Appear>
       </Card>
 
-      <SectionTitle action={<SaveState state={save} />}>The strip above the header</SectionTitle>
+      <SectionTitle action={<SaveState state={save} />}>{t.stripTitle}</SectionTitle>
       <Card className="mb-5 space-y-4 p-4">
         <Flash on={glows("showAnnouncement")}><Toggle busy={pending}
-          label="Show the strip"
-          hint={edit.showAnnouncement ? "Customers see it above the header once published." : "Hidden."}
+          label={t.showStrip}
+          hint={edit.showAnnouncement ? t.stripOn : t.hidden}
           checked={edit.showAnnouncement}
           disabled={!mayEdit || pending}
           onChange={(value) => {
@@ -280,11 +290,11 @@ export function WebsiteSettings({
             submit({ ...edit, showAnnouncement: value });
           }}
         /></Flash>
-        <Flash on={glows("announcementEn", "announcementSw")}><Pair
+        <Flash on={glows("announcementEn", "announcementSw")}><Pair {...pairCopy}
           disabled={!mayEdit || pending}
           onSave={() => submit()}
-          label="Announcement"
-          hint="One short line. Leave it empty to use the website's own wording."
+          label={t.announcement}
+          hint={t.announcementHint}
           en={edit.announcementEn}
           sw={edit.announcementSw}
           onEn={(value) => set("announcementEn", value)}
@@ -292,37 +302,37 @@ export function WebsiteSettings({
         /></Flash>
       </Card>
 
-      <SectionTitle>The top of the homepage</SectionTitle>
+      <SectionTitle>{t.topTitle}</SectionTitle>
       <Card className="mb-5 space-y-4 p-4">
-        <Flash on={glows("heroHeadingEn", "heroHeadingSw")}><Pair
+        <Flash on={glows("heroHeadingEn", "heroHeadingSw")}><Pair {...pairCopy}
           disabled={!mayEdit || pending}
           onSave={() => submit()}
-          label="Headline"
+          label={t.headline}
           en={edit.heroHeadingEn}
           sw={edit.heroHeadingSw}
           onEn={(value) => set("heroHeadingEn", value)}
           onSw={(value) => set("heroHeadingSw", value)}
         /></Flash>
-        <Flash on={glows("heroSubEn", "heroSubSw")}><Pair
+        <Flash on={glows("heroSubEn", "heroSubSw")}><Pair {...pairCopy}
           disabled={!mayEdit || pending}
           onSave={() => submit()}
-          label="Supporting line"
+          label={t.supporting}
           long
           en={edit.heroSubEn}
           sw={edit.heroSubSw}
           onEn={(value) => set("heroSubEn", value)}
           onSw={(value) => set("heroSubSw", value)}
         /></Flash>
-        <Flash on={glows("heroCtaLabelEn", "heroCtaLabelSw")}><Pair
+        <Flash on={glows("heroCtaLabelEn", "heroCtaLabelSw")}><Pair {...pairCopy}
           disabled={!mayEdit || pending}
           onSave={() => submit()}
-          label="Button words"
+          label={t.buttonWords}
           en={edit.heroCtaLabelEn}
           sw={edit.heroCtaLabelSw}
           onEn={(value) => set("heroCtaLabelEn", value)}
           onSw={(value) => set("heroCtaLabelSw", value)}
         /></Flash>
-        <Flash on={glows("heroCtaHref")}><Field label="Where the button goes" hint="A page on this website, like /shop.">
+        <Flash on={glows("heroCtaHref")}><Field label={t.buttonGoes} hint={t.buttonGoesHint}>
           <input
             value={edit.heroCtaHref ?? ""}
             onChange={(event) => set("heroCtaHref", event.target.value)}
@@ -334,16 +344,16 @@ export function WebsiteSettings({
         </Field></Flash>
       </Card>
 
-      <SectionTitle>Promotion band</SectionTitle>
+      <SectionTitle>{t.promoTitle}</SectionTitle>
       <Card className="mb-5 space-y-4 p-4">
         <Flash on={glows("promoBannerVisible")}><Toggle busy={pending}
-          label="Show the promotion band"
+          label={t.showPromo}
           hint={
             !edit.promoBannerVisible
-              ? "Hidden."
+              ? t.hidden
               : (edit.promoBannerEn ?? "").trim() || (edit.promoBannerSw ?? "").trim()
-                ? "Customers see it just below the top of the homepage."
-                : "Switched on, but nothing appears until a promotion is written below."
+                ? t.promoOn
+                : t.promoEmpty
           }
           checked={edit.promoBannerVisible}
           disabled={!mayEdit || pending}
@@ -352,11 +362,11 @@ export function WebsiteSettings({
             submit({ ...edit, promoBannerVisible: value });
           }}
         /></Flash>
-        <Flash on={glows("promoBannerEn", "promoBannerSw")}><Pair
+        <Flash on={glows("promoBannerEn", "promoBannerSw")}><Pair {...pairCopy}
           disabled={!mayEdit || pending}
           onSave={() => submit()}
-          label="Promotion"
-          hint="e.g. Free delivery in Mikocheni this week."
+          label={t.promotion}
+          hint={t.promoHint}
           en={edit.promoBannerEn}
           sw={edit.promoBannerSw}
           onEn={(value) => set("promoBannerEn", value)}
@@ -364,7 +374,7 @@ export function WebsiteSettings({
         /></Flash>
       </Card>
 
-      <SectionTitle>What appears on the homepage</SectionTitle>
+      <SectionTitle>{t.sectionsTitle}</SectionTitle>
       <Card className="mb-5 grid gap-2 p-4">
         {/*
           One switch per section the homepage actually draws, in page order.
@@ -372,15 +382,9 @@ export function WebsiteSettings({
           exist, and a switch that changes nothing is worse than a missing one.
           Their columns stay unchanged in the full draft for any future sections.
         */}
-        {(
-          [
-            ["showBrands","Brand logos","The moving strip of brand logos under the top of the page."],
-            ["showCategories","Shop by need","The “Shop by need” tiles: Laundry, Kitchen, Washroom, Housekeeping and Personal care. When off, the “Browse categories” link at the top opens the shop instead."],
-            ["showFeatured","Featured products and Surfex video","The shelf of six hand-picked products and the Surfex video below it. These products are chosen in the website design, not by the Featured or Best seller switches on a product."],
-            ["showHowItWorks","How ordering works","The five steps from cart to doorstep."],
-            ["showDeliveryBanner","Closing band","The dark-blue “One order. Whole house sorted.” band at the bottom, with Shop all and Track an order."],
-          ] as const
-        ).map(([key, label, hint]) => (
+        {(["showBrands", "showCategories", "showFeatured", "showHowItWorks", "showDeliveryBanner"] as const)
+          .map(key => [key, t.sections[key].label, t.sections[key].hint] as const)
+          .map(([key, label, hint]) => (
           <Flash key={key} on={glows(key)}><Toggle busy={pending}
             label={label}
             hint={hint}
@@ -397,51 +401,48 @@ export function WebsiteSettings({
       {!mayEdit && (
         <Card className="mb-5 p-4">
           <p className="text-sm font-medium text-slate-500">
-            The website&rsquo;s words are the Owner&rsquo;s to change.
+            {t.ownerOnly}
           </p>
         </Card>
       )}
 
       <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
         <Icon name="sparkle" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
-        Changes here are saved as a draft and do not appear on the website until you press Publish.
-        Use Preview to see the homepage with your changes first. A Kiswahili box left empty shows the
-        English, and a box left empty in both languages uses the website&rsquo;s own wording — nothing
-        is ever machine-translated, and nothing here can leave the homepage blank.
+        {t.note}
       </p>
 
       <Sheet
         open={confirm === "publish"}
         onClose={() => setConfirm(null)}
-        title="Publish these changes?"
+        title={t.publishTitle}
         busy={pending}
         error={confirm === "publish" ? problem : null}
       >
         <p className="text-sm font-medium text-slate-600">
-          Customers will see this straight away. It will be recorded in the Activity Log with your name.
+          {t.publishBody}
         </p>
         <ul className="mt-3 list-disc space-y-1 pl-5 text-sm font-semibold text-slate-800">
-          {changes.length === 0 ? <li>No visible changes — the draft matches what is live.</li> : changes.map((label) => <li key={label}>{label}</li>)}
+          {changes.length === 0 ? <li>{t.noVisible}</li> : changes.map((label) => <li key={label}>{label}</li>)}
         </ul>
         <div className="mt-5 flex flex-wrap justify-end gap-2">
-          <Button variant="secondary" onClick={() => setConfirm(null)} disabled={pending}>Not yet</Button>
-          <Button variant="accent" onClick={runConfirmed} busy={pending} state={confirmState("publish")}>Publish now</Button>
+          <Button variant="secondary" onClick={() => setConfirm(null)} disabled={pending}>{dict.admin.order.notYet}</Button>
+          <Button variant="accent" onClick={runConfirmed} busy={pending} state={confirmState("publish")}>{t.publishNow}</Button>
         </div>
       </Sheet>
 
       <Sheet
         open={confirm === "discard"}
         onClose={() => setConfirm(null)}
-        title="Discard the draft?"
+        title={t.discardTitle}
         busy={pending}
         error={confirm === "discard" ? problem : null}
       >
         <p className="text-sm font-medium text-slate-600">
-          Your unpublished changes will be thrown away and the page will show what is live. The website itself does not change.
+          {t.discardBody}
         </p>
         <div className="mt-5 flex flex-wrap justify-end gap-2">
-          <Button variant="secondary" onClick={() => setConfirm(null)} disabled={pending}>Keep editing</Button>
-          <Button variant="danger" onClick={runConfirmed} busy={pending} state={confirmState("discard")}>Discard draft</Button>
+          <Button variant="secondary" onClick={() => setConfirm(null)} disabled={pending}>{t.keepEditing}</Button>
+          <Button variant="danger" onClick={runConfirmed} busy={pending} state={confirmState("discard")}>{t.discardNow}</Button>
         </div>
       </Sheet>
     </>
