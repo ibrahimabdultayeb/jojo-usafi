@@ -1,155 +1,289 @@
 "use client";
 
+import { useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { fill, type Locale } from "@/lib/i18n";
-import { AdminToolbar, Pager } from "@/components/admin/toolbar/AdminToolbar";
+import { Pager } from "@/components/admin/toolbar/AdminToolbar";
 import { useAdminList, useToolbarCopy } from "@/components/admin/toolbar/useAdminList";
-import { options, paginate } from "@/components/admin/toolbar/model";
-import Image from "next/image";
+import { matches, options, paginate } from "@/components/admin/toolbar/model";
 import { CatalogueEmpty } from "../CatalogueStates";
 import Link from "@/components/ui/LoadingLink";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { Appear } from "@/components/admin/motion/Appear";
-import { CountTo } from "@/components/admin/motion/CountTo";
-import { useMemo } from "react";
-import { Badge, Button, Card, EmptyState } from "@/components/admin/ui";
-import { formatTsh } from "@/lib/admin/format";
+import { useAdminToast } from "@/components/admin/motion/Toast";
+import { Button, EmptyState } from "@/components/admin/ui";
+import { PageHeader } from "@/components/admin/kit/PageHeader";
+import { AdminRoleContext } from "@/components/admin/AdminShell";
 import { Icon } from "@/components/ui/Icon";
-
+import { can } from "@/lib/admin/permissions";
+import { saveProductAction, type ActionResult } from "@/lib/admin/actions";
 import type { AdminProduct } from "@/lib/admin/model";
+import { FILTERS } from "./productFilters";
+import { statusTags, visibilityPatch, withLocalVisibility } from "./productListModel";
+import { ProductRecord } from "./ProductRecord";
+import styles from "./ProductsList.module.css";
 
 /**
- * The product shelf.
+ * The redesigned Products list (ADMIN-UI W3-PRODUCTS-LIST, owner-approved mockup).
  *
- * A list of rows rather than a grid: an operator scans down looking for a price
- * or a stock number, and a row puts those in a predictable place. Everything
- * that needs doing is a badge, so "what needs attention" is visible without
- * opening anything.
+ * The list state stays in the URL through the shared useAdminList (search `q`,
+ * `filter`, `brand`, `category`, `sort`, `page`), so dashboard links and the
+ * back button keep working. The toolbar is drawn here in the new style; the
+ * shared AdminToolbar used by other lists is untouched.
+ *
+ * Costs never reach this component: the page passes only which SKUs have no
+ * cost price (see catalogue-consumers.test.ts).
  */
-
-import { FILTERS, badgesFor, matchesFilter } from "./productFilters";
-
 export function ProductsBrowser({
   products,
   missingCosts,
+  showCosts = false,
+  title,
+  subtitle,
   locale = "en",
 }: {
   products: AdminProduct[];
-  initialFilter?: string;
   missingCosts?: string[];
+  showCosts?: boolean;
+  /** Defaults to the dictionary's Products title and subtitle. */
+  title?: string;
+  subtitle?: string;
   locale?: Locale;
 }) {
   const copy = useToolbarCopy();
   const t = copy.adminToolbar;
   const p = copy.admin.products;
-  // The badges keep their English record (productFilters); what is shown follows the admin's language.
-  const badgeLabels: Record<string, string> = {
-    "Out of stock": t.out, "Low stock": t.low, Hidden: t.hidden, "Missing image": t.missingImage, "Sync issue": p.syncIssue,
-  };
+  const heading = title ?? p.title;
+  const description = subtitle ?? p.subtitle;
+  const router = useRouter();
+  const { toast } = useAdminToast();
+  const role = useContext(AdminRoleContext);
+  // The save is products.editPricing on the server; the editor's switch also asks for editVisibility.
+  const canEdit = can(role, "products.editVisibility") && can(role, "products.editPricing");
   const missing = useMemo(() => missingCosts && new Set(missingCosts), [missingCosts]);
-  const labels = { all: "", attention: t.attention, "low-stock": t.low, "out-of-stock": t.out,
-    hidden: t.hidden, "missing-image": t.missingImage };
-  const statuses = FILTERS.filter(f => f.key !== "all").map(f => ({value: f.key, label: labels[f.key]}));
-  const list = useAdminList([
-    { key: "filter", label: t.status, options: [
-      ...statuses, ...missing ? [{ value: "no-cost", label: copy.adminCosts.missing }] : [],
-    ] },
-    { key: "brand", label: t.brand, options: options(products.map(p => p.brandName)) },
-  ], [
+
+  // ---------------------------------------------------------------- website switch
+  const [local, setLocal] = useState<Record<string, { visible: boolean; updatedAt: string }>>({});
+  const [pending, setPending] = useState<Record<string, boolean>>({});
+  const inFlight = useRef(new Set<string>());
+  const shown = useMemo(() => products.map(product => withLocalVisibility(product, local[product.sku])), [products, local]);
+  const latest = useRef(new Map<string, AdminProduct>());
+  useEffect(() => { latest.current = new Map(shown.map(product => [product.sku, product])); }, [shown]);
+
+  async function setVisibility(sku: string, next: boolean) {
+    const product = latest.current.get(sku);
+    const patch = product && visibilityPatch(product, next);
+    if (!product || !patch || inFlight.current.has(sku)) return;
+    inFlight.current.add(sku);
+    setPending(current => ({ ...current, [sku]: next }));
+    let result: ActionResult;
+    try { result = await saveProductAction(product.id, patch, product.updatedAt); }
+    catch { result = { ok: false, message: copy.adminProduct.saveFailed }; }
+    inFlight.current.delete(sku);
+    setPending(current => { const rest = { ...current }; delete rest[sku]; return rest; });
+    if (result.ok) {
+      const updatedAt = result.updatedAt;
+      if (updatedAt) setLocal(current => ({ ...current, [sku]: { visible: next, updatedAt } }));
+      toast({ message: fill(next ? p.nowShown : p.nowHidden, { name: product.name }), undo: () => void setVisibility(sku, !next) });
+      router.refresh();
+    } else {
+      toast({ message: result.message, error: true, retry: () => void setVisibility(sku, next) });
+    }
+  }
+
+  // ------------------------------------------------------------------- list state
+  const statusLabels: Record<string, string> = {
+    attention: t.attention, "low-stock": t.low, "out-of-stock": t.out, hidden: t.hidden, "missing-image": t.missingImage,
+  };
+  const statuses = [
+    ...FILTERS.filter(f => f.key !== "all").map(f => ({ value: f.key as string, label: statusLabels[f.key] })),
+    ...missing ? [{ value: "no-cost", label: copy.adminCosts.missing }] : [],
+  ];
+  const sorts = [
     { value: "catalogue", label: t.catalogue }, { value: "name", label: t.name },
     { value: "sku", label: t.sku }, { value: "price", label: t.price }, { value: "available", label: t.available },
-  ]);
-  const visible = products.filter(p => {
-    const filter: string[] = statuses.filter(f => matchesFilter(p, f.value, missing)).map(f => f.value);
-    if (missing?.has(p.sku)) filter.push("no-cost");
-    return list.matches([p.name,p.sku,p.brandName,p.packSize,p.ean,p.itf14].join(" "), {brand:p.brandName ?? "", filter});
-  });
+  ];
+  const list = useAdminList([
+    { key: "filter", label: t.status, options: statuses },
+    { key: "category", label: copy.adminProduct.category, options: options(products.map(item => item.categoryName)) },
+    { key: "brand", label: t.brand, options: options(products.map(item => item.brandName)) },
+  ], sorts);
+
+  const tagged = shown.map(product => ({
+    product,
+    text: [product.name, product.sku, product.brandName, product.packSize, product.categoryName, product.ean, product.itf14].join(" "),
+    tags: { brand: product.brandName, category: product.categoryName, filter: statusTags(product, missing) },
+  }));
+  // Tab counts follow the search, category and brand, but not the status itself.
+  const context = { ...list, selected: { ...list.selected, filter: [] } };
+  const inContext = tagged.filter(row => matches(context, row.text, row.tags));
+  const counts = Object.fromEntries(statuses.map(s => [s.value, inContext.filter(row => row.tags.filter.includes(s.value)).length]));
+  const visible = tagged.filter(row => list.matches(row.text, row.tags)).map(row => row.product);
   switch (list.sort) {
-    case "name": visible.sort((a,b) => a.name.localeCompare(b.name)); break;
-    case "sku": visible.sort((a,b) => a.sku.localeCompare(b.sku)); break;
-    case "price": visible.sort((a,b) => a.price - b.price); break;
-    case "available": visible.sort((a,b) => a.available - b.available); break;
+    case "name": visible.sort((a, b) => a.name.localeCompare(b.name)); break;
+    case "sku": visible.sort((a, b) => a.sku.localeCompare(b.sku)); break;
+    case "price": visible.sort((a, b) => (a.offerPrice ?? a.price) - (b.offerPrice ?? b.price)); break;
+    case "available": visible.sort((a, b) => a.available - b.available); break;
   }
   const result = paginate(visible, list.page);
-  if (products.length === 0) return <CatalogueEmpty mode="products" filtered={false} clear={() => {}}/>;
+  const from = result.total ? (result.page - 1) * 25 + 1 : 0;
+  const to = from ? from + result.rows.length - 1 : 0;
+
+  const header = (toolbar?: ReactNode) => <PageHeader title={heading} description={description} toolbar={toolbar}
+    actions={showCosts ? <Link className={styles.action} href="/admin/products/cost-prices">
+      <Icon name="wallet"/>{copy.adminCosts.bulk}
+    </Link> : undefined}/>;
+
+  if (products.length === 0) {
+    return <div className={`admin-kit ${styles.root}`}>
+      {header()}
+      <CatalogueEmpty mode="products" filtered={false} clear={() => {}}/>
+    </div>;
+  }
 
   return (
-    <>
-      <AdminToolbar list={list} label={t.product}/>
-      <p className="admin-result-count" role="status">
-        <CountTo value={visible.length} format={String}/> {visible.length === 1 ? p.one : p.many}
+    <div className={`admin-kit ${styles.root}`}>
+      {header(<Toolbar list={list} statuses={statuses} counts={counts} total={inContext.length}/>)}
+
+      <p className={styles.meta}>
+        <span role="status">{fill(p.showing, { from, to, total: result.total })}</span>
+        <span>{p.barLegend}</span>
       </p>
 
       {visible.length === 0 ? (
         <Appear show from="none" className="admin-list-empty"><EmptyState
-          title={products.length ? copy.adminCatalogue.filteredTitle : p.emptyTitle}
-          body={products.length ? p.noMatchBody : p.emptyBody}
-          icon={products.length ? "search" : "package"}
-          action={products.length ? <Button variant="secondary" onClick={list.clear}>{copy.admin.common.clearFilters}</Button> : undefined}
+          title={copy.adminCatalogue.filteredTitle}
+          body={p.noMatchBody}
+          icon="search"
+          action={<Button variant="secondary" onClick={list.clear}>{copy.admin.common.clearFilters}</Button>}
         /></Appear>
       ) : (
-        <Card><AnimatedList as="ul" className="admin-product-rows" items={result.rows} getKey={product => product.sku}
-          setKey={result.page} exit reorder>
-          {(product) => {
-            const badges = badgesFor(product);
-            const brand = product.brandName;
-            return (
-              <Link
-                href={`/admin/products/${encodeURIComponent(product.sku)}${locale === "sw" ? "?lang=sw" : ""}`}
-                className="admin-product-row transition-colors hover:bg-slate-50"
-              >
-                <span className="admin-product-thumbnail relative size-10 shrink-0 overflow-hidden rounded-xl bg-white ring-1 ring-slate-200">
-                  {product.image ? (
-                    <Image
-                      src={product.image.src}
-                      alt={product.name}
-                      fill
-                      sizes="40px"
-                      className="object-contain"
-                    />
-                  ) : (
-                    <span className="flex h-full w-full items-center justify-center text-slate-300">
-                      <Icon name="package" className="h-5 w-5" />
-                    </span>
-                  )}
-                </span>
-
-                <span className="min-w-0 flex-1">
-                  <span className="block break-words text-sm font-semibold text-slate-900">
-                    {product.name}
-                  </span>
-                  <span className="block break-words text-[13px] font-medium text-slate-500">
-                    {brand} · {product.packSize} · {product.sku}
-                  </span>
-                </span>
-                <span className="admin-product-status">
-                    <span className="flex flex-wrap gap-1">
-                      {product.available > product.lowStockThreshold && <Badge tone="good">{t.healthy}</Badge>}
-                      {badges.map((badge) => (
-                        <Badge key={badge.label} tone={badge.tone}>
-                          {badgeLabels[badge.label] ?? badge.label}
-                        </Badge>
-                      ))}
-                    </span>
-                </span>
-
-                <span className="admin-product-row-price">
-                  <span className="block text-sm font-bold text-slate-900 tabular-nums">
-                    {formatTsh(product.price)}
-                  </span>
-                  <span
-                    className={`block text-[13px] font-medium tabular-nums ${
-                      product.available === 0 ? "text-rose-600" : "text-slate-500"
-                    }`}
-                  >
-                    {fill(copy.admin.amend.available, { count: product.available })}
-                  </span>
-                </span>
-              </Link>
-            );
-          }}
-        </AnimatedList></Card>
+        <div className={styles.list}>
+          <div className={styles.head} aria-hidden="true">
+            <span>{p.colProduct}</span>
+            <span className={styles.headSize}>{p.colSize}</span>
+            <span className={styles.headCategory}>{copy.adminProduct.category}</span>
+            <span className={styles.headPrice}>{copy.adminProduct.priceTitle}</span>
+            <span className={styles.headHold}>{p.colHold}</span>
+            <span className={styles.headStock}>{copy.adminProduct.available}</span>
+            <span className={styles.headWeb}>{p.colWebsite}</span>
+          </div>
+          <AnimatedList as="ul" className={styles.rows} items={result.rows} getKey={product => product.sku}
+            setKey={result.page} exit reorder>
+            {product => <ProductRecord product={product} locale={locale} canEdit={canEdit}
+              missingCost={missing?.has(product.sku) ?? false} pending={pending[product.sku]}
+              onToggle={(sku, next) => void setVisibility(sku, next)}/>}
+          </AnimatedList>
+        </div>
       )}
       <Pager list={list} result={result}/>
-    </>
+    </div>
   );
+}
+
+type Option = { value: string; label: string };
+
+/** Search, category, brand and sort in one control style; status as tabs (a select on phones). */
+function Toolbar({ list, statuses, counts, total }: {
+  list: ReturnType<typeof useAdminList>;
+  statuses: Option[];
+  counts: Record<string, number>;
+  total: number;
+}) {
+  const copy = useToolbarCopy();
+  const t = copy.adminToolbar;
+  const p = copy.admin.products;
+  const id = useId();
+  const input = useRef<HTMLInputElement>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const [draft, setDraft] = useState(list.q);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    setDraft(list.q);
+    return () => clearTimeout(timer.current);
+  }, [list.q]);
+
+  function search(value: string, delay = false) {
+    setDraft(value);
+    clearTimeout(timer.current);
+    if (delay && value) timer.current = window.setTimeout(() => list.change({ q: value }), 180);
+    else list.change({ q: value });
+  }
+
+  const facet = (key: string) => list.facets.find(f => f.key === key)!;
+  const select = (key: string, label: string) => {
+    const chosen = list.selected[key];
+    const value = chosen.length > 1 ? "__several" : chosen[0] ?? "";
+    return <span className={`${styles.control} ${styles.select}`}>
+      <label htmlFor={id + key}>{label}</label>
+      <select id={id + key} value={value} onChange={event => list.change({ [key]: event.target.value === "__several" ? chosen : event.target.value })}>
+        <option value="">{p.all}</option>
+        {chosen.length > 1 && <option value="__several">{fill(p.selected, { count: chosen.length })}</option>}
+        {facet(key).options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+      </select>
+      <Icon name="chevronDown"/>
+    </span>;
+  };
+
+  const status = list.selected.filter;
+  const tone = (value: string) => value === "out-of-stock" ? "danger" : value === "low-stock" ? "warning" : undefined;
+  const sortIndex = list.sorts.findIndex(s => s.value === list.sort);
+  const activeFilters = list.selected.category.length + list.selected.brand.length + (sortIndex > 0 ? 1 : 0);
+  const anything = !!list.q || status.length > 0 || activeFilters > 0;
+
+  return <div className={styles.toolbar} data-admin-toolbar="">
+    <div className={styles.bar}>
+      <label className={`${styles.control} ${styles.search}`}>
+        <Icon name="search"/>
+        <input ref={input} type="search" aria-label={t.product} placeholder={t.product} value={draft}
+          onChange={event => search(event.target.value, true)}
+          onBlur={() => { if (draft !== list.q) search(draft); }}
+          onKeyDown={event => { if (event.key === "Enter") search(draft); }}/>
+        {draft && <button type="button" className={styles.erase} aria-label={copy.adminCatalogue.clearSearch}
+          onClick={() => { search(""); input.current?.focus(); }}><Icon name="close"/></button>}
+      </label>
+
+      {/* Phones: status as a select plus a Filters disclosure. */}
+      <span className={`${styles.control} ${styles.select} ${styles.showSelect} ${styles.phoneOnly}`}>
+        <label htmlFor={id + "show"}>{p.show}</label>
+        <select id={id + "show"} value={status.length > 1 ? "__several" : status[0] ?? ""}
+          onChange={event => list.change({ filter: event.target.value === "__several" ? status : event.target.value })}>
+          <option value="">{p.all} · {total}</option>
+          {status.length > 1 && <option value="__several">{fill(p.selected, { count: status.length })}</option>}
+          {statuses.map(s => <option key={s.value} value={s.value}>{s.label} · {counts[s.value]}</option>)}
+        </select>
+        <Icon name="chevronDown"/>
+      </span>
+      <button type="button" className={`${styles.filtersButton} ${styles.phoneOnly}`} aria-expanded={open}
+        aria-controls={id + "filters"} onClick={() => setOpen(!open)}>
+        <Icon name="settings"/>{t.filters}{activeFilters > 0 && <span className={styles.count}>{activeFilters}</span>}
+      </button>
+
+      <div className={styles.filters} id={id + "filters"} data-open={open}>
+        {select("category", copy.adminProduct.category)}
+        {select("brand", t.brand)}
+        <span className={`${styles.control} ${styles.select}`}>
+          <label htmlFor={id + "sort"}>{t.sort}</label>
+          <select id={id + "sort"} value={list.sort}
+            onChange={event => list.change({ sort: event.target.value === list.sorts[0].value ? "" : event.target.value })}>
+            {list.sorts.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
+          </select>
+          <Icon name="chevronDown"/>
+        </span>
+      </div>
+      {anything && <button type="button" className={styles.clear}
+        onClick={() => { list.clear(); input.current?.focus(); }}>{t.clear}</button>}
+    </div>
+
+    <div className={styles.tabs} role="group" aria-label={t.status}>
+      <button type="button" className={styles.tab} aria-pressed={status.length === 0}
+        onClick={() => list.change({ filter: "" })}>
+        {p.all}<span className={styles.count}>{total}</span>
+      </button>
+      {statuses.map(s => <button key={s.value} type="button" className={styles.tab} data-tone={counts[s.value] ? tone(s.value) : undefined}
+        aria-pressed={status.includes(s.value)} onClick={() => list.change({ filter: s.value })}>
+        {s.label}<span className={styles.count}>{counts[s.value]}</span>
+      </button>)}
+    </div>
+  </div>;
 }

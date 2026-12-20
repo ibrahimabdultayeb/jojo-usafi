@@ -1,6 +1,5 @@
 import { CatalogueForbidden } from "@/components/admin/CatalogueStates";
 import { authorize } from "@/lib/admin/authorize";
-import Link from "@/components/ui/LoadingLink";
 import { getDictionary } from "@/lib/i18n";
 import { adminLocale } from "@/lib/admin/locale";
 import { costCatalogue } from "@/lib/admin/cost-data";
@@ -12,31 +11,23 @@ export async function generateMetadata() {
   return { title: getDictionary(await adminLocale()).admin.products.title };
 }
 
-export default async function AdminProductsPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+// The list reads its search, filters, sort and page from the URL itself (useAdminList),
+// so the page only checks access and loads data.
+export default async function AdminProductsPage() {
   const locale = await adminLocale();
   const dict = getDictionary(locale);
   const t = dict.admin.products;
   const access = await authorize("products.view");
   if (!access.ok) return <AdminPage title={t.title}><CatalogueForbidden signedOut={access.reason === "signed_out"}/></AdminPage>;
-  const params = await searchParams;
-  const filter = Array.isArray(params.filter) ? params.filter[0] : params.filter;
   const [{ products, complete }, costs] = await Promise.all([getAdminCatalogue(), costCatalogue()]);
-  const copy = dict.adminCosts;
+  // Only WHICH products lack a cost price reaches the list, never a cost value.
   const missingCosts = costs?.filter(row => row.current === null).map(row => row.sku);
 
+  // ADMIN-UI W3: the wide tier (1,600 px). The header is the kit PageHeader inside the list.
   return (
-    <AdminPage
-      title={t.title}
-      action={costs && <Link className="admin-link-button" href="/admin/products/cost-prices">
-        {copy.bulk}
-      </Link>}
-      subtitle={complete ? t.subtitle : t.publicOnly}
-    >
-      <ProductsBrowser products={products} initialFilter={filter} missingCosts={missingCosts} locale={locale} />
-    </AdminPage>
+    <div className="admin-page" data-admin-width="wide">
+      <ProductsBrowser products={products} missingCosts={missingCosts} showCosts={!!costs}
+        title={t.title} subtitle={complete ? t.subtitle : t.publicOnly} locale={locale} />
+    </div>
   );
 }
