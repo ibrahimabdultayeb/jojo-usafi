@@ -28,7 +28,6 @@
 
 /* Phones: the sticky Add bar owns the bottom edge, the page reserves room for it, and the dock steps aside. */
 @media (max-width: 639.98px) {
-  html[data-bottom-bar="pdp-add"] body { padding-bottom: calc(var(--bottom-bar-h, 0px) + env(safe-area-inset-bottom)); }
   html[data-bottom-bar="pdp-add"] [data-qa="mobile-dock"] { display: none; }
 
   /* "Goes Well With": a swipeable rail, about 2.3 cards in view, snapping to each card. */
@@ -38,4 +37,50 @@
   }
   .pdp-related [data-qa="product-grid"]::-webkit-scrollbar { display: none; }
   .pdp-related [data-qa="product-grid"] > * { flex: 0 0 calc((100% + 0.5rem) / 2.3); scroll-snap-align: start; min-width: 0; }
+}
+
+/* The storefront supplies the single bottom reserve. */
+@media (max-width: 1023.98px) {
+  [data-pdp-bar][data-visible="false"] { display: none; }
+}
+@media (min-width: 640px) and (max-width: 1023.98px) and (max-height: 500px) and (orientation: landscape) {
+  [data-pdp-bar][data-visible="true"] { display: block; }
+}
+
+@media (max-width: 639.98px) {
+  [data-pdp="frame"] { max-height: clamp(104px, 100svh - 536px, 32svh); }
+  [data-pdp="area"] { row-gap: 4px; }
+  .pdp-page { padding-top: 0; }
+  .pdp-page h1 { font-size: 1.5rem; line-height: 1.15; }
+  .pdp-page h1 + div { margin-top: 4px; }
+  .pdp-price { margin-top: 8px; padding: 12px; }
+  .pdp-price fieldset { margin-top: 8px; }
+  .pdp-price legend { margin-bottom: 4px; }
+
+  .pdp-price fieldset > div:has(> a:nth-child(3)) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .pdp-price fieldset a { min-width: 0; flex: 1; padding-inline: 8px; }
+  .pdp-price fieldset > div:has(> a:nth-child(3)) a {
+    padding-inline: 2px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 639.98px) and (max-height: 740px) {
+  .pdp-price:has(fieldset) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    padding: 8px 10px;
+  }
+  .pdp-price:has(fieldset) > div:first-child {
+    flex-direction: column;
+    align-items: start;
+    gap: 0;
+  }
+  .pdp-price:has(fieldset) > div:nth-child(2) { margin-top: 0; justify-content: end; }
+  .pdp-price fieldset, .pdp-price fieldset + div { grid-column: 1 / -1; }
 }
