@@ -6,13 +6,13 @@ import {
 } from "@/lib/admin/dashboard";
 import { completedHref, sellerForRole } from "@/lib/admin/dashboard-operations";
 import { overviewHref, type OverviewRange } from "@/lib/admin/dashboard-range";
-import { formatTsh } from "@/lib/admin/format";
+import { CountLabel, Figure } from "./Figures";
 import { can, type Role } from "@/lib/admin/permissions";
 import { getSyncOverview } from "@/lib/sheets/status";
-import { fill, getDictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, type Locale } from "@/lib/i18n";
 import { DashboardCard, QueueSkeleton, Retry, type Copy } from "./DashboardCard";
 import { periodLabel } from "./Insights";
-import { QueuePreview } from "./QueuePreview";
+import { QueuePreview, QueueRows } from "./QueuePreview";
 import { SellerList } from "./SellerList";
 import styles from "./operations.module.css";
 
@@ -72,13 +72,13 @@ async function StockWatch({ now, role, copy, t, retry }: Context & { now: Date }
     footer={rows?.length ? t.coverNote : undefined}
     action={manage && <Link prefetch={false} href="/admin/inventory">{t.inventory} →</Link>}>
     {!rows ? <Retry href={retry} t={copy}/> : !rows.length ? <p className={styles.empty}>{t.noStock}</p> :
-      <QueuePreview count={rows.length} more={fill(t.more, { count: rows.length })} less={t.less}>
-        <ul className={styles.list}>
+      <QueuePreview count={rows.length} more={<CountLabel template={t.more} values={{ count: rows.length }}/>} less={t.less}>
+        <QueueRows className={styles.list}>
           {rows.map(row => {
             const href = "/admin/products/" + encodeURIComponent(row.sku);
             const stock = <span className={styles.balance} data-out={row.available <= 0}>
-              <strong>{row.available <= 0 ? t.out : fill(t.days, { count: row.days_of_cover! })}</strong>
-              <small>{fill(t.available, { count: row.available })}</small>
+              <strong>{row.available <= 0 ? t.out : <CountLabel template={t.days} values={{ count: row.days_of_cover! }}/>}</strong>
+              <small><CountLabel template={t.available} values={{ count: row.available }}/></small>
             </span>;
             return <li key={row.product_id + row.sku} className={styles.stock}>
               <span className={styles.identity}><strong>{row.name}</strong><small>{row.sku}</small></span>
@@ -90,7 +90,7 @@ async function StockWatch({ now, role, copy, t, retry }: Context & { now: Date }
               </> : stock}
             </li>;
           })}
-        </ul>
+        </QueueRows>
       </QueuePreview>}
   </DashboardCard>;
 }
@@ -101,21 +101,21 @@ async function Deliveries({ role, finance, copy, t, retry }: Context) {
   return <DashboardCard title={t.delivery} period={t.queue} className={styles.panel}
     action={<Link href="/admin/orders" prefetch={false}>{copy.allOrders} →</Link>}>
     {!rows ? <Retry href={retry} t={copy}/> : !rows.length ? <p className={styles.empty}>{t.noDeliveries}</p> :
-      <QueuePreview count={rows.length} more={fill(t.more, { count: rows.length })} less={t.less}>
+      <QueuePreview count={rows.length} more={<CountLabel template={t.more} values={{ count: rows.length }}/>} less={t.less}>
         <table className={styles.deliveries} aria-label={t.delivery}>
           <thead><tr>{columns.map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
-          <tbody>{rows.map(row => {
+          <QueueRows table>{rows.map(row => {
             const href = "/admin/orders/" + row.id;
             return <tr key={row.id}>
               <td data-label={t.time}>{row.time ? <time dateTime={row.time}>{row.time}</time> : t.noTime}</td>
               <th scope="row"><Link href={href} prefetch={false}>{row.number} ↗</Link></th>
               <td data-label={t.customer}>{row.customer}</td>
               <td data-label={t.zone}>{row.zone}</td>
-              <td data-label={t.items}>{row.items}</td>
-              {finance && <td data-label={t.collect}>{row.due == null ? copy.error : formatTsh(row.due)}</td>}
+              <td data-label={t.items}><Figure kind="plain" value={row.items}/></td>
+              {finance && <td data-label={t.collect}>{row.due == null ? copy.error : <Figure kind="money" value={row.due}/>}</td>}
               <td><span className={styles.stage} data-stage={row.stage}>{copy.pipeline[row.stage]}</span></td>
             </tr>;
-          })}</tbody>
+          })}</QueueRows>
         </table>
       </QueuePreview>}
   </DashboardCard>;
@@ -126,13 +126,13 @@ async function Zones({ range, sales, t, copy, retry, finance, period }: Context 
   const top = data?.zones[0]?.[1] ?? 0;
   return <DashboardCard title={finance ? t.zones : t.orderZones} period={period} className={styles.panel}>
     {!data ? <Retry href={retry} t={copy}/> : !data.zones.length ? <p className={styles.empty}>{t.noZoneSales}</p> :
-      <QueuePreview count={data.zones.length} more={fill(t.more, { count: data.zones.length })} less={t.less}>
-        <ul>{data.zones.map(([zone, amount]) => <li key={zone}>
+      <QueuePreview count={data.zones.length} more={<CountLabel template={t.more} values={{ count: data.zones.length }}/>} less={t.less}>
+        <QueueRows>{data.zones.map(([zone, amount]) => <li key={zone}>
           <Link prefetch={false} className={styles.zone} href={completedHref(range, { zone })}>
-            {zone}<strong>{finance ? formatTsh(amount) : amount.toLocaleString("en-TZ")}</strong>
+            {zone}<strong><Figure value={amount} kind={finance ? "money" : undefined}/></strong>
             <span aria-hidden="true"><span style={{ width: (top > 0 ? 100 * amount / top : 0) + "%" }}/></span>
           </Link>
-        </li>)}</ul>
+        </li>)}</QueueRows>
       </QueuePreview>}
   </DashboardCard>;
 }
@@ -148,8 +148,8 @@ async function Payments({ range, role, t, copy, retry, period }: Context) {
           <Link key={method} prefetch={false} className={styles.payment} data-method={method}
             href={`/admin/orders?by=paid&from=${range.start}&to=${range.end}&method=${method}`}>
             <span>{t[method]}</span>
-            <strong>{(amounts[method] / total).toLocaleString("en-TZ", { style: "percent", maximumFractionDigits: 1 })}</strong>
-            <small>{formatTsh(amounts[method])}</small>
+            <strong><Figure kind="payment" value={amounts[method] / total}/></strong>
+            <small><Figure kind="money" value={amounts[method]}/></small>
           </Link>)}
       </>}
   </DashboardCard>;
@@ -172,7 +172,7 @@ async function Health({ role, t, copy, retry }: Context) {
   };
   const path = "/admin/more/catalogue-sync";
   function row(label: string, value: number | string | null, href: string) {
-    const content = <>{label}<strong data-warn={typeof value === "number" ? value > 0 : value !== t.synced}>{value}</strong></>;
+    const content = <>{label}<strong data-warn={typeof value === "number" ? value > 0 : value !== t.synced}>{typeof value === "number" ? <Figure kind="plain" value={value}/> : value}</strong></>;
     if (value == null) return <div className={styles.check}>{label}<a href={retry}><span className="sr-only">{copy.error} · {label} · </span>{copy.retry}</a></div>;
     return manage ? <Link prefetch={false} className={styles.check} href={href}>{content}</Link>
       : <div className={styles.check}>{content}</div>;
@@ -186,7 +186,7 @@ async function Health({ role, t, copy, retry }: Context) {
     </div>
     {!manage && images && images.total > 0 && <div className={styles.imageTotal}>
       {t.withImages}
-      <strong>{fill(t.of, { ready: images.total - images.missing, total: images.total })}</strong>
+      <strong><CountLabel template={t.of} values={{ ready: images.total - images.missing, total: images.total }}/></strong>
       <span aria-hidden="true"><span style={{ width: (1 - images.missing / images.total) * 100 + "%" }}/></span>
     </div>}
     {!manage && <p className={styles.hint}>{t.limited}</p>}

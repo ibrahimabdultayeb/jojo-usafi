@@ -1,3 +1,4 @@
+import { Figure } from "./Figures";
 import { formatPeriod } from "@/lib/admin/format";
 import Link from "@/components/ui/LoadingLink";
 import type { DashboardDay, DashboardSummary } from "@/lib/admin/dashboard";
@@ -76,7 +77,7 @@ export async function OrderPipeline({ range, locale, summary }: Band & {
       return <li key={key} data-stage={key}>
         <Link prefetch={false} href={`/admin/orders?stage=${stage[key]}${scope}`}>
           <span>{t[key]}</span>
-          <strong>{count.toLocaleString("en-TZ")}</strong>
+          <strong><Figure value={count}/></strong>
           {!inRange && <span className={styles.duration} title={seconds == null ? t.noTime : t.medianHint}>
             {formatStageTime(seconds, t)}
             {seconds == null && <span className="sr-only">{t.noTime}</span>}

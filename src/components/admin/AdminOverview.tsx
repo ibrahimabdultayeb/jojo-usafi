@@ -1,4 +1,6 @@
-import { formatPeriod, formatTsh } from "@/lib/admin/format";
+import NextLink from "next/link";
+import { Figure } from "./overview/Figures";
+import { formatPeriod } from "@/lib/admin/format";
 import { adminTitle } from "@/lib/admin/page-title";
 import { Suspense, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
@@ -63,7 +65,7 @@ async function OverviewDefinitions({ traffic, ...props }: Pick<OverviewData,"tra
 
 async function LiveBands({ role, locale, range, summary: request, trends, traffic }: OverviewData) {
   const t = getDictionary(locale).adminOverview;
-  const summary = await request;
+  const [summary] = await Promise.all([request, traffic]);
   const web = getDictionary(locale).journey;
   const actions = summary?.now && actionsFor(role, summary.now);
   const label = (from: string, to: string) => formatPeriod(from, to, locale);
@@ -87,7 +89,7 @@ async function LiveBands({ role, locale, range, summary: request, trends, traffi
     <section aria-labelledby="dashboard-performance">
       <div className={styles.heading}>
         <h2 id="dashboard-performance">{web.glance}</h2>
-        <Link href={journeyHref(range, locale)}>{web.title} →</Link>
+        <NextLink prefetch={false} href={journeyHref(range, locale)}>{web.title} →</NextLink>
         <p>{label(range.start, range.end)}
           {range.compare && <span> {t.versus} {label(range.previousStart, range.previousEnd)}</span>}
         </p>
@@ -99,8 +101,8 @@ async function LiveBands({ role, locale, range, summary: request, trends, traffi
         </Suspense>
       </TotalsRow>
       {summary?.current && <p className={styles.note}>
-        {web.placement} · {web.placementBasis} <strong>{summary.current.orders.toLocaleString("en-TZ")}</strong>
-        {finance && summary.current.product_sales != null && <> · {web.sales} · {web.completionBasis} <strong>{formatTsh(summary.current.product_sales)}</strong></>}
+        {web.placement} · {web.placementBasis} <strong><Figure value={summary.current.orders}/></strong>
+        {finance && summary.current.product_sales != null && <> · {web.sales} · {web.completionBasis} <strong><Figure value={summary.current.product_sales} kind="money"/></strong></>}
       </p>}
       <Suspense fallback={null}><OverviewDefinitions {...{range, locale, traffic}}/></Suspense>
       {empty && <p className={styles.note}>

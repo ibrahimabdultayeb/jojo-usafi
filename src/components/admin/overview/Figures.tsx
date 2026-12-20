@@ -1,0 +1,42 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { formatDelta, formatPercentValue, formatTsh } from "@/lib/admin/format";
+import { rate } from "@/lib/admin/journey";
+import { CountTo } from "../motion/CountTo";
+import { Reveal } from "../motion/Reveal";
+import { useFirstRange } from "./DashboardMotion";
+import styles from "./overview.module.css";
+
+const formats = {
+  money: (n: number) => formatTsh(n),
+  plain: String,
+  margin: (n: number) => formatPercentValue(n / 1000),
+  percent: (n: number) => rate(n / 1000),
+  share: (n: number) => n.toLocaleString("en-TZ", { maximumFractionDigits: 2 }) + "%",
+  delta: (n: number) => formatDelta(n, ""),
+  payment: (n: number) => (n / 1000).toLocaleString("en-TZ", { style: "percent", maximumFractionDigits: 1 }),
+};
+
+export function Figure({ value, kind, prefix }: { value: number; prefix?: string; kind?: keyof typeof formats }) {
+  const scaled = kind === "margin" || kind === "percent" || kind === "payment";
+  return <span className={styles.figure}><CountTo value={scaled ? value * 1000 : value} format={prefix ? n => prefix + n.toLocaleString("en-TZ") : kind && formats[kind]}/></span>;
+}
+
+// The server-rendered card supplies its exact geometry, including translated text.
+// Fade an inert surface above it without adding a row to the layout.
+export function CardCover() {
+  const initial = useFirstRange();
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  return <Reveal className={styles.cover} ready={ready || !initial} skeleton={<div className={styles.shape}/>}>{null}</Reveal>;
+}
+
+export function CountLabel({ template, values }: { template: string; values: Record<string, number> }) {
+  return <span>{template.split(/(\{\w+\})/g).map((part, i) => {
+    const token = part.slice(1, -1);
+    return i % 2 && Object.hasOwn(values, token)
+      ? <Figure key={token + i} kind="plain" value={values[token]}/>
+      : part;
+  })}</span>;
+}
