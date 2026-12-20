@@ -60,7 +60,26 @@ Review: docs/qa/MOB-UX-R1-REVIEW/REPORT.md (74 screenshots, P1/P2/P3 list, mobil
 | HOME-B | P2: shelf 2.3 cards + progress + 44 px arrows, Surfex poster + no preload, compact ordering stepper, footer accordions, full-width closing CTA | SEO Researcher | **built**. Worker's own scores: Shelf 7.7→8.8, Surfex 8.7→9.0, Ordering 7.2→9.0, Closing 7.9→9.1, Footer 6.6→9.0. Laptop 0 px outside known animation noise. **Merged** after reconciling with HOME-A: both CSS blocks kept. A doubled bottom gap was found and fixed; only NAV's shared reserve remains, and the gap measures 56 px. Shelf cards match /shop. Laptop 0 px outside the known Shop By Need animation noise. Report: `docs/qa/MOB-UX-R1-HOME-B/REPORT.md` |
 | FLOW | P1-7 checkout sticky total + steps + time chips + keyboard hints + remember details (opt-in), P1-8 contact leads with ways to talk; P2: cart sticky checkout, order received, track remembers | Content & Localisation | **merged**. Worker's own scores: Cart page 7.8→9.5, Checkout 6.4→9.5, Track 7.3→9.5, Contact 6.2→9.5. Laptop 15/15 identical; checkout validation, pricing and order placement untouched. Report: `docs/qa/MOB-UX-R1-FLOW/REPORT.md` |
 | HOME-A | P1-9 category chips + trust row in the first screen; P2: larger slide dots | QA | **merged**. Worker's own estimate 9.0 (hero + Shop By Need), 28/28 touch checks, laptop 0 px difference. Report: `docs/qa/MOB-UX-R1-HOME-A/REPORT.md` |
-| R1-RATE | Independent re-rating with the same rubric + integration checks + laptop parity vs `2abeebc` | Backend | **rating now**. Report: `docs/qa/MOB-UX-R1-RATE/REPORT.md` |
+| R1-RATE | Independent re-rating with the same rubric + integration checks + laptop parity vs `2abeebc` | Backend | **done**: whole site **7.21 → 8.15**, no page at 9 yet. The workers' own ~9 scores were too generous. Report: `docs/qa/MOB-UX-R1-RATE/REPORT.md` |
+
+**Independent R1 scores:** Home 8.3 · Shop 8.1 · Category/brand 8.2 · Search 8.8 · Product 7.8 · Cart drawer 8.6 · Cart page 8.4 · Checkout 7.9 · Track 7.8 · Contact 7.1 · Menu 8.6 · 404 8.2.
+
+**Laptop gate FAILED (live since `2d2186a`):**
+- Mobile transitions run during desktop page loads (card shadows). At rest most screens match.
+- Two small differences remain with transitions off: the checkout area picker text, and the header cart badge.
+- Being fixed as R2-P0.
+
+## Round 2 (dispatched 2026-12-20)
+
+| Area | Items | Worker | Status |
+|---|---|---|---|
+| R2-P0 LAPTOP | Find and fix every ≥1024 px difference against `2abeebc`. Commit a reusable comparison script. | Backend | building |
+| R2-BARS | Bottom bars hand over cleanly with never two showing at once; product sizes and prices visible above the Add bar; Add on the first screen in short landscape; the Shop up-arrow no longer overlaps "+"; dark footer through the dock space | QA | building |
+| R2-FLOW | Checkout: time not pre-selected (no choice still counts as No Preference), chips grouped, subtotal shown while delivery is pending. Contact: a genuine general contact route (no placeholders). Cart page, Track and 404 polish. | Content | building |
+| R2-POLISH | Search result layout and quantity, a bigger cart drawer remove button and higher-contrast prices, menu scroll hint and language marker, active brand shown in the sticky controls | SEO Researcher | building |
+| R2-RATE | Independent re-rating after R2 | (free worker) | after build |
+
+Each R2 build must show zero new laptop differences against main. R2-P0 owns the comparison against the `2abeebc` baseline.
 
 **All six merged.** Combined checks pass: tsc, eslint, i18n (899 keys), 1,033 tests, production build. **LIVE:** `dpl_GmRGBL2Yh4t1sPE7fgi7SRaNcTe3`, commit `2d2186a`, released 2026-12-20. Smoke check passed: Home, Shop, SW Home and SW Shop all 200 with the dock; Cart, Checkout and Contact 200 (Cart and Checkout use their own bottom bars); Track Order 200; admin sign-in 200; unknown pages give a proper 404 in EN and SW; unknown admin pages redirect to sign-in.
 
