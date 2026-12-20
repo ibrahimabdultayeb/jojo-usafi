@@ -132,8 +132,10 @@ export function TrackOrderView() {
               inputMode="text"
               autoComplete="off"
               placeholder={t.track.orderNumberPlaceholder}
+              aria-describedby="track-order-help"
               className={field}
             />
+            <p id="track-order-help" className="mt-1.5 text-sm font-medium text-slate-600 lg:hidden">{t.track.orderNumberHelp}</p>
           </div>
 
           <div>
@@ -216,6 +218,8 @@ export function TrackOrderView() {
           </section>
         )}
 
+        {/* Phones: the help route comes before the stage explanations. Laptops keep the original order. */}
+        <div className="max-lg:flex max-lg:flex-col">
         <section className="mt-10">
           <h2 className="font-display text-lg font-bold text-slate-900 md:text-xl">
             {t.track.stagesTitle}
@@ -241,7 +245,8 @@ export function TrackOrderView() {
           </AnimatedList>
         </section>
 
-        {helpHref && <div className="mt-8 flex flex-col gap-3 rounded-3xl bg-slate-50 p-5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
+        {helpHref && <div className="mt-8 flex flex-col gap-3 rounded-3xl bg-slate-50 p-5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left max-lg:order-first">
+
           <p className="text-sm font-semibold text-slate-600">{t.track.helpText}</p>
           <a
             href={helpHref}
@@ -253,6 +258,7 @@ export function TrackOrderView() {
             {t.track.helpCta}
           </a>
         </div>}
+        </div>
 
         <p className="mt-6 text-center text-sm font-semibold text-slate-500">
           <Link href={path("/shop")} className="text-brand-700 hover:text-brand-800 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center">

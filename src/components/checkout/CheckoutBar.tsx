@@ -39,11 +39,13 @@ export function useKeyboardOpen() {
  * total on the left, one big button on the right. It hides while the keyboard is open.
  */
 export function CheckoutBar({
-  visible, totalLabel, total, label, disabled, busy, onPress, href, hrefLabel,
+  visible, totalLabel, total, note, label, disabled, busy, onPress, href, hrefLabel,
 }: {
   visible: boolean;
   totalLabel: string;
   total: string;
+  /** A short line under the figure, e.g. "+ Delivery" while the fee is not known. */
+  note?: string;
   label: string;
   disabled?: boolean;
   busy?: boolean;
@@ -67,6 +69,7 @@ export function CheckoutBar({
         <div className="shrink-0 leading-tight">
           <p className="text-sm font-bold text-slate-600">{totalLabel}</p>
           <p className="font-display text-lg font-black whitespace-nowrap text-slate-900">{total}</p>
+          {note && <p className="text-xs font-bold whitespace-nowrap text-brand-700">{note}</p>}
         </div>
         {href ? (
           <Link href={href} className={buttonClass}>{hrefLabel ?? label}</Link>

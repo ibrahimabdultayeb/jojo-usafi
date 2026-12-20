@@ -49,7 +49,7 @@ interface CheckoutViewProps {
 }
 
 export function CheckoutView({ zones }: CheckoutViewProps) {
-  const { items, count, hydrated, clear } = useCart();
+  const { items, count, subtotal, hydrated, clear } = useCart();
   const { t, path, locale } = useLocale();
 
   const { reduced } = useShowroomMotion();
@@ -582,7 +582,8 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                     {t.checkout.preferredTime}{" "}
                     <span className="text-xs max-lg:text-sm font-semibold text-slate-600">{t.checkout.optional}</span>
                   </p>
-                  <TimeChips label={t.checkout.timeSlots} empty={t.checkout.noPreference} value={time} onChange={setTime} disabled={placingOrder || notesTooLong} />
+                  <TimeChips label={t.checkout.timeSlots} empty={t.checkout.noPreference} hint={t.checkout.timeHint}
+                    groups={[t.checkout.timeMorning, t.checkout.timeAfternoon, t.checkout.timeEvening]} value={time} onChange={setTime} disabled={placingOrder || notesTooLong} />
                   <div className="max-lg:hidden"><TimeWheel label={t.checkout.preferredTime} empty={t.checkout.noPreference}
                     value={time} onChange={setTime} disabled={placingOrder || notesTooLong}
                     earlier={t.checkout.timeEarlier} later={t.checkout.timeLater} /></div>
@@ -743,8 +744,11 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       </div>
       <CheckoutBar
         visible={hydrated && items.length > 0}
-        totalLabel={t.checkout.total}
-        total={canOrder && quote ? formatPrice(quote.total_tzs) : "—"}
+        {...(canOrder && quote
+          ? { totalLabel: t.checkout.total, total: formatPrice(quote.total_tzs) }
+          // Delivery not known yet: show the shop's subtotal, clearly marked as before delivery.
+          // While the shop's quote loads, the cart's own subtotal (as on the Cart page) stands in.
+          : { totalLabel: t.checkout.subtotal, total: formatPrice(quote ? quote.subtotal_tzs : subtotal), note: t.checkout.plusDelivery })}
         label={placingOrder ? t.checkout.placing : zoneSlug ? t.checkout.placeOrder : t.checkout.chooseAreaBar}
         disabled={!canOrder || placingOrder}
         busy={placingOrder}
