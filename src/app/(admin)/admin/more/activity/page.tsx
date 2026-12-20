@@ -15,7 +15,7 @@ export default async function ActivityPage(){
  return <AdminPage title="Activity Log" subtitle="The latest 50 recorded events visible to your role.">{rows.length?<RecordList mode="activity" entries={rows.map(e => ({
    id:e.key, group:e.group, at:e.at, actor:e.by, text:e.text + " " + e.by,
    row: (
-     <li key={e.key} className="min-w-0 [overflow-wrap:anywhere]">
+     <>
        {e.changes ? (
          <details>
            <summary className="cursor-pointer py-2"><strong>{e.text}</strong></summary>
@@ -33,7 +33,7 @@ export default async function ActivityPage(){
          </details>
        ) : e.href ? <Link href={e.href}><strong>{e.text}</strong></Link> : <strong>{e.text}</strong>}
        <p>{e.by} · {whenExactly(e.at)}</p>
-     </li>
+     </>
    ),
  }))}/>:<EmptyState icon="clock" title="No activity yet" body="Order updates and stock movements will appear here as your team works."/>}</AdminPage>;
 }

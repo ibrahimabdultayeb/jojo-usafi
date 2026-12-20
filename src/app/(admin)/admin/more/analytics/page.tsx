@@ -1,3 +1,4 @@
+import { CardCover, Figure } from "@/components/admin/overview/Figures";
 import NextLink from "next/link";
 import { journeyPath } from "@/lib/admin/journey";
 import { AnimatedList } from "@/components/ui/AnimatedList";
@@ -6,7 +7,7 @@ import { AdminPage } from "@/components/admin/AdminShell";
 import { getDictionary } from "@/lib/i18n";
 import { Badge, Card, SectionTitle } from "@/components/admin/ui";
 import { Icon } from "@/components/ui/Icon";
-import { formatTsh } from "@/lib/admin/format";
+
 import { can } from "@/lib/admin/permissions";
 import { currentStaff } from "@/lib/admin/authorize";
 import { getMediaReport, getReports } from "@/lib/admin/reports";
@@ -59,15 +60,16 @@ export default async function AdminReportsPage({ searchParams }: {
       {periods.map(([label, period]) => (
         <section key={label} className="mb-5">
           <SectionTitle>{label}</SectionTitle>
-          {period ? <Card className="p-4">
+          {period ? <Card className="relative p-4">
+            <CardCover/>
             <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-              {[
-                [copy.revenue, t.paymentBasis, formatTsh(period.revenueTzs)],
-                [t.sales, t.completionBasis, formatTsh(period.productSalesTzs)],
-                [t.placement, t.placementBasis, String(period.orders)],
-                [t.completed, t.completionBasis, String(period.completed)],
-                [t.average, t.completionBasis, period.averageTzs == null ? "—" : formatTsh(period.averageTzs)],
-              ].map(([metric, basis, value]) => (
+              {([
+                [copy.revenue, t.paymentBasis, <Figure key="revenueTzs" kind="money" value={period.revenueTzs}/>],
+                [t.sales, t.completionBasis, <Figure key="productSalesTzs" kind="money" value={period.productSalesTzs}/>],
+                [t.placement, t.placementBasis, <Figure key="orders" kind="plain" value={period.orders}/>],
+                [t.completed, t.completionBasis, <Figure key="completed" kind="plain" value={period.completed}/>],
+                [t.average, t.completionBasis, period.averageTzs == null ? "—" : <Figure key="averageTzs" kind="money" value={period.averageTzs}/>],
+              ] as const).map(([metric, basis, value]) => (
                 <div key={metric} className="flex items-center justify-between gap-2 sm:flex-col sm:items-start">
                   <dt className="text-sm font-semibold text-[var(--admin-secondary)]">
                     {metric}<span className="block text-xs font-normal text-[var(--admin-muted)]">{basis}</span>
@@ -107,14 +109,14 @@ export default async function AdminReportsPage({ searchParams }: {
             {reports.topProducts.map((product) => (
               <li key={product.sku} className="flex items-center gap-3 p-4">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-sm font-black text-brand-800 tabular-nums">
-                  {product.quantity}
+                  <Figure kind="plain" value={product.quantity}/>
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-bold text-slate-900">{product.name}</span>
                   <span className="block text-xs font-medium text-slate-500">{product.sku}</span>
                 </span>
                 <span className="shrink-0 text-sm font-black text-slate-900 tabular-nums">
-                  {formatTsh(product.salesTzs)}
+                  <Figure kind="money" value={product.salesTzs}/>
                 </span>
               </li>
             ))}
@@ -145,7 +147,7 @@ export default async function AdminReportsPage({ searchParams }: {
                   <span className="block truncate text-sm font-bold text-slate-900">{row.name}</span>
                   <span className="block text-xs font-medium text-slate-500">{row.sku}</span>
                 </span>
-                <Badge tone="warn">{row.available} left</Badge>
+                <Badge tone="warn"><span><Figure kind="plain" value={row.available}/> left</span></Badge>
               </li>
             ))}
           </AnimatedList>
@@ -231,7 +233,7 @@ function Row({ label, value, tone }: { label: string; value: number; tone: strin
   return (
     <div className="flex items-center justify-between gap-3 p-4">
       <span className="text-sm font-semibold text-slate-600">{label}</span>
-      <Badge tone={tone}>{value}</Badge>
+      <Badge tone={tone}><Figure kind="plain" value={value}/></Badge>
     </div>
   );
 }

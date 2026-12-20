@@ -3,7 +3,10 @@
 import { AnimatedList } from "@/components/ui/AnimatedList";
 
 
-import { useMemo, useState } from "react";
+import { Collapse } from "../motion/Collapse";
+import { Appear } from "../motion/Appear";
+import { AdminNotice } from "../AdminState";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Badge, Button, Field, Sheet, inputClass } from "@/components/admin/ui";
 import { Icon } from "@/components/ui/Icon";
 import { formatTsh } from "@/lib/admin/format";
@@ -75,6 +78,10 @@ export function AmendSheet({
   const [reason, setReason] = useState("");
   const [search, setSearch] = useState("");
   const [adding, setAdding] = useState(false);
+  const searchField = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (adding) searchField.current?.focus({ preventScroll: true });
+  }, [adding]);
 
   const setQuantity = (sku: string, quantity: number) =>
     setLines((current) =>
@@ -136,7 +143,7 @@ export function AmendSheet({
   const ready = changes.length > 0 && reason.trim().length > 0 && lines.length > 0;
 
   return (
-    <Sheet open={open} onClose={onClose} busy={pending} error={error} title={`Change ${order.number}`}>
+    <Sheet open={open} onClose={onClose} busy={pending} title={`Change ${order.number}`}>
       <AnimatedList as="ul" className="mb-4 divide-y divide-slate-100 rounded-xl border border-slate-200">
         {lines.map((line) => (
           <li key={line.sku} className="p-3">
@@ -195,11 +202,11 @@ export function AmendSheet({
         )}
       </AnimatedList>
 
-      {adding ? (
+      <Collapse open={adding}>
         <div className="mb-4">
           <Field label="Which product?" hint="Search by name or SKU.">
             <input
-              autoFocus
+              ref={searchField}
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               className={inputClass}
@@ -233,14 +240,15 @@ export function AmendSheet({
             Never mind
           </Button>
         </div>
-      ) : (
+      </Collapse>
+      <Collapse open={!adding}>
         <Button variant="secondary" icon="plus" full className="mb-4" disabled={pending} onClick={() => setAdding(true)}>
           Add another product
         </Button>
-      )}
+      </Collapse>
 
       {/* What changed, said back before anything is saved. */}
-      {changes.length > 0 && (
+      <Collapse open={changes.length > 0}>
         <div className="mb-4 rounded-xl border-2 border-brand-200 bg-brand-50 p-3">
           <p className="text-sm font-black text-brand-900">What is changing</p>
           <AnimatedList as="ul" className="mt-1 space-y-0.5">
@@ -257,7 +265,7 @@ export function AmendSheet({
             </span>
           </p>
         </div>
-      )}
+      </Collapse>
 
       <div className="mb-4">
         <Field label="Why is it changing?" hint="Goes on the order's record.">
@@ -274,7 +282,7 @@ export function AmendSheet({
         <Button variant="secondary" onClick={onClose} full disabled={pending}>
           Leave it as it was
         </Button>
-        <Button busy={pending}
+        <Button state={pending ? "busy" : error ? "failed" : "idle"} className="order-retry-amend"
           variant="accent"
           full
           disabled={!ready || pending}
@@ -288,6 +296,7 @@ export function AmendSheet({
           Save the change
         </Button>
       </div>
+      <Appear show={!!error} className="mt-4"><AdminNotice>{error}</AdminNotice></Appear>
     </Sheet>
   );
 }

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Overview: calm version (mockup)</title>
+<style>
+  :root {
+    --page:#0b0c0e; --surface:#121417; --raised:#181b1f; --hover:#202327;
+    --line:rgb(255 255 255 / 8%); --edge:rgb(255 255 255 / 16%);
+    --ink:#edeef0; --secondary:#bfc3c9; --muted:#a1a7af; --subtle:#8a919b;
+    --blue:#8bbcff; --action:#2463c4; --good:#90d9a5; --warn:#e9c486; --bad:#f7a3aa;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--page); color:var(--ink); font:14px/1.5 Inter, "Segoe UI", system-ui, sans-serif; display:flex; min-height:100vh; }
+  a { color:inherit; text-decoration:none; }
+  button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+
+  /* Sidebar: same structure, fewer items visible by default */
+  .side { width:252px; flex:none; border-right:1px solid var(--line); padding:22px 16px; display:flex; flex-direction:column; gap:4px; position:sticky; top:0; height:100vh; }
+  .brand { display:flex; align-items:center; gap:12px; padding:0 6px 22px; }
+  .logo { width:40px; height:40px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #3b82f6, #1e3a8a); display:grid; place-items:center; font-weight:900; font-size:10px; letter-spacing:.02em; }
+  .brand b { display:block; font-size:15px; letter-spacing:.02em; }
+  .brand small { color:var(--muted); font-size:10px; letter-spacing:.14em; text-transform:uppercase; }
+  .nav a, .nav button { display:flex; align-items:center; gap:12px; height:42px; padding:0 12px; border-radius:10px; color:var(--secondary); font-weight:600; width:100%; }
+  .nav a:hover { background:var(--hover); color:var(--ink); }
+  .nav a.on { background:var(--raised); color:var(--ink); box-shadow:inset 2px 0 var(--blue); }
+  .nav .count { margin-left:auto; font-size:12px; color:var(--ink); background:var(--hover); border-radius:999px; padding:1px 8px; }
+  .nav .count.alert { background:rgb(247 163 170 / 14%); color:var(--bad); }
+  .nav .group { margin-top:14px; color:var(--muted); font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; justify-content:space-between; }
+  .ico { width:18px; height:18px; flex:none; opacity:.85; }
+  .me { margin-top:auto; display:flex; gap:10px; align-items:center; padding:12px 8px 0; border-top:1px solid var(--line); }
+  .me .av { width:34px; height:34px; border-radius:10px; background:var(--raised); display:grid; place-items:center; font-weight:700; font-size:12px; }
+  .me small { display:block; color:var(--muted); font-size:12px; }
+
+  /* Main */
+  main { flex:1; min-width:0; }
+  .wrap { max-width:1040px; margin:0 auto; padding:40px 40px 80px; display:flex; flex-direction:column; gap:36px; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; }
+  .date { color:var(--muted); font-size:13px; }
+  h1 { font-size:26px; line-height:1.2; letter-spacing:-.02em; margin-top:4px; }
+  .summary { margin-top:8px; color:var(--secondary); font-size:15px; }
+  .summary b { color:var(--ink); }
+  .range { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 14px; border:1px solid var(--edge); border-radius:11px; color:var(--ink); font-weight:600; white-space:nowrap; }
+  .range svg { width:14px; height:14px; opacity:.7; }
+  .demo { display:flex; align-items:center; gap:8px; color:var(--warn); font-size:13px; margin-top:-22px; }
+  .demo i { width:6px; height:6px; border-radius:50%; background:var(--warn); }
+
+  h2 { font-size:16px; font-weight:700; letter-spacing:-.01em; }
+  .head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px; }
+  .head span, .head a { color:var(--muted); font-size:13px; }
+  .head a:hover { color:var(--blue); }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; }
+
+  /* Needs your attention: a short, ranked list */
+  .todo .row { display:grid; grid-template-columns:10px 1fr auto 112px; align-items:center; gap:16px; padding:16px 20px; }
+  .todo .row + .row { border-top:1px solid var(--line); }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--subtle); }
+  .dot.bad { background:var(--bad); } .dot.warn { background:var(--warn); }
+  .todo strong { font-size:15px; }
+  .todo p { color:var(--muted); font-size:13px; }
+  .todo .n { font-size:22px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .go { height:38px; border-radius:10px; background:var(--raised); border:1px solid var(--edge); font-weight:650; }
+  .go:hover { background:var(--hover); }
+  .go.primary { background:var(--action); border-color:var(--action); color:#fff; }
+  .quiet { color:var(--muted); font-size:13px; margin-top:12px; }
+  .quiet b { color:var(--secondary); font-weight:600; }
+
+  /* Three numbers, same shape */
+  .kpis { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+  .kpi { padding:18px 20px 16px; display:flex; flex-direction:column; gap:6px; min-height:150px; }
+  .kpi label { color:var(--muted); font-size:13px; font-weight:600; }
+  .kpi .v { font-size:28px; font-weight:750; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .kpi .v small { font-size:15px; color:var(--muted); font-weight:600; margin-right:4px; }
+  .delta { font-size:13px; color:var(--muted); }
+  .delta b { color:var(--bad); font-weight:650; }
+  .kpi svg { margin-top:auto; width:100%; height:38px; }
+
+  /* One chart */
+  .chart { padding:18px 20px 12px; }
+  .seg { display:inline-flex; background:var(--page); border:1px solid var(--line); border-radius:10px; padding:3px; }
+  .seg button { height:30px; padding:0 12px; border-radius:7px; color:var(--muted); font-weight:600; font-size:13px; }
+  .seg button.on { background:var(--raised); color:var(--ink); }
+  .plot { width:100%; height:200px; display:block; }
+  .axis { display:flex; justify-content:space-between; color:var(--subtle); font-size:12px; padding:4px 2px 0; }
+
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .listcard { padding:16px 20px; }
+  .item { display:flex; justify-content:space-between; gap:12px; padding:10px 0; }
+  .item + .item { border-top:1px solid var(--line); }
+  .item span { color:var(--secondary); }
+  .item b { font-variant-numeric:tabular-nums; }
+  .item b.low { color:var(--warn); }
+
+  .reports { display:flex; justify-content:space-between; align-items:center; padding:16px 20px; color:var(--secondary); }
+  .reports a { color:var(--blue); font-weight:650; }
+  .note { color:var(--subtle); font-size:12px; text-align:center; }
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <div class="brand"><div class="logo">JOJO</div><div><b>JOJO USAFI</b><small>Staff workspace</small></div></div>
+  <nav class="nav">
+    <a class="on" href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</a>
+    <a href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Orders<span class="count">6</span></a>
+    <a href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4V5Z"/></svg>Order Issues<span class="count alert">4</span></a>
+    <a href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>Products</a>
+    <a href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10 12 4l9 6v10H3V10Z"/><path d="M8 20v-6h8v6"/></svg>Inventory</a>
+    <a href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>Customers</a>
+    <a href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Reports</a>
+    <button class="group">Management <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+  </nav>
+  <div class="me"><div class="av">IT</div><div><b>Ibrahim Tayebali</b><small>Owner</small></div></div>
+</aside>
+
+<main>
+  <div class="wrap">
+
+    <header class="top">
+      <div>
+        <p class="date">Sunday, 20 December 2026</p>
+        <h1>Good Morning, Ibrahim</h1>
+        <p class="summary"><b>23 orders need you:</b> 10 failed deliveries, 9 to confirm and 4 to prepare.</p>
+      </div>
+      <button class="range">Last 7 Days <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+    </header>
+    <p class="demo"><i></i>Demo data is loaded (260 demo orders). Remove before launch.</p>
+
+    <section>
+      <div class="head"><h2>Needs Your Attention</h2><a href="#">All Orders →</a></div>
+      <div class="card todo">
+        <div class="row"><i class="dot bad"></i><div><strong>Delivery Failed</strong><p>Call the customer and rebook a time</p></div><span class="n">10</span><button class="go primary">Review</button></div>
+        <div class="row"><i class="dot warn"></i><div><strong>To Confirm</strong><p>New orders waiting for a confirmation call</p></div><span class="n">9</span><button class="go">Confirm</button></div>
+        <div class="row"><i class="dot warn"></i><div><strong>To Prepare</strong><p>Confirmed and ready to pack</p></div><span class="n">4</span><button class="go">Prepare</button></div>
+        <div class="row"><i class="dot"></i><div><strong>Order Issues</strong><p>Customer problems still open</p></div><span class="n">4</span><button class="go">Open</button></div>
+      </div>
+      <p class="quiet">In progress: <b>3 preparing</b> · <b>5 out for delivery</b> · <b>TSh 1,192,600</b> to collect on delivery</p>
+    </section>
+
+    <section>
+      <div class="head"><h2>Last 7 Days</h2><span>Compared with the 7 days before</span></div>
+      <div class="kpis">
+        <div class="card kpi">
+          <label>Money Collected</label>
+          <div class="v"><small>TSh</small>5.5M</div>
+          <p class="delta"><b>▼ 16%</b> vs last week</p>
+          <svg viewBox="0 0 200 38" preserveAspectRatio="none"><path d="M0 30 C20 14 34 34 54 26 S86 4 104 12 S138 30 156 20 S186 6 200 34" fill="none" stroke="#8bbcff" stroke-width="2"/></svg>
+        </div>
+        <div class="card kpi">
+          <label>Orders Completed</label>
+          <div class="v">18</div>
+          <p class="delta"><b>▼ 3</b> vs 21 last week</p>
+        </div>
+        <div class="card kpi">
+          <label>Average Order</label>
+          <div class="v"><small>TSh</small>268,889</div>
+          <p class="delta"><b>▼ 13%</b> vs TSh 309,931</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card chart">
+      <div class="head"><h2>Money Collected By Day</h2><div class="seg"><button class="on">Money</button><button>Orders</button></div></div>
+      <svg class="plot" viewBox="0 0 700 200" preserveAspectRatio="none">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8bbcff" stop-opacity=".28"/><stop offset="1" stop-color="#8bbcff" stop-opacity="0"/></linearGradient></defs>
+        <g stroke="rgb(255 255 255 / 6%)"><line x1="0" y1="50" x2="700" y2="50"/><line x1="0" y1="100" x2="700" y2="100"/><line x1="0" y1="150" x2="700" y2="150"/></g>
+        <path d="M0 120 C60 60 100 150 160 110 S260 30 320 60 S420 150 480 120 S600 40 700 150 V200 H0Z" fill="url(#g)"/>
+        <path d="M0 120 C60 60 100 150 160 110 S260 30 320 60 S420 150 480 120 S600 40 700 150" fill="none" stroke="#8bbcff" stroke-width="2.5"/>
+        <path d="M0 140 C80 110 140 130 200 100 S320 90 380 110 S520 80 580 100 S660 120 700 110" fill="none" stroke="rgb(255 255 255 / 22%)" stroke-width="1.5" stroke-dasharray="4 5"/>
+      </svg>
+      <div class="axis"><span>Mon 14</span><span>Tue 15</span><span>Wed 16</span><span>Thu 17</span><span>Fri 18</span><span>Sat 19</span><span>Sun 20</span></div>
+    </section>
+
+    <section class="two">
+      <div class="card listcard">
+        <div class="head"><h2>Best Sellers</h2><a href="#">See All →</a></div>
+        <div class="item"><span>Multix Lemon Fresh 5L</span><b>42 sold</b></div>
+        <div class="item"><span>Chap Chap Orange Fresh 5L</span><b>31 sold</b></div>
+        <div class="item"><span>Tashu Ocean Paradise 5L</span><b>27 sold</b></div>
+        <div class="item"><span>Quack Toilet Cleaner 750ml</span><b>19 sold</b></div>
+      </div>
+      <div class="card listcard">
+        <div class="head"><h2>Running Low</h2><a href="#">Inventory →</a></div>
+        <div class="item"><span>Rose Softi 5L</span><b class="low">4 left</b></div>
+        <div class="item"><span>Flax Dishwash 750ml</span><b class="low">6 left</b></div>
+        <div class="item"><span>Ozone Air Freshener</span><b class="low">7 left</b></div>
+        <div class="item"><span>Bubbles Bubblegum 5L</span><b>9 left</b></div>
+      </div>
+    </section>
+
+    <div class="card reports"><span>Deliveries by area, payments, website visits and more live in Reports.</span><a href="#">Open Reports →</a></div>
+
+    <p class="note">Mockup. Top numbers are from your 20 Dec screenshot; best-seller and stock rows are illustrative.</p>
+  </div>
+</main>
+</body>
+</html>

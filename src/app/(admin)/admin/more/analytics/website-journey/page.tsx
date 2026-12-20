@@ -1,3 +1,7 @@
+import Link from "next/link";
+import { JourneyForm, JourneySelect } from "@/components/admin/overview/JourneyControls";
+import { Figure } from "@/components/admin/overview/Figures";
+import { Appear } from "@/components/admin/motion/Appear";
 import { formatPeriod } from "@/lib/admin/format";
 import { redirect } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
@@ -58,32 +62,31 @@ export default async function WebsiteJourney({searchParams}: Props) {
   const meta = report ?? groups ?? pages ?? searches ?? funnel ?? products ?? buyers;
   const attributed = Boolean(filters.source || filters.device);
   const retry = <Retry href={href()} t={copy}/>;
-  const count = (n: number) => n.toLocaleString("en-TZ");
+  const count = (n: number) => <Figure value={n}/>;
   function gate(data: Coverage | null, body: ReactNode, traffic = true) {
     if (!data) return retry;
     const c = coverage(data,query.from,query.to);
     return traffic && !c.observed ? <p className={css.untracked}>{t[c.state]}</p> : body;
   }
   function panel(title: string, body: ReactNode, id?: string) {
-    return <section id={id} className={styles.card+" "+css.panel}><h2>{title}</h2>{body}</section>;
+    return <section id={id} className={styles.card+" "+css.panel}><h2>{title}</h2><Appear show from="none" className={css.appear}>{body}</Appear></section>;
   }
   function bars(rows: Row[]) {
     const max = Math.max(0,...rows.map(r=>r.value));
     if (!max) return <p>{t.zero}</p>;
     return <ol>{rows.map(({label,value,href},index)=>{
       const line = <><span>{label}</span><b>{count(value)}</b>
-        <i aria-hidden="true" style={{"--size":(100*value/max)+"%"} as CSSProperties}/></>;
-      return <li key={index}>{href ? <a className={css.row} href={href}>{line}</a>
+        <i aria-hidden="true" style={{"--delay": Math.min(index, 6)*15+"ms", "--size":(100*value/max)+"%"} as CSSProperties}/></>;
+      return <li key={index}>{href ? <Link prefetch={false} className={css.row} href={href}>{line}</Link>
         : <div className={css.row}>{line}</div>}</li>;
     })}</ol>;
   }
   function select(key: keyof AnalyticsFilters, choices: {slug:string;name:string}[] | null) {
     const active = filters[key];
-    return <label>{t[key]}<select name={key} defaultValue={active ?? ""}>
-      <option value="">{t.all}</option>
-      {active && !choices?.some(row=>row.slug===active) && <option>{active}</option>}
-      {choices?.map(row=><option key={row.slug} value={row.slug}>{row.name}</option>)}
-    </select></label>;
+    const options = [{ value: "", label: t.all }];
+    if (active && !choices?.some(row => row.slug === active)) options.push({ value: active, label: active });
+    for (const row of choices ?? []) options.push({ value: row.slug, label: row.name });
+    return <JourneySelect name={key} label={t[key]} active={active ?? ""} choices={options}/>;
   }
   function rankings(kind: "products" | "categories") {
     if (!products) return retry;
@@ -106,20 +109,20 @@ export default async function WebsiteJourney({searchParams}: Props) {
   const dates = new URLSearchParams(overviewHref(range,locale).split("?")[1]);
   return <div lang={locale} className={styles.dashboard}>
     <header className={styles.header}>
-      <div><a className="admin-back" href={overviewHref(range,locale)}>← {t.overview}</a>
+      <div><Link prefetch={false} className="admin-back" href={overviewHref(range,locale)}>← {t.overview}</Link>
         <h1>{t.title}</h1></div>
       <RangePicker period={formatPeriod(range.start, range.end, locale)} range={range} locale={locale} labels={copy.ranges} filters={filters}/>
     </header>
     <section className={styles.card}>
-      <form key={href()} className={css.form} method="get" action={journeyPath}>
+      <JourneyForm key={href()} action={journeyPath}>
         {[...dates].map(([key,value])=><input key={key} type="hidden" name={key} value={value}/>)}
         {select("category",categories?.map(row=>({...row,name:categoryLabel(row,locale)})) ?? null)}
         {select("zone",zones)}
         {select("source",sources.map(slug=>({slug,name:t[slug]})))}
         {select("device",devices.map(slug=>({slug,name:t[slug]})))}
         <button type="submit">{copy.ranges.apply}</button>
-        <a href={journeyHref(range,locale)}>{t.reset}</a>
-      </form>
+        <Link prefetch={false} href={journeyHref(range,locale)}>{t.reset}</Link>
+      </JourneyForm>
       {(!categories || !zones) && retry}
       {(filters.zone || attributed) && <p>{t.linked}</p>}
     </section>
@@ -164,7 +167,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
       <div>{t.total}<b>{count(buyers.purchasers)}</b></div>
       <div>{t.fresh}<b>{count(buyers.new_purchasers)}</b></div>
       <div>{t.returning}<b>{count(buyers.returning_purchasers)}</b></div>
-      <div>{t.repeat}<b>{rate(buyers.repeat_purchase_rate)}</b>
+      <div>{t.repeat}<b>{buyers.repeat_purchase_rate == null ? rate(null) : <Figure kind="percent" value={buyers.repeat_purchase_rate}/>}</b>
         <small>{count(buyers.repeat_purchasers)} / {count(buyers.purchasers)}</small></div>
     </div>,attributed),"buyers")}
   </div>;

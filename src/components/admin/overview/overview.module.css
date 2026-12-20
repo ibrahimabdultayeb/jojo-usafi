@@ -223,10 +223,8 @@
 .chip .placeholder { width: 96px; }
 @media (prefers-reduced-motion: no-preference) {
   .compare span::after { transition: transform .16s ease-out; }
-  .ribbon[data-enter=true] svg { animation: draw .45s ease-out both; }
   .placeholder, .ribbonPlaceholder { animation: pulse 1.4s ease-in-out infinite alternate; }
 }
-@keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes pulse { from { opacity: .5; } to { opacity: 1; } }
 
 @media (max-width: 1279px) {
@@ -316,3 +314,62 @@
   .kpi > header > div { display: block; }
   .kpi h3 { font-size: 13px; }
 }
+
+.presets { position: relative; isolation: isolate; }
+.presets > :global(.admin-glide) { z-index: -1; background: var(--admin-action); border-radius: 8px; }
+.presets > :global(.admin-glide):not([data-moving]) { visibility: hidden; }
+.presets:has(> :global(.admin-glide)[data-moving]) button[aria-pressed=true] { background: transparent; }
+.rangeFold { max-width: 100%; }
+.rangeFold[data-open=false] { position: absolute; visibility: hidden; }
+.dashboard:has(.controls[aria-busy=true]) > :not(.header) { opacity: .6; }
+.dashboard > :not(.header) { transition: opacity var(--admin-dur-quick) var(--admin-ease-out); }
+@container overview (max-width: 640px) {
+  .rangeFold { order: 3; width: 100%; }
+}
+
+.card { position: relative; }
+.cover {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.shape {
+  height: 100%;
+  background:
+    linear-gradient(var(--admin-raised) 0 0) 12% 16% / 45% 12px,
+    linear-gradient(var(--admin-raised) 0 0) 25% 44% / 74% 20%,
+    linear-gradient(var(--admin-raised) 0 0) 12% 80% / 45% 12px,
+    var(--admin-surface);
+  background-repeat: no-repeat;
+}
+
+.rangeSelect select {
+  position: static;
+  clip-path: none;
+  opacity: 1;
+  height: 44px;
+  width: auto;
+  pointer-events: none;
+}
+.compactRange .rangeSelect button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+.rangeSelect:focus-within { outline: 2px solid var(--admin-blue); border-radius: 8px; }
+.dashboard :global(.admin-collapse) { transition-property: opacity, transform; transform-origin: top; }
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard :global(.admin-collapse[data-open=false]) { transform: translateY(-4px); }
+}
+
+/* Preserve the original type features and the compare switch shadow above the positioned glide. */
+.figure { display: contents; }
+.figure > :global(.admin-count) { font-variant-numeric: inherit; }
+.controls .compare { position: relative; }
+
+/* Same settled clipping as the original draw animation. */
+@media (prefers-reduced-motion: no-preference) { .ribbon svg { clip-path: inset(0); } }

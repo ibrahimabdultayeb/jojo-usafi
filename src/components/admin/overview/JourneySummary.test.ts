@@ -16,6 +16,9 @@ function load(file: string, extra: Record<string, unknown>) {
   }).outputText;
   const modules: Record<string, unknown> = {
     "@/lib/admin/format":format, "@/lib/admin/journey":journey, "@/lib/i18n":i18n,
+    "./Figures": { CardCover: () => null, Figure: ({ value, kind }: { value: number; kind?: string }) =>
+      kind === "money" ? format.formatTsh(value) : value.toLocaleString("en-TZ") },
+    "next/link": ({ href, children }: React.PropsWithChildren<{ href: string }>) => React.createElement("a", { href }, children),
     "./overview.module.css":{default:{}}, "./journey.module.css":{default:{}}, ...extra,
   };
   const exports = {};

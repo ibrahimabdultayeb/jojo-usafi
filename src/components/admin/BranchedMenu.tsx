@@ -2,6 +2,8 @@
 
 // Adapted from React Bits Branched Menu (MIT + Commons Clause).
 // See THIRD_PARTY_NOTICES.md. Uses real Next links and the existing icon set.
+import { ADMIN_DURATION_MS, ADMIN_EASE } from "./motion/tokens";
+import { Collapse } from "./motion/Collapse";
 import Link from "@/components/ui/LoadingLink";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -30,14 +32,25 @@ export function BranchedMenu({ sections, pathname, onNavigate }: {
   const markerShown = activeSection >= 0 && !folded.includes(sections[activeSection].label);
 
   useLayoutEffect(() => {
+    let glide: Animation | undefined;
     const place = () => {
       const head = heads.current[activeSection];
-      if (marker.current && head) marker.current.style.top = `${head.offsetTop + (head.offsetHeight - 16) / 2}px`;
+      const bar = marker.current;
+      if (!bar || !head) return;
+      const next = head.offsetTop + (head.offsetHeight - 16) / 2;
+      const last = parseFloat(bar.style.top);
+      if (next === last) return;
+      bar.style.top = next + "px";
+      if (!Number.isFinite(last) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      glide?.cancel();
+      glide = bar.animate([{ transform:"translateY(" + (last - next) + "px)" }, { transform:"none" }], {
+        duration: ADMIN_DURATION_MS.slow, easing: "cubic-bezier(" + ADMIN_EASE.inOut.join(",") + ")",
+      });
     };
     place();
     const observer = new ResizeObserver(place);
     if (nav.current) observer.observe(nav.current);
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); glide?.cancel(); };
   }, [activeSection, markerShown]);
 
   return <div ref={nav} className="admin-branch-menu">
@@ -52,8 +65,8 @@ export function BranchedMenu({ sections, pathname, onNavigate }: {
           onClick={() => setFolded(current => open ? [...current, section.label] : current.filter(label => label !== section.label))}>
           <span>{section.label}</span><Icon name="chevronDown" />
         </button>
-        <div className="admin-branch-body" id={bodyId} inert={!open} aria-hidden={!open}>
-          <div className="admin-branch-fold">
+        <div id={bodyId}>
+          <Collapse open={open}>
             <div className="admin-branch-tree" style={{ height, gap: GAP }} onMouseLeave={() => setHovered(null)}>
               <svg className="admin-branch-lines" width={INDENT} height={height} aria-hidden="true">
                 <path className="admin-branch-base" d={`M ${TRUNK} 0 V ${rowY(section.items.length - 1) - RADIUS}`} />
@@ -72,7 +85,7 @@ export function BranchedMenu({ sections, pathname, onNavigate }: {
                 {!!item.count && <b className="admin-nav-count">{item.count}</b>}
               </Link>)}
             </div>
-          </div>
+          </Collapse>
         </div>
       </div>;
     })}

@@ -8,6 +8,8 @@ import Image from "next/image";
 import { CatalogueEmpty } from "../CatalogueStates";
 import Link from "@/components/ui/LoadingLink";
 import { AnimatedList } from "@/components/ui/AnimatedList";
+import { Appear } from "@/components/admin/motion/Appear";
+import { CountTo } from "@/components/admin/motion/CountTo";
 import { useMemo } from "react";
 import { Badge, Button, Card, EmptyState } from "@/components/admin/ui";
 import { formatTsh } from "@/lib/admin/format";
@@ -69,24 +71,24 @@ export function ProductsBrowser({
     <>
       <AdminToolbar list={list} label={t.product}/>
       <p className="admin-result-count" role="status">
-        {visible.length} {visible.length === 1 ? "product" : "products"}
+        <CountTo value={visible.length} format={String}/> {visible.length === 1 ? "product" : "products"}
       </p>
 
       {visible.length === 0 ? (
-        <EmptyState
+        <Appear show from="none" className="admin-list-empty"><EmptyState
           title={products.length ? "No products match" : "Your catalogue is empty"}
           body={products.length ? "Try another filter or clear your search to see the rest of your catalogue." : "Products will appear here once your catalogue has been connected."}
           icon={products.length ? "search" : "package"}
           action={products.length ? <Button variant="secondary" onClick={list.clear}>Clear filters</Button> : undefined}
-        />
+        /></Appear>
       ) : (
-        <Card><AnimatedList className="divide-y divide-slate-100" resetKey={list.resetKey}>
-          {result.rows.map((product) => {
+        <Card><AnimatedList as="ul" className="admin-product-rows" items={result.rows} getKey={product => product.sku}
+          setKey={result.page} exit reorder>
+          {(product) => {
             const badges = badgesFor(product);
             const brand = product.brandName;
             return (
               <Link
-                key={product.sku}
                 href={`/admin/products/${encodeURIComponent(product.sku)}${locale === "sw" ? "?lang=sw" : ""}`}
                 className="admin-product-row transition-colors hover:bg-slate-50"
               >
@@ -139,7 +141,7 @@ export function ProductsBrowser({
                 </span>
               </Link>
             );
-          })}
+          }}
         </AnimatedList></Card>
       )}
       <Pager list={list} result={result}/>
