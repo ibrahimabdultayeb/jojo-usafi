@@ -50,9 +50,122 @@ export function AdminShell({ children, staff, newOrders = 0, openIssues = 0, ini
   if (BARE_ROUTES.some(route => pathname === route || pathname.startsWith(`${route}/`))) return <>{children}</>;
   return <NavigationFeedbackProvider><WorkspaceShell staff={staff} newOrders={newOrders} openIssues={openIssues} initialCollapsed={initialCollapsed}>{children}</WorkspaceShell></NavigationFeedbackProvider>;
 }
+/** Next replaces the route subtree before its data finishes streaming. Retain
+ * only a non-interactive visual layer across that commit, never a live page. */
+function useRouteMotion(pathname: string) {
+  const route = useRef<HTMLDivElement>(null);
+  const previous = useRef(pathname);
+  const snapshot = useRef<HTMLElement | null>(null);
+  const positions = useRef(new Map<string, number>());
+  const returning = useRef(false);
+
+  useLayoutEffect(() => {
+    const root = route.current!;
+    let key = location.pathname + location.search;
+    let lastY = window.scrollY;
+    const track = () => {
+      if (returning.current) return;
+      key = location.pathname + location.search;
+      lastY = window.scrollY;
+    };
+    const save = () => positions.current.set(key, window.scrollY);
+    function restore(target: URL) {
+      if (target.pathname === previous.current || returning.current) return;
+      positions.current.set(key, lastY);
+      snapshot.current = null;
+      returning.current = true;
+      root.setAttribute("data-restoring", "");
+      key = target.pathname + target.search;
+    }
+    // The browser may commit a cached route before popstate listeners run.
+    const traverse = (event: NavigateEvent) => {
+      if (event.navigationType === "traverse") restore(new URL(event.destination.url));
+    };
+    const pop = () => restore(new URL(location.href));
+    const leave = (event: MouseEvent) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
+      if (!link || link.target || link.origin !== location.origin || (!link.pathname.startsWith("/admin/") && link.pathname !== "/admin")) return;
+      if (link.pathname === location.pathname) return;
+      key = location.pathname + location.search;
+      save();
+      returning.current = false;
+      root.removeAttribute("data-restoring");
+      const rect = root.getBoundingClientRect();
+      const copy = root.cloneNode(true) as HTMLElement;
+      copy.inert = true;
+      copy.setAttribute("aria-hidden", "true");
+      copy.querySelectorAll("[name]").forEach(el => el.removeAttribute("name"));
+      copy.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+      copy.classList.add("admin-route-out");
+      Object.assign(copy.style, { top: rect.top + "px", left: rect.left + "px",
+        width: rect.width + "px", height: rect.height + "px" });
+      snapshot.current = copy;
+    };
+    window.navigation?.addEventListener("navigate", traverse);
+    window.addEventListener("scroll", track, { passive:true });
+    window.addEventListener("popstate", pop, true);
+    document.addEventListener("click", leave, true);
+    return () => {
+      window.navigation?.removeEventListener("navigate", traverse);
+      window.removeEventListener("scroll", track);
+      window.removeEventListener("popstate", pop, true);
+      document.removeEventListener("click", leave, true);
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    if (previous.current === pathname) return;
+    previous.current = pathname;
+    const root = route.current!;
+    const copy = snapshot.current;
+    snapshot.current = null;
+    if (copy) {
+      copy.style.opacity = getComputedStyle(root).opacity;
+      root.closest(".admin-workspace")?.append(copy);
+      Promise.allSettled(copy.getAnimations().map(a => a.finished)).then(() => copy.remove());
+    }
+
+    const restore = returning.current;
+    const y = positions.current.get(location.pathname + location.search);
+    let frame = 0;
+    // A streamed heading may arrive after the pathname or a sheet's focus return.
+    const observer = new MutationObserver(arrive);
+    function arrive() {
+      const title = root.querySelector<HTMLElement>("h1");
+      if (!title || !title.getClientRects().length ||
+          document.querySelector(".admin-dialog-overlay:not([inert]) .admin-sheet-navigation")) return;
+      observer.disconnect();
+      title.tabIndex = -1;
+      title.focus({ preventScroll:true });
+      if (!restore) return;
+      let passes = 0;
+      function settle() {
+        if (y !== undefined) window.scrollTo({ top:y, behavior:"instant" });
+        // IntersectionObserver can start row animations a frame after mounting.
+        for (const a of root.getAnimations({ subtree:true })) {
+          if (a.effect?.getComputedTiming().iterations === 1) a.finish();
+        }
+        if (++passes < 4) frame = requestAnimationFrame(settle);
+        else {
+          returning.current = false;
+          root.removeAttribute("data-restoring");
+        }
+      }
+      settle();
+    }
+    observer.observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:["inert"] });
+    arrive();
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [pathname]);
+
+  return route;
+}
+
 function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollapsed }: { children: ReactNode; staff?: ShellStaff | null; newOrders: number; openIssues: number; initialCollapsed: boolean }) {
   const navigation = useNavigationFeedback();
   const pathname = usePathname();
+  const route = useRouteMotion(pathname);
   const [collapsed, setCollapsed] = useState(initialCollapsed);
   const [rail, setRail] = useState(initialCollapsed);
   const sidebar = useRef<HTMLElement>(null);
@@ -77,7 +190,7 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
   // after the expanded labels have faded. Reversing cancels the pending swap.
   useLayoutEffect(() => {
     if (!collapsed || rail) return;
-    const nav = sidebar.current?.querySelector(".admin-expanded-navigation");
+    const nav = sidebar.current?.querySelector(".admin-nav-overview span");
     let cancelled = false;
     Promise.allSettled(nav?.getAnimations().map(a => a.finished) ?? []).then(() => {
       if (!cancelled) setRail(true);
@@ -124,7 +237,7 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
     <div className="admin-main-column">
       <header className="admin-desktop-header"><nav aria-label="Breadcrumb"><span>Workspace</span><Icon name="chevronRight"/><strong aria-current="page">{title}</strong></nav><Link href="/" className="admin-store-link"><Icon name="store"/>View store</Link></header>
       <header className="admin-mobile-header"><button className="admin-mobile-menu" type="button" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><Icon name="menu"/></button><strong>{title}</strong>{staff && <Link href="/admin/more" className="admin-avatar" aria-label={`${initialsOf(staff.name)} ${staff.name} ${ROLE_LABELS[staff.role]} account`}>{initialsOf(staff.name)}</Link>}</header>
-      <main id="admin-content" className="admin-content" aria-busy={navigation?.pending || undefined}><div className="admin-route-content" inert={navigation?.pending || undefined}><AdminRoleContext.Provider value={role}>{children}</AdminRoleContext.Provider></div></main>
+      <main id="admin-content" className="admin-content" aria-busy={navigation?.pending || undefined}><div ref={route} className="admin-route-content"><AdminRoleContext.Provider value={role}>{children}</AdminRoleContext.Provider></div></main>
     </div>
     {navigation?.pending && <AdminLoadingState overlay label="Opening page"/>}
     <nav className="admin-bottom-nav" aria-label="Mobile admin navigation">
@@ -135,6 +248,18 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
     <Sheet open={mobileOpen} keepMounted title="Navigation" onClose={() => setMobileOpen(false)}><nav className="admin-sheet-navigation" aria-label="All admin pages">{overview}<BranchedMenu sections={sections} pathname={pathname} onNavigate={() => setMobileOpen(false)}/></nav></Sheet>
   </div>;
 }
+/** An error boundary can replace a previously focused page without changing its URL. */
+export function AdminRecovery({ children }: { children: ReactNode }) {
+  useEffect(() => {
+    const heading = document.querySelector<HTMLElement>("#admin-content .admin-recovery h1");
+    if (heading && document.activeElement === document.body) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll:true });
+    }
+  }, []);
+  return <Appear show className="admin-recovery">{children}</Appear>;
+}
+
 export function AdminPage({title,subtitle,back,action,children}: {title:string;subtitle?:string;back?:{href:string;label:string};action?:ReactNode;children:ReactNode}) {
   return <Appear show className="admin-page">{back && <Link href={back.href} className="admin-back"><Icon name="arrowLeft"/>{back.label}</Link>}<div className="admin-page-header"><div><h1>{adminTitle(title)}</h1>{subtitle && <p>{subtitle}</p>}</div>{action}</div>{children}</Appear>;
 }
