@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Store Settings · Staff admin mockup · Jojo Usafi</title>
+<style>
+/* ===== Shared shell: the same block is copied into every mockup (tokens from admin.css + kit.css) ===== */
+:root{color-scheme:dark;--page:#0b0c0e;--surface:#121417;--raised:#181b1f;--hover:#202327;--line:rgb(255 255 255/9%);--edge:rgb(255 255 255/18%);--ink:#edeef0;--secondary:#bfc3c9;--muted:#a1a7af;--subtle:#9098a3;--blue:#8bbcff;--action:#2463c4;--action-hover:#2057ab;--selected:#183150;--good:#90d9a5;--good-bg:#162a20;--warn:#e9c486;--warn-bg:#302719;--bad:#f7a3aa;--bad-bg:#321e23;--r:12px;--r-sm:8px;--r-ctl:10px;--ctl:44px;--gap:24px;--pad:20px;--quick:120ms;--base:200ms;--slow:300ms;--ease:cubic-bezier(.23,1,.32,1);--spring:cubic-bezier(.34,1.56,.64,1);--display:"Archivo","Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--body:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--sb:276px;--hdr:68px}
+@media (prefers-reduced-motion:reduce){:root{--quick:1ms;--base:60ms;--slow:60ms;--spring:linear}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:14px/1.5 var(--body);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* sidebar */
+.ws{display:flex;min-height:100vh}
+.sb{width:var(--sb);flex:none;position:relative;z-index:20;background:linear-gradient(165deg,#131820 0%,#101318 34%,#0e1116 100%);border-right:1px solid var(--line);transition:width var(--slow) cubic-bezier(.65,0,.35,1)}
+.sb-in{position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.sb-top{display:flex;align-items:center;gap:12px;flex:none;min-height:var(--hdr);padding:0 14px;border-bottom:1px solid var(--line)}
+.sb-tg{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:12px;color:var(--secondary);border:1px solid var(--line);background:#ffffff05;transition:background var(--quick),color var(--quick)}
+.sb-tg:hover{color:#fff;background:var(--hover)}.sb-tg .i{width:19px;height:19px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dce8f8);color:#1d5fc0;font:italic 800 11px/1 var(--display);letter-spacing:-.02em;box-shadow:inset 0 0 0 2px #7fb0ef}
+.brand strong{display:block;font:800 16px/1 var(--display);white-space:nowrap}.brand strong b{color:var(--secondary)}
+.brand small{display:block;margin-top:6px;font-size:9px;font-weight:700;letter-spacing:.13em;color:var(--muted);white-space:nowrap}
+.nav{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.nav-x{padding:16px 14px}
+.nav-ov{display:flex;align-items:center;gap:12px;min-height:40px;margin-bottom:12px;padding:0 14px;border-radius:11px;color:var(--secondary);font-weight:650;transition:background var(--quick),color var(--quick)}
+.nav-ov:hover,.ni:hover,.rl:hover{background:var(--hover);color:#fff}
+.is-cur,.is-cur:hover{color:#eff6ff;background:linear-gradient(110deg,#1e3859,#162841);box-shadow:inset 0 0 0 1px #78b4ff38,inset 3px 0 #8bbcff}
+.sec+.sec{margin-top:8px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:32px;padding:0 8px 0 14px;border-radius:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.105em;color:#a2b0c2}
+.sec-h:hover{color:var(--ink)}.sec-h .i{width:16px;height:16px;transition:rotate var(--slow) var(--ease)}
+.sec[data-closed] .sec-h .i{rotate:-90deg}.sec[data-closed] .tree{display:none}
+.tree{position:relative;margin:4px 0 6px 20px;padding-left:20px}
+.tree::before{content:"";position:absolute;left:0;top:-4px;bottom:20px;width:1px;background:var(--line)}
+.ni{position:relative;display:flex;align-items:center;gap:9px;height:38px;margin:2px 0;padding:0 8px 0 10px;border-radius:9px;color:var(--secondary);transition:background var(--quick),color var(--quick)}
+.ni::before{content:"";position:absolute;left:-20px;top:-1px;width:14px;height:20px;border:solid var(--line);border-width:0 0 1px 1px;border-bottom-left-radius:8px;pointer-events:none}
+.ni .i{width:18px;height:18px;color:#9cacc1}.ni:hover .i,.ni.is-cur .i{color:var(--blue)}
+.ni.is-cur{font-weight:700}
+.cnt{margin-left:auto;min-width:24px;padding:0 7px;border-radius:7px;background:#24374d;color:#c9e2ff;font-size:12px;font-weight:700;line-height:20px;text-align:center}
+.nav-r{display:none;flex-direction:column;align-items:center;gap:5px;padding:14px 0}
+.rl{position:relative;display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:11px;color:var(--secondary);transition:background var(--quick),color var(--quick)}
+.rl.is-cur .i{color:#a8d1ff}
+.rl-cnt{position:absolute;right:-6px;top:-2px;min-width:16px;padding:0 4px;border-radius:9px;font-size:10px;font-weight:800;line-height:16px;text-align:center;color:#081424;background:#a6cfff;box-shadow:0 0 0 2px #11151b}
+.rl-div{width:26px;height:1px;margin:5px 0;background:var(--edge)}
+.rl:is(:hover,:focus-visible)::after{content:attr(data-tip);position:absolute;left:calc(100% + 14px);top:50%;translate:0 -50%;padding:6px 10px;border-radius:8px;background:#eef4ff;color:#102039;font-size:13px;font-weight:650;line-height:18px;white-space:nowrap;box-shadow:0 8px 24px rgb(0 0 0/40%);pointer-events:none;z-index:60}
+.sb-foot{display:flex;align-items:center;gap:8px;flex:none;padding:12px 14px;border-top:1px solid var(--line)}
+.acct{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:44px;border-radius:10px}
+.av{position:relative;display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:#203449;color:#cce7ff;border:1px solid #93c5fd47;font-size:12px;font-weight:750}
+.av .i{display:none;position:absolute;right:-4px;bottom:-1px;width:16px;height:16px;padding:2px;border-radius:50%;background:#304459;color:#fff;box-shadow:0 0 0 2px #0e1116}
+.acct-d strong{display:block;font-size:13px;line-height:1.5}.acct-d small{display:block;margin-top:1px;font-size:12px;color:var(--muted)}
+.acct:hover strong{color:var(--blue)}
+.so{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:9px;color:var(--muted)}.so:hover{background:var(--hover);color:#fff}.so .i{width:18px;height:18px}
+.ws[data-rail]{--sb:72px}
+.ws[data-rail] :is(.brand,.nav-x,.acct-d,.so){display:none}
+.ws[data-rail] .nav-r{display:flex}.ws[data-rail] .nav{overflow:visible}
+.ws[data-rail] .sb-top{justify-content:center;padding:0}
+.ws[data-rail] .sb-foot{justify-content:center;padding:12px 0}.ws[data-rail] .acct{flex:none}.ws[data-rail] .av .i{display:block}
+/* main column */
+.mc{flex:1;min-width:0;display:flex;flex-direction:column}
+.hdr{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--hdr);padding:0 clamp(20px,2.5vw,44px);border-bottom:1px solid var(--line);background:var(--page)}
+.crumb{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}.crumb strong{color:var(--ink);font-weight:600}.crumb .i{width:16px;height:16px}
+.hdr-r{display:flex;align-items:center;gap:18px}
+.store{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--muted)}.store:hover{color:var(--ink)}.store .i{width:16px;height:16px}
+.mock{font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);border:1px dashed #6b5634;border-radius:999px;padding:5px 10px}.mock:hover{background:var(--warn-bg)}
+.content{flex:1;padding:32px clamp(20px,2.5vw,44px) 72px}
+.tier{width:100%;margin-inline:auto}.t-wide{max-width:1600px}.t-form{max-width:880px}.t-read{max-width:720px}
+.mh,.bn{display:none}
+/* shared pieces */
+.ph{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px 24px;margin-bottom:24px}
+.ph h1{font:700 clamp(22px,1vw + 14px,27px)/1.15 var(--display);letter-spacing:-.02em}
+.ph-sub{margin-top:6px;color:var(--muted)}.ph-eye{margin-bottom:6px;color:var(--secondary)}
+.ph-act{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-10px 0 2px;color:var(--secondary);font-weight:600;border-radius:8px}.back:hover{color:var(--ink)}.back .i{width:18px;height:18px}
+.card{position:relative;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad)}
+.card-h{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin-bottom:16px}
+.card-h h2,.band-h h2{font:700 16px/1.3 var(--display);letter-spacing:-.005em}
+.band-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:36px 0 14px}.band-h h2{font-size:19px}.band-h .lnk{margin-left:auto}
+.sub{font-size:13px;color:var(--muted)}
+.lnk{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--blue);font-weight:650;border-radius:8px}
+.lnk:hover{text-decoration:underline;text-underline-offset:3px}.lnk .i{width:16px;height:16px;transition:translate var(--quick) var(--ease)}.lnk:hover .i{translate:2px 0}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--ctl);padding:0 16px;border-radius:var(--r-ctl);border:1px solid var(--edge);background:var(--raised);color:var(--ink);font-size:14px;font-weight:650;white-space:nowrap;transition:background var(--quick),border-color var(--quick),transform var(--quick)}
+.btn:hover{background:var(--hover);border-color:rgb(255 255 255/30%)}.btn:active{transform:translateY(1px)}.btn .i{width:18px;height:18px}
+.btn-p{background:var(--action);border-color:transparent;color:#fff}.btn-p:hover{background:var(--action-hover);border-color:transparent}
+.btn-q{background:transparent;border-color:transparent;color:var(--blue)}.btn-q:hover{background:var(--hover);border-color:transparent}
+.btn-s{min-height:36px;padding:0 12px;font-size:13px}.btn-s::after{content:"";position:absolute;inset:-4px 0}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:28px;padding:3px 10px 3px 8px;border-radius:var(--r-sm);font-size:13px;font-weight:650;line-height:1.35;color:var(--secondary);background:var(--raised);box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
+.chip[data-t=info]{color:var(--blue);background:var(--selected)}.chip[data-t=warn]{color:var(--warn);background:var(--warn-bg)}.chip[data-t=bad]{color:var(--bad);background:var(--bad-bg)}.chip[data-t=good]{color:var(--good);background:var(--good-bg)}
+.mk{width:14px;height:14px;flex:none}
+.chg{display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:2px 8px;border-radius:var(--r-sm);font-size:13px;font-weight:700;line-height:1.3;white-space:nowrap;color:var(--secondary);background:var(--raised)}
+.chg svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.chg[data-t=good]{color:var(--good);background:var(--good-bg)}.chg[data-t=bad]{color:var(--bad);background:var(--bad-bg)}
+.sw{position:relative;display:inline-grid;place-items:center;flex:none;min-width:var(--ctl);min-height:var(--ctl);border-radius:999px;-webkit-tap-highlight-color:transparent}
+.sw:focus-visible{outline:none}.sw:focus-visible .sw-t{outline:2px solid var(--blue);outline-offset:3px}
+.sw-t{position:relative;display:block;width:46px;height:28px;border-radius:999px;background:#2a2d31;box-shadow:inset 0 1px 3px rgb(0 0 0/35%),inset 0 0 0 1px var(--line);transition:background-color var(--base) ease,box-shadow var(--quick)}
+.sw:hover .sw-t{box-shadow:inset 0 1px 3px rgb(0 0 0/35%),inset 0 0 0 1px var(--edge)}
+.sw[aria-checked=true] .sw-t{background:var(--action)}
+.sw-th{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:999px;background:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/30%),0 3px 6px -2px rgb(0 0 0/40%);transition:translate var(--slow) var(--spring),width var(--base) var(--spring)}
+.sw[aria-checked=true] .sw-th{translate:18px 0}.sw:active .sw-th{width:28px}.sw[aria-checked=true]:active .sw-th{translate:12px 0}
+.swl{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--secondary)}.swl label{cursor:pointer}
+.seg{display:inline-flex;gap:2px;padding:4px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.seg>*{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:9px;color:var(--secondary);font-weight:600;white-space:nowrap;transition:background var(--quick),color var(--quick)}
+.seg>*:hover{background:var(--hover);color:var(--ink)}.seg .i{width:16px;height:16px}
+.seg>[aria-pressed=true],.seg>[aria-current]{background:var(--selected);color:#eaf3ff;box-shadow:inset 0 0 0 1px #78b4ff38}
+.sel{display:inline-flex;align-items:center;gap:8px;min-height:var(--ctl);padding:0 12px 0 14px;border-radius:var(--r-ctl);border:1px solid var(--edge);background:var(--surface);color:var(--ink);font-weight:600;white-space:nowrap;transition:background var(--quick),border-color var(--quick)}
+.sel small{font-size:14px;font-weight:600;color:var(--muted)}.sel .i{width:16px;height:16px;color:var(--muted)}
+.sel:hover{background:var(--raised);border-color:rgb(255 255 255/30%)}
+.inp{width:100%;min-height:var(--ctl);padding:0 14px;border-radius:var(--r-ctl);border:1px solid var(--edge);background:#0e1013;color:var(--ink);transition:border-color var(--quick),box-shadow var(--quick)}
+.inp::placeholder{color:var(--subtle)}.inp:hover{border-color:rgb(255 255 255/30%)}.inp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgb(139 188 255/22%)}
+.tb{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.search{position:relative;flex:1 1 280px;min-width:0}.search .i{position:absolute;left:14px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--muted);pointer-events:none}.search .inp{padding-left:42px}
+.thumb{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:10px;background:#eef0f3}.thumb svg{width:34px;height:34px}
+.thumb.none{background:transparent;border:1px dashed var(--edge);color:var(--muted)}.thumb.none .i{width:20px;height:20px}
+.var{display:inline-block;padding:0 6px;border-radius:5px;background:var(--raised);box-shadow:inset 0 0 0 1px var(--edge);font-size:12px;font-weight:750;line-height:20px;color:var(--ink);white-space:nowrap;vertical-align:1px}
+.spot{position:relative;isolation:isolate}
+.spot::after{content:"";position:absolute;inset:-1px;z-index:1;border-radius:inherit;padding:1px;opacity:0;pointer-events:none;background:radial-gradient(160px circle at var(--x,50%) var(--y,0%),rgb(139 188 255/55%),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);transition:opacity var(--slow) var(--ease)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.spot:hover::after{opacity:1}}
+/* phone shell */
+@media (max-width:819.98px){
+ :root{--ctl:48px;--pad:16px;--gap:16px}
+ .sb,.hdr{display:none}
+ .mh{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:12px;min-height:var(--hdr);padding:0 16px;border-bottom:1px solid var(--line);background:var(--page)}
+ .mh strong{font:700 16px var(--display)}
+ .mh-menu{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:10px}.mh-menu .i{width:21px;height:21px}
+ .mh-av{margin-left:auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--raised);border:1px solid var(--edge);font-size:12px;font-weight:750}
+ .bn{position:fixed;inset:auto 0 0;z-index:25;display:flex;border-top:1px solid var(--line);background:var(--page);padding-bottom:env(safe-area-inset-bottom)}
+ .bn a{flex:1;min-width:0;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:700;color:var(--muted)}
+ .bn a[aria-current]{color:var(--blue);background:var(--raised);box-shadow:inset 0 2px var(--blue)}
+ .bn span{position:relative;display:grid}.bn .i{width:21px;height:21px}
+ .bn b{position:absolute;right:-12px;top:-6px;padding:0 5px;border-radius:8px;background:var(--good);color:var(--surface);font-size:9px;line-height:15px}
+ .content{padding:20px 16px calc(100px + env(safe-area-inset-bottom))}
+ .btn-s{min-height:44px}
+}
+/* ===== end shared shell ===== */
+
+/* ===== Store Settings (form tier) ===== */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.set{display:grid;grid-template-columns:196px minmax(0,880px);column-gap:40px;justify-content:center}
+.set>.ph{grid-column:1/-1}
+.prog{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:13px;color:var(--muted)}
+.prog b{color:var(--ink)}
+.pbar{width:220px;height:6px;border-radius:99px;background:#26292e;overflow:hidden}.pbar i{display:block;height:100%;width:var(--w);background:var(--warn);border-radius:inherit}
+.prog .lnk{min-height:28px;font-size:13px}
+/* section list with scroll-spy (desktop) */
+.snav{position:sticky;top:calc(var(--hdr) + 24px);align-self:start;display:flex;flex-direction:column;gap:2px}
+.snav-h{padding:0 12px 8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a2b0c2}
+.snav a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:0 12px;border-radius:9px;color:var(--secondary);font-weight:600;transition:background var(--quick),color var(--quick),box-shadow var(--quick)}
+.snav a:hover{background:var(--hover);color:var(--ink)}
+.snav a[aria-current]{background:var(--raised);color:var(--ink);box-shadow:inset 2px 0 var(--blue)}
+.need{font-size:11.5px;font-weight:700;color:var(--warn);white-space:nowrap}
+.done{color:var(--good)}.done .i{width:16px;height:16px}
+.new{padding:0 6px;border-radius:5px;background:#2b2540;color:#d5b9fc;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:18px}
+.sseg{display:none}
+/* sections */
+.form{min-width:0}
+.fsec{scroll-margin-top:calc(var(--hdr) + 20px)}
+.fsec+.fsec{margin-top:var(--gap)}
+.fsec-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.fsec-h h2{font:700 18px/1.3 var(--display)}
+.fsec-d{margin:4px 0 6px;color:var(--muted)}
+.fld{display:grid;gap:6px;padding:16px 0;border-top:1px solid var(--line)}
+.fsec-d+.fld{border-top:0}
+.fld-l{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-weight:650}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:0 8px;border-radius:6px;background:var(--warn-bg);color:var(--warn);font-size:12px;font-weight:700;line-height:22px}
+.tag .i{width:13px;height:13px}
+.chd{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--blue)}.chd::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.hint{font-size:13px;color:var(--muted)}
+.w-xs{max-width:170px}.w-s{max-width:280px}.w-m{max-width:440px}
+.inp.changed{border-color:#4f7fbf;background:#0f1622}
+.suf{position:relative}.suf .inp{padding-right:52px}.suf>span{position:absolute;right:14px;top:50%;translate:0 -50%;color:var(--muted);pointer-events:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:16px 24px}
+.two .fld{padding:0;border:0}
+.note{display:flex;gap:10px;margin-top:4px;padding:12px 14px;border-radius:10px;background:var(--raised);font-size:13px;color:var(--secondary)}.note .i{width:18px;height:18px;color:var(--muted)}
+.logo-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}
+.drop{display:grid;place-items:center;width:96px;height:96px;flex:none;border-radius:16px;border:1.5px dashed var(--edge);background:#0e1013;text-align:center;transition:border-color var(--quick),background var(--quick)}
+.drop:hover{border-color:var(--blue);background:#0f1622}
+.drop b{font:800 12px/1.1 var(--display);color:var(--secondary)}.drop b span{color:var(--muted)}
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.fsec-d+.swrow{border-top:0}
+.swrow label{display:block;font-weight:650;cursor:pointer}.swrow .hint{display:block}
+.jelly{display:flex;flex-wrap:wrap;gap:8px}
+.jr{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--edge);background:var(--surface);font-weight:600;color:var(--secondary);transition:scale var(--slow) var(--spring),background-color var(--base),border-color var(--base),color var(--base)}
+.jr::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px var(--edge);transition:box-shadow var(--slow) var(--spring)}
+.jr:hover{border-color:rgb(255 255 255/32%);color:var(--ink)}
+.jr[aria-checked=true]{scale:1.04;background:var(--selected);border-color:#4f7fbf;color:#eaf3ff}
+.jr[aria-checked=true]::before{box-shadow:inset 0 0 0 5px var(--blue)}
+.jr:active{scale:.96}
+.jr b{font-family:var(--display);font-weight:700}
+.soc{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:10px 16px}
+.soc label{font-weight:650}
+/* sticky Save bar */
+.savebar{position:sticky;bottom:16px;z-index:10;display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:var(--gap);padding:10px 10px 10px 18px;border-radius:14px;background:rgb(26 30 36/94%);border:1px solid var(--edge);box-shadow:0 16px 36px rgb(0 0 0/45%);backdrop-filter:blur(10px)}
+.savebar .dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px #8bbcff22}
+.savebar p{font-weight:650}.savebar p span{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+.savebar .btns{display:flex;gap:8px;margin-left:auto}
+.savebar[data-clean]{opacity:.0;pointer-events:none}
+/* SwipeToast example */
+.toast{position:fixed;right:24px;bottom:150px;z-index:40;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 12px;width:min(380px,calc(100vw - 32px));padding:14px 14px 16px;border-radius:14px;background:#1d2126;border:1px solid var(--edge);box-shadow:0 18px 40px rgb(0 0 0/45%);overflow:hidden;touch-action:pan-x;transition:opacity var(--base),translate var(--slow) var(--ease)}
+.toast[hidden]{display:grid;opacity:0;translate:0 24px;pointer-events:none}
+.toast>.mk{width:20px;height:20px;color:var(--good)}
+.toast strong{font-weight:650}.toast p{grid-column:2;font-size:13px;color:var(--muted)}
+.toast .fb{grid-column:3;grid-row:1/3;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:var(--r-ctl);border:1px solid var(--edge);background:var(--raised);font-size:13px;font-weight:650}
+.toast .fb:hover{background:var(--hover)}.toast .fb .i{width:16px;height:16px}
+.t-fuse{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#3a6db3,var(--blue));transform-origin:left;transform:scaleX(var(--left,1))}
+.toast.run .t-fuse{animation:shrink 6s linear forwards}.toast:hover .t-fuse{animation-play-state:paused}
+@keyframes shrink{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.toast.run .t-fuse{animation:none}}
+.grip{position:absolute;left:50%;top:5px;width:28px;height:3px;translate:-50% 0;border-radius:3px;background:rgb(255 255 255/16%)}
+/* tablet and phone */
+@media (max-width:1099.98px){.set{grid-template-columns:minmax(0,880px)}.snav{display:none}
+ .sseg{display:block;position:sticky;top:var(--hdr);z-index:12;margin:0 0 18px;padding:8px 0;background:var(--page)}
+ .sseg .seg{display:flex;width:100%}.sseg .seg>*{flex:1;justify-content:center;padding:0 8px}}
+@media (max-width:819.98px){
+ .prog{align-items:flex-start;width:100%}.pbar{width:100%}
+ .sseg{margin:0 -16px 16px;padding:8px 16px;border-bottom:1px solid var(--line)}
+ .sseg .seg>*{font-size:13px;padding:0 4px}
+ .w-s,.w-m{max-width:none}
+ .two{grid-template-columns:1fr 1fr;gap:12px}
+ .soc{grid-template-columns:1fr;gap:4px 0}.soc .inp{margin-bottom:8px}
+ .savebar{bottom:calc(80px + env(safe-area-inset-bottom));padding:10px 10px 10px 14px}
+ .savebar .btns{width:100%}.savebar .btns .btn{flex:1}
+ .toast{right:16px;bottom:calc(220px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-dash" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 7.5h13l-1 12.5h-11L5.5 7.5Z"/><path d="M9 9V6.5a3 3 0 0 1 6 0V9"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1-4.3A8.5 8.5 0 1 1 20.5 12Z"/></symbol>
+<symbol id="i-pkg" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4.5 10.5V20h15v-9.5"/><path d="M3.5 9.5 5 4h14l1.5 5.5a2.7 2.7 0 0 1-5.3.6 2.7 2.7 0 0 1-5.4 0 2.7 2.7 0 0 1-5.3-.6Z"/><path d="M10 20v-5h4v5"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M8.5 16v-4M12.5 16V8M16.5 16v-6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24"><path d="M4 8.5h14l-3.5-3.5M20 15.5H6l3.5 3.5"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 15.5-4.5-4.5-8.5 8.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4v-9.5Z"/><path d="M10 20v-5.5h4V20"/></symbol>
+<symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15M15.5 10l-2 2 2 2"/></symbol>
+<symbol id="i-panelx" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15M13.5 10l2 2-2 2"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M9.5 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/><path d="m15.5 8 4 4-4 4M19.5 12h-10"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 4h3l1.5 4.2-2 1.3a10.5 10.5 0 0 0 5.5 5.5l1.3-2 4.2 1.5v3A2 2 0 0 1 18 19.5 15.5 15.5 0 0 1 4.5 6 2 2 0 0 1 6.5 4Z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.3-4.3a8.5 8.5 0 1 1 15.7-4.5Z"/><path d="M9 8.5c.2 3.3 3.1 6.2 6.5 6.5l1-1.7-2.1-1-1 .9a4.5 4.5 0 0 1-2.6-2.6l.9-1-1-2.1L9 8.5Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.6v.1"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4.2M12 16.8v.1"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v10H3zM14 10h4l3 3.2v3.3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></symbol>
+<symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.4"/><path d="M6.5 9.5v.1M17.5 14.5v.1"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M5.5 3.5h9l4 4v13h-13z"/><path d="M14 3.5V8h4.5M8.5 12.5h7M8.5 16h4.5"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.5V4.5M7.5 9 12 4.5 16.5 9"/><path d="M4.5 15.5v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5l-8.5 8.5"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4.5 9.5 9 5"/><path d="M4.5 9.5H15a4.8 4.8 0 0 1 0 9.5h-3"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4h11l-2 4 2 4h-11"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+<symbol id="i-lr" viewBox="0 0 24 24"><path d="m8 7.5-4.5 4.5L8 16.5M16 7.5l4.5 4.5-4.5 4.5"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M7.5 4.5v15M4.5 16.5l3 3 3-3M16.5 19.5v-15M13.5 7.5l3-3 3 3"/></symbol>
+<symbol id="i-hold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l2.5 2.5"/></symbol>
+<symbol id="mk-idle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="3.75 8.75" opacity=".6" transform="rotate(-90 12 12)"/></symbol>
+<symbol id="mk-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="mk-a35" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="35 100" transform="rotate(-90 12 12)"/></symbol>
+<symbol id="mk-a60" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="60 100" transform="rotate(-90 12 12)"/></symbol>
+<symbol id="mk-a85" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="85 100" transform="rotate(-90 12 12)"/></symbol>
+<symbol id="mk-tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.25 10.5 15.25 16.75 8.75" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="mk-err" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2"/><path d="M8.5 8.5 15.5 15.5M15.5 8.5 8.5 15.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="ar-up" viewBox="0 0 12 12"><path d="M6 9.5V2.5M2.75 5.75 6 2.5l3.25 3.25"/></symbol>
+<symbol id="ar-dn" viewBox="0 0 12 12"><path d="M6 2.5v7M2.75 6.25 6 9.5l3.25-3.25"/></symbol>
+<symbol id="p-bottle" viewBox="0 0 40 40"><rect x="17" y="2.5" width="6" height="5" rx="1" fill="#30343a"/><path d="M14 10.5c0-1.7 1.3-3 3-3h6c1.7 0 3 1.3 3 3v23.5c0 1.9-1.6 3.5-3.5 3.5h-5c-1.9 0-3.5-1.6-3.5-3.5V10.5Z" fill="currentColor"/><rect x="15.8" y="17" width="8.4" height="11" rx="1.4" fill="#fff" opacity=".88"/><rect x="17.2" y="19.5" width="5.6" height="1.6" rx=".8" fill="currentColor" opacity=".7"/></symbol>
+<symbol id="p-jerry" viewBox="0 0 40 40"><path d="M23 4.5h5.5v4H23z" fill="#30343a"/><path d="M8.5 13c0-2.2 1.8-4 4-4h17c2.2 0 4 1.8 4 4v20c0 2.2-1.8 4-4 4h-17c-2.2 0-4-1.8-4-4V13Z" fill="currentColor"/><path d="M11.5 9V6.5c0-1 .8-1.8 1.8-1.8h4.4c1 0 1.8.8 1.8 1.8V9" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="12" y="17" width="18" height="12.5" rx="1.8" fill="#fff" opacity=".88"/><rect x="14.5" y="20" width="13" height="2" rx="1" fill="currentColor" opacity=".7"/></symbol>
+</defs></svg>
+
+<div class="ws">
+<aside class="sb" aria-label="Workspace sidebar"><div class="sb-in">
+ <div class="sb-top">
+  <button class="sb-tg" type="button" aria-expanded="true" aria-controls="nav" aria-label="Collapse sidebar"><svg class="i"><use href="#i-panel"/></svg></button>
+  <a class="brand" href="overview.html"><span class="logo" aria-hidden="true">Jojo</span><span><strong>JOJO <b>USAFI</b></strong><small>STAFF WORKSPACE</small></span></a>
+ </div>
+ <nav class="nav" id="nav" aria-label="Admin navigation">
+  <div class="nav-x">
+   <a class="nav-ov" href="overview.html"><svg class="i"><use href="#i-dash"/></svg><span>Overview</span></a>
+   <div class="sec"><button class="sec-h" type="button" aria-expanded="true">Operations<svg class="i"><use href="#i-down"/></svg></button>
+    <div class="tree">
+     <a class="ni" href="orders.html"><svg class="i"><use href="#i-bag"/></svg><span>Orders</span><b class="cnt">5</b></a>
+     <a class="ni" href="order.html"><svg class="i"><use href="#i-msg"/></svg><span>Order Issues</span><b class="cnt">3</b></a>
+     <a class="ni" href="products.html"><svg class="i"><use href="#i-pkg"/></svg><span>Products</span></a>
+     <a class="ni" href="products.html"><svg class="i"><use href="#i-store"/></svg><span>Inventory</span></a>
+     <a class="ni" href="#"><svg class="i"><use href="#i-users"/></svg><span>Customers</span></a>
+     <a class="ni" href="#"><svg class="i"><use href="#i-chart"/></svg><span>Reports</span></a>
+    </div></div>
+   <div class="sec"><button class="sec-h" type="button" aria-expanded="true">Management<svg class="i"><use href="#i-down"/></svg></button>
+    <div class="tree">
+     <a class="ni" href="#"><svg class="i"><use href="#i-pin"/></svg><span>Delivery Zones</span></a>
+     <a class="ni" href="#"><svg class="i"><use href="#i-sync"/></svg><span>Catalogue Sync</span></a>
+     <a class="ni" href="#"><svg class="i"><use href="#i-image"/></svg><span>Media Library</span></a>
+     <a class="ni" href="#"><svg class="i"><use href="#i-shield"/></svg><span>Team &amp; Permissions</span></a>
+     <a class="ni is-cur" aria-current="page" href="settings.html"><svg class="i"><use href="#i-sliders"/></svg><span>Store Settings</span></a>
+     <a class="ni" href="#"><svg class="i"><use href="#i-clock"/></svg><span>Activity Log</span></a>
+     <a class="ni" href="#"><svg class="i"><use href="#i-house"/></svg><span>Website</span></a>
+    </div></div>
+  </div>
+  <div class="nav-r">
+   <a class="rl" href="overview.html" aria-label="Overview" data-tip="Overview"><svg class="i"><use href="#i-dash"/></svg></a>
+   <span class="rl-div"></span>
+   <a class="rl" href="orders.html" aria-label="Orders (5)" data-tip="Orders"><svg class="i"><use href="#i-bag"/></svg><b class="rl-cnt">5</b></a>
+   <a class="rl" href="order.html" aria-label="Order Issues (3)" data-tip="Order Issues"><svg class="i"><use href="#i-msg"/></svg><b class="rl-cnt">3</b></a>
+   <a class="rl" href="products.html" aria-label="Products" data-tip="Products"><svg class="i"><use href="#i-pkg"/></svg></a>
+   <a class="rl" href="products.html" aria-label="Inventory" data-tip="Inventory"><svg class="i"><use href="#i-store"/></svg></a>
+   <a class="rl" href="#" aria-label="Customers" data-tip="Customers"><svg class="i"><use href="#i-users"/></svg></a>
+   <a class="rl" href="#" aria-label="Reports" data-tip="Reports"><svg class="i"><use href="#i-chart"/></svg></a>
+   <span class="rl-div"></span>
+   <a class="rl" href="#" aria-label="Delivery Zones" data-tip="Delivery Zones"><svg class="i"><use href="#i-pin"/></svg></a>
+   <a class="rl" href="#" aria-label="Catalogue Sync" data-tip="Catalogue Sync"><svg class="i"><use href="#i-sync"/></svg></a>
+   <a class="rl" href="#" aria-label="Media Library" data-tip="Media Library"><svg class="i"><use href="#i-image"/></svg></a>
+   <a class="rl" href="#" aria-label="Team &amp; Permissions" data-tip="Team &amp; Permissions"><svg class="i"><use href="#i-shield"/></svg></a>
+   <a class="rl is-cur" aria-current="page" href="settings.html" aria-label="Store Settings" data-tip="Store Settings"><svg class="i"><use href="#i-sliders"/></svg></a>
+   <a class="rl" href="#" aria-label="Activity Log" data-tip="Activity Log"><svg class="i"><use href="#i-clock"/></svg></a>
+   <a class="rl" href="#" aria-label="Website" data-tip="Website"><svg class="i"><use href="#i-house"/></svg></a>
+  </div>
+ </nav>
+ <div class="sb-foot">
+  <a class="acct" href="#" aria-label="Proof Owner · Owner, account"><span class="av">PO<svg class="i"><use href="#i-right"/></svg></span><span class="acct-d"><strong>Proof Owner</strong><small>Owner</small></span></a>
+  <button class="so" type="button" aria-label="Sign out"><svg class="i"><use href="#i-out"/></svg></button>
+ </div>
+</div></aside>
+
+<div class="mc">
+ <header class="hdr"><nav class="crumb" aria-label="Breadcrumb"><span>Workspace</span><svg class="i"><use href="#i-right"/></svg><strong aria-current="page">Store Settings</strong></nav>
+  <div class="hdr-r"><a class="mock" href="index.html">Mockup · all pages</a><a class="store" href="#"><svg class="i"><use href="#i-store"/></svg>View store</a></div></header>
+ <header class="mh"><button class="mh-menu" type="button" aria-label="Open navigation"><svg class="i"><use href="#i-menu"/></svg></button><strong>Store Settings</strong><a class="mh-av" href="#" aria-label="Proof Owner, Owner account">PO</a></header>
+
+ <main class="content" id="content">
+ <div class="set">
+
+  <header class="ph">
+   <div><h1>Store Settings</h1><p class="ph-sub">The shop's own details, alerts, and how long an order holds stock.</p></div>
+   <div class="prog"><span><b>3 of 6</b> details needed before the shop opens</span><span class="pbar" aria-hidden="true"><i style="--w:50%"></i></span><a class="lnk" href="#contact">Next: shop address<svg class="i"><use href="#i-arrow"/></svg></a></div>
+  </header>
+
+  <nav class="snav" aria-label="Settings sections">
+   <p class="snav-h">On this page</p>
+   <a href="#contact" aria-current="true">Contact details<span class="need">3 needed</span></a>
+   <a href="#holding">Order holding<span class="done"><svg class="i" aria-label="Done"><use href="#i-check"/></svg></span></a>
+   <a href="#alerts">Alerts<span class="new">New</span></a>
+   <a href="#format">Language &amp; prices<span class="new">New</span></a>
+   <a href="#social">Social links</a>
+  </nav>
+
+  <div class="form t-form">
+   <nav class="sseg" aria-label="Settings sections"><div class="seg">
+    <a href="#contact" aria-current="true">Contact</a><a href="#holding">Orders</a><a href="#alerts">Alerts</a><a href="#format">Language</a><a href="#social">Social</a>
+   </div></nav>
+
+   <section class="card fsec" id="contact" aria-labelledby="s1">
+    <div class="fsec-h"><h2 id="s1">Contact details</h2></div>
+    <p class="fsec-d">How customers reach you. Shown on the website and in WhatsApp messages.</p>
+    <div class="fld"><label class="fld-l" for="wa">WhatsApp number</label><input class="inp w-s" id="wa" inputmode="tel" value="+255 712 345 678"><span class="hint">Used by every WhatsApp button.</span></div>
+    <div class="fld"><label class="fld-l" for="ph">Phone number <span class="chd">Changed</span></label><input class="inp w-s changed" id="ph" inputmode="tel" value="+255 22 211 0456"><span class="hint">Shown on the Contact page. Counts as set once saved.</span></div>
+    <div class="fld"><label class="fld-l" for="em">Email address</label><input class="inp w-m" id="em" type="email" value="hello@jojousafi.co.tz"></div>
+    <div class="fld"><label class="fld-l" for="ad">Shop address <span class="tag"><svg class="i"><use href="#i-alert"/></svg>Needed before opening</span></label><input class="inp" id="ad" placeholder="Street, area, Dar es Salaam"><span class="hint">Shown on the Contact page and on delivery notes.</span></div>
+    <div class="fld"><span class="fld-l">Logo <span class="tag"><svg class="i"><use href="#i-alert"/></svg>Needed before opening</span></span>
+     <div class="logo-row"><button class="drop" type="button" aria-label="Upload logo"><b>JOJO<br><span>USAFI</span></b></button>
+      <div><p>No logo yet. The website shows the JOJO USAFI wordmark instead.</p><p class="hint">PNG or SVG, square, at least 512 px.</p>
+       <button class="btn" type="button" style="margin-top:10px"><svg class="i"><use href="#i-upload"/></svg>Upload logo</button></div></div></div>
+   </section>
+
+   <section class="card fsec" id="holding" aria-labelledby="s2">
+    <div class="fsec-h"><h2 id="s2">Order holding</h2></div>
+    <p class="fsec-d">When somebody orders, the items are set aside for them straight away. These decide how long an order nobody has confirmed keeps holding them.</p>
+    <div class="fld">
+     <div class="two">
+      <div class="fld"><label class="fld-l" for="warn">Warn staff after</label><div class="suf w-xs"><input class="inp" id="warn" inputmode="numeric" value="30"><span>min</span></div></div>
+      <div class="fld"><label class="fld-l" for="rel">Release stock after</label><div class="suf w-xs"><input class="inp" id="rel" inputmode="numeric" value="120"><span>min</span></div></div>
+     </div>
+     <p class="note"><svg class="i"><use href="#i-clock"/></svg><span>An unconfirmed order warns staff at 30 minutes and gives its stock back at 120. The second number must be the longer one.</span></p>
+    </div>
+   </section>
+
+   <section class="card fsec" id="alerts" aria-labelledby="s3">
+    <div class="fsec-h"><h2 id="s3">Alerts</h2><span class="new">New</span></div>
+    <p class="fsec-d">Who hears about what, and how. Each person can mute these on their own account.</p>
+    <div class="swrow"><div><label for="a1">New-order sound in the workspace</label><span class="hint">A short chime when an order arrives while the admin is open.</span></div><button class="sw" type="button" role="switch" aria-checked="true" id="a1"><span class="sw-t"><span class="sw-th"></span></span></button></div>
+    <div class="swrow"><div><label for="a2">WhatsApp me when a delivery fails</label><span class="hint">Sent to +255 712 345 678.</span></div><button class="sw" type="button" role="switch" aria-checked="true" id="a2"><span class="sw-t"><span class="sw-th"></span></span></button></div>
+    <div class="swrow"><div><label for="a3">Daily summary at 20:00 <span class="chd">Changed</span></label><span class="hint">Orders, money collected and anything still waiting.</span></div><button class="sw" type="button" role="switch" aria-checked="true" id="a3"><span class="sw-t"><span class="sw-th"></span></span></button></div>
+    <div class="swrow"><div><label for="a4">Low-stock alert</label><span class="hint">When a selling product has under 7 days of stock left.</span></div><button class="sw" type="button" role="switch" aria-checked="false" id="a4"><span class="sw-t"><span class="sw-th"></span></span></button></div>
+   </section>
+
+   <section class="card fsec" id="format" aria-labelledby="s4">
+    <div class="fsec-h"><h2 id="s4">Language &amp; prices</h2><span class="new">New</span></div>
+    <p class="fsec-d">How the website greets customers and writes amounts.</p>
+    <div class="fld"><span class="fld-l" id="l1">Website opens in</span>
+     <div class="jelly" role="radiogroup" aria-labelledby="l1"><button class="jr" type="button" role="radio" aria-checked="true" tabindex="0">Kiswahili</button><button class="jr" type="button" role="radio" aria-checked="false" tabindex="-1">English</button></div>
+     <span class="hint">Customers can still switch language at the top of every page.</span></div>
+    <div class="fld"><span class="fld-l" id="l2">Show prices as</span>
+     <div class="jelly" role="radiogroup" aria-labelledby="l2"><button class="jr" type="button" role="radio" aria-checked="true" tabindex="0"><b>TSh 34,000</b></button><button class="jr" type="button" role="radio" aria-checked="false" tabindex="-1"><b>34,000/=</b></button></div></div>
+    <div class="fld"><span class="fld-l" id="l3">Staff workspace language</span>
+     <div class="jelly" role="radiogroup" aria-labelledby="l3"><button class="jr" type="button" role="radio" aria-checked="true" tabindex="0">English</button><button class="jr" type="button" role="radio" aria-checked="false" tabindex="-1">Kiswahili</button></div>
+     <span class="hint">The default for new staff. Each person can change it from their account.</span></div>
+   </section>
+
+   <section class="card fsec" id="social" aria-labelledby="s5">
+    <div class="fsec-h"><h2 id="s5">Social links</h2></div>
+    <p class="fsec-d">Only add verified shop profiles. Leave a field blank to hide its icon.</p>
+    <div class="fld"><div class="soc">
+     <label for="ig">Instagram</label><input class="inp" id="ig" type="url" value="https://www.instagram.com/jojousafi">
+     <label for="fb">Facebook</label><input class="inp" id="fb" type="url" placeholder="https://www.facebook.com/">
+     <label for="tt">TikTok</label><input class="inp" id="tt" type="url" placeholder="https://www.tiktok.com/@">
+     <label for="yt">YouTube</label><input class="inp" id="yt" type="url" placeholder="https://www.youtube.com/@">
+    </div></div>
+   </section>
+
+   <div class="savebar" role="region" aria-label="Unsaved changes">
+    <span class="dot" aria-hidden="true"></span><p class="sb-msg">2 unsaved changes<span>Phone number · Daily summary</span></p>
+    <div class="btns"><button class="btn btn-q" type="button" data-act="discard">Discard</button><button class="btn btn-p" type="button" data-act="save">Save changes</button></div>
+   </div>
+  </div>
+
+ </div>
+ </main>
+</div>
+
+<div class="toast shot-fixed" role="status" aria-live="polite">
+ <span class="grip" aria-hidden="true"></span>
+ <svg class="mk"><use href="#mk-tick"/></svg><strong>Contact details saved</strong><p>WhatsApp number updated on the website.</p>
+ <button class="fb" type="button"><svg class="i"><use href="#i-undo"/></svg>Undo</button>
+ <span class="t-fuse" style="--left:.64"></span>
+</div>
+
+<nav class="bn" aria-label="Mobile admin navigation">
+ <a href="overview.html"><span><svg class="i"><use href="#i-dash"/></svg></span>Home</a>
+ <a href="orders.html"><span><svg class="i"><use href="#i-bag"/></svg><b>5</b></span>Orders</a>
+ <a href="products.html"><span><svg class="i"><use href="#i-pkg"/></svg></span>Products</a>
+ <a href="#"><span><svg class="i"><use href="#i-users"/></svg></span>Customers</a>
+ <a href="#" aria-current="page"><span><svg class="i"><use href="#i-menu"/></svg></span>More</a>
+</nav>
+</div>
+
+<script>
+/* Shared mockup behaviour: sidebar rail (#rail in the address opens it collapsed), switches, picks, spotlight edge. */
+(()=>{const ws=document.querySelector('.ws'),tg=document.querySelector('.sb-tg');
+const rail=on=>{ws.toggleAttribute('data-rail',on);tg.setAttribute('aria-expanded',String(!on));tg.setAttribute('aria-label',on?'Expand sidebar':'Collapse sidebar');tg.querySelector('use').setAttribute('href',on?'#i-panelx':'#i-panel')};
+if(/rail/.test(location.hash))rail(true);
+tg.addEventListener('click',()=>rail(!ws.hasAttribute('data-rail')));
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[role=switch]');if(s&&!s.disabled)s.setAttribute('aria-checked',String(s.getAttribute('aria-checked')!=='true'));
+ const p=e.target.closest('[data-pick]>button');if(p)for(const b of p.parentElement.children)b.setAttribute('aria-pressed',String(b===p));
+ const h=e.target.closest('.sec-h');if(h){const sec=h.parentElement;sec.toggleAttribute('data-closed');h.setAttribute('aria-expanded',String(!sec.hasAttribute('data-closed')))}
+});
+for(const el of document.querySelectorAll('.spot'))el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')});
+})();
+/* Scroll-spy: the section list (desktop) and the segment (phone) follow the section in view. */
+(()=>{const links=[...document.querySelectorAll('.snav a,.sseg a')];
+const mark=id=>links.forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+const io=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(v)mark(v.target.id)},{rootMargin:'-90px 0px -55% 0px'});
+document.querySelectorAll('.fsec').forEach(s=>io.observe(s));
+links.forEach(a=>a.addEventListener('click',()=>mark(a.getAttribute('href').slice(1))));})();
+/* JellyRadio groups. */
+document.querySelectorAll('[role=radiogroup]').forEach(g=>{const rs=[...g.querySelectorAll('[role=radio]')];
+ const pick=r=>{rs.forEach(x=>{x.setAttribute('aria-checked',String(x===r));x.tabIndex=x===r?0:-1});r.focus();dirty('Language & prices')};
+ rs.forEach((r,i)=>{r.addEventListener('click',()=>pick(r));r.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();pick(rs[(i+d+rs.length)%rs.length])}})})});
+/* Save bar counts changes; Save shows a SwipeToast with Undo on a fuse; swipe down or Esc dismisses it. */
+const changed=new Set(['Phone number','Daily summary']),bar=document.querySelector('.savebar'),toast=document.querySelector('.toast');
+function dirty(name){changed.add(name);paint()}
+function paint(){const n=changed.size;bar.toggleAttribute('data-clean',!n);bar.querySelector('.sb-msg').innerHTML=n+(n===1?' unsaved change':' unsaved changes')+'<span>'+[...changed].join(' · ')+'</span>'}
+document.querySelectorAll('.form input').forEach(i=>i.addEventListener('input',()=>{i.classList.add('changed');dirty(document.querySelector('label[for="'+i.id+'"]').firstChild.textContent.trim())}));
+document.querySelectorAll('.swrow .sw').forEach(s=>s.addEventListener('click',()=>dirty(s.previousElementSibling.querySelector('label').firstChild.textContent.trim())));
+function showToast(title,body){toast.querySelector('strong').textContent=title;toast.querySelector('p').textContent=body;toast.style.translate='';toast.hidden=true;toast.classList.remove('run');void toast.offsetWidth;toast.hidden=false;toast.classList.add('run');toast.querySelector('.t-fuse').style.removeProperty('--left')}
+bar.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const n=changed.size;changed.clear();document.querySelectorAll('.changed').forEach(x=>x.classList.remove('changed'));document.querySelectorAll('.chd').forEach(x=>x.remove());paint();
+ if(a.dataset.act==='save')showToast(n+(n===1?' change saved':' changes saved'),'Everyone sees them on their next page load.')});
+toast.addEventListener('animationend',()=>{toast.hidden=true});
+toast.querySelector('.fb').addEventListener('click',()=>{toast.hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape')toast.hidden=true});
+let y0=null;toast.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;y0=e.clientY;toast.setPointerCapture(e.pointerId)});
+toast.addEventListener('pointermove',e=>{if(y0!==null)toast.style.translate='0 '+Math.max(0,e.clientY-y0)+'px'});
+toast.addEventListener('pointerup',e=>{if(y0===null)return;const d=e.clientY-y0;y0=null;toast.style.translate='';if(d>50)toast.hidden=true});
+</script>
+</body>
+</html>
