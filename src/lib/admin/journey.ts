@@ -58,8 +58,10 @@ export function coverage(meta: Coverage, from: string, to: string) {
   const observed = duration > 0;
   const hour = 3_600_000;
   const shortWeeklyGap = end - start === 7 * 24 * hour && excludedMs <= 3 * hour;
+  // "missing" is the existing EN/SW "Not tracked" label. "untracked"
+  // says "Not tracked yet", which only fits a period outside collection.
   const state = first >= end || start >= last ? "untracked"
-    : retained >= end ? "expired" : !observed ? "untracked"
+    : retained >= end ? "expired" : !observed ? "missing"
     : available > start || (excludedMs > 0 && !shortWeeklyGap) ? "partial" : "covered";
 
   // The existing summary accepts three durations. Preserve the leading gap,

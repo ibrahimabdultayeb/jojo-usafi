@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+import { getDictionary } from "@/lib/i18n";
 import { coverage, drop, journeyHref, parseFilters, rate, salesFor } from "./journey";
 import { parseOverviewRange } from "./dashboard-range";
 
@@ -33,7 +34,10 @@ const windowAt = (start: number, end: number) => ({ starts_at: at(start), ends_a
 
 it("marks only the excluded hour untracked, including either side of a comparison", () => {
   const data = { ...meta, exclusions: [windowAt(11, 12)] };
-  expect(coverage(data, at(11), at(12))).toMatchObject({ state: "untracked", observed: false });
+  const gap = coverage(data, at(11), at(12));
+  expect(gap.observed).toBe(false);
+  expect(getDictionary("en").journey[gap.state]).toBe("Not tracked");
+  expect(getDictionary("sw").journey[gap.state]).toBe("Haikufuatiliwa");
   expect(coverage(data, at(10), at(11)).state).toBe("covered");
   expect(coverage(data, at(12), at(13)).state).toBe("covered");
   expect(coverage(data, at(10), at(13))).toMatchObject({
@@ -45,7 +49,7 @@ it("unions overlapping and adjacent windows and clips them to observable time", 
   const data = { ...meta, tracking_since: at(10), refreshed_at: at(14),
     exclusions: [windowAt(12, 13), windowAt(9, 11), windowAt(10, 12), windowAt(13, 16)] };
   expect(coverage(data, at(8), at(17))).toMatchObject({
-    state: "untracked", observed: false, excludedMs: 4 * hour, spans: [6 * hour, 0, 3 * hour],
+    state: "missing", observed: false, excludedMs: 4 * hour, spans: [6 * hour, 0, 3 * hour],
   });
   expect(coverage({ ...data, exclusions: [windowAt(9, 11), windowAt(13, 16)] }, at(8), at(17)))
     .toMatchObject({ state: "partial", observed: true, excludedMs: 2 * hour, spans: [3 * hour, 2 * hour, 4 * hour] });

@@ -87,7 +87,7 @@ describe.runIf(process.env.QA_DB_LOCAL === "1")("website test windows (disposabl
       expect(Date.parse(window.starts_at)).toBe(Date.parse(hour.from));
       expect(Date.parse(window.ends_at)).toBe(Date.parse(hour.to));
       expect(coverage(report!, hour.from, hour.to)).toMatchObject({
-        state: "untracked", observed: false, tracked: [], excludedMs: 3_600_000,
+        state: "missing", observed: false, tracked: [], excludedMs: 3_600_000,
       });
     }
     expect(before.overview?.current).toMatchObject({ sessions: 2, sessions_with_order: 1, completed_orders: 1 });
