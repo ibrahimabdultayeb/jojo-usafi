@@ -1,0 +1,520 @@
+[
+ {
+  "id": "360-en",
+  "label": "after",
+  "checkoutStart": {
+   "top": 571,
+   "total": "Subtotal TSh 41,200",
+   "label": "Continue To Delivery",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "checkoutStartShot": "after-360-en-checkout-start.jpg",
+  "barTapFocus": "fullName",
+  "deliveryOpen": {
+   "top": 571,
+   "total": "Subtotal TSh 41,200",
+   "label": "Choose Your Area",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "areaOffered": {
+   "expanded": "true",
+   "focus": "zoneSlug",
+   "listVisible": true
+  },
+  "deliveryShot": "after-360-en-checkout-delivery.jpg",
+  "areaChosen": {
+   "top": 571,
+   "total": "Total TSh 45,200",
+   "label": "Continue To Payment",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "timeBefore": {
+   "checked": 0,
+   "sent": ""
+  },
+  "timeOpen": {
+   "panelBottom": 559,
+   "barTop": 571,
+   "clearance": 12,
+   "rowTop": 403,
+   "headerBottom": 60,
+   "checked": 0
+  },
+  "timeShot": "after-360-en-checkout-time.jpg",
+  "track": {
+   "dockTop": 584,
+   "orderBottom": 411,
+   "phoneBottom": 555,
+   "bothAboveDock": true,
+   "badgeVisible": false,
+   "helpLink": {
+    "text": "Need Help?",
+    "href": "/contact"
+   }
+  },
+  "trackShot": "after-360-en-track-start.jpg",
+  "trackError": {
+   "message": "We could not find an order with that number and phone number.",
+   "errorTop": 334,
+   "errorBottom": 512,
+   "dockTop": 640,
+   "inView": true,
+   "actions": [
+    "Check Your Details",
+    "Need Help?"
+   ]
+  },
+  "trackErrorShot": "after-360-en-track-error.jpg",
+  "retryFocus": {
+   "id": "order-number",
+   "selected": 9
+  }
+ },
+ {
+  "id": "360-sw",
+  "label": "after",
+  "checkoutStart": {
+   "top": 571,
+   "total": "Jumla Ndogo TSh 41,200",
+   "label": "Endelea Kwa Usafirishaji",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "checkoutStartShot": "after-360-sw-checkout-start.jpg",
+  "barTapFocus": "fullName",
+  "deliveryOpen": {
+   "top": 571,
+   "total": "Jumla Ndogo TSh 41,200",
+   "label": "Chagua Eneo Lako",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "areaOffered": {
+   "expanded": "true",
+   "focus": "zoneSlug",
+   "listVisible": true
+  },
+  "deliveryShot": "after-360-sw-checkout-delivery.jpg",
+  "areaChosen": {
+   "top": 571,
+   "total": "Jumla TSh 45,200",
+   "label": "Endelea Kwa Malipo",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "timeBefore": {
+   "checked": 0,
+   "sent": ""
+  },
+  "timeOpen": {
+   "panelBottom": 559,
+   "barTop": 571,
+   "clearance": 12,
+   "rowTop": 403,
+   "headerBottom": 60,
+   "checked": 0
+  },
+  "timeShot": "after-360-sw-checkout-time.jpg",
+  "track": {
+   "dockTop": 584,
+   "orderBottom": 411,
+   "phoneBottom": 555,
+   "bothAboveDock": true,
+   "badgeVisible": false,
+   "helpLink": {
+    "text": "Unahitaji Msaada?",
+    "href": "/sw/contact"
+   }
+  },
+  "trackShot": "after-360-sw-track-start.jpg",
+  "trackError": {
+   "message": "Hatukupata agizo lenye namba hiyo na namba hiyo ya simu.",
+   "errorTop": 334,
+   "errorBottom": 512,
+   "dockTop": 640,
+   "inView": true,
+   "actions": [
+    "Kagua Taarifa Zako",
+    "Unahitaji Msaada?"
+   ]
+  },
+  "trackErrorShot": "after-360-sw-track-error.jpg",
+  "retryFocus": {
+   "id": "order-number",
+   "selected": 9
+  }
+ },
+ {
+  "id": "390-en",
+  "label": "after",
+  "checkoutStart": {
+   "top": 775,
+   "total": "Subtotal TSh 41,200",
+   "label": "Continue To Delivery",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "checkoutStartShot": "after-390-en-checkout-start.jpg",
+  "barTapFocus": "fullName",
+  "deliveryOpen": {
+   "top": 775,
+   "total": "Subtotal TSh 41,200",
+   "label": "Choose Your Area",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "areaOffered": {
+   "expanded": "true",
+   "focus": "zoneSlug",
+   "listVisible": true
+  },
+  "deliveryShot": "after-390-en-checkout-delivery.jpg",
+  "areaChosen": {
+   "top": 775,
+   "total": "Total TSh 45,200",
+   "label": "Continue To Payment",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "timeBefore": {
+   "checked": 0,
+   "sent": ""
+  },
+  "timeOpen": {
+   "panelBottom": 763,
+   "barTop": 775,
+   "clearance": 12,
+   "rowTop": 607,
+   "headerBottom": 60,
+   "checked": 0
+  },
+  "timeShot": "after-390-en-checkout-time.jpg",
+  "track": {
+   "dockTop": 788,
+   "orderBottom": 411,
+   "phoneBottom": 555,
+   "bothAboveDock": true,
+   "badgeVisible": false,
+   "helpLink": {
+    "text": "Need Help?",
+    "href": "/contact"
+   }
+  },
+  "trackShot": "after-390-en-track-start.jpg",
+  "trackError": {
+   "message": "We could not find an order with that number and phone number.",
+   "errorTop": 538,
+   "errorBottom": 716,
+   "dockTop": 844,
+   "inView": true,
+   "actions": [
+    "Check Your Details",
+    "Need Help?"
+   ]
+  },
+  "trackErrorShot": "after-390-en-track-error.jpg",
+  "retryFocus": {
+   "id": "order-number",
+   "selected": 9
+  }
+ },
+ {
+  "id": "412-en",
+  "label": "after",
+  "checkoutStart": {
+   "top": 846,
+   "total": "Subtotal TSh 41,200",
+   "label": "Continue To Delivery",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "checkoutStartShot": "after-412-en-checkout-start.jpg",
+  "barTapFocus": "fullName",
+  "deliveryOpen": {
+   "top": 846,
+   "total": "Subtotal TSh 41,200",
+   "label": "Choose Your Area",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "areaOffered": {
+   "expanded": "true",
+   "focus": "zoneSlug",
+   "listVisible": true
+  },
+  "deliveryShot": "after-412-en-checkout-delivery.jpg",
+  "areaChosen": {
+   "top": 846,
+   "total": "Total TSh 45,200",
+   "label": "Continue To Payment",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "timeBefore": {
+   "checked": 0,
+   "sent": ""
+  },
+  "timeOpen": {
+   "panelBottom": 834,
+   "barTop": 846,
+   "clearance": 12,
+   "rowTop": 678,
+   "headerBottom": 60,
+   "checked": 0
+  },
+  "timeShot": "after-412-en-checkout-time.jpg",
+  "track": {
+   "dockTop": 859,
+   "orderBottom": 411,
+   "phoneBottom": 555,
+   "bothAboveDock": true,
+   "badgeVisible": false,
+   "helpLink": {
+    "text": "Need Help?",
+    "href": "/contact"
+   }
+  },
+  "trackShot": "after-412-en-track-start.jpg",
+  "trackError": {
+   "message": "We could not find an order with that number and phone number.",
+   "errorTop": 629,
+   "errorBottom": 759,
+   "dockTop": 859,
+   "inView": true,
+   "actions": [
+    "Check Your Details",
+    "Need Help?"
+   ]
+  },
+  "trackErrorShot": "after-412-en-track-error.jpg",
+  "retryFocus": {
+   "id": "order-number",
+   "selected": 9
+  }
+ },
+ {
+  "id": "844x390-en",
+  "label": "after",
+  "checkoutStart": {
+   "top": 321,
+   "total": "Subtotal TSh 41,200",
+   "label": "Continue To Delivery",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "checkoutStartShot": "after-844x390-en-checkout-start.jpg",
+  "barTapFocus": "fullName",
+  "deliveryOpen": {
+   "top": 321,
+   "total": "Subtotal TSh 41,200",
+   "label": "Choose Your Area",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "areaOffered": {
+   "expanded": "true",
+   "focus": "zoneSlug",
+   "listVisible": true
+  },
+  "deliveryShot": "after-844x390-en-checkout-delivery.jpg",
+  "areaChosen": {
+   "top": 321,
+   "total": "Total TSh 45,200",
+   "label": "Continue To Payment",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "timeBefore": {
+   "checked": 0,
+   "sent": ""
+  },
+  "timeOpen": {
+   "panelBottom": 309,
+   "barTop": 321,
+   "clearance": 12,
+   "rowTop": 153,
+   "headerBottom": 66,
+   "checked": 0
+  },
+  "timeShot": "after-844x390-en-checkout-time.jpg",
+  "track": {
+   "dockTop": 390,
+   "orderBottom": 445,
+   "phoneBottom": 569,
+   "bothAboveDock": false,
+   "badgeVisible": false,
+   "helpLink": {
+    "text": "Need Help?",
+    "href": "/contact"
+   }
+  },
+  "trackShot": "after-844x390-en-track-start.jpg",
+  "trackError": {
+   "message": "We could not find an order with that number and phone number.",
+   "errorTop": 264,
+   "errorBottom": 374,
+   "dockTop": 390,
+   "inView": true,
+   "actions": [
+    "Check Your Details",
+    "Need Help?"
+   ]
+  },
+  "trackErrorShot": "after-844x390-en-track-error.jpg",
+  "retryFocus": {
+   "id": "order-number",
+   "selected": 9
+  }
+ },
+ {
+  "id": "768-en",
+  "label": "after",
+  "checkoutStart": {
+   "top": 955,
+   "total": "Subtotal TSh 41,200",
+   "label": "Continue To Delivery",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "checkoutStartShot": "after-768-en-checkout-start.jpg",
+  "barTapFocus": "fullName",
+  "deliveryOpen": {
+   "top": 955,
+   "total": "Subtotal TSh 41,200",
+   "label": "Choose Your Area",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "areaOffered": {
+   "expanded": "true",
+   "focus": "zoneSlug",
+   "listVisible": true
+  },
+  "deliveryShot": "after-768-en-checkout-delivery.jpg",
+  "areaChosen": {
+   "top": 955,
+   "total": "Total TSh 45,200",
+   "label": "Continue To Payment",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "timeBefore": {
+   "checked": 0,
+   "sent": ""
+  },
+  "timeOpen": {
+   "panelBottom": 943,
+   "barTop": 955,
+   "clearance": 12,
+   "rowTop": 787,
+   "headerBottom": 66,
+   "checked": 0
+  },
+  "timeShot": "after-768-en-checkout-time.jpg",
+  "track": {
+   "dockTop": 1024,
+   "orderBottom": 445,
+   "phoneBottom": 569,
+   "bothAboveDock": true,
+   "badgeVisible": false,
+   "helpLink": {
+    "text": "Need Help?",
+    "href": "/contact"
+   }
+  },
+  "trackShot": "after-768-en-track-start.jpg",
+  "trackError": {
+   "message": "We could not find an order with that number and phone number.",
+   "errorTop": 683,
+   "errorBottom": 793,
+   "dockTop": 1024,
+   "inView": true,
+   "actions": [
+    "Check Your Details",
+    "Need Help?"
+   ]
+  },
+  "trackErrorShot": "after-768-en-track-error.jpg",
+  "retryFocus": {
+   "id": "order-number",
+   "selected": 9
+  }
+ },
+ {
+  "id": "390-en-rm",
+  "label": "after",
+  "checkoutStart": {
+   "top": 775,
+   "total": "Subtotal TSh 41,200",
+   "label": "Continue To Delivery",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "checkoutStartShot": "after-390-en-rm-checkout-start.jpg",
+  "barTapFocus": "fullName",
+  "deliveryOpen": {
+   "top": 775,
+   "total": "Subtotal TSh 41,200",
+   "label": "Choose Your Area",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "areaOffered": {
+   "expanded": "true",
+   "focus": "zoneSlug",
+   "listVisible": true
+  },
+  "deliveryShot": "after-390-en-rm-checkout-delivery.jpg",
+  "areaChosen": {
+   "top": 775,
+   "total": "Total TSh 45,200",
+   "label": "Continue To Payment",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "timeBefore": {
+   "checked": 0,
+   "sent": ""
+  },
+  "timeOpen": {
+   "panelBottom": 763,
+   "barTop": 775,
+   "clearance": 12,
+   "rowTop": 607,
+   "headerBottom": 60,
+   "checked": 0
+  },
+  "timeShot": "after-390-en-rm-checkout-time.jpg",
+  "track": {
+   "dockTop": 788,
+   "orderBottom": 411,
+   "phoneBottom": 555,
+   "bothAboveDock": true,
+   "badgeVisible": false,
+   "helpLink": {
+    "text": "Need Help?",
+    "href": "/contact"
+   }
+  },
+  "trackShot": "after-390-en-rm-track-start.jpg",
+  "trackError": {
+   "message": "We could not find an order with that number and phone number.",
+   "errorTop": 538,
+   "errorBottom": 716,
+   "dockTop": 844,
+   "inView": true,
+   "actions": [
+    "Check Your Details",
+    "Need Help?"
+   ]
+  },
+  "trackErrorShot": "after-390-en-rm-track-error.jpg",
+  "retryFocus": {
+   "id": "order-number",
+   "selected": 9
+  }
+ }
+]
