@@ -7,7 +7,7 @@
   padding: 40px 24px;
   background: transparent;
   color: var(--admin-ink);
-  color-scheme: dark;
+  color-scheme: light;
 }
 .admin-auth-wrap { width: min(100%, 1040px); }
 .admin-auth-card {

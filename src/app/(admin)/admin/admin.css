@@ -1,61 +1,154 @@
-/* Admin only. Keep tokens on the body so portal dialogs inherit the palette. */
+/* Admin only. Keep tokens on the body so portal dialogs inherit the palette.
+   Theme B · Navy rail (docs/design/admin-mockups/themes.md, chosen 20 Dec 2026): a light
+   working area framed by the storefront's deep brand navy. Every admin colour is a token here;
+   the navy areas re-scope the same names from the --admin-rail-* values further down. */
 .admin-root {
   isolation:isolate;
-  --admin-page:#0b0c0e;
-  --admin-veil:color-mix(in srgb, var(--admin-page) 92%, transparent);
-  --admin-surface:#121417;
-  --admin-raised:#181b1f;
-  --admin-hover:#202327;
-  --admin-line:rgb(255 255 255 / 9%);
-  --admin-edge:rgb(255 255 255 / 18%);
-  --admin-ink:#edeef0;
-  --admin-secondary:#bfc3c9;
-  --admin-muted:#a1a7af;
-  --admin-subtle:#9098a3;
-  --admin-blue:#8bbcff;
-  --admin-action:#2463c4;
-  --admin-action-hover:#2057ab;
-  --admin-selected:#183150;
-  --admin-green:#90d9a5;
-  --admin-purple:#d5b9fc;
+  /* Light working area */
+  --admin-page:#F3F6FA;
+  --admin-surface:#FFFFFF;
+  --admin-raised:#EEF2F8;
+  --admin-hover:#F1F5FB;
+  --admin-line:#D6DFEA;
+  --admin-edge:#8392AA;
+  --admin-ink:#0A1B3D;
+  --admin-secondary:#33476A;
+  --admin-muted:#55688A;
+  --admin-subtle:#56698B;
+  --admin-blue:#1E5FD0;
+  --admin-action:#1E5FD0;
+  --admin-action-hover:#184FB2;
+  --admin-on-action:#FFFFFF;
+  --admin-selected:#E5EDFB;
+  --admin-selected-ink:#164AA8;
+  --admin-selected-strong:#0E3A86;
+  --admin-accent-line:#B7CAEE;
+  --admin-accent-ring:rgb(30 95 208 / 24%);
+  --admin-focus:#1E5FD0;
+  --admin-focus-soft:rgb(30 95 208 / 18%);
+  --admin-green:#137A3A;
+  --admin-purple:#6A3FB5;
+  --admin-violet-bg:#F1EBFB;
+  --admin-violet-line:#D7C7F2;
+  --admin-veil:rgb(10 27 61 / 16%);
   --admin-panel:var(--admin-surface);
-  --admin-depth:none;
+  --admin-depth:0 1px 2px rgb(10 27 61 / 6%), 0 6px 18px -10px rgb(10 27 61 / 20%);
+  --admin-shadow-pop:0 14px 32px -8px rgb(10 27 61 / 26%);
+  --admin-shadow-dialog:0 32px 80px -16px rgb(10 27 61 / 34%);
+  --admin-scrim:rgb(10 27 61 / 45%);
+  --admin-glow:rgb(30 95 208 / 45%);
+  --admin-glow-tint:rgb(30 95 208 / 7%);
+  --admin-track:#CCD5E1;
+  --admin-thumb:#FFFFFF;
+  --admin-photo:#FFFFFF;
+  --admin-danger-action:#BE2334;
+  --admin-danger-action-hover:#A11D2C;
+  --admin-tip-bg:#FFFFFF;
+  --admin-tip-ink:#0A1B3D;
   --admin-radius:12px;
   --admin-control-radius:11px;
   --admin-gap:24px;
   --admin-width-wide:1600px;
   --admin-width-form:880px;
   --admin-width-reading:720px;
-  --admin-good:#90d9a5;
-  --admin-good-bg:#162a20;
-  --admin-warn:#e9c486;
-  --admin-warn-bg:#302719;
-  --admin-bad:#f7a3aa;
-  --admin-bad-bg:#321e23;
-  --color-slate-50:var(--admin-hover); --color-slate-100:var(--admin-raised);
-  --color-slate-200:#2a2d31; --color-slate-300:var(--admin-subtle);
-  --color-slate-400:var(--admin-subtle); --color-slate-500:var(--admin-muted);
-  --color-slate-600:var(--admin-secondary); --color-slate-700:var(--admin-secondary);
-  --color-slate-800:#d9dce1; --color-slate-900:var(--admin-ink);
-  --color-brand-50:var(--admin-raised); --color-brand-100:var(--admin-hover);
-  --color-brand-200:var(--admin-edge); --color-brand-300:var(--admin-blue);
-  --color-brand-400:var(--admin-blue); --color-brand-500:var(--admin-blue);
-  --color-brand-600:var(--admin-action); --color-brand-700:var(--admin-blue);
-  --color-brand-800:var(--admin-secondary); --color-brand-900:var(--admin-ink);
-  --color-lime-50:var(--admin-good-bg); --color-lime-200:#33543d;
-  --color-lime-700:var(--admin-good); --color-lime-800:var(--admin-good);
-  --color-amber-50:var(--admin-warn-bg); --color-amber-200:#59472b;
-  --color-amber-700:var(--admin-warn); --color-amber-800:var(--admin-warn); --color-amber-900:var(--admin-warn);
-  --color-rose-50:var(--admin-bad-bg); --color-rose-200:#54323a; --color-rose-400:var(--admin-bad);
-  --color-rose-600:var(--admin-bad); --color-rose-700:var(--admin-bad); --color-rose-800:var(--admin-bad);
-  --color-red-50:var(--admin-bad-bg); --color-red-200:#54323a; --color-red-800:var(--admin-bad);
-  --color-sky-50:var(--admin-hover); --color-sky-200:var(--admin-edge); --color-sky-800:var(--admin-secondary);
-  --color-violet-50:#282330; --color-violet-200:#50425e; --color-violet-800:#d5b9fc;
-  --color-indigo-50:var(--admin-hover); --color-indigo-200:var(--admin-edge); --color-indigo-800:var(--admin-secondary);
-  color-scheme:dark;
+  /* Status, re-picked for light backgrounds (themes.md) */
+  --admin-good:#137A3A;
+  --admin-good-bg:#E2F4E8;
+  --admin-good-line:#B5DEC2;
+  --admin-warn:#8A5000;
+  --admin-warn-bg:#FFF2D9;
+  --admin-warn-line:#EDCB8C;
+  --admin-bad:#BE2334;
+  --admin-bad-bg:#FDE8EA;
+  --admin-bad-line:#F2BCC3;
+  /* Navy rail: the storefront's deep brand navy (sidebar, phone header, phone menu, sign-in brand panel) */
+  --admin-rail-bg:linear-gradient(170deg, #12336B 0%, #0E2A5C 32%, #0A1F45 72%, #0A1B3D 100%);
+  --admin-rail-solid:#0E2A5C;
+  --admin-rail-panel:#12336B;
+  --admin-rail-border:#0A1B3D;
+  --admin-rail-ink:#FFFFFF;
+  --admin-rail-text:#D6E3F5;
+  --admin-rail-muted:#A9C1E4;
+  --admin-rail-line:rgb(255 255 255 / 12%);
+  --admin-rail-edge:rgb(255 255 255 / 26%);
+  --admin-rail-hover:rgb(255 255 255 / 9%);
+  --admin-rail-raised:rgb(255 255 255 / 12%);
+  --admin-rail-accent:#A9C9FF;
+  --admin-rail-current:linear-gradient(110deg, #2559B5, #1D4A99);
+  --admin-rail-current-ring:rgb(255 255 255 / 16%);
+  --admin-rail-marker:#8CD155;
+  --admin-rail-count:#E3ECFA;
+  --admin-rail-count-ink:#0A1B3D;
+  --admin-rail-avatar:#1E5FD0;
+  --admin-rail-brand:#9BD36A;
+  --admin-rail-focus:#FFFFFF;
+  /* Chart tokens read by the chart components (themes.md, option B) */
+  --surface:#FFFFFF;
+  --surface-2:#EEF2F8;
+  --border:#D6DFEA;
+  --text:#0A1B3D;
+  --muted:#55688A;
+  --accent:#1E5FD0;
+  --accent-soft:#E5EDFB;
+  --compare:#74849F;
+  --grid:#E4EAF2;
+  --positive:#137A3A;
+  --negative:#BE2334;
+  --warning:#8A5000;
+  color-scheme:light;
   background:var(--admin-page);
   color:var(--admin-ink);
   font-variant-numeric:tabular-nums;
+}
+/* The navy areas re-scope the working tokens, so everything inside them (menus, counts, avatars,
+   focus rings, Tailwind classes) follows without its own colours. Their scrollbars stay dark. */
+.admin-sidebar,
+.admin-mobile-header,
+.admin-dialog:has(.admin-sheet-navigation),
+.admin-auth-brand {
+  --admin-page:var(--admin-rail-solid);
+  --admin-surface:var(--admin-rail-panel);
+  --admin-raised:var(--admin-rail-raised);
+  --admin-hover:var(--admin-rail-hover);
+  --admin-line:var(--admin-rail-line);
+  --admin-edge:var(--admin-rail-edge);
+  --admin-ink:var(--admin-rail-ink);
+  --admin-secondary:var(--admin-rail-text);
+  --admin-muted:var(--admin-rail-muted);
+  --admin-subtle:var(--admin-rail-muted);
+  --admin-blue:var(--admin-rail-accent);
+  --admin-selected:var(--admin-rail-raised);
+  --admin-selected-ink:var(--admin-rail-ink);
+  --admin-focus:var(--admin-rail-focus);
+  color-scheme:dark;
+  color:var(--admin-ink);
+}
+/* Tailwind colour classes follow the tokens of whichever area they sit in. */
+.admin-root,
+.admin-sidebar,
+.admin-mobile-header,
+.admin-dialog:has(.admin-sheet-navigation),
+.admin-auth-brand {
+  --color-slate-50:var(--admin-hover); --color-slate-100:var(--admin-raised);
+  --color-slate-200:var(--admin-line); --color-slate-300:var(--admin-edge);
+  --color-slate-400:var(--admin-subtle); --color-slate-500:var(--admin-muted);
+  --color-slate-600:var(--admin-secondary); --color-slate-700:var(--admin-secondary);
+  --color-slate-800:var(--admin-ink); --color-slate-900:var(--admin-ink);
+  --color-brand-50:var(--admin-selected); --color-brand-100:var(--admin-selected);
+  --color-brand-200:var(--admin-accent-line); --color-brand-300:var(--admin-blue);
+  --color-brand-400:var(--admin-blue); --color-brand-500:var(--admin-blue);
+  --color-brand-600:var(--admin-action); --color-brand-700:var(--admin-action-hover);
+  --color-brand-800:var(--admin-selected-ink); --color-brand-900:var(--admin-selected-strong);
+  --color-lime-50:var(--admin-good-bg); --color-lime-200:var(--admin-good-line);
+  --color-lime-700:var(--admin-good); --color-lime-800:var(--admin-good);
+  --color-amber-50:var(--admin-warn-bg); --color-amber-200:var(--admin-warn-line);
+  --color-amber-700:var(--admin-warn); --color-amber-800:var(--admin-warn); --color-amber-900:var(--admin-warn);
+  --color-rose-50:var(--admin-bad-bg); --color-rose-200:var(--admin-bad-line); --color-rose-400:var(--admin-bad);
+  --color-rose-600:var(--admin-bad); --color-rose-700:var(--admin-bad); --color-rose-800:var(--admin-bad);
+  --color-red-50:var(--admin-bad-bg); --color-red-200:var(--admin-bad-line); --color-red-800:var(--admin-bad);
+  --color-sky-50:var(--admin-raised); --color-sky-200:var(--admin-line); --color-sky-800:var(--admin-secondary);
+  --color-violet-50:var(--admin-violet-bg); --color-violet-200:var(--admin-violet-line); --color-violet-800:var(--admin-purple);
+  --color-indigo-50:var(--admin-raised); --color-indigo-200:var(--admin-line); --color-indigo-800:var(--admin-secondary);
 }
 .admin-waves {
   position:fixed;
@@ -71,18 +164,22 @@
   --admin-header-height:68px;
   display:flex; min-height:100svh;
 }
-.admin-workspace :is(a,button,input,select,textarea):focus-visible { outline:2px solid var(--admin-blue); outline-offset:3px; box-shadow:none; }
+.admin-workspace :is(a,button,input,select,textarea):focus-visible { outline:2px solid var(--admin-focus); outline-offset:3px; box-shadow:none; }
 .admin-workspace button:not(:disabled),.admin-workspace summary { cursor:pointer; }
 .admin-workspace button:disabled { cursor:not-allowed; }
 .admin-workspace button[aria-busy=true] { cursor:wait; opacity:1; }
 .admin-workspace .bg-white { background-color:var(--admin-surface); }
-.admin-workspace .admin-switch-thumb { background:var(--admin-ink); }
-.admin-workspace .bg-slate-900 { background-color:var(--admin-raised); }
-.admin-workspace .bg-slate-900\/40 { background-color:rgb(0 0 0 / 72%); }
-.admin-workspace .bg-rose-600 { background-color:#ad3156; }
-.admin-workspace .bg-rose-700 { background-color:#92304e; }
-.admin-workspace .text-brand-600,.admin-workspace .text-brand-700,.admin-workspace .text-blue-700 { color:var(--admin-blue); }
+.admin-workspace .admin-switch-thumb { background:var(--admin-thumb); }
+/* The switch's off track keeps a 3:1 outline on white. */
+.admin-workspace .admin-toggle-control .bg-slate-300 { background-color:var(--admin-track); box-shadow:inset 0 0 0 1px var(--admin-edge); }
+.admin-workspace .bg-slate-900 { background-color:var(--admin-ink); }
+.admin-workspace .bg-slate-900\/40 { background-color:var(--admin-scrim); }
+.admin-workspace .bg-rose-600 { background-color:var(--admin-danger-action); }
+.admin-workspace .bg-rose-700,.admin-workspace .hover\:bg-rose-700:hover { background-color:var(--admin-danger-action-hover); }
+.admin-workspace .text-brand-600,.admin-workspace .text-blue-700 { color:var(--admin-blue); }
 .admin-workspace .border-slate-900 { border-color:var(--admin-edge); }
+/* Light dividers: Tailwind's lightest grey is a chip fill here, so lines use the hairline token. */
+.admin-workspace :is(.border-slate-100,.divide-slate-100 > :not(:last-child)) { border-color:var(--admin-line); }
 .admin-workspace input::placeholder,.admin-workspace textarea::placeholder { color:var(--admin-subtle); }
 .admin-workspace :is(input,select,textarea) { accent-color:var(--admin-blue); }
 .admin-skip { position:fixed; top:8px; left:8px; transform:translateY(-160%); z-index:70; padding:12px; background:var(--admin-surface); border-radius:8px; }
@@ -551,8 +648,8 @@
 .admin-workspace .admin-product-thumbnail:has(img) { background:white; }
 .admin-order-filters > .glide-select { min-width:160px; max-width:100%; }
 .admin-dialog { scrollbar-gutter:stable; }
-/* Native scrollbar shape on the dark staff workspace: graphite thumb, near-black track. */
-html:has(body.admin-root) { background:#0b0c0e; scrollbar-color:#3b4048 #0b0c0e; }
+/* Native scrollbar on the light staff workspace. <html> sits above the body tokens, so it keeps its own two. */
+html:has(body.admin-root) { --admin-canvas:#F3F6FA; --admin-scrollbar:#8392AA; color-scheme:light; background:var(--admin-canvas); scrollbar-color:var(--admin-scrollbar) var(--admin-canvas); }
 @media(max-width:640px) { .admin-order-filters > .glide-select { flex:1; min-width:140px; } }
 
 
