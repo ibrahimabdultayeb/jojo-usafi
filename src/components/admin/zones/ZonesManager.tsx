@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Card, Field, SaveState, Sheet, Toggle, inputClass, useSheetPresence } from "@/components/admin/ui";
 import { parseMoneyInput } from "@/lib/domain/money";
-import { formatTsh } from "@/lib/admin/format";
+import { CURRENCY_LABEL, formatTsh } from "@/lib/admin/format";
 import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { can, type Role } from "@/lib/admin/permissions";
 import { saveZoneAction, type ZonePatch } from "@/lib/admin/actions";
@@ -271,7 +271,7 @@ function ZoneEditor({
         >
           <div className="relative">
             <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-sm font-bold text-slate-400">
-              TSh
+              {CURRENCY_LABEL}
             </span>
             <input
               value={draft.freeDelivery ? "" : feeInput}

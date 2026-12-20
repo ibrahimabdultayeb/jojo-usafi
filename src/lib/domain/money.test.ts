@@ -31,6 +31,7 @@ describe("money", () => {
     expect(unwrap(parseMoneyInput("34,000"))).toBe(34000);
     expect(unwrap(parseMoneyInput(" 34000 "))).toBe(34000);
     expect(unwrap(parseMoneyInput("TSh 34,000"))).toBe(34000);
+    expect(unwrap(parseMoneyInput("TZS 34,000"))).toBe(34000);
   });
 
   it("refuses a decimal rather than rounding it", () => {

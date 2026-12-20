@@ -6,7 +6,7 @@
  * EN/SW strings from the dictionaries.
  */
 import { useEffect, useState } from "react";
-import { formatTsh } from "@/lib/admin/format";
+import { CURRENCY_LABEL, formatTsh } from "@/lib/admin/format";
 import { Counter } from "../Counter";
 import { StatTile, type StatTileProps } from "../StatTile";
 import { StatusChip, StatusMark, type StatusGlyph, type StatusTone } from "../StatusMark";
@@ -31,13 +31,13 @@ function Spark({ points }: { points: number[] }) {
 const GLANCE: Record<"7" | "30", StatTileProps[]> = {
   "7": [
     { label: "Revenue collected", hint: "Money received in the period, by payment date.", hintLabel: "About Revenue collected",
-      value: 6026130, format: headline, prefix: "TSh", emptyLabel: "No data yet",
+      value: 6026130, format: headline, prefix: CURRENCY_LABEL, emptyLabel: "No data yet",
       change: { direction: "down", label: "9.6%", srLabel: "Down 9.6% on the previous 7 days" },
-      sparkline: <Spark points={[3, 9, 6, 12, 8, 17, 11]}/>, footnote: "Previous · TSh 6,667,200" },
+      sparkline: <Spark points={[3, 9, 6, 12, 8, 17, 11]}/>, footnote: `Previous · ${formatTsh(6_667_200)}` },
     { label: "Completed orders", value: 20, format: whole,
       change: { direction: "down", label: "4.8%", srLabel: "Down 4.8% on the previous 7 days" }, footnote: "Previous · 21" },
-    { label: "Average order value", value: 279797, format: whole, prefix: "TSh",
-      change: { direction: "down", label: "10.7%", srLabel: "Down 10.7% on the previous 7 days" }, footnote: "Previous · TSh 313,486" },
+    { label: "Average order value", value: 279797, format: whole, prefix: CURRENCY_LABEL,
+      change: { direction: "down", label: "10.7%", srLabel: "Down 10.7% on the previous 7 days" }, footnote: `Previous · ${formatTsh(313_486)}` },
     { label: "Sessions", value: 3336, format: whole, sparkline: <Spark points={[420, 510, 380, 600, 470, 520, 436]}/>,
       footnote: "Previous · Not tracked yet" },
     { label: "Purchase conversion", hint: "Sessions that ended in an order.", hintLabel: "About Purchase conversion",
@@ -45,13 +45,13 @@ const GLANCE: Record<"7" | "30", StatTileProps[]> = {
   ],
   "30": [
     { label: "Revenue collected", hint: "Money received in the period, by payment date.", hintLabel: "About Revenue collected",
-      value: 24400000, format: headline, prefix: "TSh", emptyLabel: "No data yet",
+      value: 24400000, format: headline, prefix: CURRENCY_LABEL, emptyLabel: "No data yet",
       change: { direction: "up", label: "12%", srLabel: "Up 12% on the previous 30 days" },
-      sparkline: <Spark points={[8, 6, 11, 9, 14, 12, 18]}/>, footnote: "Previous · TSh 21,780,000" },
+      sparkline: <Spark points={[8, 6, 11, 9, 14, 12, 18]}/>, footnote: `Previous · ${formatTsh(21_780_000)}` },
     { label: "Completed orders", value: 87, format: whole,
       change: { direction: "up", label: "8.8%", srLabel: "Up 8.8% on the previous 30 days" }, footnote: "Previous · 80" },
-    { label: "Average order value", value: 280460, format: whole, prefix: "TSh",
-      change: { direction: "flat", label: "0.4%", srLabel: "0.4%, about the same as the previous 30 days" }, footnote: "Previous · TSh 279,350" },
+    { label: "Average order value", value: 280460, format: whole, prefix: CURRENCY_LABEL,
+      change: { direction: "flat", label: "0.4%", srLabel: "0.4%, about the same as the previous 30 days" }, footnote: `Previous · ${formatTsh(279_350)}` },
     { label: "Sessions", value: 14210, format: whole, sparkline: <Spark points={[2900, 3400, 3100, 3800, 3600, 4100, 3336]}/>,
       footnote: "Previous · Not tracked yet" },
     { label: "Purchase conversion", hint: "Sessions that ended in an order.", hintLabel: "About Purchase conversion",
@@ -61,10 +61,10 @@ const GLANCE: Record<"7" | "30", StatTileProps[]> = {
 
 const STATES: StatTileProps[] = [
   { label: "Loading", value: 0, loading: true, loadingLabel: "Loading" },
-  { label: "No data yet", value: null, prefix: "TSh", emptyLabel: "No data yet", footnote: "Previous · —" },
-  { label: "Wastani wa thamani ya agizo lililokamilika katika kipindi hiki", value: 279797, format: whole, prefix: "TSh",
+  { label: "No data yet", value: null, prefix: CURRENCY_LABEL, emptyLabel: "No data yet", footnote: "Previous · —" },
+  { label: "Wastani wa thamani ya agizo lililokamilika katika kipindi hiki", value: 279797, format: whole, prefix: CURRENCY_LABEL,
     change: { direction: "up", label: "3.2%", srLabel: "Imepanda 3.2% ukilinganisha na kipindi kilichopita" },
-    footnote: "Kipindi kilichopita · TSh 271,120 (kwa tarehe ya kukamilika)" },
+    footnote: `Kipindi kilichopita · ${formatTsh(271_120)} (kwa tarehe ya kukamilika)` },
   { label: "Positive change", value: 87, format: whole, change: { direction: "up", label: "8.8%", srLabel: "Up 8.8% from the previous period" }, footnote: "Previous · 80" },
   { label: "Negative change", value: 20, format: whole, change: { direction: "down", label: "4.8%", srLabel: "Down 4.8% from the previous period" }, footnote: "Previous · 21" },
   { label: "Failed deliveries (rise is bad)", value: 11, format: whole,
@@ -144,7 +144,7 @@ export function KitShowcase() {
       </header>
       <div className="kit-showcase__row">
         <span className="kit-showcase__figure" style={{ fontSize: 34 }} data-qa="kit-counter"><Counter value={lone}/></span>
-        <span className="kit-showcase__figure" style={{ fontSize: 22 }}><span aria-hidden="true">TSh </span><Counter value={lone * 250} srPrefix="TSh"/></span>
+        <span className="kit-showcase__figure" style={{ fontSize: 22 }}><span aria-hidden="true">{CURRENCY_LABEL} </span><Counter value={lone * 250} srPrefix={CURRENCY_LABEL}/></span>
         <span className="kit-showcase__figure" style={{ fontSize: 16 }}><Counter value={null} emptyLabel="No data yet"/></span>
       </div>
     </section>
