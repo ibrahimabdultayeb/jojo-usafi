@@ -7,45 +7,13 @@ import { Appear } from "../motion/Appear";
 import { Collapse } from "../motion/Collapse";
 import { GlideIndicator } from "../motion/GlideIndicator";
 import { useAdminToast } from "../motion/Toast";
-import { Badge } from "../ui";
 import { STAGE_LABEL, STAGE_TONE } from "@/lib/admin/model";
 import "./orders-motion.css";
-
-export function OrderSteps({ stage, path }: { stage: OrderStage; path: OrderStage[] }) {
-  const current = path.indexOf(stage);
-  return <ol className="admin-card admin-order-steps order-progress" aria-label="Order progress">
-    {path.map((step, index) => <li key={step} data-done={index < current}
-      aria-current={step === stage ? "step" : undefined}>{STAGE_LABEL[step]}</li>)}
-    <GlideIndicator active={stage} selector='[aria-current="step"]' className="order-marker" />
-  </ol>;
-}
-
-function Swap({ text, badge }: { text: string; badge?: OrderStage }) {
-  const reduced = useReducedMotion();
-  const shift = reduced || badge ? 0 : ADMIN_SHIFT_PX;
-  const duration = seconds(reduced ? ADMIN_DURATION_MS.quick : ADMIN_DURATION_MS.base);
-  return <span className="order-swap">
-    <AnimatePresence initial={false} mode="popLayout">
-      <motion.span key={text} initial={{ opacity: 0, y: shift }}
-        animate={{ opacity: 1, y: 0 }} transition={{ duration, ease: ADMIN_EASE.out }}
-        exit={{ opacity: 0, y: -shift, transition: {
-          duration: badge || reduced ? duration : seconds(ADMIN_DURATION_MS.exit), ease: ADMIN_EASE.in,
-        } }}>
-        {badge ? <Badge tone={STAGE_TONE[badge]}>{text}</Badge> : text}
-      </motion.span>
-    </AnimatePresence>
-  </span>;
-}
-
-export function OrderBadge({ stage }: { stage: OrderStage }) {
-  return <Swap text={STAGE_LABEL[stage]} badge={stage} />;
-}
-
 
 import { useToolbarCopy } from "../toolbar/useAdminList";
 import { AdminNotice } from "../AdminState";
 import { useRouter } from "next/navigation";
-import { Button, Field, PrimaryAction, Sheet, useSheetPresence, inputClass } from "@/components/admin/ui";
+import { Badge, Button, Field, PrimaryAction, Sheet, useSheetPresence, inputClass } from "@/components/admin/ui";
 import { Icon } from "@/components/ui/Icon";
 import { formatTsh } from "@/lib/admin/format";
 import { can, type Role } from "@/lib/admin/permissions";
@@ -66,6 +34,49 @@ import {
   type AdminOrder,
   type OrderStage,
 } from "@/lib/admin/model";
+
+export function OrderSteps({ stage, path }: { stage: OrderStage; path: OrderStage[] }) {
+  const current = path.indexOf(stage);
+  return <ol className="admin-card admin-order-steps order-progress" aria-label="Order progress">
+    {path.map((step, index) => <li key={step} data-done={index < current}
+      aria-current={step === stage ? "step" : undefined}>{STAGE_LABEL[step]}</li>)}
+    <GlideIndicator active={stage} selector='[aria-current="step"]' className="order-marker" />
+  </ol>;
+}
+
+function Swap({ text }: { text: string }) {
+  const reduced = useReducedMotion();
+  const shift = reduced ? 0 : ADMIN_SHIFT_PX;
+  const duration = seconds(reduced ? ADMIN_DURATION_MS.quick : ADMIN_DURATION_MS.base);
+  return <span className="order-swap">
+    <AnimatePresence initial={false} mode="popLayout">
+      <motion.span key={text} initial={{ opacity: 0, y: shift }}
+        animate={{ opacity: 1, y: 0 }} transition={{ duration, ease: ADMIN_EASE.out }}
+        exit={{ opacity: 0, y: -shift, transition: {
+          duration: reduced ? duration : seconds(ADMIN_DURATION_MS.exit), ease: ADMIN_EASE.in,
+        } }}>
+        {text}
+      </motion.span>
+    </AnimatePresence>
+  </span>;
+}
+
+export function OrderBadge({ stage }: { stage: OrderStage }) {
+  // Keep the actual badge a direct flex item. Extra boxes change text rasterization.
+  const [last, setLast] = useState(stage);
+  const [leaving, setLeaving] = useState<OrderStage | null>(null);
+  if (last !== stage) {
+    setLeaving(last);
+    setLast(stage);
+  }
+  return <>
+    {leaving && <span aria-hidden="true" className="order-badge-out" key={leaving}
+      onAnimationEnd={() => setLeaving(null)}>
+      <Badge tone={STAGE_TONE[leaving]}>{STAGE_LABEL[leaving]}</Badge>
+    </span>}
+    <Badge className={leaving ? "order-badge-in" : ""} tone={STAGE_TONE[stage]}>{STAGE_LABEL[stage]}</Badge>
+  </>;
+}
 
 /**
  * The order's actions.
