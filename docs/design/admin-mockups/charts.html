@@ -79,7 +79,6 @@ main { padding-bottom:48px }
 #customError { width:100%; color:var(--negative) }
 .primary,.pair,.minis { display:grid; gap:20px }
 .primary { grid-template-columns:minmax(0,2.08fr) minmax(330px,1fr); align-items:start }
-#daily:only-child { grid-column:1/-1 }
 .heading p { margin-top:4px }
 #metrics { flex-shrink:0 }
 #legend { margin:19px 0 14px; color:var(--muted); flex-wrap:wrap; gap:7px 18px; font-size:13px }
@@ -98,27 +97,32 @@ main { padding-bottom:48px }
 #readout>div+div { border-left:1px solid var(--border); padding-left:19px }
 #readout dt { display:flex; align-items:center; gap:7px; font-weight:550 }
 #readout dd { font-size:20px; font-weight:650; letter-spacing:-.025em; margin-top:3px }
-#readout dd small { font-size:.74em; color:inherit; font-weight:550; letter-spacing:0 }
+#readout dd small,#summary dd small { font-size:.74em; color:inherit; font-weight:550; letter-spacing:0 }
 #change span { white-space:nowrap; font-size:.74em; font-weight:600; margin-left:5px }
-#readout.solo { grid-template-columns:auto 1fr; align-items:center }
-#readout.solo>div+div { border:none }
+#readout.solo { grid-template-columns:1fr }
+#readout.solo>div:only-child { display:flex; gap:12px; justify-content:space-between; align-items:center; flex-wrap:wrap }
 #summary.solo { grid-template-columns:1fr 1fr }
 #plot { display:block; width:100%; height:252px; position:relative; margin:24px 0 8px; border-radius:7px;
-  touch-action:pan-y pinch-zoom; cursor:crosshair; user-select:none }
-#graph { position:absolute; inset:12px 0 40px 58px; pointer-events:none }
+  touch-action:pan-x pan-y pinch-zoom; cursor:crosshair; user-select:none }
+#window { position:absolute; inset:0 0 -8px 58px; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; scrollbar-color:var(--compare) var(--surface-2) }
+#axis { position:absolute; inset:12px auto 40px 58px }
+#graph { position:relative; margin-top:12px; height:200px; pointer-events:none }
+#plot:has(.long) { margin-bottom:15px }
+#window.long .day.active::before { inset-inline:0; border-radius:4px }
+#window.long .tick { top:calc(100% + 9px) }
 .grid { position:absolute; left:0; right:0; height:1px; background:var(--grid) }
 .grid.base { background:var(--compare) }
 .grid span { position:absolute; right:calc(100% + 10px); top:0; transform:translateY(-50%); font-size:12px; color:var(--muted); white-space:nowrap }
 .day { position:absolute; height:100%; top:0 }
 .day::before { content:""; position:absolute; inset:-9px 1px -7px; border-radius:7px }
-.day.active::before { background:var(--accent-soft); outline:1px solid color-mix(in srgb,var(--accent) 22%,transparent) }
+.day.active::before { background:color-mix(in srgb,var(--accent-soft) 83%,transparent); outline:1px solid color-mix(in srgb,var(--accent) 22%,transparent) }
 .day.active .tick { color:var(--accent); font-weight:720 }
 .bar { position:absolute; border-radius:4px 4px 0 0; background:var(--accent); transform:translateX(-50%) }
 .bar.below { border-radius:0 0 4px 4px }
 .bar.loss { background-color:var(--negative) }
 .bar.thin { border-radius:1px }
 .symbol { transform:translate(-50%,-50%); position:absolute; font:bold 16px/1 system-ui; color:var(--warning) }
-.symbol.prior { color:var(--compare); border-color:var(--compare) }
+.symbol.prior,.mark.zero.prior { color:var(--compare); border-color:var(--compare) }
 .tick { position:absolute; left:50%; transform:translateX(-50%); top:calc(100% + 14px);
   white-space:nowrap; color:var(--muted); font-size:13px; font-weight:540; text-align:center }
 .tick.start { left:0; transform:none }
@@ -130,7 +134,11 @@ main { padding-bottom:48px }
 #summary { border-top:1px solid var(--border); padding-top:16px }
 #summary dd { font-size:17px; font-weight:635; letter-spacing:-.015em; margin-top:3px }
 #note { font-size:13px; margin-top:10px }
-details { margin-top:12px }
+.below-chart { position:relative; margin-top:12px }
+#coverageNote { position:absolute; right:0; top:7px; font-size:12px; max-width:65% }
+@media(max-width:680px) {
+  #coverageNote { position:static; max-width:none; margin:0 0 3px }
+}
 summary { width:max-content; max-width:100%; list-style:none; color:var(--accent); font-size:13px; min-height:32px; border-radius:6px; gap:7px }
 summary::-webkit-details-marker { display:none }
 summary::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.6px 1.6px 0; transform:rotate(45deg); margin:-3px 4px 0 2px }
@@ -184,13 +192,16 @@ tr.selected { background:var(--accent-soft) }
   #readout,#summary { grid-template-columns:1fr 1fr; gap:9px 4px }
   #readout dd { font-size:16px }
   #readout dt { font-size:12px; gap:4px }
-  #readout>div:last-child:not(:only-child),#summary>div:nth-child(3) {
+  #readout>div:nth-child(3),#summary>div:nth-child(3) {
     grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
     padding:8px 0 0; border-top:1px solid var(--border); border-left:0 }
   #readout>div:last-child dd,#summary>div:nth-child(3) dd { margin-top:0 }
   #readout.solo { display:block }
+  #readout dt { min-height:19px }
+  #readout dd { min-height:24px }
   #plot { height:226px; margin:20px 0 5px }
-  #graph { left:48px }
+  #window,#axis { left:48px }
+  #graph { height:174px }
   .grid span { right:calc(100% + 6px); font-size:11px }
   .tick { font-size:12px }
   #help { max-width:48%; font-size:12px }
@@ -210,6 +221,91 @@ tr.selected { background:var(--accent-soft) }
   #readout { padding:9px }
   #readout dd,#summary dd { font-size:14px }
   #readout>div+div { padding-left:7px }
+}
+
+/* The rail never encodes a minimum value. A zero has no filled length. */
+.rail { position:relative; height:7px; border-radius:6px; background:var(--grid); display:block; overflow:hidden }
+.rail i { display:block; height:100%; border-radius:inherit; background:var(--accent) }
+.rail i.good { background:var(--positive) }
+.rail i.bad { background:var(--negative) }
+.rail i.neutral { background:var(--muted) }
+.rail i.low { background:var(--warning) }
+#pipeline { min-height:670px; display:flex; flex-direction:column }
+#stages { flex:1; display:flex; flex-direction:column }
+.stages { display:grid; list-style:none; padding:0; flex:4; align-items:center; gap:11px }
+.stages:last-child { flex:3 }
+.block-label { margin:22px 0 10px; color:var(--muted); font-size:13px }
+.block-label b { color:var(--text); font-weight:650 }
+.stages+.block-label { padding-top:19px; border-top:1px solid var(--border) }
+.stage { display:grid; grid-template-columns:1fr auto 78px; align-items:baseline; gap:7px 10px; font-weight:510 }
+.stage b { font-size:16px }
+.stage small { text-align:right }
+.stage .rail { grid-column:1/-1 }
+.minis,.pair { margin-top:20px }
+.minis { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.mini { display:flex; flex-direction:column; gap:6px; padding:19px 20px 14px }
+.mini h3 { color:var(--muted) }
+.mini strong { font-size:24px; line-height:1.2; font-weight:660; letter-spacing:-.035em }
+.mini strong small { font-size:.7em; font-weight:550 }
+.mini .sub { min-height:19px }
+.mini .spark { margin-top:auto; padding-top:8px; min-height:62px; border-radius:5px; cursor:crosshair; touch-action:pan-y pinch-zoom }
+.spark svg { display:block; width:100%; height:53px; overflow:visible }
+.dates { color:var(--muted); font-size:12px; margin-top:1px; min-height:18px }
+.mini .reading { border-top:1px solid var(--border); padding-top:10px; margin-top:5px; font-weight:610; font-size:13px; gap:3px }
+.reading span:first-child { font-weight:500; color:var(--muted) }
+.coverage { display:flex; gap:2px; align-items:center }
+.coverage i { flex:1; height:22px; border-radius:3px; background:repeating-linear-gradient(135deg,var(--surface) 0 3px,var(--grid) 3px 5px); border:1px solid var(--grid) }
+.coverage .tracked { background:var(--accent); border-color:var(--accent) }
+.coverage .picked { outline:2px solid var(--text); outline-offset:2px }
+.pair { grid-template-columns:1fr 1fr }
+#products,#stock { padding:0; margin:0; list-style:none }
+#sellerBasis,#stockScale { margin:17px 0 5px }
+#products li,#stock li { padding:15px 0; border-top:1px solid var(--border); display:grid; gap:8px 12px;
+  grid-template-columns:1fr auto; align-items:start }
+#products li { grid-template-columns:22px 1fr auto }
+#products li:last-child,#stock li:last-child { padding-bottom:0 }
+#products .rail { grid-column:2/-1 }
+#stock .rail { grid-column:1/-1 }
+.rank { font-size:13px; color:var(--muted); margin-top:2px; font-weight:600 }
+.identity { font-weight:550 }
+.number { text-align:right; font-size:15px; font-weight:650; white-space:nowrap }
+.number small,.identity small { display:block; font-weight:400; margin-top:3px }
+#empty { padding:18px 0 }
+#stockScale { margin-top:21px }
+#stock li { padding-block:21px }
+#stock .rail::after { content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(90deg,transparent 0 calc(100% / 7 - 1.5px),var(--surface) calc(100% / 7 - 1.5px) calc(100% / 7)) }
+@media(max-width:1120px) {
+  .minis,.pair { margin-top:14px }
+  .mini { padding:16px }
+  .mini strong { font-size:21px }
+  #pipeline { min-height:650px }
+}
+@media(max-width:960px) {
+  .minis { grid-template-columns:1fr 1fr }
+  #pipeline { min-height:auto }
+  #stages { display:grid; grid-template-columns:1fr 1fr; gap:0 30px; grid-auto-flow:column; grid-template-rows:auto 1fr }
+  .stages+.block-label { padding-top:0; border-top:0 }
+  .stages { align-content:start; gap:18px }
+  .pair { grid-template-columns:1fr }
+}
+@media(max-width:680px) {
+  #stages { display:flex; gap:0 }
+  .stages+.block-label { padding-top:17px; border-top:1px solid var(--border) }
+  .stages { gap:14px }
+  #ranking { width:100% }
+  #products li,#stock li { padding:15px 0; gap:9px }
+  #products li { grid-template-columns:16px 1fr auto }
+  #stock li { grid-template-columns:1fr auto }
+  .identity { overflow-wrap:anywhere }
+  .number { font-size:14px; white-space:normal }
+  #products .number { max-width:116px }
+  #stock .number { max-width:100px }
+}
+@media(max-width:530px) {
+  .minis { grid-template-columns:1fr }
+  .mini { padding:16px }
+  .mini strong { font-size:23px }
 }
 </style>
 </head>
@@ -265,7 +361,7 @@ tr.selected { background:var(--accent-soft) }
       <div role="tabpanel" id="panel">
         <div id="legend" class="row"></div>
         <dl id="readout"></dl>
-        <div role="slider" id="plot" tabindex="0" aria-valuemin="1" aria-describedby="help"><div id="graph" aria-hidden="true"></div></div>
+        <div role="slider" id="plot" tabindex="0" aria-valuemin="1" aria-describedby="help"><div id="axis" aria-hidden="true"></div><div id="window" aria-hidden="true"><div id="graph"></div></div></div>
         <div class="between chart-tools">
           <span id="help"></span>
           <div id="stepper" class="row">
@@ -276,15 +372,42 @@ tr.selected { background:var(--accent-soft) }
         </div>
         <dl id="summary"></dl>
         <p id="note" class="sub" hidden></p>
+        <div class="below-chart">
+        <p class="sub" id="coverageNote"></p>
         <details id="data">
           <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M10 9v11"/></svg><span></span></summary>
           <table id="values"></table>
         </details>
+        </div>
       </div>
     </section>
-
+    <section class="card" id="pipeline" aria-labelledby="pipelineTitle">
+      <div class="heading"><h2 id="pipelineTitle"></h2><p class="sub" id="pipelineLabel"></p></div>
+      <div id="stages"></div>
+    </section>
   </div>
-
+  <section id="cards" aria-label="KPI">
+    <span id="mini-help" class="sr"></span>
+    <div id="minis" class="minis"></div>
+  </section>
+  <div class="pair">
+    <section class="card" id="sellers" aria-labelledby="sellerTitle">
+      <div class="heading between">
+        <div><h2 id="sellerTitle"></h2><p id="sellerPeriod" class="sub"></p></div>
+        <div class="group" id="ranking" role="group">
+          <button data-rank="units"></button><button data-rank="revenue"></button><button data-rank="profit"></button>
+        </div>
+      </div>
+      <p id="sellerBasis" class="sub"></p>
+      <ol id="products"></ol>
+      <p class="sub" id="empty" hidden></p>
+    </section>
+    <section class="card" id="inventory" aria-labelledby="stockTitle">
+      <div class="heading"><h2 id="stockTitle"></h2><p id="stockPeriod" class="sub"></p></div>
+      <div class="between sub" id="stockScale"></div>
+      <ul id="stock"></ul>
+    </section>
+  </div>
   <div class="sr" role="status" aria-live="polite" aria-atomic="true" id="announce"></div>
 </main>
 <script>
@@ -413,7 +536,7 @@ function legend() {
 }
 function bar(row,prior,slot,y) {
   const n=row[state.metric], zero=y(0);
-  const narrow=slot<16;
+  const narrow=slot<32;
   const pair=state.compare;
   const w=Math.min(48,slot*(pair ? .32 : .55));
   const gap=Math.min(5,slot*.11);
@@ -429,13 +552,19 @@ function bar(row,prior,slot,y) {
   return `<i class="${classes.join(' ')}" style="left:${left};width:${w}px;top:${Math.min(y(n),zero)}%;height:${Math.abs(y(n)-zero)}%"></i>`;
 }
 function draw() {
-  const graph=$('#graph'), width=graph.clientWidth;
+  const graph=$('#graph'), view=$('#window'), width=Math.max(view.clientWidth,current.length*24);
+  view.classList.toggle('long',width>view.clientWidth);
+  graph.style.width=width+'px';
+  $('#help').textContent=current.length===1 ? dayName(current[0].day) :
+    width>view.clientWidth ? t('Scroll for more days or use the arrows','Sogeza kuona siku zaidi au tumia mishale') :
+    t('Hover, tap or use arrows','Gusa au tumia mishale');
   const {ticks,y}=scale(state.metric);
   const count=current.length, slot=width/count;
-  const grid=ticks.map(n=>`<div class="grid ${n===0?'base':''}" style="top:${y(n)}%"><span>${tickText(n)}</span></div>`).join('');
-  const short=count<=7 && slot<57;
-  const tickCount=Math.min(count,short ? 7 : Math.max(2,Math.min(9,Math.floor(width/70))));
+  $('#axis').innerHTML=ticks.map(n=>`<div class="grid ${n===0?'base':''}" style="top:${y(n)}%"><span>${tickText(n)}</span></div>`).join('');
+  const short=count<=7 && slot<57 && current[0].day.slice(0,7)===current.at(-1).day.slice(0,7);
+  const tickCount=Math.min(count,short ? 7 : Math.max(2,Math.floor(width/74)));
   const indices=new Set(Array.from({length:tickCount},(_,i)=>Math.round(i*(count-1)/Math.max(1,tickCount-1))));
+  const grid=ticks.map(n=>'<div class="grid '+(n===0?'base':'')+'" style="top:'+y(n)+'%"></div>').join('');
   const days=current.map((d,i)=>{
     const align=slot>=56 || count===1 || short ? '' : i===0?'start':i===count-1?'end':'';
     const label=short ? Number(d.day.slice(-2)) : date(d.day);
@@ -444,6 +573,25 @@ function draw() {
       ${bar(d,false,slot,y)}${state.compare?bar(previous[i],true,slot,y):''}${tick}</div>`;
   }).join('');
   graph.innerHTML=grid+days;
+  if (state.index>=count-2) view.scrollLeft=view.scrollWidth;
+  reveal();
+  fitDates();
+}
+// Hide a clipped label instead of displaying a fragment of a date.
+function fitDates() {
+  const bounds=$('#window').getBoundingClientRect();
+  for (const tick of all('.tick')) {
+    const box=tick.getBoundingClientRect();
+    tick.style.visibility=box.left<bounds.left-.5 || box.right>bounds.right+.5 ? 'hidden':'visible';
+  }
+}
+$('#window').addEventListener('scroll',fitDates,{passive:true});
+function reveal() {
+  const view=$('#window'), active=$('#graph .active');
+  if(!active || view.scrollWidth<=view.clientWidth) return;
+  const left=active.offsetLeft, right=left+active.offsetWidth;
+  if(left<view.scrollLeft) view.scrollLeft=left;
+  if(right>view.scrollLeft+view.clientWidth) view.scrollLeft=right-view.clientWidth;
 }
 const field=(label,value,attr='')=>`<div><dt>${label}</dt><dd ${attr}>${value}</dd></div>`;
 function tracking(day) {
@@ -471,7 +619,7 @@ function announce(text) {
   clearTimeout(speech);
   speech=setTimeout(()=>{ $('#announce').textContent=text; },100);
 }
-function inspect(index) {
+function inspect(index,source) {
   const i=state.index=Math.max(0,Math.min(current.length-1,index));
   const key=state.metric, row=current[i], prior=previous[i], a=row[key], b=prior[key];
   const diff=change(a,b);
@@ -482,14 +630,15 @@ function inspect(index) {
     html+=field(mark('prior')+date(prior.day,true),figure(b))+
       field(diffLabel(),diff.text+(diff.pct?` <span>${diff.pct}</span>`:''),`id="change" class="${diff.tone}"`);
     spoken.push(previousLabel(),date(prior.day,true),amount(b),diffLabel(),diff.text,diff.pct);
-  } else {
-    html+=field(t('Website tracking','Ufuatiliaji wa tovuti'),tracking(row.day));
-    spoken.push(t('Website tracking','Ufuatiliaji wa tovuti'),tracking(row.day));
   }
+  const trackingText=t('Website tracking','Ufuatiliaji wa tovuti')+' · '+date(row.day)+' · '+tracking(row.day);
+  $('#coverageNote').textContent=trackingText;
+  spoken.push(trackingText);
   $('#readout').classList.toggle('solo',!state.compare);
   $('#readout').innerHTML=html;
   $('.day.active')?.classList.remove('active');
   $('#graph').querySelectorAll('.day')[i].classList.add('active');
+  reveal();
   $('#values .selected')?.classList.remove('selected');
   $('#values tbody').rows[i].classList.add('selected');
   $('#plot').setAttribute('aria-valuenow',i+1);
@@ -498,7 +647,7 @@ function inspect(index) {
   $('#stepper').hidden=current.length===1;
   $('#back').disabled=i===0;
   $('#next').disabled=i===current.length-1;
-  announce(spoken.join(', '));
+  announce(source ? [miniTitle(source),dayName(row.day),miniValue(row,source)].join(', ') : spoken.join(', '));
   syncExtras();
 }
 function daily() {
@@ -511,8 +660,6 @@ function daily() {
   $('#basis').textContent=basis()[key];
   $('#plot').setAttribute('aria-label',labels()[key]+' · '+period(current));
   $('#plot').setAttribute('aria-valuemax',current.length);
-  $('#help').textContent=current.length===1 ? dayName(current[0].day) :
-    t('Hover, tap or use the arrow keys','Gusa au tumia vitufe vya mishale');
   $('#summary').classList.toggle('solo',!state.compare);
   const totalLabel=gap?t('Known profit','Faida inayojulikana'):t('Period total','Jumla');
   const priorLabel=before.gap?t('Previous · known','Awali · inayojulikana'):t('Previous period','Kipindi kilichopita');
@@ -609,7 +756,7 @@ for(const button of all('[data-mode]')) button.onclick=()=>{
 $('#compare').onclick=()=>{ state.compare=!state.compare; render(); };
 for(const id of metrics) $('#'+id).onclick=()=>{ state.metric=id; daily(); };
 $('#metrics').onkeydown=e=>{
-  const n=metrics.indexOf(state.metric);
+  const n=metrics.indexOf(e.target.id);
   const next={ArrowLeft:(n+2)%3, ArrowRight:(n+1)%3, Home:0, End:2}[e.key];
   if (next==null) return;
   e.preventDefault();
@@ -622,20 +769,228 @@ $('#plot').onkeydown=e=>{
   const next={ArrowLeft:i-1, ArrowDown:i-1, ArrowRight:i+1, ArrowUp:i+1, Home:0, End:current.length-1}[e.key];
   if (next==null) return;
   e.preventDefault();
-  inspect(next);
+  inspect(next,e.currentTarget.closest('[data-mini]')?.dataset.mini);
 };
 function point(e) {
+  const bounds=$('#window').getBoundingClientRect();
+  if(e.clientX<bounds.left || e.clientX>=bounds.right || e.clientY-bounds.top>$('#window').clientHeight) return;
   const box=$('#graph').getBoundingClientRect();
   const i=Math.floor((e.clientX-box.left)*current.length/box.width);
   if (i!==state.index && i>=0 && i<current.length) inspect(i);
 }
-$('#plot').onpointermove=point;
-$('#plot').onpointerdown=point;
+$('#plot').onpointermove=e=>{if(e.pointerType!=='touch' && !e.buttons)point(e)};
+$('#plot').onclick=point;
 $('#back').onclick=()=>inspect(state.index-1);
 $('#next').onclick=()=>inspect(state.index+1);
-new ResizeObserver(draw).observe($('#graph'));
-function renderExtras() {}
-function syncExtras() {}
+new ResizeObserver(draw).observe($('#window'));
+
+// Two denominators. Queue counts are live even when looking at an older period.
+function rail(fraction,tone='') {
+  if (fraction==null || fraction<0 || fraction>1) return '';
+  return `<span class="rail" aria-hidden="true"><i class="${tone}" style="width:${fraction*100}%"></i></span>`;
+}
+function pipeline() {
+  $('#pipelineTitle').textContent=t('Order pipeline','Hatua za maagizo');
+  $('#pipelineLabel').textContent=t('Each bar shows a share of its group.','Kila upau unaonyesha sehemu ya kundi lake.');
+  const minutes=t('min','dk');
+  const queue=[
+    [t('New','Mapya'),5,'≈38 '+minutes],
+    [t('Confirmed','Yamethibitishwa'),2,'≈16 '+minutes],
+    [t('Preparing','Yanaandaliwa'),14,'≈30 '+minutes],
+    [t('Out for delivery','Yanasafirishwa'),3,t('≈1.2 h','≈saa 1.2')]
+  ];
+  const sum=key=>current.reduce((n,row)=>n+row[key],0);
+  const outcomes=[
+    [t('Completed','Yamekamilika'),sum('completed'),'','good'],
+    [t('Delivery failed','Yameshindikana'),sum('failed'),'','bad'],
+    [t('Cancelled','Yameghairiwa'),sum('cancelled'),'','neutral']
+  ];
+  function stages(label,rows,live=false) {
+    const total=rows.reduce((n,row)=>n+row[1],0);
+    const heading=live?t('Median time','Muda wa kati'):t('Share','Sehemu');
+    return `<div class="between block-label"><b>${label} · ${total}</b><span>${heading}</span></div>
+      <ul class="stages">${rows.map(([name,value,time,tone])=>{
+        const share=total?value/total:0;
+        return `<li class="stage"><span>${name}</span><b>${value}</b><small>${live?(sum('orders')?time:'—'):total?Number((100*share).toFixed(1))+'%':'—'}</small>
+          ${rail(share,tone)}</li>`;
+      }).join('')}</ul>`;
+  }
+  $('#stages').innerHTML=stages(t('Right now','Hivi sasa'),queue,true)+stages(t('Finished in period','Katika kipindi hiki'),outcomes);
+}
+
+function miniTitle(key) {
+  return {revenue:t('Revenue collected','Mapato yaliyokusanywa'),profit:t('Gross profit','Faida ghafi'),
+    orders:t('Orders placed','Maagizo yaliyowekwa'),tracking:t('Website tracking','Ufuatiliaji wa tovuti')}[key];
+}
+function miniValue(row,key) {
+  return key==='tracking'?tracking(row.day):amount(row[key],key);
+}
+function mini(key) {
+  const web=key==='tracking', last=current.at(-1).day;
+  const count=current.filter(d=>d.day>=trackingStart).length;
+  let value, context;
+  if (web) {
+    value=(!count?t('Not tracked yet','Bado haijafuatiliwa'):t(`${count} of ${current.length} days`,`Siku ${count} kati ya ${current.length}`));
+    context=t('Tracking began ','Ilianza ')+date(trackingStart)+' · 04:45 EAT';
+  } else {
+    const {total,gap}=stats(current,key), prior=stats(previous,key);
+    value=figure(total,key);
+    const covered=key==='profit' && (gap || (state.compare && prior.gap));
+    context=covered?t('Known costs only','Gharama zinazojulikana tu'):basis()[key];
+    if(state.compare) context=(covered?t('Known costs','Gharama zilizopo')+' · ':'')+previousLabel()+' '+amount(prior.total,key);
+  }
+  return `<article class="card mini" data-mini="${key}">
+    <h3>${miniTitle(key)}</h3><strong>${value}</strong><p class="sub">${context}</p>
+    <div class="spark ${web?'coverage':''}" role="slider" tabindex="0" aria-label="${miniTitle(key)}"
+      aria-valuemin="1" aria-valuemax="${current.length}" aria-describedby="mini-help"></div>
+    <div class="between dates"><span>${date(current[0].day)}</span>${current.length===1?'':`<span>${last===today?partial()+' · ':''}${date(last)}</span>`}</div>
+    <div class="reading between"></div>
+    <p class="sr">${current.map(d=>dayName(d.day)+' · '+miniValue(d,key)).join('. ')}</p>
+  </article>`;
+}
+// Straight spans stop at a null. No interpolation over an absent cost snapshot.
+function spark(key,i) {
+  if(key==='tracking') return current.map((row,j)=>
+    `<i aria-hidden="true" class="${row.day>=trackingStart?'tracked':''} ${j===i?'picked':''}"></i>`).join('');
+  const {y}=scale(key);
+  const last=current.length-1;
+  const x=j=>last ? 2+96*j/last:50;
+  const h=n=>6+y(n)*.4;
+  const points=current.map((row,j)=>{
+    const n=row[key], prev=current[j-1]?.[key];
+    const pos=x(j), height=h(n??0);
+    const line=prev==null || n==null ? '' :
+      `<line x1="${x(j-1)}%" y1="${h(prev)}" x2="${pos}%" y2="${height}" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>`;
+    const dot=n==null ? `<text x="${pos}%" y="${height+4}" font-size="13" text-anchor="middle" fill="var(--warning)">×</text>` :
+      `<circle cx="${pos}%" cy="${height}" r="${j===last?4.2:last<=12?2.5:1.4}" fill="var(--${n<0?'negative':'accent'})"/>`;
+    return line+dot;
+  });
+  return `<svg aria-hidden="true"><line x1="0" x2="100%" y1="${h(0)}" y2="${h(0)}" stroke="var(--compare)"/>
+    ${points.join('')}<circle cx="${x(i)}%" cy="${h(current[i][key]??0)}" r="6" stroke="var(--text)" stroke-width="1.6" fill="none"/></svg>`;
+}
+function syncExtras() {
+  const row=current[state.index];
+  for (const card of all('[data-mini]')) {
+    const key=card.dataset.mini, line=card.querySelector('.spark');
+    const value=miniValue(row,key);
+    line.innerHTML=spark(key,state.index);
+    line.setAttribute('aria-valuenow',state.index+1);
+    line.setAttribute('aria-valuetext',dayName(row.day)+', '+value);
+    card.querySelector('.reading').innerHTML=`<span>${dayName(row.day)}</span><span class="${row[key]<0?'negative':''}">${value}</span>`;
+  }
+}
+function minis() {
+  $('#minis').innerHTML=[...metrics,'tracking'].map(mini).join('');
+  $('#mini-help').textContent=t('Use arrow keys to inspect a date across all charts.','Tumia mishale kuchagua tarehe kwenye chati zote.');
+  for(const line of all('.spark')) {
+    const point=e=>{
+      const box=line.getBoundingClientRect();
+      const x=(e.clientX-box.left)/box.width;
+      const i=line.classList.contains('coverage') ? Math.floor(x*current.length) :
+        Math.round((x-.02)/.96*(current.length-1));
+      if(i!==state.index) inspect(i,line.closest('article').dataset.mini);
+    };
+    line.onpointerdown=point;
+    line.onpointermove=point;
+    line.onkeydown=$('#plot').onkeydown;
+  }
+}
+
+// Illustration only. Stable catalogue identifiers with synthetic amounts, never prices.
+const products=[
+  ['EP01-A02','Multix Multipurpose Detergent Lemon Fresh 5L'],
+  ['EP20-A09','Zaptic Antiseptic 250ML'],
+  ['EP01-C06','Multix Multipurpose Detergent Orange Fresh 750ML'],
+  ['EP09-H02','Softi Handwash Oud 5L'],
+  ['EP14-A04','Zero Stain Acidic Tile & Grout Cleaner 1L'],
+  ['EP01-B06','Multix Multipurpose Detergent Lime Fresh 750ML'],
+  ['EP08-A02','Oxy Bleach Colors 5L']
+];
+const identity=([sku,name])=>`<span class="identity">${name}<small>${sku}</small></span>`;
+function sellerRows() {
+  const rows=products.map(product=>({product,units:0,revenue:0,profit:null}));
+  const units=[46,38,31,22,19,12,8];
+  const sales=[30,13,17,21,8,6,5], profit=[25,19,27,13,9,5,2];
+  for (const d of current) {
+    if (!d.completed) continue;
+    const n=span('2026-09-01',d.day);
+    // Split only the sample's completed sales across the example catalogue.
+    const distribute=(total,weights)=>{
+      const sum=weights.reduce((a,b)=>a+b,0);
+      let part=0;
+      return weights.map(w=>{
+        const before=Math.round(total*part/sum);
+        part+=w;
+        return Math.round(total*part/sum)-before;
+      });
+    };
+    const revenueTotal=Math.max(280000*d.completed,(d.profit??0)*2);
+    const revenues=distribute(revenueTotal,sales);
+    const profits=d.profit==null ? null:distribute(d.profit,profit);
+    rows.forEach((row,j)=>{
+      const completedBefore=[0,2,6,7,12,14,19][span('2026-12-14',d.day)-1];
+      const volume=completedBefore==null ? 1+(n*(7-j))%9 :
+        Math.round(units[j]*(completedBefore+d.completed)/20)-Math.round(units[j]*completedBefore/20);
+      row.units+=Math.max(1,volume);
+      row.revenue+=revenues[j];
+      if (profits) row.profit=(row.profit??0)+profits[j];
+    });
+  }
+  return rows.filter(r=>r.units);
+}
+function sellers() {
+  const key=state.ranking, rows=sellerRows();
+  const total=rows.reduce((sum,r)=>sum+(r[key]??0),0);
+  const loss=rows.some(r=>r[key]<0);
+  const shareable=total>0 && !loss;
+  const names={units:t('Units','Idadi'),revenue:t('Revenue','Mapato'),profit:t('Profit','Faida')};
+  const unit=t('units','vipande');
+  $('#sellerTitle').textContent=t('Best sellers','Bidhaa zinazouzwa zaidi');
+  $('#sellerPeriod').textContent=period(current);
+  $('#ranking').setAttribute('aria-label',t('Rank by','Panga kwa'));
+  for (const b of all('#ranking button')) {
+    b.textContent=names[b.dataset.rank];
+    b.setAttribute('aria-pressed',b.dataset.rank===key);
+  }
+  const shareText=key==='units' ? t('Share of all units sold','Sehemu ya idadi yote iliyouzwa'):
+    key==='revenue'?t('Share of completed product sales','Sehemu ya mauzo yaliyokamilika'):
+    t('Share of gross profit with known costs','Sehemu ya faida yenye gharama zinazojulikana');
+  $('#sellerBasis').textContent=!rows.length ? '' : shareable ? shareText :
+    t('Shares unavailable for losses or missing totals.','Asilimia hazipatikani kwa hasara au jumla isiyojulikana.');
+  rows.sort((a,b)=>(b[key]??-Infinity)-(a[key]??-Infinity));
+  $('#products').innerHTML=rows.slice(0,5).map((row,j)=>{
+    const n=row[key];
+    const share=shareable && n!=null ? n/total : null;
+    const amountLabel=amount(n,key)+(key==='units'?' '+unit:'');
+    const pct=share==null?'—':Number((share*100).toFixed(1))+'%';
+    return `<li><span class="rank">${j+1}</span>${identity(row.product)}
+      <span class="number ${n<0?'negative':''}">${amountLabel}<small>${pct}</small></span>${rail(share)}</li>`;
+  }).join('');
+  $('#empty').hidden=rows.length>0;
+  $('#empty').textContent=t('No completed sales in this period.','Hakuna bidhaa zilizouzwa katika kipindi hiki.');
+}
+function stock() {
+  $('#stockTitle').textContent=t('Stock watch','Bidhaa zinazokaribia kuisha');
+  $('#stockPeriod').textContent=t('Estimated cover at the last 30 days’ sales pace','Makadirio kulingana na mauzo ya siku 30 zilizopita');
+  $('#stockScale').innerHTML=`<span>${t('0 days','Siku 0')}</span><span>${t('7 days of cover','Akiba ya siku 7')}</span>`;
+  const rows=[[1,6,1],[3,22,5],[5,14,6],[6,0,0]];
+  $('#stock').innerHTML=rows.map(([index,available,days])=>{
+    const cover=days ? t(`≈${days} ${days===1?'day':'days'}`,`≈siku ${days}`) : t('Out of stock','Zimeisha');
+    return `<li>${identity(products[index])}<span class="number ${days?'warn':'negative'}">${cover}
+      <small>${t(`${available} left`,`Zilizopo ${available}`)}</small></span>${rail(days/7,'low')}</li>`;
+  }).join('');
+}
+for(const button of all('[data-rank]')) button.onclick=()=>{
+  state.ranking=button.dataset.rank;
+  sellers();
+  announce(button.textContent+' · '+$('#products').innerText);
+};
+function renderExtras() {
+  pipeline();
+  minis();
+  sellers();
+  stock();
+}
 setPeriod('week');
 render();
 </script>
