@@ -825,6 +825,14 @@
   }
 }
 
+/* A changing document height at the end of a scroll would look like
+   an upward gesture and immediately bring the dock back. */
+@media (max-width: 767.98px) {
+  .jojo-storefront:has([data-qa="mobile-dock"]) .showroom-footer {
+    padding-bottom: calc(max(56px, var(--bottom-bar-h, 0px)) + env(safe-area-inset-bottom));
+  }
+}
+
 @media (max-width: 639px) {
   /* Shelf: about 2.3 cards in view; the slim bar below shows progress. */
   .showroom-shelf-rail { gap: 12px; }

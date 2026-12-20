@@ -57,7 +57,7 @@ export function ShopGrid({ products, locale }: { products: Product[]; locale: Lo
         history.replaceState(null, "", url);
       }}>{fill(t.shop.more, { count: left })}</button>}
     {toolbar && !wide && createPortal(<button type="button" aria-label={t.shop.top}
-      className="grid size-11 shrink-0 place-items-center rounded-full bg-slate-900 text-white shadow-lg"
+      className="order-first grid size-11 shrink-0 place-items-center rounded-full bg-slate-900 text-white shadow-lg"
       onClick={() => {
         document.querySelector<HTMLElement>(".shop-shell h1")?.focus({ preventScroll: true });
         const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.hasAttribute("data-showroom-reduced");

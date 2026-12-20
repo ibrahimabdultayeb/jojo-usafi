@@ -24,11 +24,13 @@ export function MobileDock({ onSearch }: { onSearch: (button: HTMLButtonElement)
     const mobile = matchMedia("(max-width: 1023.98px)");
     let away = false;
     let last = scrollY;
-    function sync() {
+    function syncCover() {
       const covered = mobile.matches && !!document.querySelector(
         'dialog[open], [role="dialog"][aria-modal="true"], .showroom-header-search[data-open]'
       );
       root.toggleAttribute("data-bottom-bar-covered", covered);
+    }
+    function sync() {
       const typing = document.activeElement?.matches("input, textarea, [contenteditable=true]");
       const keyboard = visualViewport && innerHeight - visualViewport.height > 120;
       const focused = document.activeElement?.closest('[data-qa="mobile-dock"]') && document.activeElement.matches(":focus-visible");
@@ -42,16 +44,19 @@ export function MobileDock({ onSearch }: { onSearch: (button: HTMLButtonElement)
     function scroll() {
       const y = Math.max(0, scrollY);
       if (Math.abs(y - last) < 6 && y > 56) return;
-      away = phone.matches && y > 56 && y > last;
+      const next = phone.matches && y > 56 && y > last;
       last = y;
+      if (next === away) return;
+      away = next;
       sync();
     }
-    const observer = new MutationObserver(sync);
+    const observer = new MutationObserver(syncCover);
     function observe() {
       observer.disconnect();
       if (mobile.matches) observer.observe(document.body, {
         subtree: true, childList: true, attributes: true, attributeFilter: ["open", "data-open"],
       });
+      syncCover();
       sync();
     }
     observe();

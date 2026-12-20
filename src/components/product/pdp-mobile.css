@@ -56,17 +56,14 @@
   .pdp-price { margin-top: 8px; padding: 12px; }
   .pdp-price fieldset { margin-top: 8px; }
   .pdp-price legend { margin-bottom: 4px; }
-  .pdp-price fieldset a { padding-inline: 8px; }
-}
 
-@media (max-width: 639.98px) {
   .pdp-price fieldset > div:has(> a:nth-child(3)) {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;
   }
-  .pdp-price fieldset a { min-width: 0; flex: 1; }
-  .pdp-price fieldset a:where(:nth-last-child(n+3), :nth-last-child(n+3) ~ a) {
+  .pdp-price fieldset a { min-width: 0; flex: 1; padding-inline: 8px; }
+  .pdp-price fieldset > div:has(> a:nth-child(3)) a {
     padding-inline: 2px;
     align-items: center;
   }
