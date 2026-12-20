@@ -49,11 +49,13 @@ These are drafted now and will be confirmed against the walk-through:
 9. **Phones get sheets.** Admin dialogs slide up from the bottom on phones, like the storefront's Filter & Sort.
 
 ## 4. Build areas
-This is the draft split; the walk-through will confirm the files and priorities. **A goes first**, because everyone else builds on it. Then B–G run in parallel, one worker each.
+**A goes first**, because everyone else builds on it. Then B–G run in parallel, one worker each, using the walk-through's list of what pops on each screen. **The look must not change:** once animations finish, every screen has to match the current admin pixel for pixel.
 
 | Area | What it covers | Worker | Status |
 |---|---|---|---|
-| A. Motion foundation | Shared timing settings plus reusable pieces: an expanding section, an animated list, a loading-to-content fade, save messages, the button press→working→done/failed sequence, counting numbers, dropdowns, and a phone sheet. Also the gentler less-motion rule. | one worker | waiting for walk-through |
+| A0. Timing settings (contract) | Shared durations and motion curves in `src/app/(admin)/admin/admin-motion.css`, a matching code file `src/components/admin/motion/tokens.ts`, and a test that keeps the two in step | Lead | **done** (`08482ec6`) |
+| A1. Layout & navigation pieces | Expanding section, loading-to-content fade, appear/disappear for messages and dropdowns, the gliding tab highlight, page-to-page transitions, the existing sidebar, menu and dialog motion moved onto the shared timings, and the gentler less-motion rule. Tried out on the Orders tabs and list loading. | Accessibility & Performance | **building** |
+| A2. Feedback & data pieces | Button press→working→done/failed, smoother "Saved" badges and switches, swipe-down to close sheets on phones, animated lists, save messages ("toasts"), counting numbers, charts drawing in. Tried out on the dashboard figures and Shop Settings save. | Frontend | **building** |
 | B. Shell & navigation | Page-to-page transitions, sidebar, branched menu, phone admin menu, page loaders fading into content, the "not found" and error screens | | |
 | C. Overview dashboard | Figures count up, charts draw in, the range picker glides, plus the daily ribbon, queue preview and best sellers | | |
 | D. Orders | Tabs, filters and search animate the list and its count; status changes move the order along visibly; the amend sheet, staff notes and issue resolving | | |
@@ -81,7 +83,12 @@ This is the draft split; the walk-through will confirm the files and priorities.
 - **Less-motion settings are respected.** If a device asks for less motion, the admin moves less but stays clear.
 - **New labels in both languages.** Any new labels are Title Case, in English and Swahili.
 
-## 7. Questions for you
+## 7. Decisions (you said "build", 2026-12-20)
+- **Calm and quick**, with a few nice moments: dashboard numbers counting up, an order visibly moving to its next status.
+- **New orders appearing live** in the Orders list comes after this round, as its own small feature.
+- **Phone dialogs slide up from the bottom.** The admin's dialog already does this; A2 adds swipe-down to close.
+
+## 8. Original questions (answered above)
 1. **How lively?** I recommend **calm and quick** for a work tool, similar to Linear or Stripe's dashboard, with a few nice moments: dashboard numbers counting up, and an order visibly moving to its next status. The other option is livelier and bouncier, like the storefront. Your call.
 2. **New orders arriving live:** should a new order slide into the Orders list by itself, without refreshing? That needs a small live-update feature, beyond just animation. I suggest doing it after this round.
 3. **Phone admin:** should dialogs become slide-up sheets on phones, like the shop's Filter & Sort? I recommend yes.
