@@ -17,7 +17,8 @@
     background: white;
     box-shadow: 0 5px 10px -10px #0f172a;
   }
-  .shop-bar .shop-sort { display: none; }
+  /* Hiding a mounted select for a 1px resize replays its label fade. */
+  @media (min-width: 2px) { .shop-bar .shop-sort { display: none; } }
   .shop-bar .rubber-segment {
     --rs-h: 50px !important;
     --rs-inset: 3px !important;
