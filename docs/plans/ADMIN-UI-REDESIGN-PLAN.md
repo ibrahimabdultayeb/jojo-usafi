@@ -105,7 +105,11 @@ Each worker has its own copy of the project. I check its files and merge them be
     - one shared record layout for Products, Inventory and Media
     - one style for toolbars, fields and buttons
   - **"ROBLOX" box:** it's not in our code or in any rendered page. It's almost certainly a browser extension or overlay on your computer.
-- **Swahili coverage (Content & Localisation), running:** with Swahili chosen, the sidebar and Store Settings stay English and Orders mixes both languages. Every admin page's text now goes through the translation files before the redesign touches the pages, so the two jobs don't clash.
+- **Swahili coverage (Content & Localisation): done and merged** ([report](../qa/ADMIN-I18N/REPORT.md)).
+  - Every admin page, message and error now follows the chosen language, and the admin remembers it.
+  - Translation labels went from 915 to 1,622, with English and Swahili in sync.
+  - I combined its change to the "Saved" messages with Kit B's new look by hand.
+- **Sidebar in Swahili (Frontend), running:** the sidebar files were off-limits during the Swahili pass, so Frontend translates them now.
 
 **Wave 2 - shared building blocks (started early, in separate files from the sidebar)**
 - **Survey: done and merged.**
