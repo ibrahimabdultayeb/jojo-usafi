@@ -1,7 +1,7 @@
 .strip {
   --fade-left: 0px;
   --fade-right: 0px;
-  --opaque: var(--text, var(--admin-ink));
+  --opaque: var(--admin-ink);
   width: fit-content;
   max-width: 100%;
   min-width: 0;
@@ -20,24 +20,27 @@
   display: grid;
   width: max-content;
   border: none;
-  box-shadow: inset 0 0 0 1px var(--border, var(--admin-edge));
+  box-shadow: inset 0 0 0 1px var(--admin-line);
 }
+/* The storefront halves opacity while busy. Retain contrast on both the track and thumb. */
+.strip[aria-busy=true] { cursor: progress; }
+.strip[aria-busy=true] :global(.rubber-segment) { opacity: 1; }
 .strip :global(.rubber-segment__item) {
+  min-width: 44px;
   gap: 6px;
   height: 44px;
   padding-inline: 11px;
   font-weight: 650;
 }
 .strip[data-size=sm] :global(.rubber-segment__item) {
-  height: 36px;
   padding-inline: 9px;
 }
 .strip button[role=radio]:hover {
-  background: var(--surface-2, var(--admin-raised));
-  color: var(--text, var(--admin-ink));
+  background: var(--admin-raised);
+  color: var(--admin-ink);
 }
 .strip button[role=radio]:focus-visible {
-  outline: 2px solid var(--accent, var(--admin-blue));
+  outline: 2px solid var(--admin-focus);
   outline-offset: 0;
 }
 .count {
@@ -45,9 +48,11 @@
   padding: 3px 5px;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
-  background: var(--surface-2, var(--admin-raised));
+  background: var(--admin-raised);
   border-radius: 6px;
 }
-@media (pointer: coarse), (max-width: 640px) {
-  .strip[data-size] :global(.rubber-segment__item) { height: 44px; }
+/* Keep the count legible and make the current choice distinct even without a hover. */
+.strip :global(.rubber-segment__copy) .count {
+  color: var(--admin-on-action);
+  background: var(--admin-action);
 }

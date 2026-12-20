@@ -50,10 +50,10 @@ export function Segment<Value extends string>({
 
   return <div ref={ref} className={styles.strip} data-size={size} aria-busy={pending}>
     <RubberSegment aria-label={label} size={size} value={value} pending={pending}
-      trackColor="var(--surface, var(--admin-surface))"
-      thumbColor="var(--accent-soft, var(--admin-selected))"
-      textColor="var(--muted, var(--admin-muted))"
-      activeTextColor="var(--accent, var(--admin-blue))"
+      trackColor="var(--admin-surface)"
+      thumbColor="var(--admin-selected)"
+      textColor="var(--admin-muted)"
+      activeTextColor="var(--admin-selected-ink)"
       onChange={(_, index) => onChange(items[index].value)}
       onReselect={() => onReselect?.(value)}
       items={items.map(item => ({

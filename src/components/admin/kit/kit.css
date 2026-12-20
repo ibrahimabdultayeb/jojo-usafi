@@ -30,7 +30,7 @@
   --kit-shadow-pop: var(--admin-shadow-pop);
   --kit-glow: var(--admin-glow);
 
-  /* Tones (text on tinted ground; all pairs are WCAG AA or better on the dark surfaces). */
+  /* Status text and tints follow the active admin palette. */
   --kit-neutral-fg: var(--admin-secondary);
   --kit-neutral-bg: var(--admin-raised);
   --kit-info-fg: var(--admin-blue);
@@ -144,8 +144,8 @@
    near the pointer. Mouse and pen only; off on touch and with reduced motion. */
 .kit-spot__edge { position: absolute; inset: -1px; z-index: 1; pointer-events: none; border-radius: inherit; padding: 1px; opacity: 0;
   background: radial-gradient(160px circle at var(--kit-point, 50% 0%), var(--kit-glow, var(--admin-glow)), transparent 70%) fixed;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(currentColor 0 0) content-box, linear-gradient(currentColor 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(currentColor 0 0) content-box exclude, linear-gradient(currentColor 0 0);
   transition: opacity var(--kit-slow) var(--kit-ease-out); }
 .kit-spot[data-lit] > .kit-spot__edge { opacity: 1; }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .kit-spot__edge { display: none; } }
@@ -183,7 +183,7 @@
 .kit-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 28px; padding: 3px 10px 3px 8px; border-radius: var(--kit-radius-sm);
   font-size: 13px; font-weight: 650; line-height: 1.35; white-space: normal; overflow-wrap: anywhere;
   color: var(--kit-neutral-fg); background: var(--kit-neutral-bg); box-shadow: inset 0 0 0 1px var(--kit-line); }
-.kit-chip .kit-mark { width: 14px; height: 14px; }
+.kit-chip .kit-mark { width: 16px; height: 16px; }
 .kit-chip[data-tone="info"] { color: var(--kit-info-fg); background: var(--kit-info-bg); }
 .kit-chip[data-tone="warning"] { color: var(--kit-warning-fg); background: var(--kit-warning-bg); }
 .kit-chip[data-tone="danger"] { color: var(--kit-danger-fg); background: var(--kit-danger-bg); }
