@@ -41,7 +41,7 @@ export function ScrubField({
   const current = draft === null ? value : range.typed(draft, value);
   const invalid = draft !== null && (!draft || Number(draft) !== current);
   const message = error || (invalid && invalidMessage);
-  const describedBy = [hint && `${id}-hint`, message && `${id}-error`].filter(Boolean).join(" ");
+  const describedBy = [suffix && `${id}-unit`, hint && `${id}-hint`, message && `${id}-error`].filter(Boolean).join(" ");
 
   function commit(next: number) {
     setDraft(null);
@@ -108,12 +108,11 @@ export function ScrubField({
           disabled={disabled}
           aria-invalid={!!error || invalid || undefined}
           aria-describedby={describedBy || undefined}
-          aria-valuetext={suffix && `${draft ?? value} ${suffix}`}
           onChange={event => setDraft(event.currentTarget.value)}
           onBlur={() => { if (draft !== null) commit(current); }}
           onKeyDown={handleKey}
         />
-        {suffix && <span className={styles.unit} aria-hidden="true">{suffix}</span>}
+        {suffix && <span id={`${id}-unit`} className={styles.unit}>{suffix}</span>}
         <button type="button" aria-label={increaseLabel} aria-controls={id}
           disabled={disabled || current === range.max} onClick={() => commit(range.move(current, 1))}>
           <Icon name="plus" width={18} height={18} />

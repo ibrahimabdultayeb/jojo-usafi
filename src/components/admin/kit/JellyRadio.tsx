@@ -26,8 +26,10 @@ export function JellyRadio({
   const errorId = error ? `${id}-error` : undefined;
 
   return (
-    <fieldset className={styles.group} disabled={disabled} aria-describedby={errorId}>
-      <legend className={styles.label}>{label}</legend>
+    <div className={styles.group} role="radiogroup" aria-labelledby={id}
+      aria-describedby={errorId} aria-invalid={error ? true : undefined}
+      aria-disabled={disabled} aria-required={required}>
+      <span id={id} className={styles.label}>{label}</span>
       <div className={styles.options}>
         {items.map(item => (
           <label key={item.value} className={styles.option}>
@@ -40,9 +42,7 @@ export function JellyRadio({
               defaultChecked={value === undefined ? item.value === defaultValue : undefined}
               onChange={() => onChange?.(item.value)}
               required={required}
-              disabled={item.disabled}
-              aria-invalid={error ? true : undefined}
-              aria-describedby={errorId}
+              disabled={disabled || item.disabled}
             />
             <span className={styles.chip}>
               <span className={styles.dot} aria-hidden="true" />
@@ -52,6 +52,6 @@ export function JellyRadio({
         ))}
       </div>
       {error && <p id={errorId} className={styles.error} role="alert">{error}</p>}
-    </fieldset>
+    </div>
   );
 }

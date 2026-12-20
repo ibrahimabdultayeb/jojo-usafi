@@ -37,7 +37,7 @@ test("JellyRadio selects with Space, skips disabled choices and wraps with the a
   const first = radios.first(), last = radios.last();
   await first.focus();
   assert.equal(await radios.nth(1).isDisabled(), true);
-  assert.equal(await first.getAttribute("aria-invalid"), "true");
+  assert.equal(await page.getByRole("radiogroup", { name: "Njia ya Malipo" }).getAttribute("aria-invalid"), "true");
   await page.keyboard.press("Space");
   assert.equal(await first.isChecked(), true);
   assert.equal(await page.getByRole("alert").count(), 0);
@@ -100,7 +100,8 @@ test("ScrubField supports drafts, range feedback, clamping, step buttons and Shi
   }
   await number.fill("18");
   await number.press("Escape");
-  assert.equal(await number.getAttribute("aria-valuetext"), "24 pcs");
+  assert.equal(await number.inputValue(), "24");
+  assert.equal(await number.evaluate(el => document.getElementById(el.getAttribute("aria-describedby")).textContent), "pcs");
   assert.equal(await number.evaluate(el => new FormData(el.form).get("count")), "24");
 });
 

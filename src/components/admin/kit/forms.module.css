@@ -98,7 +98,7 @@
 
 .native:checked + .chip .dot { border-color: currentColor; color: var(--admin-blue); }
 .native:checked + .chip .dot::after { opacity: 1; }
-.native[aria-invalid] + .chip { border-color: var(--admin-bad); }
+.group[aria-invalid] .chip { border-color: var(--admin-bad); }
 
 @media (max-width: 639px), (pointer: coarse) {
   .chip { min-height: 48px; min-width: 48px; }
