@@ -1,0 +1,194 @@
+[
+ {
+  "id": "360-en",
+  "label": "before",
+  "checkoutStart": {
+   "top": 571,
+   "total": "Subtotal TSh 41,200",
+   "label": "Choose Your Area To See Delivery",
+   "disabled": true,
+   "owner": "checkout-total"
+  },
+  "checkoutStartShot": "before-360-en-checkout-start.jpg",
+  "barTapFocus": "main",
+  "deliveryOpen": {
+   "top": 571,
+   "total": "Subtotal TSh 41,200",
+   "label": "Choose Your Area To See Delivery",
+   "disabled": true,
+   "owner": "checkout-total"
+  },
+  "areaOffered": {
+   "expanded": "false",
+   "focus": "",
+   "listVisible": false
+  },
+  "deliveryShot": "before-360-en-checkout-delivery.jpg",
+  "areaChosen": {
+   "top": 571,
+   "total": "Total TSh 45,200",
+   "label": "Place Order",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "timeBefore": {
+   "checked": 0,
+   "sent": ""
+  },
+  "timeOpen": {
+   "panelBottom": 663,
+   "barTop": 571,
+   "clearance": -92,
+   "rowTop": 507,
+   "headerBottom": 60,
+   "checked": 0
+  },
+  "timeShot": "before-360-en-checkout-time.jpg",
+  "track": {
+   "dockTop": 584,
+   "orderBottom": 477,
+   "phoneBottom": 621,
+   "bothAboveDock": false,
+   "badgeVisible": true,
+   "helpLink": null
+  },
+  "trackShot": "before-360-en-track-start.jpg",
+  "trackError": {
+   "message": "We could not find an order with that number and phone number.",
+   "errorTop": 121,
+   "errorBottom": 597,
+   "dockTop": 584,
+   "inView": false,
+   "actions": []
+  },
+  "trackErrorShot": "before-360-en-track-error.jpg"
+ },
+ {
+  "id": "360-sw",
+  "label": "before",
+  "checkoutStart": {
+   "top": 571,
+   "total": "Jumla Ndogo TSh 41,200",
+   "label": "Chagua Eneo Lako Kuona Usafirishaji",
+   "disabled": true,
+   "owner": "checkout-total"
+  },
+  "checkoutStartShot": "before-360-sw-checkout-start.jpg",
+  "barTapFocus": "main",
+  "deliveryOpen": {
+   "top": 571,
+   "total": "Jumla Ndogo TSh 41,200",
+   "label": "Chagua Eneo Lako Kuona Usafirishaji",
+   "disabled": true,
+   "owner": "checkout-total"
+  },
+  "areaOffered": {
+   "expanded": "false",
+   "focus": "",
+   "listVisible": false
+  },
+  "deliveryShot": "before-360-sw-checkout-delivery.jpg",
+  "areaChosen": {
+   "top": 571,
+   "total": "Jumla TSh 45,200",
+   "label": "Weka Agizo",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "timeBefore": {
+   "checked": 0,
+   "sent": ""
+  },
+  "timeOpen": {
+   "panelBottom": 663,
+   "barTop": 571,
+   "clearance": -92,
+   "rowTop": 507,
+   "headerBottom": 60,
+   "checked": 0
+  },
+  "timeShot": "before-360-sw-checkout-time.jpg",
+  "track": {
+   "dockTop": 584,
+   "orderBottom": 477,
+   "phoneBottom": 621,
+   "bothAboveDock": false,
+   "badgeVisible": true,
+   "helpLink": null
+  },
+  "trackShot": "before-360-sw-track-start.jpg",
+  "trackError": {
+   "message": "Hatukupata agizo lenye namba hiyo na namba hiyo ya simu.",
+   "errorTop": 131,
+   "errorBottom": 587,
+   "dockTop": 584,
+   "inView": false,
+   "actions": []
+  },
+  "trackErrorShot": "before-360-sw-track-error.jpg"
+ },
+ {
+  "id": "390-en",
+  "label": "before",
+  "checkoutStart": {
+   "top": 775,
+   "total": "Subtotal TSh 41,200",
+   "label": "Choose Your Area To See Delivery",
+   "disabled": true,
+   "owner": "checkout-total"
+  },
+  "checkoutStartShot": "before-390-en-checkout-start.jpg",
+  "barTapFocus": "main",
+  "deliveryOpen": {
+   "top": 775,
+   "total": "Subtotal TSh 41,200",
+   "label": "Choose Your Area To See Delivery",
+   "disabled": true,
+   "owner": "checkout-total"
+  },
+  "areaOffered": {
+   "expanded": "false",
+   "focus": "",
+   "listVisible": false
+  },
+  "deliveryShot": "before-390-en-checkout-delivery.jpg",
+  "areaChosen": {
+   "top": 775,
+   "total": "Total TSh 45,200",
+   "label": "Place Order",
+   "disabled": false,
+   "owner": "checkout-total"
+  },
+  "timeBefore": {
+   "checked": 0,
+   "sent": ""
+  },
+  "timeOpen": {
+   "panelBottom": 867,
+   "barTop": 775,
+   "clearance": -92,
+   "rowTop": 711,
+   "headerBottom": 60,
+   "checked": 0
+  },
+  "timeShot": "before-390-en-checkout-time.jpg",
+  "track": {
+   "dockTop": 788,
+   "orderBottom": 477,
+   "phoneBottom": 621,
+   "bothAboveDock": true,
+   "badgeVisible": true,
+   "helpLink": null
+  },
+  "trackShot": "before-390-en-track-start.jpg",
+  "trackError": {
+   "message": "We could not find an order with that number and phone number.",
+   "errorTop": 223,
+   "errorBottom": 699,
+   "dockTop": 788,
+   "inView": true,
+   "actions": []
+  },
+  "trackErrorShot": "before-390-en-track-error.jpg"
+ }
+]
