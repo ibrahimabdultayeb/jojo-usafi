@@ -242,6 +242,8 @@ export const sw: Dictionary = {
     cancel: "Ghairi",
     addToStock: "Ongeza kwenye akiba",
     saveCount: "Hifadhi hesabu",
+    receiptUncertain: "Huenda bidhaa hizi tayari zimeongezwa kwenye stoo. Jaribu tena kuthibitisha bila kuziongeza mara mbili.",
+    retryReceipt: "Jaribu tena",
     receivedDefault: "Imeongezwa kwenye dashibodi",
     chooseReason: "Chagua sababu ya hesabu.",
     reasonStockTake: "Hesabu ya akiba",

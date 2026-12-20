@@ -234,6 +234,8 @@ export const en = {
     cancel: "Cancel",
     addToStock: "Add to stock",
     saveCount: "Save count",
+    receiptUncertain: "This delivery may already have been recorded. Retry to check it without adding the stock twice.",
+    retryReceipt: "Retry",
     receivedDefault: "Added in the dashboard",
     chooseReason: "Choose a reason for the count.",
     reasonStockTake: "Stock take",
