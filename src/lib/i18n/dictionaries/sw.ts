@@ -454,6 +454,38 @@ export const sw: Dictionary = {
    *   Delivery → Usafirishaji · Rider → Dereva · Owner → Mmiliki · Manager → Meneja
    */
   admin: {
+    shell: {
+      nav: {
+        overview: "Muhtasari", home: "Mwanzo", orders: "Maagizo", issues: "Matatizo Ya Maagizo",
+        products: "Bidhaa", inventory: "Stoo", customers: "Wateja", reports: "Ripoti",
+        zones: "Maeneo Ya Usafirishaji", sync: "Usawazishaji Wa Katalogi", media: "Maktaba Ya Picha",
+        team: "Timu Na Ruhusa", settings: "Mipangilio Ya Duka", activity: "Kumbukumbu Ya Shughuli",
+        website: "Tovuti", more: "Zaidi",
+      },
+      operations: "Kazi Za Kila Siku",
+      management: "Usimamizi",
+      workspace: "Eneo La Kazi",
+      staffWorkspace: "ENEO LA WAFANYAKAZI",
+      brandLink: "Eneo la kazi la wafanyakazi wa {brand}",
+      viewStore: "Tazama Duka",
+      signOut: "Toka",
+      skip: "Ruka hadi kwenye maudhui",
+      sidebar: "Upau wa pembeni wa eneo la kazi",
+      expand: "Panua Upau Wa Pembeni",
+      collapse: "Kunja Upau Wa Pembeni",
+      navigation: "Menyu ya dashibodi",
+      breadcrumb: "Njia ya ukurasa",
+      openNavigation: "Fungua menyu",
+      sheetTitle: "Menyu",
+      allPages: "Kurasa zote za dashibodi",
+      mobileNavigation: "Menyu ya chini",
+      openingPage: "Inafungua ukurasa",
+      account: "Akaunti ya {name}, {role}",
+      mobileAccount: "{initials} Akaunti ya {name}, {role}",
+      newOrder: "{label} ({count} jipya)",
+      newOrders: "{label} ({count} mapya)",
+      openIssues: "{label} ({count} wazi)",
+    },
     shared: {
       loadingWorkspace: "Inapakia eneo la kazi",
       dismissNotice: "Funga taarifa",

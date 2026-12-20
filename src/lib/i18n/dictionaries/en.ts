@@ -445,6 +445,38 @@ export const en = {
    * to its own namespace. English is moved here unchanged from the screens.
    */
   admin: {
+    shell: {
+      nav: {
+        overview: "Overview", home: "Home", orders: "Orders", issues: "Order Issues",
+        products: "Products", inventory: "Inventory", customers: "Customers", reports: "Reports",
+        zones: "Delivery Zones", sync: "Catalogue Sync", media: "Media Library",
+        team: "Team & Permissions", settings: "Store Settings", activity: "Activity Log",
+        website: "Website", more: "More",
+      },
+      operations: "Operations",
+      management: "Management",
+      workspace: "Workspace",
+      staffWorkspace: "STAFF WORKSPACE",
+      brandLink: "{brand} Staff workspace",
+      viewStore: "View Store",
+      signOut: "Sign Out",
+      skip: "Skip to content",
+      sidebar: "Workspace sidebar",
+      expand: "Expand Sidebar",
+      collapse: "Collapse Sidebar",
+      navigation: "Admin navigation",
+      breadcrumb: "Breadcrumb",
+      openNavigation: "Open navigation",
+      sheetTitle: "Navigation",
+      allPages: "All admin pages",
+      mobileNavigation: "Mobile admin navigation",
+      openingPage: "Opening page",
+      account: "{name} · {role}, Account",
+      mobileAccount: "{initials} {name} {role} account",
+      newOrder: "{label} ({count})",
+      newOrders: "{label} ({count})",
+      openIssues: "{label} ({count})",
+    },
     shared: {
       loadingWorkspace: "Loading workspace",
       dismissNotice: "Dismiss notification",

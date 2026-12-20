@@ -8,14 +8,14 @@ import Link from "@/components/ui/LoadingLink";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { Icon, type IconName } from "@/components/ui/Icon";
 
-export interface BranchLink { href: string; label: string; icon: IconName; count?: number }
-export interface BranchSection { label: string; items: BranchLink[] }
+export interface BranchLink { href: string; label: string; icon: IconName; count?: number; accessibleLabel?: string }
+export interface BranchSection { id: string; label: string; items: BranchLink[] }
 export function adminPathActive(path: string, href: string) {
   return href === "/admin" ? path === href : path === href || path.startsWith(`${href}/`);
 }
 
-export function BranchedMenu({ sections, pathname, onNavigate, compact = false, sw = false }: {
-  sections: BranchSection[]; compact?: boolean; sw?: boolean; pathname: string; onNavigate?: () => void;
+export function BranchedMenu({ sections, pathname, onNavigate, compact = false }: {
+  sections: BranchSection[]; compact?: boolean; pathname: string; onNavigate?: () => void;
 }) {
   // The Sheet retains the original tree geometry.
   const [ROW, GAP, PAD, TRUNK, RADIUS, INDENT] = compact ? [38, 2, 4, 8, 7, 26] : [44, 8, 6, 12, 9, 34];
@@ -30,7 +30,7 @@ export function BranchedMenu({ sections, pathname, onNavigate, compact = false, 
   const heads = useRef<(HTMLButtonElement | null)[]>([]);
   const marker = useRef<HTMLSpanElement>(null);
   const activeSection = sections.findIndex(section => section.items.some(item => adminPathActive(pathname, item.href)));
-  const markerShown = activeSection >= 0 && !folded.includes(sections[activeSection].label);
+  const markerShown = activeSection >= 0 && !folded.includes(sections[activeSection].id);
 
   useLayoutEffect(() => {
     let glide: Animation | undefined;
@@ -57,13 +57,13 @@ export function BranchedMenu({ sections, pathname, onNavigate, compact = false, 
   return <div ref={nav} className="admin-branch-menu">
     <span ref={marker} className="admin-branch-marker" data-on={markerShown || undefined} aria-hidden="true" />
     {sections.map((section, index) => {
-      const open = !folded.includes(section.label);
+      const open = !folded.includes(section.id);
       const bodyId = `${id}-${index}`;
       const height = PAD * 2 + section.items.length * ROW + Math.max(0, section.items.length - 1) * GAP;
-      return <div className="admin-branch-section" key={section.label} data-open={open || undefined}>
+      return <div className="admin-branch-section" key={section.id} data-open={open || undefined}>
         <button ref={element => { heads.current[index] = element; }} type="button" className="admin-branch-head"
           aria-expanded={open} aria-controls={bodyId}
-          onClick={() => setFolded(current => open ? [...current, section.label] : current.filter(label => label !== section.label))}>
+          onClick={() => setFolded(current => open ? [...current, section.id] : current.filter(key => key !== section.id))}>
           <span>{section.label}</span><Icon name="chevronDown" />
         </button>
         <div id={bodyId}>
@@ -79,7 +79,7 @@ export function BranchedMenu({ sections, pathname, onNavigate, compact = false, 
                   </g>;
                 })}
               </svg>
-              {section.items.map(item => <Link key={item.href} href={sw ? item.href + "?lang=sw" : item.href} style={{ height: ROW, marginLeft: INDENT }} className="admin-branch-item"
+              {section.items.map(item => <Link key={item.href} href={item.href} aria-label={item.accessibleLabel} style={{ height: ROW, marginLeft: INDENT }} className="admin-branch-item"
                 aria-current={adminPathActive(pathname, item.href) ? "page" : undefined} tabIndex={open ? 0 : -1}
                 onMouseEnter={() => setHovered(item.href)} onFocus={() => setHovered(item.href)} onBlur={() => setHovered(null)} onClick={onNavigate}>
                 <Icon name={item.icon} /><span>{item.label}</span>

@@ -19,11 +19,18 @@ it.each(pages)("checks title keys and metadata in %s", file => {
   }
 });
 
-it("keeps every navigation title ready for the current breadcrumb", () => {
-  const shell = readFileSync("src/components/admin/AdminShell.tsx", "utf8");
-  const labels = [...shell.matchAll(/href: "\/admin[^"]*", label: "([^"]+)"/g)];
-  expect(labels.length).toBeGreaterThan(12);
-  for (const [, label] of labels) expect(label).not.toMatch(lowerInitial);
+it.each(["en", "sw"] as const)("keeps the navigation and breadcrumb labels in Title Case in %s", locale => {
+  const { shell } = getDictionary(locale).admin;
+  const source = readFileSync("src/components/admin/AdminShell.tsx", "utf8");
+  const links = [...source.matchAll(/href: "\/admin[^"]*", key: "([^"]+)"/g)];
+  expect(links.length).toBeGreaterThan(12);
+  for (const [, key] of links) expect(shell.nav).toHaveProperty(key);
+  for (const label of [
+    ...Object.values(shell.nav), shell.operations, shell.management, shell.workspace,
+    shell.expand, shell.collapse, shell.sheetTitle, shell.viewStore, shell.signOut,
+  ]) {
+    expect(label).not.toMatch(lowerInitial);
+  }
 });
 
 it.each(["en", "sw"] as const)("capitalises all localised page titles in %s", locale => {
