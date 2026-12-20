@@ -208,3 +208,88 @@
     transition-duration: var(--admin-dur-quick) !important;
   }
 }
+
+.scrub {
+  --target: 44px;
+  display: flex;
+  align-items: stretch;
+  width: min(100%, 22rem);
+  margin-top: 8px;
+  background: var(--admin-raised);
+  border-radius: var(--admin-control-radius);
+  box-shadow: inset 0 0 0 1px var(--admin-edge);
+  color: var(--admin-ink);
+}
+
+.scrub:focus-within { box-shadow: inset 0 0 0 1px var(--admin-blue); }
+.scrub:has(input[aria-invalid]) { box-shadow: inset 0 0 0 1px var(--admin-bad); }
+
+.scrub button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--target);
+  min-height: var(--target);
+  border-radius: inherit;
+  color: var(--admin-blue);
+}
+
+.scrub button:enabled:hover { background: var(--admin-hover); }
+.scrub button:enabled:active { background: var(--admin-selected); }
+.scrub button:disabled { color: var(--admin-subtle); opacity: .6; }
+
+.scrub input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding: 0 6px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  appearance: textfield;
+}
+
+.scrub input::-webkit-inner-spin-button,
+.scrub input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.scrub input:focus-visible { outline-offset: -3px; }
+
+.unit {
+  align-self: center;
+  max-width: 35%;
+  color: var(--admin-secondary);
+  padding: 4px 8px 4px 0;
+}
+
+.grip {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--target);
+  color: var(--admin-muted);
+  user-select: none;
+}
+
+.grip::before {
+  content: "";
+  width: 12px;
+  height: 18px;
+  background: radial-gradient(circle, currentColor 1.5px, transparent 1.6px) 0 0 / 6px 6px;
+}
+
+.scrub:has(input:enabled) .grip { cursor: ew-resize; }
+.scrub:has(input:disabled) { opacity: .65; }
+
+@media (hover: hover) and (pointer: fine) {
+  .scrub:has(input:enabled) .grip:hover { color: var(--admin-blue); }
+}
+
+@media (max-width: 639px), (pointer: coarse) {
+  .scrub { --target: 48px; }
+}
+
+@media (pointer: coarse) {
+  .grip { display: none; }
+}

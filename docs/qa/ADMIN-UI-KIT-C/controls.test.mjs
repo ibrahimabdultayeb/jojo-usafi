@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import { chromium } from "playwright";
 import { build } from "vite";
 
-let browser, page;
+let browser, output;
 before(async () => {
   const buildResult = await build({
     configFile: false, publicDir: false, logLevel: "error",
@@ -17,17 +17,22 @@ before(async () => {
       lib: { entry: resolve("docs/qa/ADMIN-UI-KIT-C/fixture.tsx"), formats: ["iife"], name: "Controls" },
     },
   });
-  const { output } = Array.isArray(buildResult) ? buildResult[0] : buildResult;
+  output = Array.isArray(buildResult) ? buildResult[0].output : buildResult.output;
   browser = await chromium.launch();
-  page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+});
+async function mount(t, width = 390, hasTouch = true) {
+  const page = await browser.newPage({ viewport: { width, height: 844 }, hasTouch });
+  t.after(() => page.close());
   page.setDefaultTimeout(3000);
   await page.setContent('<!doctype html><body class="admin-root"><div class="admin-workspace" id="root"></div>');
   await page.addStyleTag({ content: output.find(item => item.fileName.endsWith(".css")).source });
   await page.addScriptTag({ content: output.find(item => item.type === "chunk").code });
-});
+  return page;
+}
 after(async () => browser?.close());
 
-test("JellyRadio selects with Space, skips disabled choices and wraps with the arrows", async () => {
+test("JellyRadio selects with Space, skips disabled choices and wraps with the arrows", async t => {
+  const page = await mount(t);
   const radios = page.getByRole("radio");
   const first = radios.first(), last = radios.last();
   await first.focus();
@@ -46,7 +51,8 @@ test("JellyRadio selects with Space, skips disabled choices and wraps with the a
   assert.ok(await last.evaluate(el => el.getBoundingClientRect().right <= document.body.clientWidth));
 });
 
-test("SpringCheck exposes a native mixed state and Space submits or clears the value", async () => {
+test("SpringCheck exposes a native mixed state and Space submits or clears the value", async t => {
+  const page = await mount(t);
   const all = page.getByRole("checkbox", { name: "Select All", exact: true });
   assert.equal(await all.evaluate(el => el.indeterminate), true);
   assert.equal(await all.evaluate(el => document.getElementById(el.getAttribute("aria-describedby")).textContent), "Include all items");
@@ -59,4 +65,75 @@ test("SpringCheck exposes a native mixed state and Space submits or clears the v
   }
   assert.ok((await all.boundingBox()).height >= 48);
   assert.ok(await page.getByRole("checkbox", { name: "Locked" }).isDisabled());
+});
+
+test("ScrubField supports drafts, range feedback, clamping, step buttons and Shift arrows", async t => {
+  const page = await mount(t);
+  const number = page.getByRole("spinbutton");
+  const minus = page.getByRole("button", { name: "Decrease" });
+  const plus = page.getByRole("button", { name: "Increase" });
+  for (const button of [minus, plus]) {
+    const box = await button.boundingBox();
+    assert.ok(box.width >= 48 && box.height >= 48);
+  }
+  await number.fill("99");
+  assert.equal(await number.inputValue(), "99");
+  assert.equal(await number.getAttribute("aria-invalid"), "true");
+  assert.ok(await page.getByRole("alert").filter({ hasText: "multiples" }).isVisible());
+  await number.press("Enter");
+  assert.equal(await number.inputValue(), "50");
+  assert.ok(await plus.isDisabled());
+  await number.fill("-1");
+  await number.blur();
+  assert.ok(await minus.isDisabled());
+  assert.equal(await number.inputValue(), "2");
+  await number.fill("24");
+  await number.press("Enter");
+  await plus.click();
+  assert.equal(await number.inputValue(), "26");
+  await minus.click();
+  assert.equal(await number.inputValue(), "24");
+  for (const [key, value] of [["ArrowUp", "26"], ["Shift+ArrowUp", "46"],
+    ["ArrowDown", "44"], ["Shift+ArrowDown", "24"]]) {
+    await number.press(key);
+    assert.equal(await number.inputValue(), value);
+  }
+  await number.fill("18");
+  await number.press("Escape");
+  assert.equal(await number.getAttribute("aria-valuetext"), "24 pcs");
+  assert.equal(await number.evaluate(el => new FormData(el.form).get("count")), "24");
+});
+
+test("ScrubField handles mouse drag, cancellation and touch without pointer capture", async t => {
+  const desktop = await mount(t, 1024, false);
+  const grip = desktop.locator("span:has(+ input[type=number])");
+  const number = desktop.getByRole("spinbutton");
+  const { x, y, width, height } = await grip.boundingBox();
+  assert.ok(width >= 44 && height >= 44);
+  const pointer = { pointerId: 42, pointerType: "touch", clientX: x, button: 0 };
+  await grip.dispatchEvent("pointerdown", pointer);
+  await grip.dispatchEvent("pointermove", { ...pointer, clientX: x + 40 });
+  assert.equal(await number.inputValue(), "4");
+  await desktop.mouse.move(x + 10, y + 10);
+  await desktop.mouse.down();
+  await desktop.mouse.move(x + 42, y + 10);
+  assert.equal(await number.inputValue(), "12");
+  await desktop.keyboard.press("Escape");
+  await desktop.mouse.up();
+  assert.equal(await number.inputValue(), "4");
+});
+
+test("a phone swipe over the number scrolls the page and preserves the quantity", async t => {
+  const page = await mount(t);
+  const number = page.getByRole("spinbutton");
+  const initial = await number.inputValue();
+  const { x, y } = await number.boundingBox();
+  const client = await page.context().newCDPSession(page);
+  const touch = (type, touchPoints) => client.send("Input.dispatchTouchEvent", { type, touchPoints });
+  await touch("touchStart", [{ x: x + 5, y: y + 20 }]);
+  await touch("touchMove", [{ x: x + 24, y: y - 70 }]);
+  await touch("touchMove", [{ x: x + 42, y: y - 120 }]);
+  await touch("touchEnd", []);
+  await page.waitForFunction(() => scrollY > 0);
+  assert.equal(await number.inputValue(), initial);
 });
