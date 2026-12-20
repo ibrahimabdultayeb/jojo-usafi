@@ -36,8 +36,15 @@ latest implemented checkpoint; reproduce each reported issue before fixing it.
 
 ## Admin and authentication
 
-- Preserve the refined dark navy workspace direction and blue accents. Avoid
-  washed-out white panels, weak text contrast, cramped data and isolated CSS fixes.
+- 2026-12-20: the owner approved the redesigned admin LAYOUT
+  (docs/design/admin-mockups/) but finds the dark theme "too dark - we need something
+  lighter, brighter". This replaces the old "dark navy workspace" direction. Keep blue
+  accents, and still avoid washed-out white panels, weak text contrast, cramped data and
+  isolated CSS fixes. Colours come only from tokens. The chosen option is recorded in
+  docs/design/admin-mockups/themes.md once picked.
+- Charts must look intentional and work: every colour and mark has a stated meaning,
+  with working metric/range/compare controls and hover, tap and keyboard readouts
+  (docs/design/admin-mockups/charts.md).
 - Login uses the Jojo Usafi inner wordmark/swoosh motif; remove the globe motif.
 - Sidebar supports collapse/expand and a sufficiently wide expanded state. Keep
   the staff member's name readable. Use clear grouped/branched navigation.

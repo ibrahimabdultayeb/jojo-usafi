@@ -169,7 +169,18 @@ Each worker has its own copy of the project. I check its files and merge them be
 
 ## 7. Decisions for you
 
-**Now: approve the page mockups** ([open them](../design/admin-mockups/index.html), [notes](../design/admin-mockups/README.md)). They cover Overview, Orders, one order, Products and Store Settings at desktop, wide-screen and phone sizes. Five questions, each with the designer's recommendation:
+**Layout approved (20 Dec):** "yes it's perfect", along with the five recommendations below. Two changes were requested:
+- **Theme:** too dark; make it lighter and brighter. Three options are being drawn on the approved Overview: Daylight (light), Navy rail (light with a navy sidebar) and Slate (a lighter dark). You'll pick one.
+- **Charts:** they must look intentional and work. Frontend is building a clickable prototype.
+
+**Building now, in parallel, using colour tokens only so the chosen theme applies everywhere at once:**
+- Orders list (Backend)
+- Products list (SEO Researcher)
+- Store Settings (Content & Localisation)
+
+Overview waits for the chart prototype and your theme choice.
+
+**The mockups you approved** ([open them](../design/admin-mockups/index.html), [notes](../design/admin-mockups/README.md)). They cover Overview, Orders, one order, Products and Store Settings at desktop, wide-screen and phone sizes. Five questions, each with the designer's recommendation:
 1. **Hover glow:** keep it as a faint edge light on Overview cards only, never on list rows? *Recommended: yes.*
 2. **Wide pages:** stop at about 1,600 px on your 2,560 screen, using the extra room for more columns rather than stretching? *Recommended: yes.*
 3. **Orders list:** let "Start preparing" and "Send out for delivery" work straight from the list, with 5 seconds to undo? Anything involving money, calls or cancelling still opens the order. *Recommended: yes, for those two only.*
