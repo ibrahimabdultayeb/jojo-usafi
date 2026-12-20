@@ -8,6 +8,7 @@ import './trim.css'
 
 const total=days.length
 const pct=(day:number)=>day/total*100+'%'
+const position=(day:number)=>day/total*100+'cqw'
 const max=Math.max(...days.map(d=>d.revenue))
 const ticks=[0,7,14,21,30,37,43,49]
 type Part=0|1|'range'
@@ -81,7 +82,7 @@ export function TrimRange({c,value,preset,change,previous,compare}:Props) {
   return <section className="range-band" aria-label={t('Date range','Kipindi')}>
     <div className="between interval">
       <strong><Swap text={dates+' · '+duration}/></strong>
-      <small><Swap text={compare?t('vs ','dhidi ya ')+c.period(previous):''}/></small>
+      <small aria-hidden={!compare}><Swap text={t('vs ','dhidi ya ')+c.period(previous)}/></small>
     </div>
     <Segment id="ranges" name={t('Date presets','Vipindi')} value={preset}
       items={[...Object.keys(periods),'custom'].map(id=>({id,label:c.labels[id as Props['preset']]}))} choose={choose}/>
@@ -99,7 +100,7 @@ export function TrimRange({c,value,preset,change,previous,compare}:Props) {
           </i>)}
         </div>
         {([0,1] as const).map(i=>
-          <motion.div className="boundary" key={i} initial={false} animate={{x:pct(i?finish:start)}} transition={transition}>
+          <motion.div className="boundary" key={i} initial={false} animate={{x:position(i?finish:start)}} transition={transition}>
             <button type="button" ref={i?undefined:startButton} role="slider" data-trim={i?'end':'start'}
               aria-label={i?t('End date','Tarehe ya mwisho'):t('Start date','Tarehe ya kwanza')}
               aria-describedby="trimInfo" aria-valuemin={i?start+1:1} aria-valuemax={i?total:finish}
@@ -109,7 +110,7 @@ export function TrimRange({c,value,preset,change,previous,compare}:Props) {
               </motion.span>
             </button>
           </motion.div>)}
-        <motion.div className="boundary" initial={false} animate={{x:pct((start+finish)/2)}} transition={transition}>
+        <motion.div className="boundary" initial={false} animate={{x:position((start+finish)/2)}} transition={transition}>
           <button type="button" role="slider" data-trim="range" aria-label={t('Move selected dates','Sogeza kipindi')}
             aria-describedby="trimInfo" aria-valuemin={1} aria-valuemax={total-length+1} aria-valuenow={start+1}
             aria-valuetext={long(first)+' – '+long(last)} onKeyDown={e=>key(e,'range')}>

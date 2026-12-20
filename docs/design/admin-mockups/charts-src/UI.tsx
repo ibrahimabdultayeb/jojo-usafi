@@ -32,26 +32,32 @@ export function Swap({text}:{text:string}){
     const node=el.current!
     const last=node.textContent
     if(last===text)return
+    const outgoing=node.previousElementSibling
+    if(outgoing?.classList.contains('before'))outgoing.remove()
     node.textContent=text
-    if(reduce() || !last)return
+    if(reduce())return
+    if(!last) {
+      node.animate([{opacity:0},{opacity:1}],{duration:115})
+      return
+    }
     const ghost=node.cloneNode(false) as HTMLElement
     ghost.textContent=last
     ghost.setAttribute('aria-hidden','true')
     ghost.className='before'
     node.before(ghost)
-    const fade=ghost.animate([{opacity:1},{opacity:0}],{duration:155})
+    const fade=ghost.animate([{opacity:1},{opacity:0}],{duration:85})
     fade.onfinish=fade.oncancel=()=>ghost.remove()
-    node.animate([{opacity:0},{opacity:1}],{duration:180})
+    node.animate([{opacity:0},{opacity:1}],{duration:115})
   },[text])
   return <span className="swap"><span ref={el}/></span>
 }
 
 export function Figure({text}:{text:string}) {
-  const match=text.match(/^([^0-9]*)([0-9,.]+)(.*)$/)
-  if(!match || /[0-9]/.test(match[3])) return <Swap text={text}/>
-  const [,prefix,digits,suffix]=match
-  return <span className="figure"><Swap text={prefix}/><Counter value={Number(digits.replaceAll(',',''))}
-    format={()=>digits}/><Swap text={suffix}/></span>
+  // Keep odometers mounted for each numeric part, including "2 of 7 days".
+  const parts=text.split(/([0-9]+(?:[.,][0-9]+)*)/)
+  return <span className="figure">{parts.map((part,i)=>i%2
+    ? <Counter key={i} value={Number(part.replaceAll(',',''))} format={()=>part}/>
+    : <Swap key={i} text={part}/>)}</span>
 }
 
 type Options = { id:string; name:string; value:string; items:{id:string;label:React.ReactNode}[]; choose:(v:string)=>void }

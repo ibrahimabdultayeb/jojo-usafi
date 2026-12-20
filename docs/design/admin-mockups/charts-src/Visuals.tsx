@@ -75,12 +75,13 @@ export function Plot(p:Panel & {spoken:string}) {
     const flat=column(x,size,zero,zero)
     return <motion.path key={id} data-day={current[i].day} className={prior?'prior':'present'}
       initial={{d:flat,opacity:0}} animate={{d:column(x,size,zero,top),opacity:1}}
-      exit={{d:flat,opacity:0,transition:{duration:tween.duration*.8}}}
+      variants={{leave:(baseline:number)=>({d:column(x,size,baseline,baseline),opacity:0,transition:{duration:tween.duration*.8}})}}
+      exit="leave"
       transition={{...tween,delay}}
       fill={!prior&&current[i].day===today?'url(#partial)':color} stroke={prior?color:'none'}
       strokeWidth={Math.min(1,size*.35)} fillOpacity={prior?.22:1}/>
   }
-  const highlight=column((index+.5)*slot,Math.max(2,slot-2),height+8,-8)
+  const highlight=column((index+.5)*slot,Math.min(140,Math.max(2,slot-2)),height+8,-8)
   return <div ref={ref} id="plot" aria-describedby="help" {...slider(p,c.labels[metric],p.spoken)}>
     <svg aria-hidden width="100%" height="100%" overflow="visible">
       <defs>
@@ -103,7 +104,7 @@ export function Plot(p:Panel & {spoken:string}) {
           </motion.g>
         })}
       </AnimatePresence>
-      <AnimatePresence initial={false}>
+      <AnimatePresence initial={false} custom={zero}>
         {current.map((d,i)=>bar(d[metric],i,false))}
         {compare && previous.map((d,i)=>bar(d[metric],i,true))}
       </AnimatePresence>
@@ -123,13 +124,15 @@ function Spark({panel:p,k}:{panel:Panel;k:Metric}) {
   const x=(j:number)=>current.length===1?'50%':(2+96*j/(current.length-1))+'%'
   const h=(v:number|null)=>6+y(v??0)*.4
   const end=current.at(-1)![k]
+  // Mini vertices correspond by ordinal, even for two disjoint periods.
+  // Do not draw an edge if either of its daily costs is missing.
   return <svg aria-hidden>
     <motion.line x2="100%" initial={false} animate={{y1:h(0),y2:h(0)}} transition={travel} stroke="var(--compare)"/>
     <AnimatePresence initial={false}>
       {current.map((row,j)=>{
         const n=row[k], prev=current[j-1]?.[k]
         if(prev==null||n==null)return null
-        return <motion.line key={row.day} initial={{opacity:0,x1:x(j-1),x2:x(j),y1:h(0),y2:h(0)}}
+        return <motion.line key={j} initial={{opacity:0,x1:x(j-1),x2:x(j),y1:h(0),y2:h(0)}}
           animate={{opacity:1,x1:x(j-1),x2:x(j),y1:h(prev),y2:h(n)}} exit={{opacity:0,y1:h(0),y2:h(0)}}
           transition={travel} stroke="var(--accent)" strokeWidth="2" strokeLinecap="round"/>
       })}
@@ -137,10 +140,10 @@ function Spark({panel:p,k}:{panel:Panel;k:Metric}) {
     <AnimatePresence initial={false}>
       {current.map((row,j)=>{
         const n=row[k]
-        return n==null?<motion.text key={row.day+'gap'} initial={{opacity:0}}
+        return n==null?<motion.text key={j+'gap'} initial={{opacity:0}}
           animate={{attrX:x(j),attrY:h(null)+4,opacity:1}} exit={{opacity:0}} transition={travel}
           textAnchor="middle" fill="var(--warning)">×</motion.text>:
-          <motion.circle key={row.day} initial={{opacity:0,cx:x(j),cy:h(0)}} animate={{cx:x(j),cy:h(n),opacity:1}}
+          <motion.circle key={j} initial={{opacity:0,cx:x(j),cy:h(0)}} animate={{cx:x(j),cy:h(n),opacity:1}}
             exit={{opacity:0,cy:h(0)}} transition={travel} r="2" fill={n<0?'var(--negative)':'var(--accent)'}/>
       })}
     </AnimatePresence>

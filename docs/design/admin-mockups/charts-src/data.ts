@@ -102,7 +102,7 @@ export function scale(key:Metric,current:Day[],previous:Day[],compare:boolean) {
   const low = Math.min(0,...values), high = Math.max(0,...values);
   const rough = Math.max(1,(high-low)/4);
   const mag = 10**Math.floor(Math.log10(rough));
-  const step = [1,2,2.5,5,10].map(x=>x*mag).find(x=>x>=rough && Number.isInteger(x));
+  const step = [1,2,2.5,5,10].map(x=>x*mag).find(x=>x>=rough && Number.isInteger(x)) ?? 10*mag;
   const bottom = Math.floor(low/step)*step, top = high===low ? 4 : Math.ceil(high/step)*step;
   const ticks = [];
   for (let tick=top;tick>=bottom;tick-=step) ticks.push(tick);

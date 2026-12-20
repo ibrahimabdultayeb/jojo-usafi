@@ -11,7 +11,7 @@
 .samples b { display:block; height:100%; background:var(--accent); border-radius:inherit }
 .selection { position:absolute; inset:0 0 28px; background:var(--accent-soft); transform-origin:left;
   border-block:2px solid var(--accent); cursor:grab }
-.boundary { position:absolute; inset:0; pointer-events:none }
+.boundary { position:absolute; top:0; left:0; width:0; pointer-events:none }
 #trim button { pointer-events:auto; border:none; position:absolute; padding:0; top:0; width:44px; height:52px; cursor:ew-resize; background:none }
 #trim button:focus-visible { outline:0 }
 #trim button:focus-visible span,#trim [data-trim=range]:focus-visible svg { outline:2px solid var(--text); outline-offset:2px }

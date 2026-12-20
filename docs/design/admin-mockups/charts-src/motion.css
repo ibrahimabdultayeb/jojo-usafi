@@ -25,8 +25,8 @@
 @starting-style { .kit-counter__digit,.kit-counter__symbol,.figure { opacity:0 } }
 #readout .figure,#summary .figure { display:inline-block }
 #readout dd small { white-space:nowrap }
-#legend .key,.datum,#stepper button { transition:opacity .2s }
-#legend .key[aria-hidden=true],.datum.off { opacity:0; pointer-events:none }
+#stepper button,.datum { transition:opacity .2s }
+.datum.off { opacity:0; pointer-events:none }
 #legend { font-size:12px; gap:5px 13px }
 #legend .key { flex:none }
 #products { position:relative }
@@ -34,7 +34,7 @@
 #readout dd { min-height:29px }
 #summary .datum:last-child { transition:transform .36s cubic-bezier(.23,.82,.27,1) }
 #summary[data-compare=false] .datum:last-child { transform:translateX(-85%) }
-#readout[data-compare=false] .datum:first-child { transform:translateX(18%) }
+#readout[data-compare=false] .datum:first-child { transform:translateX(106%) }
 #readout .datum:first-child { transition:transform .36s cubic-bezier(.23,.82,.27,1) }
 .coverage .cells { width:100%; position:relative; height:22px }
 .coverage .cells i,.cell-ring { position:absolute; inset:0; transform-origin:left; border-radius:0; border:none }
@@ -48,11 +48,25 @@
 }
 @media(max-width:680px){
   #ranges .rubber { height:38px }
-  #summary[data-compare=false] .datum:last-child { transform:translateY(-36px) }
-  #readout[data-compare=false] .datum:first-child { transform:none }
+  #summary[data-compare=false] .datum:last-child { transform:none }
+  #readout[data-compare=false] .datum:first-child { transform:translate(52%,16px) scale(1.1) }
   #legend { min-height:43px; font-size:12px; gap:4px 9px }
   #readout dt { font-size:11.5px }
   #readout .datum:last-child dd { font-size:14px }
+}
+#values tbody { transition:opacity .18s }
+@starting-style { #values tbody { opacity:0 } }
+#legend { position:relative }
+#readout .mark,#legend .key { flex-shrink:0 }
+.interval small { transition:opacity .19s }
+.interval small[aria-hidden=true] { opacity:0 }
+@media(max-width:680px) {
+  #daily .interval { display:block }
+  #daily .interval small { margin-top:4px }
+  #basis { min-height:20px }
+  [lang="sw"] #basis { min-height:38px }
+  #summary .datum:first-child,#summary .datum:nth-child(2) { min-height:48px }
+  #daily #legend { min-height:44px; align-content:flex-start }
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after { transition:none!important; animation:none!important }

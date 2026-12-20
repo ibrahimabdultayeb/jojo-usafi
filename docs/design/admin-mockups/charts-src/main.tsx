@@ -1,10 +1,11 @@
+import { AnimatePresence, motion } from 'motion/react'
 import { TrimRange } from './TrimRange'
 import React, { useLayoutEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { clamp, initialDay, metrics, periods, series, stats, today, words, type Copy, type Day, type Metric, type Preset, type Range } from './data'
 import { Plot, Minis } from './Visuals'
 import { Operations, Pipeline } from './Operations'
-import { fadePage, Figure, Segment, Swap } from './UI'
+import { fadePage, reduce, Figure, Segment, Swap } from './UI'
 import './charts.css'
 import './motion.css'
 
@@ -99,12 +100,16 @@ function Trend(p:Panel){
   const marker=(type:string)=><i className={'mark '+type} aria-hidden/>
   return <>
     <div id="legend" className="row">
-      <span className="key">{marker('')}{names[0]}</span>
-      <span className="key" style={{opacity:compare?1:0}} aria-hidden={!compare}>{marker('prior')}{names[1]}</span>
-      <span className="key" aria-hidden={current.at(-1)?.day!==today}>{marker('partial')}{c.partial()}</span>
-      <span className="key" aria-hidden={!current.some(d=>(d[k]??0)<0)}>{marker('loss')}{t('Loss','Hasara')}</span>
-      <span className="key" aria-hidden={!values.includes(0)}>{marker('zero')}{t('Zero','Sifuri')}</span>
-      <span className="key" aria-hidden={!values.includes(null)}><b className="warn">×</b>{c.noCost()}</span>
+      <AnimatePresence initial={false} mode="popLayout">
+        {([
+          ['',names[0],true],['prior',names[1],compare],['partial',c.partial(),current.at(-1)?.day===today],
+          ['loss',t('Loss','Hasara'),current.some(d=>(d[k]??0)<0)],['zero',t('Zero','Sifuri'),values.includes(0)],
+          ['missing',c.noCost(),values.includes(null)]
+        ] as const).map(([type,label,show])=>show&&<motion.span key={type} className="key" layout="position"
+          initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:reduce()?0:.22}}>
+          {marker(type)}{label}
+        </motion.span>)}
+      </AnimatePresence>
     </div>
     <dl id="readout" data-compare={compare}>
       {field(<>{marker(a==null?'missing':a===0?'zero':a<0?'loss':row.day===today?'partial':'')}<Swap text={dayName(row.day)}/></>,<Figure text={amount(a,k)}/>,a!=null&&a<0?'negative':'')}
@@ -135,7 +140,7 @@ function Trend(p:Panel){
       <details id="data"><summary>{t('Daily data table','Jedwali la kila siku')}</summary>
         <table id="values"><caption className="sr">{labels[k]} · {c.period(current)}</caption>
           <thead><tr>{names.map((name,j)=>(compare||!j||j===3)&&<th key={name} scope="col">{name}</th>)}</tr></thead>
-          <tbody>{current.map((d,i)=>{
+          <tbody key={[k,compare,current[0].day,current.length].join('-')}>{current.map((d,i)=>{
             const old=previous[i], change=c.change(d[k],old[k],k)
             return <tr key={d.day} className={i===index?'selected':''}>
               <th scope="row" data-label={names[0]}>{dayName(d.day)}<small>{amount(d[k],k)}</small></th>
