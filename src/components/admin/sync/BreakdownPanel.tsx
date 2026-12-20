@@ -5,9 +5,11 @@ import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import type { Breakdown, ColumnSummary } from "@/lib/sheets/breakdown";
 import styles from "./breakdown.module.css";
 
+const numericColumn = (header: string) => /^(PRICE TZS|OFFER PRICE TZS|SYSTEM AVAILABLE STOCK)$/.test(header);
+
 function cell(value: string, header: string, sw: boolean) {
   if (value === "") return <em>{sw ? "Tupu" : "Blank"}</em>;
-  if (/^(PRICE TZS|OFFER PRICE TZS|SYSTEM AVAILABLE STOCK)$/.test(header) && /^\d+$/.test(value)) {
+  if (numericColumn(header) && /^\d+$/.test(value)) {
     return Number(value).toLocaleString("en-TZ");
   }
   return value;
@@ -26,7 +28,7 @@ function Column({ column, sw }: { column: ColumnSummary; sw: boolean }) {
       {count > examples.length && <p>{sw ? "Mifano 20 ya kwanza" : "First 20 examples"}</p>}
       <AnimatedList as="ul" className={styles.examples} fade="self" label={header}>
         {examples.map(example => (
-          <li key={example.sku}>
+          <li key={example.sku} data-numeric={numericColumn(header) || undefined}>
             <strong>{example.sku}</strong>
             <span><span className="sr-only">{sw ? "Awali" : "Before"} </span>{cell(example.before, header, sw)}</span>
             <span><AdminIcon name="arrowRight" size={16} /></span>

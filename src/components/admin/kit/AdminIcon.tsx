@@ -172,7 +172,7 @@ export function AdminIcon({ name, size = 20, className, label }: AdminIconProps)
     color: "currentColor",
     className,
     // Keep the scale even inside older controls that style every descendant SVG.
-    style: { width: size, height: size, strokeWidth, flexShrink: 0 },
+    style: { display: "inline-block", verticalAlign: "middle", width: size, height: size, strokeWidth, flexShrink: 0 },
     focusable: "false",
     "aria-hidden": title ? undefined : true,
     role: title ? "img" : undefined,

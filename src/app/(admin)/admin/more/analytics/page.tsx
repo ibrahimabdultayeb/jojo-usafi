@@ -77,7 +77,7 @@ export default async function AdminReportsPage() {
                   <dt className="text-sm font-semibold text-[var(--admin-secondary)]">
                     {metric}<span className="block text-xs font-normal text-[var(--admin-muted)]">{basis}</span>
                   </dt>
-                  <dd className="shrink-0 font-display text-base font-bold tabular-nums text-[var(--admin-ink)]">{value}</dd>
+                  <dd className="shrink-0 text-right font-display text-base font-bold tabular-nums text-[var(--admin-ink)]">{value}</dd>
                 </div>
               ))}
             </dl>

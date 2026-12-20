@@ -31,6 +31,9 @@
 .trigger { position:relative; width:46px; flex:none; }
 .trigger[aria-expanded=true],.trigger:has(span) { background:var(--admin-selected); color:var(--admin-blue); }
 .trigger span {
+  display:grid;
+  place-items:center;
+  font-variant-numeric:tabular-nums;
   position:absolute;
   top:-6px;
   right:-5px;
@@ -83,7 +86,7 @@
 .pager { justify-content:center; margin-block:20px; font-size:14px; font-variant-numeric:tabular-nums; }
 .pager button { padding:0 14px; }
 .pager button:disabled { cursor:default; color:var(--admin-muted); }
-.numbers dt,.numbers dd { text-align:center; font-variant-numeric:tabular-nums; }
+.numbers dt,.numbers dd { text-align:right; font-variant-numeric:tabular-nums; }
 @media (max-width:600px) {
   .search input { font-size:16px; }
   .panel { padding-inline:12px; max-height:min(55dvh, max(160px, 100dvh - 360px)); }
