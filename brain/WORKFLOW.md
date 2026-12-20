@@ -77,8 +77,9 @@ results. Follow [[DESIGN]], including actual CSS viewport widths, keyboard use,
 normal/reduced motion and relevant EN/SW content. Still images cannot prove
 animation, focus behaviour or successful persistence.
 
-Use new migrations; preserve migration history. Production promotion, business
-values and new spending remain explicit decisions. Never run a hosted database
+Use new migrations; preserve migration history. When the owner asks for a deployment,
+deploy to production unless they say not to (see [[Decisions]]); business values and
+new spending remain explicit decisions. Never run a hosted database
 reset or use real customer orders as disposable fixtures.
 
 ## Useful ongoing work
