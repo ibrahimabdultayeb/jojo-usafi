@@ -392,7 +392,10 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
                 </p>
               )}
               <div className={styles.pair}>
-                <Button variant="secondary" disabled={pending} onClick={resetStock} full>{t.cancel}</Button>
+                <Button variant="secondary" disabled={pending} full
+                  onClick={stockMode === "add" ? resetStock : () => setStockOpen(false)}>
+                  {t.cancel}
+                </Button>
                 <Button state={feedback("stock")} busy={pending && workingKey === "stock"} variant="accent" onClick={applyStock} disabled={!canApplyStock} full>
                   {uncertain ? t.retryReceipt : stockMode === "add" ? t.addToStock : t.saveCount}
                 </Button>
