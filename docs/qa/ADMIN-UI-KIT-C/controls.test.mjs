@@ -137,3 +137,23 @@ test("a phone swipe over the number scrolls the page and preserves the quantity"
   await page.waitForFunction(() => scrollY > 0);
   assert.equal(await number.inputValue(), initial);
 });
+
+test("PageHeader keeps actions and toolbar within the available space", async t => {
+  const page = await mount(t);
+  const header = page.locator("header").first();
+  const title = header.getByRole("heading", { level: 1 });
+  const save = header.getByRole("button", { name: "Hifadhi Mabadiliko" });
+  assert.equal(await page.locator("header").last().innerText(), "Hesabu");
+  for (const width of [390, 768, 1366]) {
+    await page.setViewportSize({ width, height: 844 });
+    const box = await header.boundingBox();
+    const action = await save.boundingBox();
+    const heading = await title.boundingBox();
+    const toolbar = await header.getByRole("searchbox").boundingBox();
+    assert.ok(action.height >= 48);
+    assert.ok(action.x + action.width <= box.x + box.width + 1);
+    assert.ok(width === 390 ? action.y > heading.y + heading.height : action.x >= heading.x + heading.width);
+    assert.ok(toolbar.y >= action.y + action.height);
+    assert.ok(await header.evaluate(el => el.scrollWidth <= el.clientWidth));
+  }
+});
