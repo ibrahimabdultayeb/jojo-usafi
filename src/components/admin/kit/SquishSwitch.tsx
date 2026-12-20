@@ -8,15 +8,13 @@
 // Space/Enter handling, a disabled state and a pending state that keeps focus.
 import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform, useVelocity } from "motion/react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
-import { SWITCH_TRAVEL, switchAttributes, switchKeyAction } from "./switch-state";
+import { SWITCH_TRAVEL, switchAttributes, switchKeyAction, switchPosition, switchRelease } from "./switch-state";
 import "./kit.css";
 
 const FLOW_SPRING = { stiffness: 320, damping: 40, mass: 0.6 };
 const SWELL_SPRING = { stiffness: 520, damping: 34, mass: 0.6 };
 const TAP_SLOP = { fine: 4, coarse: 8 };
 const { min: MIN, max: MAX } = SWITCH_TRAVEL;
-const MID = (MIN + MAX) / 2;
-const clamp = (value: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, value));
 
 export interface SquishSwitchProps {
   checked: boolean;
@@ -41,11 +39,8 @@ export function SquishSwitch({ checked, onCheckedChange, label, description, dis
   const buttonId = id ?? autoId;
   const blocked = disabled || pending;
   const [dragging, setDragging] = useState(false);
-  const grip = useRef<{ id: number; grab: number; moved: boolean; startX: number; atPress: boolean; slop: number } | null>(null);
+  const grip = useRef<{ id: number; origin: number; moved: boolean; startX: number; slop: number } | null>(null);
   const skipClick = useRef(false);
-  const keyToggled = useRef(false);
-  const latest = useRef({ checked, blocked, onCheckedChange });
-  useEffect(() => { latest.current = { checked, blocked, onCheckedChange }; });
 
   const x = useMotionValue<number>(checked ? MAX : MIN);
   const flow = useSpring(useVelocity(x), FLOW_SPRING);
@@ -58,25 +53,16 @@ export function SquishSwitch({ checked, onCheckedChange, label, description, dis
     if (dragging) return;
     const target = checked ? MAX : MIN;
     if (reduce) { x.jump(target); return; }
+    if (x.get() === target) return;
     const controls = animate(x, target, { type: "spring", stiffness: 320, damping: 29, mass: 0.9, restDelta: 0.001 });
     return () => controls.stop();
   }, [checked, dragging, reduce, x]);
 
-  function commit(next: boolean) {
-    const { checked: on, blocked: stop, onCheckedChange: change } = latest.current;
-    if (stop || next === on) return;
-    change(next);
-  }
-
-  const localX = (event: PointerEvent<HTMLButtonElement>) => {
-    const track = event.currentTarget.firstElementChild as HTMLElement | null;
-    if (!track) return 0;
-    return event.clientX - track.getBoundingClientRect().left;
-  };
   function down(event: PointerEvent<HTMLButtonElement>) {
-    if (blocked || grip.current || event.button !== 0) return;
-    grip.current = { id: event.pointerId, grab: localX(event) - x.get(), moved: false, startX: event.clientX,
-      atPress: checked, slop: event.pointerType === "touch" ? TAP_SLOP.coarse : TAP_SLOP.fine };
+    if (blocked || grip.current || !event.isPrimary || event.button !== 0) return;
+    skipClick.current = false;
+    grip.current = { id: event.pointerId, origin: x.get(), moved: false, startX: event.clientX,
+      slop: event.pointerType === "touch" ? TAP_SLOP.coarse : TAP_SLOP.fine };
     try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* capture is optional */ }
     if (!reduce) swell.set(1.09);
     setDragging(true);
@@ -85,42 +71,41 @@ export function SquishSwitch({ checked, onCheckedChange, label, description, dis
     const g = grip.current;
     if (!g || g.id !== event.pointerId) return;
     if (!g.moved && Math.abs(event.clientX - g.startX) > g.slop) g.moved = true;
-    if (!g.moved) return;
-    const nx = clamp(localX(event) - g.grab, MIN, MAX);
-    x.set(nx);
-    commit(nx > MID);
+    if (g.moved && !blocked) x.set(switchPosition(g.origin, event.clientX - g.startX));
   }
   function up(pointerId: number, cancelled: boolean) {
     const g = grip.current;
     if (!g || g.id !== pointerId) return;
     grip.current = null;
-    if (cancelled) commit(g.atPress);
-    else if (!g.moved) commit(!latest.current.checked);
-    skipClick.current = true;
-    setTimeout(() => { skipClick.current = false; }, 0);
+    const next = switchRelease(x.get(), g.moved, cancelled, checked);
+    skipClick.current = g.moved || cancelled;
     swell.set(1);
     setDragging(false);
+    if (!blocked && next !== null) onCheckedChange(next);
   }
   function key(event: KeyboardEvent<HTMLButtonElement>) {
-    const action = switchKeyAction(event.key, { checked, disabled, pending, dragging: !!grip.current });
-    if (action === "cancel" && grip.current) { up(grip.current.id, true); return; }
-    if (event.key === " " || event.key === "Enter") event.preventDefault();
-    if (action === "toggle") { keyToggled.current = true; commit(!checked); }
+    const action = switchKeyAction(event.key, { checked, disabled, pending, dragging: !!grip.current, repeat: event.repeat });
+    if (action === "cancel" && grip.current) {
+      event.preventDefault();
+      event.stopPropagation();
+      up(grip.current.id, true);
+      return;
+    }
+    if (event.key === " " || event.key === "Enter" || event.key === "Spacebar") event.preventDefault();
+    if (action === "toggle") onCheckedChange(!checked);
   }
   function click(event: MouseEvent<HTMLButtonElement>) {
-    // The browser may follow a key press with its own click (detail 0): already handled.
-    if (keyToggled.current && event.detail === 0) { keyToggled.current = false; return; }
-    keyToggled.current = false;
-    if (skipClick.current) { skipClick.current = false; return; }
-    commit(!checked);
+    // Ignore a drag's trailing pointer click, never an assistive activation.
+    const skip = skipClick.current && event.detail > 0;
+    skipClick.current = false;
+    if (!skip && !blocked && !grip.current) onCheckedChange(!checked);
   }
 
   const labelId = buttonId + "-label";
   const descId = description ? buttonId + "-desc" : undefined;
-  const statusId = buttonId + "-status";
   return <span className={`kit-switch ${className}`} data-disabled={disabled || undefined} data-pending={pending || undefined}>
     <button id={buttonId} type="button" className="kit-switch__hit" {...switchAttributes({ checked, disabled, pending })}
-      aria-labelledby={labelId} aria-describedby={[descId, pending ? statusId : undefined].filter(Boolean).join(" ") || undefined}
+      aria-labelledby={labelId} aria-describedby={descId}
       data-on={checked || undefined} data-held={dragging || undefined}
       onPointerDown={down} onPointerMove={move}
       onPointerUp={event => up(event.pointerId, false)} onPointerCancel={event => up(event.pointerId, true)}
@@ -128,10 +113,10 @@ export function SquishSwitch({ checked, onCheckedChange, label, description, dis
       onPointerEnter={event => { if (event.pointerType === "mouse" && !blocked && !reduce) swell.set(1.035); }}
       onPointerLeave={() => swell.set(1)}
       onKeyDown={key} onKeyUp={event => { if (event.key === " ") event.preventDefault(); }}
-      onBlur={() => { keyToggled.current = false; }}
+      onBlur={() => { if (grip.current) up(grip.current.id, true); }}
       onClick={click}>
       <span className="kit-switch__track">
-        <motion.span className="kit-switch__thumb" aria-hidden="true" style={{ x, scaleX, scaleY }}>
+        <motion.span className="kit-switch__thumb" aria-hidden="true" style={reduce ? { x } : { x, scaleX, scaleY }}>
           {pending && <span className="kit-switch__spin"/>}
         </motion.span>
       </span>
@@ -139,7 +124,7 @@ export function SquishSwitch({ checked, onCheckedChange, label, description, dis
     <span className="kit-switch__text">
       <label id={labelId} htmlFor={buttonId} className="kit-switch__label">{label}</label>
       {description && <span id={descId} className="kit-switch__desc">{description}</span>}
-      <span id={statusId} className="kit-sr" role="status">{pending ? pendingLabel : ""}</span>
+      <span className="kit-sr" role="status" aria-atomic="true">{pending ? pendingLabel : ""}</span>
     </span>
   </span>;
 }

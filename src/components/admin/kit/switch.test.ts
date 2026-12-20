@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { switchAttributes, switchKeyAction } from "./switch-state";
+import { switchAttributes, switchKeyAction, switchPosition, switchRelease } from "./switch-state";
 
 // SquishSwitch.tsx spreads switchAttributes() onto its <button> and routes every
 // key press through switchKeyAction(); the browser checks cover the live DOM.
@@ -21,6 +21,32 @@ describe("kit SquishSwitch", () => {
   it("Escape cancels a drag and does nothing otherwise", () => {
     expect(switchKeyAction("Escape", { checked: false, dragging: true })).toBe("cancel");
     expect(switchKeyAction("Escape", { checked: false })).toBeNull();
+  });
+
+  it("does not retrigger after a long key press or inside a drag", () => {
+    for (const key of [" ", "Enter"]) {
+      expect(switchKeyAction(key, { checked: false, repeat: true })).toBeNull();
+      expect(switchKeyAction(key, { checked: true, dragging: true })).toBeNull();
+    }
+  });
+
+  it("commits only the final drag position and discards cancelled previews", () => {
+    expect(switchPosition(3, 40)).toBe(21);
+    expect(switchPosition(21, -40)).toBe(3);
+    expect(switchPosition(3, 5)).toBe(8);
+    expect(switchRelease(21, true, false, false)).toBe(true);
+    expect(switchRelease(3, true, false, true)).toBe(false);
+    expect(switchRelease(3, true, true, true)).toBeNull();
+    expect(switchRelease(3, false, false, true)).toBeNull();
+    expect(switchRelease(21, true, false, true)).toBeNull();
+  });
+
+  it("exposes pending text only in the persistent status node", () => {
+    const tsx = readFileSync(new URL("./SquishSwitch.tsx", import.meta.url), "utf8");
+    expect(tsx).toContain("aria-describedby={descId}");
+    expect(tsx.match(/role="status"/g)).toHaveLength(1);
+    expect(tsx).toMatch(/role="status"[^>]*>\{pending \? pendingLabel/);
+    expect(tsx).not.toMatch(/setTimeout|getBoundingClientRect/);
   });
 
   it("reports its state with role=switch and aria-checked", () => {

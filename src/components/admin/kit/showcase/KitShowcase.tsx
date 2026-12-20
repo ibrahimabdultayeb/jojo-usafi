@@ -5,12 +5,12 @@
  * Sample copy lives here on purpose (it is not product text); real pages pass
  * EN/SW strings from the dictionaries.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { formatTsh } from "@/lib/admin/format";
 import { Counter } from "../Counter";
 import { StatTile, type StatTileProps } from "../StatTile";
 import { StatusChip, StatusMark, type StatusGlyph, type StatusTone } from "../StatusMark";
-import { SquishSwitch } from "../SquishSwitch";
+import { SquishSwitch, type SquishSwitchProps } from "../SquishSwitch";
 import { FeedbackShowcase } from "./FeedbackShowcase";
 import "./kit-showcase.css";
 
@@ -108,20 +108,21 @@ function Glance() {
     </section>;
 }
 
+// Independent simulated saves. Toggling another example should never drop a pending one.
+function SaveExample({ initial = false, ...props }: Pick<SquishSwitchProps, "id" | "label" | "description" | "pendingLabel"> & { initial?: boolean }) {
+  const [checked, setChecked] = useState(initial);
+  const [next, setNext] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (next === null) return;
+    const timer = window.setTimeout(() => { setChecked(next); setNext(null); }, 1200);
+    return () => clearTimeout(timer);
+  }, [next]);
+  return <SquishSwitch {...props} checked={checked} pending={next !== null} onCheckedChange={setNext}/>;
+}
+
 export function KitShowcase() {
   const [lone, setLone] = useState(1284);
   const [step, setStep] = useState(1);
-  const [switches, setSwitches] = useState({ compare: true, promo: false, website: true, sw: false });
-  const [pending, setPending] = useState<string | null>(null);
-  const timer = useRef<number | undefined>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  /** Simulates a save: the switch shows pending, then settles. */
-  function save(key: keyof typeof switches, next: boolean) {
-    setPending(key);
-    clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => { setSwitches(s => ({ ...s, [key]: next })); setPending(null); }, 1200);
-  }
   const current = CYCLE[step % CYCLE.length];
 
   return <div className="admin-kit kit-showcase" data-kit-showcase="">
@@ -167,15 +168,14 @@ export function KitShowcase() {
     <section className="kit-showcase__section" aria-labelledby="kit-switch">
       <header><div><h2 id="kit-switch">Switches</h2><p>On, off, disabled and pending (a simulated 1.2 s save). Space or Enter toggles.</p></div></header>
       <div className="kit-showcase__grid">
-        <SquishSwitch label="Compare with previous period" checked={switches.compare} pending={pending === "compare"} pendingLabel="Saving…"
-          onCheckedChange={next => save("compare", next)} id="kit-switch-compare"/>
-        <SquishSwitch label="Show the promotion band" description="Customers see it under the header once published."
-          checked={switches.promo} pending={pending === "promo"} pendingLabel="Saving…" onCheckedChange={next => save("promo", next)}/>
+        <SaveExample label="Compare with previous period" initial pendingLabel="Saving…" id="kit-switch-compare"/>
+        <SaveExample label="Show the promotion band" description="Customers see it under the header once published."
+          pendingLabel="Saving…"/>
         <SquishSwitch label="Disabled, off" checked={false} disabled onCheckedChange={() => {}}/>
         <SquishSwitch label="Disabled, on" checked disabled onCheckedChange={() => {}}/>
         <SquishSwitch label="Pending (always)" checked pending pendingLabel="Saving…" onCheckedChange={() => {}}/>
-        <SquishSwitch label="Onyesha bidhaa hii kwenye tovuti kwa wateja wote" description="Inaonekana tu ikiwa ipo dukani na imeidhinishwa."
-          checked={switches.sw} pending={pending === "sw"} pendingLabel="Inahifadhi…" onCheckedChange={next => save("sw", next)}/>
+        <SaveExample label="Onyesha bidhaa hii kwenye tovuti kwa wateja wote" description="Inaonekana tu ikiwa ipo dukani na imeidhinishwa."
+          pendingLabel="Inahifadhi…"/>
       </div>
     </section>
 
