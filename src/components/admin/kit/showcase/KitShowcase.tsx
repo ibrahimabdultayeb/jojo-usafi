@@ -154,7 +154,7 @@ export function KitShowcase() {
       <div className="kit-showcase__row">
         <StatusChip tone="warning">Inasubiri uthibitisho wa mteja kabla ya kuandaa agizo</StatusChip>
         <span role="status" data-qa="kit-status-live"><StatusChip tone={current.tone} glyph={current.glyph}>{current.text}</StatusChip></span>
-        <span style={{ color: "var(--kit-accent)" }}>{GLYPHS.map(g => <StatusMark key={g} glyph={g} size={22}/>)}</span>
+        <span style={{ color: "var(--kit-accent)", display: "inline-flex", gap: 10 }}>{GLYPHS.map(g => <StatusMark key={g} glyph={g} size={22}/>)}</span>
       </div>
     </section>
 

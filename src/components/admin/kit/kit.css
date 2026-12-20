@@ -82,15 +82,19 @@
 @media (prefers-reduced-motion: reduce) { .kit-counter__strip { transition: none; } }
 
 /* -------------------------------------------------------------- StatTile */
-.kit-stat-row { display: grid; column-gap: var(--kit-gap); row-gap: var(--kit-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+/* 176 px minimum fits the five Overview tiles in one row at 1440 beside the expanded sidebar. */
+.kit-stat-row { display: grid; column-gap: var(--kit-gap); row-gap: var(--kit-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 176px), 1fr)); }
 .kit-stat { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 10px; min-width: 0;
   background: var(--kit-surface); border: 1px solid var(--kit-line); border-radius: var(--kit-radius); padding: var(--kit-pad); }
 /* Same four slots in every tile; subgrid lines them up across a row, so a long
    label grows the whole row evenly and no tile has an empty middle. */
 @supports (grid-template-rows: subgrid) {
-  .kit-stat-row { grid-auto-rows: auto; row-gap: 0; }
+  .kit-stat-row { grid-auto-rows: auto; row-gap: 0; margin-bottom: calc(-1 * var(--kit-gap)); }
   .kit-stat { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 10px; margin-bottom: var(--kit-gap); }
 }
+/* Narrow tiles (five across beside the sidebar) step the figure down to the 28 px floor. */
+.kit-stat { container-type: inline-size; }
+@container (max-width: 180px) { .kit-stat .kit-figure { font-size: 28px; } .kit-stat__value { gap: 4px; } }
 .kit-stat__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 0; }
 .kit-stat__label { font-size: var(--kit-label); font-weight: 600; line-height: 1.4; color: var(--kit-secondary); overflow-wrap: anywhere; }
 .kit-stat__value { display: flex; align-items: baseline; gap: 6px; min-width: 0; flex-wrap: wrap; }
