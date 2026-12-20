@@ -40,6 +40,7 @@
 .admin-hold[data-phase="holding"] .admin-hold-fill {
   transform: scaleX(1);
   transition-timing-function: linear;
+  transition-duration: var(--hold-time);
 }
 .admin-hold-label {
   grid-area: 1 / 1;
@@ -55,6 +56,13 @@
 :is(.admin-hold-label, .admin-undo) > svg { width: 18px; height: 18px; flex: none; }
 @media (width < 768px) {
   :is(.admin-hold, .admin-undo) { min-width: 48px; min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Only the functional time indicator must keep its real duration despite
+     the global reduced-motion rule. Releasing still resets immediately. */
+  .admin-root .admin-hold[data-phase="holding"] .admin-hold-fill {
+    transition-duration: var(--hold-time) !important;
+  }
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   .admin-hold-fill { top: auto; height: 3px; background: currentColor; }

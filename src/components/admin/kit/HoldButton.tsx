@@ -1,7 +1,7 @@
 "use client";
 
 // Adapted from React Bits Hold Button (David Haz). See THIRD_PARTY_NOTICES.md.
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { Spinner } from "@/components/ui/Spinner";
 import { createHold, HOLD_MS, type HoldPhase } from "./hold";
@@ -82,7 +82,7 @@ export function HoldButton({ hint, instruction, confirmed, failed, disabled, onC
         }
       }}>
       <span aria-hidden="true" className="admin-hold-fill"
-        style={{ transitionDuration: phase === "holding" ? HOLD_MS + "ms" : undefined }} />
+        style={{ "--hold-time": HOLD_MS + "ms" } as CSSProperties} />
       <span aria-hidden="true" className="admin-hold-label" data-show={phase === "idle" || phase === "holding"}>
         <Icon name="clock"/>{hint}
       </span>
@@ -94,7 +94,7 @@ export function HoldButton({ hint, instruction, confirmed, failed, disabled, onC
       </span>
       {busy && <span className="admin-hold-label" data-show><Spinner size="medium"/></span>}
     </button>
-    <span id={description} className="sr-only">{instruction}</span>
+    <span id={description} hidden>{instruction}</span>
     <span role="status" aria-live="polite" aria-atomic="true" className="sr-only">
       {busy || done ? confirmed : phase === "failed" ? failed : ""}
     </span>
