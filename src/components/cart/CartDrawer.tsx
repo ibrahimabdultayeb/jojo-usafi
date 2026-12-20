@@ -77,6 +77,7 @@ export function CartDrawer() {
     }));
   }
 
+  const collapsible = compact && items.length === 2 && suggestions.length > 0;
   const suggestionRows = suggestions.map(product => <QuickProduct key={product.sku} product={product}
     visit={closeCart} added={() => setAnnouncement(current => ({
       text: fill(t.product.quantityStatus, { name: productName(product), count: 1 }),
@@ -193,7 +194,7 @@ export function CartDrawer() {
                 );
               })}
               {suggestions.length > 0 && <li className="lg:hidden">
-                {compact && items.length === 2 ? (
+                {collapsible ? (
                   <details onToggle={event => {
                     const el = list.current;
                     if (el && event.currentTarget.open) el.scrollTop = el.scrollHeight;
@@ -211,8 +212,8 @@ export function CartDrawer() {
                 )}
               </li>}
             </ul>
-            {/* Keep the space at the end so the last price never jumps under the panel. */}
-            {mobile && overflow !== "none" && (
+            {/* Reserve the cue before expanding so scrolling uses the final list height. */}
+            {mobile && (collapsible || overflow !== "none") && (
               <span aria-hidden className="flex h-5 shrink-0 items-center justify-center gap-2 text-brand-700 lg:hidden">
                 {overflow === "more" && <>
                   <span className="h-px w-10 bg-brand-300" />
