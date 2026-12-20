@@ -87,7 +87,7 @@ async function LiveBands({ role, locale, range, summary: request, trends, traffi
     <section aria-labelledby="dashboard-performance">
       <div className={styles.heading}>
         <h2 id="dashboard-performance">{web.glance}</h2>
-        <a href={journeyHref(range, locale)}>{web.title} →</a>
+        <Link href={journeyHref(range, locale)}>{web.title} →</Link>
         <p>{label(range.start, range.end)}
           {range.compare && <span> {t.versus} {label(range.previousStart, range.previousEnd)}</span>}
         </p>
@@ -120,8 +120,7 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
   const language = locale === "sw" ? "sw-TZ" : "en-GB";
   const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone, hour: "numeric", hourCycle: "h23" }).format(now));
   const greeting = hour < 12 ? t.morning : hour < 17 ? t.afternoon : t.evening;
-  // A preset, comparison or custom-date change can reuse the same days.
-  // Give each selection a fresh streaming boundary even when dates coincide.
+  // Stable boundaries keep the last resolved cards during a range transition.
   const period = overviewHref(range, locale);
   return <div lang={locale} className={styles.dashboard}>
     <header className={styles.header}>
@@ -135,14 +134,14 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
       <DemoNotice role={role} locale={locale} range={range}/>
     </Suspense>}
     <DashboardMotion period={period}>
-      <Suspense key={period} fallback={<BandsSkeleton finance={can(role, "analytics.view")}/>}>
+      <Suspense fallback={<BandsSkeleton finance={can(role, "analytics.view")}/>}>
         <LiveBands {...data}/>
       </Suspense>
       <DashboardBands {...operationBands(role, range, locale, now)} {...slots}
-        trend={<TrendSelection><Suspense key={"trend:" + period} fallback={<InsightSkeleton/>}>
+        trend={<TrendSelection><Suspense fallback={<InsightSkeleton/>}>
           <Trend role={role} range={range} locale={locale} days={data.trends.days} previous={data.trends.previous}/>
         </Suspense></TrendSelection>}
-        pipeline={<Suspense key={"pipeline:" + period} fallback={<InsightSkeleton pipeline/>}>
+        pipeline={<Suspense fallback={<InsightSkeleton pipeline/>}>
           <OrderPipeline summary={data.summary} range={range} locale={locale}/>
         </Suspense>}/>
     </DashboardMotion>

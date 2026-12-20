@@ -316,3 +316,14 @@
   .kpi > header > div { display: block; }
   .kpi h3 { font-size: 13px; }
 }
+
+.presets { position: relative; isolation: isolate; }
+.presets > :global(.admin-glide) { z-index: -1; background: var(--admin-action); border-radius: 8px; }
+.presets:has(> :global(.admin-glide)[style]) button[aria-pressed=true] { background: transparent; }
+.rangeFold { max-width: 100%; }
+.rangeFold[data-open=false] { position: absolute; visibility: hidden; }
+.dashboard:has(.controls[aria-busy=true]) > :not(.header) { opacity: .6; }
+.dashboard > :not(.header) { transition: opacity var(--admin-dur-quick) var(--admin-ease-out); }
+@container overview (max-width: 560px) {
+  .rangeFold { order: 3; width: 100%; }
+}

@@ -29,7 +29,7 @@ export function operationBands(role: Role, range: OverviewRange, locale: Locale,
   const props = { role, range, locale, finance, copy, t: copy.operations, period: periodLabel(range, locale), retry };
   const sales = getDashboardSales(range.query, role);
   const band = (key: string, node: ReactNode, rows = 5) =>
-    <Suspense key={key + retry} fallback={<QueueSkeleton rows={rows}/>}>{node}</Suspense>;
+    <Suspense key={key} fallback={<QueueSkeleton rows={rows}/>}>{node}</Suspense>;
   return {
     bestSellers: band("sellers", <BestSellers {...props} sales={sales}/>),
     stockWatch: band("stock", <StockWatch {...props} now={now}/>),

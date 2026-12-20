@@ -1,6 +1,8 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { Collapse } from "../motion/Collapse";
+import { GlideIndicator } from "../motion/GlideIndicator";
+import { useOptimistic, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { journeyHref } from "@/lib/admin/journey";
 import type { AnalyticsFilters } from "@/lib/admin/analytics";
@@ -18,6 +20,7 @@ export function RangePicker({ range, locale, filters, period, labels: t }: {
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const [choice, choose] = useOptimistic(range.preset);
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -32,8 +35,10 @@ export function RangePicker({ range, locale, filters, period, labels: t }: {
   function navigate(changes: Partial<OverviewRange>) {
     if (editing) close();
     const next = { ...range, ...changes };
-    if (filters) window.location.assign(journeyHref(next,locale,filters));
-    else startTransition(() => router.push(overviewHref(next,locale), { scroll: false }));
+    startTransition(() => {
+      choose(next.preset);
+      router.push(filters ? journeyHref(next, locale, filters) : overviewHref(next, locale), { scroll: false });
+    });
   }
 
   function select(preset: OverviewRange["preset"]) {
@@ -48,10 +53,11 @@ export function RangePicker({ range, locale, filters, period, labels: t }: {
     if (event.key === "Escape" && editing) close();
   }}>
     <div role="group" aria-label={t.label} className={styles.presets}>
+      <GlideIndicator active={choice} selector='[aria-pressed="true"]'/>
       {([...presets, "custom"] as const).map(preset =>
         <button type="button" key={preset} aria-disabled={pending}
           ref={preset === "custom" ? trigger : undefined}
-          aria-pressed={range.preset === preset}
+          aria-pressed={choice === preset}
           aria-expanded={preset === "custom" ? editing : undefined}
           onClick={() => select(preset)}>
           {t[preset]}{preset === "custom" && <Icon name="chevronDown" width={14} height={14}/>}
@@ -65,7 +71,7 @@ export function RangePicker({ range, locale, filters, period, labels: t }: {
       {range.preset === "custom" && !editing &&
         <button type="button" onClick={() => select("custom")}>{t.from} {period}</button>}
     </div>
-    {editing && <form className={styles.custom} onSubmit={event => {
+    <Collapse open={editing} className={styles.rangeFold}><form key={editing ? period : "closed"} className={styles.custom} onSubmit={event => {
       event.preventDefault();
       const data = new FormData(event.currentTarget);
       const start = String(data.get("from"));
@@ -80,7 +86,7 @@ export function RangePicker({ range, locale, filters, period, labels: t }: {
       <button type="submit">{t.apply}</button>
       <button type="button" onClick={close}>{t.cancel}</button>
       {error && <p role="alert">{t.reversed}</p>}
-    </form>}
+    </form></Collapse>
     {range.invalid && <p role="status">{t.invalid}</p>}
     <button className={styles.compare} type="button" role="switch" aria-checked={range.compare}
       aria-disabled={pending} onClick={() => !pending && navigate({ compare: !range.compare })}>
