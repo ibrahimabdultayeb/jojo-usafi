@@ -1,0 +1,118 @@
+"use client";
+
+import { getDictionary } from "@/lib/i18n";
+import { adminTitle } from "@/lib/admin/page-title";
+import Image from "next/image";
+import Link from "@/components/ui/LoadingLink";
+import { usePathname, useSearchParams } from "next/navigation";
+import { createContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useFormStatus } from "react-dom";
+import { Icon, type IconName } from "@/components/ui/Icon";
+import { Spinner } from "@/components/ui/Spinner";
+import { can, ROLE_LABELS, type Role, type Capability } from "@/lib/admin/permissions";
+import { signOutAction } from "@/app/(admin)/admin/sign-in/actions";
+import { BranchedMenu, adminPathActive as isActive } from "./BranchedMenu";
+import { Sheet } from "./ui";
+import { NavigationFeedbackProvider, useNavigationFeedback } from "@/components/ui/NavigationFeedback";
+import { AdminLoadingState } from "./AdminState";
+
+interface NavItem { href: string; label: string; icon: IconName; capability?: Capability }
+const OPERATIONS: NavItem[] = [
+  { href: "/admin", label: "Overview", icon: "dashboard" },
+  { href: "/admin/orders", label: "Orders", icon: "bag", capability: "orders.view" },
+  { href: "/admin/order-issues", label: "Order Issues", icon: "message", capability: "orders.view" },
+  { href: "/admin/products", label: "Products", icon: "package", capability: "products.view" },
+  { href: "/admin/inventory", label: "Inventory", icon: "store", capability: "products.view" },
+  { href: "/admin/customers", label: "Customers", icon: "users", capability: "customers.view" },
+  { href: "/admin/more/analytics", label: "Reports", icon: "chart", capability: "analytics.view" },
+];
+const MANAGEMENT: NavItem[] = [
+  { href: "/admin/more/delivery-zones", label: "Delivery Zones", icon: "mapPin", capability: "delivery.manage" },
+  { href: "/admin/more/catalogue-sync", label: "Catalogue Sync", icon: "sync", capability: "catalogue.sync" },
+  { href: "/admin/more/media", label: "Media Library", icon: "image", capability: "products.view" },
+  { href: "/admin/more/staff", label: "Team & Permissions", icon: "shield", capability: "staff.manage" },
+  { href: "/admin/more/settings", label: "Store Settings", icon: "settings", capability: "settings.socials" },
+  { href: "/admin/more/activity", label: "Activity Log", icon: "clock", capability: "orders.view" },
+  { href: "/admin/more/website", label: "Website", icon: "house", capability: "website.manage" },
+];
+const BARE_ROUTES = ["/admin/sign-in", "/admin/setup", "/admin/forgot-password", "/admin/set-password"];
+export const AdminRoleContext = createContext<Role>("order_staff");
+export interface ShellStaff { name: string; role: Role }
+function initialsOf(name: string) { return name.trim().split(/\s+/).map(p => p[0]).slice(0, 2).join("").toUpperCase(); }
+function SignOutButton() {
+  const { pending } = useFormStatus();
+  return <button className="admin-signout" type="submit" aria-label="Sign out" disabled={pending} aria-busy={pending}>{pending ? <Spinner /> : <Icon name="logout" />}</button>;
+}
+export function AdminShell({ children, staff, newOrders = 0, openIssues = 0, initialCollapsed = false }: { children: ReactNode; staff?: ShellStaff | null; newOrders?: number; openIssues?: number; initialCollapsed?: boolean }) {
+  const pathname = usePathname();
+  if (BARE_ROUTES.some(route => pathname === route || pathname.startsWith(`${route}/`))) return <>{children}</>;
+  return <NavigationFeedbackProvider><WorkspaceShell staff={staff} newOrders={newOrders} openIssues={openIssues} initialCollapsed={initialCollapsed}>{children}</WorkspaceShell></NavigationFeedbackProvider>;
+}
+function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollapsed }: { children: ReactNode; staff?: ShellStaff | null; newOrders: number; openIssues: number; initialCollapsed: boolean }) {
+  const navigation = useNavigationFeedback();
+  const pathname = usePathname();
+  const [collapsed, setCollapsed] = useState(initialCollapsed);
+  const [sidebarReady, setSidebarReady] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  useEffect(() => {
+    // Migrate the older local preference once. Subsequent server renders read
+    // the cookie, so a collapsed sidebar doesn't first expand on every reload.
+    if (!document.cookie.split("; ").some(cookie => cookie.startsWith("jojo_admin_sidebar_collapsed="))) {
+      try {
+        const saved = localStorage.getItem("jojo.admin.sidebar.collapsed") === "true";
+        setCollapsed(saved);
+        document.cookie = `jojo_admin_sidebar_collapsed=${saved}; Path=/admin; SameSite=Lax; Max-Age=31536000`;
+      } catch { /* Navigation still works with storage disabled. */ }
+    }
+    let second = 0;
+    const first = requestAnimationFrame(() => { second = requestAnimationFrame(() => setSidebarReady(true)); });
+    return () => { cancelAnimationFrame(first); cancelAnimationFrame(second); };
+  }, []);
+  const role = staff?.role ?? "order_staff";
+  const allowed = (items: NavItem[]) => items.filter(item => !item.capability || can(role, item.capability));
+  const sections = useMemo(() => [
+    {label:"Operations",items:OPERATIONS.filter(item => item.href !== "/admin")},
+    {label:"Management",items:MANAGEMENT},
+  ].map(section => ({...section,items:section.items.filter(item => !item.capability || can(role,item.capability)).map(item => ({...item,count:item.href === "/admin/orders" ? newOrders : item.href === "/admin/order-issues" ? openIssues : undefined}))})).filter(section => section.items.length), [role,newOrders,openIssues]);
+  const mobile = [...allowed(OPERATIONS).filter(item => !["/admin/order-issues", "/admin/inventory", "/admin/more/analytics"].includes(item.href)), {href:"/admin/more",label:"More",icon:"menu" as const}];
+  const sw = useSearchParams().get("lang") === "sw";
+  const section = [...OPERATIONS, ...MANAGEMENT].filter(item => isActive(pathname, item.href)).at(-1);
+  const title = pathname === "/admin/more/analytics/website-journey" ? getDictionary(sw ? "sw" : "en").journey.title
+    : pathname === "/admin/products/cost-prices" ? adminTitle(getDictionary(sw ? "sw" : "en").adminCosts.bulk)
+    : pathname.startsWith("/admin/products/") ? (sw ? "Hariri Bidhaa" : "Edit Product")
+    : adminTitle(section?.label ?? "More");
+  const toggleSidebar = () => {
+    const next = !collapsed;
+    setCollapsed(next);
+    try { localStorage.setItem("jojo.admin.sidebar.collapsed", String(next)); } catch { /* Keep the in-memory preference. */ }
+    document.cookie = `jojo_admin_sidebar_collapsed=${next}; Path=/admin; SameSite=Lax; Max-Age=31536000`;
+  };
+  const overview = <Link href="/admin" className="admin-nav-overview" aria-current={pathname === "/admin" ? "page" : undefined} onClick={() => setMobileOpen(false)}><Icon name="dashboard"/><span>Overview</span></Link>;
+  return <div className="admin-workspace" data-sidebar-collapsed={collapsed} data-sidebar-ready={sidebarReady}>
+    <a className="admin-skip" href="#admin-content">Skip to content</a>
+    <aside className="admin-sidebar" aria-label="Workspace sidebar">
+      <div className="admin-sidebar-top">
+        <button type="button" className="admin-sidebar-toggle" onClick={toggleSidebar} aria-expanded={!collapsed} aria-controls="admin-sidebar-navigation" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"}><Icon name={collapsed ? "panelExpand" : "panelCollapse"}/></button>
+        <Link href="/admin" className="admin-brand" aria-label="Jojo Usafi Staff workspace"><Image src="/showroom/jojo-usafi.webp" alt="" width={40} height={40}/><span><strong>JOJO <b>USAFI</b></strong>{" "}<small>STAFF WORKSPACE</small></span></Link>
+      </div>
+      <nav id="admin-sidebar-navigation" aria-label="Admin navigation" className="admin-sidebar-nav">
+        <div className="admin-expanded-navigation">{overview}<BranchedMenu sections={sections} pathname={pathname}/></div>
+        <div className="admin-rail-navigation">{[...allowed(OPERATIONS),...allowed(MANAGEMENT)].map(item => <Link key={item.href} href={item.href} className="admin-rail-link" aria-label={item.label} title={item.label} aria-current={isActive(pathname,item.href)?"page":undefined}><Icon name={item.icon}/>{item.href === "/admin/order-issues" && openIssues > 0 && <b className="admin-rail-count">{openIssues > 99 ? "99+" : openIssues}</b>}{item.href === "/admin/orders" && newOrders > 0 && <b className="admin-rail-count">{newOrders > 99 ? "99+" : newOrders}</b>}</Link>)}</div>
+      </nav>
+      {staff && <div className="admin-staff"><Link href="/admin/more" className="admin-staff-profile" title={`${staff.name} · ${ROLE_LABELS[staff.role]}`} aria-label={`${initialsOf(staff.name)} ${staff.name} ${ROLE_LABELS[staff.role]} account`}><span className="admin-avatar">{initialsOf(staff.name)}</span>{" "}<span className="admin-staff-details"><strong>{staff.name}</strong>{" "}<small>{ROLE_LABELS[staff.role]}</small></span></Link><form action={signOutAction}><SignOutButton/></form></div>}
+    </aside>
+    <div className="admin-main-column">
+      <header className="admin-desktop-header"><nav aria-label="Breadcrumb"><span>Workspace</span><Icon name="chevronRight"/><strong aria-current="page">{title}</strong></nav><Link href="/" className="admin-store-link"><Icon name="store"/>View store</Link></header>
+      <header className="admin-mobile-header"><button className="admin-mobile-menu" type="button" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><Icon name="menu"/></button><strong>{title}</strong>{staff && <Link href="/admin/more" className="admin-avatar" aria-label={`${initialsOf(staff.name)} ${staff.name} ${ROLE_LABELS[staff.role]} account`}>{initialsOf(staff.name)}</Link>}</header>
+      <main id="admin-content" className="admin-content" aria-busy={navigation?.pending || undefined}><div className="admin-route-content" inert={navigation?.pending || undefined}><AdminRoleContext.Provider value={role}>{children}</AdminRoleContext.Provider></div></main>
+    </div>
+    {navigation?.pending && <AdminLoadingState overlay label="Opening page"/>}
+    <nav className="admin-bottom-nav" aria-label="Mobile admin navigation">{mobile.map(item=><Link key={item.href} href={item.href} aria-current={isActive(pathname,item.href)?"page":undefined}><span><Icon name={item.icon}/>{item.href==="/admin/orders" && newOrders>0 && <b>{newOrders}</b>}</span>{item.label==="Overview"?"Home":item.label}</Link>)}</nav>
+    {/* Preserve hidden links until Next finishes navigating, so closing the menu
+        doesn't clear the shared loading state before the destination is ready. */}
+    <Sheet open={mobileOpen} keepMounted title="Navigation" onClose={() => setMobileOpen(false)}><nav aria-label="All admin pages">{overview}<BranchedMenu sections={sections} pathname={pathname} onNavigate={() => setMobileOpen(false)}/></nav></Sheet>
+  </div>;
+}
+export function AdminPage({title,subtitle,back,action,children}: {title:string;subtitle?:string;back?:{href:string;label:string};action?:ReactNode;children:ReactNode}) {
+  return <div className="admin-page">{back && <Link href={back.href} className="admin-back"><Icon name="arrowLeft"/>{back.label}</Link>}<div className="admin-page-header"><div><h1>{adminTitle(title)}</h1>{subtitle && <p>{subtitle}</p>}</div>{action}</div>{children}</div>;
+}

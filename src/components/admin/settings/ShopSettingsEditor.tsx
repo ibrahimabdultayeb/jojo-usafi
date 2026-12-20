@@ -1,10 +1,11 @@
 "use client";
 
+import { useAdminToast } from "../motion/Toast";
 import { AdminNotice } from "../AdminState";
 import { useRef, useState, useTransition } from "react";
 import { parseReservationMinutes } from "@/lib/admin/reservation-input";
 import { useRouter } from "next/navigation";
-import { Badge, Card, Field, SaveState, SectionTitle, inputClass } from "@/components/admin/ui";
+import { Badge, Button, Card, Field, SaveState, SectionTitle, inputClass } from "@/components/admin/ui";
 import { Icon } from "@/components/ui/Icon";
 import { can, type Role } from "@/lib/admin/permissions";
 import { platforms } from "@/lib/socials";
@@ -37,6 +38,7 @@ export function ShopSettingsEditor({
   gaps: string[];
   role: Role;
 }) {
+  const { toast, copy } = useAdminToast();
   const router = useRouter();
   const version = useRef(updatedAt);
   const [pending, startTransition] = useTransition();
@@ -77,8 +79,9 @@ export function ShopSettingsEditor({
       if (result.ok) {
         version.current = result.updatedAt;
         setSave("saved");
+        toast({ message: copy.saved });
         router.refresh();
-        window.setTimeout(() => setSave("idle"), 3000);
+        window.setTimeout(() => setSave(current => current === "saved" ? "idle" : current), 3000);
       } else {
         setSave("failed");
         setProblem(result.message);
@@ -234,7 +237,9 @@ export function ShopSettingsEditor({
               }} />
           </Field>)}
           {savingLinks && problem && <AdminNotice>{problem}</AdminNotice>}
-          <button type="button" className="admin-link-button" disabled={pending} onClick={() => submit(true)}>Save social links</button>
+          <Button variant="link" disabled={pending} busy={savingLinks && save === "saving"}
+            state={!savingLinks ? "idle" : save === "saved" ? "done" : save === "failed" ? "failed" : "idle"}
+            onClick={() => submit(true)}>Save social links</Button>
         </Card>
       </>}
       {!mayEdit && (

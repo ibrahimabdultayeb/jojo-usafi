@@ -1,0 +1,28 @@
+.placeholder {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (scripting: enabled) {
+  .placeholder[data-pending="true"] {
+    opacity: 1;
+    background: linear-gradient(110deg, #eef4fa 30%, #fafcff 50%, #eef4fa 70%) 75% 0 / 220% 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .placeholder {
+      transition: opacity 200ms ease-out;
+      background: #eef4fa;
+    }
+
+    .placeholder[data-pending="true"] {
+      animation: loading 1.6s ease-in-out infinite alternate;
+    }
+  }
+}
+
+@keyframes loading {
+  to { background-position: 25% 0; }
+}

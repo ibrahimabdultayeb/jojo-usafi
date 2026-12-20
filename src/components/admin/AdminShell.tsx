@@ -1,5 +1,7 @@
 "use client";
 
+import { AdminToastProvider } from "./motion/Toast";
+
 import { getDictionary } from "@/lib/i18n";
 import { adminTitle } from "@/lib/admin/page-title";
 import Image from "next/image";
@@ -88,7 +90,7 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
     document.cookie = `jojo_admin_sidebar_collapsed=${next}; Path=/admin; SameSite=Lax; Max-Age=31536000`;
   };
   const overview = <Link href="/admin" className="admin-nav-overview" aria-current={pathname === "/admin" ? "page" : undefined} onClick={() => setMobileOpen(false)}><Icon name="dashboard"/><span>Overview</span></Link>;
-  return <div className="admin-workspace" data-sidebar-collapsed={collapsed} data-sidebar-ready={sidebarReady}>
+  return <AdminToastProvider locale={sw ? "sw" : "en"}><div className="admin-workspace" data-sidebar-collapsed={collapsed} data-sidebar-ready={sidebarReady}>
     <a className="admin-skip" href="#admin-content">Skip to content</a>
     <aside className="admin-sidebar" aria-label="Workspace sidebar">
       <div className="admin-sidebar-top">
@@ -111,7 +113,7 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
     {/* Preserve hidden links until Next finishes navigating, so closing the menu
         doesn't clear the shared loading state before the destination is ready. */}
     <Sheet open={mobileOpen} keepMounted title="Navigation" onClose={() => setMobileOpen(false)}><nav aria-label="All admin pages">{overview}<BranchedMenu sections={sections} pathname={pathname} onNavigate={() => setMobileOpen(false)}/></nav></Sheet>
-  </div>;
+  </div></AdminToastProvider>;
 }
 export function AdminPage({title,subtitle,back,action,children}: {title:string;subtitle?:string;back?:{href:string;label:string};action?:ReactNode;children:ReactNode}) {
   return <div className="admin-page">{back && <Link href={back.href} className="admin-back"><Icon name="arrowLeft"/>{back.label}</Link>}<div className="admin-page-header"><div><h1>{adminTitle(title)}</h1>{subtitle && <p>{subtitle}</p>}</div>{action}</div>{children}</div>;

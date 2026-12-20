@@ -1,0 +1,32 @@
+/*
+ * Admin motion tokens — the shared contract for ADMIN-MOTION (docs/plans/ADMIN-MOTION-PLAN.md).
+ * Owner: Lead. Workers read these; they do not redefine them. Mirror: src/components/admin/motion/tokens.ts
+ *
+ * Calm and quick: things fade with a small move, leave a little faster than they came,
+ * and never make staff wait. Animate only transform, opacity, and grid-template-rows (collapse).
+ */
+.admin-root {
+  --admin-ease-out: cubic-bezier(.23, 1, .32, 1);   /* enter, expand, glide: quick start, soft landing */
+  --admin-ease-in: cubic-bezier(.4, 0, 1, 1);       /* exit: leaves without lingering */
+  --admin-ease-inout: cubic-bezier(.65, 0, .35, 1); /* indicators moving between two places */
+  --admin-dur-quick: 120ms;  /* hover, press, colour changes */
+  --admin-dur-base: 200ms;   /* fades, dropdowns, toasts, row enter */
+  --admin-dur-slow: 300ms;   /* sheets, drawers, collapse/expand, route change */
+  --admin-dur-exit: 160ms;   /* anything leaving */
+  --admin-dur-count: 400ms;  /* numbers counting to a new value */
+  --admin-dur-done: 600ms;   /* how long a button holds its "done" tick */
+  --admin-shift: 8px;        /* distance things travel when they enter */
+  --admin-stagger: 24ms;     /* gap between list rows entering (first 12 rows only) */
+}
+
+/* Less motion: no travel, near-instant moves. State cues (colour, highlight) remain. */
+@media (prefers-reduced-motion: reduce) {
+  .admin-root {
+    --admin-dur-base: 1ms;
+    --admin-dur-slow: 1ms;
+    --admin-dur-exit: 1ms;
+    --admin-dur-count: 1ms;
+    --admin-shift: 0px;
+    --admin-stagger: 0ms;
+  }
+}

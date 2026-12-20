@@ -1,0 +1,194 @@
+import { Suspense, type ReactNode } from "react";
+import Link from "@/components/ui/LoadingLink";
+import {
+  getDashboardBestSellers, getDashboardDeliveries, getDashboardPayments, getDashboardSales,
+  getDashboardStock, getMissingCosts, getCatalogueImages, type DashboardSeller,
+} from "@/lib/admin/dashboard";
+import { completedHref, sellerForRole } from "@/lib/admin/dashboard-operations";
+import { overviewHref, type OverviewRange } from "@/lib/admin/dashboard-range";
+import { formatTsh } from "@/lib/admin/format";
+import { can, type Role } from "@/lib/admin/permissions";
+import { getSyncOverview } from "@/lib/sheets/status";
+import { fill, getDictionary, type Locale } from "@/lib/i18n";
+import { DashboardCard, QueueSkeleton, Retry, type Copy } from "./DashboardCard";
+import { periodLabel } from "./Insights";
+import { QueuePreview } from "./QueuePreview";
+import { SellerList } from "./SellerList";
+import styles from "./operations.module.css";
+
+type Context = {
+  role: Role; range: OverviewRange; locale: Locale; finance: boolean;
+  copy: Copy; t: Copy["operations"]; period: string; retry: string;
+};
+type Sales = { sales: ReturnType<typeof getDashboardSales> };
+
+export function operationBands(role: Role, range: OverviewRange, locale: Locale, now: Date) {
+  const copy = getDictionary(locale).adminOverview;
+  const finance = can(role, "analytics.view");
+  const retry = overviewHref(range, locale);
+  const props = { role, range, locale, finance, copy, t: copy.operations, period: periodLabel(range, locale), retry };
+  const sales = getDashboardSales(range.query, role);
+  const band = (key: string, node: ReactNode, rows = 5) =>
+    <Suspense key={key + retry} fallback={<QueueSkeleton rows={rows}/>}>{node}</Suspense>;
+  return {
+    bestSellers: band("sellers", <BestSellers {...props} sales={sales}/>),
+    stockWatch: band("stock", <StockWatch {...props} now={now}/>),
+    deliveries: band("deliveries", <Deliveries {...props}/>),
+    zones: band("zones", <Zones {...props} sales={sales}/>, 4),
+    payments: finance && band("payments", <Payments {...props}/>, 3),
+    health: band("health", <Health {...props}/>, finance ? 4 : 2),
+  };
+}
+
+async function BestSellers({ sales, range, locale, finance, copy, t, period, retry }: Context & Sales) {
+  const [units, revenue, profit, grouped] = await Promise.all([
+    getDashboardBestSellers(range.query),
+    finance ? getDashboardBestSellers(range.query, "revenue") : null,
+    finance ? getDashboardBestSellers(range.query, "profit") : null,
+    sales,
+  ]);
+  const safe = (rows: DashboardSeller[] | null) => rows?.map(row => sellerForRole(row, finance)) ?? null;
+  const rankings = { units: safe(units), ...(finance ? { revenue: safe(revenue), profit: safe(profit) } : {}) };
+  const skus = new Set(Object.values(rankings).flatMap(rows => rows?.map(row => row.sku) ?? []));
+  const format = new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB", {
+    day: "numeric", month: "short", timeZone: "UTC",
+  });
+  const start = Date.parse(range.start);
+  const days = grouped && skus.size ? Array.from({ length: range.days }, (_, i) =>
+    new Date(start + i * 86400000).toISOString().slice(0, 10)) : [];
+  const trends = grouped && Object.fromEntries(Array.from(skus, sku => {
+    const series = grouped.units.get(sku);
+    return [sku, series && days.map(day => series.get(day) ?? 0)];
+  }));
+  return <SellerList {...{ range, period, rankings, trends, retry }} t={copy.sellers}
+    dates={days.map(day => format.format(new Date(day)))} error={copy.error} retryLabel={copy.retry}
+    money={finance ? { revenue: t.revenue, profit: t.profit, missing: copy.noCost, covered: copy.trend.covered } : undefined}/>;
+}
+
+async function StockWatch({ now, role, copy, t, retry }: Context & { now: Date }) {
+  const rows = await getDashboardStock(now);
+  const manage = can(role, "products.editStock");
+  return <DashboardCard title={t.watch} period={t.velocity} className={styles.panel}
+    footer={rows?.length ? t.coverNote : undefined}
+    action={manage && <Link prefetch={false} href="/admin/inventory">{t.inventory} →</Link>}>
+    {!rows ? <Retry href={retry} t={copy}/> : !rows.length ? <p className={styles.empty}>{t.noStock}</p> :
+      <QueuePreview count={rows.length} more={fill(t.more, { count: rows.length })} less={t.less}>
+        <ul className={styles.list}>
+          {rows.map(row => {
+            const href = "/admin/products/" + encodeURIComponent(row.sku);
+            const stock = <span className={styles.balance} data-out={row.available <= 0}>
+              <strong>{row.available <= 0 ? t.out : fill(t.days, { count: row.days_of_cover! })}</strong>
+              <small>{fill(t.available, { count: row.available })}</small>
+            </span>;
+            return <li key={row.product_id + row.sku} className={styles.stock}>
+              <span className={styles.identity}><strong>{row.name}</strong><small>{row.sku}</small></span>
+              {manage ? <>
+                <Link prefetch={false} href={href}>{stock}</Link>
+                <Link prefetch={false} href={href + "?receive=1#receive-stock"} className={styles.receive}>
+                  {t.receive}<span className="sr-only"> · {row.name}</span>
+                </Link>
+              </> : stock}
+            </li>;
+          })}
+        </ul>
+      </QueuePreview>}
+  </DashboardCard>;
+}
+
+async function Deliveries({ role, finance, copy, t, retry }: Context) {
+  const rows = await getDashboardDeliveries(role);
+  const columns = [t.time, t.order, t.customer, t.zone, t.items, ...(finance ? [t.collect] : []), t.stage];
+  return <DashboardCard title={t.delivery} period={t.queue} className={styles.panel}
+    action={<Link href="/admin/orders" prefetch={false}>{copy.allOrders} →</Link>}>
+    {!rows ? <Retry href={retry} t={copy}/> : !rows.length ? <p className={styles.empty}>{t.noDeliveries}</p> :
+      <QueuePreview count={rows.length} more={fill(t.more, { count: rows.length })} less={t.less}>
+        <table className={styles.deliveries} aria-label={t.delivery}>
+          <thead><tr>{columns.map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
+          <tbody>{rows.map(row => {
+            const href = "/admin/orders/" + row.id;
+            return <tr key={row.id}>
+              <td data-label={t.time}>{row.time ? <time dateTime={row.time}>{row.time}</time> : t.noTime}</td>
+              <th scope="row"><Link href={href} prefetch={false}>{row.number} ↗</Link></th>
+              <td data-label={t.customer}>{row.customer}</td>
+              <td data-label={t.zone}>{row.zone}</td>
+              <td data-label={t.items}>{row.items}</td>
+              {finance && <td data-label={t.collect}>{row.due == null ? copy.error : formatTsh(row.due)}</td>}
+              <td><span className={styles.stage} data-stage={row.stage}>{copy.pipeline[row.stage]}</span></td>
+            </tr>;
+          })}</tbody>
+        </table>
+      </QueuePreview>}
+  </DashboardCard>;
+}
+
+async function Zones({ range, sales, t, copy, retry, finance, period }: Context & Sales) {
+  const data = await sales;
+  const top = data?.zones[0]?.[1] ?? 0;
+  return <DashboardCard title={finance ? t.zones : t.orderZones} period={period} className={styles.panel}>
+    {!data ? <Retry href={retry} t={copy}/> : !data.zones.length ? <p className={styles.empty}>{t.noZoneSales}</p> :
+      <QueuePreview count={data.zones.length} more={fill(t.more, { count: data.zones.length })} less={t.less}>
+        <ul>{data.zones.map(([zone, amount]) => <li key={zone}>
+          <Link prefetch={false} className={styles.zone} href={completedHref(range, { zone })}>
+            {zone}<strong>{finance ? formatTsh(amount) : amount.toLocaleString("en-TZ")}</strong>
+            <span aria-hidden="true"><span style={{ width: (top > 0 ? 100 * amount / top : 0) + "%" }}/></span>
+          </Link>
+        </li>)}</ul>
+      </QueuePreview>}
+  </DashboardCard>;
+}
+
+async function Payments({ range, role, t, copy, retry, period }: Context) {
+  const amounts = await getDashboardPayments(range.query, role);
+  const total = amounts && amounts.cash + amounts.digital;
+  return <DashboardCard title={t.payments} period={period} className={styles.panel}>
+    {!amounts ? <Retry href={retry} t={copy}/> : !total ? <p className={styles.empty}>{t.noPayments}</p> :
+      <>
+        <div className={styles.mix} aria-hidden="true"><span style={{ width: amounts.cash * 100 / total + "%" }}/></div>
+        {(["cash", "digital"] as const).map(method =>
+          <Link key={method} prefetch={false} className={styles.payment} data-method={method}
+            href={`/admin/orders?by=paid&from=${range.start}&to=${range.end}&method=${method}`}>
+            <span>{t[method]}</span>
+            <strong>{(amounts[method] / total).toLocaleString("en-TZ", { style: "percent", maximumFractionDigits: 1 })}</strong>
+            <small>{formatTsh(amounts[method])}</small>
+          </Link>)}
+      </>}
+  </DashboardCard>;
+}
+
+async function Health({ role, t, copy, retry }: Context) {
+  const manage = can(role, "catalogue.sync");
+  const [images, costs, sync] = await Promise.all([
+    getCatalogueImages(), manage ? getMissingCosts(role) : null,
+    manage ? getSyncOverview().catch(() => null) : null,
+  ]);
+  const status = () => {
+    if (!sync?.connected) return t.offline;
+    const run = sync.lastRun;
+    if (!run) return t.never;
+    if (run.failed || run.status === "conflict" || run.status === "failed") return t.problem;
+    if (run.checkOnly) return t.check;
+    if (run.status === "applied" || run.status === "skipped_echo") return t.synced;
+    return t.pending;
+  };
+  const path = "/admin/more/catalogue-sync";
+  function row(label: string, value: number | string | null, href: string) {
+    const content = <>{label}<strong data-warn={typeof value === "number" ? value > 0 : value !== t.synced}>{value}</strong></>;
+    if (value == null) return <div className={styles.check}>{label}<a href={retry}><span className="sr-only">{copy.error} · {label} · </span>{copy.retry}</a></div>;
+    return manage ? <Link prefetch={false} className={styles.check} href={href}>{content}</Link>
+      : <div className={styles.check}>{content}</div>;
+  }
+  return <DashboardCard title={t.health} period={copy.now} className={styles.panel}>
+    <div className={styles.health}>
+      {manage && row(t.sync, sync && status(), path)}
+      {manage && row(t.conflicts, sync?.openConflicts ?? null, path)}
+      {row(t.images, images?.missing ?? null, "/admin/products?filter=missing-image")}
+      {manage && row(t.costs, costs?.size ?? null, "/admin/products?filter=missing-cost")}
+    </div>
+    {!manage && images && images.total > 0 && <div className={styles.imageTotal}>
+      {t.withImages}
+      <strong>{fill(t.of, { ready: images.total - images.missing, total: images.total })}</strong>
+      <span aria-hidden="true"><span style={{ width: (1 - images.missing / images.total) * 100 + "%" }}/></span>
+    </div>}
+    {!manage && <p className={styles.hint}>{t.limited}</p>}
+  </DashboardCard>;
+}
