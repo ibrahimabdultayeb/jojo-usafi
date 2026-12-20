@@ -112,7 +112,7 @@ export function OrderActions({
 }) {
   const router = useRouter();
   const delivery = useToolbarCopy().adminDelivery;
-  const [pending, startTransition] = useTransition();
+  const [transitioning, startTransition] = useTransition();
   const inFlight = useRef(false);
   const [workingKey, setWorkingKey] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -138,15 +138,25 @@ export function OrderActions({
   const grid = useRef<HTMLDivElement>(null);
   const attempt = useRef(0);
   const [receipt, setReceipt] = useState<{
-    message: string; matches: (fresh: AdminOrder) => boolean; close?: () => void;
+    message: string; matches: (fresh: AdminOrder) => boolean; close?: () => void; refreshed?: boolean;
   } | null>(null);
+  const pending = transitioning || receipt !== null;
   const [done, setDone] = useState(false);
 
   // The action can finish seconds before the route refresh commits. Never
   // display a receipt against the old server-rendered step or amended lines.
   useEffect(() => {
-    if (pending || !receipt) return;
+    if (transitioning || !receipt) return;
     if (!receipt.matches(order)) {
+      // Server actions already revalidate this route. Only request another
+      // payload if the committed action response did not contain the change.
+      if (!receipt.refreshed) {
+        startTransition(() => {
+          setReceipt({ ...receipt, refreshed: true });
+          router.refresh();
+        });
+        return;
+      }
       const version = attempt.current;
       setError(copy.failed);
       setReceipt(null);
@@ -167,11 +177,11 @@ export function OrderActions({
     toast({ message: receipt.message });
     const primary = grid.current?.querySelector<HTMLElement>(".admin-primary-action");
     (primary ?? grid.current)?.focus({ preventScroll: true });
-  }, [pending, receipt, order, toast, copy, router]);
+  }, [transitioning, receipt, order, toast, copy, router]);
 
   function run(operation: () => Promise<ActionResult>, matches: (fresh: AdminOrder) => boolean,
     key = "advance", close?: () => void) {
-    if (inFlight.current) return;
+    if (inFlight.current || pending) return;
     inFlight.current = true;
     const version = ++attempt.current;
     setError(null);
@@ -193,10 +203,7 @@ export function OrderActions({
       try {
         const result = await operation();
         if (!result.ok) return fail(result.message);
-        startTransition(() => {
-          setReceipt({ message: result.message, matches, close });
-          router.refresh();
-        });
+        setReceipt({ message: result.message, matches, close });
       } catch { fail("Could not save the change. Check your connection and try again."); }
     });
   }
