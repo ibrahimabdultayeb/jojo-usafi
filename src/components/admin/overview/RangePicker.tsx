@@ -1,9 +1,7 @@
 "use client";
 
-import GlideSelect from "@/components/ui/GlideSelect";
 import { Collapse } from "../motion/Collapse";
-import { glideEvents } from "./DashboardMotion";
-import { GlideIndicator } from "../motion/GlideIndicator";
+import { Segment } from "../kit/Segment";
 import { useOptimistic, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { journeyHref } from "@/lib/admin/journey";
@@ -25,13 +23,12 @@ export function RangePicker({ range, locale, filters, period, labels: t }: {
   const [choice, choose] = useOptimistic(range.preset);
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState(false);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const mobile = useRef<HTMLDivElement>(null);
+  const controls = useRef<HTMLDivElement>(null);
 
   function close() {
     setEditing(false);
     setError(false);
-    (trigger.current?.offsetWidth ? trigger.current : mobile.current?.querySelector("button"))?.focus();
+    controls.current?.querySelector<HTMLButtonElement>('[role="radio"][aria-checked="true"]')?.focus();
   }
 
   function navigate(changes: Partial<OverviewRange>) {
@@ -51,28 +48,15 @@ export function RangePicker({ range, locale, filters, period, labels: t }: {
     } else navigate({ preset });
   }
 
-  return <div className={styles.controls} aria-busy={pending} onKeyDown={event => {
+  return <div ref={controls} className={styles.controls} aria-busy={pending} onKeyDown={event => {
     if (event.key === "Escape" && editing) close();
   }}>
-    <div role="group" aria-label={t.label} {...glideEvents} className={styles.presets}>
-      <GlideIndicator active={choice} selector='[aria-pressed="true"]'/>
-      {([...presets, "custom"] as const).map(preset =>
-        <button type="button" key={preset} aria-disabled={pending}
-          ref={preset === "custom" ? trigger : undefined}
-          aria-pressed={choice === preset}
-          aria-expanded={preset === "custom" ? editing : undefined}
-          onClick={() => select(preset)}>
-          {t[preset]}{preset === "custom" && <Icon name="chevronDown" width={14} height={14}/>}
-        </button>)}
-    </div>
-    <div className={styles.compactRange} ref={mobile}>
-      <GlideSelect animateOptions ariaLabel={t.label} name="preset" className={styles.rangeSelect}
-        value={editing ? "custom" : choice}
-        options={([...presets, "custom"] as const).map(p => ({ value: p, label: t[p] }))}
-        onChange={value => select(value as OverviewRange["preset"])}/>
-      {range.preset === "custom" && !editing &&
-        <button type="button" onClick={() => select("custom")}>{t.from} {period}</button>}
-    </div>
+    <Segment label={t.label} pending={pending} value={editing ? "custom" : choice}
+      items={([...presets, "custom"] as const).map(value => ({ value, label: value === "custom"
+        ? <>{t.custom}<Icon name="chevronDown" width={14} height={14}/></> : t[value] }))}
+      onChange={select} onReselect={select}/>
+    {range.preset === "custom" && !editing && <button className={styles.editRange}
+      type="button" onClick={() => select("custom")}>{t.from} {period}</button>}
     <Collapse open={editing} className={styles.rangeFold}><form key={editing ? period : "closed"} className={styles.custom} onSubmit={event => {
       event.preventDefault();
       const data = new FormData(event.currentTarget);

@@ -9,28 +9,6 @@
   gap: 12px;
 }
 .trend h3, .pipeline h3 { font-size: 16px; }
-.segment {
-  display: flex;
-  align-items: stretch;
-  max-width: 100%;
-  min-height: 44px;
-  padding: 3px;
-  border-radius: 10px;
-  border: 1px solid var(--admin-line);
-  background: var(--admin-page);
-}
-.segment button {
-  padding: 6px 13px;
-  border-radius: 7px;
-  font-size: 13px;
-  color: var(--admin-secondary);
-  font-weight: 650;
-}
-.segment button:hover { background: var(--admin-hover); }
-.segment button[aria-pressed=true] {
-  background: var(--admin-selected);
-  color: var(--admin-blue);
-}
 .single { font-size: 13px; color: var(--admin-secondary); font-weight: 700; }
 
 .daily {
@@ -194,8 +172,6 @@
 .rows + .group { border-top: 1px solid var(--admin-line); padding-top: 12px; }
 
 @container (max-width: 520px) {
-  .segment { width: 100%; }
-  .segment button { flex: 1 1 auto; padding-inline: 6px; font-size: 12px; }
   .plot { min-height: 164px; margin-inline: 44px 16px; }
   .date[data-small=false] { display: none; }
   .readings, .stats { gap: 10px 12px; font-size: 12px; }
@@ -204,10 +180,6 @@
   .stats > div:last-child { flex-basis: 100%; }
 }
 
-.segment { position: relative; isolation: isolate; }
-.segment > :global(.admin-glide) { z-index: -1; border-radius: 7px; }
-.segment > :global(.admin-glide):not([data-moving]) { visibility: hidden; }
-.segment:has(> :global(.admin-glide)[data-moving]) button[aria-pressed=true] { background: transparent; }
 
 .bar[data-loss=true] { transform-origin: center top; }
 @media (prefers-reduced-motion: no-preference) {
