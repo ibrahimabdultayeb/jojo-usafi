@@ -122,7 +122,15 @@ Each worker has its own copy of the project. I check its files and merge them be
   - An undo button with a shrinking fuse that pauses while you hover.
   - Swipe-away "Saved"/error messages: the same message system as before, with a new look.
   - Shown on `/admin/kit`. Tested with a real local save, restored afterwards.
-- **Kit A review (Accessibility & Performance), running:** an independent check of the number cards, rolling numbers, status chips and switches for phone speed, screen readers, keyboard use, contrast and reduced motion, fixing what it finds before pages use them.
+- **Kit A review (Accessibility & Performance): done and merged** ([report](../qa/ADMIN-UI-REVIEW-A/REPORT.md)). It fixed 8 problems before any page uses the kit:
+  - **Speed:** spinning status icons made the browser re-measure the page on every frame. On a slowed-down phone, a number update now takes 7.8 ms instead of 17.8 ms, with 1 layout pass instead of 43.
+  - **Switches:**
+    - dragging one saved before you let go
+    - Escape didn't undo the drag
+    - a held key could save twice
+    - switches vanished in Windows high-contrast mode
+  - **Screen readers:** the reading order of the number cards was fixed, the info buttons are now large enough to tap, and there are no double announcements.
+  - Still to do by hand: a real phone and a real screen reader.
 - **Kit C (Frontend): done and merged** ([report](../qa/ADMIN-UI-KIT-C/REPORT.md)).
   - Radio choices as big chips.
   - Checkboxes, including a "some selected" state.
