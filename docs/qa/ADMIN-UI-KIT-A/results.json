@@ -1,0 +1,174 @@
+{
+ "signed-out visit is sent to sign-in": {
+  "pass": true,
+  "detail": "/admin/sign-in?next=%2Fadmin%2Fkit"
+ },
+ "noindex": {
+  "pass": true,
+  "detail": "noindex, nofollow"
+ },
+ "not linked from the navigation": {
+  "pass": true
+ },
+ "equal-value re-render starts no counter animation": {
+  "pass": true,
+  "detail": 0
+ },
+ "a value change rolls digits": {
+  "pass": true,
+  "detail": {
+   "rollingDigits": 14
+  }
+ },
+ "range change: zero layout reads (getBoundingClientRect) on the whole page": {
+  "pass": true,
+  "detail": {
+   "reads": 0
+  }
+ },
+ "settles on the final value (sr text)": {
+  "pass": true,
+  "detail": "TSh 24.4M"
+ },
+ "all rolls finished": {
+  "pass": true
+ },
+ "second equal-value re-render: still nothing animates": {
+  "pass": true
+ },
+ "equal tile heights per visual row: [data-qa=kit-glance-row]": {
+  "pass": true,
+  "detail": [
+   [
+    209,
+    209,
+    209,
+    209,
+    209
+   ]
+  ]
+ },
+ "equal tile heights per visual row: section[aria-labelledby=kit-st": {
+  "pass": true,
+  "detail": [
+   [
+    248,
+    248,
+    248,
+    248,
+    248
+   ],
+   [
+    189,
+    189
+   ]
+  ]
+ },
+ "hint opens": {
+  "pass": true
+ },
+ "hint closes with Escape": {
+  "pass": true
+ },
+ "Space starts a save (aria-busy) and keeps focus": {
+  "pass": true
+ },
+ "Space toggles exactly once (second press while pending ignored)": {
+  "pass": true,
+  "detail": {
+   "before": "true",
+   "after": "false"
+  }
+ },
+ "Enter toggles back": {
+  "pass": true
+ },
+ "disabled switch ignores clicks": {
+  "pass": true
+ },
+ "pending switch: aria-disabled + aria-busy, focusable, presses ignored": {
+  "pass": true,
+  "detail": {
+   "native": false,
+   "focused": true
+  }
+ },
+ "switch target ≥ 44 px at 1440": {
+  "pass": true,
+  "detail": {
+   "x": 348,
+   "y": 535.484375,
+   "width": 50,
+   "height": 44
+  }
+ },
+ "switch accessible name is its label": {
+  "pass": true
+ },
+ "chip text contrast ≥ 4.5:1 for all five tones, glyph aria-hidden": {
+  "pass": true,
+  "detail": [
+   {
+    "tone": "neutral",
+    "ratio": 9.76,
+    "glyphHidden": true
+   },
+   {
+    "tone": "info",
+    "ratio": 6.73,
+    "glyphHidden": true
+   },
+   {
+    "tone": "warning",
+    "ratio": 8.89,
+    "glyphHidden": true
+   },
+   {
+    "tone": "danger",
+    "ratio": 8.01,
+    "glyphHidden": true
+   },
+   {
+    "tone": "success",
+    "ratio": 9.13,
+    "glyphHidden": true
+   }
+  ]
+ },
+ "screens": {
+  "kit-1440": 57,
+  "kit-1440-reduced": 63,
+  "kit-390": 110,
+  "kit-390-reduced": 111,
+  "kit-2560": 24,
+  "kit-2560-reduced": 26
+ },
+ "reduced motion: value changes at once, nothing rolls": {
+  "pass": true,
+  "detail": {
+   "spoken": "TSh 24.4M"
+  }
+ },
+ "switch target ≥ 48 px on a phone": {
+  "pass": true,
+  "detail": {
+   "x": 18,
+   "y": 3334.8125,
+   "width": 50,
+   "height": 48
+  }
+ },
+ "no horizontal overflow at 390": {
+  "pass": true
+ },
+ "tiles stack full width at 390": {
+  "pass": true,
+  "detail": [
+   354,
+   354,
+   354,
+   354,
+   354
+  ]
+ }
+}

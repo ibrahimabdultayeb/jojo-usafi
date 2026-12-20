@@ -1,0 +1,14 @@
+/* Layout for the /admin/kit showcase only. */
+.kit-showcase { display: flex; flex-direction: column; gap: 40px; padding-bottom: 48px; }
+.kit-showcase__section { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.kit-showcase__section > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.kit-showcase__section h2 { font-family: var(--font-display), sans-serif; font-size: 18px; font-weight: 700; color: var(--kit-ink); }
+.kit-showcase__section h2 + p, .kit-showcase__note { font-size: 13px; color: var(--kit-muted); line-height: 1.5; }
+.kit-showcase__row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.kit-showcase__grid { display: grid; gap: 16px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.kit-showcase__button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px;
+  border: 1px solid var(--kit-line); background: var(--kit-raised); color: var(--kit-ink); font-size: 14px; font-weight: 600; }
+.kit-showcase__button:hover { background: var(--kit-hover); }
+.kit-showcase__figure { font-family: var(--font-display), sans-serif; font-weight: 650; color: var(--kit-ink); font-variant-numeric: tabular-nums; }
+.kit-showcase__slot { padding: 16px; border: 1px dashed var(--kit-edge); border-radius: var(--kit-radius); color: var(--kit-muted); font-size: 13px; }
+.kit-spark { display: block; width: 100%; height: 28px; overflow: visible; }
