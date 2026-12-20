@@ -48,6 +48,8 @@ const overview = load("src/app/(admin)/admin/page.tsx", {
   "@/lib/admin/authorize": { currentStaff: staff },
   "@/lib/admin/permissions": { can },
   "@/components/admin/AdminOverview": { AdminOverview: "section" },
+  // ADMIN-I18N: the page reads the admin's language; English here, as before.
+  "@/lib/admin/locale": { adminLocale: async () => "en", adminCopy: async () => getDictionary("en") },
 });
 beforeEach(() => {
   vi.resetAllMocks();
