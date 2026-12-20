@@ -30,7 +30,7 @@
 .action :global(svg) { width: 16px; height: 16px; flex: none; }
 
 .toolbar { display: flex; flex-direction: column; gap: 12px; width: 100%; min-width: 0; }
-.bar { display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; }
+.bar { display: flex; gap: 10px; min-width: 0; }
 
 .control {
   display: flex;
@@ -43,7 +43,7 @@
 }
 .control:focus-within { outline: 2px solid var(--kit-accent); outline-offset: 2px; }
 
-.search { flex: 1 1 320px; gap: 8px; padding: 0 4px 0 12px; min-width: 0; }
+.search { flex: 1 0 216px; gap: 8px; padding: 0 4px 0 12px; min-width: 0; }
 .search > :global(svg) { width: 18px; height: 18px; flex: none; color: var(--kit-muted); }
 .search input {
   flex: 1;
@@ -109,7 +109,7 @@
 }
 .filtersButton { border: 1px solid var(--kit-edge); background: var(--kit-surface); color: var(--kit-ink); }
 .filtersButton :global(svg) { width: 16px; height: 16px; }
-.clear { color: var(--kit-accent); }
+.clear { flex: none; color: var(--kit-accent); }
 .clear:hover, .filtersButton:hover { background: var(--kit-hover); }
 .filtersButton:focus-visible, .clear:focus-visible, .erase:focus-visible {
   outline: 2px solid var(--kit-accent);
@@ -317,8 +317,15 @@
   .headHold, .hold { padding-right: 18px; }
 }
 
+/* Keep the status strip in place when Clear all appears beside the dropdowns. */
+@container products (880px <= width < 1060px) {
+  .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; }
+  .search { grid-column: 1 / -1; }
+}
+
 /* Phones and small tablets: each record becomes a card with the same parts. */
 @container products (max-width: 879.98px) {
+  .bar { flex-wrap: wrap; }
   .phoneOnly { display: flex; }
   .search { flex-basis: 100%; }
   .filters { display: none; flex-wrap: wrap; gap: 10px; width: 100%; }
