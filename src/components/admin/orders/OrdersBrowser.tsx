@@ -20,6 +20,8 @@ import { orderTotals, nextOrderAction, STAGE_LABEL, type AdminOrder, type OrderS
 import { PageHeader } from "../kit/PageHeader";
 import { StatusChip } from "../kit/StatusMark";
 import { Icon } from "@/components/ui/Icon";
+import { UndoAdvance, useQuickAdvances } from "./QuickAdvance";
+import { quickTarget } from "./delayedAdvance";
 import styles from "./OrdersBrowser.module.css";
 
 const progress = { confirmed: .35, preparing: .6, out_for_delivery: .85 };
@@ -54,6 +56,7 @@ export function OrdersBrowser({ orders: allOrders, now, mayAdvance }: {
     return () => clearInterval(timer);
   }, []);
   const today = Date.parse(shopDayStart(new Date(clock)));
+  const quick = useQuickAdvances();
   const params = useSearchParams();
   const from = params.get("from") ?? undefined;
   const to = params.get("to") ?? undefined;
@@ -90,6 +93,7 @@ export function OrdersBrowser({ orders: allOrders, now, mayAdvance }: {
     }
     const method = order.payment.received?.method;
     const days = (today - Date.parse(order.placed)) / 86_400_000;
+    // Count the stage shortcuts against all the other active filters.
     return list.matches([order.number, order.customer.name, order.customer.phone].join(" "), {
       stage: list.selected.stage,
       placed: [days <= 0 && "today", days <= 6 && "week", days <= 29 && "month"].filter((v): v is string => !!v),
@@ -106,7 +110,7 @@ export function OrdersBrowser({ orders: allOrders, now, mayAdvance }: {
   const start = (result.page - 1) * pageSize;
   const shortcuts = [
     { value: "", label: o.all, count: matching.length },
-    ...stages.map(value => ({value, label: dict.admin.stages[value], count: matching.filter(row => row.stage === value).length})),
+    ...stages.filter(value => value !== "awaiting_confirmation" || selected.includes(value) || allOrders.some(row => row.stage === value)).map(value => ({value, label: dict.admin.stages[value], count: matching.filter(row => row.stage === value).length})),
   ];
   return <section className={`admin-kit admin-page ${styles.page}`} data-admin-width="wide">
     <PageHeader title={o.title} description={fill(o.subtitle, { count: allOrders.length })}/>
@@ -125,7 +129,7 @@ export function OrdersBrowser({ orders: allOrders, now, mayAdvance }: {
       })}
     </div>
     <div className={styles.stages} role="group" aria-label={t.stage}>
-      {shortcuts.map(({value,label,count}) => <button type="button" key={value} aria-pressed={value ? selected.includes(value) : !selected.length}
+      {shortcuts.map(({value,label,count}) => <button type="button" key={value} data-urgent={value === "new"} data-failed={value === "delivery_failed"} aria-pressed={value ? selected.includes(value) : !selected.length}
         onClick={() => list.change({ stage: value })}>{label} <span>{count}</span></button>)}
     </div>
     <select className={styles.mobileStage} aria-label={t.stage} value={selected.join(",")}
@@ -144,6 +148,8 @@ export function OrdersBrowser({ orders: allOrders, now, mayAdvance }: {
               const {total,items} = orderTotals(order);
               const href = "/admin/orders/" + order.id;
               const stage = order.stage;
+              const target = quickTarget(stage, mayAdvance);
+              const pending = quick.pending.get(order.id);
               const next = nextOrderAction(order);
               const method = order.payment.received?.method;
               const cash = method ? method === "Cash" : order.payment.preference === "Cash on delivery";
@@ -160,11 +166,14 @@ export function OrdersBrowser({ orders: allOrders, now, mayAdvance }: {
                   <small><bdi>{formatPhoneE164(order.customer.phone)}</bdi> · {order.delivery.zone}</small></td>
                 <td className={styles.amount}><strong>{formatTsh(total)}</strong>
                   <small>{itemCount(items,locale)} · {cash ? t.cash : t.digital}</small></td>
-                <td className={styles.status}><Status stage={stage}/></td>
+                <td className={styles.status}><Status stage={pending?.target ?? stage}/></td>
                 <td className={styles.step}>
-                  {mayAdvance || (stage !== "confirmed" && stage !== "preparing") ? hint : null}
+                  {pending?.saving ? <span role="status">{o.saving}</span>
+                    : pending ? <UndoAdvance pending={pending} undo={() => quick.undo(order)}/>
+                    : target ? <Button onClick={() => quick.start(order, target)}>{hint}</Button>
+                    : stage !== "confirmed" && stage !== "preparing" ? hint : null}
                   {waiting(stage) && <small className={order.id === oldest?.id ? styles.oldest : undefined}>
-                    {fill(o.waiting, {minutes})}{order.id === oldest?.id && " · " + o.oldest}
+                    {minutes < 60 ? fill(o.waiting, {minutes}) : fill(o.waitingHours, {hours: Math.floor(minutes / 60), minutes: minutes % 60})}{order.id === oldest?.id && " · " + o.oldest}
                   </small>}
                 </td>
                 <td className={styles.open}><Link href={href} aria-label={o.open + " " + order.number}>{o.open}<Icon name="chevronRight"/></Link></td>

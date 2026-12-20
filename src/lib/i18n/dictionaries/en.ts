@@ -524,6 +524,7 @@ export const en = {
     },
     orders: {
       all: "All",
+      waitingHours: "Waiting {hours} h {minutes} min",
       anyZone: "Any zone",
       anyPayment: "Any payment",
       call: "Call to confirm",

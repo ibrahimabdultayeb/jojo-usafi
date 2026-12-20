@@ -533,6 +533,7 @@ export const sw: Dictionary = {
     },
     orders: {
       all: "Yote",
+      waitingHours: "Linasubiri kwa saa {hours} na dakika {minutes}",
       anyZone: "Maeneo yote",
       anyPayment: "Malipo yote",
       call: "Piga simu kuthibitisha",

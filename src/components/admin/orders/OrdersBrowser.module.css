@@ -4,8 +4,10 @@
 .filter,.mobileStage,.stages { background:var(--admin-surface); color:var(--admin-ink); border:1px solid var(--admin-edge); border-radius:var(--admin-control-radius); }
 .filter,.mobileStage { padding:0 10px; min-height:46px; max-width:16%; }
 .stages { display:flex; flex-wrap:wrap; align-self:flex-start; padding:4px; gap:2px; }
-.stages button { display:flex; gap:6px; align-items:center; min-height:44px; padding:0 10px; border-radius:8px; font-weight:600; font-size:13px; }
+.stages button { display:flex; gap:6px; align-items:center; min-height:44px; padding:0 8px; border-radius:8px; font-weight:600; font-size:13px; }
 .stages span { padding:2px 5px; background:var(--admin-hover); border-radius:6px; font-size:12px; }
+.stages button[data-urgent=true] span { background:var(--admin-warn-bg); color:var(--admin-warn); }
+.stages button[data-failed=true] span { background:var(--admin-bad-bg); color:var(--admin-bad); }
 .stages button:hover,.table tr:hover { background:var(--admin-hover); }
 .stages button[aria-pressed=true] { background:var(--admin-selected); color:var(--admin-blue); }
 .mobileStage { display:none; }
@@ -41,14 +43,14 @@
   .table tbody { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr)); gap:12px; }
   .table tr { display:grid; padding:12px 14px 4px; background:var(--admin-surface); border:1px solid var(--admin-line); border-radius:var(--admin-radius);
     grid-template-columns:minmax(0,1fr) auto auto; grid-template-areas:"id state state" "customer amount amount" "next next open"; gap:9px 6px; align-items:center; }
-  .table tr td,.table tr td:not(.identity) { display:block; border:none; padding:0; }
+  .table tr td,.table tr td:not(.identity):not(.step):not(.open) { display:block; border:none; padding:0; }
   .identity { grid-area:id; }
   .customer { grid-area:customer; }
   .status { grid-area:state; justify-self:end; max-width:155px; }
   .amount { grid-area:amount; max-width:148px; }
-  .table tr .step,.table tr .open { align-self:stretch; display:flex; align-items:center; border-top:1px solid var(--admin-line); padding-block:4px; }
+  .table tr td.step,.table tr td.open { padding-inline:0; align-self:stretch; display:flex; align-items:center; border-top:1px solid var(--admin-line); padding-block:4px; }
   .step { grid-area:next; flex-wrap:wrap; gap:2px 8px; }
-  .step button { flex:1; min-height:48px; }
+  .table .step button { flex:1; min-height:48px; }
   .open { grid-area:open; }
   .open a { min-height:48px; }
   .table bdi { white-space:normal; }
