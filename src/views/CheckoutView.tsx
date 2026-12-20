@@ -255,7 +255,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     paymentPreference === "digital_on_delivery" ? t.checkout.paymentDigital : t.checkout.paymentCash,
   ];
   const doneCount = done.filter(Boolean).length;
-  const bodyHide = (n: number) => (step === n ? "" : "max-lg:hidden");
+  const bodyHide = (n: number) => (step === n ? "" : "min-[2px]:max-lg:hidden");
 
   function goStep(n: 1 | 2 | 3) {
     setStep(n);
