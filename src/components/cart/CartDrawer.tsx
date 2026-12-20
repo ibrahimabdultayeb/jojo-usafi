@@ -100,7 +100,7 @@ export function CartDrawer() {
                     />
                   </Link>
 
-                  <div className="relative flex min-w-0 flex-col pr-10">
+                  <div className="relative flex min-w-0 flex-col pr-10 max-lg:pr-12">
                     <p className="text-[10px] font-black tracking-widest text-brand-700 uppercase">
                       {brandsById.get(product.brandId)?.name}
                     </p>
@@ -148,9 +148,9 @@ export function CartDrawer() {
                     type="button"
                     onClick={() => change(product, 0, () => remove(product.sku))}
                     aria-label={fill(t.product.removeAria, { name })}
-                    className="instant-action absolute right-0 top-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-600"
+                    className="instant-action absolute right-0 top-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-600 max-lg:bg-slate-100 max-lg:text-slate-800 max-lg:ring-1 max-lg:ring-slate-300 max-lg:hover:bg-slate-200 max-lg:hover:text-slate-900"
                   >
-                    <Icon name="close" className="h-4 w-4" />
+                    <Icon name="close" className="h-4 w-4 max-lg:size-5" />
                   </button>
                 </li>
               );
