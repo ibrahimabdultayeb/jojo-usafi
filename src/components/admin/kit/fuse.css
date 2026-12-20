@@ -1,0 +1,16 @@
+/* Both the toast and Undo use a compositor-only, left-anchored fuse. */
+@media (prefers-reduced-motion: no-preference) {
+  .admin-fuse {
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    pointer-events: none;
+    transform-origin: left;
+    background: currentColor;
+    animation: admin-fuse-burn linear forwards;
+  }
+}
+@keyframes admin-fuse-burn {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}

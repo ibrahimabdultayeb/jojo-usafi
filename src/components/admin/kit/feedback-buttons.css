@@ -1,4 +1,4 @@
-.admin-hold {
+:is(.admin-hold, .admin-undo) {
   position: relative;
   display: inline-grid;
   align-items: center;
@@ -22,7 +22,7 @@
   touch-action: manipulation;
   cursor: pointer;
 }
-.admin-hold:focus-visible {
+:is(.admin-hold, .admin-undo):focus-visible {
   outline: 2px solid var(--admin-blue);
   outline-offset: 3px;
 }
@@ -52,13 +52,33 @@
   transition: opacity var(--admin-dur-quick) var(--admin-ease-out);
 }
 .admin-hold-label[data-show="true"] { opacity: 1; }
-.admin-hold-label > svg { width: 18px; height: 18px; flex: none; }
+:is(.admin-hold-label, .admin-undo) > svg { width: 18px; height: 18px; flex: none; }
 @media (width < 768px) {
-  .admin-hold { min-width: 48px; min-height: 48px; }
+  :is(.admin-hold, .admin-undo) { min-width: 48px; min-height: 48px; }
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   .admin-hold-fill { top: auto; height: 3px; background: currentColor; }
 }
 @media (forced-colors: active) {
   .admin-hold-fill { forced-color-adjust: none; background: Highlight; }
+}
+
+.admin-undo {
+  display: inline-flex;
+  justify-content: center;
+  gap: 8px;
+  color: var(--admin-blue);
+  background: var(--admin-selected);
+  font-variant-numeric: tabular-nums;
+}
+.admin-undo[aria-disabled="true"] {
+  cursor: default;
+  color: var(--admin-secondary);
+  background: var(--admin-raised);
+}
+.admin-undo-time {
+  font-weight: 500;
+  color: var(--admin-ink);
+  border-left: 1px solid var(--admin-edge);
+  padding-inline-start: 10px;
 }
