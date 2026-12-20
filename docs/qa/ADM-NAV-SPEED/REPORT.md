@@ -86,3 +86,38 @@ I profiled the two actions on `c400ef97` with the same production loop, local Su
 |---|---|---:|---:|---:|---:|
 | 390 | Overview range | 152 | 209 | 358 | 10/10 |
 | 390 | Journey | 163 | 306 | 471 | 10/10 |
+| 1440 | Overview range | 169 | 104 | 271 | 10/10 |
+| 1440 | Journey | 168 | 293 | 452 | 10/10 |
+
+The earlier 708 ms mobile Overview median did not repeat. There was still a real mobile cost. The position checks ran together, but each animated number read the viewport height between text updates. That forced Chromium to recalculate styles. No image or font downloads finished during these 40 trials.
+
+I timed the height reads separately, then reused just the first height for each click. These short diagnostic runs used two normal and three bypass clicks per case. The columns show normal → bypass.
+
+| Width | Action | Time reading height | Style recalculation | Gap after response |
+|---|---|---:|---:|---:|
+| 390 | Overview range | 144 → 18 | 214 → 96 | 247 → 119 |
+| 390 | Journey | 80 → 0 | 155 → 90 | 312 → 250 |
+| 1440 | Overview range | 0 → 0 | 84 → 93 | 101 → 113 |
+| 1440 | Journey | 0 → 0 | 105 → 105 | 288 → 283 |
+
+[CountTo.tsx](../../../src/components/admin/motion/CountTo.tsx#L28) now checks the current viewport alongside the element bounds before any queued text writes. There is no cached screen size in the shipped code, no animation delay and no change to the tween.
+
+| Width | Action | Feedback | Response finished | Gap before → fixed | Commit before → fixed | Fixed successes |
+|---|---|---:|---:|---:|---:|---:|
+| 390 | Overview range | 16 | 147 | 209 → 99 | 358 → 250 | 10/10 |
+| 390 | Journey | 29 | 148 | 306 → 258 | 471 → 404 | 10/10 |
+| 1440 | Overview range | 27 | 167 | 104 → 104 | 271 → 270 | 10/10 |
+| 1440 | Journey | 29 | 161 | 293 → 283 | 452 → 450 | 10/10 |
+
+The fixed height reads rounded to 0 ms in every case. On mobile the median time spent recalculating styles fell from 180 to 76 ms on Overview and 137 to 76 ms on Journey. Desktop changes were within 2 ms of the original commit medians.
+
+Journey also hits React's 300 ms retry window after the loading screen appears. In a browser-only comparison I served the same local React bundle with just that retry window set to zero for the bypass. Three measured clicks per variant gave the following medians.
+
+| Journey | Gap after response, normal → bypass | Commit, normal → bypass |
+|---|---:|---:|
+| 390 | 258 → 140 | 422 → 296 |
+| 1440 | 283 → 173 | 447 → 346 |
+
+This explains part of the remaining gap. Changing the framework or restructuring the loading boundary is outside this small fix. Neither change was shipped.
+
+Both destinations matched exactly at 390 and 1440 with normal and reduced motion. Two full-page captures per build gave zero changed pixels in all eight comparisons and all repeats, with background movement paused and no masks. TypeScript, ESLint, translations, 1,043 tests and the production build passed. No orders changed.
