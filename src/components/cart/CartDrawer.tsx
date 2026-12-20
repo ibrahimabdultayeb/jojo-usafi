@@ -199,7 +199,7 @@ export function CartDrawer() {
                     const el = list.current;
                     if (el && event.currentTarget.open) el.scrollTop = el.scrollHeight;
                   }}>
-                    <summary className="min-h-11 cursor-pointer py-2.5 font-display text-base font-bold text-brand-700">
+                    <summary tabIndex={0} className="min-h-11 cursor-pointer py-2.5 font-display text-base font-bold text-brand-700">
                       {t.mobileNav.also} ({suggestions.length})
                     </summary>
                     {suggestionRows}
