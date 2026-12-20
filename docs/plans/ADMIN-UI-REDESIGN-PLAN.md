@@ -42,31 +42,42 @@
 
 ## 4. Which React Bits pieces go where
 
-**Draft.** A worker is checking every free component now, and its final list will replace this table. "Keep" means the project already uses it.
+**Final, from the survey of all 239 free components** ([full catalogue](../design/REACTBITS-ADMIN-CATALOGUE.md)). It found 12 new pieces worth using and 9 already in the project to keep. The other 218 are flashy effects that don't suit a staff tool, or "maybe later".
 
 | Where in the admin | React Bits piece | Status |
 |---|---|---|
-| Collapsed sidebar: page names on hover/focus | [Warm Tooltip](https://reactbits.dev/micro/warm-tooltip) | building now |
-| Sidebar top/bottom edges instead of a scrollbar | [Gradual Blur](https://reactbits.dev/animations/gradual-blur) (or a plain fade) | building now |
+| Collapsed sidebar: page names on hover and keyboard focus | [Warm Tooltip](https://reactbits.dev/micro/warm-tooltip) | building (wave 1) |
+| Sidebar and wide-table scroll edges, instead of a scrollbar | [Gradual Blur](https://reactbits.dev/animations/gradual-blur) | building (wave 1) |
+| Number cards, one shared look | [Spotlight Card](https://reactbits.dev/components/spotlight-card) + [Counter](https://reactbits.dev/components/counter) | building (kit A) |
+| Order, sync and save status | [Status Mark](https://reactbits.dev/micro/status-mark) beside the status text | building (kit A) |
+| Every on/off switch, e.g. "Compare with previous period" | [Squish Switch](https://reactbits.dev/micro/squish-switch) | building (kit A) |
+| Cancel order, delivery failed, discard | [Hold Button](https://reactbits.dev/micro/hold-button): hold to confirm | building (kit B) |
+| Undo after resolving or removing something | [Fuse Button](https://reactbits.dev/micro/fuse-button) | building (kit B) |
+| "Saved", error and undo messages | [Swipe Toast](https://reactbits.dev/micro/swipe-toast) | building (kit B) |
+| Radio choices (payment method, reasons, roles) | [Jelly Radio](https://reactbits.dev/micro/jelly-radio) | kit C (next) |
+| Checkboxes, filters, packing checklist | [Spring Check](https://reactbits.dev/micro/spring-check) | kit C (next) |
+| Stock counts and quantities (prices stay typed) | [Scrub Field](https://reactbits.dev/micro/scrub-field) | kit C (next) |
 | Sidebar page tree | [Branched Menu](https://reactbits.dev/micro/branched-menu) | keep |
-| Number cards (Overview, Reports) | [Spotlight Card](https://reactbits.dev/components/spotlight-card) or [Border Glow](https://reactbits.dev/components/border-glow), with [Count Up](https://reactbits.dev/text-animations/count-up) | draft |
-| Order status chips and the "Right now" row | [Status Mark](https://reactbits.dev/micro/status-mark) | draft |
-| "Compare with previous period" and settings switches | [Squish Switch](https://reactbits.dev/micro/squish-switch) | draft |
-| Custom date range | [Trim Range](https://reactbits.dev/micro/trim-range) | draft |
 | Date-range tabs and filters | [Rubber Segment](https://reactbits.dev/micro/rubber-segment) | keep |
 | Dropdowns | [Glide Select](https://reactbits.dev/micro/glide-select) | keep |
-| Orders, products and customers lists | [Animated List](https://reactbits.dev/components/animated-list), plus [Swipe Row](https://reactbits.dev/micro/swipe-row) on phones | draft |
-| Cancel order, mark as paid, delete | [Hold Button](https://reactbits.dev/micro/hold-button) or [Slide Commit](https://reactbits.dev/micro/slide-commit) | draft |
-| "Saved" and error messages | [Swipe Toast](https://reactbits.dev/micro/swipe-toast) | draft |
-| Customer phone numbers | [Call Chip](https://reactbits.dev/micro/call-chip) | draft |
-| Checkboxes and radio choices | [Spring Check](https://reactbits.dev/micro/spring-check), [Jelly Radio](https://reactbits.dev/micro/jelly-radio) | draft |
-| Price and stock numbers | [Scrub Field](https://reactbits.dev/micro/scrub-field) | maybe |
-| Stock level at a glance | [Slosh Gauge](https://reactbits.dev/micro/slosh-gauge) | maybe |
-| Settings page sections | [Chapter Rail](https://reactbits.dev/micro/chapter-rail) | draft |
+| Lists | [Animated List](https://reactbits.dev/components/animated-list) | keep |
 | Charts | [Activity Ribbon](https://reactbits.dev/micro/activity-ribbon), [Context Meter](https://reactbits.dev/micro/context-meter) | keep |
-| Content appearing as a page opens | [Animated Content](https://reactbits.dev/animations/animated-content) / [Fade Content](https://reactbits.dev/animations/fade-content) | draft |
 | Loading | [Lattice Loader](https://reactbits.dev/micro/lattice-loader) | keep |
-| Backgrounds | [Pattern Waves](https://reactbits.dev/backgrounds/pattern-waves) (workspace); [Soft Aurora](https://reactbits.dev/backgrounds/soft-aurora) or [Dark Veil](https://reactbits.dev/backgrounds/dark-veil) for sign-in | review |
+| Sign-in background | [Pattern Waves](https://reactbits.dev/backgrounds/pattern-waves), on sign-in only | keep |
+
+**Changed from the draft:**
+- **Call Chip:** it's an AI-chat element, not a phone control, so customer phones get a plain "Call" button.
+- **Chapter Rail:** dropped. Settings get a simple section list instead.
+- **Border Glow:** dropped. It duplicates Spotlight Card and ignores "reduce motion".
+- **Maybe later:** custom date range (Trim Range), phone swipe rows (Swipe Row) and the stock gauge (Slosh Gauge).
+- **No moving backgrounds behind data.**
+
+**Look:**
+- Near-black workspace with charcoal-navy cards, thin hairline borders and 12 px corners.
+- Blue is the only accent.
+- Light appears only as a response (a faint edge glow under the pointer), never as decoration.
+- Big numbers in even-width digits.
+- Quick, calm motion, with springy feel only on things you touch.
 
 ## 5. Build order and who does what
 
@@ -77,9 +88,17 @@ Each worker has its own copy of the project. I check its files and merge them be
 - **Design Critic:** surveys all 239 free React Bits components and returns the final "what goes where" list (section 4) plus a visual direction.
 - **QA:** audits every admin page at 390, 768, 1366, 1440, 1920 and 2560 px wide, expanded and collapsed, in English and Swahili, and ranks every defect by impact. It also traces the "ROBLOX" box.
 
-**Wave 2 - shared building blocks (after wave 1 is merged)**
-- One worker adds the chosen React Bits pieces once, in Jojo colours, as the shared kit: page header, number tile, card, status chip, switch, toast, hold-to-confirm button, list row, empty state, and wider page widths.
-- Accessibility & Performance reviews the kit for keyboard use, screen readers, reduced motion and speed before any page uses it.
+**Wave 2 - shared building blocks (started early, in separate files from the sidebar)**
+- **Survey: done and merged.**
+- **Kit A (Design Critic), running:**
+  - style tokens
+  - number counter and number card
+  - status mark and chip
+  - switch
+  - a hidden `/admin/kit` showcase page where you can see every piece
+- **Kit B (Accessibility & Performance), running:** hold-to-confirm button, undo button, and the new look for "Saved"/error messages.
+- **Kit C (next):** radio choices, checkboxes, number scrubber, plus wider page widths and one shared page header.
+- **No collisions:** each kit worker stays in its own files, and I add the licence credits centrally.
 
 **Wave 3 - pages, in parallel (who does which may shift with availability)**
 - Overview, Website Journey and Reports
@@ -105,4 +124,8 @@ Each worker has its own copy of the project. I check its files and merge them be
 
 1. **Publishing.** Nothing goes live until you say so. I can show each wave on this computer as it lands, or publish a private preview link first; that needs pushing to GitHub, with your OK.
 2. **How bold.** I recommend a calm look with glow only on key numbers and main buttons. Say if you'd like more energy.
-3. **Storefront Round 5 is paused** while the admin redesign runs, as you asked. The Contact page still needs your WhatsApp and phone numbers whenever you have them.
+3. **Your GitHub copy is public.** Anyone can see github.com/ibrahimabdultayeb/jojo-usafi.
+   - The React Bits licence allows using its components inside your app, but not redistributing the components themselves. Ten raw React Bits source files are already on a public branch there.
+   - **Simplest fix:** make the GitHub copy private: GitHub → the repository → Settings → General → Danger Zone → Change visibility. The live site on Vercel keeps working.
+   - Private is also safer for a business app in general. Nothing more gets pushed until you decide.
+4. **Storefront Round 5 is paused** while the admin redesign runs, as you asked. The Contact page still needs your WhatsApp and phone numbers whenever you have them.
