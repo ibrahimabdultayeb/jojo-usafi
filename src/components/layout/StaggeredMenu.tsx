@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { ArrowSwap } from "@/components/ui/ArrowSwap";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
@@ -34,6 +35,24 @@ interface StaggeredMenuProps {
 export function StaggeredMenu({ mobile, onSearch, open, onClose, categoryOrder, logo, restoreLanguage }: StaggeredMenuProps) {
   const { locale, t, path } = useLocale();
   const { count, openCart } = useCart();
+  // Phones/tablets: fade the bottom edge while more of the menu sits below it,
+  // so short landscape screens show the category list continues.
+  const scroller = useRef<HTMLElement>(null);
+  const [more, setMore] = useState(false);
+  useEffect(() => {
+    const nav = scroller.current;
+    if (!mobile || !open || !nav) return;
+    const measure = () => setMore(nav.scrollHeight - nav.clientHeight - nav.scrollTop > 2);
+    const observer = new ResizeObserver(measure);
+    observer.observe(nav);
+    for (const child of Array.from(nav.children)) observer.observe(child);
+    nav.addEventListener("scroll", measure, { passive: true });
+    measure();
+    return () => {
+      observer.disconnect();
+      nav.removeEventListener("scroll", measure);
+    };
+  }, [mobile, open]);
   const helpHref = useWhatsAppLink(t.support.orderHelpMessage);
 
   const { categories, brands, products } = useCatalogue();
@@ -66,7 +85,9 @@ export function StaggeredMenu({ mobile, onSearch, open, onClose, categoryOrder, 
         </button>
       </div>
 
-      <nav className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-6 py-5 sm:px-8" aria-label={t.a11y.mainNav}>
+      <nav ref={scroller} data-more={(mobile && more) || undefined}
+        style={mobile ? { scrollPaddingBottom: 56 } : undefined}
+        className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-6 py-5 sm:px-8 data-more:[mask-image:linear-gradient(to_bottom,#000_calc(100%-56px),transparent)]" aria-label={t.a11y.mainNav}>
         {mobile ? <>
           <button type="button" className="flex h-12 w-full items-center gap-3 rounded-xl border border-slate-300 bg-slate-50 px-4 text-base text-slate-700"
             onClick={() => { onClose(); onSearch(); }}>

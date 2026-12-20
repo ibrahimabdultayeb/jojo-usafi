@@ -475,6 +475,7 @@ export const sw: Dictionary = {
     all: "Ona Matokeo Yote {count}",
     chat: "Ongea Kwa WhatsApp",
     also: "Unaweza Pia Kuhitaji",
+    inCart: "{count} Kikapuni",
     dismiss: "Funga Tangazo",
     shop: "Duka",
     search: "Tafuta",
