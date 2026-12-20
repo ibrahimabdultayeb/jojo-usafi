@@ -109,7 +109,12 @@ export function PhotoZoom({ image, alt }: { image: { src: string; width: number;
   return (
     <>
       <button ref={trigger} type="button" aria-label={t.product.zoomPhoto} onClick={() => { setView({ s: 1, x: 0, y: 0 }); setOpen(true); }}
-        className="absolute inset-0 z-10 cursor-zoom-in rounded-[2rem] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand-600 lg:hidden" />
+        className="absolute inset-0 z-10 cursor-zoom-in rounded-[2rem] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand-600 lg:hidden">
+        <span className="pdp-zoom-label hidden">
+          <Icon name="search" className="size-4" />
+          {t.product.zoomPhoto}
+        </span>
+      </button>
       {open && typeof document !== "undefined" && createPortal(
         <div role="dialog" aria-modal="true" aria-label={alt} className="fixed inset-0 z-60 bg-white" style={{ touchAction: "none" }}>
           <div ref={stage} className="absolute inset-0 overflow-hidden" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
