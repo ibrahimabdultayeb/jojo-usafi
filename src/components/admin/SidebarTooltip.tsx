@@ -26,26 +26,38 @@ export function SidebarTooltip({ sidebar, rail }: {
       current = null;
       setTip(null);
     }
+    function place(el: HTMLElement) {
+      const rect = el.getBoundingClientRect();
+      visible = true;
+      setTip({
+        text: el.dataset.sidebarTip!,
+        x: root!.getBoundingClientRect().right + 10,
+        y: Math.max(28, Math.min(innerHeight - 28, rect.top + rect.height / 2)),
+      });
+    }
+    // Tabbing past a scroll edge moves the list after focusin.
+    function scroll(event: Event) {
+      const el = current;
+      if (!el?.matches(":focus-visible") || !(event.target instanceof HTMLElement)) return hide();
+      const bounds = event.target.getBoundingClientRect();
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom <= bounds.top || rect.top >= bounds.bottom) return hide();
+      place(el);
+    }
     function show(event: Event) {
       const el = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-sidebar-tip]") : null;
-      if (!el || el === current || el.matches(":popover-open")) return;
+      if (!el || el === current) return;
       const keyboard = event.type === "focusin";
       if (keyboard && !el.matches(":focus-visible")) return;
       hide();
       current = el;
       timer = window.setTimeout(() => {
         if (!el.isConnected || !el.offsetWidth) return;
-        const rect = el.getBoundingClientRect();
-        visible = true;
-        setTip({
-          text: el.dataset.sidebarTip!,
-          x: root!.getBoundingClientRect().right + 10,
-          y: Math.max(28, Math.min(innerHeight - 28, rect.top + rect.height / 2)),
-        });
+        place(el);
       }, keyboard || performance.now() < warmUntil ? 0 : 400);
     }
     function leave(event: MouseEvent) {
-      if (current && !current.contains(event.relatedTarget as Node | null)) hide();
+      if (current && !current.matches(":focus-visible") && !current.contains(event.relatedTarget as Node | null)) hide();
     }
     function escape(event: KeyboardEvent) {
       if (event.key === "Escape") hide();
@@ -55,7 +67,7 @@ export function SidebarTooltip({ sidebar, rail }: {
     root.addEventListener("focusin", show);
     root.addEventListener("focusout", hide);
     root.addEventListener("click", hide);
-    root.addEventListener("scroll", hide, true);
+    root.addEventListener("scroll", scroll, true);
     window.addEventListener("keydown", escape);
     window.addEventListener("resize", hide);
     return () => {
@@ -65,7 +77,7 @@ export function SidebarTooltip({ sidebar, rail }: {
       root.removeEventListener("focusin", show);
       root.removeEventListener("focusout", hide);
       root.removeEventListener("click", hide);
-      root.removeEventListener("scroll", hide, true);
+      root.removeEventListener("scroll", scroll, true);
       window.removeEventListener("keydown", escape);
       window.removeEventListener("resize", hide);
     };
