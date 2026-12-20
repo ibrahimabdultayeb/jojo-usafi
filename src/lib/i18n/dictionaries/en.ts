@@ -467,6 +467,7 @@ export const en = {
     all: "See All {count} Results",
     chat: "Chat On WhatsApp",
     also: "You May Also Need",
+    inCart: "{count} In Cart",
     dismiss: "Dismiss Announcement",
     shop: "Shop",
     search: "Search",

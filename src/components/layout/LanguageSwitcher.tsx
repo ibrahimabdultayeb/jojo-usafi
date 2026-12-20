@@ -81,6 +81,7 @@ export function LanguageSwitcher({
       role="group"
       aria-label={t.language.switchLabel}
       data-qa-anchor={anchor}
+      data-language-switch={fromMenu ? "menu" : "bar"}
       className={`items-center rounded-full bg-slate-100 p-1 ${className}`}
     >
       {locales.map((option) => {
@@ -95,6 +96,10 @@ export function LanguageSwitcher({
             aria-busy={changing === option}
             aria-label={localeShortName[option]}
             aria-pressed={active}
+            // Phones/tablets restyle these (mobile-navigation.css) so the chosen
+            // language looks selected while the other-language page loads.
+            data-switching={changing === option || undefined}
+            data-leaving={(changing && active) || undefined}
             className={`instant-action min-h-11 min-w-11 rounded-full px-3 text-xs font-black tracking-wide transition-colors ${
               active
                 ? "bg-white text-slate-900 shadow-sm"

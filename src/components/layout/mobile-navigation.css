@@ -331,6 +331,21 @@
     transform: translateY(0);
   }
 }
+/* Language switch in progress: the chosen language looks selected at once and keeps
+   its label; the language being left looks unselected (R2 polish, menu + language). */
+@media (width < 1024px) {
+  [data-language-switch] > button[data-switching] {
+    background: white;
+    color: #0f172a;
+    box-shadow: inset 0 0 0 2px #1d4ed8;
+  }
+  [data-language-switch] > button[data-leaving] { background: transparent; box-shadow: none; color: #475569; }
+  [data-language-switch] > button[data-switching] .pending-content[data-pending] > .pending-content-label { opacity: 1; }
+  [data-language-switch="menu"] > button[data-switching] .pending-content { display: inline-flex; gap: 8px; width: auto; }
+  [data-language-switch="menu"] > button[data-switching] .pending-content-indicator { position: static; }
+  [data-language-switch="bar"] > button[data-switching] .pending-content-indicator { display: none; }
+}
+
 @media (width < 1024px) and (prefers-reduced-motion: no-preference) {
   html:not([data-showroom-reduced]) .showroom-header-search:has(.mobile-results) {
     animation: nav-search-in 280ms cubic-bezier(.32,.72,0,1);
