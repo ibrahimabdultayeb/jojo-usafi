@@ -762,6 +762,8 @@ export const en = {
     stepContinue: "Continue",
     stepEdit: "Edit",
     chooseAreaBar: "Choose Your Area To See Delivery",
+    barToDelivery: "Continue To Delivery",
+    barToPayment: "Continue To Payment",
     rememberLabel: "Remember My Details On This Phone",
     rememberHint: "Saved only on this phone and never sent to us. Untick it and your details are forgotten.",
     forgetDetails: "Forget My Details",
@@ -862,6 +864,9 @@ export const en = {
     checkSaved: "Check Order {order}",
     forgetSaved: "Forget This Order",
     savedHint: "Saved on this phone only.",
+    needHelp: "Need Help?",
+    retryEdit: "Check Your Details",
+    retryAgain: "Try Again",
   },
 
   issue: {

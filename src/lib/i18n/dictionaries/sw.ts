@@ -774,6 +774,8 @@ export const sw: Dictionary = {
     stepContinue: "Endelea",
     stepEdit: "Badilisha",
     chooseAreaBar: "Chagua Eneo Lako Kuona Usafirishaji",
+    barToDelivery: "Endelea Kwa Usafirishaji",
+    barToPayment: "Endelea Kwa Malipo",
     rememberLabel: "Kumbuka Taarifa Zangu Kwenye Simu Hii",
     rememberHint: "Zinahifadhiwa kwenye simu hii tu na hazitumwi kwetu. Ondoa tiki nazo zitasahaulika.",
     forgetDetails: "Sahau Taarifa Zangu",
@@ -874,6 +876,9 @@ export const sw: Dictionary = {
     checkSaved: "Angalia Agizo {order}",
     forgetSaved: "Sahau Agizo Hili",
     savedHint: "Imehifadhiwa kwenye simu hii tu.",
+    needHelp: "Unahitaji Msaada?",
+    retryEdit: "Kagua Taarifa Zako",
+    retryAgain: "Jaribu Tena",
   },
 
   issue: {

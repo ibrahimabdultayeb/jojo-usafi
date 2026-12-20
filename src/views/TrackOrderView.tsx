@@ -40,6 +40,7 @@ export function TrackOrderView() {
   const phoneInvalid = !checking && state.error === t.track.invalidPhone;
   const resultRef = useRef<HTMLElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
   // Phones: remember the last order looked up, on this phone only.
   const [saved, setSaved] = useState<{ order: string; phone: string } | null>(null);
   const [autoCheck, setAutoCheck] = useState(false);
@@ -70,6 +71,11 @@ export function TrackOrderView() {
   }
   useEffect(() => {
     if (state.order) resultRef.current?.focus();
+    // Phones: a failed lookup must not sit hidden behind the dock.
+    else if (state.error && window.matchMedia("(max-width: 1023.98px)").matches) {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      errorRef.current?.scrollIntoView({ block: "nearest", behavior: reduced ? "instant" : "smooth" });
+    }
   }, [state]);
 
   const timeline: { icon: IconName; label: string; note: string }[] = [
@@ -88,11 +94,12 @@ export function TrackOrderView() {
       <Breadcrumbs label={t.a11y.breadcrumb} links={[{ href: path("/"), label: t.shop.breadcrumbHome }]} current={t.track.title} />
       <div className="mx-auto max-w-2xl">
         <header className="text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-[11px] max-lg:text-sm max-lg:tracking-wider font-bold tracking-widest text-brand-700 uppercase">
+          {/* Phones: the title already says this, so the badge only pushed the fields below the dock. */}
+          <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-[11px] max-lg:hidden font-bold tracking-widest text-brand-700 uppercase">
             <Icon name="package" className="h-3.5 w-3.5" />
             {t.track.eyebrow}
           </span>
-          <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 md:text-5xl">
+          <h1 className="mt-4 max-lg:mt-0 font-display text-3xl font-bold tracking-tight text-slate-900 md:text-5xl">
             {t.track.title}
           </h1>
           <p className="mt-3 text-sm font-medium text-slate-500 md:text-base">{t.track.subtitle}</p>
@@ -115,7 +122,7 @@ export function TrackOrderView() {
         <form
           ref={formRef}
           action={formAction}
-          className="mt-8 space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:p-7"
+          className="mt-8 max-lg:mt-5 space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:p-7"
         >
           <input type="hidden" name="locale" value={locale} />
           <div>
@@ -135,7 +142,10 @@ export function TrackOrderView() {
               aria-describedby="track-order-help"
               className={field}
             />
-            <p id="track-order-help" className="mt-1.5 text-sm font-medium text-slate-600 lg:hidden">{t.track.orderNumberHelp}</p>
+            <p id="track-order-help" className="mt-1.5 text-sm font-medium text-slate-600 lg:hidden">
+              {t.track.orderNumberHelp}{" "}
+              <HelpLink href={helpHref ?? path("/contact")} external={!!helpHref} label={t.track.needHelp} />
+            </p>
           </div>
 
           <div>
@@ -164,10 +174,29 @@ export function TrackOrderView() {
 
           {!checking && state.error && (
             <div
-              id="track-error" role="alert"
-              className="fade-in rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-900"
+              ref={errorRef}
+              className="fade-in scroll-mb-[calc(var(--bottom-bar-h,0px)+env(safe-area-inset-bottom)+16px)] rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-900"
             >
-              {state.error}
+              <p id="track-error" role="alert">{state.error}</p>
+              {/* Phones: a clear way to try again, back at the field that needs checking. */}
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 lg:hidden">
+                {state.error === t.track.unavailable ? (
+                  <button type="button" onClick={() => formRef.current?.requestSubmit()}
+                    className="inline-flex min-h-11 items-center rounded-full bg-red-900 px-5 text-base font-bold text-white">
+                    {t.track.retryAgain}
+                  </button>
+                ) : (
+                  <button type="button" onClick={() => {
+                    const target = document.getElementById(phoneInvalid ? "phone" : "order-number") as HTMLInputElement | null;
+                    target?.focus();
+                    target?.select();
+                  }}
+                    className="inline-flex min-h-11 items-center rounded-full bg-red-900 px-5 text-base font-bold text-white">
+                    {t.track.retryEdit}
+                  </button>
+                )}
+                <HelpLink href={helpHref ?? path("/contact")} external={!!helpHref} label={t.track.needHelp} tone="error" />
+              </div>
             </div>
           )}
         </form>
@@ -245,7 +274,8 @@ export function TrackOrderView() {
           </AnimatedList>
         </section>
 
-        {helpHref && <div className="mt-8 flex flex-col gap-3 rounded-3xl bg-slate-50 p-5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left max-lg:order-first">
+        {/* Phones get this help beside the order-number hint instead. */}
+        {helpHref && <div className="mt-8 flex flex-col gap-3 rounded-3xl bg-slate-50 p-5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left max-lg:hidden">
 
           <p className="text-sm font-semibold text-slate-600">{t.track.helpText}</p>
           <a
@@ -268,6 +298,14 @@ export function TrackOrderView() {
       </div>
     </div>
   );
+}
+
+/** Phones: help next to the hint or error — WhatsApp when the shop set it up, otherwise the Contact page. */
+function HelpLink({ href, external, label, tone = "hint" }: { href: string; external: boolean; label: string; tone?: "hint" | "error" }) {
+  const className = `inline-flex min-h-11 items-center font-bold underline underline-offset-2 ${tone === "error" ? "text-base text-red-900" : "text-brand-700"}`;
+  return external
+    ? <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{label}</a>
+    : <Link href={href} className={className}>{label}</Link>;
 }
 
 function TrackButton({ label, checking }: { label: string; checking: string }) {
