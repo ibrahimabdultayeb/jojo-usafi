@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { enqueue, interpolateCount, toastLimit, shouldAnimateLayout } from "./feedback";
+import { shouldDismissSheet, enqueue, interpolateCount, toastLimit, shouldAnimateLayout } from "./feedback";
 import { ADMIN_DURATION_MS } from "./tokens";
 
 it("clamps both ends, eases out and can reverse from an intermediate value", () => {
@@ -28,4 +28,11 @@ it("skips layout above 60 rows or when motion is reduced", () => {
   expect(shouldAnimateLayout(60, false)).toBe(true);
   expect(shouldAnimateLayout(61, false)).toBe(false);
   expect(shouldAnimateLayout(1, true)).toBe(false);
+});
+
+it("requires a downward swipe strictly over the speed or distance threshold", () => {
+  expect(shouldDismissSheet(30, 60, 100)).toBe(false);
+  expect(shouldDismissSheet(31, 500, 100)).toBe(true);
+  expect(shouldDismissSheet(10, 19, 100)).toBe(true);
+  expect(shouldDismissSheet(-50, 20, 100)).toBe(false);
 });

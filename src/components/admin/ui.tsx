@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { ADMIN_DURATION_MS, ADMIN_EASE, seconds } from "./motion/tokens";
+import { shouldDismissSheet } from "./motion/feedback";
 import { FeedbackContext } from "./motion/copy";
 import "./motion/feedback-motion.css";
 import { useContext, useId, useEffect, useRef, useState, type ReactNode } from "react";
@@ -88,6 +89,26 @@ const BUTTONS = {
 
 type ButtonState = "idle" | "busy" | "done" | "failed";
 
+// A save can leave the form pristine (disabled) while its button still has focus.
+function useActionGuard(disabled?: boolean, busy?: boolean, action?: () => void) {
+  const [focused, setFocused] = useState(false);
+  const blocked = !!(busy || disabled);
+  return {
+    disabled: !!disabled && !focused && !busy,
+    "aria-disabled": blocked || undefined,
+    onFocus: () => setFocused(true),
+    onBlur: () => setFocused(false),
+    onClick(event: React.MouseEvent<HTMLButtonElement>) {
+      if (blocked) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      action?.();
+    },
+  };
+}
+
 function useFeedback(state: ButtonState = "idle") {
   const [expired, setExpired] = useState(false);
   useEffect(() => {
@@ -149,8 +170,7 @@ export function Button({
   return (
     <button aria-labelledby={labelId} data-feedback={feedback}
       type={type}
-      onClick={onClick}
-      disabled={disabled || busy}
+      {...useActionGuard(disabled, busy, onClick)}
       aria-busy={busy}
       title={title}
       className={`admin-button admin-button-${variant} inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 font-display text-sm font-bold transition-colors disabled:pointer-events-none disabled:opacity-40 ${
@@ -185,8 +205,7 @@ export function PrimaryAction({
   return (
     <button aria-labelledby={labelId} data-feedback={feedback}
       type="button"
-      onClick={onClick}
-      disabled={disabled || busy}
+      {...useActionGuard(disabled, busy, onClick)}
       aria-busy={busy}
       className="admin-primary-action flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 px-5 font-display text-base font-bold text-white shadow-sm transition-colors hover:bg-brand-700 disabled:pointer-events-none disabled:opacity-40"
     >
@@ -250,9 +269,8 @@ export function Toggle({
       type="button"
       role="switch"
       aria-checked={checked}
-      disabled={disabled || busy}
+      {...useActionGuard(disabled, busy, () => onChange(!checked))}
       aria-busy={busy}
-      onClick={() => onChange(!checked)}
       className="flex min-h-14 w-full items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-4 text-left transition-colors hover:bg-slate-50 disabled:opacity-40"
     >
       <span className="min-w-0">
@@ -273,7 +291,7 @@ export function Toggle({
 /* ------------------------------------------------------------ overlays */
 
 /**
- * Bottom sheet on phones, centred dialog from `sm` up. Sits on z-60, the modal
+ * Bottom sheet on phones, centred dialog from 820px up. Sits on z-60, the modal
  * layer of the floating-layer contract in `globals.css`.
  */
 /** Keep a conditionally mounted form alive just long enough to finish its exit. */
@@ -308,18 +326,17 @@ export function Sheet({
   const [hasOpened, setHasOpened] = useState(open);
   useEffect(() => { if (open) setHasOpened(true); }, [open]);
   const dialog = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ id: number; start: number } | null>(null);
+  const drag = useRef<{ id: number; start: number; time: number } | null>(null);
   const [offset, setOffset] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
+
   function release(dismiss: boolean) {
     drag.current = null;
     setDragging(false);
-    setOffset(0);
-    if (dismiss && !busy) { setDismissed(true); onClose(); }
+    if (!dismiss || busy) setOffset(0);
+    if (dismiss && !busy) { onClose(); }
   }
   useEffect(() => {
-    if (open) setDismissed(false);
     if (!busy && present) return;
     drag.current = null;
     setDragging(false);
@@ -333,8 +350,8 @@ export function Sheet({
   useEffect(() => {
     if (!present) return;
     // Disabling a focused submit button otherwise sends focus to the document.
-    if (busy) dialog.current?.focus({ preventScroll: true });
-    else if (wasBusy.current) focusedControl.current?.focus({ preventScroll: true });
+    if (busy && !dialog.current?.contains(document.activeElement)) dialog.current?.focus({ preventScroll: true });
+    else if (!busy && wasBusy.current && document.activeElement === dialog.current) focusedControl.current?.focus({ preventScroll: true });
     wasBusy.current = busy;
   }, [busy, present]);
   useEffect(() => {
@@ -364,7 +381,7 @@ export function Sheet({
   if ((!present && !(keepMounted && hasOpened)) || typeof document === "undefined") return null;
 
   return createPortal(
-    <div data-state={open ? "open" : "closing"} style={!present ? { display: "none" } : undefined} inert={!present || undefined} className="admin-workspace admin-dialog-overlay fixed inset-0 z-60 flex items-end justify-center sm:items-center">
+    <div data-state={open ? "open" : "closing"} style={!present ? { display: "none" } : undefined} inert={!present || undefined} className="admin-workspace admin-dialog-overlay fixed inset-0 z-60 flex items-end justify-center min-[820px]:items-center">
       <button
         type="button"
         aria-label="Close"
@@ -376,20 +393,20 @@ export function Sheet({
       <div
         ref={dialog}
         data-dragging={dragging || undefined}
-        style={{ translate: !open && dismissed ? "0 100%" : offset ? "0 " + offset + "px" : undefined }}
+        style={{ translate: offset && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "0 " + offset + "px" : undefined }}
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label={title}
         aria-busy={busy || undefined}
         onFocusCapture={event => { if (event.target !== event.currentTarget) focusedControl.current = event.target as HTMLElement; }}
-        className="admin-dialog relative max-h-[90svh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:max-w-[520px] sm:rounded-3xl sm:pb-5"
+        className="admin-dialog relative max-h-[90svh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl min-[820px]:max-w-[520px] min-[820px]:rounded-3xl min-[820px]:pb-5"
       >
         <div aria-hidden="true" className="admin-sheet-grip"
           onPointerDown={event => {
             if (busy || !open || !event.isPrimary || event.button !== 0) return;
             event.currentTarget.setPointerCapture(event.pointerId);
-            drag.current = { id: event.pointerId, start: event.clientY };
+            drag.current = { id: event.pointerId, start: event.clientY, time: event.timeStamp };
             setDragging(true);
           }}
           onPointerMove={event => {
@@ -398,7 +415,8 @@ export function Sheet({
           onPointerUp={event => {
             if (drag.current?.id !== event.pointerId) return;
             const distance = event.clientY - drag.current.start;
-            release(distance >= Math.min(96, (dialog.current?.offsetHeight ?? 0) / 3));
+            const elapsed = Math.max(1, event.timeStamp - drag.current.time);
+            release(shouldDismissSheet(distance, elapsed, dialog.current?.offsetHeight ?? 0));
           }}
           onLostPointerCapture={() => { if (drag.current) release(false); }}
           onPointerCancel={() => release(false)}/>
@@ -414,7 +432,12 @@ export function Sheet({
             <Icon name="close" className="h-5 w-5" />
           </button>
         </div>
-        <fieldset disabled={busy} className="min-w-0">{children}</fieldset>
+        <fieldset aria-disabled={busy || undefined} className="min-w-0"
+          onClickCapture={busy ? event => { event.preventDefault(); event.stopPropagation(); } : undefined}
+          onKeyDownCapture={busy ? event => {
+            if (event.key !== "Tab" && event.key !== "Escape") { event.preventDefault(); event.stopPropagation(); }
+          } : undefined}
+          onSubmitCapture={busy ? event => event.preventDefault() : undefined}>{children}</fieldset>
         {error && <div className="mt-4"><AdminNotice>{error}</AdminNotice></div>}
       </div>
     </div>, document.body

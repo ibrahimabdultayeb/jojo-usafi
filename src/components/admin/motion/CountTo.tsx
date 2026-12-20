@@ -22,7 +22,8 @@ export function CountTo({ value, money, format = money ? headline : number }: {
     const el = output.current;
     if (!el) return;
     const from = current.current;
-    if (reduced || from === value || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const bounds = el.getBoundingClientRect();
+    if (document.hidden || bounds.bottom <= 0 || bounds.top >= innerHeight || reduced || from === value || matchMedia("(prefers-reduced-motion: reduce)").matches) {
       current.current = value;
       el.textContent = formatter.current(value);
       return;

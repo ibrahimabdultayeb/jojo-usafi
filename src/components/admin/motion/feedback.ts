@@ -25,3 +25,7 @@ export function enqueue(queue: Toast[], item: Toast) {
   if (transient < 0) return item.error ? [...queue, item] : queue;
   return [...queue.filter((_, i) => i !== transient), item];
 }
+
+export function shouldDismissSheet(distance: number, elapsed: number, height: number) {
+  return distance > height * 0.3 || distance / elapsed > 0.5;
+}
