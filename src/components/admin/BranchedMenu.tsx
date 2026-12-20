@@ -14,14 +14,15 @@ export function adminPathActive(path: string, href: string) {
   return href === "/admin" ? path === href : path === href || path.startsWith(`${href}/`);
 }
 
-const ROW = 44, GAP = 8, PAD = 6, TRUNK = 12, RADIUS = 9, INDENT = 34;
-const rowY = (index: number) => PAD + index * (ROW + GAP) + ROW / 2;
-const branch = (index: number) => `M ${TRUNK} ${rowY(index) - RADIUS} A ${RADIUS} ${RADIUS} 0 0 0 ${TRUNK + RADIUS} ${rowY(index)} H ${INDENT - 5}`;
-const reach = (index: number) => `M ${TRUNK} 0 V ${rowY(index) - RADIUS} A ${RADIUS} ${RADIUS} 0 0 0 ${TRUNK + RADIUS} ${rowY(index)} H ${INDENT - 5}`;
-
-export function BranchedMenu({ sections, pathname, onNavigate }: {
-  sections: BranchSection[]; pathname: string; onNavigate?: () => void;
+export function BranchedMenu({ sections, pathname, onNavigate, compact = false, sw = false }: {
+  sections: BranchSection[]; compact?: boolean; sw?: boolean; pathname: string; onNavigate?: () => void;
 }) {
+  // The Sheet retains the original tree geometry.
+  const [ROW, GAP, PAD, TRUNK, RADIUS, INDENT] = compact ? [38, 2, 4, 8, 7, 26] : [44, 8, 6, 12, 9, 34];
+  const rowY = (index: number) => PAD + index * (ROW + GAP) + ROW / 2;
+  const branch = (index: number) => `M ${TRUNK} ${rowY(index) - RADIUS} A ${RADIUS} ${RADIUS} 0 0 0 ${TRUNK + RADIUS} ${rowY(index)} H ${INDENT - 5}`;
+  const reach = (index: number) => `M ${TRUNK} 0 V ${rowY(index) - RADIUS} A ${RADIUS} ${RADIUS} 0 0 0 ${TRUNK + RADIUS} ${rowY(index)} H ${INDENT - 5}`;
+
   const [folded, setFolded] = useState<string[]>([]);
   const [hovered, setHovered] = useState<string | null>(null);
   const id = useId();
@@ -67,7 +68,7 @@ export function BranchedMenu({ sections, pathname, onNavigate }: {
         </button>
         <div id={bodyId}>
           <Collapse open={open}>
-            <div className="admin-branch-tree" style={{ height, gap: GAP }} onMouseLeave={() => setHovered(null)}>
+            <div className="admin-branch-tree" style={{ height, gap: GAP, paddingBlock: PAD }} onMouseLeave={() => setHovered(null)}>
               <svg className="admin-branch-lines" width={INDENT} height={height} aria-hidden="true">
                 <path className="admin-branch-base" d={`M ${TRUNK} 0 V ${rowY(section.items.length - 1) - RADIUS}`} />
                 {section.items.map((item, k) => {
@@ -78,7 +79,7 @@ export function BranchedMenu({ sections, pathname, onNavigate }: {
                   </g>;
                 })}
               </svg>
-              {section.items.map(item => <Link key={item.href} href={item.href} className="admin-branch-item"
+              {section.items.map(item => <Link key={item.href} href={sw ? item.href + "?lang=sw" : item.href} style={{ height: ROW, marginLeft: INDENT }} className="admin-branch-item"
                 aria-current={adminPathActive(pathname, item.href) ? "page" : undefined} tabIndex={open ? 0 : -1}
                 onMouseEnter={() => setHovered(item.href)} onFocus={() => setHovered(item.href)} onBlur={() => setHovered(null)} onClick={onNavigate}>
                 <Icon name={item.icon} /><span>{item.label}</span>
