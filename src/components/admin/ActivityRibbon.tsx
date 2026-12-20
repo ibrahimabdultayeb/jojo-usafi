@@ -2,8 +2,8 @@
 
 // Adapted from React Bits ActivityRibbon (see THIRD_PARTY_NOTICES.md).
 import { formatTsh } from "@/lib/admin/format";
-import { useId, useState } from "react";
-import { useFirstRange } from "./overview/DashboardMotion";
+import { useId, useMemo, useState } from "react";
+import { SeriesPath } from "./overview/SeriesPath";
 import { trace } from "./overview/ribbon";
 import { DailyRibbon, type DailyRibbonProps } from "./overview/DailyRibbon";
 import styles from "./overview/overview.module.css";
@@ -22,16 +22,16 @@ export function ActivityRibbon(props: SparklineProps | DailyRibbonProps) {
 
 function Sparkline({ values, dates, label, money, missing }: SparklineProps) {
   const id = useId();
-  const enter = useFirstRange();
   const [cursor, setCursor] = useState<number | null>(null);
   const [focused, setFocused] = useState(false);
-  const { stroke, area, zero, y } = trace(values);
+  const curve = useMemo(() => trace(values), [values]);
+  const { zero, y } = curve;
   const last = values.length - 1;
   const i = Math.min(cursor ?? last, last);
   const value = values[i];
   const text = dates[i] + " · " + (value == null ? missing : money ? formatTsh(value) : value.toLocaleString("en-TZ"));
   const show = cursor !== null || focused;
-  return <div className={styles.ribbon} data-money={money} data-enter={enter}
+  return <div className={styles.ribbon} data-money={money}
     onPointerMove={event => {
       const box = event.currentTarget.getBoundingClientRect();
       setCursor(Math.max(0, Math.round((event.clientX - box.left) / box.width * last)));
@@ -42,8 +42,8 @@ function Sparkline({ values, dates, label, money, missing }: SparklineProps) {
         <stop offset="100%" stopColor="currentColor" stopOpacity=".015"/>
       </linearGradient></defs>
       <path d={`M0 ${zero}H1000`} vectorEffect="non-scaling-stroke" stroke="var(--admin-edge)" strokeDasharray="3 4"/>
-      <path d={area} fill={`url(#${id})`}/>
-      <path d={stroke} stroke="currentColor" strokeWidth="2" strokeLinecap="round"
+      <SeriesPath area curve={curve} fill={`url(#${id})`}/>
+      <SeriesPath curve={curve} stroke="currentColor" strokeWidth="2" strokeLinecap="round"
         vectorEffect="non-scaling-stroke" fill="none"/>
     </svg>
     {show && <><span className={styles.readout} aria-hidden="true">{text}</span>

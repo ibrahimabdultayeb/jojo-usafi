@@ -1,6 +1,10 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import GlideSelect from "@/components/ui/GlideSelect";
+import { Collapse } from "../motion/Collapse";
+import { glideEvents } from "./DashboardMotion";
+import { GlideIndicator } from "../motion/GlideIndicator";
+import { useOptimistic, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { journeyHref } from "@/lib/admin/journey";
 import type { AnalyticsFilters } from "@/lib/admin/analytics";
@@ -18,22 +22,25 @@ export function RangePicker({ range, locale, filters, period, labels: t }: {
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const [choice, choose] = useOptimistic(range.preset);
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
-  const mobile = useRef<HTMLSelectElement>(null);
+  const mobile = useRef<HTMLDivElement>(null);
 
   function close() {
     setEditing(false);
     setError(false);
-    (trigger.current?.offsetWidth ? trigger : mobile).current?.focus();
+    (trigger.current?.offsetWidth ? trigger.current : mobile.current?.querySelector("button"))?.focus();
   }
 
   function navigate(changes: Partial<OverviewRange>) {
     if (editing) close();
     const next = { ...range, ...changes };
-    if (filters) window.location.assign(journeyHref(next,locale,filters));
-    else startTransition(() => router.push(overviewHref(next,locale), { scroll: false }));
+    startTransition(() => {
+      choose(next.preset);
+      router.push(filters ? journeyHref(next, locale, filters) : overviewHref(next, locale), { scroll: false });
+    });
   }
 
   function select(preset: OverviewRange["preset"]) {
@@ -47,25 +54,26 @@ export function RangePicker({ range, locale, filters, period, labels: t }: {
   return <div className={styles.controls} aria-busy={pending} onKeyDown={event => {
     if (event.key === "Escape" && editing) close();
   }}>
-    <div role="group" aria-label={t.label} className={styles.presets}>
+    <div role="group" aria-label={t.label} {...glideEvents} className={styles.presets}>
+      <GlideIndicator active={choice} selector='[aria-pressed="true"]'/>
       {([...presets, "custom"] as const).map(preset =>
         <button type="button" key={preset} aria-disabled={pending}
           ref={preset === "custom" ? trigger : undefined}
-          aria-pressed={range.preset === preset}
+          aria-pressed={choice === preset}
           aria-expanded={preset === "custom" ? editing : undefined}
           onClick={() => select(preset)}>
           {t[preset]}{preset === "custom" && <Icon name="chevronDown" width={14} height={14}/>}
         </button>)}
     </div>
-    <div className={styles.compactRange}>
-      <select ref={mobile} aria-label={t.label} aria-disabled={pending} value={editing ? "custom" : range.preset}
-        onChange={e => select(e.target.value as OverviewRange["preset"])}>
-        {([...presets, "custom"] as const).map(p => <option key={p} value={p}>{t[p]}</option>)}
-      </select>
+    <div className={styles.compactRange} ref={mobile}>
+      <GlideSelect animateOptions ariaLabel={t.label} name="preset" className={styles.rangeSelect}
+        value={editing ? "custom" : choice}
+        options={([...presets, "custom"] as const).map(p => ({ value: p, label: t[p] }))}
+        onChange={value => select(value as OverviewRange["preset"])}/>
       {range.preset === "custom" && !editing &&
         <button type="button" onClick={() => select("custom")}>{t.from} {period}</button>}
     </div>
-    {editing && <form className={styles.custom} onSubmit={event => {
+    <Collapse open={editing} className={styles.rangeFold}><form key={editing ? period : "closed"} className={styles.custom} onSubmit={event => {
       event.preventDefault();
       const data = new FormData(event.currentTarget);
       const start = String(data.get("from"));
@@ -80,7 +88,7 @@ export function RangePicker({ range, locale, filters, period, labels: t }: {
       <button type="submit">{t.apply}</button>
       <button type="button" onClick={close}>{t.cancel}</button>
       {error && <p role="alert">{t.reversed}</p>}
-    </form>}
+    </form></Collapse>
     {range.invalid && <p role="status">{t.invalid}</p>}
     <button className={styles.compare} type="button" role="switch" aria-checked={range.compare}
       aria-disabled={pending} onClick={() => !pending && navigate({ compare: !range.compare })}>
