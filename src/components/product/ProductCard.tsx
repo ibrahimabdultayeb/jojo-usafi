@@ -19,6 +19,26 @@ const badgeStyles: Record<string, string> = {
   bulk: "bg-white text-slate-700 ring-1 ring-slate-300 shadow-sm",
 };
 
+// The current master stores the entire name in family. Only split known
+// product types so unfamiliar names and multi-word scents stay intact.
+const familyPrefix = /^(Multipurpose Detergent|Dishwashing (?:Liquid|Paste)|Floor Disinfectant|Toilet Cleaner|Liquid Laundry Detergent|Fabric Softener|Bleach|Handwash|Shower Gel|Hair Shampoo|Hand Sanitizer|Scouring Powder)\s+(.+)$/i;
+
+function cardTitle(product: Product, name: string) {
+  const parts = product.variant.trim()
+    ? [name, product.family.trim(), product.variant.trim()]
+    : name.match(familyPrefix);
+  if (!parts) return name;
+  // Keep desktop shaping identical to the original continuous text run.
+  return (
+    <>
+      <span className="tile-full-name">{name}</span>
+      <span className="tile-split-name">
+        <span className="tile-family">{parts[1]}</span>{" "}{parts[2]}
+      </span>
+    </>
+  );
+}
+
 interface ProductCardProps {
   product: Product;
   locale: Locale;
@@ -83,7 +103,7 @@ export function ProductCard({ product, locale, priority = false }: ProductCardPr
         <h3 className="mb-2 max-lg:[overflow-wrap:anywhere] line-clamp-3 font-display sm:line-clamp-2 text-base leading-tight font-bold text-slate-900 lg:text-lg">
           <Link href={href} className="product-card-title-link transition-colors hover:text-brand-700">
             <span className="absolute inset-0 z-0" aria-hidden />
-            {name}
+            {cardTitle(product, name)}
           </Link>
         </h3>
 
