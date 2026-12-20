@@ -63,6 +63,9 @@ From the code (the screen-by-screen walk-through will add evidence and scores):
 - **The problem:** this project's Vault puts the *live* Supabase address into every terminal.
 - **What workers must do:** before building, confirm the address is the local one (`127.0.0.1:54321`), and switch to the local one if not.
 - **How it's covered:** every admin task includes this check, and the two busy workers who might write data were interrupted and told.
+- **What actually reached production:** only anonymous visit-tracking rows in `web_events` (no orders, no personal data). That table gets emptied before launch.
+- **Standard step from now on:** every worker runs `. ./scripts/dev/Use-LocalSupabase.ps1` first. It must print `http://127.0.0.1:54321`.
+- **Secrets leak (2026-12-20):** a Lead test command printed the hosted Supabase secret key and the personal access token into the terminal. The owner has been asked to replace both (steps given in chat).
 
 ## 3. Motion rules for the admin
 These are drafted now and will be confirmed against the walk-through:

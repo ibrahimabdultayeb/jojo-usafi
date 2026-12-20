@@ -81,6 +81,11 @@ Review: docs/qa/MOB-UX-R1-REVIEW/REPORT.md (74 screenshots, P1/P2/P3 list, mobil
 
 Each R2 build must show zero new laptop differences against main. R2-P0 owns the comparison against the `2abeebc` baseline.
 
+**Before launch (added 2026-12-20):**
+- Empty live `public.web_events`. Workers' test browsing on builds connected to the live database added anonymous test visits there.
+- Replace the hosted Supabase secret key and the personal access token. Both were printed in the terminal by a Lead test command.
+- Every worker must run `. ./scripts/dev/Use-LocalSupabase.ps1` before building.
+
 **All six merged.** Combined checks pass: tsc, eslint, i18n (899 keys), 1,033 tests, production build. **LIVE:** `dpl_GmRGBL2Yh4t1sPE7fgi7SRaNcTe3`, commit `2d2186a`, released 2026-12-20. Smoke check passed: Home, Shop, SW Home and SW Shop all 200 with the dock; Cart, Checkout and Contact 200 (Cart and Checkout use their own bottom bars); Track Order 200; admin sign-in 200; unknown pages give a proper 404 in EN and SW; unknown admin pages redirect to sign-in.
 
 **Earlier fixes from MOB-VERIFY**
