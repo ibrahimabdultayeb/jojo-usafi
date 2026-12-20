@@ -25,6 +25,8 @@ export function CountTo({ value, money, format = money ? headline : number }: {
     const instant = document.hidden || reduced || from === value ||
       matchMedia("(prefers-reduced-motion: reduce)").matches;
     const bounds = instant ? null : el.getBoundingClientRect();
+    // Reading innerHeight between text writes can force layout on mobile.
+    const inView = bounds && bounds.bottom > 0 && bounds.top < innerHeight;
     const start = performance.now();
     let cancelled = false;
     let frame: number | undefined;
@@ -38,7 +40,7 @@ export function CountTo({ value, money, format = money ? headline : number }: {
     // text. A microtask still starts the tween before the browser paints.
     queueMicrotask(() => {
       if (cancelled) return;
-      if (bounds && bounds.bottom > 0 && bounds.top < innerHeight) {
+      if (inView) {
         draw(start);
       } else {
         current.current = value;
