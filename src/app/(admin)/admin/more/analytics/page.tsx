@@ -6,7 +6,7 @@ import Link from "@/components/ui/LoadingLink";
 import { AdminPage } from "@/components/admin/AdminShell";
 import { fill } from "@/lib/i18n";
 import { Badge, Card, SectionTitle } from "@/components/admin/ui";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 
 import { can } from "@/lib/admin/permissions";
 import { currentStaff } from "@/lib/admin/authorize";
@@ -52,7 +52,7 @@ export default async function AdminReportsPage() {
   return (
     <AdminPage
       title={r.title}
-      action={<NextLink className="admin-back" href={journeyPath}>{t.title} →</NextLink>}
+      action={<NextLink className="admin-back" href={journeyPath}>{t.title} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></NextLink>}
       subtitle={r.subtitle}
       back={back}
     >
@@ -186,7 +186,7 @@ export default async function AdminReportsPage() {
                         {row.sku} · {r.lifecycle[row.lifecycle as keyof typeof r.lifecycle] ?? row.lifecycle}
                       </span>
                     </span>
-                    <Icon name="chevronRight" className="h-4 w-4 shrink-0 text-slate-300" />
+                    <AdminIcon name="chevronRight" className="shrink-0 text-slate-300" size={16} />
                   </Link>
                 </li>
               ))}
@@ -220,7 +220,7 @@ export default async function AdminReportsPage() {
       )}
 
       <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
-        <Icon name="shield" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+        <AdminIcon name="security" className="mt-0.5 shrink-0 text-slate-400" size={16} />
         {r.privacy}
       </p>
     </AdminPage>

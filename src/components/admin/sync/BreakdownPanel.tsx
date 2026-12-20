@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import type { Breakdown, ColumnSummary } from "@/lib/sheets/breakdown";
 import styles from "./breakdown.module.css";
 
@@ -27,7 +28,7 @@ function Column({ column, sw }: { column: ColumnSummary; sw: boolean }) {
           <li key={example.sku}>
             <strong>{example.sku}</strong>
             <span><span className="sr-only">{sw ? "Awali" : "Before"} </span>{cell(example.before, header, sw)}</span>
-            <span aria-hidden>→</span>
+            <span><AdminIcon name="arrowRight" size={16} /></span>
             <span><span className="sr-only">{sw ? "Sasa" : "After"} </span>{cell(example.after, header, sw)}</span>
           </li>
         ))}

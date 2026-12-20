@@ -1,3 +1,4 @@
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { Figure } from "./Figures";
 import { Suspense, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
@@ -73,7 +74,7 @@ export function KpiCard({ summary, ...props }: ChartProps & { summary: Dashboard
     action={range.compare && available && !noCosts &&
       <DeltaChip href={`/admin/orders?by=${by[metric]}&from=${range.previousStart}&to=${range.previousEnd}`}
         value={value} previous={previous} money={money} t={t}/>}>
-    {noCosts ? <Link className={styles.costLink} href="/admin/products?filter=missing-cost">{t.addCosts} →</Link>
+    {noCosts ? <Link className={styles.costLink} href="/admin/products?filter=missing-cost">{t.addCosts} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></Link>
       : available ? <>
         <Link prefetch={false} className={styles.amount} href={href} title={exact} aria-label={t[metric] + " · " + exact}>
           {money && <small>TSh</small>}

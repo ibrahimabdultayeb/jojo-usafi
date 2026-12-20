@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { useId, useState, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import type { DashboardSeller, Ranking } from "@/lib/admin/dashboard";
@@ -78,7 +79,7 @@ export function SellerList({ rankings, trends, dates, range, period, t, money, r
             </div>
             {points && dates.length > 1 && <ActivityRibbon values={points} dates={dates}
               label={t.daily + " · " + row.sku} money={false} missing="—"/>}
-            <Link prefetch={false} href={orders}>{t.details} →</Link>
+            <Link prefetch={false} href={orders}>{t.details} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></Link>
           </div></Collapse>
         </>;
       }}

@@ -1,3 +1,4 @@
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import NextLink from "next/link";
 import { Figure } from "./overview/Figures";
 import { formatPeriod } from "@/lib/admin/format";
@@ -77,7 +78,7 @@ async function LiveBands({ role, locale, range, summary: request, trends, traffi
     <section aria-labelledby="dashboard-now">
       <div className={styles.heading}>
         <h2 id="dashboard-now">{t.now}</h2>
-        <Link href="/admin/orders">{t.allOrders} →</Link>
+        <Link href="/admin/orders">{t.allOrders} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></Link>
       </div>
       {actions ? <>
         <div className={styles.strip}>
@@ -89,7 +90,7 @@ async function LiveBands({ role, locale, range, summary: request, trends, traffi
     <section aria-labelledby="dashboard-performance">
       <div className={styles.heading}>
         <h2 id="dashboard-performance">{web.glance}</h2>
-        <NextLink prefetch={false} href={journeyHref(range, locale)}>{web.title} →</NextLink>
+        <NextLink prefetch={false} href={journeyHref(range, locale)}>{web.title} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></NextLink>
         <p>{label(range.start, range.end)}
           {range.compare && <span> {t.versus} {label(range.previousStart, range.previousEnd)}</span>}
         </p>
@@ -107,7 +108,7 @@ async function LiveBands({ role, locale, range, summary: request, trends, traffi
       <Suspense fallback={null}><OverviewDefinitions {...{range, locale, traffic}}/></Suspense>
       {empty && <p className={styles.note}>
         {finance && summary.current.revenue_collected === 0
-          ? <>{t.noSales} <Link href="/admin/inventory">{t.stock} →</Link></> : t.noOrders}
+          ? <>{t.noSales} <Link href="/admin/inventory">{t.stock} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></Link></> : t.noOrders}
       </p>}
     </section>
   </>;

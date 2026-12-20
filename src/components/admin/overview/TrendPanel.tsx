@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import { Figure } from "./Figures";
@@ -85,7 +86,7 @@ export function TrendPanel({ periodLabel, current, previous, compare, locale, co
       previous={previous && prior ? { dates: previous.dates, values: prior.values } : undefined}
       copy={copy} locale={locale} missing={missing}/>
     {compare && !prior && <p className={styles.hint} role="status">{copy.unavailable} <a href={retry}>{retryLabel}</a></p>}
-    {total === null ? <Link className={styles.hint} href="/admin/products?filter=missing-cost">{costs} →</Link>
+    {total === null ? <Link className={styles.hint} href="/admin/products?filter=missing-cost">{costs} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></Link>
       : best === null ? <p className={styles.hint}>{copy.quiet}</p>
       : metric === "profit" && <p className={styles.hint}>{copy.covered}</p>}
   </DashboardCard>;

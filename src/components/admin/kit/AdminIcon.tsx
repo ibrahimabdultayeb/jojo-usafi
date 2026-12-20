@@ -48,6 +48,7 @@ import PanelLeftCloseIcon from "@hugeicons/core-free-icons/PanelLeftCloseIcon";
 import PanelLeftOpenIcon from "@hugeicons/core-free-icons/PanelLeftOpenIcon";
 import PencilEdit02Icon from "@hugeicons/core-free-icons/PencilEdit02Icon";
 import Refresh03Icon from "@hugeicons/core-free-icons/Refresh03Icon";
+import Remove02Icon from "@hugeicons/core-free-icons/Remove02Icon";
 import RotateCcwIcon from "@hugeicons/core-free-icons/RotateCcwIcon";
 import Search01Icon from "@hugeicons/core-free-icons/Search01Icon";
 import SecurityCheckIcon from "@hugeicons/core-free-icons/SecurityCheckIcon";
@@ -130,6 +131,7 @@ export const adminGlyphs = {
   trash: Delete02Icon,
   edit: PencilEdit02Icon,
   check: Tick02Icon,
+  mixed: Remove02Icon,
   success: CheckmarkBadge01Icon,
   error: AlertCircleIcon,
   pending: Clock01Icon,

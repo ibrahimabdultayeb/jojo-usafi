@@ -14,7 +14,7 @@ import { useToolbarCopy } from "../toolbar/useAdminList";
 import { AdminNotice } from "../AdminState";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Field, PrimaryAction, Sheet, useSheetPresence, inputClass } from "@/components/admin/ui";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { formatTsh } from "@/lib/admin/format";
 import { can, type Role } from "@/lib/admin/permissions";
 import {
@@ -260,10 +260,10 @@ export function OrderActions({
         <div className="admin-stack">
           {sidebar}
           {(mayAmend || mayCancel || mayFailDelivery) && <section className="admin-card p-4"><p className="admin-eyebrow">{t.otherActions}</p><div className="flex flex-col gap-2">
-            {stage === "new" && can(role,"orders.advance") && <Button className="order-retry-awaiting" state={workingKey !== "awaiting" ? "idle" : pending ? "busy" : error ? "failed" : "idle"} variant="quiet" icon="clock" disabled={pending} onClick={()=>run(()=>advanceOrderAction(order.id,"awaiting_confirmation"), fresh => fresh.stage === "awaiting_confirmation", "awaiting")}>{t.awaitConfirmation}</Button>}
-            {mayAmend && <Button variant="quiet" icon="pencil" disabled={pending} onClick={()=>{setError(null);setAmendOpen(true);}}>{t.amend}</Button>}
-            {mayCancel && can(role,"orders.cancel") && <Button variant="danger" icon="close" disabled={pending} onClick={()=>{setError(null);setCancelOpen(true);}}>{t.cancel}</Button>}
-            {mayFailDelivery && can(role,"orders.cancel") && <Button variant="danger" icon="truck" disabled={pending} onClick={()=>{setError(null);setFailedOpen(true);}}>{t.failed}</Button>}
+            {stage === "new" && can(role,"orders.advance") && <Button className="order-retry-awaiting" state={workingKey !== "awaiting" ? "idle" : pending ? "busy" : error ? "failed" : "idle"} variant="quiet" icon="toConfirm" disabled={pending} onClick={()=>run(()=>advanceOrderAction(order.id,"awaiting_confirmation"), fresh => fresh.stage === "awaiting_confirmation", "awaiting")}>{t.awaitConfirmation}</Button>}
+            {mayAmend && <Button variant="quiet" icon="edit" disabled={pending} onClick={()=>{setError(null);setAmendOpen(true);}}>{t.amend}</Button>}
+            {mayCancel && can(role,"orders.cancel") && <Button variant="danger" icon="cancelled" disabled={pending} onClick={()=>{setError(null);setCancelOpen(true);}}>{t.cancel}</Button>}
+            {mayFailDelivery && can(role,"orders.cancel") && <Button variant="danger" icon="deliveryFailed" disabled={pending} onClick={()=>{setError(null);setFailedOpen(true);}}>{t.failed}</Button>}
           </div></section>}
         </div>
       </div>
@@ -367,7 +367,7 @@ function CancelSheet({
             }`}
           >
             {reasonLabel(option, CANCELLATION_REASONS, t.cancelReasons)}
-            {reason === option && <Icon name="check" className="h-4 w-4 text-brand-600" />}
+            {reason === option && <AdminIcon name="check" className="text-brand-600" size={16} />}
           </button>
         ))}
       </div>
@@ -440,7 +440,7 @@ function DeliveryFailedSheet({
             }`}
           >
             {reasonLabel(option, DELIVERY_FAILURE_REASONS, t.failureReasons)}
-            {reason === option && <Icon name="check" className="h-4 w-4 text-brand-600" />}
+            {reason === option && <AdminIcon name="check" className="text-brand-600" size={16} />}
           </button>
         ))}
       </div>
@@ -578,7 +578,7 @@ function PaymentSheet({
       </div>
 
       <p className="mt-3 flex items-start gap-2 text-xs font-medium text-slate-500">
-        <Icon name="shield" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+        <AdminIcon name="info" size={16} className="mt-0.5 shrink-0 text-slate-400" />
         {t.completeWarning}
       </p>
       <Appear show={!!error} className="mt-4"><AdminNotice>{error}</AdminNotice></Appear>

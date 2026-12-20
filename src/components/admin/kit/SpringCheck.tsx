@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, type ReactNode } from "react";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import styles from "./forms.module.css";
 
 export interface SpringCheckProps {
@@ -41,8 +41,8 @@ export function SpringCheck({
       />
       <span className={styles.row}>
         <span className={styles.box} aria-hidden="true">
-          <Icon name="check" className={styles.tick} />
-          <Icon name="minus" className={styles.dash} />
+          <AdminIcon name="check" size={16} className={styles.tick} />
+          <AdminIcon name="mixed" size={16} className={styles.dash} />
         </span>
         <span>
           <span id={id} className={styles.label}>{label}</span>
