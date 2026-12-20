@@ -44,7 +44,7 @@ export function CatalogueWorkspace({ products, mode }: { products: AdminCatalogu
   });
   const result = paginate(rows, list.page);
   return <>
-    <AdminToolbar list={list} label={t.product}/>
+    <AdminToolbar segmentedSort list={list} label={t.product}/>
     <div className="inventory-results"><p className="admin-result-count" role="status"><CountTo value={rows.length} format={String}/> {fill(c.countOf, { total: products.length })}</p>{!media && <span>{c.units}</span>}</div>
     {!rows.length ? <Appear show from="none" className="admin-list-empty"><CatalogueEmpty mode={mode} filtered={products.length > 0} clear={clearFilters}/></Appear> :
       <div role="group" aria-label={media ? c.groupPhotos : c.groupInventory} className="contents">
