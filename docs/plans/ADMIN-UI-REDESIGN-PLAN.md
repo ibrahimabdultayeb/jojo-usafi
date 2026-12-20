@@ -109,12 +109,14 @@ Each worker has its own copy of the project. I check its files and merge them be
 
 **Wave 2 - shared building blocks (started early, in separate files from the sidebar)**
 - **Survey: done and merged.**
-- **Kit A (Design Critic), running:**
-  - style tokens
-  - number counter and number card
-  - status mark and chip
-  - switch
-  - a hidden `/admin/kit` showcase page where you can see every piece
+- **Kit A (Design Critic): done and merged** ([report](../qa/ADMIN-UI-KIT-A/REPORT.md)).
+  - Style tokens.
+  - Rolling numbers.
+  - Number cards with one fixed layout, so there are no empty middles and long Swahili labels wrap.
+  - Status icons and chips.
+  - Springy switches.
+  - A hidden `/admin/kit` page that shows them all.
+- **Mockups for your approval (Design Critic), running:** Overview, Orders, an order, Products and Store Settings, drawn with the kit at desktop, wide-screen and phone sizes. You approve the look before workers build the real pages.
 - **Kit B (Accessibility & Performance), running:** hold-to-confirm button, undo button, and the new look for "Saved"/error messages.
 - **Kit C (Frontend), running:** radio choices, checkboxes, the number scrubber, one shared page header, and page widths: wide for Overview and lists, narrower for forms.
 - **No collisions:** each kit worker stays in its own files, and I add the licence credits centrally.
