@@ -69,7 +69,7 @@ export function CostUpload({ products, locale }: { products: CostProduct[]; loca
   }
 
   if (!products.length) return <p role="status">{t.empty}</p>;
-  return <section lang={locale} className="space-y-5">
+  return <section lang={locale} className="relative space-y-5">
     <Card className="flex flex-wrap items-center justify-between gap-4 p-5">
       <label className="min-w-0 flex-1 basis-80 font-bold">{t.file}
         <span className="mt-1 block text-sm font-medium text-(--admin-muted)">{t.format}</span>
@@ -79,59 +79,59 @@ export function CostUpload({ products, locale }: { products: CostProduct[]; loca
       </label>
       <Button variant="secondary" onClick={download} disabled={busy}>{t.download}</Button>
     </Card>
-    <Appear show={reading} from="none"><p role="status">{t.loading}</p></Appear>
+    <Appear show={reading} from="none" className={styles.reading}><p role="status">{t.loading}</p></Appear>
     <Appear show={!!problem} from="none"><p role="alert" className="text-(--admin-bad)">{problem}</p></Appear>
     <Collapse open={rows.length > 0} className={styles.preview}>
       {rows.length > 0 && <Card>
-      <div className="flex flex-wrap items-center justify-between gap-3 p-5">
-        <div role="status">
-          <h2 className="font-display text-lg font-bold">{results ? t.results : t.preview}</h2>
-          <div className="mt-2 flex flex-wrap gap-4 text-sm font-semibold tabular-nums">
-            <span className="text-(--admin-good)">{results ? t.saved : t.ready} <CountTo key={results ? "saved" : "ready"} value={results ? saved : valid.length} /></span>
-            <span>{t.skip} <CountTo value={rows.length - valid.length} /></span>
-            <span className="text-(--admin-warn)">{t.issue} <CountTo value={issues} /></span>
+        <div className="flex flex-wrap items-center justify-between gap-3 p-5">
+          <div role="status">
+            <h2 className="font-display text-lg font-bold">{results ? t.results : t.preview}</h2>
+            <div className="mt-2 flex flex-wrap gap-4 text-sm font-semibold tabular-nums">
+              <span className="text-(--admin-good)">{results ? t.saved : t.ready} <CountTo key={results ? "saved" : "ready"} value={results ? saved : valid.length} /></span>
+              <span>{t.skip} <CountTo value={rows.length - valid.length} /></span>
+              <span className="text-(--admin-warn)">{t.issue} <CountTo value={issues} /></span>
+            </div>
           </div>
+          <Button variant={results ? "secondary" : "primary"} busy={busy} disabled={!results && !valid.length}
+            state={!results ? "idle" : complete ? "done" : "failed"}
+            onClick={results ? () => window.location.reload() : apply}>
+            {results ? t.retry : fill(t.apply, { count: valid.length })}
+          </Button>
         </div>
-        <Button variant={results ? "secondary" : "primary"} busy={busy} disabled={!results && !valid.length}
-          state={!results ? "idle" : complete ? "done" : "failed"}
-          onClick={results ? () => window.location.reload() : apply}>
-          {results ? t.retry : fill(t.apply, { count: valid.length })}
-        </Button>
-      </div>
-      <div className="max-h-[60vh] overflow-auto" tabIndex={0} role="region" aria-label={t.preview}>
-        <table className="w-full text-left text-sm tabular-nums max-md:block">
-          <thead className="sticky top-0 max-md:sr-only bg-(--admin-raised) text-(--admin-secondary)">
-            <tr>{columns.map(label =>
-              <th key={label} className="px-4 py-3 whitespace-nowrap">{label}</th>)}</tr>
-          </thead>
-          <AnimatedList as="tbody" className="max-md:block" items={rows} getKey={row => row.line}
-            rowClassName={() => "border-t border-(--admin-line) align-top max-md:block max-md:py-3"}>
-            {row => {
-            const status = results?.get(row.line) ?? row.status;
-            const delta = row.current !== null && row.cost !== null ? row.cost - row.current : null;
-            const tone = status === "saved" || status === "ready" ? "text-(--admin-good)"
-              : status === "unchanged" ? "text-(--admin-muted)" : "text-(--admin-warn)";
-            const cells = [
-              row.line, row.sku || "\u2014",
-              row.current === null ? row.status === "unknown" ? "\u2014" : t.notSet : formatTsh(row.current),
-              row.cost === null ? row.input || "\u2014" : formatTsh(row.cost),
-              delta === null ? "\u2014" : (delta > 0 ? "+" : "") + formatTsh(delta),
-              row.note, status === "invalid" ? t.invalidRow : t[status],
-            ];
-            return cells.map((value, index) => {
-                const Cell = index === 1 ? "th" : "td";
-                const style = index === 6 ? "min-w-36 font-semibold " + tone
-                  : index === 5 ? "md:max-w-64 whitespace-pre-wrap" : "md:min-w-16";
-                return <Cell key={columns[index]} scope={index === 1 ? "row" : undefined}
-                  className={"px-4 py-1 wrap-anywhere max-md:flex max-md:justify-between max-md:gap-4 md:py-3 " + style}>
-                  <span aria-hidden className="shrink-0 text-(--admin-muted) md:hidden">{columns[index]}</span>
-                  <span className="max-md:text-right">{value || (value === 0 ? 0 : "\u2014")}</span>
-                </Cell>;
-              });
-            }}
-          </AnimatedList>
-        </table>
-      </div>
+        <div className="max-h-[60vh] overflow-auto" tabIndex={0} role="region" aria-label={t.preview}>
+          <table className="w-full text-left text-sm tabular-nums max-md:block">
+            <thead className="sticky top-0 max-md:sr-only bg-(--admin-raised) text-(--admin-secondary)">
+              <tr>{columns.map(label =>
+                <th key={label} className="px-4 py-3 whitespace-nowrap">{label}</th>)}</tr>
+            </thead>
+            <AnimatedList as="tbody" className="max-md:block" items={rows} getKey={row => row.line}
+              rowClassName={() => "border-t border-(--admin-line) align-top max-md:block max-md:py-3"}>
+              {row => {
+                const status = results?.get(row.line) ?? row.status;
+                const delta = row.current !== null && row.cost !== null ? row.cost - row.current : null;
+                const tone = status === "saved" || status === "ready" ? "text-(--admin-good)"
+                  : status === "unchanged" ? "text-(--admin-muted)" : "text-(--admin-warn)";
+                const cells = [
+                  row.line, row.sku || "\u2014",
+                  row.current === null ? row.status === "unknown" ? "\u2014" : t.notSet : formatTsh(row.current),
+                  row.cost === null ? row.input || "\u2014" : formatTsh(row.cost),
+                  delta === null ? "\u2014" : (delta > 0 ? "+" : "") + formatTsh(delta),
+                  row.note, status === "invalid" ? t.invalidRow : t[status],
+                ];
+                return cells.map((value, index) => {
+                  const Cell = index === 1 ? "th" : "td";
+                  const style = index === 6 ? "min-w-36 font-semibold " + tone
+                    : index === 5 ? "md:max-w-64 whitespace-pre-wrap" : "md:min-w-16";
+                  return <Cell key={columns[index]} scope={index === 1 ? "row" : undefined}
+                    className={"px-4 py-1 wrap-anywhere max-md:flex max-md:justify-between max-md:gap-4 md:py-3 " + style}>
+                    <span aria-hidden className="shrink-0 text-(--admin-muted) md:hidden">{columns[index]}</span>
+                    <span key={index === 6 ? status : index} className={index === 6 ? styles.cellState : "max-md:text-right"}>{value || (value === 0 ? 0 : "\u2014")}</span>
+                  </Cell>;
+                });
+              }}
+            </AnimatedList>
+          </table>
+        </div>
       </Card>}
     </Collapse>
   </section>;

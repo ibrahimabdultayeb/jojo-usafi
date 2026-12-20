@@ -20,14 +20,17 @@ export function EditorCard({ id, title, sub, children }: { id?: string; title: s
 }
 
 /** Label above the input, helper text underneath. One look for every field. */
-export function EditorField({ label, hint, bad, children }: { label: string; hint?: string; bad?: boolean; children: ReactNode }) {
+export function EditorField({ label, hint, error, children }: { label: string; hint?: string; error?: string; children: ReactNode }) {
   return (
     <label className={styles.field}>
       <span className={styles.label}>{label}</span>
       {children}
-      {hint && <span className={bad ? styles.hintBad : styles.hint}>
-        {bad ? <Appear show from="none">{hint}</Appear> : hint}
-      </span>}
+      {hint && <div className={styles.hintSlot}>
+        <span className={styles.hint} aria-hidden={!!error}>{hint}</span>
+        <Appear show={!!error} className={styles.hintBad} from="none">
+          <span role="alert">{error}</span>
+        </Appear>
+      </div>}
     </label>
   );
 }
@@ -53,9 +56,9 @@ export function EditorSwitch({ label, hint, checked, onChange, disabled, busy }:
       </span>
 
       <span className={`${styles.switchTrack} ${checked ? styles.switchOn : ""}`}>
-          <span className={styles.switchThumb} />
-          {busy && <span className={styles.switchBusy}><Spinner /></span>}
-        </span>
+        <span className={styles.switchThumb} />
+        {busy && <span className={styles.switchBusy}><Spinner /></span>}
+      </span>
     </button>
   );
 }

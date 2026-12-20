@@ -66,6 +66,7 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
   const { toast } = useAdminToast();
   const dismiss = useRef<(() => void) | null>(null);
   const retry = useRef(saveEveryday);
+  const failedField = useRef<HTMLInputElement | null>(null);
   const amount = useRef<HTMLInputElement>(null);
   const dirty = price !== String(product.price) ||
     offerPrice !== (product.offerPrice ? String(product.offerPrice) : "");
@@ -83,6 +84,12 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
     dismiss.current?.();
     dismiss.current = message ? toast({ message, error: true, retry: again }) : null;
   }
+
+  useEffect(() => {
+    if (!pending && save === "failed" && workingKey === "save" && document.activeElement === document.body) {
+      failedField.current?.focus({ preventScroll: true });
+    }
+  }, [pending, save, workingKey]);
 
   const [stockOpen, setStockOpen] = useState(editStock && !!receive);
   useEffect(() => { if (stockOpen) amount.current?.focus({ preventScroll: true }); }, [stockOpen]);
@@ -103,7 +110,7 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
    */
   function run(operation: () => Promise<ActionResult>, onDone?: () => void, key = "stock", again?: () => void) {
     if (inFlight.current) return;
-    const trigger = document.activeElement;
+    const trigger = key === "save" ? failedField.current : document.activeElement;
     const repeat = again && (() => {
       if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true });
       again();
@@ -140,6 +147,7 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
    * not, which is exactly the half-applied state the operator cannot see.
    */
   function saveEveryday(overrides: Partial<ProductPatch> = {}) {
+    if (inFlight.current) return;
     if (offerInvalid) {
       setSave("failed");
       setProblem(t.offerInvalid);
@@ -232,12 +240,9 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
           ) : (
             <span className={styles.muted}>{t.notLive}</span>
           )}
-          <div className={styles.statusSlot}>
-            <SaveState state={save} />
-          </div>
+          <SaveState state={save} />
         </div>
       </header>
-
 
       {/* 2 — The four primary cards */}
       <div className={styles.grid}>
@@ -253,21 +258,27 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
                 <span className={styles.moneyPrefix}>{t.moneyPrefix}</span>
                 <input
                   value={price}
-                  onChange={(e) => { setSave("idle"); setPrice(e.target.value); }}
-                  onBlur={() => price !== String(product.price) && saveEveryday()}
+                  onChange={(e) => { setProblem(null); setSave("idle"); setPrice(e.target.value); }}
+                  onBlur={event => {
+                    failedField.current = event.currentTarget;
+                    if (price !== String(product.price)) saveEveryday();
+                  }}
                   disabled={!editPricing || pending}
                   inputMode="numeric"
                   className={`${inputClass} ${styles.moneyInput}`}
                 />
               </div>
             </EditorField>
-            <EditorField label={t.offerPrice} hint={offerInvalid ? t.offerInvalid : t.offerHint} bad={offerInvalid}>
+            <EditorField label={t.offerPrice} hint={t.offerHint} error={offerInvalid ? t.offerInvalid : undefined}>
               <div className={styles.money}>
                 <span className={styles.moneyPrefix}>{t.moneyPrefix}</span>
                 <input
                   value={offerPrice}
-                  onChange={(e) => { setSave("idle"); setOfferPrice(e.target.value); }}
-                  onBlur={() => offerPrice !== (product.offerPrice ? String(product.offerPrice) : "") && saveEveryday()}
+                  onChange={(e) => { setProblem(null); setSave("idle"); setOfferPrice(e.target.value); }}
+                  onBlur={event => {
+                    failedField.current = event.currentTarget;
+                    if (offerPrice !== (product.offerPrice ? String(product.offerPrice) : "")) saveEveryday();
+                  }}
                   disabled={!editPricing || pending}
                   inputMode="numeric"
                   placeholder="—"
@@ -311,8 +322,8 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
             <div className={styles.panel}>
               <EditorField
                 label={stockMode === "add" ? t.receiveAmount : t.countAmount}
-                bad={stockAmount !== "" && !stockEntry.ok}
-                hint={stockAmount !== "" && !stockEntry.ok ? stockEntry.reason : stockMode === "add" ? t.receiveAmountHint : t.countAmountHint}
+                error={stockAmount !== "" && !stockEntry.ok ? stockEntry.reason : undefined}
+                hint={stockMode === "add" ? t.receiveAmountHint : t.countAmountHint}
               >
                 <input
                   ref={amount}

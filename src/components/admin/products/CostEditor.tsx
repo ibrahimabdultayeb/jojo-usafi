@@ -74,14 +74,14 @@ export function CostEditor({ sku, selling, history, locale, embedded = false }: 
       </form>
       <div role="status" className="mt-2 text-sm text-(--admin-secondary)">
         <Appear show from="none" key={result ?? (!input ? "hint" : cost === null ? "invalid" : "estimate")}>
-        {result ? t[result] : !input ? t.hint : cost === null ? t.invalid :
-          cost === current ? t.unchanged : t.estimate + " " + margin(cost)}
+          {result ? t[result] : !input ? t.hint : cost === null ? t.invalid :
+            cost === current ? t.unchanged : t.estimate + " " + margin(cost)}
         </Appear>
       </div>
   </>;
   const log = <>
       {!history.length && <p className="mt-2 text-sm text-(--admin-muted)">{t.none}</p>}
-      <AnimatedList as="ul" items={history} getKey={entry => entry.at} className="divide-y divide-(--admin-line)"
+      <AnimatedList as="ul" items={history} getKey={entry => entry.at + ":" + entry.cost} className="divide-y divide-(--admin-line)"
         rowClassName={() => "grid grid-cols-2 gap-1 py-3 text-sm sm:grid-cols-3"}>
         {entry => <>
           <time dateTime={entry.at} className="text-(--admin-secondary)">{new Date(entry.at).toLocaleString(

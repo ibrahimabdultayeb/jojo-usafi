@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Collapse } from "../motion/Collapse";
+import { MAX_BYTES } from "@/lib/admin/media";
 import { useAdminToast } from "../motion/Toast";
 import { ADMIN_DURATION_MS, ADMIN_EASE, seconds } from "../motion/tokens";
 import { useEffect, useRef, useState, useTransition } from "react";
@@ -53,6 +55,7 @@ export function ProductPhoto({
   const { toast } = useAdminToast();
   const reduced = useReducedMotion();
   const [preview, setPreview] = useState<string>();
+  const previousImage = useRef(image?.src);
   const upload = useRef<HTMLButtonElement>(null);
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
   const router = useRouter();
@@ -78,7 +81,7 @@ export function ProductPhoto({
       inFlight.current = false;
       setResult(outcome);
       toast({ message: outcome.message, error: !outcome.ok });
-      setPreview(undefined);
+      if (!outcome.ok || key === "remove") setPreview(undefined);
       if (outcome.ok) {
         if (key === "remove") upload.current?.focus({ preventScroll: true });
         router.refresh();
@@ -92,7 +95,8 @@ export function ProductPhoto({
     // refusal would otherwise fire no change event at all.
     event.target.value = "";
     if (!file) return;
-    if (/^image\/(png|jpeg|webp)$/.test(file.type) && file.size <= 8 * 1024 * 1024) {
+    previousImage.current = image?.src;
+    if (/^image\/(png|jpeg|webp)$/.test(file.type) && file.size <= MAX_BYTES) {
       setPreview(URL.createObjectURL(file));
     }
     const form = new FormData();
@@ -100,7 +104,7 @@ export function ProductPhoto({
     run(() => uploadProductImageAction(sku, form));
   }
 
-  const source = preview ?? image?.src;
+  const source = image?.src;
   const feedback = result ? result.ok ? "done" : "failed" : "idle";
   return (
     <EditorCard id="photo" title={t.photoTitle}>
@@ -111,31 +115,43 @@ export function ProductPhoto({
               initial={{ opacity: 0 }} animate={{ opacity: 1 }}
               transition={{ duration: seconds(reduced ? ADMIN_DURATION_MS.quick : ADMIN_DURATION_MS.base), ease: ADMIN_EASE.out }}
               exit={{ opacity: 0, transition: { duration: seconds(reduced ? ADMIN_DURATION_MS.quick : ADMIN_DURATION_MS.exit) } }}>
-              {source ? <Image src={source} alt={name} fill sizes="112px" className="object-contain" />
+              {source ? <Image src={source} alt={name} fill sizes="112px" className="object-contain"
+                onLoad={() => { if (source !== previousImage.current) setPreview(undefined); }}
+                onError={() => setPreview(undefined)} />
                 : <span className={styles.photoEmpty}><Icon name="package" className="h-7 w-7" /></span>}
             </motion.span>
+          </AnimatePresence>
+          <AnimatePresence>
+            {preview && <motion.span key={preview} className={styles.localPreview} aria-hidden="true"
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              transition={{ duration: seconds(reduced ? ADMIN_DURATION_MS.quick : ADMIN_DURATION_MS.base), ease: ADMIN_EASE.out }}>
+              <Image src={preview} alt="" fill unoptimized className="object-contain" />
+            </motion.span>}
           </AnimatePresence>
           {pending && workingKey === "upload" && <span className={styles.progress} role="progressbar"
             aria-label={locale === "sw" ? "Inapakia Picha" : "Uploading Photo"} />}
         </span>
         <div className={styles.photoText}>
-          {image ? (
-            <>
-              <p className={styles.photoState}>{isPublic ? t.photoLive : t.photoNotLive}</p>
-              <p className={styles.hint}>{isPublic ? t.photoLiveHint : reason}</p>
-            </>
-          ) : (
-            <>
-              <p className={`${styles.photoState} ${styles.photoStateWarn}`}>{t.photoMissing}</p>
-              <p className={styles.hint}>{t.photoMissingHint}</p>
-            </>
-          )}
+          <div>
+            <Collapse open={!!image}>
+              <div className={styles.photoText}>
+                <p className={styles.photoState}>{isPublic ? t.photoLive : t.photoNotLive}</p>
+                <p className={styles.hint}>{isPublic ? t.photoLiveHint : reason}</p>
+              </div>
+            </Collapse>
+            <Collapse open={!image}>
+              <div className={styles.photoText}>
+                <p className={`${styles.photoState} ${styles.photoStateWarn}`}>{t.photoMissing}</p>
+                <p className={styles.hint}>{t.photoMissingHint}</p>
+              </div>
+            </Collapse>
+          </div>
           <p className={styles.hint}>{t.photoRules}</p>
         </div>
       </div>
 
       {mayEdit ? (
-        <div className={styles.actions}>
+        <div className={styles.photoActions}>
           <input
             ref={chooser}
             type="file"
@@ -148,11 +164,11 @@ export function ProductPhoto({
           <Button ref={upload} state={workingKey === "upload" ? feedback : "idle"} busy={pending && workingKey === "upload"} variant="accent" icon="plus" disabled={pending} onClick={() => chooser.current?.click()}>
             <span className={styles.photoLabel} key={image ? "replace" : "add"}>{image ? t.photoReplace : t.photoAdd}</span>
           </Button>
-          {image && (
-            <Button state={workingKey === "remove" ? feedback : "idle"} busy={pending && workingKey === "remove"} variant="danger" icon="trash" disabled={pending} onClick={() => run(() => removeProductImageAction(sku), "remove")}>
+          <Collapse open={!!image}>
+            <Button state={workingKey === "remove" ? feedback : "idle"} busy={pending && workingKey === "remove"} variant="danger" icon="trash" disabled={pending || !image} onClick={() => run(() => removeProductImageAction(sku), "remove")}>
               {t.photoRemove}
             </Button>
-          )}
+          </Collapse>
         </div>
       ) : (
         <p className={styles.hint}>{t.photoOwnerOnly}</p>
