@@ -70,12 +70,12 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
         <Link
           href={category ? `${shop}?category=${category.slug}` : shop}
           aria-label={fill(t.product.backTo, { category: category ? categoryLabel(category, locale) : t.shop.breadcrumbShop })}
-          className="-ml-2 mb-1 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-base font-bold text-slate-700 sm:hidden"
+          className="pdp-back -ml-2 mb-1 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-base font-bold text-slate-700 sm:hidden"
         >
           <Icon name="chevronRight" className="size-4 shrink-0 rotate-180" />
           {category ? categoryLabel(category, locale) : t.shop.breadcrumbShop}
         </Link>
-        <div className="max-sm:hidden">
+        <div className="pdp-trail max-sm:hidden">
         <nav
           aria-label={t.a11y.breadcrumb}
           className="storefront-breadcrumbs"
@@ -217,7 +217,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
                 </fieldset>
               )}
 
-              <div className="mt-5">
+              <div className="pdp-actions mt-5">
                 <AddToCartButton key={product.sku} product={product} />
               </div>
             </section>
