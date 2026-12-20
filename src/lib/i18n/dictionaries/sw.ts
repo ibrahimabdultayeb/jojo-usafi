@@ -692,6 +692,7 @@ export const sw: Dictionary = {
     startShopping: "Anza Kununua",
     continueShopping: "Endelea Kununua",
     subtotal: "Jumla Ndogo",
+    deliveryShort: "Ada Ya Usafirishaji Wakati Wa Malipo",
     deliveryNote:
       "Gharama ya usafirishaji inahesabiwa unapokamilisha agizo, kulingana na eneo lako Dar es Salaam.",
     checkout: "Kamilisha Agizo",

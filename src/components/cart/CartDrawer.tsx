@@ -1,5 +1,6 @@
 "use client";
 
+import "./cart-drawer.css";
 import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/catalogue/types";
 
@@ -199,7 +200,7 @@ export function CartDrawer() {
         )}
 
         {items.length > 0 && (
-          <div data-drawer-item className="shrink-0 space-y-3 border-t border-slate-100 bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
+          <div data-drawer-item className="cart-drawer-summary shrink-0 space-y-3 border-t border-slate-100 bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
             <div className="flex items-baseline justify-between">
               <span className="font-display text-base font-bold text-slate-900">
                 {t.cart.subtotal}
@@ -210,7 +211,8 @@ export function CartDrawer() {
             </div>
             <p className="flex items-start gap-2 rounded-2xl bg-slate-50 p-3 text-xs leading-relaxed font-semibold text-slate-500">
               <Icon name="truck" className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
-              {t.cart.deliveryNote}
+              <span className="delivery-full">{t.cart.deliveryNote}</span>
+              <span className="delivery-short hidden text-slate-700">{t.cart.deliveryShort}</span>
             </p>
             <Link
               href={path("/checkout")}
