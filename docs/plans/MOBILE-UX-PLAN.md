@@ -62,7 +62,7 @@ Review: docs/qa/MOB-UX-R1-REVIEW/REPORT.md (74 screenshots, P1/P2/P3 list, mobil
 | HOME-A | P1-9 category chips + trust row in the first screen; P2: larger slide dots | QA | **merged**. Worker's own estimate 9.0 (hero + Shop By Need), 28/28 touch checks, laptop 0 px difference. Report: `docs/qa/MOB-UX-R1-HOME-A/REPORT.md` |
 | R1-RATE | Independent re-rating with the same rubric + integration checks + laptop parity vs `2abeebc` | Backend | **rating now**. Report: `docs/qa/MOB-UX-R1-RATE/REPORT.md` |
 
-**All six merged.** Combined checks pass: tsc, eslint, i18n (899 keys), 1,033 tests, production build. Released to production; see the release line below.
+**All six merged.** Combined checks pass: tsc, eslint, i18n (899 keys), 1,033 tests, production build. **LIVE:** `dpl_GmRGBL2Yh4t1sPE7fgi7SRaNcTe3`, commit `2d2186a`, released 2026-12-20. Smoke check passed: Home, Shop, SW Home and SW Shop all 200 with the dock; Cart, Checkout and Contact 200 (Cart and Checkout use their own bottom bars); Track Order 200; admin sign-in 200; unknown pages give a proper 404 in EN and SW; unknown admin pages redirect to sign-in.
 
 **Earlier fixes from MOB-VERIFY**
 - Shop By Need gap on short phones with the cart open: **merged** (`d1d2a286`). The smallest gap is now 22.75 px (it was −1.25 px), all 160 phone cases are clean, and laptop screens are unchanged. Report: `docs/qa/MOB-HOME-A/REPORT.md`.
