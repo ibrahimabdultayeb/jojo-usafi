@@ -83,7 +83,8 @@ export function ForgotPasswordForm({ problem }: { problem?: string }) {
             />
           </div>
 
-          <AuthSubmit label="Email me a link" pending={pending} hold={state.sent}
+          {/* The ✓ stays only while the form leaves for "check your email"; back again, it says Email Me A Link. */}
+          <AuthSubmit label="Email me a link" pending={pending} hold={sentView}
             result={state.sent ? "done" : state.error ? "failed" : null} resultKey={state} />
         </form>
       </Appear>
