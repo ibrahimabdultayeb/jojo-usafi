@@ -16,6 +16,11 @@ function toggles(overrides: Partial<WebsiteContent> = {}) {
     react: React,
     "next/navigation": { useRouter: () => ({ refresh: () => {} }) },
     "../AdminState": { AdminNotice: Container },
+    // Motion pieces render their children (or nothing) here; motion is covered by the G2 strips.
+    "../motion/Appear": { Appear: Container },
+    "../motion/Toast": { useAdminToast: () => ({ toast: () => () => {}, copy: {} }) },
+    "../settings/motion-parts": { NoticeSlot: () => null, Flash: Container,
+      useFlash: () => [new Set(), () => {}], useG2Copy: () => ({ draftSaved: "Draft Saved" }) },
     "@/components/ui/Icon": { Icon: () => null },
     "@/lib/admin/permissions": { can: () => true },
     "@/lib/admin/website-actions": {

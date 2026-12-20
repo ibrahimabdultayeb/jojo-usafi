@@ -1,6 +1,8 @@
 "use client";
 
-import { AdminNotice } from "../AdminState";
+import { Appear } from "../motion/Appear";
+import { useAdminToast } from "../motion/Toast";
+import { Flash, NoticeSlot, useFlash, useG2Copy } from "../settings/motion-parts";
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Card, Field, SaveState, SectionTitle, Sheet, Toggle, inputClass } from "@/components/admin/ui";
@@ -132,8 +134,13 @@ export function WebsiteSettings({
   const [editedBy, setEditedBy] = useState<string | null>(draft?.editedBy ?? null);
   const [save, setSave] = useState<"idle" | "saving" | "saved" | "failed">("idle");
   const [problem, setProblem] = useState<string | null>(null);
-  const [success, setSuccess] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<"publish" | "discard" | null>(null);
+  const { toast } = useAdminToast();
+  const copy = useG2Copy();
+  // The Publish… / Discard draft… trigger shows ✓ once its confirmed action lands;
+  // the confirm button inside the sheet shows ✕ if the server refuses.
+  const [outcome, setOutcome] = useState<{ action: "publish" | "discard"; state: "done" | "failed" } | null>(null);
+  const [flashed, flash] = useFlash();
 
   const mayEdit = can(role, "website.manage");
 
@@ -151,12 +158,15 @@ export function WebsiteSettings({
     inFlight.current = true;
     setSave("saving");
     setProblem(null);
-    setSuccess(null);
     startTransition(async () => {
       let result;
-      try { result = await saveWebsiteDraftAction(next, version.current); } catch {
+      const failed = (message: string) => {
         setSave("failed");
-        setProblem("Could not save the draft. Check your connection and try again.");
+        setProblem(message);
+        toast({ message, error: true, retry: () => submit(next) });
+      };
+      try { result = await saveWebsiteDraftAction(next, version.current); } catch {
+        failed("Could not save the draft. Check your connection and try again.");
         return;
       } finally { inFlight.current = false; }
       if (result.ok) {
@@ -164,11 +174,11 @@ export function WebsiteSettings({
         setSaved(next);
         setHasDraft(true);
         setSave("saved");
+        toast({ message: copy.draftSaved });
         router.refresh();
         window.setTimeout(() => setSave("idle"), 3000);
       } else {
-        setSave("failed");
-        setProblem(result.message);
+        failed(result.message);
       }
     });
   }
@@ -178,6 +188,7 @@ export function WebsiteSettings({
     if (!action || inFlight.current) return;
     inFlight.current = true;
     setProblem(null);
+    setOutcome(null);
     startTransition(async () => {
       let result;
       try {
@@ -186,18 +197,29 @@ export function WebsiteSettings({
           : await discardWebsiteDraftAction(version.current);
       } catch {
         setProblem("That did not go through. Check your connection and try again.");
+        setOutcome({ action, state: "failed" });
         return;
       } finally { inFlight.current = false; }
       setConfirm(null);
-      if (!result.ok) { setProblem(result.message); return; }
+      if (!result.ok) { setProblem(result.message); setOutcome({ action, state: "failed" }); return; }
       version.current = null;
       setHasDraft(false);
       setEditedBy(null);
-      if (action === "publish") { setLive(edit); setSaved(edit); } else { setEdit(live); setSaved(live); }
-      setSuccess(result.message);
+      if (action === "publish") { setLive(edit); setSaved(edit); } else {
+        // Every field the discard puts back glows briefly, so it is clear what changed.
+        flash((Object.keys(live) as (keyof WebsiteContent)[]).filter(key => live[key] !== edit[key]));
+        setEdit(live); setSaved(live);
+      }
+      setOutcome({ action, state: "done" });
+      toast({ message: result.message });
       router.refresh();
     });
   }
+  const triggerState = (action: "publish" | "discard") =>
+    outcome?.action === action && outcome.state === "done" ? "done" : "idle";
+  const confirmState = (action: "publish" | "discard") =>
+    outcome?.action === action && outcome.state === "failed" ? "failed" : "idle";
+  const glows = (...keys: (keyof WebsiteContent)[]) => keys.some(key => flashed.has(key));
 
   const previewBlocked = pending || unsaved;
   const previewLink = (lang: "en" | "sw", label: string) => (
@@ -207,7 +229,7 @@ export function WebsiteSettings({
       rel="noreferrer"
       aria-disabled={previewBlocked || undefined}
       onClick={(event) => { if (previewBlocked) event.preventDefault(); }}
-      className="admin-link-button"
+      className="admin-link-button g2-preview"
       style={previewBlocked ? { opacity: 0.4, pointerEvents: "none" } : undefined}
     >
       <Icon name="arrowUpRight" />{label}
@@ -216,17 +238,14 @@ export function WebsiteSettings({
 
   return (
     <>
-      {problem && (
-        <div className="mb-4"><AdminNotice>{problem}</AdminNotice></div>
-      )}
-      {success && (
-        <p role="status" className="mb-4 rounded-xl bg-lime-50 p-3 text-sm font-semibold text-lime-800">{success}</p>
-      )}
+      <NoticeSlot message={problem} gap="pb-4"/>
 
       <SectionTitle>Publishing</SectionTitle>
       <Card className="mb-5 space-y-3 p-4">
         <div className="flex flex-wrap items-center gap-2">
-          {unpublished ? <Badge tone="warn">Unpublished changes</Badge> : <Badge tone="good">Live — no unpublished changes</Badge>}
+          {/* Keyed by state, so draft ↔ live cross-fades instead of swapping. */}
+          {unpublished ? <Badge key="draft" className="g2-fade" tone="warn">Unpublished changes</Badge>
+            : <Badge key="live" className="g2-fade" tone="good">Live — no unpublished changes</Badge>}
           {unpublished && editedBy && <span className="text-xs font-medium text-slate-500">Last edited by {editedBy}</span>}
         </div>
         <p className="text-sm font-medium text-slate-600">
@@ -238,18 +257,20 @@ export function WebsiteSettings({
           <div className="flex flex-wrap gap-2">
             {previewLink("en", "Preview in English")}
             {previewLink("sw", "Preview in Kiswahili")}
-            <Button variant="accent" icon="check" disabled={!hasDraft || unsaved || pending} onClick={() => setConfirm("publish")}>Publish…</Button>
-            <Button variant="secondary" disabled={!hasDraft || pending} onClick={() => setConfirm("discard")}>Discard draft…</Button>
+            <Button variant="accent" icon="check" disabled={!hasDraft || unsaved || pending} state={triggerState("publish")}
+              onClick={() => { setOutcome(null); setConfirm("publish"); }}>Publish…</Button>
+            <Button variant="secondary" disabled={!hasDraft || pending} state={triggerState("discard")}
+              onClick={() => { setOutcome(null); setConfirm("discard"); }}>Discard draft…</Button>
           </div>
         )}
-        {mayEdit && previewBlocked && (
+        <Appear show={mayEdit && previewBlocked} from="top">
           <p className="text-xs font-medium text-slate-500">Saving your last change — Preview works as soon as it is saved.</p>
-        )}
+        </Appear>
       </Card>
 
       <SectionTitle action={<SaveState state={save} />}>The strip above the header</SectionTitle>
       <Card className="mb-5 space-y-4 p-4">
-        <Toggle busy={pending}
+        <Flash on={glows("showAnnouncement")}><Toggle busy={pending}
           label="Show the strip"
           hint={edit.showAnnouncement ? "Customers see it above the header once published." : "Hidden."}
           checked={edit.showAnnouncement}
@@ -258,8 +279,8 @@ export function WebsiteSettings({
             set("showAnnouncement", value);
             submit({ ...edit, showAnnouncement: value });
           }}
-        />
-        <Pair
+        /></Flash>
+        <Flash on={glows("announcementEn", "announcementSw")}><Pair
           disabled={!mayEdit || pending}
           onSave={() => submit()}
           label="Announcement"
@@ -268,12 +289,12 @@ export function WebsiteSettings({
           sw={edit.announcementSw}
           onEn={(value) => set("announcementEn", value)}
           onSw={(value) => set("announcementSw", value)}
-        />
+        /></Flash>
       </Card>
 
       <SectionTitle>The top of the homepage</SectionTitle>
       <Card className="mb-5 space-y-4 p-4">
-        <Pair
+        <Flash on={glows("heroHeadingEn", "heroHeadingSw")}><Pair
           disabled={!mayEdit || pending}
           onSave={() => submit()}
           label="Headline"
@@ -281,8 +302,8 @@ export function WebsiteSettings({
           sw={edit.heroHeadingSw}
           onEn={(value) => set("heroHeadingEn", value)}
           onSw={(value) => set("heroHeadingSw", value)}
-        />
-        <Pair
+        /></Flash>
+        <Flash on={glows("heroSubEn", "heroSubSw")}><Pair
           disabled={!mayEdit || pending}
           onSave={() => submit()}
           label="Supporting line"
@@ -291,8 +312,8 @@ export function WebsiteSettings({
           sw={edit.heroSubSw}
           onEn={(value) => set("heroSubEn", value)}
           onSw={(value) => set("heroSubSw", value)}
-        />
-        <Pair
+        /></Flash>
+        <Flash on={glows("heroCtaLabelEn", "heroCtaLabelSw")}><Pair
           disabled={!mayEdit || pending}
           onSave={() => submit()}
           label="Button words"
@@ -300,8 +321,8 @@ export function WebsiteSettings({
           sw={edit.heroCtaLabelSw}
           onEn={(value) => set("heroCtaLabelEn", value)}
           onSw={(value) => set("heroCtaLabelSw", value)}
-        />
-        <Field label="Where the button goes" hint="A page on this website, like /shop.">
+        /></Flash>
+        <Flash on={glows("heroCtaHref")}><Field label="Where the button goes" hint="A page on this website, like /shop.">
           <input
             value={edit.heroCtaHref ?? ""}
             onChange={(event) => set("heroCtaHref", event.target.value)}
@@ -310,12 +331,12 @@ export function WebsiteSettings({
             className={inputClass}
             placeholder="/shop"
           />
-        </Field>
+        </Field></Flash>
       </Card>
 
       <SectionTitle>Promotion band</SectionTitle>
       <Card className="mb-5 space-y-4 p-4">
-        <Toggle busy={pending}
+        <Flash on={glows("promoBannerVisible")}><Toggle busy={pending}
           label="Show the promotion band"
           hint={
             !edit.promoBannerVisible
@@ -330,8 +351,8 @@ export function WebsiteSettings({
             set("promoBannerVisible", value);
             submit({ ...edit, promoBannerVisible: value });
           }}
-        />
-        <Pair
+        /></Flash>
+        <Flash on={glows("promoBannerEn", "promoBannerSw")}><Pair
           disabled={!mayEdit || pending}
           onSave={() => submit()}
           label="Promotion"
@@ -340,7 +361,7 @@ export function WebsiteSettings({
           sw={edit.promoBannerSw}
           onEn={(value) => set("promoBannerEn", value)}
           onSw={(value) => set("promoBannerSw", value)}
-        />
+        /></Flash>
       </Card>
 
       <SectionTitle>What appears on the homepage</SectionTitle>
@@ -360,8 +381,7 @@ export function WebsiteSettings({
             ["showDeliveryBanner","Closing band","The dark-blue “One order. Whole house sorted.” band at the bottom, with Shop all and Track an order."],
           ] as const
         ).map(([key, label, hint]) => (
-          <Toggle busy={pending}
-            key={key}
+          <Flash key={key} on={glows(key)}><Toggle busy={pending}
             label={label}
             hint={hint}
             checked={edit[key]}
@@ -370,7 +390,7 @@ export function WebsiteSettings({
               set(key, value);
               submit({ ...edit, [key]: value });
             }}
-          />
+          /></Flash>
         ))}
       </Card>
 
@@ -405,7 +425,7 @@ export function WebsiteSettings({
         </ul>
         <div className="mt-5 flex flex-wrap justify-end gap-2">
           <Button variant="secondary" onClick={() => setConfirm(null)} disabled={pending}>Not yet</Button>
-          <Button variant="accent" onClick={runConfirmed} busy={pending}>Publish now</Button>
+          <Button variant="accent" onClick={runConfirmed} busy={pending} state={confirmState("publish")}>Publish now</Button>
         </div>
       </Sheet>
 
@@ -421,7 +441,7 @@ export function WebsiteSettings({
         </p>
         <div className="mt-5 flex flex-wrap justify-end gap-2">
           <Button variant="secondary" onClick={() => setConfirm(null)} disabled={pending}>Keep editing</Button>
-          <Button variant="danger" onClick={runConfirmed} busy={pending}>Discard draft</Button>
+          <Button variant="danger" onClick={runConfirmed} busy={pending} state={confirmState("discard")}>Discard draft</Button>
         </div>
       </Sheet>
     </>
