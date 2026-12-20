@@ -1,0 +1,92 @@
+.admin-collapse {
+  display:grid;
+  grid-template-rows:0fr;
+  opacity:0;
+  transition-property:grid-template-rows,opacity;
+  transition-duration:var(--admin-dur-exit);
+  transition-timing-function:var(--admin-ease-in);
+}
+.admin-collapse > div { min-height:0; overflow:clip; }
+.admin-collapse[data-open=true] {
+  grid-template-rows:1fr;
+  opacity:1;
+  transition-duration:var(--admin-dur-slow);
+  transition-timing-function:var(--admin-ease-out);
+}
+
+.admin-appear {
+  --appear-offset:translateY(var(--admin-shift)) scaleY(.98);
+  transform-origin:bottom;
+  transition:opacity var(--admin-dur-base) var(--admin-ease-out),
+    transform var(--admin-dur-base) var(--admin-ease-out);
+}
+.admin-appear[data-from=top] {
+  --appear-offset:translateY(calc(-1 * var(--admin-shift))) scaleY(.98);
+  transform-origin:top;
+}
+.admin-appear[data-from=none] { --appear-offset:none; }
+.admin-appear[data-show=false] {
+  opacity:0;
+  transform:var(--appear-offset);
+  transition-duration:var(--admin-dur-exit);
+  transition-timing-function:var(--admin-ease-in);
+}
+@starting-style {
+  .admin-appear[data-show=true] { opacity:0; transform:var(--appear-offset); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .admin-appear[data-from] { --appear-offset:none; }
+}
+
+.admin-reveal { display:grid; grid-template-columns:minmax(0,1fr); }
+.admin-reveal > div { grid-area:1/1; min-width:0; }
+.admin-placeholder { transition:opacity var(--admin-dur-exit) var(--admin-ease-in); }
+.admin-reveal[aria-busy=false] > .admin-placeholder { opacity:0; }
+.admin-placeholder + .admin-result { animation:admin-fade var(--admin-dur-base) var(--admin-ease-out); }
+.admin-fallback { display:flex; flex:1; flex-direction:column; }
+.admin-fallback-out {
+  position:fixed;
+  z-index:5;
+  pointer-events:none;
+  animation:admin-overlay-out var(--admin-dur-exit) var(--admin-ease-in) both;
+}
+.admin-order-skeleton { display:grid; gap:16px; }
+.admin-order-skeleton span {
+  display:block;
+  height:72px;
+  border-radius:13px;
+  background:var(--admin-raised);
+}
+.admin-order-skeleton span:nth-child(1) { width:40%; height:56px; }
+.admin-order-skeleton span:nth-child(2) { height:46px; }
+@media (max-width:768px) {
+  .admin-order-skeleton span:nth-child(n+3) { height:208px; }
+}
+
+.admin-glide {
+  position:absolute;
+  pointer-events:none;
+  top:0;
+  left:0;
+  transform-origin:left center;
+  background:var(--admin-selected);
+  border-radius:9px;
+  transition:transform var(--admin-dur-slow) var(--admin-ease-inout);
+}
+.admin-sort-glide { position:relative; isolation:isolate; }
+.admin-sort-glide > .admin-glide { z-index:-1; }
+.admin-sort-glide:has(> .admin-glide[style]:not([hidden])) > label:has(:checked) {
+  background:transparent;
+}
+@media (prefers-reduced-motion:reduce) {
+  .admin-glide { transition-property:none; }
+}
+
+/* Keep the existing slow-request recovery action above the Orders shapes. */
+.admin-fallback:has(.admin-order-skeleton) { display:grid; grid-template-columns:minmax(0,1fr); }
+.admin-fallback:has(.admin-order-skeleton) > * { grid-area:1/1; }
+.admin-fallback:has(.admin-order-skeleton) .admin-loading-center { opacity:0; }
+.admin-content:has(.admin-order-skeleton) { padding-block-start:32px; }
+@media (max-width:768px) {
+  .admin-content:has(.admin-order-skeleton) { padding-block-start:24px; }
+}
