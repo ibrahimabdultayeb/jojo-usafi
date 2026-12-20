@@ -43,6 +43,8 @@ describe("kit StatTile", () => {
     for (const slot of ["kit-stat__head", "kit-stat__value", "kit-stat__meta", "kit-stat__foot"]) expect(tsx).toContain(`className="${slot}"`);
     const css = readFileSync(new URL("./kit.css", import.meta.url), "utf8");
     expect(css).toContain("grid-row: span 4; grid-template-rows: subgrid;");
+    expect(css).not.toMatch(/\.kit-stat\s*\{[^}]*container-type/);
+    expect(css).toContain(".kit-stat__value { container-type: inline-size; }");
   });
 
   it("turns the edge light off on touch and with reduced motion", () => {
