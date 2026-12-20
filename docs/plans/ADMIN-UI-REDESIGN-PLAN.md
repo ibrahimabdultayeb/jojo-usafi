@@ -117,7 +117,12 @@ Each worker has its own copy of the project. I check its files and merge them be
   - Springy switches.
   - A hidden `/admin/kit` page that shows them all.
 - **Mockups for your approval (Design Critic), running:** Overview, Orders, an order, Products and Store Settings, drawn with the kit at desktop, wide-screen and phone sizes. You approve the look before workers build the real pages.
-- **Kit B (Accessibility & Performance), running:** hold-to-confirm button, undo button, and the new look for "Saved"/error messages.
+- **Kit B (Accessibility & Performance): done and merged** ([report](../qa/ADMIN-UI-KIT-B/REPORT.md)).
+  - A hold-to-confirm button: press and hold, or hold Space, to cancel an order. It can't fire twice.
+  - An undo button with a shrinking fuse that pauses while you hover.
+  - Swipe-away "Saved"/error messages: the same message system as before, with a new look.
+  - Shown on `/admin/kit`. Tested with a real local save, restored afterwards.
+- **Kit A review (Accessibility & Performance), running:** an independent check of the number cards, rolling numbers, status chips and switches for phone speed, screen readers, keyboard use, contrast and reduced motion, fixing what it finds before pages use them.
 - **Kit C (Frontend), running:** radio choices, checkboxes, the number scrubber, one shared page header, and page widths: wide for Overview and lists, narrower for forms.
 - **No collisions:** each kit worker stays in its own files, and I add the licence credits centrally.
 
