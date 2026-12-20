@@ -172,9 +172,6 @@
 .admin-branch-head:hover { color:var(--admin-ink); }
 .admin-branch-head svg { width:16px; height:16px; transform:rotate(-90deg); transition:transform var(--admin-dur-slow) var(--admin-ease-out); }
 .admin-branch-section[data-open] .admin-branch-head svg { transform:rotate(0); }
-.admin-branch-body { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows var(--admin-dur-slow) var(--admin-ease-out),opacity var(--admin-dur-base) var(--admin-ease-out); }
-.admin-branch-section[data-open] .admin-branch-body { grid-template-rows:1fr; opacity:1; }
-.admin-branch-fold { min-height:0; overflow:hidden; }
 .admin-branch-tree { position:relative; display:flex; flex-direction:column; padding:6px 0; }
 .admin-branch-lines { position:absolute; top:0; left:0; pointer-events:none; opacity:0; transition:opacity var(--admin-dur-base) var(--admin-ease-out); }
 .admin-branch-section[data-open] .admin-branch-lines { opacity:1; }
@@ -188,7 +185,8 @@
 .admin-branch-item:hover { background:var(--admin-hover); color:var(--admin-ink); }
 .admin-branch-item[aria-current=page] { background:var(--admin-raised); color:var(--admin-ink); font-weight:700; box-shadow:inset 2px 0 var(--admin-blue); }
 
-.admin-page { display:flex; flex-direction:column; flex:1; min-width:0; animation:admin-enter var(--admin-dur-slow) var(--admin-ease-out); }
+.admin-page { display:flex; flex-direction:column; flex:1; min-width:0; }
+.admin-page.admin-appear { --appear-offset:translateY(var(--admin-shift)); }
 .admin-page > * { flex-shrink:0; }
 .admin-empty-fill { flex:1; min-height:340px; }
 .admin-page-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:20px; }
@@ -438,7 +436,7 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .admin-page,.admin-dialog,.admin-dialog-overlay { animation:none; }
-  .admin-branch-head svg,.admin-branch-body { transition-property:opacity; }
+  .admin-branch-head svg { transition-property:opacity; }
   .admin-summary a:hover { transform:none; }
 }
 
@@ -505,14 +503,10 @@ html:has(body.admin-root) { background:#0b0c0e; scrollbar-color:#3b4048 #0b0c0e;
 /* One state system: page feedback fills the workspace; save feedback stays local. */
 .admin-loading-state { position:relative; display:grid; place-items:center; flex:1; min-height:100dvh; color:var(--admin-blue); }
 .admin-workspace .admin-loading-state { min-height:0; }
-.admin-content:has(.admin-route-loading) { padding-block:0; }
 .admin-loading-center { position:absolute; inset:0; display:grid; place-items:center; min-height:0; }
 .admin-loading-center > .section-loader-label { color:var(--admin-muted); font-size:14px; font-weight:550; letter-spacing:.01em; }
 .admin-loading-slow { position:absolute; top:calc(50% + 88px); inset-inline:20px; display:flex; flex-direction:column; align-items:center; gap:14px; font-size:14px; color:var(--admin-muted); text-align:center; }
-.admin-navigation-loading { position:fixed; inset:var(--admin-header-height) 0 0 var(--sidebar-width); z-index:35; min-height:0; background:var(--admin-page); }
-/* Preserve scroll geometry while concealing outgoing content, including fixed children. */
-.admin-navigation-loading { animation:admin-fade var(--admin-dur-quick) var(--admin-ease-out); }
-.admin-main-column:has(.admin-route-content[inert], .admin-route-loading) { background:var(--admin-page); }
+.admin-navigation-loading { position:fixed; inset:var(--admin-header-height) 0 0 var(--sidebar-width); z-index:35; min-height:0; pointer-events:none; }
 .admin-state { display:flex; align-items:center; justify-content:center; padding:48px 24px; text-align:center; }
 .admin-state-content { display:flex; flex-direction:column; align-items:center; width:100%; max-width:470px; }
 .admin-state-icon { display:grid; place-items:center; width:68px; height:68px; margin-bottom:24px; border:1px solid var(--admin-line); border-radius:22px; color:var(--admin-secondary); background:var(--admin-raised); box-shadow:0 8px 24px rgb(0 0 0 / 12%); }
@@ -553,7 +547,6 @@ html:has(body.admin-root) { background:#0b0c0e; scrollbar-color:#3b4048 #0b0c0e;
 .admin-customer-row:not(:has(.admin-customer-spend)) { grid-template-columns:44px minmax(0,1fr) 16px; }
 @media(max-width:819px) {
   .admin-navigation-loading { inset:var(--admin-header-height) 0 calc(68px + env(safe-area-inset-bottom)); min-height:0; }
-  .admin-content:has(.admin-route-loading) { padding-bottom:calc(68px + env(safe-area-inset-bottom)); }
   .admin-feedback-toast { right:20px; bottom:calc(84px + env(safe-area-inset-bottom)); }
 }
 @container(max-width:479px) {
@@ -612,4 +605,118 @@ html:has(body.admin-root) { background:#0b0c0e; scrollbar-color:#3b4048 #0b0c0e;
 .admin-setup-panel :is(a, button, input):focus-visible {
   outline: 3px solid var(--admin-blue);
   outline-offset: 3px;
+}
+
+/* Persisted navigation. Only the surface edge and its contents move. */
+[data-sidebar-ready=true] :is(.admin-nav-overview span,.admin-branch-head span,.admin-branch-item span,.admin-nav-count,.admin-brand,.admin-staff-details) {
+  transition:opacity var(--admin-dur-quick) var(--admin-ease-out);
+}
+[data-folding=true] :is(.admin-nav-overview span,.admin-branch-head span,.admin-branch-item span,.admin-nav-count,.admin-brand,.admin-staff-details) { opacity:0; }
+@media (prefers-reduced-motion:no-preference) {
+  [data-sidebar-ready=true][data-folding=false] :is(.admin-nav-overview span,.admin-branch-head span,.admin-branch-item span,.admin-nav-count,.admin-brand,.admin-staff-details) {
+    transition-delay:var(--admin-dur-base);
+  }
+}
+@starting-style {
+  [data-sidebar-ready=true] :is(.admin-nav-overview span,.admin-branch-head span,.admin-branch-item span,.admin-nav-count,.admin-brand,.admin-staff-details) { opacity:0; }
+}
+[data-sidebar-ready=true] :is(.admin-rail-navigation,.admin-expanded-navigation) {
+  transition:opacity var(--admin-dur-quick) var(--admin-ease-out);
+}
+@starting-style {
+  [data-sidebar-ready=true] :is(.admin-rail-navigation,.admin-expanded-navigation) { opacity:0; }
+}
+.admin-rail-navigation { position:relative; isolation:isolate; }
+:is(.admin-bottom-nav,.admin-rail-navigation) > .admin-glide {
+  background:var(--admin-raised);
+  z-index:-1;
+}
+.admin-rail-navigation > .admin-glide { border-radius:11px; box-shadow:inset 2px 0 var(--admin-blue); }
+.admin-bottom-nav > .admin-glide { border-radius:0; box-shadow:inset 0 2px var(--admin-blue); }
+:is(.admin-rail-navigation,.admin-bottom-nav):has(> .admin-glide[style]:not([hidden])) > a[aria-current=page] {
+  background:transparent;
+  box-shadow:none;
+}
+.admin-bottom-nav a { transition:opacity var(--admin-dur-quick) var(--admin-ease-out); }
+.admin-bottom-nav a:active { opacity:.72; }
+
+/* The navigation portal is identifiable without changing the shared Sheet. */
+@media (prefers-reduced-motion:no-preference) {
+  .admin-dialog:has(.admin-sheet-navigation) {
+    animation:admin-nav-in var(--admin-dur-slow) var(--admin-ease-out);
+  }
+  .admin-dialog-overlay[data-state=closing] .admin-dialog:has(.admin-sheet-navigation) {
+    animation:admin-nav-out var(--admin-dur-exit) var(--admin-ease-in) both;
+  }
+}
+@keyframes admin-nav-in { from { opacity:0; transform:translateX(-100%); } }
+@keyframes admin-nav-out { to { opacity:0; transform:translateX(-100%); } }
+@media (prefers-reduced-motion:reduce) {
+  .admin-workspace .admin-collapse { transition-property:opacity; }
+}
+
+/* Native pending links keep their page and hit targets. The snapshot covers
+   only the handoff when Next swaps in the streamed loading boundary. */
+.admin-content > .admin-route-content { transition:opacity var(--admin-dur-quick) var(--admin-ease-out); }
+.admin-content[aria-busy=true] > .admin-route-content:not(:has(.admin-fallback)) {
+  opacity:.5;
+  transition-delay:var(--admin-dur-quick);
+}
+.admin-route-out {
+  position:fixed;
+  pointer-events:none;
+  z-index:4;
+  container-type:inline-size;
+  animation:admin-overlay-out var(--admin-dur-exit) var(--admin-ease-in) both;
+}
+.admin-route-out *, .admin-fallback-out * { animation:none !important; transition-property:none !important; }
+.admin-route-content > [lang]:has(h1) { animation:admin-enter var(--admin-dur-base) var(--admin-ease-out); }
+.admin-route-content h1[tabindex="-1"]:focus { outline:none; box-shadow:none; }
+.admin-recovery.admin-appear {
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  --appear-offset:translateY(var(--admin-shift));
+}
+.admin-route-content[data-restoring] :is(.admin-page,.admin-recovery,.admin-fallback,[lang]) {
+  animation-duration:0s;
+  transition-property:none;
+  opacity:1;
+  transform:none;
+}
+.admin-route-content[data-restoring] .animated-list > * { opacity:1 !important; transform:none !important; }
+.admin-workspace:has(.admin-route-content[data-restoring]) > .admin-fallback-out { display:none; }
+
+.admin-route-content > .admin-fallback { animation:admin-fade var(--admin-dur-quick) var(--admin-ease-out); }
+.admin-loading-center { animation:admin-fade var(--admin-dur-quick) var(--admin-ease-out); }
+.admin-fallback > .admin-loading-state {
+  position:fixed;
+  inset:var(--admin-header-height) 0 0 var(--sidebar-width);
+  z-index:1;
+  pointer-events:none;
+}
+.admin-loading-slow { pointer-events:auto; }
+.admin-route-shapes { display:grid; gap:18px; }
+.admin-route-shapes span {
+  display:block;
+  border-radius:13px;
+  background:var(--admin-raised);
+  height:72px;
+}
+.admin-route-shapes > .admin-shape-heading { width:40%; height:56px; }
+.admin-route-shapes > .admin-shape-toolbar { height:46px; }
+.admin-route-shapes > div { display:grid; gap:12px; }
+.admin-route-shapes:is([data-shape=detail],[data-shape=editor]) > div { grid-template-columns:2fr 1fr; }
+.admin-route-shapes:is([data-shape=detail],[data-shape=editor]) > div span { height:176px; }
+.admin-route-shapes:is([data-shape=cards],[data-shape=report]) > div { grid-template-columns:repeat(3,1fr); }
+.admin-route-shapes[data-shape=cards] > div span { height:156px; }
+.admin-route-shapes[data-shape=report] > div span:nth-child(4) { grid-column:1/-1; height:260px; }
+@media (max-width:819px) {
+  .admin-fallback > .admin-loading-state { inset:var(--admin-header-height) 0 68px; }
+  .admin-route-shapes[data-shape] > div { grid-template-columns:1fr; }
+  .admin-route-shapes[data-shape=orders] > div span { height:208px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .admin-route-content > [lang]:has(h1) { animation-name:admin-fade; }
+  .admin-workspace :is(.admin-page,.admin-recovery).admin-appear { --appear-offset:none; }
 }
