@@ -18,8 +18,12 @@
   border-radius: 18px;
   background: var(--admin-surface);
   box-shadow: 0 28px 70px -24px rgb(0 0 0 / 55%);
-  animation: admin-auth-enter 500ms cubic-bezier(.22,.75,.24,1) both;
+  animation: admin-auth-enter var(--admin-dur-slow) var(--admin-ease-out) both;
 }
+/* Arrived inside a cross-fade between sign-in screens: no second entrance. */
+.admin-auth-card[data-enter=false] { animation: none; }
+/* The setup panel enters the same way as the sign-in card. */
+.admin-auth-enter { animation: admin-auth-enter var(--admin-dur-slow) var(--admin-ease-out) both; }
 .admin-auth-brand {
   position: relative;
   isolation: isolate;
@@ -80,7 +84,41 @@
 .admin-auth-error { border-color: var(--admin-line); color: var(--admin-bad); background: var(--admin-bad-bg); }
 .admin-auth-warning { border-color: var(--admin-line); color: var(--admin-warn); background: var(--admin-warn-bg); }
 .admin-auth-copyright { background:var(--admin-page); width:fit-content; margin-inline:auto; box-shadow:0 0 12px 6px var(--admin-page); margin-top: 21px; text-align: center; color: var(--admin-muted); font-size: 11px; line-height: 1.6; }
-@keyframes admin-auth-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes admin-auth-enter { from { opacity: 0; transform: translateY(var(--admin-shift)); } to { opacity: 1; transform: none; } }
+@keyframes admin-auth-fade { from { opacity: 0; } }
+@keyframes admin-auth-rise { from { opacity: 0; transform: translateY(calc(var(--admin-shift) / -2)); } }
+@keyframes admin-auth-pop { from { opacity: 0; transform: scale(.8); } }
+
+/* --- G3 motion: error slots, state swaps, button feedback, screen cross-fade --- */
+
+/* An error shares one grid cell with text already on screen, so nothing below or above moves. */
+.admin-auth-slot { display: grid; grid-template-columns: minmax(0, 1fr); }
+.admin-auth-slot > * { grid-area: 1 / 1; min-width: 0; }
+.admin-auth-slot > :not(.admin-auth-slot-error) { transition: opacity var(--admin-dur-base) var(--admin-ease-out); }
+.admin-auth-slot[data-error] > :not(.admin-auth-slot-error) { opacity: 0; transition-duration: var(--admin-dur-exit); transition-timing-function: var(--admin-ease-in); }
+.admin-auth-slot-error { align-self: start; color: var(--admin-bad); font-size: 13px; line-height: 1.6; font-weight: 600; overflow-wrap: anywhere; }
+.admin-auth-slot[data-error] > .admin-auth-slot-error { animation: admin-auth-rise var(--admin-dur-base) var(--admin-ease-out) both; }
+.admin-auth-slot:not([data-error]) > .admin-auth-slot-error { visibility: hidden; }
+.admin-auth-slot:has(> .admin-auth-subtitle) > .admin-auth-slot-error { margin-top: 7px; font-size: 14px; line-height: 1.7; }
+.admin-auth-slot-help { margin-top: 24px; }
+.admin-auth-slot-help > .admin-auth-help { margin-top: 0; }
+
+/* Cross-fading states (Appear layers) share one cell; AuthStack keeps the height. */
+.admin-auth-stack { display: grid; grid-template-columns: minmax(0, 1fr); }
+.admin-auth-stack > * { grid-area: 1 / 1; min-width: 0; }
+
+/* Submit button: busy (existing spinner) → done ✓ / failed ✕ for --admin-dur-done, same size. */
+[data-auth-feedback] { position: relative; }
+[data-auth-feedback] .pending-content-label { transition: opacity var(--admin-dur-quick) var(--admin-ease-out); }
+[data-auth-feedback=done] .pending-content-label,
+[data-auth-feedback=failed] .pending-content-label { opacity: 0; }
+.admin-auth-feedback { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; animation: admin-auth-pop var(--admin-dur-quick) var(--admin-ease-out) both; }
+.admin-auth-feedback svg { width: 19px; height: 19px; }
+[data-auth-feedback=failed]::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 0 0 2px var(--admin-bad); pointer-events: none; animation: admin-auth-fade var(--admin-dur-quick) var(--admin-ease-out) both; }
+
+/* Switching sign-in screens: one quick cross-fade (mirrors --admin-dur-base / --admin-ease-out;
+   view-transition pseudo-elements sit on <html>, outside .admin-root, so the values are written out). */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
 @media (max-width: 900px) and (min-width: 761px) {
   .admin-auth-brand { padding: 36px 28px; }
   .admin-auth-content { padding: 42px 32px; }
@@ -108,7 +146,11 @@
   .admin-auth-brand { padding-inline: 20px; }
   .admin-auth-content { padding-inline: 20px; }
 }
+/* Less motion: fades only (no rise, no scale, no glide), and the state cues stay. */
 @media (prefers-reduced-motion: reduce) {
-  .admin-auth-card { animation: none; }
-  .admin-auth * { transition: none; }
+  .admin-auth-card:not([data-enter=false]), .admin-auth-enter { animation: admin-auth-fade var(--admin-dur-quick) var(--admin-ease-out) both; }
+  .admin-auth *, .admin-auth-setup * { transition-property: opacity; }
+  .admin-auth-slot[data-error] > .admin-auth-slot-error, .admin-auth-feedback { animation-name: admin-auth-fade; }
+  :is(.admin-auth, .admin-auth-setup) .admin-appear.admin-appear[data-show] { transition-duration: var(--admin-dur-quick); transform: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 120ms; }
 }

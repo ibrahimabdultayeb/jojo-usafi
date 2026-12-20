@@ -1,10 +1,11 @@
 "use client";
 
 import { adoptPasswordLink, setPasswordForAccount, type PasswordAccount } from "@/lib/admin/password-account";
-import { PendingContent } from "@/components/ui/Loader";
 import { useEffect, useRef, useState } from "react";
 import Link from "@/components/ui/LoadingLink";
+import { Appear } from "@/components/admin/motion/Appear";
 import { getBrowserSupabase } from "@/lib/supabase/client";
+import { AuthStack, AuthSubmit, MessageSlot } from "../sign-in/AuthMotion";
 
 /**
  * Choosing a password, at the end of an email link.
@@ -47,6 +48,17 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
   const [password, setPassword] = useState("");
   const [again, setAgain] = useState("");
   const [error, setError] = useState<string | null>(null);
+  // Motion and feedback only: which attempt failed, and which box to put the cursor in.
+  const [attempt, setAttempt] = useState(0);
+  const [errorField, setErrorField] = useState<"password" | "again">("password");
+  function fail(message: string, field: "password" | "again" = "password") {
+    setErrorField(field);
+    setError(message);
+    setAttempt((count) => count + 1);
+  }
+  useEffect(() => {
+    if (attempt) document.getElementById(errorField)?.focus();
+  }, [attempt, errorField]);
 
   useEffect(() => {
     let cancelled = false;
@@ -72,11 +84,11 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
     setError(null);
 
     if (password.length < MINIMUM) {
-      setError(`Use at least ${MINIMUM} characters. Longer is better than complicated.`);
+      fail(`Use at least ${MINIMUM} characters. Longer is better than complicated.`);
       return;
     }
     if (password !== again) {
-      setError("The two passwords are not the same.");
+      fail("The two passwords are not the same.", "again");
       return;
     }
 
@@ -87,7 +99,7 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
 
     if (failed) {
       setStage("ready");
-      setError(
+      fail(
         /should be different|same as the old/i.test(failed.message)
           ? "That is the password you already had. Choose a different one."
           : `It could not be saved: ${failed.message}`,
@@ -116,101 +128,99 @@ export function SetPasswordForm({ alreadySignedIn }: { alreadySignedIn: boolean 
     window.setTimeout(() => window.location.assign("/admin"), 600);
     } catch {
       setStage("ready");
-      setError("The request could not finish. Your password may have been saved. Try signing in, or request a new link.");
+      fail("The request could not finish. Your password may have been saved. Try signing in, or request a new link.");
     } finally {
       inFlight.current = false;
     }
   }
 
-  if (stage === "checking") {
-    return <p className="admin-auth-copy">Checking your link…</p>;
-  }
+  const formShown = stage === "ready" || stage === "saving";
+  const formError = formShown ? error : null;
 
-  if (stage === "no-session") {
-    return (
-      <div className="space-y-3">
-        <p
-          role="alert"
-          className="admin-auth-note admin-auth-warning"
-        >
-          {error ?? "This link is not valid any more. It may have been used already, or it may have expired."}
-        </p>
-        <Link
-          href="/admin/forgot-password"
-          className="admin-auth-submit"
-        >
-          Send me a new one
-        </Link>
-      </div>
-    );
-  }
-
-  if (stage === "done") {
-    return (
-      <p
-        role="status"
-        className="admin-auth-note"
-      >
-        Saved. Taking you to the dashboard…
-      </p>
-    );
-  }
-
+  // One stack, so each stage cross-fades into the next instead of popping in.
   return (
-    <form onSubmit={submit} className="admin-auth-form">
-      {account && <p role="status" className="admin-auth-note">{account.switched ? "Signed out the previous account. " : ""}Changing the password for {account.email}.</p>}
-      {error && (
+    <AuthStack view={formShown ? "form" : stage}>
+      <Appear show={stage === "checking"} from="none">
+        <p className="admin-auth-copy">Checking your link…</p>
+      </Appear>
+
+      <Appear show={stage === "no-session"}>
+        <div className="space-y-3">
+          <p
+            role="alert"
+            className="admin-auth-note admin-auth-warning"
+          >
+            {error ?? "This link is not valid any more. It may have been used already, or it may have expired."}
+          </p>
+          <Link
+            href="/admin/forgot-password"
+            className="admin-auth-submit"
+          >
+            Send me a new one
+          </Link>
+        </div>
+      </Appear>
+
+      <Appear show={formShown} from={stage === "done" ? "none" : "bottom"}>
+        <form onSubmit={submit} className="admin-auth-form">
+          {account && <p role="status" className="admin-auth-note">{account.switched ? "Signed out the previous account. " : ""}Changing the password for {account.email}.</p>}
+
+          <div className="admin-auth-field">
+            <label htmlFor="password" className="admin-auth-label">
+              New password
+            </label>
+            <input
+              id="password"
+              type="password"
+              disabled={stage === "saving"}
+              autoComplete="new-password"
+              required
+              value={password}
+              onChange={(event) => { setPassword(event.target.value); setError(null); }}
+              aria-invalid={(!!formError && errorField === "password") || undefined}
+              aria-describedby={formError ? "set-password-error" : undefined}
+              className={INPUT}
+            />
+            {/* An error takes the hint's place, between the two boxes, so nothing moves. */}
+            <MessageSlot id="set-password-error" message={formError} attempt={attempt}>
+              <p className="admin-auth-copy">
+                At least {MINIMUM} characters. A few words you will remember beats something clever you
+                will not.
+              </p>
+            </MessageSlot>
+          </div>
+
+          <div className="admin-auth-field">
+            <label htmlFor="again" className="admin-auth-label">
+              Type it again
+            </label>
+            <input
+              id="again"
+              disabled={stage === "saving"}
+              type="password"
+              autoComplete="new-password"
+              required
+              value={again}
+              onChange={(event) => { setAgain(event.target.value); setError(null); }}
+              aria-invalid={(!!formError && errorField === "again") || undefined}
+              aria-describedby={formError ? "set-password-error" : undefined}
+              className={INPUT}
+            />
+          </div>
+
+          <AuthSubmit label="Save password" pending={stage === "saving"} hold={stage === "done"}
+            result={stage === "done" ? "done" : error ? "failed" : null} resultKey={stage === "done" ? "done" : attempt} />
+        </form>
+      </Appear>
+
+      <Appear show={stage === "done"}>
         <p
-          role="alert"
-          className="admin-auth-note admin-auth-error"
+          role="status"
+          className="admin-auth-note"
         >
-          {error}
+          Saved. Taking you to the dashboard…
         </p>
-      )}
-
-      <div className="admin-auth-field">
-        <label htmlFor="password" className="admin-auth-label">
-          New password
-        </label>
-        <input
-          id="password"
-          type="password"
-          disabled={stage === "saving"}
-          autoComplete="new-password"
-          required
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          className={INPUT}
-        />
-        <p className="admin-auth-copy">
-          At least {MINIMUM} characters. A few words you will remember beats something clever you
-          will not.
-        </p>
-      </div>
-
-      <div className="admin-auth-field">
-        <label htmlFor="again" className="admin-auth-label">
-          Type it again
-        </label>
-        <input
-          id="again"
-          disabled={stage === "saving"}
-          type="password"
-          autoComplete="new-password"
-          required
-          value={again}
-          onChange={(event) => setAgain(event.target.value)}
-          className={INPUT}
-        />
-      </div>
-
-      <button
-        type="submit"
-        disabled={stage === "saving"} aria-busy={stage === "saving"}
-        className="admin-auth-submit"
-      >
-        <PendingContent pending={stage === "saving"}>Save password</PendingContent>
-      </button>
-    </form>
+      </Appear>
+    </AuthStack>
   );
 }

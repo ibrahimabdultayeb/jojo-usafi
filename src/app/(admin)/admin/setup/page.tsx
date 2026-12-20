@@ -4,6 +4,7 @@ import Link from "@/components/ui/LoadingLink";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getAdminSession, ownerExists } from "@/lib/admin/session";
 import { ClaimOwnerForm } from "./ClaimOwnerForm";
+import "../auth.css";
 
 export const metadata: Metadata = { title: "Set Up The Owner Account" };
 
@@ -103,8 +104,8 @@ function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-5 py-10">
-      <div className="admin-setup-panel p-6">
+    <main className="admin-auth-setup mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-5 py-10">
+      <div className="admin-setup-panel admin-auth-enter p-6">
         <h1 className="font-display text-2xl font-bold text-[var(--admin-ink)]">{adminTitle(title)}</h1>
         {subtitle ? (
           <p className="mt-1.5 mb-6 text-sm text-[var(--admin-secondary)]">{subtitle}</p>
