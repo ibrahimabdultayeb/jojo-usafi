@@ -7,3 +7,4 @@
 @media (prefers-reduced-motion: reduce) {
   .number { --kit-base: 0ms; --kit-count: 0ms; }
 }
+.number :global(.kit-counter__symbol) { white-space: pre; }
