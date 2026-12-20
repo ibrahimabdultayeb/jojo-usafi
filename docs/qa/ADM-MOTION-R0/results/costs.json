@@ -1,0 +1,226 @@
+[
+ {
+  "id": "c01-costs-enter",
+  "title": "Route: Cost Prices",
+  "viewport": "1440x900",
+  "slow": 1,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 61
+   },
+   {
+    "at": 120,
+    "real": 123
+   },
+   {
+    "at": 200,
+    "real": 201
+   },
+   {
+    "at": 400,
+    "real": 401
+   },
+   {
+    "at": 800,
+    "real": 806
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "top",
+    "duration": 250,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "span.admin-branch-marker"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-page"
+   }
+  ],
+  "events": [
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 21
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 121
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 221
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "span.admin-branch-marker",
+    "t": 356
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-page",
+    "t": 356
+   }
+  ],
+  "dom": {
+   "added": 536,
+   "removed": 34,
+   "textEdits": 7,
+   "firstMs": 1,
+   "lastMs": 698
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0,
+    "input": false,
+    "t": 563,
+    "src": [
+     "span.admin-branch-marker"
+    ]
+   }
+  ],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/products/cost-prices",
+  "image": {
+   "file": "c01-costs-enter.jpg",
+   "kb": 19
+  },
+  "group": "costs"
+ },
+ {
+  "id": "c02-upload-bad",
+  "title": "Cost CSV: wrong columns",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 252
+   },
+   {
+    "at": 120,
+    "real": 487
+   },
+   {
+    "at": 200,
+    "real": 801
+   },
+   {
+    "at": 400,
+    "real": 1613
+   }
+  ],
+  "error": null,
+  "anims": [],
+  "events": [],
+  "dom": {
+   "added": 2,
+   "removed": 1,
+   "textEdits": 0,
+   "firstMs": 17,
+   "lastMs": 27
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/products/cost-prices",
+  "image": {
+   "file": "c02-upload-bad.jpg",
+   "kb": 39
+  },
+  "group": "costs"
+ },
+ {
+  "id": "c03-upload-good",
+  "title": "Cost CSV: valid file -> preview",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 242
+   },
+   {
+    "at": 120,
+    "real": 493
+   },
+   {
+    "at": 200,
+    "real": 805
+   },
+   {
+    "at": 400,
+    "real": 1602
+   }
+  ],
+  "error": null,
+  "anims": [],
+  "events": [],
+  "dom": {
+   "added": 2,
+   "removed": 2,
+   "textEdits": 0,
+   "firstMs": 5,
+   "lastMs": 11
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/products/cost-prices",
+  "image": {
+   "file": "c03-upload-good.jpg",
+   "kb": 48
+  },
+  "group": "costs"
+ }
+]

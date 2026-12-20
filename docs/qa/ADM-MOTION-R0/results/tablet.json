@@ -1,0 +1,1322 @@
+[
+ {
+  "id": "t01-overview-load",
+  "title": "768: Overview load",
+  "viewport": "768x1024",
+  "slow": 1,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 67
+   },
+   {
+    "at": 120,
+    "real": 130
+   },
+   {
+    "at": 200,
+    "real": 207
+   },
+   {
+    "at": 400,
+    "real": 408
+   },
+   {
+    "at": 800,
+    "real": 810
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "overview_draw__TuWRy",
+    "duration": 450,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "svg"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "insights_reveal__n3q9l",
+    "duration": 420,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.insights_series__MEt3u"
+   }
+  ],
+  "events": [
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 32
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 131
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 231
+   },
+   {
+    "kind": "animationstart",
+    "name": "overview_draw__TuWRy",
+    "el": "svg",
+    "t": 371
+   },
+   {
+    "kind": "animationstart",
+    "name": "insights_reveal__n3q9l",
+    "el": "div.insights_series__MEt3u",
+    "t": 371
+   }
+  ],
+  "dom": {
+   "added": 2075,
+   "removed": 136,
+   "textEdits": 26,
+   "firstMs": 3,
+   "lastMs": 1047
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin",
+  "image": {
+   "file": "t01-overview-load.jpg",
+   "kb": 37
+  },
+  "group": "tablet"
+ },
+ {
+  "id": "t02-menu-open",
+  "title": "768: Navigation sheet open",
+  "viewport": "768x1024",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 253
+   },
+   {
+    "at": 120,
+    "real": 486
+   },
+   {
+    "at": 200,
+    "real": 801
+   },
+   {
+    "at": 400,
+    "real": 1612
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "overview_draw__TuWRy",
+    "duration": 450,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "svg"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 150,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-workspace.admin-dialog-overlay"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-enter",
+    "duration": 200,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-dialog.relative[Navigation]"
+   }
+  ],
+  "events": [
+   {
+    "kind": "animationstart",
+    "name": "admin-enter",
+    "el": "div.admin-dialog.relative[Navigation]",
+    "t": 55
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 55
+   }
+  ],
+  "dom": {
+   "added": 5,
+   "removed": 4,
+   "textEdits": 0,
+   "firstMs": 36,
+   "lastMs": 209
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "button.-mt-1.-mr-1[Close]"
+  },
+  "url": "/admin",
+  "image": {
+   "file": "t02-menu-open.jpg",
+   "kb": 44
+  },
+  "group": "tablet"
+ },
+ {
+  "id": "t03-menu-branch-fold",
+  "title": "768: Sheet branch fold",
+  "viewport": "768x1024",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 241
+   },
+   {
+    "at": 120,
+    "real": 490
+   },
+   {
+    "at": 200,
+    "real": 801
+   },
+   {
+    "at": 400,
+    "real": 1611
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 300,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "svg"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "grid-template-rows",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div#_r_1_-0.admin-branch-body"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 300,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div#_r_1_-0.admin-branch-body"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 200,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "svg"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "overview_draw__TuWRy",
+    "duration": 450,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "svg"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "transform",
+    "el": "svg",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "svg",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "grid-template-rows",
+    "el": "div#_r_1_-0.admin-branch-body",
+    "t": 41
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "div#_r_1_-0.admin-branch-body",
+    "t": 41
+   }
+  ],
+  "dom": {
+   "added": 0,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": null,
+   "lastMs": null
+  },
+  "cls": 0.2475,
+  "clsNoInput": 0.0021,
+  "shifts": [
+   {
+    "v": 0.0064,
+    "input": true,
+    "t": 91,
+    "src": [
+     "div.admin-dialog.relative[Navigation]"
+    ]
+   },
+   {
+    "v": 0.0177,
+    "input": true,
+    "t": 93,
+    "src": [
+     "div.admin-dialog.relative[Navigation]"
+    ]
+   },
+   {
+    "v": 0.034,
+    "input": true,
+    "t": 127,
+    "src": [
+     "div.admin-dialog.relative[Navigation]"
+    ]
+   },
+   {
+    "v": 0.0161,
+    "input": true,
+    "t": 159,
+    "src": [
+     "div.admin-dialog.relative[Navigation]"
+    ]
+   },
+   {
+    "v": 0.0302,
+    "input": true,
+    "t": 196,
+    "src": [
+     "div.admin-dialog.relative[Navigation]"
+    ]
+   },
+   {
+    "v": 0.0139,
+    "input": true,
+    "t": 196,
+    "src": [
+     "div.admin-dialog.relative[Navigation]"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.-mt-1.-mr-1[Close]",
+   "after": "button.admin-branch-head"
+  },
+  "url": "/admin",
+  "image": {
+   "file": "t03-menu-branch-fold.jpg",
+   "kb": 34
+  },
+  "group": "tablet"
+ },
+ {
+  "id": "t04-menu-navigate",
+  "title": "768: Sheet -> Customers",
+  "viewport": "768x1024",
+  "slow": 1,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 100,
+    "real": 115
+   },
+   {
+    "at": 200,
+    "real": 267
+   },
+   {
+    "at": 400,
+    "real": 411
+   },
+   {
+    "at": 800,
+    "real": 801
+   },
+   {
+    "at": 1600,
+    "real": 1612
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "stroke-dashoffset",
+    "duration": 399.72463575067906,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "path"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-branch-item"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-branch-item"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "overview_draw__TuWRy",
+    "duration": 450,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "svg"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-overlay-out",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.admin-workspace.admin-dialog-overlay"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-dialog-out",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.admin-dialog.relative[Navigation]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-nav-overview"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-nav-overview"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 150,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "span.admin-branch-marker"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "top",
+    "duration": 250,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "span.admin-branch-marker"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "a.loading-link.admin-customer-row"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-page"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "a.loading-link.admin-customer-row"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 101
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 101
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 101
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 101
+   },
+   {
+    "kind": "transitionrun",
+    "name": "stroke-dashoffset",
+    "el": "path",
+    "t": 101
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "stroke-dashoffset",
+    "el": "path",
+    "t": 101
+   },
+   {
+    "kind": "transitionrun",
+    "name": "stroke-dashoffset",
+    "el": "path",
+    "t": 101
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 139
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 139
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "stroke-dashoffset",
+    "el": "path",
+    "t": 139
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 139
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 139
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "a.loading-link.admin-nav-overview",
+    "t": 139
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-nav-overview",
+    "t": 139
+   },
+   {
+    "kind": "transitionrun",
+    "name": "stroke-dashoffset",
+    "el": "path",
+    "t": 139
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "span.admin-branch-marker",
+    "t": 139
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "span.admin-branch-marker",
+    "t": 139
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-dialog-out",
+    "el": "div.admin-dialog.relative[Navigation]",
+    "t": 145
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-overlay-out",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 145
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 202
+   },
+   {
+    "kind": "animationcancel",
+    "name": "admin-overlay-out",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 304
+   },
+   {
+    "kind": "animationcancel",
+    "name": "admin-dialog-out",
+    "el": "div.admin-dialog.relative[Navigation]",
+    "t": 304
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "a.loading-link.admin-nav-overview",
+    "t": 304
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "a.loading-link.admin-nav-overview",
+    "t": 304
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "opacity",
+    "el": "span.admin-branch-marker",
+    "t": 304
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "top",
+    "el": "span.admin-branch-marker",
+    "t": 304
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "stroke-dashoffset",
+    "el": "path",
+    "t": 304
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "stroke-dashoffset",
+    "el": "path",
+    "t": 304
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 304
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 304
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 304
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 304
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 304
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 363
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-customer-row",
+    "t": 429
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-page",
+    "t": 450
+   }
+  ],
+  "dom": {
+   "added": 12,
+   "removed": 10,
+   "textEdits": 2,
+   "firstMs": 81,
+   "lastMs": 427
+  },
+  "cls": 0.0209,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0,
+    "input": true,
+    "t": 260,
+    "src": [
+     "span.admin-branch-marker"
+    ]
+   },
+   {
+    "v": 0.0209,
+    "input": true,
+    "t": 431,
+    "src": [
+     "div.admin-route-content"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.admin-branch-head",
+   "after": "button.admin-mobile-menu[Open navigation]"
+  },
+  "url": "/admin/customers",
+  "image": {
+   "file": "t04-menu-navigate.jpg",
+   "kb": 40
+  },
+  "group": "tablet"
+ },
+ {
+  "id": "t05-bottomnav-orders",
+  "title": "768: Bottom nav -> Orders",
+  "viewport": "768x1024",
+  "slow": 1,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 100,
+    "real": 103
+   },
+   {
+    "at": 200,
+    "real": 207
+   },
+   {
+    "at": 400,
+    "real": 411
+   },
+   {
+    "at": 800,
+    "real": 814
+   },
+   {
+    "at": 1600,
+    "real": 1609
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "a.loading-link.admin-customer-row"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-page"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-customer-row",
+    "t": 45
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 79
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 179
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 278
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-page",
+    "t": 397
+   }
+  ],
+  "dom": {
+   "added": 11,
+   "removed": 11,
+   "textEdits": 2,
+   "firstMs": 37,
+   "lastMs": 371
+  },
+  "cls": 0.0209,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0209,
+    "input": true,
+    "t": 376,
+    "src": [
+     "div.admin-route-content"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.admin-mobile-menu[Open navigation]",
+   "after": "a.loading-link"
+  },
+  "url": "/admin/orders",
+  "image": {
+   "file": "t05-bottomnav-orders.jpg",
+   "kb": 48
+  },
+  "group": "tablet"
+ },
+ {
+  "id": "t06-filters-open",
+  "title": "768: Filters open",
+  "viewport": "768x1024",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 240
+   },
+   {
+    "at": 120,
+    "real": 488
+   },
+   {
+    "at": 200,
+    "real": 802
+   },
+   {
+    "at": 400,
+    "real": 1611
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 170,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div#_r_1a_.AdminToolbar_panel__rkxPT[Filters and sorting]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 170,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div#_r_1a_.AdminToolbar_panel__rkxPT[Filters and sorting]"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div#_r_1a_.AdminToolbar_panel__rkxPT[Filters and sorting]",
+    "t": 49
+   },
+   {
+    "kind": "transitionrun",
+    "name": "transform",
+    "el": "div#_r_1a_.AdminToolbar_panel__rkxPT[Filters and sorting]",
+    "t": 49
+   }
+  ],
+  "dom": {
+   "added": 0,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": null,
+   "lastMs": null
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "a.loading-link",
+   "after": "button"
+  },
+  "url": "/admin/orders",
+  "image": {
+   "file": "t06-filters-open.jpg",
+   "kb": 66
+  },
+  "group": "tablet"
+ },
+ {
+  "id": "t07-sheet-open",
+  "title": "768: Amend sheet open",
+  "viewport": "768x1024",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 243
+   },
+   {
+    "at": 120,
+    "real": 493
+   },
+   {
+    "at": 200,
+    "real": 804
+   },
+   {
+    "at": 400,
+    "real": 1600
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 150,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-workspace.admin-dialog-overlay"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-enter",
+    "duration": 200,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-dialog.relative[Change JU-900258]"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li.p-3"
+   }
+  ],
+  "events": [
+   {
+    "kind": "animationstart",
+    "name": "admin-enter",
+    "el": "div.admin-dialog.relative[Change JU-900258]",
+    "t": 65
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 65
+   }
+  ],
+  "dom": {
+   "added": 1,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": 49,
+   "lastMs": 49
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "button.-mt-1.-mr-1[Close]"
+  },
+  "url": "/admin/orders/d3e00100-0002-4000-8000-000000000258",
+  "image": {
+   "file": "t07-sheet-open.jpg",
+   "kb": 39
+  },
+  "group": "tablet"
+ },
+ {
+  "id": "t08-sheet-close",
+  "title": "768: Amend sheet close",
+  "viewport": "768x1024",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 242
+   },
+   {
+    "at": 120,
+    "real": 486
+   },
+   {
+    "at": 200,
+    "real": 810
+   },
+   {
+    "at": 400,
+    "real": 1603
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "admin-overlay-out",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.admin-workspace.admin-dialog-overlay"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-dialog-out",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.admin-dialog.relative[Change JU-900258]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "outline-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   }
+  ],
+  "events": [
+   {
+    "kind": "animationstart",
+    "name": "admin-dialog-out",
+    "el": "div.admin-dialog.relative[Change JU-900258]",
+    "t": 73
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-overlay-out",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 73
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 197
+   }
+  ],
+  "dom": {
+   "added": 0,
+   "removed": 1,
+   "textEdits": 0,
+   "firstMs": 187,
+   "lastMs": 187
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "button.-mt-1.-mr-1[Close]",
+   "after": "button.admin-button.admin-button-quiet"
+  },
+  "url": "/admin/orders/d3e00100-0002-4000-8000-000000000258",
+  "image": {
+   "file": "t08-sheet-close.jpg",
+   "kb": 48
+  },
+  "group": "tablet"
+ },
+ {
+  "id": "t09-bottomnav-more",
+  "title": "768: Bottom nav -> More",
+  "viewport": "768x1024",
+  "slow": 1,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 100,
+    "real": 111
+   },
+   {
+    "at": 200,
+    "real": 205
+   },
+   {
+    "at": 400,
+    "real": 405
+   },
+   {
+    "at": 800,
+    "real": 810
+   },
+   {
+    "at": 1600,
+    "real": 1604
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "outline-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-page"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "outline-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 51
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 84
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 184
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 285
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-page",
+    "t": 386
+   }
+  ],
+  "dom": {
+   "added": 14,
+   "removed": 14,
+   "textEdits": 2,
+   "firstMs": 42,
+   "lastMs": 831
+  },
+  "cls": 0.0209,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0209,
+    "input": true,
+    "t": 373,
+    "src": [
+     "div.admin-route-content"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.admin-button.admin-button-quiet",
+   "after": "a.loading-link"
+  },
+  "url": "/admin/more",
+  "image": {
+   "file": "t09-bottomnav-more.jpg",
+   "kb": 36
+  },
+  "group": "tablet"
+ }
+]

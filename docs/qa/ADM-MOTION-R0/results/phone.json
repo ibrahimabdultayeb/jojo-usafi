@@ -1,0 +1,1260 @@
+[
+ {
+  "id": "h01-overview-load",
+  "title": "390: Overview load",
+  "viewport": "390x844",
+  "slow": 1,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 63
+   },
+   {
+    "at": 120,
+    "real": 122
+   },
+   {
+    "at": 200,
+    "real": 201
+   },
+   {
+    "at": 400,
+    "real": 404
+   },
+   {
+    "at": 800,
+    "real": 835
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "overview_draw__TuWRy",
+    "duration": 450,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "svg"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "insights_reveal__n3q9l",
+    "duration": 420,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.insights_series__MEt3u"
+   }
+  ],
+  "events": [
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 39
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 137
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 238
+   },
+   {
+    "kind": "animationstart",
+    "name": "overview_draw__TuWRy",
+    "el": "svg",
+    "t": 378
+   },
+   {
+    "kind": "animationstart",
+    "name": "insights_reveal__n3q9l",
+    "el": "div.insights_series__MEt3u",
+    "t": 378
+   }
+  ],
+  "dom": {
+   "added": 2073,
+   "removed": 136,
+   "textEdits": 26,
+   "firstMs": 3,
+   "lastMs": 1138
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin",
+  "image": {
+   "file": "h01-overview-load.jpg",
+   "kb": 33
+  },
+  "group": "phone"
+ },
+ {
+  "id": "h02-menu-open",
+  "title": "390: Navigation sheet open",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 247
+   },
+   {
+    "at": 120,
+    "real": 482
+   },
+   {
+    "at": 200,
+    "real": 809
+   },
+   {
+    "at": 400,
+    "real": 1608
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "overview_draw__TuWRy",
+    "duration": 450,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "svg"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 150,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-workspace.admin-dialog-overlay"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-enter",
+    "duration": 200,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-dialog.relative[Navigation]"
+   }
+  ],
+  "events": [
+   {
+    "kind": "animationstart",
+    "name": "admin-enter",
+    "el": "div.admin-dialog.relative[Navigation]",
+    "t": 63
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 63
+   }
+  ],
+  "dom": {
+   "added": 5,
+   "removed": 4,
+   "textEdits": 0,
+   "firstMs": 47,
+   "lastMs": 218
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "button.-mt-1.-mr-1[Close]"
+  },
+  "url": "/admin",
+  "image": {
+   "file": "h02-menu-open.jpg",
+   "kb": 37
+  },
+  "group": "phone"
+ },
+ {
+  "id": "h03-menu-branch-fold",
+  "title": "390: Sheet branch fold",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 245
+   },
+   {
+    "at": 120,
+    "real": 480
+   },
+   {
+    "at": 200,
+    "real": 806
+   },
+   {
+    "at": 400,
+    "real": 1601
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 300,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "svg"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "grid-template-rows",
+    "duration": 300,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "div#_r_1_-0.admin-branch-body"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 300,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div#_r_1_-0.admin-branch-body"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 200,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "svg"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "overview_draw__TuWRy",
+    "duration": 450,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "svg"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "transform",
+    "el": "svg",
+    "t": 51
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "svg",
+    "t": 51
+   },
+   {
+    "kind": "transitionrun",
+    "name": "grid-template-rows",
+    "el": "div#_r_1_-0.admin-branch-body",
+    "t": 51
+   },
+   {
+    "kind": "transitionrun",
+    "name": "visibility",
+    "el": "div#_r_1_-0.admin-branch-body",
+    "t": 51
+   }
+  ],
+  "dom": {
+   "added": 0,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": null,
+   "lastMs": null
+  },
+  "cls": 0.1942,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0064,
+    "input": true,
+    "t": 97,
+    "src": [
+     "div.admin-branch-section"
+    ]
+   },
+   {
+    "v": 0.0066,
+    "input": true,
+    "t": 117,
+    "src": [
+     "div.admin-branch-section"
+    ]
+   },
+   {
+    "v": 0.0068,
+    "input": true,
+    "t": 117,
+    "src": [
+     "div.admin-branch-section"
+    ]
+   },
+   {
+    "v": 0.007,
+    "input": true,
+    "t": 137,
+    "src": [
+     "div.admin-branch-section"
+    ]
+   },
+   {
+    "v": 0.007,
+    "input": true,
+    "t": 152,
+    "src": [
+     "div.admin-branch-section"
+    ]
+   },
+   {
+    "v": 0.007,
+    "input": true,
+    "t": 168,
+    "src": [
+     "div.admin-branch-section"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.-mt-1.-mr-1[Close]",
+   "after": "button.admin-branch-head"
+  },
+  "url": "/admin",
+  "image": {
+   "file": "h03-menu-branch-fold.jpg",
+   "kb": 29
+  },
+  "group": "phone"
+ },
+ {
+  "id": "h04-menu-navigate",
+  "title": "390: Sheet -> Customers",
+  "viewport": "390x844",
+  "slow": 1,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 100,
+    "real": 112
+   },
+   {
+    "at": 200,
+    "real": 204
+   },
+   {
+    "at": 400,
+    "real": 408
+   },
+   {
+    "at": 800,
+    "real": 813
+   },
+   {
+    "at": 1600,
+    "real": 1606
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-nav-overview"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-nav-overview"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 150,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "span.admin-branch-marker"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "top",
+    "duration": 250,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "span.admin-branch-marker"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "stroke-dashoffset",
+    "duration": 400,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "path"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-branch-item"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-branch-item"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-overlay-out",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.admin-workspace.admin-dialog-overlay"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-dialog-out",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.admin-dialog.relative[Navigation]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "a.loading-link.admin-customer-row"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-page"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "a.loading-link.admin-customer-row"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 45
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 45
+   },
+   {
+    "kind": "transitionrun",
+    "name": "stroke-dashoffset",
+    "el": "path",
+    "t": 45
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 53
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 53
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "stroke-dashoffset",
+    "el": "path",
+    "t": 72
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 72
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 72
+   },
+   {
+    "kind": "transitionrun",
+    "name": "stroke-dashoffset",
+    "el": "path",
+    "t": 72
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "a.loading-link.admin-nav-overview",
+    "t": 72
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-nav-overview",
+    "t": 72
+   },
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "span.admin-branch-marker",
+    "t": 72
+   },
+   {
+    "kind": "transitionrun",
+    "name": "top",
+    "el": "span.admin-branch-marker",
+    "t": 73
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-dialog-out",
+    "el": "div.admin-dialog.relative[Navigation]",
+    "t": 73
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-overlay-out",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 73
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 115
+   },
+   {
+    "kind": "animationcancel",
+    "name": "admin-overlay-out",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 223
+   },
+   {
+    "kind": "animationcancel",
+    "name": "admin-dialog-out",
+    "el": "div.admin-dialog.relative[Navigation]",
+    "t": 223
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "a.loading-link.admin-nav-overview",
+    "t": 223
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "a.loading-link.admin-nav-overview",
+    "t": 223
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "opacity",
+    "el": "span.admin-branch-marker",
+    "t": 223
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "top",
+    "el": "span.admin-branch-marker",
+    "t": 223
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "stroke-dashoffset",
+    "el": "path",
+    "t": 223
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 223
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 223
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 223
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 302
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-customer-row",
+    "t": 383
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-page",
+    "t": 409
+   }
+  ],
+  "dom": {
+   "added": 12,
+   "removed": 10,
+   "textEdits": 2,
+   "firstMs": 32,
+   "lastMs": 381
+  },
+  "cls": 0.0238,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0238,
+    "input": true,
+    "t": 385,
+    "src": [
+     "div.admin-route-content"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.admin-branch-head",
+   "after": "button.admin-mobile-menu[Open navigation]"
+  },
+  "url": "/admin/customers",
+  "image": {
+   "file": "h04-menu-navigate.jpg",
+   "kb": 32
+  },
+  "group": "phone"
+ },
+ {
+  "id": "h05-bottomnav-orders",
+  "title": "390: Bottom nav -> Orders",
+  "viewport": "390x844",
+  "slow": 1,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 100,
+    "real": 101
+   },
+   {
+    "at": 200,
+    "real": 211
+   },
+   {
+    "at": 400,
+    "real": 410
+   },
+   {
+    "at": 800,
+    "real": 800
+   },
+   {
+    "at": 1600,
+    "real": 1613
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "a.loading-link.admin-customer-row"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-page"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-customer-row",
+    "t": 41
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 77
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 177
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 275
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-page",
+    "t": 394
+   }
+  ],
+  "dom": {
+   "added": 11,
+   "removed": 11,
+   "textEdits": 2,
+   "firstMs": 33,
+   "lastMs": 372
+  },
+  "cls": 0.0238,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0238,
+    "input": true,
+    "t": 378,
+    "src": [
+     "div.admin-route-content"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.admin-mobile-menu[Open navigation]",
+   "after": "a.loading-link"
+  },
+  "url": "/admin/orders",
+  "image": {
+   "file": "h05-bottomnav-orders.jpg",
+   "kb": 35
+  },
+  "group": "phone"
+ },
+ {
+  "id": "h06-filters-open",
+  "title": "390: Filters open",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 244
+   },
+   {
+    "at": 120,
+    "real": 494
+   },
+   {
+    "at": 200,
+    "real": 805
+   },
+   {
+    "at": 400,
+    "real": 1615
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 170,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div#_r_1a_.AdminToolbar_panel__rkxPT[Filters and sorting]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 170,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div#_r_1a_.AdminToolbar_panel__rkxPT[Filters and sorting]"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div#_r_1a_.AdminToolbar_panel__rkxPT[Filters and sorting]",
+    "t": 44
+   },
+   {
+    "kind": "transitionrun",
+    "name": "transform",
+    "el": "div#_r_1a_.AdminToolbar_panel__rkxPT[Filters and sorting]",
+    "t": 44
+   }
+  ],
+  "dom": {
+   "added": 0,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": null,
+   "lastMs": null
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "a.loading-link",
+   "after": "button"
+  },
+  "url": "/admin/orders",
+  "image": {
+   "file": "h06-filters-open.jpg",
+   "kb": 45
+  },
+  "group": "phone"
+ },
+ {
+  "id": "h07-sheet-open",
+  "title": "390: Amend sheet open",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 243
+   },
+   {
+    "at": 120,
+    "real": 489
+   },
+   {
+    "at": 200,
+    "real": 801
+   },
+   {
+    "at": 400,
+    "real": 1604
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 150,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-workspace.admin-dialog-overlay"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-enter",
+    "duration": 200,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-dialog.relative[Change JU-900258]"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li.p-3"
+   }
+  ],
+  "events": [
+   {
+    "kind": "animationstart",
+    "name": "admin-enter",
+    "el": "div.admin-dialog.relative[Change JU-900258]",
+    "t": 78
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 78
+   }
+  ],
+  "dom": {
+   "added": 1,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": 59,
+   "lastMs": 59
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "button.-mt-1.-mr-1[Close]"
+  },
+  "url": "/admin/orders/d3e00100-0002-4000-8000-000000000258",
+  "image": {
+   "file": "h07-sheet-open.jpg",
+   "kb": 38
+  },
+  "group": "phone"
+ },
+ {
+  "id": "h08-sheet-close",
+  "title": "390: Amend sheet close",
+  "viewport": "390x844",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 252
+   },
+   {
+    "at": 120,
+    "real": 487
+   },
+   {
+    "at": 200,
+    "real": 813
+   },
+   {
+    "at": 400,
+    "real": 1608
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "admin-overlay-out",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.admin-workspace.admin-dialog-overlay"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-dialog-out",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.admin-dialog.relative[Change JU-900258]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "outline-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   }
+  ],
+  "events": [
+   {
+    "kind": "animationstart",
+    "name": "admin-dialog-out",
+    "el": "div.admin-dialog.relative[Change JU-900258]",
+    "t": 31
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-overlay-out",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 31
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 209
+   }
+  ],
+  "dom": {
+   "added": 0,
+   "removed": 1,
+   "textEdits": 0,
+   "firstMs": 192,
+   "lastMs": 192
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "button.-mt-1.-mr-1[Close]",
+   "after": "button.admin-button.admin-button-quiet"
+  },
+  "url": "/admin/orders/d3e00100-0002-4000-8000-000000000258",
+  "image": {
+   "file": "h08-sheet-close.jpg",
+   "kb": 40
+  },
+  "group": "phone"
+ },
+ {
+  "id": "h09-bottomnav-more",
+  "title": "390: Bottom nav -> More",
+  "viewport": "390x844",
+  "slow": 1,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 100,
+    "real": 109
+   },
+   {
+    "at": 200,
+    "real": 201
+   },
+   {
+    "at": 400,
+    "real": 406
+   },
+   {
+    "at": 800,
+    "real": 808
+   },
+   {
+    "at": 1600,
+    "real": 1614
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "outline-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "outline-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 53
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 88
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 187
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 287
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 403
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-page",
+    "t": 506
+   }
+  ],
+  "dom": {
+   "added": 14,
+   "removed": 14,
+   "textEdits": 2,
+   "firstMs": 45,
+   "lastMs": 659
+  },
+  "cls": 0.0238,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0238,
+    "input": true,
+    "t": 489,
+    "src": [
+     "div.admin-route-content"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.admin-button.admin-button-quiet",
+   "after": "a.loading-link"
+  },
+  "url": "/admin/more",
+  "image": {
+   "file": "h09-bottomnav-more.jpg",
+   "kb": 31
+  },
+  "group": "phone"
+ }
+]

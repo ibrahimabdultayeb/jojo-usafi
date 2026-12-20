@@ -1,0 +1,3015 @@
+[
+ {
+  "id": "d01-await-confirmation",
+  "title": "Order: Await customer confirmation",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 246
+   },
+   {
+    "at": 120,
+    "real": 494
+   },
+   {
+    "at": 200,
+    "real": 808
+   },
+   {
+    "at": 400,
+    "real": 1602
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-primary-action.flex"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-primary-action.flex"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-primary-action.flex"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-primary-action.flex"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-primary-action.flex"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-primary-action.flex"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li.admin-line-item"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-notice[status]"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 57
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 58
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 58
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 58
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 58
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 58
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 58
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 58
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 58
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 58
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 58
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 58
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 58
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 58
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 58
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 58
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-primary-action.flex",
+    "t": 58
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 58
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 58
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 72
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 72
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 72
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-notice[status]",
+    "t": 221
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 488
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 920
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 1355
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 1787
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 2221
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 2654
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 3088
+   }
+  ],
+  "dom": {
+   "added": 2,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": 54,
+   "lastMs": 198
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/orders/44295d4c-0935-4142-b26f-725dfb3af2bb",
+  "image": {
+   "file": "d01-await-confirmation.jpg",
+   "kb": 61
+  },
+  "group": "detail"
+ },
+ {
+  "id": "d02-primary-confirm",
+  "title": "Order: primary Confirm order",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 241
+   },
+   {
+    "at": 120,
+    "real": 484
+   },
+   {
+    "at": 200,
+    "real": 810
+   },
+   {
+    "at": 400,
+    "real": 1602
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-primary-action.flex"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-notice[status]"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-primary-action.flex",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 1327
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1327
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1327
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1327
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1891
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1892
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1892
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1892
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 1990
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1990
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1990
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1990
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1990
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1990
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1990
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1990
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 1990
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 1990
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 1990
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 1990
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 1991
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 1991
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 2007
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 2007
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-notice[status]",
+    "t": 2159
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 2423
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 2856
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 3291
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 3723
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 4157
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 4590
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 5023
+   }
+  ],
+  "dom": {
+   "added": 9,
+   "removed": 8,
+   "textEdits": 4,
+   "firstMs": 1291,
+   "lastMs": 2126
+  },
+  "cls": 0.0015,
+  "clsNoInput": 0.0015,
+  "shifts": [
+   {
+    "v": 0.0015,
+    "input": false,
+    "t": 1316,
+    "src": [
+     "button.admin-button.admin-button-quiet",
+     "button.admin-button.admin-button-danger"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/orders/44295d4c-0935-4142-b26f-725dfb3af2bb",
+  "image": {
+   "file": "d02-primary-confirm.jpg",
+   "kb": 68
+  },
+  "group": "detail"
+ },
+ {
+  "id": "d03-toast-dismiss",
+  "title": "Toast dismiss",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 255
+   },
+   {
+    "at": 120,
+    "real": 491
+   },
+   {
+    "at": 200,
+    "real": 802
+   },
+   {
+    "at": 400,
+    "real": 1613
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 84
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 84
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 84
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 84
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 84
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 84
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 84
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 84
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 84
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 84
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 84
+   }
+  ],
+  "dom": {
+   "added": 7,
+   "removed": 8,
+   "textEdits": 3,
+   "firstMs": 38,
+   "lastMs": 55
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0,
+    "input": true,
+    "t": 82,
+    "src": [
+     "button.admin-primary-action.flex"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/orders/44295d4c-0935-4142-b26f-725dfb3af2bb",
+  "image": {
+   "file": "d03-toast-dismiss.jpg",
+   "kb": 67
+  },
+  "group": "detail"
+ },
+ {
+  "id": "d04-amend-open",
+  "title": "Amend sheet: open",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 244
+   },
+   {
+    "at": 120,
+    "real": 495
+   },
+   {
+    "at": 200,
+    "real": 808
+   },
+   {
+    "at": 400,
+    "real": 1604
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 150,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-workspace.admin-dialog-overlay"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-enter",
+    "duration": 200,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-dialog.relative[Change JU-000007]"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li.p-3"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 40
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 40
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 40
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 40
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-enter",
+    "el": "div.admin-dialog.relative[Change JU-000007]",
+    "t": 55
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 55
+   }
+  ],
+  "dom": {
+   "added": 1,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": 39,
+   "lastMs": 39
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "button.-mt-1.-mr-1[Close]"
+  },
+  "url": "/admin/orders/44295d4c-0935-4142-b26f-725dfb3af2bb",
+  "image": {
+   "file": "d04-amend-open.jpg",
+   "kb": 47
+  },
+  "group": "detail"
+ },
+ {
+  "id": "d05-amend-close",
+  "title": "Amend sheet: Escape",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 243
+   },
+   {
+    "at": 120,
+    "real": 492
+   },
+   {
+    "at": 200,
+    "real": 805
+   },
+   {
+    "at": 400,
+    "real": 1600
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "admin-overlay-out",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.admin-workspace.admin-dialog-overlay"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-dialog-out",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.admin-dialog.relative[Change JU-000007]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "outline-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 29
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 29
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-dialog-out",
+    "el": "div.admin-dialog.relative[Change JU-000007]",
+    "t": 43
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-overlay-out",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 43
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 219
+   }
+  ],
+  "dom": {
+   "added": 0,
+   "removed": 1,
+   "textEdits": 0,
+   "firstMs": 185,
+   "lastMs": 185
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "button.-mt-1.-mr-1[Close]",
+   "after": "button.admin-button.admin-button-quiet"
+  },
+  "url": "/admin/orders/44295d4c-0935-4142-b26f-725dfb3af2bb",
+  "image": {
+   "file": "d05-amend-close.jpg",
+   "kb": 65
+  },
+  "group": "detail"
+ },
+ {
+  "id": "d06-cancel-open",
+  "title": "Cancel sheet: open",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 251
+   },
+   {
+    "at": 120,
+    "real": 493
+   },
+   {
+    "at": 200,
+    "real": 801
+   },
+   {
+    "at": 400,
+    "real": 1602
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "outline-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 150,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-workspace.admin-dialog-overlay"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-enter",
+    "duration": 200,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-dialog.relative[Cancel this order]"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 35
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 35
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 35
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-enter",
+    "el": "div.admin-dialog.relative[Cancel this order]",
+    "t": 51
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 51
+   }
+  ],
+  "dom": {
+   "added": 1,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": 22,
+   "lastMs": 22
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "button.admin-button.admin-button-quiet",
+   "after": "button.-mt-1.-mr-1[Close]"
+  },
+  "url": "/admin/orders/44295d4c-0935-4142-b26f-725dfb3af2bb",
+  "image": {
+   "file": "d06-cancel-open.jpg",
+   "kb": 46
+  },
+  "group": "detail"
+ },
+ {
+  "id": "d07-cancel-close",
+  "title": "Cancel sheet: Close button",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 240
+   },
+   {
+    "at": 120,
+    "real": 484
+   },
+   {
+    "at": 200,
+    "real": 808
+   },
+   {
+    "at": 400,
+    "real": 1605
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "admin-overlay-out",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.admin-workspace.admin-dialog-overlay"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-dialog-out",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div.admin-dialog.relative[Cancel this order]"
+   }
+  ],
+  "events": [
+   {
+    "kind": "animationstart",
+    "name": "admin-dialog-out",
+    "el": "div.admin-dialog.relative[Cancel this order]",
+    "t": 95
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-overlay-out",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 95
+   }
+  ],
+  "dom": {
+   "added": 0,
+   "removed": 1,
+   "textEdits": 0,
+   "firstMs": 205,
+   "lastMs": 205
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "button.-mt-1.-mr-1[Close]",
+   "after": "button.admin-button.admin-button-danger"
+  },
+  "url": "/admin/orders/44295d4c-0935-4142-b26f-725dfb3af2bb",
+  "image": {
+   "file": "d07-cancel-close.jpg",
+   "kb": 64
+  },
+  "group": "detail"
+ },
+ {
+  "id": "d08-note-open",
+  "title": "Staff note: Add note",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 245
+   },
+   {
+    "at": 120,
+    "real": 492
+   },
+   {
+    "at": 200,
+    "real": 814
+   },
+   {
+    "at": 400,
+    "real": 1602
+   }
+  ],
+  "error": null,
+  "anims": [],
+  "events": [],
+  "dom": {
+   "added": 1,
+   "removed": 2,
+   "textEdits": 0,
+   "firstMs": 33,
+   "lastMs": 33
+  },
+  "cls": 0.0041,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0041,
+    "input": true,
+    "t": 45,
+    "src": [
+     "section.admin-card.p-4"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.admin-button.admin-button-danger",
+   "after": "textarea.h-12.w-full"
+  },
+  "url": "/admin/orders/44295d4c-0935-4142-b26f-725dfb3af2bb",
+  "image": {
+   "file": "d08-note-open.jpg",
+   "kb": 69
+  },
+  "group": "detail"
+ },
+ {
+  "id": "d09-note-save",
+  "title": "Staff note: Save",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 250
+   },
+   {
+    "at": 120,
+    "real": 484
+   },
+   {
+    "at": 200,
+    "real": 808
+   },
+   {
+    "at": 400,
+    "real": 1604
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-primary"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-secondary"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-secondary"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-secondary"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-secondary"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-secondary"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 48
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 48
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 48
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 48
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 48
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-secondary",
+    "t": 48
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-primary",
+    "t": 64
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 64
+   }
+  ],
+  "dom": {
+   "added": 5,
+   "removed": 2,
+   "textEdits": 0,
+   "firstMs": 44,
+   "lastMs": 173
+  },
+  "cls": 0.002,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.002,
+    "input": true,
+    "t": 175,
+    "src": [
+     "section.admin-card.p-4"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "textarea.h-12.w-full",
+   "after": "h2"
+  },
+  "url": "/admin/orders/44295d4c-0935-4142-b26f-725dfb3af2bb",
+  "image": {
+   "file": "d09-note-save.jpg",
+   "kb": 68
+  },
+  "group": "detail"
+ },
+ {
+  "id": "d10-offline-failure",
+  "title": "Failure: action while offline",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 246
+   },
+   {
+    "at": 120,
+    "real": 490
+   },
+   {
+    "at": 200,
+    "real": 814
+   },
+   {
+    "at": 400,
+    "real": 1601
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-primary-action.flex"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-primary-action.flex"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-primary-action.flex"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-primary-action.flex"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-primary-action.flex"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-primary-action.flex"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-notice[alert]"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li.admin-line-item"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-primary-action.flex",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 62
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 62
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-bottom-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-left-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-right-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "button.admin-primary-action.flex",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-top-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-primary-action.flex",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 80
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-notice[alert]",
+    "t": 97
+   }
+  ],
+  "dom": {
+   "added": 2,
+   "removed": 1,
+   "textEdits": 0,
+   "firstMs": 57,
+   "lastMs": 75
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/orders/bcd15bdd-d8ec-4ee9-8471-3cc743bca668",
+  "image": {
+   "file": "d10-offline-failure.jpg",
+   "kb": 59
+  },
+  "group": "detail"
+ },
+ {
+  "id": "d11-payment-open",
+  "title": "Out for delivery: primary opens payment sheet",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 247
+   },
+   {
+    "at": 120,
+    "real": 494
+   },
+   {
+    "at": 200,
+    "real": 807
+   },
+   {
+    "at": 400,
+    "real": 1603
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-primary-action.flex"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 150,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-workspace.admin-dialog-overlay"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-enter",
+    "duration": 200,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-dialog.relative[Record payment & complete]"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 69
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 85
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-enter",
+    "el": "div.admin-dialog.relative[Record payment & complete]",
+    "t": 85
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 85
+   }
+  ],
+  "dom": {
+   "added": 1,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": 61,
+   "lastMs": 61
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "button.-mt-1.-mr-1[Close]"
+  },
+  "url": "/admin/orders/d3e00100-0002-4000-8000-000000000241",
+  "image": {
+   "file": "d11-payment-open.jpg",
+   "kb": 44
+  },
+  "group": "detail"
+ },
+ {
+  "id": "d12-failed-open",
+  "title": "Delivery failed sheet: open",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 243
+   },
+   {
+    "at": 120,
+    "real": 492
+   },
+   {
+    "at": 200,
+    "real": 804
+   },
+   {
+    "at": 400,
+    "real": 1614
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-primary-action.flex"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "outline-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-primary-action.flex"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 150,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-workspace.admin-dialog-overlay"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-enter",
+    "duration": 200,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-dialog.relative[Delivery did not happen]"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 43
+   },
+   {
+    "kind": "transitionrun",
+    "name": "outline-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 43
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-enter",
+    "el": "div.admin-dialog.relative[Delivery did not happen]",
+    "t": 65
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 65
+   }
+  ],
+  "dom": {
+   "added": 1,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": 33,
+   "lastMs": 33
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "button.admin-primary-action.flex",
+   "after": "button.-mt-1.-mr-1[Close]"
+  },
+  "url": "/admin/orders/d3e00100-0002-4000-8000-000000000241",
+  "image": {
+   "file": "d12-failed-open.jpg",
+   "kb": 48
+  },
+  "group": "detail"
+ },
+ {
+  "id": "d13-steps-change",
+  "title": "Status steps after confirm (steps strip)",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 244
+   },
+   {
+    "at": 120,
+    "real": 493
+   },
+   {
+    "at": 200,
+    "real": 804
+   },
+   {
+    "at": 400,
+    "real": 1603
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-primary-action.flex"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-quiet"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-bottom-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-left-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-right-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "border-top-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "button.admin-button.admin-button-danger"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-notice[status]"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-danger",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-bottom-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-left-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-right-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "border-top-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 47
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "button.admin-button.admin-button-quiet",
+    "t": 48
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "button.admin-primary-action.flex",
+    "t": 63
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 64
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-notice[status]",
+    "t": 197
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 480
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 913
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 1346
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 1779
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 2213
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 2646
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 3080
+   }
+  ],
+  "dom": {
+   "added": 2,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": 35,
+   "lastMs": 165
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/orders/6f147744-1c35-4f6d-86e3-1ceed015afbb",
+  "image": {
+   "file": "d13-steps-change.jpg",
+   "kb": 15
+  },
+  "group": "detail"
+ }
+]

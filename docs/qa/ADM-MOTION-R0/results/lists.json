@@ -1,0 +1,916 @@
+[
+ {
+  "id": "v01-inventory-enter",
+  "title": "Route: Inventory",
+  "viewport": "1440x900",
+  "slow": 1,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 100,
+    "real": 105
+   },
+   {
+    "at": 200,
+    "real": 213
+   },
+   {
+    "at": 400,
+    "real": 401
+   },
+   {
+    "at": 800,
+    "real": 805
+   },
+   {
+    "at": 1600,
+    "real": 1612
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "stroke-dashoffset",
+    "duration": 400,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "path"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-branch-item"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-branch-item"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-page"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li.inventory-card"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 56
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 57
+   },
+   {
+    "kind": "transitionrun",
+    "name": "stroke-dashoffset",
+    "el": "path",
+    "t": 57
+   },
+   {
+    "kind": "transitionrun",
+    "name": "stroke-dashoffset",
+    "el": "path",
+    "t": 57
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 72
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 72
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 72
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 72
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 89
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 186
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 286
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-page",
+    "t": 390
+   }
+  ],
+  "dom": {
+   "added": 15,
+   "removed": 15,
+   "textEdits": 2,
+   "firstMs": 53,
+   "lastMs": 368
+  },
+  "cls": 0.0149,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0149,
+    "input": true,
+    "t": 381,
+    "src": [
+     "div.admin-route-content"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "a.loading-link.admin-branch-item"
+  },
+  "url": "/admin/inventory",
+  "image": {
+   "file": "v01-inventory-enter.jpg",
+   "kb": 41
+  },
+  "group": "lists"
+ },
+ {
+  "id": "v02-inventory-search",
+  "title": "Inventory search 'floor'",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 255
+   },
+   {
+    "at": 120,
+    "real": 486
+   },
+   {
+    "at": 200,
+    "real": 813
+   },
+   {
+    "at": 400,
+    "real": 1605
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li.inventory-card"
+   }
+  ],
+  "events": [],
+  "dom": {
+   "added": 13,
+   "removed": 26,
+   "textEdits": 1,
+   "firstMs": 10,
+   "lastMs": 210
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0,
+    "input": false,
+    "t": 223,
+    "src": [
+     "[object Text]"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "a.loading-link.admin-branch-item",
+   "after": "input[Name, SKU or brand]"
+  },
+  "url": "/admin/inventory?q=floor",
+  "image": {
+   "file": "v02-inventory-search.jpg",
+   "kb": 60
+  },
+  "group": "lists"
+ },
+ {
+  "id": "v03-inventory-filters",
+  "title": "Inventory filters open",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 251
+   },
+   {
+    "at": 120,
+    "real": 488
+   },
+   {
+    "at": 200,
+    "real": 815
+   },
+   {
+    "at": 400,
+    "real": 1610
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 170,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div#_r_0_.AdminToolbar_panel__rkxPT[Filters and sorting]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 170,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div#_r_0_.AdminToolbar_panel__rkxPT[Filters and sorting]"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div#_r_0_.AdminToolbar_panel__rkxPT[Filters and sorting]",
+    "t": 51
+   },
+   {
+    "kind": "transitionrun",
+    "name": "transform",
+    "el": "div#_r_0_.AdminToolbar_panel__rkxPT[Filters and sorting]",
+    "t": 51
+   }
+  ],
+  "dom": {
+   "added": 0,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": null,
+   "lastMs": null
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input[Name, SKU or brand]",
+   "after": "button"
+  },
+  "url": "/admin/inventory",
+  "image": {
+   "file": "v03-inventory-filters.jpg",
+   "kb": 71
+  },
+  "group": "lists"
+ },
+ {
+  "id": "v04-inventory-next",
+  "title": "Inventory: Next page",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 254
+   },
+   {
+    "at": 120,
+    "real": 489
+   },
+   {
+    "at": 200,
+    "real": 800
+   },
+   {
+    "at": 400,
+    "real": 1608
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "opacity",
+    "duration": 170,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div#_r_0_.AdminToolbar_panel__rkxPT[Filters and sorting]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 170,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "div#_r_0_.AdminToolbar_panel__rkxPT[Filters and sorting]"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "visibility",
+    "duration": 0,
+    "delay": 170,
+    "easing": "linear",
+    "iterations": 1,
+    "target": "div#_r_0_.AdminToolbar_panel__rkxPT[Filters and sorting]"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li.inventory-card"
+   }
+  ],
+  "events": [],
+  "dom": {
+   "added": 25,
+   "removed": 25,
+   "textEdits": 1,
+   "firstMs": 48,
+   "lastMs": 48
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+   "after": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]"
+  },
+  "url": "/admin/inventory?page=2",
+  "image": {
+   "file": "v04-inventory-next.jpg",
+   "kb": 61
+  },
+  "group": "lists"
+ },
+ {
+  "id": "u01-customers-enter",
+  "title": "Route: Customers",
+  "viewport": "1440x900",
+  "slow": 1,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 100,
+    "real": 102
+   },
+   {
+    "at": 200,
+    "real": 207
+   },
+   {
+    "at": 400,
+    "real": 408
+   },
+   {
+    "at": 800,
+    "real": 808
+   },
+   {
+    "at": 1600,
+    "real": 1608
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "stroke-dashoffset",
+    "duration": 400,
+    "delay": 0,
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "iterations": 1,
+    "target": "path"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-branch-item"
+   },
+   {
+    "type": "CSSTransition",
+    "name": "color",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "a.loading-link.admin-branch-item"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-page"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "a.loading-link.admin-customer-row"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 23
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 23
+   },
+   {
+    "kind": "transitionrun",
+    "name": "stroke-dashoffset",
+    "el": "path",
+    "t": 23
+   },
+   {
+    "kind": "transitionrun",
+    "name": "stroke-dashoffset",
+    "el": "path",
+    "t": 23
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 42
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 42
+   },
+   {
+    "kind": "transitionrun",
+    "name": "color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 42
+   },
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-branch-item",
+    "t": 42
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 58
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 157
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 257
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-page",
+    "t": 357
+   }
+  ],
+  "dom": {
+   "added": 10,
+   "removed": 10,
+   "textEdits": 2,
+   "firstMs": 13,
+   "lastMs": 339
+  },
+  "cls": 0.0149,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0149,
+    "input": true,
+    "t": 342,
+    "src": [
+     "div.admin-route-content"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.AdminToolbar_trigger__GpX5U[Filters and sorting]",
+   "after": "a.loading-link.admin-branch-item"
+  },
+  "url": "/admin/customers",
+  "image": {
+   "file": "u01-customers-enter.jpg",
+   "kb": 30
+  },
+  "group": "lists"
+ },
+ {
+  "id": "u02-customers-search",
+  "title": "Customers search 'test'",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 246
+   },
+   {
+    "at": 120,
+    "real": 482
+   },
+   {
+    "at": 200,
+    "real": 809
+   },
+   {
+    "at": 400,
+    "real": 1604
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "a.loading-link.admin-customer-row"
+   }
+  ],
+  "events": [],
+  "dom": {
+   "added": 1,
+   "removed": 20,
+   "textEdits": 1,
+   "firstMs": 6,
+   "lastMs": 189
+  },
+  "cls": 0.0086,
+  "clsNoInput": 0.0086,
+  "shifts": [
+   {
+    "v": 0.0086,
+    "input": false,
+    "t": 191,
+    "src": [
+     "a.loading-link.admin-customer-row"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "a.loading-link.admin-branch-item",
+   "after": "input[Customer name or phone]"
+  },
+  "url": "/admin/customers?q=test",
+  "image": {
+   "file": "u02-customers-search.jpg",
+   "kb": 44
+  },
+  "group": "lists"
+ },
+ {
+  "id": "u03-customer-open",
+  "title": "Customer row -> detail",
+  "viewport": "1440x900",
+  "slow": 1,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 100,
+    "real": 108
+   },
+   {
+    "at": 200,
+    "real": 201
+   },
+   {
+    "at": 400,
+    "real": 404
+   },
+   {
+    "at": 800,
+    "real": 809
+   },
+   {
+    "at": 1600,
+    "real": 1604
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "background-color",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iterations": 1,
+    "target": "a.loading-link.admin-customer-row"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-page"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "li.flex.gap-2.5"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "background-color",
+    "el": "a.loading-link.admin-customer-row",
+    "t": 45
+   },
+   {
+    "kind": "transitioncancel",
+    "name": "background-color",
+    "el": "a.loading-link.admin-customer-row",
+    "t": 63
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 63
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-page",
+    "t": 181
+   }
+  ],
+  "dom": {
+   "added": 9,
+   "removed": 9,
+   "textEdits": 0,
+   "firstMs": 34,
+   "lastMs": 170
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "input[Customer name or phone]",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/customers/cbdc5d7e-dbc1-4340-91d8-67fb5468a7fa",
+  "image": {
+   "file": "u03-customer-open.jpg",
+   "kb": 35
+  },
+  "group": "lists"
+ },
+ {
+  "id": "u04-customer-back",
+  "title": "Customer detail: back link",
+  "viewport": "1440x900",
+  "slow": 1,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 100,
+    "real": 113
+   },
+   {
+    "at": 200,
+    "real": 208
+   },
+   {
+    "at": 400,
+    "real": 411
+   },
+   {
+    "at": 800,
+    "real": 804
+   },
+   {
+    "at": 1600,
+    "real": 1614
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSAnimation",
+    "name": "lattice-on",
+    "duration": 864,
+    "delay": 0,
+    "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "iterations": null,
+    "target": "span.lattice-loader__cell"
+   },
+   {
+    "type": "CSSAnimation",
+    "name": "admin-fade",
+    "duration": 180,
+    "delay": 0,
+    "easing": "ease-out",
+    "iterations": 1,
+    "target": "div.admin-page"
+   },
+   {
+    "type": "Animation",
+    "name": "waapi",
+    "duration": 380,
+    "delay": 0,
+    "easing": "linear(spring/overshoot)",
+    "iterations": 1,
+    "target": "a.loading-link.admin-customer-row"
+   }
+  ],
+  "events": [
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 42
+   },
+   {
+    "kind": "animationstart",
+    "name": "lattice-on",
+    "el": "span.lattice-loader__cell",
+    "t": 141
+   },
+   {
+    "kind": "animationstart",
+    "name": "admin-fade",
+    "el": "div.admin-page",
+    "t": 176
+   }
+  ],
+  "dom": {
+   "added": 8,
+   "removed": 8,
+   "textEdits": 0,
+   "firstMs": 12,
+   "lastMs": 153
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "body.admin-root.font-sans"
+  },
+  "url": "/admin/customers",
+  "image": {
+   "file": "u04-customer-back.jpg",
+   "kb": 33
+  },
+  "group": "lists"
+ }
+]
