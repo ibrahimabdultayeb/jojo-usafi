@@ -4,7 +4,7 @@ import Link from "@/components/ui/LoadingLink";
 import type { AdminCatalogueProduct } from "@/lib/catalogue/admin";
 import { Badge } from "./ui";
 import { CatalogueEmpty } from "./CatalogueStates";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { AdminToolbar, Pager } from "@/components/admin/toolbar/AdminToolbar";
 import { useAdminList, useToolbarCopy } from "@/components/admin/toolbar/useAdminList";
 import { options, paginate } from "@/components/admin/toolbar/model";
@@ -57,7 +57,7 @@ export function CatalogueWorkspace({ products, mode }: { products: AdminCatalogu
           return <div className="inventory-card" data-stock={empty ? "out" : low ? "low" : "healthy"}>
             <Link href={href} className="inventory-product">
               <span className={`inventory-photo ${product.imageUrl ? "" : "inventory-photo-missing"}`}>
-                {product.imageUrl ? <Image src={product.imageUrl} alt="" width={40} height={40} sizes="40px" className="inventory-product-image"/> : <Icon name="image"/>}
+                {product.imageUrl ? <Image src={product.imageUrl} alt="" width={40} height={40} sizes="40px" className="inventory-product-image"/> : <AdminIcon name="photo" />}
               </span>
               <span className="inventory-identity">
                 <strong>{product.name}</strong>

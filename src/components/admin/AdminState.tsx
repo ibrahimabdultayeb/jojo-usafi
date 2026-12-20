@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { useLocale } from "@/lib/i18n/client";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { AdminIcon, type AdminIconName } from "@/components/admin/kit/AdminIcon";
 import { SectionLoader } from "@/components/ui/Loader";
 
 import { ADMIN_DURATION_MS } from "./motion/tokens";
@@ -42,13 +42,13 @@ export function AdminLoadingState({ label: given, overlay = false }: { label?: s
 }
 
 export function AdminState({ title, body, icon = "package", tone = "neutral", action, fillPage = true, compact = false, heading: Heading = "h2", cardless = false }: {
-  cardless?: boolean; title: string; body: string; icon?: IconName; tone?: "neutral" | "good" | "error";
+  cardless?: boolean; title: string; body: string; icon?: AdminIconName; tone?: "neutral" | "good" | "error";
   action?: ReactNode; fillPage?: boolean; compact?: boolean; heading?: "h1" | "h2";
 }) {
   const titleId = useId();
   return <section aria-labelledby={titleId} className={`admin-state ${fillPage ? "admin-empty-fill" : ""} ${compact ? "admin-state-compact" : cardless ? "" : "admin-card"}`} data-tone={tone}>
     <div className="admin-state-content">
-      <span className="admin-state-icon" aria-hidden="true"><Icon name={icon}/></span>
+      <span className="admin-state-icon" aria-hidden="true"><AdminIcon name={icon} size={24} /></span>
       <Heading id={titleId}>{title}</Heading>
       <p role={tone === "error" ? "alert" : undefined}>{body}</p>
       {action && <div className="admin-state-actions">{action}</div>}
@@ -59,8 +59,8 @@ export function AdminState({ title, body, icon = "package", tone = "neutral", ac
 export function AdminNotice({ children, tone = "error", onDismiss }: { children: ReactNode; tone?: "error" | "success" | "info"; onDismiss?: () => void }) {
   const dismissLabel = useLocale().t.admin.shared.dismissNotice;
   return <div className="admin-notice" data-tone={tone} role={tone === "error" ? "alert" : "status"}>
-    <Icon name={tone === "success" ? "check" : tone === "error" ? "close" : "clock"}/>
+    <AdminIcon name={tone} />
     <div>{children}</div>
-    {onDismiss && <button type="button" onClick={onDismiss} aria-label={dismissLabel}><Icon name="close"/></button>}
+    {onDismiss && <button type="button" onClick={onDismiss} aria-label={dismissLabel}><AdminIcon name="close" size={16} /></button>}
   </div>;
 }

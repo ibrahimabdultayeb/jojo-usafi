@@ -22,7 +22,7 @@
 .timeline [data-covered=true] {background:var(--admin-blue);min-width:3px}
 .form {align-items:end;grid-template-columns:repeat(4,minmax(0,1fr)) auto auto}
 .form select,.form > button {display:block;width:100%;min-height:44px;margin-top:5px;padding:8px 12px;border:1px solid var(--admin-line);border-radius:var(--admin-control-radius);color:var(--admin-ink);background:var(--admin-surface);font-size:14px}
-.form > button {background:var(--admin-action);color:#fff;font-weight:700;cursor:pointer}
+.form > button {background:var(--admin-action);color:var(--admin-on-action);font-weight:700;cursor:pointer}
 .form a {line-height:44px}
 .panel {min-width:0;scroll-margin:90px}
 .panel h2 {font-size:17px;font-weight:700;letter-spacing:-.02em}

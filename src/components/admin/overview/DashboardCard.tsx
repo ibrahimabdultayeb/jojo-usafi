@@ -1,3 +1,4 @@
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { CardCover, Figure } from "./Figures";
 import type { ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
@@ -56,7 +57,11 @@ export function DeltaChip({ href, value, previous, money, t }: {
   const before = money ? formatTsh(previous) : previous.toLocaleString("en-TZ");
   const change = formatDelta(delta, t.noBase);
   return <Link href={href} prefetch={false} className={styles.delta} data-direction={direction} title={t.versus + " " + before}>
-    {delta === null ? "" : direction === "up" ? "▲ " : direction === "down" ? "▼ " : ""}{delta == null ? change : <Figure kind="delta" value={delta}/>}
+    {delta !== null && direction !== "flat" && <>
+      <AdminIcon name={direction === "up" ? "arrowUp" : "arrowDown"} size={16} className="inline-block align-text-bottom" />
+      <span className="sr-only">{direction === "up" ? "+" : "−"}</span>
+    </>}
+    {delta == null ? change : <Figure kind="delta" value={delta}/>}
     <span className="sr-only"> {t.versus} {before}</span>
   </Link>;
 }

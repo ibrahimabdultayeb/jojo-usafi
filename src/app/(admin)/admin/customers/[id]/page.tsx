@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { AdminPage } from "@/components/admin/AdminShell";
 import { Badge, Card, SectionTitle, StatTile } from "@/components/admin/ui";
 import { formatTsh, whenExactly, whenWords } from "@/lib/admin/format";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { orderTotals, STAGE_TONE } from "@/lib/admin/model";
 import { DemoChip } from "@/components/admin/DemoChip";
@@ -67,7 +67,7 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
           href={telHref}
           className="flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-4 font-display text-sm font-bold text-slate-900 transition-colors hover:bg-slate-50"
         >
-          <Icon name="phone" className="h-4 w-4" />
+          <AdminIcon name="phone" size={16} />
           {dict.admin.order.call}
         </a>
       </div>
@@ -96,7 +96,7 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
           ) : (
             addresses.map((address) => (
               <li key={address.zone + address.line} className="flex gap-2.5 text-sm">
-                <Icon name="mapPin" className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
+                <AdminIcon name="address" className="mt-0.5 shrink-0 text-brand-600" size={16} />
                 <span>
                   <span className="block font-bold text-slate-900">{address.zone}</span>
                   <span className="block font-medium text-slate-500">{address.line}</span>
@@ -133,7 +133,7 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
                 <span className="shrink-0 text-sm font-black text-slate-900 tabular-nums">
                   {formatTsh(totals.total)}
                 </span>
-                <Icon name="chevronRight" className="h-4 w-4 shrink-0 text-slate-300" />
+                <AdminIcon name="chevronRight" className="shrink-0 text-slate-300" size={16} />
               </Link>
             );
           })

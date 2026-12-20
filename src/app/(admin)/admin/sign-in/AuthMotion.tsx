@@ -18,7 +18,7 @@
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import Link from "@/components/ui/LoadingLink";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { PendingContent } from "@/components/ui/Loader";
 import { FeedbackContext } from "@/components/admin/motion/copy";
 import { ADMIN_DURATION_MS, ADMIN_EASE } from "@/components/admin/motion/tokens";
@@ -100,7 +100,7 @@ export function AuthSubmit({ label, pending, result = null, resultKey, className
       <span id={labelId} className="contents"><PendingContent pending={pending}>{label}</PendingContent></span>
       {(state === "done" || state === "failed") && (
         <span key={String(resultKey)} aria-hidden="true" className="admin-auth-feedback">
-          <Icon name={state === "done" ? "check" : "close"} />
+          <AdminIcon name={state === "done" ? "success" : "error"} />
         </span>
       )}
       <span className="sr-only" aria-live="polite">{state === "done" || state === "failed" ? copy[state] : ""}</span>

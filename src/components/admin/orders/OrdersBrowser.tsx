@@ -20,7 +20,7 @@ import { orderTotals, nextOrderAction, STAGE_LABEL, type AdminOrder, type OrderS
 import { Segment } from "../kit/Segment";
 import { PageHeader } from "../kit/PageHeader";
 import { StatusChip } from "../kit/StatusMark";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { UndoAdvance, useQuickAdvances } from "./QuickAdvance";
 import { quickTarget } from "./delayedAdvance";
 import styles from "./OrdersBrowser.module.css";
@@ -134,7 +134,7 @@ export function OrdersBrowser({ orders: allOrders, now, mayAdvance }: {
     </div>
     <Segment label={t.stage} items={shortcuts} value={selected.join(",")} onChange={stage => list.change({ stage })}/>
     <p className={styles.count} role="status">{fill(o.showing, { start: visible.length ? start + 1 : 0, end: start + result.rows.length, count: visible.length })} · {list.sorts.find(s => s.value === list.sort)?.label}</p>
-    {!visible.length?<Appear show from="none" className="admin-list-empty"><EmptyState fillPage icon={allOrders.length ? "search" : "bag"} title={allOrders.length ? o.noMatchTitle : o.firstTitle} body={allOrders.length ? o.noMatchBody : o.firstBody} action={hasFilters ? <Button variant="secondary" onClick={list.clear}>{dict.admin.common.clearFilters}</Button> : <Link className="admin-link-button admin-link-secondary" href="/">{dict.admin.common.viewStore}</Link>}/></Appear>:<>
+    {!visible.length?<Appear show from="none" className="admin-list-empty"><EmptyState fillPage icon={allOrders.length ? "search" : "orders"} title={allOrders.length ? o.noMatchTitle : o.firstTitle} body={allOrders.length ? o.noMatchBody : o.firstBody} action={hasFilters ? <Button variant="secondary" onClick={list.clear}>{dict.admin.common.clearFilters}</Button> : <Link className="admin-link-button admin-link-secondary" href="/">{dict.admin.common.viewStore}</Link>}/></Appear>:<>
       <div className={styles.panel}>
         <table className={styles.table}>
           <caption className="sr-only">{o.caption}</caption>
@@ -172,7 +172,7 @@ export function OrdersBrowser({ orders: allOrders, now, mayAdvance }: {
                     {minutes < 60 ? fill(o.waiting, {minutes}) : fill(o.waitingHours, {hours: Math.floor(minutes / 60), minutes: minutes % 60})}{order.id === oldest?.id && " · " + o.oldest}
                   </small>}
                 </td>
-                <td className={styles.open}><Link href={href} aria-label={o.open + " " + order.number}>{o.open}<Icon name="chevronRight"/></Link></td>
+                <td className={styles.open}><Link href={href} aria-label={o.open + " " + order.number}>{o.open}<AdminIcon name="chevronRight" size={16} /></Link></td>
               </>;
             }}
           </AnimatedList>

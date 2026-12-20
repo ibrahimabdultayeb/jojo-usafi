@@ -2,7 +2,7 @@ import { adminTitle } from "@/lib/admin/page-title";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "@/components/ui/LoadingLink";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { AuthCard, AuthMessages, AuthSubtitle } from "./sign-in/AuthMotion";
 import "./auth.css";
 
@@ -29,15 +29,12 @@ export function AuthPanel({ title, subtitle, children }: {
               <h2>One place for<br /><span>your whole shop.</span></h2>
               <p>Orders, products, stock and customers,<br className="admin-auth-desktop-break" /> together in one workspace.</p>
             </div>
-            <p className="admin-auth-trust"><Icon name="shield" /> Authorised staff access</p>
+            <p className="admin-auth-trust"><AdminIcon name="security" size={16} /> Authorised staff access</p>
           </aside>
           <section className="admin-auth-content" aria-labelledby="admin-auth-title">
             <AuthMessages>
               <div className="admin-auth-lock" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="5" y="10" width="14" height="11" rx="2" />
-                  <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
-                </svg>
+                <AdminIcon name="lock" size={24} />
               </div>
               <h1 id="admin-auth-title">{adminTitle(title)}</h1>
               {subtitle && <AuthSubtitle text={subtitle} />}

@@ -8,7 +8,7 @@ import { Appear } from "../motion/Appear";
 import { AdminNotice } from "../AdminState";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Badge, Button, Field, Sheet, inputClass } from "@/components/admin/ui";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { formatTsh } from "@/lib/admin/format";
 import type { AdminOrder } from "@/lib/admin/model";
 import { useAdminCopy } from "@/components/admin/AdminLocale";
@@ -165,7 +165,7 @@ export function AmendSheet({
                 aria-label={fill(t.remove, { name: line.name })}
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-400 hover:bg-rose-50 hover:text-rose-600"
               >
-                <Icon name="trash" className="h-4 w-4" />
+                <AdminIcon name="trash" size={16} />
               </button>
             </div>
 
@@ -177,7 +177,7 @@ export function AmendSheet({
                 aria-label={t.fewer}
                 className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-slate-200 bg-white font-bold text-slate-700 disabled:opacity-40"
               >
-                <Icon name="minus" className="h-4 w-4" />
+                <AdminIcon name="minus" size={16} />
               </button>
               <span className="w-12 text-center font-display text-lg font-black text-slate-900 tabular-nums">
                 {line.quantity}
@@ -189,7 +189,7 @@ export function AmendSheet({
                 aria-label={t.more}
                 className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-slate-200 bg-white font-bold text-slate-700 disabled:opacity-40"
               >
-                <Icon name="plus" className="h-4 w-4" />
+                <AdminIcon name="plus" size={16} />
               </button>
               <span className="ml-auto text-sm font-black text-slate-900 tabular-nums">
                 {formatTsh(line.unitPrice * line.quantity)}

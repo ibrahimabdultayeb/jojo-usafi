@@ -46,7 +46,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0b0c0e",
+  // Matches the navy phone header (theme B · Navy rail, --admin-rail-solid).
+  themeColor: "#0E2A5C",
 };
 
 async function AdminFrame({ locale, children }: { locale: Locale; children: React.ReactNode }) {

@@ -8,7 +8,7 @@ import "./motion/feedback-motion.css";
 import { useContext, useId, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal, useFormStatus } from "react-dom";
 import { Spinner } from "@/components/ui/Spinner";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { AdminIcon, type AdminIconName } from "@/components/admin/kit/AdminIcon";
 import { AdminState, AdminNotice } from "./AdminState";
 import { useLocale } from "@/lib/i18n/client";
 
@@ -130,7 +130,7 @@ function Feedback({ state }: { state: ButtonState }) {
       {state !== "idle" && <motion.span key={state} aria-hidden="true" className="admin-button-progress"
         initial={{ opacity: 0, scale: result ? 0.8 : 1 }} animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0 }} transition={{ duration: seconds(ADMIN_DURATION_MS.quick), ease: ADMIN_EASE.out }}>
-        {result ? <Icon name={state === "done" ? "check" : "close"} className="h-5 w-5"/> : <Spinner size="medium"/>}
+        {result ? <AdminIcon name={state === "done" ? "success" : "error"} /> : <Spinner size="medium"/>}
       </motion.span>}
     </AnimatePresence>
     <span className="sr-only" aria-live="polite">{result ? copy[state] : ""}</span>
@@ -142,7 +142,7 @@ interface ButtonProps {
   children: ReactNode;
   onClick?: () => void;
   variant?: keyof typeof BUTTONS;
-  icon?: IconName;
+  icon?: AdminIconName;
   full?: boolean;
   disabled?: boolean;
   busy?: boolean;
@@ -181,7 +181,7 @@ export function Button({
         BUTTONS[variant]
       } ${full ? "w-full" : ""} ${className}`}
     >
-      <span id={labelId} className="admin-button-content">{icon && <Icon name={icon} className="h-4 w-4 shrink-0" />}{children}</span>
+      <span id={labelId} className="admin-button-content">{icon && <AdminIcon name={icon} className="shrink-0" size={16} />}{children}</span>
       <Feedback state={feedback}/>
     </button>
   );
@@ -198,7 +198,7 @@ export function PrimaryAction({
 }: {
   children: ReactNode;
   onClick?: () => void;
-  icon?: IconName;
+  icon?: AdminIconName;
   disabled?: boolean;
   busy?: boolean;
   state?: ButtonState;
@@ -213,7 +213,7 @@ export function PrimaryAction({
       aria-busy={busy}
       className="admin-primary-action flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 px-5 font-display text-base font-bold text-white shadow-sm transition-colors hover:bg-brand-700 disabled:pointer-events-none disabled:opacity-40"
     >
-      <span id={labelId} className="admin-button-content">{icon && <Icon name={icon} className="h-5 w-5" />}{children}</span>
+      <span id={labelId} className="admin-button-content">{icon && <AdminIcon name={icon} />}{children}</span>
       <Feedback state={feedback}/>
     </button>
   );
@@ -238,7 +238,7 @@ export function Field({
         {label}
         {locked && (
           <Badge tone="neutral">
-            <Icon name="shield" className="mr-1 h-3 w-3" />
+            <AdminIcon name="lock" className="mr-1" size={16} />
             Locked
           </Badge>
         )}
@@ -441,7 +441,7 @@ export function Sheet({
             disabled={busy}
             className="-mt-1 -mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700"
           >
-            <Icon name="close" className="h-5 w-5" />
+            <AdminIcon name="close" />
           </button>
         </div>
         <fieldset ref={controls} aria-disabled={busy || undefined} className="min-w-0"
@@ -458,7 +458,7 @@ export function Sheet({
 
 /* --------------------------------------------------------------- states */
 
-export function EmptyState({ title, body, icon = "package", fillPage = true, action }: { title: string; body: string; icon?: IconName; fillPage?: boolean; action?: ReactNode }) {
+export function EmptyState({ title, body, icon = "package", fillPage = true, action }: { title: string; body: string; icon?: AdminIconName; fillPage?: boolean; action?: ReactNode }) {
   return <AdminState title={title} body={body} icon={icon} fillPage={fillPage} action={action}/>;
 }
 
@@ -476,10 +476,10 @@ export function SaveState({
 }) {
   const t = useLocale().t.admin.shared;
   const map = {
-    saving: { tone: "info" as const, icon: "clock" as const, text: t.saving },
-    saved: { tone: "good" as const, icon: "check" as const, text: t.saved },
-    pending: { tone: "warn" as const, icon: "clock" as const, text: t.syncPending },
-    failed: { tone: "bad" as const, icon: "close" as const, text: t.notSaved },
+    saving: { tone: "info" as const, icon: "pending" as const, text: t.saving },
+    saved: { tone: "good" as const, icon: "success" as const, text: t.saved },
+    pending: { tone: "warn" as const, icon: "pending" as const, text: t.syncPending },
+    failed: { tone: "bad" as const, icon: "error" as const, text: t.notSaved },
   };
   const { tone, icon, text } = map[state === "idle" ? "saved" : state];
   return (
@@ -489,7 +489,7 @@ export function SaveState({
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           transition={{ duration: seconds(ADMIN_DURATION_MS.quick), ease: ADMIN_EASE.out }}>
           <Badge tone={tone}>
-          {state === "saving" ? <Spinner className="mr-1" /> : <Icon name={icon} className="mr-1 h-3 w-3" />}
+          {state === "saving" ? <Spinner className="mr-1" /> : <AdminIcon name={icon} className="mr-1" size={16} />}
           {text}
         </Badge></motion.span>}
       </AnimatePresence>

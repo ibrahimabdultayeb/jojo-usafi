@@ -41,5 +41,5 @@ export default async function ActivityPage(){
        <p>{e.by} · {whenExactly(e.at, locale)}</p>
      </>
    ),
- }))}/>:<EmptyState icon="clock" title={t.emptyTitle} body={t.emptyBody}/>}</AdminPage>;
+ }))}/>:<EmptyState icon="activityLog" title={t.emptyTitle} body={t.emptyBody}/>}</AdminPage>;
 }
