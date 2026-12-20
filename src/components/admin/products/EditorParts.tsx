@@ -1,6 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { Collapse } from "../motion/Collapse";
+import { Appear } from "../motion/Appear";
 import { Spinner } from "@/components/ui/Spinner";
 import styles from "./productEditor.module.css";
 
@@ -23,7 +25,9 @@ export function EditorField({ label, hint, bad, children }: { label: string; hin
     <label className={styles.field}>
       <span className={styles.label}>{label}</span>
       {children}
-      {hint && <span className={bad ? styles.hintBad : styles.hint}>{hint}</span>}
+      {hint && <span className={bad ? styles.hintBad : styles.hint}>
+        {bad ? <Appear show from="none">{hint}</Appear> : hint}
+      </span>}
     </label>
   );
 }
@@ -38,32 +42,33 @@ export function EditorSwitch({ label, hint, checked, onChange, disabled, busy }:
       role="switch"
       aria-checked={checked}
       aria-busy={busy}
-      disabled={disabled || busy}
-      onClick={() => onChange(!checked)}
+      disabled={disabled && !busy}
+      aria-disabled={busy || disabled}
+      onClick={() => { if (!busy && !disabled) onChange(!checked); }}
       className={styles.switch}
     >
       <span className={styles.switchText}>
         <span className={styles.label}>{label}</span>
         {hint && <span className={styles.hint}>{hint}</span>}
       </span>
-      {busy ? <Spinner size="medium" /> : (
-        <span className={`${styles.switchTrack} ${checked ? styles.switchOn : ""}`}>
+
+      <span className={`${styles.switchTrack} ${checked ? styles.switchOn : ""}`}>
           <span className={styles.switchThumb} />
+          {busy && <span className={styles.switchBusy}><Spinner /></span>}
         </span>
-      )}
     </button>
   );
 }
 
-/** A collapsed section that is still one click away. Native <details>: keyboard and no-JS friendly. */
 export function Fold({ title, children, chevron }: { title: string; children: ReactNode; chevron: ReactNode }) {
+  const [open, setOpen] = useState(false);
   return (
-    <details className={styles.fold}>
-      <summary className={styles.foldSummary}>
+    <div className={styles.fold} data-open={open}>
+      <button className={styles.foldSummary} type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
         {title}
         <span className={styles.foldChevron}>{chevron}</span>
-      </summary>
-      <div className={styles.foldBody}>{children}</div>
-    </details>
+      </button>
+      <Collapse open={open}><div className={styles.foldBody}>{children}</div></Collapse>
+    </div>
   );
 }

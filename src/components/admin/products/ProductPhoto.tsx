@@ -1,7 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, useTransition } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useAdminToast } from "../motion/Toast";
+import { ADMIN_DURATION_MS, ADMIN_EASE, seconds } from "../motion/tokens";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/admin/ui";
 import { Icon } from "@/components/ui/Icon";
@@ -47,6 +50,11 @@ export function ProductPhoto({
   locale?: Locale;
 }) {
   const t = getDictionary(locale).adminProduct;
+  const { toast } = useAdminToast();
+  const reduced = useReducedMotion();
+  const [preview, setPreview] = useState<string>();
+  const upload = useRef<HTMLButtonElement>(null);
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
   const router = useRouter();
   const chooser = useRef<HTMLInputElement>(null);
   const inFlight = useRef(false);
@@ -69,7 +77,12 @@ export function ProductPhoto({
       try { outcome = await operation(); } catch { outcome = { ok: false, message: t.saveFailed }; }
       inFlight.current = false;
       setResult(outcome);
-      if (outcome.ok) router.refresh();
+      toast({ message: outcome.message, error: !outcome.ok });
+      setPreview(undefined);
+      if (outcome.ok) {
+        if (key === "remove") upload.current?.focus({ preventScroll: true });
+        router.refresh();
+      }
     });
   }
 
@@ -79,20 +92,31 @@ export function ProductPhoto({
     // refusal would otherwise fire no change event at all.
     event.target.value = "";
     if (!file) return;
+    if (/^image\/(png|jpeg|webp)$/.test(file.type) && file.size <= 8 * 1024 * 1024) {
+      setPreview(URL.createObjectURL(file));
+    }
     const form = new FormData();
     form.set("file", file);
     run(() => uploadProductImageAction(sku, form));
   }
 
+  const source = preview ?? image?.src;
+  const feedback = result ? result.ok ? "done" : "failed" : "idle";
   return (
     <EditorCard id="photo" title={t.photoTitle}>
       <div className={styles.photoRow}>
         <span className={styles.photoFrame}>
-          {image ? (
-            <Image src={image.src} alt={name} fill sizes="112px" className="object-contain" />
-          ) : (
-            <span className={styles.photoEmpty}><Icon name="package" className="h-7 w-7" /></span>
-          )}
+          <AnimatePresence initial={false}>
+            <motion.span key={source ?? "empty"} className={styles.photoLayer}
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+              transition={{ duration: seconds(reduced ? ADMIN_DURATION_MS.quick : ADMIN_DURATION_MS.base), ease: ADMIN_EASE.out }}
+              exit={{ opacity: 0, transition: { duration: seconds(reduced ? ADMIN_DURATION_MS.quick : ADMIN_DURATION_MS.exit) } }}>
+              {source ? <Image src={source} alt={name} fill sizes="112px" className="object-contain" />
+                : <span className={styles.photoEmpty}><Icon name="package" className="h-7 w-7" /></span>}
+            </motion.span>
+          </AnimatePresence>
+          {pending && workingKey === "upload" && <span className={styles.progress} role="progressbar"
+            aria-label={locale === "sw" ? "Inapakia Picha" : "Uploading Photo"} />}
         </span>
         <div className={styles.photoText}>
           {image ? (
@@ -110,12 +134,6 @@ export function ProductPhoto({
         </div>
       </div>
 
-      {result && (
-        <p role={result.ok ? "status" : "alert"} className={`${styles.result} ${result.ok ? styles.resultOk : styles.resultBad}`}>
-          {result.message}
-        </p>
-      )}
-
       {mayEdit ? (
         <div className={styles.actions}>
           <input
@@ -127,11 +145,11 @@ export function ProductPhoto({
             aria-hidden="true"
             tabIndex={-1}
           />
-          <Button busy={pending && workingKey === "upload"} variant="accent" icon="plus" disabled={pending} onClick={() => chooser.current?.click()}>
-            {image ? t.photoReplace : t.photoAdd}
+          <Button ref={upload} state={workingKey === "upload" ? feedback : "idle"} busy={pending && workingKey === "upload"} variant="accent" icon="plus" disabled={pending} onClick={() => chooser.current?.click()}>
+            <span className={styles.photoLabel} key={image ? "replace" : "add"}>{image ? t.photoReplace : t.photoAdd}</span>
           </Button>
           {image && (
-            <Button busy={pending && workingKey === "remove"} variant="danger" icon="trash" disabled={pending} onClick={() => run(() => removeProductImageAction(sku), "remove")}>
+            <Button state={workingKey === "remove" ? feedback : "idle"} busy={pending && workingKey === "remove"} variant="danger" icon="trash" disabled={pending} onClick={() => run(() => removeProductImageAction(sku), "remove")}>
               {t.photoRemove}
             </Button>
           )}
