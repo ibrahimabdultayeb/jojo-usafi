@@ -65,7 +65,9 @@ function Drawing({ chart, width, ready }: { chart: DayChart; width: number; read
   }
 
   const partial = now.values[now.dates.indexOf(today)];
-  return <svg aria-hidden width="100%" height={height} overflow="visible">
+  // Before the first measurement, fit all SSR marks inside the actual phone width.
+  return <svg aria-hidden width="100%" height={height} overflow="visible"
+    viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none">
     <defs>
       <pattern id={pattern} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
         <rect width="6" height="6" fill={partial != null && partial < 0 ? "var(--negative)" : "var(--accent)"}/>

@@ -63,12 +63,21 @@ function Band({ dates, values, metric, bounds, locale, disabled, onChange, onCom
     if (keyboard.current) window.clearTimeout(keyboard.current.timer);
   }, []);
 
+  // A preset or an external navigation supersedes any unsettled keystrokes.
+  useEffect(() => {
+    const pending = keyboard.current;
+    if (pending && (disabled || pending.next.start !== dates[start] || pending.next.end !== dates[finish - 1])) {
+      window.clearTimeout(pending.timer);
+      keyboard.current = null;
+    }
+  }, [dates, start, finish, disabled]);
+
   function settle() {
     if (!keyboard.current) return;
     const { timer, next } = keyboard.current;
     window.clearTimeout(timer);
     keyboard.current = null;
-    onCommit?.(next);
+    if (!disabled) onCommit?.(next);
   }
 
   function key(e: KeyboardEvent, part: Handle) {
@@ -165,6 +174,6 @@ function Band({ dates, values, metric, bounds, locale, disabled, onChange, onCom
         })}
       </div>
     </div>
-    <div className={styles.help}><b>{label}</b><span id={help}>{c.drag}<span className="kit-sr">. {c.keys}</span></span></div>
+    <div className={styles.help}><b>{label}</b><span id={help}>{c.drag}<span className={styles.keys}>. {c.keys}</span></span></div>
   </section>;
 }

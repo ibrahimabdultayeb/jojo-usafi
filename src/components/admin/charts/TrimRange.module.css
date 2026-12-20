@@ -45,3 +45,4 @@
 .boundary button:disabled { opacity: .6; cursor: default; }
 .help { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3px 10px; font-size: 12px; color: var(--muted); }
 .help b { color: var(--text); font-weight: 600; }
+.keys { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
