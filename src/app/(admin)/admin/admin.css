@@ -166,6 +166,13 @@
 }
 .admin-workspace :is(a,button,input,select,textarea):focus-visible { outline:2px solid var(--admin-focus); outline-offset:3px; box-shadow:none; }
 .admin-workspace button:not(:disabled),.admin-workspace summary { cursor:pointer; }
+/* Keep the row highlight inside the card, including clipped table containers. */
+.admin-root [data-admin-list] { scroll-padding-block:16px; }
+.admin-root [data-admin-list] > :is(li,tr) { scroll-margin-block:12px; }
+.admin-root [data-admin-list]:focus-visible,
+.admin-root [data-admin-list] > :is(li,tr):is(:focus-visible,:has(:focus-visible)) {
+  outline:2px solid var(--admin-focus); outline-offset:-2px; background-color:var(--admin-selected);
+}
 .admin-workspace button:disabled { cursor:not-allowed; }
 .admin-workspace button[aria-busy=true] { cursor:wait; opacity:1; }
 .admin-workspace .bg-white { background-color:var(--admin-surface); }
