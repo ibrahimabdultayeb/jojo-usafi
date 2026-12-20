@@ -23,6 +23,8 @@
   --kit-muted: var(--admin-muted);
   --kit-accent: var(--admin-blue);
   --kit-action: var(--admin-action);
+  --kit-switch-off: #2a2d31;
+  --kit-switch-edge: var(--admin-muted);
 
   /* Tones (text on tinted ground; all pairs are WCAG AA or better on the dark surfaces). */
   --kit-neutral-fg: var(--admin-secondary);
@@ -186,11 +188,11 @@
 .kit-switch__hit { position: relative; display: inline-grid; place-items: center; flex: none;
   min-width: var(--kit-target); min-height: var(--kit-target); padding: 0 2px; border-radius: 999px;
   touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; cursor: pointer; }
-.kit-switch__hit:focus-visible { outline: none; }
-.kit-switch__hit:focus-visible .kit-switch__track { outline: 2px solid var(--kit-accent); outline-offset: 3px; }
+.admin-kit .kit-switch__hit:focus-visible { outline: 2px solid var(--kit-accent); outline-offset: 2px; }
 .kit-switch__track { position: relative; display: block; width: 46px; height: 28px; border-radius: 999px;
-  background: #2a2d31; box-shadow: inset 0 1px 3px rgb(0 0 0 / 35%), inset 0 0 0 1px var(--kit-line);
+  background: var(--kit-switch-off); box-shadow: inset 0 1px 3px rgb(0 0 0 / 35%);
   transition: background-color var(--kit-base) ease; }
+.kit-switch__hit[aria-checked="false"] .kit-switch__track { outline: 1px solid var(--kit-switch-edge); outline-offset: -1px; }
 .kit-switch__hit[aria-checked="true"] .kit-switch__track { background: var(--kit-action); }
 .kit-switch__thumb { position: absolute; top: 3px; left: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px;
   background: var(--kit-ink); box-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 3px 6px -2px rgb(0 0 0 / 40%); }
@@ -204,3 +206,35 @@
 .kit-switch__label { font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--kit-ink); overflow-wrap: anywhere; cursor: pointer; }
 .kit-switch__desc { font-size: 13px; line-height: 1.5; color: var(--kit-muted); overflow-wrap: anywhere; }
 .kit-switch[data-disabled] .kit-switch__label { color: var(--kit-muted); cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-counter__digit, .kit-counter__symbol, .kit-hint__bubble, .kit-switch__track { transition: none; }
+}
+
+/* Keep control geometry visible when the browser removes author backgrounds
+   and shadows. Use the user's own palette for opaque tracks and loading bars. */
+@media (forced-colors: active) {
+  .kit-spot__edge { display: none; }
+  .kit-stat, .kit-chip, .kit-change, .kit-hint__bubble { border: 1px solid CanvasText; }
+  .kit-stat__skeleton { background: GrayText; forced-color-adjust: none; animation: none; }
+  .admin-kit :is(.kit-hint__button, .kit-switch__hit):focus-visible { outline-color: Highlight; }
+  .kit-switch__hit .kit-switch__track {
+    forced-color-adjust: none;
+    outline: 2px solid ButtonText;
+    outline-offset: -2px;
+    color: ButtonText;
+    background: Canvas;
+    box-shadow: none;
+  }
+  .kit-switch__hit[aria-checked="false"] .kit-switch__track { outline: 2px solid ButtonText; }
+  .kit-switch__hit[aria-checked="true"] .kit-switch__track { background: Highlight; color: HighlightText; }
+  .kit-switch__hit:disabled .kit-switch__track {
+    opacity: 1;
+    background: Canvas;
+    color: GrayText;
+    outline: 2px dashed GrayText;
+  }
+  .kit-switch__thumb { background: currentColor; box-shadow: none; }
+  .kit-switch__spin { border-color: Canvas; border-top-color: transparent; }
+  .kit-switch__hit[aria-checked="true"] .kit-switch__spin { border-color: Highlight; border-top-color: transparent; }
+}

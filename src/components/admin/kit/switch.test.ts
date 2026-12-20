@@ -59,6 +59,15 @@ describe("kit SquishSwitch", () => {
     expect(switchAttributes({ checked: true, pending: true })).toMatchObject({ disabled: undefined, "aria-disabled": true, "aria-busy": true });
   });
 
+  it("keeps track, thumb, disabled state and focus distinguishable in forced colours", () => {
+    const css = readFileSync(new URL("./kit.css", import.meta.url), "utf8");
+    const forced = css.slice(css.indexOf("@media (forced-colors: active)"));
+    expect(forced).toContain("background: Highlight; color: HighlightText");
+    expect(forced).toContain(".kit-switch__thumb { background: currentColor");
+    expect(forced).toContain("dashed GrayText");
+    expect(forced).toContain("outline-color: Highlight");
+  });
+
   it("wires the visible label as the accessible name and keeps a 44/48 px target", () => {
     const tsx = readFileSync(new URL("./SquishSwitch.tsx", import.meta.url), "utf8");
     expect(tsx).toContain("aria-labelledby={labelId}");
