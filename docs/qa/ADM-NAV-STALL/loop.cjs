@@ -91,7 +91,6 @@ async function run(b, w) {
     await p.waitForTimeout(240);
     await p.evaluate(() => {
       window.stamp = true;
-      window.tStart = performance.now();
     });
     row = {
       i,
@@ -107,7 +106,8 @@ async function run(b, w) {
         name: '30 days',
         exact: true
       }).first();
-      if (w > 600) await btn.click();else if (await p.locator('main header [role=combobox]:visible').count()) {
+      if (w > 600) await btn.click();
+      else if (await p.locator('main header [role=combobox]:visible').count()) {
         await p.locator('main header [role=combobox]:visible').first().click();
         await p.getByRole('option', {
           name: '30 days',
@@ -152,13 +152,16 @@ async function run(b, w) {
     });
   }
   if (p) await p.close();
+  const commits = arr.filter(x => x.ok && x.same).length;
+  console.log(tag, w, commits + "/" + N, "same-document commits");
+  if (commits !== N) process.exitCode = 1;
 }
-;
+
 (async () => {
-  let b = await chromium.launch({
+  const b = await chromium.launch({
     args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']
   });
-  let a = await open(b, 1440);
+  const a = await open(b, 1440);
   await a.close();
   await Promise.all([1440, 390].map(w => run(b, w)));
   await b.close();
