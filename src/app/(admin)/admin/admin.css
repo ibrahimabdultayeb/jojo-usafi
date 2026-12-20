@@ -23,6 +23,9 @@
   --admin-radius:12px;
   --admin-control-radius:11px;
   --admin-gap:24px;
+  --admin-width-wide:1600px;
+  --admin-width-form:880px;
+  --admin-width-reading:720px;
   --admin-good:#90d9a5;
   --admin-good-bg:#162a20;
   --admin-warn:#e9c486;
@@ -209,7 +212,21 @@
   box-shadow:0 0 14px 8px var(--admin-page);
 }
 .admin-result-count { width:fit-content; }
-.admin-content { display:flex; flex-direction:column; flex:1; width:100%; max-width:1760px; margin:0 auto; padding:32px clamp(20px,2.5vw,44px); }
+/* Tiers measure usable content, excluding the shell gutters. */
+.admin-content {
+  --admin-gutter:clamp(20px,2.5vw,44px);
+  display:flex; flex-direction:column; flex:1; width:100%; margin:0 auto;
+  max-width:calc(var(--admin-width-wide) + 2 * var(--admin-gutter));
+  padding:32px var(--admin-gutter);
+}
+/* Overview and Journey share a legacy dashboard cap. Let the shell size
+   these route roots without depending on generated CSS module names. */
+.admin-route-content > [lang]:has(> header h1):not([data-admin-width]) { max-width:none; }
+
+.admin-root [data-admin-width] { width:100%; min-width:0; margin-inline:auto; }
+.admin-root [data-admin-width="wide"] { max-width:var(--admin-width-wide); }
+.admin-root [data-admin-width="form"] { max-width:var(--admin-width-form); }
+.admin-root [data-admin-width="reading"] { max-width:var(--admin-width-reading); }
 .admin-route-content { display:flex; flex-direction:column; flex:1; min-width:0; }
 /* Keep the breadcrumb and pending cover in the same viewport coordinates. */
 .admin-desktop-header,.admin-mobile-header { position:sticky; top:0; z-index:40; min-height:var(--admin-header-height); }

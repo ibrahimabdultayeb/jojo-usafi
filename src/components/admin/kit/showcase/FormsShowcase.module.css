@@ -1,0 +1,30 @@
+.showcase {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  color: var(--admin-ink);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--admin-gap);
+  margin-top: 16px;
+}
+
+.panel {
+  min-width: 0;
+  padding: clamp(16px, 2cqi, 20px);
+  border: 1px solid var(--admin-line);
+  border-radius: var(--admin-radius);
+  background: var(--admin-surface);
+}
+
+.panel h2 { font-size: 18px; }
+.panel > * + * { margin-top: 20px; }
+.steps { border-top: 1px solid var(--admin-line); padding-top: 12px; }
+
+@container (min-width: 740px) {
+  .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .numbers { grid-column: 2; grid-row: 1 / 3; }
+}
