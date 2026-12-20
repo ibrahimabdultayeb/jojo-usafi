@@ -6,6 +6,7 @@ import { Badge } from "@/components/admin/ui";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { ADMIN_DURATION_MS, ADMIN_EASE, ADMIN_SHIFT_PX, ADMIN_STAGGER_MS } from "@/components/admin/motion/tokens";
 import "@/components/admin/settings/settings-motion.css";
+import { useAdminCopy } from "@/components/admin/AdminLocale";
 
 export type MoreTile = { href: string; label: string; hint: string; icon: IconName; soon?: boolean };
 
@@ -22,6 +23,7 @@ const noop = () => () => {};
  * screen, and animating them from transparent would make them blink.
  */
 export function MoreTiles({ items, hidden }: { items: MoreTile[]; hidden: boolean }) {
+  const soonLabel = useAdminCopy().admin.more.comingSoon;
   const list = useRef<HTMLDivElement>(null);
   // true only while hydrating server HTML; false when React renders this on the client.
   const hydrating = useSyncExternalStore(noop, () => false, () => true);
@@ -59,7 +61,7 @@ export function MoreTiles({ items, hidden }: { items: MoreTile[]; hidden: boolea
           <span className="min-w-0 flex-1">
             <span className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-bold text-slate-900">{item.label}</span>
-              {item.soon && <Badge tone="neutral">Coming soon</Badge>}
+              {item.soon && <Badge tone="neutral">{soonLabel}</Badge>}
             </span>
             <span className="block text-xs font-medium text-slate-500">{item.hint}</span>
           </span>

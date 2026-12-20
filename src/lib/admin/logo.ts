@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { readPng, readWebp } from "./media";
+import { fill, getDictionary, type Dictionary } from "@/lib/i18n";
 
 /**
  * What the shop logo is allowed to be.
@@ -35,19 +36,21 @@ export interface LogoFacts {
 
 export type LogoInspection = { ok: true; facts: LogoFacts } | { ok: false; problem: string };
 
-export function inspectLogo(bytes: Uint8Array): LogoInspection {
-  if (bytes.length === 0) return { ok: false, problem: "That file is empty." };
+/** `copy`: the admin's words (ADMIN-I18N); English unless a caller passes its language. */
+export function inspectLogo(bytes: Uint8Array, copy: Dictionary["admin"] = getDictionary("en").admin): LogoInspection {
+  const t = copy.logo;
+  if (bytes.length === 0) return { ok: false, problem: copy.image.empty };
 
   if (bytes.length > LOGO_MAX_BYTES) {
     return {
       ok: false,
-      problem: `That file is ${(bytes.length / 1024 / 1024).toFixed(1)}MB. A logo may be at most 1MB.`,
+      problem: fill(t.tooBig, { size: (bytes.length / 1024 / 1024).toFixed(1) }),
     };
   }
 
   const head = new TextDecoder().decode(bytes.slice(0, 400)).trimStart().toLowerCase();
   if (head.startsWith("<?xml") || head.startsWith("<svg")) {
-    return { ok: false, problem: "SVG files are not accepted — they can carry code. Export the logo as a PNG or WebP picture instead." };
+    return { ok: false, problem: t.svg };
   }
 
   const png = readPng(bytes);
@@ -55,20 +58,21 @@ export function inspectLogo(bytes: Uint8Array): LogoInspection {
   const size = png ?? webp;
   const format: LogoFormat | null = png ? "png" : webp ? "webp" : null;
 
-  if (!size || !format) return { ok: false, problem: "That is not a PNG or WebP picture. Save the logo as one of those and try again." };
-  if (size.width <= 0 || size.height <= 0) return { ok: false, problem: "That picture reports no size, so it cannot be checked." };
+  if (!size || !format) return { ok: false, problem: t.format };
+  if (size.width <= 0 || size.height <= 0) return { ok: false, problem: copy.image.noSize };
 
   const shortest = Math.min(size.width, size.height);
   const longest = Math.max(size.width, size.height);
+  const dims = { width: size.width, height: size.height };
 
   if (shortest < LOGO_MIN_EDGE) {
-    return { ok: false, problem: `That picture is ${size.width}×${size.height}. A logo needs at least ${LOGO_MIN_EDGE} pixels on its shortest side.` };
+    return { ok: false, problem: fill(t.small, { ...dims, min: LOGO_MIN_EDGE }) };
   }
   if (longest > LOGO_MAX_EDGE) {
-    return { ok: false, problem: `That picture is ${size.width}×${size.height}. Keep a logo under ${LOGO_MAX_EDGE} pixels on its longest side.` };
+    return { ok: false, problem: fill(t.large, { ...dims, max: LOGO_MAX_EDGE }) };
   }
   if (longest / shortest > LOGO_MAX_ASPECT) {
-    return { ok: false, problem: `That picture is ${size.width}×${size.height}, which is too long and thin for a logo.` };
+    return { ok: false, problem: fill(t.shape, dims) };
   }
 
   return {

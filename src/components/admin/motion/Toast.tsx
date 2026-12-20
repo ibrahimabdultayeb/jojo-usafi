@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Icon } from "@/components/ui/Icon";
 import { enqueue, feedbackCopy, toastLimit, type Toast } from "./feedback";
 import { FeedbackContext } from "./copy";
+import { useLocale } from "@/lib/i18n/client";
 import { ADMIN_DURATION_MS, ADMIN_EASE, ADMIN_SHIFT_PX, seconds } from "./tokens";
 import "./feedback-motion.css";
 
@@ -19,6 +20,10 @@ export function useAdminToast() {
 export function AdminToastProvider({ children, locale = "en" }: {
   children: ReactNode; locale?: keyof typeof feedbackCopy;
 }) {
+  // ADMIN-I18N: the remembered admin language (AdminLocaleProvider) counts too, so toasts
+  // stay in Kiswahili on pages reached without `?lang=sw`.
+  const admin = useLocale().locale;
+  const active = locale === "sw" ? "sw" : admin;
   const [queue, setQueue] = useState<Toast[]>([]);
   const next = useRef(0);
   const toast = useCallback<Notify>(input => {
@@ -27,7 +32,7 @@ export function AdminToastProvider({ children, locale = "en" }: {
     return () => setQueue(items => items.filter(entry => entry.id !== item.id));
   }, []);
   const dismiss = useCallback((id: number) => setQueue(items => items.filter(t => t.id !== id)), []);
-  return <FeedbackContext.Provider value={feedbackCopy[locale]}>
+  return <FeedbackContext.Provider value={feedbackCopy[active]}>
     <Notifications.Provider value={toast}>
       {children}
       <div className="admin-toasts" role="status" aria-live="polite" aria-relevant="additions">

@@ -13,7 +13,9 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Card, Field, Sheet, inputClass, useSheetPresence } from "@/components/admin/ui";
 import { Icon } from "@/components/ui/Icon";
-import { ROLE_LABELS, type Role } from "@/lib/admin/permissions";
+import { type Role } from "@/lib/admin/permissions";
+import { useLocale } from "@/lib/i18n/client";
+import { fill } from "@/lib/i18n";
 import { activityLabel } from "@/lib/admin/presence";
 import {
   changeStaffRoleAction,
@@ -52,6 +54,8 @@ export function StaffManager({
   const inFlight = useRef(false);
   const [result, setResult] = useState<ActionResult | null>(null);
   const { toast } = useAdminToast();
+  const dict = useToolbarCopy();
+  const tm = dict.admin.team;
 
   const isOwner = role === "owner";
 
@@ -62,7 +66,7 @@ export function StaffManager({
     setResult(null);
     startTransition(async () => {
       let outcome: ActionResult;
-      try { outcome = await operation(); } catch { outcome = {ok:false,message:"Could not save the change. Check your connection and try again."}; } finally { inFlight.current = false; }
+      try { outcome = await operation(); } catch { outcome = {ok:false,message:dict.adminProduct.saveFailed}; } finally { inFlight.current = false; }
       setResult(outcome);
       if (outcome.ok) {
         onDone?.();
@@ -78,7 +82,7 @@ export function StaffManager({
   const stateFor = (key: string) => workingKey !== key ? "idle" as const
     : pending ? "busy" as const : result ? (result.ok ? "done" as const : "failed" as const) : "idle" as const;
 
-  const t = useToolbarCopy().adminToolbar;
+  const t = dict.adminToolbar;
   const list = useAdminList([
     {key:"role", label:t.role, options:(["owner","manager","order_staff"] as const).map(value => ({value,label:t[value]}))},
     {key:"status", label:t.status, options:[{value:"active",label:t.active},{value:"off",label:t.off}]},
@@ -89,7 +93,7 @@ export function StaffManager({
     : (list.sort === "newest" ? -1 : 1) * (Date.parse(a.createdAt) - Date.parse(b.createdAt))));
   const resultPage = paginate(visible,list.page);
   if (!isOwner) {
-    return <AdminState icon="shield" title="Owner access required" body="Only the Owner can add staff or change permissions. Ask your Owner if you need access to this page."/>;
+    return <AdminState icon="shield" title={tm.ownerRequiredTitle} body={tm.ownerRequiredBody}/>;
   }
 
   const active = staff.filter((person) => person.active);
@@ -108,23 +112,23 @@ export function StaffManager({
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-semibold text-slate-500">
-          <CountTo value={active.length} format={String}/> {active.length === 1 ? "person" : "people"} can sign in
+          <CountTo value={active.length} format={String}/> {active.length === 1 ? tm.canSignInOne : tm.canSignInMany}
         </p>
         <Button variant="accent" icon="plus" disabled={pending} onClick={() => { setResult(null); setInviteOpen(true); }}>
-          Add someone
+          {tm.add}
         </Button>
       </div>
 
       <AdminToolbar list={list} label={t.team}/>
       {!!staff.length && !visible.length && <p role="status" className="admin-list-fade">{t.empty}</p>}
-      {!staff.length && <AdminState icon="users" title="No staff members to display" body="Add a team member to give them access to the workspace." action={<Button onClick={() => {setResult(null);setInviteOpen(true);}}>Add someone</Button>}/>}
+      {!staff.length && <AdminState icon="users" title={tm.emptyTitle} body={tm.emptyBody} action={<Button onClick={() => {setResult(null);setInviteOpen(true);}}>{tm.add}</Button>}/>}
       <AnimatedList as="ul" className="mb-5 grid min-w-0 grid-cols-1 gap-2.5" items={resultPage.rows.filter(person => person.active)}
         getKey={person => person.id} setKey={resultPage.page} exit reorder rowClassName={() => "min-w-0"}>
         {card}
       </AnimatedList>
 
       <Appear show={inactive.length > 0} from="none">
-        <p className="mb-2 text-sm font-bold text-slate-500">Switched off</p>
+        <p className="mb-2 text-sm font-bold text-slate-500">{tm.offSection}</p>
         <AnimatedList as="ul" className="mb-5 grid min-w-0 grid-cols-1 gap-2.5" items={inactive}
           getKey={person => person.id} setKey={resultPage.page} exit reorder rowClassName={() => "min-w-0"}>
           {card}
@@ -134,9 +138,7 @@ export function StaffManager({
       <Pager list={list} result={resultPage}/>
       <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
         <Icon name="shield" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
-        Nobody can sign up on their own — an account exists only because you added it. Each
-        person chooses their own password through a link sent to their email, and no password is
-        ever shown here or known to you.
+        {tm.privacy}
       </p>
 
       {invitePresent && <InviteSheet
@@ -173,6 +175,9 @@ function StaffCard({
   // Both are refused by the database anyway; not drawing the button is the
   // difference between a rule and a trap.
   const locked = person.isLastOwner || isYou;
+  const dict = useToolbarCopy();
+  const tm = dict.admin.team;
+  const roles = dict.adminToolbar;
 
   return (
     <Card className={`p-4 ${person.active ? "" : "opacity-60"}`}>
@@ -180,16 +185,16 @@ function StaffCard({
         <div className="min-w-0 max-w-full [overflow-wrap:anywhere]">
           <p className="font-display text-base font-bold text-slate-900">
             {person.name}
-            {isYou && <span className="ml-2 text-xs font-semibold text-slate-400">you</span>}
+            {isYou && <span className="ml-2 text-xs font-semibold text-slate-400">{tm.you}</span>}
           </p>
-          <p title={person.email ?? undefined} className="text-sm font-medium text-slate-500">{person.email ?? "No email"}</p>
+          <p title={person.email ?? undefined} className="text-sm font-medium text-slate-500">{person.email ?? tm.noEmail}</p>
           <p className="mt-1 flex flex-wrap items-center gap-1.5">
             <Badge tone={person.role === "owner" ? "good" : "neutral"}>
-              {ROLE_LABELS[person.role]}
+              {roles[person.role]}
             </Badge>
-            {!person.active && <Badge tone="warn">Switched off</Badge>}
-            {!person.hasLogin && <Badge tone="warn">Has not signed in yet</Badge>}
-            {person.isLastOwner && <Badge tone="info">The only Owner</Badge>}
+            {!person.active && <Badge tone="warn">{tm.offBadge}</Badge>}
+            {!person.hasLogin && <Badge tone="warn">{tm.notSignedIn}</Badge>}
+            {person.isLastOwner && <Badge tone="info">{tm.onlyOwner}</Badge>}
           </p>
           <p className="mt-1 text-[11px] font-medium text-slate-400">
             <LastSeen last={person.lastSeenAt} />
@@ -200,10 +205,10 @@ function StaffCard({
       {!locked && (
         <div className="mt-3 grid grid-cols-1 gap-2 border-t border-slate-100 pt-3 sm:grid-cols-2">
           <label className="block min-w-0">
-            <span className="mb-1 block text-xs font-bold text-slate-500">What they can do</span>
-            <GlideSelect ariaLabel={`Role for ${person.name}`} value={person.role} disabled={pending || !person.active}
+            <span className="mb-1 block text-xs font-bold text-slate-500">{tm.whatCan}</span>
+            <GlideSelect ariaLabel={fill(tm.roleFor, { name: person.name })} value={person.role} disabled={pending || !person.active}
               busy={pending && workingKey === `${person.id}:role`} onChange={value => onRole(value as Role)} className="w-full"
-              options={[{value:"order_staff",label:"Order staff"},{value:"manager",label:"Manager"},{value:"owner",label:"Owner"}]}/>
+              options={[{value:"order_staff",label:roles.order_staff},{value:"manager",label:roles.manager},{value:"owner",label:roles.owner}]}/>
 
           </label>
 
@@ -215,7 +220,7 @@ function StaffCard({
               disabled={pending}
               onClick={() => onActive(!person.active)}
             >
-              {person.active ? "Switch off" : "Switch back on"}
+              {person.active ? tm.switchOff : tm.switchOn}
             </Button>
           </div>
         </div>
@@ -223,8 +228,7 @@ function StaffCard({
 
       {person.isLastOwner && (
         <p className="mt-3 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
-          The shop must always have one Owner, so this account cannot be changed or switched off.
-          Make somebody else an Owner first.
+          {tm.lastOwnerNote}
         </p>
       )}
     </Card>
@@ -247,21 +251,23 @@ function InviteSheet({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<Role>("order_staff");
+  const dict = useToolbarCopy();
+  const tm = dict.admin.team;
 
   return (
-    <Sheet open={open} busy={pending} error={error} onClose={onClose} title="Add someone to the shop">
+    <Sheet open={open} busy={pending} error={error} onClose={onClose} title={tm.inviteTitle}>
       <div className="space-y-4">
-        <Field label="Their name" hint="As you would say it to them.">
+        <Field label={tm.theirName} hint={tm.theirNameHint}>
           <input
             disabled={pending}
             value={name}
             onChange={(event) => setName(event.target.value)}
             className={inputClass}
-            placeholder="e.g. Neema Mushi"
+            placeholder={tm.namePlaceholder}
           />
         </Field>
 
-        <Field label="Their email address" hint="This is how they sign in and set a password.">
+        <Field label={tm.theirEmail} hint={tm.theirEmailHint}>
           <input
             value={email}
             disabled={pending}
@@ -275,7 +281,7 @@ function InviteSheet({
         </Field>
 
         <div>
-          <p className="mb-1.5 text-sm font-bold text-slate-900">What can they do?</p>
+          <p className="mb-1.5 text-sm font-bold text-slate-900">{tm.whatCanThey}</p>
           <div className="grid gap-2">
             {(["order_staff", "manager"] as const).map((option) => (
               <button
@@ -292,12 +298,10 @@ function InviteSheet({
               >
                 <span>
                   <span className="block text-sm font-bold text-slate-900">
-                    {ROLE_LABELS[option]}
+                    {dict.adminToolbar[option]}
                   </span>
                   <span className="block text-xs font-medium text-slate-500">
-                    {option === "order_staff"
-                      ? "Work on orders and see customers"
-                      : "Everything except staff and shop settings"}
+                    {option === "order_staff" ? tm.orderStaffHint : tm.managerHint}
                   </span>
                 </span>
                 {role === option && <Icon name="check" className="mt-1 h-4 w-4 text-brand-600" />}
@@ -305,14 +309,13 @@ function InviteSheet({
             ))}
           </div>
           <p className="mt-2 text-xs font-medium text-slate-500">
-            An Owner is not invited. Add the person first, then change their role if you want them
-            to be one.
+            {tm.ownerNote}
           </p>
         </div>
 
         <div className="grid gap-2 sm:grid-cols-2">
           <Button variant="secondary" disabled={pending} onClick={onClose} full>
-            Cancel
+            {dict.admin.common.cancel}
           </Button>
           <Button busy={pending}
             variant="accent"
@@ -320,7 +323,7 @@ function InviteSheet({
             disabled={pending || name.trim().length < 2 || email.trim() === ""}
             onClick={() => onInvite(name, email, role)}
           >
-            Add them
+            {tm.addThem}
           </Button>
         </div>
       </div>
@@ -329,11 +332,12 @@ function InviteSheet({
 }
 
 function LastSeen({ last }: { last: string | null }) {
+  const locale = useLocale().locale;
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
     setNow(Date.now());
     const timer = setInterval(() => setNow(Date.now()), 60_000);
     return () => clearInterval(timer);
   }, []);
-  return now === null ? "…" : activityLabel(last, now);
+  return now === null ? "…" : activityLabel(last, now, locale);
 }
