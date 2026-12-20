@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatedList } from "@/components/ui/AnimatedList";
 import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import type { Breakdown, ColumnSummary } from "@/lib/sheets/breakdown";
 import styles from "./breakdown.module.css";
@@ -23,7 +24,7 @@ function Column({ column, sw }: { column: ColumnSummary; sw: boolean }) {
     <details className={styles.column}>
       <summary>{label}</summary>
       {count > examples.length && <p>{sw ? "Mifano 20 ya kwanza" : "First 20 examples"}</p>}
-      <ul>
+      <AnimatedList as="ul" className={styles.examples} fade="self" label={header}>
         {examples.map(example => (
           <li key={example.sku}>
             <strong>{example.sku}</strong>
@@ -32,7 +33,7 @@ function Column({ column, sw }: { column: ColumnSummary; sw: boolean }) {
             <span><span className="sr-only">{sw ? "Sasa" : "After"} </span>{cell(example.after, header, sw)}</span>
           </li>
         ))}
-      </ul>
+      </AnimatedList>
     </details>
   );
 }
@@ -43,11 +44,15 @@ function Group({ title, columns, sw }: { title: string; columns: ColumnSummary[]
   return (
     <section>
       <h4>{title}</h4>
-      {shown.map(c => <Column key={c.header} column={c} sw={sw}/>)}
+      <AnimatedList as="ul" label={title}>
+        {shown.map(c => <li key={c.header}><Column column={c} sw={sw}/></li>)}
+      </AnimatedList>
       {!!rest.length && (
         <details className={styles.more}>
           <summary>{sw ? "Safu wima nyingine zenye sifuri" : "Other columns with zero rows"} ({rest.length})</summary>
-          {rest.map(c => <Column key={c.header} column={c} sw={sw}/>)}
+          <AnimatedList as="ul">
+            {rest.map(c => <li key={c.header}><Column column={c} sw={sw}/></li>)}
+          </AnimatedList>
         </details>
       )}
     </section>

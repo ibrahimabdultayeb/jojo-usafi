@@ -19,6 +19,7 @@ function toggles(overrides: Partial<WebsiteContent> = {}) {
     "../AdminState": { AdminNotice: Container },
     // Motion pieces render their children (or nothing) here; motion is covered by the G2 strips.
     "../motion/Appear": { Appear: Container },
+    "@/components/ui/AnimatedList": { AnimatedList: Container },
     "../motion/Toast": { useAdminToast: () => ({ toast: () => () => {}, copy: {} }) },
     "../settings/motion-parts": { NoticeSlot: () => null, Flash: Container,
       useFlash: () => [new Set(), () => {}], useG2Copy: () => ({ draftSaved: "Draft Saved" }) },

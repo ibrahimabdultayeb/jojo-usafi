@@ -138,6 +138,8 @@ function Feedback({ state }: { state: ButtonState }) {
 }
 
 interface ButtonProps {
+  /** Safe primary destination for arrow navigation in an AnimatedList. */
+  listOpener?: boolean;
   ref?: React.Ref<HTMLButtonElement>;
   children: ReactNode;
   onClick?: () => void;
@@ -154,6 +156,7 @@ interface ButtonProps {
 
 export function Button({
   ref,
+  listOpener,
   children,
   onClick,
   variant = "primary",
@@ -172,7 +175,7 @@ export function Button({
   const labelId = useId();
   const feedback = useFeedback(busy ? "busy" : state);
   return (
-    <button ref={ref} aria-labelledby={labelId} data-feedback={feedback}
+    <button ref={ref} data-list-open={listOpener || undefined} aria-labelledby={labelId} data-feedback={feedback}
       type={type}
       {...useActionGuard(disabled, busy, onClick)}
       aria-busy={busy}

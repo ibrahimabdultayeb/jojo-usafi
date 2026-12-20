@@ -85,20 +85,24 @@ export default async function AdminReportsPage() {
         </section>
       ))}
       <SectionTitle>{r.statusTitle}</SectionTitle>
-      <Card className="mb-5 divide-y divide-slate-100">
-        <Row label={r.completed} value={endings.completed} tone="good" />
-        <Row label={r.open} value={endings.open} tone="neutral" />
-        <Row label={r.cancelled} value={endings.cancelled} tone="warn" />
-        <Row label={r.failed} value={endings.deliveryFailed} tone="bad" />
+      <Card className="mb-5">
+        <AnimatedList as="ul" className="divide-y divide-slate-100">
+          <Row label={r.completed} value={endings.completed} tone="good" />
+          <Row label={r.open} value={endings.open} tone="neutral" />
+          <Row label={r.cancelled} value={endings.cancelled} tone="warn" />
+          <Row label={r.failed} value={endings.deliveryFailed} tone="bad" />
+        </AnimatedList>
       </Card>
 
       <SectionTitle>{r.paymentTitle}</SectionTitle>
-      <Card className="mb-5 divide-y divide-slate-100">
-        <Row label={r.cash} value={payment.cash} tone="neutral" />
-        <Row label={r.digital} value={payment.digital} tone="neutral" />
-        {payment.unrecorded > 0 && (
-          <Row label={r.unrecorded} value={payment.unrecorded} tone="bad" />
-        )}
+      <Card className="mb-5">
+        <AnimatedList as="ul" className="divide-y divide-slate-100">
+          <Row label={r.cash} value={payment.cash} tone="neutral" />
+          <Row label={r.digital} value={payment.digital} tone="neutral" />
+          {payment.unrecorded > 0 && (
+            <Row label={r.unrecorded} value={payment.unrecorded} tone="bad" />
+          )}
+        </AnimatedList>
       </Card>
 
       <SectionTitle>{r.itemsTitle}</SectionTitle>
@@ -229,9 +233,9 @@ export default async function AdminReportsPage() {
 
 function Row({ label, value, tone }: { label: string; value: number; tone: string }) {
   return (
-    <div className="flex items-center justify-between gap-3 p-4">
+    <li className="flex items-center justify-between gap-3 p-4">
       <span className="text-sm font-semibold text-slate-600">{label}</span>
       <Badge tone={tone}><Figure kind="plain" value={value}/></Badge>
-    </div>
+    </li>
   );
 }

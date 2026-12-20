@@ -178,7 +178,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
                         {t.activate}
                       </Button>
                     )}
-                    <Button variant="secondary" disabled={pending} onClick={() => edit(toDraft(zone))}>
+                    <Button listOpener variant="secondary" disabled={pending} onClick={() => edit(toDraft(zone))}>
                       {t.edit}
                     </Button>
                   </div>

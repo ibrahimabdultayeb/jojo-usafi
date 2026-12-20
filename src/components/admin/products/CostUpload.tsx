@@ -98,13 +98,13 @@ export function CostUpload({ products, locale }: { products: CostProduct[]; loca
             {results ? t.retry : fill(t.apply, { count: valid.length })}
           </Button>
         </div>
-        <div className="max-h-[60vh] overflow-auto" tabIndex={0} role="region" aria-label={t.preview}>
+        <div data-list-viewport="" className="max-h-[60vh] overflow-auto" tabIndex={0} role="region" aria-label={t.preview}>
           <table className="w-full text-left text-sm tabular-nums max-md:block">
             <thead className="sticky top-0 max-md:sr-only bg-(--admin-raised) text-(--admin-secondary)">
               <tr>{columns.map(label =>
                 <th key={label} className="px-4 py-3 whitespace-nowrap">{label}</th>)}</tr>
             </thead>
-            <AnimatedList as="tbody" className="max-md:block" items={rows} getKey={row => row.line}
+            <AnimatedList as="tbody" fade="parent" className="max-md:block" items={rows} getKey={row => row.line}
               rowClassName={() => "border-t border-(--admin-line) align-top max-md:block max-md:py-3"}>
               {row => {
                 const status = results?.get(row.line) ?? row.status;
