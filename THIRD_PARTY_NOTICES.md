@@ -1,10 +1,11 @@
 
-## React Bits — Lattice Loader, Logo Loop, Branched Menu, Glide Select, Rubber Segment, Animated List, Star Border, Magic Bento, Activity Ribbon, Context Meter and Pattern Waves
+## React Bits — Lattice Loader, Logo Loop, Branched Menu, Warm Tooltip, Glide Select, Rubber Segment, Animated List, Star Border, Magic Bento, Activity Ribbon, Context Meter and Pattern Waves
 
 Sources:
 - https://reactbits.dev/micro/lattice-loader
 - https://reactbits.dev/animations/logo-loop
 - https://reactbits.dev/micro/branched-menu
+- https://reactbits.dev/micro/warm-tooltip (WarmTooltip-TS-TW, archived in docs/reference/reactbits/). Adapted group timing, portal placement and keyboard activation for the staff sidebar.
 - https://reactbits.dev/c/micro/glide-select
 - https://reactbits.dev/c/micro/rubber-segment
 - https://reactbits.dev/c/components/animated-list

@@ -7,12 +7,13 @@ import { adminTitle } from "@/lib/admin/page-title";
 import Image from "next/image";
 import Link from "@/components/ui/LoadingLink";
 import { usePathname, useSearchParams } from "next/navigation";
-import { createContext, useEffect, useLayoutEffect, useRef, useMemo, useState, type ReactNode } from "react";
+import { Fragment, createContext, useEffect, useLayoutEffect, useRef, useMemo, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Spinner } from "@/components/ui/Spinner";
 import { can, ROLE_LABELS, type Role, type Capability } from "@/lib/admin/permissions";
 import { signOutAction } from "@/app/(admin)/admin/sign-in/actions";
+import { SidebarTooltip } from "./SidebarTooltip";
 import { BranchedMenu, adminPathActive as isActive } from "./BranchedMenu";
 import { GlideIndicator } from "./motion/GlideIndicator";
 import { Appear } from "./motion/Appear";
@@ -43,9 +44,18 @@ const BARE_ROUTES = ["/admin/sign-in", "/admin/setup", "/admin/forgot-password",
 export const AdminRoleContext = createContext<Role>("order_staff");
 export interface ShellStaff { name: string; role: Role }
 function initialsOf(name: string) { return name.trim().split(/\s+/).map(p => p[0]).slice(0, 2).join("").toUpperCase(); }
-function SignOutButton() {
+const sidebarSw: Record<string, string> = {
+  Overview: "Muhtasari", Operations: "Shughuli", Management: "Usimamizi",
+  Orders: "Maagizo", "Order Issues": "Matatizo Ya Maagizo", Products: "Bidhaa",
+  Inventory: "Hisa Za Bidhaa", Customers: "Wateja", Reports: "Ripoti",
+  "Delivery Zones": "Maeneo Ya Usafirishaji", "Catalogue Sync": "Landanisha Katalogi",
+  "Media Library": "Maktaba Ya Midia", "Team & Permissions": "Timu Na Ruhusa",
+  "Store Settings": "Mipangilio Ya Duka", "Activity Log": "Kumbukumbu Za Shughuli", Website: "Tovuti",
+  Owner: "Mmiliki", Manager: "Meneja", "Order staff": "Mhudumu Wa Maagizo",
+};
+function SignOutButton({ label, showLabel }: { label: string; showLabel: boolean }) {
   const { pending } = useFormStatus();
-  return <button className="admin-signout" type="submit" aria-label="Sign out" disabled={pending} aria-busy={pending}>{pending ? <Spinner /> : <Icon name="logout" />}</button>;
+  return <button className="admin-signout" type="submit" aria-label={label} data-sidebar-tip={showLabel ? undefined : label} disabled={pending} aria-busy={pending}>{pending ? <Spinner /> : <Icon name="logout" />}{showLabel && label}</button>;
 }
 export function AdminShell({ children, staff, newOrders = 0, openIssues = 0, initialCollapsed = false }: { children: ReactNode; staff?: ShellStaff | null; newOrders?: number; openIssues?: number; initialCollapsed?: boolean }) {
   const pathname = usePathname();
@@ -200,6 +210,25 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
     return () => { cancelled = true; };
   }, [collapsed, rail]);
 
+  // The menu can change height without a window resize when sections fold.
+  useLayoutEffect(() => {
+    const nav = sidebar.current?.querySelector("nav");
+    if (!nav) return;
+    const update = () => {
+      nav.toggleAttribute("data-above", nav.scrollTop > 1);
+      nav.toggleAttribute("data-below", nav.scrollHeight - nav.clientHeight - nav.scrollTop > 1);
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(nav);
+    for (const group of nav.children) observer.observe(group);
+    nav.addEventListener("scroll", update);
+    update();
+    return () => {
+      nav.removeEventListener("scroll", update);
+      observer.disconnect();
+    };
+  }, []);
+
   const role = staff?.role ?? "order_staff";
   const allowed = (items: NavItem[]) => items.filter(item => !item.capability || can(role, item.capability));
   const sections = useMemo(() => [
@@ -208,6 +237,16 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
   ].map(section => ({...section,items:section.items.filter(item => !item.capability || can(role,item.capability)).map(item => ({...item,count:item.href === "/admin/orders" ? newOrders : item.href === "/admin/order-issues" ? openIssues : undefined}))})).filter(section => section.items.length), [role,newOrders,openIssues]);
   const mobile = [...allowed(OPERATIONS).filter(item => !["/admin/order-issues", "/admin/inventory", "/admin/more/analytics"].includes(item.href)), {href:"/admin/more",label:"More",icon:"menu" as const}];
   const sw = useSearchParams().get("lang") === "sw";
+  const translated = (label: string) => sw ? sidebarSw[label] ?? label : label;
+  const sidebarSections = sections.map(group => ({
+    label: translated(group.label),
+    items: group.items.map(item => ({ ...item, label: translated(item.label) })),
+  }));
+  const toggleLabel = collapsed
+    ? (sw ? "Panua Menyu" : "Expand sidebar")
+    : (sw ? "Kunja Menyu" : "Collapse sidebar");
+  const account = staff ? staff.name + " · " + translated(ROLE_LABELS[staff.role]) : "";
+  const sidebarHref = (href: string) => sw ? href + "?lang=sw" : href;
   const section = [...OPERATIONS, ...MANAGEMENT].filter(item => isActive(pathname, item.href)).at(-1);
   const title = pathname === "/admin/more/analytics/website-journey" ? getDictionary(sw ? "sw" : "en").journey.title
     : pathname === "/admin/products/cost-prices" ? adminTitle(getDictionary(sw ? "sw" : "en").adminCosts.bulk)
@@ -223,18 +262,51 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
   const overview = <Link href="/admin" className="admin-nav-overview" aria-current={pathname === "/admin" ? "page" : undefined} onClick={() => setMobileOpen(false)}><Icon name="dashboard"/><span>Overview</span></Link>;
   return <AdminToastProvider locale={sw ? "sw" : "en"}><div className="admin-workspace" data-sidebar-collapsed={rail} data-folding={collapsed && !rail} data-sidebar-ready={sidebarReady}>
     <a className="admin-skip" href="#admin-content">Skip to content</a>
-    <aside ref={sidebar} className="admin-sidebar" aria-label="Workspace sidebar">
+    <aside ref={sidebar} className="admin-sidebar" aria-label={sw ? "Menyu Ya Kazi" : "Workspace sidebar"} lang={sw ? "sw" : "en"}>
       <div className="admin-sidebar-top">
-        <button type="button" className="admin-sidebar-toggle" onClick={toggleSidebar} aria-expanded={!collapsed} aria-controls="admin-sidebar-navigation" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"}><Icon name={collapsed ? "panelExpand" : "panelCollapse"}/></button>
-        <Link href="/admin" className="admin-brand" aria-label="Jojo Usafi Staff workspace"><Image src="/showroom/jojo-usafi.webp" alt="" width={40} height={40}/><span><strong>JOJO <b>USAFI</b></strong>{" "}<small>STAFF WORKSPACE</small></span></Link>
+        <button type="button" className="admin-sidebar-toggle" onClick={toggleSidebar} aria-expanded={!collapsed} aria-controls="admin-sidebar-navigation" aria-label={toggleLabel} data-sidebar-tip={toggleLabel}><Icon name={collapsed ? "panelExpand" : "panelCollapse"}/></button>
+        <Link href={sidebarHref("/admin")} className="admin-brand" aria-label="Jojo Usafi Staff workspace"><Image src="/showroom/jojo-usafi.webp" alt="" width={40} height={40}/><span><strong>JOJO <b>USAFI</b></strong>{" "}<small>{sw ? "ENEO LA WAFANYAKAZI" : "STAFF WORKSPACE"}</small></span></Link>
       </div>
-      <nav id="admin-sidebar-navigation" aria-label="Admin navigation" className="admin-sidebar-nav">
-        <div className="admin-expanded-navigation">{overview}<BranchedMenu sections={sections} pathname={pathname}/></div>
+      <nav id="admin-sidebar-navigation" aria-label={sw ? "Urambazaji Wa Usimamizi" : "Admin navigation"} className="admin-sidebar-nav">
+        <div className="admin-expanded-navigation">
+          <Link href={sidebarHref("/admin")} className="admin-nav-overview" aria-current={pathname === "/admin" ? "page" : undefined}>
+            <Icon name="dashboard"/><span>{translated("Overview")}</span>
+          </Link>
+          <BranchedMenu sections={sidebarSections} pathname={pathname} compact sw={sw}/>
+        </div>
         <div className="admin-rail-navigation">
           <GlideIndicator active={pathname} selector='a[aria-current="page"]' />
-          {[...allowed(OPERATIONS),...allowed(MANAGEMENT)].map(item => <Link key={item.href} href={item.href} className="admin-rail-link" aria-label={item.label} title={item.label} aria-current={isActive(pathname,item.href)?"page":undefined}><Icon name={item.icon}/>{item.href === "/admin/order-issues" && openIssues > 0 && <b className="admin-rail-count">{openIssues > 99 ? "99+" : openIssues}</b>}{item.href === "/admin/orders" && newOrders > 0 && <b className="admin-rail-count">{newOrders > 99 ? "99+" : newOrders}</b>}</Link>)}</div>
+          <Link href={sidebarHref("/admin")} className="admin-rail-link" aria-current={pathname === "/admin" ? "page" : undefined}
+            aria-label={translated("Overview")} data-sidebar-tip={translated("Overview")}><Icon name="dashboard"/></Link>
+          {sidebarSections.map(group => (
+            <Fragment key={group.label}>
+              <span className="admin-rail-divider" aria-hidden />
+              {group.items.map(item => (
+                <Link key={item.href} href={sidebarHref(item.href)} className="admin-rail-link"
+                  aria-label={item.count ? item.label + " (" + item.count + ")" : item.label}
+                  data-sidebar-tip={item.label} aria-current={isActive(pathname,item.href) ? "page" : undefined}>
+                  <Icon name={item.icon}/>
+                  {!!item.count && <b className="admin-rail-count">{item.count > 99 ? "99+" : item.count}</b>}
+                </Link>
+              ))}
+            </Fragment>
+          ))}
+        </div>
       </nav>
-      {staff && <div className="admin-staff"><Link href="/admin/more" className="admin-staff-profile" title={`${staff.name} · ${ROLE_LABELS[staff.role]}`} aria-label={`${initialsOf(staff.name)} ${staff.name} ${ROLE_LABELS[staff.role]} account`}><span className="admin-avatar">{initialsOf(staff.name)}</span>{" "}<span className="admin-staff-details"><strong>{staff.name}</strong>{" "}<small>{ROLE_LABELS[staff.role]}</small></span></Link><form action={signOutAction}><SignOutButton/></form></div>}
+      {staff && <div className="admin-staff">
+        {rail && <button type="button" popoverTarget="admin-account-panel" className="admin-avatar"
+          aria-label={account + (sw ? ", Akaunti" : ", Account")} data-sidebar-tip={account}>
+          {initialsOf(staff.name)}<Icon name="chevronRight"/>
+        </button>}
+        <div id="admin-account-panel" popover={rail ? "auto" : undefined} className="admin-account">
+          <Link href={sidebarHref("/admin/more")} className="admin-staff-profile" aria-label={account}>
+            <span className="admin-avatar">{initialsOf(staff.name)}</span>
+            <span className="admin-staff-details"><strong>{staff.name}</strong><small>{translated(ROLE_LABELS[staff.role])}</small></span>
+          </Link>
+          <form action={signOutAction}><SignOutButton label={sw ? "Ondoka" : "Sign out"} showLabel={rail}/></form>
+        </div>
+      </div>}
+      <SidebarTooltip sidebar={sidebar} rail={rail}/>
     </aside>
     <div className="admin-main-column">
       <header className="admin-desktop-header"><nav aria-label="Breadcrumb"><span>Workspace</span><Icon name="chevronRight"/><strong aria-current="page">{title}</strong></nav><Link href="/" className="admin-store-link"><Icon name="store"/>View store</Link></header>
