@@ -1,15 +1,54 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { usePathname } from "next/navigation";
 import { GlideIndicator } from "../motion/GlideIndicator";
+import { Appear } from "../motion/Appear";
+import { Sheet } from "../ui";
 import { Icon } from "@/components/ui/Icon";
 import { useToolbarCopy, type AdminList } from "./useAdminList";
 import styles from "./AdminToolbar.module.css";
+import "./lists-motion.css";
+
+type Chip = { label: string; key: string; remove: () => void };
+type ShownChip = Chip & { show: boolean };
+
+/** Phones and small tablets get the filter choices in the shared bottom Sheet. */
+function useNarrow() {
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const query = matchMedia("(max-width: 819.98px)");
+    const update = () => setNarrow(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return narrow;
+}
+
+/**
+ * Keeps a just-removed chip rendered (show=false) so Appear can fade it out in
+ * place; it is dropped on the next change. Chips keep their original order.
+ */
+function useChipPresence(chips: Chip[]): ShownChip[] {
+  const signature = chips.map(chip => chip.key).join("|");
+  const [state, setState] = useState(() => ({ signature, order: chips, leaving: new Set<string>() }));
+  if (state.signature !== signature) {
+    const now = new Set(chips.map(chip => chip.key));
+    // Chips live last time and gone now fade out; chips that already faded are dropped.
+    const kept = state.order.filter(chip => now.has(chip.key) || !state.leaving.has(chip.key));
+    const added = chips.filter(chip => !kept.some(old => old.key === chip.key));
+    setState({ signature, order: [...kept, ...added],
+      leaving: new Set(kept.filter(chip => !now.has(chip.key)).map(chip => chip.key)) });
+  }
+  return state.order.map(chip => {
+    const live = chips.find(current => current.key === chip.key);
+    return live ? { ...live, show: true } : { ...chip, show: false };
+  });
+}
 
 export function AdminToolbar({ list, label }: { list: AdminList; label: string }) {
   const { adminToolbar: t, adminCatalogue } = useToolbarCopy();
-  const orders = usePathname() === "/admin/orders";
+  const narrow = useNarrow();
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -34,8 +73,8 @@ export function AdminToolbar({ list, label }: { list: AdminList; label: string }
     trigger.current?.focus({ preventScroll: true });
   }
   useEffect(() => {
-    if (!open) return;
-    const node = panel.current!;
+    if (!open || narrow || !panel.current) return;
+    const node = panel.current;
     node.scrollTop = 0;
     // Leave room for the fixed mobile navigation on short screens.
     if (node.getBoundingClientRect().bottom > window.innerHeight - 80) {
@@ -48,7 +87,18 @@ export function AdminToolbar({ list, label }: { list: AdminList; label: string }
     }
     document.addEventListener("pointerdown", outside, true);
     return () => document.removeEventListener("pointerdown", outside, true);
-  }, [open]);
+  }, [open, narrow]);
+
+  /** Inside the Sheet, arrows move between choices; the Sheet owns Tab and Escape. */
+  function arrows(event: KeyboardEvent<HTMLDivElement>) {
+    if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    const target = event.target as HTMLInputElement;
+    if (target.type === "radio") return;
+    event.preventDefault();
+    const nodes = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("button,input"));
+    const step = ["ArrowUp", "ArrowLeft"].includes(event.key) ? -1 : 1;
+    nodes[(nodes.indexOf(target) + step + nodes.length) % nodes.length]?.focus();
+  }
 
   function navigate(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === "Escape") {
@@ -68,7 +118,7 @@ export function AdminToolbar({ list, label }: { list: AdminList; label: string }
     nodes[(nodes.indexOf(target) + step + nodes.length) % nodes.length]?.focus();
   }
 
-  const chips = list.facets.flatMap(f => f.options.filter(o => list.selected[f.key].includes(o.value))
+  const chips: Chip[] = list.facets.flatMap(f => f.options.filter(o => list.selected[f.key].includes(o.value))
     .map(o => ({ label: o.label, key: f.key + ":" + o.value, remove: () => list.toggle(f.key, o.value) })));
   for (const scope of list.scopes) chips.push({
     label: scope.label, key: scope.keys.join(":"),
@@ -78,6 +128,26 @@ export function AdminToolbar({ list, label }: { list: AdminList; label: string }
   if (list.sort !== list.sorts[0].value) chips.push({
     label: list.sorts.find(s => s.value === list.sort)!.label, key: "sort", remove: () => list.change({ sort: "" }),
   });
+  const shown = useChipPresence(chips);
+
+  const choices = <>
+    {list.facets.map(f => f.options.length > 0 && <fieldset key={f.key}>
+      <legend>{f.label}</legend>
+      <div className={styles.choices}>{f.options.map(o => <label key={o.value}>
+        <input type="checkbox" checked={list.selected[f.key].includes(o.value)}
+          onChange={() => list.toggle(f.key, o.value)}/>{o.label}
+      </label>)}</div>
+    </fieldset>)}
+    <fieldset>
+      <legend>{t.sort}</legend>
+      <div className={styles.choices + " admin-sort-glide"}>
+        <GlideIndicator active={list.sort} selector="label:has(:checked)" />
+        {list.sorts.map((o,i) => <label key={o.value}>
+        <input type="radio" name={id} checked={list.sort === o.value}
+          onChange={() => list.change({ sort: i ? o.value : "" })}/>{o.label}
+      </label>)}</div>
+    </fieldset>
+  </>;
 
   return <div className={styles.root} data-admin-toolbar="">
     <div className={styles.bar}>
@@ -90,41 +160,35 @@ export function AdminToolbar({ list, label }: { list: AdminList; label: string }
       </label>
       {draft && <button className={styles.erase} type="button" aria-label={adminCatalogue.clearSearch}
         onClick={() => { search(""); input.current?.focus(); }}><Icon name="close"/></button>}
-      <button ref={trigger} type="button" className={styles.trigger} aria-haspopup="dialog" aria-controls={id}
+      <button ref={trigger} type="button" className={styles.trigger} aria-haspopup="dialog" aria-controls={narrow ? undefined : id}
         aria-expanded={open} aria-label={count ? t.filters + " (" + count + ")" : t.filters}
         onClick={() => setOpen(!open)}>
         <Icon name="settings"/>{count > 0 && <span>{count}</span>}
       </button>
-      <div ref={panel} role="dialog" aria-label={t.filters} id={id} inert={!open}
+      {narrow ? <Sheet open={open} onClose={close} title={t.filters}>
+        <div className={`${styles.root} ${styles.sheetBody}`} onKeyDown={arrows}>
+          <div className={styles.head}><button type="button" onClick={list.clear}>{t.clear}</button></div>
+          {choices}
+        </div>
+      </Sheet> : <div ref={panel} role="dialog" aria-label={t.filters} id={id} inert={!open}
         className={styles.panel} data-open={open} onKeyDown={navigate}>
         <div className={styles.head}>
           <strong>{t.filters}</strong>
           <button type="button" onClick={list.clear}>{t.clear}</button>
           <button type="button" aria-label={t.close} onClick={close}><Icon name="close"/></button>
         </div>
-        {list.facets.map(f => f.options.length > 0 && <fieldset key={f.key}>
-          <legend>{f.label}</legend>
-          <div className={styles.choices}>{f.options.map(o => <label key={o.value}>
-            <input type="checkbox" checked={list.selected[f.key].includes(o.value)}
-              onChange={() => list.toggle(f.key, o.value)}/>{o.label}
-          </label>)}</div>
-        </fieldset>)}
-        <fieldset>
-          <legend>{t.sort}</legend>
-          <div className={orders ? styles.choices + " admin-sort-glide" : styles.choices}>
-            {orders && <GlideIndicator active={list.sort} selector="label:has(:checked)" />}
-            {list.sorts.map((o,i) => <label key={o.value}>
-            <input type="radio" name={id} checked={list.sort === o.value}
-              onChange={() => list.change({ sort: i ? o.value : "" })}/>{o.label}
-          </label>)}</div>
-        </fieldset>
-      </div>
+        {choices}
+      </div>}
     </div>
-    {chips.length > 0 && <div className={styles.chips}>
-      {chips.map(chip => <button type="button" key={chip.key} aria-label={t.remove + " " + chip.label}
-        onClick={() => { chip.remove(); trigger.current?.focus(); }}>{chip.label}<Icon name="close"/></button>)}
-      <button type="button" onClick={() => { list.clear(); input.current?.focus(); }}>{t.clear}</button>
-    </div>}
+    <Appear show={chips.length > 0} from="top">
+      <div className={styles.chips}>
+        {shown.map(chip => <Appear key={chip.key} show={chip.show} from="none" className="admin-chip-appear">
+          <button type="button" aria-label={t.remove + " " + chip.label}
+            onClick={() => { chip.remove(); trigger.current?.focus(); }}>{chip.label}<Icon name="close"/></button>
+        </Appear>)}
+        <button type="button" className={styles.clearChip} onClick={() => { list.clear(); input.current?.focus(); }}>{t.clear}</button>
+      </div>
+    </Appear>
   </div>;
 }
 

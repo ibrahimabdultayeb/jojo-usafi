@@ -10,6 +10,8 @@ import { useAdminList, useToolbarCopy } from "@/components/admin/toolbar/useAdmi
 import { options, paginate } from "@/components/admin/toolbar/model";
 import styles from "./toolbar/AdminToolbar.module.css";
 import { AnimatedList } from "@/components/ui/AnimatedList";
+import { Appear } from "./motion/Appear";
+import { CountTo } from "./motion/CountTo";
 
 export function CatalogueWorkspace({ products, mode }: { products: AdminCatalogueProduct[]; mode: "inventory" | "media" }) {
   const t = useToolbarCopy().adminToolbar;
@@ -26,7 +28,7 @@ export function CatalogueWorkspace({ products, mode }: { products: AdminCatalogu
     { value: "name", label: t.name }, { value: "sku", label: t.sku },
     ...media ? [] : [{ value: "available", label: t.available }, { value: "reserved", label: t.mostReserved }],
   ]);
-  const { sort, resetKey, clear: clearFilters } = list;
+  const { sort, clear: clearFilters } = list;
   const rows = products.filter(p => {
     const status = p.available <= 0 ? "out" : p.available <= p.lowStockThreshold ? "low" : "healthy";
     const filter = media ? [p.imageUrl ? "photos" : "missing"] : [status, ...(p.reserved ? ["reserved"] : [])];
@@ -39,14 +41,16 @@ export function CatalogueWorkspace({ products, mode }: { products: AdminCatalogu
   const result = paginate(rows, list.page);
   return <>
     <AdminToolbar list={list} label={t.product}/>
-    <div className="inventory-results"><p className="admin-result-count" role="status">{rows.length} of {products.length} products</p>{!media && <span>Stock quantities in units</span>}</div>
-    {!rows.length ? <CatalogueEmpty mode={mode} filtered={products.length > 0} clear={clearFilters}/> :
-      <AnimatedList as="ul" className="inventory-grid" resetKey={resetKey} label={media ? "Product photographs" : "Product inventory"}>
-        {result.rows.map(product => {
+    <div className="inventory-results"><p className="admin-result-count" role="status"><CountTo value={rows.length} format={String}/> of {products.length} products</p>{!media && <span>Stock quantities in units</span>}</div>
+    {!rows.length ? <Appear show from="none" className="admin-list-empty"><CatalogueEmpty mode={mode} filtered={products.length > 0} clear={clearFilters}/></Appear> :
+      <div role="group" aria-label={media ? "Product photographs" : "Product inventory"} className="contents">
+      <AnimatedList as="ul" className="inventory-grid" items={result.rows} getKey={product => product.sku}
+        setKey={result.page} exit reorder rowClassName={() => "inventory-row"}>
+        {product => {
           const empty = product.available <= 0;
           const low = !empty && product.available <= product.lowStockThreshold;
           const href = `/admin/products/${encodeURIComponent(product.sku)}`;
-          return <li key={product.sku} className="inventory-card" data-stock={empty ? "out" : low ? "low" : "healthy"}>
+          return <div className="inventory-card" data-stock={empty ? "out" : low ? "low" : "healthy"}>
             <Link href={href} className="inventory-product">
               <span className={`inventory-photo ${product.imageUrl ? "" : "inventory-photo-missing"}`}>
                 {product.imageUrl ? <Image src={product.imageUrl} alt="" width={40} height={40} sizes="40px" className="inventory-product-image"/> : <Icon name="image"/>}
@@ -67,9 +71,10 @@ export function CatalogueWorkspace({ products, mode }: { products: AdminCatalogu
               <div><dt>Low at</dt><dd>{product.lowStockThreshold}</dd></div>
             </dl>}
             <Link href={href} className="inventory-manage">{media ? product.imageUrl ? "Manage photo" : "Add photo" : "Manage stock"}</Link>
-          </li>;
-        })}
-      </AnimatedList>}
+          </div>;
+        }}
+      </AnimatedList>
+      </div>}
     <Pager list={list} result={result}/>
   </>;
 }

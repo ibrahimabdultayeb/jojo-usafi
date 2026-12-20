@@ -5,6 +5,8 @@ import { AdminToolbar, Pager } from "@/components/admin/toolbar/AdminToolbar";
 import { useAdminList, useToolbarCopy } from "@/components/admin/toolbar/useAdminList";
 import { options, paginate } from "@/components/admin/toolbar/model";
 import { AnimatedList } from "@/components/ui/AnimatedList";
+import { Appear } from "@/components/admin/motion/Appear";
+import { CountTo } from "@/components/admin/motion/CountTo";
 import { useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { parseOverviewRange } from "@/lib/admin/dashboard-range";
@@ -90,16 +92,16 @@ export function OrdersBrowser({orders: allOrders}: {orders:AdminOrder[];initialS
   const hasFilters = list.q || list.scopes.length || Object.values(list.selected).some(values => values.length);
   return <>
     <AdminToolbar list={list} label={t.order}/>
-    <p className="admin-result-count" role="status">{visible.length} of {allOrders.length} orders</p>
-    {!visible.length?<EmptyState fillPage icon={allOrders.length ? "search" : "bag"} title={allOrders.length ? "No orders match" : "Your first order starts here"} body={allOrders.length ? "Try a different status, delivery zone or search. Your other orders are still available." : "New customer orders will appear here, ready for you to review and prepare."} action={hasFilters ? <Button variant="secondary" onClick={list.clear}>Clear filters</Button> : <Link className="admin-link-button admin-link-secondary" href="/">View store</Link>}/>:<>
+    <p className="admin-result-count" role="status"><CountTo value={visible.length} format={String}/> of {allOrders.length} orders</p>
+    {!visible.length?<Appear show from="none" className="admin-list-empty"><EmptyState fillPage icon={allOrders.length ? "search" : "bag"} title={allOrders.length ? "No orders match" : "Your first order starts here"} body={allOrders.length ? "Try a different status, delivery zone or search. Your other orders are still available." : "New customer orders will appear here, ready for you to review and prepare."} action={hasFilters ? <Button variant="secondary" onClick={list.clear}>Clear filters</Button> : <Link className="admin-link-button admin-link-secondary" href="/">View store</Link>}/></Appear>:<>
       <Card className="admin-orders-table-wrap">
         <table className="admin-orders-table">
           <caption className="sr-only">Orders with customer contact details, delivery zones, totals and next steps</caption>
           <thead><tr>{["Order / placed", "Customer", "Delivery zone", "Total / payment", "Status", "Next step"].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
-          <AnimatedList as="tbody" resetKey={list.resetKey}>
-            {result.rows.map(order => {
+          <AnimatedList as="tbody" items={result.rows} getKey={order => order.id} setKey={result.page} exit reorder>
+            {order => {
               const totals = orderTotals(order);
-              return <tr key={order.id}>
+              return <>
                 <td>
                   <Link className="admin-order-number" href={`/admin/orders/${order.id}`}>{order.number}</Link> {order.channel === "demo" && <DemoChip/>}
                   <time className="admin-order-placed" dateTime={order.placed}>{whenExactly(order.placed)}</time>
@@ -113,15 +115,16 @@ export function OrdersBrowser({orders: allOrders}: {orders:AdminOrder[];initialS
                 </td>
                 <td><Badge tone={STAGE_TONE[order.stage]}>{STAGE_LABEL[order.stage]}</Badge></td>
                 <td><OrderButton order={order}/></td>
-              </tr>;
-            })}
+              </>;
+            }}
           </AnimatedList>
         </table>
       </Card>
-      <AnimatedList as="ul" className="admin-order-cards" label="Orders" resetKey={list.resetKey}>
-        {result.rows.map(order => {
+      <div role="group" aria-label="Orders" className="contents">
+      <AnimatedList as="ul" className="admin-order-cards" items={result.rows} getKey={order => order.id} setKey={result.page} exit reorder>
+        {order => {
           const totals = orderTotals(order);
-          return <li key={order.id}>
+          return <>
             <Card className="admin-order-card">
               <div className="admin-order-card-heading">
                 <Link className="admin-order-number" href={`/admin/orders/${order.id}`}>{order.number}</Link> {order.channel === "demo" && <DemoChip/>}
@@ -139,9 +142,10 @@ export function OrdersBrowser({orders: allOrders}: {orders:AdminOrder[];initialS
                 <OrderButton order={order}/>
               </div>
             </Card>
-          </li>;
-        })}
+          </>;
+        }}
       </AnimatedList>
+      </div>
     </>}
     <Pager list={list} result={result}/>
   </>;

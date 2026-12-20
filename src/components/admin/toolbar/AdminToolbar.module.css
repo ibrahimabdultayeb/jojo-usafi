@@ -66,15 +66,18 @@
 .head { position:sticky; top:0; z-index:1; background:var(--admin-raised); padding:6px 0; }
 .head strong { flex:1; }
 .head button { min-height:44px; min-width:38px; color:var(--admin-blue); border-radius:9px; }
-.panel fieldset { min-width:0; border-top:1px solid var(--admin-line); padding:10px 0; }
-.panel legend { float:left; width:100%; color:var(--admin-secondary); font-size:13px; font-weight:700; margin-bottom:6px; }
+.panel fieldset,.sheetBody fieldset { min-width:0; border-top:1px solid var(--admin-line); padding:10px 0; }
+/* Phones (<820px): the same choices inside the shared bottom Sheet. */
+.sheetBody { margin-bottom:0; z-index:auto; }
+.sheetBody .head { position:static; justify-content:flex-end; background:none; padding:0 0 6px; }
+.panel legend,.sheetBody legend { float:left; width:100%; color:var(--admin-secondary); font-size:13px; font-weight:700; margin-bottom:6px; }
 .choices { clear:both; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr)); gap:4px; }
 .choices label { padding:6px 8px; border-radius:9px; gap:8px; overflow-wrap:anywhere; cursor:pointer; min-height:44px; line-height:1.35; }
 .choices input { width:17px; height:17px; flex:none; accent-color:var(--admin-blue); }
 .choices label:has(:checked) { background:var(--admin-selected); color:var(--admin-ink); }
 .chips { margin-top:10px; gap:6px; flex-wrap:wrap; }
 .chips button { font-size:13px; padding:6px 12px; min-height:36px; gap:6px; border-radius:20px; background:var(--admin-selected); overflow-wrap:anywhere; }
-.chips button:last-child { background:none; color:var(--admin-blue); }
+.chips button.clearChip { background:none; color:var(--admin-blue); }
 .chips svg { width:14px; height:14px; }
 .pager { justify-content:center; margin-block:20px; font-size:14px; font-variant-numeric:tabular-nums; }
 .pager button { padding:0 14px; }

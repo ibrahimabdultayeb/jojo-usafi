@@ -7,13 +7,15 @@ import { adminTitle } from "@/lib/admin/page-title";
 import Image from "next/image";
 import Link from "@/components/ui/LoadingLink";
 import { usePathname, useSearchParams } from "next/navigation";
-import { createContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useEffect, useLayoutEffect, useRef, useMemo, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Spinner } from "@/components/ui/Spinner";
 import { can, ROLE_LABELS, type Role, type Capability } from "@/lib/admin/permissions";
 import { signOutAction } from "@/app/(admin)/admin/sign-in/actions";
 import { BranchedMenu, adminPathActive as isActive } from "./BranchedMenu";
+import { GlideIndicator } from "./motion/GlideIndicator";
+import { Appear } from "./motion/Appear";
 import { Sheet } from "./ui";
 import { NavigationFeedbackProvider, useNavigationFeedback } from "@/components/ui/NavigationFeedback";
 import { AdminLoadingState } from "./AdminState";
@@ -50,10 +52,125 @@ export function AdminShell({ children, staff, newOrders = 0, openIssues = 0, ini
   if (BARE_ROUTES.some(route => pathname === route || pathname.startsWith(`${route}/`))) return <>{children}</>;
   return <NavigationFeedbackProvider><WorkspaceShell staff={staff} newOrders={newOrders} openIssues={openIssues} initialCollapsed={initialCollapsed}>{children}</WorkspaceShell></NavigationFeedbackProvider>;
 }
+/** Next replaces the route subtree before its data finishes streaming. Retain
+ * only a non-interactive visual layer across that commit, never a live page. */
+function useRouteMotion(pathname: string) {
+  const route = useRef<HTMLDivElement>(null);
+  const previous = useRef(pathname);
+  const snapshot = useRef<HTMLElement | null>(null);
+  const positions = useRef(new Map<string, number>());
+  const returning = useRef(false);
+
+  useLayoutEffect(() => {
+    const root = route.current!;
+    let key = location.pathname + location.search;
+    let lastY = window.scrollY;
+    const track = () => {
+      if (returning.current) return;
+      key = location.pathname + location.search;
+      lastY = window.scrollY;
+    };
+    const save = () => positions.current.set(key, window.scrollY);
+    function restore(target: URL) {
+      if (target.pathname === previous.current || returning.current) return;
+      positions.current.set(key, lastY);
+      snapshot.current = null;
+      returning.current = true;
+      root.setAttribute("data-restoring", "");
+      key = target.pathname + target.search;
+    }
+    // The browser may commit a cached route before popstate listeners run.
+    const traverse = (event: NavigateEvent) => {
+      if (event.navigationType === "traverse") restore(new URL(event.destination.url));
+    };
+    const pop = () => restore(new URL(location.href));
+    const leave = (event: MouseEvent) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
+      if (!link || link.target || link.origin !== location.origin || (!link.pathname.startsWith("/admin/") && link.pathname !== "/admin")) return;
+      if (link.pathname === location.pathname) return;
+      key = location.pathname + location.search;
+      save();
+      returning.current = false;
+      root.removeAttribute("data-restoring");
+      const rect = root.getBoundingClientRect();
+      const copy = root.cloneNode(true) as HTMLElement;
+      copy.inert = true;
+      copy.setAttribute("aria-hidden", "true");
+      copy.querySelectorAll("[name]").forEach(el => el.removeAttribute("name"));
+      copy.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+      copy.classList.add("admin-route-out");
+      Object.assign(copy.style, { top: rect.top + "px", left: rect.left + "px",
+        width: rect.width + "px", height: rect.height + "px" });
+      snapshot.current = copy;
+    };
+    window.navigation?.addEventListener("navigate", traverse);
+    window.addEventListener("scroll", track, { passive:true });
+    window.addEventListener("popstate", pop, true);
+    document.addEventListener("click", leave, true);
+    return () => {
+      window.navigation?.removeEventListener("navigate", traverse);
+      window.removeEventListener("scroll", track);
+      window.removeEventListener("popstate", pop, true);
+      document.removeEventListener("click", leave, true);
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    if (previous.current === pathname) return;
+    previous.current = pathname;
+    const root = route.current!;
+    const copy = snapshot.current;
+    snapshot.current = null;
+    if (copy) {
+      copy.style.opacity = getComputedStyle(root).opacity;
+      root.closest(".admin-workspace")?.append(copy);
+      Promise.allSettled(copy.getAnimations().map(a => a.finished)).then(() => copy.remove());
+    }
+
+    const restore = returning.current;
+    const y = positions.current.get(location.pathname + location.search);
+    let frame = 0;
+    // A streamed heading may arrive after the pathname or a sheet's focus return.
+    const observer = new MutationObserver(arrive);
+    function arrive() {
+      const title = root.querySelector<HTMLElement>("h1");
+      if (!title || !title.getClientRects().length ||
+          document.querySelector(".admin-dialog-overlay:not([inert]) .admin-sheet-navigation")) return;
+      observer.disconnect();
+      title.tabIndex = -1;
+      title.focus({ preventScroll:true });
+      if (!restore) return;
+      let passes = 0;
+      function settle() {
+        if (y !== undefined) window.scrollTo({ top:y, behavior:"instant" });
+        // IntersectionObserver can start row animations a frame after mounting.
+        for (const a of root.getAnimations({ subtree:true })) {
+          if (a.effect?.getComputedTiming().iterations === 1) a.finish();
+        }
+        if (++passes < 4) frame = requestAnimationFrame(settle);
+        else {
+          returning.current = false;
+          root.removeAttribute("data-restoring");
+        }
+      }
+      settle();
+    }
+    observer.observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:["inert"] });
+    arrive();
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [pathname]);
+
+  return route;
+}
+
 function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollapsed }: { children: ReactNode; staff?: ShellStaff | null; newOrders: number; openIssues: number; initialCollapsed: boolean }) {
   const navigation = useNavigationFeedback();
   const pathname = usePathname();
+  const route = useRouteMotion(pathname);
   const [collapsed, setCollapsed] = useState(initialCollapsed);
+  const [rail, setRail] = useState(initialCollapsed);
+  const sidebar = useRef<HTMLElement>(null);
   const [sidebarReady, setSidebarReady] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   useEffect(() => {
@@ -63,6 +180,7 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
       try {
         const saved = localStorage.getItem("jojo.admin.sidebar.collapsed") === "true";
         setCollapsed(saved);
+        setRail(saved);
         document.cookie = `jojo_admin_sidebar_collapsed=${saved}; Path=/admin; SameSite=Lax; Max-Age=31536000`;
       } catch { /* Navigation still works with storage disabled. */ }
     }
@@ -70,6 +188,18 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
     const first = requestAnimationFrame(() => { second = requestAnimationFrame(() => setSidebarReady(true)); });
     return () => { cancelAnimationFrame(first); cancelAnimationFrame(second); };
   }, []);
+  // Persist the choice immediately. Commit the layout only once per toggle,
+  // after the expanded labels have faded. Reversing cancels the pending swap.
+  useLayoutEffect(() => {
+    if (!collapsed || rail) return;
+    const nav = sidebar.current?.querySelector(".admin-nav-overview span");
+    let cancelled = false;
+    Promise.allSettled(nav?.getAnimations().map(a => a.finished) ?? []).then(() => {
+      if (!cancelled) setRail(true);
+    });
+    return () => { cancelled = true; };
+  }, [collapsed, rail]);
+
   const role = staff?.role ?? "order_staff";
   const allowed = (items: NavItem[]) => items.filter(item => !item.capability || can(role, item.capability));
   const sections = useMemo(() => [
@@ -86,35 +216,52 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
   const toggleSidebar = () => {
     const next = !collapsed;
     setCollapsed(next);
+    if (!next) setRail(false);
     try { localStorage.setItem("jojo.admin.sidebar.collapsed", String(next)); } catch { /* Keep the in-memory preference. */ }
     document.cookie = `jojo_admin_sidebar_collapsed=${next}; Path=/admin; SameSite=Lax; Max-Age=31536000`;
   };
   const overview = <Link href="/admin" className="admin-nav-overview" aria-current={pathname === "/admin" ? "page" : undefined} onClick={() => setMobileOpen(false)}><Icon name="dashboard"/><span>Overview</span></Link>;
-  return <AdminToastProvider locale={sw ? "sw" : "en"}><div className="admin-workspace" data-sidebar-collapsed={collapsed} data-sidebar-ready={sidebarReady}>
+  return <AdminToastProvider locale={sw ? "sw" : "en"}><div className="admin-workspace" data-sidebar-collapsed={rail} data-folding={collapsed && !rail} data-sidebar-ready={sidebarReady}>
     <a className="admin-skip" href="#admin-content">Skip to content</a>
-    <aside className="admin-sidebar" aria-label="Workspace sidebar">
+    <aside ref={sidebar} className="admin-sidebar" aria-label="Workspace sidebar">
       <div className="admin-sidebar-top">
         <button type="button" className="admin-sidebar-toggle" onClick={toggleSidebar} aria-expanded={!collapsed} aria-controls="admin-sidebar-navigation" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"}><Icon name={collapsed ? "panelExpand" : "panelCollapse"}/></button>
         <Link href="/admin" className="admin-brand" aria-label="Jojo Usafi Staff workspace"><Image src="/showroom/jojo-usafi.webp" alt="" width={40} height={40}/><span><strong>JOJO <b>USAFI</b></strong>{" "}<small>STAFF WORKSPACE</small></span></Link>
       </div>
       <nav id="admin-sidebar-navigation" aria-label="Admin navigation" className="admin-sidebar-nav">
         <div className="admin-expanded-navigation">{overview}<BranchedMenu sections={sections} pathname={pathname}/></div>
-        <div className="admin-rail-navigation">{[...allowed(OPERATIONS),...allowed(MANAGEMENT)].map(item => <Link key={item.href} href={item.href} className="admin-rail-link" aria-label={item.label} title={item.label} aria-current={isActive(pathname,item.href)?"page":undefined}><Icon name={item.icon}/>{item.href === "/admin/order-issues" && openIssues > 0 && <b className="admin-rail-count">{openIssues > 99 ? "99+" : openIssues}</b>}{item.href === "/admin/orders" && newOrders > 0 && <b className="admin-rail-count">{newOrders > 99 ? "99+" : newOrders}</b>}</Link>)}</div>
+        <div className="admin-rail-navigation">
+          <GlideIndicator active={pathname} selector='a[aria-current="page"]' />
+          {[...allowed(OPERATIONS),...allowed(MANAGEMENT)].map(item => <Link key={item.href} href={item.href} className="admin-rail-link" aria-label={item.label} title={item.label} aria-current={isActive(pathname,item.href)?"page":undefined}><Icon name={item.icon}/>{item.href === "/admin/order-issues" && openIssues > 0 && <b className="admin-rail-count">{openIssues > 99 ? "99+" : openIssues}</b>}{item.href === "/admin/orders" && newOrders > 0 && <b className="admin-rail-count">{newOrders > 99 ? "99+" : newOrders}</b>}</Link>)}</div>
       </nav>
       {staff && <div className="admin-staff"><Link href="/admin/more" className="admin-staff-profile" title={`${staff.name} · ${ROLE_LABELS[staff.role]}`} aria-label={`${initialsOf(staff.name)} ${staff.name} ${ROLE_LABELS[staff.role]} account`}><span className="admin-avatar">{initialsOf(staff.name)}</span>{" "}<span className="admin-staff-details"><strong>{staff.name}</strong>{" "}<small>{ROLE_LABELS[staff.role]}</small></span></Link><form action={signOutAction}><SignOutButton/></form></div>}
     </aside>
     <div className="admin-main-column">
       <header className="admin-desktop-header"><nav aria-label="Breadcrumb"><span>Workspace</span><Icon name="chevronRight"/><strong aria-current="page">{title}</strong></nav><Link href="/" className="admin-store-link"><Icon name="store"/>View store</Link></header>
       <header className="admin-mobile-header"><button className="admin-mobile-menu" type="button" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><Icon name="menu"/></button><strong>{title}</strong>{staff && <Link href="/admin/more" className="admin-avatar" aria-label={`${initialsOf(staff.name)} ${staff.name} ${ROLE_LABELS[staff.role]} account`}>{initialsOf(staff.name)}</Link>}</header>
-      <main id="admin-content" className="admin-content" aria-busy={navigation?.pending || undefined}><div className="admin-route-content" inert={navigation?.pending || undefined}><AdminRoleContext.Provider value={role}>{children}</AdminRoleContext.Provider></div></main>
+      <main id="admin-content" className="admin-content" aria-busy={navigation?.pending || undefined}><div ref={route} className="admin-route-content"><AdminRoleContext.Provider value={role}>{children}</AdminRoleContext.Provider></div></main>
     </div>
     {navigation?.pending && <AdminLoadingState overlay label="Opening page"/>}
-    <nav className="admin-bottom-nav" aria-label="Mobile admin navigation">{mobile.map(item=><Link key={item.href} href={item.href} aria-current={isActive(pathname,item.href)?"page":undefined}><span><Icon name={item.icon}/>{item.href==="/admin/orders" && newOrders>0 && <b>{newOrders}</b>}</span>{item.label==="Overview"?"Home":item.label}</Link>)}</nav>
+    <nav className="admin-bottom-nav" aria-label="Mobile admin navigation">
+      <GlideIndicator active={pathname} selector='a[aria-current="page"]' />
+      {mobile.map(item=><Link key={item.href} href={item.href} aria-current={isActive(pathname,item.href)?"page":undefined}><span><Icon name={item.icon}/>{item.href==="/admin/orders" && newOrders>0 && <b>{newOrders}</b>}</span>{item.label==="Overview"?"Home":item.label}</Link>)}</nav>
     {/* Preserve hidden links until Next finishes navigating, so closing the menu
         doesn't clear the shared loading state before the destination is ready. */}
-    <Sheet open={mobileOpen} keepMounted title="Navigation" onClose={() => setMobileOpen(false)}><nav aria-label="All admin pages">{overview}<BranchedMenu sections={sections} pathname={pathname} onNavigate={() => setMobileOpen(false)}/></nav></Sheet>
+    <Sheet open={mobileOpen} keepMounted title="Navigation" onClose={() => setMobileOpen(false)}><nav className="admin-sheet-navigation" aria-label="All admin pages">{overview}<BranchedMenu sections={sections} pathname={pathname} onNavigate={() => setMobileOpen(false)}/></nav></Sheet>
   </div></AdminToastProvider>;
 }
+/** An error boundary can replace a previously focused page without changing its URL. */
+export function AdminRecovery({ children }: { children: ReactNode }) {
+  useEffect(() => {
+    const heading = document.querySelector<HTMLElement>("#admin-content .admin-recovery h1");
+    if (heading && document.activeElement === document.body) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll:true });
+    }
+  }, []);
+  return <Appear show className="admin-recovery">{children}</Appear>;
+}
+
 export function AdminPage({title,subtitle,back,action,children}: {title:string;subtitle?:string;back?:{href:string;label:string};action?:ReactNode;children:ReactNode}) {
-  return <div className="admin-page">{back && <Link href={back.href} className="admin-back"><Icon name="arrowLeft"/>{back.label}</Link>}<div className="admin-page-header"><div><h1>{adminTitle(title)}</h1>{subtitle && <p>{subtitle}</p>}</div>{action}</div>{children}</div>;
+  return <Appear show className="admin-page">{back && <Link href={back.href} className="admin-back"><Icon name="arrowLeft"/>{back.label}</Link>}<div className="admin-page-header"><div><h1>{adminTitle(title)}</h1>{subtitle && <p>{subtitle}</p>}</div>{action}</div>{children}</Appear>;
 }
