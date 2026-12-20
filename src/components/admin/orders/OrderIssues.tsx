@@ -1,9 +1,8 @@
-import { RecordList } from "../toolbar/RecordList";
 import Link from "@/components/ui/LoadingLink";
 import { getIssues } from "@/lib/admin/issues";
 import { whenExactly } from "@/lib/admin/format";
 import { Badge, Card } from "../ui";
-import { ResolveIssue } from "./ResolveIssue";
+import { IssueList, ResolveIssue } from "./ResolveIssue";
 
 const labels = { damaged: "Damaged item", wrong_item: "Wrong item", missing_item: "Missing item", other: "Other" };
 
@@ -27,7 +26,7 @@ export async function OrderIssues({ orderId }: { orderId?: string }) {
     <h2 className="font-display text-lg font-bold">Order issues</h2>
     {rows}
   </section>;
-  return <RecordList mode="issue" empty={<Card className="p-5">No open order issues.</Card>} entries={data.map((issue, index) => ({
+  return <IssueList empty={<Card className="p-5">No open order issues.</Card>} entries={data.map((issue, index) => ({
     id:issue.id, group:issue.kind, at:issue.created_at, row:rows[index],
     text:[issue.orders?.order_number, labels[issue.kind], issue.message].join(" "),
   }))}/>;

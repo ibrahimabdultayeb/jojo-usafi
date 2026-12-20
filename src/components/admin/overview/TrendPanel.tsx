@@ -2,7 +2,9 @@
 
 import { createContext, useContext, useState, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
-import { formatTsh } from "@/lib/admin/format";
+import { Figure } from "./Figures";
+import { glideEvents } from "./DashboardMotion";
+import { GlideIndicator } from "../motion/GlideIndicator";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import type { TrendMetric, TrendSeries } from "@/lib/admin/dashboard-trend";
 import { ActivityRibbon } from "../ActivityRibbon";
@@ -43,7 +45,7 @@ export function TrendPanel({ periodLabel, current, previous, compare, locale, co
     orders: journey.placement + " · " + journey.placementBasis, profit: journey.completionBasis };
   const prior = previous?.series.find(s => s.metric === metric);
   const money = metric !== "orders";
-  const format = (n: number | null) => n == null ? missing : money ? formatTsh(n) : n.toLocaleString("en-TZ");
+  const format = (n: number | null) => n == null ? missing : <Figure value={n} kind={money ? "money" : undefined}/>;
   const dates = current.dates;
   const calendar = new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB", {
     day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
@@ -54,7 +56,8 @@ export function TrendPanel({ periodLabel, current, previous, compare, locale, co
     return `/admin/orders?by=${basis[metric]}&from=${from}&to=${to}`;
   };
   const controls = current.series.length > 1 ?
-    <div className={styles.segment} role="group" aria-label={copy.choose}>
+    <div {...glideEvents} className={styles.segment} role="group" aria-label={copy.choose}>
+      <GlideIndicator active={metric} selector='[aria-pressed="true"]'/>
       {current.series.map(s => <button type="button" key={s.metric}
         aria-pressed={metric === s.metric} onClick={() => setChoice(s.metric)}>{labels[s.metric]}</button>)}
     </div> : <span className={styles.single}>{labels[metric]}</span>;

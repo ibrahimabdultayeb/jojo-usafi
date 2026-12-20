@@ -4,7 +4,8 @@ import { useId, useMemo, useState, type KeyboardEvent, type PointerEvent } from 
 import Link from "@/components/ui/LoadingLink";
 import { formatTsh } from "@/lib/admin/format";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { useFirstRange } from "./DashboardMotion";
+import { SeriesPath } from "./SeriesPath";
+import { Figure } from "./Figures";
 import { ribbonScale, trace } from "./ribbon";
 import styles from "./insights.module.css";
 
@@ -32,7 +33,6 @@ export function DailyRibbon({ basis, values, dates, previous, money, label, miss
   const [cursor, setCursor] = useState<number | null>(null);
   const [focused, setFocused] = useState(false);
   const id = useId();
-  const enter = useFirstRange();
   const last = values.length - 1;
   const index = Math.min(cursor ?? last, last);
   const step = 100 / values.length;
@@ -53,7 +53,8 @@ export function DailyRibbon({ basis, values, dates, previous, money, label, miss
     const amount = number == null ? missing : money ? formatTsh(number) : number.toLocaleString("en-TZ");
     const day = series.dates[index];
     const href = `/admin/orders?by=${basis}&from=${day}&to=${day}`;
-    return { date, amount, href };
+    const figure = number == null || cursor !== null ? amount : <Figure value={number} kind={money ? "money" : undefined}/>;
+    return { date, amount, href, figure };
   }
   const selected = read({ values, dates });
   const prior = previous && read(previous);
@@ -82,8 +83,8 @@ export function DailyRibbon({ basis, values, dates, previous, money, label, miss
   return <div className={styles.daily} data-money={money}
     onPointerLeave={() => { if (!focused) setCursor(null); }}>
     <div className={styles.readings}>
-      <div title={copy.current}><span>{selected.date}</span><Link prefetch={false} href={selected.href}><strong>{selected.amount}</strong></Link></div>
-      {prior && <div className={styles.prior} title={copy.previous}><span>{prior.date}</span><Link prefetch={false} href={prior.href}><strong>{prior.amount}</strong></Link></div>}
+      <div title={copy.current}><span>{selected.date}</span><Link prefetch={false} href={selected.href}><strong>{selected.figure}</strong></Link></div>
+      {prior && <div className={styles.prior} title={copy.previous}><span>{prior.date}</span><Link prefetch={false} href={prior.href}><strong>{prior.figure}</strong></Link></div>}
     </div>
     <span id={id} className="sr-only">{copy.instructions}</span>
     {/* Some browser accessibility trees expose only the numeric slider position. */}
@@ -102,17 +103,17 @@ export function DailyRibbon({ basis, values, dates, previous, money, label, miss
         data-zero={tick === 0} style={{ top: scale.position(tick) + "%" }}>
         <span>{compact.format(tick)}</span>
       </div>)}
-      <div className={styles.series} data-enter={enter} aria-hidden="true">
+      <div className={styles.series} aria-hidden="true">
         {values.map((value, i) => {
           if (value == null || value === 0) return null;
           const y = scale.position(value);
-          return <span key={dates[i]} className={styles.bar} data-loss={value < 0}
-            data-active={index === i} style={{ left: center(i), width: step * .58 + "%",
+          return <span key={dates[i] + ":" + basis + ":" + value} className={styles.bar + " admin-chart-bar"} data-loss={value < 0}
+            data-active={index === i} style={{ animationDelay: Math.min(i, 6) * 15 + "ms", left: center(i), width: step * .58 + "%",
               top: Math.min(y, zero) + "%", height: Math.abs(zero - y) + "%" }}/>;
         })}
         {ghost && <svg className={styles.ghost} viewBox="0 0 1000 100" preserveAspectRatio="none"
           style={{ left: last ? step / 2 + "%" : 0, width: last ? 100 - step + "%" : "100%" }}>
-          <path d={ghost.stroke} vectorEffect="non-scaling-stroke" stroke="currentColor"
+          <SeriesPath curve={ghost} vectorEffect="non-scaling-stroke" stroke="currentColor"
             strokeWidth="2" strokeDasharray="5 5" strokeLinecap="round" fill="none"/>
         </svg>}
         {ghost?.y.map((y, i) => y != null && (values.length <= 31 || i === index) &&

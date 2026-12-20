@@ -95,10 +95,11 @@ These are drafted now and will be confirmed against the walk-through:
 - A real save, a server rejection and Try Again all work, input is kept, focus returns, and settings were restored.
 - An accidental `.a2/` scratch folder (1,130 files) was removed. Worker scratch folders are now in `.gitignore`. Report: `docs/qa/ADM-MOTION-A2/REPORT.md` |
 | B. Shell & navigation | Page changes never flash blank: the old page stays, then the new page's placeholder fades in. Sidebar labels fade before the width changes. The phone menu slides from the edge. The bottom-nav and side-rail highlight glides. Back restores scroll without replaying entrances. Also the loading, error and "not found" screens. | Accessibility & Performance | **built**. Worker's own scores: desktop shell 5.3→9.0, phone/tablet nav 4.9→9.1, loading/error/404 5.1→9.0. Settled screens 0 px (repeats). Back restores scroll and focus. Merge clashed with A2 in `AdminShell.tsx`, so it is reconciling. Report: `docs/qa/ADM-MOTION-B/REPORT.md` |
-| D. Orders flow | A status change visibly fills the step bar, cross-fades the badge and swaps the "next step" label, with the save message only after the server agrees. Resolving an issue folds the row away and offers Undo. Staff notes and the amend sheet. | QA | **building** |
+| D. Orders flow | A status change visibly fills the step bar, cross-fades the badge and swaps the "next step" label, with the save message only after the server agrees. Resolving an issue folds the row away and offers Undo. Staff notes and the amend sheet. | QA | **merged.** Worker's own scores: Order detail 4.8→9.1, Order Issues 3.9→9.0. The step bar updates before the success message in 4/4 setups. Settled screens 0 px on repeat. 8 local demo orders stay advanced and 1 issue stays resolved (local only; there's no supported way to undo). Report: `docs/qa/ADM-MOTION-D/REPORT.md` |
 | E. Lists & toolbar | Search, filters and paging fold rows out and slide the rest into place, the result count counts, and the toolbar panel becomes a sheet on phones. Covers Orders, Products, Inventory, Media, Customers, Staff and Activity lists (Zones moved to G2). | Design Critic | **building** |
-| F. Dashboard & analytics | Changing the date range keeps cards on screen and counts numbers to the new value; charts reshape instead of redrawing; a placeholder per card; Website Journey switches views without reloading the whole page (worst screen, 3.7). | Backend | **building** |
-| G1. Product forms | Product editor (save states, photo preview fading in with progress, expanding sections), Cost Prices upload and editor (4.2) | Frontend | queued (after the A2 follow-up) |
+| F. Dashboard & analytics | Changing the date range keeps cards on screen and counts numbers to the new value; charts reshape instead of redrawing; a placeholder per card; Website Journey switches views without reloading the whole page (worst screen, 3.7). | Backend | **merged.** Worker's own scores: Overview 5.1→8.7, Reports 5.1→8.5, Journey 3.7→8.3. Kept under 9 because of an **existing navigation stall**: page changes sometimes never finish, in the old version too. Settled screens 0 px; CLS ≤ 0.0006. Report: `docs/qa/ADM-MOTION-F/REPORT.md` |
+| NAV-STALL | Reproduce, find and fix the cause of admin page changes that sometimes hang | Backend | **investigating**. Report: `docs/qa/ADM-NAV-STALL/REPORT.md` |
+| G1. Product forms | Product editor (save states, photo preview fading in with progress, expanding sections), Cost Prices upload and editor (4.2) | Frontend | **merged.** Worker's own scores: Product editor 4.9→9.0, Cost Prices 4.2→9.0. Settled screens 0 px (repeats). Real saves tested and demo values restored. **Known gap:** with less motion on a phone, controls jump into place when the "missing photo" badge disappears after an upload. Report: `docs/qa/ADM-MOTION-G1/REPORT.md` |
 | G2. Settings | Store Settings and logo, Delivery Zones, Catalogue Sync (language switch glides), Website settings, More hub | SEO Researcher | queued (after mobile R2-POLISH) |
 | G3. Sign-in screens | Sign in, forgot password, set password, setup: the card enters, button feedback, and space kept for error messages so nothing shifts | Content | queued (after mobile R2-FLOW) |
 
@@ -121,6 +122,20 @@ These are drafted now and will be confirmed against the walk-through:
 - **No fake waiting.** There are no artificial delays, and motion never blocks a finished action.
 - **Less-motion settings are respected.** If a device asks for less motion, the admin moves less but stays clear.
 - **New labels in both languages.** Any new labels are Title Case, in English and Swahili.
+
+## 6b. Overview redesign (owner: "I find this overwhelming", 2026-12-20)
+- **Mockup:** `docs/mockups/admin-overview/calm.html`, in the real admin colours.
+- **What's there today:** about 11 blocks, all at the same weight. There are 6 equal status pills, 5 figure cards of uneven height, a definitions and tracking line, a chart, a pipeline, best sellers, stock watch, deliveries, zones, payments and health.
+- **The proposal:**
+  - a one-line summary under the greeting
+  - **Needs Your Attention**, a short ranked list where each item has one button
+  - in-progress items as one quiet line
+  - **3 numbers** of the same shape
+  - **1 chart**
+  - Best Sellers and Running Low side by side
+  - everything else (website visits, conversion, deliveries by area, payments, system health, definitions) moved to **Reports**
+  - the date range becomes one dropdown, and the Management menu group is folded by default
+- **Status:** waiting for the owner's OK. Overview motion (area F) reuses the moving numbers and charts in the new layout.
 
 ## 7. Decisions (you said "build", 2026-12-20)
 - **Calm and quick**, with a few nice moments: dashboard numbers counting up, an order visibly moving to its next status.

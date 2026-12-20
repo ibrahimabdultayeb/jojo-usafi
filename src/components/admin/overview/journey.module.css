@@ -21,8 +21,8 @@
 .timeline {display:flex;width:clamp(96px,22cqi,260px);height:10px;overflow:hidden}
 .timeline [data-covered=true] {background:var(--admin-blue);min-width:3px}
 .form {align-items:end;grid-template-columns:repeat(4,minmax(0,1fr)) auto auto}
-.form select,.form button {display:block;width:100%;min-height:44px;margin-top:5px;padding:8px 12px;border:1px solid var(--admin-line);border-radius:var(--admin-control-radius);color:var(--admin-ink);background:var(--admin-surface);font-size:14px}
-.form button {background:var(--admin-action);color:#fff;font-weight:700;cursor:pointer}
+.form select,.form > button {display:block;width:100%;min-height:44px;margin-top:5px;padding:8px 12px;border:1px solid var(--admin-line);border-radius:var(--admin-control-radius);color:var(--admin-ink);background:var(--admin-surface);font-size:14px}
+.form > button {background:var(--admin-action);color:#fff;font-weight:700;cursor:pointer}
 .form a {line-height:44px}
 .panel {min-width:0;scroll-margin:90px}
 .panel h2 {font-size:17px;font-weight:700;letter-spacing:-.02em}
@@ -57,3 +57,36 @@
 .rankings .row {padding-block:6px;gap:5px}
 .panel ol {scrollbar-width:thin;scrollbar-color:inherit}
 .totals > article:first-child > header {flex-direction:column;gap:4px}
+
+/* GlideSelect owns all interaction. Its aria-hidden form mirror preserves
+   the existing native label, arrow and width at rest. */
+.form .select { display: block; position: relative; margin-top: 5px; }
+.form .select select {
+  width: 100%;
+  position: static;
+  clip-path: none;
+  opacity: 1;
+  height: 44px;
+  margin: 0;
+  pointer-events: none;
+}
+.form .select button {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+}
+.form .select:focus-within { outline: 2px solid var(--admin-blue); border-radius: var(--admin-control-radius); }
+.form[aria-busy=true] > button { opacity: .65; cursor: progress; }
+.appear { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.panel p, .form > button, .tile small { transition: opacity var(--admin-dur-quick); }
+@starting-style { .panel p, .tile small { opacity: 0; } }
+@media (prefers-reduced-motion:no-preference) {
+  .row i::before { transform-origin: left; animation: fillBar var(--admin-dur-slow) var(--admin-ease-out) var(--delay) backwards; }
+  .funnel > div, .buyers > div { animation: arrive var(--admin-dur-base) var(--admin-ease-out) backwards; }
+  .funnel > div:nth-child(2), .buyers > div:nth-child(2) { animation-delay: 15ms; }
+  .funnel > div:nth-child(3), .buyers > div:nth-child(3) { animation-delay: 30ms; }
+  .funnel > div:nth-child(4), .buyers > div:nth-child(4) { animation-delay: 45ms; }
+}
+@keyframes fillBar { from { transform: scaleX(0); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(4px); } }

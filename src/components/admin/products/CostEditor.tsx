@@ -7,12 +7,16 @@ import { appendCosts } from "@/lib/admin/cost-actions";
 import { marginPercent, parseCost, type CostHistory, type CostResult } from "@/lib/admin/cost-prices";
 import { formatTsh } from "@/lib/admin/format";
 import { getDictionary, type Locale } from "@/lib/i18n";
+import { useAdminToast } from "../motion/Toast";
+import { Appear } from "../motion/Appear";
+import { AnimatedList } from "@/components/ui/AnimatedList";
 import styles from "./productEditor.module.css";
 
 export function CostEditor({ sku, selling, history, locale, embedded = false }: {
   sku: string; selling: number; history: CostHistory[]; locale: Locale; embedded?: boolean;
 }) {
   const t = getDictionary(locale).adminCosts;
+  const { toast } = useAdminToast();
   const router = useRouter();
   const [input, setInput] = useState("");
   const [note, setNote] = useState("");
@@ -32,6 +36,7 @@ export function CostEditor({ sku, selling, history, locale, embedded = false }: 
       try {
         const [status] = await appendCosts([{ sku, cost, current, note }]);
         setResult(status ?? "uncertain");
+        toast({ message: t[status ?? "uncertain"], error: status !== "saved" });
         if (status === "saved") {
           setInput("");
           setNote("");
@@ -39,6 +44,7 @@ export function CostEditor({ sku, selling, history, locale, embedded = false }: 
         if (status === "stale" || status === "uncertain") router.refresh();
       } catch {
         setResult("uncertain");
+        toast({ message: t.uncertain, error: true });
         router.refresh();
       }
     });
@@ -64,26 +70,28 @@ export function CostEditor({ sku, selling, history, locale, embedded = false }: 
           <input className={inputClass} value={note} disabled={busy}
             onChange={event => { setNote(event.target.value); setResult(undefined); }} />
         </Field>
-        <Button type="submit" busy={busy} className={embedded ? "sm:col-span-2" : ""} disabled={cost === null || cost === current}>{t.save}</Button>
+        <Button type="submit" state={!result ? "idle" : result === "saved" ? "done" : "failed"} busy={busy} className={embedded ? "sm:col-span-2" : ""} disabled={cost === null || cost === current}>{t.save}</Button>
       </form>
-      <p role="status" className="mt-2 text-sm text-(--admin-secondary)">
-        {result ? t[result] : !input ? t.hint : cost === null ? t.invalid :
-          cost === current ? t.unchanged : t.estimate + " " + margin(cost)}
-      </p>
+      <div role="status" className="mt-2 text-sm text-(--admin-secondary)">
+        <Appear show from="none" key={result ?? (!input ? "hint" : cost === null ? "invalid" : "estimate")}>
+          {result ? t[result] : !input ? t.hint : cost === null ? t.invalid :
+            cost === current ? t.unchanged : t.estimate + " " + margin(cost)}
+        </Appear>
+      </div>
   </>;
   const log = <>
       {!history.length && <p className="mt-2 text-sm text-(--admin-muted)">{t.none}</p>}
-      <ol className="divide-y divide-(--admin-line)">
-        {history.map((entry, index) => <li key={entry.at + index}
-          className="grid grid-cols-2 gap-1 py-3 text-sm sm:grid-cols-3">
+      <AnimatedList as="ul" items={history} getKey={entry => entry.at + ":" + entry.cost} className="divide-y divide-(--admin-line)"
+        rowClassName={() => "grid grid-cols-2 gap-1 py-3 text-sm sm:grid-cols-3"}>
+        {entry => <>
           <time dateTime={entry.at} className="text-(--admin-secondary)">{new Date(entry.at).toLocaleString(
             locale === "sw" ? "sw-TZ" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Dar_es_Salaam" }
           )}</time>
           <strong className="text-right tabular-nums sm:text-left">{formatTsh(entry.cost)}</strong>
           <span className="col-span-2 break-words sm:col-span-1">{entry.who ?? t.author}</span>
           {entry.note && <span className="col-span-full break-words text-(--admin-muted)">{entry.note}</span>}
-        </li>)}
-      </ol>
+        </>}
+      </AnimatedList>
   </>;
 
   /* Embedded in the Price card: the same cost form and history, without a second card around them. */

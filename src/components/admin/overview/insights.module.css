@@ -53,15 +53,15 @@
   display: grid;
   gap: 4px;
 }
-.readings span { display: inline-flex; align-items: center; gap: 7px; }
-.readings span::before {
+.readings > div > span { display: inline-flex; align-items: center; gap: 7px; }
+.readings > div > span::before {
   content: "";
   border-radius: 2px;
   width: 9px;
   height: 9px;
   background: var(--series);
 }
-.prior span::before {
+.readings > .prior > span::before {
   background: none;
   width: 18px;
   height: 0;
@@ -101,7 +101,7 @@
 .bar {
   position: absolute;
   max-width: 52px;
-  transform: translateX(-50%);
+  translate: -50% 0;
   background: linear-gradient(var(--series), color-mix(in srgb, var(--series) 34%, transparent));
   border-radius: 5px 5px 1px 1px;
   opacity: .78;
@@ -137,10 +137,8 @@
   opacity: .65;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .series[data-enter=true] { animation: reveal .42s ease-out; }
   .bar { transition: opacity .12s; }
 }
-@keyframes reveal { from { clip-path: inset(-5% 100% -5% 0); } to { clip-path: inset(-5%); } }
 
 .stats {
   justify-content: space-between;
@@ -205,3 +203,21 @@
   .stats a, .stats strong, .readings strong { font-size: 14px; }
   .stats > div:last-child { flex-basis: 100%; }
 }
+
+.segment { position: relative; isolation: isolate; }
+.segment > :global(.admin-glide) { z-index: -1; border-radius: 7px; }
+.segment > :global(.admin-glide):not([data-moving]) { visibility: hidden; }
+.segment:has(> :global(.admin-glide)[data-moving]) button[aria-pressed=true] { background: transparent; }
+
+.bar[data-loss=true] { transform-origin: center top; }
+@media (prefers-reduced-motion: no-preference) {
+  .line:global(.admin-chart-line) { stroke-dasharray: 4096; animation: stroke var(--admin-dur-slow) var(--admin-ease-out); }
+  .fade:global(.admin-chart-line) { animation: fillIn var(--admin-dur-slow) var(--admin-ease-out); }
+  .track > span { transform-origin: left; animation: grow var(--admin-dur-slow) var(--admin-ease-out); }
+}
+@keyframes stroke {
+  from { stroke-dashoffset: 4096; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes fillIn { from { opacity: 0; } }
