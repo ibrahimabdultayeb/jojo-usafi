@@ -262,21 +262,69 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     setTimeout(() => document.getElementById("step-" + n)?.scrollIntoView({ block: "start", behavior: reduced ? "instant" : "smooth" }), 60);
   }
 
+  /** Run once the page has stopped scrolling (or soon after, if it never moved). */
+  function afterScroll(run: () => void) {
+    let ran = false;
+    const go = () => { if (ran) return; ran = true; window.removeEventListener("scrollend", go); run(); };
+    window.addEventListener("scrollend", go, { once: true });
+    setTimeout(go, reduced ? 150 : 700);
+  }
+
+  /** Phones: open the area list (the first thing Delivery needs) with the field in view. */
+  function offerArea(scroll: boolean) {
+    const trigger = document.getElementById("zoneSlug");
+    if (!trigger || trigger.getAttribute("aria-expanded") === "true") return;
+    if (scroll) trigger.scrollIntoView({ block: "center", behavior: reduced ? "instant" : "smooth" });
+    afterScroll(() => {
+      if (trigger.getAttribute("aria-expanded") === "true") return;
+      trigger.focus({ preventScroll: true });
+      trigger.click();
+    });
+  }
+
   function advance(n: 1 | 2) {
     const form = formRef.current;
     if (!form) return;
-    for (const id of n === 1 ? ["fullName", "phone", "email"] : ["address"]) {
-      const el = form.querySelector<HTMLInputElement | HTMLTextAreaElement>("#" + id);
-      if (el && !el.checkValidity()) { el.reportValidity(); return; }
-    }
+    // Delivery starts with the area, so an unchosen area is the first thing to fix there.
     if (n === 2 && !zoneSlug) {
       setAreaMissing(true);
       document.getElementById("zoneSlug")?.focus();
       return;
     }
+    for (const id of n === 1 ? ["fullName", "phone", "email"] : ["address"]) {
+      const el = form.querySelector<HTMLInputElement | HTMLTextAreaElement>("#" + id);
+      if (el && !el.checkValidity()) { el.reportValidity(); return; }
+    }
     setAreaMissing(false);
     setDone((previous) => previous.map((value, index) => (index === n - 1 ? true : value)) as [boolean, boolean, boolean]);
     goStep((n + 1) as 2 | 3);
+    // When Delivery opens without an area, offer the area list straight away.
+    if (n === 1 && !zoneSlug) setTimeout(() => offerArea(false), 80);
+  }
+
+  /**
+   * Phones: the bottom bar always offers the next action for the step that is open
+   * (MOB-UX-R3 issue 2). Once Details and Delivery are both complete, or Payment is
+   * open, it places the order as before.
+   */
+  const barStep: 1 | 2 | 3 = step === 3 || (done[0] && done[1] && zoneSlug) ? 3 : step;
+  const barLabel = placingOrder ? t.checkout.placing
+    : barStep === 1 ? t.checkout.barToDelivery
+    : !zoneSlug ? (barStep === 2 ? t.checkout.zoneChoose : t.checkout.chooseAreaBar)
+    : barStep === 2 ? t.checkout.barToPayment : t.checkout.placeOrder;
+  const barDisabled = placingOrder || (barStep === 3 && !!zoneSlug && !canOrder);
+
+  function pressBar() {
+    if (placingOrder) return;
+    if (barStep === 1) { advance(1); return; }
+    if (!zoneSlug) {
+      setAreaMissing(true);
+      if (step !== 2) { goStep(2); setTimeout(() => offerArea(false), 80); }
+      else offerArea(true);
+      return;
+    }
+    if (barStep === 2) { advance(2); return; }
+    placeFromBar();
   }
 
   function placeFromBar() {
@@ -749,10 +797,10 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
           // Delivery not known yet: show the shop's subtotal, clearly marked as before delivery.
           // While the shop's quote loads, the cart's own subtotal (as on the Cart page) stands in.
           : { totalLabel: t.checkout.subtotal, total: formatPrice(quote ? quote.subtotal_tzs : subtotal), note: t.checkout.plusDelivery })}
-        label={placingOrder ? t.checkout.placing : zoneSlug ? t.checkout.placeOrder : t.checkout.chooseAreaBar}
-        disabled={!canOrder || placingOrder}
+        label={barLabel}
+        disabled={barDisabled}
         busy={placingOrder}
-        onPress={placeFromBar}
+        onPress={pressBar}
       />
     </div>
   );
