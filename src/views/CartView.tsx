@@ -21,6 +21,26 @@ export function CartView() {
   const { brandsById } = useCatalogue();
   const { t, path } = useLocale();
 
+  const [phone, setPhone] = useState(false);
+  const [changed, setChanged] = useState<{ sku: string; message: string } | null>(null);
+  useEffect(() => {
+    const query = matchMedia("(2px <= width < 640px), (640px <= width < 1024px) and (height <= 500px)");
+    const update = () => setPhone(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!changed) return;
+    const timer = window.setTimeout(() => setChanged(null), 1400);
+    return () => window.clearTimeout(timer);
+  }, [changed]);
+
+  function announceQuantity(sku: string, name: string, next: number) {
+    if (phone) setChanged({ sku, message: fill(t.product.quantityStatus, { name, count: next }) });
+  }
+
   const itemsLabel = fill(count === 1 ? t.cart.itemsOne : t.cart.itemsMany, { count });
 
   // Phones: a sticky Checkout bar appears while the real Checkout button is scrolled out of view.
@@ -36,6 +56,7 @@ export function CartView() {
 
   return (
     <div className="shell py-8 max-lg:pt-5 md:py-12 max-lg:pb-[calc(var(--bottom-bar-h,0px)+env(safe-area-inset-bottom)+16px)]">
+      {phone && <span role="status" className="sr-only">{changed?.message}</span>}
       <Breadcrumbs label={t.a11y.breadcrumb} links={[{ href: path("/"), label: t.shop.breadcrumbHome }]} current={t.cart.title} />
       {/* Phones and tablets: Continue Shopping sits beside the title, so it is on screen before the summary. */}
       <div className="max-lg:flex max-lg:flex-wrap max-lg:items-center max-lg:justify-between max-lg:gap-x-4">
@@ -74,6 +95,7 @@ export function CartView() {
           <AnimatedList as="ul" className="space-y-3">
             {items.map(({ product, quantity, lineTotal }) => {
               const name = productName(product);
+              const updated = phone && changed?.sku === product.sku;
               return (
                 <li
                   key={product.sku}
@@ -120,18 +142,24 @@ export function CartView() {
                       <div className="flex h-12 shrink-0 items-center overflow-hidden rounded-full border border-slate-200 bg-slate-50">
                         <button
                           type="button"
-                          onClick={() => setQuantity(product.sku, quantity - 1)}
+                          onClick={() => {
+                            setQuantity(product.sku, quantity - 1);
+                            announceQuantity(product.sku, name, quantity - 1);
+                          }}
                           aria-label={fill(t.product.reduceAria, { name })}
                           className="instant-action flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <Icon name={quantity === 1 ? "trash" : "minus"} className="h-4 w-4" />
                         </button>
-                        <span className="w-9 text-center text-sm font-black text-slate-900">
+                        <span className={`w-9 text-center text-sm font-black ${updated ? "rounded-full bg-brand-700 py-1 text-white" : "text-slate-900"}`}>
                           {quantity}
                         </span>
                         <button
                           type="button"
-                          onClick={() => add(product.sku)}
+                          onClick={() => {
+                            add(product.sku);
+                            announceQuantity(product.sku, name, quantity + 1);
+                          }}
                           disabled={quantity >= cartQuantityLimit(product)}
                           aria-label={fill(t.product.increaseAria, { name })}
                           className="instant-action flex h-full w-11 items-center justify-center text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
@@ -139,7 +167,8 @@ export function CartView() {
                           <Icon name="plus" className="h-4 w-4" />
                         </button>
                       </div>
-                      <span className="ml-auto font-display text-base font-black whitespace-nowrap text-slate-900">
+                      <span className={`ml-auto font-display text-base font-black whitespace-nowrap ${updated ? "text-brand-700" : "text-slate-900"}`}>
+                        {updated && <Icon name="check" className="mr-1 inline-block size-4" />}
                         {formatPrice(lineTotal)}
                       </span>
                     </div>
@@ -202,7 +231,8 @@ export function CartView() {
       )}
       <CheckoutBar
         visible={hydrated && items.length > 0 && !checkoutInView}
-        totalLabel={t.cart.totalSoFar}
+        totalLabel={phone ? t.cart.subtotal : t.cart.totalSoFar}
+        note={phone ? t.cart.pendingFee : undefined}
         total={formatPrice(subtotal)}
         label={t.cart.checkout}
         href={path("/checkout")}

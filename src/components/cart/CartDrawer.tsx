@@ -1,5 +1,6 @@
 "use client";
 
+import "./cart-drawer.css";
 import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/catalogue/types";
 
@@ -35,6 +36,15 @@ export function CartDrawer() {
     }
   }
   const [announcement, setAnnouncement] = useState({ text: "", revision: 0 });
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const query = matchMedia("(2px <= width < 640px) and (height <= 700px), (640px <= width < 1024px) and (height <= 500px)");
+    const update = () => setCompact(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
   const list = useRef<HTMLUListElement>(null);
   const [overflow, setOverflow] = useState<"none" | "more" | "end">("none");
   useEffect(() => {
@@ -66,6 +76,13 @@ export function CartDrawer() {
       revision: current.revision + 1,
     }));
   }
+
+  const collapsible = compact && items.length === 2 && suggestions.length > 0;
+  const suggestionRows = suggestions.map(product => <QuickProduct key={product.sku} product={product}
+    visit={closeCart} added={() => setAnnouncement(current => ({
+      text: fill(t.product.quantityStatus, { name: productName(product), count: 1 }),
+      revision: current.revision + 1,
+    }))} />);
 
   return (
     <SlideOver open={isOpen} onClose={closeCart} label={t.cart.title} closeLabel={t.cart.closeCart}>
@@ -177,16 +194,26 @@ export function CartDrawer() {
                 );
               })}
               {suggestions.length > 0 && <li className="lg:hidden">
-                <h3 className="mb-1 font-display text-base font-bold">{t.mobileNav.also}</h3>
-                {suggestions.map(product => <QuickProduct key={product.sku} product={product}
-                  visit={closeCart} added={() => setAnnouncement(current => ({
-                    text: fill(t.product.quantityStatus, { name: productName(product), count: 1 }),
-                    revision: current.revision + 1,
-                  }))} />)}
+                {collapsible ? (
+                  <details onToggle={event => {
+                    const el = list.current;
+                    if (el && event.currentTarget.open) el.scrollTop = el.scrollHeight;
+                  }}>
+                    <summary tabIndex={0} className="min-h-11 cursor-pointer py-2.5 font-display text-base font-bold text-brand-700">
+                      {t.mobileNav.also} ({suggestions.length})
+                    </summary>
+                    {suggestionRows}
+                  </details>
+                ) : (
+                  <>
+                    <h3 className="mb-1 font-display text-base font-bold">{t.mobileNav.also}</h3>
+                    {suggestionRows}
+                  </>
+                )}
               </li>}
             </ul>
-            {/* Keep the space at the end so the last price never jumps under the panel. */}
-            {mobile && overflow !== "none" && (
+            {/* Reserve the cue before expanding so scrolling uses the final list height. */}
+            {mobile && (collapsible || overflow !== "none") && (
               <span aria-hidden className="flex h-5 shrink-0 items-center justify-center gap-2 text-brand-700 lg:hidden">
                 {overflow === "more" && <>
                   <span className="h-px w-10 bg-brand-300" />
@@ -199,7 +226,7 @@ export function CartDrawer() {
         )}
 
         {items.length > 0 && (
-          <div data-drawer-item className="shrink-0 space-y-3 border-t border-slate-100 bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
+          <div data-drawer-item className="cart-drawer-summary shrink-0 space-y-3 border-t border-slate-100 bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
             <div className="flex items-baseline justify-between">
               <span className="font-display text-base font-bold text-slate-900">
                 {t.cart.subtotal}
@@ -210,7 +237,8 @@ export function CartDrawer() {
             </div>
             <p className="flex items-start gap-2 rounded-2xl bg-slate-50 p-3 text-xs leading-relaxed font-semibold text-slate-500">
               <Icon name="truck" className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
-              {t.cart.deliveryNote}
+              <span className="delivery-full">{t.cart.deliveryNote}</span>
+              <span className="delivery-short hidden text-slate-700">{t.cart.deliveryShort}</span>
             </p>
             <Link
               href={path("/checkout")}
