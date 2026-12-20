@@ -97,6 +97,7 @@
 .kit-stat__unit { font-size: 14px; font-weight: 700; color: var(--kit-muted); letter-spacing: .02em; }
 .kit-stat__empty { color: var(--kit-muted); }
 .kit-stat__meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 28px; min-width: 0; }
+.kit-stat__meta:empty { min-height: 0; }
 .kit-stat__spark { flex: 0 1 112px; min-width: 0; height: 28px; color: var(--kit-accent); }
 .kit-stat__foot { font-size: var(--kit-foot); line-height: 1.5; color: var(--kit-muted); overflow-wrap: anywhere; }
 .kit-stat__skeleton { display: block; border-radius: 6px; background: var(--kit-raised); height: 1em; width: 60%; }
