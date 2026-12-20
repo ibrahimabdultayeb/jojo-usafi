@@ -84,7 +84,13 @@
 Each worker has its own copy of the project. I check its files and merge them before the next step builds on them.
 
 **Wave 1 - running now, in parallel**
-- **Frontend:** rebuilds the sidebar. No visible scrollbar (soft fades instead), everything fits at 1440×900, tidy collapsed icons with name pop-ups, a clean user/sign-out area and a smooth collapse.
+- **Frontend: sidebar done and merged** ([report](../qa/ADMIN-UI-SHELL/REPORT.md)).
+  - No visible scrollbar; soft fades show when there's more to scroll.
+  - All 14 links fit at 1440×900.
+  - A 72 px collapsed rail with centred icons, corner counts and name pop-ups (React Bits Warm Tooltip).
+  - A 276 px open sidebar.
+  - An avatar menu for your profile and sign-out.
+  - Checked at 4 screen sizes, open and collapsed, English and Swahili, with reduced motion, and keyboard-only.
 - **Design Critic:** surveys all 239 free React Bits components and returns the final "what goes where" list (section 4) plus a visual direction.
 - **QA: audit done and merged.** It covered all 25 admin pages at six screen sizes, with the sidebar open and collapsed: 284 screenshots ([audit](../qa/ADMIN-UI-AUDIT/REPORT.md)).
   - **Top fixes:**
@@ -110,7 +116,7 @@ Each worker has its own copy of the project. I check its files and merge them be
   - switch
   - a hidden `/admin/kit` showcase page where you can see every piece
 - **Kit B (Accessibility & Performance), running:** hold-to-confirm button, undo button, and the new look for "Saved"/error messages.
-- **Kit C (next):** radio choices, checkboxes, number scrubber, plus wider page widths and one shared page header.
+- **Kit C (Frontend), running:** radio choices, checkboxes, the number scrubber, one shared page header, and page widths: wide for Overview and lists, narrower for forms.
 - **No collisions:** each kit worker stays in its own files, and I add the licence credits centrally.
 
 **Wave 3 - pages, in parallel (who does which may shift with availability)**
