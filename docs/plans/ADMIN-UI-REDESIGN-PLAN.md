@@ -86,7 +86,20 @@ Each worker has its own copy of the project. I check its files and merge them be
 **Wave 1 - running now, in parallel**
 - **Frontend:** rebuilds the sidebar. No visible scrollbar (soft fades instead), everything fits at 1440×900, tidy collapsed icons with name pop-ups, a clean user/sign-out area and a smooth collapse.
 - **Design Critic:** surveys all 239 free React Bits components and returns the final "what goes where" list (section 4) plus a visual direction.
-- **QA:** audits every admin page at 390, 768, 1366, 1440, 1920 and 2560 px wide, expanded and collapsed, in English and Swahili, and ranks every defect by impact. It also traces the "ROBLOX" box.
+- **QA: audit done and merged.** It covered all 25 admin pages at six screen sizes, with the sidebar open and collapsed: 284 screenshots ([audit](../qa/ADMIN-UI-AUDIT/REPORT.md)).
+  - **Top fixes:**
+    - the sidebar's width and scrolling
+    - a clear end to the page list
+    - a roomier account area
+    - page widths that suit each page on wide screens
+    - one shared layout for number cards
+    - a visible work queue on phones
+    - honest, quiet list buttons
+    - easy-to-scan orders and customers
+    - one shared record layout for Products, Inventory and Media
+    - one style for toolbars, fields and buttons
+  - **"ROBLOX" box:** it's not in our code or in any rendered page. It's almost certainly a browser extension or overlay on your computer.
+- **Swahili coverage (Content & Localisation), running:** with Swahili chosen, the sidebar and Store Settings stay English and Orders mixes both languages. Every admin page's text now goes through the translation files before the redesign touches the pages, so the two jobs don't clash.
 
 **Wave 2 - shared building blocks (started early, in separate files from the sidebar)**
 - **Survey: done and merged.**
