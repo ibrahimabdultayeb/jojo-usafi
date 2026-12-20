@@ -77,10 +77,16 @@
   }
   /* Equalise cards within each row without stretching the whole catalogue. */
   .shop-shell [data-qa="product-grid"] { grid-auto-rows: auto; }
+}
 
+@media (min-width: 2px) and (max-width: 639.98px),
+       (min-width: 640px) and (max-width: 1023.98px) and (max-height: 500px) {
   /* If a full-width action pushes the price up, match its neighbour. */
   .shop-shell .product-tile:nth-child(odd):has(+ .product-tile .tile-actions > :is(button:disabled, [data-open="true"])) .tile-actions > p,
-  .shop-shell .product-tile:nth-child(odd):has(.tile-actions > :is(button:disabled, [data-open="true"])) + .product-tile .tile-actions > p,
+  .shop-shell .product-tile:nth-child(odd):has(.tile-actions > :is(button:disabled, [data-open="true"])) + .product-tile .tile-actions > p { flex-basis: 100%; }
+}
+
+@media (min-width: 2px) and (max-width: 639.98px) {
   .pdp-related .tile-actions > p,
   .showroom-shelf-card .showroom-shelf-price strong { flex-basis: 100%; }
 }

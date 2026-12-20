@@ -36,6 +36,15 @@ export function CartDrawer() {
     }
   }
   const [announcement, setAnnouncement] = useState({ text: "", revision: 0 });
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const query = matchMedia("(2px <= width < 640px) and (height <= 700px), (640px <= width < 1024px) and (height <= 500px)");
+    const update = () => setCompact(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
   const list = useRef<HTMLUListElement>(null);
   const [overflow, setOverflow] = useState<"none" | "more" | "end">("none");
   useEffect(() => {
@@ -67,6 +76,12 @@ export function CartDrawer() {
       revision: current.revision + 1,
     }));
   }
+
+  const suggestionRows = suggestions.map(product => <QuickProduct key={product.sku} product={product}
+    visit={closeCart} added={() => setAnnouncement(current => ({
+      text: fill(t.product.quantityStatus, { name: productName(product), count: 1 }),
+      revision: current.revision + 1,
+    }))} />);
 
   return (
     <SlideOver open={isOpen} onClose={closeCart} label={t.cart.title} closeLabel={t.cart.closeCart}>
@@ -178,12 +193,22 @@ export function CartDrawer() {
                 );
               })}
               {suggestions.length > 0 && <li className="lg:hidden">
-                <h3 className="mb-1 font-display text-base font-bold">{t.mobileNav.also}</h3>
-                {suggestions.map(product => <QuickProduct key={product.sku} product={product}
-                  visit={closeCart} added={() => setAnnouncement(current => ({
-                    text: fill(t.product.quantityStatus, { name: productName(product), count: 1 }),
-                    revision: current.revision + 1,
-                  }))} />)}
+                {compact && items.length === 2 ? (
+                  <details onToggle={event => {
+                    const el = list.current;
+                    if (el && event.currentTarget.open) el.scrollTop = el.scrollHeight;
+                  }}>
+                    <summary className="min-h-11 cursor-pointer py-2.5 font-display text-base font-bold text-brand-700">
+                      {t.mobileNav.also} ({suggestions.length})
+                    </summary>
+                    {suggestionRows}
+                  </details>
+                ) : (
+                  <>
+                    <h3 className="mb-1 font-display text-base font-bold">{t.mobileNav.also}</h3>
+                    {suggestionRows}
+                  </>
+                )}
               </li>}
             </ul>
             {/* Keep the space at the end so the last price never jumps under the panel. */}
