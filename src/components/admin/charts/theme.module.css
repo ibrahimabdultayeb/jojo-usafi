@@ -1,0 +1,19 @@
+/* Scope the approved Navy rail palette to an opt-in chart host until the
+   shared admin theme supplies these twelve variables. No global overrides. */
+.theme {
+  --surface: #fff;
+  --surface-2: #eef2f8;
+  --border: #d6dfea;
+  --text: #0a1b3d;
+  --muted: #55688a;
+  --accent: #1e5fd0;
+  --accent-soft: #e5edfb;
+  --compare: #74849f;
+  --grid: #e4eaf2;
+  --positive: #137a3a;
+  --negative: #be2334;
+  --warning: #8a5000;
+  background: var(--surface);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
