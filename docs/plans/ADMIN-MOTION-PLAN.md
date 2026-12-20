@@ -122,6 +122,20 @@ These are drafted now and will be confirmed against the walk-through:
 - **Less-motion settings are respected.** If a device asks for less motion, the admin moves less but stays clear.
 - **New labels in both languages.** Any new labels are Title Case, in English and Swahili.
 
+## 6b. Overview redesign (owner: "I find this overwhelming", 2026-12-20)
+- **Mockup:** `docs/mockups/admin-overview/calm.html`, in the real admin colours.
+- **What's there today:** about 11 blocks, all at the same weight. There are 6 equal status pills, 5 figure cards of uneven height, a definitions and tracking line, a chart, a pipeline, best sellers, stock watch, deliveries, zones, payments and health.
+- **The proposal:**
+  - a one-line summary under the greeting
+  - **Needs Your Attention**, a short ranked list where each item has one button
+  - in-progress items as one quiet line
+  - **3 numbers** of the same shape
+  - **1 chart**
+  - Best Sellers and Running Low side by side
+  - everything else (website visits, conversion, deliveries by area, payments, system health, definitions) moved to **Reports**
+  - the date range becomes one dropdown, and the Management menu group is folded by default
+- **Status:** waiting for the owner's OK. Overview motion (area F) reuses the moving numbers and charts in the new layout.
+
 ## 7. Decisions (you said "build", 2026-12-20)
 - **Calm and quick**, with a few nice moments: dashboard numbers counting up, an order visibly moving to its next status.
 - **New orders appearing live** in the Orders list comes after this round, as its own small feature.
