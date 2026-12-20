@@ -1,5 +1,6 @@
 "use client";
 
+import { useAdminToast } from "../motion/Toast";
 import { AdminNotice } from "../AdminState";
 import { useRef, useState, useTransition } from "react";
 import { parseReservationMinutes } from "@/lib/admin/reservation-input";
@@ -37,6 +38,7 @@ export function ShopSettingsEditor({
   gaps: string[];
   role: Role;
 }) {
+  const { toast, copy } = useAdminToast();
   const router = useRouter();
   const version = useRef(updatedAt);
   const [pending, startTransition] = useTransition();
@@ -77,6 +79,7 @@ export function ShopSettingsEditor({
       if (result.ok) {
         version.current = result.updatedAt;
         setSave("saved");
+        toast({ message: copy.saved });
         router.refresh();
         window.setTimeout(() => setSave("idle"), 3000);
       } else {

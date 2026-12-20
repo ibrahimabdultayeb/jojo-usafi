@@ -259,13 +259,13 @@ export function Toggle({
         <span className="block text-sm font-bold text-slate-900">{label}</span>
         {hint && <span className="block text-xs font-medium text-slate-500">{hint}</span>}
       </span>
-      <span className="admin-toggle-control">{busy ? <Spinner size="medium"/> : <span
-        className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${checked ? "bg-brand-600" : "bg-slate-300"}`}
+      <span className="admin-toggle-control relative">{busy && <span className="admin-button-progress"><Spinner size="medium"/></span>}<span
+        className={`relative h-7 w-12 ${busy ? "opacity-0" : ""} shrink-0 rounded-full transition-colors ${checked ? "bg-brand-600" : "bg-slate-300"}`}
       >
         <span
-          className={`admin-switch-thumb absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${checked ? "left-6" : "left-1"}`}
+          className={`admin-switch-thumb absolute left-1 top-1 h-5 w-5 rounded-full bg-white shadow`}
         />
-      </span>}</span>
+      </span></span>
     </button>
   );
 }
@@ -281,7 +281,7 @@ export function useSheetPresence(open: boolean) {
   const [mounted, setMounted] = useState(open);
   useEffect(() => {
     if (open) { setMounted(true); return; }
-    const timer = setTimeout(() => setMounted(false), 180);
+    const timer = setTimeout(() => setMounted(false), ADMIN_DURATION_MS.exit);
     return () => clearTimeout(timer);
   }, [open]);
   return open || mounted;
@@ -308,6 +308,23 @@ export function Sheet({
   const [hasOpened, setHasOpened] = useState(open);
   useEffect(() => { if (open) setHasOpened(true); }, [open]);
   const dialog = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ id: number; start: number } | null>(null);
+  const [offset, setOffset] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  function release(dismiss: boolean) {
+    drag.current = null;
+    setDragging(false);
+    setOffset(0);
+    if (dismiss && !busy) { setDismissed(true); onClose(); }
+  }
+  useEffect(() => {
+    if (open) setDismissed(false);
+    if (!busy && present) return;
+    drag.current = null;
+    setDragging(false);
+    setOffset(0);
+  }, [busy, present, open]);
   const close = useRef(onClose);
   const working = useRef(busy);
   const focusedControl = useRef<HTMLElement | null>(null);
@@ -358,6 +375,8 @@ export function Sheet({
       />
       <div
         ref={dialog}
+        data-dragging={dragging || undefined}
+        style={{ translate: !open && dismissed ? "0 100%" : offset ? "0 " + offset + "px" : undefined }}
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
@@ -366,6 +385,23 @@ export function Sheet({
         onFocusCapture={event => { if (event.target !== event.currentTarget) focusedControl.current = event.target as HTMLElement; }}
         className="admin-dialog relative max-h-[90svh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:max-w-[520px] sm:rounded-3xl sm:pb-5"
       >
+        <div aria-hidden="true" className="admin-sheet-grip"
+          onPointerDown={event => {
+            if (busy || !open || !event.isPrimary || event.button !== 0) return;
+            event.currentTarget.setPointerCapture(event.pointerId);
+            drag.current = { id: event.pointerId, start: event.clientY };
+            setDragging(true);
+          }}
+          onPointerMove={event => {
+            if (drag.current?.id === event.pointerId) setOffset(Math.max(0, event.clientY - drag.current.start));
+          }}
+          onPointerUp={event => {
+            if (drag.current?.id !== event.pointerId) return;
+            const distance = event.clientY - drag.current.start;
+            release(distance >= Math.min(96, (dialog.current?.offsetHeight ?? 0) / 3));
+          }}
+          onLostPointerCapture={() => { if (drag.current) release(false); }}
+          onPointerCancel={() => release(false)}/>
         <div className="mb-4 flex items-start justify-between gap-3">
           <h2 className="font-display text-lg font-bold text-slate-900">{title}</h2>
           <button
@@ -412,10 +448,15 @@ export function SaveState({
   const { tone, icon, text } = map[state === "idle" ? "saved" : state];
   return (
     <span className="admin-save-state" role="status" aria-live="polite" data-state={state}>
-    {state !== "idle" && <Badge tone={tone}>
-      {state === "saving" ? <Spinner className="mr-1" /> : <Icon name={icon} className="mr-1 h-3 w-3" />}
-      {text}
-    </Badge>}
+      <AnimatePresence initial={false}>
+        {state !== "idle" && <motion.span key={state} className="admin-save-layer"
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          transition={{ duration: seconds(ADMIN_DURATION_MS.quick), ease: ADMIN_EASE.out }}>
+          <Badge tone={tone}>
+          {state === "saving" ? <Spinner className="mr-1" /> : <Icon name={icon} className="mr-1 h-3 w-3" />}
+          {text}
+        </Badge></motion.span>}
+      </AnimatePresence>
     </span>
   );
 }

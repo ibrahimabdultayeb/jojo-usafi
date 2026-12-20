@@ -7,3 +7,53 @@
   transition: opacity var(--admin-dur-quick) var(--admin-ease-out);
 }
 [data-feedback="failed"]::after { opacity: 1; }
+
+.admin-root .admin-switch-thumb {
+  transition: transform var(--admin-dur-base) var(--admin-ease-out);
+}
+[role=switch][aria-checked=true] .admin-switch-thumb { transform: translateX(1.25rem); }
+.admin-root .admin-save-state { display: inline-grid; align-items: center; }
+.admin-save-layer { display: inline-flex; justify-content: end; grid-area: 1 / 1; }
+.admin-sheet-grip { display: none; }
+@media (width < 40rem) {
+  .admin-dialog { transition: translate var(--admin-dur-base) var(--admin-ease-out); }
+  .admin-dialog[data-dragging] { transition: none; }
+  .admin-sheet-grip {
+    display: grid; place-items: center; position: absolute; inset: 0 20% auto;
+    height: 20px; touch-action: none; cursor: grab;
+  }
+  .admin-sheet-grip::before {
+    content: ""; width: 36px; height: 4px; border-radius: 4px; background: var(--admin-edge);
+  }
+}
+.admin-toasts {
+  position: fixed; z-index: 59; right: 24px; bottom: 24px; width: min(360px, 100% - 32px);
+  display: grid; gap: 8px; pointer-events: none;
+}
+.admin-toast {
+  display: flex; align-items: center; gap: 10px; padding: 6px 10px 6px 16px;
+  border: 1px solid var(--admin-edge); background: var(--admin-raised); color: var(--admin-ink);
+  border-radius: var(--admin-radius); font-size: 14px; pointer-events: auto;
+}
+.admin-toast span { flex: 1; overflow-wrap: anywhere; }
+.admin-toast button { display: grid; place-items: center; min-width: 44px; min-height: 44px; color: var(--admin-blue); }
+@media (max-width: 1023px) {
+  .admin-toasts { inset: auto 0 calc(80px + env(safe-area-inset-bottom)); margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-root .admin-button-progress { transform: none !important; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .admin-chart-line {
+    stroke-dasharray: 1;
+    animation: admin-line-draw var(--admin-dur-count) var(--admin-ease-out);
+  }
+  .admin-chart-bar {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: admin-bar-grow var(--admin-dur-count) var(--admin-ease-out);
+  }
+}
+@keyframes admin-line-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes admin-bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
