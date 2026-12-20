@@ -1,3 +1,5 @@
+import { motion, AnimatePresence } from 'motion/react'
+import { reduce } from './UI'
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import { metrics, scale, stats, tickText, today, trackingStart, type Metric } from './data'
 import type { Panel } from './main'
@@ -18,17 +20,36 @@ function slider({index,current,select}:Panel, label:string, value:string) {
     }}
 }
 
+// Stable date keys keep the same bar across overlapping date ranges.
+// A signed path keeps the first two vertices on the baseline even when the
+// end crosses zero. Motion retargets the live path on an interrupted tween.
+function column(center:number,width:number,base:number,end:number){
+  const l=center-width/2, r=center+width/2
+  const curve=Math.min(3,width*.16,Math.abs(end-base)/2)
+  const corner=end+Math.sign(base-end)*curve
+  return 'M'+l+' '+base+' L'+r+' '+base+' L'+r+' '+corner+
+    ' Q'+r+' '+end+' '+(r-curve)+' '+end+' L'+(l+curve)+' '+end+
+    ' Q'+l+' '+end+' '+l+' '+corner+' Z'
+}
+function useTravel(){
+  const reduced=reduce()
+  return {duration:reduced?0:.39,ease:[.23,.82,.27,1] as const}
+}
 export function Plot(p:Panel & {spoken:string}) {
   const {current,previous,compare,metric,index,c}=p
   const ref=useRef<HTMLDivElement>(null)
   const [width,resize]=useState(700)
+  const travel=useTravel()
+  const [ready,setReady]=useState(false)
   useLayoutEffect(()=>{
     const el=ref.current!
     resize(el.clientWidth)
     const obs=new ResizeObserver(()=>resize(el.clientWidth))
     obs.observe(el)
-    return ()=>obs.disconnect()
+    const frame=requestAnimationFrame(()=>setReady(true))
+    return ()=>{obs.disconnect();cancelAnimationFrame(frame)}
   },[])
+  const tween=ready?travel:{duration:0}
   const {ticks,y}=scale(metric,current,previous,compare)
   const height=188
   const zero=y(0)*height/100
@@ -40,15 +61,26 @@ export function Plot(p:Panel & {spoken:string}) {
   function bar(value:number|null, i:number, prior:boolean) {
     const x=slot*(i+.5)+(prior?space:-space)
     const top=y(value??0)*height/100
-    const fill=prior?'var(--compare)':(value??0)<0?'var(--negative)':'var(--accent)'
-    return <g key={current[i].day+(prior?'prev':'now')} className={prior?'prior':'present'}>
-      {value==null ? <text x={x} y={zero+4} textAnchor="middle" fill="var(--warning)">×</text>
-        :value===0 ? <circle cx={x} cy={zero} r={Math.min(4,size/2)} stroke={fill} fill="var(--surface)" strokeWidth="1.6"/>
-        :<rect x={x-size/2} y={Math.min(zero,top)} width={size} height={Math.abs(top-zero)}
-          rx={Math.min(3,size*.15)} fill={current[i].day===today&&!prior?'url(#partial)':fill}
-          stroke={prior?fill:'none'} fillOpacity={prior?.22:1}/>}
-    </g>
+    const color=prior?'var(--compare)':(value??0)<0?'var(--negative)':'var(--accent)'
+    const id=current[i].day+(prior?'prev':'now')
+    const delay=tween.duration?Math.min(i*.006,.06):0
+    if(value==null||value===0) {
+      const r=Math.max(1.4,Math.min(4,size*.46))
+      const mark=value==null?'M'+(x-r)+' '+(zero-r)+' l'+2*r+' '+2*r+' M'+(x+r)+' '+(zero-r)+' l'+(-2*r)+' '+2*r:
+        'M'+(x-r)+' '+zero+'a'+r+' '+r+' 0 1 0 '+(2*r)+' 0a'+r+' '+r+' 0 1 0 '+(-2*r)+' 0'
+      return <motion.path key={id+(value==null?'missing':'zero')} initial={{opacity:0}} animate={{d:mark,opacity:1}}
+        exit={{opacity:0}} transition={tween} d={mark} stroke={value==null?'var(--warning)':color}
+        strokeWidth={r<2?1:1.7} fill={value==null?'none':'var(--surface)'}/>
+    }
+    const flat=column(x,size,zero,zero)
+    return <motion.path key={id} data-day={current[i].day} className={prior?'prior':'present'}
+      initial={{d:flat,opacity:0}} animate={{d:column(x,size,zero,top),opacity:1}}
+      exit={{d:flat,opacity:0,transition:{duration:tween.duration*.8}}}
+      transition={{...tween,delay}}
+      fill={!prior&&current[i].day===today?'url(#partial)':color} stroke={prior?color:'none'}
+      strokeWidth={Math.min(1,size*.35)} fillOpacity={prior?.22:1}/>
   }
+  const highlight=column((index+.5)*slot,Math.max(2,slot-2),height+8,-8)
   return <div ref={ref} id="plot" aria-describedby="help" {...slider(p,c.labels[metric],p.spoken)}>
     <svg aria-hidden width="100%" height="100%" overflow="visible">
       <defs>
@@ -56,35 +88,66 @@ export function Plot(p:Panel & {spoken:string}) {
           <rect width="6" height="6" fill="var(--accent)"/><rect width="2" height="6" fill="var(--surface)" opacity=".66"/>
         </pattern>
       </defs>
-      <rect className="highlight" x={index*slot+1} y={-8} width={slot-2} height={height+16} rx={6} fill="var(--accent-soft)"/>
-      {ticks.map((n,j)=><g key={j} transform={'translate(0 '+y(n)*height/100+')'}>
-        <line x2={width} stroke={n===0?'var(--compare)':'var(--grid)'}/>
-        <text x={-8} y={4} textAnchor="end">{tickText(n,metric)}</text>
-      </g>)}
-      {current.map((d,i)=>bar(d[metric],i,false))}
-      {compare && previous.map((d,i)=>bar(d[metric],i,true))}
-      {current.map((d,i)=>labels.has(i) && <text key={d.day} x={Math.max(19,Math.min(width-19,slot*(i+.5)))} y={height+26}
-        textAnchor="middle" className={i===index?'emphasis':''}>{c.date(d.day)}</text>)}
+      <motion.path className="highlight" initial={false} animate={{d:highlight}} transition={tween} fill="var(--accent-soft)"/>
+      <AnimatePresence initial={false}>
+        {ticks.map(n=>{
+          const id=Math.round(n/(ticks[0]-ticks[1]))
+          const offset=y(n)*height/100
+          return <motion.g key={id} className={n===0?'baseline':'gridline'}
+            initial={{opacity:0,y:zero}} animate={{opacity:1,y:offset}} exit={{opacity:0,y:zero}} transition={tween}>
+            <line x2={width} stroke={n===0?'var(--compare)':'var(--grid)'}/>
+            <AnimatePresence initial={false}>
+              <motion.text key={n} x={-8} y={4} textAnchor="end" initial={{opacity:0}} animate={{opacity:1}}
+                exit={{opacity:0}} transition={{duration:tween.duration*.55}}>{tickText(n,metric)}</motion.text>
+            </AnimatePresence>
+          </motion.g>
+        })}
+      </AnimatePresence>
+      <AnimatePresence initial={false}>
+        {current.map((d,i)=>bar(d[metric],i,false))}
+        {compare && previous.map((d,i)=>bar(d[metric],i,true))}
+      </AnimatePresence>
+      <AnimatePresence initial={false}>
+        {current.map((d,i)=>labels.has(i) && <motion.text key={d.day} initial={{opacity:0}}
+          animate={{opacity:1,attrX:Math.max(19,Math.min(width-19,slot*(i+.5)))}} exit={{opacity:0}}
+          transition={tween} y={height+26} textAnchor="middle" className={i===index?'emphasis':''}>{c.date(d.day)}</motion.text>)}
+      </AnimatePresence>
     </svg>
   </div>
 }
 
 function Spark({panel:p,k}:{panel:Panel;k:Metric}) {
   const {current,previous,compare,index}=p
+  const travel=useTravel()
   const {y}=scale(k,current,previous,compare)
-  const x=(j:number)=>current.length===1?50:2+96*j/(current.length-1)
+  const x=(j:number)=>current.length===1?'50%':(2+96*j/(current.length-1))+'%'
   const h=(v:number|null)=>6+y(v??0)*.4
+  const end=current.at(-1)![k]
   return <svg aria-hidden>
-    <line x2="100%" y1={h(0)} y2={h(0)} stroke="var(--compare)"/>
-    {current.map((row,j)=>{
-      const n=row[k], prev=current[j-1]?.[k]
-      return <g key={row.day}>
-        {prev!=null&&n!=null&&<line x1={x(j-1)+'%'} y1={h(prev)} x2={x(j)+'%'} y2={h(n)} stroke="var(--accent)" strokeWidth="2"/>}
-        {n==null?<text x={x(j)+'%'} y={h(n)+4} textAnchor="middle" fill="var(--warning)">×</text>:
-          <circle cx={x(j)+'%'} cy={h(n)} r={j===current.length-1?4:2} fill={n<0?'var(--negative)':'var(--accent)'}/>}
-      </g>
-    })}
-    <circle className="ring" cx={x(index)+'%'} cy={h(current[index][k])} r="6" stroke="var(--text)" strokeWidth="1.6" fill="none"/>
+    <motion.line x2="100%" initial={false} animate={{y1:h(0),y2:h(0)}} transition={travel} stroke="var(--compare)"/>
+    <AnimatePresence initial={false}>
+      {current.map((row,j)=>{
+        const n=row[k], prev=current[j-1]?.[k]
+        if(prev==null||n==null)return null
+        return <motion.line key={row.day} initial={{opacity:0,x1:x(j-1),x2:x(j),y1:h(0),y2:h(0)}}
+          animate={{opacity:1,x1:x(j-1),x2:x(j),y1:h(prev),y2:h(n)}} exit={{opacity:0,y1:h(0),y2:h(0)}}
+          transition={travel} stroke="var(--accent)" strokeWidth="2" strokeLinecap="round"/>
+      })}
+    </AnimatePresence>
+    <AnimatePresence initial={false}>
+      {current.map((row,j)=>{
+        const n=row[k]
+        return n==null?<motion.text key={row.day+'gap'} initial={{opacity:0}}
+          animate={{attrX:x(j),attrY:h(null)+4,opacity:1}} exit={{opacity:0}} transition={travel}
+          textAnchor="middle" fill="var(--warning)">×</motion.text>:
+          <motion.circle key={row.day} initial={{opacity:0,cx:x(j),cy:h(0)}} animate={{cx:x(j),cy:h(n),opacity:1}}
+            exit={{opacity:0,cy:h(0)}} transition={travel} r="2" fill={n<0?'var(--negative)':'var(--accent)'}/>
+      })}
+    </AnimatePresence>
+    <motion.circle initial={false} animate={{cx:x(current.length-1),cy:h(end),opacity:end==null?0:1}} transition={travel}
+      r="4" fill={(end??0)<0?'var(--negative)':'var(--accent)'}/>
+    <motion.circle className="ring" initial={false} animate={{cx:x(index),cy:h(current[index][k])}} transition={travel}
+      r="6" stroke="var(--text)" strokeWidth="1.6" fill="none"/>
   </svg>
 }
 
@@ -94,6 +157,7 @@ export function Minis(p:Panel){
   const currentDay=current[index], last=current.at(-1)!.day
   const titles={revenue:t('Revenue collected','Mapato yaliyokusanywa'),profit:c.labels.profit,orders:t('Orders placed','Maagizo yaliyowekwa'),tracking:t('Website tracking','Ufuatiliaji wa tovuti')}
   const count=current.filter(d=>d.day>=trackingStart).length
+  const travel=useTravel()
   return <section className="minis" id="minis" aria-label="KPI">
     {([...metrics,'tracking'] as const).map(k=>{
       const web=k==='tracking'
@@ -104,7 +168,14 @@ export function Minis(p:Panel){
       return <article className="card mini" key={k} data-mini={k}>
         <h3>{titles[k]}</h3><strong><Figure text={total}/></strong><p className="sub"><Figure text={context}/></p>
         <div className={'spark '+(web?'coverage':'')} {...slider(p,titles[k],dayName(currentDay.day)+' '+value)}>
-          {web?current.map((d,i)=><i key={d.day} className={(d.day>=trackingStart?'tracked ':'')+(i===index?'picked':'')}/>):<Spark panel={p} k={k}/>}
+          {web?<div className="cells">
+            <AnimatePresence initial={false}>
+              {current.map((d,i)=><motion.i key={d.day} className={d.day>=trackingStart?'tracked':''}
+                initial={{opacity:0}} animate={{opacity:1,x:i/current.length*100+'%',scaleX:1/current.length}}
+                exit={{opacity:0}} transition={travel}/>)}
+            </AnimatePresence>
+            <motion.b className="cell-ring" initial={false} animate={{x:index/current.length*100+'%',scaleX:1/current.length}} transition={travel}/>
+          </div>:<Spark panel={p} k={k}/>}
         </div>
         <div className="between dates"><Swap text={date(current[0].day)}/><Swap text={current.length===1?'':(last===today?c.partial()+' · ':'')+date(last)}/></div>
         <div className="reading between"><Swap text={dayName(currentDay.day)}/><Figure text={value}/></div>

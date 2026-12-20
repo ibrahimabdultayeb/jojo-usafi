@@ -4,8 +4,9 @@ import { createRoot } from 'react-dom/client'
 import { clamp, initialDay, metrics, periods, series, stats, today, words, type Copy, type Day, type Metric, type Preset, type Range } from './data'
 import { Plot, Minis } from './Visuals'
 import { Operations, Pipeline } from './Operations'
-import { Figure, Segment, Swap } from './UI'
+import { fadePage, Figure, Segment, Swap } from './UI'
 import './charts.css'
+import './motion.css'
 
 export interface Panel {
   c: Copy
@@ -35,12 +36,16 @@ function App(){
     document.documentElement.dataset.theme=theme
   },[theme,sw])
   function changeRange(next:Range,name:Preset|'custom'='custom'){
+    fadePage()
     setRange(next)
     choose(name)
     inspect(initialDay(next))
   }
   const index=cursor-range[0]
-  const select=(i:number)=>inspect(clamp(range[0]+i,range[0],range[1]-1))
+  const select=(i:number)=>{
+    const next=clamp(range[0]+i,range[0],range[1]-1)
+    if(next!==cursor){fadePage();inspect(next)}
+  }
   const panel={c,current,previous,compare,metric,index,select}
   return <>
     <header><div className="wrap between">
@@ -50,8 +55,8 @@ function App(){
       </div>
       <div className="settings row">
         <p id="stamp">{t('Sample data','Data ya majaribio')} · {c.date(today)} 2026 · 12:08 EAT</p>
-        <button id="lang" aria-label={t('Switch to Kiswahili','Badilisha hadi Kiingereza')} onClick={()=>language(!sw)}>{sw?'EN':'SW'}</button>
-        <Segment id="palette" name={t('Theme','Mandhari')} value={theme} choose={palette}
+        <button id="lang" aria-label={t('Switch to Kiswahili','Badilisha hadi Kiingereza')} onClick={()=>{fadePage(true);language(!sw)}}>{sw?'EN':'SW'}</button>
+        <Segment id="palette" name={t('Theme','Mandhari')} value={theme} choose={v=>{if(v!==theme){fadePage(true);palette(v)}}}
           items={['light','dark'].map((id,i)=>({id,label:<><svg className="icon" aria-hidden viewBox="0 0 24 24">{i?moon:sun}</svg><span>{i?t('Dark','Giza'):t('Light','Angavu')}</span></>}))}/>
       </div>
     </div></header>
@@ -60,14 +65,14 @@ function App(){
         <section className="card" id="daily" aria-labelledby="dailyTitle">
           <div className="between heading">
             <h2 id="dailyTitle">{t('Daily trend','Mwenendo wa kila siku')}</h2>
-            <button id="compare" role="switch" aria-checked={compare} onClick={()=>toggle(!compare)}>
+            <button id="compare" role="switch" aria-checked={compare} onClick={()=>{fadePage();toggle(!compare)}}>
               <i aria-hidden/>{t('Compare','Linganisha')}
             </button>
           </div>
           <TrimRange c={c} value={range} preset={preset} change={changeRange} previous={previous} compare={compare}/>
           <div className="between metricRow">
             <Segment id="metrics" name={t('Metric','Kipimo')} value={metric}
-              items={metrics.map(id=>({id,label:labels[id]}))} choose={id=>measure(id as Metric)}/>
+              items={metrics.map(id=>({id,label:labels[id]}))} choose={id=>{if(id!==metric){fadePage();measure(id as Metric)}}}/>
             <small id="basis"><Swap text={c.basis[metric]}/></small>
           </div>
           <Trend {...panel}/>
@@ -89,21 +94,22 @@ function Trend(p:Panel){
   const names=[t('Current','Sasa'),t('Previous period','Kipindi kilichopita'),t('Change','Badiliko'),t('Website tracking','Ufuatiliaji wa tovuti')]
   const values=[...current,...(compare?previous:[])].map(d=>d[k])
   const spoken=[labels[k],dayName(row.day),amount(a,k),...(compare?[names[1],dayName(prior.day),amount(b,k),names[2],diff.text,diff.pct]:[]),names[3],c.tracking(row.day)].join(', ')
-  const field=(label:React.ReactNode,value:React.ReactNode,tone='')=><div><dt>{label}</dt><dd className={tone}>{value}</dd></div>
+  const field=(label:React.ReactNode,value:React.ReactNode,tone='',show=true)=>
+    <div className={'datum '+(!show?'off':'')} aria-hidden={!show}><dt>{typeof label==='string'?<Swap text={label}/>:label}</dt><dd className={tone}>{value}</dd></div>
   const marker=(type:string)=><i className={'mark '+type} aria-hidden/>
   return <>
     <div id="legend" className="row">
       <span className="key">{marker('')}{names[0]}</span>
       <span className="key" style={{opacity:compare?1:0}} aria-hidden={!compare}>{marker('prior')}{names[1]}</span>
-      {current.at(-1)?.day===today && <span className="key">{marker('partial')}{c.partial()}</span>}
-      {current.some(d=>(d[k]??0)<0) && <span className="key">{marker('loss')}{t('Loss','Hasara')}</span>}
-      {values.includes(0) && <span className="key">{marker('zero')}{t('Zero','Sifuri')}</span>}
-      {values.includes(null) && <span className="key"><b className="warn">×</b>{c.noCost()}</span>}
+      <span className="key" aria-hidden={current.at(-1)?.day!==today}>{marker('partial')}{c.partial()}</span>
+      <span className="key" aria-hidden={!current.some(d=>(d[k]??0)<0)}>{marker('loss')}{t('Loss','Hasara')}</span>
+      <span className="key" aria-hidden={!values.includes(0)}>{marker('zero')}{t('Zero','Sifuri')}</span>
+      <span className="key" aria-hidden={!values.includes(null)}><b className="warn">×</b>{c.noCost()}</span>
     </div>
-    <dl id="readout" className={compare?'':'solo'}>
+    <dl id="readout" data-compare={compare}>
       {field(<>{marker(a==null?'missing':a===0?'zero':a<0?'loss':row.day===today?'partial':'')}<Swap text={dayName(row.day)}/></>,<Figure text={amount(a,k)}/>,a!=null&&a<0?'negative':'')}
-      {compare && field(<>{marker('prior')}<Swap text={dayName(prior.day)}/></>,<Figure text={amount(b,k)}/>)}
-      {compare && field(names[2],<><Figure text={diff.text}/> <small><Figure text={diff.pct}/></small></>,diff.tone)}
+      {field(<>{marker('prior')}<Swap text={dayName(prior.day)}/></>,<Figure text={amount(b,k)}/>,'',compare)}
+      {field(names[2],<><Figure text={diff.text}/> <small><Figure text={diff.pct}/></small></>,diff.tone,compare)}
     </dl>
     <Plot {...p} spoken={spoken}/>
     <div className="sr" role="status" aria-atomic="true">{spoken}</div>
@@ -117,9 +123,9 @@ function Trend(p:Panel){
         </button>:<span key="position" id="position"><Figure text={index+1+' / '+current.length}/></span>)}
       </div>
     </div>
-    <dl id="summary" className={compare?'':'solo'}>
+    <dl id="summary" data-compare={compare}>
       {field(first.gap?t('Known profit','Faida inayojulikana'):t('Period total','Jumla'),<Figure text={amount(first.total,k)}/>)}
-      {compare && field(before.gap?t('Previous · known','Awali · inayojulikana'):names[1],<Figure text={amount(before.total,k)}/>)}
+      {field(before.gap?t('Previous · known','Awali · inayojulikana'):names[1],<Figure text={amount(before.total,k)}/>,'',compare)}
       {field(<Swap text={t('Best day','Siku bora')+(first.best?' · '+date(first.best.day):'')}/>,<Figure text={first.best?amount(first.best[k],k):'—'}/>)}
     </dl>
     <p className="sub" id="note"><Swap text={first.gap || (compare && before.gap)?t('Unknown costs are excluded from profit totals.','Jumla ya faida haijumuishi mauzo yenye gharama zisizojulikana.'):

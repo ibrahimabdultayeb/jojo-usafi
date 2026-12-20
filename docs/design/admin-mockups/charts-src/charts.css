@@ -51,7 +51,7 @@ main { padding:22px 0 48px }
 #compare[aria-checked=true] i { background:var(--accent) }
 #compare[aria-checked=true] i::before { transform:translateX(14px) }
 @media (prefers-reduced-motion:no-preference) {
-  button { transition:background-color .14s,color .14s }
+  button { transition:opacity .14s }
   #compare i::before { transition:transform .16s }
 }
 .card { background:var(--surface); border:1px solid var(--border); border-radius:15px; padding:23px; min-width:0 }

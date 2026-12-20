@@ -1,10 +1,12 @@
 import React, { useState } from 'react'
 import { products, sellerRows, type Copy, type Day, type Ranking } from './data'
-import { Figure, Segment, Swap } from './UI'
+import { motion, AnimatePresence } from 'motion/react'
+import { fadePage, reduce, Figure, Segment, Swap } from './UI'
 
 type Props = { c:Copy; current:Day[] }
 function Rail({share,tone=''}:{share:number;tone?:string}){
-  return <span className="rail" aria-hidden><i className={tone} style={{transform:'scaleX('+share+')'}}/></span>
+  return <span className="rail" aria-hidden><motion.i className={tone} initial={{scaleX:reduce()?share:0}} animate={{scaleX:share}}
+    transition={{duration:reduce()?0:.4,ease:[.23,.82,.27,1]}}/></span>
 }
 export function Pipeline({c,current}:Props) {
   const {t}=c
@@ -62,20 +64,20 @@ export function Operations({c,current}:Props){
     <section className="card" id="sellers" aria-labelledby="sellerTitle">
       <div className="heading between">
         <div><h2 id="sellerTitle">{t('Best sellers','Bidhaa zinazouzwa zaidi')}</h2><p className="sub"><Swap text={c.period(current)}/></p></div>
-        <Segment id="ranking" name={t('Rank by','Panga kwa')} items={Object.entries(names).map(([id,label])=>({id,label}))} value={by} choose={id=>rank(id as Ranking)}/>
+        <Segment id="ranking" name={t('Rank by','Panga kwa')} items={Object.entries(names).map(([id,label])=>({id,label}))} value={by} choose={id=>{if(id!==by){fadePage();rank(id as Ranking)}}}/>
       </div>
       <p id="sellerBasis" className="sub" role="status"><Swap text={!rows.length?t('No completed sales in this period.','Hakuna mauzo katika kipindi hiki.'):shareable?basis:
         t('Shares unavailable for losses or unknown totals.','Asilimia hazipatikani kwa hasara au jumla isiyojulikana.')}/></p>
-      <ol id="products">{rows.slice(0,5).map((row,j)=>{
+      <ol id="products"><AnimatePresence initial={false} mode="popLayout">{rows.slice(0,5).map((row,j)=>{
         const n=row[by], share=shareable&&n!=null?n/total:null
-        return <li key={row.product[0]} data-sku={row.product[0]}>
+        return <motion.li layout="position" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:reduce()?0:.38,ease:[.23,.82,.27,1]}} key={row.product[0]} data-sku={row.product[0]}>
           <span className="rank"><Figure text={String(j+1)}/></span><Identity product={row.product}/>
           <span className={'number '+((n??0)<0?'negative':'')}>
             <Figure text={amount(n,by)+(by==='units'?t(' units',' vipande'):'')}/>
             <small><Figure text={share==null?'—':Number((share*100).toFixed(1))+'%'}/></small>
           </span><Rail share={share??0}/>
-        </li>
-      })}</ol>
+        </motion.li>
+      })}</AnimatePresence></ol>
     </section>
     <section className="card" id="inventory" aria-labelledby="stockTitle">
       <div className="heading"><h2 id="stockTitle">{t('Stock watch','Bidhaa zinazokaribia kuisha')}</h2>
