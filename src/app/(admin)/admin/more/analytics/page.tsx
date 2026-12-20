@@ -57,7 +57,7 @@ export default async function AdminReportsPage() {
       back={back}
     >
       <details className="mb-4 text-sm text-[var(--admin-secondary)]">
-        <summary className="cursor-pointer font-bold text-[var(--admin-blue)]">{t.definitions}</summary>
+        <summary className="min-h-11 cursor-pointer py-3 font-bold text-[var(--admin-blue)]">{t.definitions}</summary>
         <p className="mt-2 max-w-prose">{t.salesDef}</p>
       </details>
       {periods.map(([label, period]) => (
