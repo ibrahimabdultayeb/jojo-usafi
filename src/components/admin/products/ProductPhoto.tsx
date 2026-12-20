@@ -56,6 +56,7 @@ export function ProductPhoto({
   const reduced = useReducedMotion();
   const [preview, setPreview] = useState<string>();
   const previousImage = useRef(image?.src);
+  const remove = useRef<HTMLButtonElement>(null);
   const upload = useRef<HTMLButtonElement>(null);
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
   const router = useRouter();
@@ -66,7 +67,10 @@ export function ProductPhoto({
   const [result, setResult] = useState<MediaResult | null>(null);
 
   useEffect(() => {
-    if (result?.ok && !pending && workingKey === "remove" && document.activeElement === document.body) {
+    // A closing inert panel can still contain focus until the browser's next paint.
+    const active = document.activeElement;
+    if (result?.ok && !pending && workingKey === "remove" &&
+        (active === document.body || active === remove.current)) {
       upload.current?.focus({ preventScroll: true });
     }
   }, [pending, result, workingKey]);
@@ -88,9 +92,7 @@ export function ProductPhoto({
       setResult(outcome);
       toast({ message: outcome.message, error: !outcome.ok });
       if (!outcome.ok || key === "remove") setPreview(undefined);
-      if (outcome.ok) {
-        router.refresh();
-      }
+      if (outcome.ok) router.refresh();
     });
   }
 
@@ -172,7 +174,7 @@ export function ProductPhoto({
             <span className={styles.photoLabel} key={image ? "replace" : "add"}>{image ? t.photoReplace : t.photoAdd}</span>
           </Button>
           <Collapse open={!!image}>
-            <Button state={workingKey === "remove" ? feedback : "idle"} busy={pending && workingKey === "remove"}
+            <Button ref={remove} state={workingKey === "remove" ? feedback : "idle"} busy={pending && workingKey === "remove"}
               variant="danger" icon="trash" disabled={pending || !image}
               onClick={() => run(() => removeProductImageAction(sku), "remove")}>
               {t.photoRemove}
