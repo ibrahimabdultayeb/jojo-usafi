@@ -33,6 +33,15 @@ export function CardCover() {
 }
 
 export function CountLabel({ template, values }: { template: string; values: Record<string, number> }) {
+  // Keep one text run for the entire translated label so number boundaries
+  // retain their original kerning (e.g. "Show all (15)").
+  if (values.count != null) {
+    const scale = Number.isInteger(values.count) ? 1 : 100;
+    return <span className={styles.figure}>
+      <CountTo value={values.count * scale} format={n =>
+        template.replace("{count}", String(n === values.count * scale ? values.count : n / scale))}/>
+    </span>;
+  }
   return <span>{template.split(/(\{\w+\})/g).map((part, i) => {
     const token = part.slice(1, -1);
     return i % 2 && Object.hasOwn(values, token)
