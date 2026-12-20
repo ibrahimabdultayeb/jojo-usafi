@@ -24,8 +24,8 @@ day to day.
    today: orders waiting and for how long, yesterday compared with a normal day, what is about to
    run out, deliveries and cash to collect. Each sentence links to the right screen.
    *Why:* it is the first thing you and your staff see on your phones, and it takes seconds to read.
-3. **Never run out of what sells.** A reorder list that says *"Multix 5L will run out in about 4
-   days. Order 24 by Wednesday."* It also gives an alert when a product is **out of stock but
+3. **Never run out of what sells.** A reorder list that says *"Multix 5L will run out in about 5
+   days. Order 24 more by Wednesday."* It also gives an alert when a product is **out of stock but
    people are still looking at it**, and a list of slow movers tying up cash.
    *Why:* an empty shelf loses sales you never see. In the test data one dishwashing liquid was
    viewed 248 times while out of stock.
@@ -64,9 +64,13 @@ not tracked are shown as "not tracked", **never as zero**.
 | From | What you will see |
 |---|---|
 | Now | Plain counts, with "Too early to tell" on every verdict |
-| Mon 4 Jan 2027 | First week-against-week verdicts. Both weeks include holidays, so they carry a note |
-| Mon 25 Jan 2027 | The "typical week" baseline (4 full weeks). Records and streaks begin |
+| Mon 11 Jan 2027 | First week-against-week verdicts (4–10 Jan against 28 Dec–3 Jan, which carries a New Year note) |
+| Mon 1 Feb 2027 | The "typical week" baseline from your first 4 clean weeks. Records and streaks begin |
 | Mon 1 Mar 2027 | First month-against-month verdicts (February against January) |
+
+These dates assume the clean-counting fixes are live by 27 December. If they slip, every date
+moves back by the same number of weeks. Weeks counted before the fix stay visible, marked
+"before clean counting", but they are never used to judge you.
 
 Order-based numbers start counting from the day the shop really starts trading (you set that
 date). The live shop had 0 stock at launch, so weeks before trading show as "not trading yet",
@@ -107,7 +111,7 @@ Source: [20261220120000_web_analytics.sql](../../../supabase/migrations/20261220
 | `product_id`, `sku`, `category` | Resolved server-side from the public shelf | Lets us join to stock and sales |
 | `quantity` | On cart add/remove | |
 | `search_query`, `search_results` | Query only if every word is in a fixed shopping vocabulary; otherwise `null` but still counted | In the local data **79 of 86 zero-result searches had no label**, so the shop cannot see what was missing |
-| `source` | `direct`, `search`, `social`, `referral`, `campaign` | Any `utm_source` becomes "campaign" with no detail. WhatsApp usually passes no referrer, so **WhatsApp visits look "direct"** |
+| `source` | `direct`, `search`, `social`, `referral`, `campaign` | Any `utm_source` becomes "campaign" with no detail. WhatsApp often opens links with no referrer, so **most WhatsApp visits look "direct"** |
 | `device` | `mobile` (<768 px), `tablet`, `desktop` | From first viewport width |
 | `order_id` | Only on `order_placed`, only for a real storefront order | One event per order (unique index) |
 
@@ -225,9 +229,10 @@ so every screen judges numbers the same way.
 | State | When | What the screen shows | Verdict? | Used in "typical"? |
 |---|---|---|---|---|
 | **Covered** | Whole period tracked (website) or trading (orders) | The number | Yes | Yes |
-| **Partial** | Tracking or trading started mid-period, or an excluded test window falls inside | The number + "partial week" | No | No |
+| **Partial** | Tracking or trading started mid-period, or excluded test windows add up to more than 3 hours in the week (shorter ones only add a footnote) | The number + "partial week" | No | No |
 | **Not tracked** | Before tracking began, or wholly inside an excluded window | "Not tracked" (hatched bar) | No | No |
 | **Not trading yet** | Before the Owner's trading start date | "Not trading yet" | No | No |
+| **Before clean counting** | Website weeks before S0a went live (staff and test visits may be mixed in) | The number, greyed, + "before clean counting" | No | No |
 | **Expired** | Website events older than 13 months (deleted) | "Older records not kept" (unless a weekly snapshot exists, see F9) | — | Only from snapshots |
 | **Possible gap** | A covered day with zero recorded visits while storefront orders arrived, or zero visits when a typical same weekday has 20 or more | The number + "possible tracking gap" | Withheld until the Lead confirms the day or marks it excluded | No |
 
@@ -244,7 +249,7 @@ normal week-to-week wobble.
 | Kind of number | Examples | Enough data when… | A real change when… |
 |---|---|---|---|
 | **Count** | Orders, completed orders, visits, new buyers, units | The larger of the two values is at least **10** | The gap is at least **2 × √(a + b)** (about 95% sure) **and** at least 10% |
-| **Rate** | Conversion, add-to-cart rate, first-time delivery success, cancellation rate | Each period has at least **30** in the denominator **and** at least **5** expected events (denominator × typical rate) | A two-proportion test gives z ≥ 2 **and** the relative change is at least 10% |
+| **Rate** | Conversion, add-to-cart rate, first-time delivery success, cancellation rate | Each period has at least **30** in the denominator **and** at least **5** expected of the rarer outcome (orders, for conversion; failures, for delivery success) | A two-proportion test gives z ≥ 2 **and** the relative change is at least 10% |
 | **Median time** | Time to confirm, placed-to-delivered | At least **10** orders in each period | The change is at least 20% **and** at least 10 minutes |
 | **Average money** | Average order (AOV) | At least **10** completed orders in each period | The change is at least 10% **and** at least TSh 1,000 |
 | **Money total** | Product sales, revenue, gross profit | At least **10** completed orders in each period | The change is at least 15%. "What changed" then says whether it came from more orders or bigger orders |
@@ -308,8 +313,9 @@ each template has singular and plural forms, using the existing `CountLabel`/`fi
 - No new personal data. Tagged links store a **label from a fixed list** (for example
   `wa-status`), never free text. The optional "has visited before" flag (F20) is a yes or no on the
   phone itself, with **no ID**, and only if the Owner approves it.
-- Customer lists (F5) appear only where staff can already see customers (`customers.view`). They
-  show no new fields, and spend totals stay Owner and Manager only, as fixed in QA F01.
+- Customer lists (F5) appear only to roles that can already see customers (`customers.view`), and
+  in the first version only to the Owner and Manager. They show no new fields, and spend totals
+  stay Owner and Manager only, as fixed in QA F01.
 - Do Not Track, Global Privacy Control and Save-Data continue to switch website tracking off.
 
 ### 3.7 Who sees what (applies throughout)
@@ -338,7 +344,7 @@ paid in cash or mobile money on delivery, talks to customers on WhatsApp and run
 | F5 | Regular customers and reorder timing | Who comes back, how often, who is due now? | ✅ | **Reports** | O/M |
 | F6 | Tagged links (WhatsApp, Instagram, flyers) | Which of my promotions bring buyers? | ➕ small tracker + 1 column | **Website Journey** | All; sales O/M |
 | F7 | "What changed" explanations | Why did this week go up or down? | ✅ | **Progress** | All; money O/M |
-| F8 | Goals | Am I on track for my target? | ✅ (+1 small table) | **Progress** (+ Overview card) | See; set: Owner |
+| F8 | Goals | Am I on track for my target? | ✅ (+1 small table) | **Progress** (+ Overview card) | All see count goals; money O/M; Owner sets |
 | F9 | Records and streaks | What are my best results; am I keeping good habits? | ✅ (snapshot table after month 12) | **Progress** | All; money O/M |
 | F10 | Delivery success by zone and reason | Where and why do deliveries fail? | ✅ | **Progress** (Service) | All |
 | F11 | Order speed trends | Are we getting faster at confirming, preparing, delivering? | ✅ (+opening hours setting) | **Progress** (Service) | All |
@@ -363,7 +369,7 @@ A "This week" card on the Overview links to it, so on a phone it is one tap from
 |---|---|
 | **Question** | Am I doing better or worse than usual this week? |
 | **Data source** | New `public.jojo_progress_weeks(p_weeks int default 13)`. It is security definer and staff only; money keys are returned only for O/M, like `jojo_dashboard_summary`. It reads `orders` (non-demo), `jojo_dashboard_lines`, `order_events`, `order_issues`, `web_events` + `web_coverage` + `web_exclusions` (S0b), and `inventory_movements`. It returns **one row per week**: each metric's value, its sample size and the week's coverage state per family. Verdicts are worked out by the S1 library, not in SQL, so they are unit-tested in one place |
-| **Today's data?** | Yes. The only new storage is `progress_settings.trading_since` (one date, set by the Owner, defaulting to the first non-demo completed order) |
+| **Today's data?** | Yes. The only new storage is a one-row `progress_settings`: `trading_since` (set by the Owner, defaulting to the first non-demo completed order) and `web_counts_from` (set by the Lead to the Monday after S0a goes live) |
 | **Where** | Progress page (main view), plus a "This week" card on Overview showing 3 headline verdicts |
 | **Who** | All staff. Sales rows are O/M only |
 | **Kiswahili** | Maendeleo · Kadi ya matokeo ya wiki · Wiki iliyopita · Wiki ya kabla yake · Wiki ya kawaida · Imeimarika / Kama kawaida / Imedorora / Bado ni mapema kusema · Wiki ya sikukuu |
@@ -390,7 +396,7 @@ Scorecard rows. Each has a kind (§3.2) and a direction (↑ higher is better, �
 | | Placed to delivered | Median placed→completed | median time | ↓ | All |
 | | First-time delivery | Delivered with no failed attempt ÷ dispatched (F10) | rate | ↑ | All |
 | | Issues reported | Order issues per 100 completed orders | rate | ↓ | All |
-| Stock | Stock-out days, top 20 sellers | Sum of product-days with available ≤ 0 among the 20 best sellers (last 28 days) | count | ↓ | All |
+| Stock | Stock-out days, top 20 sellers | Days in the week with available ≤ 0, summed over the 20 best sellers of the last 28 days | count | ↓ | All |
 
 On a phone the first screen shows **6 headline rows**: completed orders, product sales (O/M) or
 orders placed (order staff), visits, conversion, time to confirm and first-time delivery. "Show
@@ -418,8 +424,9 @@ nothing to say.
 2. **Yesterday against a normal day:** *"Yesterday: 9 completed orders, about normal for a
    Saturday."* (Too early: *"Yesterday: 9 completed orders. Too early to say what a normal
    Saturday is."*) SW: *"Jana: maagizo 9 yalikamilika, kama kawaida ya Jumamosi."*
-3. **About to run out:** *"Multix 5L will run out in about 3 days at the current pace. Order by
-   Tuesday."* SW: *"Multix 5L itaisha baada ya siku 3 hivi. Agiza kabla ya Jumanne."*
+3. **About to run out** (on a Monday, with a 3-day lead time): *"Multix 5L will run out in about
+   5 days at the current pace. Order by Wednesday."* SW: *"Multix 5L itaisha baada ya siku 5
+   hivi. Agiza kabla ya Jumatano."*
 4. **Top alert** (F3): *"Dishwashing Liquid Lime Fresh is out of stock but was viewed 41 times
    yesterday."*
 5. **Today's deliveries:** *"6 deliveries today. TSh 86,000 to collect in cash."* (Order staff:
@@ -447,7 +454,7 @@ to run and private: no shop data leaves the database.
 |---|---|---|
 | **Out of stock but people are looking** | Available ≤ 0 **and** ≥ 10 product views in the last 7 days (or ≥ 3 today) | Product → Receive stock |
 | **Running out** | Days left (F4) < supplier lead time + 2 days, and ≥ 5 units sold in 28 days | Reorder list |
-| **Orders waiting too long** | `new` or `awaiting_confirmation` for > 60 min during opening hours | Orders, filtered |
+| **Orders waiting too long** | `new` or `awaiting_confirmation` for > 60 min during opening hours (from F11's setting; until it exists, Mon–Sat 08:00–18:00) | Orders, filtered |
 | **Conversion well below typical** | Last 7 days rated **Worse** under §3.2 (needs ≥ 300 sessions); silent while too early | Website Journey funnel |
 | **Deliveries failing in one zone** | ≥ 2 failed attempts in the same zone within 7 days | F10 zone view |
 | **Customer issue still open** | An open `order_issues` row older than 24 h | Order issues |
@@ -472,7 +479,9 @@ They can be a later decision.
 Why the pace changes: today's `days_of_cover` divides by 30 calendar days. A product that was out
 of stock for 20 of those days looks like a slow seller, so it is never reordered. Counting only
 in-stock days fixes that. Minimum sample: at least 5 units over at least 7 in-stock days;
-otherwise *"Not enough sales yet to forecast."* The live shop starts with 0 stock, so forecasts
+otherwise *"Not enough sales yet to forecast."* A product that was out of stock for the whole 28
+days uses its last 90 days instead. If there is still no pace, it shows *"Out of stock, no recent
+sales pace"* with its view count from F3, so demand is still visible. The live shop starts with 0 stock, so forecasts
 appear about 2 weeks after stock is first received.
 
 ### F5. Regular customers and reorder timing
@@ -492,13 +501,13 @@ appear about 2 weeks after stock is first received.
 |---|---|
 | **Question** | Which of my promotions (WhatsApp Status, broadcasts, Instagram, TikTok, flyers) bring visitors who buy? |
 | **Data source** | The tracker's `sourceFor()` reads a short `?src=` value (and maps `utm_source`) against a **fixed list**: `wa-status`, `wa-broadcast`, `wa-chat`, `wa-order` (links in order messages), `instagram-bio`, `instagram-post`, `tiktok`, `facebook`, `flyer-qr`, `bag-qr`, `other`. A new column `web_events.campaign` (checked against the same list) is stored on the session's events, first touch only, like `source`. `jojo_ingest_web_events` gets a `p_campaign` argument. The report functions get a `campaign` filter and grouping |
-| **Today's data?** | No. It needs a small tracker change, 1 column and 1 function argument. Anything not on the list is dropped, so no free text is ever stored |
+| **Today's data?** | No. It needs a small tracker change, 1 column and 1 function argument. A value not on the list is recorded as `other`, so no free text is ever stored |
 | **Where** | Website Journey: "Where visitors come from" shows campaign rows, plus a **Share link** helper. Pick where you will post, which page and which language, then copy the link (a printable QR code can come later) |
 | **Who** | All staff can see counts and copy links. Sales by campaign: O/M |
 | **Kiswahili** | Viungo maalum vya kushiriki · WhatsApp Status · Ujumbe wa WhatsApp kwa wengi · Gumzo la WhatsApp · Kipeperushi (QR) · Nakili kiungo · Kiungo kimenakiliwa |
 
 Why it matters: in the local data 4,030 of 4,055 visits were "direct". WhatsApp, the shop's main
-channel, usually opens links without saying where they came from. Tagged links are the only
+channel, often opens links without saying where they came from. Tagged links are the only
 privacy-safe way to see what each promotion brings in.
 
 ### F7. "What changed" explanations
@@ -506,7 +515,7 @@ privacy-safe way to see what each promotion brings in.
 | | |
 |---|---|
 | **Question** | Why did this week go up or down? |
-| **Data source** | Worked out in code from F1's weekly rows. (1) **Break-down of website sales**: sales = visits × conversion × average order. Each part's share of the change is computed (log split), using only the parts with enough data. (2) **Order side**: placed, minus cancelled, minus failed. (3) **Things that changed that week**, from `audit_events` (`website.publish`; `product.updated` touching price or visibility; `delivery_zone.updated` fee; `settings.updated` announcement or promo), from stock-out days of top sellers (F18) and from the holiday list. (4) **Mix shifts** (source, device, language) when large enough |
+| **Data source** | Worked out in code from F1's weekly rows. (1) **Break-down of website sales**: sales = visits × conversion × average order. Each part's share of the change is computed (log split), using only the parts with enough data. (2) **Order side**: placed, minus cancelled, minus failed. (3) **Things that changed that week**, from `audit_events` (`website.publish`; `product.updated` touching price or visibility; `delivery_zone.updated` fee; `settings.updated` announcement or promo), from stock-out days of top sellers (F1's stock row, built in S2) and from the holiday list. (4) **Mix shifts** (source, device, language) when large enough |
 | **Today's data?** | Yes |
 | **Where** | Progress page, under the scorecard. The Monday briefing uses its first sentence |
 | **Who** | All staff. Money sentences O/M. Activity entries follow the Activity Log's existing permission |
@@ -573,8 +582,8 @@ because the 47 real zones are about to be switched on, and most will be small at
 | **Who** | All staff |
 | **Kiswahili** | Kasi ya kuhudumia maagizo · Muda wa kuthibitisha / kuandaa / kutuma / kufikisha · Mengi hukamilika ndani ya {muda} · Nje ya saa za kazi |
 
-For a WhatsApp shop, **how fast a customer hears back** is one of the strongest drivers of repeat
-orders. That is why time to confirm is a headline scorecard row.
+In a WhatsApp shop, customers notice **how fast they hear back** more than almost anything else
+staff control. That is why time to confirm is a headline scorecard row.
 
 ### F12. Product opportunities
 
@@ -602,7 +611,8 @@ languages, pack size. The page suggests what to check; it does not claim to know
 | **Kiswahili** | Gawanya kwa: chanzo / kampeni / kifaa / lugha / ukurasa wa kwanza / aina ya bidhaa · Mahali wageni wanapoondoka · Hatua dhaifu zaidi |
 
 Example of what it can reveal: *"Kiswahili visitors add to cart as often as English visitors, but
-fewer finish checkout."* That points at checkout wording, not at the products.
+fewer finish checkout."* That points first at the checkout step (its wording, how delivery fees
+show) rather than at the products.
 
 ### F14. Searches with no results
 
@@ -651,8 +661,8 @@ The point is to fix the form, not to chase people.
 | **Who** | O/M |
 | **Kiswahili** | Thamani ya mteja · Wateja 10 bora · Wateja wapya waliorudi ndani ya siku 30 / 60 / 90 · Kundi la mwezi wa kwanza |
 
-"New customers who come back within 30 days" is the single best long-term health number for a
-consumables shop. Once cohorts are large enough, it becomes a Progress row.
+"New customers who come back within 30 days" is one of the best long-term health numbers for a
+shop selling things people use up. Once cohorts are large enough, it becomes a Progress row.
 
 ### F18. Slow movers and stock-out days
 
@@ -682,7 +692,7 @@ consumables shop. Once cohorts are large enough, it becomes a Progress row.
 |---|---|
 | **Question** | Do visitors come back to the website? |
 | **Data source** | **Needs new tracking.** At session start the tracker checks a phone-local flag `jojo.seen.v1`, which holds only the month of the first visit (e.g. "2027-01") and **no ID**, then sends `returning: true/false`. A new column `web_events.returning boolean` is set only on `session_start`. It respects Do Not Track, Global Privacy Control and Save-Data, and is cleared with site data |
-| **Today's data?** | No. A small change, but it needs the Owner's approval (decision D2) and one line in the privacy notice. DEFINITIONS.md currently promises no persistent storage beyond the tab |
+| **Today's data?** | No. A small change, but it needs the Owner's approval (decision D2) and one line in the privacy notice. DEFINITIONS.md currently says there is no persistent visitor ID or localStorage identifier. A month-only flag is neither, but that text must be updated so the promise stays exact |
 | **Where** | Website Journey (Visitors panel), plus a Progress row "Returning visitors' share" |
 | **Who** | All staff |
 | **Kiswahili** | Wageni wapya · Wageni waliorudi · Sehemu ya wageni waliorudi |
@@ -700,12 +710,12 @@ are made up for illustration.
 
 ```
 ┌───────────────────────────────────────────────────────────────────────────────────────┐
-│ ← Analytics   PROGRESS                           [ Week | Month ]  ◀ Week of 18 Jan ▶  │
+│ ← Analytics   PROGRESS                           [ Week | Month ]  ◀ Week of 8 Feb ▶   │
 │ Compared with: the week before · your typical week (middle of last 4 covered weeks)   │
 ├───────────────────────────────────────────────────────────────────────────────────────┤
-│ GOALS · January                                                                        │
+│ GOALS · February (so far, Fri 19 Feb)                                                  │
 │ Completed orders  ████████████████░░░░░░  41 / 60   On pace · needs 2 a day for 9 days │
-│ Product sales     ██████████████░░░░░░░░  TSh 1.1M / 1.6M   Behind · needs TSh 55k/day │
+│ Product sales     █████████████░░░░░░░░░  TSh 0.95M / 1.6M  Behind · needs TSh 72k/day │
 ├───────────────────────────────────────────────────────────────────────────────────────┤
 │ VERDICT          METRIC               THIS WEEK   WEEK BEFORE   TYPICAL   WHY          │
 │ ▲ Better         Visits                2,310        1,610        1,650   Well above    │
@@ -723,7 +733,7 @@ are made up for illustration.
 │ to 1.9%, so the extra traffic did not turn   │   (2,310)                               │
 │ into orders. Most extra visits came from the │ 🔥 12 days without a failed delivery     │
 │ new Instagram bio link.                      │ 🔥 5 days: every order confirmed < 60 min│
-│ At the same time:                            │ Best day this week: Sat 23 Jan · 11     │
+│ At the same time:                            │ Best day this week: Sat 13 Feb · 11     │
 │ • Tue · price of Multix 5L changed           │                                         │
 │ • Thu · website published (new banner)       │                                         │
 │ • Dishwashing Liquid Lime out of stock 4 days│                                         │
@@ -737,9 +747,9 @@ are made up for illustration.
 ```
 ┌──────────────────────────────┐
 │ Progress      [Week|Month]   │
-│ Week of 18 Jan  ◀ ▶          │
+│ Week of 8 Feb  ◀ ▶           │
 ├──────────────────────────────┤
-│ Goal · January               │
+│ Goal · February              │
 │ ███████████░░░░  41/60       │
 │ On pace · 2 a day for 9 days │
 ├──────────────────────────────┤
@@ -771,12 +781,12 @@ Each row opens a small panel with the 8-week line (gaps for untracked weeks) and
 
 ```
 ┌───────────────────────────────────────────────────────────────────────────────┐
-│ Good morning, Ibrahim · Mon 25 Jan                      [7 days ▾]            │
+│ Good morning, Ibrahim · Mon 15 Feb                      [7 days ▾]            │
 ├───────────────────────────────────────────────────────────────────────────────┤
 │ TODAY IN BRIEF                                                                │
 │ • 3 orders are waiting to be confirmed. The oldest has waited 2 hours.   →    │
 │ • Last week: more visits than usual, but fewer visitors ordered.         →    │
-│ • Multix 5L will run out in about 3 days. Order by Wednesday.            →    │
+│ • Multix 5L Lemon will run out in about 3 days. Order today.             →    │
 │ • Dishwashing Liquid Lime is out of stock but was viewed 41 times.       →    │
 │ • 6 deliveries today, TSh 86,000 to collect in cash.                     →    │
 ├───────────────────────────────────────────────────────────────────────────────┤
@@ -784,15 +794,17 @@ Each row opens a small panel with the 8-week line (gaps for untracked weeks) and
 ├───────────────────────────────────────────────────────────────────────────────┤
 │ ALERTS (3)                                                     [dismiss today]│
 │ ⚠ Out of stock, still viewed · Dishwashing Liquid Lime · 41 views  [Receive] │
-│ ⚠ Deliveries failing in Masaki · 3 this week · "Nobody at address" [View]    │
+│ ⚠ Deliveries failing in Masaki · 3 in 7 days · "Nobody at address" [View]    │
 │ ⚠ Issue open > 24 h · JU-000184 · damaged item                     [Open]    │
 ├──────────────────────────────┬────────────────────────────────────────────────┤
-│ THIS WEEK (so far, Mon–Sun)  │ (existing "At a glance" cards follow)          │
-│ Goal 12/15 orders · On pace  │                                                │
-│ ▲ Orders  ● Visits  ○ Conv.  │  Progress →                                    │
+│ LAST WEEK · 8–14 Feb         │ (existing "At a glance" cards follow)          │
+│ ● Orders  ▲ Visits  ▼ Conv.  │                                                │
+│ Feb goal 33/60 · On pace     │  Progress →                                    │
 └──────────────────────────────┴────────────────────────────────────────────────┘
 ```
-On a phone the briefing stays first and shows 3 sentences, with "Show 2 more" for the rest.
+On a phone the briefing stays first and shows 3 sentences, with "Show 2 more" for the rest. On
+Mondays the progress card shows last week's verdicts; from Tuesday it shows the week so far, with
+"Too early" until the week has enough data.
 
 ### W4. Reports: reorder list (F4) with slow movers (F18)
 
@@ -801,9 +813,9 @@ On a phone the briefing stays first and shows 3 sentences, with "Show 2 more" fo
 │ REORDER LIST          Lead time: 3 days (default) · Keep 14 days of stock  [Edit] │
 ├───────────────────────────────────────────────────────────────────────────────────┤
 │ PRODUCT                      LEFT   SELLS/DAY*   RUNS OUT     ORDER BY   SUGGEST   │
-│ Multix 5L Lemon               14      4.1        in ~3 days   TODAY       +58      │
-│ Dishwashing Liquid Lime        0      2.6        OUT 4 days   NOW         +44      │
-│ Laundry Liquid Ocean Breeze    9      1.2        in ~7 days   Thu 28 Jan  +12      │
+│ Multix 5L Lemon               14      4.1        in ~3 days   TODAY       +56      │
+│ Dishwashing Liquid Lime        0      2.6        OUT 4 days   NOW         +45      │
+│ Laundry Liquid Ocean Breeze    9      1.2        in ~7 days   Fri 19 Feb  +12      │
 │ Car Wash Shampoo              40      0.1        —            —           —        │
 │ * per day in stock, last 28 days        [ Receive stock ] links on each row        │
 ├───────────────────────────────────────────────────────────────────────────────────┤
@@ -866,25 +878,28 @@ approval.**
 
 ### Phase 0. Clean numbers and start the new signals (target: by Sun 27 Dec)
 
+S0a and S0d are code-only. S0b and S0c each need one small migration, which the Lead applies to
+the live database after review. S0e and S0f can follow later without harming the timeline.
+
 | Slice | What | Touches | Migration | Depends | Size | Review check |
 |---|---|---|---|---|---|---|
-| **S0a** Tracker hygiene | Skip automated browsers (`navigator.webdriver`); skip staff devices (flag set on admin sign-in, "Count this device" switch in Settings); send `checkout_start` only when the cart has lines (DQ1, DQ2, DQ4) | `src/lib/analytics/tracker.ts`, `StorefrontEvents.tsx`, admin sign-in, settings | No | — | S | Unit tests. A Playwright session records **0** events. A signed-in staff browser records 0. An empty-cart `/checkout` records `page_view` but no `checkout_start` |
+| **S0a** Tracker hygiene | Skip automated browsers (`navigator.webdriver` in the tracker; the events route also drops obvious headless browser names such as "HeadlessChrome", read from the request but never stored); skip staff devices (flag set on admin sign-in, "Count this device" switch in Settings); send `checkout_start` only when the cart has lines (DQ1, DQ2, DQ4) | `src/lib/analytics/tracker.ts`, `StorefrontEvents.tsx`, `src/app/api/events/route.ts`, admin sign-in, settings | No | — | S | Unit and route tests. A Playwright session records **0** events. A signed-in staff browser records 0. An empty-cart `/checkout` records `page_view` but no `checkout_start`. Existing DB and route tests call ingestion directly, so they are unaffected |
 | **S0b** Test-window exclusions | `jojo_private.web_exclusions(starts_at, ends_at, reason, created_at)`; `web_cohort` drops events inside; `web_context` returns the windows; `coverage()` shows them as not tracked (DQ3) | migration, `journey.ts` | Yes | — | S | DB tests: excluded hour drops out of every report and shows as "not tracked", not zero |
-| **S0c** Tagged-link capture | Tracker reads `?src=` against the fixed list; `web_events.campaign` column with a check; `jojo_ingest_web_events(p_campaign)`; existing reports gain a `campaign` filter | tracker, `/api/events`, migration, `analytics.ts` | Yes | — | S | Unknown `src` values are dropped. `wa-status` link → session has `source = campaign`, `campaign = wa-status` |
+| **S0c** Tagged-link capture | Tracker reads `?src=` against the fixed list; `web_events.campaign` column with a check; `jojo_ingest_web_events(p_campaign)`; existing reports gain a `campaign` filter | tracker, `/api/events`, migration, `analytics.ts` | Yes | — | S | An unknown `src` value is stored as `other`, never as text. A `wa-status` link → session has `source = campaign`, `campaign = wa-status` |
 | **S0d** Safer search vocabulary | Catalogue words added at build; reviewed household and brand list (EN/SW) | `src/lib/analytics/search.ts` + word list file | No | Content review of the list | S | Tests: listed terms are labelled; a name or phone number is still `null` |
 | **S0e** Checkout-blocked reasons *(optional)* | New event `checkout_blocked` with a reason from a fixed list | tracker, checkout form, migration (event check + reason column) | Yes | — | S | Each refusal path sends exactly one event with the right code; no form data stored |
 | **S0f** Returning-visitor flag *(only after decision D2)* | Phone-local `jojo.seen.v1` (month only); `returning` on `session_start` | tracker, migration, DEFINITIONS.md privacy text | Yes | D2 | S | No ID in storage or payload; DNT/GPC respected; flag cleared with site data |
 
-### Phase 1. Progress core (target: before Mon 4 Jan, the first verdict day)
+### Phase 1. Progress core (target: before Mon 11 Jan, the first verdict day)
 
 | Slice | What | Touches | Migration | Depends | Size | Review check |
 |---|---|---|---|---|---|---|
 | **S1** Verdict library | Pure functions: coverage cells per week and day, typical (median) baseline, holiday list, §3.2 rules, verdict + reason keys, auto-widening to 4 weeks | `src/lib/admin/progress/*.ts` | No | — | S | Unit tests for every §3.2 example: 20→26 Same, 20→36 Better; lower-is-better metrics; partial week gets no verdict; **untracked never becomes zero** |
-| **S2** Progress data | `jojo_progress_weeks`, `jojo_progress_days`, `progress_settings(trading_since)`; non-demo only; money keys for O/M only; zod reader | migration, `src/lib/admin/progress.ts` | Yes | — | M | DB tests with demo + real fixtures: demo excluded; order staff get no money keys; weeks before tracking come back "not tracked", not 0 |
-| **S3** Progress page v1 | Weekly scorecard (W1/W2): goals area hidden until S9, "What changed" until S10 | new route `/admin/more/analytics/progress`, components, EN/SW strings | No | S1, S2 | M | Screens EN/SW at 390/1440; order staff see no money rows; hatched untracked weeks; "Too early" shown before 4 Jan |
+| **S2** Progress data | `jojo_progress_weeks`, `jojo_progress_days`, `progress_settings(trading_since, web_counts_from)`; non-demo only; money keys for O/M only; zod reader | migration, `src/lib/admin/progress.ts` | Yes | — | M | DB tests with demo + real fixtures: demo excluded; order staff get no money keys; weeks before tracking come back "not tracked", not 0 |
+| **S3** Progress page v1 | Weekly scorecard (W1/W2): goals area hidden until S9, "What changed" until S10 | new route `/admin/more/analytics/progress`, components, EN/SW strings | No | S1, S2 | M | Screens EN/SW at 390/1440; order staff see no money rows; hatched untracked weeks; greyed "before clean counting" weeks; "Too early" shown before 11 Jan |
 | **S4** Overview "This week" + honest deltas | Card with 3 headline verdicts; existing KPI ▲/▼ use the S1 rules | `AdminOverview.tsx`, `KpiCard.tsx` | No | S1, S2 | S | 2 → 5 orders shows "Too early", not ▲150% |
 
-### Phase 2. Run the shop day to day (target: by Mon 25 Jan, when "typical" arrives)
+### Phase 2. Run the shop day to day (target: by Mon 1 Feb, when "typical" arrives)
 
 | Slice | What | Touches | Migration | Depends | Size | Review check |
 |---|---|---|---|---|---|---|
@@ -892,7 +907,7 @@ approval.**
 | **S6** Morning briefing | `briefing.ts` + EN/SW sentence templates + Overview top band (W3) | Overview, i18n | No | S2; S5 optional (v1 works without alerts) | M | Max 5 sentences; role-aware money; "All quiet" case; Kiswahili plural forms reviewed |
 | **S7** Run-out forecast and reorder list | Lead-time and cover settings; `jojo_stock_forecast()`; Reports reorder list (W4); Overview Stock watch uses the same pace | migration, Reports, Overview, settings | Yes | — | M | A product out of stock 20 of 28 days gets its true in-stock pace; numbers match between Reports and Overview |
 | **S8** Regular customers | `jojo_customer_rhythm()`; Reports section (W5) | migration, Reports | Yes | — | M | Due logic tests; spend hidden from order staff; WhatsApp button only with consent |
-| **S8b** Consent tick box *(after D3)* | Optional "Send me WhatsApp reminders" at checkout sets the existing `marketing_opt_in` | checkout form, order placement | Possibly (argument only) | D3 | S | Unticked by default; wording EN/SW approved; existing customers unchanged |
+| **S8b** Consent tick box *(after D3)* | Optional "Send me WhatsApp reminders" at checkout sets the existing `marketing_opt_in`; a matching on/off switch on the customer page (none exists today) records a request to stop | checkout form, order placement, customer page | Yes (one new argument on order placement) | D3 | S | Touches checkout, so it gets its own review and a full checkout regression run. Unticked by default; wording EN/SW approved. Leaving it unticked does not change an earlier choice; the customer-page switch (`customers.edit`) turns it off and writes an Activity Log entry |
 | **S9** Goals | `progress_goals` table + RLS + audit; goal form; bars on Progress and the Overview card | migration, Progress, Overview | Yes | S3 | M | Only the Owner can set; history kept; pace maths tests; money goals hidden from order staff |
 
 ### Phase 3. Understand why (rolling, in any order)
@@ -931,7 +946,7 @@ I will build with the recommended option unless you say otherwise.
 | **D1** | **Trading start date**: from which week should order numbers count? | The Monday after demo data is removed and real stock is received. Until you set it, the first non-demo completed order decides |
 | **D2** | **Remember "has visited before" on a phone?** Yes/no flag, month only, no ID (F20) | **Yes**, with one sentence in the privacy notice (already a launch to-do). Until then, returning *buyers* answer most of the question |
 | **D3** | **Ask customers at checkout if they want WhatsApp reminders?** Unticked by default (S8b) | **Yes.** Without it the "due to reorder" list is insight only, because no customer has agreed to messages (0 of 58 locally) |
-| **D4** | **First goals** | From 25 Jan: completed orders per month and time to confirm. The form suggests typical + 10% |
+| **D4** | **First goals** | From 1 Feb: completed orders per month and time to confirm. The form suggests typical + 10% |
 | **D5** | **Manager rights**: set goals? Mark test windows? Show a no-money "due to reorder" list to order staff? | Managers see everything O/M see. Only the Owner sets goals. The Lead marks test windows. Order staff do not get the customer list for now |
 | **D6** | **Opening hours** for "time to confirm" | Mon–Sat 08:00–18:00, editable in Settings |
 | **D7** | **Orders taken only by WhatsApp chat**: does this happen? | If yes, those sales are invisible to every number. A later, separate plan could add a staff "WhatsApp order" entry. Not part of this plan |
