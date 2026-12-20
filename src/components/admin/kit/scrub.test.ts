@@ -35,3 +35,10 @@ it("never starts scrubbing on touch, unknown pointers or a secondary click", () 
   expect(canScrub("", 0)).toBe(false);
   expect(canScrub("mouse", 2)).toBe(false);
 });
+
+it("moves an off-step count to the next valid quantity in the chosen direction", () => {
+  const range = scrubRange(2, 20, 2);
+  expect(range.move(3, 1)).toBe(4);
+  expect(range.move(3, -1)).toBe(2);
+  expect(range.move(3, 0)).toBe(3);
+});

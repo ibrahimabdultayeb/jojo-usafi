@@ -39,6 +39,7 @@ export function ScrubField({
   const [draft, setDraft] = useState<string | null>(null);
   const range = scrubRange(min, max, step);
   const current = draft === null ? value : range.typed(draft, value);
+  const stepFrom = draft && Number.isFinite(Number(draft)) ? Number(draft) : value;
   const invalid = draft !== null && (!draft || Number(draft) !== current);
   const message = error || (invalid && invalidMessage);
   const describedBy = [suffix && `${id}-unit`, hint && `${id}-hint`, message && `${id}-error`].filter(Boolean).join(" ");
@@ -50,7 +51,7 @@ export function ScrubField({
 
   function handleKey(event: KeyboardEvent<HTMLInputElement>) {
     const steps = keySteps(event.key, event.shiftKey);
-    if (steps !== undefined) commit(range.move(current, steps));
+    if (steps !== undefined) commit(range.move(stepFrom, steps));
     else if (event.key === "Home") commit(range.min);
     else if (event.key === "End" && range.max !== undefined) commit(range.max);
     else if (event.key === "Enter") commit(current);
@@ -89,7 +90,7 @@ export function ScrubField({
       <label htmlFor={id} className={styles.label}>{label}</label>
       <div className={styles.scrub}>
         <button type="button" aria-label={decreaseLabel} aria-controls={id}
-          disabled={disabled || current <= range.min} onClick={() => commit(range.move(current, -1))}>
+          disabled={disabled || current <= range.min} onClick={() => commit(range.move(stepFrom, -1))}>
           <Icon name="minus" width={18} height={18} />
         </button>
         <span className={styles.grip} aria-hidden="true"
@@ -114,7 +115,7 @@ export function ScrubField({
         />
         {suffix && <span id={`${id}-unit`} className={styles.unit}>{suffix}</span>}
         <button type="button" aria-label={increaseLabel} aria-controls={id}
-          disabled={disabled || current === range.max} onClick={() => commit(range.move(current, 1))}>
+          disabled={disabled || (range.max !== undefined && current >= range.max)} onClick={() => commit(range.move(stepFrom, 1))}>
           <Icon name="plus" width={18} height={18} />
         </button>
       </div>

@@ -9,17 +9,19 @@ export function scrubRange(min = 0, max?: number, step = 1) {
   const clean = (n: number) => Number.isInteger(n) ? n : Number(n.toPrecision(15));
   const last = max === undefined ? Infinity : Math.floor(clean((max - min) / step));
   const at = (index: number) => clean(min + Math.max(0, Math.min(last, index)) * step);
-  const indexOf = (n: number) => Math.round(clean((n - min) / step));
-  const clamp = (n: number) => at(indexOf(n));
+  const position = (n: number) => clean((n - min) / step);
 
   return {
-    min, max: max === undefined ? undefined : at(last), step, clamp,
+    min, max: max === undefined ? undefined : at(last), step,
     typed(draft: string, previous: number) {
       const parsed = Number(draft);
-      return draft.trim() && Number.isFinite(parsed) ? clamp(parsed) : previous;
+      return draft.trim() && Number.isFinite(parsed) ? at(Math.round(position(parsed))) : previous;
     },
     move(from: number, steps: number) {
-      return at(indexOf(from) + steps);
+      // A step from 3 on a grid of 2, 4, 6 should land on 4 or 2.
+      if (!steps) return from;
+      const round = steps > 0 ? Math.floor : Math.ceil;
+      return at(round(position(from)) + steps);
     },
   };
 }

@@ -87,6 +87,9 @@ test("ScrubField supports drafts, range feedback, clamping, step buttons and Shi
   await number.blur();
   assert.ok(await minus.isDisabled());
   assert.equal(await number.inputValue(), "2");
+  await number.fill("3");
+  await number.press("ArrowUp");
+  assert.equal(await number.inputValue(), "4");
   await number.fill("24");
   await number.press("Enter");
   await plus.click();
@@ -203,6 +206,10 @@ for (const locale of ["en", "sw"]) {
         return [...elements].every(el => el.scrollWidth <= el.clientWidth);
       }), "Control overflow at " + width);
     }
+    const pack = page.getByRole("spinbutton").nth(1);
+    await pack.press("ArrowUp");
+    assert.equal(await pack.inputValue(), "4");
+    assert.equal(await page.getByRole("alert").count(), 1);
     const checks = page.getByRole("checkbox");
     await checks.first().uncheck();
     assert.equal(await page.getByRole("alert").count(), 0);
