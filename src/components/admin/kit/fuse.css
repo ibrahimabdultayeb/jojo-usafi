@@ -1,4 +1,7 @@
 /* Both the toast and Undo use a compositor-only, left-anchored fuse. */
+@media (prefers-reduced-motion: reduce) {
+  .admin-fuse { display: none; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .admin-fuse {
     position: absolute;
