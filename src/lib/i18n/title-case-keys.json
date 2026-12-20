@@ -1,4 +1,5 @@
 [
+  "admin.orders.all", "admin.orders.amount", "admin.orders.identity", "admin.orders.open", "admin.orders.paid", "admin.orders.undo",
   "meta.siteTitle", "meta.shopTitle", "meta.cartTitle", "meta.checkoutTitle", "meta.trackTitle", "meta.contactTitle", "meta.notFoundTitle",
   "nav.home", "nav.shop", "nav.track", "nav.contact",
   "header.clearSearch", "header.searchLabel", "header.openMenu", "header.closeDrawer", "header.closeMenu", "header.homeLabel", "header.menuTitle", "header.shopByCategory", "header.chatWithSupport",
