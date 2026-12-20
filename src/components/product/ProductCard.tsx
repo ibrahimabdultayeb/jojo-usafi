@@ -28,7 +28,15 @@ function cardTitle(product: Product, name: string) {
     ? [name, product.family.trim(), product.variant.trim()]
     : name.match(familyPrefix);
   if (!parts) return name;
-  return <><span className="tile-family">{parts[1]}</span>{" "}{parts[2]}</>;
+  // Keep desktop shaping identical to the original continuous text run.
+  return (
+    <>
+      <span className="tile-full-name">{name}</span>
+      <span className="tile-split-name">
+        <span className="tile-family">{parts[1]}</span>{" "}{parts[2]}
+      </span>
+    </>
+  );
 }
 
 interface ProductCardProps {

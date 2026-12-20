@@ -3,6 +3,7 @@
   z-index: 50;
   bottom: calc(var(--bottom-bar-h, 0px) + env(safe-area-inset-bottom) + 12px);
 }
+.tile-split-name { display: none; }
 /* Ignore the transient 1px viewport during a compositor resize. Otherwise
    returning to desktop interpolates every card border and shadow. */
 @media (min-width: 2px) and (max-width: 1023.98px) {
@@ -12,6 +13,8 @@
     overflow: visible;
     overflow-wrap: anywhere;
   }
+  .tile-full-name { display: none; }
+  .tile-split-name { display: block; }
   .product-tile .tile-family {
     display: block;
     white-space: nowrap;
