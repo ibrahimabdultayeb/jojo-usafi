@@ -1,0 +1,36 @@
+.interval { gap:4px 12px; line-height:1.4 }
+.interval strong { font-weight:650; font-size:16px; letter-spacing:-.02em }
+.timeline { margin:13px 35px 0; user-select:none; container-type:inline-size }
+.ruler { position:relative; height:27px; font-size:11px; color:var(--muted) }
+.ruler span { position:absolute; transform:translateX(-50%); white-space:nowrap }
+.ruler span:after { content:""; display:block; background:var(--compare); width:1px; height:5px; margin:3px auto 0 }
+@container(max-width:440px) { .ruler span:not(.major) { display:none } }
+#trim { position:relative; height:80px; touch-action:pan-y pinch-zoom; cursor:ew-resize }
+#trim .samples { position:absolute; inset:6px 0 34px; display:flex; align-items:end; pointer-events:none }
+.samples i { display:block; flex:1; margin-inline:min(1.5px,.2cqw); background:var(--compare); border-radius:2px 2px 0 0 }
+.samples b { display:block; height:100%; background:var(--accent); border-radius:inherit }
+.selection { position:absolute; inset:0 0 28px; background:var(--accent-soft); transform-origin:left;
+  border-block:2px solid var(--accent); cursor:grab }
+.boundary { position:absolute; inset:0; pointer-events:none }
+#trim button { pointer-events:auto; border:none; position:absolute; padding:0; top:0; width:44px; height:52px; cursor:ew-resize; background:none }
+#trim button:focus-visible { outline:0 }
+#trim button:focus-visible span,#trim button:focus-visible svg { outline:2px solid var(--text); outline-offset:2px }
+#trim button span { display:grid; place-items:center; width:18px; height:100%; background:var(--accent); color:var(--surface) }
+#trim svg { width:12px; height:24px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; fill:none }
+[data-trim=start] { transform:translateX(-100%); justify-content:end }
+[data-trim=start] span { border-radius:7px 0 0 7px; transform-origin:right }
+[data-trim=end] { justify-content:start }
+[data-trim=end] span { border-radius:0 7px 7px 0; transform-origin:left }
+#trim [data-trim=range] { top:52px; height:32px; min-height:32px; transform:translateX(-50%); cursor:grab }
+#trim [data-trim=range] svg { background:var(--accent-soft); color:var(--accent); width:38px; height:20px; padding:3px; border-radius:6px }
+#trim :active { cursor:grabbing }
+.range-help { font-size:12px; color:var(--muted); margin-top:3px; gap:3px 10px }
+.range-help span:first-child { color:var(--text); font-weight:580 }
+@media(max-width:680px){
+  .interval { display:block }
+  .interval strong { display:block; font-size:15px }
+  .interval small { display:block; min-height:18px }
+  #ranges button { padding-inline:2px; min-height:38px }
+  .range-help { font-size:11px }
+  .range-help span:last-child { max-width:56%; text-align:right }
+}

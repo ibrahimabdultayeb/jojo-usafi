@@ -1,3 +1,4 @@
+import { TrimRange } from './TrimRange'
 import React, { useLayoutEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { clamp, initialDay, metrics, periods, series, stats, today, words, type Copy, type Day, type Metric, type Preset, type Range } from './data'
@@ -63,11 +64,7 @@ function App(){
               <i aria-hidden/>{t('Compare','Linganisha')}
             </button>
           </div>
-          <section className="range-band">
-            <strong>{c.period(current)}</strong>
-            <Segment id="ranges" name={t('Date range','Kipindi')} value={preset} items={Object.keys(periods).map(id=>({id,label:labels[id as Preset]}))}
-              choose={id=>changeRange(periods[id as Preset],id as Preset)}/>
-          </section>
+          <TrimRange c={c} value={range} preset={preset} change={changeRange} previous={previous} compare={compare}/>
           <div className="between metricRow">
             <Segment id="metrics" name={t('Metric','Kipimo')} value={metric}
               items={metrics.map(id=>({id,label:labels[id]}))} choose={id=>measure(id as Metric)}/>

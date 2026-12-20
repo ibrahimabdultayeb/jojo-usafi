@@ -1,5 +1,5 @@
 
-## React Bits — Lattice Loader, Logo Loop, Branched Menu, Warm Tooltip, Glide Select, Rubber Segment, Animated List, Star Border, Magic Bento, Activity Ribbon, Context Meter, Pattern Waves, Counter, Spotlight Card, Status Mark, Squish Switch, Hold Button, Fuse Button, Swipe Toast, Jelly Radio, Spring Check and Scrub Field
+## React Bits — Lattice Loader, Logo Loop, Branched Menu, Warm Tooltip, Glide Select, Rubber Segment, Animated List, Star Border, Magic Bento, Activity Ribbon, Context Meter, Pattern Waves, Counter, Spotlight Card, Status Mark, Squish Switch, Hold Button, Fuse Button, Swipe Toast, Jelly Radio, Spring Check, Scrub Field and Trim Range
 
 Sources:
 - https://reactbits.dev/micro/lattice-loader
@@ -20,6 +20,7 @@ Sources:
 - https://reactbits.dev/micro/jelly-radio
 - https://reactbits.dev/micro/spring-check
 - https://reactbits.dev/micro/scrub-field
+- https://reactbits.dev/micro/trim-range (TrimRange-TS-TW, archived in docs/reference/reactbits/). Adapted the draggable span, handles and ruler for calendar days and daily revenue in the Overview charts prototype. Removed playback and audio controls, added local SVG grips, English and Kiswahili labels, keyboard support and reduced-motion fades.
 
 Pattern Waves uses the silk surface and dot shading from the saved React Bits source. The admin adaptation draws points in a single WebGL pass and limits animation for power use and motion preferences.
 
