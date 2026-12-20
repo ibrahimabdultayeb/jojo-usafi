@@ -45,3 +45,44 @@ Local authenticated Chromium sessions opened the same five routes on the A2 buil
 Desktop Orders and Products differed only within x 21–62 and y 26–64. Order detail also differed lower on the page. The cause was not established. A separate earlier origin/main comparison encountered a missing orders.staff_note column on order detail and different page output. It cannot establish parity against main.
 
 The authenticated run covered page reads only. Fixture saves and failures did not contact a backend. Next, verify a real save, failure and retry in an isolated authorised local QA run and inspect the remaining pixel differences before claiming exact whole-page parity.
+
+## Follow-up · 20 December 2026
+
+This comparison supersedes the earlier pixel figures and closes the save test above. The local setup branch fast-forwarded to `89a44848`. The tested application changes are in `f7d8f46d`. The reference is a fresh build from `8c4e1277` with A1 and without A2.
+
+### Settled comparison
+
+Both builds used the same local staff account, local database and order. Chromium loaded each route twice per build at 1440 × 900 and 390 × 844. Each capture waited for network idle, loaded fonts, visible image decoding and 1.4 seconds of settling. Reduced motion was enabled. Every RGB pixel was compared, with no masking or tolerance.
+
+The original desktop corner differences are on the rounded sidebar toggle, beside the brand. The 18 coordinates from Orders and Products recurred **within one build** on a repeat capture. The lower Order detail differences fall on product image tiles. The old phone Orders pixels at (18,198) and (19,198) are on the search control edge. These locations and the repeat comparisons point to Chromium rasterisation of edges. There was no reproducible shift from a count, toast, button label or focus ring. No production CSS was changed to hide it.
+
+Default Chromium counts below show cross-build changes in the first and second pair, then repeat differences within each build.
+
+| View | Pair 1 | Pair 2 | A1 repeat | A2 repeat |
+| --- | ---: | ---: | ---: | ---: |
+| Desktop Overview | 0 | 0 | 0 | 0 |
+| Desktop Orders | 0 | 0 | 0 | 0 |
+| Desktop Order detail | 32 | 18 | 0 | 50 |
+| Desktop Products | 0 | 19 | 0 | 19 |
+| Desktop Settings | 0 | 18 | 18 | 0 |
+| Phone Overview | 0 | 0 | 0 | 0 |
+| Phone Orders | 0 | 0 | 0 | 0 |
+| Phone Order detail | 0 | 0 | 0 | 0 |
+| Phone Products | 5 | 0 | 0 | 5 |
+| Phone Settings | 0 | 0 | 0 | 0 |
+
+Every differing pixel also varied when recapturing one of the two builds. A second run used software rendering, one raster thread and full rasterisation (`--disable-gpu --num-raster-threads=1 --disable-partial-raster`). Both cross-build pairs had **0 changed pixels on all 10 screens**. Between passes a desktop Overview journey value changed by 137 pixels identically on both builds. It did not affect cross-build parity.
+
+### Real Store Settings save
+
+The local setup script reported `http://127.0.0.1:54321`. The local seed found both disposable accounts and skipped creation. No reset ran. The owner signed in through the application. The browser delayed each POST by 700 ms to capture the busy state and forwarded it unchanged. All responses came from the local server.
+
+- [Server rejection](real-failed.jpg) showed busy then failed, kept focus on Save social links, preserved the invalid Instagram value and displayed the server's validation message with **Try Again**.
+- [Retry](real-retry.jpg) submitted the corrected draft, returned focus to Save social links, reached done and showed **Settings Saved**. A fresh page load confirmed the corrected value persisted.
+- [Ordinary save and restoration](real-save.jpg) saved the original Instagram value, showed busy then done and the success toast, and retained focus through label recovery. Reloading confirmed that Instagram, Facebook and TikTok all matched the initial values. The two successful local saves retain their normal audit history.
+
+Each strip combines the actual button crop and toast crop from each state. The input and account details are excluded. The editor now reports server and connection failures through a dismissible error toast, retries the current draft and removes obsolete notices on resubmission or unmount. The shared button exposes its ref so retry can restore focus.
+
+### Verification
+
+Passed `npx tsc --noEmit`, `npx eslint src --quiet`, `npm run i18n:check` (899 keys), `npm test --silent` (1,043 tests in 106 files) and `npm run build`. Build retained the existing PdpAddBar and PhotoZoom warnings. The temporary builds, local scripts, logs and account screenshots under `.a2/` were removed. No push or deployment.
