@@ -1,13 +1,31 @@
 import { readFileSync } from "node:fs";
+import * as React from "react";
+import ts from "typescript";
+import { renderToStaticMarkup } from "react-dom/server";
+import type { CounterProps } from "./Counter";
 import { describe, expect, it } from "vitest";
 import { changedSlots, counterSlots, counterView } from "./counter-slots";
 
-// Counter.tsx draws exactly what counterView returns (TSX can't load in this
-// Node test runner); the browser checks in docs/qa/ADMIN-UI-KIT-A cover the DOM.
 const digits = (view: ReturnType<typeof counterView>) =>
   view.kind === "number" ? view.slots.map(s => (s.kind === "digit" ? s.digit : s.text)).join("") : null;
 
 describe("kit Counter", () => {
+  it("renders one spoken value with the strip text and symbols hidden", () => {
+    // The Node suite preserves JSX. Compile this component in memory for the render check.
+    const source = readFileSync(new URL("./Counter.tsx", import.meta.url), "utf8");
+    const { outputText } = ts.transpileModule(source, {
+      compilerOptions: { jsx: ts.JsxEmit.React, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    });
+    const modules: Record<string, unknown> = { react: React, "./counter-slots": { counterView }, "./kit.css": {} };
+    const exports = {} as { Counter: React.ComponentType<CounterProps> };
+    new Function("React", "require", "exports", outputText)(React, (id: string) => modules[id], exports);
+    const html = renderToStaticMarkup(React.createElement(exports.Counter, { value: 29, srPrefix: "TSh" }));
+    expect(html).toContain('<span class="kit-sr">TSh 29</span><span class="kit-counter__row" aria-hidden="true">');
+    expect(html.match(/0\n1\n2\n3\n4\n5\n6\n7\n8\n9/g)).toHaveLength(2);
+    expect(html).toContain("translateY(-20%)");
+    expect(html).toContain("translateY(-90%)");
+  });
+
   it("shows the final value: spoken in full, every digit slot on its final digit", () => {
     const view = counterView({ value: 6026130, srPrefix: "TSh" });
     expect(view).toMatchObject({ kind: "number", text: "6,026,130", spoken: "TSh 6,026,130", still: false });
