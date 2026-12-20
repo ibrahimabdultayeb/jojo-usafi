@@ -51,6 +51,9 @@ export function ShopSettingsEditor({
   const times = { warningMinutes: warning.ok ? warning.value : reservation.warningMinutes, expiryMinutes: expiry.ok ? expiry.value : reservation.expiryMinutes };
   const [save, setSave] = useState<"idle" | "saving" | "saved" | "failed">("idle");
   const [problem, setProblem] = useState<string | null>(null);
+  // The minutes check fails while the person is typing halfway down the page, so its
+  // message opens under the two minute fields instead of at the top, offscreen.
+  const [timesInvalid, setTimesInvalid] = useState(false);
 
   const [savingLinks, setSavingLinks] = useState(false);
   const mayEdit = can(role, "settings.manage");
@@ -81,9 +84,11 @@ export function ShopSettingsEditor({
     }
     if (!social && (!warning.ok || !expiry.ok)) {
       setSave("failed");
+      setTimesInvalid(true);
       setProblem("Enter a whole number of minutes greater than zero, or leave it empty.");
       return;
     }
+    setTimesInvalid(false);
     inFlight.current = true;
     setSave("saving");
     setProblem(null);
@@ -127,7 +132,7 @@ export function ShopSettingsEditor({
         </Card>
       )}
 
-      <NoticeSlot message={!savingLinks ? problem : null} gap="pb-4"/>
+      <NoticeSlot message={!savingLinks && !timesInvalid ? problem : null} gap="pb-4"/>
 
       <SectionTitle action={<SaveState state={savingLinks ? "idle" : save} />}>How customers reach you</SectionTitle>
       <Card className="mb-5 space-y-4 p-4">
@@ -231,6 +236,8 @@ export function ShopSettingsEditor({
             />
           </Field>
         </div>
+
+        <NoticeSlot message={!savingLinks && timesInvalid ? problem : null} gap="pb-4"/>
 
         <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-xs font-medium text-slate-500">
           <Icon name="clock" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
