@@ -1,4 +1,5 @@
 [
+  "admin.settings.changed", "admin.settings.contactTitle", "admin.settings.discard", "admin.settings.holdNav", "admin.settings.leaveGo", "admin.settings.leaveStay", "admin.settings.leaveTitle", "admin.settings.neededTag", "admin.settings.onThisPage", "admin.settings.retry", "admin.settings.saveChanges", "admin.settings.socialNav", "admin.settings.tabContact", "admin.settings.tabHolding", "admin.settings.tabSocial",
   "meta.siteTitle", "meta.shopTitle", "meta.cartTitle", "meta.checkoutTitle", "meta.trackTitle", "meta.contactTitle", "meta.notFoundTitle",
   "nav.home", "nav.shop", "nav.track", "nav.contact",
   "header.clearSearch", "header.searchLabel", "header.openMenu", "header.closeDrawer", "header.closeMenu", "header.homeLabel", "header.menuTitle", "header.shopByCategory", "header.chatWithSupport",

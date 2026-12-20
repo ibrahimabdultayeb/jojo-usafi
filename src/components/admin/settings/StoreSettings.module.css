@@ -1,0 +1,130 @@
+/*
+ * Store Settings (ADMIN-UI W3) from docs/design/admin-mockups/settings.html.
+ * Colours only through tokens (--admin-*), so a new theme applies by swapping them.
+ * The form column opts into the 880 px tier with data-admin-width="form".
+ */
+.page {
+  container-type: inline-size;
+  --header: var(--admin-header-height, 68px);
+  --field: 44px;
+  --nav: 196px;
+  min-width: 0;
+  color: var(--admin-ink);
+}
+@media (max-width: 819.98px) { .page { --field: 48px; } }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.head { grid-column: 1 / -1; width: 100%; max-width: var(--admin-width-form); margin: 0 auto 24px; }
+
+/* Progress toward opening, in the header's action slot. */
+.progress { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; font-size: 13px; line-height: 1.4; color: var(--admin-muted); }
+.progress b { color: var(--admin-ink); font-weight: 650; }
+.bar { display: block; width: 100%; height: 6px; overflow: hidden; border-radius: 99px; background: var(--admin-raised); box-shadow: inset 0 0 0 1px var(--admin-line); }
+.bar > i { display: block; height: 100%; width: var(--done); border-radius: inherit; background: var(--admin-warn); transition: width var(--admin-dur-slow, 300ms) var(--admin-ease-out, ease); }
+.progress[data-ready] .bar > i { background: var(--admin-good); }
+.next { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: var(--admin-blue); font-weight: 650; border-radius: 8px; }
+.next:hover { text-decoration: underline; text-underline-offset: 3px; }
+.next svg { width: 16px; height: 16px; }
+
+/* Section list with scroll-spy (wide), segment tabs (narrow). */
+.sectionNav { display: none; }
+.navTitle { margin: 0; padding: 0 12px 8px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--admin-secondary); }
+.sectionNav a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 9px; color: var(--admin-secondary); font-weight: 600; line-height: 1.3; transition: background-color var(--admin-dur-quick, 120ms), color var(--admin-dur-quick, 120ms), box-shadow var(--admin-dur-quick, 120ms); }
+.sectionNav a:hover { background: var(--admin-hover); color: var(--admin-ink); }
+.sectionNav a[aria-current] { background: var(--admin-raised); color: var(--admin-ink); box-shadow: inset 2px 0 var(--admin-blue); }
+.needed { flex: none; font-size: 12px; font-weight: 700; color: var(--admin-warn); white-space: nowrap; }
+.done { flex: none; display: inline-grid; color: var(--admin-good); }
+.done svg { width: 16px; height: 16px; }
+
+.segment { position: sticky; top: var(--header); z-index: 12; margin: 0 0 18px; padding: 8px 0; background: var(--admin-page); }
+.segment :global(.rubber-segment) { display: flex; width: 100%; }
+.segment :global(.rubber-segment__item) { flex: 1 1 0; justify-content: center; min-width: 0; }
+
+@container (min-width: 1000px) {
+  .layout { grid-template-columns: var(--nav) minmax(0, var(--admin-width-form)); column-gap: 40px; justify-content: center; }
+  .head { max-width: none; }
+  .sectionNav { position: sticky; top: calc(var(--header) + 24px); align-self: start; display: flex; flex-direction: column; gap: 2px; }
+  .segment { display: none; }
+}
+
+/* Sections */
+.form { min-width: 0; }
+.form[aria-busy="true"] .card { opacity: .92; }
+.card { scroll-margin-top: calc(var(--header) + 76px); min-width: 0; padding: 20px; border: 1px solid var(--admin-line); border-radius: var(--admin-radius); background: var(--admin-surface); }
+@container (min-width: 1000px) { .card { scroll-margin-top: calc(var(--header) + 20px); } }
+.card + .card { margin-top: var(--admin-gap); }
+.card h2 { margin: 0; font-family: var(--font-display), sans-serif; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.lead { margin: 4px 0 6px; color: var(--admin-muted); line-height: 1.5; }
+.readOnly { margin: 0 0 var(--admin-gap); padding: 12px 14px; border-radius: 10px; background: var(--admin-raised); color: var(--admin-secondary); font-size: 14px; }
+
+.field { display: grid; gap: 6px; min-width: 0; padding: 16px 0; border-top: 1px solid var(--admin-line); }
+.lead + .field { border-top: 0; }
+.label { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-weight: 650; line-height: 1.35; }
+.hint { margin: 0; font-size: 13px; line-height: 1.45; color: var(--admin-muted); }
+.error { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--admin-bad); }
+
+.tag { display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; border-radius: 6px; background: var(--admin-warn-bg); color: var(--admin-warn); font-size: 12px; font-weight: 700; line-height: 22px; }
+.tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.changed { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--admin-blue); }
+.changed::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+.input { width: 100%; min-width: 0; min-height: var(--field); padding: 0 14px; border: 1px solid var(--admin-edge); border-radius: var(--admin-control-radius); background: var(--admin-page); color: var(--admin-ink); font: inherit; transition: border-color var(--admin-dur-quick, 120ms), box-shadow var(--admin-dur-quick, 120ms), background-color var(--admin-dur-quick, 120ms); }
+.input::placeholder { color: var(--admin-subtle); }
+.input:hover:not(:disabled) { border-color: color-mix(in srgb, var(--admin-ink) 30%, transparent); }
+.input:focus { outline: none; border-color: var(--admin-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--admin-blue) 22%, transparent); }
+.input:disabled { opacity: .6; cursor: not-allowed; }
+.input[data-changed] { border-color: color-mix(in srgb, var(--admin-blue) 55%, var(--admin-edge)); background: color-mix(in srgb, var(--admin-selected) 35%, var(--admin-page)); }
+.input[aria-invalid="true"] { border-color: var(--admin-bad); }
+.input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--admin-bad) 22%, transparent); }
+.short { max-width: 280px; }
+.medium { max-width: 440px; }
+
+.minutes { display: grid; grid-template-columns: repeat(2, minmax(0, 240px)); gap: 16px 24px; }
+.minutes .field { padding: 0; border: 0; align-content: start; }
+.unit { position: relative; max-width: 180px; }
+.unit .input { padding-right: 56px; font-variant-numeric: tabular-nums; }
+.unit > span { position: absolute; right: 14px; top: calc(var(--field) / 2); translate: 0 -50%; color: var(--admin-muted); pointer-events: none; }
+.note { display: flex; align-items: flex-start; gap: 10px; margin: 4px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--admin-raised); font-size: 13px; line-height: 1.45; color: var(--admin-secondary); }
+.note svg { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--admin-muted); }
+
+.socials { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 10px 16px; }
+.socials .label { min-height: var(--field); }
+.socials .error { grid-column: 2; }
+
+/* The existing logo uploader keeps its own look; give it the page's spacing. */
+.logo { min-width: 0; }
+
+/* The one Save bar. It stays beside the fields and above the phone dock. */
+.saveBar { position: sticky; bottom: 16px; z-index: 10; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-top: var(--admin-gap); padding: 10px 10px 10px 18px; border: 1px solid var(--admin-edge); border-radius: 14px; background: color-mix(in srgb, var(--admin-raised) 94%, transparent); box-shadow: 0 16px 36px color-mix(in srgb, var(--admin-page) 75%, transparent); backdrop-filter: blur(10px); animation: rise var(--admin-dur-base, 200ms) var(--admin-ease-out, ease) both; }
+.saveBar[data-failed] { border-color: color-mix(in srgb, var(--admin-bad) 60%, var(--admin-edge)); }
+.dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--admin-blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--admin-blue) 14%, transparent); }
+.saveBar[data-failed] .dot { background: var(--admin-bad); box-shadow: 0 0 0 4px color-mix(in srgb, var(--admin-bad) 14%, transparent); }
+.summary { flex: 1 1 16rem; min-width: 0; margin: 0; font-weight: 650; line-height: 1.4; }
+.summary span { display: block; font-size: 13px; font-weight: 500; color: var(--admin-muted); overflow-wrap: anywhere; }
+.summary .problem { color: var(--admin-bad); font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.actions > * { min-height: var(--field); }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .saveBar { animation: none; } }
+
+@media (max-width: 819.98px) {
+  .segment { margin: 0 -18px 16px; padding: 8px 18px; border-bottom: 1px solid var(--admin-line); }
+  .card { padding: 16px; }
+  .short, .medium { max-width: none; }
+  .minutes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .unit { max-width: none; }
+  .socials { grid-template-columns: minmax(0, 1fr); gap: 4px 0; }
+  .socials .label { min-height: 0; margin-top: 8px; }
+  .socials .error { grid-column: 1; }
+  .saveBar { bottom: calc(80px + env(safe-area-inset-bottom)); padding: 10px 10px 10px 14px; }
+  .actions { width: 100%; }
+  .actions > * { flex: 1 1 0; }
+}
+
+/* Leave without saving? */
+.dialog { width: min(440px, calc(100vw - 32px)); padding: 20px; border: 1px solid var(--admin-edge); border-radius: 16px; background: var(--admin-surface); color: var(--admin-ink); box-shadow: 0 24px 48px color-mix(in srgb, var(--admin-page) 80%, transparent); }
+.dialog::backdrop { background: color-mix(in srgb, var(--admin-page) 72%, transparent); backdrop-filter: blur(2px); }
+.dialog h2 { margin: 0; font-family: var(--font-display), sans-serif; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.dialog p { margin: 8px 0 0; color: var(--admin-secondary); line-height: 1.5; }
+.dialogActions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+@media (max-width: 479.98px) { .dialogActions > * { flex: 1 1 100%; } }
