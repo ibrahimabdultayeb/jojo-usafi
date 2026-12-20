@@ -1,0 +1,64 @@
+/*
+ * G2 settings motion (Store Settings, Delivery Zones, Catalogue Sync, Website, More hub).
+ * Calm and quick: transform and opacity only, timings from admin-motion.css.
+ * Nothing here applies to a settled screen — every rule is a one-off animation,
+ * a hover/press state or a state that only exists while something is happening.
+ */
+
+/* A value or badge that just changed fades in over the old position. */
+.g2-fade { animation: g2-fade var(--admin-dur-base, 200ms) var(--admin-ease-out, ease-out); }
+@keyframes g2-fade { from { opacity: 0; } }
+
+/* Logo preview: the new picture fades in while the old one fades out on top of the same spot. */
+.g2-logo-in { animation: g2-fade var(--admin-dur-base, 200ms) var(--admin-ease-out, ease-out); }
+.g2-logo-out {
+  position: absolute; inset: 0; margin: auto; pointer-events: none;
+  animation: g2-fade-out var(--admin-dur-exit, 160ms) var(--admin-ease-in, ease-in) forwards;
+}
+@keyframes g2-fade-out { to { opacity: 0; } }
+.g2-logo-busy img { opacity: .55; transition: opacity var(--admin-dur-quick, 120ms) var(--admin-ease-out, ease-out); }
+
+/* Indeterminate progress: a short bar sliding along a track. Less motion: a gentle pulse. */
+.g2-progress {
+  position: relative; height: 3px; overflow: hidden; border-radius: 3px;
+  background: var(--admin-line, rgb(255 255 255 / .12));
+}
+.g2-progress::before {
+  content: ""; position: absolute; inset: 0; width: 40%; border-radius: inherit;
+  background: var(--admin-blue, #3b82f6);
+  animation: g2-indeterminate 1100ms var(--admin-ease-inout, ease-in-out) infinite;
+}
+.g2-progress-edge { position: absolute; inset: auto 0 0; border-radius: 0; }
+@keyframes g2-indeterminate { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@keyframes g2-pulse { 50% { opacity: .35; } }
+
+/* Brief highlight on a field or row that changed without the user typing in it. */
+[data-g2-flash], .g2-flash-row { position: relative; isolation: isolate; }
+[data-g2-flash]::after, .g2-flash-row::after {
+  content: ""; position: absolute; inset: -6px; z-index: -1; pointer-events: none;
+  border-radius: 14px; background: var(--admin-selected, rgb(59 130 246 / .18)); opacity: 0;
+  animation: g2-flash var(--admin-dur-done, 600ms) var(--admin-ease-out, ease-out);
+}
+@keyframes g2-flash { 25% { opacity: 1; } }
+
+/* Website: Preview links fade between usable and "saving first" instead of snapping. */
+.g2-preview { transition: opacity var(--admin-dur-quick, 120ms) var(--admin-ease-out, ease-out); }
+
+/* More hub: quick hover and press on the tiles. */
+.g2-tile { transition: background-color var(--admin-dur-quick, 120ms) var(--admin-ease-out, ease-out), scale var(--admin-dur-quick, 120ms) var(--admin-ease-out, ease-out); }
+.g2-tile:active { scale: .99; }
+
+/* Catalogue Sync: the English / Kiswahili highlight glides instead of popping. */
+.g2-glide-group { position: relative; isolation: isolate; }
+.g2-glide-group > .admin-glide { z-index: -1; border-radius: 10px; }
+/* The pill paints the pressed background, so the button itself goes clear while the pill is placed. */
+.g2-glide-group:has(> .admin-glide[style]:not([hidden])) > button[aria-pressed=true] { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Fades only: keep the state cues, drop travel and scale. The shared tokens shrink
+     base/exit to 1ms here, so fades use the quick token, which stays at 120ms. */
+  .g2-fade, .g2-logo-in { animation-duration: var(--admin-dur-quick, 120ms); }
+  .g2-logo-out { animation-duration: var(--admin-dur-quick, 120ms); }
+  .g2-progress::before { width: 100%; animation: g2-pulse 1400ms ease-in-out infinite; }
+  .g2-tile:active { scale: none; }
+}

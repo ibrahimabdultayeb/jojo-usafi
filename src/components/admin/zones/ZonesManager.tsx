@@ -1,8 +1,12 @@
 "use client";
 
-import { AdminState, AdminNotice } from "../AdminState";
+import { AdminState } from "../AdminState";
+import { useAdminToast } from "../motion/Toast";
+import { NoticeSlot, useFlash, useG2Copy } from "../settings/motion-parts";
+import { Appear } from "../motion/Appear";
+import { Collapse } from "../motion/Collapse";
 import { AnimatedList } from "@/components/ui/AnimatedList";
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Card, Field, SaveState, Sheet, Toggle, inputClass, useSheetPresence } from "@/components/admin/ui";
 import { parseMoneyInput } from "@/lib/domain/money";
@@ -49,6 +53,20 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
   const inFlight = useRef(false);
   const [save, setSave] = useState<"idle" | "saving" | "saved" | "failed">("idle");
   const [problem, setProblem] = useState<string | null>(null);
+  const { toast } = useAdminToast();
+  const copy = useG2Copy();
+  const [flashed, flash] = useFlash();
+  // The saved row glows once the refreshed list arrives (a new zone only has an id by then).
+  const glowNext = useRef<{ id: string | null; name: string; known: Set<string> } | null>(null);
+  useEffect(() => {
+    const target = glowNext.current;
+    if (!target) return;
+    const row = target.id ? zones.find(z => z.id === target.id)
+      : zones.find(z => !target.known.has(z.id) && z.name === target.name.trim());
+    if (!row) return;
+    glowNext.current = null;
+    flash([row.id]);
+  }, [zones, flash]);
 
   const mayEdit = can(role, "delivery.manage");
 
@@ -84,6 +102,8 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
       if (result.ok) {
         setSave("saved");
         setEditorOpen(false);
+        toast({ message: activating ? copy.zoneActivated : copy.zoneSaved });
+        glowNext.current = { id: draft.id, name: draft.name, known: new Set(zones.map(z => z.id)) };
         router.refresh();
         window.setTimeout(() => setSave("idle"), 3000);
       } else {
@@ -116,27 +136,28 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
         )}
       </div>
 
-      {problem && !editorOpen && (
-        <div className="mb-3"><AdminNotice>{problem}</AdminNotice></div>
-      )}
+      <NoticeSlot message={!editorOpen ? problem : null} gap="pb-3"/>
 
       {!zones.length && <AdminState icon="mapPin" title="No delivery zones yet" body="Add the areas you deliver to and set a delivery fee for each one." action={mayEdit ? <Button onClick={() => edit(newZone())}>Add a zone</Button> : undefined}/>}
-      <AnimatedList as="ul" className="grid gap-2.5">
-        {zones.map((zone, index) => (
-          <li key={zone.id}>
-            <Card className={`p-4 ${zone.active ? "" : "opacity-80"}`}>
+      {/* Keyed rows: new zones enter, removed ones fold away, a changed position glides. */}
+      <AnimatedList as="ul" className="grid gap-2.5" items={zones} getKey={zone => zone.id} exit reorder
+        rowClassName={zone => flashed.has(zone.id) ? "g2-flash-row" : ""}>
+        {(zone, index) => (
+            <Card className={`p-4 transition-opacity ${zone.active ? "" : "opacity-80"}`}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="font-display text-base font-bold text-slate-900">
                     {zone.name || "Untitled zone"}
                   </p>
                   <p className="mt-1 flex flex-wrap items-center gap-1.5">
+                    {/* Keyed by state so a change cross-fades instead of swapping. */}
                     {zone.freeDelivery ? (
-                      <Badge tone="good">Free delivery</Badge>
+                      <Badge key="free" className="g2-fade" tone="good">Free delivery</Badge>
                     ) : (
-                      <Badge tone="neutral">{formatTsh(zone.feeTzs)}</Badge>
+                      <Badge key={"fee" + zone.feeTzs} className="g2-fade" tone="neutral">{formatTsh(zone.feeTzs)}</Badge>
                     )}
-                    {zone.active ? <Badge tone="info">Active</Badge> : <Badge tone="warn">Switched off</Badge>}
+                    {zone.active ? <Badge key="on" className="g2-fade" tone="info">Active</Badge>
+                      : <Badge key="off" className="g2-fade" tone="warn">Switched off</Badge>}
                     {/* Placeholder areas are marked, never quietly passed off as real. */}
                     {zone.isDevelopmentFixture && <Badge tone="warn">Example area — replace</Badge>}
                     <span className="text-xs font-medium text-slate-400">Shows {index + 1}
@@ -158,8 +179,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
                 )}
               </div>
             </Card>
-          </li>
-        ))}
+        )}
       </AnimatedList>
 
       <p className="mt-4 flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
@@ -176,13 +196,14 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
             <p>Customers will be able to choose this area at checkout with the delivery fee shown above.</p>
             <div className="grid gap-2 sm:grid-cols-2">
               <Button variant="secondary" disabled={pending} onClick={() => setEditorOpen(false)}>Keep inactive</Button>
-              <Button variant="accent" busy={pending} disabled={pending} onClick={() => upsert({ ...editing, active: true })}>Activate</Button>
+              <Button variant="accent" busy={pending} disabled={pending} state={save === "failed" ? "failed" : "idle"}
+                onClick={() => upsert({ ...editing, active: true })}>Activate</Button>
             </div>
           </div>
         </Sheet>
       )}
       {editorPresent && editing && !activating && (
-        <ZoneEditor key={editing.id ?? "new"} open={editorOpen} zone={editing} pending={pending} problem={problem} onCancel={() => setEditorOpen(false)} onSave={upsert} />
+        <ZoneEditor key={editing.id ?? "new"} open={editorOpen} zone={editing} pending={pending} failed={save === "failed"} problem={problem} onCancel={() => setEditorOpen(false)} onSave={upsert} />
       )}
     </>
   );
@@ -192,6 +213,7 @@ function ZoneEditor({
   open,
   zone,
   pending,
+  failed,
   problem,
   onCancel,
   onSave,
@@ -199,6 +221,7 @@ function ZoneEditor({
   open: boolean;
   zone: ZoneDraft;
   pending: boolean;
+  failed: boolean;
   problem: string | null;
   onCancel: () => void;
   onSave: (zone: ZoneDraft) => void;
@@ -211,6 +234,9 @@ function ZoneEditor({
   const invalidFee = !draft.freeDelivery && !fee.ok;
   const fieldProblem = invalidFee && !fee.ok ? fee.reason : !priorityValid ? "List position must be a whole number, starting at 0." : null;
   const isNew = zone.id === null;
+  // Keep the last message while the slot closes.
+  const [shownProblem, setShownProblem] = useState(fieldProblem);
+  if (fieldProblem && fieldProblem !== shownProblem) setShownProblem(fieldProblem);
 
   return (
     <Sheet open={open} busy={pending} error={problem} onClose={onCancel} title={isNew ? "Add a delivery zone" : `Edit ${zone.name}`}>
@@ -284,13 +310,18 @@ function ZoneEditor({
           />
         </Field>
 
-        {fieldProblem && <p role="alert" className="text-sm font-semibold text-rose-700">{fieldProblem}</p>}
+        {/* Opens its own space and rises in, instead of pushing the buttons down in one jump. */}
+        <Collapse open={!!fieldProblem} className="my-0">
+          <Appear show={!!fieldProblem} from="top">
+            <p role="alert" className="pb-4 text-sm font-semibold text-rose-700">{shownProblem}</p>
+          </Appear>
+        </Collapse>
 
         <div className="grid gap-2 sm:grid-cols-2">
           <Button variant="secondary" disabled={pending} onClick={onCancel} full>
             Cancel
           </Button>
-          <Button busy={pending}
+          <Button busy={pending} state={failed ? "failed" : "idle"}
             variant="accent"
             onClick={() => { if (!fieldProblem) onSave({ ...draft, feeTzs: draft.freeDelivery ? 0 : fee.ok ? fee.value : 0, sortPriority: Number(priorityInput) }); }}
             disabled={draft.name.trim().length < 2 || !!fieldProblem || pending}

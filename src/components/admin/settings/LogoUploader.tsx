@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { AdminNotice } from "../AdminState";
+import { useAdminToast } from "../motion/Toast";
+import { NoticeSlot, Progress, useG2Copy } from "./motion-parts";
 import { Button } from "@/components/admin/ui";
 import { LOGO_MAX_BYTES } from "@/lib/admin/logo-limits";
 import { removeLogoAction, uploadLogoAction } from "@/lib/admin/logo-actions";
@@ -31,7 +32,17 @@ export function LogoUploader({
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
-  const [done, setDone] = useState<string | null>(null);
+  const { toast } = useAdminToast();
+  const copy = useG2Copy();
+  // The Save / Remove button leaves once its work is done; focus and the ✓ land on the chooser.
+  const chooser = useRef<HTMLButtonElement>(null);
+  const [chooserState, setChooserState] = useState<"idle" | "done">("idle");
+  const refocus = useRef(false);
+  useEffect(() => {
+    if (pending || !refocus.current) return;
+    refocus.current = false;
+    chooser.current?.focus({ preventScroll: true });
+  }, [pending]);
 
   useEffect(() => {
     if (!file) { setPreview(null); return; }
@@ -40,8 +51,14 @@ export function LogoUploader({
     return () => URL.revokeObjectURL(url);
   }, [file]);
 
+  function succeed(message: string) {
+    toast({ message });
+    setChooserState("done");
+    refocus.current = true;
+  }
+
   function choose(next: File | null) {
-    setDone(null);
+    setChooserState("idle");
     setProblem(null);
     if (!next) { setFile(null); return; }
     if (next.type !== "image/png" && next.type !== "image/webp") {
@@ -72,12 +89,13 @@ export function LogoUploader({
       setFile(null);
       if (input.current) input.current.value = "";
       if (result.updatedAt) onVersion(result.updatedAt);
-      setDone(result.message);
+      succeed(result.message);
       router.refresh();
     });
   }
 
   function remove() {
+    setChooserState("idle");
     startTransition(async () => {
       let result;
       try { result = await removeLogoAction(); } catch {
@@ -87,12 +105,15 @@ export function LogoUploader({
       if (!result.ok) { setProblem(result.message); return; }
       setCurrent(null);
       if (result.updatedAt) onVersion(result.updatedAt);
-      setDone(result.message);
+      succeed(result.message);
       router.refresh();
     });
   }
 
   const shown = preview ?? current;
+  // Cross-fade: the picture being replaced stays on top just long enough to fade out.
+  const [trail, setTrail] = useState<{ from: string | null; to: string | null }>({ from: null, to: shown });
+  if (trail.to !== shown) setTrail({ from: trail.to, to: shown });
 
   return (
     <div className="rounded-xl bg-slate-50 p-3" data-logo-uploader>
@@ -105,13 +126,22 @@ export function LogoUploader({
 
       <div className="mt-3 flex flex-wrap items-center gap-4">
         <div
-          className="flex h-20 w-44 items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-300 bg-white"
+          className={`relative flex h-20 w-44 items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-300 bg-white ${pending ? "g2-logo-busy" : ""}`}
           aria-label={shown ? "Logo preview" : "No logo yet"}
+          aria-busy={pending || undefined}
         >
-          {shown
-            // eslint-disable-next-line @next/next/no-img-element
-            ? <img src={shown} alt="Logo preview" className="max-h-16 max-w-40 object-contain" />
-            : <span className="px-2 text-center text-xs font-medium text-slate-400">No logo yet</span>}
+          {[trail.from, shown].map((src, index) => {
+            const leaving = index === 0;
+            if (leaving && !src) return null;
+            return src
+              // Same key before and after, so the leaving picture keeps its loaded element.
+              // eslint-disable-next-line @next/next/no-img-element
+              ? <img key={src} src={src} alt={leaving ? "" : "Logo preview"} aria-hidden={leaving || undefined}
+                  className={`max-h-16 max-w-40 object-contain ${leaving ? "g2-logo-out" : "g2-logo-in"}`}
+                  onAnimationEnd={leaving ? () => setTrail(t => ({ ...t, from: null })) : undefined} />
+              : <span key="empty" className="g2-fade px-2 text-center text-xs font-medium text-slate-400">No logo yet</span>;
+          })}
+          {pending && <Progress edge label={copy.uploading}/>}
         </div>
 
         {mayEdit ? (
@@ -126,7 +156,7 @@ export function LogoUploader({
               id="shop-logo-file"
               aria-label="Choose a logo picture"
             />
-            <Button variant="secondary" disabled={pending} onClick={() => input.current?.click()}>
+            <Button ref={chooser} variant="secondary" disabled={pending} state={chooserState} onClick={() => input.current?.click()}>
               {current ? "Replace logo" : "Choose a logo"}
             </Button>
             {file && <Button variant="accent" busy={pending} onClick={upload}>Save logo</Button>}
@@ -141,8 +171,7 @@ export function LogoUploader({
       <p className="mt-2 text-xs font-medium text-slate-500">
         PNG or WebP, up to 1MB, at least 64 pixels. A transparent background looks best on both the light header and dark footer.
       </p>
-      {problem && <div className="mt-2"><AdminNotice>{problem}</AdminNotice></div>}
-      {done && <p role="status" className="mt-2 text-xs font-semibold text-lime-700">{done}</p>}
+      <NoticeSlot message={problem} gap="pt-2"/>
     </div>
   );
 }

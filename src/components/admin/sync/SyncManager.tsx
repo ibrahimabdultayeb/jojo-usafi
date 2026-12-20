@@ -6,6 +6,10 @@ import { useRouter } from "next/navigation";
 import { Badge, Button, Card, PrimaryAction, SectionTitle, StatTile } from "@/components/admin/ui";
 import { Spinner } from "@/components/ui/Spinner";
 import { AdminNotice } from "../AdminState";
+import { Collapse } from "../motion/Collapse";
+import { CountTo } from "../motion/CountTo";
+import { useAdminToast } from "../motion/Toast";
+import { G2_COPY, Progress } from "../settings/motion-parts";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { Icon } from "@/components/ui/Icon";
 import { whenExactly } from "@/lib/admin/format";
@@ -47,6 +51,11 @@ export function SyncManager({
 
   const lastCheckWhen = useShortWhen(overview.lastCheck?.at);
   const maySync = can(role, "catalogue.sync");
+  const { toast } = useAdminToast();
+  const copy = G2_COPY[sw ? "sw" : "en"];
+  // The result card keeps its last content while it folds away for the next run.
+  const [shownResult, setShownResult] = useState(result);
+  if (result && result !== shownResult) setShownResult(result);
 
   function run(operation: () => Promise<SyncActionResult>, key: string) {
     if (inFlight.current) return;
@@ -58,6 +67,8 @@ export function SyncManager({
       try { outcome = await operation(); } catch { outcome = {ok:false,headline:"Could not complete the request. Check your connection and try again.",detail:[]}; }
       inFlight.current = false;
       setResult(outcome);
+      // Same sentence as the result card, so the outcome is announced even if the card is offscreen.
+      toast({ message: outcome.headline, error: !outcome.ok, retry: outcome.ok ? undefined : () => run(operation, key) });
       router.refresh();
     });
   }
@@ -91,11 +102,11 @@ export function SyncManager({
       {/* The figures */}
       <SectionTitle>Where things stand</SectionTitle>
       <div className="mb-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        <StatTile label="Products" value={String(overview.productCount)} sub="In Jojo Usafi" />
+        <CountTile label="Products" value={overview.productCount} sub="In Jojo Usafi" />
         <StatTile label="Last sync" value={lastRunWhen}
           sub={overview.lastRun ? outcomeWord(overview.lastRun.status) : "Not run yet"} />
-        <StatTile label="Need a decision" value={String(overview.openConflicts)} sub="Sheet and shop disagree" />
-        <StatTile label="Sync issues" value={String(overview.recentIssues)} sub="Rows to fix" />
+        <CountTile label="Need a decision" value={overview.openConflicts} sub="Sheet and shop disagree" />
+        <CountTile label="Sync issues" value={overview.recentIssues} sub="Rows to fix" />
       </div>
 
       <Card className="mb-5 p-4">
@@ -131,22 +142,32 @@ export function SyncManager({
         </Card>
       )}
 
+      {/* While a sync runs: an honest "working" bar (the sheet gives no percentage). */}
+      {maySync && <Collapse open={pending} className="my-0">
+        <div className="pb-5" role="status">
+          <p className="mb-2 text-xs font-semibold text-slate-500">
+            {workingKey === "sync" ? copy.syncing : workingKey === "check" ? copy.checking : copy.resolving}
+          </p>
+          {pending && <Progress label={workingKey === "sync" ? copy.syncing : workingKey === "check" ? copy.checking : copy.resolving}/>}
+        </div>
+      </Collapse>}
+
       {maySync && <SyncResults key={workingKey + String(pending)} result={result} sw={sw} setSw={setSw}/>}
 
-      {result && (
-        <div className="mb-5"><AdminNotice tone={result.ok ? "success" : "error"}>
+      <Collapse open={!!result} className="my-0">
+        {shownResult && <div className="pb-5"><AdminNotice tone={shownResult.ok ? "success" : "error"}>
           <p className="font-bold">
-            {result.headline}
+            {shownResult.headline}
           </p>
-          {result.detail.length > 0 && (
+          {shownResult.detail.length > 0 && (
             <AnimatedList as="ul" className="mt-2 space-y-1">
-              {result.detail.map((line) => (
+              {shownResult.detail.map((line) => (
                 <li key={line}>{line}</li>
               ))}
             </AnimatedList>
           )}
-        </AdminNotice></div>
-      )}
+        </AdminNotice></div>}
+      </Collapse>
 
       {/* Conflicts */}
       {conflicts.length > 0 && (
@@ -156,9 +177,9 @@ export function SyncManager({
             The Google Sheet and Jojo Usafi were both changed, so neither was applied. Choose which
             one is right.
           </p>
-          <AnimatedList as="ul" className="mb-5 grid gap-2.5">
-            {conflicts.map((conflict) => (
-              <li key={conflict.id}>
+          {/* A resolved conflict folds away; the rest slide up. */}
+          <AnimatedList as="ul" className="mb-5 grid gap-2.5" items={conflicts} getKey={conflict => conflict.id} exit reorder>
+            {(conflict) => (
                 <Card className="p-4">
                   <p className="font-display text-base font-bold text-slate-900">
                     {conflict.productName}
@@ -188,8 +209,7 @@ export function SyncManager({
                     Noticed {whenExactly(conflict.detectedAt)}
                   </p>
                 </Card>
-              </li>
-            ))}
+            )}
           </AnimatedList>
         </>
       )}
@@ -200,6 +220,21 @@ export function SyncManager({
         counts and orders, and the sheet is shown the current figure rather than asked for one.
       </p>
     </>
+  );
+}
+
+/**
+ * StatTile's exact markup with a counting number, so a changed figure tweens
+ * (CountTo) and a settled tile looks the same as before. Plain `String` keeps
+ * the old digits (no thousands separator).
+ */
+function CountTile({ label, value, sub }: { label: string; value: number; sub: string }) {
+  return (
+    <Card className="p-4">
+      <p className="text-xs font-bold tracking-wide text-slate-500 uppercase">{label}</p>
+      <p className="mt-1 font-display text-xl font-black text-slate-900 tabular-nums sm:text-2xl"><CountTo value={value} format={String}/></p>
+      <p className="mt-0.5 text-xs font-medium text-slate-500">{sub}</p>
+    </Card>
   );
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useAdminToast } from "../motion/Toast";
-import { AdminNotice } from "../AdminState";
+import { NoticeSlot } from "./motion-parts";
 import { useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
 import { parseReservationMinutes } from "@/lib/admin/reservation-input";
 import { useRouter } from "next/navigation";
@@ -127,9 +127,7 @@ export function ShopSettingsEditor({
         </Card>
       )}
 
-      {!savingLinks && problem && (
-        <div className="mb-4"><AdminNotice>{problem}</AdminNotice></div>
-      )}
+      <NoticeSlot message={!savingLinks ? problem : null} gap="pb-4"/>
 
       <SectionTitle action={<SaveState state={savingLinks ? "idle" : save} />}>How customers reach you</SectionTitle>
       <Card className="mb-5 space-y-4 p-4">
@@ -255,7 +253,7 @@ export function ShopSettingsEditor({
                 setDraft({ ...draft, socials: { ...draft.socials, [name]: e.target.value } });
               }} />
           </Field>)}
-          {savingLinks && problem && <AdminNotice>{problem}</AdminNotice>}
+          <NoticeSlot message={savingLinks ? problem : null} gap="pb-4"/>
           <Button ref={socialButton} variant="link" disabled={pending} busy={savingLinks && save === "saving"}
             state={!savingLinks ? "idle" : save === "saved" ? "done" : save === "failed" ? "failed" : "idle"}
             onClick={() => submit(true)}>Save social links</Button>

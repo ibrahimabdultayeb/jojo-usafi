@@ -1,8 +1,8 @@
 import { SubmitButton } from "@/components/ui/SubmitButton";
-import Link from "@/components/ui/LoadingLink";
 import { AdminPage } from "@/components/admin/AdminShell";
-import { Badge, Card } from "@/components/admin/ui";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { Card } from "@/components/admin/ui";
+import type { IconName } from "@/components/ui/Icon";
+import { MoreTiles } from "./MoreTiles";
 import { can, ROLE_LABELS, type Capability, type Role } from "@/lib/admin/permissions";
 import { currentStaff } from "@/lib/admin/authorize";
 import { signOutAction } from "../sign-in/actions";
@@ -109,27 +109,8 @@ export default async function AdminMorePage() {
         </Card>
       )}
 
-      <Card className={`mb-5 divide-y divide-slate-100 ${allowed.length === 0 ? "hidden" : ""}`}>
-        {allowed.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="flex min-h-16 items-center gap-3 p-4 transition-colors hover:bg-slate-50"
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-              <Icon name={item.icon} className="h-5 w-5" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-bold text-slate-900">{item.label}</span>
-                {item.soon && <Badge tone="neutral">Coming soon</Badge>}
-              </span>
-              <span className="block text-xs font-medium text-slate-500">{item.hint}</span>
-            </span>
-            <Icon name="chevronRight" className="h-4 w-4 shrink-0 text-slate-300" />
-          </Link>
-        ))}
-      </Card>
+      <MoreTiles hidden={allowed.length === 0}
+        items={allowed.map(({ href, label, hint, icon, soon }) => ({ href, label, hint, icon, soon }))}/>
 
       <Card className="p-4">
         <p className="text-sm font-bold text-slate-900">
