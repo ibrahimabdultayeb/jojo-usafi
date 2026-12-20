@@ -11,8 +11,8 @@
  *  - AuthSubmit: busy → done / failed on the existing button; same size, focus kept.
  *  - MessageSlot / AuthSubtitle: an error takes the place of text that is already there
  *    (help, hint or subtitle), so the form below it never moves.
- *  - AuthStack: cross-fades between states (form → "check your email", checking → form…),
- *    keeps the height it has had, and glides the card (transform only) if it must grow.
+ *  - AuthStack: cross-fades between states (form → "check your email", checking → form…)
+ *    and glides its height, so the card re-centres smoothly and settles at its usual size.
  */
 
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
@@ -23,7 +23,6 @@ import { PendingContent } from "@/components/ui/Loader";
 import { FeedbackContext } from "@/components/admin/motion/copy";
 import { ADMIN_DURATION_MS, ADMIN_EASE } from "@/components/admin/motion/tokens";
 
-const CARD = ".admin-auth-card, .admin-setup-panel";
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ------------------------------------------------------------ card entrance */
@@ -156,30 +155,70 @@ export function AuthSubtitle({ text }: { text: string }) {
 
 /* ------------------------------------------------------------ state swaps */
 
+const HEIGHT_GLIDE = "admin-auth-stack-height";
+
+/** The height on screen right now: mid-glide that is the glide's value, otherwise the last settled one. */
+function onScreenHeight(stack: HTMLElement, settled: number) {
+  const gliding = stack.getAnimations().some((animation) => animation.id === HEIGHT_GLIDE && animation.playState === "running");
+  return gliding ? stack.getBoundingClientRect().height : settled;
+}
+
+/** Glides the stack from `from` to the height its layers give it now. Returns that height. */
+function glideHeight(stack: HTMLElement, from: number) {
+  for (const animation of stack.getAnimations()) if (animation.id === HEIGHT_GLIDE) animation.cancel();
+  const to = stack.offsetHeight;
+  if (Math.abs(to - from) >= 1 && !reducedMotion()) {
+    // Clipped while it grows, so the arriving layer never spills over what sits below the stack.
+    const glide = stack.animate([{ height: `${from}px`, overflow: "clip" }, { height: `${to}px`, overflow: "clip" }], {
+      duration: ADMIN_DURATION_MS.slow, easing: `cubic-bezier(${ADMIN_EASE.out.join(",")})`,
+    });
+    glide.id = HEIGHT_GLIDE;
+    // Its own layer only while it glides. Dropping the layer when the last glide ends repaints the
+    // settled contents, so they are drawn exactly as before; without it the glide's final sub-pixel
+    // step could be left unpainted (measured: 1 px edges off in about a third of loads).
+    stack.style.willChange = "transform";
+    const release = () => {
+      if (!stack.getAnimations().some((animation) => animation.id === HEIGHT_GLIDE)) stack.style.willChange = "";
+    };
+    glide.addEventListener("finish", release);
+    glide.addEventListener("cancel", release);
+  }
+  return to;
+}
+
 /**
  * Stacks its children (Appear layers) in one cell so one state cross-fades into the next.
- * When `view` changes it keeps the height it has had (no collapse while the old layer
- * leaves) and, if the card had to move, glides it from where it was — transform only.
+ * While both layers are present the cell is as tall as the taller one; once the leaving layer
+ * has gone it takes the new layer's height. Each change of height glides (--admin-dur-slow),
+ * so the card re-centres smoothly and whatever sits below the stack moves with it, and the
+ * settled card is exactly the size it always was. Less motion: the height changes at once.
  */
 export function AuthStack({ view, children }: { view: string; children: ReactNode }) {
   const node = useRef<HTMLDivElement>(null);
-  const last = useRef<{ view: string; top: number } | null>(null);
+  const shown = useRef<{ view: string; height: number } | null>(null);
+
   useLayoutEffect(() => {
     const stack = node.current;
-    const card = stack?.closest<HTMLElement>(CARD);
-    if (!stack || !card) return;
-    const top = card.offsetTop;
-    const previous = last.current;
-    last.current = { view, top };
-    if (!previous || previous.view === view) return;
-    // Both layers are present now, so this is the taller of the two; never shrink below it.
-    stack.style.minHeight = `${Math.max(stack.offsetHeight, parseFloat(stack.style.minHeight) || 0)}px`;
-    const moved = previous.top - top;
-    if (Math.abs(moved) > 0.5 && !reducedMotion()) {
-      card.animate([{ transform: `translateY(${moved}px)` }, { transform: "translateY(0)" }], {
-        duration: ADMIN_DURATION_MS.slow, easing: `cubic-bezier(${ADMIN_EASE.out.join(",")})`, composite: "add",
-      });
+    if (!stack) return;
+    const previous = shown.current;
+    if (previous && previous.view !== view) {
+      shown.current = { view, height: glideHeight(stack, onScreenHeight(stack, previous.height)) };
+    } else if (!previous || !stack.getAnimations().some((animation) => animation.id === HEIGHT_GLIDE)) {
+      shown.current = { view, height: stack.offsetHeight };
     }
   });
+
+  // The leaving layer removes itself when its fade ends (Appear); the stack may then get shorter.
+  useEffect(() => {
+    const stack = node.current;
+    if (!stack) return;
+    const observer = new MutationObserver(() => {
+      const settled = shown.current;
+      if (settled) shown.current = { ...settled, height: glideHeight(stack, onScreenHeight(stack, settled.height)) };
+    });
+    observer.observe(stack, { childList: true });
+    return () => observer.disconnect();
+  }, []);
+
   return <div ref={node} className="admin-auth-stack">{children}</div>;
 }

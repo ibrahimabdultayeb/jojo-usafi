@@ -109,7 +109,7 @@
 .admin-auth-slot-help { margin-top: 24px; }
 .admin-auth-slot-help > .admin-auth-help { margin-top: 0; }
 
-/* Cross-fading states (Appear layers) share one cell; AuthStack keeps the height. */
+/* Cross-fading states (Appear layers) share one cell; AuthStack glides the cell's height. */
 .admin-auth-stack { display: grid; grid-template-columns: minmax(0, 1fr); }
 .admin-auth-stack > * { grid-area: 1 / 1; min-width: 0; }
 
