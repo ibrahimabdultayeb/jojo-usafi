@@ -111,7 +111,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
         <VariantProvider activeSku={product.sku}>
         <VariantScroll />
         <div data-pdp="area" className="grid gap-y-4 sm:grid-cols-2 sm:gap-x-8 lg:gap-x-14">
-          <div data-pdp="frame" className="relative aspect-square overflow-hidden rounded-[2rem] border border-slate-200 bg-white max-sm:max-h-[max(32svh,13rem)] max-sm:w-full sm:sticky sm:top-24 sm:max-h-[calc(100svh-7rem)] sm:self-start lg:relative lg:top-auto lg:aspect-auto lg:max-h-none lg:min-h-[26rem] lg:self-auto">
+          <div data-pdp="frame" className="relative aspect-square overflow-hidden rounded-[2rem] border border-slate-200 bg-white max-sm:w-full sm:sticky sm:top-24 sm:max-h-[calc(100svh-7rem)] sm:self-start lg:relative lg:top-auto lg:aspect-auto lg:max-h-none lg:min-h-[26rem] lg:self-auto">
             <ProductHeroPhoto image={product.image} className="max-sm:absolute max-sm:inset-0 max-sm:aspect-auto max-sm:h-full sm:absolute sm:inset-0 sm:aspect-auto sm:h-full" alt={altFor(product)} soldOutLabel={product.inStock ? undefined : t.product.soldOut} />
             <PhotoZoom image={product.image} alt={altFor(product)} />
           </div>
@@ -162,7 +162,7 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
               {t.product.promiseGenuine}
             </div>
 
-            <section className="mt-6 max-sm:mt-4 rounded-3xl border border-brand-200 bg-brand-50/60 p-5 max-sm:p-4 sm:p-6">
+            <section className="pdp-price mt-6 max-sm:mt-4 rounded-3xl border border-brand-200 bg-brand-50/60 p-5 max-sm:p-4 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-bold text-brand-800">{t.product.priceSize}</h2>
                 <span className={`rounded-full px-3 py-1 text-sm font-bold ${product.inStock

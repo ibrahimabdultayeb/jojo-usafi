@@ -15,7 +15,7 @@ let lastShown = false;
 const BAR_HEIGHT = 64;
 
 /**
- * Phone-only sticky Add bar for the product page (below 640 px). It claims the
+ * Phone-only sticky Add bar for the product page (portrait phones and short landscape). It claims the
  * shared bottom slot ("pdp-add") ONLY while it is on screen, i.e. while the inline
  * Add row has scrolled out of view, so the navigation dock steps aside and comes back
  * when the bar goes away. Price/total on the left, a 48 px pill on the right that
@@ -44,7 +44,7 @@ export function PdpAddBar({ target, price, packSize, quantity, count, inCart, so
 
   useEffect(() => {
     setMounted(true);
-    const media = window.matchMedia("(max-width: 639.98px)");
+    const media = window.matchMedia("(max-width: 639.98px), (max-width: 1023.98px) and (max-height: 500px) and (orientation: landscape)");
     const update = () => setPhone(media.matches);
     update();
     media.addEventListener("change", update);
@@ -55,7 +55,7 @@ export function PdpAddBar({ target, price, packSize, quantity, count, inCart, so
     const el = target.current;
     if (!el || !phone) return;
     // Off-screen also means "hidden under the header or under this bar".
-    const observer = new IntersectionObserver(([entry]) => setRowInView(entry.isIntersecting), { rootMargin: "-72px 0px -76px 0px" });
+    const observer = new IntersectionObserver(([entry]) => setRowInView(entry.intersectionRatio >= 0.99), { threshold: 0.99, rootMargin: "-72px 0px -76px 0px" });
     observer.observe(el);
     return () => observer.disconnect();
   }, [target, phone]);
@@ -78,7 +78,7 @@ export function PdpAddBar({ target, price, packSize, quantity, count, inCart, so
       data-visible={show}
       aria-hidden={!show}
       inert={!show}
-      className={`fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgb(15_23_42/0.10)] transition-transform duration-[260ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none sm:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
+      className={`fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgb(15_23_42/0.10)] sm:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
     >
       <div className="shell flex items-center gap-3" style={{ height: BAR_HEIGHT }}>
         <div className="min-w-0 flex-1 leading-tight" aria-live="polite">
