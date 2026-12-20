@@ -14,13 +14,33 @@ function display(field: string, value: Json | undefined, locale: Locale = "en") 
   return String(value);
 }
 
-/** Field names are the database's own words and stay as recorded; the values follow the admin's language. */
+/** Records keep the database's own words. English shows them as it always has; Kiswahili names the known ones. */
+function fieldLabel(key: string, locale: Locale) {
+  const recorded = key.replace(/_tzs$/, "").replaceAll("_", " ").replace(/^./, c => c.toUpperCase());
+  if (locale === "en") return recorded;
+  const t = getDictionary(locale).admin;
+  return (t.activity.fields as Record<string, string>)[key] ?? (t.website.columns as Record<string, string>)[key] ?? recorded;
+}
+
+function actionLabel(action: string, locale: Locale) {
+  const recorded = action.replaceAll(".", " ").replaceAll("_", " ");
+  if (locale === "en") return recorded;
+  const key = action.replace(/[._]([a-z])/g, (_, letter: string) => letter.toUpperCase());
+  return (getDictionary(locale).admin.activity.actions as Record<string, string>)[key] ?? recorded;
+}
+
+const SUBJECT_KEY: Record<string, "shopSettings" | "logo" | "website"> = { "Shop settings": "shopSettings", logo: "logo", website: "website" };
+function subjectLabel(table: string, key: string | null, locale: Locale) {
+  const known = table === "shop_settings" && key ? SUBJECT_KEY[key] : undefined;
+  return known && locale !== "en" ? getDictionary(locale).admin.activity.subjects[known] : key;
+}
+
 export function auditChanges(fields: string[] | null, before: Json, after: Json, locale: Locale = "en") {
   if (!fields || !before || !after || typeof before !== "object" || typeof after !== "object"
     || Array.isArray(before) || Array.isArray(after)) return [];
   return fields.filter(key => Object.hasOwn(before, key) && Object.hasOwn(after, key))
     .map(key => ({
-      label: key.replace(/_tzs$/, "").replaceAll("_", " ").replace(/^./, c => c.toUpperCase()),
+      label: fieldLabel(key, locale),
       from: display(key, before[key], locale),
       to: display(key, after[key], locale),
     }));
@@ -49,10 +69,10 @@ export async function getRecentAuditActivity(locale: Locale = "en") {
   return data.map(row => {
     const product = products.get(row.entity_id ?? "");
     const key = product?.sku ?? row.entity_key;
-    const subject = [product?.display_name, key].filter(Boolean).join(" · ");
+    const subject = [product?.display_name, subjectLabel(row.entity_table, key, locale)].filter(Boolean).join(" · ");
     return {
       id: row.id, at: row.occurred_at,
-      text: row.action.replaceAll(".", " ").replaceAll("_", " ") + (subject ? " — " + subject : ""),
+      text: actionLabel(row.action, locale) + (subject ? " — " + subject : ""),
       by: row.actor_label ?? getDictionary(locale).admin.activity.systemActor,
       href: key && ["products", "product_media"].includes(row.entity_table)
         ? "/admin/products/" + encodeURIComponent(key) : undefined,
