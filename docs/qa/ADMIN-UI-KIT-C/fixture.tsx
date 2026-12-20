@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { useState } from "react";
+import { FormsShowcase } from "@/components/admin/kit/showcase/FormsShowcase";
 import { PageHeader } from "@/components/admin/kit/PageHeader";
 import { ScrubField } from "@/components/admin/kit/ScrubField";
 import { SpringCheck } from "@/components/admin/kit/SpringCheck";
@@ -43,4 +44,8 @@ function Controls() {
   );
 }
 
-createRoot(document.getElementById("root")!).render(<Controls />);
+const root = document.getElementById("root")!;
+const locale = root.dataset.locale;
+createRoot(root).render(locale === "en" || locale === "sw"
+  ? <div style={{ padding: 18, minWidth: 0, width: "100%" }}><FormsShowcase locale={locale} /></div>
+  : <Controls />);

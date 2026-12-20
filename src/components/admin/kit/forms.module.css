@@ -41,12 +41,13 @@
   width: 100%;
   height: 100%;
   margin: 0;
-  opacity: 0;
+  /* The shell resets opacity on disabled inputs. Keep this hit area invisible. */
+  opacity: 0 !important;
   cursor: pointer;
 }
 
 .native:disabled { cursor: not-allowed; }
-.native:disabled + * { opacity: .6; }
+.native:disabled + * { opacity: .72; }
 
 .native:focus-visible + * {
   outline: 2px solid var(--admin-blue);
@@ -119,7 +120,7 @@
 
 /* globals.css shortens all transitions. Restore only the short state fade. */
 @media (prefers-reduced-motion: reduce) {
-  .native + .chip, .native + .chip .dot::after {
+  .option .native + .chip, .native + .chip .dot::after {
     transition-duration: var(--admin-dur-quick) !important;
   }
 }
@@ -235,7 +236,10 @@
 
 .scrub button:enabled:hover { background: var(--admin-hover); }
 .scrub button:enabled:active { background: var(--admin-selected); }
-.scrub button:disabled { color: var(--admin-subtle); opacity: .6; }
+.group .scrub :is(button, input)[type]:disabled {
+  color: var(--admin-subtle);
+  background-color: transparent;
+}
 
 .scrub input {
   flex: 1;
@@ -255,7 +259,7 @@
 
 .scrub input::-webkit-inner-spin-button,
 .scrub input::-webkit-outer-spin-button { appearance: none; margin: 0; }
-.scrub input:focus-visible { outline-offset: -3px; }
+.group .scrub input:focus-visible { outline-offset: -3px; }
 
 .unit {
   align-self: center;
@@ -280,7 +284,7 @@
 }
 
 .scrub:has(input:enabled) .grip { cursor: ew-resize; }
-.scrub:has(input:disabled) { opacity: .65; }
+.scrub:has(input:disabled) { opacity: .8; }
 
 @media (hover: hover) and (pointer: fine) {
   .scrub:has(input:enabled) .grip:hover { color: var(--admin-blue); }

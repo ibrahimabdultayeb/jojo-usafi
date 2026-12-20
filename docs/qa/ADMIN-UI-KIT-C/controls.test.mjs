@@ -20,11 +20,11 @@ before(async () => {
   output = Array.isArray(buildResult) ? buildResult[0].output : buildResult.output;
   browser = await chromium.launch();
 });
-async function mount(t, width = 390, hasTouch = true) {
+async function mount(t, width = 390, hasTouch = true, locale = "") {
   const page = await browser.newPage({ viewport: { width, height: 844 }, hasTouch });
   t.after(() => page.close());
   page.setDefaultTimeout(3000);
-  await page.setContent('<!doctype html><body class="admin-root"><div class="admin-workspace" id="root"></div>');
+  await page.setContent(`<!doctype html><body class="admin-root"><div class="admin-workspace" id="root" data-locale="${locale}"></div>`);
   await page.addStyleTag({ content: output.find(item => item.fileName.endsWith(".css")).source });
   await page.addScriptTag({ content: output.find(item => item.type === "chunk").code });
   return page;
@@ -158,3 +158,64 @@ test("PageHeader keeps actions and toolbar within the available space", async t 
     assert.ok(await header.evaluate(el => el.scrollWidth <= el.clientWidth));
   }
 });
+
+test("reduced motion keeps the brief state fade without jelly or spring transforms", async t => {
+  for (const reducedMotion of ["no-preference", "reduce"]) {
+    const page = await mount(t, 1024, false);
+    await page.emulateMedia({ reducedMotion });
+    const result = await page.evaluate(async () => {
+      const radio = document.querySelector("input[type=radio]:not(:checked):not(:disabled)");
+      const check = document.querySelector("input[type=checkbox]");
+      const read = el => {
+        el.focus();
+        el.click();
+        const face = el.nextElementSibling;
+        return face.getAnimations({ subtree: true }).map(animation => ({
+          name: animation.animationName || animation.transitionProperty,
+          transform: animation.effect.getKeyframes().some(frame => "transform" in frame),
+          duration: animation.effect.getTiming().duration,
+        }));
+      };
+      const radioEffects = read(radio);
+      const checkEffects = read(check);
+      return [radioEffects, checkEffects];
+    });
+    for (const effects of result) {
+      if (reducedMotion === "reduce") {
+        assert.ok(effects.every(effect => !effect.transform), JSON.stringify(effects));
+        assert.ok(effects.some(effect => effect.name === "opacity" && effect.duration === 120), JSON.stringify(effects));
+      } else {
+        assert.ok(effects.some(effect => effect.transform && effect.duration === 300), JSON.stringify(effects));
+      }
+    }
+  }
+});
+
+for (const locale of ["en", "sw"]) {
+  test("FormsShowcase fits every viewport and resets examples in " + locale, async t => {
+    const page = await mount(t, 390, false, locale);
+    const reset = page.getByRole("button", { name: locale === "en" ? "Reset Examples" : "Rejesha Mifano" });
+    await reset.waitFor();
+    for (const width of [390, 430, 768, 1024, 1366, 1440, 1920, 2560, 3440]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.ok(await page.evaluate(() => {
+        const elements = document.querySelectorAll("body, header, section, [role=radiogroup]");
+        return [...elements].every(el => el.scrollWidth <= el.clientWidth);
+      }), "Control overflow at " + width);
+    }
+    const checks = page.getByRole("checkbox");
+    await checks.first().uncheck();
+    assert.equal(await page.getByRole("alert").count(), 0);
+    await checks.nth(1).check();
+    assert.ok(await page.getByRole("spinbutton").first().isDisabled());
+    // Global disabled styles must not paint the native input over the label.
+    const hidden = page.locator("input[type=radio]:disabled, input[type=checkbox]:disabled");
+    assert.ok(await hidden.count() > 0);
+    assert.ok(await hidden.evaluateAll(inputs => inputs.every(el =>
+      getComputedStyle(el).opacity === "0" && Number(getComputedStyle(el.nextElementSibling).opacity) > 0
+    )));
+    await reset.click();
+    assert.equal(await page.getByRole("alert").count(), 2);
+    assert.ok(await page.getByRole("spinbutton").first().isEnabled());
+  });
+}
