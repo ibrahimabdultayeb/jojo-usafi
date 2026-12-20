@@ -1,3 +1,4 @@
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { Suspense, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import {
@@ -70,7 +71,7 @@ async function StockWatch({ now, role, copy, t, retry }: Context & { now: Date }
   const manage = can(role, "products.editStock");
   return <DashboardCard title={t.watch} period={t.velocity} className={styles.panel}
     footer={rows?.length ? t.coverNote : undefined}
-    action={manage && <Link prefetch={false} href="/admin/inventory">{t.inventory} →</Link>}>
+    action={manage && <Link prefetch={false} href="/admin/inventory">{t.inventory} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></Link>}>
     {!rows ? <Retry href={retry} t={copy}/> : !rows.length ? <p className={styles.empty}>{t.noStock}</p> :
       <QueuePreview count={rows.length} more={<CountLabel template={t.more} values={{ count: rows.length }}/>} less={t.less}>
         <QueueRows className={styles.list}>
@@ -99,7 +100,7 @@ async function Deliveries({ role, finance, copy, t, retry }: Context) {
   const rows = await getDashboardDeliveries(role);
   const columns = [t.time, t.order, t.customer, t.zone, t.items, ...(finance ? [t.collect] : []), t.stage];
   return <DashboardCard title={t.delivery} period={t.queue} className={styles.panel}
-    action={<Link href="/admin/orders" prefetch={false}>{copy.allOrders} →</Link>}>
+    action={<Link href="/admin/orders" prefetch={false}>{copy.allOrders} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></Link>}>
     {!rows ? <Retry href={retry} t={copy}/> : !rows.length ? <p className={styles.empty}>{t.noDeliveries}</p> :
       <QueuePreview count={rows.length} more={<CountLabel template={t.more} values={{ count: rows.length }}/>} less={t.less}>
         <table className={styles.deliveries} aria-label={t.delivery}>
@@ -108,7 +109,7 @@ async function Deliveries({ role, finance, copy, t, retry }: Context) {
             const href = "/admin/orders/" + row.id;
             return <tr key={row.id}>
               <td data-label={t.time}>{row.time ? <time dateTime={row.time}>{row.time}</time> : t.noTime}</td>
-              <th scope="row"><Link href={href} prefetch={false}>{row.number} ↗</Link></th>
+              <th scope="row"><Link href={href} prefetch={false}>{row.number} <AdminIcon name="chevronRight" size={16} className="inline-block align-text-bottom" /></Link></th>
               <td data-label={t.customer}>{row.customer}</td>
               <td data-label={t.zone}>{row.zone}</td>
               <td data-label={t.items}><Figure kind="plain" value={row.items}/></td>

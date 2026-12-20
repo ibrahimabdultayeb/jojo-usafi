@@ -15,7 +15,7 @@ export default async function CatalogueSyncPage() {
   const dict = getDictionary(locale);
   const t = dict.admin.sync;
   const access = await authorize("catalogue.sync");
-  if (!access.ok) return <AdminPage title={t.title}><AdminState icon="shield" title={t.accessTitle} body={access.message}/></AdminPage>;
+  if (!access.ok) return <AdminPage title={t.title}><AdminState icon="security" title={t.accessTitle} body={access.message}/></AdminPage>;
   const [overview, conflicts] = await Promise.all([
     getSyncOverview(),
     getOpenConflicts(),

@@ -2,7 +2,7 @@
 
 // Adapted from React Bits Fuse Button (David Haz). See THIRD_PARTY_NOTICES.md.
 import { useId, useState } from "react";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { useCountdown } from "./useCountdown";
 import "./feedback-buttons.css";
 import "./fuse.css";
@@ -45,7 +45,7 @@ export function FuseButton({ label, timeLeft, undone, expired, durationMs = 5000
         event.stopPropagation();
         undo();
       }}>
-      <Icon name={result ? "check" : "arrowLeft"}/>
+      <AdminIcon name={result ? "success" : "undo"} />
       {result ? status : label}
       {!result && <>
         <span aria-hidden="true" className="admin-undo-time">{status}</span>

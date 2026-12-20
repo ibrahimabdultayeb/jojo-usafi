@@ -3,12 +3,12 @@
 import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import Link from "@/components/ui/LoadingLink";
 import { Badge } from "@/components/admin/ui";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { AdminIcon, type AdminIconName } from "@/components/admin/kit/AdminIcon";
 import { ADMIN_DURATION_MS, ADMIN_EASE, ADMIN_SHIFT_PX, ADMIN_STAGGER_MS } from "@/components/admin/motion/tokens";
 import "@/components/admin/settings/settings-motion.css";
 import { useAdminCopy } from "@/components/admin/AdminLocale";
 
-export type MoreTile = { href: string; label: string; hint: string; icon: IconName; soon?: boolean };
+export type MoreTile = { href: string; label: string; hint: string; icon: AdminIconName; soon?: boolean };
 
 const SEEN = "jojo.admin.more.entered";
 const CAP = 6;
@@ -56,7 +56,7 @@ export function MoreTiles({ items, hidden }: { items: MoreTile[]; hidden: boolea
           className="g2-tile flex min-h-16 items-center gap-3 p-4 transition-colors hover:bg-slate-50"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-            <Icon name={item.icon} className="h-5 w-5" />
+            <AdminIcon name={item.icon} />
           </span>
           <span className="min-w-0 flex-1">
             <span className="flex flex-wrap items-center gap-2">
@@ -65,7 +65,7 @@ export function MoreTiles({ items, hidden }: { items: MoreTile[]; hidden: boolea
             </span>
             <span className="block text-xs font-medium text-slate-500">{item.hint}</span>
           </span>
-          <Icon name="chevronRight" className="h-4 w-4 shrink-0 text-slate-300" />
+          <AdminIcon name="chevronRight" className="shrink-0 text-slate-300" size={16} />
         </Link>
       ))}
     </div>

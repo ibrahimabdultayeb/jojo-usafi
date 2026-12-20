@@ -15,6 +15,7 @@ function load(file: string, extra: Record<string, unknown>) {
     compilerOptions: { jsx:ts.JsxEmit.React, module:ts.ModuleKind.CommonJS, target:ts.ScriptTarget.ES2022 },
   }).outputText;
   const modules: Record<string, unknown> = {
+    "@/components/admin/kit/AdminIcon": { AdminIcon: () => null },
     "@/lib/admin/format":format, "@/lib/admin/journey":journey, "@/lib/i18n":i18n,
     "./Figures": { CardCover: () => null, Figure: ({ value, kind }: { value: number; kind?: string }) =>
       kind === "money" ? format.formatTsh(value) : value.toLocaleString("en-TZ") },

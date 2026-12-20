@@ -11,7 +11,7 @@ import { CountTo } from "../motion/CountTo";
 import { useAdminToast } from "../motion/Toast";
 import { G2_COPY, Progress } from "../settings/motion-parts";
 import { AnimatedList } from "@/components/ui/AnimatedList";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { whenExactly } from "@/lib/admin/format";
 import { can, type Role } from "@/lib/admin/permissions";
 import { runSyncAction, resolveConflictAction, type SyncActionResult } from "@/lib/sheets/actions";
@@ -133,7 +133,7 @@ export function SyncManager({
       {/* The action */}
       {maySync ? (
         <div className="mb-5 space-y-2.5">
-          <PrimaryAction busy={pending && workingKey === "sync"} icon="sparkle" onClick={() => run(() => runSyncAction(false), "sync")} disabled={pending}>
+          <PrimaryAction busy={pending && workingKey === "sync"} icon="catalogueSync" onClick={() => run(() => runSyncAction(false), "sync")} disabled={pending}>
             {t.syncNow}
           </PrimaryAction>
           <Button busy={pending && workingKey === "check"} variant="secondary" full disabled={pending} onClick={() => run(() => runSyncAction(true), "check")}>
@@ -220,7 +220,7 @@ export function SyncManager({
       )}
 
       <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
-        <Icon name="shield" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+        <AdminIcon name="info" className="mt-0.5 shrink-0 text-slate-400" size={16} />
         {t.stockNote}
       </p>
     </>
