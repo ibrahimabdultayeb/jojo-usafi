@@ -143,7 +143,7 @@ export function StaffManager({
 
       {invitePresent && <InviteSheet
         open={inviteOpen}
-        error={result && !result.ok ? result.message : null}
+        error={workingKey === "invite" && result && !result.ok ? result.message : null}
         pending={pending && workingKey === "invite"}
         onClose={() => setInviteOpen(false)}
         onInvite={(name, email, inviteRole) =>
@@ -323,7 +323,7 @@ function InviteSheet({
             disabled={pending || name.trim().length < 2 || email.trim() === ""}
             onClick={() => onInvite(name, email, role)}
           >
-            {tm.addThem}
+            {error ? dict.admin.settings.retry : tm.addThem}
           </Button>
         </div>
       </div>
