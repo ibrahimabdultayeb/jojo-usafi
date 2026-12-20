@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "@/components/ui/LoadingLink";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { ForgotPasswordForm } from "./ForgotPasswordForm";
 import { AuthPanel } from "../AuthPanel";
+import { AuthLink } from "../sign-in/AuthMotion";
 
 export const metadata: Metadata = { title: "Set A Password" };
 
@@ -44,9 +44,9 @@ export default async function ForgotPasswordPage({
       <ForgotPasswordForm problem={problem} />
 
       <p className="mt-6 text-center text-sm text-slate-500">
-        <Link href="/admin/sign-in" className="admin-auth-link">
+        <AuthLink href="/admin/sign-in" className="admin-auth-link">
           Back to sign in
-        </Link>
+        </AuthLink>
       </p>
     </AuthPanel>
   );

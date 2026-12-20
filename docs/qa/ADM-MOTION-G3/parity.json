@@ -1,0 +1,1185 @@
+{
+ "main": "a2344432 (setup/granular-workspace-2026-12-09 at the time of my merge)",
+ "g3": "8d0ae60a",
+ "method": "parity.mjs + compare.mjs: full page, exact rendering flags, zero tolerance, no masking",
+ "mainPass1VsG3Pass1": {
+  "a": "tmp/g3/before1",
+  "b": "tmp/g3/after1",
+  "total": 3,
+  "rows": [
+   {
+    "screen": "1440-normal-forgot-again",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-forgot-link",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-forgot-sent",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-forgot",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-nav-forgot",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-nav-sign-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-set-password-anon",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-set-password",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-setup-signed-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-setup",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-sign-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-signed-in",
+    "size": "1440x900",
+    "result": 3,
+    "box": "x 326-522, y 324-492"
+   },
+   {
+    "screen": "1440-reduced-forgot-again",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-forgot-link",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-forgot-sent",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-forgot",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-nav-forgot",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-nav-sign-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-set-password-anon",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-set-password",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-setup-signed-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-setup",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-sign-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-signed-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-forgot-again",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-forgot-link",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-forgot-sent",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-forgot",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-nav-forgot",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-nav-sign-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-set-password-anon",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-set-password",
+    "size": "390x847",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-setup-signed-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-setup",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-sign-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-signed-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-forgot-again",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-forgot-link",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-forgot-sent",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-forgot",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-nav-forgot",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-nav-sign-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-set-password-anon",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-set-password",
+    "size": "390x847",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-setup-signed-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-setup",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-sign-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-signed-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   }
+  ]
+ },
+ "mainPass2VsG3Pass2": {
+  "a": "tmp/g3/before2",
+  "b": "tmp/g3/after2",
+  "total": 3,
+  "rows": [
+   {
+    "screen": "1440-normal-forgot-again",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-forgot-link",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-forgot-sent",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-forgot",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-nav-forgot",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-nav-sign-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-set-password-anon",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-set-password",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-setup-signed-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-setup",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-sign-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-signed-in",
+    "size": "1440x900",
+    "result": 3,
+    "box": "x 326-522, y 324-492"
+   },
+   {
+    "screen": "1440-reduced-forgot-again",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-forgot-link",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-forgot-sent",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-forgot",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-nav-forgot",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-nav-sign-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-set-password-anon",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-set-password",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-setup-signed-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-setup",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-sign-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-signed-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-forgot-again",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-forgot-link",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-forgot-sent",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-forgot",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-nav-forgot",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-nav-sign-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-set-password-anon",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-set-password",
+    "size": "390x847",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-setup-signed-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-setup",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-sign-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-signed-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-forgot-again",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-forgot-link",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-forgot-sent",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-forgot",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-nav-forgot",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-nav-sign-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-set-password-anon",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-set-password",
+    "size": "390x847",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-setup-signed-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-setup",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-sign-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-signed-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   }
+  ]
+ },
+ "mainRepeat": {
+  "a": "tmp/g3/before1",
+  "b": "tmp/g3/before2",
+  "total": 0,
+  "rows": [
+   {
+    "screen": "1440-normal-forgot-again",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-forgot-link",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-forgot-sent",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-forgot",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-nav-forgot",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-nav-sign-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-set-password-anon",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-set-password",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-setup-signed-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-setup",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-sign-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-signed-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-forgot-again",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-forgot-link",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-forgot-sent",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-forgot",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-nav-forgot",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-nav-sign-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-set-password-anon",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-set-password",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-setup-signed-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-setup",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-sign-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-signed-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-forgot-again",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-forgot-link",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-forgot-sent",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-forgot",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-nav-forgot",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-nav-sign-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-set-password-anon",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-set-password",
+    "size": "390x847",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-setup-signed-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-setup",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-sign-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-signed-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-forgot-again",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-forgot-link",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-forgot-sent",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-forgot",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-nav-forgot",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-nav-sign-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-set-password-anon",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-set-password",
+    "size": "390x847",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-setup-signed-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-setup",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-sign-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-signed-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   }
+  ]
+ },
+ "g3Repeat": {
+  "a": "tmp/g3/after1",
+  "b": "tmp/g3/after2",
+  "total": 0,
+  "rows": [
+   {
+    "screen": "1440-normal-forgot-again",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-forgot-link",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-forgot-sent",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-forgot",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-nav-forgot",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-nav-sign-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-set-password-anon",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-set-password",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-setup-signed-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-setup",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-sign-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-normal-signed-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-forgot-again",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-forgot-link",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-forgot-sent",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-forgot",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-nav-forgot",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-nav-sign-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-set-password-anon",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-set-password",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-setup-signed-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-setup",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-sign-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "1440-reduced-signed-in",
+    "size": "1440x900",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-forgot-again",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-forgot-link",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-forgot-sent",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-forgot",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-nav-forgot",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-nav-sign-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-set-password-anon",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-set-password",
+    "size": "390x847",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-setup-signed-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-setup",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-sign-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-normal-signed-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-forgot-again",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-forgot-link",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-forgot-sent",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-forgot",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-nav-forgot",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-nav-sign-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-set-password-anon",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-set-password",
+    "size": "390x847",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-setup-signed-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-setup",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-sign-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   },
+   {
+    "screen": "390-reduced-signed-in",
+    "size": "390x844",
+    "result": 0,
+    "box": ""
+   }
+  ]
+ }
+}
