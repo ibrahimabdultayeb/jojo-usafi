@@ -3,8 +3,11 @@
 import { AdminToolbar, Pager } from "@/components/admin/toolbar/AdminToolbar";
 import { useAdminList, useToolbarCopy } from "@/components/admin/toolbar/useAdminList";
 import { paginate } from "@/components/admin/toolbar/model";
-import { AdminState, AdminNotice } from "../AdminState";
+import { AdminState } from "../AdminState";
 import { AnimatedList } from "@/components/ui/AnimatedList";
+import { Appear } from "../motion/Appear";
+import { CountTo } from "../motion/CountTo";
+import { useAdminToast } from "../motion/Toast";
 import GlideSelect from "@/components/ui/GlideSelect";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -48,6 +51,7 @@ export function StaffManager({
   const invitePresent = useSheetPresence(inviteOpen);
   const inFlight = useRef(false);
   const [result, setResult] = useState<ActionResult | null>(null);
+  const { toast } = useAdminToast();
 
   const isOwner = role === "owner";
 
@@ -63,9 +67,16 @@ export function StaffManager({
       if (outcome.ok) {
         onDone?.();
         router.refresh();
+        toast({ message: outcome.message });
+      } else if (key !== "invite") {
+        // The invite sheet shows its own failure next to the form it belongs to.
+        toast({ message: outcome.message, error: true, retry: () => run(operation, onDone, key) });
       }
     });
   }
+  /** The Button feedback state for one card's action. */
+  const stateFor = (key: string) => workingKey !== key ? "idle" as const
+    : pending ? "busy" as const : result ? (result.ok ? "done" as const : "failed" as const) : "idle" as const;
 
   const t = useToolbarCopy().adminToolbar;
   const list = useAdminList([
@@ -83,59 +94,42 @@ export function StaffManager({
 
   const active = staff.filter((person) => person.active);
   const inactive = resultPage.rows.filter((person) => !person.active);
+  const card = (person: StaffMember) => <StaffCard
+    person={person}
+    isYou={person.id === currentId}
+    workingKey={workingKey}
+    pending={pending}
+    activeState={stateFor(`${person.id}:active`)}
+    onRole={(next) => run(() => changeStaffRoleAction(person.id, next), undefined, `${person.id}:role`)}
+    onActive={(next) => run(() => setStaffActiveAction(person.id, next), undefined, `${person.id}:active`)}
+  />;
 
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-semibold text-slate-500">
-          {active.length} {active.length === 1 ? "person" : "people"} can sign in
+          <CountTo value={active.length} format={String}/> {active.length === 1 ? "person" : "people"} can sign in
         </p>
         <Button variant="accent" icon="plus" disabled={pending} onClick={() => { setResult(null); setInviteOpen(true); }}>
           Add someone
         </Button>
       </div>
 
-      {result && !inviteOpen && (
-        <div className="mb-4"><AdminNotice tone={result.ok ? "success" : "error"}>{result.message}</AdminNotice></div>
-      )}
-
       <AdminToolbar list={list} label={t.team}/>
-      {!!staff.length && !visible.length && <p role="status">{t.empty}</p>}
+      {!!staff.length && !visible.length && <p role="status" className="admin-list-fade">{t.empty}</p>}
       {!staff.length && <AdminState icon="users" title="No staff members to display" body="Add a team member to give them access to the workspace." action={<Button onClick={() => {setResult(null);setInviteOpen(true);}}>Add someone</Button>}/>}
-      <AnimatedList as="ul" className="mb-5 grid min-w-0 grid-cols-1 gap-2.5">
-        {resultPage.rows.filter(person => person.active).map((person) => (
-          <li key={person.id} className="min-w-0">
-            <StaffCard
-              person={person}
-              isYou={person.id === currentId}
-              workingKey={workingKey}
-              pending={pending}
-              onRole={(next) => run(() => changeStaffRoleAction(person.id, next), undefined, `${person.id}:role`)}
-              onActive={(next) => run(() => setStaffActiveAction(person.id, next), undefined, `${person.id}:active`)}
-            />
-          </li>
-        ))}
+      <AnimatedList as="ul" className="mb-5 grid min-w-0 grid-cols-1 gap-2.5" items={resultPage.rows.filter(person => person.active)}
+        getKey={person => person.id} setKey={resultPage.page} exit reorder rowClassName={() => "min-w-0"}>
+        {card}
       </AnimatedList>
 
-      {inactive.length > 0 && (
-        <>
-          <p className="mb-2 text-sm font-bold text-slate-500">Switched off</p>
-          <AnimatedList as="ul" className="mb-5 grid min-w-0 grid-cols-1 gap-2.5">
-            {inactive.map((person) => (
-              <li key={person.id} className="min-w-0">
-                <StaffCard
-                  person={person}
-                  isYou={person.id === currentId}
-                  workingKey={workingKey}
-                  pending={pending}
-                  onRole={(next) => run(() => changeStaffRoleAction(person.id, next), undefined, `${person.id}:role`)}
-                  onActive={(next) => run(() => setStaffActiveAction(person.id, next), undefined, `${person.id}:active`)}
-                />
-              </li>
-            ))}
-          </AnimatedList>
-        </>
-      )}
+      <Appear show={inactive.length > 0} from="none">
+        <p className="mb-2 text-sm font-bold text-slate-500">Switched off</p>
+        <AnimatedList as="ul" className="mb-5 grid min-w-0 grid-cols-1 gap-2.5" items={inactive}
+          getKey={person => person.id} setKey={resultPage.page} exit reorder rowClassName={() => "min-w-0"}>
+          {card}
+        </AnimatedList>
+      </Appear>
 
       <Pager list={list} result={resultPage}/>
       <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
@@ -163,6 +157,7 @@ function StaffCard({
   isYou,
   workingKey,
   pending,
+  activeState,
   onRole,
   onActive,
 }: {
@@ -170,6 +165,7 @@ function StaffCard({
   isYou: boolean;
   workingKey: string;
   pending: boolean;
+  activeState: "idle" | "busy" | "done" | "failed";
   onRole: (role: Role) => void;
   onActive: (active: boolean) => void;
 }) {
@@ -213,7 +209,7 @@ function StaffCard({
 
           <div className="flex items-end">
             <Button
-              busy={pending && workingKey === `${person.id}:active`}
+              state={activeState}
               variant={person.active ? "danger" : "secondary"}
               full
               disabled={pending}
