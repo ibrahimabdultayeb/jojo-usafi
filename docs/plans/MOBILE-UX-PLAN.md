@@ -95,7 +95,7 @@ Review: docs/qa/MOB-UX-R1-REVIEW/REPORT.md (74 screenshots, P1/P2/P3 list, mobil
 | Area | Items | Worker | Status |
 |---|---|---|---|
 | R4-CARDS | Product type up to two lines + full scent + size on all 95 cards; both drawer suggestions fully visible at 360; cart page subtotal vs pending delivery + quantity feedback | Frontend | building |
-| R4-BROWSE | Shop 360 space above Filter & Sort; landscape brand chip combined with filter count; PDP explicit zoom + trimmed narrow pack photos | QA | building |
+| R4-BROWSE | Shop 360 space above Filter & Sort; landscape brand chip combined with filter count; PDP explicit zoom + trimmed narrow pack photos | QA | **merged.** Worker's own scores: Category/brand 8.4→8.8, PDP 8.7→9.0 (labelled zoom in EN+SW, narrow bottle 53% larger, prices clear). Laptop 26/26, 0 double bars in 1,263 frames. Report: `docs/qa/MOB-UX-R4-BROWSE/REPORT.md` |
 | R4-RATE | Independent re-rating after R3-FLOW and R4 | (a worker that built none of them) | after build |
 
 **R2 LIVE:** `dpl_EpfD7YLbaAVuXMqfVLgdYt5VuQJx`, commit `014b415e`. Smoke check passed: all main pages 200 with the dock where expected (EN and SW), 404 for unknown pages, unknown admin pages redirect to sign-in.
