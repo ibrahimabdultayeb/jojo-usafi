@@ -1759,8 +1759,7 @@ export const en = {
   },
 
   language: {
-    english: "English",
-    kiswahili: "Kiswahili",
+    nativeName: "English",
     switchLabel: "Change Language",
     chooserTitle: "Choose Your Language",
     chooserBody: "Karibu Jojo Usafi. Pick the language you would like to shop in.",

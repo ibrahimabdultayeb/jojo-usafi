@@ -59,8 +59,8 @@ export function SyncResults({ result, sw, setSw }: {
         </button>
         <Segment label={language.switchLabel} value={sw ? "sw" : "en"} onChange={value => setSw(value === "sw")}
           items={[
-            { value: "en", label: <span lang="en">{language.english}</span> },
-            { value: "sw", label: <span lang="sw">{language.kiswahili}</span> },
+            { value: "en", label: <span lang="en">{getDictionary("en").language.nativeName}</span> },
+            { value: "sw", label: <span lang="sw">{getDictionary("sw").language.nativeName}</span> },
           ]}/>
       </div>
       {error && <p role="alert" className={styles.history}>{sw ? "Historia haikupatikana. Jaribu tena." : "History could not be loaded. Try again."}</p>}
