@@ -302,7 +302,11 @@ export function TrackOrderView() {
 
 /** Phones: help next to the hint or error — WhatsApp when the shop set it up, otherwise the Contact page. */
 function HelpLink({ href, external, label, tone = "hint" }: { href: string; external: boolean; label: string; tone?: "hint" | "error" }) {
-  const className = `inline-flex min-h-11 items-center font-bold underline underline-offset-2 ${tone === "error" ? "text-base text-red-900" : "text-brand-700"}`;
+  // In the hint it stays inline text (the padding widens the tap area to ~44 px without
+  // stretching the line); in the error box it is a 44 px row item beside the retry button.
+  const className = tone === "error"
+    ? "inline-flex min-h-11 items-center text-base font-bold text-red-900 underline underline-offset-2"
+    : "py-3 font-bold text-brand-700 underline underline-offset-2";
   return external
     ? <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{label}</a>
     : <Link href={href} className={className}>{label}</Link>;
