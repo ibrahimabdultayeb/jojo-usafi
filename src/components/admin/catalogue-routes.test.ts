@@ -29,6 +29,8 @@ function loadRoute(route: string) {
     "@/components/admin/AdminShell": { AdminPage: "section" },
     "@/components/admin/CatalogueWorkspace": { CatalogueWorkspace: "div" },
     "@/components/admin/CatalogueStates": { CatalogueForbidden: "aside" },
+    // ADMIN-I18N: routes read the admin's language; English here, as before.
+    "@/lib/admin/locale": { adminLocale: async () => "en", adminCopy: async () => getDictionary("en") },
   };
   new Function("require", "exports", "React", code)((id: string) => {
     if (!(id in modules)) throw new Error("Unexpected route dependency: " + id);

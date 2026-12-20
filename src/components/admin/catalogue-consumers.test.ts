@@ -31,6 +31,7 @@ const products = load("src/app/(admin)/admin/products/page.tsx", {
   "@/lib/admin/authorize": { authorize: async () => ({ ok: true }) },
   "@/components/admin/CatalogueStates": { CatalogueForbidden: "aside" },
   "@/components/admin/products/ProductsBrowser": { ProductsBrowser: "article" },
+  "@/lib/admin/locale": { adminLocale: async () => "en" },
 });
 const traffic = vi.fn();
 const summary = vi.fn();

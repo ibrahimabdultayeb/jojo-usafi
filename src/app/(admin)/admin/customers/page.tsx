@@ -6,21 +6,26 @@ import { formatTsh, whenWords } from "@/lib/admin/format";
 import { Icon } from "@/components/ui/Icon";
 import { DemoChip } from "@/components/admin/DemoChip";
 import { getAdminCustomers } from "@/lib/admin/orders";
+import { adminLocale } from "@/lib/admin/locale";
+import { fill, getDictionary } from "@/lib/i18n";
 
-export const metadata = { title: "Customers" };
+export async function generateMetadata() {
+  return { title: getDictionary(await adminLocale()).admin.customers.title };
+}
 
 export default async function AdminCustomersPage() {
   // Real customers, read through the caller's own session: Row Level Security
   // decides that staff see them and nobody else does.
-  const customers = await getAdminCustomers();
+  const [customers, locale] = await Promise.all([getAdminCustomers(), adminLocale()]);
+  const t = getDictionary(locale).admin.customers;
 
   return (
-    <AdminPage title="Customers" subtitle="Everyone who has ordered. Tap to see their history.">
+    <AdminPage title={t.title} subtitle={t.subtitle}>
       {customers.length === 0 ? (
         <EmptyState
           icon="message"
-          title="No customers yet"
-          body="A customer appears here the moment they place their first order."
+          title={t.emptyTitle}
+          body={t.emptyBody}
         />
       ) : (
         <RecordList mode="customer" entries={customers.map(customer => ({
@@ -42,15 +47,15 @@ export default async function AdminCustomersPage() {
                   {customer.phone}
                 </span>
                 <span className="mt-1 block text-[13px] font-medium text-slate-500">
-                  {customer.orders} {customer.orders === 1 ? "order" : "orders"} · last{" "}
-                  {whenWords(customer.lastOrder).toLowerCase()}
+                  {fill(customer.orders === 1 ? t.orderOne : t.orderMany, { count: customer.orders })} · {t.last}{" "}
+                  {whenWords(customer.lastOrder, locale).toLowerCase()}
                 </span>
               </span>
               {customer.spendTzs !== undefined && <span className="admin-customer-spend shrink-0 text-right">
                 <span className="block text-sm font-semibold text-slate-900 tabular-nums">
                   {formatTsh(customer.spendTzs)}
                 </span>
-                <span className="block text-[13px] font-medium text-slate-400">spent</span>
+                <span className="block text-[13px] font-medium text-slate-400">{t.spent}</span>
               </span>}
               <Icon name="chevronRight" className="h-4 w-4 shrink-0 text-slate-300" />
             </Link>

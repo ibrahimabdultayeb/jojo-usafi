@@ -33,6 +33,9 @@
  */
 
 /** Formats a product photograph may be in. Nothing else is even parsed. */
+// The refusals' wording (ADMIN-I18N). Plain data, still no I/O.
+import { fill, getDictionary, type Dictionary } from "@/lib/i18n";
+
 export type ImageFormat = "webp" | "png" | "jpeg";
 
 export const ALLOWED_MIME: Record<ImageFormat, string> = {
@@ -177,13 +180,14 @@ export function readWebp(bytes: Uint8Array): { width: number; height: number } |
  * announces itself as `image/webp` while containing something else is the whole
  * reason this function exists.
  */
-export function inspectImage(bytes: Uint8Array): Inspection {
-  if (bytes.length === 0) return { ok: false, problem: "That file is empty." };
+export function inspectImage(bytes: Uint8Array, t: Dictionary["admin"]["image"] = getDictionary("en").admin.image): Inspection {
+  // ADMIN-I18N: the refusal is read by staff, so it comes in their language (English by default).
+  if (bytes.length === 0) return { ok: false, problem: t.empty };
 
   if (bytes.length > MAX_BYTES) {
     return {
       ok: false,
-      problem: `That file is ${(bytes.length / 1024 / 1024).toFixed(1)}MB. The largest a product photograph may be is ${MAX_BYTES / 1024 / 1024}MB.`,
+      problem: fill(t.tooBig, { size: (bytes.length / 1024 / 1024).toFixed(1), max: MAX_BYTES / 1024 / 1024 }),
     };
   }
 
@@ -193,7 +197,7 @@ export function inspectImage(bytes: Uint8Array): Inspection {
   if (head.startsWith("<?xml") || head.startsWith("<svg")) {
     return {
       ok: false,
-      problem: "SVG files are not accepted — they can carry code. Save the picture as WebP, PNG or JPEG.",
+      problem: t.svg,
     };
   }
 
@@ -205,36 +209,28 @@ export function inspectImage(bytes: Uint8Array): Inspection {
   const format: ImageFormat | null = png ? "png" : jpeg ? "jpeg" : webp ? "webp" : null;
 
   if (!size || !format) {
-    return { ok: false, problem: "That is not a WebP, PNG or JPEG picture." };
+    return { ok: false, problem: t.format };
   }
 
   if (size.width <= 0 || size.height <= 0) {
-    return { ok: false, problem: "That picture reports no size, so it cannot be checked." };
+    return { ok: false, problem: t.noSize };
   }
 
   const shortest = Math.min(size.width, size.height);
   const longest = Math.max(size.width, size.height);
+  const dims = { width: size.width, height: size.height };
 
   if (shortest < MIN_EDGE) {
-    return {
-      ok: false,
-      problem: `That picture is ${size.width}×${size.height}. It needs to be at least ${MIN_EDGE} pixels on its shortest side, or it looks soft on a phone.`,
-    };
+    return { ok: false, problem: fill(t.small, { ...dims, min: MIN_EDGE }) };
   }
 
   if (longest > MAX_EDGE) {
-    return {
-      ok: false,
-      problem: `That picture is ${size.width}×${size.height}. Anything over ${MAX_EDGE} pixels only costs the shopper time to load.`,
-    };
+    return { ok: false, problem: fill(t.large, { ...dims, max: MAX_EDGE }) };
   }
 
   const aspect = longest / shortest;
   if (aspect > MAX_ASPECT) {
-    return {
-      ok: false,
-      problem: `That picture is ${size.width}×${size.height}, which is too long and thin for a product card. It would be cropped. Use something closer to square.`,
-    };
+    return { ok: false, problem: fill(t.shape, dims) };
   }
 
   return {

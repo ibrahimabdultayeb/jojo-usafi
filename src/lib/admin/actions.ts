@@ -50,8 +50,8 @@ function readable(error: { message: string }, t?: Dictionary["admin"]["messages"
   return error.message.replace(/^INSUFFICIENT_STOCK:\s*/, "");
 }
 
-/** The order messages in the admin's language (ADMIN-I18N). */
-async function orderCopy() {
+/** The action messages (orders, products, stock, zones) in the admin's language (ADMIN-I18N). */
+async function messageCopy() {
   return (await adminCopy()).admin.messages;
 }
 
@@ -82,7 +82,7 @@ export async function advanceOrderAction(
         p_order_id: orderId, p_to_state: toState, p_actor_admin_id: auth.staff.adminId,
       });
 
-  const t = await orderCopy();
+  const t = await messageCopy();
   if (error) return failed(readable(error, t));
   refreshOrder(orderId);
 
@@ -109,7 +109,7 @@ export async function completeOrderAction(
     p_payment_reference: reference.trim() || undefined,
   });
 
-  const t = await orderCopy();
+  const t = await messageCopy();
   if (error) return failed(readable(error, t));
   refreshOrder(orderId);
 
@@ -131,7 +131,7 @@ export async function cancelOrderAction(
     p_actor_label: auth.staff.name,
   });
 
-  const t = await orderCopy();
+  const t = await messageCopy();
   if (error) return failed(readable(error, t));
   refreshOrder(orderId);
 
@@ -156,7 +156,7 @@ export async function failDeliveryAction(
     p_actor_admin_id: auth.staff.adminId,
   });
 
-  const t = await orderCopy();
+  const t = await messageCopy();
   if (error) return failed(readable(error, t));
   refreshOrder(orderId);
 
@@ -190,7 +190,7 @@ export async function amendOrderAction(
 ): Promise<ActionResult> {
   const auth = await authorize("orders.advance");
   if (!auth.ok) return failed(auth.message);
-  const t = await orderCopy();
+  const t = await messageCopy();
 
   if (reason.trim().length === 0) {
     return failed(t.amendReason);
@@ -250,18 +250,19 @@ export async function saveProductAction(
 ): Promise<ActionResult> {
   const auth = await authorize("products.editPricing");
   if (!auth.ok) return failed(auth.message);
+  const t = await messageCopy();
 
   if (!isMoneyTzs(patch.priceTzs)) {
-    return failed("A price is a whole number of shillings.");
+    return failed(t.wholePrice);
   }
   if (patch.offerPriceTzs !== null && (!isMoneyTzs(patch.offerPriceTzs) || patch.offerPriceTzs >= patch.priceTzs)) {
-    return failed("An offer price has to be lower than the normal price.");
+    return failed(t.offerLower);
   }
 
   // Written through the CALLER'S session, not the service role: the product
   // policies already say Owner and Manager only, so this is RLS enforcing the
   // rule rather than the application asserting it a second time.
-  if (!expectedUpdatedAt) return failed("Reload this product before saving.");
+  if (!expectedUpdatedAt) return failed(t.reloadProduct);
   const supabase = await getServerSupabase();
   const { data: rows, error } = await supabase
     .from("products")
@@ -277,8 +278,8 @@ export async function saveProductAction(
     .eq("updated_at", expectedUpdatedAt)
     .select("id, updated_at");
 
-  if (error) return failed(readable(error));
-  if (!rows?.length) return failed("Someone else changed this — reload to see their changes. Your access may also have changed.");
+  if (error) return failed(readable(error, t));
+  if (!rows?.length) return failed(t.conflict);
 
   // The database writes the changed fields atomically with this update.
 
@@ -287,7 +288,7 @@ export async function saveProductAction(
   revalidatePath("/admin/products");
 
   revalidatePath("/admin", "layout");
-  return { ok: true, message: "Saved.", updatedAt: rows[0].updated_at };
+  return { ok: true, message: t.saved, updatedAt: rows[0].updated_at };
 }
 
 /* ------------------------------------------------------------------- stock */
@@ -316,7 +317,7 @@ export async function addStockAction(
 
   revalidatePath("/admin", "layout");
   const result = data as { available: number };
-  return done(`Added. ${result.available} now available.`);
+  return done(fill((await messageCopy()).stockAdded, { count: result.available }));
 }
 
 export async function countStockAction(
@@ -329,7 +330,8 @@ export async function countStockAction(
 
   const parsed = parseStockInput(String(counted), "count");
   if (!parsed.ok) return failed(parsed.reason);
-  if (!reason.trim()) return failed("Choose a reason for the stock count.");
+  const t = await messageCopy();
+  if (!reason.trim()) return failed(t.countReason);
 
   const supabase = await getServerSupabase();
   const { data, error } = await supabase.rpc("jojo_count_stock", {
@@ -344,11 +346,9 @@ export async function countStockAction(
 
   revalidatePath("/admin", "layout");
   const result = data as { available: number; delta: number; changed: boolean };
-  return done(
-    result.changed
-      ? `Counted. ${result.delta > 0 ? "+" : ""}${result.delta} recorded, ${result.available} available.`
-      : "The count matched the system. Nothing to record.",
-  );
+  return done(result.changed
+    ? fill(t.counted, { delta: `${result.delta > 0 ? "+" : ""}${result.delta}`, count: result.available })
+    : t.countMatched);
 }
 
 /* ---------------------------------------------------------- delivery zones */
@@ -378,17 +378,18 @@ export async function saveZoneAction(
   const auth = await authorize("delivery.manage");
   if (!auth.ok) return failed(auth.message);
 
-  if (zoneId && !expectedUpdatedAt) return failed("Reload this area before saving.");
+  const t = await messageCopy();
+  if (zoneId && !expectedUpdatedAt) return failed(t.reloadZone);
   const name = patch.name.trim();
-  if (name.length < 2) return failed("Give the area a name.");
-  if (name.length > 60) return failed("Keep the area name to 60 characters or fewer.");
+  if (name.length < 2) return failed(t.zoneName);
+  if (name.length > 60) return failed(t.zoneNameLong);
 
   // A free area charges nothing. The database has the same CHECK, but saying it
   // here means the operator sees a sentence rather than a constraint name.
   const fee = patch.freeDelivery ? 0 : patch.feeTzs;
-  if (!isMoneyTzs(fee)) return failed("Enter a valid delivery fee in whole shillings.");
+  if (!isMoneyTzs(fee)) return failed(t.zoneFee);
   if (!Number.isInteger(patch.sortPriority) || patch.sortPriority < 0 || patch.sortPriority > 2_147_483_647) {
-    return failed("List position must be a whole number, starting at 0.");
+    return failed(t.zonePosition);
   }
 
   const supabase = await getServerSupabase();
@@ -407,9 +408,9 @@ export async function saveZoneAction(
     ? await supabase.from("delivery_zones").update(update).eq("id", zoneId).eq("updated_at", expectedUpdatedAt!).select("id, updated_at")
     : await supabase.from("delivery_zones").insert({ ...row, slug: zoneSlug(name) }).select("id");
 
-  if (error) return failed(readable(error));
+  if (error) return failed(readable(error, t));
 
-  if (!rows?.length) return failed("Someone else changed this — reload to see their changes. Your access may also have changed.");
+  if (!rows?.length) return failed(t.conflict);
 
   revalidatePath("/admin/more/delivery-zones");
   revalidatePath("/checkout");
@@ -417,5 +418,5 @@ export async function saveZoneAction(
   revalidatePath("/contact");
   revalidatePath("/sw/contact");
 
-  return done(zoneId ? "Saved." : `${name} added.`);
+  return done(zoneId ? t.saved : fill(t.zoneAdded, { name }));
 }

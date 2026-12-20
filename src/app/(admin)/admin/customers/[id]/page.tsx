@@ -7,20 +7,24 @@ import { Badge, Card, SectionTitle, StatTile } from "@/components/admin/ui";
 import { formatTsh, whenExactly, whenWords } from "@/lib/admin/format";
 import { Icon } from "@/components/ui/Icon";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
-import { orderTotals, STAGE_LABEL, STAGE_TONE } from "@/lib/admin/model";
+import { orderTotals, STAGE_TONE } from "@/lib/admin/model";
 import { DemoChip } from "@/components/admin/DemoChip";
 import { getAdminCustomer } from "@/lib/admin/orders";
+import { adminLocale } from "@/lib/admin/locale";
+import { getDictionary } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const found = await getAdminCustomer(id);
-  return { title: found ? adminTitle(found.customer.name) : "Customer" };
+  return { title: found ? adminTitle(found.customer.name) : getDictionary(await adminLocale()).admin.customers.customer };
 }
 
 export default async function AdminCustomerPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const found = await getAdminCustomer(id);
+  const [found, locale] = await Promise.all([getAdminCustomer(id), adminLocale()]);
   if (!found) notFound();
+  const dict = getDictionary(locale);
+  const t = dict.admin.customers;
 
   const { customer, orders } = found;
   const digits = customer.phone.replace(/[^0-9]/g, "");
@@ -47,7 +51,7 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
       title={customer.name}
       action={customer.isDemo && <DemoChip/>}
       subtitle={customer.phone}
-      back={{ href: "/admin/customers", label: "All customers" }}
+      back={{ href: "/admin/customers", label: t.all }}
     >
       <div className="mb-5 grid gap-2 sm:grid-cols-2">
         <a
@@ -57,38 +61,38 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
           className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 font-display text-sm font-bold text-white transition-colors hover:bg-brand-700"
         >
           <WhatsAppIcon className="h-5 w-5" />
-          WhatsApp customer
+          {t.whatsapp}
         </a>
         <a
           href={telHref}
           className="flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-4 font-display text-sm font-bold text-slate-900 transition-colors hover:bg-slate-50"
         >
           <Icon name="phone" className="h-4 w-4" />
-          Call customer
+          {dict.admin.order.call}
         </a>
       </div>
 
       <div className={`mb-5 grid grid-cols-2 gap-2.5 ${customer.spendTzs !== undefined ? "sm:grid-cols-3" : ""}`}>
-        <StatTile label="Orders" value={String(customer.orders)} />
-        {customer.spendTzs !== undefined && <StatTile label="Total spent" value={formatTsh(customer.spendTzs)} />}
-        <StatTile label="Last order" value={whenWords(customer.lastOrder)} />
+        <StatTile label={dict.admin.orders.title} value={String(customer.orders)} />
+        {customer.spendTzs !== undefined && <StatTile label={t.totalSpent} value={formatTsh(customer.spendTzs)} />}
+        <StatTile label={t.lastOrder} value={whenWords(customer.lastOrder, locale)} />
       </div>
 
-      <SectionTitle>Contact and addresses</SectionTitle>
+      <SectionTitle>{t.contact}</SectionTitle>
       <Card className="mb-5 p-4">
         <dl className="grid gap-2 text-sm">
           <div className="flex justify-between gap-4">
-            <dt className="font-semibold text-slate-500">Phone</dt>
+            <dt className="font-semibold text-slate-500">{dict.admin.order.phone}</dt>
             <dd className="text-right font-bold text-slate-900 tabular-nums">{customer.phone}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="font-semibold text-slate-500">Email</dt>
-            <dd className="text-right font-bold text-slate-900">{customer.email ?? "Not given"}</dd>
+            <dt className="font-semibold text-slate-500">{t.email}</dt>
+            <dd className="text-right font-bold text-slate-900">{customer.email ?? t.notGiven}</dd>
           </div>
         </dl>
         <AnimatedList as="ul" className="mt-3 space-y-2 border-t border-slate-100 pt-3">
           {addresses.length === 0 ? (
-            <li className="text-sm font-medium text-slate-500">No delivery address on record yet.</li>
+            <li className="text-sm font-medium text-slate-500">{t.noAddress}</li>
           ) : (
             addresses.map((address) => (
               <li key={address.zone + address.line} className="flex gap-2.5 text-sm">
@@ -103,10 +107,10 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
         </AnimatedList>
       </Card>
 
-      <SectionTitle>Order history</SectionTitle>
+      <SectionTitle>{t.history}</SectionTitle>
       <Card className="divide-y divide-slate-100">
         {orders.length === 0 ? (
-          <p className="p-4 text-sm font-medium text-slate-500">No orders yet.</p>
+          <p className="p-4 text-sm font-medium text-slate-500">{t.noOrders}</p>
         ) : (
           orders.map((order) => {
             const totals = orderTotals(order);
@@ -120,10 +124,10 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
                   <span className="flex flex-wrap items-center gap-2">
                     <span className="font-display text-sm font-bold text-slate-900">{order.number}</span>
                     {order.channel === "demo" && <DemoChip/>}
-                    <Badge tone={STAGE_TONE[order.stage]}>{STAGE_LABEL[order.stage]}</Badge>
+                    <Badge tone={STAGE_TONE[order.stage]}>{dict.admin.stages[order.stage]}</Badge>
                   </span>
                   <span className="mt-0.5 block text-xs font-medium text-slate-500">
-                    {whenExactly(order.placed)}
+                    {whenExactly(order.placed, locale)}
                   </span>
                 </span>
                 <span className="shrink-0 text-sm font-black text-slate-900 tabular-nums">
