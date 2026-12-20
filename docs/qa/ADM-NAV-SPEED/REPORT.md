@@ -77,3 +77,12 @@ I compared full-page screenshots of the merged and fixed builds using the same l
 Two desktop screens varied between captures. With motion on, the second merged Reports capture differed from the first by 55,577 pixels. Both fixed captures matched the first merged capture. With reduced motion, the first two fixed Journey captures differed from the merged captures. Of eight additional fresh loads of the fixed build, one matched the merged PNG byte for byte and seven matched the other rendering. This reproduces the full difference without changing builds. Every screen produced an exact match, but these two screens did not give consistent pixel parity on every capture.
 
 TypeScript, ESLint, translation checks, all 1,043 tests in 106 files and the production build passed. No push or deployment.
+
+## Follow-up on Overview and Journey (ADM-NAV-SPEED-2)
+
+I profiled the two actions on `c400ef97` with the same production loop, local Supabase and one width at a time, mobile first. Each row excludes one warm-up and uses ten clicks. The browser recorded the last matching route response, long frames and layout measurements. All times are medians in milliseconds. The gap was measured per click, so the columns need not add up.
+
+| Width | Action | Response finished | Gap to visible heading | Click to commit | Completed |
+|---|---|---:|---:|---:|---:|
+| 390 | Overview range | 152 | 209 | 358 | 10/10 |
+| 390 | Journey | 163 | 306 | 471 | 10/10 |
