@@ -12,7 +12,7 @@ import { useLocale } from "@/lib/i18n/client";
 
 /**
  * One search result / drawer suggestion (phones and tablets only).
- * The name may wrap to two lines; size and price keep their own lines under it,
+ * The name wraps without a clamp; size and price keep their own lines under it,
  * left-aligned with the name. Once the product is in the cart a solid
  * "✓ 2 In Cart" badge sits beside the price, so the quantity reads at a glance
  * without narrowing the name (a wider stepper would clip two-line scent names).
@@ -36,7 +36,7 @@ export function QuickProduct({ product, visit, added }: {
         className="flex min-w-0 flex-1 items-center gap-2 rounded-xl py-1.5">
         <span className="size-11 shrink-0"><ProductPhoto product={product} alt="" size="thumb" /></span>
         <span className="block min-w-0 leading-[18px]">
-          <span className="line-clamp-2 font-bold text-slate-900">{brand?.name} {productName(product)}</span>
+          <span className="block [overflow-wrap:anywhere] font-bold text-slate-900">{brand?.name} {productName(product)}</span>
           <span className="block font-semibold text-slate-700">{product.packSize}</span>
           <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <strong className="text-[15px] leading-5 font-black text-slate-950 tabular-nums">{formatPrice(product.price)}</strong>
