@@ -162,6 +162,17 @@ Each worker has its own copy of the project. I check its files and merge them be
 
 ## 7. Decisions for you
 
+**Now: approve the page mockups** ([open them](../design/admin-mockups/index.html), [notes](../design/admin-mockups/README.md)). They cover Overview, Orders, one order, Products and Store Settings at desktop, wide-screen and phone sizes. Five questions, each with the designer's recommendation:
+1. **Hover glow:** keep it as a faint edge light on Overview cards only, never on list rows? *Recommended: yes.*
+2. **Wide pages:** stop at about 1,600 px on your 2,560 screen, using the extra room for more columns rather than stretching? *Recommended: yes.*
+3. **Orders list:** let "Start preparing" and "Send out for delivery" work straight from the list, with 5 seconds to undo? Anything involving money, calls or cancelling still opens the order. *Recommended: yes, for those two only.*
+4. **Store Settings:** one Save bar that warns you if you leave with unsaved changes, instead of saving each field as you leave it? *Recommended: Save bar.*
+5. **New settings sections** (Alerts, and Language & prices): add them later, once WhatsApp sending works? *Recommended: later.*
+
+Rule for builders: show only figures the app really has. Anything the mockups imply that needs new data (for example "about 1 day of stock left") is built only if the data exists, or left out.
+
+**Earlier decisions:**
+
 1. **Publishing.** Nothing goes live until you say so. I can show each wave on this computer as it lands, or publish a private preview link first; that needs pushing to GitHub, with your OK.
 2. **How bold.** I recommend a calm look with glow only on key numbers and main buttons. Say if you'd like more energy.
 3. **Your GitHub copy is public.** Anyone can see github.com/ibrahimabdultayeb/jojo-usafi.
