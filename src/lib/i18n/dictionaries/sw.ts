@@ -961,7 +961,6 @@ export const sw: Dictionary = {
       saveBar: "Mabadiliko ambayo hayajahifadhiwa",
       saveChanges: "Hifadhi Mabadiliko",
       discard: "Futa Mabadiliko",
-      saving: "Inahifadhi…",
       retry: "Jaribu Tena",
       savedOne: "Badiliko {count} limehifadhiwa",
       savedMany: "Mabadiliko {count} yamehifadhiwa",

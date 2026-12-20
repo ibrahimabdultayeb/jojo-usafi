@@ -953,7 +953,6 @@ export const en = {
       saveBar: "Unsaved changes",
       saveChanges: "Save Changes",
       discard: "Discard",
-      saving: "Saving…",
       retry: "Retry",
       savedOne: "{count} change saved",
       savedMany: "{count} changes saved",
