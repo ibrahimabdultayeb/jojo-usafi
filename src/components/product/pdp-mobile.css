@@ -149,3 +149,61 @@
   }
   .pdp-actions { margin-block: 8px 4px; }
 }
+
+/* The full photo remains the tap target. Keep the label inside its frame. */
+@media (max-width: 767.98px), (max-width: 1023.98px) and (orientation: landscape) and (max-height: 500px) {
+  .pdp-zoom-label {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 24px;
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 700;
+  }
+  /* The catalogue's square 750ML shots have at least 9% clear space on each edge. */
+  [data-pdp="frame"][data-pack="750ML"] img[width="800"][height="800"] { scale: 1.16; }
+}
+
+/* Spend the short phone's vertical space on the pack and title side by side. */
+@media (max-width: 639.98px) and (max-height: 740px) {
+  [data-pdp="area"] {
+    grid-template-columns: 40% minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 0;
+    grid-template-rows: auto auto auto;
+  }
+  [data-pdp="info"] { display: contents; }
+  [data-pdp="info"] > :first-child { grid-area: 1 / 2; align-self: end; gap: 2px; }
+  .pdp-page h1 { grid-area: 2 / 2; font-size: 1.25rem; align-self: center; margin-top: 0; }
+  .pdp-page h1 + div { grid-area: 3 / 2; align-self: start; }
+  .pdp-price, .pdp-price ~ * { grid-column: 1 / -1; }
+  [data-pdp="frame"] {
+    grid-area: 1 / 1 / 4;
+    min-height: 206px;
+    max-height: none;
+    aspect-ratio: auto;
+    border-radius: 20px;
+  }
+  [data-pdp="frame"] img { height: calc(100% - 38px); padding: 0; }
+  .pdp-zoom-label { right: 50%; translate: 50% 0; bottom: 5px; white-space: nowrap; }
+}
+
+/* In a shallow frame, give the label its own space beside the pack. */
+@media (min-width: 640px) and (max-width: 1023.98px) and (max-height: 500px) and (orientation: landscape) {
+  [data-pdp="frame"] img { width: calc(100% - 80px); }
+  .pdp-zoom-label {
+    width: 68px;
+    flex-direction: column;
+    bottom: 50%;
+    translate: 0 50%;
+    line-height: 16px;
+    padding-block: 12px;
+  }
+}
