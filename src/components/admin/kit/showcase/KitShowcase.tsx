@@ -12,6 +12,7 @@ import { StatTile, type StatTileProps } from "../StatTile";
 import { StatusChip, StatusMark, type StatusGlyph, type StatusTone } from "../StatusMark";
 import { SquishSwitch } from "../SquishSwitch";
 import { FeedbackShowcase } from "./FeedbackShowcase";
+import { FormsShowcase } from "./FormsShowcase";
 import "./kit-showcase.css";
 
 const headline = (n: number) => formatTsh(n, "headline");
@@ -175,5 +176,7 @@ export function KitShowcase() {
     </section>
 
     <FeedbackShowcase />
+
+    <FormsShowcase />
   </div>;
 }
