@@ -41,3 +41,10 @@
   .shop-choice:focus-within, .shop-shell button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
   .shop-shell .product-tile { scroll-margin-top: 128px; }
 }
+
+/* On small phones the dock already links Home. Keep the longer category trail. */
+@media (max-width: 389.98px) {
+  .shop-shell > .storefront-breadcrumbs:not(:has(a:nth-of-type(2))) { display: none; }
+  .shop-shell > header { margin-bottom: 10px; }
+  .shop-shell > header p { margin-top: 4px; }
+}
