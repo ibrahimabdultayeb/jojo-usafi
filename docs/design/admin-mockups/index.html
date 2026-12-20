@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Staff admin redesign · mockups for approval · Jojo Usafi</title>
+<style>
+:root{color-scheme:dark;--page:#0b0c0e;--surface:#121417;--raised:#181b1f;--hover:#202327;--line:rgb(255 255 255/9%);--edge:rgb(255 255 255/18%);--ink:#edeef0;--secondary:#bfc3c9;--muted:#a1a7af;--blue:#8bbcff;--action:#2463c4;--selected:#183150;--good:#90d9a5;--good-bg:#162a20;--warn:#e9c486;--warn-bg:#302719;--purple:#d5b9fc;--r:12px;--ease:cubic-bezier(.23,1,.32,1);--display:"Archivo","Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--body:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}a:hover{text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:48px clamp(16px,4vw,40px) 80px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+h1{margin-top:10px;font:700 clamp(26px,2vw + 14px,36px)/1.15 var(--display);letter-spacing:-.02em}
+.lead{margin-top:16px;max-width:820px;color:var(--secondary);font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13px;color:var(--muted)}
+h2{margin:48px 0 16px;font:700 21px/1.3 var(--display)}
+.pages{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.pg{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color 160ms,translate 220ms var(--ease)}
+.pg:hover{border-color:var(--edge);translate:0 -2px}
+.shot{display:block;aspect-ratio:16/10;background:#0e1013;border-bottom:1px solid var(--line);overflow:hidden}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.pg-b{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
+.pg h3{font:700 17px var(--display)}.pg h3 a{color:var(--ink);text-decoration:none}.pg h3 a:hover{color:var(--blue)}
+.pg p{font-size:14px;color:var(--secondary)}
+.fix{display:flex;flex-wrap:wrap;gap:6px}
+.fix span{padding:0 8px;border-radius:6px;background:var(--selected);color:var(--blue);font-size:12px;font-weight:700;line-height:22px}
+.sizes{margin-top:auto;padding-top:8px;font-size:13px;color:var(--muted)}
+.how{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.how div{padding:14px 16px;border-radius:var(--r);background:var(--raised);border:1px solid var(--line);font-size:14px;color:var(--secondary)}
+.how b{display:block;margin-bottom:2px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12.5px;font-weight:700;color:var(--muted);padding:10px 12px;background:var(--raised);border-bottom:1px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--secondary)}
+td:first-child{color:var(--ink);font-weight:600}
+tbody tr:hover td{background:#15181c}
+.tbl{border:1px solid var(--line);border-radius:var(--r);overflow:auto;background:var(--surface)}
+.st{display:inline-block;padding:0 8px;border-radius:6px;font-size:12px;font-weight:700;line-height:22px;white-space:nowrap}
+.st.kit{background:var(--good-bg);color:var(--good)}.st.soon{background:var(--warn-bg);color:var(--warn)}.st.have{background:#2b2540;color:var(--purple)}
+.note{margin-top:14px;font-size:13.5px;color:var(--muted)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <p class="eyebrow">Mockups for Owner approval · not built yet</p>
+ <h1>Staff admin redesign: five pages</h1>
+ <p class="lead">The workspace keeps its near-black page (#0b0c0e) with raised charcoal cards, 1 px hairlines and 12 px corners, and the animated background comes out of the working screens. Blue is the only accent: light blue for links and the current place, solid blue for the single action that changes something. Light appears only as a response to you, as a faint edge on the card under your mouse. Numbers use one type scale with even-width digits, and every list follows one row shape: who or what, the amount, the status, then what to do next. Controls share one size (44 px on desktop, 48 px on phones) and one 10 px corner. Motion is short and only where your finger is, such as a switch, a radio, a held button or a scrubbed number. Reduced-motion settings turn every change into a quick fade.</p>
+ <p class="meta"><span>Sunday 20 December 2026</span><span>ADMIN-UI W3-MOCKUPS</span><span>Static HTML, no build step, no outside requests</span><span><a href="README.md">README: audit fixes covered and owner questions</a></span></p>
+
+ <h2>The five pages</h2>
+ <div class="pages">
+  <article class="pg"><a class="shot" href="overview.html" tabindex="-1" aria-hidden="true"><img src="../../qa/ADMIN-UI-MOCKUPS/1440-overview.jpg" alt=""></a>
+   <div class="pg-b"><h3><a href="overview.html">Overview</a></h3>
+    <p>A "Right now" queue with new and failed orders first (a short 2 × 2 grid on phones), five aligned KPI tiles, the dense summary line split into four plain facts, then trend, pipeline, best sellers and stock watch.</p>
+    <p class="fix"><span>Fix 4</span><span>5</span><span>6</span><span>11</span><span>13</span></p>
+    <p class="sizes">Screenshots: <a href="../../qa/ADMIN-UI-MOCKUPS/1440-overview.jpg">1440</a> · <a href="../../qa/ADMIN-UI-MOCKUPS/1440-overview-rail.jpg">1440 rail</a> · <a href="../../qa/ADMIN-UI-MOCKUPS/2560-overview.jpg">2560</a> · <a href="../../qa/ADMIN-UI-MOCKUPS/2560-overview-rail.jpg">2560 rail</a> · <a href="../../qa/ADMIN-UI-MOCKUPS/390-overview.jpg">390</a></p></div></article>
+  <article class="pg"><a class="shot" href="orders.html" tabindex="-1" aria-hidden="true"><img src="../../qa/ADMIN-UI-MOCKUPS/1440-orders.jpg" alt=""></a>
+   <div class="pg-b"><h3><a href="orders.html">Orders</a></h3>
+    <p>One row shape: order, customer, amount, status chip, next step. Solid blue only where the click really changes the order, with Undo on a short fuse. A quiet "Open" on every row, one toolbar style, compact cards on phones.</p>
+    <p class="fix"><span>Fix 4</span><span>7</span><span>8</span><span>9</span><span>13</span></p>
+    <p class="sizes">Screenshots: <a href="../../qa/ADMIN-UI-MOCKUPS/1440-orders.jpg">1440</a> · <a href="../../qa/ADMIN-UI-MOCKUPS/2560-orders.jpg">2560</a> · <a href="../../qa/ADMIN-UI-MOCKUPS/390-orders.jpg">390</a></p></div></article>
+  <article class="pg"><a class="shot" href="order.html" tabindex="-1" aria-hidden="true"><img src="../../qa/ADMIN-UI-MOCKUPS/1440-order.jpg" alt=""></a>
+   <div class="pg-b"><h3><a href="order.html">Order detail</a></h3>
+    <p>The next step comes first. The linked "late delivery" issue sits in context, with review checks before Resolve. The delivery timeline uses status marks (one row on desktop, a list on phones), there's a plain Call button, and "Cancel order" and "Mark delivery failed" need a press-and-hold.</p>
+    <p class="fix"><span>Fix 7</span><span>8</span><span>11</span><span>12</span><span>13</span></p>
+    <p class="sizes">Screenshots: <a href="../../qa/ADMIN-UI-MOCKUPS/1440-order.jpg">1440</a> · <a href="../../qa/ADMIN-UI-MOCKUPS/2560-order.jpg">2560</a> · <a href="../../qa/ADMIN-UI-MOCKUPS/390-order.jpg">390</a></p></div></article>
+  <article class="pg"><a class="shot" href="products.html" tabindex="-1" aria-hidden="true"><img src="../../qa/ADMIN-UI-MOCKUPS/1440-products.jpg" alt=""></a>
+   <div class="pg-b"><h3><a href="products.html">Products and stock</a></h3>
+    <p>One record layout for Products, Inventory and Media. It shows a photo, the full name, a size chip, right-aligned price and margin, stock with a days-left bar, and a visibility switch. Wide screens add Category and Cost columns. A low-stock row is opened to adjust stock with a scrubbable number.</p>
+    <p class="fix"><span>Fix 4</span><span>10</span><span>11</span><span>13</span></p>
+    <p class="sizes">Screenshots: <a href="../../qa/ADMIN-UI-MOCKUPS/1440-products.jpg">1440</a> · <a href="../../qa/ADMIN-UI-MOCKUPS/2560-products.jpg">2560</a> · <a href="../../qa/ADMIN-UI-MOCKUPS/390-products.jpg">390</a></p></div></article>
+  <article class="pg"><a class="shot" href="settings.html" tabindex="-1" aria-hidden="true"><img src="../../qa/ADMIN-UI-MOCKUPS/1440-settings.jpg" alt=""></a>
+   <div class="pg-b"><h3><a href="settings.html">Store Settings</a></h3>
+    <p>A form-width page with a section list that follows your scroll (a segment control on phones). "Needed before opening" sits on the field itself. Phone numbers get short fields. There are switches, choice chips, a sticky Save bar, and a toast with Undo.</p>
+    <p class="fix"><span>Fix 4</span><span>13</span><span>14 (in part)</span></p>
+    <p class="sizes">Screenshots: <a href="../../qa/ADMIN-UI-MOCKUPS/1440-settings.jpg">1440</a> · <a href="../../qa/ADMIN-UI-MOCKUPS/2560-settings.jpg">2560</a> · <a href="../../qa/ADMIN-UI-MOCKUPS/390-settings.jpg">390</a></p></div></article>
+ </div>
+
+ <h2>How to look at them</h2>
+ <div class="how">
+  <div><b>Desktop and phone in one file</b>Make the browser narrower than 820 px, or use the browser's phone view, to see the phone layout with the bottom dock.</div>
+  <div><b>Collapsed sidebar</b>Use the panel button at the top left, or add <code>#rail</code> to the address.</div>
+  <div><b>Hover and focus</b>Cards light their edge under the mouse. Every control shows a blue focus ring when you tab to it.</div>
+  <div><b>Try the controls</b>Hold the red buttons on the order page. Drag the stock number on Products. Click "Start preparing" on Orders, then Undo.</div>
+ </div>
+
+ <h2>What each element uses</h2>
+ <div class="tbl"><table>
+  <thead><tr><th>Element in the mockups</th><th>Piece</th><th>Status</th><th>Where</th></tr></thead>
+  <tbody>
+   <tr><td>KPI tiles: label, figure, change, small chart, one footnote, aligned across the row</td><td>StatTile (kit), built from React Bits Spotlight Card and Counter</td><td><span class="st kit">Kit A, merged</span></td><td>Overview</td></tr>
+   <tr><td>Faint edge light under the mouse</td><td>Spotlight Card edge (kit, inside StatTile)</td><td><span class="st kit">Kit A, merged</span></td><td>Overview tiles and cards</td></tr>
+   <tr><td>Status chips; the ring, arc, tick and cross marks in the timeline and pipeline</td><td>StatusChip and StatusMark (kit), from React Bits Status Mark</td><td><span class="st kit">Kit A, merged</span></td><td>All five</td></tr>
+   <tr><td>On/off switches</td><td>SquishSwitch (kit), from React Bits Squish Switch</td><td><span class="st kit">Kit A, merged</span></td><td>Overview, Products, Settings</td></tr>
+   <tr><td>Press and hold to cancel or mark delivery failed</td><td>HoldButton, from React Bits Hold Button</td><td><span class="st soon">Coming</span></td><td>Order</td></tr>
+   <tr><td>Undo on a burning fuse after an in-place change</td><td>FuseButton, from React Bits Fuse Button</td><td><span class="st soon">Coming</span></td><td>Orders, Order</td></tr>
+   <tr><td>Saved and done messages with a time-left line; swipe down or Esc to close</td><td>SwipeToast, from React Bits Swipe Toast</td><td><span class="st soon">Coming</span></td><td>Settings, Order</td></tr>
+   <tr><td>Choice chips (reason, language, price style)</td><td>JellyRadio, from React Bits Jelly Radio</td><td><span class="st soon">Coming</span></td><td>Products, Settings</td></tr>
+   <tr><td>Review checks before resolving an issue</td><td>SpringCheck, from React Bits Spring Check</td><td><span class="st soon">Coming</span></td><td>Order</td></tr>
+   <tr><td>Stock change number: drag sideways, arrow keys, or tap to type</td><td>ScrubField, from React Bits Scrub Field</td><td><span class="st soon">Coming</span></td><td>Products</td></tr>
+   <tr><td>Page title, subtitle and one action group</td><td>Shared PageHeader</td><td><span class="st soon">Coming</span></td><td>All five</td></tr>
+   <tr><td>Page widths</td><td>Width tiers: wide about 1,600 px, form about 880 px, reading about 720 px</td><td><span class="st soon">Coming</span></td><td>Overview, Orders, Order and Products are wide; Settings is form</td></tr>
+   <tr><td>Sidebar tree, collapsed rail and its labels</td><td>Branched Menu and Warm Tooltip in AdminShell</td><td><span class="st kit">Merged</span></td><td>All five</td></tr>
+   <tr><td>Date range, status tabs, quick filters, phone section switcher</td><td>Rubber Segment</td><td><span class="st have">Already adapted</span></td><td>Overview, Orders, Products, Settings</td></tr>
+   <tr><td>Zone, payment, category and sort dropdowns</td><td>Glide Select</td><td><span class="st have">Already adapted</span></td><td>Orders, Products</td></tr>
+   <tr><td>Daily trend bars with last period as a dashed line</td><td>Activity Ribbon</td><td><span class="st have">Already adapted</span></td><td>Overview</td></tr>
+   <tr><td>Pipeline, best-seller and stock bars</td><td>Context Meter</td><td><span class="st have">Already adapted</span></td><td>Overview, Products</td></tr>
+  </tbody></table></div>
+ <p class="note">Left out on purpose: the animated Pattern Waves background (sign-in only, per the React Bits catalogue), glowing backgrounds behind data, and gradient text. Product photos are simple drawn bottles, and the display font Archivo is approximated by Windows' Bahnschrift, so these files load nothing from outside.</p>
+
+ <footer>Sources: docs/qa/ADMIN-UI-AUDIT/REPORT.md (defects and "Top 15 fixes"), docs/design/REACTBITS-ADMIN-CATALOGUE.md (direction), src/components/admin/kit and admin.css (tokens and sizes), docs/qa/ADMIN-UI-SHELL (the new sidebar).</footer>
+</main>
+</body>
+</html>
