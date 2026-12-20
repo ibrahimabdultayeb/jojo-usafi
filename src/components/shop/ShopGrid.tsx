@@ -1,5 +1,6 @@
 "use client";
 
+import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ProductGrid } from "@/components/product/ProductGrid";
@@ -24,10 +25,13 @@ export function ShopGrid({ products, locale }: { products: Product[]; locale: Lo
   const left = products.length - limit;
   const grid = useRef<HTMLDivElement>(null);
   const nextFocus = useRef<number | null>(null);
-  const [showTop, setShowTop] = useState(false);
+  const [toolbar, setToolbar] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
-    const update = () => setShowTop(scrollY >= innerHeight * 2);
+    if (wide) return;
+    const update = () => setToolbar(scrollY >= innerHeight * 2
+      ? grid.current?.closest(".shop-shell")?.querySelector<HTMLElement>(".shop-bar") ?? null
+      : null);
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
@@ -35,7 +39,7 @@ export function ShopGrid({ products, locale }: { products: Product[]; locale: Lo
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, []);
+  }, [wide]);
 
   useEffect(() => {
     if (nextFocus.current === null) return;
@@ -52,14 +56,14 @@ export function ShopGrid({ products, locale }: { products: Product[]; locale: Lo
         nextFocus.current = limit;
         history.replaceState(null, "", url);
       }}>{fill(t.shop.more, { count: left })}</button>}
-    {showTop && !wide && <button type="button" aria-label={t.shop.top}
-      className="shop-float right-4 grid size-11 place-items-center rounded-full bg-slate-900 text-white shadow-lg"
+    {toolbar && !wide && createPortal(<button type="button" aria-label={t.shop.top}
+      className="grid size-11 shrink-0 place-items-center rounded-full bg-slate-900 text-white shadow-lg"
       onClick={() => {
         document.querySelector<HTMLElement>(".shop-shell h1")?.focus({ preventScroll: true });
         const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.hasAttribute("data-showroom-reduced");
         window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
       }}>
       <svg aria-hidden width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12l7-7 7 7M12 5v15" /></svg>
-    </button>}
+    </button>, toolbar)}
   </div>;
 }

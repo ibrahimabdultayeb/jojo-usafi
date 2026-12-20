@@ -44,4 +44,26 @@ describe("phone bottom-bar contract", () => {
     releaseAdd();
     expect(currentBottomBar(root)).toBe("checkout-total");
   });
+
+  it("keeps a returning dock behind Add and forgets withdrawn claims", () => {
+    const root = fakeRoot();
+    const release = claimBottomBar("pdp-add", 64, root);
+    const hide = claimBottomBar("dock", 56, root);
+    expect(currentBottomBar(root)).toBe("pdp-add");
+    hide();
+    release();
+    expect(currentBottomBar(root)).toBeNull();
+    expect(root.style.getPropertyValue(BOTTOM_BAR_HEIGHT_VAR)).toBe("");
+  });
+
+  it("ignores stale releases across same-name remounts", () => {
+    const root = fakeRoot();
+    const old = claimBottomBar("pdp-add", 64, root);
+    const next = claimBottomBar("pdp-add", 65, root);
+    old();
+    old();
+    expect(root.style.getPropertyValue(BOTTOM_BAR_HEIGHT_VAR)).toBe("65px");
+    next();
+    expect(currentBottomBar(root)).toBeNull();
+  });
 });

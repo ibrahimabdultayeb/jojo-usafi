@@ -229,10 +229,15 @@
   html:has(.jojo-storefront) {
     scroll-padding-top: calc(78px + env(safe-area-inset-top));
   }
+  html { --bottom-bar-h: 0px; }
+  html[data-bottom-bar-covered] :is([data-pdp-bar], [data-qa="mobile-dock"]) {
+    visibility: hidden;
+    pointer-events: none;
+  }
   html[data-bottom-bar] {
     scroll-padding-bottom: calc(var(--bottom-bar-h, 0px) + env(safe-area-inset-bottom));
   }
-  .jojo-storefront {
+  .jojo-storefront:not(:has(.showroom-footer)) {
     padding-bottom: calc(var(--bottom-bar-h, 0px) + env(safe-area-inset-bottom));
   }
   .jojo-storefront [data-qa="support-button"] { display: none; }
@@ -242,14 +247,7 @@
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     padding-bottom: env(safe-area-inset-bottom);
-    transition: transform 150ms ease-out;
   }
-  html[data-dock-away] [data-qa="mobile-dock"]:not(:has(:focus-visible)) {
-    transform: translateY(110%);
-    pointer-events: none;
-  }
-  html[data-dock-keyboard] [data-qa="mobile-dock"],
-  body:has(:is(input,textarea,[contenteditable=true]):focus) [data-qa="mobile-dock"] { visibility: hidden; }
   [data-qa="mobile-dock"] > * {
     position: relative;
     height: 56px;
