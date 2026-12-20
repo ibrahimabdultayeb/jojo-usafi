@@ -30,7 +30,42 @@ From the code (the screen-by-screen walk-through will add evidence and scores):
 - **One rule is too blunt.** When a device asks for less motion, the admin currently switches off *every* transition. That includes the gentle colour changes that show what you've selected, so those users lose cues as well as movement.
 - **The pieces already exist.** The admin already has the `motion` animation library (version 14.14) the storefront uses for its sliding panels; nothing new needs installing.
 
-**Screen-by-screen walk-through:** Design Critic is going through every admin screen at desktop, tablet and phone sizes. It records what animates and what pops, with timed screenshot strips as proof, and scores each screen 0–10. Report: `docs/qa/ADM-MOTION-R0/REPORT.md`.
+**Walk-through result (Design Critic, done):** the **whole admin scores 5.1 / 10**. Report: `docs/qa/ADM-MOTION-R0/REPORT.md`. It has 134 timed screenshot strips and a test script that can be re-run.
+
+| Weakest screens | Score |
+|---|---|
+| Website Journey | 3.7 |
+| Order Issues | 3.9 |
+| Cost Prices | 4.2 |
+| Order detail | 4.8 |
+| Phone/tablet nav, Product editor, Store Settings, Catalogue Sync | 4.9 each |
+| Everything else | 5.0–5.7 |
+
+**What's wrong, in plain terms:**
+- Page changes flash blank.
+- List rows vanish instantly when you filter.
+- An order's status change isn't shown moving; the page just updates 1–4 s later.
+- Buttons lose keyboard focus after saving.
+- Charts redraw from scratch when you change the date range.
+- The less-motion rule also removes hover and colour cues.
+
+**What already works (keep it):**
+- the filter panel and the Glide Select dropdown
+- the branched menu's unfold and line drawing
+- dialogs opening and closing
+- the list entrance animation
+- the dashboard's placeholder shapes and figures counting up on first load
+- spinners that keep button sizes steady
+
+**Shared pieces we must reuse, not copy:** `ui/AnimatedList`, `NavigationFeedback`, `RubberSegment` and `GlideSelect` are used by the storefront too. Any change to them must be something a screen opts into, so the storefront stays exactly as it is.
+
+**Database warning found during the walk-through:**
+- **The problem:** this project's Vault puts the *live* Supabase address into every terminal.
+- **What workers must do:** before building, confirm the address is the local one (`127.0.0.1:54321`), and switch to the local one if not.
+- **How it's covered:** every admin task includes this check, and the two busy workers who might write data were interrupted and told.
+- **What actually reached production:** only anonymous visit-tracking rows in `web_events` (no orders, no personal data). That table gets emptied before launch.
+- **Standard step from now on:** every worker runs `. ./scripts/dev/Use-LocalSupabase.ps1` first. It must print `http://127.0.0.1:54321`.
+- **Secrets leak (2026-12-20):** a Lead test command printed the hosted Supabase secret key and the personal access token into the terminal. The owner has been asked to replace both (steps given in chat).
 
 ## 3. Motion rules for the admin
 These are drafted now and will be confirmed against the walk-through:
@@ -56,12 +91,13 @@ These are drafted now and will be confirmed against the walk-through:
 | A0. Timing settings (contract) | Shared durations and motion curves in `src/app/(admin)/admin/admin-motion.css`, a matching code file `src/components/admin/motion/tokens.ts`, and a test that keeps the two in step | Lead | **done** (`08482ec6`) |
 | A1. Layout & navigation pieces | Expanding section, loading-to-content fade, appear/disappear for messages and dropdowns, the gliding tab highlight, page-to-page transitions, the existing sidebar, menu and dialog motion moved onto the shared timings, and the gentler less-motion rule. Tried out on the Orders tabs and list loading. | Accessibility & Performance | **building** |
 | A2. Feedback & data pieces | Button press→working→done/failed, smoother "Saved" badges and switches, swipe-down to close sheets on phones, animated lists, save messages ("toasts"), counting numbers, charts drawing in. Tried out on the dashboard figures and Shop Settings save. | Frontend | **building** |
-| B. Shell & navigation | Page-to-page transitions, sidebar, branched menu, phone admin menu, page loaders fading into content, the "not found" and error screens | | |
-| C. Overview dashboard | Figures count up, charts draw in, the range picker glides, plus the daily ribbon, queue preview and best sellers | | |
-| D. Orders | Tabs, filters and search animate the list and its count; status changes move the order along visibly; the amend sheet, staff notes and issue resolving | | |
-| E. Products & inventory | Product list filters, save feedback in the product editor, photo upload progress, the cost-price upload and editor, the inventory list | | |
-| F. Customers & settings | Customers, staff, delivery zones, shop settings and logo, website settings, catalogue sync, media, activity, analytics | | |
-| G. Sign-in screens | Sign in, forgot password, set password and first-time setup: entrances, button feedback, error messages | | |
+| B. Shell & navigation | Page changes never flash blank: the old page stays, then the new page's placeholder fades in. Sidebar labels fade before the width changes. The phone menu slides from the edge. The bottom-nav and side-rail highlight glides. Back restores scroll without replaying entrances. Also the loading, error and "not found" screens. | | after A1+A2 |
+| D. Orders flow | A status change visibly fills the step bar, cross-fades the badge and swaps the "next step" label, with the save message only after the server agrees. Resolving an issue folds the row away and offers Undo. Staff notes and the amend sheet. | | after A1+A2 |
+| E. Lists & toolbar | Search, filters and paging fold rows out and slide the rest into place, the result count counts, and the toolbar panel becomes a sheet on phones. Covers Orders, Products, Inventory, Media, Customers, Staff, Zones and Activity lists. | | after A1+A2 |
+| F. Dashboard & analytics | Changing the date range keeps cards on screen and counts numbers to the new value; charts reshape instead of redrawing; a placeholder per card; Website Journey switches views without reloading the whole page (worst screen, 3.7). | | after A1+A2 |
+| G1. Product forms | Product editor (save states, photo preview fading in with progress, expanding sections), Cost Prices upload and editor (4.2) | | after A1+A2 |
+| G2. Settings | Store Settings and logo, Delivery Zones, Catalogue Sync (language switch glides), Website settings | | after A1+A2 |
+| G3. Sign-in screens | Sign in, forgot password, set password, setup: the card enters, button feedback, and space kept for error messages so nothing shifts | | after A1+A2 |
 
 ## 5. How we'll test and rate it
 - **Before:** the walk-through gives every screen a score out of 10 on ten points: continuity, feedback, loading, lists, overlays, navigation, timing, stability, less-motion and polish.

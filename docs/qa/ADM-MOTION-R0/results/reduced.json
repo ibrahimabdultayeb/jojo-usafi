@@ -1,0 +1,497 @@
+[
+ {
+  "id": "x01-overview-enter",
+  "title": "REDUCED: Overview enter",
+  "viewport": "1440x900",
+  "slow": 1,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 120,
+    "real": 121
+   },
+   {
+    "at": 240,
+    "real": 243
+   },
+   {
+    "at": 400,
+    "real": 410
+   },
+   {
+    "at": 700,
+    "real": 704
+   },
+   {
+    "at": 1200,
+    "real": 1208
+   }
+  ],
+  "error": null,
+  "anims": [],
+  "events": [],
+  "dom": {
+   "added": 16,
+   "removed": 12,
+   "textEdits": 2,
+   "firstMs": 60,
+   "lastMs": 684
+  },
+  "cls": 0.0112,
+  "clsNoInput": 0.0112,
+  "shifts": [
+   {
+    "v": 0.0112,
+    "input": false,
+    "t": 696,
+    "src": [
+     "p.overview_note__8d9gB",
+     "div.overview_grid__D_SgK.overview_trendRow__WZwhN"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "a.loading-link.admin-nav-overview"
+  },
+  "url": "/admin",
+  "image": {
+   "file": "x01-overview-enter.jpg",
+   "kb": 47
+  },
+  "group": "reduced"
+ },
+ {
+  "id": "x02-sidebar-collapse",
+  "title": "REDUCED: Sidebar collapse",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 250
+   },
+   {
+    "at": 120,
+    "real": 493
+   },
+   {
+    "at": 200,
+    "real": 814
+   },
+   {
+    "at": 400,
+    "real": 1610
+   }
+  ],
+  "error": null,
+  "anims": [],
+  "events": [],
+  "dom": {
+   "added": 1,
+   "removed": 1,
+   "textEdits": 0,
+   "firstMs": 24,
+   "lastMs": 24
+  },
+  "cls": 0.1452,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.1452,
+    "input": true,
+    "t": 50,
+    "src": [
+     "div.admin-main-column",
+     "div.admin-staff"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "a.loading-link.admin-nav-overview",
+   "after": "button.admin-sidebar-toggle[Expand sidebar]"
+  },
+  "url": "/admin",
+  "image": {
+   "file": "x02-sidebar-collapse.jpg",
+   "kb": 60
+  },
+  "group": "reduced"
+ },
+ {
+  "id": "x03-branch-fold",
+  "title": "REDUCED: Branched menu fold",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 243
+   },
+   {
+    "at": 120,
+    "real": 490
+   },
+   {
+    "at": 200,
+    "real": 802
+   },
+   {
+    "at": 400,
+    "real": 1613
+   }
+  ],
+  "error": null,
+  "anims": [
+   {
+    "type": "CSSTransition",
+    "name": "transform",
+    "duration": 0.01,
+    "delay": 0,
+    "easing": "ease",
+    "iterations": 1,
+    "target": "svg"
+   }
+  ],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "transform",
+    "el": "svg",
+    "t": 25
+   }
+  ],
+  "dom": {
+   "added": 0,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": null,
+   "lastMs": null
+  },
+  "cls": 0.0266,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0266,
+    "input": true,
+    "t": 34,
+    "src": [
+     "div.admin-branch-section"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.admin-sidebar-toggle[Collapse sidebar]",
+   "after": "button.admin-branch-head"
+  },
+  "url": "/admin",
+  "image": {
+   "file": "x03-branch-fold.jpg",
+   "kb": 27
+  },
+  "group": "reduced"
+ },
+ {
+  "id": "x04-route",
+  "title": "REDUCED: Route Overview -> Orders",
+  "viewport": "1440x900",
+  "slow": 1,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 100,
+    "real": 108
+   },
+   {
+    "at": 200,
+    "real": 200
+   },
+   {
+    "at": 400,
+    "real": 402
+   },
+   {
+    "at": 800,
+    "real": 803
+   },
+   {
+    "at": 1600,
+    "real": 1613
+   }
+  ],
+  "error": null,
+  "anims": [],
+  "events": [],
+  "dom": {
+   "added": 9,
+   "removed": 9,
+   "textEdits": 2,
+   "firstMs": 25,
+   "lastMs": 364
+  },
+  "cls": 0.0153,
+  "clsNoInput": 0,
+  "shifts": [
+   {
+    "v": 0.0153,
+    "input": true,
+    "t": 368,
+    "src": [
+     "div.admin-route-content"
+    ]
+   }
+  ],
+  "focus": {
+   "before": "button.admin-branch-head",
+   "after": "a.loading-link.admin-branch-item"
+  },
+  "url": "/admin/orders",
+  "image": {
+   "file": "x04-route.jpg",
+   "kb": 43
+  },
+  "group": "reduced"
+ },
+ {
+  "id": "x05-filters-open",
+  "title": "REDUCED: Filters open",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 255
+   },
+   {
+    "at": 120,
+    "real": 486
+   },
+   {
+    "at": 200,
+    "real": 812
+   },
+   {
+    "at": 400,
+    "real": 1605
+   }
+  ],
+  "error": null,
+  "anims": [],
+  "events": [],
+  "dom": {
+   "added": 0,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": null,
+   "lastMs": null
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "a.loading-link.admin-branch-item",
+   "after": "button"
+  },
+  "url": "/admin/orders",
+  "image": {
+   "file": "x05-filters-open.jpg",
+   "kb": 63
+  },
+  "group": "reduced"
+ },
+ {
+  "id": "x06-sheet-open",
+  "title": "REDUCED: Amend sheet open",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 240
+   },
+   {
+    "at": 120,
+    "real": 488
+   },
+   {
+    "at": 200,
+    "real": 801
+   },
+   {
+    "at": 400,
+    "real": 1607
+   }
+  ],
+  "error": null,
+  "anims": [],
+  "events": [],
+  "dom": {
+   "added": 1,
+   "removed": 0,
+   "textEdits": 0,
+   "firstMs": 48,
+   "lastMs": 48
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "body.admin-root.font-sans",
+   "after": "button.-mt-1.-mr-1[Close]"
+  },
+  "url": "/admin/orders/d3e00100-0002-4000-8000-000000000258",
+  "image": {
+   "file": "x06-sheet-open.jpg",
+   "kb": 35
+  },
+  "group": "reduced"
+ },
+ {
+  "id": "x07-sheet-close",
+  "title": "REDUCED: Amend sheet close",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 242
+   },
+   {
+    "at": 120,
+    "real": 491
+   },
+   {
+    "at": 200,
+    "real": 805
+   },
+   {
+    "at": 400,
+    "real": 1605
+   }
+  ],
+  "error": null,
+  "anims": [],
+  "events": [
+   {
+    "kind": "transitionrun",
+    "name": "opacity",
+    "el": "div.admin-workspace.admin-dialog-overlay",
+    "t": 14
+   }
+  ],
+  "dom": {
+   "added": 0,
+   "removed": 1,
+   "textEdits": 0,
+   "firstMs": 194,
+   "lastMs": 194
+  },
+  "cls": 0,
+  "clsNoInput": 0,
+  "shifts": [],
+  "focus": {
+   "before": "button.-mt-1.-mr-1[Close]",
+   "after": "button.admin-button.admin-button-quiet"
+  },
+  "url": "/admin/orders/d3e00100-0002-4000-8000-000000000258",
+  "image": {
+   "file": "x07-sheet-close.jpg",
+   "kb": 62
+  },
+  "group": "reduced"
+ },
+ {
+  "id": "x08-range",
+  "title": "REDUCED: Overview range change",
+  "viewport": "1440x900",
+  "slow": 0.25,
+  "frames": [
+   {
+    "at": 0,
+    "real": 0
+   },
+   {
+    "at": 60,
+    "real": 244
+   },
+   {
+    "at": 120,
+    "real": 482
+   },
+   {
+    "at": 200,
+    "real": 808
+   },
+   {
+    "at": 400,
+    "real": 1607
+   }
+  ],
+  "error": null,
+  "anims": [],
+  "events": [],
+  "dom": {
+   "added": 2069,
+   "removed": 129,
+   "textEdits": 26,
+   "firstMs": 1,
+   "lastMs": 1760
+  },
+  "cls": 0.0116,
+  "clsNoInput": 0.0111,
+  "shifts": [
+   {
+    "v": 0.0005,
+    "input": true,
+    "t": 1481,
+    "src": [
+     "div.overview_grid__D_SgK.overview_trendRow__WZwhN"
+    ]
+   },
+   {
+    "v": 0.0111,
+    "input": false,
+    "t": 1773,
+    "src": [
+     "div.overview_grid__D_SgK.overview_trendRow__WZwhN",
+     "p.overview_note__8d9gB"
+    ]
+   }
+  ],
+  "focus": {
+   "after": "button"
+  },
+  "url": "/admin?range=30d",
+  "image": {
+   "file": "x08-range.jpg",
+   "kb": 68
+  },
+  "group": "reduced"
+ }
+]
