@@ -4,7 +4,7 @@
 
 **Two problems deserve attention first.** A stock receipt can be counted twice after a lost confirmation. An invalid shop email can pass the opening checklist and reach customers. Until these are fixed, check Activity and the current stock before repeating a receipt, and verify the email on the shop's Contact page after changing it.
 
-I confirmed **7 problems** across the local checks. None was rated Critical. Two were High, two Medium and three Low. I found no cost or profit figures exposed to Order Staff. The main checkout and delivery flow worked once the local copy had the missing database update.
+I confirmed **7 problems** across the local checks. None was rated Critical. Two were High, two Medium and three Low. I found no cost or profit figures exposed to Order Staff. The main checkout and delivery flow worked after I applied the missing database update to the local copy.
 
 ## Problems by severity
 
@@ -122,8 +122,42 @@ I checked the seven days from 14 through 20 December 2026 in Tanzania time befor
 | Sessions with an order | 6 | 6 |
 | Conversion | 0.1% | 6 ÷ 4,055 = 0.14797%, which rounds to 0.1% |
 
-The session check used the original snapshot before this audit's storefront visits. Tracking started on 19 December. The session totals cover only the recorded part of the week. These are local test figures.
+For sessions I counted distinct session IDs in web events, with and without an order-placed event, before this audit's storefront visits. Tracking started on 19 December. The session totals cover only the recorded part of the week. These are local test figures.
 
-## Page checks and cleanup
+## What I tested
 
-Final verification in progress. [Customer report](issue-received.jpg) · [After resolution](issue-empty.jpg)
+I opened 26 destinations as Owner, Manager and Order Staff in English and Kiswahili at 390 × 844 and 1440 × 960. That made **312 browser visits** in Chromium with reduced motion. They included permission and missing-page screens. I recorded page headings, controls, browser errors and document width. I saw no unexpected browser or server errors during normal loads and no page-wide horizontal overflow. A page can load cleanly and still have the problems listed above.
+
+| Area | What happened |
+|---|---|
+| Overview and Website Journey | Tested date presets, comparison, a custom range, reversed dates, chart controls, keyboard movement and journey filters. The date picker rejected reversed dates. The main figures matched the local records above. |
+| Orders and order details | Tested search, status shortcuts, filters, paging, Undo, a private note and the delivery flow. I checked newest, oldest and highest value against the database for 25 rows each. Cancelling JU-998362 recorded the reason and released the reservation. |
+| Order Issues | Submitted a report on the storefront for JU-000008. Order Staff opened it at 390 pixels, resolved it and reloaded to an empty list. [Received](issue-received.jpg) · [Resolved](issue-empty.jpg) |
+| Products, product details and Inventory | Tested search, filter and sort controls, paging, details, show and hide, receiving stock, a stock count, archive and bring back. Visibility changes persisted after reload. H1 covers the dangerous retry case. |
+| Cost Prices and Media Library | The owner downloaded the cost template. Media search, filters, paging and links to products worked. Order Staff saw no costs. |
+| Customers and customer details | Searched names, tried filters and sorting, moved between pages, opened customer records and followed order links. |
+| More, Activity Log and Reports | Opened navigation, filtered and paged through activity, reviewed stock entries and report links. The financial report was restricted for Order Staff. |
+| Delivery Zones and Store Settings | Saved a zone name, added an inactive zone and checked the saved values. Saved an address, retried a failed save, discarded an edit and saw invalid phone input rejected. See H2, M1 and L3. |
+| Team and account access | Signed in with all three roles, signed out and back in. Two invites reached the local test inbox. Changed the test role, deactivated it and reactivated it. One invited user set a password and reached the admin. The captured link pointed to the usual local service, so I changed only its port to use the isolated copy. |
+| Website and Catalogue Sync | A website draft survived reload. I checked both local preview destinations, discarded the draft and tested publishing to the disposable shop. Sync history showed an empty state. No Google Sheets connection was used. |
+| Other routes | Checked setup with an existing owner, sign-in, password recovery and setup, the staff-only component showcase and an unknown admin address. The showcase is a development reference and was excluded from the translation findings. |
+
+### Navigation and permissions
+
+- I followed selected links in the browser, then used Back and Forward. Searches survived returning to Orders, Products, Inventory, Media and Customers, including a Kiswahili phone order check. M1 is the exception for unsaved settings.
+- I also checked the responses for internal admin addresses collected from visible links. All 199 owner destinations loaded. Of 122 Order Staff addresses, 121 loaded normally. The remaining one was the skip link on the deliberately opened, restricted Cost Prices page. That page correctly withheld the catalogue.
+- Order Staff saw permitted customer order totals. I found no purchase costs or profit in the screens or checked page data, including a request for the profit view. A separate database check as Order Staff returned no product cost rows and denied access to the unit cost column on order items. Managers have financial access under the current permissions.
+
+### Failures and limits
+
+I interrupted local data requests for Overview, Reports, Website Journey, Orders, Order Issues, Products, Cost Prices, Inventory, Customers, Activity, Zones, Settings, Media, Website, Catalogue Sync and individual order, customer and product views. They showed recovery controls. I restored the connection and used Retry. I also interrupted saves for dispatch, product visibility, stock, website drafts, zones, invites and settings. These deliberate errors were separate from the normal page checks. Signing out during one shared test session interrupted other tabs. I repeated the affected saves with a fresh sign-in.
+
+I exercised the main controls and list options. I did not test every button in every state or as every role. The link checks tested destinations. I did not verify every filter combination, import costs, replace media or logos, run a Google Sheets preview or sync, call customers, send WhatsApp messages or send external email. I did not test a new installation with no owner or every password expiry path. The phone checks used a simulated touch screen. These results cover the tested local version only.
+
+## Cleanup and handoff
+
+The original local database was read for the snapshot and verification. I used the repository's local setup script, built Next.js and served the app only on this computer at port 3039. Tests used a disposable copy of the local data with separate local sign-in, data access and test mail services. Only existing images were read from local storage.
+
+I stopped the app and temporary services, deleted the database copy, test inbox and browser sessions, and verified that no audit server port was listening. The original database contained none of the audit's test order, receipt reference or invited accounts. It still needs the delivery migration before dispatch can be tested on that original stack.
+
+Only this report and its screenshots changed in Git. No app code changed. No push, deployment, hosted database check or production change took place. After the stock fix, repeat H1 and confirm there is only one receipt even when the first reply is lost.
