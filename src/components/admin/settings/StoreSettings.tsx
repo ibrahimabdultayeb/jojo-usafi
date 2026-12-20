@@ -75,7 +75,8 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
   const [base, setBase] = useState(() => valuesFrom(business, reservation));
   const [draft, setDraft] = useState(() => valuesFrom(business, reservation));
   const [saving, setSaving] = useState(false);
-  const [failure, setFailure] = useState<string | null>(null);
+  // `retry` is true only after the server refused or could not be reached.
+  const [failure, setFailure] = useState<{ text: string; retry: boolean } | null>(null);
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [leaveTo, setLeaveTo] = useState<string | null>(null);
   const inFlight = useRef(false);
@@ -126,7 +127,7 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
       const next: Partial<Record<FieldKey, string>> = {};
       for (const problem of problems) next[problem.field] ??= problemText(problem);
       setErrors(next);
-      setFailure(t.checkFields);
+      setFailure({ text: t.checkFields, retry: false });
       reveal(fieldId(problems[0].field), true);
       return;
     }
@@ -145,7 +146,7 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
     const stop = (reason: string) => {
       const field = fieldForMessage(reason, t);
       if (field) setErrors({ [field]: reason });
-      setFailure(businessSaved ? fill(t.savedPart, { reason }) : fill(t.notSavedBar, { reason }));
+      setFailure({ text: businessSaved ? fill(t.savedPart, { reason }) : fill(t.notSavedBar, { reason }), retry: true });
       // After the busy state clears, so the field or Retry can take focus.
       window.setTimeout(() => field ? reveal(fieldId(field), true) : saveButton.current?.focus(), 0);
     };
@@ -332,7 +333,7 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
           {sections.map(section => <a key={section.id} href={`#${section.id}`} aria-current={active === section.id ? "true" : undefined}
             onClick={jumpLink(section.id, false)}>
             <span>{section.label}</span>
-            {section.needed ? <span className={styles.needed}>{fill(t.neededCount, { count: section.needed })}</span>
+            {section.needed ? <span className={styles.needed}>{fill(section.needed === 1 ? t.neededOne : t.neededCount, { count: section.needed })}</span>
               : section.needed === 0 ? <span className={styles.done} role="img" aria-label={t.sectionDone}><Icon name="check" /></span> : null}
           </a>)}
         </nav>
@@ -405,12 +406,12 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
             <p className={styles.summary}>
               {fill(changed.length === 1 ? t.unsavedOne : t.unsavedMany, { count: changed.length })}
               {failure
-                ? <span className={styles.problem} role="alert">{failure}</span>
+                ? <span className={styles.problem} role="alert">{failure.text}</span>
                 : <span>{changed.map(key => labels[key]).join(" · ")}</span>}
             </p>
             <div className={styles.actions}>
               <Button variant="quiet" disabled={saving} onClick={discard}>{t.discard}</Button>
-              <Button ref={saveButton} variant="accent" busy={saving} onClick={save}>{failure ? t.retry : t.saveChanges}</Button>
+              <Button ref={saveButton} variant="accent" busy={saving} onClick={save}>{failure?.retry ? t.retry : t.saveChanges}</Button>
             </div>
           </div>}
         </div>

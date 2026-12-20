@@ -939,6 +939,7 @@ export const en = {
       tabContact: "Contact",
       tabHolding: "Holding",
       tabSocial: "Social",
+      neededOne: "{count} needed",
       neededCount: "{count} needed",
       neededTag: "Needed Before Opening",
       sectionDone: "Done",

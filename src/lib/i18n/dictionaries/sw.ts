@@ -947,6 +947,7 @@ export const sw: Dictionary = {
       tabContact: "Mawasiliano",
       tabHolding: "Akiba",
       tabSocial: "Mitandao",
+      neededOne: "{count} kinahitajika",
       neededCount: "{count} vinahitajika",
       neededTag: "Inahitajika Kabla Ya Kufungua",
       sectionDone: "Imekamilika",
