@@ -1,0 +1,9 @@
+.admin-count { font-variant-numeric: tabular-nums; }
+[data-feedback] .admin-button-content { transition: opacity var(--admin-dur-quick) var(--admin-ease-out); }
+[data-feedback]:not([data-feedback="idle"]) .admin-button-content { opacity: 0; }
+[data-feedback]::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 2px var(--admin-bad); opacity: 0;
+  transition: opacity var(--admin-dur-quick) var(--admin-ease-out);
+}
+[data-feedback="failed"]::after { opacity: 1; }

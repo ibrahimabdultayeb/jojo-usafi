@@ -7,7 +7,7 @@ import type { OverviewRange } from "@/lib/admin/dashboard-range";
 import { fill, getDictionary, type Locale } from "@/lib/i18n";
 import { ActivityRibbon } from "../ActivityRibbon";
 import { DashboardCard, DeltaChip, Retry, type Copy } from "./DashboardCard";
-import { MetricNumber } from "./DashboardMotion";
+import { CountTo } from "../motion/CountTo";
 import styles from "./overview.module.css";
 
 export type Trends = {
@@ -71,7 +71,7 @@ export function KpiCard({ summary, ...props }: ChartProps & { summary: Dashboard
       : available ? <>
         <Link prefetch={false} className={styles.amount} href={href} title={exact} aria-label={t[metric] + " · " + exact}>
           {money && <small>TSh</small>}
-          <MetricNumber value={value} money={money}/>
+          <CountTo value={value} money={money}/>
         </Link>
         <Link prefetch={false} className={styles.detail}
           href={metric === "orders" ? `/admin/orders?by=completed&from=${range.start}&to=${range.end}` : href}>

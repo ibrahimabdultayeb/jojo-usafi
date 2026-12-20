@@ -1,6 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ADMIN_DURATION_MS, ADMIN_EASE, seconds } from "./motion/tokens";
+import { FeedbackContext } from "./motion/copy";
+import "./motion/feedback-motion.css";
+import { useContext, useId, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal, useFormStatus } from "react-dom";
 import { Spinner } from "@/components/ui/Spinner";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -82,6 +86,34 @@ const BUTTONS = {
   danger: "border-2 border-rose-200 bg-white text-rose-700 hover:bg-rose-50",
 } as const;
 
+type ButtonState = "idle" | "busy" | "done" | "failed";
+
+function useFeedback(state: ButtonState = "idle") {
+  const [expired, setExpired] = useState(false);
+  useEffect(() => {
+    setExpired(false);
+    if (state !== "done" && state !== "failed") return;
+    const timer = setTimeout(() => setExpired(true), ADMIN_DURATION_MS.done);
+    return () => clearTimeout(timer);
+  }, [state]);
+  return expired && state !== "busy" ? "idle" : state;
+}
+
+function Feedback({ state }: { state: ButtonState }) {
+  const copy = useContext(FeedbackContext);
+  const result = state === "done" || state === "failed";
+  return <>
+    <AnimatePresence initial={false}>
+      {state !== "idle" && <motion.span key={state} aria-hidden="true" className="admin-button-progress"
+        initial={{ opacity: 0, scale: result ? 0.8 : 1 }} animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0 }} transition={{ duration: seconds(ADMIN_DURATION_MS.quick), ease: ADMIN_EASE.out }}>
+        {result ? <Icon name={state === "done" ? "check" : "close"} className="h-5 w-5"/> : <Spinner size="medium"/>}
+      </motion.span>}
+    </AnimatePresence>
+    <span className="sr-only" aria-live="polite">{result ? copy[state] : ""}</span>
+  </>;
+}
+
 interface ButtonProps {
   children: ReactNode;
   onClick?: () => void;
@@ -90,6 +122,7 @@ interface ButtonProps {
   full?: boolean;
   disabled?: boolean;
   busy?: boolean;
+  state?: ButtonState;
   type?: "button" | "submit";
   className?: string;
   title?: string;
@@ -103,14 +136,18 @@ export function Button({
   full,
   disabled,
   busy,
+  state,
   type = "button",
   className = "",
   title,
 }: ButtonProps) {
   const form = useFormStatus();
   busy = busy || (type === "submit" && form.pending);
+  busy = busy || state === "busy";
+  const labelId = useId();
+  const feedback = useFeedback(busy ? "busy" : state);
   return (
-    <button
+    <button aria-labelledby={labelId} data-feedback={feedback}
       type={type}
       onClick={onClick}
       disabled={disabled || busy}
@@ -120,8 +157,8 @@ export function Button({
         BUTTONS[variant]
       } ${full ? "w-full" : ""} ${className}`}
     >
-      <span className="admin-button-content">{icon && <Icon name={icon} className="h-4 w-4 shrink-0" />}{children}</span>
-      {busy && <span className="admin-button-progress"><Spinner size="medium" /></span>}
+      <span id={labelId} className="admin-button-content">{icon && <Icon name={icon} className="h-4 w-4 shrink-0" />}{children}</span>
+      <Feedback state={feedback}/>
     </button>
   );
 }
@@ -133,23 +170,28 @@ export function PrimaryAction({
   icon,
   disabled,
   busy,
+  state,
 }: {
   children: ReactNode;
   onClick?: () => void;
   icon?: IconName;
   disabled?: boolean;
   busy?: boolean;
+  state?: ButtonState;
 }) {
+  busy = busy || state === "busy";
+  const labelId = useId();
+  const feedback = useFeedback(busy ? "busy" : state);
   return (
-    <button
+    <button aria-labelledby={labelId} data-feedback={feedback}
       type="button"
       onClick={onClick}
       disabled={disabled || busy}
       aria-busy={busy}
       className="admin-primary-action flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 px-5 font-display text-base font-bold text-white shadow-sm transition-colors hover:bg-brand-700 disabled:pointer-events-none disabled:opacity-40"
     >
-      <span className="admin-button-content">{icon && <Icon name={icon} className="h-5 w-5" />}{children}</span>
-      {busy && <span className="admin-button-progress"><Spinner size="medium" /></span>}
+      <span id={labelId} className="admin-button-content">{icon && <Icon name={icon} className="h-5 w-5" />}{children}</span>
+      <Feedback state={feedback}/>
     </button>
   );
 }
