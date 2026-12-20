@@ -34,7 +34,7 @@ The three frames show Revenue changing to Orders at 0, 150 and 400 ms, from top 
 - The existing Rubber Segment supplies the motion, radio buttons and keyboard controls. The wrapper adds two sizes, counts, busy feedback, focus and horizontal scrolling. It uses the requested theme tokens with the current admin palette as a fallback. No storefront colours or icons were changed.
 - The same Orders and date strips now work on phones in place of their compact versions. Independent dropdowns, including zone and payment, remain dropdowns. Checkboxes still let staff select several filters together. A combined Orders link displays the selected stages and matching count.
 - Reports and Delivery Zones have no segmented filter on this branch. Website Journey shares the Overview presets. The Custom date form, comparison switch and individual Journey dropdowns retain their existing functions. Sidebar links, permission forms and payment forms are not filters.
-- Products and Settings were excluded. Products still has its original sort selector for catalogue order, name, SKU, price and availability, with status and brand checkboxes. I found no tab-style filter in Store Settings.
+- The first pass excluded Products and Store Settings. The follow-up below covers both rebuilt pages.
 
 ## Checks
 
@@ -50,3 +50,14 @@ The three frames show Revenue changing to Orders at 0, 150 and 400 ms, from top 
 | Whole repository lint | Failed on 298 existing errors. 283 were under `tmp/` and 15 in earlier QA scripts. A second run excluding only those locations passed. No lint rules changed. |
 
 The five earlier scripts are ADM-NAV-SPEED/speed.cjs, ADM-NAV-STALL/loop.cjs, ADM-NAV-STALL/ping.test.cjs, AUDIT2-A/fixture.cjs and UI-23/fixture.cjs. No excluded page files, database records or storefront components were changed by the implementation.
+
+## Products and Store Settings follow-up
+
+| Signed-in local page | Desktop | Phone |
+|---|---|---|
+| Products | [Low stock at 1440](products-1440.jpg) | [All at 390](products-390.jpg) |
+| Store Settings | [Section links at 1440](settings-1440.jpg) | [Contact at 390](settings-390.jpg) · [Holding with an unsaved change](settings-holding-390.jpg) |
+
+Products now uses the shared Segment for status counts at every width. Category, Brand and Sort by remain dropdowns, as with the standalone controls on Orders. Store Settings uses Segment on narrow screens and keeps the side links on wide screens.
+
+On `99fd6ed5`, `npm run typecheck`, `npx eslint src` (three existing warnings), `npm test` (1,128 passed), `npm run i18n:check` (1,736 keys) and `npm run build` passed. Signed-in Chromium checks used local Supabase only. Both languages passed layout checks from 390 to 3440 pixels. At 390 and 1440 we checked counts, combined links, sorting, reload, filtered-empty results, keyboard controls, reduced motion, the save bar and the leave warning. The website switch request was intercepted to check pending and failure recovery. The empty catalogue was checked separately with an isolated render. No product or settings changes were saved.

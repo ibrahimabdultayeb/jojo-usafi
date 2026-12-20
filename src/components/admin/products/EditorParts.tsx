@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { Collapse } from "../motion/Collapse";
 import { Appear } from "../motion/Appear";
 import { Spinner } from "@/components/ui/Spinner";
@@ -63,13 +64,13 @@ export function EditorSwitch({ label, hint, checked, onChange, disabled, busy }:
   );
 }
 
-export function Fold({ title, children, chevron }: { title: string; children: ReactNode; chevron: ReactNode }) {
+export function Fold({ title, children }: { title: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
     <div className={styles.fold} data-open={open}>
       <button className={styles.foldSummary} type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
         {title}
-        <span className={styles.foldChevron}>{chevron}</span>
+        <span className={styles.foldChevron}><AdminIcon name="chevronDown" size={16} /></span>
       </button>
       <Collapse open={open}><div className={styles.foldBody}>{children}</div></Collapse>
     </div>
