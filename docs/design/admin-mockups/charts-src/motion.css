@@ -1,0 +1,73 @@
+/* Geometry changes use transforms, SVG coordinates and opacity only. */
+.outgoing { position:fixed; left:0; pointer-events:none; background:var(--surface-2); z-index:20; min-height:100vh }
+.group { position:relative; isolation:isolate }
+.group .rubber { position:absolute; z-index:-1; top:0; left:0; width:100px; height:36px; background:var(--accent-soft);
+  border-radius:8px; pointer-events:none }
+.group [aria-pressed=true],.group button:enabled:hover { background:none; border-color:transparent; box-shadow:none }
+.group button:enabled:hover { opacity:.8 }
+#palette .rubber,#metrics .rubber,#ranking .rubber { background:var(--surface); border:1px solid var(--border) }
+#compare i { position:relative; background:var(--compare) }
+#compare[aria-checked=true] i { background:var(--compare) }
+#compare i::after { content:""; position:absolute; inset:0; opacity:0; border-radius:inherit; background:var(--accent); transition:opacity .18s }
+#compare i::before { position:relative; z-index:1 }
+#compare[aria-checked=true] i::after { opacity:1 }
+.swap { display:inline-grid; position:relative; vertical-align:baseline; max-width:100% }
+.swap .before { position:absolute; left:0; top:0; width:max-content; pointer-events:none }
+.figure { font-variant-numeric:tabular-nums }
+.figure>.swap { white-space:pre-wrap }
+.kit-counter,.kit-counter__row { display:inline-flex; vertical-align:baseline; white-space:nowrap }
+.kit-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.kit-counter__digit { position:relative; display:inline-block; overflow:hidden }
+.kit-counter__sizer { visibility:hidden }
+.kit-counter__strip { position:absolute; top:0; left:0; right:0; height:1000%; white-space:pre;
+  text-align:center; transition:transform .38s cubic-bezier(.23,.82,.27,1) }
+.kit-counter__digit,.kit-counter__symbol,.figure { transition:opacity .19s }
+@starting-style { .kit-counter__digit,.kit-counter__symbol,.figure { opacity:0 } }
+#readout .figure,#summary .figure { display:inline-block }
+#readout dd small { white-space:nowrap }
+#stepper button,.datum { transition:opacity .2s }
+.datum.off { opacity:0; pointer-events:none }
+#legend { font-size:12px; gap:5px 13px }
+#legend .key { flex:none }
+#products { position:relative }
+#readout,#summary { position:relative }
+#readout dd { min-height:29px }
+#summary .datum:last-child { transition:transform .36s cubic-bezier(.23,.82,.27,1) }
+#summary[data-compare=false] .datum:last-child { transform:translateX(-85%) }
+#readout[data-compare=false] .datum:first-child { transform:translateX(106%) }
+#readout .datum:first-child { transition:transform .36s cubic-bezier(.23,.82,.27,1) }
+.coverage .cells { width:100%; position:relative; height:22px }
+.coverage .cells i,.cell-ring { position:absolute; inset:0; transform-origin:left; border-radius:0; border:none }
+.coverage .cells i { background-image:repeating-linear-gradient(145deg,var(--surface) 0 20px,var(--grid) 20px 40px) }
+.coverage .cells .tracked { background:var(--accent) }
+.coverage .cells i::after { content:""; position:absolute; inset:0 0 0 95%; background:var(--surface) }
+.cell-ring { border-block:2px solid var(--text); inset:-4px 0 }
+#stages .figure { white-space:nowrap }
+@media(max-width:1120px){
+  #readout dd { min-height:24px }
+}
+@media(max-width:680px){
+  #ranges .rubber { height:38px }
+  #summary[data-compare=false] .datum:last-child { transform:none }
+  #readout[data-compare=false] .datum:first-child { transform:translate(52%,16px) scale(1.1) }
+  #legend { min-height:43px; font-size:12px; gap:4px 9px }
+  #readout dt { font-size:11.5px }
+  #readout .datum:last-child dd { font-size:14px }
+}
+#values tbody { transition:opacity .18s }
+@starting-style { #values tbody { opacity:0 } }
+#legend { position:relative }
+#readout .mark,#legend .key { flex-shrink:0 }
+.interval small { transition:opacity .19s }
+.interval small[aria-hidden=true] { opacity:0 }
+@media(max-width:680px) {
+  #daily .interval { display:block }
+  #daily .interval small { margin-top:4px }
+  #basis { min-height:20px }
+  [lang="sw"] #basis { min-height:38px }
+  #summary .datum:first-child,#summary .datum:nth-child(2) { min-height:48px }
+  #daily #legend { min-height:44px; align-content:flex-start }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after { transition:none!important; animation:none!important }
+}

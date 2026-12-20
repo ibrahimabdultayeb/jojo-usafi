@@ -1,16 +1,38 @@
-# Overview charts for owner review
+# Overview charts · Round 2
 
-[Open the interactive prototype](charts.html) · [Compare the approved Overview](overview.html)
+[Open the offline prototype](charts.html) · [Approved Overview layout](overview.html)
 
-**Decision requested** — Try the paired bars and the linked day readout before approving an app change. This is a chart study with illustrative data, isolated from the store. It keeps the trend beside the pipeline and pairs best sellers with stock. The three mini charts are examples for metrics with daily values. They do not propose moving or replacing the approved Overview cards.
+The first version changed figures instantly and hid the date editor until it was opened. This version keeps the full revenue history and both date handles in sight. One selection drives the daily chart, the number cards, website coverage, completed outcomes and product rankings. The current queue and stock balances stay fixed at the sample snapshot.
 
-## How to try it
+## Try it
 
-1. Start on **7 days**. Saturday 19 Dec is the latest complete shop day. Its TSh 1,784,200 compares with TSh 1,220,000 on Saturday 12 Dec. The change is +TSh 564,200 (+46.2%).
-2. Hover or tap **18 Dec**, then switch to **Gross profit**. Both amounts fall below zero. On **16 Dec**, profit is unknown, while **Orders** is a measured zero. Earlier dates still have orders even though the website was untracked.
-3. Select **20 Dec**. The stripes mean today is still in progress. The comparison is against a whole earlier day. The figures are as of 12:08 East Africa Time (EAT), without a projection.
-4. Turn **Compare** off and try **Today**, **30 days**, **This month**, **Last month** or **Custom**. The example calendar runs from 1 Nov to 20 Dec 2026 with earlier comparison data. This limit applies only to the example. Try 16 Nov alone for a quiet day.
-5. Switch light/dark or English/Kiswahili at the top. On a phone the sun and moon switch the palette. Use Tab to reach the selected metric, the plot or a mini. Arrow keys move through tabs or days, Home and End jump to the ends. The day buttons give a larger touch target. Escape closes the date editor.
+1. Select **30 days**. Watch the handles open out, the seven existing bars slide across and the additional dates grow from zero. Try **Today**, **7 days**, **This month** and **Last month**. The example ends on 20 December 2026 at 12:08 EAT. Today's stripes indicate a partial day against a full earlier day.
+2. **Drag either end** to resize by whole days. Drag inside the highlighted area or use the double arrow underneath it to move both dates together. **Custom** highlights as soon as the span changes. Selecting Custom directly puts focus on the first handle. No date editor opens.
+3. Tab to a handle. Arrow keys change its date by one day and Shift with an arrow changes it by seven. Home and End go to the first or last permitted date. The two dates can meet for a single day. Focus the middle grip and use the same keys to move the span without changing its length.
+4. Return to **7 days**, point to **18 Dec** and switch to **Gross profit**. Both amounts are below zero. On **16 Dec** profit is unknown while **Orders** is a recorded zero. Select **Compare** twice to make room for the earlier bars again. Change it again mid-slide to see the chart reverse.
+5. Hover, tap, use the day buttons or press the arrow keys on the graph. Read the dates and amounts above the graph or open the daily table. The cards follow that day. Change the ranking to **Profit** to watch products move into profit order. Try the theme and language switches in the header.
+
+## Range and motion
+
+[React Bits Trim Range](https://reactbits.dev/micro/trim-range) supplies the selection model, pointer capture, draggable span, two grips and ruler. The [registry response](../../reference/reactbits/TrimRange-TS-TW.json) is archived unmodified. The [local component](charts-src/TrimRange.tsx) uses Motion 14, CSS and inline SVG. Audio, transport controls and external icons have been removed from the running prototype.
+
+The ruler always shows the **50 shop days from 1 Nov to 20 Dec**. Its bars are daily revenue even when the larger chart shows profit or orders. At 390 pixels the whole strip fits. Fewer date labels keep it legible and both ends stay reachable. The two 44 × 52 pixel targets extend away from the span, so they remain separate even on a one-day range. The grip underneath gives that small selection another place to grab. The complete selected dates and inclusive count remain printed above.
+
+- Bars are keyed by shop date. Their signed SVG paths move over 390 ms with an ease-out and up to 60 ms of stagger. Added and removed bars grow or shrink at zero. The comparison bars have their own keys. Grid positions and the baseline move while tick labels crossfade.
+- The selection and mini rings follow the cursor. The lines retain gaps. Selected controls reuse the project's Rubber Segment edge motion, adapted for two rows on phones. Figures use the existing admin Counter's rolling digit strips. Product rows use Motion layout changes keyed by SKU. Rail lengths use horizontal scaling. Stock fills on entry and remains unchanged when only the period changes.
+- The reduced-motion treatment uses a 120 ms opacity fade. The outgoing copy is inert and hidden from assistive technology. Focus and the live announcement stay with the interactive controls. No drawing movement is required in that mode.
+
+## Build and repeat the checks
+
+Run this single command from the project root with the existing dependencies.
+
+```powershell
+node node_modules/vite/bin/vite.js build --config docs/design/admin-mockups/charts-src/vite.config.mts
+```
+
+The [local Vite configuration](charts-src/vite.config.mts) writes only `charts.html`. Open that file directly. The page contains the classic script, CSS and icons. No server, network, package changes or live data are needed.
+
+To reproduce the checks and frame strips, run `node docs/design/admin-mockups/charts-src/verify.mjs`. This script uses the installed Playwright and Sharp in isolation from the app.
 
 ## What the marks mean
 
@@ -42,7 +64,7 @@ The [Overview loader](../../../src/app/%28admin%29/admin/page.tsx) requests a su
 
 [Ranges](../../../src/lib/admin/dashboard-range.ts) use calendar days in Tanzania. Today is one day. The rolling ranges include today. This month starts on the first and ends today. Last month is the full preceding calendar month. Both custom dates count. Compare aligns day one with day one of the immediately preceding **equal number of days**, including for month ranges. Both dates are printed. Turning comparison off removes earlier bars, values, columns and changes, then recalculates the scale.
 
-The plot and corresponding mini include zero and the extrema of visible series. Narrow screens keep the value axis fixed and let long ranges scroll by day. The readout stays outside the plot. Hover, touch and keys leave the last selection in place. A range change starts on the last complete day if available. The daily table, accessible slider values and polite status announcement expose exact readings. Only control colours and the switch can transition, and only with motion enabled.
+The plot and corresponding mini include zero and the extrema of visible series. Narrow screens thin the printed date ticks and retain one group per day. The step buttons give precise access when the bars are close. The readout stays outside the plot. Hover, touch and keys leave the last selection in place. A range change starts on the last complete day if available. The daily table, accessible slider values and polite status announcement expose exact readings.
 
 Change is current minus previous. Divide by the absolute previous value for the percentage. With a zero baseline show just the amount. With an unknown value suppress both deltas. Known profit totals exclude unknown costs, with a note. If no trading day has usable costs, show the unknown state. Quiet zeroes cannot beat a day trading at a loss.
 
@@ -58,25 +80,33 @@ Change is current minus previous. Divide by the absolute previous value for the 
 
 | Area | Change | Preserve |
 | --- | --- | --- |
-| `AdminOverview.tsx`, `overview/Insights.tsx` | Pass the shop date and a small, separate website coverage summary to the chart. Pass the active date through a shared client selection where minis need it. | Approved bands, Suspense boundaries, role checks, order links and server-loaded rows. No extra queries for this design. |
+| `AdminOverview.tsx`, `overview/Insights.tsx` | Pass the shop date and a small, separate website coverage summary to the chart. Pass the active date through a shared client selection where minis need it. | Approved bands, Suspense boundaries, role checks, order links and server-loaded rows. Fetch only the permitted overview history for the ruler. |
 | `overview/TrendPanel.tsx`, `DailyRibbon.tsx`, `insights.module.css` | Replace the dashed path with adjacent bars. Add a legend, signed change, tap persistence, partial label, step controls and daily table. Keep calendar alignment and one shared scale. | Existing metric selection, keyboard slider, paid/completed/placed links, totals, best day and retry states. Keep `ribbonScale` in `ribbon.ts` and reuse `deltaPercent` in `dashboard-metrics.ts`. |
-| `ActivityRibbon.tsx`, `overview/KpiCard.tsx`, `overview.module.css` | Reuse the existing [Activity Ribbon](https://reactbits.dev/micro/activity-ribbon) idea of inspecting a point by position. Add labelled endpoints, latest dot, selected value, zero line and gap-safe straight segments. Use the shared scale for matching measures. | Keep `SeriesPath.tsx` available to other consumers. The daily comparison needs no path animation. Keep the card's original value, cost coverage, retry and drill-down logic. |
+| `ActivityRibbon.tsx`, `overview/KpiCard.tsx`, `overview.module.css` | Reuse the existing [Activity Ribbon](https://reactbits.dev/micro/activity-ribbon) idea of inspecting a point by position. Add labelled endpoints, latest dot, selected value, zero line and gap-safe straight segments. Use the shared scale for matching measures. | Keep `SeriesPath.tsx` available to other consumers. Use a signed bar path for daily comparison. Keep the card's original value, cost coverage, retry and drill-down logic. |
 | `overview/JourneySummary.tsx`, `journey.module.css` | Show coverage labels separately. Use intervals for long ranges instead of a cell per date. | Keep period-only website and completion cards, the existing coverage rules and the definitions link. |
 | `overview/Insights.tsx`, `Operations.tsx`, `SellerList.tsx`, `ContextMeter.tsx`, `operations.module.css` | Use a shared continuous rail with a real zero. Add per-group totals, SKU shares and the seven-day cover track. | Keep active and outcome counts separate. Keep ranking queries, expanded details, permission checks, stock order, receive actions and the existing watch threshold. |
 | Admin theme and dictionaries | Map the twelve chart variables once in the shared admin theme. Add labels and spoken readouts to `src/lib/i18n/dictionaries/en.ts` and `sw.ts`. | Keep the existing theme switcher and locale handling in the app. The prototype switches and all sample rows stay in this file only. |
 
-Leave `RangePicker.tsx`, the page loader, Supabase functions, access controls and business rules in place. Validate aligned rows with `alignDays`. Missing, duplicate or failed rows need a retry state. A failed comparison keeps the current series with a message. Do not substitute a zero or reuse stale dates. Retain the orders-only view and units-only ranking for staff without financial access.
+In [RangePicker.tsx](../../../src/components/admin/overview/RangePicker.tsx), replace the Overview-only `editing` state, collapsed custom form and date inputs with this permanent band at the top of `TrendPanel.tsx`. Keep the existing preset names, Compare, validation and URL helpers. Lift the active span to the shared Overview parent. Update from already loaded dates while dragging, then commit one URL change on release or a settled keyboard selection. Keep the separate journey filters working. Use the shop calendar, with no hard-coded sample limits in production.
+
+The current loader only fetches the selected and comparison series. Supply a bounded daily history using existing server checks. Staff without finance permission must receive an orders-only strip. Reuse the existing range queries for outcomes and rankings. Keep the last confirmed figures visible with a pending indicator while new server data loads. Never present values for the old range under a new label.
+
+Preserve Supabase permissions and business rules. Validate aligned rows with `alignDays`. Missing, duplicate or failed rows need a retry state. A failed comparison keeps the current series with a message. Do not substitute a zero or reuse stale dates. Retain the orders-only view and units-only ranking for staff without financial access.
 
 Before integration, test all-zero and loss-only periods, unknown and partly known costs, a zero baseline, missing prior data, partial tracking, expired history, role restrictions, slow and failed requests, empty and filtered results, focus recovery, both languages, and the range and order links. Check real assistive technology and touch devices in the integrated app.
 
-## Verification
+## Round 2 verification
 
-The original mockup kept the revenue basis, values and axis after selecting Orders and hovering another date. The offline prototype changed them in Chromium.
+[Playwright checks](charts-src/verify.mjs) opened the compiled file directly in offline Chromium. Each strip shows the start, an intermediate frame around 150 ms and a frame around 450 ms. The script also samples the actual bar dimensions or handle position three times so a static picture cannot pass as movement.
 
-- [Light at 1440](../../qa/ADMIN-UI-CHARTS/light-1440.jpg) and [light at 390](../../qa/ADMIN-UI-CHARTS/light-390.jpg)
-- [Dark at 1440](../../qa/ADMIN-UI-CHARTS/dark-1440.jpg) and [dark at 390](../../qa/ADMIN-UI-CHARTS/dark-390.jpg)
-- [Four interaction frames](../../qa/ADMIN-UI-CHARTS/interaction.jpg) show the initial revenue selection, hover on 18 Dec, gross profit on the same day, then orders.
+| Interaction | What to look for |
+| --- | --- |
+| [7 days to 30 days](../../qa/ADMIN-UI-CHARTS-2/range.jpg) | The starting handle moves left. The original week shifts to the right as new days grow. |
+| [Revenue to gross profit](../../qa/ADMIN-UI-CHARTS-2/metric.jpg) | The baseline rises. Look for the loss on 18 Dec and the missing cost on 16 Dec. |
+| [Compare off](../../qa/ADMIN-UI-CHARTS-2/compare-off.jpg) | Earlier bars shrink and fade while current bars widen. |
+| [Compare on](../../qa/ADMIN-UI-CHARTS-2/compare-on.jpg) | The outlined bars grow back and the current bars make room for them. |
+| [Drag the start handle](../../qa/ADMIN-UI-CHARTS-2/drag.jpg) | Selection grows from seven days to 21. The ending date stays fixed. |
 
-Playwright checked the local HTML with network access disabled. The layout pass exercised 504 combinations of seven widths (390, 430, 768, 1024, 1440, 1920 and 3440 CSS pixels), English/light and Kiswahili/dark, six ranges, three metrics and both comparison settings. It checked horizontal overflow, mark and date collisions, selection and removal of comparisons. The four full-page captures use English in both palettes with reduced motion.
+The layout pass covers 32 combinations of 390, 430, 768, 1024, 1440, 1920, 2560 and 3440 CSS pixels with both languages and palettes. It checks overflow, grip bounds and ruler labels. The interaction pass checks keyboard limits and seven-day steps, dragging the span, touch emulation on the end handle, preset day counts, day readouts, the table, ranking changes, motion reversal, the selected ring, the narrow Kiswahili summary and the 120 ms reduced-motion fade.
 
-Browser assertions covered mouse hover, simulated taps, tab and plot keys, visible focus, the live region text, custom date validation, scroll boundaries, financial signs, zeroes, missing costs, empty sellers, ranking and bar denominators. No outside requests or script errors were observed. This was an offline prototype check. No authenticated dashboard, database, physical handset or screen reader was exercised. The app remains unchanged pending approval.
+No console errors, warnings or network requests were observed in the offline page. The root typecheck passed and the unit suite passed all 1,098 tests. These checks cover sample data in Chromium and the existing project tests. They do not establish live authenticated behaviour, physical-device performance or screen-reader output. No store or admin application code changed. Owner approval comes before integration.
