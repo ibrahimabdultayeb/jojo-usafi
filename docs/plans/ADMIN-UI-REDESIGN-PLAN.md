@@ -123,7 +123,13 @@ Each worker has its own copy of the project. I check its files and merge them be
   - Swipe-away "Saved"/error messages: the same message system as before, with a new look.
   - Shown on `/admin/kit`. Tested with a real local save, restored afterwards.
 - **Kit A review (Accessibility & Performance), running:** an independent check of the number cards, rolling numbers, status chips and switches for phone speed, screen readers, keyboard use, contrast and reduced motion, fixing what it finds before pages use them.
-- **Kit C (Frontend), running:** radio choices, checkboxes, the number scrubber, one shared page header, and page widths: wide for Overview and lists, narrower for forms.
+- **Kit C (Frontend): done and merged** ([report](../qa/ADMIN-UI-KIT-C/REPORT.md)).
+  - Radio choices as big chips.
+  - Checkboxes, including a "some selected" state.
+  - A stock-count field you can type in, step with +/− or drag with a mouse; it never hijacks phone scrolling.
+  - One shared page header.
+  - Page widths: Overview and lists now use up to 1,600 px, centred, with 880 px (forms) and 720 px (reading) available for the page pass.
+- **All three kit batches are on `/admin/kit`.** 1,086 tests pass.
 - **No collisions:** each kit worker stays in its own files, and I add the licence credits centrally.
 
 **Wave 3 - pages, in parallel (who does which may shift with availability)**
