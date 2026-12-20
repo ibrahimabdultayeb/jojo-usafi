@@ -50,7 +50,8 @@ export function ProductRecord({ product, locale, missingCost, canEdit, pending, 
       <div className={styles.product}>
         <span className={styles.name}>{product.name}</span>
         <span className={styles.sub}>{product.sku} · {product.brandName}</span>
-        {(!product.image || missingCost) && <span className={styles.tags}>
+        {(!product.image || missingCost || product.suspiciousPrice) && <span className={styles.tags}>
+          {product.suspiciousPrice && <StatusChip tone="warning">{e.priceUnconfirmed}</StatusChip>}
           {!product.image && <StatusChip tone="warning" glyph="idle">{e.noPhoto}</StatusChip>}
           {missingCost && <StatusChip tone="neutral" glyph="idle">{copy.adminCosts.missing}</StatusChip>}
         </span>}
