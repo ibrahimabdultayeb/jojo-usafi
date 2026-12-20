@@ -43,7 +43,7 @@ export function RecordList({ mode, entries, empty }: { empty?: ReactNode; mode: 
   const result = paginate(visible, list.page);
   const rows = result.rows.map(entry => entry.row);
   return <>
-    <AdminToolbar list={list} label={t[mode]}/>
+    <AdminToolbar segmentedSort list={list} label={t[mode]}/>
     {!entries.length ? empty : issues
       ? <p className="admin-result-count" role="status">{visible.length ? visible.length + " / " + entries.length : t.empty}</p>
       : <p className="admin-result-count" role="status">{visible.length ? <><CountTo value={visible.length} format={String}/>{" / " + entries.length}</> : <span className="admin-list-fade">{t.empty}</span>}</p>}

@@ -119,7 +119,7 @@ export function StaffManager({
         </Button>
       </div>
 
-      <AdminToolbar list={list} label={t.team}/>
+      <AdminToolbar segmentedSort list={list} label={t.team}/>
       {!!staff.length && !visible.length && <p role="status" className="admin-list-fade">{t.empty}</p>}
       {!staff.length && <AdminState icon="users" title={tm.emptyTitle} body={tm.emptyBody} action={<Button onClick={() => {setResult(null);setInviteOpen(true);}}>{tm.add}</Button>}/>}
       <AnimatedList as="ul" className="mb-5 grid min-w-0 grid-cols-1 gap-2.5" items={resultPage.rows.filter(person => person.active)}

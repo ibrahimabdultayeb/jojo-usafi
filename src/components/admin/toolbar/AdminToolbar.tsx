@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { Segment } from "../kit/Segment";
 import { GlideIndicator } from "../motion/GlideIndicator";
 import { Appear } from "../motion/Appear";
 import { Sheet } from "../ui";
@@ -46,7 +47,7 @@ function useChipPresence(chips: Chip[]): ShownChip[] {
   });
 }
 
-export function AdminToolbar({ list, label }: { list: AdminList; label: string }) {
+export function AdminToolbar({ list, label, segmentedSort }: { list: AdminList; label: string; segmentedSort?: boolean }) {
   const { adminToolbar: t, adminCatalogue } = useToolbarCopy();
   const narrow = useNarrow();
   const id = useId();
@@ -93,9 +94,9 @@ export function AdminToolbar({ list, label }: { list: AdminList; label: string }
   function arrows(event: KeyboardEvent<HTMLDivElement>) {
     if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) return;
     const target = event.target as HTMLInputElement;
-    if (target.type === "radio") return;
+    if (target.type === "radio" || target.getAttribute("role") === "radio") return;
     event.preventDefault();
-    const nodes = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("button,input"));
+    const nodes = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("button:not([tabindex='-1']),input"));
     const step = ["ArrowUp", "ArrowLeft"].includes(event.key) ? -1 : 1;
     nodes[(nodes.indexOf(target) + step + nodes.length) % nodes.length]?.focus();
   }
@@ -109,10 +110,10 @@ export function AdminToolbar({ list, label }: { list: AdminList; label: string }
     const tab = event.key === "Tab";
     if (!tab && !["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) return;
     const target = event.target as HTMLInputElement;
-    if (!tab && target.type === "radio") return; // native radio selection
+    if (!tab && (target.type === "radio" || target.getAttribute("role") === "radio")) return;
     event.preventDefault();
     const nodes = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(
-      tab ? "button,input[type=checkbox],input:checked" : "button,input",
+      tab ? "button:not([tabindex='-1']),input[type=checkbox],input:checked" : "button:not([tabindex='-1']),input",
     ));
     const step = (tab ? event.shiftKey : ["ArrowUp","ArrowLeft"].includes(event.key)) ? -1 : 1;
     nodes[(nodes.indexOf(target) + step + nodes.length) % nodes.length]?.focus();
@@ -140,12 +141,15 @@ export function AdminToolbar({ list, label }: { list: AdminList; label: string }
     </fieldset>)}
     <fieldset>
       <legend>{t.sort}</legend>
-      <div className={styles.choices + " admin-sort-glide"}>
+      {segmentedSort ? <div className={styles.segmentSort}>
+        <Segment label={t.sort} size="sm" items={list.sorts} value={list.sort}
+          onChange={sort => list.change({ sort: sort === list.sorts[0].value ? "" : sort })}/>
+      </div> : <div className={styles.choices + " admin-sort-glide"}>
         <GlideIndicator active={list.sort} selector="label:has(:checked)" />
         {list.sorts.map((o,i) => <label key={o.value}>
         <input type="radio" name={id} checked={list.sort === o.value}
           onChange={() => list.change({ sort: i ? o.value : "" })}/>{o.label}
-      </label>)}</div>
+      </label>)}</div>}
     </fieldset>
   </>;
 

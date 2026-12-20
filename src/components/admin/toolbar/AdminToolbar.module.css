@@ -71,6 +71,7 @@
 .sheetBody { margin-bottom:0; z-index:auto; }
 .sheetBody .head { position:static; justify-content:flex-end; background:none; padding:0 0 6px; }
 .panel legend,.sheetBody legend { float:left; width:100%; color:var(--admin-secondary); font-size:13px; font-weight:700; margin-bottom:6px; }
+.segmentSort { clear:both; min-width:0; }
 .choices { clear:both; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr)); gap:4px; }
 .choices label { padding:6px 8px; border-radius:9px; gap:8px; overflow-wrap:anywhere; cursor:pointer; min-height:44px; line-height:1.35; }
 .choices input { width:17px; height:17px; flex:none; accent-color:var(--admin-blue); }

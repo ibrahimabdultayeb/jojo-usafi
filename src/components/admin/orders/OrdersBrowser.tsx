@@ -119,7 +119,7 @@ export function OrdersBrowser({ orders: allOrders, now, mayAdvance }: {
   return <section className={`admin-kit admin-page ${styles.page}`} data-admin-width="wide">
     <PageHeader title={o.title} description={fill(o.subtitle, { count: allOrders.length })}/>
     <div className={styles.tools}>
-      <AdminToolbar list={list} label={t.order}/>
+      <AdminToolbar segmentedSort list={list} label={t.order}/>
       {["zone","payment","placed","sort"].map((key,i) => {
         const facet = list.facets.find(f => f.key === key);
         const values = facet ? list.selected[key] : [list.sort];
