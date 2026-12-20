@@ -12,6 +12,7 @@ import { AnimatedList } from "@/components/ui/AnimatedList";
 import { Appear } from "@/components/admin/motion/Appear";
 import { useAdminToast } from "@/components/admin/motion/Toast";
 import { Button, EmptyState } from "@/components/admin/ui";
+import { Segment } from "@/components/admin/kit/Segment";
 import { PageHeader } from "@/components/admin/kit/PageHeader";
 import { AdminRoleContext } from "@/components/admin/AdminShell";
 import { Icon } from "@/components/ui/Icon";
@@ -117,8 +118,16 @@ export function ProductsBrowser({
   // Tab counts follow the search, category and brand, but not the status itself.
   const context = { ...list, selected: { ...list.selected, filter: [] } };
   const inContext = tagged.filter(row => matches(context, row.text, row.tags));
-  const counts = Object.fromEntries(statuses.map(s => [s.value, inContext.filter(row => row.tags.filter.includes(s.value)).length]));
   const visible = tagged.filter(row => list.matches(row.text, row.tags)).map(row => row.product);
+  const choices = [
+    { value: "", label: p.all, count: inContext.length },
+    ...statuses.map(s => ({ ...s, count: inContext.filter(row => row.tags.filter.includes(s.value)).length })),
+  ];
+  // A link can repeat filter. Count matching products once even when their statuses overlap.
+  const status = list.selected.filter;
+  if (status.length > 1) {
+    choices.push({ value: "__several", label: fill(p.selected, { count: status.length }), count: visible.length });
+  }
   switch (list.sort) {
     case "name": visible.sort((a, b) => a.name.localeCompare(b.name)); break;
     case "sku": visible.sort((a, b) => a.sku.localeCompare(b.sku)); break;
@@ -143,7 +152,7 @@ export function ProductsBrowser({
 
   return (
     <div className={`admin-kit ${styles.root}`}>
-      {header(<Toolbar list={list} statuses={statuses} counts={counts} total={inContext.length}/>)}
+      {header(<Toolbar list={list} statuses={choices}/>)}
 
       <p className={styles.meta}>
         <span role="status">{fill(p.showing, { from, to, total: result.total })}</span>
@@ -181,14 +190,10 @@ export function ProductsBrowser({
   );
 }
 
-type Option = { value: string; label: string };
-
-/** Search, category, brand and sort in one control style; status as tabs (a select on phones). */
-function Toolbar({ list, statuses, counts, total }: {
+/** Keep the same status choices and counts on wide and narrow screens. */
+function Toolbar({ list, statuses }: {
   list: ReturnType<typeof useAdminList>;
-  statuses: Option[];
-  counts: Record<string, number>;
-  total: number;
+  statuses: { value: string; label: string; count: number }[];
 }) {
   const copy = useToolbarCopy();
   const t = copy.adminToolbar;
@@ -226,7 +231,7 @@ function Toolbar({ list, statuses, counts, total }: {
   };
 
   const status = list.selected.filter;
-  const tone = (value: string) => value === "out-of-stock" ? "danger" : value === "low-stock" ? "warning" : undefined;
+  const chooseStatus = (value: string) => list.change({ filter: value === "__several" ? status : value });
   const sortIndex = list.sorts.findIndex(s => s.value === list.sort);
   const activeFilters = list.selected.category.length + list.selected.brand.length + (sortIndex > 0 ? 1 : 0);
   const anything = !!list.q || status.length > 0 || activeFilters > 0;
@@ -243,17 +248,6 @@ function Toolbar({ list, statuses, counts, total }: {
           onClick={() => { search(""); input.current?.focus(); }}><Icon name="close"/></button>}
       </label>
 
-      {/* Phones: status as a select plus a Filters disclosure. */}
-      <span className={`${styles.control} ${styles.select} ${styles.showSelect} ${styles.phoneOnly}`}>
-        <label htmlFor={id + "show"}>{p.show}</label>
-        <select id={id + "show"} value={status.length > 1 ? "__several" : status[0] ?? ""}
-          onChange={event => list.change({ filter: event.target.value === "__several" ? status : event.target.value })}>
-          <option value="">{p.all} · {total}</option>
-          {status.length > 1 && <option value="__several">{fill(p.selected, { count: status.length })}</option>}
-          {statuses.map(s => <option key={s.value} value={s.value}>{s.label} · {counts[s.value]}</option>)}
-        </select>
-        <Icon name="chevronDown"/>
-      </span>
       <button type="button" className={`${styles.filtersButton} ${styles.phoneOnly}`} aria-expanded={open}
         aria-controls={id + "filters"} onClick={() => setOpen(!open)}>
         <Icon name="settings"/>{t.filters}{activeFilters > 0 && <span className={styles.count}>{activeFilters}</span>}
@@ -275,15 +269,7 @@ function Toolbar({ list, statuses, counts, total }: {
         onClick={() => { list.clear(); input.current?.focus(); }}>{t.clear}</button>}
     </div>
 
-    <div className={styles.tabs} role="group" aria-label={t.status}>
-      <button type="button" className={styles.tab} aria-pressed={status.length === 0}
-        onClick={() => list.change({ filter: "" })}>
-        {p.all}<span className={styles.count}>{total}</span>
-      </button>
-      {statuses.map(s => <button key={s.value} type="button" className={styles.tab} data-tone={counts[s.value] ? tone(s.value) : undefined}
-        aria-pressed={status.includes(s.value)} onClick={() => list.change({ filter: s.value })}>
-        {s.label}<span className={styles.count}>{counts[s.value]}</span>
-      </button>)}
-    </div>
+    <Segment label={t.status} items={statuses} value={status.length > 1 ? "__several" : status[0] ?? ""}
+      onChange={chooseStatus} onReselect={chooseStatus}/>
   </div>;
 }

@@ -37,8 +37,8 @@
 .done svg { width: 16px; height: 16px; }
 
 .segment { position: sticky; top: var(--header); z-index: 12; margin: 0 0 18px; padding: 8px 0; background: var(--admin-page); }
-.segment :global(.rubber-segment) { display: flex; width: 100%; }
-.segment :global(.rubber-segment__item) { flex: 1 1 0; justify-content: center; min-width: 0; }
+.segment > div, .segment :global(.rubber-segment) { min-width: 100%; }
+.segment :global(.rubber-segment), .segment :global(.rubber-segment__thumb) { grid-auto-columns: 1fr; }
 
 @container (min-width: 1000px) {
   .layout { grid-template-columns: var(--nav) minmax(0, var(--admin-width-form)); column-gap: 40px; justify-content: center; }

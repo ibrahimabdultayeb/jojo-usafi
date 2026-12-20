@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type HTMLAttributes, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "@/components/ui/LoadingLink";
-import RubberSegment from "@/components/ui/RubberSegment";
+import { Segment } from "@/components/admin/kit/Segment";
 import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/admin/kit/PageHeader";
 import { Button } from "@/components/admin/ui";
@@ -340,11 +340,9 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
 
         <div className={styles.form} data-admin-width="form" aria-busy={saving || undefined}>
           <div className={styles.segment}>
-            <RubberSegment size="lg" equalSlots aria-label={t.sectionsLabel} value={active}
+            <Segment label={t.sectionsLabel} value={active}
               items={sections.map(section => ({ value: section.id, label: section.tab }))}
-              onChange={jump} onReselect={jump}
-              trackColor="var(--admin-surface)" thumbColor="var(--admin-selected)"
-              textColor="var(--admin-secondary)" activeTextColor="var(--admin-ink)" />
+              onChange={jump} onReselect={jump} />
           </div>
 
           {lockedContact && <p className={styles.readOnly}>{t.ownerOnly}</p>}
