@@ -140,7 +140,11 @@ export function OrderActions({
   const [receipt, setReceipt] = useState<{
     message: string; matches: (fresh: AdminOrder) => boolean; close?: () => void; refreshed?: boolean;
   } | null>(null);
-  const pending = transitioning || receipt !== null;
+  // Own the request state independently of React's route transition. The
+  // server action already schedules the new tree, so don't hold it inside
+  // another async transition while waiting for its result.
+  const [saving, setSaving] = useState(false);
+  const pending = saving || transitioning || receipt !== null;
   const [done, setDone] = useState(false);
 
   // The action can finish seconds before the route refresh commits. Never
@@ -175,11 +179,17 @@ export function OrderActions({
     setReceipt(null);
     setDone(true);
     toast({ message: receipt.message });
-    const primary = grid.current?.querySelector<HTMLElement>(".admin-primary-action");
-    (primary ?? grid.current)?.focus({ preventScroll: true });
   }, [transitioning, receipt, order, toast, copy, router]);
 
-  function run(operation: () => Promise<ActionResult>, matches: (fresh: AdminOrder) => boolean,
+  useEffect(() => {
+    // Secondary and sheet actions temporarily disable the primary button.
+    // Focus it only once the enabled control is committed.
+    if (!done || pending) return;
+    const primary = grid.current?.querySelector<HTMLElement>(".admin-primary-action");
+    (primary ?? grid.current)?.focus({ preventScroll: true });
+  }, [done, pending]);
+
+  async function run(operation: () => Promise<ActionResult>, matches: (fresh: AdminOrder) => boolean,
     key = "advance", close?: () => void) {
     if (inFlight.current || pending) return;
     inFlight.current = true;
@@ -199,13 +209,16 @@ export function OrderActions({
         control?.click();
       } });
     }
-    startTransition(async () => {
-      try {
-        const result = await operation();
-        if (!result.ok) return fail(result.message);
-        setReceipt({ message: result.message, matches, close });
-      } catch { fail("Could not save the change. Check your connection and try again."); }
-    });
+    setSaving(true);
+    try {
+      const result = await operation();
+      if (!result.ok) return fail(result.message);
+      setReceipt({ message: result.message, matches, close });
+    } catch {
+      fail("Could not save the change. Check your connection and try again.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   function advance() {
@@ -223,7 +236,7 @@ export function OrderActions({
 
   return (
     <>
-      <div className="admin-detail-grid" ref={grid} tabIndex={-1} data-order-stage={stage}>
+      <div className="admin-detail-grid" ref={grid} tabIndex={-1} data-order-stage={stage} data-order-saving={saving || undefined}>
         <div className="admin-stack">
           {next && can(role, "orders.advance") && <section className="admin-card admin-next-step">
             <p className="admin-eyebrow">NEXT STEP</p>
