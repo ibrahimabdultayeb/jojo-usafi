@@ -119,7 +119,7 @@ export function NeedCarousel({ children, intro, labels, locale }: {
             <div className="need-stage">
               {Children.map(children, (card, i) => (
                 <div className="need-slide" style={{ "--offset": Math.sign(i - active) } as CSSProperties}
-                  role="group" aria-label={position(i)}
+                  role="group" aria-label={position(i)} data-near={Math.abs(i - active) <= 1}
                   inert={i !== active} aria-hidden={i !== active}>
                   {card}
                 </div>

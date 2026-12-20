@@ -21,7 +21,7 @@ export function RecoverySurface({ locale, error = false, action }: {
   const t = getDictionary(locale);
   const copy = showroomCopy(locale);
   const path = (url: string) => localePath(locale, url);
-  return <section className="recovery" aria-labelledby="recovery-title">
+  return <section className="recovery" data-not-found={!error || undefined} aria-labelledby="recovery-title">
     <div className="recovery-wrap">
       <div className="recovery-intro">
         <div>

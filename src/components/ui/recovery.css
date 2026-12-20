@@ -41,3 +41,33 @@
 @media (max-width: 767.98px) { .recovery-actions { flex-direction: column; } .recovery-primary, .recovery-secondary { width: 100%; min-height: 52px; font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .recovery-tile { transition: none; } .recovery-tile:hover { transform: none; } }
 :root[data-showroom-reduced] .recovery-tile { transition: none; transform: none; }
+
+/* Compact 404 recovery only. Leave retry and other error screens alone. */
+@media (max-width: 600px) and (min-height: 780px) and (max-height: 879px) {
+  .recovery[data-not-found] {
+    .recovery-wrap { padding-top: 22px; }
+    .recovery-eyebrow { margin-bottom: 12px; }
+    .recovery-body, .recovery-actions { margin-top: 16px; }
+    .recovery-contact { margin-top: 16px; padding-top: 0; }
+    .recovery-paths { margin-top: 16px; }
+    h2 { margin-bottom: 12px; }
+  }
+}
+@media (max-width: 600px) and (max-height: 779.98px) {
+  .recovery[data-not-found] {
+    .recovery-wrap { padding: 16px; }
+    .recovery-eyebrow { margin-bottom: 8px; }
+    h1 { font-size: 28px; }
+    .recovery-body { margin-top: 8px; font-size: 15px; line-height: 1.4; }
+    .recovery-actions { margin-top: 14px; gap: 8px; }
+    .recovery-primary, .recovery-secondary { min-height: 46px; padding-block: 9px; }
+    .recovery-contact { margin-top: 10px; padding-block: 0; }
+    .recovery-paths { margin-top: 10px; }
+    h2 { margin-bottom: 10px; font-size: 19px; }
+    .recovery-tiles { grid-template-columns: 1fr; gap: 8px; }
+    .recovery-tile { grid-template-columns: 32px 1fr; grid-template-rows: auto; gap: 12px; padding: 6px 12px; }
+    .recovery-tile-number { display: none; }
+    .recovery-tile img { grid-area: auto; width: 32px; height: 48px; }
+    .recovery-tile .recovery-tile-label { grid-column: auto; gap: 8px; }
+  }
+}
