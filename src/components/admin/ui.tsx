@@ -137,6 +137,7 @@ function Feedback({ state }: { state: ButtonState }) {
 }
 
 interface ButtonProps {
+  ref?: React.Ref<HTMLButtonElement>;
   children: ReactNode;
   onClick?: () => void;
   variant?: keyof typeof BUTTONS;
@@ -151,6 +152,7 @@ interface ButtonProps {
 }
 
 export function Button({
+  ref,
   children,
   onClick,
   variant = "primary",
@@ -169,7 +171,7 @@ export function Button({
   const labelId = useId();
   const feedback = useFeedback(busy ? "busy" : state);
   return (
-    <button aria-labelledby={labelId} data-feedback={feedback}
+    <button ref={ref} aria-labelledby={labelId} data-feedback={feedback}
       type={type}
       {...useActionGuard(disabled, busy, onClick)}
       aria-busy={busy}

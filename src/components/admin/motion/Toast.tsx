@@ -8,8 +8,8 @@ import { FeedbackContext } from "./copy";
 import { ADMIN_DURATION_MS, ADMIN_EASE, ADMIN_SHIFT_PX, seconds } from "./tokens";
 import "./feedback-motion.css";
 
-type Notify = (item: Omit<Toast, "id">) => void;
-const Notifications = createContext<Notify>(() => {});
+type Notify = (item: Omit<Toast, "id">) => () => void;
+const Notifications = createContext<Notify>(() => () => {});
 const lifetime = 4000;
 
 export function useAdminToast() {
@@ -24,6 +24,7 @@ export function AdminToastProvider({ children, locale = "en" }: {
   const toast = useCallback<Notify>(input => {
     const item = { ...input, id: ++next.current };
     setQueue(items => enqueue(items, item));
+    return () => setQueue(items => items.filter(entry => entry.id !== item.id));
   }, []);
   const dismiss = useCallback((id: number) => setQueue(items => items.filter(t => t.id !== id)), []);
   return <FeedbackContext.Provider value={feedbackCopy[locale]}>

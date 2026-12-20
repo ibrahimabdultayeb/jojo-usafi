@@ -2,7 +2,7 @@
 
 import { useAdminToast } from "../motion/Toast";
 import { AdminNotice } from "../AdminState";
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
 import { parseReservationMinutes } from "@/lib/admin/reservation-input";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Card, Field, SaveState, SectionTitle, inputClass } from "@/components/admin/ui";
@@ -55,9 +55,30 @@ export function ShopSettingsEditor({
   const [savingLinks, setSavingLinks] = useState(false);
   const mayEdit = can(role, "settings.manage");
 
+  const socialButton = useRef<HTMLButtonElement>(null);
+  const retry = useRef(submit);
+  const dismissError = useRef<(() => void) | null>(null);
+  // A toast can outlive an edit. Retry the latest draft and version.
+  useLayoutEffect(() => { retry.current = submit; });
+  useEffect(() => () => dismissError.current?.(), []);
+
   function submit(social = false) {
     if (inFlight.current) return;
+    dismissError.current?.();
+    dismissError.current = null;
     setSavingLinks(social);
+    function fail(message: string) {
+      setSave("failed");
+      setProblem(message);
+      dismissError.current = toast({
+        message,
+        error: true,
+        retry: () => {
+          if (social) socialButton.current?.focus({ preventScroll: true });
+          retry.current(social);
+        },
+      });
+    }
     if (!social && (!warning.ok || !expiry.ok)) {
       setSave("failed");
       setProblem("Enter a whole number of minutes greater than zero, or leave it empty.");
@@ -72,8 +93,7 @@ export function ShopSettingsEditor({
         result = social ? await saveSocialLinks(draft.socials ?? {}, version.current)
           : await saveBusinessAction(draft, times, version.current);
       } catch {
-        setSave("failed");
-        setProblem("Could not save the change. Check your connection and try again.");
+        fail("Could not save the change. Check your connection and try again.");
         return;
       } finally { inFlight.current = false; }
       if (result.ok) {
@@ -83,8 +103,7 @@ export function ShopSettingsEditor({
         router.refresh();
         window.setTimeout(() => setSave(current => current === "saved" ? "idle" : current), 3000);
       } else {
-        setSave("failed");
-        setProblem(result.message);
+        fail(result.message);
       }
     });
   }
@@ -237,7 +256,7 @@ export function ShopSettingsEditor({
               }} />
           </Field>)}
           {savingLinks && problem && <AdminNotice>{problem}</AdminNotice>}
-          <Button variant="link" disabled={pending} busy={savingLinks && save === "saving"}
+          <Button ref={socialButton} variant="link" disabled={pending} busy={savingLinks && save === "saving"}
             state={!savingLinks ? "idle" : save === "saved" ? "done" : save === "failed" ? "failed" : "idle"}
             onClick={() => submit(true)}>Save social links</Button>
         </Card>
