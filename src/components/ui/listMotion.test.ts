@@ -6,6 +6,11 @@ it("starts each visible batch at 70% and caps the row delay on long pages", () =
   expect(rowEntrance(1, false).delay).toBeGreaterThan(0);
   expect(rowEntrance(24, false).delay).toBe(120);
   expect(rowEntrance(250, false).delay).toBe(120);
+  const ends = Array.from({ length: 25 }, (_, index) => {
+    const { delay, duration } = rowEntrance(index, false);
+    return delay + duration;
+  });
+  expect(new Set(ends)).toEqual(new Set([440]));
 });
 
 it("uses only a short fade with reduced motion", () => {

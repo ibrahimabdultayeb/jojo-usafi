@@ -169,6 +169,9 @@
 /* Keep the row highlight inside the card, including clipped table containers. */
 .admin-root [data-admin-list] { scroll-padding-block:16px; }
 .admin-root [data-admin-list] > :is(li,tr) { scroll-margin-block:12px; }
+@media (max-width:819px) {
+  .admin-root [data-admin-list] :is(a,button,summary,[tabindex]) { scroll-margin-block:78px; }
+}
 .admin-root [data-admin-list]:focus-visible,
 .admin-root [data-admin-list] > :is(li,tr):is(:focus-visible,:has(:focus-visible)) {
   outline:2px solid var(--admin-focus); outline-offset:-2px; background-color:var(--admin-selected);

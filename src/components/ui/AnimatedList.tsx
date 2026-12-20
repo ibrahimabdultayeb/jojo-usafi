@@ -1,8 +1,8 @@
 "use client";
 
 // Adapted from React Bits Animated List by David Haz. See THIRD_PARTY_NOTICES.md.
-// Reuses its slide/fade poses and spring easing with document scrolling, actual
-// links/table rows, capped stagger, and no nested listbox or hidden SSR content.
+// Staff rows pop into view with the source spring. Storefront lists keep their
+// existing slide or stationary fade. Both render native content before hydration.
 import { AnimatePresence, motion, useReducedMotion, useIsPresent } from "motion/react";
 import { ADMIN_DURATION_MS, ADMIN_EASE, seconds } from "@/components/admin/motion/tokens";
 import { Children, type Key, createElement, isValidElement, useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from "react";

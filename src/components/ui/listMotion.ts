@@ -4,9 +4,10 @@ export const shouldAnimateLayout = (size: number, reduced: boolean) => size <= 6
 
 // Stagger the rows entering together, not their positions in the whole catalogue.
 export function rowEntrance(index: number, reduced: boolean) {
-  return reduced
-    ? { duration: ADMIN_DURATION_MS.quick, delay: 0, from: { opacity: 0 } }
-    : { duration: 380, delay: staggerDelay(Math.min(index, 5)), from: { opacity: 0, scale: "0.7" } };
+  if (reduced) return { duration: ADMIN_DURATION_MS.quick, delay: 0, from: { opacity: 0 } };
+  // Finish each batch together so Chrome releases the scaled rows in a single pass.
+  const delay = staggerDelay(Math.min(index, 5));
+  return { duration: 440 - delay, delay, from: { opacity: 0, scale: "0.7" } };
 }
 
 export function nextRow(key: string, index: number, count: number) {
@@ -112,11 +113,12 @@ export function observeRows(root: HTMLElement, spring: string, fade?: "self" | "
     if (row) stop(row);
   }
   const observer = new IntersectionObserver(entries => {
+    if (root.closest("[data-restoring]")) return;
     let order = 0;
     for (const { target, isIntersecting } of entries) {
       // Scaling moves the bounds of a partly visible row across the boundary.
       // Let that entrance finish instead of cancelling and restarting every frame.
-      if (active.has(target) || !isIntersecting || target.parentElement !== root || target.matches(":focus-within,[inert]") || root.closest("[data-restoring]")) continue;
+      if (active.has(target) || !isIntersecting || target.parentElement !== root || target.matches(":focus-within,[inert]")) continue;
       const reduced = preference.matches;
       const { from, duration, delay } = rowEntrance(order++, reduced);
       const end = reduced ? { opacity: 1 } : { opacity: 1, scale: "1" };
@@ -128,9 +130,7 @@ export function observeRows(root: HTMLElement, spring: string, fade?: "self" | "
     }
   });
 
-  const overflow = fade ? "" : getComputedStyle(root).overflowY;
-  const mask = fade ?? (overflow === "auto" || overflow === "scroll" ? "self" : undefined);
-  const clearEdges = mask && listEdges(root, mask);
+  const clearEdges = fade && listEdges(root, fade);
   root.dataset.adminList = "";
   function connect(node: Node) {
     if (node instanceof HTMLElement && node.parentElement === root) observer.observe(node);
