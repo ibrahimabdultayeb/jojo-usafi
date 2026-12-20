@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
+import { ADMIN_DURATION_MS, ADMIN_EASE, seconds } from "../motion/tokens";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button, SaveState, inputClass } from "@/components/admin/ui";
@@ -44,6 +46,7 @@ import styles from "./productEditor.module.css";
 export function ProductEditor({ product, role, receive, photo, costSection, locale = "en" }: {
   product: AdminProduct; role: Role; receive?: boolean; photo?: ReactNode; costSection?: ReactNode; locale?: Locale;
 }) {
+  const reduced = useReducedMotion();
   const t = getDictionary(locale).adminProduct;
   const router = useRouter();
   const inFlight = useRef(false);
@@ -245,7 +248,10 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
       </header>
 
       {/* 2 — The four primary cards */}
-      <div className={styles.grid}>
+      {/* The missing-photo chip can wrap onto its own line on phones. */}
+      <motion.div className={styles.grid} layout={reduced ? false : "position"}
+        layoutDependency={product.missingImage}
+        transition={{ layout: { duration: seconds(ADMIN_DURATION_MS.base), ease: ADMIN_EASE.out } }}>
         {photo}
 
         <EditorCard id="price" title={t.priceTitle}>
@@ -336,9 +342,8 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
                 />
               </EditorField>
 
-
               {/* A count has to say why it differs; tap, don't type. */}
-              {stockMode === "count" && (
+              <Collapse open={stockMode === "count"} className={styles.stockCollapse}>
                 <div className={styles.field}>
                   <p className={styles.label}>{t.countWhy}</p>
                   <div className={styles.reasons}>
@@ -357,7 +362,7 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
                     ))}
                   </div>
                 </div>
-              )}
+              </Collapse>
 
               <EditorField label={stockMode === "add" ? t.receiveNote : t.countNote} hint={t.noteHint}>
                 <input
@@ -408,7 +413,7 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
           </div>
           <p className={styles.hint}>{t.saveStatus}</p>
         </EditorCard>
-      </div>
+      </motion.div>
 
       {/* 3 — Less-used details, folded but one click away */}
       <section className={styles.more} aria-labelledby="more-details-title">

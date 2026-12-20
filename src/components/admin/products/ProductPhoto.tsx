@@ -65,6 +65,12 @@ export function ProductPhoto({
   const [workingKey, setWorkingKey] = useState("upload");
   const [result, setResult] = useState<MediaResult | null>(null);
 
+  useEffect(() => {
+    if (result?.ok && !pending && workingKey === "remove" && document.activeElement === document.body) {
+      upload.current?.focus({ preventScroll: true });
+    }
+  }, [pending, result, workingKey]);
+
   const mayEdit = can(role, "products.editVisibility");
   const reason = blocked === "price" ? t.blockedPrice
     : blocked === "hidden" ? t.blockedHidden
@@ -83,7 +89,6 @@ export function ProductPhoto({
       toast({ message: outcome.message, error: !outcome.ok });
       if (!outcome.ok || key === "remove") setPreview(undefined);
       if (outcome.ok) {
-        if (key === "remove") upload.current?.focus({ preventScroll: true });
         router.refresh();
       }
     });
@@ -95,6 +100,7 @@ export function ProductPhoto({
     // refusal would otherwise fire no change event at all.
     event.target.value = "";
     if (!file) return;
+    upload.current?.focus({ preventScroll: true });
     previousImage.current = image?.src;
     if (/^image\/(png|jpeg|webp)$/.test(file.type) && file.size <= MAX_BYTES) {
       setPreview(URL.createObjectURL(file));
@@ -161,11 +167,14 @@ export function ProductPhoto({
             aria-hidden="true"
             tabIndex={-1}
           />
-          <Button ref={upload} state={workingKey === "upload" ? feedback : "idle"} busy={pending && workingKey === "upload"} variant="accent" icon="plus" disabled={pending} onClick={() => chooser.current?.click()}>
+          <Button ref={upload} state={workingKey === "upload" ? feedback : "idle"} busy={pending && workingKey === "upload"}
+            variant="accent" icon="plus" disabled={pending} onClick={() => chooser.current?.click()}>
             <span className={styles.photoLabel} key={image ? "replace" : "add"}>{image ? t.photoReplace : t.photoAdd}</span>
           </Button>
           <Collapse open={!!image}>
-            <Button state={workingKey === "remove" ? feedback : "idle"} busy={pending && workingKey === "remove"} variant="danger" icon="trash" disabled={pending || !image} onClick={() => run(() => removeProductImageAction(sku), "remove")}>
+            <Button state={workingKey === "remove" ? feedback : "idle"} busy={pending && workingKey === "remove"}
+              variant="danger" icon="trash" disabled={pending || !image}
+              onClick={() => run(() => removeProductImageAction(sku), "remove")}>
               {t.photoRemove}
             </Button>
           </Collapse>
