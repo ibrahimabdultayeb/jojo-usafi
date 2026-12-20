@@ -1,6 +1,6 @@
 # Staff admin icons
 
-[Compare all 66 icons offline](../../design/admin-mockups/icons.html). Search for “settings” and select **Show originals from the More menu** to see the old wallet. Store Settings now uses a gear. Catalogue Sync uses curved arrows.
+[Compare the original 66 admin icons offline](../../design/admin-mockups/icons.html). Search for “settings” and select **Show originals from the More menu** to see the old wallet. Store Settings now uses a gear. Catalogue Sync uses curved arrows.
 
 The sidebar, rail and phone menu share 14 distinct icons. Staff pages, sign-in and notices use the same set. The shop icons, WhatsApp logo and animated status marks stay unchanged.
 
@@ -32,9 +32,9 @@ Both builds used local Supabase only. The final build took 34 seconds. Next.js r
 - Playwright verified sign-in, navigation, the settings tooltip and phone access to Orders on port 3014. No page errors or horizontal overflow. The offline sheet passed at seven widths with zero network requests.
 - Exact versions and MIT notices are recorded in `THIRD_PARTY_NOTICES.md`. The shop error screen no longer imports staff controls. No staff gear drawing appeared in non-admin bundles.
 
-## Follow-up for the parallel rebuilds
+## Before the parallel rebuilds
 
-These files stayed untouched. Shared admin buttons already use the new icons.
+This list records what remained at the first handoff. The Products and Store Settings update follows below.
 
 | Area | Remaining original names or uses |
 | --- | --- |
@@ -44,3 +44,16 @@ These files stayed untouched. Shared admin buttons already use the new icons.
 | Filters | AdminToolbar uses `search`, `close` and `settings`. Use `filter` for the funnel. RangePicker uses `chevronDown`. The shared GlideSelect still draws `chevronDown` and `check`. Keep its shop version intact. |
 
 Compared setup `5041250b` with `bbfc3162`. The kit, shell and page commits are `f947bd2d`, `a1171d8f` and `2917cdd4`.
+
+## Products and Store Settings follow-up
+
+| Light theme | 1440 × 980 | 390 × 844 |
+| --- | --- | --- |
+| Products | [Product list](1440-products.jpg) | [Product list](390-products.jpg) · [Filters](390-products-filters.jpg) · [Archive](390-archive.jpg) |
+| Store Settings | [Settings](1440-settings.jpg) | [Settings](390-settings.jpg) · [Order Holding](390-settings-holding.jpg) |
+
+Commit `97f64431` replaced all 21 uses of the old icon component. The four folders contain no hand-drawn SVG icons. Archive and Unarchive now have distinct arrows. The WhatsApp logo and animated status marks are unchanged.
+
+Signed-in Chromium checks used local Supabase. At both screenshot sizes, the rendered icons matched the Hugeicons drawings, inherited their colour and stayed out of the keyboard tab order. Both pages passed layout checks in English and Kiswahili at seven widths from 390 to 3440 pixels. No product or settings changes were saved.
+
+`npm run typecheck`, `npx eslint src` (three existing warnings), `npm test` (1,132 passed), `npm run i18n:check` (1,736 keys) and `npm run build` passed.
