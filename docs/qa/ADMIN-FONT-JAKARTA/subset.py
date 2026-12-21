@@ -1,6 +1,9 @@
 """Regenerate the first-paint subset from the checked-in OFL font.
 Run at repository root with fonttools 4.69.1 and brotli 1.2.0 or later.
 """
+import base64
+import io
+import json
 from pathlib import Path
 
 from fontTools import subset
@@ -15,4 +18,8 @@ subsetter = subset.Subsetter(options)
 subsetter.populate(text="".join(chr(n) for n in range(32, 127)) + " ©·–—‘’“”•…−×÷")
 subsetter.subset(font)
 font.flavor = "woff2"
-font.save(folder / "initial.woff2")
+output = io.BytesIO()
+font.save(output)
+payload = {"woff2": base64.b64encode(output.getvalue()).decode("ascii")}
+(folder / "initial.json").write_text(json.dumps(payload) + "\n", encoding="ascii")
+

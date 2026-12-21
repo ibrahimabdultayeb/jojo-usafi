@@ -41,7 +41,7 @@ export function SectionTitle({ children, action }: { children: ReactNode; action
 
 export function StatTile({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <Card className="p-4">
+    <Card className="px-3 py-4 sm:px-4">
       <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">{label}</p>
       <p className="mt-1 text-xl font-semibold tracking-[-0.01em] text-slate-900 tabular-nums sm:text-2xl">{value}</p>
       {sub && <p className="mt-0.5 text-xs font-normal text-slate-500">{sub}</p>}

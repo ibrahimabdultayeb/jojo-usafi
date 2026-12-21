@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { cookies } from "next/headers";
@@ -7,6 +5,7 @@ import localFont from "next/font/local";
 import "../../globals.css";
 import "./admin.css";
 import "./admin-motion.css";
+import initial from "./fonts/initial.json";
 import { countOpenIssues } from "@/lib/admin/issues";
 import { getNewOrderCount, readTile } from "@/lib/admin/orders";
 import { AdminBackground } from "@/components/admin/AdminBackground";
@@ -46,9 +45,8 @@ const jakarta = localFont({
 // Supply the common glyphs in the first HTML response, ahead of the adjusted system
 // fallback. The full Latin face remains first, preloaded and cached by next/font.
 // Only static, base64-encoded bytes from the bundled OFL subset enter this script.
-const initial = readFileSync(join(process.cwd(), "src/app/(admin)/admin/fonts/initial.woff2")).toString("base64");
 const bootstrap = `if (window.FontFace) {
-  const bytes = Uint8Array.from(atob("${initial}"), c => c.charCodeAt(0));
+  const bytes = Uint8Array.from(atob("${initial.woff2}"), c => c.charCodeAt(0));
   document.fonts.add(new FontFace("Jakarta Initial", bytes, { weight: "200 800" }));
 }`;
 const [primary, ...fallback] = jakarta.style.fontFamily.split(",");
