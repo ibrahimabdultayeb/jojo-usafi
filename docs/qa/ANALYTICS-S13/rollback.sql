@@ -303,7 +303,7 @@ $$;
 drop function public.jojo_order_speed(date),public.jojo_set_opening_hours(jsonb,timestamptz);
 drop trigger opening_hours_audit on public.shop_settings;
 drop function jojo_private.record_opening_hours(),jojo_private.open_at(timestamptz,jsonb),
-  jojo_private.first_open_hour(timestamptz,jsonb);
+  jojo_private.first_open_hour(timestamptz,jsonb,boolean);
 alter table public.shop_settings drop column opening_hours;
 do $$ begin
   if to_regprocedure('public.jojo_order_speed(date)') is not null

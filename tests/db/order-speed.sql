@@ -29,6 +29,10 @@ begin
   assert jojo_private.first_open_hour('2026-12-19 17:30+03',h)='2026-12-21 08:30+03';
   assert not jojo_private.alert_overdue('2026-12-19 17:30+03','2026-12-21 08:30+03');
   assert jojo_private.alert_overdue('2026-12-19 17:30+03','2026-12-21 08:30:01+03');
+  assert jojo_private.first_open_hour('2026-12-19 17:00+03',h)='2026-12-19 18:00+03';
+  assert not jojo_private.alert_overdue('2026-12-19 17:00+03','2026-12-20 12:00+03');
+  assert not jojo_private.alert_overdue('2026-12-19 17:00+03','2026-12-21 08:00+03');
+  assert jojo_private.alert_overdue('2026-12-19 17:00+03','2026-12-21 08:00:01+03');
   assert jojo_private.open_at('2026-12-21 01:30+03',night);
   assert not jojo_private.open_at('2026-12-21 02:00+03',night);
   assert jojo_private.first_open_hour('2026-12-20 23:30+03',night)='2026-12-21 00:30+03';

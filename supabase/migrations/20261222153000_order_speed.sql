@@ -73,7 +73,7 @@ $$;
 
 -- First sixty trading minutes from receipt, skipping closed days and nights.
 -- Even the shortest valid schedule contains at least one minute per week.
-create function jojo_private.first_open_hour(placed timestamptz, hours jsonb)
+create function jojo_private.first_open_hour(placed timestamptz, hours jsonb, for_alert boolean default false)
 returns timestamptz language plpgsql immutable strict set search_path = '' as $$
 declare
   zone_name constant text := 'Africa/Dar_es_Salaam';
@@ -91,7 +91,11 @@ begin
       hi := d+(slot->>1)::time;
       if hi<lo then hi := hi+interval '1 day'; end if;
       lo := greatest(lo,start_at);
-      if hi-lo >= remaining then return (lo+remaining) at time zone zone_name; end if;
+      -- If minute 60 lands at closing, the inclusive confirmation deadline
+      -- is closing time. The >60-minute alert must wait for trading to resume.
+      if hi-lo > remaining or (not for_alert and hi-lo = remaining) then
+        return (lo+remaining) at time zone zone_name;
+      end if;
       remaining := remaining-greatest(interval '0',hi-lo);
     end if;
     d := d+1;
@@ -102,7 +106,7 @@ $$;
 
 create or replace function jojo_private.alert_overdue(placed timestamptz, as_of timestamptz)
 returns boolean language sql stable strict set search_path = '' as $$
-  select as_of > jojo_private.first_open_hour(placed,opening_hours)
+  select as_of > jojo_private.first_open_hour(placed,opening_hours,true)
     from public.shop_settings where id;
 $$;
 
@@ -187,7 +191,7 @@ end;
 $$;
 
 revoke all on function jojo_private.record_opening_hours(),jojo_private.open_at(timestamptz,jsonb),
-  jojo_private.first_open_hour(timestamptz,jsonb),public.jojo_set_opening_hours(jsonb,timestamptz),
+  jojo_private.first_open_hour(timestamptz,jsonb,boolean),public.jojo_set_opening_hours(jsonb,timestamptz),
   public.jojo_order_speed(date) from public,anon,authenticated,service_role;
 grant execute on function public.jojo_set_opening_hours(jsonb,timestamptz),public.jojo_order_speed(date)
   to authenticated;
