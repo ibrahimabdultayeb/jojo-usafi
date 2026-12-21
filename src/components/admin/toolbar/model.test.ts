@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deviceSize, pageLinks, pageRange, matches, options, paginate, parseList, updateList } from "./model";
+import { deviceSize, showBottomPager, pageLinks, pageRange, matches, options, paginate, parseList, updateList } from "./model";
 
 const facets = [
   { key: "brand", label: "Brand", options: options(["A,B", "C"]) },
@@ -47,6 +47,15 @@ describe("server paging", () => {
       const url = updateList(new URLSearchParams("lang=sw&page=4&more.now=2"), { [key]:"10" });
       expect(url.toString()).toBe("lang=sw&" + key + "=10");
     }
+  });
+  it("uses displayed rows and the viewport, including short final pages", () => {
+    expect(showBottomPager(11, false)).toBe(true);
+    expect(showBottomPager(10, false)).toBe(false);
+    expect(showBottomPager(10, true)).toBe(true);
+    expect(showBottomPager(0, true)).toBe(false);
+    const last = pageRange(201, 3, 100);
+    expect(showBottomPager(last.to - last.from + 1, false)).toBe(false);
+    expect(showBottomPager(1, true)).toBe(true);
   });
   it("always includes the current page and endpoints", () => {
     expect(pageLinks(5, 10)).toEqual([1,null,4,5,6,null,10]);

@@ -118,7 +118,7 @@ for (const role of ["owner","order_staff"]) {
             if (view==="board") {
               assert(details.headings[1].includes(sw?"Agiza sasa":"Order now"));
               if (width<500) assert(Math.abs(details.track-details.lane)<=8);
-            } else assert((await page.locator("[data-pager]").innerText()).includes(sw?"Inaonyesha":"Showing"));
+            } else assert((await page.locator('[data-pager=top]').innerText()).includes(sw?"Inaonyesha":"Showing"));
             proof.matrix.push({role,lang,width,collapsed,view,count,...details});
             console.log(role,lang,width,collapsed,view);
             if ([390,1440,2560].includes(width) && collapsed===(width===2560)) {
@@ -132,7 +132,7 @@ for (const role of ["owner","order_staff"]) {
     }
     await page.setViewportSize({width:1440,height:1000});
     const select = page.locator(bar+" select");
-    const go = n=>page.locator('[data-pager] button:visible').filter({hasText:new RegExp("^"+n+"$")}).click();
+    const go = n=>page.locator('[data-pager=top] button:visible').filter({hasText:new RegExp("^"+n+"$")}).click();
     await update(()=>page.goto(url+"?lang=en&per=10"));
     await page.waitForTimeout(650);
     await measure("page",()=>go(2));

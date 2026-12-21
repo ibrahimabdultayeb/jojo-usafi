@@ -2,8 +2,6 @@
 
 import { AdminToolbar, Pager } from "../toolbar/AdminToolbar";
 import { Board } from "../toolbar/Board";
-import { PageTransition } from "../toolbar/Paging";
-import { pageRange } from "../toolbar/model";
 import { useAdminList } from "../toolbar/useAdminList";
 import { usePagedData } from "../toolbar/usePagedData";
 import type { ForecastPage } from "@/lib/admin/forecast-page";
@@ -97,20 +95,13 @@ export function ReorderList({ locale, manage }: Props) {
   if (!result && !error) return <AdminLoadingState/>;
   return <div className={styles.page}>
     {result && <ForecastSettings data={result} onSaved={reload}/>}
-    <div className={"admin-card " + styles.workspace}>
-      <div className={styles.controls}>
-        <AdminToolbar list={list} label={t.search} segmentedSort/>
-        <div data-page-bar="" aria-busy={pending}>
-        {result && data?.view === "list" ? <Pager list={{...list,per:data.per}} result={pageRange(result.total,result.page,data.per)}/>
-          : <div className={styles.total} role="status">{result && fill(t.rows,{n:result.total})}</div>}
-        </div>
-      </div>
-      <div aria-busy={pending} data-results="">
-        {error ? <AdminState cardless tone="error" icon="error" title={dict.adminOverview.error}
+    <Pager list={list} data={data} pending={pending}
+      toolbar={<AdminToolbar list={list} label={t.search} segmentedSort/>}
+      boardSummary={result && fill(t.rows,{n:result.total})}
+      error={error ? <AdminState cardless tone="error" icon="error" title={dict.adminOverview.error}
           body={error === 401 ? dict.admin.auth.signedOut : forbidden ? dict.admin.auth.forbidden : t.error}
-          action={<button type="button" className="admin-link-button" onClick={reload}>{dict.adminOverview.retry}</button>}/>
-        : result && data && <PageTransition identity={data.key}>
-          {!result.total ? filtered ? <AdminState cardless icon="search" title={t.none} body={t.noneBody}
+          action={<button type="button" className="admin-link-button" onClick={reload}>{dict.adminOverview.retry}</button>}/> : null}>
+      {result && data && (!result.total ? filtered ? <AdminState cardless icon="search" title={t.none} body={t.noneBody}
             action={<button type="button" className="admin-link-button" onClick={list.clear}>{dict.adminToolbar.clear}</button>}/> :
             <AdminState cardless title={t.empty} body={t.emptyBody}/>
           : data.view === "board" ? <div className={styles.board}>
@@ -125,10 +116,8 @@ export function ReorderList({ locale, manage }: Props) {
             <AnimatedList as="ul" navigation label={fill(t.rows,{ n:result.total })}>
               {result.rows.map(row => <Product key={row.sku} row={row} today={result.today} locale={locale} manage={manage}/>)}
             </AnimatedList>
-          </div>}
-        </PageTransition>}
-      </div>
-    </div>
+          </div>)}
+    </Pager>
     {manage && !!result?.slowCount && !error && <section className="admin-card">
       <div className={styles.tools}>
         <h2>{t.slow} · {result.slowCount}</h2>

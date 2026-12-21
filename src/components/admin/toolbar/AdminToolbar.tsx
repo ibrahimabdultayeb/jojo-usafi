@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { pageSizes } from "./model";
-import { NumberedPager } from "./Paging";
+import { NumberedPager, PagedResults, type PagedResultsProps } from "./Paging";
 import { Segment } from "../kit/Segment";
 import { GlideIndicator } from "../motion/GlideIndicator";
 import { Appear } from "../motion/Appear";
@@ -201,7 +201,13 @@ export function AdminToolbar({ list, label, segmentedSort }: { list: AdminList; 
   </div>;
 }
 
-export function Pager({ list, result }: { list: AdminList; result: {page: number; pages: number; total: number} }) {
+type LegacyPagerProps = { list: AdminList; result: {page: number; pages: number; total: number} };
+
+export function Pager(props: PagedResultsProps | LegacyPagerProps) {
+  return "data" in props ? <PagedResults {...props}/> : <LegacyPager {...props}/>;
+}
+
+function LegacyPager({ list, result }: LegacyPagerProps) {
   const t = useToolbarCopy().adminToolbar;
   const {page, pages} = result;
   if (list.paging) return <NumberedPager list={list} total={result.total} page={page}/>;
