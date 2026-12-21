@@ -213,7 +213,7 @@ export default function GlideSelect({
     if (phase !== "open" && ["Enter", " ", "ArrowDown", "ArrowUp"].includes(key)) {
       event.preventDefault(); open(key === "ArrowUp"); return;
     }
-    if (phase === "open" && (key === "Enter" || key === " ")) { event.preventDefault(); pick(active); return; }
+    if (phase === "open" && (key === "Enter" || key === " ")) { event.preventDefault(); pick(active < 0 ? selected : active); return; }
     const enabled = options.map((option, index) => option.disabled ? -1 : index).filter(index => index >= 0);
     if (["ArrowDown", "ArrowUp", "Home", "End"].includes(key)) {
       event.preventDefault();
@@ -232,6 +232,8 @@ export default function GlideSelect({
   }
 
   // Capture a mouse drag, but leave touch scrolling and the scrollbar native.
+  // Cancel mousedown (including the one synthesized after a tap) so even a
+  // disabled option keeps keyboard focus on the combobox.
   function rowAt(x: number, y: number) {
     const option = document.elementFromPoint(x, y)?.closest<HTMLElement>("[data-index]");
     if (!option || !list.current?.contains(option)) return -1;
@@ -268,7 +270,7 @@ export default function GlideSelect({
     {phase !== "closed" && typeof document !== "undefined" && createPortal(
       <div ref={menu} className="glide-select__menu" data-state={phase} data-align={align} style={dimensions}
         aria-hidden={phase === "closing" || undefined}
-        onPointerDown={event => { if (event.pointerType !== "touch") event.preventDefault(); }}>
+        onMouseDown={event => event.preventDefault()}>
         <div ref={list} id={listId} role="listbox" aria-label={ariaLabel} className="glide-select__list"
           data-live={active >= 0 || undefined}
           onPointerLeave={() => { if (!rememberPosition && drag.current === null) setActive(-1); }}
