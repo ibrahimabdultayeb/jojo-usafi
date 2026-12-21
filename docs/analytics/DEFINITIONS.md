@@ -16,8 +16,18 @@ From the release that includes analytics slice S0a ([plan](../design/analytics/P
 
 Events recorded before that release (tracking began on 19 December 2026) can include staff and automated visits. The analytics plan treats those weeks as "before clean counting" and never uses them as a baseline.
 - Events carry a storefront route and EN or SW locale. Product URLs and categories are resolved from public SKUs. The tracker sends no URL query strings, referrer URLs, contact details, payment data, raw user agents or IP fields. A tagged link's `src` is reduced to a label from a fixed list before anything is stored or sent ([Tagged links](#tagged-links)). An order link is a UUID, so treat the data as pseudonymous. No staff report exposes individual identifiers.
-- Shop searches count rendered results, including zero. Only queries composed entirely of recognised English or Kiswahili shopping terms and pack sizes get a label. Labels are lowercased, whitespace-normalised and limited to 100 characters. Other terms are discarded before telemetry and counted under `unlabelled`. This deliberately limits discovery of novel search terms.
+- Shop searches count rendered results, including zero. Only queries composed entirely of known shop words and pack sizes get a label ([Search labels](#search-labels)). Other terms are discarded on the server before anything is stored and counted under `unlabelled`. This deliberately limits discovery of novel search terms.
 - Retain events for 13 months. The Lead must arrange daily execution of `public.jojo_cleanup_web_events()`. It removes expired events and old rate counters while keeping orders and the original coverage timestamp.
+
+## Search labels
+
+From the release that includes analytics slice S0d ([report](../qa/ANALYTICS-S0d/REPORT.md)), a search keeps its words only when every word is a known shop word. Anything else is stored as `null` and counted as unlabelled, so a name, phone number or email typed into the search box is never kept. The rule lives in [search.ts](../../src/lib/analytics/search.ts) and runs on the server, both when the shop page renders a search and again in the events route.
+
+- **Known words.** (a) The reviewed English and Kiswahili list in [search-words.txt](../../src/lib/analytics/search-words.txt): household-cleaning and personal-care words, pests, rooms, scents, packs, brands Tanzanian shoppers search for, and common spellings. (b) Words from the product catalogue (brands, also written as one word; categories; product names and scents; pack types), added automatically by `scripts/build-search-words.mjs` before every build and after `npm run catalogue:build`. Product descriptions, SKUs and anything with a digit are not taken. (c) Pack units (ml, l, lt, ltr, litre, lita, kg, kilo, g, gm, gram, gramu and plurals). A plain English plural of a known word ("mops") also counts.
+- **Never kept.** Given names that are also ordinary words (for example *neema*, *baraka*, *grace*) are marked `!` in the list and refused even if a product uses them.
+- **Numbers.** Only as pack sizes: 1 to 4 digits, not starting with 0, written with a unit ("5lt") or next to one ("750 ml", "lita 5"). At most two per search and 8 digits in all, fewer than any Tanzanian phone number. Decimals stay unlabelled.
+- **Clean-up.** Accents removed, lower case, apostrophes dropped, "&" read as "and", hyphens and underscores read as spaces, spaces squeezed. A query with any other character (`@`, `+`, `.`, `/`) is unlabelled. A label holds only letters, digits and spaces (the database check) and at most 100 characters, cut on a whole word.
+- **Coverage.** A catalogue product added only through the Sheet or the admin is covered once `catalogue.json` is next rebuilt; until then its searches are unlabelled, never stored as text. Labels stored before S0d are not rewritten. Reports that list search terms should show the unlabelled share next to them (plan slice S17).
 
 ## Tagged links
 
