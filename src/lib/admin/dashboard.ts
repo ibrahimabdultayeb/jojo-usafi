@@ -126,7 +126,7 @@ export async function getDashboardDeliveries(role: Role) {
   try {
     const db = await getServerSupabase();
     const finance = can(role, "analytics.view");
-    const columns = "id, order_number, placed_at, confirmed_at, preparing_at, dispatched_at, failed_at, customer_name, delivery_zone_name, delivery_instructions, state, order_items(quantity)";
+    const columns = "id, order_number, customer_id, placed_at, confirmed_at, preparing_at, dispatched_at, failed_at, customer_name, delivery_zone_name, delivery_instructions, state, order_items(quantity)";
     const { data, error } = await allRows((first, last) => (finance
       ? db.from("orders").select(`${columns}, payment_status, total_tzs`, { count: "exact" })
       : db.from("orders").select(columns, { count: "exact" }))
@@ -149,7 +149,7 @@ export async function getDashboardDeliveries(role: Role) {
         "payment_status" in r && r.payment_status === "unpaid").length : undefined,
     };
     const rows = data.filter(row => ["confirmed", "preparing", "out_for_delivery"].includes(row.state)).map(row => ({
-      id: row.id, number: row.order_number, customer: row.customer_name, zone: row.delivery_zone_name,
+      id: row.id, number: row.order_number, customerId: row.customer_id, customer: row.customer_name, zone: row.delivery_zone_name,
       stage: row.state === "out_for_delivery" ? "dispatched" as const
         : row.state === "preparing" ? "preparing" as const : "confirmed" as const,
       time: preferredTime(row.delivery_instructions),
