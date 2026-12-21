@@ -13,10 +13,11 @@
 .stat header { align-items: flex-start; }
 .stat header > span { display: grid; place-items: center; min-height: 20px; color: var(--admin-muted); }
 .stat h3,.info h3 { font-weight: 600; color: var(--admin-secondary); font-size: 14px; line-height: 1.4; }
-.meta { align-items: center; min-height: 44px; }
+.meta { align-items: center; }
+.meta:has([data-verdict]) { min-height: 30px; }
 .meta:has([data-compact]) { min-height: 54px; }
 .meta > :first-child { flex-shrink: 0; }
-.foot a { min-height: 44px; min-width: 44px; display: flex; align-items: center; }
+.foot a { min-height: 44px; min-width: 44px; display: flex; align-items: flex-start; padding-block: 5px; }
 .foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .foot p + p { margin-top: 3px; }
 .foot, .info p { color: var(--admin-muted); font-size: 13px; }
@@ -65,8 +66,8 @@
 }
 /* Keep the whole verdict and a readable chart even with longer translations. */
 @container overview (max-width: 1200px) {
-  .meta:has([data-compact]) { flex-wrap: wrap; align-content: center; gap: 2px 8px; }
-  .meta [data-compact] { min-width: min(84px, 100%); }
+  .meta { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px; }
+  .meta [data-compact] { width: 100%; flex: none; }
 }
 @container overview (max-width: 380px) {
   .amount { font-size: clamp(17px,6cqi,22px); }

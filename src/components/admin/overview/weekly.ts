@@ -28,6 +28,7 @@ function explain(result: PeriodJudgement, metric: Headline, week: Week, locale: 
     case "notTradingYet": return t.notTradingYet;
     case "notTracked": return fill(t.untrackedFrom, fields);
     case "notTrackedYet": return week.settings.trackingSince ? t.clean : t.noTracking;
+    case "tooFewCount": return fill(metric === "visits" ? t.smallVisits : t.smallOrders, fields);
     case "tooFewBase": return fill(t.smallBase, fields);
     case "tooFewEvents": return t.smallEvents;
     case "inProgress": return t.inProgress;

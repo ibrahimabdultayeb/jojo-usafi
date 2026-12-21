@@ -14,11 +14,12 @@ export function salesReading(metric: Measure, period?: DashboardPeriod): Reading
     return;
   }
   if (!Number.isFinite(n)) return;
-  if (metric === "revenue" && period.revenue_collected != null) {
+  if (metric === "revenue" && period.revenue_collected != null && Number.isFinite(period.revenue_collected)) {
     return { kind: "moneyTotal", tzs: period.revenue_collected, n };
   }
-  if (metric === "average" && (period.avg_order != null || n === 0)) {
-    return { kind: "averageMoney", tzs: n ? period.avg_order! : null, n };
+  if (metric === "average") {
+    const tzs = n === 0 ? null : period.avg_order;
+    if (tzs === null || (tzs != null && Number.isFinite(tzs))) return { kind: "averageMoney", tzs, n };
   }
 }
 

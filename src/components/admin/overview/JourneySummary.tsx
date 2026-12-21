@@ -21,9 +21,9 @@ export function Definitions({ range, locale, meta, compact }: Omit<Props,"retry"
   const c = meta && coverage(meta, range.query.from, range.query.to);
   return <div className={css.meta} data-compact={compact}>
     {c && meta && <div className={css.coverage}>
-      <span>{c.state === "partial" && c.since
+      {(!compact || c.observed) && <span>{c.state === "partial" && c.since
         ? (Date.parse(meta.retained_from) > Date.parse(meta.tracking_since!) ? t.retained : t.since)
-          + " " + stamp(c.since,locale) : t[c.state]}</span>
+          + " " + stamp(c.since,locale) : t[c.state]}</span>}
       {c.state === "untracked" && meta.tracking_since && <span>{t.since} {stamp(new Date(meta.tracking_since),locale)}</span>}
       {!compact && <div className={css.timeline} aria-hidden="true">
         {c.spans.map((duration,i) => duration > 0 && <i key={i} data-covered={i===1} style={{flex:duration}}/>)}

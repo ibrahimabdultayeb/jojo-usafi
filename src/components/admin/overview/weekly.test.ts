@@ -49,6 +49,21 @@ describe("Overview weekly results", () => {
     }
   });
 
+  it("names the four-week window when S1 widens a sparse weekly comparison", () => {
+    const { rows } = weeklySnapshot(series([2, 2, 2, 2, 9, 9, 9, 9, 0]), "en")!;
+    expect(rows[0]).toMatchObject({ status: "better", value: "9" });
+    expect(rows[0].explanation).toMatch(/four weeks.*36.*8/);
+  });
+
+  it("does not judge a partial week even if the numbers look decisive", () => {
+    const weeks = series([10, 100, 0]);
+    const current = weeks[1].completedOrders;
+    current.cell = { ...current.cell, state: "partial", why: "started", date: "2027-03-03" };
+    const { rows } = weeklySnapshot(weeks, "en")!;
+    expect(rows[0]).toMatchObject({ status: "partial", value: "100" });
+    expect(rows[0].explanation).toMatch(/3 Mar 2027/);
+  });
+
   it("withholds untracked numbers even if a raw sample exists and distinguishes a failed read", () => {
     expect(weeklySnapshot([], "en")).toBeNull();
     const { rows } = weeklySnapshot(series([30, 0, 50], monday, false), "en")!;

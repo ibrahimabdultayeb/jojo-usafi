@@ -26,7 +26,7 @@ async function Tracking({ range, locale, retry, traffic }: Props) {
         {days.map((covered, i) => <i key={i} data-covered={covered}/>)}
       </span>
       {fill(t.glance.days, { count: days.filter(Boolean).length, total: days.length })}
-    </> : journey[data.state]}</strong>
+    </> : data.state === "untracked" ? journey.missing : journey[data.state]}</strong>
     <Definitions range={range} locale={locale} meta={meta} compact/>
   </>;
 }
