@@ -404,7 +404,7 @@ export const sw: Dictionary = {
         },
         deliveries: {
           name: "Siku ambazo kila agizo lilifika mara ya kwanza",
-          help: "Kila agizo lililotumwa siku hiyo lilifika mara ya kwanza. Siku zisizo na usafirishaji zinarukwa.",
+          help: "Kila agizo lililotumwa siku hiyo lilifika mara ya kwanza. Siku inaamuliwa baada ya siku inayofuata kuisha, ili maagizo yaliyo njiani yafike. Siku zisizo na usafirishaji zinarukwa.",
         },
         stock: {
           name: "Siku bila bidhaa bora kuisha",

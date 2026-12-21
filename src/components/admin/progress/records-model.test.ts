@@ -169,10 +169,21 @@ describe("streaks: a period that was not counted pauses, never breaks or extends
   it("delivery days: all first time extends, any miss breaks, a day with no deliveries is skipped", () => {
     const r = owner(weeks(repeat(4)), days([
       { delivered: [3, 3] }, { delivered: [0, 0] }, { delivered: [2, 2] }, { delivered: [1, 2] }, { delivered: [4, 4] },
+      { delivered: [1, 3] }, { ...RUNNING, delivered: [0, 2] },
     ]));
     const d = r.streaks.find(s => s.id === "deliveries")!;
     expect(d.longest).toMatchObject({ length: 2, from: MONDAY, to: addDays(MONDAY, 2), paused: 0 });
-    expect(d.current).toMatchObject({ length: 1, from: addDays(MONDAY, 4) });
+    expect(d.current).toMatchObject({ length: 1, from: addDays(MONDAY, 4), paused: 0 });
+  });
+
+  it("delivery days: yesterday waits until today is over, so an order still on the road is not a miss", () => {
+    const deliveries = (list: P[]) => owner(weeks(repeat(4)), days(list)).streaks.find(s => s.id === "deliveries")!;
+    // Yesterday: 1 of 3 delivered so far, 2 still out. Not judged yet: the run of 2 goes on.
+    expect(deliveries([{ delivered: [2, 2] }, { delivered: [2, 2] }, { delivered: [1, 3] }, RUNNING]).current).toMatchObject({ length: 2 });
+    // A day later it is judged: had those 2 failed, the run is broken.
+    const later = deliveries([{ delivered: [2, 2] }, { delivered: [2, 2] }, { delivered: [1, 3] }, { delivered: [3, 3] }, RUNNING]);
+    expect(later.current).toBeNull();
+    expect(later.longest).toMatchObject({ length: 2 });
   });
 
   it("stock days: a stock-out breaks the run, but today's is not judged until the day is over", () => {

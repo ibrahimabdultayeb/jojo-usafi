@@ -146,11 +146,18 @@ function typicalSteps(weeks: readonly ProgressRow[], pick: (row: ProgressRow) =>
   }));
 }
 
-/** Every order sent out that day was delivered first time. Days without deliveries are skipped. */
+/**
+ * Every order sent out that day was delivered first time. Days without
+ * deliveries are skipped. S2 counts an order still on the road as not (yet)
+ * delivered first time, so the last finished day is judged only once the day
+ * after it is over: an order still out is not a miss.
+ */
 function deliverySteps(days: readonly ProgressRow[]) {
+  const finished = days.filter(r => !unfinished(r.coverage.trading));
+  const settling = finished.length ? finished[finished.length - 1].start : null;
   return days.map(row => judge(row, "trading", () => {
     const s = row.firstTimeDelivery.sample;
-    if (s?.kind !== "rate" || s.total === 0) return "skip";
+    if (row.start === settling || s?.kind !== "rate" || s.total === 0) return "skip";
     return s.hits === s.total ? "extend" : "break";
   }));
 }

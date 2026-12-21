@@ -398,7 +398,7 @@ export const en = {
         },
         deliveries: {
           name: "Days with every delivery made first time",
-          help: "Every order sent out that day was delivered on the first try. Days with no deliveries are skipped.",
+          help: "Every order sent out that day was delivered on the first try. A day is judged once the next day is over, so orders still on the road can arrive. Days with no deliveries are skipped.",
         },
         stock: {
           name: "Days with no best seller out of stock",

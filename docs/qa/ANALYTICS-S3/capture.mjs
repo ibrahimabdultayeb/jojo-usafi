@@ -66,7 +66,10 @@ async function shot({ who, lang, width, week = "", open = [], all = false, name 
   page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", e => errors.push(String(e)));
   // ?lang= sets the admin language cookie for this and later requests.
-  await page.goto(`${base}${PATH}?lang=${lang}${week ? "&week=" + week : ""}`, { waitUntil: "networkidle", timeout: 60000 });
+  const started = Date.now();
+  const response = await page.goto(`${base}${PATH}?lang=${lang}${week ? "&week=" + week : ""}`, { waitUntil: "networkidle", timeout: 60000 });
+  const loadMs = Date.now() - started;
+  if (!response?.ok()) errors.push(`HTTP ${response?.status()}`);
   if (all) await page.locator("details > summary", { hasText: lang === "sw" ? "Onyesha vipimo vyote" : "Show all" }).first().click();
   for (const label of open) await page.locator("summary", { hasText: label }).first().click();
   // Show the whole page at once and let row entrances finish, so no row is
@@ -137,7 +140,7 @@ async function shot({ who, lang, width, week = "", open = [], all = false, name 
   facts.zeroStreak = /\b0 (weeks?|days?)\b|\b(wiki|siku) 0\b/.test(facts.records ?? "");
   facts.recordsMoney = /TZS|Product sales|Mauzo ya bidhaa/.test(facts.records ?? "");
   await page.screenshot({ path: join(here, id + ".jpg"), fullPage: true, type: "jpeg", quality: 82 });
-  results.push({ id, url: page.url().replace(base, ""), errors, ...facts });
+  results.push({ id, url: page.url().replace(base, ""), loadMs, errors, ...facts });
   console.log(id, facts.overflowX ? "OVERFLOW" : "ok", facts.money ? "money" : "no-money",
     `align:${facts.alignIssues.length}`, `columns:${facts.columnIssues.length}`, `badges:${facts.badgeOverlaps}`,
     facts.recordsMoney ? "records-money" : "", facts.zeroStreak ? "ZERO-STREAK" : "", errors.length ? errors : "");
