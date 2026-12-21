@@ -1,0 +1,1484 @@
+{
+  "base": "http://127.0.0.1:3187",
+  "checks": [
+    {
+      "name": "the split heading defaults to language",
+      "ok": true
+    },
+    {
+      "name": "the Split by control shows Language",
+      "ok": true
+    },
+    {
+      "name": "rows are English then Kiswahili (most sessions first), with no Other",
+      "ok": true,
+      "detail": [
+        "en",
+        "sw"
+      ]
+    },
+    {
+      "name": "en: steps 265 → 93 → 68 → 49 from 391 sessions",
+      "ok": true,
+      "detail": "English 391 sessions Product view 265 67.8% Added to cart 93 35.1% Checkout started 68 73.1% Order placed 49 72.1%"
+    },
+    {
+      "name": "sw: steps 140 → 44 → 22 → 14 from 200 sessions",
+      "ok": true,
+      "detail": "Kiswahili 200 sessions Product view 140 70% Added to cart 44 31.4% Checkout started 22 50% Weakest step Order placed 14"
+    },
+    {
+      "name": "the rows add up exactly to the funnel cards above",
+      "ok": true,
+      "detail": {
+        "cards": [
+          405,
+          137,
+          90,
+          63
+        ],
+        "rows": {
+          "en": [
+            265,
+            93,
+            68,
+            49
+          ],
+          "sw": [
+            140,
+            44,
+            22,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Kiswahili's checkout step is marked as the weakest step, and nothing else is",
+      "ok": true,
+      "detail": "Checkout started 22 50% Weakest step"
+    },
+    {
+      "name": "Kiswahili's order step (22 checkouts, under 30) shows the too-early circle and no percentage",
+      "ok": true,
+      "detail": "Order placed 14"
+    },
+    {
+      "name": "English's order step (68 checkouts) shows its percentage",
+      "ok": true,
+      "detail": "Order placed 49 72.1%"
+    },
+    {
+      "name": "the legend explains the circle and the weakest-step mark",
+      "ok": true,
+      "detail": "Too early to tell Weakest step: lower than all other sessions, by more than normal ups and downs."
+    },
+    {
+      "name": "exit pages follow the expected ranking",
+      "ok": true,
+      "detail": [
+        "/product",
+        "/",
+        "/shop",
+        "/checkout",
+        "/cart",
+        "/contact",
+        "/track-order"
+      ]
+    },
+    {
+      "name": "exit /product: 308, with a share",
+      "ok": true,
+      "detail": "Product pages 308 58.8%"
+    },
+    {
+      "name": "exit /: 125, with a share",
+      "ok": true,
+      "detail": "Home 125 23.9%"
+    },
+    {
+      "name": "exit /shop: 46, with a share",
+      "ok": true,
+      "detail": "Shop 46 8.8%"
+    },
+    {
+      "name": "exit /checkout: 32, with a share",
+      "ok": true,
+      "detail": "Checkout 32 6.1%"
+    },
+    {
+      "name": "exit /cart: 7, with a share",
+      "ok": true,
+      "detail": "Cart 7 1.3%"
+    },
+    {
+      "name": "exit /contact: 3, too early",
+      "ok": true,
+      "detail": "Contact 3 Too early to tell"
+    },
+    {
+      "name": "exit /track-order: 3, too early",
+      "ok": true,
+      "detail": "Track order 3 Too early to tell"
+    },
+    {
+      "name": "all sessions: 32 of 99 did not send, with a rate",
+      "ok": true,
+      "detail": "All sessions 32 Opened checkout with a cart · 99 Did not send · 32.3%"
+    },
+    {
+      "name": "Kiswahili's checkouts (under 30) are too early for a rate",
+      "ok": true,
+      "detail": "Kiswahili 8 Opened checkout with a cart · 22 Too early to tell"
+    },
+    {
+      "name": "the checkout detail names the split",
+      "ok": true,
+      "detail": "Split by: Language"
+    },
+    {
+      "name": "choosing Device writes ?split=device and keeps the page",
+      "ok": true
+    },
+    {
+      "name": "the heading reads by device",
+      "ok": true
+    },
+    {
+      "name": "mobile and desktop are their own rows; tablet (16 sessions) is under Other",
+      "ok": true,
+      "detail": [
+        "mobile",
+        "desktop",
+        "other"
+      ]
+    },
+    {
+      "name": "Other says what it includes and shows only too-early circles",
+      "ok": true,
+      "detail": "Other 16 sessions Includes Tablet Product view 10 Added to cart 2 Checkout started 1 Order placed 0"
+    },
+    {
+      "name": "device rows add up exactly to the funnel cards",
+      "ok": true,
+      "detail": [
+        [
+          332,
+          112,
+          70,
+          50
+        ],
+        [
+          63,
+          23,
+          19,
+          13
+        ],
+        [
+          10,
+          2,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "the checkout detail follows the split",
+      "ok": true,
+      "detail": [
+        "all",
+        "mobile",
+        "desktop",
+        "other"
+      ]
+    },
+    {
+      "name": "applying a filter keeps ?split=device",
+      "ok": true
+    },
+    {
+      "name": "with Device = Mobile only the mobile row remains",
+      "ok": true,
+      "detail": [
+        "mobile"
+      ]
+    },
+    {
+      "name": "Clear filters removes the filter but keeps the split",
+      "ok": true
+    },
+    {
+      "name": "an address with a split off the list falls back to language",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) panels read \"Purchase funnel\", \"Where visitors leave\" and \"Started checkout but did not send\"",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) the split heading reads \"Buying steps by language\"",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) \"Weakest step\" marks Kiswahili's checkout step",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) no sideways scrolling (0px)",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) every dropdown's longest option fits when chosen (8 dropdowns)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(en 390px) the split heading sits level with the Split by box (nullpx)",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) each count and its percentage or circle share a centre line (max 1.2px)",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) header columns line up with the step columns (max nullpx)",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) row names and numbers sit on one centre line (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) every too-early circle is level with its words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) the legend's marks sit level with the first line of their words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) nothing is cut off",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(en 390px) every row is shown, none behind an inner scroll (0px hidden)",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.6:1)",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) the open Split by list shows all 4 choices, on top and unclipped",
+      "ok": true,
+      "detail": [
+        {
+          "text": "Source",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Device",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Language",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Tagged link",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        }
+      ]
+    },
+    {
+      "name": "(en 1440px) panels read \"Purchase funnel\", \"Where visitors leave\" and \"Started checkout but did not send\"",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) the split heading reads \"Buying steps by language\"",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) \"Weakest step\" marks Kiswahili's checkout step",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) no sideways scrolling (-15px)",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) every dropdown's longest option fits when chosen (8 dropdowns)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(en 1440px) the split heading sits level with the Split by box (-0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) each count and its percentage or circle share a centre line (max 1.2px)",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) header columns line up with the step columns (max 0px)",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) row names and numbers sit on one centre line (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) every too-early circle is level with its words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) the legend's marks sit level with the first line of their words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) nothing is cut off",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(en 1440px) every row is shown, none behind an inner scroll (0px hidden)",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.6:1)",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) the open Split by list shows all 4 choices, on top and unclipped",
+      "ok": true,
+      "detail": [
+        {
+          "text": "Source",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Device",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Language",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Tagged link",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        }
+      ]
+    },
+    {
+      "name": "(en 2560px) panels read \"Purchase funnel\", \"Where visitors leave\" and \"Started checkout but did not send\"",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) the split heading reads \"Buying steps by language\"",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) \"Weakest step\" marks Kiswahili's checkout step",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) no sideways scrolling (-15px)",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) every dropdown's longest option fits when chosen (8 dropdowns)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(en 2560px) the split heading sits level with the Split by box (-0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) each count and its percentage or circle share a centre line (max 1.2px)",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) header columns line up with the step columns (max 0px)",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) row names and numbers sit on one centre line (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) every too-early circle is level with its words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) the legend's marks sit level with the first line of their words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) nothing is cut off",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(en 2560px) every row is shown, none behind an inner scroll (0px hidden)",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.6:1)",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) the open Split by list shows all 4 choices, on top and unclipped",
+      "ok": true,
+      "detail": [
+        {
+          "text": "Source",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Device",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Language",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Tagged link",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        }
+      ]
+    },
+    {
+      "name": "(sw 390px) panels read \"Hatua za ununuzi\", \"Mahali wageni wanapoondoka\" and \"Walianza malipo lakini hawakutuma agizo\"",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) the split heading reads \"Hatua za ununuzi kwa lugha\"",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) \"Hatua dhaifu zaidi\" marks Kiswahili's checkout step",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) no sideways scrolling (0px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) every dropdown's longest option fits when chosen (8 dropdowns)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(sw 390px) the split heading sits level with the Split by box (nullpx)",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) each count and its percentage or circle share a centre line (max 1.2px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) header columns line up with the step columns (max nullpx)",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) row names and numbers sit on one centre line (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) every too-early circle is level with its words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) the legend's marks sit level with the first line of their words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) nothing is cut off",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(sw 390px) every row is shown, none behind an inner scroll (0px hidden)",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.6:1)",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) the open Split by list shows all 4 choices, on top and unclipped",
+      "ok": true,
+      "detail": [
+        {
+          "text": "Chanzo",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Kifaa",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Lugha",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Kiungo maalum",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        }
+      ]
+    },
+    {
+      "name": "(sw 1440px) panels read \"Hatua za ununuzi\", \"Mahali wageni wanapoondoka\" and \"Walianza malipo lakini hawakutuma agizo\"",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) the split heading reads \"Hatua za ununuzi kwa lugha\"",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) \"Hatua dhaifu zaidi\" marks Kiswahili's checkout step",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) no sideways scrolling (-15px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) every dropdown's longest option fits when chosen (8 dropdowns)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(sw 1440px) the split heading sits level with the Split by box (-0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) each count and its percentage or circle share a centre line (max 1.2px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) header columns line up with the step columns (max 0px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) row names and numbers sit on one centre line (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) every too-early circle is level with its words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) the legend's marks sit level with the first line of their words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) nothing is cut off",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(sw 1440px) every row is shown, none behind an inner scroll (0px hidden)",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.6:1)",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) the open Split by list shows all 4 choices, on top and unclipped",
+      "ok": true,
+      "detail": [
+        {
+          "text": "Chanzo",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Kifaa",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Lugha",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Kiungo maalum",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        }
+      ]
+    },
+    {
+      "name": "(sw 2560px) panels read \"Hatua za ununuzi\", \"Mahali wageni wanapoondoka\" and \"Walianza malipo lakini hawakutuma agizo\"",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) the split heading reads \"Hatua za ununuzi kwa lugha\"",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) \"Hatua dhaifu zaidi\" marks Kiswahili's checkout step",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) no sideways scrolling (-15px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) every dropdown's longest option fits when chosen (8 dropdowns)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(sw 2560px) the split heading sits level with the Split by box (-0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) each count and its percentage or circle share a centre line (max 1.2px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) header columns line up with the step columns (max 0px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) row names and numbers sit on one centre line (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) every too-early circle is level with its words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) the legend's marks sit level with the first line of their words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) nothing is cut off",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(sw 2560px) every row is shown, none behind an inner scroll (0px hidden)",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.6:1)",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) the open Split by list shows all 4 choices, on top and unclipped",
+      "ok": true,
+      "detail": [
+        {
+          "text": "Chanzo",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Kifaa",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Lugha",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Kiungo maalum",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        }
+      ]
+    },
+    {
+      "name": "no uncaught page errors in any browser",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "expected": {
+    "sessions": 591,
+    "language": {
+      "named": [
+        [
+          "en",
+          {
+            "sessions": 391,
+            "steps": [
+              265,
+              93,
+              68,
+              49
+            ],
+            "reached": 77,
+            "abandoned": 24
+          }
+        ],
+        [
+          "sw",
+          {
+            "sessions": 200,
+            "steps": [
+              140,
+              44,
+              22,
+              14
+            ],
+            "reached": 22,
+            "abandoned": 8
+          }
+        ]
+      ],
+      "members": [],
+      "other": null,
+      "reached": 99,
+      "abandoned": 32,
+      "exits": [
+        [
+          "/product",
+          308
+        ],
+        [
+          "/",
+          125
+        ],
+        [
+          "/shop",
+          46
+        ],
+        [
+          "/checkout",
+          32
+        ],
+        [
+          "/cart",
+          7
+        ],
+        [
+          "/contact",
+          3
+        ],
+        [
+          "/track-order",
+          3
+        ]
+      ]
+    },
+    "device": {
+      "named": [
+        [
+          "mobile",
+          {
+            "sessions": 489,
+            "steps": [
+              332,
+              112,
+              70,
+              50
+            ],
+            "reached": 79,
+            "abandoned": 25
+          }
+        ],
+        [
+          "desktop",
+          {
+            "sessions": 86,
+            "steps": [
+              63,
+              23,
+              19,
+              13
+            ],
+            "reached": 19,
+            "abandoned": 6
+          }
+        ]
+      ],
+      "members": [
+        "tablet"
+      ],
+      "other": {
+        "sessions": 16,
+        "steps": [
+          10,
+          2,
+          1,
+          0
+        ],
+        "reached": 1,
+        "abandoned": 1
+      },
+      "reached": 99,
+      "abandoned": 32,
+      "exits": [
+        [
+          "/product",
+          308
+        ],
+        [
+          "/",
+          125
+        ],
+        [
+          "/shop",
+          46
+        ],
+        [
+          "/checkout",
+          32
+        ],
+        [
+          "/cart",
+          7
+        ],
+        [
+          "/contact",
+          3
+        ],
+        [
+          "/track-order",
+          3
+        ]
+      ]
+    }
+  },
+  "layout": [
+    {
+      "lang": "en",
+      "width": 390,
+      "overflowX": 0,
+      "selects": [
+        {
+          "name": "category",
+          "room": 264,
+          "widest": 92.8,
+          "fits": true
+        },
+        {
+          "name": "zone",
+          "room": 264,
+          "widest": 143.9,
+          "fits": true
+        },
+        {
+          "name": "source",
+          "room": 264,
+          "widest": 98.4,
+          "fits": true
+        },
+        {
+          "name": "device",
+          "room": 264,
+          "widest": 53.8,
+          "fits": true
+        },
+        {
+          "name": "campaign",
+          "room": 264,
+          "widest": 136.4,
+          "fits": true
+        },
+        {
+          "name": "share-place",
+          "room": 264,
+          "widest": 140.6,
+          "fits": true
+        },
+        {
+          "name": "share-page",
+          "room": 264,
+          "widest": 128.4,
+          "fits": true
+        },
+        {
+          "name": "split-by",
+          "room": 264,
+          "widest": 72.8,
+          "fits": true
+        }
+      ],
+      "headDy": null,
+      "cellDy": 1.2,
+      "columnDx": null,
+      "rowDy": 0.5,
+      "earlyDy": 0.4,
+      "legendDy": 0.4,
+      "cut": [],
+      "hiddenRows": 0,
+      "minFont": 12,
+      "minContrast": 5.6
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "overflowX": -15,
+      "selects": [
+        {
+          "name": "category",
+          "room": 281,
+          "widest": 92.8,
+          "fits": true
+        },
+        {
+          "name": "zone",
+          "room": 281,
+          "widest": 143.9,
+          "fits": true
+        },
+        {
+          "name": "source",
+          "room": 281,
+          "widest": 98.4,
+          "fits": true
+        },
+        {
+          "name": "device",
+          "room": 281,
+          "widest": 53.8,
+          "fits": true
+        },
+        {
+          "name": "campaign",
+          "room": 281,
+          "widest": 136.4,
+          "fits": true
+        },
+        {
+          "name": "share-place",
+          "room": 437,
+          "widest": 140.6,
+          "fits": true
+        },
+        {
+          "name": "share-page",
+          "room": 437,
+          "widest": 128.4,
+          "fits": true
+        },
+        {
+          "name": "split-by",
+          "room": 212,
+          "widest": 72.8,
+          "fits": true
+        }
+      ],
+      "headDy": -0.5,
+      "cellDy": 1.2,
+      "columnDx": 0,
+      "rowDy": 0.5,
+      "earlyDy": 0.4,
+      "legendDy": 0.4,
+      "cut": [],
+      "hiddenRows": 0,
+      "minFont": 12,
+      "minContrast": 5.6
+    },
+    {
+      "lang": "en",
+      "width": 2560,
+      "overflowX": -15,
+      "selects": [
+        {
+          "name": "category",
+          "room": 243,
+          "widest": 92.8,
+          "fits": true
+        },
+        {
+          "name": "zone",
+          "room": 243,
+          "widest": 143.9,
+          "fits": true
+        },
+        {
+          "name": "source",
+          "room": 243,
+          "widest": 98.4,
+          "fits": true
+        },
+        {
+          "name": "device",
+          "room": 243,
+          "widest": 53.8,
+          "fits": true
+        },
+        {
+          "name": "campaign",
+          "room": 243,
+          "widest": 136.4,
+          "fits": true
+        },
+        {
+          "name": "share-place",
+          "room": 690,
+          "widest": 140.6,
+          "fits": true
+        },
+        {
+          "name": "share-page",
+          "room": 690,
+          "widest": 128.4,
+          "fits": true
+        },
+        {
+          "name": "split-by",
+          "room": 212,
+          "widest": 72.8,
+          "fits": true
+        }
+      ],
+      "headDy": -0.5,
+      "cellDy": 1.2,
+      "columnDx": 0,
+      "rowDy": 0.5,
+      "earlyDy": 0.4,
+      "legendDy": 0.4,
+      "cut": [],
+      "hiddenRows": 0,
+      "minFont": 12,
+      "minContrast": 5.6
+    },
+    {
+      "lang": "sw",
+      "width": 390,
+      "overflowX": 0,
+      "selects": [
+        {
+          "name": "category",
+          "room": 264,
+          "widest": 112.5,
+          "fits": true
+        },
+        {
+          "name": "zone",
+          "room": 264,
+          "widest": 143.9,
+          "fits": true
+        },
+        {
+          "name": "source",
+          "room": 264,
+          "widest": 121.4,
+          "fits": true
+        },
+        {
+          "name": "device",
+          "room": 264,
+          "widest": 79,
+          "fits": true
+        },
+        {
+          "name": "campaign",
+          "room": 264,
+          "widest": 210.2,
+          "fits": true
+        },
+        {
+          "name": "share-place",
+          "room": 264,
+          "widest": 216.9,
+          "fits": true
+        },
+        {
+          "name": "share-page",
+          "room": 264,
+          "widest": 131.2,
+          "fits": true
+        },
+        {
+          "name": "split-by",
+          "room": 264,
+          "widest": 98.5,
+          "fits": true
+        }
+      ],
+      "headDy": null,
+      "cellDy": 1.2,
+      "columnDx": null,
+      "rowDy": 0.5,
+      "earlyDy": 0.4,
+      "legendDy": 0.4,
+      "cut": [],
+      "hiddenRows": 0,
+      "minFont": 12,
+      "minContrast": 5.6
+    },
+    {
+      "lang": "sw",
+      "width": 1440,
+      "overflowX": -15,
+      "selects": [
+        {
+          "name": "category",
+          "room": 281,
+          "widest": 112.5,
+          "fits": true
+        },
+        {
+          "name": "zone",
+          "room": 281,
+          "widest": 143.9,
+          "fits": true
+        },
+        {
+          "name": "source",
+          "room": 281,
+          "widest": 121.4,
+          "fits": true
+        },
+        {
+          "name": "device",
+          "room": 281,
+          "widest": 79,
+          "fits": true
+        },
+        {
+          "name": "campaign",
+          "room": 281,
+          "widest": 210.2,
+          "fits": true
+        },
+        {
+          "name": "share-place",
+          "room": 437,
+          "widest": 216.9,
+          "fits": true
+        },
+        {
+          "name": "share-page",
+          "room": 437,
+          "widest": 131.2,
+          "fits": true
+        },
+        {
+          "name": "split-by",
+          "room": 212,
+          "widest": 98.5,
+          "fits": true
+        }
+      ],
+      "headDy": -0.5,
+      "cellDy": 1.2,
+      "columnDx": 0,
+      "rowDy": 0.5,
+      "earlyDy": 0.4,
+      "legendDy": 0.4,
+      "cut": [],
+      "hiddenRows": 0,
+      "minFont": 12,
+      "minContrast": 5.6
+    },
+    {
+      "lang": "sw",
+      "width": 2560,
+      "overflowX": -15,
+      "selects": [
+        {
+          "name": "category",
+          "room": 243,
+          "widest": 112.5,
+          "fits": true
+        },
+        {
+          "name": "zone",
+          "room": 243,
+          "widest": 143.9,
+          "fits": true
+        },
+        {
+          "name": "source",
+          "room": 243,
+          "widest": 121.4,
+          "fits": true
+        },
+        {
+          "name": "device",
+          "room": 243,
+          "widest": 79,
+          "fits": true
+        },
+        {
+          "name": "campaign",
+          "room": 243,
+          "widest": 210.2,
+          "fits": true
+        },
+        {
+          "name": "share-place",
+          "room": 690,
+          "widest": 216.9,
+          "fits": true
+        },
+        {
+          "name": "share-page",
+          "room": 690,
+          "widest": 131.2,
+          "fits": true
+        },
+        {
+          "name": "split-by",
+          "room": 212,
+          "widest": 98.5,
+          "fits": true
+        }
+      ],
+      "headDy": -0.5,
+      "cellDy": 1.2,
+      "columnDx": 0,
+      "rowDy": 0.5,
+      "earlyDy": 0.4,
+      "legendDy": 0.4,
+      "cut": [],
+      "hiddenRows": 0,
+      "minFont": 12,
+      "minContrast": 5.6
+    }
+  ],
+  "dropdowns": [
+    {
+      "lang": "en",
+      "width": 390,
+      "choices": [
+        {
+          "text": "Source",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Device",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Language",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Tagged link",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "choices": [
+        {
+          "text": "Source",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Device",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Language",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Tagged link",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "width": 2560,
+      "choices": [
+        {
+          "text": "Source",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Device",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Language",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Tagged link",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        }
+      ]
+    },
+    {
+      "lang": "sw",
+      "width": 390,
+      "choices": [
+        {
+          "text": "Chanzo",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Kifaa",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Lugha",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Kiungo maalum",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        }
+      ]
+    },
+    {
+      "lang": "sw",
+      "width": 1440,
+      "choices": [
+        {
+          "text": "Chanzo",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Kifaa",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Lugha",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Kiungo maalum",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        }
+      ]
+    },
+    {
+      "lang": "sw",
+      "width": 2560,
+      "choices": [
+        {
+          "text": "Chanzo",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Kifaa",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Lugha",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        },
+        {
+          "text": "Kiungo maalum",
+          "inside": true,
+          "onTop": true,
+          "wordsFit": true
+        }
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "fixture": {
+    "visits": 591,
+    "events": 1318,
+    "orders": 67,
+    "product": "EP01-A02"
+  },
+  "cards": [
+    405,
+    137,
+    90,
+    63
+  ],
+  "passed": true,
+  "cleanedUp": true
+}

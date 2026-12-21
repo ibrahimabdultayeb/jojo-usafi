@@ -2330,6 +2330,19 @@ export type Database = {
         }
         Returns: Json
       }
+      jojo_analytics_funnel_by: {
+        Args: {
+          p_campaign?: string
+          p_category?: string
+          p_device?: string
+          p_dimension: string
+          p_from: string
+          p_source?: string
+          p_to: string
+          p_zone?: string
+        }
+        Returns: Json
+      }
       jojo_analytics_overview: {
         Args: {
           p_campaign?: string

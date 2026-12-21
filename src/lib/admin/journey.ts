@@ -9,6 +9,20 @@ export const journeyPath = "/admin/more/analytics/website-journey";
 export type Traffic = AnalyticsReports["jojo_analytics_overview"];
 export type Coverage = Pick<Traffic, "tracking_since" | "retained_from" | "refreshed_at" | "exclusions">;
 
+/**
+ * "Split by" on the buying steps (analytics plan F13, slice S15): the database's
+ * `p_dimension`. `locale` is the language the visit began in. Language is the default,
+ * as in the plan's W6 sketch; the address carries `?split=` only for another choice.
+ */
+export const FUNNEL_SPLITS = ["source", "device", "locale", "campaign"] as const;
+export type FunnelSplit = typeof FUNNEL_SPLITS[number];
+export const DEFAULT_SPLIT: FunnelSplit = "locale";
+export function parseSplit(params: OverviewParams): FunnelSplit {
+  return FUNNEL_SPLITS.find(s => s === params.split) ?? DEFAULT_SPLIT;
+}
+/** The page's state in its address: the filters, plus the split when it is not the default. */
+export type JourneyState = AnalyticsFilters & { split?: FunnelSplit };
+
 export function parseFilters(params: OverviewParams): AnalyticsFilters {
   const slug = (v: unknown) => typeof v === "string" && /^[a-z0-9-]{1,100}$/.test(v) ? v : undefined;
   return {
@@ -18,9 +32,11 @@ export function parseFilters(params: OverviewParams): AnalyticsFilters {
     campaign: CAMPAIGNS.find(c => c === params.campaign),
   };
 }
-export function journeyHref(range: OverviewRange, locale: string, filters: AnalyticsFilters = {}) {
+export function journeyHref(range: OverviewRange, locale: string, filters: JourneyState = {}) {
   const params = new URLSearchParams(overviewHref(range, locale).split("?")[1]);
-  for (const [key, value] of Object.entries(filters)) if (value) params.set(key, value);
+  for (const [key, value] of Object.entries(filters)) {
+    if (value && !(key === "split" && value === DEFAULT_SPLIT)) params.set(key, value);
+  }
   return journeyPath + "?" + params;
 }
 
