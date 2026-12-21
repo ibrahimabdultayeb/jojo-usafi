@@ -66,7 +66,18 @@ async function open(role, viewport) {
     await page.getByRole("option", { name: String(n), exact: true }).click();
   }
   const go = n => page.locator("[data-pager=top] button:visible").filter({ hasText: new RegExp("^" + n + "$") }).click();
-  return { browser, page, update, radio, size, go, traffic, finance };
+  /** Click the visible page number nearest the target until it is reached, one request per click. */
+  async function reach(target) {
+    let body;
+    for (;;) {
+      const current = Number(new URL(page.url()).searchParams.get("page"));
+      if (current === target) return body;
+      const numbers = (await page.locator("[data-pager=top] button:visible").allInnerTexts()).map(Number).filter(Boolean);
+      const next = numbers.sort((a, b) => Math.abs(a - target) - Math.abs(b - target))[0];
+      body = await update(() => go(next));
+    }
+  }
+  return { browser, page, update, radio, size, go, reach, traffic, finance };
 }
 
 async function details(page, name) {
@@ -161,7 +172,7 @@ async function matrix() {
 
 async function paging() {
   const s = await open("owner", { width: 1440, height: 1000 });
-  const { page, update, radio, size, go } = s;
+  const { page, update, radio, size, go, reach } = s;
   try {
     for (const [name, path] of Object.entries(paths)) {
       const board = name !== "activity";
@@ -175,8 +186,9 @@ async function paging() {
         const middle = Math.ceil(pages / 2);
         const visits = { first: 1 };
         if (middle > 1 && middle < pages) {
-          body = await update(() => go(middle));
+          body = await reach(middle);
           assert.equal(body.page, middle);
+          assert.equal(await page.locator(rowsOf[name]).count(), n);
           visits.middle = middle;
         }
         if (pages > 1) {
@@ -186,9 +198,12 @@ async function paging() {
           assert.equal(await page.locator("[data-pager=bottom]").count(), total - (pages - 1) * n > 10 ? 1 : (await page.locator("[data-pager=bottom]").count()));
           visits.last = pages;
         }
-        // Saved per list and device: a fresh visit without ?per uses it.
-        await update(() => page.goto(base + path + "?lang=en"));
-        assert(page.url().includes("per=" + n));
+        // A size chosen in the dropdown is saved per list and device: a fresh visit without ?per uses it.
+        if (n !== 10) {
+          await update(() => page.goto(base + path + "?lang=en"));
+          assert(page.url().includes("per=" + n), "size not remembered");
+          visits.remembered = n;
+        }
         proof.paging.push({ name, per: n, total, pages, ...visits });
         console.log(name, n, visits);
       }

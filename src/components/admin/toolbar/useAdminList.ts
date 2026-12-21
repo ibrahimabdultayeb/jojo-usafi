@@ -17,16 +17,23 @@ export function useListPosition(ready = true) {
     const key = () => "admin.list:" + location.pathname + location.search;
     const initial = key();
     let frame = 0;
+    // The results may still be growing when they mount (a bottom pager joining a short
+    // page animates the frame height), which clamps an early restore. Re-apply for a
+    // few frames until it holds; any scroll intent from the person stops it at once.
+    const intent = ["wheel", "touchstart", "keydown", "pointerdown"];
+    const halt = () => { cancelAnimationFrame(frame); intent.forEach(type => window.removeEventListener(type, halt)); };
     try {
       const top = Number(sessionStorage.getItem(initial));
       if (top > 0) {
+        let tries = 0;
         const restore = () => {
-          if (key() === initial) window.scrollTo({ top, behavior: "instant" });
-        };
-        frame = requestAnimationFrame(() => {
-          restore();
+          if (key() !== initial) return halt();
+          window.scrollTo({ top, behavior: "instant" });
+          if (Math.abs(window.scrollY - top) < 1 || ++tries > 45) return halt();
           frame = requestAnimationFrame(restore);
-        });
+        };
+        intent.forEach(type => window.addEventListener(type, halt, { passive: true }));
+        frame = requestAnimationFrame(restore);
       }
     } catch { /* Storage may be disabled. */ }
     function save() {
@@ -38,7 +45,7 @@ export function useListPosition(ready = true) {
     document.addEventListener("click", leaving, true);
     window.addEventListener("pagehide", save);
     return () => {
-      cancelAnimationFrame(frame);
+      halt();
       document.removeEventListener("click", leaving, true);
       window.removeEventListener("pagehide", save);
     };

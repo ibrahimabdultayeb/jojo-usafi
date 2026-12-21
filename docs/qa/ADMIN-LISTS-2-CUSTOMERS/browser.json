@@ -848,6 +848,231 @@
     {
       "role": "owner",
       "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=5",
+      "bytes": 1792,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=6",
+      "bytes": 1794,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=7",
+      "bytes": 1787,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=8",
+      "bytes": 1790,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=9",
+      "bytes": 1789,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=10",
+      "bytes": 1792,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=11",
+      "bytes": 1790,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=12",
+      "bytes": 1795,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=13",
+      "bytes": 1789,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=25",
+      "bytes": 1231,
+      "total": 248,
+      "rows": 8,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=5",
+      "bytes": 4380,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=10",
+      "bytes": 3412,
+      "total": 248,
+      "rows": 23,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=25&view=list&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=50&page=1",
+      "bytes": 8571,
+      "total": 248,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=50&page=3",
+      "bytes": 8692,
+      "total": 248,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=50&page=5",
+      "bytes": 7535,
+      "total": 248,
+      "rows": 48,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=50&view=list&page=1",
+      "bytes": 8571,
+      "total": 248,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=100&page=1",
+      "bytes": 17192,
+      "total": 248,
+      "rows": 100,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=100&page=2",
+      "bytes": 17314,
+      "total": 248,
+      "rows": 100,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=100&page=3",
+      "bytes": 7535,
+      "total": 248,
+      "rows": 48,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=100&view=list&page=1",
+      "bytes": 17192,
+      "total": 248,
+      "rows": 100,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=10&q=zzzz-no-such-record&page=1",
+      "bytes": 65,
+      "total": 0,
+      "rows": 0,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
       "query": "?lang=en&per=10&view=board&page=1",
       "bytes": 10754,
       "total": 185,
@@ -861,8 +1086,232 @@
     },
     {
       "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=board&page=2&column=due",
+      "bytes": 2780,
+      "total": 185,
+      "rows": 0,
+      "columns": {
+        "due": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=board&page=2&column=new",
+      "bytes": 2650,
+      "total": 185,
+      "rows": 0,
+      "columns": {
+        "new": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=board&page=2&column=quiet",
+      "bytes": 2782,
+      "total": 185,
+      "rows": 0,
+      "columns": {
+        "quiet": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=board&page=2&column=returning",
+      "bytes": 2766,
+      "total": 185,
+      "rows": 0,
+      "columns": {
+        "returning": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=3",
+      "bytes": 1753,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
       "path": "/admin/more/analytics/regular-customers/records",
       "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3861,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=list&page=5",
+      "bytes": 3849,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=list&page=6",
+      "bytes": 3871,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=list&page=7",
+      "bytes": 3855,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=list&page=14",
+      "bytes": 2152,
+      "total": 135,
+      "rows": 5,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 8938,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&page=3",
+      "bytes": 8950,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&page=6",
+      "bytes": 3832,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=25&view=list&page=1",
+      "bytes": 8938,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=50&page=1",
+      "bytes": 17415,
+      "total": 135,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=50&page=2",
+      "bytes": 17389,
+      "total": 135,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=50&page=3",
+      "bytes": 12273,
+      "total": 135,
+      "rows": 35,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=50&view=list&page=1",
+      "bytes": 17415,
+      "total": 135,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=100&page=1",
+      "bytes": 34334,
+      "total": 135,
+      "rows": 100,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=100&page=2",
+      "bytes": 12273,
+      "total": 135,
+      "rows": 35,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=100&view=list&page=1",
+      "bytes": 34334,
+      "total": 135,
+      "rows": 100,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 3861,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=10&q=zzzz-no-such-record&page=1",
+      "bytes": 466,
+      "total": 0,
+      "rows": 0,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=10&page=1",
       "bytes": 3861,
       "total": 135,
       "rows": 10,
@@ -880,6 +1329,46 @@
         "soon": 10,
         "later": 10
       }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=board&page=2&column=now",
+      "bytes": 3879,
+      "total": 135,
+      "rows": 0,
+      "columns": {
+        "now": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=board&page=2&column=later",
+      "bytes": 3881,
+      "total": 135,
+      "rows": 0,
+      "columns": {
+        "later": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3861,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=list&page=3",
+      "bytes": 3864,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
     },
     {
       "role": "owner",
@@ -892,53 +1381,1079 @@
     },
     {
       "role": "owner",
-      "path": "/admin/customers/records",
-      "query": "?lang=en&per=10&view=list&page=1",
-      "bytes": 1767,
-      "total": 248,
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=5",
+      "bytes": 2718,
+      "total": 1448,
       "rows": 10,
       "columns": {}
-    },
-    {
-      "role": "owner",
-      "path": "/admin/customers/records",
-      "query": "?lang=en&per=10&view=board&page=1",
-      "bytes": 10754,
-      "total": 185,
-      "rows": 0,
-      "columns": {
-        "due": 10,
-        "new": 10,
-        "quiet": 10,
-        "returning": 10
-      }
-    },
-    {
-      "role": "owner",
-      "path": "/admin/more/analytics/regular-customers/records",
-      "query": "?lang=en&per=10&view=list&page=1",
-      "bytes": 3861,
-      "total": 135,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "owner",
-      "path": "/admin/more/analytics/regular-customers/records",
-      "query": "?lang=en&per=10&view=board&page=1",
-      "bytes": 10699,
-      "total": 135,
-      "rows": 0,
-      "columns": {
-        "now": 10,
-        "soon": 10,
-        "later": 10
-      }
     },
     {
       "role": "owner",
       "path": "/admin/more/activity/records",
-      "query": "?lang=en&per=10&view=list&page=1",
+      "query": "?lang=en&per=10&view=list&page=6",
+      "bytes": 2500,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=7",
+      "bytes": 2499,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=8",
+      "bytes": 2500,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=9",
+      "bytes": 2531,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=10",
+      "bytes": 2521,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=11",
+      "bytes": 2557,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=12",
+      "bytes": 2543,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=13",
+      "bytes": 2513,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=14",
+      "bytes": 2562,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=15",
+      "bytes": 2571,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=16",
+      "bytes": 2513,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=17",
+      "bytes": 2511,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=18",
+      "bytes": 2500,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=19",
+      "bytes": 2548,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=20",
+      "bytes": 2497,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=21",
+      "bytes": 2547,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=22",
+      "bytes": 2517,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=23",
+      "bytes": 2546,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=24",
+      "bytes": 2499,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=25",
+      "bytes": 2507,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=26",
+      "bytes": 2540,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=27",
+      "bytes": 2517,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=28",
+      "bytes": 2503,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=29",
+      "bytes": 2513,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=30",
+      "bytes": 2500,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=31",
+      "bytes": 2503,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=32",
+      "bytes": 2502,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=33",
+      "bytes": 2505,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=34",
+      "bytes": 2507,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=35",
+      "bytes": 2499,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=36",
+      "bytes": 2503,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=37",
+      "bytes": 2505,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=38",
+      "bytes": 2499,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=39",
+      "bytes": 2511,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=40",
+      "bytes": 2503,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=41",
+      "bytes": 2503,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=42",
+      "bytes": 2508,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=43",
+      "bytes": 2507,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=44",
+      "bytes": 2506,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=45",
+      "bytes": 2506,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=46",
+      "bytes": 2499,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=47",
+      "bytes": 2499,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=48",
+      "bytes": 2501,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=49",
+      "bytes": 2503,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=50",
+      "bytes": 2500,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=51",
+      "bytes": 2503,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=52",
+      "bytes": 2499,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=53",
+      "bytes": 2505,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=54",
+      "bytes": 2504,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=55",
+      "bytes": 2505,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=56",
+      "bytes": 2495,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=57",
+      "bytes": 2506,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=58",
+      "bytes": 2504,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=59",
+      "bytes": 2505,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=60",
+      "bytes": 2496,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=61",
+      "bytes": 2502,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=62",
+      "bytes": 2502,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=63",
+      "bytes": 2504,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=64",
+      "bytes": 2505,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=65",
+      "bytes": 2503,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=66",
+      "bytes": 2503,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=67",
+      "bytes": 2504,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=68",
+      "bytes": 2503,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=69",
+      "bytes": 2501,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=70",
+      "bytes": 2499,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=71",
+      "bytes": 2502,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=72",
+      "bytes": 2505,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=73",
+      "bytes": 2503,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=145",
+      "bytes": 2036,
+      "total": 1448,
+      "rows": 8,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 7125,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=5",
+      "bytes": 6080,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=6",
+      "bytes": 6127,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=7",
+      "bytes": 6004,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=8",
+      "bytes": 6026,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=9",
+      "bytes": 6046,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=10",
+      "bytes": 6032,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=11",
+      "bytes": 6041,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=12",
+      "bytes": 5995,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=13",
+      "bytes": 5992,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=14",
+      "bytes": 5987,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=15",
+      "bytes": 5991,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=16",
+      "bytes": 5993,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=17",
+      "bytes": 5996,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=18",
+      "bytes": 5997,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=19",
+      "bytes": 5979,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=20",
+      "bytes": 5986,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=21",
+      "bytes": 5987,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=22",
+      "bytes": 5992,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=23",
+      "bytes": 5986,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=24",
+      "bytes": 5983,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=25",
+      "bytes": 5988,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=26",
+      "bytes": 5991,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=27",
+      "bytes": 5991,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=28",
+      "bytes": 5982,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=29",
+      "bytes": 5992,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=58",
+      "bytes": 5522,
+      "total": 1448,
+      "rows": 23,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=25&view=list&page=1",
+      "bytes": 7125,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=50&page=1",
+      "bytes": 13394,
+      "total": 1448,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=50&page=5",
+      "bytes": 11899,
+      "total": 1448,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=50&page=6",
+      "bytes": 11856,
+      "total": 1448,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=50&page=7",
+      "bytes": 11799,
+      "total": 1448,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=50&page=8",
+      "bytes": 11804,
+      "total": 1448,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=50&page=9",
+      "bytes": 11813,
+      "total": 1448,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=50&page=10",
+      "bytes": 11786,
+      "total": 1448,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=50&page=11",
+      "bytes": 11800,
+      "total": 1448,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=50&page=12",
+      "bytes": 11790,
+      "total": 1448,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=50&page=13",
+      "bytes": 11800,
+      "total": 1448,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=50&page=14",
+      "bytes": 11794,
+      "total": 1448,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=50&page=15",
+      "bytes": 11797,
+      "total": 1448,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=50&page=29",
+      "bytes": 11335,
+      "total": 1448,
+      "rows": 48,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=50&view=list&page=1",
+      "bytes": 13394,
+      "total": 1448,
+      "rows": 50,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=100&page=1",
+      "bytes": 25054,
+      "total": 1448,
+      "rows": 100,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=100&page=5",
+      "bytes": 23420,
+      "total": 1448,
+      "rows": 100,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=100&page=6",
+      "bytes": 23410,
+      "total": 1448,
+      "rows": 100,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=100&page=7",
+      "bytes": 23414,
+      "total": 1448,
+      "rows": 100,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=100&page=8",
+      "bytes": 23415,
+      "total": 1448,
+      "rows": 100,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=100&page=15",
+      "bytes": 11335,
+      "total": 1448,
+      "rows": 48,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=100&view=list&page=1",
+      "bytes": 25054,
+      "total": 1448,
+      "rows": 100,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=10&page=1",
       "bytes": 3077,
       "total": 1448,
       "rows": 10,
@@ -946,53 +2461,17 @@
     },
     {
       "role": "owner",
-      "path": "/admin/customers/records",
-      "query": "?lang=en&per=10&view=list&page=1",
-      "bytes": 1767,
-      "total": 248,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "owner",
-      "path": "/admin/customers/records",
-      "query": "?lang=en&per=10&view=board&page=1",
-      "bytes": 10754,
-      "total": 185,
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=10&q=zzzz-no-such-record&page=1",
+      "bytes": 176,
+      "total": 0,
       "rows": 0,
-      "columns": {
-        "due": 10,
-        "new": 10,
-        "quiet": 10,
-        "returning": 10
-      }
-    },
-    {
-      "role": "owner",
-      "path": "/admin/more/analytics/regular-customers/records",
-      "query": "?lang=en&per=10&view=list&page=1",
-      "bytes": 3861,
-      "total": 135,
-      "rows": 10,
       "columns": {}
-    },
-    {
-      "role": "owner",
-      "path": "/admin/more/analytics/regular-customers/records",
-      "query": "?lang=en&per=10&view=board&page=1",
-      "bytes": 10699,
-      "total": 135,
-      "rows": 0,
-      "columns": {
-        "now": 10,
-        "soon": 10,
-        "later": 10
-      }
     },
     {
       "role": "owner",
       "path": "/admin/more/activity/records",
-      "query": "?lang=en&per=10&view=list&page=1",
+      "query": "?lang=en&view=list&per=10&page=1",
       "bytes": 3077,
       "total": 1448,
       "rows": 10,
@@ -1000,17 +2479,17 @@
     },
     {
       "role": "owner",
-      "path": "/admin/customers/records",
-      "query": "?lang=sw&per=10&view=list&page=1",
-      "bytes": 1767,
-      "total": 248,
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=3",
+      "bytes": 2639,
+      "total": 1448,
       "rows": 10,
       "columns": {}
     },
     {
       "role": "owner",
       "path": "/admin/customers/records",
-      "query": "?lang=sw&per=10&view=board&page=1",
+      "query": "?lang=en&per=10&view=board&page=1",
       "bytes": 10754,
       "total": 185,
       "rows": 0,
@@ -1020,257 +2499,206 @@
         "quiet": 10,
         "returning": 10
       }
-    },
-    {
-      "role": "owner",
-      "path": "/admin/more/analytics/regular-customers/records",
-      "query": "?lang=sw&per=10&view=list&page=1",
-      "bytes": 3861,
-      "total": 135,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "owner",
-      "path": "/admin/more/analytics/regular-customers/records",
-      "query": "?lang=sw&per=10&view=board&page=1",
-      "bytes": 10699,
-      "total": 135,
-      "rows": 0,
-      "columns": {
-        "now": 10,
-        "soon": 10,
-        "later": 10
-      }
-    },
-    {
-      "role": "owner",
-      "path": "/admin/more/activity/records",
-      "query": "?lang=sw&per=10&view=list&page=1",
-      "bytes": 3144,
-      "total": 1448,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "owner",
-      "path": "/admin/customers/records",
-      "query": "?lang=sw&per=10&view=list&page=1",
-      "bytes": 1767,
-      "total": 248,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "owner",
-      "path": "/admin/customers/records",
-      "query": "?lang=sw&per=10&view=board&page=1",
-      "bytes": 10754,
-      "total": 185,
-      "rows": 0,
-      "columns": {
-        "due": 10,
-        "new": 10,
-        "quiet": 10,
-        "returning": 10
-      }
-    },
-    {
-      "role": "owner",
-      "path": "/admin/more/analytics/regular-customers/records",
-      "query": "?lang=sw&per=10&view=list&page=1",
-      "bytes": 3861,
-      "total": 135,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "owner",
-      "path": "/admin/more/analytics/regular-customers/records",
-      "query": "?lang=sw&per=10&view=board&page=1",
-      "bytes": 10699,
-      "total": 135,
-      "rows": 0,
-      "columns": {
-        "now": 10,
-        "soon": 10,
-        "later": 10
-      }
-    },
-    {
-      "role": "owner",
-      "path": "/admin/more/activity/records",
-      "query": "?lang=sw&per=10&view=list&page=1",
-      "bytes": 3144,
-      "total": 1448,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "owner",
-      "path": "/admin/customers/records",
-      "query": "?lang=sw&per=10&view=list&page=1",
-      "bytes": 1767,
-      "total": 248,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "owner",
-      "path": "/admin/customers/records",
-      "query": "?lang=sw&per=10&view=board&page=1",
-      "bytes": 10754,
-      "total": 185,
-      "rows": 0,
-      "columns": {
-        "due": 10,
-        "new": 10,
-        "quiet": 10,
-        "returning": 10
-      }
-    },
-    {
-      "role": "owner",
-      "path": "/admin/more/analytics/regular-customers/records",
-      "query": "?lang=sw&per=10&view=list&page=1",
-      "bytes": 3861,
-      "total": 135,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "owner",
-      "path": "/admin/more/analytics/regular-customers/records",
-      "query": "?lang=sw&per=10&view=board&page=1",
-      "bytes": 10699,
-      "total": 135,
-      "rows": 0,
-      "columns": {
-        "now": 10,
-        "soon": 10,
-        "later": 10
-      }
-    },
-    {
-      "role": "owner",
-      "path": "/admin/more/activity/records",
-      "query": "?lang=sw&per=10&view=list&page=1",
-      "bytes": 3144,
-      "total": 1448,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "order_staff",
-      "path": "/admin/customers/records",
-      "query": "?lang=en&per=10&view=list&page=1",
-      "bytes": 1621,
-      "total": 248,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "order_staff",
-      "path": "/admin/more/activity/records",
-      "query": "?lang=en&per=10&view=list&page=1",
-      "bytes": 2447,
-      "total": 1397,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "order_staff",
-      "path": "/admin/customers/records",
-      "query": "?lang=en&per=10&view=list&page=1",
-      "bytes": 1621,
-      "total": 248,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "order_staff",
-      "path": "/admin/more/activity/records",
-      "query": "?lang=en&per=10&view=list&page=1",
-      "bytes": 2447,
-      "total": 1397,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "order_staff",
-      "path": "/admin/customers/records",
-      "query": "?lang=en&per=10&view=list&page=1",
-      "bytes": 1621,
-      "total": 248,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "order_staff",
-      "path": "/admin/more/activity/records",
-      "query": "?lang=en&per=10&view=list&page=1",
-      "bytes": 2447,
-      "total": 1397,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "order_staff",
-      "path": "/admin/customers/records",
-      "query": "?lang=sw&per=10&view=list&page=1",
-      "bytes": 1621,
-      "total": 248,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "order_staff",
-      "path": "/admin/more/activity/records",
-      "query": "?lang=sw&per=10&view=list&page=1",
-      "bytes": 2502,
-      "total": 1397,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "order_staff",
-      "path": "/admin/customers/records",
-      "query": "?lang=sw&per=10&view=list&page=1",
-      "bytes": 1621,
-      "total": 248,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "order_staff",
-      "path": "/admin/more/activity/records",
-      "query": "?lang=sw&per=10&view=list&page=1",
-      "bytes": 2502,
-      "total": 1397,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "order_staff",
-      "path": "/admin/customers/records",
-      "query": "?lang=sw&per=10&view=list&page=1",
-      "bytes": 1621,
-      "total": 248,
-      "rows": 10,
-      "columns": {}
-    },
-    {
-      "role": "order_staff",
-      "path": "/admin/more/activity/records",
-      "query": "?lang=sw&per=10&view=list&page=1",
-      "bytes": 2502,
-      "total": 1397,
-      "rows": 10,
-      "columns": {}
     }
   ],
-  "paging": [],
-  "back": [],
+  "paging": [
+    {
+      "name": "customers",
+      "per": 10,
+      "total": 248,
+      "pages": 25,
+      "first": 1,
+      "middle": 13,
+      "last": 25
+    },
+    {
+      "name": "customers",
+      "per": 25,
+      "total": 248,
+      "pages": 10,
+      "first": 1,
+      "middle": 5,
+      "last": 10,
+      "remembered": 25
+    },
+    {
+      "name": "customers",
+      "per": 50,
+      "total": 248,
+      "pages": 5,
+      "first": 1,
+      "middle": 3,
+      "last": 5,
+      "remembered": 50
+    },
+    {
+      "name": "customers",
+      "per": 100,
+      "total": 248,
+      "pages": 3,
+      "first": 1,
+      "middle": 2,
+      "last": 3,
+      "remembered": 100
+    },
+    {
+      "name": "customers",
+      "showMore": "due",
+      "before": 10,
+      "after": 20,
+      "total": 50
+    },
+    {
+      "name": "customers",
+      "showMore": "new",
+      "before": 10,
+      "after": 20,
+      "total": 50
+    },
+    {
+      "name": "customers",
+      "showMore": "quiet",
+      "before": 10,
+      "after": 20,
+      "total": 32
+    },
+    {
+      "name": "customers",
+      "showMore": "returning",
+      "before": 10,
+      "after": 20,
+      "total": 53
+    },
+    {
+      "name": "regular",
+      "per": 10,
+      "total": 135,
+      "pages": 14,
+      "first": 1,
+      "middle": 7,
+      "last": 14
+    },
+    {
+      "name": "regular",
+      "per": 25,
+      "total": 135,
+      "pages": 6,
+      "first": 1,
+      "middle": 3,
+      "last": 6,
+      "remembered": 25
+    },
+    {
+      "name": "regular",
+      "per": 50,
+      "total": 135,
+      "pages": 3,
+      "first": 1,
+      "middle": 2,
+      "last": 3,
+      "remembered": 50
+    },
+    {
+      "name": "regular",
+      "per": 100,
+      "total": 135,
+      "pages": 2,
+      "first": 1,
+      "last": 2,
+      "remembered": 100
+    },
+    {
+      "name": "regular",
+      "showMore": "now",
+      "before": 10,
+      "after": 20,
+      "total": 82
+    },
+    {
+      "name": "regular",
+      "showMore": "later",
+      "before": 10,
+      "after": 20,
+      "total": 43
+    },
+    {
+      "name": "activity",
+      "per": 10,
+      "total": 1448,
+      "pages": 145,
+      "first": 1,
+      "middle": 73,
+      "last": 145
+    },
+    {
+      "name": "activity",
+      "per": 25,
+      "total": 1448,
+      "pages": 58,
+      "first": 1,
+      "middle": 29,
+      "last": 58,
+      "remembered": 25
+    },
+    {
+      "name": "activity",
+      "per": 50,
+      "total": 1448,
+      "pages": 29,
+      "first": 1,
+      "middle": 15,
+      "last": 29,
+      "remembered": 50
+    },
+    {
+      "name": "activity",
+      "per": 100,
+      "total": 1448,
+      "pages": 15,
+      "first": 1,
+      "middle": 8,
+      "last": 15,
+      "remembered": 100
+    },
+    {
+      "phone": "swipe to Due to reorder, reload keeps it in view",
+      "x": 28
+    }
+  ],
+  "back": [
+    {
+      "name": "customers",
+      "opened": "/admin/customers/b22fd14e-4666-423e-b570-4d59507ba240",
+      "browserBack": {
+        "page": 3,
+        "scrollBefore": 120,
+        "scrollAfter": 120,
+        "sameRows": true
+      },
+      "backLink": "returns to page 3 with the same rows"
+    },
+    {
+      "name": "regular",
+      "opened": "/admin/customers/53a1e3bf-3d56-47e4-8add-23c2644a68a7",
+      "browserBack": {
+        "page": 3,
+        "scrollBefore": 957,
+        "scrollAfter": 957,
+        "sameRows": true
+      },
+      "backLink": "returns to page 3 with the same rows"
+    },
+    {
+      "name": "activity",
+      "opened": "/admin/orders/8b01e2fc-71fb-4208-8081-c5fcefcfad4d",
+      "browserBack": {
+        "page": 3,
+        "scrollBefore": 0,
+        "scrollAfter": 0,
+        "sameRows": true
+      }
+    }
+  ],
   "frames": [],
   "roles": [
     {
