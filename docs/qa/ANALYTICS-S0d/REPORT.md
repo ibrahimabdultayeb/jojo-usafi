@@ -297,7 +297,32 @@ The old-rule column was measured by running the previous `search.ts` straight fr
 history; the new-rule column is asserted by the unit tests.
 
 ## 7. Checks run
-_(writing…)_
+
+Branch started from the latest main (`setup/granular-workspace-2026-12-09`, a clean fast-forward,
+no conflicts).
+
+| Check | Result |
+|---|---|
+| `npm run test` (unit tests) | **151 files, 1,660 tests passed**, including 96 new search tests, the tracker tests and the events-route tests |
+| `npm run typecheck` | Passed |
+| `npm run i18n:check` | Passed: 2,457 keys, English and Kiswahili in sync |
+| `npm run lint` | 0 errors; the same 12 older warnings as before, none in these files |
+| `npm run search-words:check` | Current: 520 reviewed words, 46 from the catalogue, 21 never kept |
+| `npm run build` | Passed: the word list was rebuilt first by `prebuild`, all 227 pages generated, shared browser code unchanged at 103 kB (the rule runs on the server only) |
+| Local database | Read-only queries only (`default_transaction_read_only=on`). Nothing written |
+
+No migration, no live database, no push, no deployment.
 
 ## 8. Open points for the Owner
-_(writing…)_
+
+1. **Native-speaker review** of the list (the plan's dependency for S0d). Please look first at the
+   ⚠ words in section 3, then add the everyday words and spellings shoppers really type, and
+   delete brands that are not sold in Tanzania. Edit
+   [`search-words.txt`](../../../src/lib/analytics/search-words.txt) directly; a developer runs
+   `npm run search-words:build` and the tests.
+2. **Given names.** Decide whether *ariel*, *jasmine*, *rose*, *krystal* and *simba* stay (brand
+   or scent words) or are blocked with `!`. Add any common name to the never-kept list.
+3. **Old rows stay as they are.** Searches stored before this release keep their old label or
+   `null`; nothing is rewritten. Comparisons across the release date should say so.
+4. **Next slice, S17** (Search misses trend, "Ideas to stock") can start. Its review check
+   still applies: the unlabelled share must always be shown next to the list.
