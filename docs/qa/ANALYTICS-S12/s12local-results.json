@@ -2,7 +2,7 @@
   {
     "id": "s12local-owner-en-390",
     "url": "/admin/more/analytics/progress?lang=en",
-    "loadMs": 1130,
+    "loadMs": 1261,
     "errors": [],
     "title": "Progress",
     "week": "Week of 14 Dec14 – 20 Dec 2026",
@@ -176,7 +176,7 @@
   {
     "id": "s12local-owner-en-2560",
     "url": "/admin/more/analytics/progress?lang=en",
-    "loadMs": 1216,
+    "loadMs": 1205,
     "errors": [],
     "title": "Progress",
     "week": "Week of 14 Dec14 – 20 Dec 2026",
@@ -263,7 +263,7 @@
   {
     "id": "s12local-owner-sw-390",
     "url": "/admin/more/analytics/progress?lang=sw",
-    "loadMs": 1074,
+    "loadMs": 1136,
     "errors": [],
     "title": "Maendeleo",
     "week": "Wiki inayoanza 14 Des14 – 20 Des 2026",
@@ -350,7 +350,7 @@
   {
     "id": "s12local-owner-sw-1440",
     "url": "/admin/more/analytics/progress?lang=sw",
-    "loadMs": 1271,
+    "loadMs": 1207,
     "errors": [],
     "title": "Maendeleo",
     "week": "Wiki inayoanza 14 Des14 – 20 Des 2026",
@@ -437,7 +437,7 @@
   {
     "id": "s12local-owner-sw-2560",
     "url": "/admin/more/analytics/progress?lang=sw",
-    "loadMs": 1258,
+    "loadMs": 1229,
     "errors": [],
     "title": "Maendeleo",
     "week": "Wiki inayoanza 14 Des14 – 20 Des 2026",
@@ -524,7 +524,7 @@
   {
     "id": "s12local-staff-en-390",
     "url": "/admin/more/analytics/progress?lang=en",
-    "loadMs": 1073,
+    "loadMs": 1056,
     "errors": [],
     "title": "Progress",
     "week": "Week of 14 Dec14 – 20 Dec 2026",
@@ -599,7 +599,7 @@
   {
     "id": "s12local-staff-en-1440",
     "url": "/admin/more/analytics/progress?lang=en",
-    "loadMs": 1183,
+    "loadMs": 1165,
     "errors": [],
     "title": "Progress",
     "week": "Week of 14 Dec14 – 20 Dec 2026",
@@ -674,7 +674,7 @@
   {
     "id": "s12local-staff-en-2560",
     "url": "/admin/more/analytics/progress?lang=en",
-    "loadMs": 1129,
+    "loadMs": 1147,
     "errors": [],
     "title": "Progress",
     "week": "Week of 14 Dec14 – 20 Dec 2026",
@@ -749,7 +749,7 @@
   {
     "id": "s12local-staff-sw-390",
     "url": "/admin/more/analytics/progress?lang=sw",
-    "loadMs": 1041,
+    "loadMs": 1068,
     "errors": [],
     "title": "Maendeleo",
     "week": "Wiki inayoanza 14 Des14 – 20 Des 2026",
@@ -824,7 +824,7 @@
   {
     "id": "s12local-staff-sw-1440",
     "url": "/admin/more/analytics/progress?lang=sw",
-    "loadMs": 1149,
+    "loadMs": 1146,
     "errors": [],
     "title": "Maendeleo",
     "week": "Wiki inayoanza 14 Des14 – 20 Des 2026",
@@ -899,7 +899,7 @@
   {
     "id": "s12local-staff-sw-2560",
     "url": "/admin/more/analytics/progress?lang=sw",
-    "loadMs": 1162,
+    "loadMs": 1127,
     "errors": [],
     "title": "Maendeleo",
     "week": "Wiki inayoanza 14 Des14 – 20 Des 2026",
