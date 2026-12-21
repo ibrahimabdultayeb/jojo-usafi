@@ -66,7 +66,7 @@
   animation:gs-open var(--gs-pop) var(--gs-ease) both;
 }
 .glide-select__menu[data-state=closing] { animation:gs-close var(--gs-out) var(--gs-ease) both; pointer-events:none; }
-.glide-select__list { position:relative; overflow-y:auto; overscroll-behavior:contain; min-height:0; scrollbar-width:thin; scrollbar-color:var(--gs-muted) transparent; }
+.glide-select__list { position:relative; overflow-y:auto; overscroll-behavior:contain; min-height:0; }
 .glide-select__pill {
   position:absolute;
   inset:0 0 auto;
