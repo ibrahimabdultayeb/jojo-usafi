@@ -84,7 +84,7 @@ Every progress number is judged by one library, [src/lib/admin/progress](../../s
 | Partial | Tracking or trading started mid-period, the period is still running, the 13-month retention boundary falls inside it, or website test windows add up to **more than 3 hours** (3 hours or less only adds a footnote) | Yes, marked partial | No |
 | Not tracked | Before tracking began, not started yet, or wholly inside a test window | No (gap) | No |
 | Not trading yet | Before the Owner's trading start date (`trading_since`), or no date yet | No (gap) | No |
-| Before clean counting | A website period starting before `web_counts_from`, or that setting is not set yet | Yes, greyed | No |
+| Before clean counting | Progress treats a period before `web_counts_from`, or with no clean date yet, as untracked | No (gap) | No |
 | Expired | Website period wholly before the 13-month retention boundary | No | No |
 | Possible gap | A covered website day with zero visits while storefront orders arrived, or zero visits when the typical same weekday has 20 or more, until the Lead confirms it | Yes, with a note | No |
 
@@ -109,3 +109,28 @@ The 3-hour test-window limit applies to days as well as weeks.
 **Wording.** Reasons and notes are whole-sentence templates in `adminProgress` in both dictionaries, with singular and plural forms where the noun needs them (`tooFewOrdersOne` / `tooFewOrdersMany`). Values arrive raw: the screen formats numbers in the metric's unit (rates as 0–1 fractions), dates, durations in minutes, and translates the holiday name.
 
 **Kiswahili: pending native review.** All `adminProgress` Kiswahili (verdicts, states, reasons, notes, holiday names) is a proposal from the analytics plan's Part 8 glossary. It must be reviewed by the native reviewer (the same reviewer as CONTENT-08) before the Progress page ships.
+
+## Progress data
+
+The [weekly and daily reader](../../src/lib/admin/progress.ts) returns consecutive Dar es Salaam periods, oldest first, including the current unfinished period. The defaults are 13 weeks and 35 days. Maximum requests are 104 weeks and 730 days. A failed request or inconsistent history returns `null`. The reader passes each metric's coverage and sample to the S1 verdict library. A completed period with a known zero can be a baseline. A missing period cannot.
+
+**Start dates.** Only the Owner can edit `trading_since` in the shop. An empty date uses the local date of the first paid, completed non-demo order. Without either, trading measures are unavailable. The Lead sets `web_counts_from` after clean counting is verified. Until set, website measures are unavailable. Progress starts website observation at the later of that date and the first accepted event, subject to retention. A period spanning that start is partial. Fully excluded periods return null. Overlapping windows count once, and their reasons stay private. Paid sales remain independent of website tracking.
+
+**Demo activity.** All Progress measures exclude demo orders, including their placement links, cost lines, delivery attempts and issue reports. A flag records whether the database contains any demo orders. The separate Website Journey reports retain their existing rules.
+
+| Progress measure | How to read it |
+| --- | --- |
+| Orders placed and cancellation rate | Count placements that have not been cancelled. Divide cancellations in the placement cohort by all placements in that cohort. |
+| Completed orders and product sales | Use paid completions by completion time. Sales are merchandise subtotals less discounts. Divide by completions and round to whole TZS for average order value. |
+| Revenue collected | Sum payments by payment time, including delivery and excluding cancellations. The sample is the number of payments. |
+| Gross profit | Use the dashboard's whole-shilling allocation of discounts across lines. Subtract captured costs from discounted sales of lines with known costs. Show profit only when those lines cover at least 80% of discounted sales. Missing costs never become zero costs. |
+| Visits and conversion | Count distinct sessions with an eligible event. Divide sessions with a placement by visits. A session spanning several days counts once in a week. |
+| Add to cart and checkout completion | Among sessions viewing a product, count those also adding an item. Among sessions reaching checkout, count those also placing an order. Each ratio counts each eligible session once per period. |
+| Search misses | Divide searches returning zero results by all searches. |
+| Buyers | Count the first paid completion for each phone across its non-demo history as a new buyer. Returning share is the fraction of completions that are subsequent orders. No phone leaves the function. |
+| Service times | Median minutes from placement to confirmation for orders placed Monday through Saturday from 08:00 up to 18:00, the plan's provisional hours. Delivery time uses placement to paid completion by completion date. Four-week medians use individual orders. |
+| First-time delivery | Group each order by its first recorded dispatch. Count completed orders without a failed attempt over all dispatched orders. A retry does not create a new first dispatch. |
+| Issues per 100 completions | Divide reports filed in the period by paid completions and multiply by 100 for display. Several issues may concern one order. |
+| Stock-out days | Rank the top 20 products by units sold in the trailing 28 days at each period end. Count each product once per local day with a recorded interval of zero or negative available stock at the main location. Sum these product-days. |
+
+Only the Owner and Manager receive the money group, including cost coverage. A rate with no denominator, a median with no timed orders and an average with no completions have no value. The reader checks full days for potential gaps using eligible storefront orders and prior covered same weekdays in the requested history. It withholds verdicts on affected periods.

@@ -382,9 +382,12 @@ for (const expected of [
   "grant execute on function public.jojo_resolve_sheet_conflict(uuid, text, jsonb) to authenticated;",
 ]) if (!atomicSql.includes(expected)) fail("ADM-02", "missing pending contract: " + expected);
 const atomicTypes = readFileSync(join(ROOT, "src/lib/supabase/database.types.ts"), "utf8");
-if (!/jojo_resolve_sheet_conflict: \{\s*Args: \{ p_conflict_id: string; p_choice: string; p_expected_value: Json \}\s*Returns: Json/.test(atomicTypes))
-  fail("ADM-02", "authored RPC type does not match pending migration");
-notes.push("ADM-02 atomic RPC checked as PENDING; regenerate database types after applying");
+// CLI output sorts argument names and may wrap them across multiple lines.
+const atomicSignature = atomicTypes.match(/jojo_resolve_sheet_conflict:\s*\{\s*Args:\s*\{([^}]*)\}\s*Returns:\s*Json\s*\}/);
+const atomicArgs = atomicSignature?.[1].split(/[;\n]/).map(arg => arg.trim()).filter(Boolean).sort();
+if (atomicArgs?.join(",") !== "p_choice: string,p_conflict_id: string,p_expected_value: Json")
+  fail("ADM-02", "RPC type does not match pending migration");
+notes.push("ADM-02 atomic RPC signature checked against migration");
 
 /* ------------------------------------------------------------------ report */
 
