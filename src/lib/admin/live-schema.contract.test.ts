@@ -43,6 +43,15 @@ for (const name of ["jojo_save_website_draft", "jojo_discard_website_draft", "jo
   const roles = websiteSql.split("grant  execute on function public." + name + "(")[1].split(";")[0].split(" to ")[1];
   snapshot.functions.push({ name, args: signature, authenticated_can_run: roles.includes("authenticated"), service_can_run: false });
 }
+// The keyed stock overload is pending rollout. Keep the historical three-argument
+// contract intact and check the editor against the migration it will require.
+const receiptSql = fs.readFileSync("supabase/migrations/20261221100100_stock_receipt_attempts.sql", "utf8");
+snapshot.functions.unshift({
+  name: "jojo_add_stock",
+  args: receiptSql.split("create function public.jojo_add_stock(")[1].split(")")[0],
+  authenticated_can_run: receiptSql.includes("grant execute on function public.jojo_add_stock(uuid, integer, text, uuid) to authenticated;"),
+  service_can_run: false,
+});
 const dispatchSql = fs.readFileSync("supabase/migrations/20261221100000_admin_delivery_and_audit.sql", "utf8");
 snapshot.functions.push({
   name: "jojo_dispatch_order",
