@@ -1,0 +1,1353 @@
+[
+  {
+    "id": "customers-en-2560-expanded-normal-pending",
+    "frames": 598,
+    "lit": 548,
+    "first": 269,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "pending": {
+      "checked": 2285372,
+      "count": 0
+    },
+    "stream": {
+      "checked": 2285372,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 28,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "customers-en-390-expanded-normal-pending",
+    "frames": 579,
+    "lit": 521,
+    "first": 268,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "pending": {
+      "checked": 255195,
+      "count": 0
+    },
+    "stream": {
+      "checked": 255195,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 23,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "customers-en-768-expanded-normal-pending",
+    "frames": 684,
+    "lit": 630,
+    "first": 268,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "pending": {
+      "checked": 658737,
+      "count": 0
+    },
+    "stream": {
+      "checked": 658737,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 17,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "customers-en-1440-expanded-normal-pending",
+    "frames": 789,
+    "lit": 713,
+    "first": 256,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "pending": {
+      "checked": 945112,
+      "count": 0
+    },
+    "stream": {
+      "checked": 945112,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 27,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "orders-en-768-expanded-reduced-direct",
+    "frames": 330,
+    "lit": 275,
+    "first": 250,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "stream": {
+      "checked": 658737,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 38,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "orders-en-390-expanded-reduced-direct",
+    "frames": 311,
+    "lit": 241,
+    "first": 239,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "stream": {
+      "checked": 255195,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 32,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "orders-en-1440-expanded-reduced-direct",
+    "frames": 521,
+    "lit": 462,
+    "first": 251,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "stream": {
+      "checked": 945112,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 32,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "orders-en-2560-expanded-reduced-direct",
+    "frames": 569,
+    "lit": 519,
+    "first": 243,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "stream": {
+      "checked": 2285372,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 28,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "reports-en-2560-expanded-normal-pending",
+    "frames": 286,
+    "lit": 237,
+    "first": 343,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "pending": {
+      "checked": 2285372,
+      "count": 0
+    },
+    "stream": {
+      "checked": 2285372,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0
+  },
+  {
+    "id": "reports-en-1440-expanded-normal-pending",
+    "frames": 285,
+    "lit": 239,
+    "first": 343,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "pending": {
+      "checked": 945112,
+      "count": 0
+    },
+    "stream": {
+      "checked": 945112,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0
+  },
+  {
+    "id": "reports-en-390-expanded-normal-pending",
+    "frames": 281,
+    "lit": 232,
+    "first": 286,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "pending": {
+      "checked": 255195,
+      "count": 0
+    },
+    "stream": {
+      "checked": 255195,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0
+  },
+  {
+    "id": "reports-en-768-expanded-normal-pending",
+    "frames": 285,
+    "lit": 237,
+    "first": 298,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "pending": {
+      "checked": 658737,
+      "count": 0
+    },
+    "stream": {
+      "checked": 658737,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0
+  },
+  {
+    "id": "customers-en-768-collapsed-normal-pending",
+    "frames": 630,
+    "lit": 556,
+    "first": 262,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "pending": {
+      "checked": 658737,
+      "count": 0
+    },
+    "stream": {
+      "checked": 658737,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 17,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "customers-en-2560-collapsed-normal-pending",
+    "frames": 636,
+    "lit": 558,
+    "first": 265,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "pending": {
+      "checked": 2491820,
+      "count": 0
+    },
+    "stream": {
+      "checked": 2491820,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 20,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "customers-en-390-collapsed-normal-pending",
+    "frames": 691,
+    "lit": 632,
+    "first": 265,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "pending": {
+      "checked": 255195,
+      "count": 0
+    },
+    "stream": {
+      "checked": 255195,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 18,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "customers-en-1440-collapsed-normal-pending",
+    "frames": 795,
+    "lit": 712,
+    "first": 333,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "pending": {
+      "checked": 1114840,
+      "count": 0
+    },
+    "stream": {
+      "checked": 1114840,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 23,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "orders-en-390-collapsed-reduced-direct",
+    "frames": 302,
+    "lit": 236,
+    "first": 256,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "stream": {
+      "checked": 255195,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 35,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "orders-en-768-collapsed-reduced-direct",
+    "frames": 303,
+    "lit": 237,
+    "first": 256,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "stream": {
+      "checked": 658737,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 34,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "orders-en-2560-collapsed-reduced-direct",
+    "frames": 424,
+    "lit": 367,
+    "first": 246,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "stream": {
+      "checked": 2491820,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 36,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "orders-en-1440-collapsed-reduced-direct",
+    "frames": 516,
+    "lit": 458,
+    "first": 246,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "stream": {
+      "checked": 1114840,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 36,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "reports-en-2560-collapsed-reduced-pending",
+    "frames": 289,
+    "lit": 229,
+    "first": 287,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "pending": {
+      "checked": 2491820,
+      "count": 0
+    },
+    "stream": {
+      "checked": 2491820,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0
+  },
+  {
+    "id": "reports-en-1440-collapsed-reduced-pending",
+    "frames": 289,
+    "lit": 229,
+    "first": 286,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "pending": {
+      "checked": 1114840,
+      "count": 0
+    },
+    "stream": {
+      "checked": 1114840,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0
+  },
+  {
+    "id": "reports-en-390-collapsed-reduced-pending",
+    "frames": 287,
+    "lit": 230,
+    "first": 273,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "pending": {
+      "checked": 255195,
+      "count": 0
+    },
+    "stream": {
+      "checked": 255195,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0
+  },
+  {
+    "id": "reports-en-768-collapsed-reduced-pending",
+    "frames": 284,
+    "lit": 227,
+    "first": 266,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Opening page"
+    ],
+    "pending": {
+      "checked": 658737,
+      "count": 0
+    },
+    "stream": {
+      "checked": 658737,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0
+  },
+  {
+    "id": "customers-sw-768-expanded-normal-pending",
+    "frames": 597,
+    "lit": 546,
+    "first": 264,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "pending": {
+      "checked": 658737,
+      "count": 0
+    },
+    "stream": {
+      "checked": 658737,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 23,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "customers-sw-390-expanded-normal-pending",
+    "frames": 576,
+    "lit": 516,
+    "first": 262,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "pending": {
+      "checked": 255195,
+      "count": 0
+    },
+    "stream": {
+      "checked": 255195,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 23,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "customers-sw-1440-expanded-normal-pending",
+    "frames": 682,
+    "lit": 623,
+    "first": 268,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "pending": {
+      "checked": 945112,
+      "count": 0
+    },
+    "stream": {
+      "checked": 945112,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 20,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "customers-sw-2560-expanded-normal-pending",
+    "frames": 755,
+    "lit": 700,
+    "first": 265,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "pending": {
+      "checked": 2285372,
+      "count": 0
+    },
+    "stream": {
+      "checked": 2285372,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 21,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "orders-sw-768-expanded-reduced-direct",
+    "frames": 361,
+    "lit": 290,
+    "first": 248,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "stream": {
+      "checked": 658737,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 38,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "orders-sw-390-expanded-reduced-direct",
+    "frames": 363,
+    "lit": 291,
+    "first": 255,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "stream": {
+      "checked": 255195,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 37,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "orders-sw-1440-expanded-reduced-direct",
+    "frames": 461,
+    "lit": 397,
+    "first": 248,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "stream": {
+      "checked": 945112,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 24,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "orders-sw-2560-expanded-reduced-direct",
+    "frames": 464,
+    "lit": 387,
+    "first": 251,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "stream": {
+      "checked": 2285372,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 27,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "reports-sw-1440-expanded-normal-pending",
+    "frames": 288,
+    "lit": 233,
+    "first": 321,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "pending": {
+      "checked": 945112,
+      "count": 0
+    },
+    "stream": {
+      "checked": 945112,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0
+  },
+  {
+    "id": "reports-sw-2560-expanded-normal-pending",
+    "frames": 288,
+    "lit": 235,
+    "first": 316,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "pending": {
+      "checked": 2285372,
+      "count": 0
+    },
+    "stream": {
+      "checked": 2285372,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0
+  },
+  {
+    "id": "reports-sw-390-expanded-normal-pending",
+    "frames": 285,
+    "lit": 230,
+    "first": 277,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "pending": {
+      "checked": 255195,
+      "count": 0
+    },
+    "stream": {
+      "checked": 255195,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0
+  },
+  {
+    "id": "reports-sw-768-expanded-normal-pending",
+    "frames": 291,
+    "lit": 241,
+    "first": 288,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "pending": {
+      "checked": 658737,
+      "count": 0
+    },
+    "stream": {
+      "checked": 658737,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0
+  },
+  {
+    "id": "customers-sw-390-collapsed-normal-pending",
+    "frames": 579,
+    "lit": 518,
+    "first": 271,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "pending": {
+      "checked": 255195,
+      "count": 0
+    },
+    "stream": {
+      "checked": 255195,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 20,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "customers-sw-1440-collapsed-normal-pending",
+    "frames": 625,
+    "lit": 548,
+    "first": 266,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "pending": {
+      "checked": 1114840,
+      "count": 0
+    },
+    "stream": {
+      "checked": 1114840,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 20,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "customers-sw-768-collapsed-normal-pending",
+    "frames": 680,
+    "lit": 625,
+    "first": 270,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "pending": {
+      "checked": 658737,
+      "count": 0
+    },
+    "stream": {
+      "checked": 658737,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 16,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "customers-sw-2560-collapsed-normal-pending",
+    "frames": 784,
+    "lit": 706,
+    "first": 263,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "pending": {
+      "checked": 2491820,
+      "count": 0
+    },
+    "stream": {
+      "checked": 2491820,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 20,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "orders-sw-390-collapsed-reduced-direct",
+    "frames": 238,
+    "lit": 182,
+    "first": 240,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "stream": {
+      "checked": 255195,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 54,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "orders-sw-768-collapsed-reduced-direct",
+    "frames": 331,
+    "lit": 270,
+    "first": 242,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "stream": {
+      "checked": 658737,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 27,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "orders-sw-2560-collapsed-reduced-direct",
+    "frames": 411,
+    "lit": 339,
+    "first": 249,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "stream": {
+      "checked": 2491820,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 30,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "orders-sw-1440-collapsed-reduced-direct",
+    "frames": 535,
+    "lit": 477,
+    "first": 241,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "stream": {
+      "checked": 1114840,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0,
+    "returnMs": 24,
+    "returnLit": 0,
+    "returnDrift": 0
+  },
+  {
+    "id": "reports-sw-2560-collapsed-reduced-pending",
+    "frames": 290,
+    "lit": 231,
+    "first": 274,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "pending": {
+      "checked": 2491820,
+      "count": 0
+    },
+    "stream": {
+      "checked": 2491820,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0
+  },
+  {
+    "id": "reports-sw-1440-collapsed-reduced-pending",
+    "frames": 287,
+    "lit": 227,
+    "first": 297,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "pending": {
+      "checked": 1114840,
+      "count": 0
+    },
+    "stream": {
+      "checked": 1114840,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0
+  },
+  {
+    "id": "reports-sw-768-collapsed-reduced-pending",
+    "frames": 287,
+    "lit": 230,
+    "first": 284,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "pending": {
+      "checked": 658737,
+      "count": 0
+    },
+    "stream": {
+      "checked": 658737,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0
+  },
+  {
+    "id": "reports-sw-390-collapsed-reduced-pending",
+    "frames": 286,
+    "lit": 225,
+    "first": 291,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "pending": {
+      "checked": 255195,
+      "count": 0
+    },
+    "stream": {
+      "checked": 255195,
+      "count": 0
+    },
+    "recovery": 0,
+    "overlap": 0
+  },
+  {
+    "id": "timeout-sw-390-collapsed-reduced-pending",
+    "frames": 1026,
+    "lit": 714,
+    "first": 245,
+    "loaders": 1,
+    "snapshots": 0,
+    "drift": 0,
+    "centre": 0,
+    "hits": 0,
+    "scroll": 0,
+    "gaps": 0,
+    "leaks": 0,
+    "labels": [
+      "Inafungua ukurasa"
+    ],
+    "pending": {
+      "checked": 255195,
+      "count": 0
+    },
+    "recovery": 249,
+    "overlap": 0
+  }
+]
