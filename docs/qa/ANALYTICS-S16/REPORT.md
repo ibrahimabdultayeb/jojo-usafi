@@ -4,7 +4,7 @@
 
 | Commit | What |
 | --- | --- |
-| `5f34edb3` | [Migration](../../../supabase/migrations/20261222121600_product_opportunities.sql) `20261222121600_product_opportunities.sql` |
+| `5f34edb3` | [Migration](../../../supabase/migrations/20261222150000_product_opportunities.sql) `20261222150000_product_opportunities.sql` (first committed as `20261222121600`; renumbered before release, see [Renumbered](#renumbered-before-release)) |
 | `f9756ee7` | [Database types](../../../src/lib/supabase/database.types.ts) regenerated from the local database (12 added lines: the new report only) |
 | `c07e1ad1` | [Reader](../../../src/lib/admin/analytics.ts), [the three rules](../../../src/lib/admin/product-opportunities.ts), [unit tests](../../../src/lib/admin/product-opportunities.test.ts) |
 | `ed7cbecb` | [Local database tests](../../../tests/db/29-product-opportunities.test.ts) |
@@ -59,7 +59,7 @@ These are tested at every edge, in unit tests and again on the database:
 
 ## Database change
 
-The [migration](../../../supabase/migrations/20261222121600_product_opportunities.sql) is **additive and read-only**. It changes no table, event or existing report, and the Products rankings are untouched. The plan allows either extending `jojo_analytics_products` or adding a function, so I extended the report as a new function. Its timestamp comes after the latest live migration, S15's `20261222110000`.
+The [migration](../../../supabase/migrations/20261222150000_product_opportunities.sql) is **additive and read-only**. It changes no table, event or existing report, and the Products rankings are untouched. The plan allows either extending `jojo_analytics_products` or adding a function, so I extended the report as a new function. Its timestamp, `20261222150000`, comes after the latest live migration, `20261222130000_progress_goals`, so the live release script accepts it.
 
 - **`public.jojo_analytics_product_opportunities(p_from, p_to, …usual filters)`**, staff only like every analytics report (`web_context`). Per product it returns:
   - **viewed:** sessions that viewed the product;
@@ -82,7 +82,7 @@ The [migration](../../../supabase/migrations/20261222121600_product_opportunitie
 
 | Gate | Result |
 | --- | --- |
-| Fresh reset, every migration in order | **41 of 41** applied in filename order, `20260909090000` → `20261222121600`, including both other workers' merged migrations |
+| Fresh reset, every migration in order | **41 of 41** applied in filename order when first built. After the renumber, **44 of 44** applied in filename order, `20260909090000` → `20261222153000`, with S16 as `20261222150000` (see [Renumbered](#renumbered-before-release)) |
 | Types from the **local** database | `supabase gen types typescript --local --schema public`: only the new report was added. It re-checked as matching after the rollback rehearsal. |
 | `npm run typecheck` | Passed |
 | `npm run lint` | 0 errors. The 12 warnings are in older files, as in S14 and S15. |
@@ -246,3 +246,15 @@ The original S16 check ([check.mjs](check.mjs)) was updated for the new behaviou
 | Kiswahili | [Top products](polish-sw-1440-rankings.jpg) · [Opportunities](polish-sw-1440-opportunities.jpg) | [Top products](polish-sw-390-rankings.jpg) · [Opportunities](polish-sw-390-opportunities.jpg) |
 
 **Gates:** typecheck passed. i18n check passed (2,379 keys, English and Kiswahili in sync). Unit tests: **1,545 passed** in 148 files, 2 of them new for the address. The build passed (227 static pages). Lint: 0 errors, and the same 12 old warnings.
+
+## Renumbered before release
+
+The live release script refuses an unapplied migration older than the latest live one, and `20261222130000_progress_goals` is live. So I renamed S16's migration from `20261222121600` to **`20261222150000_product_opportunities.sql`** with `git mv`. The content is unchanged; it only creates read-only functions. I updated [rollback-check.mjs](rollback-check.mjs) and this report. A search for `20261222121600` (outside `node_modules`) now finds only the history notes above.
+
+**Proof, on the throwaway local stack:**
+- **Fresh reset:** **all 44 migrations applied in filename order**, `20260909090000` → `20261222153000`. S16 sits between `20261222140000_delivery_performance` and `20261222153000_order_speed`, and the old version is not recorded.
+- **Local database suite:** **401 passed**, 4 skipped (the usual ones), including all 6 S16 tests. The S16 tests use the suite's Owner login, which an earlier file creates, so they run as part of the full suite.
+- **Rollback check:** **8 of 8**, re-applying from the new filename.
+- **Code:** typecheck passed. Unit tests: **1,566 passed**. Schema check passed (44 migrations).
+
+**Heads-up:** `20261222153000_order_speed` is also on main and sorts after S16. If it goes live first, S16 would again be "older than the latest live" and need another renumber. Releasing S16 before or with it avoids that.

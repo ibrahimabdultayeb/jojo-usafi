@@ -18,7 +18,7 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(base)) throw new Error("BLOCKED: local a
 if (!/^http:\/\/127\.0\.0\.1:63321\/?$/.test(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "")) throw new Error("BLOCKED: throwaway jojo-s15 stack only");
 const DB = "supabase_db_jojo-s15";
 const JOURNEY = base + "/admin/more/analytics/website-journey?range=today";
-const MIGRATION = join(here, "../../../supabase/migrations/20261222121600_product_opportunities.sql");
+const MIGRATION = join(here, "../../../supabase/migrations/20261222150000_product_opportunities.sql");
 const sql = query => execFileSync("docker", ["exec", "-i", DB, "psql", "-X", "-At", "-v", "ON_ERROR_STOP=1", "-U", "postgres", "-d", "postgres"],
   { input: query, encoding: "utf8" }).trim();
 const results = { checks: [], pageErrors: [] };
