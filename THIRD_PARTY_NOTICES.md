@@ -6,7 +6,7 @@ Sources:
 - https://reactbits.dev/animations/logo-loop
 - https://reactbits.dev/micro/branched-menu
 - https://reactbits.dev/micro/warm-tooltip (WarmTooltip-TS-TW, archived in docs/reference/reactbits/). Adapted group timing, portal placement and keyboard activation for the staff sidebar.
-- https://reactbits.dev/c/micro/glide-select
+- https://reactbits.dev/micro/glide-select (GlideSelect-TS-CSS, https://reactbits.dev/r/GlideSelect-TS-CSS.json)
 - https://reactbits.dev/c/micro/rubber-segment
 - https://reactbits.dev/c/components/animated-list
 - https://reactbits.dev/backgrounds/pattern-waves
