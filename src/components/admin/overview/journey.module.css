@@ -125,6 +125,51 @@
 .copy p { margin: 0; font-size: 13px; font-weight: 600; color: var(--admin-bad); }
 .form[aria-busy=true] .actions > button { opacity: .65; cursor: progress; }
 
+/* S16: the Products panel's two views and Opportunities. No font-family and no weight above
+   600 in this block: text inherits the admin font, so a calmer family later carries through. */
+.tabs { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+/* Both views share one grid cell: switching crossfades without changing the panel's height. */
+.panes { display: grid; min-width: 0; }
+.pane { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  transition: opacity var(--admin-dur-base) var(--admin-ease-out), visibility 0s linear 0s; }
+.pane[data-active=false] { opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity var(--admin-dur-base) var(--admin-ease-out), visibility 0s linear var(--admin-dur-base); }
+@media (prefers-reduced-motion: reduce) {
+  .pane { transition: opacity var(--admin-dur-quick) linear, visibility 0s linear 0s; }
+  .pane[data-active=false] { transition: opacity var(--admin-dur-quick) linear, visibility 0s linear var(--admin-dur-quick); }
+}
+.panel .pane > p { margin: 0; }
+.panel .pane > p.none { color: var(--admin-secondary); }
+/* One grid for the header and every row: the product, then five figures in columns. */
+.oppHead, .opps > li { display: grid; grid-template-columns: minmax(0, 2.4fr) repeat(5, minmax(60px, 1fr)); gap: 12px; }
+.oppHead { align-items: end; padding: 0 13px; font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--admin-secondary); }
+.oppHead > span:not(:first-child) { text-align: right; }
+.panel ol.opps { display: flex; flex-direction: column; gap: 8px; max-height: none; overflow: visible; margin: 0; padding: 0; }
+.opps > li { align-items: start; padding: 12px; border: 1px solid var(--admin-line); border-radius: 12px; background: var(--admin-surface); }
+.oppName { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+/* The name's line is as tall as a figure's, so names and numbers share a centre line. */
+.oppName > a, .oppName > span:first-child { color: var(--admin-ink); font-size: 15px; font-weight: 600; line-height: 22px; overflow-wrap: anywhere; }
+.oppName > a { text-decoration: underline; text-decoration-color: var(--admin-line); text-underline-offset: 3px; }
+.oppName > a:hover { color: var(--admin-blue); text-decoration-color: currentColor; }
+.flags { display: flex; flex-wrap: wrap; gap: 6px; max-width: 100%; }
+.oppName small { font-size: 13px; line-height: 1.4; color: var(--admin-muted); font-variant-numeric: tabular-nums; }
+.oppFigure { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; min-width: 0; }
+.oppFigure b { color: var(--admin-ink); font-size: 17px; font-weight: 600; line-height: 22px; font-variant-numeric: tabular-nums; }
+/* The figure's name stays for screen readers; on a wide screen the header row shows it. */
+.figureName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.how { font-size: 13px; line-height: 1.5; color: var(--admin-muted); }
+.how summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--admin-blue); font-weight: 600; cursor: pointer; }
+.how ul { display: flex; flex-direction: column; gap: 6px; max-width: 92ch; margin: 0; padding-left: 18px; list-style: disc; }
+@container overview (max-width: 740px) {
+  .oppHead { display: none; }
+  /* A card per product: name and flags across the top, then the figures three to a row. */
+  .opps > li { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; }
+  .oppName { grid-column: 1 / -1; }
+  .oppFigure { align-items: flex-start; }
+  .figureName { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
+    font-size: 12px; line-height: 1.35; font-weight: 600; color: var(--admin-secondary); }
+}
+
 /* S15: buying steps split by one dimension, where visitors leave, abandoned checkouts. */
 .splitBar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px;
   margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--admin-line); }
