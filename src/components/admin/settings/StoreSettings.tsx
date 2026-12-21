@@ -16,6 +16,7 @@ import { parseReservationMinutes } from "@/lib/admin/reservation-input";
 import { saveBusinessAction, saveSocialLinks } from "@/lib/admin/owner-actions";
 import type { BusinessSettings, ReservationSettings } from "@/lib/admin/settings";
 import { LogoUploader } from "./LogoUploader";
+import { DeviceCounting } from "./DeviceCounting";
 import {
   businessArguments, changedFields, fieldForMessage, findProblems, leaveDestination, rebase, savePlan,
   shouldWarn, socialArguments, valuesFrom, type FieldKey, type Problem,
@@ -36,7 +37,7 @@ import styles from "./StoreSettings.module.css";
  */
 
 const TOTAL_NEEDED = 6; // launchGaps() can report six things.
-const SECTION = { contact: "settings-contact", holding: "settings-holding", social: "settings-social" } as const;
+const SECTION = { contact: "settings-contact", holding: "settings-holding", social: "settings-social", device: "settings-device" } as const;
 const LOGO_ID = "settings-logo";
 const fieldId = (key: FieldKey) => `settings-${key}`;
 /** launchGaps() keeps English records; each points at what fills it. */
@@ -232,6 +233,8 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
     { id: SECTION.contact, label: t.contactTitle, tab: t.tabContact, needed: gaps.filter(gap => CONTACT_GAPS.includes(gap)).length as number | null },
     { id: SECTION.holding, label: t.holdNav, tab: t.tabHolding, needed: gaps.includes("How long an unconfirmed order holds stock") ? 1 : 0 as number | null },
     ...(editable.socials ? [{ id: SECTION.social, label: t.socialNav, tab: t.tabSocial, needed: null as number | null }] : []),
+    // Every role: it is this browser's own choice, saved at once and outside the Save bar.
+    { id: SECTION.device, label: t.deviceNav, tab: t.tabDevice, needed: null as number | null },
   ];
   const sectionKey = sections.map(section => section.id).join("|");
   const [active, setActive] = useState<string>(SECTION.contact);
@@ -398,6 +401,8 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
               </div>
             </div>
           </section>}
+
+          <DeviceCounting id={SECTION.device} />
 
           {(dirty || saving) && <div className={styles.saveBar} role="region" aria-label={t.saveBar} data-failed={failure ? "" : undefined}>
             <span className={styles.dot} aria-hidden="true" />

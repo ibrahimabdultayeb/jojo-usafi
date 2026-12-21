@@ -1,3 +1,6 @@
+import { isAutomatedBrowser } from "./automation";
+import { isStaffDevice } from "./staff-device";
+
 export type Device = "mobile" | "tablet" | "desktop";
 export type Source = "direct" | "search" | "social" | "referral" | "campaign";
 export type Signal =
@@ -33,6 +36,16 @@ export function optedOut(nav: Hints) {
   return nav.doNotTrack === "1" || nav.doNotTrack === "yes" || nav.globalPrivacyControl || nav.connection?.saveData;
 }
 
+/** Nothing is stored or sent for privacy signals, automated browsers or staff devices. */
+export function excluded(nav: Hints) {
+  return !!optedOut(nav) || isAutomatedBrowser(nav) || isStaffDevice();
+}
+
+/** Checkout counts only with something to buy: the checkout page's own "not empty" rule. */
+export function countsAsCheckout(path: string, items: number) {
+  return /^\/(sw\/)?checkout$/.test(path) && items > 0;
+}
+
 const storageKey = "jojo.tab.v1";
 
 export function createTracker() {
@@ -47,7 +60,7 @@ export function createTracker() {
     const events = queue;
     queue = [];
     try {
-      if (!events.length || optedOut(navigator as Hints)) return;
+      if (!events.length || excluded(navigator as Hints)) return;
       // keepalive also works on pagehide and allows omitting cookies and Referer.
       void fetch("/api/events", {
         method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer",
@@ -58,7 +71,7 @@ export function createTracker() {
 
   function track(signal: Signal) {
     try {
-      if (typeof window === "undefined" || optedOut(navigator as Hints)) return;
+      if (typeof window === "undefined" || excluded(navigator as Hints)) return;
       const locale = /^\/sw(\/|$)/.test(location.pathname) ? "sw" : "en";
       const route = location.pathname.replace(/^\/sw(?=\/|$)/, "") || "/";
       const path = route.startsWith("/product/") ? "/product" : route;
