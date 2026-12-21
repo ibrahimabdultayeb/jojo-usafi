@@ -1623,6 +1623,8 @@ export const en = {
       history: "Order history",
       noOrders: "No orders yet.",
       lanes: { new: "New", returning: "Returning", due: "Due to reorder", quiet: "Gone quiet" },
+      completedOne: "{count} paid order",
+      completedMany: "{count} paid orders",
       outside: "{n} customers without a paid, completed order are only in List.",
       outsideOne: "1 customer without a paid, completed order is only in List.",
       showList: "Show List",

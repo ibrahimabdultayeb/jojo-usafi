@@ -1634,6 +1634,8 @@ export const sw: Dictionary = {
       history: "Historia ya maagizo",
       noOrders: "Bado hakuna maagizo.",
       lanes: { new: "Wapya", returning: "Wanaorudi", due: "Wanatarajiwa kununua tena", quiet: "Wamekaa kimya" },
+      completedOne: "Agizo {count} lililolipwa",
+      completedMany: "Maagizo {count} yaliyolipwa",
       outside: "Wateja {n} wasio na agizo lililolipwa na kukamilika wako kwenye Orodha tu.",
       outsideOne: "Mteja 1 asiye na agizo lililolipwa na kukamilika yuko kwenye Orodha tu.",
       showList: "Onyesha Orodha",

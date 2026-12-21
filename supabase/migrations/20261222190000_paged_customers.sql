@@ -9,6 +9,7 @@
 --   due        S8 "due today" or "overdue"
 --   quiet      still no order at twice S8's due point (a second missed reorder)
 -- Customers with no paid, completed order are not on the Board; "outside" counts them.
+-- Board cards show S8's basis (paid, completed orders); List rows keep the old counts.
 begin;
 create function public.jojo_customer_page(
   p_q text default '', p_groups text[] default '{}', p_sort text default 'newest',
@@ -44,7 +45,7 @@ begin
       coalesce(sum(o.total_tzs) filter (where o.state = 'completed'),0) as spend
     from public.orders o where o.customer_id is not null group by o.customer_id
   ), paid as materialized (
-    select o.customer_phone_e164 as phone, count(*) as n
+    select o.customer_phone_e164 as phone, count(*) as n, max(o.completed_at) as last
     from public.orders o
     where board and o.state = 'completed' and o.payment_status = 'paid'
       and o.channel <> 'demo' and o.completed_at < statement_timestamp()
@@ -58,7 +59,7 @@ begin
     select c.id, c.full_name as name, coalesce(c.phone_display, c.phone_e164) as phone,
       c.last_ordered_at as last, coalesce(k.orders,0) as orders, coalesce(k.spend,0) as spend,
       c.full_name like 'DEMO · %' and c.phone_e164 ~ '^\+2557000000[0-9]{2}$' as demo,
-      g.status, g.due_date,
+      g.status, g.due_date, p.n as paid_orders, p.last as paid_last,
       case when not board then null
         when g.status in ('due','overdue') and g.since >= 2 * g.due_after then 'quiet'
         when g.status in ('due','overdue') then 'due'
@@ -97,7 +98,9 @@ begin
     select v.lane, v.pos, jsonb_build_object('id',v.id,'name',v.name,'phone',v.phone,
       'orders',v.orders,'lastOrder',v.last,'demo',v.demo)
       || case when finance then jsonb_build_object('spendTzs',v.spend) else '{}'::jsonb end
-      || case when board then jsonb_build_object('status',v.status,'dueDate',v.due_date) else '{}'::jsonb end
+      -- Board cards speak S8's language: paid, completed orders and the last completion.
+      || case when board then jsonb_build_object('status',v.status,'dueDate',v.due_date,
+        'paidOrders',v.paid_orders,'paidLast',v.paid_last) else '{}'::jsonb end
       as card
     from visible v
   )

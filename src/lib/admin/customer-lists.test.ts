@@ -55,7 +55,8 @@ describe("Customers endpoint", () => {
     expect((await get(customerRecords, "column=due")).status).toBe(400);
     expect((await get(customerRecords, "view=board&column=nope")).status).toBe(400);
     rpc.mockResolvedValue({ data: { total: 30, page: 2, rows: [], all: 99, outside: 3,
-      columns: { due: { total: 30, rows: Array(5).fill({ ...person, spendTzs: 1, status: "overdue", dueDate: "2026-12-01" }) } } }, error: null });
+      columns: { due: { total: 30, rows: Array(5).fill({ ...person, spendTzs: 1, status: "overdue", dueDate: "2026-12-01",
+        paidOrders: 3, paidLast: "2026-11-21T09:00:00+00:00" }) } } }, error: null });
     const response = await get(customerRecords, "view=board&column=due&page=2&per=25");
     expect(rpc).toHaveBeenLastCalledWith("jojo_customer_page", expect.objectContaining({ p_view: "board", p_column: "due", p_page: 2 }));
     expect(response.status).toBe(200);

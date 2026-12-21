@@ -76,7 +76,8 @@ export function CustomersBrowser({ finance }: { finance: boolean }) {
               <strong>{c.name}{c.demo && <DemoChip/>}</strong>
               <bdi className={styles.phone}>{c.phone}</bdi>
               {badge && <span className={styles.badge} data-tone={badge.tone}>{badge.text}</span>}
-              <span className={styles.facts}>{facts(c)}</span>
+              <span className={styles.facts}>{fill(c.paidOrders === 1 ? t.completedOne : t.completedMany, { count: c.paidOrders ?? 0 })
+                + " · " + t.last + " " + whenWords(c.paidLast, locale).toLowerCase()}</span>
               {c.spendTzs !== undefined && <span className={styles.money}>{formatTsh(c.spendTzs)} <small>{t.spent}</small></span>}
             </Link>;
           }}

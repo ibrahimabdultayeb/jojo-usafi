@@ -17,12 +17,15 @@ const shapes = (finance: boolean, board: boolean) => {
   const base = finance ? card.extend({ spendTzs: count }) : card;
   return (board ? base.extend({
     status: z.enum(["due", "overdue", "later", "unknown"]).nullable(), dueDate: z.iso.date().nullable(),
+    paidOrders: z.int().positive(), paidLast: z.iso.datetime({ offset: true }),
   }) : base).strict();
 };
 const summary = z.object({ all: count, outside: count });
 
 export type CustomerCard = z.infer<typeof card> & {
   spendTzs?: number; status?: "due" | "overdue" | "later" | "unknown" | null; dueDate?: string | null;
+  /** Board only: S8's paid, completed orders and the last completion. */
+  paidOrders?: number; paidLast?: string;
 };
 export type CustomersPage = PageResult<CustomerCard> & z.infer<typeof summary>;
 

@@ -173,9 +173,16 @@ describe("Customers: jojo_customer_page", () => {
       expect(first.outside).toBe(63);
       expect(rows.map(r => r.id), id).toEqual(expected[id]);
       for (const r of rows) {
-        const c = regular.get(all.find(x => x.id === r.id)!.e164);
+        const person = all.find(x => x.id === r.id)!;
+        const c = regular.get(person.e164);
         expect(r.status ?? null).toBe(c?.status ?? null);
         expect(typeof r.spendTzs).toBe("number");
+        // Cards show S8's basis: paid, completed orders and the day of the last one.
+        expect(r.paidOrders).toBe(person.paid);
+        if (c) {
+          expect(r.paidOrders).toBe(c.orders);
+          expect(new Date(r.paidLast as string).toLocaleDateString("en-CA", { timeZone: "Africa/Dar_es_Salaam" })).toBe(c.lastOrder);
+        }
       }
       totals[id] = rows.length;
     }
