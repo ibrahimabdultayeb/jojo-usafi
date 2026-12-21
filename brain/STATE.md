@@ -305,6 +305,99 @@ Next image optimisation serves ~20 KB WebP from the 600 KB originals. Script: tm
   delivery zones (fees are estimates), add real contacts/Instagram, change staff passwords, decide the analytics privacy
   notice. Label-claims DB reload (CONTENT-12) was interrupted — rerun only with Owner approval.
 
+## Admin redesign rollout, live in waves — 20 December 2026
+
+- The owner asked for the redesign to go LIVE and wants to come back to the final version in production. Lead deploys each
+  verified wave with the Decisions.md process (5 checks → normal push → Vercel production deployment of that commit → READY → smoke).
+- Wave 1 LIVE: `dpl_Evg8btYwNYa6nYNPGeSjpXJyKCkX`, commit `15bf208` (109 commits after the previous live `46ce82b`).
+  Ships: new sidebar, full Kiswahili admin, kit, redesigned Orders list, Products and Store Settings, Rubber Segment filters.
+  Checks: typecheck, eslint src (0 errors), i18n 1,736 keys, 1,128 tests, build. No migrations (none since `20261221100000`, already
+  live). Smoke: / /sw /shop /track-order 200; admin routes 307 to sign-in; no runtime errors.
+- Wave 2 LIVE: `dpl_FQvLhAQjGCHaqbC1BKrWztQ2kw62`, commit `ac1cb40`: theme B · Navy rail across the admin and sign-in,
+  Hugeicons AdminIcon set (2 new MIT dependencies), Segment filters. Checks: typecheck, eslint (0 errors), i18n 1,736,
+  1,132 tests, build. Smoke 200/307 as expected; no runtime errors; live sign-in visually checked.
+- Wave 3 LIVE: `dpl_2rMrsktokcbUCHU5w1wqgJhrynMq`, commit `f282901`: Products and Store Settings get Segment pills and
+  Hugeicons (distinct Archive/Unarchive). Same 5 checks (1,132 tests, build); smoke OK.
+- Wave 4 LIVE (21 Dec, owner's standing go-live approval): `dpl_9uxFFGK8MJbB6JhDg1RR5F9HqPbf`, commit `8cd1db5` (65 commits after
+  `f282901`). Ships: redesigned single-order page, combined polish (44px targets, filters), list alignment + React Bits animated
+  lists + TZS everywhere, chart kit (not yet on the Overview), functional-audit fix H1 (stock-receipt retry can't double-count),
+  analytics S0a (staff devices + automated browsers not counted; empty-cart checkout no longer counted), S0b (test windows
+  excluded), S1 verdict library, S2 Progress data. Checks: typecheck, eslint src (0 errors), i18n 1,871 keys, tests, build.
+  Live migrations applied with `scripts/release/live-migrations.ps1` and recorded: `20261221100100`, `20261221153950`,
+  `20261221153951`. Set live `progress_settings.web_counts_from = 2026-12-28` (Monday after S0a went live; undo = set null);
+  `trading_since` left null (first non-demo paid completed order). Smoke: / /sw /shop /track-order 200, admin 307, no runtime errors.
+- Wave 5 LIVE (21 Dec): `dpl_7q5gXE4AqTy5KxD6giCHZ1aGtJAy`, commit `308ad54`. Ships the rebuilt Overview: "Right now" queue
+  cards (real wait times, TZS), "At a glance" KPIs with gap-safe mini lines whose points sit on bar centres, paired daily bars
+  (this vs previous period) with a shared day cursor, pipeline/seller/stock meters, shared animated rows. Also the S0a browser-check
+  report. Checks: typecheck, eslint src (0 errors), i18n 1,894 keys, tests, build (227 pages). No new migrations. Smoke 200/307, no runtime errors.
+- Wave 6 LIVE (21 Dec): `dpl_2CoKDtDsKD6edChmnZgyJGunmTJ1`, commit `3cf146b`. Ships analytics S3, Progress page v1 at
+  /admin/more/analytics/progress (weekly scorecard, week strip, 13-week lines; "Too early" until 11 Jan 2027; no money rows for
+  order staff; linked from Reports, Website Journey and More). SW verdict wording is a DRAFT pending native review (list in
+  docs/qa/ANALYTICS-S3/REPORT.md). Checks: typecheck, eslint src (0 errors), i18n 1,954 keys, tests, build. No new migrations.
+  Smoke 200/307, no runtime errors.
+- Wave 7 LIVE (21 Dec): `dpl_Lod2TQnpHFzs2t3sSP6E2318N634`, commit `6f2e60a`. Ships analytics S0c, tagged-link capture:
+  ?src= checked against the fixed list (unknown → other), web_events.campaign, p_campaign ingestion, a campaign filter and
+  campaign rows in the sources report data (no screen yet; that is S14). Live migration `20261221180000_web_campaigns` applied and
+  recorded (rollback: docs/qa/ANALYTICS-S0c/rollback.sql). Checks: typecheck, eslint src (0 errors), i18n 1,954 keys, tests, build.
+  Smoke 200/307 (incl. /shop?src=wa-status), no runtime errors.
+- Wave 8 LIVE (21 Dec): `dpl_8z1LCyzyKrRkyb85B5HGcBuczXzf`, commit `fbfbeb0`. Ships analytics S4: Overview "Last week / This
+  week" card (completed orders, visits, conversion with S1 verdicts) and KPI cards use S1 sample checks instead of raw ▲/▼ %
+  (2 → 5 shows "Too early"); previous values stay visible. Checks: typecheck, eslint src (0 errors), i18n 1,975 keys, tests
+  (1,287), build. No new migrations. Smoke 200/307, no runtime errors.
+- Wave 9 LIVE (21 Dec): `dpl_6cjNwpMyrvhWjwNVazorqSpbrJz5`, commit `4d652a5`. Progress wording: 0 and 1 read as words
+  ("No orders yet", "Only 1 order") in EN/SW; SW verdict badge no longer overlaps the measure name. Checks: typecheck, eslint
+  src (0 errors), i18n 2,002 keys, tests, build. No new migrations. Smoke 200/307, no runtime errors.
+- Wave 10 LIVE (21 Dec): `dpl_HE5fokN56cRM3cQvj4bdrdwpcs58`, commit `63978db`. Ships analytics S6: "Today in brief" morning
+  briefing under the Overview greeting (max 5 linked sentences, role-aware money, EN/SW plurals, All-quiet case; SW pending
+  native review in docs/qa/ANALYTICS-S6/REPORT.md). Its run-out sentence uses a local pace rule until S7's forecast replaces it.
+  Checks: typecheck, eslint src (0 errors), i18n 2,048 keys, tests (1,336), build. No new migrations. Smoke 200/307, no runtime errors.
+- Wave 11 LIVE (21 Dec): `dpl_H87tBd3TZ3dC9Wt8rryxBipBH1km`, commit `98fe708`. Overview weekly card links to the matching
+  Progress week ("See progress →" / "Tazama maendeleo →", every role). Checks: typecheck, eslint src (0 errors), i18n 2,049 keys,
+  tests (1,337), build. No new migrations. Smoke 200/307, no runtime errors.
+- Wave 12 LIVE (21 Dec): `dpl_GAQDAUopALe4GpECURS5cTEz9S6W`, commit `888d226`. Ships analytics S7: Reports → Reorder list
+  (also under More for order staff): true in-stock pace over 28 days (90-day fallback marked), run-out, order-by, suggested
+  quantity, Receive stock links; lead-time and cover settings (default 3 days lead, keep 14 days). Live migration
+  `20261221190000_stock_forecast` applied and recorded (rollback: docs/qa/ANALYTICS-S7/rollback.sql). Overview Stock watch and the
+  briefing still use the old pace until Frontend's queued switch. Checks: typecheck, eslint src (0 errors), i18n 2,100 keys,
+  tests, build. Smoke 200/307, no runtime errors.
+- Wave 13 LIVE (21 Dec): `dpl_6QTYtgAgytsnR6gZKgAGbJiRsHwf`, commit `e2215f2`. Ships analytics S10: "What changed" on Progress
+  (sales split into orders vs average order, products and categories that moved by S1 rules, "At the same time" Activity Log,
+  stock-out and holiday notes; never "because"). No migration. Order-side split and source/device/language shifts deferred (need
+  more data). 29 new SW sentences pending native review (docs/qa/ANALYTICS-S10/REPORT.md). Checks: typecheck, eslint src
+  (0 errors), i18n 2,134 keys, tests, build. Smoke 200/307, no runtime errors.
+- Wave 14 LIVE (21 Dec): `dpl_HkZwcYE8nHp2GxzZGt3dk6FYPouT`, commit `2110fee`. Ships analytics S14 on Website Journey: campaign
+  rows (visits, visits with an order, honest small numbers), ?campaign= filter control, and "Share a tracked link" helper (place,
+  page, EN/SW → copy link built on the configured public address). No migration. ▲/▼ campaign changes not included yet.
+  Checks: typecheck, eslint src (0 errors), i18n 2,172 keys, tests, build. Smoke 200/307, no runtime errors.
+- Wave 15 LIVE (21 Dec): `dpl_5T7FWZRGjRnwgmDVvRwucaarxsyj`, commit `7282850`. Sidebar collapse/expand moves things only
+  sideways: 0 px vertical change over 1,398 frame samples in 42 runs (docs/qa/ADMIN-SIDEBAR-NO-JUMP/REPORT.md).
+- Wave 16 LIVE (22 Dec): `dpl_6obdndKzi6z5yKZ2J1TfLTHVX3Wn`, commit `7a544fc`. Ships: clean page loader (old page no longer
+  shows at half opacity behind "Opening page"; 81 mid-load frames pixel-checked, docs/qa/ADMIN-LOADER-CLEAN/); admin no-jump
+  pass on page entry, lists, disclosures and Journey (docs/qa/ADMIN-NO-JUMP/); S5 Overview alerts card + briefing alerts
+  (dismiss for today); Overview Stock watch and briefing now use the S7 in-stock forecast; S8 Regular customers due to reorder
+  (Reports, owners/managers, WhatsApp only with consent); S11 Records and streaks on Progress. Live migrations
+  `20261222090000_overview_alerts` and `20261222100000_customer_rhythm` applied and recorded via live-migrations.ps1
+  (rollbacks in docs/qa/ANALYTICS-S5 and -S8 reports). Checks: typecheck, eslint src (0 errors), i18n 2,276 keys, 144 test
+  files, build. Smoke / /sw /shop /track-order 200, /admin 307; no runtime errors.
+- Wave 17 LIVE (22 Dec): `dpl_7qZeDfXBeR1yaDM66vck4qVxxpYZ`, commit `36b33f2`. Ships analytics S15 on Website Journey: "Split by"
+  (funnel per language/source/device, small groups merged into Other, weakest step flagged, ?split= address), "Where visitors
+  leave" (last page of sessions without an order) and "Started checkout but did not send". Live migration
+  `20261222110000_web_funnel_split` applied and recorded (rollback: docs/qa/ANALYTICS-S15/rollback.sql). S0e checkout reasons not
+  built. 30 new SW strings pending native review. Checks: typecheck, eslint src (0 errors), i18n 2,305 keys, 1,512 tests, build.
+  Smoke 200/307, no runtime errors. Note: S15 explanatory paragraphs are long; owner finds the admin overwhelming, so trim later.
+- Wave 18 LIVE (22 Dec): `dpl_9T3VvaMntdv7tHY6p73TMaU7AL6i`, commit `15e5ba4`. Ships analytics S9 Goals: Owner-only goal
+  form (monthly/weekly, first period Feb 2027 per D4, typical +10% suggestion after three full months), revisions kept and
+  audited, pace bars on Progress and a compact goal row on the Overview weekly card; money goals hidden from order staff. Polish:
+  balanced goal dialog spacing; badge wording no longer repeated in explanations (Overview + Progress, EN/SW). Live migration
+  `20261222130000_progress_goals` applied and recorded (rollback in docs/qa/ANALYTICS-S9/). 49 SW strings pending native
+  review. Checks: typecheck, eslint src (0 errors), i18n 2,354 keys, 1,529 tests, build. Smoke 200/307, no runtime errors.
+- Admin font: owner says the dashboard feels bulky (Archivo 900 figures + Manrope labels). Four-way comparison on real
+  screens at docs/design/admin-fonts/index.html (current, Inter, Geist, Plus Jakarta Sans). 22 Dec: OWNER CHOSE PLUS JAKARTA
+  SANS (rule recorded in [[DESIGN]]). Frontend is switching the whole admin (evidence: docs/qa/ADMIN-FONT-JAKARTA/).
+- In progress: S16 Product opportunities (SEO Researcher); S12 Delivery by
+  zone and reason (Design Critic); S13 Order speed trends + opening hours (Backend). Each goes live as soon as it is merged and the 5 checks pass.
+- Note: the local Supabase lacked `jojo_dispatch_order` only because it was behind; it is in `20261221100000`, already live.
+
 ## Admin charcoal design restored — 19 December 2026
 
 Owner disliked the navy ADM-THEME-3 look and approved restoring the previous charcoal admin (commit `e9c7033` look) with all
