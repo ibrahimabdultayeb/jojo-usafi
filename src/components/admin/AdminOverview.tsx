@@ -1,6 +1,7 @@
 import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import NextLink from "next/link";
 import { getProgressWeeks } from "@/lib/admin/progress";
+import { MorningBriefing } from "./overview/MorningBriefing";
 import { WeekCard } from "./overview/WeekCard";
 import { InfoRow } from "./overview/InfoRow";
 import { ChartDay } from "./overview/ChartDay";
@@ -16,7 +17,7 @@ import { shopDate } from "@/lib/admin/dashboard-range";
 import { actionsFor } from "@/lib/admin/dashboard-metrics";
 import { overviewHref, type OverviewRange } from "@/lib/admin/dashboard-range";
 import type { DashboardDay, DashboardSummary } from "@/lib/admin/dashboard";
-import { getDashboardSales, getDashboardDeliveries, getDemoOrderCount } from "@/lib/admin/dashboard";
+import { getDashboardSales, getDashboardDeliveries, getDashboardStock, getDemoOrderCount } from "@/lib/admin/dashboard";
 import { fill, getDictionary, type Locale } from "@/lib/i18n";
 import { ActionCard, BandsSkeleton, InsightSkeleton, Retry } from "./overview/DashboardCard";
 import { SalesCards, WebsiteCards, type Trends } from "./overview/KpiCard";
@@ -126,6 +127,7 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
   const { role, locale, range } = data;
   const weeks = getProgressWeeks();
   const queue = getDashboardDeliveries(role);
+  const stock = getDashboardStock(now);
   const sales = getDashboardSales(range.query, role);
   const t = getDictionary(locale).adminOverview;
   const timeZone = "Africa/Dar_es_Salaam";
@@ -148,10 +150,11 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
       <DemoNotice role={role} locale={locale} range={range}/>
     </Suspense>}
     <ChartDay period={range.start + "/" + range.end}><DashboardMotion period={period}>
+      <MorningBriefing {...{ locale, role, now, weeks, queue, stock }} summary={data.summary} retry={period}/>
       <Suspense fallback={<BandsSkeleton finance={can(role, "analytics.view")}/>}>
         <LiveBands {...data} weeks={weeks} queue={queue} sales={sales} now={now}/>
       </Suspense>
-      <DashboardBands {...operationBands(role, range, locale, now, queue, sales)} {...slots}
+      <DashboardBands {...operationBands(role, range, locale, now, queue, sales, stock)} {...slots}
         trend={<Suspense fallback={<InsightSkeleton/>}>
           <Trend today={shopDate(now)} role={role} range={range} locale={locale} days={data.trends.days} previous={data.trends.previous}/>
         </Suspense>}
