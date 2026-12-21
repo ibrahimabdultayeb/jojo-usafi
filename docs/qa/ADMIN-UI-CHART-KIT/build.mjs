@@ -16,7 +16,7 @@ const options = {
 export async function render() {
   mkdirSync(output, { recursive: true });
   const ssr = resolve(output, "render.jsx"), mount = resolve(output, "hydrate.jsx");
-  const entry = 'import { Fixture } from "chart-test/fixture.jsx";\n';
+  const entry = 'import { Fixture } from "chart-test/fixture.tsx";\n';
   writeFileSync(ssr, entry + 'import { renderToString } from "react-dom/server";\n' +
     'export const html = cases => renderToString(<Fixture cases={cases}/>);');
   writeFileSync(mount, entry + 'import { hydrateRoot } from "react-dom/client";\n' +

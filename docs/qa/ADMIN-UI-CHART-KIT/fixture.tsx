@@ -11,12 +11,12 @@ const dates = Array.from({ length: 14 }, (_, i) => "2026-12-" + String(i + 1).pa
 const rows = dates.map((day, i) => ({ day, orders: 0, gross_profit: i === 13 ? -1000 : null, revenue: 5000 }));
 const history = chartPeriod(rows, { start: dates[0], days: 14 }, "order_staff");
 const current = chartPeriod(rows.slice(7), { start: dates[7], days: 7 }, "owner");
-const base = { today: dates[13], locale: "en", current, metric: "profit" };
+const base = { today: dates[13], locale: "en", current, metric: "profit" } as const;
 const initial = { start: dates[7], end: dates[13] };
 
-export function Fixture({ cases }) {
+export function Fixture({ cases }: { cases: boolean }) {
   const [range, change] = useState(initial);
-  const [events, commit] = useState([]);
+  const [events, commit] = useState<(typeof initial)[]>([]);
   const [disabled, lock] = useState(false);
   if (!cases) return <ChartsShowcase/>;
   return <section className={theme.theme}>
