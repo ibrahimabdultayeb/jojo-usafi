@@ -14,8 +14,7 @@ import { CatalogueEmpty, CatalogueForbidden, CatalogueLoading, CatalogueRecovery
 import { AdminIcon } from "../kit/AdminIcon";
 import { Board } from "../toolbar/Board";
 import { Pager } from "../toolbar/AdminToolbar";
-import { PageTransition } from "../toolbar/Paging";
-import { pageRange, parseList } from "../toolbar/model";
+import { parseList } from "../toolbar/model";
 import { useAdminList, useToolbarCopy } from "../toolbar/useAdminList";
 import { usePagedData } from "../toolbar/usePagedData";
 import { catalogueControls, productHref, requestedChoices, type CatalogueKind } from "./catalogueControls";
@@ -67,29 +66,21 @@ function CatalogueBoardCard({ row, kind, query }: { row: CatalogueRow; kind: Cat
   </article>;
 }
 
-export function CatalogueResults({ workspace, children }: {
-  workspace: Workspace; children: (rows: CatalogueRow[]) => ReactNode;
+export function CatalogueResults({ workspace, toolbar, children }: {
+  workspace: Workspace; toolbar: ReactNode; children: (rows: CatalogueRow[]) => ReactNode;
 }) {
   const { list, kind, data, result, pending, error, reload, more, controls } = workspace;
   const t = useToolbarCopy();
   if (error === 401 || error === 403) return <CatalogueForbidden signedOut={error === 401}/>;
-  if (error) return <CatalogueRecovery reset={reload}/>;
-  if (!data || !result) return <CatalogueLoading/>;
-  const board = data.view === "board";
-  const pager = <Pager list={{ ...list, per: data.per }} result={pageRange(result.total, result.page, data.per)}/>;
-  return <>
-    <div className={styles.bar} data-page-bar="" aria-busy={pending}>
-      {board ? <span role="status">{result.total} {fill(t.admin.catalogue.countOf, { total: result.size })}</span> : pager}
-    </div>
-    <div data-results="" aria-busy={pending}>
-      <PageTransition identity={data.key}>
-        {!result.total ? <CatalogueEmpty mode={kind} filtered={result.size > 0} clear={list.clear}/>
-          : board ? <Board columns={controls.columns.map(({ value, label }) => ({
+  if (!data && !error) return <CatalogueLoading/>;
+  return <Pager list={list} data={data} pending={pending} toolbar={toolbar}
+    boardSummary={result && <span className={styles.summary}>{result.total} {fill(t.admin.catalogue.countOf, { total: result.size })}</span>}
+    error={error ? <CatalogueRecovery reset={reload}/> : null}>
+    {result && data && (!result.total ? <CatalogueEmpty mode={kind} filtered={result.size > 0} clear={list.clear}/>
+          : data.view === "board" ? <div className={styles.board}><Board columns={controls.columns.map(({ value, label }) => ({
               id: value, title: label, ...result.columns[value],
             }))} label={t.adminToolbar.board} getKey={row => row.sku} pending={pending} more={more}>
             {row => <CatalogueBoardCard row={row} kind={kind} query={list.resetKey}/>}
-          </Board> : children(result.rows)}
-      </PageTransition>
-    </div>
-  </>;
+          </Board></div> : children(result.rows))}
+  </Pager>;
 }

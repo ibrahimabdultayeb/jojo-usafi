@@ -77,12 +77,12 @@ export function ProductsBrowser({ showCosts, locale }: { showCosts: boolean; loc
 
   return (
     <div className={`admin-kit ${styles.root}`}>
-      <PageHeader title={heading} description={description} toolbar={<Toolbar list={list} statuses={choices}/>}
+      <PageHeader title={heading} description={description}
         actions={showCosts ? <Link prefetch={false} className={styles.action} href="/admin/products/cost-prices">
           <AdminIcon name="money" size={16} />{copy.adminCosts.bulk}
         </Link> : undefined}/>
 
-      <CatalogueResults workspace={workspace}>
+      <CatalogueResults workspace={workspace} toolbar={<Toolbar list={list} statuses={choices}/>}>
         {() => <>
           <p className={styles.meta}>{p.barLegend}</p>
         <div className={styles.list}>

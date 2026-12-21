@@ -1,25 +1,5 @@
-.bar, .card, .inventory {
-  min-width: 0;
-  font-variant-numeric: tabular-nums;
-}
-.bar {
-  position: relative;
-  display: grid;
-  align-items: center;
-  min-height: 44px;
-  color: var(--admin-secondary);
-  font-size: 14px;
-}
-.bar::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -4px;
-  height: 2px;
-  background: var(--admin-blue);
-  opacity: 0;
-  transition: opacity 90ms;
-}
-.bar[aria-busy=true]::after { opacity: 1; }
+.summary, .card, .inventory { min-width: 0; font-variant-numeric: tabular-nums; }
+.board { padding-inline: 8px; }
 .card { display: grid; gap: 10px; }
 .card dl { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
 .card dt, .card small { color: var(--admin-secondary); font-size: 13px; }
@@ -40,7 +20,3 @@
 /* Reserve one line for selected filter chips, even while the strip fades out. */
 .inventory [data-admin-toolbar] { display: grid; grid-template-rows: auto 54px; }
 .inventory :global(.inventory-results) { margin-block: 0; }
-@container (max-width:850px) {
-  .bar { min-height: 72px; }
-  .bar > span { text-align: center; }
-}

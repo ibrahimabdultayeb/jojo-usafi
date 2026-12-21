@@ -27,15 +27,13 @@ export function CatalogueWorkspace(props: Props) {
 function Inventory() {
   const dict = useToolbarCopy();
   const workspace = useCatalogueList("inventory");
-  const { list, result, error } = workspace;
+  const { list, result } = workspace;
   const c = dict.admin.catalogue;
   return <div className={paging.inventory}>
-    <AdminToolbar segmentedSort list={list} label={dict.adminToolbar.product}/>
-    {result && !error && <div className="inventory-results">
-      <p className="admin-result-count"><CountTo value={result.total} format={String}/> {fill(c.countOf, { total: result.size })}</p>
-      <span>{c.units}</span>
-    </div>}
-    <CatalogueResults workspace={workspace}>
+    <CatalogueResults workspace={workspace} toolbar={<>
+      <AdminToolbar segmentedSort list={list} label={dict.adminToolbar.product}/>
+      <div className="inventory-results"><span>{c.units}</span></div>
+    </>}>
       {rows => <CatalogueRows query={list.resetKey} rows={rows} page={result!.page} media={false}/>}
     </CatalogueResults>
   </div>;
