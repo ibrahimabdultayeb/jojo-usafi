@@ -172,7 +172,8 @@ export default async function WebsiteJourney({searchParams}: Props) {
       <li>{r.check}</li><li>{r.columns}</li><li>{r.quiet}</li>
     </ul></details>;
     if (!flagged.rows.length) return <><p>{o.intro}</p><p className={css.none}>{o.none}</p>{how}</>;
-    const figures = (row: Opportunity) => [["viewed", row.viewed], ["added", row.viewed_added], ["removed", row.removals],
+    // Added and Removed are both times, so they read as a pair; the add rate has its own line.
+    const figures = (row: Opportunity) => [["viewed", row.viewed], ["added", row.adds], ["removed", row.removals],
       ["bought", row.units], ["inStock", row.available]] as const;
     return <>
       <p>{o.intro}</p>
@@ -186,6 +187,8 @@ export default async function WebsiteJourney({searchParams}: Props) {
             {link ? <Link prefetch={false} href={link}>{row.name}</Link> : <span>{row.name}</span>}
             <span className={css.flags}>{row.flags.map(flag =>
               <Badge key={flag} tone={flag === "outOfStock" ? "bad" : "neutral"}>{o.flags[flag]}</Badge>)}</span>
+            {row.flags.includes("rarelyAdded") && <small>{o.addedIn.replace("{added}", row.viewed_added.toLocaleString("en-TZ"))
+              .replace("{viewed}", row.viewed.toLocaleString("en-TZ"))}</small>}
             {row.flags.includes("outOfStock") && <small>{(week ? o.viewsWeek : o.viewsToday)
               .replace("{count}", (week ? row.views_7d : row.views_today).toLocaleString("en-TZ"))}</small>}
             {row.price_changed_at && <small>{o.priceChanged.replace("{date}", shopDay.format(new Date(row.price_changed_at)))}</small>}
