@@ -14,14 +14,16 @@
   font-size: 13px;
   color: var(--admin-muted);
 }
+.bar > :last-child { flex: none; }
 .bar h2 { color: var(--admin-ink); font-size: 19px; font-weight: 600; }
 .plot { position: relative; margin-left: var(--axis); height: 174px; }
 .plot > span, .art { display: block; width: 100%; }
-.plot > span { display: grid; }
+.plot > span { display: grid; position: relative; z-index: 1; pointer-events: none; }
 .art { position: relative; }
 .tick {
   position: absolute;
   right: calc(100% + 8px);
+  white-space: nowrap;
   color: var(--admin-muted);
   font-size: 12px;
   transform: translateY(-50%);
@@ -76,7 +78,7 @@
 .rules p { max-width: 72ch; margin-top: 8px; }
 
 @container (max-width: 500px) {
-  .plot { margin-right: 6px; }
+  .plot { margin-right: 10px; }
   .point:nth-of-type(2n + 1):not(:first-of-type) span, .point:nth-of-type(2) span { visibility: hidden; }
   .numbers { display: flex; flex-direction: column; gap: 4px; }
   .numbers div { display: flex; align-items: center; justify-content: space-between; }

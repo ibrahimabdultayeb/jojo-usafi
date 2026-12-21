@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { AdminRouteSkeleton } from "@/components/admin/AdminState";
 import { StoreSettings } from "@/components/admin/settings/StoreSettings";
+import { getOpeningHours } from "@/lib/admin/order-speed-reader";
 import { getShopSettings, launchGaps } from "@/lib/admin/settings";
 import { currentStaff } from "@/lib/admin/authorize";
 import { adminCopy } from "@/lib/admin/locale";
@@ -19,11 +20,11 @@ export default function AdminSettingsPage() {
 }
 
 async function SettingsContent() {
-  const [settings, staff] = await Promise.all([getShopSettings(), currentStaff()]);
+  const [settings, staff, schedule] = await Promise.all([getShopSettings(), currentStaff(), getOpeningHours()]);
   return (
     <StoreSettings
       updatedAt={settings.updatedAt}
-      hours={settings.hours}
+      hours={schedule && schedule.version === settings.updatedAt ? schedule.hours : null}
       business={settings.business}
       reservation={settings.reservation}
       gaps={launchGaps(settings)}

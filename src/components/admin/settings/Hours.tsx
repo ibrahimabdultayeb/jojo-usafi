@@ -79,10 +79,10 @@ export function OpeningHours({ hours, editable, disabled, version, onVersion }: 
       <form className={css.form} onSubmit={e => { e.preventDefault(); void save(); }} data-hours-editor>
         <div className={css.row} aria-hidden><span>{t.day}</span><span>{t.from}</span><span>{t.to}</span></div>
         {draft.map((slot, i) => <div className={css.row} key={i}>
-          <label><input type="checkbox" checked={!!slot} aria-label={day(i) + " · " + t.open}
+          <label><input type="checkbox" disabled={busy} checked={!!slot} aria-label={day(i) + " · " + t.open}
             onChange={() => update(i, slot ? null : hours?.[i] ?? hours?.find(Boolean) ?? null)}/>
             {day(i,true)}</label>
-          {slot ? slot.map((time,j) => <input type="time" key={j} value={time}
+          {slot ? slot.map((time,j) => <input type="time" disabled={busy} key={j} value={time}
             aria-label={day(i) + " · " + (j ? t.to : t.from)}
             onChange={e => update(i, j ? [slot[0],e.target.value] : [e.target.value,slot[1]])}/>)
             : <span className={css.closed}>{t.closed}</span>}

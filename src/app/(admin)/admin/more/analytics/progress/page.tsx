@@ -89,6 +89,6 @@ export default async function ProgressPage({ searchParams }: Props) {
     goals={<Goals weeks={rows} role={staff.role} locale={locale}/>}>
     <WhatChanged changes={changes} t={t} locale={locale} finance={card.finance} retry={`${PROGRESS_PATH}?week=${card.selected}`}/>
     <RecordsStreaks records={records} t={t} locale={locale} retry={`${PROGRESS_PATH}?week=${card.selected}`}/>
-    <OrderSpeed key={card.selected} weeks={speed} holdUntil={card.verdictsFrom} retry={`${PROGRESS_PATH}?week=${card.selected}`}/>
+    <OrderSpeed weeks={speed} holdUntil={card.verdictsFrom} retry={`${PROGRESS_PATH}?week=${card.selected}`}/>
   </ProgressScorecard>;
 }

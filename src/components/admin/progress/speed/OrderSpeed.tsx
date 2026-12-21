@@ -45,11 +45,11 @@ export function OrderSpeed({ weeks, holdUntil, retry }: {
     <Segment<Stage> size="sm" label={t.stage} value={stage} onChange={setStage}
       items={stages.map(value => ({ value, label: t[value] }))}/>
     <div className={css.bar}>
-      <span>{date(week.start)}{week.cell.state !== "covered" && " · " + p.states[week.cell.state]}</span>
+      <span>{fill(p.page.weekOf, { date: date(week.start) })}{week.cell.state !== "covered" && " · " + p.states[week.cell.state]}</span>
       <span>{t.mins}</span>
     </div>
     <div className={css.plot} onPointerLeave={() => highlight(null)}>
-      <Crossfade id={stage}><SpeedPlot weeks={weeks} stage={stage} empty={t.empty}/></Crossfade>
+      <Crossfade id={weeks[7].start + stage}><SpeedPlot weeks={weeks} stage={stage} empty={t.empty}/></Crossfade>
       {weeks.map((w, i) => {
         const v = w.stages[stage];
         return <button type="button" key={w.start} className={css.point} style={{ left: centre(i) }}
