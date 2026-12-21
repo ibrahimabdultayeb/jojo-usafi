@@ -23,9 +23,8 @@
 /* Each filter keeps room for its longest label (about 210px in Kiswahili) plus the arrow,
    so a chosen value is never cut off: three columns at 1440, one on a phone. */
 .form {align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.form select,.share select,.actions > button {display:block;width:100%;min-height:44px;margin-top:5px;padding:8px 12px;border:1px solid var(--admin-line);border-radius:var(--admin-control-radius);color:var(--admin-ink);background:var(--admin-surface);font-size:14px}
 .actions {display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;min-width:0}
-.actions > button {width:auto;margin-top:0;padding-inline:22px;background:var(--admin-action);color:var(--admin-on-action);font-weight:500;cursor:pointer}
+.actions > button {display:block;min-height:44px;padding:8px 22px;border:1px solid var(--admin-line);border-radius:var(--admin-control-radius);background:var(--admin-action);color:var(--admin-on-action);font-size:14px;font-weight:500;cursor:pointer}
 .form a {line-height:44px}
 .panel, .coverage {min-width:0;scroll-margin:90px}
 .panel h2 {font-size:17px;font-weight:600;letter-spacing:-0.01em}
@@ -60,25 +59,7 @@
 .rankings .row {padding-block:6px;gap:5px}
 .totals > article:first-child > header {flex-direction:column;gap:4px}
 
-/* GlideSelect owns all interaction. Its aria-hidden form mirror preserves
-   the existing native label, arrow and width at rest. */
-:is(.form, .share, .splitBy) .select { display: block; position: relative; margin-top: 5px; }
-:is(.form, .share, .splitBy) .select select {
-  width: 100%;
-  position: static;
-  clip-path: none;
-  opacity: 1;
-  height: 44px;
-  margin: 0;
-  pointer-events: none;
-}
-:is(.form, .share, .splitBy) .select button {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  opacity: 0;
-}
-:is(.form, .share, .splitBy) .select:focus-within { outline: 2px solid var(--admin-blue); border-radius: var(--admin-control-radius); }
+.form .select, .splitBy .select { display: block; margin-top: 5px; }
 
 /* S14: tagged-link rows and the Share-link helper. Text wraps rather than clipping. */
 /* At most 12 links and one untagged row: show them all rather than scroll inside the panel. */
@@ -109,7 +90,6 @@
   .share .link { min-height: calc(4lh + 24px); }
 }
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 13px; font-weight: 500; color: var(--admin-secondary); }
-.field .select { margin-top: 0; }
 /* Two equal halves, like Store Settings → This Device. */
 .choice { max-width: 360px; }
 .choice :global(.rubber-segment), .choice :global(.rubber-segment__thumb) { grid-auto-columns: 1fr; }
@@ -158,6 +138,15 @@
 .how { font-size: 13px; line-height: 1.5; color: var(--admin-muted); }
 .how summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--admin-blue); font-weight: 500; cursor: pointer; }
 .how ul { display: flex; flex-direction: column; gap: 6px; max-width: 92ch; margin: 0; padding-left: 18px; list-style: disc; }
+/* JOURNEY-CALM: every card opens with one short line in its own text colour, and every card's
+   rules sit in the same "How this is counted" fold at its foot, starting on the heading's edge. */
+.lead { margin: 0; max-width: 72ch; line-height: 1.5; text-wrap: pretty; }
+.how summary { text-underline-offset: 3px; }
+.how summary:hover { text-decoration: underline; }
+.how[open] ul { padding-bottom: 6px; }
+/* Closed at a card's foot, the fold's 44px tap area reaches 12px into the card's padding (empty
+   space below the words), so the card grows by little more than the one line it now shows. */
+.how:not([open]):last-child { margin-bottom: -12px; }
 @container overview (max-width: 740px) {
   .oppHead { display: none; }
   /* A card per product: name and flags across the top, then the figures three to a row. */
@@ -175,7 +164,6 @@
 .panel .splitBar h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 44px; color: var(--admin-ink); text-wrap: balance; }
 .splitBy { display: flex; flex-direction: column; flex: 0 1 260px; min-width: min(100%, 220px); font-size: 13px; color: var(--admin-muted); }
 .splitBy[aria-busy=true] .select { opacity: .65; cursor: progress; }
-.splitBy select { display: block; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--admin-line); border-radius: var(--admin-control-radius); color: var(--admin-ink); background: var(--admin-surface); font-size: 14px; }
 /* One grid for the header and every row: the group, then the four steps. */
 .splitHead, .split > li { display: grid; grid-template-columns: minmax(150px, 1.35fr) repeat(4, minmax(0, 1fr)); gap: 12px; align-items: center; }
 .splitHead { padding: 4px 13px 0; font-size: 12px; font-weight: 500; color: var(--admin-secondary); }
