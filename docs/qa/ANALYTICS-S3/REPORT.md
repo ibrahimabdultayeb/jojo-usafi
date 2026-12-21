@@ -315,6 +315,19 @@ and no browser errors ([zero-results.json](zero-results.json)).
 As before, I set the two local Progress dates temporarily (trading from 30 Nov) and **restored both
 to empty** afterwards. The live database was not touched.
 
+**An alignment fault found in the Kiswahili screenshot, and fixed.** At 1440 px the Kiswahili badge
+"Bado ni mapema kusema" was wider than the Verdict column, so it ran into the measure name. The
+English badge is shorter, which is why S3's checks missed it.
+
+- **The fix:** the Verdict column now has a width per language (Kiswahili wider), and the row panels
+  follow it. The "Why" column's minimum shrank a little so everything still fits at 1440. This is a
+  CSS-only change in [progress.module.css](../../../src/components/admin/progress/progress.module.css).
+- **A new automatic check:** the capture script now measures every row for a badge touching the
+  measure name. I re-shot the whole S3 set (24 images, Owner and order staff, EN/SW, 390/1440/2560)
+  plus the two zero-state images, so all screenshots show the fix.
+- **Result across all 26:** **0 badge overlaps**, 0 sideways overflow, 0 browser errors,
+  0 "only 0" sentences, and 0 order-staff pages with money.
+
 ## Decisions, limits and next steps
 
 - **No separate sidebar item.** The sidebar marks every link whose path matches the current address

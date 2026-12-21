@@ -70,6 +70,7 @@
       "No completed orders yet. Each week needs at least 30 to judge it.",
       "None so far. At least 10 are needed to judge."
     ],
+    "badgeOverlaps": 0,
     "onlyZero": false,
     "overflowX": false,
     "money": true
@@ -145,6 +146,7 @@
       "Bado hakuna agizo lililokamilika. Kila wiki inahitaji angalau 30 ili kuamua.",
       "Bado hakuna hata moja. Inahitajika angalau 10 ili kuamua."
     ],
+    "badgeOverlaps": 0,
     "onlyZero": false,
     "overflowX": false,
     "money": true
