@@ -18,7 +18,7 @@ type Pending = {
 export function UndoAdvance({ pending, undo }: { pending: Pending; undo: () => void }) {
   const { orders } = useToolbarCopy().admin;
   const { action } = pending;
-  useLayoutEffect(action.attach, [action]);
+  useLayoutEffect(() => action.attach(), [action]);
   return <FuseButton durationMs={action.remaining()} label={orders.undo}
     timeLeft={count => fill(orders.seconds, {count})} undone={orders.undone} expired={orders.saving}
     onExpire={action.flush} onUndo={undo}/>;

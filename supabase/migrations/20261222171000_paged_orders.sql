@@ -45,7 +45,7 @@ begin
         when 'completed' then case when o.state = 'completed' then o.completed_at end
         when 'failed' then case when o.state = 'delivery_failed' then o.failed_at end
         when 'cancelled' then case when o.state = 'cancelled' then o.cancelled_at end
-      end <@ tstzrange(range_from,range_to,'[)'))
+      end <@ tstzrange(range_from,range_to))
     union all
     select i.id, i.created_at, null, i.status, i.status
     from public.order_issues i join public.orders o on o.id = i.order_id
