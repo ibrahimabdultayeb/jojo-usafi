@@ -1,0 +1,2606 @@
+{
+  "en-1440": [
+    {
+      "name": "category",
+      "box": [
+        333,
+        262.84375,
+        331.328125,
+        44
+      ],
+      "label": "Category",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "zone",
+      "box": [
+        688.328125,
+        262.84375,
+        331.328125,
+        44
+      ],
+      "label": "Delivery zone",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 1,
+      "size": "lg"
+    },
+    {
+      "name": "source",
+      "box": [
+        1043.65625,
+        262.84375,
+        331.34375,
+        44
+      ],
+      "label": "Source",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 6,
+      "size": "lg"
+    },
+    {
+      "name": "device",
+      "box": [
+        333,
+        354.6875,
+        331.328125,
+        44
+      ],
+      "label": "Device",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 4,
+      "size": "lg"
+    },
+    {
+      "name": "campaign",
+      "box": [
+        688.328125,
+        354.6875,
+        331.328125,
+        44
+      ],
+      "label": "Tagged link",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-place",
+      "box": [
+        887,
+        893,
+        488,
+        44
+      ],
+      "label": "Where will you post it?",
+      "text": "WhatsApp Status",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-page",
+      "box": [
+        887,
+        975.84375,
+        237,
+        44
+      ],
+      "label": "Page",
+      "text": "Shop (all products)",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "split-by",
+      "box": [
+        1115,
+        1449.546875,
+        260,
+        44
+      ],
+      "label": "Split by",
+      "text": "Language",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 5,
+      "size": "lg"
+    }
+  ],
+  "sw-1440": [
+    {
+      "name": "category",
+      "box": [
+        333,
+        262.84375,
+        331.328125,
+        44
+      ],
+      "label": "Aina ya bidhaa",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "zone",
+      "box": [
+        688.328125,
+        262.84375,
+        331.328125,
+        44
+      ],
+      "label": "Eneo la usafirishaji",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 1,
+      "size": "lg"
+    },
+    {
+      "name": "source",
+      "box": [
+        1043.65625,
+        262.84375,
+        331.34375,
+        44
+      ],
+      "label": "Chanzo",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 6,
+      "size": "lg"
+    },
+    {
+      "name": "device",
+      "box": [
+        333,
+        354.6875,
+        331.328125,
+        44
+      ],
+      "label": "Kifaa",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 4,
+      "size": "lg"
+    },
+    {
+      "name": "campaign",
+      "box": [
+        688.328125,
+        354.6875,
+        331.328125,
+        44
+      ],
+      "label": "Kiungo maalum",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-place",
+      "box": [
+        887,
+        988.5,
+        488,
+        44
+      ],
+      "label": "Utakiweka wapi?",
+      "text": "WhatsApp Status",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-page",
+      "box": [
+        887,
+        1071.34375,
+        237,
+        44
+      ],
+      "label": "Ukurasa",
+      "text": "Duka (bidhaa zote)",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "split-by",
+      "box": [
+        1115,
+        1545.046875,
+        260,
+        44
+      ],
+      "label": "Gawanya kwa",
+      "text": "Lugha",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 5,
+      "size": "lg"
+    }
+  ],
+  "en-390": [
+    {
+      "name": "category",
+      "box": [
+        39,
+        352.4375,
+        304,
+        44
+      ],
+      "label": "Category",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "zone",
+      "box": [
+        39,
+        430.28125,
+        304,
+        44
+      ],
+      "label": "Delivery zone",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 1,
+      "size": "lg"
+    },
+    {
+      "name": "source",
+      "box": [
+        39,
+        508.125,
+        304,
+        44
+      ],
+      "label": "Source",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 6,
+      "size": "lg"
+    },
+    {
+      "name": "device",
+      "box": [
+        39,
+        585.96875,
+        304,
+        44
+      ],
+      "label": "Device",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 4,
+      "size": "lg"
+    },
+    {
+      "name": "campaign",
+      "box": [
+        39,
+        663.8125,
+        304,
+        44
+      ],
+      "label": "Tagged link",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-place",
+      "box": [
+        39,
+        1754.234375,
+        304,
+        44
+      ],
+      "label": "Where will you post it?",
+      "text": "WhatsApp Status",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-page",
+      "box": [
+        39,
+        1837.078125,
+        304,
+        44
+      ],
+      "label": "Page",
+      "text": "Shop (all products)",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "split-by",
+      "box": [
+        39,
+        2461.5625,
+        304,
+        44
+      ],
+      "label": "Split by",
+      "text": "Language",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 5,
+      "size": "lg"
+    }
+  ],
+  "sw-390": [
+    {
+      "name": "category",
+      "box": [
+        39,
+        352.4375,
+        304,
+        44
+      ],
+      "label": "Aina ya bidhaa",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "zone",
+      "box": [
+        39,
+        430.28125,
+        304,
+        44
+      ],
+      "label": "Eneo la usafirishaji",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 1,
+      "size": "lg"
+    },
+    {
+      "name": "source",
+      "box": [
+        39,
+        508.125,
+        304,
+        44
+      ],
+      "label": "Chanzo",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 6,
+      "size": "lg"
+    },
+    {
+      "name": "device",
+      "box": [
+        39,
+        585.96875,
+        304,
+        44
+      ],
+      "label": "Kifaa",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 4,
+      "size": "lg"
+    },
+    {
+      "name": "campaign",
+      "box": [
+        39,
+        663.8125,
+        304,
+        44
+      ],
+      "label": "Kiungo maalum",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-place",
+      "box": [
+        39,
+        1812.984375,
+        304,
+        44
+      ],
+      "label": "Utakiweka wapi?",
+      "text": "WhatsApp Status",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-page",
+      "box": [
+        39,
+        1895.828125,
+        304,
+        44
+      ],
+      "label": "Ukurasa",
+      "text": "Duka (bidhaa zote)",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "split-by",
+      "box": [
+        39,
+        2520.3125,
+        304,
+        44
+      ],
+      "label": "Gawanya kwa",
+      "text": "Lugha",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 5,
+      "size": "lg"
+    }
+  ],
+  "en-430": [
+    {
+      "name": "category",
+      "box": [
+        39,
+        352.4375,
+        344,
+        44
+      ],
+      "label": "Category",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "zone",
+      "box": [
+        39,
+        430.28125,
+        344,
+        44
+      ],
+      "label": "Delivery zone",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 1,
+      "size": "lg"
+    },
+    {
+      "name": "source",
+      "box": [
+        39,
+        508.125,
+        344,
+        44
+      ],
+      "label": "Source",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 6,
+      "size": "lg"
+    },
+    {
+      "name": "device",
+      "box": [
+        39,
+        585.96875,
+        344,
+        44
+      ],
+      "label": "Device",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 4,
+      "size": "lg"
+    },
+    {
+      "name": "campaign",
+      "box": [
+        39,
+        663.8125,
+        344,
+        44
+      ],
+      "label": "Tagged link",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-place",
+      "box": [
+        39,
+        1754.234375,
+        344,
+        44
+      ],
+      "label": "Where will you post it?",
+      "text": "WhatsApp Status",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-page",
+      "box": [
+        39,
+        1837.078125,
+        344,
+        44
+      ],
+      "label": "Page",
+      "text": "Shop (all products)",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "split-by",
+      "box": [
+        39,
+        2461.5625,
+        344,
+        44
+      ],
+      "label": "Split by",
+      "text": "Language",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 5,
+      "size": "lg"
+    }
+  ],
+  "sw-430": [
+    {
+      "name": "category",
+      "box": [
+        39,
+        352.4375,
+        344,
+        44
+      ],
+      "label": "Aina ya bidhaa",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "zone",
+      "box": [
+        39,
+        430.28125,
+        344,
+        44
+      ],
+      "label": "Eneo la usafirishaji",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 1,
+      "size": "lg"
+    },
+    {
+      "name": "source",
+      "box": [
+        39,
+        508.125,
+        344,
+        44
+      ],
+      "label": "Chanzo",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 6,
+      "size": "lg"
+    },
+    {
+      "name": "device",
+      "box": [
+        39,
+        585.96875,
+        344,
+        44
+      ],
+      "label": "Kifaa",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 4,
+      "size": "lg"
+    },
+    {
+      "name": "campaign",
+      "box": [
+        39,
+        663.8125,
+        344,
+        44
+      ],
+      "label": "Kiungo maalum",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-place",
+      "box": [
+        39,
+        1791.921875,
+        344,
+        44
+      ],
+      "label": "Utakiweka wapi?",
+      "text": "WhatsApp Status",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-page",
+      "box": [
+        39,
+        1874.765625,
+        344,
+        44
+      ],
+      "label": "Ukurasa",
+      "text": "Duka (bidhaa zote)",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "split-by",
+      "box": [
+        39,
+        2499.25,
+        344,
+        44
+      ],
+      "label": "Gawanya kwa",
+      "text": "Lugha",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 5,
+      "size": "lg"
+    }
+  ],
+  "en-768": [
+    {
+      "name": "category",
+      "box": [
+        39,
+        344.4375,
+        336,
+        44
+      ],
+      "label": "Category",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "zone",
+      "box": [
+        385,
+        344.4375,
+        336,
+        44
+      ],
+      "label": "Delivery zone",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 1,
+      "size": "lg"
+    },
+    {
+      "name": "source",
+      "box": [
+        39,
+        422.28125,
+        336,
+        44
+      ],
+      "label": "Source",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 6,
+      "size": "lg"
+    },
+    {
+      "name": "device",
+      "box": [
+        385,
+        422.28125,
+        336,
+        44
+      ],
+      "label": "Device",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 4,
+      "size": "lg"
+    },
+    {
+      "name": "campaign",
+      "box": [
+        39,
+        500.125,
+        336,
+        44
+      ],
+      "label": "Tagged link",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-place",
+      "box": [
+        39,
+        1406.125,
+        682,
+        44
+      ],
+      "label": "Where will you post it?",
+      "text": "WhatsApp Status",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-page",
+      "box": [
+        39,
+        1488.96875,
+        334,
+        44
+      ],
+      "label": "Page",
+      "text": "Shop (all products)",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "split-by",
+      "box": [
+        39,
+        1992.921875,
+        682,
+        44
+      ],
+      "label": "Split by",
+      "text": "Language",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 5,
+      "size": "lg"
+    }
+  ],
+  "sw-768": [
+    {
+      "name": "category",
+      "box": [
+        39,
+        344.4375,
+        336,
+        44
+      ],
+      "label": "Aina ya bidhaa",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "zone",
+      "box": [
+        385,
+        344.4375,
+        336,
+        44
+      ],
+      "label": "Eneo la usafirishaji",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 1,
+      "size": "lg"
+    },
+    {
+      "name": "source",
+      "box": [
+        39,
+        422.28125,
+        336,
+        44
+      ],
+      "label": "Chanzo",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 6,
+      "size": "lg"
+    },
+    {
+      "name": "device",
+      "box": [
+        385,
+        422.28125,
+        336,
+        44
+      ],
+      "label": "Kifaa",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 4,
+      "size": "lg"
+    },
+    {
+      "name": "campaign",
+      "box": [
+        39,
+        500.125,
+        336,
+        44
+      ],
+      "label": "Kiungo maalum",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-place",
+      "box": [
+        39,
+        1482.125,
+        682,
+        44
+      ],
+      "label": "Utakiweka wapi?",
+      "text": "WhatsApp Status",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-page",
+      "box": [
+        39,
+        1564.96875,
+        334,
+        44
+      ],
+      "label": "Ukurasa",
+      "text": "Duka (bidhaa zote)",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "split-by",
+      "box": [
+        39,
+        2068.921875,
+        682,
+        44
+      ],
+      "label": "Gawanya kwa",
+      "text": "Lugha",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 5,
+      "size": "lg"
+    }
+  ],
+  "en-1024": [
+    {
+      "name": "category",
+      "box": [
+        322.59375,
+        354.4375,
+        318.40625,
+        44
+      ],
+      "label": "Category",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "zone",
+      "box": [
+        651,
+        354.4375,
+        318.40625,
+        44
+      ],
+      "label": "Delivery zone",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 1,
+      "size": "lg"
+    },
+    {
+      "name": "source",
+      "box": [
+        322.59375,
+        432.28125,
+        318.40625,
+        44
+      ],
+      "label": "Source",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 6,
+      "size": "lg"
+    },
+    {
+      "name": "device",
+      "box": [
+        651,
+        432.28125,
+        318.40625,
+        44
+      ],
+      "label": "Device",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 4,
+      "size": "lg"
+    },
+    {
+      "name": "campaign",
+      "box": [
+        322.59375,
+        510.125,
+        318.40625,
+        44
+      ],
+      "label": "Tagged link",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-place",
+      "box": [
+        322.59375,
+        1416.125,
+        646.8125,
+        44
+      ],
+      "label": "Where will you post it?",
+      "text": "WhatsApp Status",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-page",
+      "box": [
+        322.59375,
+        1498.96875,
+        316.40625,
+        44
+      ],
+      "label": "Page",
+      "text": "Shop (all products)",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "split-by",
+      "box": [
+        322.59375,
+        2002.921875,
+        646.8125,
+        44
+      ],
+      "label": "Split by",
+      "text": "Language",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 5,
+      "size": "lg"
+    }
+  ],
+  "sw-1024": [
+    {
+      "name": "category",
+      "box": [
+        322.59375,
+        354.4375,
+        318.40625,
+        44
+      ],
+      "label": "Aina ya bidhaa",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "zone",
+      "box": [
+        651,
+        354.4375,
+        318.40625,
+        44
+      ],
+      "label": "Eneo la usafirishaji",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 1,
+      "size": "lg"
+    },
+    {
+      "name": "source",
+      "box": [
+        322.59375,
+        432.28125,
+        318.40625,
+        44
+      ],
+      "label": "Chanzo",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 6,
+      "size": "lg"
+    },
+    {
+      "name": "device",
+      "box": [
+        651,
+        432.28125,
+        318.40625,
+        44
+      ],
+      "label": "Kifaa",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 4,
+      "size": "lg"
+    },
+    {
+      "name": "campaign",
+      "box": [
+        322.59375,
+        510.125,
+        318.40625,
+        44
+      ],
+      "label": "Kiungo maalum",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-place",
+      "box": [
+        322.59375,
+        1492.125,
+        646.8125,
+        44
+      ],
+      "label": "Utakiweka wapi?",
+      "text": "WhatsApp Status",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-page",
+      "box": [
+        322.59375,
+        1574.96875,
+        316.40625,
+        44
+      ],
+      "label": "Ukurasa",
+      "text": "Duka (bidhaa zote)",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "split-by",
+      "box": [
+        322.59375,
+        2078.921875,
+        646.8125,
+        44
+      ],
+      "label": "Gawanya kwa",
+      "text": "Lugha",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 5,
+      "size": "lg"
+    }
+  ],
+  "en-1920": [
+    {
+      "name": "category",
+      "box": [
+        345,
+        266.84375,
+        280.390625,
+        44
+      ],
+      "label": "Category",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "zone",
+      "box": [
+        649.390625,
+        266.84375,
+        280.40625,
+        44
+      ],
+      "label": "Delivery zone",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 1,
+      "size": "lg"
+    },
+    {
+      "name": "source",
+      "box": [
+        953.796875,
+        266.84375,
+        280.390625,
+        44
+      ],
+      "label": "Source",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 6,
+      "size": "lg"
+    },
+    {
+      "name": "device",
+      "box": [
+        1258.1875,
+        266.84375,
+        280.40625,
+        44
+      ],
+      "label": "Device",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 4,
+      "size": "lg"
+    },
+    {
+      "name": "campaign",
+      "box": [
+        1562.59375,
+        266.84375,
+        280.390625,
+        44
+      ],
+      "label": "Tagged link",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-place",
+      "box": [
+        1131,
+        899.078125,
+        712,
+        44
+      ],
+      "label": "Where will you post it?",
+      "text": "WhatsApp Status",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-page",
+      "box": [
+        1131,
+        981.921875,
+        349,
+        44
+      ],
+      "label": "Page",
+      "text": "Shop (all products)",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "split-by",
+      "box": [
+        1583,
+        1463.625,
+        260,
+        44
+      ],
+      "label": "Split by",
+      "text": "Language",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 5,
+      "size": "lg"
+    }
+  ],
+  "sw-1920": [
+    {
+      "name": "category",
+      "box": [
+        345,
+        266.84375,
+        280.390625,
+        44
+      ],
+      "label": "Aina ya bidhaa",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "zone",
+      "box": [
+        649.390625,
+        266.84375,
+        280.40625,
+        44
+      ],
+      "label": "Eneo la usafirishaji",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 1,
+      "size": "lg"
+    },
+    {
+      "name": "source",
+      "box": [
+        953.796875,
+        266.84375,
+        280.390625,
+        44
+      ],
+      "label": "Chanzo",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 6,
+      "size": "lg"
+    },
+    {
+      "name": "device",
+      "box": [
+        1258.1875,
+        266.84375,
+        280.40625,
+        44
+      ],
+      "label": "Kifaa",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 4,
+      "size": "lg"
+    },
+    {
+      "name": "campaign",
+      "box": [
+        1562.59375,
+        266.84375,
+        280.390625,
+        44
+      ],
+      "label": "Kiungo maalum",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-place",
+      "box": [
+        1131,
+        899.078125,
+        712,
+        44
+      ],
+      "label": "Utakiweka wapi?",
+      "text": "WhatsApp Status",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-page",
+      "box": [
+        1131,
+        981.921875,
+        349,
+        44
+      ],
+      "label": "Ukurasa",
+      "text": "Duka (bidhaa zote)",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "split-by",
+      "box": [
+        1583,
+        1463.625,
+        260,
+        44
+      ],
+      "label": "Gawanya kwa",
+      "text": "Lugha",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 5,
+      "size": "lg"
+    }
+  ],
+  "en-3440": [
+    {
+      "name": "category",
+      "box": [
+        1079,
+        266.84375,
+        290.796875,
+        44
+      ],
+      "label": "Category",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "zone",
+      "box": [
+        1393.796875,
+        266.84375,
+        290.796875,
+        44
+      ],
+      "label": "Delivery zone",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 1,
+      "size": "lg"
+    },
+    {
+      "name": "source",
+      "box": [
+        1708.59375,
+        266.84375,
+        290.796875,
+        44
+      ],
+      "label": "Source",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 6,
+      "size": "lg"
+    },
+    {
+      "name": "device",
+      "box": [
+        2023.390625,
+        266.84375,
+        290.796875,
+        44
+      ],
+      "label": "Device",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 4,
+      "size": "lg"
+    },
+    {
+      "name": "campaign",
+      "box": [
+        2338.1875,
+        266.84375,
+        290.796875,
+        44
+      ],
+      "label": "Tagged link",
+      "text": "All",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-place",
+      "box": [
+        1891,
+        899.078125,
+        738,
+        44
+      ],
+      "label": "Where will you post it?",
+      "text": "WhatsApp Status",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-page",
+      "box": [
+        1891,
+        981.921875,
+        362,
+        44
+      ],
+      "label": "Page",
+      "text": "Shop (all products)",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "split-by",
+      "box": [
+        2369,
+        1463.625,
+        260,
+        44
+      ],
+      "label": "Split by",
+      "text": "Language",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 5,
+      "size": "lg"
+    }
+  ],
+  "sw-3440": [
+    {
+      "name": "category",
+      "box": [
+        1079,
+        266.84375,
+        290.796875,
+        44
+      ],
+      "label": "Aina ya bidhaa",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "zone",
+      "box": [
+        1393.796875,
+        266.84375,
+        290.796875,
+        44
+      ],
+      "label": "Eneo la usafirishaji",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 1,
+      "size": "lg"
+    },
+    {
+      "name": "source",
+      "box": [
+        1708.59375,
+        266.84375,
+        290.796875,
+        44
+      ],
+      "label": "Chanzo",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 6,
+      "size": "lg"
+    },
+    {
+      "name": "device",
+      "box": [
+        2023.390625,
+        266.84375,
+        290.796875,
+        44
+      ],
+      "label": "Kifaa",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 4,
+      "size": "lg"
+    },
+    {
+      "name": "campaign",
+      "box": [
+        2338.1875,
+        266.84375,
+        290.796875,
+        44
+      ],
+      "label": "Kiungo maalum",
+      "text": "Zote",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-place",
+      "box": [
+        1891,
+        899.078125,
+        738,
+        44
+      ],
+      "label": "Utakiweka wapi?",
+      "text": "WhatsApp Status",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 12,
+      "size": "lg"
+    },
+    {
+      "name": "share-page",
+      "box": [
+        1891,
+        981.921875,
+        362,
+        44
+      ],
+      "label": "Ukurasa",
+      "text": "Duka (bidhaa zote)",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 3,
+      "size": "lg"
+    },
+    {
+      "name": "split-by",
+      "box": [
+        2369,
+        1463.625,
+        260,
+        44
+      ],
+      "label": "Gawanya kwa",
+      "text": "Lugha",
+      "chip": [
+        "1",
+        "44px",
+        "static"
+      ],
+      "mirror": [
+        "0",
+        "absolute",
+        "inset(50%)"
+      ],
+      "options": 5,
+      "size": "lg"
+    }
+  ]
+}

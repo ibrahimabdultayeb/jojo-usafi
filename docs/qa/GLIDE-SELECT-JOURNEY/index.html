@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website Journey · Glide Select</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#102447;font:15px/1.5 system-ui,sans-serif}
+header{background:#112e5e;color:white}
+header div,main{max-width:1660px;margin:auto;padding:22px clamp(14px,3vw,48px)}
+h1{margin:4px 0 16px;font-size:clamp(22px,3vw,34px);letter-spacing:-.025em;line-height:1.2}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-weight:500;border:1px solid #92abd1;border-radius:10px;color:inherit;background:transparent;padding:9px 14px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:white;color:#112e5e}
+button:focus-visible{outline:2px solid white;outline-offset:3px}
+h2{font-size:18px;margin:0 0 10px;font-weight:600}
+section{margin-bottom:26px}
+.pair{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+figure{margin:0;min-width:0}
+figcaption{color:#475e80;font-size:14px;font-weight:500;margin-left:8px}
+img{display:block;max-width:100%;height:auto}
+a{display:block;width:fit-content;max-width:100%}
+@media(max-width:980px){.pair{grid-template-columns:1fr}}
+</style>
+<header><div>Jojo Usafi · Local Owner screenshots
+<h1>Website Journey dropdowns</h1>
+<nav aria-label="Compare screenshots">
+<button data-view="compare">Before and after · English 1440</button>
+<button data-view="en-1440">English 1440</button><button data-view="en-390">English 390</button>
+<button data-view="sw-1440">Kiswahili 1440</button><button data-view="sw-390">Kiswahili 390</button>
+</nav></div></header>
+<main></main>
+<script>
+const controls = {filters:"Filters",share:"Share a tracked link",split:"Split by",
+  "share-category":"Share · Category","share-product":"Share · Product"};
+const buttons = document.querySelectorAll("button");
+function draw(view) {
+  buttons.forEach(button => button.setAttribute("aria-pressed", button.dataset.view === view));
+  const compare = view === "compare";
+  const key = compare ? "en-1440" : view;
+  const main = document.querySelector("main");
+  main.replaceChildren();
+  function pair(title, rows) {
+    const section = document.createElement("section");
+    const heading = document.createElement("h2");
+    heading.textContent = title;
+    const grid = document.createElement("div");
+    grid.className = "pair";
+    for (const [caption, path] of rows) {
+      const figure = document.createElement("figure");
+      const label = document.createElement("figcaption");
+      label.textContent = caption;
+      const link = document.createElement("a");
+      link.href = path;
+      const img = new Image();
+      img.alt = title + " · " + caption + " · " + key;
+      img.src = path;
+      link.append(img);
+      figure.append(label, link);
+      grid.append(figure);
+    }
+    section.append(heading, grid);
+    main.append(section);
+  }
+  if (compare) {
+    for (const state of ["closed","open"]) {
+      for (const name of ["filters","share","split"]) {
+        const path = key + "-" + name + "-" + state + ".png";
+        pair(controls[name] + " · " + state, [["Before","before/"+path],["After","after/"+path]]);
+      }
+    }
+  } else {
+    for (const [name, title] of Object.entries(controls)) {
+      const prefix = "after/" + key + "-" + name + "-";
+      pair(title, [["Closed",prefix+"closed.png"],["Open",prefix+"open.png"]]);
+    }
+  }
+}
+buttons.forEach(button => button.onclick = () => draw(button.dataset.view));
+draw("compare");
+</script>
+</html>
