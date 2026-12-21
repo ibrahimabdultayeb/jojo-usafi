@@ -2396,6 +2396,18 @@ export type Database = {
         }
         Returns: Json
       }
+      jojo_analytics_product_opportunities: {
+        Args: {
+          p_campaign?: string
+          p_category?: string
+          p_device?: string
+          p_from: string
+          p_source?: string
+          p_to: string
+          p_zone?: string
+        }
+        Returns: Json
+      }
       jojo_analytics_products: {
         Args: {
           p_campaign?: string

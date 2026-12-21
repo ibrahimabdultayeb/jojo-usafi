@@ -1,0 +1,1373 @@
+{
+  "base": "http://127.0.0.1:3187",
+  "checks": [
+    {
+      "name": "the Products panel opens on Top products, as before",
+      "ok": true
+    },
+    {
+      "name": "the Opportunities choice shows how many products are flagged (3)",
+      "ok": true,
+      "detail": "Opportunities\n3"
+    },
+    {
+      "name": "switching crossfades both views (opacity part-way after 60 ms) over the admin's base 200 ms",
+      "ok": true,
+      "detail": {
+        "mid": 0.487911,
+        "durations": [
+          200,
+          200
+        ]
+      }
+    },
+    {
+      "name": "switching changes neither the panel's height nor the position of what follows",
+      "ok": true,
+      "detail": {
+        "before": {
+          "panel": 568.234375,
+          "next": 2948.609375
+        },
+        "after": {
+          "panel": 568.234375,
+          "next": 2948.609375
+        }
+      }
+    },
+    {
+      "name": "the address does not change when switching",
+      "ok": true
+    },
+    {
+      "name": "three flagged products, out of stock first, then rarely added, then often removed",
+      "ok": true,
+      "detail": [
+        "EP05-C03",
+        "EP05-A03",
+        "EP01-C06"
+      ]
+    },
+    {
+      "name": "empty: its flag and figures 12 · 0 · 0 · 0 · 0",
+      "ok": true,
+      "detail": {
+        "sku": "EP05-C03",
+        "text": "Liquid Laundry Detergent Pink Breeze 1500ML Out of stock while viewed Viewed 12 times in the last 7 days Viewed 12 Added 0 Removed 0 Bought 0 In stock 0",
+        "link": "/admin/products/EP05-C03?receive=1#receive-stock",
+        "figures": [
+          "12",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "rarely: its flag and figures 40 · 1 · 0 · 0 · 98",
+      "ok": true,
+      "detail": {
+        "sku": "EP05-A03",
+        "text": "Liquid Laundry Detergent Ocean Breeze 1500ML Viewed often, rarely added Added in 1 of 40 viewing sessions Price changed 21 Dec Viewed 40 Added 1 Removed 0 Bought 0 In stock 98",
+        "link": "/admin/products/EP05-A03",
+        "figures": [
+          "40",
+          "1",
+          "0",
+          "0",
+          "98"
+        ]
+      }
+    },
+    {
+      "name": "removed: its flag and figures 0 · 12 · 6 · 0 · 45",
+      "ok": true,
+      "detail": {
+        "sku": "EP01-C06",
+        "text": "Multipurpose Detergent Orange Fresh 750ML Often removed from cart Viewed 0 Added 12 Removed 6 Bought 0 In stock 45",
+        "link": "/admin/products/EP01-C06",
+        "figures": [
+          "0",
+          "12",
+          "6",
+          "0",
+          "45"
+        ]
+      }
+    },
+    {
+      "name": "the small product (10 viewing sessions, none added) says nothing",
+      "ok": true
+    },
+    {
+      "name": "the healthy product (45% added) is not flagged",
+      "ok": true
+    },
+    {
+      "name": "each name links to its product admin page; the empty one straight to Receive stock",
+      "ok": true,
+      "detail": [
+        "/admin/products/EP05-C03?receive=1#receive-stock",
+        "/admin/products/EP05-A03",
+        "/admin/products/EP01-C06"
+      ]
+    },
+    {
+      "name": "the out-of-stock row says how often it was viewed",
+      "ok": true,
+      "detail": "Liquid Laundry Detergent Pink Breeze 1500ML Out of stock while viewed Viewed 12 times in the last 7 days Viewed 12 Added 0 Removed 0 Bought 0 In stock 0"
+    },
+    {
+      "name": "the Owner sees today's price change on the rarely added product",
+      "ok": true,
+      "detail": "Liquid Laundry Detergent Ocean Breeze 1500ML Viewed often, rarely added Added in 1 of 40 viewing sessions Price changed 21 Dec Viewed 40 Added 1 Removed 0 Bought 0 In stock 98"
+    },
+    {
+      "name": "How this is counted states the thresholds and the shop's add rate (37 of 142 = 26.1%)",
+      "ok": true,
+      "detail": "How this is counted Viewed often, rarely added: viewed in at least 30 sessions, and added to the cart in fewer than half as many of them as across the shop. Across the shop, 26.1% of viewing sessions added the product in this period. Often removed from cart: removed at least 5 times, and at least 30% as often as it was added. Out of stock while viewed: none available now, and viewed at least 10 times in the last 7 days or 3 times today, the same rule as the Overview alert. For the first two, check the photo, the price against similar items, the description in both languages and the pack size. For the third, receive stock. Viewed counts sessions, Added and Removed count times, Bought counts units on completed, paid orders (never demo orders), and In stock is what is available now. Staff devices, automated browsers and test windows are never counted, and below these numbers nothing is flagged."
+    },
+    {
+      "name": "after a filter change Opportunities is still the open tab",
+      "ok": true
+    },
+    {
+      "name": "…and still lists the same three products (all mobile)",
+      "ok": true
+    },
+    {
+      "name": "following a product's link opens its admin page",
+      "ok": true,
+      "detail": "http://127.0.0.1:3187/admin/products/EP05-A03"
+    },
+    {
+      "name": "with reduced motion it is still a crossfade, just quick (120 ms)",
+      "ok": true,
+      "detail": [
+        120,
+        120
+      ]
+    },
+    {
+      "name": "order staff see the same three products and figures",
+      "ok": true
+    },
+    {
+      "name": "…without product links (they cannot open the product admin)",
+      "ok": true
+    },
+    {
+      "name": "…and without the price change (Activity Log is Owner and Manager only)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 390px) the tabs read \"Top products\" and \"Opportunities\"",
+      "ok": true
+    },
+    {
+      "name": "(owner en 390px) the three flags read in en",
+      "ok": true
+    },
+    {
+      "name": "(owner en 390px) no sideways scrolling (0px)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 390px) both tab choices fit, words centred (dx 0, dy 0.5)",
+      "ok": true,
+      "detail": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      }
+    },
+    {
+      "name": "(owner en 390px) header columns sit over the figures (max nullpx)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 390px) product names and figures share a centre line (max nullpx)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 390px) every flag's dot is level with its words (max 0.9px)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 390px) figures use tabular numbers",
+      "ok": true
+    },
+    {
+      "name": "(owner en 390px) nothing overlaps and nothing is cut off",
+      "ok": true,
+      "detail": {
+        "cut": [],
+        "overlaps": []
+      }
+    },
+    {
+      "name": "(owner en 390px) every row is shown, none behind an inner scroll (0px)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 390px) new text uses the admin's own font and no weight above 600",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      }
+    },
+    {
+      "name": "(owner en 390px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.1:1)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 1440px) the tabs read \"Top products\" and \"Opportunities\"",
+      "ok": true
+    },
+    {
+      "name": "(owner en 1440px) the three flags read in en",
+      "ok": true
+    },
+    {
+      "name": "(owner en 1440px) no sideways scrolling (-15px)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 1440px) both tab choices fit, words centred (dx 0, dy 0.5)",
+      "ok": true,
+      "detail": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      }
+    },
+    {
+      "name": "(owner en 1440px) header columns sit over the figures (max 0px)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 1440px) product names and figures share a centre line (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 1440px) every flag's dot is level with its words (max 0.9px)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 1440px) figures use tabular numbers",
+      "ok": true
+    },
+    {
+      "name": "(owner en 1440px) nothing overlaps and nothing is cut off",
+      "ok": true,
+      "detail": {
+        "cut": [],
+        "overlaps": []
+      }
+    },
+    {
+      "name": "(owner en 1440px) every row is shown, none behind an inner scroll (0px)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 1440px) new text uses the admin's own font and no weight above 600",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      }
+    },
+    {
+      "name": "(owner en 1440px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.1:1)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 2560px) the tabs read \"Top products\" and \"Opportunities\"",
+      "ok": true
+    },
+    {
+      "name": "(owner en 2560px) the three flags read in en",
+      "ok": true
+    },
+    {
+      "name": "(owner en 2560px) no sideways scrolling (-15px)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 2560px) both tab choices fit, words centred (dx 0, dy 0.5)",
+      "ok": true,
+      "detail": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      }
+    },
+    {
+      "name": "(owner en 2560px) header columns sit over the figures (max 0px)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 2560px) product names and figures share a centre line (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 2560px) every flag's dot is level with its words (max 0.9px)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 2560px) figures use tabular numbers",
+      "ok": true
+    },
+    {
+      "name": "(owner en 2560px) nothing overlaps and nothing is cut off",
+      "ok": true,
+      "detail": {
+        "cut": [],
+        "overlaps": []
+      }
+    },
+    {
+      "name": "(owner en 2560px) every row is shown, none behind an inner scroll (0px)",
+      "ok": true
+    },
+    {
+      "name": "(owner en 2560px) new text uses the admin's own font and no weight above 600",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      }
+    },
+    {
+      "name": "(owner en 2560px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.1:1)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 390px) the tabs read \"Bidhaa zinazoongoza\" and \"Fursa\"",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 390px) the three flags read in sw",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 390px) no sideways scrolling (0px)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 390px) both tab choices fit, words centred (dx 0, dy 0.5)",
+      "ok": true,
+      "detail": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      }
+    },
+    {
+      "name": "(owner sw 390px) header columns sit over the figures (max nullpx)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 390px) product names and figures share a centre line (max nullpx)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 390px) every flag's dot is level with its words (max 0.9px)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 390px) figures use tabular numbers",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 390px) nothing overlaps and nothing is cut off",
+      "ok": true,
+      "detail": {
+        "cut": [],
+        "overlaps": []
+      }
+    },
+    {
+      "name": "(owner sw 390px) every row is shown, none behind an inner scroll (0px)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 390px) new text uses the admin's own font and no weight above 600",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      }
+    },
+    {
+      "name": "(owner sw 390px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.1:1)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 1440px) the tabs read \"Bidhaa zinazoongoza\" and \"Fursa\"",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 1440px) the three flags read in sw",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 1440px) no sideways scrolling (-15px)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 1440px) both tab choices fit, words centred (dx 0, dy 0.5)",
+      "ok": true,
+      "detail": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      }
+    },
+    {
+      "name": "(owner sw 1440px) header columns sit over the figures (max 0px)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 1440px) product names and figures share a centre line (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 1440px) every flag's dot is level with its words (max 0.9px)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 1440px) figures use tabular numbers",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 1440px) nothing overlaps and nothing is cut off",
+      "ok": true,
+      "detail": {
+        "cut": [],
+        "overlaps": []
+      }
+    },
+    {
+      "name": "(owner sw 1440px) every row is shown, none behind an inner scroll (0px)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 1440px) new text uses the admin's own font and no weight above 600",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      }
+    },
+    {
+      "name": "(owner sw 1440px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.1:1)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 2560px) the tabs read \"Bidhaa zinazoongoza\" and \"Fursa\"",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 2560px) the three flags read in sw",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 2560px) no sideways scrolling (-15px)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 2560px) both tab choices fit, words centred (dx 0, dy 0.5)",
+      "ok": true,
+      "detail": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      }
+    },
+    {
+      "name": "(owner sw 2560px) header columns sit over the figures (max 0px)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 2560px) product names and figures share a centre line (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 2560px) every flag's dot is level with its words (max 0.9px)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 2560px) figures use tabular numbers",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 2560px) nothing overlaps and nothing is cut off",
+      "ok": true,
+      "detail": {
+        "cut": [],
+        "overlaps": []
+      }
+    },
+    {
+      "name": "(owner sw 2560px) every row is shown, none behind an inner scroll (0px)",
+      "ok": true
+    },
+    {
+      "name": "(owner sw 2560px) new text uses the admin's own font and no weight above 600",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      }
+    },
+    {
+      "name": "(owner sw 2560px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.1:1)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 390px) the tabs read \"Top products\" and \"Opportunities\"",
+      "ok": true
+    },
+    {
+      "name": "(staff en 390px) the three flags read in en",
+      "ok": true
+    },
+    {
+      "name": "(staff en 390px) no sideways scrolling (0px)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 390px) both tab choices fit, words centred (dx 0, dy 0.5)",
+      "ok": true,
+      "detail": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      }
+    },
+    {
+      "name": "(staff en 390px) header columns sit over the figures (max nullpx)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 390px) product names and figures share a centre line (max nullpx)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 390px) every flag's dot is level with its words (max 0.9px)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 390px) figures use tabular numbers",
+      "ok": true
+    },
+    {
+      "name": "(staff en 390px) nothing overlaps and nothing is cut off",
+      "ok": true,
+      "detail": {
+        "cut": [],
+        "overlaps": []
+      }
+    },
+    {
+      "name": "(staff en 390px) every row is shown, none behind an inner scroll (0px)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 390px) new text uses the admin's own font and no weight above 600",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      }
+    },
+    {
+      "name": "(staff en 390px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.1:1)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 1440px) the tabs read \"Top products\" and \"Opportunities\"",
+      "ok": true
+    },
+    {
+      "name": "(staff en 1440px) the three flags read in en",
+      "ok": true
+    },
+    {
+      "name": "(staff en 1440px) no sideways scrolling (-15px)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 1440px) both tab choices fit, words centred (dx 0, dy 0.5)",
+      "ok": true,
+      "detail": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      }
+    },
+    {
+      "name": "(staff en 1440px) header columns sit over the figures (max 0px)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 1440px) product names and figures share a centre line (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 1440px) every flag's dot is level with its words (max 0.9px)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 1440px) figures use tabular numbers",
+      "ok": true
+    },
+    {
+      "name": "(staff en 1440px) nothing overlaps and nothing is cut off",
+      "ok": true,
+      "detail": {
+        "cut": [],
+        "overlaps": []
+      }
+    },
+    {
+      "name": "(staff en 1440px) every row is shown, none behind an inner scroll (0px)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 1440px) new text uses the admin's own font and no weight above 600",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      }
+    },
+    {
+      "name": "(staff en 1440px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.1:1)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 2560px) the tabs read \"Top products\" and \"Opportunities\"",
+      "ok": true
+    },
+    {
+      "name": "(staff en 2560px) the three flags read in en",
+      "ok": true
+    },
+    {
+      "name": "(staff en 2560px) no sideways scrolling (-15px)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 2560px) both tab choices fit, words centred (dx 0, dy 0.5)",
+      "ok": true,
+      "detail": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      }
+    },
+    {
+      "name": "(staff en 2560px) header columns sit over the figures (max 0px)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 2560px) product names and figures share a centre line (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 2560px) every flag's dot is level with its words (max 0.9px)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 2560px) figures use tabular numbers",
+      "ok": true
+    },
+    {
+      "name": "(staff en 2560px) nothing overlaps and nothing is cut off",
+      "ok": true,
+      "detail": {
+        "cut": [],
+        "overlaps": []
+      }
+    },
+    {
+      "name": "(staff en 2560px) every row is shown, none behind an inner scroll (0px)",
+      "ok": true
+    },
+    {
+      "name": "(staff en 2560px) new text uses the admin's own font and no weight above 600",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      }
+    },
+    {
+      "name": "(staff en 2560px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.1:1)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 390px) the tabs read \"Bidhaa zinazoongoza\" and \"Fursa\"",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 390px) the three flags read in sw",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 390px) no sideways scrolling (0px)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 390px) both tab choices fit, words centred (dx 0, dy 0.5)",
+      "ok": true,
+      "detail": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      }
+    },
+    {
+      "name": "(staff sw 390px) header columns sit over the figures (max nullpx)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 390px) product names and figures share a centre line (max nullpx)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 390px) every flag's dot is level with its words (max 0.9px)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 390px) figures use tabular numbers",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 390px) nothing overlaps and nothing is cut off",
+      "ok": true,
+      "detail": {
+        "cut": [],
+        "overlaps": []
+      }
+    },
+    {
+      "name": "(staff sw 390px) every row is shown, none behind an inner scroll (0px)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 390px) new text uses the admin's own font and no weight above 600",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      }
+    },
+    {
+      "name": "(staff sw 390px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.1:1)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 1440px) the tabs read \"Bidhaa zinazoongoza\" and \"Fursa\"",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 1440px) the three flags read in sw",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 1440px) no sideways scrolling (-15px)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 1440px) both tab choices fit, words centred (dx 0, dy 0.5)",
+      "ok": true,
+      "detail": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      }
+    },
+    {
+      "name": "(staff sw 1440px) header columns sit over the figures (max 0px)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 1440px) product names and figures share a centre line (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 1440px) every flag's dot is level with its words (max 0.9px)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 1440px) figures use tabular numbers",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 1440px) nothing overlaps and nothing is cut off",
+      "ok": true,
+      "detail": {
+        "cut": [],
+        "overlaps": []
+      }
+    },
+    {
+      "name": "(staff sw 1440px) every row is shown, none behind an inner scroll (0px)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 1440px) new text uses the admin's own font and no weight above 600",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      }
+    },
+    {
+      "name": "(staff sw 1440px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.1:1)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 2560px) the tabs read \"Bidhaa zinazoongoza\" and \"Fursa\"",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 2560px) the three flags read in sw",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 2560px) no sideways scrolling (-15px)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 2560px) both tab choices fit, words centred (dx 0, dy 0.5)",
+      "ok": true,
+      "detail": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      }
+    },
+    {
+      "name": "(staff sw 2560px) header columns sit over the figures (max 0px)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 2560px) product names and figures share a centre line (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 2560px) every flag's dot is level with its words (max 0.9px)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 2560px) figures use tabular numbers",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 2560px) nothing overlaps and nothing is cut off",
+      "ok": true,
+      "detail": {
+        "cut": [],
+        "overlaps": []
+      }
+    },
+    {
+      "name": "(staff sw 2560px) every row is shown, none behind an inner scroll (0px)",
+      "ok": true
+    },
+    {
+      "name": "(staff sw 2560px) new text uses the admin's own font and no weight above 600",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      }
+    },
+    {
+      "name": "(staff sw 2560px) text is at least 12px with contrast 4.5:1 or more (min 12px, 5.1:1)",
+      "ok": true
+    },
+    {
+      "name": "no uncaught page errors in any browser",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "fixture": {
+    "products": {
+      "rarely": {
+        "sku": "EP05-A03",
+        "name": "Liquid Laundry Detergent Ocean Breeze 1500ML"
+      },
+      "healthy": {
+        "sku": "EP05-B03",
+        "name": "Liquid Laundry Detergent White Breeze 1500ML"
+      },
+      "empty": {
+        "sku": "EP05-C03",
+        "name": "Liquid Laundry Detergent Pink Breeze 1500ML"
+      },
+      "removed": {
+        "sku": "EP01-C06",
+        "name": "Multipurpose Detergent Orange Fresh 750ML"
+      },
+      "small": {
+        "sku": "EP05-A02",
+        "name": "Liquid Laundry Detergent Ocean Breeze 5LT"
+      }
+    },
+    "plan": {
+      "rarely": [
+        40,
+        1,
+        0,
+        0
+      ],
+      "healthy": [
+        80,
+        36,
+        0,
+        0
+      ],
+      "empty": [
+        12,
+        0,
+        0,
+        0
+      ],
+      "removed": [
+        0,
+        0,
+        12,
+        6
+      ],
+      "small": [
+        10,
+        0,
+        0,
+        0
+      ]
+    },
+    "events": 197
+  },
+  "layout": [
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 390,
+      "overflowX": 0,
+      "segment": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "columnDx": null,
+      "lineDy": null,
+      "dotDy": 0.9,
+      "tabular": true,
+      "cut": [],
+      "overlaps": [],
+      "hiddenRows": 0,
+      "fonts": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      },
+      "minFont": 12,
+      "minContrast": 5.1
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 1440,
+      "overflowX": -15,
+      "segment": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "columnDx": 0,
+      "lineDy": 0.5,
+      "dotDy": 0.9,
+      "tabular": true,
+      "cut": [],
+      "overlaps": [],
+      "hiddenRows": 0,
+      "fonts": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      },
+      "minFont": 12,
+      "minContrast": 5.1
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 2560,
+      "overflowX": -15,
+      "segment": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "columnDx": 0,
+      "lineDy": 0.5,
+      "dotDy": 0.9,
+      "tabular": true,
+      "cut": [],
+      "overlaps": [],
+      "hiddenRows": 0,
+      "fonts": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      },
+      "minFont": 12,
+      "minContrast": 5.1
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 390,
+      "overflowX": 0,
+      "segment": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "columnDx": null,
+      "lineDy": null,
+      "dotDy": 0.9,
+      "tabular": true,
+      "cut": [],
+      "overlaps": [],
+      "hiddenRows": 0,
+      "fonts": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      },
+      "minFont": 12,
+      "minContrast": 5.1
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "overflowX": -15,
+      "segment": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "columnDx": 0,
+      "lineDy": 0.5,
+      "dotDy": 0.9,
+      "tabular": true,
+      "cut": [],
+      "overlaps": [],
+      "hiddenRows": 0,
+      "fonts": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      },
+      "minFont": 12,
+      "minContrast": 5.1
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "overflowX": -15,
+      "segment": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "columnDx": 0,
+      "lineDy": 0.5,
+      "dotDy": 0.9,
+      "tabular": true,
+      "cut": [],
+      "overlaps": [],
+      "hiddenRows": 0,
+      "fonts": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      },
+      "minFont": 12,
+      "minContrast": 5.1
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 390,
+      "overflowX": 0,
+      "segment": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "columnDx": null,
+      "lineDy": null,
+      "dotDy": 0.9,
+      "tabular": true,
+      "cut": [],
+      "overlaps": [],
+      "hiddenRows": 0,
+      "fonts": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      },
+      "minFont": 12,
+      "minContrast": 5.1
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 1440,
+      "overflowX": -15,
+      "segment": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "columnDx": 0,
+      "lineDy": 0.5,
+      "dotDy": 0.9,
+      "tabular": true,
+      "cut": [],
+      "overlaps": [],
+      "hiddenRows": 0,
+      "fonts": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      },
+      "minFont": 12,
+      "minContrast": 5.1
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 2560,
+      "overflowX": -15,
+      "segment": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "columnDx": 0,
+      "lineDy": 0.5,
+      "dotDy": 0.9,
+      "tabular": true,
+      "cut": [],
+      "overlaps": [],
+      "hiddenRows": 0,
+      "fonts": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      },
+      "minFont": 12,
+      "minContrast": 5.1
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 390,
+      "overflowX": 0,
+      "segment": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "columnDx": null,
+      "lineDy": null,
+      "dotDy": 0.9,
+      "tabular": true,
+      "cut": [],
+      "overlaps": [],
+      "hiddenRows": 0,
+      "fonts": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      },
+      "minFont": 12,
+      "minContrast": 5.1
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 1440,
+      "overflowX": -15,
+      "segment": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "columnDx": 0,
+      "lineDy": 0.5,
+      "dotDy": 0.9,
+      "tabular": true,
+      "cut": [],
+      "overlaps": [],
+      "hiddenRows": 0,
+      "fonts": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      },
+      "minFont": 12,
+      "minContrast": 5.1
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 2560,
+      "overflowX": -15,
+      "segment": {
+        "fit": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "columnDx": 0,
+      "lineDy": 0.5,
+      "dotDy": 0.9,
+      "tabular": true,
+      "cut": [],
+      "overlaps": [],
+      "hiddenRows": 0,
+      "fonts": {
+        "ok": true,
+        "heavy": [],
+        "foreign": []
+      },
+      "minFont": 12,
+      "minContrast": 5.1
+    }
+  ],
+  "motion": {
+    "standard": {
+      "before": {
+        "panel": 568.234375,
+        "next": 2948.609375
+      },
+      "durations": [
+        200,
+        200
+      ],
+      "mid": 0.487911,
+      "after": {
+        "panel": 568.234375,
+        "next": 2948.609375
+      }
+    },
+    "reduced": [
+      120,
+      120
+    ]
+  },
+  "pageErrors": [],
+  "ownerRows": [
+    {
+      "sku": "EP05-C03",
+      "text": "Liquid Laundry Detergent Pink Breeze 1500ML Out of stock while viewed Viewed 12 times in the last 7 days Viewed 12 Added 0 Removed 0 Bought 0 In stock 0",
+      "link": "/admin/products/EP05-C03?receive=1#receive-stock",
+      "figures": [
+        "12",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "sku": "EP05-A03",
+      "text": "Liquid Laundry Detergent Ocean Breeze 1500ML Viewed often, rarely added Added in 1 of 40 viewing sessions Price changed 21 Dec Viewed 40 Added 1 Removed 0 Bought 0 In stock 98",
+      "link": "/admin/products/EP05-A03",
+      "figures": [
+        "40",
+        "1",
+        "0",
+        "0",
+        "98"
+      ]
+    },
+    {
+      "sku": "EP01-C06",
+      "text": "Multipurpose Detergent Orange Fresh 750ML Often removed from cart Viewed 0 Added 12 Removed 6 Bought 0 In stock 45",
+      "link": "/admin/products/EP01-C06",
+      "figures": [
+        "0",
+        "12",
+        "6",
+        "0",
+        "45"
+      ]
+    }
+  ],
+  "staffRows": [
+    {
+      "sku": "EP05-C03",
+      "text": "Liquid Laundry Detergent Pink Breeze 1500ML Out of stock while viewed Viewed 12 times in the last 7 days Viewed 12 Added 0 Removed 0 Bought 0 In stock 0",
+      "link": null,
+      "figures": [
+        "12",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "sku": "EP05-A03",
+      "text": "Liquid Laundry Detergent Ocean Breeze 1500ML Viewed often, rarely added Added in 1 of 40 viewing sessions Viewed 40 Added 1 Removed 0 Bought 0 In stock 98",
+      "link": null,
+      "figures": [
+        "40",
+        "1",
+        "0",
+        "0",
+        "98"
+      ]
+    },
+    {
+      "sku": "EP01-C06",
+      "text": "Multipurpose Detergent Orange Fresh 750ML Often removed from cart Viewed 0 Added 12 Removed 6 Bought 0 In stock 45",
+      "link": null,
+      "figures": [
+        "0",
+        "12",
+        "6",
+        "0",
+        "45"
+      ]
+    }
+  ],
+  "passed": true,
+  "cleanedUp": true
+}

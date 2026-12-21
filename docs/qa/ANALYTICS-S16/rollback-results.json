@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "name": "before: the three S16 functions exist",
+      "ok": true
+    },
+    {
+      "name": "rolled back: the three functions are gone",
+      "ok": true
+    },
+    {
+      "name": "the page still loads; Top products still shows its three lists",
+      "ok": true
+    },
+    {
+      "name": "only Opportunities says Data unavailable · Try again (never an empty list or zeros)",
+      "ok": true
+    },
+    {
+      "name": "the other panels are unaffected (the funnel split still answers)",
+      "ok": true
+    },
+    {
+      "name": "rolled forward: the migration file restores the three functions",
+      "ok": true
+    },
+    {
+      "name": "Opportunities answers again, with no retry message",
+      "ok": true
+    },
+    {
+      "name": "no uncaught page errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "pageErrors": [],
+  "passed": true,
+  "restored": true
+}
