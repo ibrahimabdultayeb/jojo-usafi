@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin typography · Jojo Usafi</title>
+<style>
+@font-face{font-family:Jakarta;src:url('../../../src/app/\(admin\)/admin/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#0a1b3d;font:400 15px/1.5 Jakarta,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1920px;margin:auto;padding:clamp(16px,3vw,52px)}
+h1{font-size:clamp(22px,3vw,32px);line-height:1.2;letter-spacing:-.01em;font-weight:600;margin:6px 0 10px}
+small{font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#164aa8}
+p{margin:0;color:#55688a}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:flex-end}
+nav{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+label{display:grid;gap:5px;font-weight:500;font-size:13px}
+select{padding:8px 14px;height:44px;font:500 15px Jakarta,sans-serif;color:inherit;background:white;border:1px solid #8392aa;border-radius:10px}
+section{margin:24px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,28px)}
+section.phone{max-width:808px}
+figure{margin:0;min-width:0}
+figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:10px;font-size:14px;color:#33476a}
+b{font-weight:600;color:#0a1b3d}
+figure:last-child b{color:#164aa8}
+img{display:block;width:100%;border-radius:10px;box-shadow:0 1px 4px #0a1b3d22}
+a:focus-visible,select:focus-visible{outline:3px solid #1e5fd0;outline-offset:4px}
+@media(max-width:620px){section{grid-template-columns:1fr}}
+</style>
+<main>
+<header>
+<div><small>Jojo Usafi · Admin</small>
+<h1>Plus Jakarta Sans</h1>
+<p>Local demo records. Select an image to see it at full size.</p></div>
+<nav aria-label="Choose a comparison">
+<label>Screen<select id="screen">
+<option value="customer">Customer detail</option><option value="overview">Overview</option>
+<option value="orders">Orders</option><option value="order">Order detail</option>
+<option value="progress">Progress</option><option value="journey">Website Journey</option>
+<option value="reports">Reports</option><option value="products">Products</option>
+<option value="settings">Store Settings</option><option value="sign-in">Sign-in</option>
+</select></label>
+<label>Width<select id="width"><option value="1440">1440 px</option><option value="390">390 px</option></select></label>
+</nav></header>
+<section aria-live="polite">
+<figure><figcaption><b>Before</b> Manrope and Archivo</figcaption><a><img alt=""></a></figure>
+<figure><figcaption><b>After</b> Plus Jakarta Sans</figcaption><a><img alt=""></a></figure>
+</section>
+</main>
+<script>
+const view=document.querySelector("#screen"), width=document.querySelector("#width");
+function render(){
+  document.querySelector("section").classList.toggle("phone",width.value==="390");
+  for(const [i,img] of [...document.images].entries()){
+    const stage=i?"after":"before";
+    img.alt=view.selectedOptions[0].text+" · "+stage+" · "+width.value+" px";
+    img.src=img.parentElement.href=stage+"-"+view.value+"-"+width.value+".jpg";
+  }
+}
+view.onchange=width.onchange=render;
+render();
+</script>
+</html>

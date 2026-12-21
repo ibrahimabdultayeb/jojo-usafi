@@ -22,4 +22,3 @@ output = io.BytesIO()
 font.save(output)
 payload = {"woff2": base64.b64encode(output.getvalue()).decode("ascii")}
 (folder / "initial.json").write_text(json.dumps(payload) + "\n", encoding="ascii")
-
