@@ -402,6 +402,7 @@ export function Sheet({
         aria-label={closeLabel}
         onClick={onClose}
         disabled={busy}
+        aria-busy={busy || undefined}
         tabIndex={-1}
         className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
       />
