@@ -254,6 +254,7 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
   const toggleLabel = collapsed ? t.expand : t.collapse;
   const section = [...OPERATIONS, ...MANAGEMENT].find(item => isActive(pathname, item.href));
   const title = pathname === "/admin/more/analytics/website-journey" ? dictionary.journey.title
+    : pathname === "/admin/more/analytics/regular-customers" ? dictionary.adminRhythm.title
     : pathname === "/admin/more/analytics/reorder" ? dictionary.admin.more.items.reorder.label
     : pathname === "/admin/more/analytics/progress" ? dictionary.adminProgress.page.title
     : pathname === "/admin/products/cost-prices" ? adminTitle(dictionary.adminCosts.bulk)
