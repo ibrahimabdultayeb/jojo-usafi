@@ -29,7 +29,6 @@ const DB = "supabase_db_jojo-s15";
 const PASSWORD = "Local-Proof-2026-x!"; // throwaway, local database only
 const LOGINS = { owner: "proof.owner@example.test", staff: "proof.orderstaff@example.test" };
 const JOURNEY = base + "/admin/more/analytics/website-journey?range=today";
-const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 const COPY = {
   en: { products: "Products", rankings: "Top products", tab: "Opportunities", how: "How this is counted", device: "Device", mobile: "Mobile",
     apply: "Apply", flags: { outOfStock: "Out of stock while viewed", rarelyAdded: "Viewed often, rarely added", removed: "Often removed from cart" },
