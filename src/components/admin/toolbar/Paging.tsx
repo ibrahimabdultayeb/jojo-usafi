@@ -63,29 +63,30 @@ export function PagedResults({ list, data, pending, toolbar, boardSummary, error
   // A short last page can clamp the document scroll offset before the
   // browser even starts scrolling. Preserve its scroll range, out of flow.
   useLayoutEffect(() => {
-    if (returnTo.current !== list.resetKey) return;
+    if (returnTo.current !== list.resetKey) {
+      returnTo.current = null;
+      return;
+    }
     const node = card.current!;
     const distance = Math.ceil(window.innerHeight - node.getBoundingClientRect().top);
     node.dataset.pageReturn = "";
     node.style.setProperty("--page-travel", distance + "px");
-    return () => {
-      delete node.dataset.pageReturn;
-      node.style.removeProperty("--page-travel");
-    };
+    return () => { node.style.removeProperty("--page-travel"); };
   }, [list.resetKey]);
 
+  // Only a committed response changes page. Keep the landing space on a
+  // short page until the next response too, including during a top request.
   useLayoutEffect(() => {
-    if (returnTo.current === null) return;
-    if (error || returnTo.current !== list.resetKey) {
-      card.current?.style.removeProperty("--page-travel");
-      returnTo.current = null;
+    const node = card.current!;
+    const fromBottom = returnTo.current !== null;
+    returnTo.current = null;
+    if (!fromBottom || !page || error) {
+      delete node.dataset.pageReturn;
+      node.style.removeProperty("--page-travel");
       return;
     }
-    if (pending || !page || page.page !== list.page) return;
-    returnTo.current = null;
-    const node = card.current!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const release = () => node.style.removeProperty("--page-travel");
+    const release = () => { node.style.removeProperty("--page-travel"); };
     node.focus({ preventScroll: true });
     node.scrollIntoView({ block: "start", behavior: reduced ? "instant" : "smooth" });
     if (reduced) { release(); return; }
@@ -95,7 +96,7 @@ export function PagedResults({ list, data, pending, toolbar, boardSummary, error
       window.removeEventListener("scrollend", release);
       window.clearTimeout(fallback);
     };
-  }, [list.resetKey, list.page, page, pending, error]);
+  }, [page, error]);
 
   function pager(position: "top" | "bottom") {
     return data && page && <NumberedPager list={{...list, per:data.per}} total={page.total} page={page.page}
