@@ -1,17 +1,15 @@
 "use client";
 
-import { useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useContext, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { fill, type Locale } from "@/lib/i18n";
-import { Pager } from "@/components/admin/toolbar/AdminToolbar";
+import { ListPreferences } from "@/components/admin/toolbar/AdminToolbar";
 import { useAdminList, useToolbarCopy } from "@/components/admin/toolbar/useAdminList";
-import { matches, options, paginate } from "@/components/admin/toolbar/model";
-import { CatalogueEmpty } from "../CatalogueStates";
+import { CatalogueResults, useCatalogueList } from "./CatalogueResults";
 import Link from "@/components/ui/LoadingLink";
 import { AnimatedList } from "@/components/ui/AnimatedList";
-import { Appear } from "@/components/admin/motion/Appear";
 import { useAdminToast } from "@/components/admin/motion/Toast";
-import { Button, EmptyState, Sheet, useSheetPresence } from "@/components/admin/ui";
+import { Sheet, useSheetPresence } from "@/components/admin/ui";
 import { Segment } from "@/components/admin/kit/Segment";
 import { PageHeader } from "@/components/admin/kit/PageHeader";
 import { AdminRoleContext } from "@/components/admin/AdminShell";
@@ -19,60 +17,35 @@ import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { can } from "@/lib/admin/permissions";
 import { saveProductAction, type ActionResult } from "@/lib/admin/actions";
 import type { AdminProduct } from "@/lib/admin/model";
-import { FILTERS } from "./productFilters";
-import { statusTags, visibilityPatch, withLocalVisibility } from "./productListModel";
+import { visibilityPatch, withLocalVisibility } from "./productListModel";
 import { ProductRecord } from "./ProductRecord";
 import styles from "./ProductsList.module.css";
 
-/**
- * The redesigned Products list (ADMIN-UI W3-PRODUCTS-LIST, owner-approved mockup).
- *
- * The list state stays in the URL through the shared useAdminList (search `q`,
- * `filter`, `brand`, `category`, `sort`, `page`), so dashboard links and the
- * back button keep working. The toolbar is drawn here in the new style; the
- * shared AdminToolbar used by other lists is untouched.
- *
- * Costs never reach this component: the page passes only which SKUs have no
- * cost price (see catalogue-consumers.test.ts).
- */
-export function ProductsBrowser({
-  products,
-  missingCosts,
-  showCosts = false,
-  title,
-  subtitle,
-  locale = "en",
-}: {
-  products: AdminProduct[];
-  missingCosts?: string[];
-  showCosts?: boolean;
-  /** Defaults to the dictionary's Products title and subtitle. */
-  title?: string;
-  subtitle?: string;
-  locale?: Locale;
-}) {
+export function ProductsBrowser({ showCosts, locale }: { showCosts: boolean; locale: Locale }) {
   const copy = useToolbarCopy();
-  const t = copy.adminToolbar;
   const p = copy.admin.products;
-  const heading = title ?? p.title;
-  const description = subtitle ?? p.subtitle;
+  const heading = p.title;
+  const description = p.subtitle;
   const router = useRouter();
   const { toast } = useAdminToast();
   const role = useContext(AdminRoleContext);
   // The save is products.editPricing on the server; the editor's switch also asks for editVisibility.
   const canEdit = can(role, "products.editVisibility") && can(role, "products.editPricing");
-  const missing = useMemo(() => missingCosts && new Set(missingCosts), [missingCosts]);
+  const workspace = useCatalogueList("products", showCosts);
+  const { list, result, controls, reload } = workspace;
+  const costBySku = new Map(result?.rows.map(row => [row.sku, row.missingCost]));
 
   // ---------------------------------------------------------------- website switch
   const [local, setLocal] = useState<Record<string, { visible: boolean; updatedAt: string }>>({});
   const [pending, setPending] = useState<Record<string, boolean>>({});
   const inFlight = useRef(new Set<string>());
-  const shown = useMemo(() => products.map(product => withLocalVisibility(product, local[product.sku])), [products, local]);
+  const products = result?.rows;
+  const shown = useMemo(() => products?.map(product => withLocalVisibility(product, local[product.sku])) ?? [], [products, local]);
   const latest = useRef(new Map<string, AdminProduct>());
   useEffect(() => { latest.current = new Map(shown.map(product => [product.sku, product])); }, [shown]);
 
-  async function setVisibility(sku: string, next: boolean) {
-    const product = latest.current.get(sku);
+  async function setVisibility(sku: string, next: boolean, saved?: AdminProduct) {
+    const product = latest.current.get(sku) ?? saved;
     const patch = product && visibilityPatch(product, next);
     if (!product || !patch || inFlight.current.has(sku)) return;
     inFlight.current.add(sku);
@@ -85,88 +58,33 @@ export function ProductsBrowser({
     if (result.ok) {
       const updatedAt = result.updatedAt;
       if (updatedAt) setLocal(current => ({ ...current, [sku]: { visible: next, updatedAt } }));
-      toast({ message: fill(next ? p.nowShown : p.nowHidden, { name: product.name }), undo: () => void setVisibility(sku, !next) });
+      toast({ message: fill(next ? p.nowShown : p.nowHidden, { name: product.name }), undo: () => void setVisibility(sku, !next, { ...product, updatedAt }) });
+      reload();
       router.refresh();
     } else {
-      toast({ message: result.message, error: true, retry: () => void setVisibility(sku, next) });
+      toast({ message: result.message, error: true, retry: () => void setVisibility(sku, next, saved) });
     }
   }
 
-  // ------------------------------------------------------------------- list state
-  const statusLabels: Record<string, string> = {
-    attention: t.attention, "low-stock": t.low, "out-of-stock": t.out, hidden: t.hidden, "missing-image": t.missingImage,
-  };
-  const statuses = [
-    ...FILTERS.filter(f => f.key !== "all").map(f => ({ value: f.key as string, label: statusLabels[f.key] })),
-    ...missing ? [{ value: "no-cost", label: copy.adminCosts.missing }] : [],
-  ];
-  const sorts = [
-    { value: "catalogue", label: t.catalogue }, { value: "name", label: t.name },
-    { value: "sku", label: t.sku }, { value: "price", label: t.price }, { value: "available", label: t.available },
-  ];
-  const list = useAdminList([
-    { key: "filter", label: t.status, options: statuses },
-    { key: "category", label: copy.adminProduct.category, options: options(products.map(item => item.categoryName)) },
-    { key: "brand", label: t.brand, options: options(products.map(item => item.brandName)) },
-  ], sorts);
-
-  const tagged = shown.map(product => ({
-    product,
-    text: [product.name, product.sku, product.brandName, product.packSize, product.categoryName, product.ean, product.itf14].join(" "),
-    tags: { brand: product.brandName, category: product.categoryName, filter: statusTags(product, missing) },
-  }));
-  // Tab counts follow the search, category and brand, but not the status itself.
-  const context = { ...list, selected: { ...list.selected, filter: [] } };
-  const inContext = tagged.filter(row => matches(context, row.text, row.tags));
-  const visible = tagged.filter(row => list.matches(row.text, row.tags)).map(row => row.product);
   const choices = [
-    { value: "", label: p.all, count: inContext.length },
-    ...statuses.map(s => ({ ...s, count: inContext.filter(row => row.tags.filter.includes(s.value)).length })),
+    { value: "", label: p.all, count: result?.context },
+    ...controls.statuses.map(option => ({ ...option, count: result ? result.statuses[option.value] ?? 0 : undefined })),
   ];
-  // A link can repeat filter. Count matching products once even when their statuses overlap.
   const status = list.selected.filter;
   if (status.length > 1) {
-    choices.push({ value: "__several", label: fill(p.selected, { count: status.length }), count: visible.length });
-  }
-  switch (list.sort) {
-    case "name": visible.sort((a, b) => a.name.localeCompare(b.name)); break;
-    case "sku": visible.sort((a, b) => a.sku.localeCompare(b.sku)); break;
-    case "price": visible.sort((a, b) => (a.offerPrice ?? a.price) - (b.offerPrice ?? b.price)); break;
-    case "available": visible.sort((a, b) => a.available - b.available); break;
-  }
-  const result = paginate(visible, list.page);
-  const from = result.total ? (result.page - 1) * 25 + 1 : 0;
-  const to = from ? from + result.rows.length - 1 : 0;
-
-  const header = (toolbar?: ReactNode) => <PageHeader title={heading} description={description} toolbar={toolbar}
-    actions={showCosts ? <Link className={styles.action} href="/admin/products/cost-prices">
-      <AdminIcon name="money" size={16} />{copy.adminCosts.bulk}
-    </Link> : undefined}/>;
-
-  if (products.length === 0) {
-    return <div className={`admin-kit ${styles.root}`}>
-      {header()}
-      <CatalogueEmpty mode="products" filtered={false} clear={() => {}}/>
-    </div>;
+    choices.push({ value: "__several", label: fill(p.selected, { count: status.length }), count: result?.total });
   }
 
   return (
     <div className={`admin-kit ${styles.root}`}>
-      {header(<Toolbar list={list} statuses={choices}/>)}
+      <PageHeader title={heading} description={description} toolbar={<Toolbar list={list} statuses={choices}/>}
+        actions={showCosts ? <Link prefetch={false} className={styles.action} href="/admin/products/cost-prices">
+      <AdminIcon name="money" size={16} />{copy.adminCosts.bulk}
+    </Link> : undefined}/>
 
-      <p className={styles.meta}>
-        <span role="status">{fill(p.showing, { from, to, total: result.total })}</span>
-        <span>{p.barLegend}</span>
-      </p>
-
-      {visible.length === 0 ? (
-        <Appear show from="none" className="admin-list-empty"><EmptyState
-          title={copy.adminCatalogue.filteredTitle}
-          body={p.noMatchBody}
-          icon="search"
-          action={<Button variant="secondary" onClick={list.clear}>{copy.admin.common.clearFilters}</Button>}
-        /></Appear>
-      ) : (
+      <CatalogueResults workspace={workspace}>
+        {() => <>
+          <p className={styles.meta}>{p.barLegend}</p>
         <div className={styles.list}>
           <div className={styles.head} aria-hidden="true">
             <span>{p.colProduct}</span>
@@ -177,15 +95,15 @@ export function ProductsBrowser({
             <span className={styles.headStock}>{copy.adminProduct.available}</span>
             <span className={styles.headWeb}>{p.colWebsite}</span>
           </div>
-          <AnimatedList as="ul" className={styles.rows} items={result.rows} getKey={product => product.sku}
-            setKey={result.page} exit reorder>
+          <AnimatedList as="ul" className={styles.rows} items={shown} getKey={product => product.sku}
+            setKey={result?.page} exit reorder>
             {product => <ProductRecord product={product} locale={locale} canEdit={canEdit}
-              missingCost={missing?.has(product.sku) ?? false} pending={pending[product.sku]}
+              missingCost={costBySku.get(product.sku) ?? false} pending={pending[product.sku]}
               onToggle={(sku, next) => void setVisibility(sku, next)}/>}
           </AnimatedList>
         </div>
-      )}
-      <Pager list={list} result={result}/>
+        </>}
+      </CatalogueResults>
     </div>
   );
 }
@@ -193,7 +111,7 @@ export function ProductsBrowser({
 /** Keep the same status choices and counts on wide and narrow screens. */
 function Toolbar({ list, statuses }: {
   list: ReturnType<typeof useAdminList>;
-  statuses: { value: string; label: string; count: number }[];
+  statuses: { value: string; label: string; count: number | undefined }[];
 }) {
   const copy = useToolbarCopy();
   const t = copy.adminToolbar;
@@ -274,6 +192,7 @@ function Toolbar({ list, statuses }: {
         onClick={() => { list.clear(); input.current?.focus(); }}>{t.clear}</button>
     </div>
 
+    <div className={styles.preferences}><ListPreferences list={list}/></div>
     <Segment label={t.status} items={statuses} value={status.length > 1 ? "__several" : status[0] ?? ""}
       onChange={chooseStatus} onReselect={chooseStatus}/>
   </div>;

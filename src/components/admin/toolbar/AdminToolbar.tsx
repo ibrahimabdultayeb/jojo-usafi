@@ -187,16 +187,7 @@ export function AdminToolbar({ list, label, segmentedSort }: { list: AdminList; 
         {choices}
       </div>}
     </div>
-    {list.paging && <div className={styles.preferences}>
-      <label>{t.per}
-        <select value={list.per} onChange={event => list.change({per:event.target.value})}>
-          {pageSizes.map(value => <option key={value}>{value}</option>)}
-        </select>
-      </label>
-      {list.paging.board && <Segment label={t.view} size="sm" value={list.view}
-        items={[{value:"list",label:t.list},{value:"board",label:t.board}]}
-        onChange={view => list.change({view})}/>}
-    </div>}
+    <ListPreferences list={list}/>
     </div>
     <Appear show={chips.length > 0} from="top">
       <div className={styles.chips}>
@@ -225,4 +216,20 @@ export function Pager({ list, result }: { list: AdminList; result: {page: number
     <span aria-live="polite">{page} / {pages}</span>
     <button type="button" disabled={page === pages} onClick={() => go(page+1)}>{t.next}</button>
   </nav>;
+}
+
+/** Also used by the Products header with its status tabs. */
+export function ListPreferences({ list }: { list: AdminList }) {
+  const t = useToolbarCopy().adminToolbar;
+  if (!list.paging) return null;
+  return <div className={styles.preferences}>
+      <label>{t.per}
+        <select value={list.per} onChange={event => list.change({per:event.target.value})}>
+          {pageSizes.map(value => <option key={value}>{value}</option>)}
+        </select>
+      </label>
+      {list.paging.board && <Segment label={t.view} size="sm" value={list.view}
+        items={[{value:"list",label:t.list},{value:"board",label:t.board}]}
+        onChange={view => list.change({view})}/>}
+    </div>;
 }

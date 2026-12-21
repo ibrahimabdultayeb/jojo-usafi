@@ -29,6 +29,7 @@
 .action:hover { background: var(--kit-hover); }
 
 .toolbar { display: flex; flex-direction: column; gap: 12px; width: 100%; min-width: 0; }
+.preferences { display: flex; justify-content: flex-end; }
 .bar { display: flex; gap: 10px; min-width: 0; }
 
 .control {
@@ -135,6 +136,7 @@
 
 /* ------------------------------------------------------------- result line */
 .meta {
+  margin-bottom: 10px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;

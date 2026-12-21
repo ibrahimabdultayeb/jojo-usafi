@@ -14,48 +14,74 @@ import { Appear } from "./motion/Appear";
 import { CountTo } from "./motion/CountTo";
 import { fill } from "@/lib/i18n";
 
-export function CatalogueWorkspace({ products, mode }: { products: AdminCatalogueProduct[]; mode: "inventory" | "media" }) {
+import { useLocale } from "@/lib/i18n/client";
+import { CatalogueResults, useCatalogueList } from "./products/CatalogueResults";
+import paging from "./products/CatalogueResults.module.css";
+
+type Props = { mode: "inventory" } | { mode: "media"; products: AdminCatalogueProduct[] };
+
+export function CatalogueWorkspace(props: Props) {
+  return props.mode === "media" ? <Media products={props.products}/> : <Inventory/>;
+}
+
+function Inventory() {
+  const dict = useToolbarCopy();
+  const workspace = useCatalogueList("inventory");
+  const { list, result, error } = workspace;
+  const c = dict.admin.catalogue;
+  return <div className={paging.inventory}>
+    <AdminToolbar segmentedSort list={list} label={dict.adminToolbar.product}/>
+    {result && !error && <div className="inventory-results">
+      <p className="admin-result-count"><CountTo value={result.total} format={String}/> {fill(c.countOf, { total: result.size })}</p>
+      <span>{c.units}</span>
+    </div>}
+    <CatalogueResults workspace={workspace}>
+      {rows => <CatalogueRows rows={rows} page={result!.page} media={false}/>}
+    </CatalogueResults>
+  </div>;
+}
+
+// The separate Media Library still receives its existing catalogue.
+function Media({ products }: { products: AdminCatalogueProduct[] }) {
   const dict = useToolbarCopy();
   const t = dict.adminToolbar;
-  const c = dict.admin.catalogue;
-  const p = dict.adminProduct;
-  const media = mode === "media";
   const list = useAdminList([
-    media ? { key: "filter", label: t.photo, options: [
+    { key: "filter", label: t.photo, options: [
       { value: "photos", label: t.photos }, { value: "missing", label: t.missing },
-    ] } : { key: "filter", label: t.stock, options: [
-      { value: "healthy", label: t.healthy }, { value: "low", label: t.low },
-      { value: "out", label: t.out }, { value: "reserved", label: t.reserved },
     ] },
     { key: "brand", label: t.brand, options: options(products.map(p => p.brandName)) },
-  ], [
-    { value: "name", label: t.name }, { value: "sku", label: t.sku },
-    ...media ? [] : [{ value: "available", label: t.available }, { value: "reserved", label: t.mostReserved }],
-  ]);
-  const { sort, clear: clearFilters } = list;
-  const rows = products.filter(p => {
-    const status = p.available <= 0 ? "out" : p.available <= p.lowStockThreshold ? "low" : "healthy";
-    const filter = media ? [p.imageUrl ? "photos" : "missing"] : [status, ...(p.reserved ? ["reserved"] : [])];
-    return list.matches([p.sku,p.name,p.brandName,p.packSize,p.ean,p.itf14].join(" "), {filter, brand:p.brandName});
-  }).sort((a,b) => {
-    if (sort === "sku") return a.sku.localeCompare(b.sku);
-    const diff = sort === "available" ? a.available - b.available : sort === "reserved" ? b.reserved - a.reserved : 0;
-    return diff || a.name.localeCompare(b.name) || a.packSize.localeCompare(b.packSize);
-  });
+  ], [{ value: "name", label: t.name }, { value: "sku", label: t.sku }]);
+  const rows = products.filter(p => list.matches([p.sku,p.name,p.brandName,p.packSize,p.ean,p.itf14].join(" "), {
+    filter: p.imageUrl ? "photos" : "missing", brand: p.brandName,
+  })).sort((a,b) => list.sort === "sku" ? a.sku.localeCompare(b.sku) :
+    a.name.localeCompare(b.name) || a.packSize.localeCompare(b.packSize));
   const result = paginate(rows, list.page);
   return <>
     <AdminToolbar segmentedSort list={list} label={t.product}/>
-    <div className="inventory-results"><p className="admin-result-count" role="status"><CountTo value={rows.length} format={String}/> {fill(c.countOf, { total: products.length })}</p>{!media && <span>{c.units}</span>}</div>
-    {!rows.length ? <Appear show from="none" className="admin-list-empty"><CatalogueEmpty mode={mode} filtered={products.length > 0} clear={clearFilters}/></Appear> :
-      <div role="group" aria-label={media ? c.groupPhotos : c.groupInventory} className="contents">
-      <AnimatedList as="ul" className="inventory-grid" items={result.rows} getKey={product => product.sku}
-        setKey={result.page} exit reorder rowClassName={() => "inventory-row"}>
+    <div className="inventory-results"><p className="admin-result-count" role="status">
+      <CountTo value={rows.length} format={String}/> {fill(dict.admin.catalogue.countOf, { total: products.length })}
+    </p></div>
+    {!rows.length ? <Appear show from="none" className="admin-list-empty">
+      <CatalogueEmpty mode="media" filtered={products.length > 0} clear={list.clear}/>
+    </Appear> : <CatalogueRows rows={result.rows} page={result.page} media/>}
+    <Pager list={list} result={result}/>
+  </>;
+}
+
+function CatalogueRows({rows, page, media}: {rows: AdminCatalogueProduct[]; page: number; media: boolean}) {
+  const { locale, t: dict } = useLocale();
+  const t = dict.adminToolbar;
+  const c = dict.admin.catalogue;
+  const p = dict.adminProduct;
+  return <div role="group" aria-label={media ? c.groupPhotos : c.groupInventory} className="contents">
+      <AnimatedList as="ul" className="inventory-grid" items={rows} getKey={product => product.sku}
+        setKey={page} exit reorder rowClassName={() => "inventory-row"}>
         {product => {
           const empty = product.available <= 0;
           const low = !empty && product.available <= product.lowStockThreshold;
-          const href = `/admin/products/${encodeURIComponent(product.sku)}`;
-          return <div className="inventory-card" data-stock={empty ? "out" : low ? "low" : "healthy"}>
-            <Link href={href} className="inventory-product">
+          const href = `/admin/products/${encodeURIComponent(product.sku)}${locale === "sw" ? "?lang=sw" : ""}`;
+          return <div data-sku={product.sku} className="inventory-card" data-stock={empty ? "out" : low ? "low" : "healthy"}>
+            <Link prefetch={false} href={href} className="inventory-product">
               <span className={`inventory-photo ${product.imageUrl ? "" : "inventory-photo-missing"}`}>
                 {product.imageUrl ? <Image src={product.imageUrl} alt="" width={40} height={40} sizes="40px" className="inventory-product-image"/> : <AdminIcon name="photo" />}
               </span>
@@ -74,11 +100,9 @@ export function CatalogueWorkspace({ products, mode }: { products: AdminCatalogu
               <div className="inventory-available"><dt>{p.available}</dt><dd>{product.available.toLocaleString("en-GB")}</dd></div>
               <div><dt>{c.lowAt}</dt><dd>{product.lowStockThreshold}</dd></div>
             </dl>}
-            <Link href={href} className="inventory-manage">{media ? product.imageUrl ? c.managePhoto : c.addPhoto : c.manageStock}</Link>
+            <Link prefetch={false} href={href} className="inventory-manage">{media ? product.imageUrl ? c.managePhoto : c.addPhoto : c.manageStock}</Link>
           </div>;
         }}
       </AnimatedList>
-      </div>}
-    <Pager list={list} result={result}/>
-  </>;
+    </div>;
 }

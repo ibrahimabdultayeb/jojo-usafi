@@ -28,7 +28,8 @@ const products = load("src/app/(admin)/admin/products/page.tsx", {
   "@/components/ui/LoadingLink": { default: "a" },
   "@/lib/i18n": { getDictionary },
   "@/lib/admin/cost-data": { costCatalogue: costs },
-  "@/lib/admin/authorize": { authorize: async () => ({ ok: true }) },
+  "@/lib/admin/authorize": { authorize: async () => ({ ok: true, staff: { role: "owner" } }) },
+  "@/lib/admin/permissions": { can },
   "@/components/admin/CatalogueStates": { CatalogueForbidden: "aside" },
   "@/components/admin/products/ProductsBrowser": { ProductsBrowser: "article" },
   "@/lib/admin/locale": { adminLocale: async () => "en" },
@@ -61,11 +62,11 @@ beforeEach(() => {
   completions.mockResolvedValue({});
 });
 
-it("rejects a suspicious catalogue read and accepts verified empty stock", async () => {
-  catalogue.mockRejectedValueOnce(new Error("Could not verify an empty catalogue"));
-  await expect(products()).rejects.toThrow("Could not verify an empty catalogue");
-  catalogue.mockResolvedValue({ products: [], complete: true });
-  expect(await products()).toBeTruthy();
+it("does not embed the catalogue or cost list in the Products route", async () => {
+  const view = await products();
+  expect(view.props).toMatchObject({ children: { props: { showCosts: true } } });
+  expect(catalogue).not.toHaveBeenCalled();
+  expect(costs).not.toHaveBeenCalled();
 });
 
 it("uses one period across the dashboard and no longer reads the full catalogue", async () => {
@@ -120,16 +121,4 @@ it("checks staff access before requesting any dashboard data", async () => {
   staff.mockResolvedValue(null);
   await expect(overview()).rejects.toThrow("Sign in");
   for (const read of [summary, days, completions, traffic]) expect(read).not.toHaveBeenCalled();
-});
-
-it("omits cost controls without finance access and never leaks raw costs to the list", async () => {
-  catalogue.mockResolvedValue({ products: [], complete: true });
-  // ADMIN-UI W3: the page wraps the list in the wide tier; the cost link moved into the list as `showCosts`.
-  expect((await products()).props).toMatchObject({ children: { props: { showCosts: false, missingCosts: undefined } } });
-  costs.mockResolvedValue([{ sku: "A", current: null }, { sku: "B", current: 61234 }]);
-  const listed = (await products()) as React.ReactElement<{ children: React.ReactElement<Record<string, unknown>> }>;
-  expect(listed.props).toMatchObject({ children: { props: { showCosts: true, missingCosts: ["A"] } } });
-  expect(JSON.stringify(listed.props.children.props)).not.toContain("61234");
-  costs.mockRejectedValue(new Error("Cost catalogue unavailable"));
-  await expect(products()).rejects.toThrow("Cost catalogue unavailable");
 });

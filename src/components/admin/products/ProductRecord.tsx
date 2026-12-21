@@ -40,7 +40,7 @@ export function ProductRecord({ product, locale, missingCost, canEdit, pending, 
   const href = `/admin/products/${encodeURIComponent(product.sku)}${locale === "sw" ? "?lang=sw" : ""}`;
 
   return (
-    <div className={styles.record}>
+    <div className={styles.record} data-sku={product.sku}>
       <span className={`${styles.photo} admin-product-thumbnail`} data-empty={product.image ? undefined : ""}>
         {product.image
           ? <Image src={product.image.src} alt="" fill sizes="48px"/>
@@ -110,7 +110,7 @@ export function ProductRecord({ product, locale, missingCost, canEdit, pending, 
         </span>}
       </div>
 
-      <Link href={href} className={styles.open} aria-label={fill(p.openNamed, { name: product.name })}>
+      <Link prefetch={false} href={href} className={styles.open} aria-label={fill(p.openNamed, { name: product.name })}>
         <span className={styles.openText} aria-hidden="true">{p.open}</span>
         <AdminIcon name="chevronRight" size={16} />
       </Link>
