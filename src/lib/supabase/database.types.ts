@@ -2465,6 +2465,21 @@ export type Database = {
         }
         Returns: Json
       }
+      jojo_catalogue_page: {
+        Args: {
+          p_brands?: string[]
+          p_categories?: string[]
+          p_column?: string
+          p_filters?: string[]
+          p_list: string
+          p_page?: number
+          p_per?: number
+          p_q?: string
+          p_sort?: string
+          p_view?: string
+        }
+        Returns: Json
+      }
       jojo_claim_first_owner: {
         Args: { p_full_name?: string }
         Returns: {
