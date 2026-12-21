@@ -15,6 +15,29 @@ export function JourneySelect({ name, label, active, choices }: {
   </label>;
 }
 
+/**
+ * "Split by" on the buying steps (S15). Unlike the filters it acts at once: choosing a
+ * dimension opens that split's address (prepared by the server) without moving the page.
+ */
+export function JourneySplit({ label, active, choices }: {
+  label: string; active: string; choices: { value: string; label: string; href: string }[];
+}) {
+  const router = useRouter();
+  const [value, setValue] = useState(active);
+  const [pending, start] = useTransition();
+  return <label className={css.splitBy} aria-busy={pending}>{label}
+    {/* A name renders GlideSelect's native mirror, so it matches the filter controls. */}
+    <GlideSelect className={css.select} animateOptions ariaLabel={label} name="split-by" value={value}
+      options={choices.map(choice => ({ value: choice.value, label: choice.label }))}
+      onChange={next => {
+        const choice = choices.find(option => option.value === next);
+        if (!choice) return;
+        setValue(next);
+        start(() => router.push(choice.href, { scroll: false }));
+      }}/>
+  </label>;
+}
+
 export function JourneyForm({ action, children }: { action: string; children: ReactNode }) {
   const router = useRouter();
   const [pending, start] = useTransition();
