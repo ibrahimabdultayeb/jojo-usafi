@@ -45,6 +45,7 @@ describe("calendar (D9): Monday weeks in Dar es Salaam time", () => {
       .toEqual(["2026-12-14", "2026-12-21", "2026-12-28", "2027-01-04"]);
     expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
     expect([isShopDate("2027-02-29"), isShopDate("2028-02-29")]).toEqual([false, true]);
+    expect([isShopDate("2026-13-45"), isShopDate("2026-12-1"), isShopDate("")]).toEqual([false, false, false]);
   });
 });
 

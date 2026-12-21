@@ -19,6 +19,7 @@ import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
 import CallIcon from "@hugeicons/core-free-icons/CallIcon";
 import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
 import ChartColumnIncreasingIcon from "@hugeicons/core-free-icons/ChartColumnIncreasingIcon";
+import ChartLineData01Icon from "@hugeicons/core-free-icons/ChartLineData01Icon";
 import CheckmarkBadge01Icon from "@hugeicons/core-free-icons/CheckmarkBadge01Icon";
 import CheckmarkCircle02Icon from "@hugeicons/core-free-icons/CheckmarkCircle02Icon";
 import ClipboardClockIcon from "@hugeicons/core-free-icons/ClipboardClockIcon";
@@ -80,6 +81,7 @@ export const adminGlyphs = {
   inventory: WarehouseIcon,
   customers: UserMultipleIcon,
   reports: ChartColumnIncreasingIcon,
+  progress: ChartLineData01Icon,
   deliveryZones: MapsLocation01Icon,
   catalogueSync: Refresh03Icon,
   mediaLibrary: Album01Icon,

@@ -61,6 +61,13 @@ export type Change = {
   relative: number;
 };
 
+/**
+ * The sample size to quote when one side is too small: this period's own when
+ * it is short (so the reason matches the number beside it), otherwise the
+ * comparison's.
+ */
+const shortfall = (current: number, base: number, minimum: number) => current < minimum ? current : base;
+
 function relative(value: number, base: number): number {
   if (base === 0) return value === 0 ? 0 : value > 0 ? Infinity : -Infinity;
   return (value - base) / Math.abs(base);
@@ -98,7 +105,7 @@ export function compareSamples(current: Sample, base: Sample): TooEarly | Change
       const p = base as typeof current;
       const smaller = Math.min(p.total, current.total);
       if (smaller < RULES.rate.minTotal) {
-        return { ok: false, reason: "tooFewBase", count: smaller, needed: RULES.rate.minTotal };
+        return { ok: false, reason: "tooFewBase", count: shortfall(current.total, p.total, RULES.rate.minTotal), needed: RULES.rate.minTotal };
       }
       // "At least 5 expected of the rarer outcome" in each period, under the
       // pooled rate (the usual condition for a two-proportion test).
@@ -117,7 +124,7 @@ export function compareSamples(current: Sample, base: Sample): TooEarly | Change
       const p = base as typeof current;
       const n = Math.min(p.n, current.n);
       if (n < RULES.medianTime.minN || p.minutes == null || current.minutes == null) {
-        return { ok: false, reason: "tooFewOrders", count: n, needed: RULES.medianTime.minN };
+        return { ok: false, reason: "tooFewOrders", count: shortfall(current.n, p.n, RULES.medianTime.minN), needed: RULES.medianTime.minN };
       }
       const real = atLeast(Math.abs(current.minutes - p.minutes), RULES.medianTime.minMinutes)
         && atLeast(Math.abs(relative(current.minutes, p.minutes)), RULES.medianTime.minRelative);
@@ -128,7 +135,7 @@ export function compareSamples(current: Sample, base: Sample): TooEarly | Change
       const p = base as typeof current;
       const n = Math.min(p.n, current.n);
       if (n < RULES.averageMoney.minN || p.tzs == null || current.tzs == null) {
-        return { ok: false, reason: "tooFewOrders", count: n, needed: RULES.averageMoney.minN };
+        return { ok: false, reason: "tooFewOrders", count: shortfall(current.n, p.n, RULES.averageMoney.minN), needed: RULES.averageMoney.minN };
       }
       const real = atLeast(Math.abs(current.tzs - p.tzs), RULES.averageMoney.minTzs)
         && atLeast(Math.abs(relative(current.tzs, p.tzs)), RULES.averageMoney.minRelative);
@@ -139,7 +146,7 @@ export function compareSamples(current: Sample, base: Sample): TooEarly | Change
       const p = base as typeof current;
       const n = Math.min(p.n, current.n);
       if (n < RULES.moneyTotal.minN) {
-        return { ok: false, reason: "tooFewOrders", count: n, needed: RULES.moneyTotal.minN };
+        return { ok: false, reason: "tooFewOrders", count: shortfall(current.n, p.n, RULES.moneyTotal.minN), needed: RULES.moneyTotal.minN };
       }
       const real = atLeast(Math.abs(relative(current.tzs, p.tzs)), RULES.moneyTotal.minRelative);
       return change(current.tzs, p.tzs, real);

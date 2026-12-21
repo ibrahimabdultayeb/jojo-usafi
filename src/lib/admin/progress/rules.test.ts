@@ -131,6 +131,14 @@ describe("median times: ≥ 10 orders each; real when ≥ 20% and ≥ 10 minutes
     expect(judge(confirmTime, time(35, 30), time(74, 1)).reason).toBe("tooFewOrdersOne");
     expect(judge(confirmTime, time(35, 30), { kind: "medianTime", minutes: null, n: 0 }).reason).toBe("tooFewOrdersMany");
   });
+
+  it("quotes this week's own count when this week is the short one, so the reason matches the number shown", () => {
+    // This week: 2 timed orders. The week before: none. The reason says 2, not 0.
+    expect(judge(confirmTime, { kind: "medianTime", minutes: null, n: 0 }, time(816, 2)).values).toEqual({ count: 2, needed: 10 });
+    expect(judge(conversion, rate(0, 0), rate(1, 12)).values).toEqual({ count: 12, needed: 30 });
+    // When this week has enough, the comparison's shortfall is quoted.
+    expect(judge(confirmTime, time(35, 4), time(40, 30)).values).toEqual({ count: 4, needed: 10 });
+  });
 });
 
 describe("average money: ≥ 10 completed orders each; real when ≥ 10% and ≥ TSh 1,000", () => {

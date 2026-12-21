@@ -31,6 +31,8 @@ const ITEMS: {
   {key:"sync",href:"/admin/more/catalogue-sync",icon:"catalogueSync",capability:"catalogue.sync"},
   {key:"website",href:"/admin/more/website",icon:"website",capability:"website.manage"},
   {key:"reports",href:"/admin/more/analytics",icon:"reports",capability:"analytics.view"},
+  // Every staff role reads Progress; money rows exist only for the Owner and Manager.
+  {key:"progress",href:"/admin/more/analytics/progress",icon:"progress",capability:"orders.view"},
   {key:"staff",href:"/admin/more/staff",icon:"team",capability:"staff.manage"},
   {key:"settings",href:"/admin/more/settings",icon:"storeSettings",capability:"settings.socials"},
 ];

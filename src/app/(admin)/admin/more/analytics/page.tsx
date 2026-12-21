@@ -1,6 +1,7 @@
 import { CardCover, Figure } from "@/components/admin/overview/Figures";
 import NextLink from "next/link";
 import { journeyPath } from "@/lib/admin/journey";
+import { PROGRESS_PATH } from "@/components/admin/progress/scorecard-model";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import Link from "@/components/ui/LoadingLink";
 import { AdminPage } from "@/components/admin/AdminShell";
@@ -52,7 +53,10 @@ export default async function AdminReportsPage() {
   return (
     <AdminPage
       title={r.title}
-      action={<NextLink className="admin-back" href={journeyPath}>{t.title} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></NextLink>}
+      action={<span className="flex flex-wrap items-center gap-x-6">
+        <NextLink className="admin-back" href={PROGRESS_PATH}>{dict.adminProgress.page.title} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></NextLink>
+        <NextLink className="admin-back" href={journeyPath}>{t.title} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></NextLink>
+      </span>}
       subtitle={r.subtitle}
       back={back}
     >

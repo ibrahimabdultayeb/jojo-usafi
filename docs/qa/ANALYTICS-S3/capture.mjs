@@ -1,0 +1,98 @@
+// ANALYTICS-S3 screenshots. LOCAL ONLY: drives `next start -p 3017` against the
+// local Supabase stack, signed in through the real sign-in form as the
+// disposable Owner (docs/qa/ADM-WEBSITE/seed-local-staff.mjs) and Order staff
+// (./seed-order-staff.mjs). Passwords are throwaways for the local database.
+//
+//   node docs/qa/ANALYTICS-S3/capture.mjs <set> [filter]
+//
+// <set> names the data state, used as a file-name prefix ("empty", "early").
+// Writes JPEGs next to this file and a JSON summary of what each page showed.
+import { chromium } from "playwright";
+import { mkdirSync, writeFileSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const work = join(here, "..", "..", "..", "tmp", "analytics-s3");
+mkdirSync(work, { recursive: true });
+const base = "http://127.0.0.1:3017";
+const PATH = "/admin/more/analytics/progress";
+const PASSWORD = "Local-Proof-2026-x!";
+const ACCOUNTS = { owner: "proof.owner@example.test", staff: "proof.staff@example.test" };
+const [set = "early", filter = ""] = process.argv.slice(2);
+
+const browser = await chromium.launch();
+const results = [];
+
+async function session(who) {
+  const state = join(work, `${who}-state.json`);
+  if (existsSync(state)) return state;
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  await page.goto(base + "/admin/sign-in?lang=en");
+  await page.locator('input[type="email"]').fill(ACCOUNTS[who]);
+  await page.locator('input[type="password"]').fill(PASSWORD);
+  await page.locator('button[type="submit"]').click();
+  await page.waitForURL(url => !url.pathname.startsWith("/admin/sign-in"), { timeout: 30000 });
+  await context.storageState({ path: state });
+  await context.close();
+  return state;
+}
+
+async function shot({ who, lang, width, week = "", open = [], all = false, name }) {
+  const id = `${set}-${who}-${lang}-${width}${name ? "-" + name : ""}`;
+  // "=owner-en-1440" picks exactly one shot; any other filter matches part of the name.
+  if (filter && (filter.startsWith("=") ? id !== `${set}-${filter.slice(1)}` : !id.includes(filter))) return;
+  const context = await browser.newContext({
+    storageState: await session(who), viewport: { width, height: width === 390 ? 844 : width === 2560 ? 1440 : 900 },
+    reducedMotion: "reduce", deviceScaleFactor: 1, isMobile: width === 390, hasTouch: width === 390,
+  });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
+  page.on("pageerror", e => errors.push(String(e)));
+  // ?lang= sets the admin language cookie for this and later requests.
+  await page.goto(`${base}${PATH}?lang=${lang}${week ? "&week=" + week : ""}`, { waitUntil: "networkidle", timeout: 60000 });
+  if (all) await page.locator("details > summary", { hasText: lang === "sw" ? "Onyesha vipimo vyote" : "Show all" }).first().click();
+  for (const label of open) await page.locator("summary", { hasText: label }).first().click();
+  // Show the whole page at once and let row entrances finish, so no row is
+  // photographed mid-fade and fixed bars sit at the top, not mid-page.
+  await page.evaluate(() => { document.activeElement?.blur?.(); window.scrollTo(0, 0); });
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  await page.setViewportSize({ width, height: Math.min(height, 12000) });
+  await page.waitForTimeout(900);
+  const facts = await page.evaluate(() => {
+    const text = (sel) => [...document.querySelectorAll(sel)].map(n => n.textContent.trim());
+    const doc = document.documentElement;
+    return {
+      title: document.querySelector("h1")?.textContent,
+      week: document.querySelector("nav[aria-label] p")?.textContent,
+      measures: text("summary > span:nth-child(2)"),
+      verdicts: text("summary > span:first-child"),
+      overflowX: doc.scrollWidth > doc.clientWidth,
+      money: /TZS|Product sales|Revenue|Gross profit|Average order|Mauzo|Mapato|Faida/.test(document.querySelector("main")?.innerText ?? ""),
+    };
+  });
+  await page.screenshot({ path: join(here, id + ".jpg"), fullPage: true, type: "jpeg", quality: 82 });
+  results.push({ id, url: page.url().replace(base, ""), errors, ...facts });
+  console.log(id, facts.overflowX ? "OVERFLOW" : "ok", facts.money ? "money" : "no-money", errors.length ? errors : "");
+  await context.close();
+}
+
+for (const who of ["owner", "staff"]) {
+  for (const lang of ["en", "sw"]) {
+    for (const width of [390, 1440, 2560]) await shot({ who, lang, width });
+  }
+}
+// Details: opened rows with their 13-week line, the full list, and a week before tracking began.
+const rows = { en: ["Completed orders", "Visits"], sw: ["Maagizo yaliyokamilika", "Vipindi vya kutembelea"] };
+for (const lang of ["en", "sw"]) {
+  await shot({ who: "owner", lang, width: 1440, open: rows[lang], name: "rows-open" });
+  await shot({ who: "owner", lang, width: 390, open: rows[lang], name: "rows-open" });
+  await shot({ who: "owner", lang, width: 1440, all: true, name: "all" });
+  await shot({ who: "staff", lang, width: 390, all: true, name: "all" });
+  await shot({ who: "owner", lang, width: 1440, week: "2026-11-23", name: "not-tracked" });
+  await shot({ who: "staff", lang, width: 390, week: "2026-11-23", name: "not-tracked" });
+}
+await browser.close();
+writeFileSync(join(here, `${set}-results.json`), JSON.stringify(results, null, 2));
