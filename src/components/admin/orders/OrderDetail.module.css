@@ -51,7 +51,9 @@
 .next p:not(.eyebrow) { margin: 6px 0 0; color: var(--admin-secondary); }
 .next p b { color: var(--admin-ink); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
-.actions :global(.admin-undo) { min-height: 48px; }
+.actions > :is(:global(.admin-undo), :global(.admin-button-accent), .saving) {
+  min-height: 48px; min-width: min(100%, 16rem); justify-content: center;
+}
 .saving { display: inline-flex; align-items: center; min-height: 48px; font-weight: 650; color: var(--admin-secondary); }
 /* Links that look like the shared secondary Button (same tokens, height and radius). */
 .callLink { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 1px solid var(--admin-line); border-radius: 11px; background: var(--admin-surface); color: var(--admin-ink); font-family: var(--font-display), sans-serif; font-size: 14px; font-weight: 700; line-height: 1; }

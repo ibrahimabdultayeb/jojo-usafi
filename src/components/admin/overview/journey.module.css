@@ -106,6 +106,9 @@
 .link { display: block; min-height: 44px; padding: 11px 12px; border: 1px solid var(--admin-line); border-radius: var(--admin-control-radius); background: var(--admin-raised); color: var(--admin-ink); font: 500 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all; cursor: text; }
 .link:focus-visible { outline: 2px solid var(--admin-blue); outline-offset: 2px; }
 .copy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.copyLabel { display: grid; }
+.copyLabel > span { grid-area: 1 / 1; }
+.copyLabel [aria-hidden=true] { visibility: hidden; }
 .copy p { margin: 0; font-size: 13px; font-weight: 600; color: var(--admin-bad); }
 .form[aria-busy=true] .actions > button { opacity: .65; cursor: progress; }
 .appear { display: flex; flex-direction: column; gap: 8px; min-width: 0; }

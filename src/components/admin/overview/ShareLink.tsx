@@ -111,7 +111,10 @@ export function ShareLink({ origin, locale, copy, labels, categories, products }
     </div>
     <div className={css.copy}>
       <Button variant="primary" icon={done ? "check" : "copy"} onClick={copyLink} disabled={!link}>
-        {done ? copy.copied : copy.copy}
+        <span className={css.copyLabel}>
+          <span aria-hidden={done}>{copy.copy}</span>
+          <span aria-hidden={!done}>{copy.copied}</span>
+        </span>
       </Button>
       <p id={ids + "status"} role="status" data-failed={refused || undefined}>
         {refused ? copy.failed : <span className="sr-only">{done ? copy.copied : ""}</span>}

@@ -13,9 +13,13 @@
 .stat header { align-items: flex-start; }
 .stat header > span { display: grid; place-items: center; min-height: 20px; color: var(--admin-muted); }
 .stat h3,.info h3 { font-weight: 600; color: var(--admin-secondary); font-size: 14px; line-height: 1.4; }
-.meta { align-items: center; }
-.meta:has([data-verdict]) { min-height: 30px; }
-.meta:has([data-compact]) { min-height: 54px; }
+/* Keep the verdict, chart and comparison line slots between date ranges.
+   Minima let longer translations and enlarged text continue to wrap. */
+.meta { align-items: center; min-height: 54px; }
+.foot { min-height: 44px; }
+.cards:has(> :nth-child(5)) .foot { min-height: calc(44px + 2lh + 3px); }
+.info [data-compact] { min-height: calc(44px + 1lh); }
+
 .meta > :first-child { flex-shrink: 0; }
 .foot a { min-height: 44px; min-width: 44px; display: flex; align-items: flex-start; padding-block: 5px; }
 .foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -66,8 +70,16 @@
 }
 /* Keep the whole verdict and a readable chart even with longer translations. */
 @container overview (max-width: 1200px) {
+  .cards .meta { min-height: 84px; }
+  .cards:has(> :nth-child(5)) .foot:lang(sw) { min-height: calc(44px + 3lh + 8px); }
   .meta { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px; }
   .meta [data-compact] { width: 100%; flex: none; }
+}
+@container overview (max-width: 620px) {
+  .cards .stat:last-child:nth-child(odd) .meta { min-height: 30px; }
+  .cards:has(> :nth-child(5)) .stat:nth-child(-n+2) .foot { min-height: 48px; }
+  .cards:has(> :nth-child(5)) .stat:nth-child(n+3) .foot { min-height: calc(44px + 2lh + 4px); }
+  .info [data-compact] { min-height: calc(44px + 2lh); }
 }
 @container overview (max-width: 380px) {
   .amount { font-size: clamp(17px,6cqi,22px); }
