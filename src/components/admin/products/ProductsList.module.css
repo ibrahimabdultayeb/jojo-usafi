@@ -70,6 +70,10 @@
 .erase:hover { background: var(--kit-hover); color: var(--kit-ink); }
 
 .select { gap: 6px; padding-left: 12px; flex: 1 1 0; min-width: 0; }
+.filters .select:last-child { flex-grow: 1.65; }
+@container products (min-width: 880px) {
+  .bar .search { flex: 1.15 1 0; }
+}
 .select label { color: var(--kit-muted); font-size: 14px; white-space: nowrap; }
 .select > :global(.glide-select) { flex: 1; }
 .select :global(.glide-select__trigger) { padding-left: 4px; box-shadow: none; }
