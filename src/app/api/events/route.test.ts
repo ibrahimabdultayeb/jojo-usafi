@@ -1,8 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
 
+type Reply = { error: { code: string } | null };
 const { rpc, pending } = vi.hoisted(() => ({
-  rpc:vi.fn(() => ({ abortSignal:vi.fn() })), pending:[] as Array<() => Promise<void>>,
+  rpc:vi.fn((..._args:unknown[]) => ({ abortSignal:vi.fn(async ():Promise<Reply> => ({ error:null })) })),
+  pending:[] as Array<() => Promise<void>>,
 }));
 vi.mock("next/server",()=>({ after:(job:()=>Promise<void>)=>pending.push(job) }));
 vi.mock("@/lib/supabase/admin",()=>({ getServiceRoleSupabase:()=>({rpc}) }));
@@ -71,6 +73,46 @@ describe("event intake",()=>{
     expect(pending).toHaveLength(2);
     await pending[0]();
     expect(JSON.stringify(rpc.mock.calls)).not.toMatch(/Mozilla|Android|SM-A145F/);
+  });
+
+  it("forwards a tagged visit's label from the fixed list, as a campaign visit",async()=>{
+    const cases:[unknown,string|undefined][] = [["wa-status","wa-status"],[" WA_Status ","wa-status"],
+      ["Asha +255 712 234 567","other"],["",undefined]];
+    for (const [campaign] of cases) await post({...sample,campaign});
+    expect(pending).toHaveLength(cases.length);
+    for (const job of pending) await job();
+    cases.forEach(([,label],i)=>{
+      const args=rpc.mock.calls[i][1] as Record<string,unknown>;
+      if (label) expect(args).toMatchObject({p_source:"campaign",p_campaign:label});
+      else expect(args).not.toHaveProperty("p_campaign");
+    });
+    expect(JSON.stringify(rpc.mock.calls)).not.toMatch(/Asha|255/);
+  });
+
+  it("drops a label that is not short text",async()=>{
+    for (const campaign of [42,null,["wa-status"],"x".repeat(65)]) await post({...sample,campaign});
+    expect(pending).toHaveLength(0);
+  });
+
+  it("keeps the visit without its label when the database predates tagged links",async()=>{
+    const reply=(error:Reply["error"])=>({ abortSignal:vi.fn(async ():Promise<Reply> => ({ error })) });
+    rpc.mockReturnValueOnce(reply({code:"PGRST202"}));
+    await post({...sample,campaign:"tiktok"});
+    await pending[0]();
+    expect(rpc).toHaveBeenCalledTimes(2);
+    expect(rpc.mock.calls[0][1]).toMatchObject({p_campaign:"tiktok"});
+    expect(rpc.mock.calls[1][1]).toEqual({p_session_id:sample.session_id,p_source:"campaign",p_device:"mobile",
+      p_events:sample.events.map(e=>({...e,search_query:"soap"}))});
+
+    // Any other failure, or an untagged visit, is never sent twice.
+    rpc.mockClear();
+    rpc.mockReturnValueOnce(reply({code:"57014"}));
+    await post({...sample,campaign:"tiktok"});
+    rpc.mockReturnValueOnce(reply({code:"PGRST202"}));
+    await post(sample);
+    await pending[1]();
+    await pending[2]();
+    expect(rpc).toHaveBeenCalledTimes(2);
   });
 
   it("uses the byte limit even without a trustworthy length and accepts 20 events",async()=>{
