@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "@/components/ui/LoadingLink";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "../kit/AdminIcon";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { StatusChip, StatusMark } from "../kit/StatusMark";
 import { StaffNoteEditor } from "./StaffNoteEditor";
@@ -81,7 +81,7 @@ export async function OrderDetail({ order, timeline, role, catalogue, images }: 
     <div className={styles.cardHead}><h2 id="order-items">{t.items}</h2><span className={styles.sub}>{itemCount(totals.items, locale)}</span></div>
     <ul className={styles.items}>
       {order.lines.map(line => <li key={line.sku}>
-        <span className={styles.thumb}>{images[line.sku] ? <Image src={images[line.sku]} alt="" width={44} height={44} /> : <Icon name="package" />}</span>
+        <span className={styles.thumb}>{images[line.sku] ? <Image src={images[line.sku]} alt="" width={44} height={44} /> : <AdminIcon name="photo" />}</span>
         <span className={styles.name}>{line.name}{line.size && <span className={styles.size}>{line.size}</span>}<small>{line.sku}</small></span>
         <span className={styles.qty}>{line.quantity} × {formatTsh(line.unitPrice)}</span>
         <b className={styles.lineTotal}>{formatTsh(line.quantity * line.unitPrice)}</b>
@@ -108,7 +108,7 @@ export async function OrderDetail({ order, timeline, role, catalogue, images }: 
   const customerCard = <section className={styles.card} style={slot(4)} aria-labelledby="order-customer">
     <div className={styles.cardHead}>
       <h2 id="order-customer">{t.customerTitle}</h2>
-      {order.customer.id && <Link className={styles.link} href={`/admin/customers/${order.customer.id}`}>{t.customerProfile}<Icon name="arrowRight" /></Link>}
+      {order.customer.id && <Link className={styles.link} href={`/admin/customers/${order.customer.id}`}>{t.customerProfile}<AdminIcon name="arrowRight" size={16} /></Link>}
     </div>
     <div className={styles.customer}>
       <span className={styles.avatar} aria-hidden="true">{initials(order.customer.name)}</span>
@@ -116,7 +116,7 @@ export async function OrderDetail({ order, timeline, role, catalogue, images }: 
     </div>
     <a className={styles.tel} href={telHref(order.customer.phone)}><bdi>{formatPhoneE164(order.customer.phone)}</bdi></a>
     <div className={styles.contact}>
-      <a className={styles.callLink} href={telHref(order.customer.phone)}><Icon name="phone" />{t.call}</a>
+      <a className={styles.callLink} href={telHref(order.customer.phone)}><AdminIcon name="phone" size={16} />{t.call}</a>
       <a className={styles.callLink} href={waHref} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />WhatsApp</a>
     </div>
     <dl className={styles.kv}>

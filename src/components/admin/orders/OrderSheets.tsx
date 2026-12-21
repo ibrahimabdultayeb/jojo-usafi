@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "../kit/AdminIcon";
 import { Button, Sheet } from "@/components/admin/ui";
 import { AdminNotice } from "../AdminState";
 import { Appear } from "../motion/Appear";
@@ -68,7 +68,7 @@ export function DeliveryFailedSheet({ onConfirm, ...sheet }: SheetProps & {
           { value: "yes", label: <>{delivery.returned} · {delivery.reserved}</> },
           { value: "no", label: <>{delivery.lost} · {delivery.writeOff}</> },
         ]} />
-        <p className={styles.warning}><Icon name="package" />{delivery.choose}</p>
+        <p className={styles.warning}><AdminIcon name="inventory" size={16} /><span>{delivery.choose}</span></p>
       </div>
     </div>
     <div className={styles.sheetActions}>
@@ -111,7 +111,7 @@ export function PaymentSheet({ order, onConfirm, ...sheet }: SheetProps & {
       </Button>
       <Button variant="secondary" full disabled={sheet.busy} onClick={sheet.onClose}>{t.notYet}</Button>
     </div>
-    <p className={styles.warning}><Icon name="shield" />{t.completeWarning}</p>
+    <p className={styles.warning}><AdminIcon name="info" size={16} /><span>{t.completeWarning}</span></p>
     <Appear show={!!sheet.error} className="mt-4"><AdminNotice>{sheet.error}</AdminNotice></Appear>
   </Sheet>;
 }

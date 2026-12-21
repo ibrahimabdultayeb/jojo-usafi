@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useTransition, type CSSProperties, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import Link from "@/components/ui/LoadingLink";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "../kit/AdminIcon";
 import { DemoChip } from "@/components/admin/DemoChip";
 import { Button, useSheetPresence } from "@/components/admin/ui";
 import { useAdminLocale } from "@/components/admin/AdminLocale";
@@ -206,20 +206,20 @@ export function OrderWorkspace({ order: current, role, catalogue, openIssues, sl
   return <div className={`admin-kit ${styles.page}`} data-admin-width="wide" data-order-stage={stage}>
     <div className={styles.headerWrap}>
       <PageHeader
-        breadcrumb={<Link href="/admin/orders"><Icon name="arrowLeft" className="mr-2 h-4 w-4" />{dict.admin.orders.title}</Link>}
+        breadcrumb={<Link href="/admin/orders" className={styles.back}><AdminIcon name="arrowLeft" size={16} />{dict.admin.orders.title}</Link>}
         title={current.number}
         description={<>
           <span className={styles.chips}>
             <StatusChip tone={stageTone(shownStage)} progress={STAGE_PROGRESS[shownStage]}>{dict.admin.stages[shownStage]}</StatusChip>
             {current.channel === "demo" && <DemoChip />}
-            {openIssues > 0 && <a className={styles.issueChip} href="#order-issues"><Icon name="message" />
-              {fill(openIssues === 1 ? t.openIssueOne : t.openIssueMany, { count: openIssues })}</a>}
+            {openIssues > 0 && <a className={styles.issueChip} href="#order-issues"><AdminIcon name="orderIssues" size={16} />
+              <span>{fill(openIssues === 1 ? t.openIssueOne : t.openIssueMany, { count: openIssues })}</span></a>}
           </span>
           <span className={styles.meta}>
-            <span><Icon name="clock" />{fill(t.placedOn, { when: whenExactly(current.placed, locale) })}</span>
-            <span><Icon name="package" />{items}</span>
-            <span><Icon name="wallet" /><b>{formatTsh(totals.total)}</b> · {paid ? fill(t.paidBy, { method: methodShown(paid.method).toLowerCase() }) : preference}</span>
-            <span><Icon name="mapPin" />{current.delivery.zone}</span>
+            <span><AdminIcon name="placed" size={16} />{fill(t.placedOn, { when: whenExactly(current.placed, locale) })}</span>
+            <span><AdminIcon name="package" size={16} />{items}</span>
+            <span><AdminIcon name="money" size={16} /><b>{formatTsh(totals.total)}</b> · {paid ? fill(t.paidBy, { method: methodShown(paid.method).toLowerCase() }) : preference}</span>
+            <span><AdminIcon name="deliveryZones" size={16} />{current.delivery.zone}</span>
           </span>
         </>}
         actions={mayAmend ? <Button variant="secondary" icon="edit" disabled={busy} onClick={() => { setError(null); setAmendOpen(true); }}>{t.amend}</Button> : undefined}
@@ -236,7 +236,7 @@ export function OrderWorkspace({ order: current, role, catalogue, openIssues, sl
           <div className={styles.actions}>
             {primary}
             {(waiting || stage === "out_for_delivery" || stage === "delivery_failed") &&
-              <a className={styles.callLink} href={telHref(current.customer.phone)}><Icon name="phone" />{t.call}</a>}
+              <a className={styles.callLink} href={telHref(current.customer.phone)}><AdminIcon name="phone" size={16} />{t.call}</a>}
             {stage === "new" && <Button variant="quiet" icon="toConfirm" disabled={busy}
               state={workingKey === "awaiting" && (saving || receipt) ? "busy" : workingKey === "awaiting" && error ? "failed" : "idle"}
               onClick={() => void run(() => advanceOrderAction(current.id, "awaiting_confirmation"), fresh => fresh.stage === "awaiting_confirmation", "awaiting")}>
@@ -263,7 +263,7 @@ export function OrderWorkspace({ order: current, role, catalogue, openIssues, sl
           <div className={styles.dangerList}>
             {mayFail && <div><Button variant="danger" icon="deliveryFailed" full disabled={busy} onClick={() => { setError(null); setFailedOpen(true); }}>{t.markFailed}</Button>
               <p className={styles.sub}>{t.failedHint}</p></div>}
-            {mayCancel && <div><Button variant="danger" icon="close" full disabled={busy} onClick={() => { setError(null); setCancelOpen(true); }}>{t.cancel}</Button>
+            {mayCancel && <div><Button variant="danger" icon="cancelled" full disabled={busy} onClick={() => { setError(null); setCancelOpen(true); }}>{t.cancel}</Button>
               <p className={styles.sub}>{writtenOff ? delivery.cancelLost : t.cancelHint}</p></div>}
           </div>
         </section>}
