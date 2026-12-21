@@ -1,3 +1,5 @@
+import type { Role } from "@/lib/admin/permissions";
+import { Goals } from "../progress/goals/Goals";
 import Link from "@/components/ui/LoadingLink";
 import { adminHref } from "@/lib/admin/dashboard-range";
 import { PROGRESS_PATH } from "../progress/scorecard-model";
@@ -10,12 +12,13 @@ import { VerdictBadge } from "./VerdictBadge";
 import { weeklySnapshot } from "./weekly";
 import styles from "./weekly.module.css";
 
-type Props = { weeks: ReturnType<typeof getProgressWeeks>; locale: Locale; retry: string };
+type Props = { role: Role; weeks: ReturnType<typeof getProgressWeeks>; locale: Locale; retry: string };
 const glyph = { completedOrders: "completed", visits: "website", conversion: "reports" } as const;
 
-async function Results({ weeks, locale, retry }: Props) {
+async function Results({ role, weeks, locale, retry }: Props) {
   const { adminOverview: { weekly: t, retry: tryAgain }, journey } = getDictionary(locale);
-  const snapshot = weeklySnapshot(await weeks ?? [], locale);
+  const rows = await weeks;
+  const snapshot = weeklySnapshot(rows ?? [], locale);
   const progress = <Link className={styles.progress} prefetch={false}
     href={adminHref(PROGRESS_PATH, locale, snapshot ? { week: snapshot.start } : undefined)}>
     {t.seeProgress} <AdminIcon name="arrowRight" size={16}/>
@@ -44,6 +47,7 @@ async function Results({ weeks, locale, retry }: Props) {
         <p>{row.explanation}</p>
       </li>)}
     </AnimatedList>
+    {rows && <Goals weeks={rows} role={role} locale={locale} compact/>}
   </>;
 }
 
