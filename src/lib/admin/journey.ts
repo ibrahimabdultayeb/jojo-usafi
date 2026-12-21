@@ -1,4 +1,5 @@
 import type { AnalyticsFilters, AnalyticsReports } from "./analytics";
+import { CAMPAIGNS } from "@/lib/analytics/campaign";
 import { overviewHref, type OverviewParams, type OverviewRange } from "./dashboard-range";
 import { can, type Role } from "./permissions";
 
@@ -13,6 +14,8 @@ export function parseFilters(params: OverviewParams): AnalyticsFilters {
   return {
     source: sources.find(s => s === params.source), device: devices.find(d => d === params.device),
     zone: slug(params.zone), category: slug(params.category),
+    // Tagged link (S14): only a label from the fixed list, never the address's own text.
+    campaign: CAMPAIGNS.find(c => c === params.campaign),
   };
 }
 export function journeyHref(range: OverviewRange, locale: string, filters: AnalyticsFilters = {}) {

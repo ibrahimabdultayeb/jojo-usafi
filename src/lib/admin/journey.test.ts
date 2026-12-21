@@ -32,6 +32,15 @@ const hour = day / 24;
 const at = (offset: number) => new Date(Date.parse("2026-12-17T00:00:00+03:00") + offset * hour).toISOString();
 const windowAt = (start: number, end: number) => ({ starts_at: at(start), ends_at: at(end) });
 
+it("reads a tagged-link filter only from the fixed list and keeps it in drilldowns", () => {
+  const filters = parseFilters({ campaign: "wa-status", device: "mobile" });
+  expect(filters.campaign).toBe("wa-status");
+  expect(journeyHref(range, "en", filters)).toBe("/admin/more/analytics/website-journey?from=2026-12-15&to=2026-12-17&device=mobile&campaign=wa-status");
+  for (const campaign of ["WA-STATUS", "whatsapp", "Asha 0712", ["wa-status"], ""]) {
+    expect(parseFilters({ campaign } as never).campaign).toBeUndefined();
+  }
+});
+
 it("marks only the excluded hour untracked, including either side of a comparison", () => {
   const data = { ...meta, exclusions: [windowAt(11, 12)] };
   const gap = coverage(data, at(11), at(12));

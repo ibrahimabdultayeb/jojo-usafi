@@ -24,6 +24,7 @@ import CheckmarkBadge01Icon from "@hugeicons/core-free-icons/CheckmarkBadge01Ico
 import CheckmarkCircle02Icon from "@hugeicons/core-free-icons/CheckmarkCircle02Icon";
 import ClipboardClockIcon from "@hugeicons/core-free-icons/ClipboardClockIcon";
 import Clock01Icon from "@hugeicons/core-free-icons/Clock01Icon";
+import Copy01Icon from "@hugeicons/core-free-icons/Copy01Icon";
 import DashboardSquare02Icon from "@hugeicons/core-free-icons/DashboardSquare02Icon";
 import Delete02Icon from "@hugeicons/core-free-icons/Delete02Icon";
 import DeliveryTruck02Icon from "@hugeicons/core-free-icons/DeliveryTruck02Icon";
@@ -33,6 +34,7 @@ import HistoryIcon from "@hugeicons/core-free-icons/HistoryIcon";
 import Image02Icon from "@hugeicons/core-free-icons/Image02Icon";
 import InformationCircleIcon from "@hugeicons/core-free-icons/InformationCircleIcon";
 import InternetIcon from "@hugeicons/core-free-icons/InternetIcon";
+import Link01Icon from "@hugeicons/core-free-icons/Link01Icon";
 import Location01Icon from "@hugeicons/core-free-icons/Location01Icon";
 import LockKeyholeIcon from "@hugeicons/core-free-icons/LockKeyholeIcon";
 import Logout03Icon from "@hugeicons/core-free-icons/Logout03Icon";
@@ -148,6 +150,8 @@ export const adminGlyphs = {
   hold: Tap01Icon,
   reset: RotateCcwIcon,
   publish: Upload04Icon,
+  copy: Copy01Icon,
+  link: Link01Icon,
   security: SecurityCheckIcon,
   lock: LockKeyholeIcon,
   showPassword: ViewIcon,

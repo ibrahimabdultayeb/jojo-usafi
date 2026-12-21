@@ -1,0 +1,834 @@
+{
+  "base": "http://127.0.0.1:3187",
+  "checks": [
+    {
+      "name": "rows follow the database ranking, untagged last",
+      "ok": true,
+      "detail": [
+        "WhatsApp Status 42 With an order · 6 14.3%",
+        "Flyer (QR) 35 With an order · 2 Too early to tell Only 2 sessions placed an order. A rate needs at least 5.",
+        "Instagram bio 12 With an order · 0 Too early to tell Only 12 sessions. A rate needs at least 30.",
+        "Untagged sessions 39 With an order · 0 Too early to tell No session placed an order yet. A rate needs at least 5."
+      ]
+    },
+    {
+      "name": "WhatsApp Status: 42 sessions, 6 with an order and a rate (enough data)",
+      "ok": true,
+      "detail": "WhatsApp Status 42 With an order · 6 14.3%"
+    },
+    {
+      "name": "Flyer (QR): 35 sessions but only 2 orders, so too early with the reason, no percentage",
+      "ok": true,
+      "detail": "Flyer (QR) 35 With an order · 2 Too early to tell Only 2 sessions placed an order. A rate needs at least 5."
+    },
+    {
+      "name": "Instagram bio: 12 sessions, too early with the reason",
+      "ok": true,
+      "detail": "Instagram bio 12 With an order · 0 Too early to tell Only 12 sessions. A rate needs at least 30."
+    },
+    {
+      "name": "no percentage appears on a too-early row",
+      "ok": true
+    },
+    {
+      "name": "a product is chosen",
+      "ok": true,
+      "detail": "zero-stain-acidic-tile-grout-cleaner-1lt"
+    },
+    {
+      "name": "the link has the Kiswahili prefix, the product and src=tiktok",
+      "ok": true,
+      "detail": "http://127.0.0.1:3187/sw/product/zero-stain-acidic-tile-grout-cleaner-1lt?src=tiktok"
+    },
+    {
+      "name": "the button confirms \"Copied\"",
+      "ok": true
+    },
+    {
+      "name": "the clipboard holds exactly that link",
+      "ok": true,
+      "detail": "http://127.0.0.1:3187/sw/product/zero-stain-acidic-tile-grout-cleaner-1lt?src=tiktok"
+    },
+    {
+      "name": "the confirmation returns to Copy link after a moment",
+      "ok": true
+    },
+    {
+      "name": "English drops the prefix",
+      "ok": true
+    },
+    {
+      "name": "the shopper's browser is not automated and not staff",
+      "ok": true
+    },
+    {
+      "name": "the link opened the Kiswahili product page",
+      "ok": true,
+      "detail": "http://127.0.0.1:3187/sw/product/zero-stain-acidic-tile-grout-cleaner-1lt?src=tiktok"
+    },
+    {
+      "name": "the visit started a session",
+      "ok": true,
+      "detail": "f6428abb-3227-4992-bd86-d846a85bb56f"
+    },
+    {
+      "name": "the local database recorded source=campaign, campaign=tiktok, in Kiswahili, on that product",
+      "ok": true,
+      "detail": [
+        "campaign tiktok sw session_start /product",
+        "campaign tiktok sw page_view /product/zero-stain-acidic-tile-grout-cleaner-1lt",
+        "campaign tiktok sw product_view /product/zero-stain-acidic-tile-grout-cleaner-1lt"
+      ]
+    },
+    {
+      "name": "Website Journey now lists TikTok with 1 session, too early",
+      "ok": true,
+      "detail": "TikTok 1 With an order · 0 Too early to tell Only 1 session. A rate needs at least 30."
+    },
+    {
+      "name": "applying the control writes ?campaign=tiktok",
+      "ok": true
+    },
+    {
+      "name": "the control shows TikTok",
+      "ok": true
+    },
+    {
+      "name": "the rows narrow to TikTok alone",
+      "ok": true,
+      "detail": [
+        "TikTok 1 With an order · 0 Too early to tell Only 1 session. A rate needs at least 30."
+      ]
+    },
+    {
+      "name": "an address with ?campaign=wa-status selects it in the control",
+      "ok": true
+    },
+    {
+      "name": "…and narrows the rows to WhatsApp Status",
+      "ok": true,
+      "detail": [
+        "WhatsApp Status 42 With an order · 6 14.3%"
+      ]
+    },
+    {
+      "name": "an address with text off the list is ignored",
+      "ok": true
+    },
+    {
+      "name": "Clear filters removes the campaign from the address",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) panels read \"Sessions by tagged link\" and \"Share a tracked link\"",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) WhatsApp Status shows a rate; Flyer shows \"Too early to tell\"",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) no sideways scrolling (0px)",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) every dropdown option fits when chosen (7 dropdowns)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(en 390px) row names and numbers sit on one line, centred (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) the too-early mark is level with its words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) no row text is cut off",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(en 390px) every row is shown, none behind an inner scroll (0px hidden)",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) the copy icon is level with its words (0.3px)",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) the language halves are equal and centred (dx 0, dy 0.5)",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) the whole link is visible (wraps, no overflow)",
+      "ok": true
+    },
+    {
+      "name": "(en 390px) text is at least 12px with contrast 4.5:1 or more (min 13px, 5.6:1)",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) panels read \"Sessions by tagged link\" and \"Share a tracked link\"",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) WhatsApp Status shows a rate; Flyer shows \"Too early to tell\"",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) no sideways scrolling (-15px)",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) every dropdown option fits when chosen (7 dropdowns)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(en 1440px) row names and numbers sit on one line, centred (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) the too-early mark is level with its words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) no row text is cut off",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(en 1440px) every row is shown, none behind an inner scroll (0px hidden)",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) the copy icon is level with its words (0.3px)",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) the language halves are equal and centred (dx 0, dy 0.5)",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) the whole link is visible (wraps, no overflow)",
+      "ok": true
+    },
+    {
+      "name": "(en 1440px) text is at least 12px with contrast 4.5:1 or more (min 13px, 5.6:1)",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) panels read \"Sessions by tagged link\" and \"Share a tracked link\"",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) WhatsApp Status shows a rate; Flyer shows \"Too early to tell\"",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) no sideways scrolling (-15px)",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) every dropdown option fits when chosen (7 dropdowns)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(en 2560px) row names and numbers sit on one line, centred (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) the too-early mark is level with its words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) no row text is cut off",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(en 2560px) every row is shown, none behind an inner scroll (0px hidden)",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) the copy icon is level with its words (0.3px)",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) the language halves are equal and centred (dx 0, dy 0.5)",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) the whole link is visible (wraps, no overflow)",
+      "ok": true
+    },
+    {
+      "name": "(en 2560px) text is at least 12px with contrast 4.5:1 or more (min 13px, 5.6:1)",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) panels read \"Vipindi kwa kiungo maalum\" and \"Shiriki kiungo maalum\"",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) WhatsApp Status shows a rate; Flyer shows \"Bado ni mapema kusema\"",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) no sideways scrolling (0px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) every dropdown option fits when chosen (7 dropdowns)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(sw 390px) row names and numbers sit on one line, centred (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) the too-early mark is level with its words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) no row text is cut off",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(sw 390px) every row is shown, none behind an inner scroll (0px hidden)",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) the copy icon is level with its words (0.3px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) the language halves are equal and centred (dx 0, dy 0.5)",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) the whole link is visible (wraps, no overflow)",
+      "ok": true
+    },
+    {
+      "name": "(sw 390px) text is at least 12px with contrast 4.5:1 or more (min 13px, 5.6:1)",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) panels read \"Vipindi kwa kiungo maalum\" and \"Shiriki kiungo maalum\"",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) WhatsApp Status shows a rate; Flyer shows \"Bado ni mapema kusema\"",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) no sideways scrolling (-15px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) every dropdown option fits when chosen (7 dropdowns)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(sw 1440px) row names and numbers sit on one line, centred (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) the too-early mark is level with its words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) no row text is cut off",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(sw 1440px) every row is shown, none behind an inner scroll (0px hidden)",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) the copy icon is level with its words (0.3px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) the language halves are equal and centred (dx 0, dy 0.5)",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) the whole link is visible (wraps, no overflow)",
+      "ok": true
+    },
+    {
+      "name": "(sw 1440px) text is at least 12px with contrast 4.5:1 or more (min 13px, 5.6:1)",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) panels read \"Vipindi kwa kiungo maalum\" and \"Shiriki kiungo maalum\"",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) WhatsApp Status shows a rate; Flyer shows \"Bado ni mapema kusema\"",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) no sideways scrolling (-15px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) every dropdown option fits when chosen (7 dropdowns)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(sw 2560px) row names and numbers sit on one line, centred (max 0.5px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) the too-early mark is level with its words (max 0.4px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) no row text is cut off",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(sw 2560px) every row is shown, none behind an inner scroll (0px hidden)",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) the copy icon is level with its words (0.3px)",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) the language halves are equal and centred (dx 0, dy 0.5)",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) the whole link is visible (wraps, no overflow)",
+      "ok": true
+    },
+    {
+      "name": "(sw 2560px) text is at least 12px with contrast 4.5:1 or more (min 13px, 5.6:1)",
+      "ok": true
+    },
+    {
+      "name": "no uncaught page errors in any browser",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "fixtures": {
+    "wa-status": {
+      "sessions": 42,
+      "withOrder": 6
+    },
+    "flyer-qr": {
+      "sessions": 35,
+      "withOrder": 2
+    },
+    "instagram-bio": {
+      "sessions": 12,
+      "withOrder": 0
+    }
+  },
+  "visit": {
+    "link": "http://127.0.0.1:3187/sw/product/zero-stain-acidic-tile-grout-cleaner-1lt?src=tiktok",
+    "session": "f6428abb-3227-4992-bd86-d846a85bb56f",
+    "rows": [
+      "campaign tiktok sw session_start /product",
+      "campaign tiktok sw page_view /product/zero-stain-acidic-tile-grout-cleaner-1lt",
+      "campaign tiktok sw product_view /product/zero-stain-acidic-tile-grout-cleaner-1lt"
+    ]
+  },
+  "layout": [
+    {
+      "lang": "en",
+      "width": 390,
+      "overflowX": 0,
+      "selects": [
+        {
+          "name": "category",
+          "room": 264,
+          "widest": 92.8,
+          "fits": true
+        },
+        {
+          "name": "zone",
+          "room": 264,
+          "widest": 110.8,
+          "fits": true
+        },
+        {
+          "name": "source",
+          "room": 264,
+          "widest": 98.4,
+          "fits": true
+        },
+        {
+          "name": "device",
+          "room": 264,
+          "widest": 53.8,
+          "fits": true
+        },
+        {
+          "name": "campaign",
+          "room": 264,
+          "widest": 136.4,
+          "fits": true
+        },
+        {
+          "name": "share-place",
+          "room": 264,
+          "widest": 140.6,
+          "fits": true
+        },
+        {
+          "name": "share-page",
+          "room": 264,
+          "widest": 128.4,
+          "fits": true
+        }
+      ],
+      "rowDy": 0.5,
+      "earlyDy": 0.4,
+      "cut": [],
+      "copyDy": 0.3,
+      "segment": {
+        "equal": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "hiddenRows": 0,
+      "linkFits": true,
+      "minFont": 13,
+      "minContrast": 5.6
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "overflowX": -15,
+      "selects": [
+        {
+          "name": "category",
+          "room": 281,
+          "widest": 92.8,
+          "fits": true
+        },
+        {
+          "name": "zone",
+          "room": 281,
+          "widest": 110.8,
+          "fits": true
+        },
+        {
+          "name": "source",
+          "room": 281,
+          "widest": 98.4,
+          "fits": true
+        },
+        {
+          "name": "device",
+          "room": 281,
+          "widest": 53.8,
+          "fits": true
+        },
+        {
+          "name": "campaign",
+          "room": 281,
+          "widest": 136.4,
+          "fits": true
+        },
+        {
+          "name": "share-place",
+          "room": 437,
+          "widest": 140.6,
+          "fits": true
+        },
+        {
+          "name": "share-page",
+          "room": 437,
+          "widest": 128.4,
+          "fits": true
+        }
+      ],
+      "rowDy": 0.5,
+      "earlyDy": 0.4,
+      "cut": [],
+      "copyDy": 0.3,
+      "segment": {
+        "equal": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "hiddenRows": 0,
+      "linkFits": true,
+      "minFont": 13,
+      "minContrast": 5.6
+    },
+    {
+      "lang": "en",
+      "width": 2560,
+      "overflowX": -15,
+      "selects": [
+        {
+          "name": "category",
+          "room": 243,
+          "widest": 92.8,
+          "fits": true
+        },
+        {
+          "name": "zone",
+          "room": 243,
+          "widest": 110.8,
+          "fits": true
+        },
+        {
+          "name": "source",
+          "room": 243,
+          "widest": 98.4,
+          "fits": true
+        },
+        {
+          "name": "device",
+          "room": 243,
+          "widest": 53.8,
+          "fits": true
+        },
+        {
+          "name": "campaign",
+          "room": 243,
+          "widest": 136.4,
+          "fits": true
+        },
+        {
+          "name": "share-place",
+          "room": 690,
+          "widest": 140.6,
+          "fits": true
+        },
+        {
+          "name": "share-page",
+          "room": 690,
+          "widest": 128.4,
+          "fits": true
+        }
+      ],
+      "rowDy": 0.5,
+      "earlyDy": 0.4,
+      "cut": [],
+      "copyDy": 0.3,
+      "segment": {
+        "equal": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "hiddenRows": 0,
+      "linkFits": true,
+      "minFont": 13,
+      "minContrast": 5.6
+    },
+    {
+      "lang": "sw",
+      "width": 390,
+      "overflowX": 0,
+      "selects": [
+        {
+          "name": "category",
+          "room": 264,
+          "widest": 112.5,
+          "fits": true
+        },
+        {
+          "name": "zone",
+          "room": 264,
+          "widest": 110.8,
+          "fits": true
+        },
+        {
+          "name": "source",
+          "room": 264,
+          "widest": 121.4,
+          "fits": true
+        },
+        {
+          "name": "device",
+          "room": 264,
+          "widest": 79,
+          "fits": true
+        },
+        {
+          "name": "campaign",
+          "room": 264,
+          "widest": 210.2,
+          "fits": true
+        },
+        {
+          "name": "share-place",
+          "room": 264,
+          "widest": 216.9,
+          "fits": true
+        },
+        {
+          "name": "share-page",
+          "room": 264,
+          "widest": 131.2,
+          "fits": true
+        }
+      ],
+      "rowDy": 0.5,
+      "earlyDy": 0.4,
+      "cut": [],
+      "copyDy": 0.3,
+      "segment": {
+        "equal": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "hiddenRows": 0,
+      "linkFits": true,
+      "minFont": 13,
+      "minContrast": 5.6
+    },
+    {
+      "lang": "sw",
+      "width": 1440,
+      "overflowX": -15,
+      "selects": [
+        {
+          "name": "category",
+          "room": 281,
+          "widest": 112.5,
+          "fits": true
+        },
+        {
+          "name": "zone",
+          "room": 281,
+          "widest": 110.8,
+          "fits": true
+        },
+        {
+          "name": "source",
+          "room": 281,
+          "widest": 121.4,
+          "fits": true
+        },
+        {
+          "name": "device",
+          "room": 281,
+          "widest": 79,
+          "fits": true
+        },
+        {
+          "name": "campaign",
+          "room": 281,
+          "widest": 210.2,
+          "fits": true
+        },
+        {
+          "name": "share-place",
+          "room": 437,
+          "widest": 216.9,
+          "fits": true
+        },
+        {
+          "name": "share-page",
+          "room": 437,
+          "widest": 131.2,
+          "fits": true
+        }
+      ],
+      "rowDy": 0.5,
+      "earlyDy": 0.4,
+      "cut": [],
+      "copyDy": 0.3,
+      "segment": {
+        "equal": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "hiddenRows": 0,
+      "linkFits": true,
+      "minFont": 13,
+      "minContrast": 5.6
+    },
+    {
+      "lang": "sw",
+      "width": 2560,
+      "overflowX": -15,
+      "selects": [
+        {
+          "name": "category",
+          "room": 243,
+          "widest": 112.5,
+          "fits": true
+        },
+        {
+          "name": "zone",
+          "room": 243,
+          "widest": 110.8,
+          "fits": true
+        },
+        {
+          "name": "source",
+          "room": 243,
+          "widest": 121.4,
+          "fits": true
+        },
+        {
+          "name": "device",
+          "room": 243,
+          "widest": 79,
+          "fits": true
+        },
+        {
+          "name": "campaign",
+          "room": 243,
+          "widest": 210.2,
+          "fits": true
+        },
+        {
+          "name": "share-place",
+          "room": 690,
+          "widest": 216.9,
+          "fits": true
+        },
+        {
+          "name": "share-page",
+          "room": 690,
+          "widest": 131.2,
+          "fits": true
+        }
+      ],
+      "rowDy": 0.5,
+      "earlyDy": 0.4,
+      "cut": [],
+      "copyDy": 0.3,
+      "segment": {
+        "equal": true,
+        "dx": 0,
+        "dy": 0.5
+      },
+      "hiddenRows": 0,
+      "linkFits": true,
+      "minFont": 13,
+      "minContrast": 5.6
+    }
+  ],
+  "pageErrors": [],
+  "rowsBefore": [
+    "WhatsApp Status 42 With an order · 6 14.3%",
+    "Flyer (QR) 35 With an order · 2 Too early to tell Only 2 sessions placed an order. A rate needs at least 5.",
+    "Instagram bio 12 With an order · 0 Too early to tell Only 12 sessions. A rate needs at least 30.",
+    "Untagged sessions 39 With an order · 0 Too early to tell No session placed an order yet. A rate needs at least 5."
+  ],
+  "passed": true,
+  "cleanedUp": true
+}
