@@ -11,7 +11,48 @@ const wait = async fn=>{
 };
 const params=()=>new URL(page.url()).searchParams;
 try {
-  await wait(()=>page.goto(url+"?page=3"));
+  // Keep the real request pending to verify the slow state and recovery.
+  let release;
+  const gate = new Promise(resolve=>{release=resolve});
+  await page.route("**/reorder/records?*",async route=>{await gate;await route.continue()},{times:1});
+  await page.goto(url+"?lang=en");
+  await page.locator('.admin-route-loading[data-slow=true]').waitFor({timeout:20000});
+  assert.equal(await page.locator("[data-sku]").count(),0);
+  release();
+  await page.locator("[data-sku]").first().waitFor();
+  evidence.slow="Delayed the first local response past the slow-loader threshold, then released it";
+  const middle=[];
+  for (const per of [10,25,50,100]) {
+    const pageNumber=Math.ceil(Math.ceil(201/per)/2);
+    await wait(()=>page.goto(url+"?per="+per+"&page="+pageNumber+"&sort=sku&lang=sw"));
+    const first=await page.locator("[data-sku]").first().getAttribute("data-sku");
+    assert.equal(first,"AL-"+String((pageNumber-1)*per+1).padStart(3,"0"));
+    assert.equal(await page.locator("[data-sku]").count(),per);
+    middle.push({per,pageNumber,first});
+  }
+  evidence.middle=middle;
+  const initial = await page.request.get(url+"?page=3&lang=en");
+  assert(initial.ok());
+  const html = await initial.text();
+  assert(!/AL-\d{3}/.test(html));
+  evidence.initial = "No fixture SKUs embedded in server page";
+  await wait(()=>page.goto(url+"?page=3&lang=en"));
+  await page.waitForTimeout(500);
+  evidence.sidebar = await page.evaluate(async()=>{
+    const samples=[];
+    const toggle=document.querySelector(".admin-sidebar-toggle");
+    for(let i=0;i<2;i++) {
+      const start=performance.now();
+      toggle.click();
+      while(performance.now()-start<550) {
+        await new Promise(resolve=>requestAnimationFrame(resolve));
+        const nodes=[toggle,document.querySelector(".admin-sidebar .admin-avatar"),...document.querySelectorAll(".admin-sidebar nav a svg")];
+        samples.push(nodes.map(node=>node.getBoundingClientRect().y));
+      }
+    }
+    return {frames:samples.length,items:samples[0].length,
+      maxVerticalShift:Math.max(...samples.flatMap(row=>row.map((y,i)=>Math.abs(y-samples[0][i]))))};
+  });
   assert.equal(params().get("per"),"25");
   const toggle=page.locator("[data-admin-toolbar] [aria-haspopup]");
   await toggle.focus();
@@ -66,6 +107,17 @@ try {
   await page.waitForTimeout(800);
   assert.equal(params().get("lane"),"now");
   evidence.snap="Horizontal wheel gesture snapped to Order now";
+  const touch = await page.context().newCDPSession(page);
+  await touch.send("Emulation.setTouchEmulationEnabled",{enabled:true});
+  for (let i=0;i<13;i++) {
+    await touch.send("Input.dispatchTouchEvent",{type:i?"touchMove":"touchStart",touchPoints:[{x:325-i*21,y:650}]});
+    await page.waitForTimeout(32);
+  }
+  await touch.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+  await page.waitForTimeout(800);
+  assert.equal(params().get("lane"),"soon");
+  evidence.swipe="Touch gesture advanced one column";
+  assert(evidence.sidebar.maxVerticalShift<1);
   console.log(evidence);
 } finally {
   writeFileSync(out("interaction.json"),JSON.stringify(evidence,null,2)+"\n");

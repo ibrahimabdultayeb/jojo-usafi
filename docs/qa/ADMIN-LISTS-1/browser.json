@@ -1,0 +1,2667 @@
+{
+  "matrix": [
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1440,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1440,
+      "collapsed": "false",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 1051,
+      "lane": 252,
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1440,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1440,
+      "collapsed": "true",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 1255,
+      "lane": 303,
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 2560,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 2560,
+      "collapsed": "false",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 1540,
+      "lane": 375,
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 2560,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 2560,
+      "collapsed": "true",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 1540,
+      "lane": 375,
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 390,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 390,
+      "collapsed": "false",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 325,
+      "lane": 319,
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 390,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 390,
+      "collapsed": "true",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 325,
+      "lane": 319,
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 430,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 430
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 430,
+      "collapsed": "false",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 365,
+      "lane": 359,
+      "viewport": 430
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 430,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 430
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 430,
+      "collapsed": "true",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 365,
+      "lane": 359,
+      "viewport": 430
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 768,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 768
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 768,
+      "collapsed": "false",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 691,
+      "lane": 220,
+      "viewport": 768
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 768,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 768
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 768,
+      "collapsed": "true",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 691,
+      "lane": 220,
+      "viewport": 768
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1024,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1024
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1024,
+      "collapsed": "false",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 656,
+      "lane": 220,
+      "viewport": 1024
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1024,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1024
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1024,
+      "collapsed": "true",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 860,
+      "lane": 220,
+      "viewport": 1024
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1920,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1920
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1920,
+      "collapsed": "false",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 1515,
+      "lane": 368,
+      "viewport": 1920
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1920,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1920
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1920,
+      "collapsed": "true",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 1540,
+      "lane": 375,
+      "viewport": 1920
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 3440,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 3440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 3440,
+      "collapsed": "false",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 1540,
+      "lane": 375,
+      "viewport": 3440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 3440,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 3440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 3440,
+      "collapsed": "true",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 1540,
+      "lane": 375,
+      "viewport": 3440
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "collapsed": "false",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Imeisha 50",
+        "Agiza sasa 50",
+        "Agiza karibuni 50",
+        "Zipo stoo 51"
+      ],
+      "track": 1051,
+      "lane": 252,
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "collapsed": "true",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Imeisha 50",
+        "Agiza sasa 50",
+        "Agiza karibuni 50",
+        "Zipo stoo 51"
+      ],
+      "track": 1255,
+      "lane": 303,
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "collapsed": "false",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Imeisha 50",
+        "Agiza sasa 50",
+        "Agiza karibuni 50",
+        "Zipo stoo 51"
+      ],
+      "track": 1540,
+      "lane": 375,
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "collapsed": "true",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Imeisha 50",
+        "Agiza sasa 50",
+        "Agiza karibuni 50",
+        "Zipo stoo 51"
+      ],
+      "track": 1540,
+      "lane": 375,
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 390,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 390,
+      "collapsed": "false",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Imeisha 50",
+        "Agiza sasa 50",
+        "Agiza karibuni 50",
+        "Zipo stoo 51"
+      ],
+      "track": 325,
+      "lane": 319,
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 390,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 390,
+      "collapsed": "true",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Imeisha 50",
+        "Agiza sasa 50",
+        "Agiza karibuni 50",
+        "Zipo stoo 51"
+      ],
+      "track": 325,
+      "lane": 319,
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 1440,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 1440,
+      "collapsed": "false",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 1051,
+      "lane": 252,
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 1440,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 1440,
+      "collapsed": "true",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 1255,
+      "lane": 303,
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 2560,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 2560,
+      "collapsed": "false",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 1540,
+      "lane": 375,
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 2560,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 2560,
+      "collapsed": "true",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 1540,
+      "lane": 375,
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 390,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 390,
+      "collapsed": "false",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 325,
+      "lane": 319,
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 390,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 390,
+      "collapsed": "true",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Out of stock 50",
+        "Order now 50",
+        "Order soon 50",
+        "Stocked 51"
+      ],
+      "track": 325,
+      "lane": 319,
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 1440,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 1440,
+      "collapsed": "false",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Imeisha 50",
+        "Agiza sasa 50",
+        "Agiza karibuni 50",
+        "Zipo stoo 51"
+      ],
+      "track": 1051,
+      "lane": 252,
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 1440,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 1440,
+      "collapsed": "true",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Imeisha 50",
+        "Agiza sasa 50",
+        "Agiza karibuni 50",
+        "Zipo stoo 51"
+      ],
+      "track": 1255,
+      "lane": 303,
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 2560,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 2560,
+      "collapsed": "false",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Imeisha 50",
+        "Agiza sasa 50",
+        "Agiza karibuni 50",
+        "Zipo stoo 51"
+      ],
+      "track": 1540,
+      "lane": 375,
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 2560,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 2560,
+      "collapsed": "true",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Imeisha 50",
+        "Agiza sasa 50",
+        "Agiza karibuni 50",
+        "Zipo stoo 51"
+      ],
+      "track": 1540,
+      "lane": 375,
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 390,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 390,
+      "collapsed": "false",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Imeisha 50",
+        "Agiza sasa 50",
+        "Agiza karibuni 50",
+        "Zipo stoo 51"
+      ],
+      "track": 325,
+      "lane": 319,
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 390,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 390,
+      "collapsed": "true",
+      "view": "board",
+      "count": 40,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Imeisha 50",
+        "Agiza sasa 50",
+        "Agiza karibuni 50",
+        "Zipo stoo 51"
+      ],
+      "track": 325,
+      "lane": 319,
+      "viewport": 390
+    }
+  ],
+  "frames": [
+    {
+      "role": "owner",
+      "label": "page",
+      "frames": 46,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "mixed": 10
+    },
+    {
+      "role": "owner",
+      "label": "size",
+      "frames": 44,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "mixed": 10
+    },
+    {
+      "role": "owner",
+      "label": "view",
+      "frames": 47,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "mixed": 10
+    },
+    {
+      "role": "owner",
+      "label": "reduced view",
+      "frames": 45,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 2,
+      "mixed": 5
+    },
+    {
+      "role": "owner",
+      "label": "mobile page",
+      "frames": 46,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "mixed": 10
+    },
+    {
+      "role": "owner",
+      "label": "mobile size",
+      "frames": 42,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "mixed": 10
+    },
+    {
+      "role": "owner",
+      "label": "mobile view",
+      "frames": 42,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "mixed": 10
+    },
+    {
+      "role": "order_staff",
+      "label": "page",
+      "frames": 45,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "mixed": 10
+    },
+    {
+      "role": "order_staff",
+      "label": "size",
+      "frames": 43,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "mixed": 10
+    },
+    {
+      "role": "order_staff",
+      "label": "view",
+      "frames": 45,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "mixed": 10
+    },
+    {
+      "role": "order_staff",
+      "label": "reduced view",
+      "frames": 43,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 2,
+      "mixed": 6
+    },
+    {
+      "role": "order_staff",
+      "label": "mobile page",
+      "frames": 45,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "mixed": 10
+    },
+    {
+      "role": "order_staff",
+      "label": "mobile size",
+      "frames": 43,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "mixed": 10
+    },
+    {
+      "role": "order_staff",
+      "label": "mobile view",
+      "frames": 44,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "mixed": 10
+    }
+  ],
+  "network": [
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=2",
+      "bytes": 3579,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 8738,
+      "total": 201,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=25&view=board&page=1",
+      "bytes": 35423,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 25,
+        "now": 25,
+        "soon": 25,
+        "stocked": 25
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=25&view=list&page=1",
+      "bytes": 8738,
+      "total": 201,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=10&page=2",
+      "bytes": 3579,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=10&page=21",
+      "bytes": 515,
+      "total": 201,
+      "length": 1,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 8738,
+      "total": 201,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=25&page=2",
+      "bytes": 8764,
+      "total": 201,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=25&page=9",
+      "bytes": 514,
+      "total": 201,
+      "length": 1,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=50&page=1",
+      "bytes": 17363,
+      "total": 201,
+      "length": 50,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=50&page=2",
+      "bytes": 18911,
+      "total": 201,
+      "length": 50,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=50&page=5",
+      "bytes": 514,
+      "total": 201,
+      "length": 1,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=100&page=1",
+      "bytes": 36135,
+      "total": 201,
+      "length": 100,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=100&page=2",
+      "bytes": 34585,
+      "total": 201,
+      "length": 100,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=100&page=3",
+      "bytes": 514,
+      "total": 201,
+      "length": 1,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=100&view=board&page=1",
+      "bytes": 71073,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 50,
+        "now": 50,
+        "soon": 50,
+        "stocked": 51
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=board&per=50&page=1",
+      "bytes": 70698,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 50,
+        "now": 50,
+        "soon": 50,
+        "stocked": 50
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=board&per=25&page=1",
+      "bytes": 35423,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 25,
+        "now": 25,
+        "soon": 25,
+        "stocked": 25
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=board&per=10&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=board&per=100&page=1",
+      "bytes": 71073,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 50,
+        "now": 50,
+        "soon": 50,
+        "stocked": 51
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=100&view=list&page=1",
+      "bytes": 36135,
+      "total": 201,
+      "length": 100,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=100&view=list&q=NoSuchProductAL1&page=1",
+      "bytes": 137,
+      "total": 0,
+      "length": 0,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=100&view=list&page=1",
+      "bytes": 36135,
+      "total": 201,
+      "length": 100,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=2&column=out",
+      "bytes": 3607,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=2&column=now",
+      "bytes": 3917,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "now": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=2&column=soon",
+      "bytes": 3618,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "soon": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=2&column=stocked",
+      "bytes": 3601,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "stocked": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=25&page=2&view=list",
+      "bytes": 8764,
+      "total": 201,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=25&view=list&page=3",
+      "bytes": 9511,
+      "total": 201,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&view=list&per=10&page=1",
+      "bytes": 3577,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 14317,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 12210,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 12210,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 12210,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 12210,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 12210,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 12210,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 12210,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 12210,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 12210,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 12210,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 12210,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 12210,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=2",
+      "bytes": 3022,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 7416,
+      "total": 201,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=25&view=board&page=1",
+      "bytes": 30226,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 25,
+        "now": 25,
+        "soon": 25,
+        "stocked": 25
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=25&view=list&page=1",
+      "bytes": 7416,
+      "total": 201,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=10&page=2",
+      "bytes": 3022,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=10&page=21",
+      "bytes": 414,
+      "total": 201,
+      "length": 1,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 7416,
+      "total": 201,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=25&page=2",
+      "bytes": 7442,
+      "total": 201,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=25&page=9",
+      "bytes": 413,
+      "total": 201,
+      "length": 1,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=50&page=1",
+      "bytes": 14766,
+      "total": 201,
+      "length": 50,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=50&page=2",
+      "bytes": 16314,
+      "total": 201,
+      "length": 50,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=50&page=5",
+      "bytes": 413,
+      "total": 201,
+      "length": 1,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=100&page=1",
+      "bytes": 30988,
+      "total": 201,
+      "length": 100,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=100&page=2",
+      "bytes": 29338,
+      "total": 201,
+      "length": 100,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=100&page=3",
+      "bytes": 413,
+      "total": 201,
+      "length": 1,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=100&view=board&page=1",
+      "bytes": 60672,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 50,
+        "now": 50,
+        "soon": 50,
+        "stocked": 51
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=board&per=50&page=1",
+      "bytes": 60351,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 50,
+        "now": 50,
+        "soon": 50,
+        "stocked": 50
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=board&per=25&page=1",
+      "bytes": 30226,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 25,
+        "now": 25,
+        "soon": 25,
+        "stocked": 25
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=board&per=10&page=1",
+      "bytes": 12210,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=board&per=100&page=1",
+      "bytes": 60672,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 50,
+        "now": 50,
+        "soon": 50,
+        "stocked": 51
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=100&view=list&page=1",
+      "bytes": 30988,
+      "total": 201,
+      "length": 100,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=100&view=list&q=NoSuchProductAL1&page=1",
+      "bytes": 91,
+      "total": 0,
+      "length": 0,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=100&view=list&page=1",
+      "bytes": 30988,
+      "total": 201,
+      "length": 100,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 12210,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=board&page=2&column=out",
+      "bytes": 3050,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=board&page=2&column=now",
+      "bytes": 3360,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "now": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=board&page=2&column=soon",
+      "bytes": 3061,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "soon": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=board&page=2&column=stocked",
+      "bytes": 3024,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "stocked": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=25&page=2&view=list",
+      "bytes": 7442,
+      "total": 201,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=25&view=list&page=3",
+      "bytes": 8189,
+      "total": 201,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&view=list&per=10&page=1",
+      "bytes": 3020,
+      "total": 201,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 12210,
+      "total": 201,
+      "length": 0,
+      "lengths": {
+        "out": 10,
+        "now": 10,
+        "soon": 10,
+        "stocked": 10
+      }
+    }
+  ],
+  "errors": [],
+  "owner": "sizes, first / middle / last, empty search, four column appends, Back, refresh, lane and preference passed",
+  "order_staff": "sizes, first / middle / last, empty search, four column appends, Back, refresh, lane and preference passed"
+}
