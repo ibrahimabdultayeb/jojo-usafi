@@ -108,7 +108,7 @@ The 3-hour test-window limit applies to days as well as weeks.
 
 **Wording.** Reasons and notes are whole-sentence templates in `adminProgress` in both dictionaries, with singular and plural forms where the noun needs them (`tooFewOrdersOne` / `tooFewOrdersMany`). Values arrive raw: the screen formats numbers in the metric's unit (rates as 0–1 fractions), dates, durations in minutes, and translates the holiday name.
 
-When a period is too small to judge, the reason quotes that period's own count if it is the short one, otherwise the comparison's.
+When a period is too small to judge, the reason quotes that period's own count if it is the short one, otherwise the comparison's. A count of 0 or 1 has its own whole sentence ("No orders yet", "Only 1 order"), never "Only 0". Where the Progress page knows what a measure is built on, it names it: deliveries, visits, checkouts, searches, orders, completed orders, or payments for revenue collected.
 
 **Kiswahili: pending native review.** All `adminProgress` Kiswahili (verdicts, states, reasons, notes, holiday names, and the Progress page's labels, groups and measure names) is a proposal from the analytics plan's Part 8 glossary. It must be reviewed by the native reviewer (the same reviewer as CONTENT-08) before the Progress page ships.
 

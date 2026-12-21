@@ -238,6 +238,83 @@ Where possible I reused words already in the shop: "Vipindi vya kutembelea", "As
 walioagiza", "Utafutaji usio na matokeo", "Maagizo yaliyokamilika" and "Haikufuatiliwa" match the
 existing screens. Durations reuse the Overview's "dk" / "saa".
 
+**3. Added by the zero-count wording fix** (see the follow-up section below).
+
+In the existing S1 keys (`adminProgress.reasons`):
+
+| Key | Kiswahili |
+|---|---|
+| `tooFewCountNone` | Bado hakuna hata moja. Inahitajika angalau {needed} ili kuamua. |
+| `tooFewBaseNone` | Bado hakuna cha kukokotoa kiwango hiki. Kila wiki inahitaji angalau {needed} ili kuamua. |
+| `tooFewOrdersNone` | Bado hakuna agizo. Yanahitajika angalau {needed} ili kuamua. |
+
+New per-measure sentences (`adminProgress.samples.<noun>.none / one / many`). Every rate sentence
+ends "Kila wiki inahitaji angalau {needed} ili kuamua."; payments end "Yanahitajika angalau
+{needed} ili kuamua.":
+
+| Noun (used by) | none | one | many |
+|---|---|---|---|
+| `orders` (cancellation rate) | Bado hakuna agizo. | Agizo {count} tu. | Maagizo {count} tu. |
+| `completedOrders` (returning buyers' share, issues per 100) | Bado hakuna agizo lililokamilika. | Agizo {count} tu lililokamilika. | Maagizo {count} tu yaliyokamilika. |
+| `visits` (conversion) | Bado hakuna kipindi cha kutembelea. | Kipindi {count} tu cha kutembelea. | Vipindi {count} tu vya kutembelea. |
+| `productVisits` (add-to-cart rate) | Bado hakuna kipindi kilichotazama bidhaa. | Kipindi {count} tu kilichotazama bidhaa. | Vipindi {count} tu vilivyotazama bidhaa. |
+| `checkouts` (checkout completion) | Bado hakuna kipindi kilichoanza malipo. | Kipindi {count} tu kilichoanza malipo. | Vipindi {count} tu vilivyoanza malipo. |
+| `searches` (searches with no results) | Bado hakuna utafutaji. | Utafutaji mara {count} tu. | Utafutaji mara {count} tu. |
+| `deliveries` (delivered first time) | Bado hakuna agizo lililotumwa. | Agizo {count} tu lililotumwa. | Maagizo {count} tu yaliyotumwa. |
+| `payments` (revenue collected) | Bado hakuna malipo. | Malipo {count} tu. | Malipo {count} tu. |
+
+The reviewer should check the noun-class agreement in particular: agizo/maagizo (ji-ma),
+kipindi/vipindi (ki-vi) and malipo (ma). "Utafutaji" is counted with "mara" because it has no plural.
+
+## Follow-up: zero and one read as words
+
+**The problem (on the live page).** A "too few" reason with a count of 0 read awkwardly:
+"Only 0 orders…", "Only 0 so far…", "This rate rests on only 0…".
+
+**The fix.**
+
+- **S1 library** (any screen, no knowledge of the measure): a count of 0 now picks its own sentence.
+  "None so far.", "No orders yet." and "Nothing to base this rate on yet." each keep their original
+  second sentence. 1 already read correctly: "Only 1 order." used the existing singular key, and
+  "Only 1 so far." has no noun to agree with.
+- **Progress page** (knows the measure): when a week is short of what a measure is built on, the
+  reason names it, as a whole sentence with none / one / many forms in both languages:
+  - "No deliveries yet. / Only 1 delivery. / Only 5 deliveries. Each week needs at least 30 to judge it."
+  - The same for visits, product views, checkouts, searches, orders and completed orders.
+  - **Revenue** now says "payments": its sample is payments, so it used to say "orders" wrongly.
+- **Audit of every other count in the Progress strings.** "typical from {count} weeks" and the
+  "typical week" notes are never below 2. "{count} of 4 for a typical week" reads naturally at 0 on a
+  meter. "Show all {count} measures" and "Last {count} weeks" are never small. The test-window
+  duration is formatted as minutes. The "too few events" reason shows no count. None of these needed
+  a change.
+
+**Tests** (12 new or changed):
+
+- S1 picks None / One / Many correctly for counts, rates and orders.
+- The exact EN and SW sentences at 0, 1 and many.
+- Every per-measure sentence fills completely at 0, 1 and 7 in both languages, never shows "0" at
+  zero, and agrees in number.
+- On an all-zero week no row or comparison says "only 0", in either language.
+
+**Checks:**
+
+| Gate | Result |
+|---|---|
+| Typecheck | Pass |
+| ESLint | 0 errors; the same 3 old warnings in files this fix did not touch |
+| Translation-key check | 1,981 keys in sync |
+| Unit tests | 133 files, 1,306 tests pass |
+| Build | Pass, against the local stack |
+
+**Screenshots** (local Supabase only, the Owner signed in through the sign-in form, 1440 px). The
+week of 7 Dec, a counted trading week with no orders, payments or deliveries, with "Show all" open:
+[zero-owner-en-1440](zero-owner-en-1440.jpg) · [zero-owner-sw-1440](zero-owner-sw-1440.jpg).
+The script found no "Only 0" (or Kiswahili "… 0 tu") anywhere on either page, no sideways overflow
+and no browser errors ([zero-results.json](zero-results.json)).
+
+As before, I set the two local Progress dates temporarily (trading from 30 Nov) and **restored both
+to empty** afterwards. The live database was not touched.
+
 ## Decisions, limits and next steps
 
 - **No separate sidebar item.** The sidebar marks every link whose path matches the current address
