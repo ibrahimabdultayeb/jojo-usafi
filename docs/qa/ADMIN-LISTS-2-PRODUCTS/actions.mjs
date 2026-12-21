@@ -1,0 +1,66 @@
+// Exclusive to the local LP fixture. Exercise the real UI and restore initial visibility.
+import { session, out } from "./browser.mjs";
+import { base, sql } from "./local.mjs";
+import { writeFileSync } from "node:fs";
+import assert from "node:assert/strict";
+const {page,browser}=await session("owner","actions");
+const state=()=>sql("select lifecycle||':'||storefront_visible::text from public.products where sku='LP-003'");
+const evidence={};
+const url=base+"/admin/products?lang=en&per=10&view=list&page=1";
+const save=()=>writeFileSync(out("actions.json"),JSON.stringify(evidence,null,2)+"\n");
+const row=page.locator('[data-sku="LP-003"]');
+const active=page.locator("[data-active=true]");
+const button=name=>page.getByRole("button",{name,exact:true});
+page.setDefaultTimeout(10000);
+try {
+  assert.equal(state(),"active:false");
+  for(const kind of ["inventory","products"]){
+    await page.goto(url.replace("products",kind));
+    await page.locator("[data-results][aria-busy=false]").waitFor();
+    await page.waitForTimeout(500);
+    const prior=await active.locator("[data-sku]").first().getAttribute("data-sku");
+    let release;
+    const slow=new Promise(resolve=>release=resolve);
+    await page.route("**/records?*",async r=>{await slow;await r.continue()},{times:1});
+    const next=page.locator("[data-pager=top]").getByRole("button",{name:"Next",exact:true});
+    await next.focus();
+    await next.press("Enter");
+    await page.locator("[data-results][aria-busy=true]").waitFor();
+    await page.waitForTimeout(500);
+    assert.equal(await active.locator("[data-sku]").first().getAttribute("data-sku"),prior);
+    release();
+    await page.locator("[data-results][aria-busy=false]").waitFor();
+    await page.waitForTimeout(550);
+    assert.notEqual(await active.locator("[data-sku]").first().getAttribute("data-sku"),prior);
+    assert.equal(await page.locator("[data-pager=top] [aria-current=page]:visible").innerText(),"2");
+    evidence[kind]="Next by keyboard, retained prior page for delayed request, loaded page 2";
+    save();
+  }
+  await page.goto(url);
+  const toggle=row.locator("button.kit-switch__hit");
+  await toggle.click();
+  await button("Undo").waitFor();
+  assert.equal(state(),"active:true");
+  await button("Undo").click();
+  await page.waitForTimeout(1200);
+  assert.equal(state(),"active:false");
+  evidence.visibility="Show and Undo both verified in Postgres";
+  save();
+  await page.goto(url.replace("view=list","view=board")+"&q=LP-003");
+  await page.locator("[data-column=hidden] [data-sku] a").last().click();
+  await button("Archive this product").click();
+  await button("Archive product").click();
+  await button("Bring back from the archive").waitFor();
+  assert.equal(state(),"archived:false");
+  await page.locator(".admin-back").click();
+  await page.locator("[data-column=archived] [data-sku] a").last().click();
+  await button("Archive this product").click();
+  await button("Bring back from the archive").click();
+  await button("Archive product").waitFor();
+  assert.equal(state(),"active:false");
+  await page.locator(".admin-back").click();
+  await page.locator("[data-column=hidden] [data-sku]").waitFor();
+  evidence.archive="Editor archive and bring back verified in Postgres and both Board columns";
+  save();
+  console.log("PASS",evidence);
+} finally {await browser.close()}

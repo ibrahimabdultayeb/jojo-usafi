@@ -29,6 +29,7 @@
 .action:hover { background: var(--kit-hover); }
 
 .toolbar { display: flex; flex-direction: column; gap: 12px; width: 100%; min-width: 0; }
+.preferences { display: flex; justify-content: flex-end; }
 .bar { display: flex; gap: 10px; min-width: 0; }
 
 .control {
@@ -135,6 +136,7 @@
 
 /* ------------------------------------------------------------- result line */
 .meta {
+  margin: 0 14px 10px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -201,7 +203,7 @@
   border: 1px solid var(--kit-line);
   color: var(--kit-muted);
 }
-.photo img { object-fit: contain; padding: 3px; }
+.photo img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
 .photo[data-empty] { border-style: dashed; border-color: var(--kit-edge); }
 
 .product { grid-area: product; min-width: 0; }
@@ -331,11 +333,19 @@
   .search { grid-column: 1 / -1; }
 }
 
+/* Let page preferences share the search row where the full filter row fits. */
+@container products (min-width: 1390px) {
+  .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .toolbar > :last-child { grid-column: 1 / -1; }
+}
+
 /* Phones and small tablets: each record becomes a card with the same parts. */
 @container products (max-width: 879.98px) {
-  .bar { flex-wrap: wrap; }
+  .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .filtersButton { justify-content: space-between; padding-inline: 10px; gap: 4px; }
+  .clear { padding-inline: 8px; }
   .phoneOnly { display: flex; }
-  .search { flex-basis: 100%; }
+  .search { grid-column: 1 / -1; }
   .filters { display: none; }
   .head { display: none; }
   .list {

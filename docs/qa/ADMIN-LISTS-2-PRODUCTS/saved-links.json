@@ -1,0 +1,26 @@
+[
+  {
+    "kind": "products",
+    "locale": "sw",
+    "width": 390,
+    "default": 25,
+    "remembered": 50,
+    "lane": "hidden",
+    "x": 30,
+    "restored": 30,
+    "before": 2825,
+    "after": 2825
+  },
+  {
+    "kind": "inventory",
+    "locale": "sw",
+    "width": 390,
+    "default": 25,
+    "remembered": 10,
+    "lane": "low",
+    "x": 30,
+    "restored": 30,
+    "before": 3495,
+    "after": 3495
+  }
+]

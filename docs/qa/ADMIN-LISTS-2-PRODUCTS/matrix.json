@@ -1,0 +1,1976 @@
+{
+  "results": [
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "en",
+      "width": 390,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Showing 1–10 of 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002"
+      ],
+      "requests": 1,
+      "bytes": 7924,
+      "requested": [
+        "LP-001",
+        "LP-002"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "en",
+      "width": 390,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Active 103",
+        "Hidden 80",
+        "Archived 30"
+      ],
+      "lane": 315,
+      "track": 321,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-003",
+        "LP-006"
+      ],
+      "rendered": [
+        "LP-001"
+      ],
+      "requests": 1,
+      "bytes": 23368,
+      "requested": [
+        "LP-001"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "en",
+      "width": 430,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Showing 1–10 of 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002"
+      ],
+      "requests": 1,
+      "bytes": 7924,
+      "requested": [
+        "LP-001",
+        "LP-002"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "en",
+      "width": 430,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Active 103",
+        "Hidden 80",
+        "Archived 30"
+      ],
+      "lane": 355,
+      "track": 361,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-003",
+        "LP-006"
+      ],
+      "rendered": [
+        "LP-001"
+      ],
+      "requests": 1,
+      "bytes": 23368,
+      "requested": [
+        "LP-001"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "en",
+      "width": 768,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Showing 1–10 of 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002",
+        "LP-003"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002",
+        "LP-003"
+      ],
+      "requests": 1,
+      "bytes": 7924,
+      "requested": [
+        "LP-001",
+        "LP-002",
+        "LP-003"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "en",
+      "width": 768,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Active 103",
+        "Hidden 80",
+        "Archived 30"
+      ],
+      "lane": 223,
+      "track": 699,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-006",
+        "LP-009",
+        "LP-007",
+        "LP-014",
+        "LP-021"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-006",
+        "LP-007",
+        "LP-009",
+        "LP-014",
+        "LP-021"
+      ],
+      "requests": 1,
+      "bytes": 23368,
+      "requested": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-006",
+        "LP-007",
+        "LP-009",
+        "LP-014",
+        "LP-021"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "en",
+      "width": 1024,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Showing 1–10 of 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002",
+        "LP-003"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002",
+        "LP-003"
+      ],
+      "requests": 1,
+      "bytes": 7924,
+      "requested": [
+        "LP-001",
+        "LP-002",
+        "LP-003"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "en",
+      "width": 1024,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Active 103",
+        "Hidden 80",
+        "Archived 30"
+      ],
+      "lane": 220,
+      "track": 664,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-006",
+        "LP-009",
+        "LP-007",
+        "LP-014",
+        "LP-021"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-006",
+        "LP-007",
+        "LP-009",
+        "LP-014",
+        "LP-021"
+      ],
+      "requests": 1,
+      "bytes": 23368,
+      "requested": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-006",
+        "LP-007",
+        "LP-009",
+        "LP-014",
+        "LP-021"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "en",
+      "width": 1440,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Showing 1–10 of 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-005",
+        "LP-006"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006"
+      ],
+      "requests": 1,
+      "bytes": 7924,
+      "requested": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "en",
+      "width": 1440,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Active 103",
+        "Hidden 80",
+        "Archived 30"
+      ],
+      "lane": 343,
+      "track": 1059,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002",
+        "LP-004",
+        "LP-003",
+        "LP-006",
+        "LP-009",
+        "LP-007",
+        "LP-014",
+        "LP-021"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007",
+        "LP-009",
+        "LP-014",
+        "LP-021"
+      ],
+      "requests": 1,
+      "bytes": 23368,
+      "requested": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007",
+        "LP-009",
+        "LP-014",
+        "LP-021"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "en",
+      "width": 1920,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Showing 1–10 of 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-005",
+        "LP-006",
+        "LP-007"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007"
+      ],
+      "requests": 1,
+      "bytes": 7924,
+      "requested": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "en",
+      "width": 1920,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Active 103",
+        "Hidden 80",
+        "Archived 30"
+      ],
+      "lane": 498,
+      "track": 1523,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002",
+        "LP-004",
+        "LP-003",
+        "LP-006",
+        "LP-009",
+        "LP-007",
+        "LP-014",
+        "LP-021"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007",
+        "LP-009",
+        "LP-014",
+        "LP-021"
+      ],
+      "requests": 1,
+      "bytes": 23368,
+      "requested": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007",
+        "LP-009",
+        "LP-014",
+        "LP-021"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "en",
+      "width": 2560,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Showing 1–10 of 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-005",
+        "LP-006",
+        "LP-007"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007"
+      ],
+      "requests": 1,
+      "bytes": 7924,
+      "requested": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "en",
+      "width": 2560,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Active 103",
+        "Hidden 80",
+        "Archived 30"
+      ],
+      "lane": 503,
+      "track": 1540,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002",
+        "LP-004",
+        "LP-003",
+        "LP-006",
+        "LP-009",
+        "LP-007",
+        "LP-014",
+        "LP-021"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007",
+        "LP-009",
+        "LP-014",
+        "LP-021"
+      ],
+      "requests": 1,
+      "bytes": 23368,
+      "requested": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007",
+        "LP-009",
+        "LP-014",
+        "LP-021"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "en",
+      "width": 3440,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Showing 1–10 of 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-005",
+        "LP-006",
+        "LP-007"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007"
+      ],
+      "requests": 1,
+      "bytes": 7924,
+      "requested": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "en",
+      "width": 3440,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Active 103",
+        "Hidden 80",
+        "Archived 30"
+      ],
+      "lane": 503,
+      "track": 1540,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002",
+        "LP-004",
+        "LP-003",
+        "LP-006",
+        "LP-009",
+        "LP-007",
+        "LP-014",
+        "LP-021"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007",
+        "LP-009",
+        "LP-014",
+        "LP-021"
+      ],
+      "requests": 1,
+      "bytes": 23368,
+      "requested": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007",
+        "LP-009",
+        "LP-014",
+        "LP-021"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "sw",
+      "width": 390,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Inaonyesha 1–10 kati ya 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002"
+      ],
+      "requests": 1,
+      "bytes": 7924,
+      "requested": [
+        "LP-001",
+        "LP-002"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "sw",
+      "width": 390,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Inatumika 103",
+        "Iliyofichwa 80",
+        "Imehifadhiwa kwenye kumbukumbu 30"
+      ],
+      "lane": 315,
+      "track": 321,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-003",
+        "LP-006"
+      ],
+      "rendered": [
+        "LP-001"
+      ],
+      "requests": 1,
+      "bytes": 23368,
+      "requested": [
+        "LP-001"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "sw",
+      "width": 1440,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Inaonyesha 1–10 kati ya 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-005",
+        "LP-006"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006"
+      ],
+      "requests": 1,
+      "bytes": 7924,
+      "requested": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "sw",
+      "width": 1440,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Inatumika 103",
+        "Iliyofichwa 80",
+        "Imehifadhiwa kwenye kumbukumbu 30"
+      ],
+      "lane": 343,
+      "track": 1059,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002",
+        "LP-004",
+        "LP-003",
+        "LP-006",
+        "LP-009",
+        "LP-007",
+        "LP-014",
+        "LP-021"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007",
+        "LP-009",
+        "LP-014",
+        "LP-021"
+      ],
+      "requests": 1,
+      "bytes": 23368,
+      "requested": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007",
+        "LP-009",
+        "LP-014",
+        "LP-021"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "sw",
+      "width": 2560,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Inaonyesha 1–10 kati ya 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-005",
+        "LP-006",
+        "LP-007"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007"
+      ],
+      "requests": 1,
+      "bytes": 7924,
+      "requested": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "products",
+      "lang": "sw",
+      "width": 2560,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Inatumika 103",
+        "Iliyofichwa 80",
+        "Imehifadhiwa kwenye kumbukumbu 30"
+      ],
+      "lane": 503,
+      "track": 1540,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-002",
+        "LP-004",
+        "LP-003",
+        "LP-006",
+        "LP-009",
+        "LP-007",
+        "LP-014",
+        "LP-021"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007",
+        "LP-009",
+        "LP-014",
+        "LP-021"
+      ],
+      "requests": 1,
+      "bytes": 23368,
+      "requested": [
+        "LP-001",
+        "LP-002",
+        "LP-003",
+        "LP-004",
+        "LP-006",
+        "LP-007",
+        "LP-009",
+        "LP-014",
+        "LP-021"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 390,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Showing 1–10 of 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-101",
+        "LP-105"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-101"
+      ],
+      "requests": 1,
+      "bytes": 7882,
+      "requested": [
+        "LP-001",
+        "LP-101"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 390,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Out of stock 54",
+        "Low stock 42",
+        "In stock 117"
+      ],
+      "lane": 315,
+      "track": 321,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-213",
+        "LP-100",
+        "LP-001",
+        "LP-101"
+      ],
+      "rendered": [
+        "LP-213"
+      ],
+      "requests": 1,
+      "bytes": 21987,
+      "requested": [
+        "LP-213"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 430,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Showing 1–10 of 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-101",
+        "LP-105"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-101"
+      ],
+      "requests": 1,
+      "bytes": 7882,
+      "requested": [
+        "LP-001",
+        "LP-101"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 430,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Out of stock 54",
+        "Low stock 42",
+        "In stock 117"
+      ],
+      "lane": 355,
+      "track": 361,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-213",
+        "LP-100",
+        "LP-001",
+        "LP-101"
+      ],
+      "rendered": [
+        "LP-213"
+      ],
+      "requests": 1,
+      "bytes": 21987,
+      "requested": [
+        "LP-213"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 768,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Showing 1–10 of 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-101",
+        "LP-105",
+        "LP-109"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-101",
+        "LP-109"
+      ],
+      "requests": 1,
+      "bytes": 7882,
+      "requested": [
+        "LP-001",
+        "LP-101",
+        "LP-109"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 768,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Out of stock 54",
+        "Low stock 42",
+        "In stock 117"
+      ],
+      "lane": 223,
+      "track": 699,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-213",
+        "LP-100",
+        "LP-104",
+        "LP-001",
+        "LP-101",
+        "LP-105",
+        "LP-125"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-101",
+        "LP-213"
+      ],
+      "requests": 1,
+      "bytes": 21987,
+      "requested": [
+        "LP-001",
+        "LP-101",
+        "LP-213"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 1024,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Showing 1–10 of 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-101",
+        "LP-105",
+        "LP-109"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-101",
+        "LP-109"
+      ],
+      "requests": 1,
+      "bytes": 7882,
+      "requested": [
+        "LP-001",
+        "LP-101",
+        "LP-109"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 1024,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Out of stock 54",
+        "Low stock 42",
+        "In stock 117"
+      ],
+      "lane": 220,
+      "track": 664,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-213",
+        "LP-100",
+        "LP-001",
+        "LP-101",
+        "LP-105",
+        "LP-125"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-101",
+        "LP-213"
+      ],
+      "requests": 1,
+      "bytes": 21987,
+      "requested": [
+        "LP-001",
+        "LP-101",
+        "LP-213"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 1440,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Showing 1–10 of 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-101",
+        "LP-105",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-125",
+        "LP-129",
+        "LP-013"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-013",
+        "LP-101",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-129"
+      ],
+      "requests": 1,
+      "bytes": 7882,
+      "requested": [
+        "LP-001",
+        "LP-013",
+        "LP-101",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-129"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 1440,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Out of stock 54",
+        "Low stock 42",
+        "In stock 117"
+      ],
+      "lane": 343,
+      "track": 1059,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-213",
+        "LP-100",
+        "LP-104",
+        "LP-001",
+        "LP-101",
+        "LP-109",
+        "LP-105",
+        "LP-125",
+        "LP-145"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-101",
+        "LP-104",
+        "LP-109",
+        "LP-213"
+      ],
+      "requests": 1,
+      "bytes": 21987,
+      "requested": [
+        "LP-001",
+        "LP-101",
+        "LP-104",
+        "LP-109",
+        "LP-213"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 1920,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Showing 1–10 of 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-101",
+        "LP-105",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-125",
+        "LP-129",
+        "LP-013"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-013",
+        "LP-101",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-129"
+      ],
+      "requests": 1,
+      "bytes": 7882,
+      "requested": [
+        "LP-001",
+        "LP-013",
+        "LP-101",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-129"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 1920,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Out of stock 54",
+        "Low stock 42",
+        "In stock 117"
+      ],
+      "lane": 498,
+      "track": 1523,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-213",
+        "LP-100",
+        "LP-104",
+        "LP-001",
+        "LP-101",
+        "LP-109",
+        "LP-105",
+        "LP-125",
+        "LP-145"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-101",
+        "LP-104",
+        "LP-109",
+        "LP-213"
+      ],
+      "requests": 1,
+      "bytes": 21987,
+      "requested": [
+        "LP-001",
+        "LP-101",
+        "LP-104",
+        "LP-109",
+        "LP-213"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 2560,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Showing 1–10 of 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-101",
+        "LP-105",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-125",
+        "LP-129",
+        "LP-013"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-013",
+        "LP-101",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-129"
+      ],
+      "requests": 1,
+      "bytes": 7882,
+      "requested": [
+        "LP-001",
+        "LP-013",
+        "LP-101",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-129"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 2560,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Out of stock 54",
+        "Low stock 42",
+        "In stock 117"
+      ],
+      "lane": 503,
+      "track": 1540,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-213",
+        "LP-100",
+        "LP-104",
+        "LP-001",
+        "LP-101",
+        "LP-109",
+        "LP-105",
+        "LP-125",
+        "LP-145"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-101",
+        "LP-104",
+        "LP-109",
+        "LP-213"
+      ],
+      "requests": 1,
+      "bytes": 21987,
+      "requested": [
+        "LP-001",
+        "LP-101",
+        "LP-104",
+        "LP-109",
+        "LP-213"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 3440,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Showing 1–10 of 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-101",
+        "LP-105",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-125",
+        "LP-129",
+        "LP-013"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-013",
+        "LP-101",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-129"
+      ],
+      "requests": 1,
+      "bytes": 7882,
+      "requested": [
+        "LP-001",
+        "LP-013",
+        "LP-101",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-129"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 3440,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Out of stock 54",
+        "Low stock 42",
+        "In stock 117"
+      ],
+      "lane": 503,
+      "track": 1540,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-213",
+        "LP-100",
+        "LP-104",
+        "LP-001",
+        "LP-101",
+        "LP-109",
+        "LP-105",
+        "LP-125",
+        "LP-145"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-101",
+        "LP-104",
+        "LP-109",
+        "LP-213"
+      ],
+      "requests": 1,
+      "bytes": 21987,
+      "requested": [
+        "LP-001",
+        "LP-101",
+        "LP-104",
+        "LP-109",
+        "LP-213"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "sw",
+      "width": 390,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Inaonyesha 1–10 kati ya 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-101",
+        "LP-105"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-101"
+      ],
+      "requests": 1,
+      "bytes": 7882,
+      "requested": [
+        "LP-001",
+        "LP-101"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "sw",
+      "width": 390,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Imeisha 54",
+        "Bidhaa chache 42",
+        "Ipo stoo 117"
+      ],
+      "lane": 315,
+      "track": 321,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-213",
+        "LP-100",
+        "LP-001",
+        "LP-101"
+      ],
+      "rendered": [
+        "LP-213"
+      ],
+      "requests": 1,
+      "bytes": 21987,
+      "requested": [
+        "LP-213"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "sw",
+      "width": 1440,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Inaonyesha 1–10 kati ya 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-101",
+        "LP-105",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-125",
+        "LP-129",
+        "LP-013"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-013",
+        "LP-101",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-129"
+      ],
+      "requests": 1,
+      "bytes": 7882,
+      "requested": [
+        "LP-001",
+        "LP-013",
+        "LP-101",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-129"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "sw",
+      "width": 1440,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Imeisha 54",
+        "Bidhaa chache 42",
+        "Ipo stoo 117"
+      ],
+      "lane": 343,
+      "track": 1059,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-213",
+        "LP-100",
+        "LP-104",
+        "LP-001",
+        "LP-101",
+        "LP-109",
+        "LP-105",
+        "LP-125",
+        "LP-145"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-101",
+        "LP-104",
+        "LP-109",
+        "LP-213"
+      ],
+      "requests": 1,
+      "bytes": 21987,
+      "requested": [
+        "LP-001",
+        "LP-101",
+        "LP-104",
+        "LP-109",
+        "LP-213"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "sw",
+      "width": 2560,
+      "view": "list",
+      "overflow": -15,
+      "rows": 10,
+      "minTarget": 44,
+      "text": "Inaonyesha 1–10 kati ya 213",
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-001",
+        "LP-101",
+        "LP-105",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-125",
+        "LP-129",
+        "LP-013"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-013",
+        "LP-101",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-129"
+      ],
+      "requests": 1,
+      "bytes": 7882,
+      "requested": [
+        "LP-001",
+        "LP-013",
+        "LP-101",
+        "LP-109",
+        "LP-113",
+        "LP-117",
+        "LP-121",
+        "LP-129"
+      ]
+    },
+    {
+      "role": "owner",
+      "kind": "inventory",
+      "lang": "sw",
+      "width": 2560,
+      "view": "board",
+      "overflow": -15,
+      "rows": 30,
+      "minTarget": 44,
+      "text": [
+        "Imeisha 54",
+        "Bidhaa chache 42",
+        "Ipo stoo 117"
+      ],
+      "lane": 503,
+      "track": 1540,
+      "tabular": "tabular-nums",
+      "badPhoto": 0,
+      "visible": [
+        "LP-213",
+        "LP-100",
+        "LP-104",
+        "LP-001",
+        "LP-101",
+        "LP-109",
+        "LP-105",
+        "LP-125",
+        "LP-145"
+      ],
+      "rendered": [
+        "LP-001",
+        "LP-101",
+        "LP-104",
+        "LP-109",
+        "LP-213"
+      ],
+      "requests": 1,
+      "bytes": 21987,
+      "requested": [
+        "LP-001",
+        "LP-101",
+        "LP-104",
+        "LP-109",
+        "LP-213"
+      ]
+    },
+    {
+      "role": "order_staff",
+      "kind": "products",
+      "lang": "en",
+      "width": 390,
+      "view": "list",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "products",
+      "lang": "en",
+      "width": 390,
+      "view": "board",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "products",
+      "lang": "en",
+      "width": 1440,
+      "view": "list",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "products",
+      "lang": "en",
+      "width": 1440,
+      "view": "board",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "products",
+      "lang": "en",
+      "width": 2560,
+      "view": "list",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "products",
+      "lang": "en",
+      "width": 2560,
+      "view": "board",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "products",
+      "lang": "sw",
+      "width": 390,
+      "view": "list",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "products",
+      "lang": "sw",
+      "width": 390,
+      "view": "board",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "products",
+      "lang": "sw",
+      "width": 1440,
+      "view": "list",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "products",
+      "lang": "sw",
+      "width": 1440,
+      "view": "board",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "products",
+      "lang": "sw",
+      "width": 2560,
+      "view": "list",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "products",
+      "lang": "sw",
+      "width": 2560,
+      "view": "board",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 390,
+      "view": "list",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 390,
+      "view": "board",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 1440,
+      "view": "list",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 1440,
+      "view": "board",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 2560,
+      "view": "list",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "inventory",
+      "lang": "en",
+      "width": 2560,
+      "view": "board",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "inventory",
+      "lang": "sw",
+      "width": 390,
+      "view": "list",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "inventory",
+      "lang": "sw",
+      "width": 390,
+      "view": "board",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "inventory",
+      "lang": "sw",
+      "width": 1440,
+      "view": "list",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "inventory",
+      "lang": "sw",
+      "width": 1440,
+      "view": "board",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "inventory",
+      "lang": "sw",
+      "width": 2560,
+      "view": "list",
+      "refused": 403
+    },
+    {
+      "role": "order_staff",
+      "kind": "inventory",
+      "lang": "sw",
+      "width": 2560,
+      "view": "board",
+      "refused": 403
+    }
+  ],
+  "errors": []
+}

@@ -39,7 +39,7 @@ function loadRoute(route: string) {
   return exports.default!;
 }
 beforeEach(() => vi.clearAllMocks());
-for (const route of ["products", "products/[sku]"]) {
+for (const route of ["products", "inventory", "products/[sku]"]) {
   const page = loadRoute(route);
   for (const role of ["owner", "manager", "order_staff"] as const) {
     it(route + " checks products.view before reading data for " + role, async () => {
@@ -50,12 +50,12 @@ for (const route of ["products", "products/[sku]"]) {
       expect(authorize).toHaveBeenCalledWith("products.view");
       const denied = role === "order_staff";
       expect(view.props.children.type === "aside").toBe(denied);
-      expect(catalogue).toHaveBeenCalledTimes(denied ? 0 : 1);
-      expect(costs).toHaveBeenCalledTimes(denied ? 0 : 1);
+      expect(catalogue).toHaveBeenCalledTimes(denied || route !== "products/[sku]" ? 0 : 1);
+      expect(costs).toHaveBeenCalledTimes(denied || route !== "products/[sku]" ? 0 : 1);
     });
   }
 }
-for (const route of ["inventory", "more/media"]) {
+for (const route of ["more/media"]) {
   const page = loadRoute(route);
   it(route + " renders forbidden without reading products", async () => {
     authorize.mockResolvedValue({ ok: false, reason: "forbidden" });

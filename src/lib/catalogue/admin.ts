@@ -55,7 +55,7 @@ export class CatalogueForbiddenError extends Error {
   constructor() { super("Staff catalogue access required"); this.name = "CatalogueForbiddenError"; }
 }
 
-export async function getAdminCatalogue(): Promise<AdminCatalogue> {
+export async function getAdminCatalogue(sku?: string): Promise<AdminCatalogue> {
   const supabase = await getServerSupabase();
 
   const { data: staffFlag, error: identityError } = await supabase.rpc("jojo_is_staff");
@@ -65,7 +65,8 @@ export async function getAdminCatalogue(): Promise<AdminCatalogue> {
   if (!staffFlag) throw new CatalogueForbiddenError();
   const stockColumns = "on_hand, reserved, available";
 
-  const products = await allRows((from, to) => supabase
+  const products = await allRows((from, to) => {
+    const query = supabase
     .from("products")
     .select(
       `id, updated_at, sku, ean, itf14, slug, display_name, pack_size_label, price_tzs, offer_price_tzs,
@@ -73,8 +74,10 @@ export async function getAdminCatalogue(): Promise<AdminCatalogue> {
        brands ( name ), categories ( name ),
        inventory ( ${stockColumns} ),
        product_media ( role, media_assets ( storage_bucket, storage_path ) )`,
-    { count: "exact" })
-    .order("sku").order("id").range(from, to));
+    { count: "exact" });
+    if (sku !== undefined) query.eq("sku", sku);
+    return query.order("sku").order("id").range(from, to);
+  });
 
   if (products.error) {
     throw new Error(`Could not read the catalogue: ${products.error.message}`);
@@ -84,7 +87,7 @@ export async function getAdminCatalogue(): Promise<AdminCatalogue> {
   // shelf and a head-only staff count before accepting an empty result.
   // Never substitute public rows or bypass the identity check above.
   if (!products.data) throw new Error("Could not read the catalogue");
-  if (products.data.length === 0) {
+  if (sku === undefined && products.data.length === 0) {
     const [shelf, total] = await Promise.all([
       getPublicSupabase().from("product_shelf").select("id", { count: "exact", head: true }),
       supabase.from("products").select("id", { count: "exact", head: true }),

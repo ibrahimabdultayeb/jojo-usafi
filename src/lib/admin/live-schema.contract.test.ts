@@ -100,6 +100,14 @@ for (const name of ["jojo_stock_forecast", "jojo_set_stock_forecast"]) {
     authenticated_can_run: grant.endsWith(" to authenticated"),
   });
 }
+// Local Products and Inventory reader, pending release.
+const catalogueSql = fs.readFileSync("supabase/migrations/20261222180000_catalogue_pages.sql", "utf8");
+snapshot.functions.push({
+  name: "jojo_catalogue_page",
+  args: catalogueSql.split("create function public.jojo_catalogue_page(")[1].split(")")[0],
+  authenticated_can_run: catalogueSql.includes("grant execute on function public.jojo_catalogue_page to authenticated;"),
+  service_can_run: false,
+});
 const pagingSql = fs.readFileSync("supabase/migrations/20261222160000_paged_stock_forecast.sql", "utf8");
 snapshot.functions.push({
   name: "jojo_stock_forecast_page",

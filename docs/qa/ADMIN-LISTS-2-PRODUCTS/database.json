@@ -1,0 +1,159 @@
+{
+  "checks": 58,
+  "columns": {
+    "products": {
+      "active": 103,
+      "hidden": 80,
+      "archived": 30
+    },
+    "inventory": {
+      "low": 42,
+      "out": 54,
+      "healthy": 117
+    }
+  },
+  "refused": [
+    {
+      "role": "anon",
+      "p_list": "products"
+    },
+    {
+      "role": "anon",
+      "p_list": "inventory"
+    },
+    {
+      "role": "nonstaff",
+      "p_list": "products"
+    },
+    {
+      "role": "nonstaff",
+      "p_list": "inventory"
+    },
+    {
+      "role": "order_staff",
+      "p_list": "products"
+    },
+    {
+      "role": "order_staff",
+      "p_list": "inventory"
+    }
+  ],
+  "sorts": {
+    "products": [
+      "catalogue",
+      "name",
+      "sku",
+      "price",
+      "available"
+    ],
+    "inventory": [
+      "name",
+      "sku",
+      "available",
+      "reserved"
+    ]
+  },
+  "searches": [
+    {
+      "p_list": "products",
+      "p_q": " l P - 2 1 3 ",
+      "matches": 1
+    },
+    {
+      "p_list": "products",
+      "p_q": "kI JaNi",
+      "matches": 107
+    },
+    {
+      "p_list": "products",
+      "p_q": "home caRe",
+      "matches": 42
+    },
+    {
+      "p_list": "products",
+      "p_q": "2 L",
+      "matches": 65
+    },
+    {
+      "p_list": "products",
+      "p_q": "50000187",
+      "matches": 1
+    },
+    {
+      "p_list": "products",
+      "p_q": "12345678900133",
+      "matches": 1
+    },
+    {
+      "p_list": "products",
+      "p_q": "dish soap",
+      "matches": 53
+    },
+    {
+      "p_list": "products",
+      "p_q": "%",
+      "matches": 0
+    },
+    {
+      "p_list": "products",
+      "p_q": "_",
+      "matches": 0
+    },
+    {
+      "p_list": "products",
+      "p_q": "LP-999",
+      "matches": 0
+    },
+    {
+      "p_list": "inventory",
+      "p_q": " l P - 2 1 3 ",
+      "matches": 1
+    },
+    {
+      "p_list": "inventory",
+      "p_q": "kI JaNi",
+      "matches": 107
+    },
+    {
+      "p_list": "inventory",
+      "p_q": "home caRe",
+      "matches": 42
+    },
+    {
+      "p_list": "inventory",
+      "p_q": "2 L",
+      "matches": 65
+    },
+    {
+      "p_list": "inventory",
+      "p_q": "50000187",
+      "matches": 1
+    },
+    {
+      "p_list": "inventory",
+      "p_q": "12345678900133",
+      "matches": 1
+    },
+    {
+      "p_list": "inventory",
+      "p_q": "dish soap",
+      "matches": 53
+    },
+    {
+      "p_list": "inventory",
+      "p_q": "%",
+      "matches": 0
+    },
+    {
+      "p_list": "inventory",
+      "p_q": "_",
+      "matches": 0
+    },
+    {
+      "p_list": "inventory",
+      "p_q": "LP-999",
+      "matches": 0
+    }
+  ],
+  "rollback": "removed, reapplied, 213 products still present"
+}

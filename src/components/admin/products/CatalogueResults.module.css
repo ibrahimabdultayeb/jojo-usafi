@@ -1,0 +1,33 @@
+.summary, .card, .inventory { min-width: 0; font-variant-numeric: tabular-nums; }
+.board { padding-inline: 8px; }
+.card { display: grid; gap: 10px; }
+.card dl { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+.card dt, .card small { color: var(--admin-secondary); font-size: 13px; }
+.card dd { text-align: right; font-weight: 600; }
+.action {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  align-items: center;
+  color: var(--admin-blue);
+  background: var(--admin-raised);
+  border-radius: var(--admin-control-radius);
+  font-weight: 500;
+  min-height: 44px;
+}
+.action:hover { background: var(--admin-hover); }
+.inventory { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; container-type: inline-size; }
+/* Reserve one line for selected filter chips, even while the strip fades out. */
+.inventory [data-admin-toolbar] { display: grid; grid-template-rows: auto 54px; }
+.tools { position: relative; }
+.units {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  color: var(--admin-secondary);
+  font-size: 13px;
+  transition: opacity 100ms;
+}
+.tools:has([data-admin-toolbar] > :global(.admin-appear)) .units { opacity: 0; pointer-events: none; }

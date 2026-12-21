@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ sku: stri
 }
 
 export default async function AdminProductPage({ params, searchParams }: {
-  params: Promise<{ sku: string }>; searchParams: Promise<{ lang?: string; receive?: string }>;
+  params: Promise<{ sku: string }>; searchParams: Promise<{ lang?: string; receive?: string; from?: string; list?: string }>;
 }) {
   const locale = await adminLocale();
   const dict = getDictionary(locale);
@@ -25,7 +25,14 @@ export default async function AdminProductPage({ params, searchParams }: {
   if (!access.ok) return <AdminPage title={dict.admin.products.title}><CatalogueForbidden signedOut={access.reason === "signed_out"}/></AdminPage>;
   const { staff } = access;
   const { sku } = await params;
-  const { products } = await getAdminCatalogue();
+  const query = await searchParams;
+  const inventory = query.from === "inventory";
+  const path = inventory ? "/admin/inventory" : "/admin/products";
+  const back = {
+    href: typeof query.list === "string" && query.list ? path + "?" + new URLSearchParams(query.list) : path,
+    label: inventory ? dict.admin.catalogue.inventoryTitle : dict.adminCosts.products,
+  };
+  const { products } = await getAdminCatalogue(sku);
   const product = products.find((p) => p.sku === sku);
   if (!product) notFound();
 
@@ -35,12 +42,12 @@ export default async function AdminProductPage({ params, searchParams }: {
   // every write goes through `authorize()` and then Row Level Security, so a
   // control that should not exist would still be refused if it were forced.
   return (
-    <AdminPage title={dict.admin.products.edit} back={{ href: "/admin/products", label: dict.adminCosts.products }}>
+    <AdminPage title={dict.admin.products.edit} back={back}>
       {/*
         The photograph is one of the four primary cards. 106 of the 201 products
         are held off the website for want of one, so it stays in the first screen.
       */}
-      <ProductEditor receive={(await searchParams).receive === "1"} product={product} role={staff.role} locale={locale}
+      <ProductEditor receive={query.receive === "1"} product={product} role={staff.role} locale={locale}
         photo={<ProductPhoto
           sku={product.sku}
           name={product.name}
