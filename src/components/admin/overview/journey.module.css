@@ -165,6 +165,9 @@
 .how summary { text-underline-offset: 3px; }
 .how summary:hover { text-decoration: underline; }
 .how[open] ul { padding-bottom: 6px; }
+/* Closed at a card's foot, the fold's 44px tap area reaches 12px into the card's padding (empty
+   space below the words), so the card grows by little more than the one line it now shows. */
+.how:not([open]):last-child { margin-bottom: -12px; }
 @container overview (max-width: 740px) {
   .oppHead { display: none; }
   /* A card per product: name and flags across the top, then the figures three to a row. */
