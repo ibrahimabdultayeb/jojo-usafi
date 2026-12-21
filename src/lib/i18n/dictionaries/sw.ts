@@ -179,10 +179,10 @@ export const sw: Dictionary = {
     },
     snapshot: {
       waiting: "Maagizo {count} yanasubiri · imesasishwa {time}", none: "Hakuna maagizo katika hatua hii",
-      confirm: "{number} limesubiri {age}", failed: "La kwanza lilishindikana {age} zilizopita",
-      prepare: "La kwanza lilithibitishwa {age} zilizopita", preparing: "Muda mrefu zaidi wa kuandaa {age}",
+      confirm: "{number} limesubiri {age}", failed: "Tangu la kwanza lishindikane · {age}",
+      prepare: "Tangu la kwanza lithibitishwe · {age}", preparing: "Muda mrefu zaidi wa kuandaa {age}",
       dispatched: "Muda mrefu zaidi njiani {age}", collect: "Yanayosafirishwa bila malipo bado · {count}",
-      days: "Siku {count}", hour: "Saa {count}", minute: "Dakika {count}", recent: "Chini ya dakika moja",
+      days: "siku {count}", hour: "saa {count}", minute: "dakika {count}", recent: "chini ya dakika moja",
     },
     confirmHint: "Mapya na yanayosubiri uthibitisho",
     now: "Hivi sasa",

@@ -36,7 +36,8 @@ export function useDayChart(props: DayChartProps, mini = false, readings?: MiniR
     const next = Math.min(last, Math.max(0, i));
     if (index === next) return;
     const day = now.dates[next];
-    if (selectedDay === undefined) setCursor({ period, day });
+    // A shared cursor resets on range changes, including a return to an earlier preset.
+    if (!onDayChange && selectedDay === undefined) setCursor({ period, day });
     onDayChange?.(day);
   };
   const point = (e: PointerEvent<HTMLDivElement>) => {

@@ -69,9 +69,20 @@ it("rejects a suspicious catalogue read and accepts verified empty stock", async
 });
 
 it("uses one period across the dashboard and no longer reads the full catalogue", async () => {
-  await overview();
+  const range = parseOverviewRange({ from: "2020-04-10", to: "2020-04-11" });
+  const rows = ["2020-04-09", range.start, range.end, "2020-04-12"].map(day => ({ day }));
+  days.mockResolvedValueOnce(rows);
+  const { props } = await overview({ from: range.start, to: range.end }) as React.ReactElement<{
+    trends: { history: Promise<unknown>; days: Promise<unknown> };
+  }>;
   expect(summary).toHaveBeenCalledOnce();
-  for (const read of [days, traffic]) expect(read).toHaveBeenCalledWith(summary.mock.calls[0][0]);
+  expect(summary).toHaveBeenCalledWith(range.query);
+  expect(traffic).toHaveBeenCalledWith(range.query);
+  expect(days).toHaveBeenCalledTimes(2);
+  expect(days).toHaveBeenNthCalledWith(1, parseOverviewRange({ from: "2020-03-27", to: "2020-04-25" }).query);
+  expect(days).toHaveBeenNthCalledWith(2, previousQuery(range));
+  await expect(props.trends.history).resolves.toEqual(rows);
+  await expect(props.trends.days).resolves.toEqual(rows.slice(1, 3));
   expect(catalogue).not.toHaveBeenCalled();
 });
 
@@ -94,9 +105,15 @@ it("does not request average order data for order staff", async () => {
 });
 
 it("does not fetch a previous series when comparison is off", async () => {
-  await overview({ compare: "0" });
+  const { props } = await overview({ compare: "0" }) as React.ReactElement<{
+    now: Date; trends: { previous: null };
+  }>;
   expect(days).toHaveBeenCalledOnce();
-  expect(days).toHaveBeenCalledWith(summary.mock.calls[0][0]);
+  expect(days).toHaveBeenCalledWith({
+    from: parseOverviewRange({ range: "last-month" }, props.now).query.from,
+    to: summary.mock.calls[0][0].to,
+  });
+  expect(props.trends.previous).toBeNull();
 });
 
 it("checks staff access before requesting any dashboard data", async () => {

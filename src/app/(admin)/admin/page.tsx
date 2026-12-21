@@ -23,11 +23,12 @@ export default async function AdminHomePage({ searchParams }: { searchParams: Pr
   const lastMonth = parseOverviewRange({ range: "last-month" }, now);
   const today = parseOverviewRange({ range: "today" }, now);
   const historic = range.end < lastMonth.start;
-  const historyRange = historic
+  const expanded = historic
     ? parseOverviewRange({ from: new Date(Date.parse(range.start) - 14 * 86400000).toISOString().slice(0, 10),
         to: new Date(Date.parse(range.end) + 14 * 86400000).toISOString().slice(0, 10) }, now)
     : parseOverviewRange({ from: range.start < lastMonth.start ? range.start : lastMonth.start,
         to: range.end > today.end ? range.end : today.end }, now);
+  const historyRange = expanded.invalid ? range : expanded;
   const history = getDashboardTimeseries(historyRange.query);
   const trends = {
     history, historyRange,

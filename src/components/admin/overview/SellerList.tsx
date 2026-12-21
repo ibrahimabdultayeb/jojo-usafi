@@ -10,9 +10,8 @@ import { Figure } from "./Figures";
 import { Segment } from "../kit/Segment";
 import { Collapse } from "../motion/Collapse";
 import { AnimatedList } from "@/components/ui/AnimatedList";
-import { KpiMiniLine } from "../charts/KpiMiniLine";
 import { SellerMeter } from "../charts/Meters";
-import { useChartDay } from "./ChartDay";
+import { Mini } from "./ChartDay";
 import type { Locale } from "@/lib/i18n";
 import { DashboardCard, type Copy } from "./DashboardCard";
 import insight from "./insights.module.css";
@@ -41,7 +40,6 @@ export function SellerList({ rankings, trends, dates, today, locale, range, peri
   const [expanded, setExpanded] = useState<string | null>(null);
   const [more, setMore] = useState(false);
   const id = useId();
-  const cursor = useChartDay();
   const metrics: Ranking[] = money ? ["units", "revenue", "profit"] : ["units"];
   const rows = rankings[ranking];
   const label = (metric: Ranking) => metric === "units" ? t.units : money?.[metric];
@@ -78,7 +76,7 @@ export function SellerList({ rankings, trends, dates, today, locale, range, peri
               {stockFigure(t.available, <Figure value={row.available}/>)}
               {stockFigure(t.cover, row.days_of_cover == null ? "—" : <Figure value={row.days_of_cover} kind="plain"/>)}
             </div>
-            {points && dates.length > 1 && <KpiMiniLine {...cursor} current={null} metric="orders" locale={locale} today={today}
+            {open && points && dates.length > 1 && <Mini compact={false} current={null} metric="orders" locale={locale} today={today}
               readings={{ values: points, dates, label: t.daily + " · " + row.sku }}/>}
             <Link prefetch={false} href={orders}>{t.details} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></Link>
           </div></Collapse>

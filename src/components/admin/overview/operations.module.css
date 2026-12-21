@@ -10,6 +10,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  min-width: 44px;
   font-weight: 650;
   color: var(--admin-blue);
 }
@@ -60,7 +61,7 @@
   border-radius: 8px;
 }
 .figures { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px; }
-.figures a, .figures > span { min-height: 44px; display: grid; align-content: center; font-size: 12px; }
+.figures a, .figures > span { min-width: 44px; min-height: 44px; display: grid; align-content: center; font-size: 12px; }
 .figures strong { font-size: 14px; }
 .more { margin-top: auto; justify-content: center; border-top: 1px solid var(--admin-line); }
 .extra .list > li:first-child { border-top: 1px solid var(--admin-line); }
@@ -68,6 +69,7 @@
 .deliveries { width: 100%; border-collapse: collapse; text-align: left; }
 .deliveries th, .deliveries td { padding: 10px 8px; vertical-align: middle; }
 .deliveries tr > :first-child { padding-left: 0; }
+.deliveries tr > :nth-child(5), .deliveries tr > :nth-child(6) { text-align: right; }
 .deliveries tr > :last-child { padding-right: 0; text-align: right; }
 .deliveries thead th { overflow-wrap: normal; color: var(--admin-muted); font-weight: 550; font-size: 12px; }
 .deliveries tbody tr { position: relative; border-top: 1px solid var(--admin-line); }

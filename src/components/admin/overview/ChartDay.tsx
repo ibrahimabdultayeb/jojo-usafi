@@ -19,5 +19,5 @@ export const useChartDay = () => useContext(Selection) ?? {};
 
 export function Mini(props: KpiMiniLineProps) {
   const day = useChartDay();
-  return <KpiMiniLine {...props} {...day} compact/>;
+  return <KpiMiniLine {...props} {...day} compact={props.compact ?? true}/>;
 }
