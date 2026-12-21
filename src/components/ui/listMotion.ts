@@ -5,9 +5,9 @@ export const shouldAnimateLayout = (size: number, reduced: boolean) => size <= 6
 // Stagger the rows entering together, not their positions in the whole catalogue.
 export function rowEntrance(index: number, reduced: boolean) {
   if (reduced) return { duration: ADMIN_DURATION_MS.quick, delay: 0, from: { opacity: 0 } };
-  // Finish each batch together so Chrome releases the scaled rows in a single pass.
+  // Finish the fade together without transforming the row or any of its controls.
   const delay = staggerDelay(Math.min(index, 5));
-  return { duration: 440 - delay, delay, from: { opacity: 0, scale: "0.7" } };
+  return { duration: 440 - delay, delay, from: { opacity: 0 } };
 }
 
 export function nextRow(key: string, index: number, count: number) {
@@ -94,11 +94,10 @@ export function listEdges(content: HTMLElement, fade?: "self" | "parent") {
   };
 }
 
-/** One observer per list. Independent CSS scale leaves Motion's layout transform alone. */
-export function observeRows(root: HTMLElement, spring: string, fade?: "self" | "parent") {
+/** Only new rows fade. Re-observing a mounted list must not hide visible rows. */
+export function observeRows(root: HTMLElement, fade?: "self" | "parent") {
   const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const active = new Map<Element, Animation>();
-  const ease = CSS.supports("transition-timing-function", "linear(0, 1)") ? spring : "cubic-bezier(.22,1,.36,1)";
   function stop(row: Element) {
     const animation = active.get(row);
     if (animation) {
@@ -112,30 +111,9 @@ export function observeRows(root: HTMLElement, spring: string, fade?: "self" | "
     const row = rowOf(root, event.target);
     if (row) stop(row);
   }
-  const observer = new IntersectionObserver(entries => {
-    if (root.closest("[data-restoring]")) return;
-    let order = 0;
-    for (const { target, isIntersecting } of entries) {
-      // Scaling moves the bounds of a partly visible row across the boundary.
-      // Let that entrance finish instead of cancelling and restarting every frame.
-      if (active.has(target) || !isIntersecting || target.parentElement !== root || target.matches(":focus-within,[inert]")) continue;
-      const reduced = preference.matches;
-      const { from, duration, delay } = rowEntrance(order++, reduced);
-      const end = reduced ? { opacity: 1 } : { opacity: 1, scale: "1" };
-      const animation = target.animate([from, end], {
-        duration, delay, easing: reduced ? "ease-out" : ease, fill: "backwards",
-      });
-      active.set(target, animation);
-      animation.onfinish = () => active.delete(target);
-    }
-  });
-
   const clearEdges = fade && listEdges(root, fade);
   root.dataset.adminList = "";
-  function connect(node: Node) {
-    if (node instanceof HTMLElement && node.parentElement === root) observer.observe(node);
-  }
-  Array.from(root.children).forEach(connect);
+  const seen = new WeakSet(Array.from(root.children));
   // Native controls keep their existing tab order. A read-only list gets one entry point.
   function tabStop() {
     if (root.querySelector("a[href],button:enabled,input:enabled,select,summary")) root.removeAttribute("tabindex");
@@ -144,14 +122,24 @@ export function observeRows(root: HTMLElement, spring: string, fade?: "self" | "
   }
   tabStop();
   const changes = new MutationObserver(records => {
+    let order = 0;
     for (const record of records) {
       record.removedNodes.forEach(node => {
         if (node instanceof HTMLElement && node.parentElement !== root) {
-          observer.unobserve(node);
           stop(node);
         }
       });
-      record.addedNodes.forEach(connect);
+      record.addedNodes.forEach(node => {
+        if (!(node instanceof HTMLElement) || node.parentElement !== root || seen.has(node)) return;
+        seen.add(node);
+        if (root.closest("[data-restoring]") || node.matches(":focus-within,[inert]")) return;
+        const { from, duration, delay } = rowEntrance(order++, preference.matches);
+        const animation = node.animate([from, { opacity: 1 }], {
+          duration, delay, easing: "ease-out", fill: "backwards",
+        });
+        active.set(node, animation);
+        animation.onfinish = () => active.delete(node);
+      });
     }
     tabStop();
   });
@@ -160,7 +148,6 @@ export function observeRows(root: HTMLElement, spring: string, fade?: "self" | "
   root.addEventListener("focusin", focus);
   root.addEventListener("keydown", move);
   return () => {
-    observer.disconnect();
     changes.disconnect();
     preference.removeEventListener("change", stopAll);
     root.removeEventListener("focusin", focus);

@@ -19,12 +19,12 @@
   border-radius:13px;
   min-height:46px;
 }
+/* The erase button overlays a permanent trailing inset. */
 .search { flex:1; min-width:0; color:var(--admin-muted); padding:0 44px 0 12px; }
 .search input { text-overflow:ellipsis; flex:1; min-width:0; height:44px; color:var(--admin-ink); background:none; }
 .search input::-webkit-search-cancel-button { display:none; }
 .search:focus-within { border-color:var(--admin-focus); outline:2px solid var(--admin-focus); outline-offset:2px; }
 .root .search input:focus-visible { outline:none; }
-/* The erase button overlays a permanent trailing inset. */
 .root button,.pager button { cursor:pointer; justify-content:center; font-weight:600; }
 .root button:hover,.pager button:enabled:hover,.choices label:hover { background:var(--admin-hover); }
 .erase { position:absolute; right:57px; width:44px; height:44px; border-radius:12px; }
@@ -80,7 +80,8 @@
 .choices label { padding:6px 8px; border-radius:9px; gap:8px; overflow-wrap:anywhere; cursor:pointer; min-height:44px; line-height:1.35; }
 .choices input { width:17px; height:17px; flex:none; accent-color:var(--admin-blue); }
 .choices label:has(:checked) { background:var(--admin-selected); color:var(--admin-ink); }
-.segmented { min-height:100px; }
+/* One row each for the search bar and the active filters, including their gap. */
+.segmented { min-height:calc(46px + 10px + 44px); }
 .segmented .chips { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
 .segmented .chips > * { flex:none; }
 .chips { margin-top:10px; gap:6px; flex-wrap:wrap; }
