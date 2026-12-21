@@ -22,7 +22,7 @@ declare
   spaces constant text := U&'[[:space:]\00A0\1680\2000-\200A\2028\2029\202F\205F\3000\FEFF]+';
   needle text := regexp_replace(lower(coalesce(p_q,'')), spaces, '', 'g');
   finance boolean;
-  rhythm jsonb := '[]';
+  rhythm jsonb := '[]'::jsonb;
   result jsonb;
 begin
   if not public.jojo_is_staff() then raise insufficient_privilege; end if;

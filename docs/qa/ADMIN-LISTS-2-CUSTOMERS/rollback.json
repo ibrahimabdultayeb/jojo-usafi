@@ -1,0 +1,13 @@
+{
+  "dropped": [
+    "jojo_customer_page",
+    "jojo_customer_rhythm_page",
+    "jojo_activity_page"
+  ],
+  "s8AfterDrop": "135 regular customers, unchanged",
+  "dataAfterDrop": "customers/orders/events 248/486/1397, unchanged",
+  "droppedReaderAnswer": "PGRST202 (function not found)",
+  "s8Grants": "authenticated/anon true/false",
+  "reapplied": "all three; jojo_customer_page answered 10 rows",
+  "privileges": "authenticated only, invoker rights: jojo_activity_page:true/false/false/false jojo_customer_page:true/false/false/false jojo_customer_rhythm_page:true/false/false/false"
+}
