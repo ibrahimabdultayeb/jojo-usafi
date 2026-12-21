@@ -1,0 +1,472 @@
+{
+  "chromium": "153.0.8010.12",
+  "checks": [
+    {
+      "name": "home",
+      "width": 1440,
+      "height": 900,
+      "gutter": 8,
+      "bar": 8,
+      "pageWidth": 1432,
+      "bodyWidth": 1432,
+      "overflow": 0,
+      "panelOverflow": 0,
+      "scrollRange": 3805,
+      "outer": [
+        0,
+        116,
+        1432,
+        810.421875
+      ],
+      "inner": [
+        100,
+        217.234375,
+        490,
+        221.625
+      ],
+      "count": 1,
+      "stable": "stable",
+      "standardWidth": "auto",
+      "standardColor": "auto",
+      "cssWidth": "8px",
+      "cssHeight": "8px",
+      "radius": "999px",
+      "thumb": "color(srgb 0.143333 0.316667 0.58)",
+      "track": "rgb(232, 238, 246)",
+      "arrows": "none",
+      "hidden": [
+        "none",
+        "none"
+      ],
+      "thumbPixel": "2b5fae",
+      "trackPixel": "e8eef6",
+      "contrast": 5.369385685799416,
+      "hoverPixel": "255194",
+      "nativeControl": {
+        "outer": [
+          0,
+          116,
+          1425,
+          801.984375
+        ],
+        "inner": [
+          96.5,
+          214.1875,
+          490,
+          219.28125
+        ]
+      }
+    },
+    {
+      "name": "shop",
+      "width": 1440,
+      "height": 900,
+      "gutter": 8,
+      "bar": 8,
+      "pageWidth": 1432,
+      "bodyWidth": 1432,
+      "overflow": 0,
+      "panelOverflow": 0,
+      "scrollRange": 8578,
+      "outer": [
+        0,
+        116,
+        1432,
+        8903.046875
+      ],
+      "inner": [
+        45,
+        811.09375,
+        202.671875,
+        42.5
+      ],
+      "count": 95,
+      "grid": "257.594px 257.594px 257.609px 257.594px 257.609px",
+      "stable": "stable",
+      "standardWidth": "auto",
+      "standardColor": "auto",
+      "cssWidth": "8px",
+      "cssHeight": "8px",
+      "radius": "999px",
+      "thumb": "rgb(43, 95, 174)",
+      "track": "rgb(232, 238, 246)",
+      "arrows": "none",
+      "hidden": null,
+      "thumbPixel": "2b5fae",
+      "trackPixel": "e8eef6",
+      "contrast": 5.369385685799416,
+      "hoverPixel": "255194",
+      "nativeControl": {
+        "outer": [
+          0,
+          116,
+          1425,
+          8876.34375
+        ],
+        "inner": [
+          45,
+          809.6875,
+          202.671875,
+          42.5
+        ]
+      }
+    },
+    {
+      "name": "orders",
+      "width": 1440,
+      "height": 900,
+      "gutter": 8,
+      "bar": 8,
+      "pageWidth": 1432,
+      "bodyWidth": 1432,
+      "overflow": 0,
+      "panelOverflow": 0,
+      "scrollRange": 1509,
+      "outer": [
+        276,
+        68,
+        1156,
+        2340.890625
+      ],
+      "inner": [
+        314,
+        527.390625,
+        172.796875,
+        71
+      ],
+      "count": 25,
+      "card": [
+        331,
+        426.390625,
+        1046,
+        44
+      ],
+      "stable": "stable",
+      "standardWidth": "auto",
+      "standardColor": "auto",
+      "cssWidth": "8px",
+      "cssHeight": "8px",
+      "radius": "999px",
+      "thumb": "rgb(128, 143, 167)",
+      "track": "rgb(243, 246, 250)",
+      "arrows": "none",
+      "hidden": [
+        "none",
+        "none"
+      ],
+      "thumbPixel": "808fa7",
+      "trackPixel": "f3f6fa",
+      "contrast": 3.024854382108004,
+      "hoverPixel": "6d7a8e",
+      "nativeControl": {
+        "outer": [
+          276,
+          68,
+          1149,
+          2340.890625
+        ],
+        "inner": [
+          313.625,
+          527.390625,
+          171.796875,
+          71
+        ]
+      }
+    },
+    {
+      "name": "dialog",
+      "width": 1440,
+      "height": 560,
+      "gutter": 0,
+      "bar": 8,
+      "pageWidth": 1440,
+      "bodyWidth": 1432,
+      "overflow": -8,
+      "panelOverflow": 0,
+      "scrollRange": 109,
+      "outer": [
+        456,
+        28,
+        520,
+        504
+      ],
+      "inner": [
+        477,
+        105,
+        470,
+        514.78125
+      ],
+      "count": 1,
+      "stable": "stable",
+      "standardWidth": "auto",
+      "standardColor": "auto",
+      "cssWidth": "8px",
+      "cssHeight": "8px",
+      "radius": "999px",
+      "thumb": "rgb(128, 143, 167)",
+      "track": "rgb(243, 246, 250)",
+      "arrows": "none",
+      "hidden": [
+        "none",
+        "none"
+      ],
+      "thumbPixel": "808fa7",
+      "trackPixel": "f3f6fa",
+      "contrast": 3.024854382108004,
+      "hoverPixel": "6d7a8e",
+      "nativeControl": {
+        "outer": [
+          452.5,
+          28,
+          520,
+          504
+        ],
+        "inner": [
+          473.5,
+          105,
+          463,
+          514.78125
+        ]
+      }
+    },
+    {
+      "name": "home",
+      "width": 390,
+      "height": 844,
+      "gutter": 8,
+      "bar": 8,
+      "pageWidth": 382,
+      "bodyWidth": 382,
+      "overflow": 0,
+      "panelOverflow": 0,
+      "scrollRange": 4419,
+      "outer": [
+        0,
+        104,
+        382,
+        983.59375
+      ],
+      "inner": [
+        19.5,
+        150.59375,
+        343,
+        122.25
+      ],
+      "count": 1,
+      "stable": "stable",
+      "standardWidth": "auto",
+      "standardColor": "auto",
+      "cssWidth": "8px",
+      "cssHeight": "8px",
+      "radius": "999px",
+      "thumb": "rgb(43, 95, 174)",
+      "track": "rgb(232, 238, 246)",
+      "arrows": "none",
+      "hidden": [
+        "none",
+        "none"
+      ],
+      "nativeControl": {
+        "outer": [
+          0,
+          108.375,
+          375,
+          973.21875
+        ],
+        "inner": [
+          18.75,
+          154.96875,
+          337.5,
+          117.5625
+        ]
+      }
+    },
+    {
+      "name": "shop",
+      "width": 390,
+      "height": 844,
+      "gutter": 8,
+      "bar": 8,
+      "pageWidth": 382,
+      "bodyWidth": 382,
+      "overflow": 0,
+      "panelOverflow": 0,
+      "scrollRange": 4329,
+      "outer": [
+        0,
+        104,
+        382,
+        4542.125
+      ],
+      "inner": [
+        25,
+        591.34375,
+        151,
+        60
+      ],
+      "count": 24,
+      "grid": "169px 169px",
+      "stable": "stable",
+      "standardWidth": "auto",
+      "standardColor": "auto",
+      "cssWidth": "8px",
+      "cssHeight": "8px",
+      "radius": "999px",
+      "thumb": "rgb(43, 95, 174)",
+      "track": "rgb(232, 238, 246)",
+      "arrows": "none",
+      "hidden": null,
+      "nativeControl": {
+        "outer": [
+          0,
+          108.375,
+          375,
+          4498.0625
+        ],
+        "inner": [
+          25,
+          592.046875,
+          147.5,
+          60
+        ]
+      }
+    },
+    {
+      "name": "orders",
+      "width": 390,
+      "height": 844,
+      "gutter": 8,
+      "bar": 8,
+      "pageWidth": 382,
+      "bodyWidth": 382,
+      "overflow": 0,
+      "panelOverflow": 0,
+      "scrollRange": 4766,
+      "outer": [
+        0,
+        66,
+        382,
+        5544.28125
+      ],
+      "inner": [
+        44,
+        497.390625,
+        183.140625,
+        44
+      ],
+      "count": 25,
+      "card": [
+        29,
+        400.390625,
+        324,
+        72
+      ],
+      "stable": "stable",
+      "standardWidth": "auto",
+      "standardColor": "auto",
+      "cssWidth": "8px",
+      "cssHeight": "8px",
+      "radius": "999px",
+      "thumb": "rgb(128, 143, 167)",
+      "track": "rgb(243, 246, 250)",
+      "arrows": "none",
+      "hidden": [
+        "none",
+        "none"
+      ],
+      "nativeControl": {
+        "outer": [
+          0,
+          66,
+          375,
+          5581.21875
+        ],
+        "inner": [
+          44,
+          518.390625,
+          176.140625,
+          44
+        ]
+      }
+    },
+    {
+      "name": "dialog",
+      "width": 390,
+      "height": 560,
+      "gutter": 0,
+      "bar": 8,
+      "pageWidth": 390,
+      "bodyWidth": 382,
+      "overflow": -8,
+      "panelOverflow": 0,
+      "scrollRange": 109,
+      "outer": [
+        0,
+        56,
+        382,
+        504
+      ],
+      "inner": [
+        21,
+        133,
+        332,
+        514.78125
+      ],
+      "count": 1,
+      "stable": "stable",
+      "standardWidth": "auto",
+      "standardColor": "auto",
+      "cssWidth": "8px",
+      "cssHeight": "8px",
+      "radius": "999px",
+      "thumb": "color(srgb 0.426667 0.476667 0.556667)",
+      "track": "rgb(243, 246, 250)",
+      "arrows": "none",
+      "hidden": [
+        "none",
+        "none"
+      ],
+      "nativeControl": {
+        "outer": [
+          0,
+          56,
+          375,
+          504
+        ],
+        "inner": [
+          21,
+          133,
+          318,
+          514.78125
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "panels": {
+    "menu": {
+      "bar": 8,
+      "range": 61,
+      "track": "rgb(232, 238, 246)",
+      "standard": "auto"
+    },
+    "drawer": {
+      "bar": 8,
+      "range": 138,
+      "track": "rgb(232, 238, 246)",
+      "standard": "auto"
+    },
+    "journeyProbe": {
+      "bar": 8,
+      "range": 138,
+      "track": "rgb(243, 246, 250)",
+      "standard": "auto"
+    },
+    "tabsProbe": {
+      "bar": 8,
+      "range": 300,
+      "track": "rgb(243, 246, 250)",
+      "standard": "auto"
+    }
+  }
+}

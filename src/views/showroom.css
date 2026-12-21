@@ -96,7 +96,6 @@
 }
 .search-categories .animated-list {
   overflow-x: hidden;
-  scrollbar-color: #2b5fae #e8eef6;
 }
 @media (width < 768px) {
   .showroom-header-search {

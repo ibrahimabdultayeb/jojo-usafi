@@ -58,7 +58,6 @@
 }
 
 .rankings .row {padding-block:6px;gap:5px}
-.panel ol {scrollbar-width:thin;scrollbar-color:inherit}
 .totals > article:first-child > header {flex-direction:column;gap:4px}
 
 /* GlideSelect owns all interaction. Its aria-hidden form mirror preserves
