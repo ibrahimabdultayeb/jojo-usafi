@@ -46,6 +46,7 @@ export function GoalForm(props: Props) {
   const rate = isRate(metric);
   const suggested = props.suggestions[metric][period];
   const unit = rate ? "%" : metric === "timeToConfirm" ? t.minutes : metric === "productSales" ? CURRENCY_LABEL : "";
+  const feedback = busy || !result ? null : result === "invalid" && rate ? t.invalidRate : t[result];
   const change = (next: typeof draft) => { setDraft(next); setResult(null); };
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -117,16 +118,16 @@ export function GoalForm(props: Props) {
             </span>
           </Crossfade>
         </div>
-        <p className={css.repeat}>{t.repeat}</p>
+        <div className={css.guidance}>
+          <p aria-hidden={!!feedback}>{t.repeat}</p>
+          <div id="goal-feedback" role="status" data-success={result === "saved"}>{feedback}</div>
+        </div>
         <button className="admin-link-button" type="submit" aria-busy={busy} aria-disabled={busy}
           data-feedback="idle">
           <PendingContent pending={busy}>
             {result === "failed" ? t.retry : result === "saved" ? t.done : t.save}
           </PendingContent>
         </button>
-        <div className={css.feedback} id="goal-feedback" role="status" data-success={result === "saved"}>
-          <Crossfade id={result ?? "idle"}>{result && (result === "invalid" && rate ? t.invalidRate : t[result])}</Crossfade>
-        </div>
       </form>
     </Sheet>
   </>;

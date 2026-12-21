@@ -13,6 +13,29 @@ const en = getDictionary("en"), sw = getDictionary("sw");
 const say = (locale: "en" | "sw", noun: SampleNoun, count: number, needed = 30) =>
   reasonText(locale === "en" ? en : sw, { key: "fewSample", values: { noun, count, needed } }, "percent", locale);
 
+describe("Progress badge explanations", () => {
+  for (const locale of ["en", "sw"] as const) {
+    it(`${locale}: explains the verdict without repeating the badge`, () => {
+      const t = getDictionary(locale);
+      const { states, reasons, page } = t.adminProgress;
+      const pairs = [
+        [states.untracked, reasons.notTracked, reasons.notTrackedYet],
+        [states.notTrading, reasons.notTrading, reasons.notTradingYet],
+        [states.expired, reasons.expired],
+        [states.beforeClean, reasons.beforeClean],
+        [states.possibleGap, reasons.possibleGap],
+        [states.partial, reasons.partialStart, reasons.partialRetention, reasons.partialExcluded],
+        [locale === "en" ? "Too early" : "Bado ni mapema", page.firstVerdicts],
+      ];
+      for (const [badge, ...texts] of pairs) {
+        for (const text of texts) expect(text.startsWith(badge), text).toBe(false);
+      }
+      expect(reasonText(t, { key: "possibleGap", values: {} }, "count", locale)).toBe(
+        locale === "en" ? "Not judged until someone checks it." : "Haitolewi uamuzi hadi ikaguliwe.");
+    });
+  }
+});
+
 describe("which sentence a count needs", () => {
   it("is none for 0, one for 1 and many for anything else", () => {
     expect([0, 1, 2, 30].map(plural)).toEqual(["none", "one", "many", "many"]);

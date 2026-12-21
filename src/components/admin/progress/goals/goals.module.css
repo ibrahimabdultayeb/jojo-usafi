@@ -22,7 +22,7 @@
 .heading { flex-wrap: wrap; gap: 2px 9px; }
 .heading svg { color: var(--admin-blue); }
 .heading h2 { font-weight: 600; font-size: 19px; letter-spacing: -.02em; }
-.panel small, .compact small, .empty p, .repeat, .error {
+.panel small, .compact small, .empty p, .guidance, .error {
   font-size: 13px;
   line-height: 1.45;
   color: var(--admin-secondary);
@@ -136,8 +136,19 @@
   border: 1px solid var(--admin-accent-line);
 }
 .form button[type="submit"] { width: 100%; height: 46px; }
-.feedback { text-align: center; min-height: 40px; color: var(--admin-bad); font-size: 13px; }
-.feedback[data-success=true] { color: var(--admin-good); }
+/* Keep the wrapped hint in flow while the live message takes its place. */
+.guidance { display: grid; align-items: center; }
+.guidance > * { grid-area: 1 / 1; }
+.guidance p[aria-hidden="true"] { visibility: hidden; }
+.guidance [role="status"] { color: var(--admin-bad); }
+.guidance [data-success="true"] { color: var(--admin-good); }
+/* The full editor fits here. Keep Sheet's stable gutter on short screens. */
+@media (height >= 48rem) {
+  :global(.admin-dialog):has(.form) { scrollbar-gutter: auto; }
+}
+@media (width < 820px) {
+  :global(.admin-dialog):has(.form) { padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
+}
 @keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   /* The global motion reset uses !important. Preserve only this brief
