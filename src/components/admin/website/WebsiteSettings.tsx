@@ -82,7 +82,7 @@ const Pair = ({
           onBlur={onSave}
           disabled={disabled}
           rows={3}
-          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-semibold focus:border-brand-500 focus:outline-none disabled:bg-slate-100"
+          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium focus:border-brand-500 focus:outline-none disabled:bg-slate-100"
         />
       ) : (
         <input
@@ -105,7 +105,7 @@ const Pair = ({
           onBlur={onSave}
           disabled={disabled}
           rows={3}
-          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-semibold focus:border-brand-500 focus:outline-none disabled:bg-slate-100"
+          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-medium focus:border-brand-500 focus:outline-none disabled:bg-slate-100"
         />
       ) : (
         <input
@@ -257,9 +257,9 @@ export function WebsiteSettings({
           {/* Keyed by state, so draft ↔ live cross-fades instead of swapping. */}
           {unpublished ? <Badge key="draft" className="g2-fade" tone="warn">{t.unpublished}</Badge>
             : <Badge key="live" className="g2-fade" tone="good">{t.live}</Badge>}
-          {unpublished && editedBy && <span className="text-xs font-medium text-slate-500">{fill(t.lastEditedBy, { name: editedBy })}</span>}
+          {unpublished && editedBy && <span className="text-xs font-normal text-slate-500">{fill(t.lastEditedBy, { name: editedBy })}</span>}
         </div>
-        <p className="text-sm font-medium text-slate-600">
+        <p className="text-sm font-normal text-slate-600">
           {unpublished
             ? fill(t.waitingLive, { changes: changes.join(", ") })
             : t.whatYouSee}
@@ -275,7 +275,7 @@ export function WebsiteSettings({
           </div>
         )}
         <Appear show={mayEdit && previewBlocked} from="top">
-          <p className="text-xs font-medium text-slate-500">{t.savingLast}</p>
+          <p className="text-xs font-normal text-slate-500">{t.savingLast}</p>
         </Appear>
       </Card>
 
@@ -401,13 +401,13 @@ export function WebsiteSettings({
 
       {!mayEdit && (
         <Card className="mb-5 p-4">
-          <p className="text-sm font-medium text-slate-500">
+          <p className="text-sm font-normal text-slate-500">
             {t.ownerOnly}
           </p>
         </Card>
       )}
 
-      <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
+      <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-normal text-slate-600">
         <AdminIcon name="info" className="mt-0.5 shrink-0 text-slate-400" size={16} />
         {t.note}
       </p>
@@ -419,10 +419,10 @@ export function WebsiteSettings({
         busy={pending}
         error={confirm === "publish" ? problem : null}
       >
-        <p className="text-sm font-medium text-slate-600">
+        <p className="text-sm font-normal text-slate-600">
           {t.publishBody}
         </p>
-        <AnimatedList as="ul" className="mt-3 list-disc space-y-1 pl-5 text-sm font-semibold text-slate-800">
+        <AnimatedList as="ul" className="mt-3 list-disc space-y-1 pl-5 text-sm font-medium text-slate-800">
           {changes.length === 0 ? <li>{t.noVisible}</li> : changes.map((label) => <li key={label}>{label}</li>)}
         </AnimatedList>
         <div className="mt-5 flex flex-wrap justify-end gap-2">
@@ -438,7 +438,7 @@ export function WebsiteSettings({
         busy={pending}
         error={confirm === "discard" ? problem : null}
       >
-        <p className="text-sm font-medium text-slate-600">
+        <p className="text-sm font-normal text-slate-600">
           {t.discardBody}
         </p>
         <div className="mt-5 flex flex-wrap justify-end gap-2">

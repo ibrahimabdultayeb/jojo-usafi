@@ -1,7 +1,8 @@
 "use client";
 
 // Adapted from React Bits Trim Range by David Haz. See THIRD_PARTY_NOTICES.md.
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type Ref } from "react";
+import { afterFontsReady } from "@/components/ui/afterFontsReady";
+import { useEffect, useLayoutEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type Ref } from "react";
 import { motion } from "motion/react";
 import { fill, getDictionary, type Locale } from "@/lib/i18n";
 import { dayText, seriesFor, type ChartPeriod } from "./period";
@@ -43,6 +44,30 @@ function same(a: Bounds, b: Bounds) {
 function Band({ dates, values, metric, bounds, locale, disabled, onChange, onCommit, startRef }: TrimRangeProps & {
   dates: string[]; values: (number | null)[]; bounds: Bounds;
 }) {
+  const ruler = useRef<HTMLDivElement>(null);
+  // CSS centres ticks on their dates. Recheck the space between translated
+  // labels after a font swap, keeping both endpoints on the narrowest plots.
+  useLayoutEffect(() => {
+    const axis = ruler.current!;
+    const measure = () => {
+      const ticks = Array.from(axis.children, node => node as HTMLElement)
+        .filter(node => node.offsetWidth > 0);
+      const boxes = ticks.map(node => node.getBoundingClientRect());
+      let right = -Infinity;
+      ticks.forEach((node, index) => {
+        const box = boxes[index];
+        const inside = index > 0 && index < ticks.length - 1;
+        const hide = inside && (box.left < right + 6 || box.right > boxes[boxes.length - 1].left - 6);
+        node.style.visibility = hide ? "hidden" : "";
+        if (!hide) right = box.right;
+      });
+    };
+    measure();
+    const stop = afterFontsReady(measure);
+    const observer = new ResizeObserver(measure);
+    observer.observe(axis);
+    return () => { stop(); observer.disconnect(); };
+  }, [dates, locale]);
   const [start, finish] = bounds;
   const total = dates.length, length = finish - start;
   const [active, setActive] = useState<Handle | null>(null);
@@ -135,7 +160,7 @@ function Band({ dates, values, metric, bounds, locale, disabled, onChange, onCom
   return <section className={styles.band} aria-label={t.ranges.label}>
     <strong><Crossfade id={summary}>{summary}</Crossfade></strong>
     <div className={styles.timeline} role="group" aria-label={label}>
-      <div className={styles.ruler} aria-hidden>
+      <div ref={ruler} className={styles.ruler} aria-hidden>
         {ticks.map((i, j) => <span key={i} data-major={major.includes(j)} style={{ left: pct(i + .5) }}>
           {date(dates[i])}
         </span>)}

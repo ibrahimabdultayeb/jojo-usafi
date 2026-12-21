@@ -9,8 +9,8 @@
   line-height: 1.5;
   margin-bottom: 20px;
 }
-.panel h3 { font-size: 18px; font-weight: 700; }
-.panel h4 { font-weight: 650; margin: 18px 0 6px; }
+.panel h3 { font-size: 18px; font-weight: 600; }
+.panel h4 { font-weight: 600; margin: 18px 0 6px; }
 .panel p, .history { color: var(--admin-secondary); }
 .panel .notice, .panel .description {
   border-radius: 10px;
@@ -31,7 +31,7 @@
 .panel summary::before { content: "+"; color: var(--admin-blue); font-size: 18px; }
 .panel details[open] > summary::before { content: "−"; }
 .column, .zero, .more { border-top: 1px solid var(--admin-line); }
-.column summary, .zero { font-size: 13px; font-weight: 600; }
+.column summary, .zero { font-size: 13px; font-weight: 500; }
 .zero { padding-left: 21px; color: var(--admin-muted); }
 .panel b { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .column b, .more summary, .controls > button { color: var(--admin-blue); }

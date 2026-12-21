@@ -152,8 +152,8 @@ export function AmendSheet({
           <li key={line.sku} className="p-3">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-sm font-bold text-slate-900">{line.name}</p>
-                <p className="text-xs font-medium text-slate-500">
+                <p className="text-sm font-semibold text-slate-900">{line.name}</p>
+                <p className="text-xs font-normal text-slate-500">
                   {line.size} · {fill(t.each, { price: formatTsh(line.unitPrice) })}
                   {line.added && <Badge tone="good" className="ml-2">{t.new}</Badge>}
                 </p>
@@ -175,11 +175,11 @@ export function AmendSheet({
                 onClick={() => setQuantity(line.sku, line.quantity - 1)}
                 disabled={pending || line.quantity <= 1}
                 aria-label={t.fewer}
-                className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-slate-200 bg-white font-bold text-slate-700 disabled:opacity-40"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-slate-200 bg-white font-medium text-slate-700 disabled:opacity-40"
               >
                 <AdminIcon name="minus" size={16} />
               </button>
-              <span className="w-12 text-center font-display text-lg font-black text-slate-900 tabular-nums">
+              <span className="w-12 text-center text-lg font-semibold text-slate-900 tabular-nums">
                 {line.quantity}
               </span>
               <button
@@ -187,11 +187,11 @@ export function AmendSheet({
                 onClick={() => setQuantity(line.sku, line.quantity + 1)}
                 disabled={pending}
                 aria-label={t.more}
-                className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-slate-200 bg-white font-bold text-slate-700 disabled:opacity-40"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-slate-200 bg-white font-medium text-slate-700 disabled:opacity-40"
               >
                 <AdminIcon name="plus" size={16} />
               </button>
-              <span className="ml-auto text-sm font-black text-slate-900 tabular-nums">
+              <span className="ml-auto text-sm font-semibold text-slate-900 tabular-nums">
                 {formatTsh(line.unitPrice * line.quantity)}
               </span>
             </div>
@@ -225,14 +225,14 @@ export function AmendSheet({
                   className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border-2 border-slate-200 bg-white px-3 text-left hover:bg-slate-50"
                 >
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-bold text-slate-900">
+                    <span className="block truncate text-sm font-medium text-slate-900">
                       {product.name}
                     </span>
-                    <span className="block text-xs font-medium text-slate-500">
+                    <span className="block text-xs font-normal text-slate-500">
                       {product.packSize} · {fill(t.available, { count: product.available })}
                     </span>
                   </span>
-                  <span className="shrink-0 text-sm font-black text-slate-900 tabular-nums">
+                  <span className="shrink-0 text-sm font-semibold text-slate-900 tabular-nums">
                     {formatTsh(product.priceTzs)}
                   </span>
                 </button>
@@ -253,15 +253,15 @@ export function AmendSheet({
       {/* What changed, said back before anything is saved. */}
       <Collapse open={changes.length > 0}>
         <div className="mb-4 rounded-xl border-2 border-brand-200 bg-brand-50 p-3">
-          <p className="text-sm font-black text-brand-900">{t.changing}</p>
+          <p className="text-sm font-medium text-brand-900">{t.changing}</p>
           <AnimatedList as="ul" className="mt-1 space-y-0.5">
             {changes.map((change) => (
-              <li key={change} className="text-sm font-semibold text-brand-900">
+              <li key={change} className="text-sm font-medium text-brand-900">
                 {change}
               </li>
             ))}
           </AnimatedList>
-          <p className="mt-2 border-t border-brand-200 pt-2 text-sm font-bold text-brand-900">
+          <p className="mt-2 border-t border-brand-200 pt-2 text-sm font-medium text-brand-900">
             {fill(t.estimate, { total: formatTsh(estimate) })}
             <span className="block text-xs font-medium text-brand-800">
               {t.exact}

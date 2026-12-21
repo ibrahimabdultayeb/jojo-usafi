@@ -38,15 +38,15 @@ export default async function AdminCustomersPage() {
               href={"/admin/customers/" + customer.id}
               className="admin-customer-row transition-colors hover:bg-slate-50"
             >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-black text-white">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-medium text-white">
                 {customer.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block break-words text-sm font-semibold text-slate-900">{customer.name} {customer.isDemo && <DemoChip/>}</span>
-                <span className="block break-words text-[13px] font-medium text-slate-500 tabular-nums">
+                <span className="block break-words text-sm font-medium text-slate-900">{customer.name} {customer.isDemo && <DemoChip/>}</span>
+                <span className="block break-words text-[13px] font-semibold text-slate-500 tabular-nums">
                   {customer.phone}
                 </span>
-                <span className="mt-1 block text-[13px] font-medium text-slate-500">
+                <span className="mt-1 block text-[13px] font-normal text-slate-500">
                   {fill(customer.orders === 1 ? t.orderOne : t.orderMany, { count: customer.orders })} · {t.last}{" "}
                   {whenWords(customer.lastOrder, locale).toLowerCase()}
                 </span>

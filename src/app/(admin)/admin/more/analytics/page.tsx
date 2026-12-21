@@ -33,8 +33,8 @@ export default async function AdminReportsPage() {
     return (
       <AdminPage title={r.title} back={back}>
         <Card className="p-4">
-          <p className="text-sm font-bold text-slate-900">{r.notYoursTitle}</p>
-          <p className="mt-1 text-sm font-medium text-slate-500">
+          <p className="text-sm font-semibold text-slate-900">{r.notYoursTitle}</p>
+          <p className="mt-1 text-sm font-normal text-slate-500">
             {r.notYoursBody}
           </p>
         </Card>
@@ -63,7 +63,7 @@ export default async function AdminReportsPage() {
       back={back}
     >
       <details className="mb-4 text-sm text-[var(--admin-secondary)]">
-        <summary className="min-h-11 cursor-pointer py-3 font-bold text-[var(--admin-blue)]">{t.definitions}</summary>
+        <summary className="min-h-11 cursor-pointer py-3 font-medium text-[var(--admin-blue)]">{t.definitions}</summary>
         <p className="mt-2 max-w-prose">{t.salesDef}</p>
       </details>
       {periods.map(([label, period]) => (
@@ -80,10 +80,10 @@ export default async function AdminReportsPage() {
                 [t.average, t.completionBasis, period.averageTzs == null ? "—" : <Figure key="averageTzs" kind="money" value={period.averageTzs}/>],
               ] as const).map(([metric, basis, value]) => (
                 <div key={metric} className="flex items-center justify-between gap-2 sm:flex-col sm:items-start">
-                  <dt className="text-sm font-semibold text-[var(--admin-secondary)]">
+                  <dt className="text-sm font-medium text-[var(--admin-secondary)]">
                     {metric}<span className="block text-xs font-normal text-[var(--admin-muted)]">{basis}</span>
                   </dt>
-                  <dd className="shrink-0 text-right font-display text-base font-bold tabular-nums text-[var(--admin-ink)]">{value}</dd>
+                  <dd className="shrink-0 text-right text-base font-semibold tabular-nums text-[var(--admin-ink)]">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -114,21 +114,21 @@ export default async function AdminReportsPage() {
       <SectionTitle>{r.itemsTitle}</SectionTitle>
       <Card className="mb-5">
         {reports.topProducts.length === 0 ? (
-          <p className="p-4 text-sm font-medium text-slate-500">
+          <p className="p-4 text-sm font-normal text-slate-500">
             {r.nothingSold}
           </p>
         ) : (
           <AnimatedList as="ul" className="divide-y divide-slate-100">
             {reports.topProducts.map((product) => (
               <li key={product.sku} className="flex items-center gap-3 p-4">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-sm font-black text-brand-800 tabular-nums">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-sm font-medium text-brand-800 tabular-nums">
                   <Figure kind="plain" value={product.quantity}/>
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-bold text-slate-900">{product.name}</span>
-                  <span className="block text-xs font-medium text-slate-500">{product.sku}</span>
+                  <span className="block [overflow-wrap:anywhere] text-sm font-semibold text-slate-900">{product.name}</span>
+                  <span className="block text-xs font-normal text-slate-500">{product.sku}</span>
                 </span>
-                <span className="shrink-0 text-sm font-black text-slate-900 tabular-nums">
+                <span className="shrink-0 text-sm font-semibold text-slate-900 tabular-nums">
                   <Figure kind="money" value={product.salesTzs}/>
                 </span>
               </li>
@@ -140,7 +140,7 @@ export default async function AdminReportsPage() {
       <SectionTitle>{r.runningOut}</SectionTitle>
       <Card className="mb-5">
         {reports.outOfStock.length === 0 && reports.lowStock.length === 0 ? (
-          <p className="p-4 text-sm font-medium text-slate-500">
+          <p className="p-4 text-sm font-normal text-slate-500">
             {r.allStocked}
           </p>
         ) : (
@@ -148,8 +148,8 @@ export default async function AdminReportsPage() {
             {reports.outOfStock.map((row) => (
               <li key={row.sku} className="flex items-center justify-between gap-3 p-4">
                 <span className="min-w-0">
-                  <span className="block truncate text-sm font-bold text-slate-900">{row.name}</span>
-                  <span className="block text-xs font-medium text-slate-500">{row.sku}</span>
+                  <span className="block [overflow-wrap:anywhere] text-sm font-medium text-slate-900">{row.name}</span>
+                  <span className="block text-xs font-normal text-slate-500">{row.sku}</span>
                 </span>
                 <Badge tone="bad">{dict.adminProduct.outOfStock}</Badge>
               </li>
@@ -157,8 +157,8 @@ export default async function AdminReportsPage() {
             {reports.lowStock.map((row) => (
               <li key={row.sku} className="flex items-center justify-between gap-3 p-4">
                 <span className="min-w-0">
-                  <span className="block truncate text-sm font-bold text-slate-900">{row.name}</span>
-                  <span className="block text-xs font-medium text-slate-500">{row.sku}</span>
+                  <span className="block [overflow-wrap:anywhere] text-sm font-medium text-slate-900">{row.name}</span>
+                  <span className="block text-xs font-normal text-slate-500">{row.sku}</span>
                 </span>
                 <Badge tone="warn"><span><Figure kind="plain" value={row.available}/> {r.left}</span></Badge>
               </li>
@@ -170,16 +170,16 @@ export default async function AdminReportsPage() {
       <SectionTitle>{r.photography}</SectionTitle>
       <Card className="mb-5">
         {media.missingPhotoCount === 0 ? (
-          <p className="p-4 text-sm font-medium text-slate-500">
+          <p className="p-4 text-sm font-normal text-slate-500">
             {r.allPhotos}
           </p>
         ) : (
           <>
             <div className="border-b border-slate-100 p-4">
-              <p className="text-sm font-bold text-slate-900">
+              <p className="text-sm font-medium text-slate-900">
                 {fill(media.missingPhotoCount === 1 ? r.missingOne : r.missingMany, { count: media.missingPhotoCount })}
               </p>
-              <p className="mt-1 text-sm font-medium text-slate-500">
+              <p className="mt-1 text-sm font-normal text-slate-500">
                 {r.missingBody}
               </p>
             </div>
@@ -191,8 +191,8 @@ export default async function AdminReportsPage() {
                     className="flex min-h-14 items-center gap-3 p-4 transition-colors hover:bg-slate-50"
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-bold text-slate-900">{row.name}</span>
-                      <span className="block text-xs font-medium text-slate-500">
+                      <span className="block [overflow-wrap:anywhere] text-sm font-medium text-slate-900">{row.name}</span>
+                      <span className="block text-xs font-normal text-slate-500">
                         {row.sku} · {r.lifecycle[row.lifecycle as keyof typeof r.lifecycle] ?? row.lifecycle}
                       </span>
                     </span>
@@ -202,7 +202,7 @@ export default async function AdminReportsPage() {
               ))}
             </AnimatedList>
             {media.missingPhotoCount > 12 && (
-              <p className="border-t border-slate-100 p-4 text-xs font-medium text-slate-500">
+              <p className="border-t border-slate-100 p-4 text-xs font-normal text-slate-500">
                 {fill(r.andMore, { count: media.missingPhotoCount - 12 })}
               </p>
             )}
@@ -214,14 +214,14 @@ export default async function AdminReportsPage() {
         <>
           <SectionTitle>{r.orphansTitle}</SectionTitle>
           <Card className="mb-5">
-            <p className="border-b border-slate-100 p-4 text-sm font-medium text-slate-500">
+            <p className="border-b border-slate-100 p-4 text-sm font-normal text-slate-500">
               {r.orphansBody}
             </p>
             <AnimatedList as="ul" className="divide-y divide-slate-100">
               {media.orphans.slice(0, 10).map((row) => (
                 <li key={row.path} className="p-4">
-                  <p className="truncate text-sm font-bold text-slate-900">{row.filename ?? row.path}</p>
-                  <p className="truncate text-xs font-medium text-slate-500">{row.path}</p>
+                  <p className="[overflow-wrap:anywhere] text-sm font-medium text-slate-900">{row.filename ?? row.path}</p>
+                  <p className="[overflow-wrap:anywhere] text-xs font-normal text-slate-500">{row.path}</p>
                 </li>
               ))}
             </AnimatedList>
@@ -229,7 +229,7 @@ export default async function AdminReportsPage() {
         </>
       )}
 
-      <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
+      <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-normal text-slate-600">
         <AdminIcon name="security" className="mt-0.5 shrink-0 text-slate-400" size={16} />
         {r.privacy}
       </p>
@@ -240,7 +240,7 @@ export default async function AdminReportsPage() {
 function Row({ label, value, tone }: { label: string; value: number; tone: string }) {
   return (
     <li className="flex items-center justify-between gap-3 p-4">
-      <span className="text-sm font-semibold text-slate-600">{label}</span>
+      <span className="text-sm font-medium text-slate-600">{label}</span>
       <Badge tone={tone}><Figure kind="plain" value={value}/></Badge>
     </li>
   );

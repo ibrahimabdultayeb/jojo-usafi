@@ -12,8 +12,10 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font: 700 17px/1.35 var(--font-display), sans-serif;
-  letter-spacing: -.015em;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 .summary {
   display: grid;
@@ -33,10 +35,10 @@
   gap: 10px;
 }
 .figure, .trend, .top, .pager { flex-wrap: wrap; }
-.figure b { font: 750 30px/1.15 var(--font-display), sans-serif; color: var(--admin-selected-strong); }
+.figure b { letter-spacing: -0.01em; font-size: 30px; line-height: 1.15; font-weight: 600; color: var(--admin-selected-strong); }
 .trend { gap: 8px 20px; font-size: 13px; }
 .trend div { gap: 6px; }
-.metric dd { font-weight: 700; }
+.metric dd { font-weight: 600; }
 .categories div { justify-content: space-between; padding-block: 6px; }
 .categories div + div { border-top: 1px solid var(--admin-line); }
 .categories dd { color: var(--admin-selected-strong); flex-shrink: 0; }
@@ -61,7 +63,7 @@
   font-size: 15px;
 }
 .help { padding: 0 20px 6px; font-size: 13px; }
-.help summary { padding-block: 12px; cursor: pointer; color: var(--admin-blue); font-weight: 650; width: fit-content; }
+.help summary { padding-block: 12px; cursor: pointer; color: var(--admin-blue); font-weight: 500; width: fit-content; }
 .help p { max-width: 82ch; padding-bottom: 10px; }
 .head, .line {
   display: grid;
@@ -73,7 +75,7 @@
 }
 .head, .cell > span, .products > span {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--admin-secondary);
 }
 .head { background: var(--admin-raised); text-align: center; }
@@ -88,7 +90,7 @@
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
 }
 .status { display: flex; align-items: center; }
-.status span { padding: 4px 9px; font-size: 12px; font-weight: 700; border-radius: 7px; background: var(--admin-raised); }
+.status span { padding: 4px 9px; font-size: 12px; font-weight: 500; border-radius: 7px; background: var(--admin-raised); }
 .line[data-status=overdue] .status span { color: var(--admin-warn); background: var(--admin-warn-bg); }
 .line[data-status=due] .status span { color: var(--admin-selected-strong); background: var(--admin-selected); }
 .products { display: grid; gap: 4px; font-size: 13px; color: var(--admin-secondary); }
@@ -102,7 +104,7 @@
   gap: 6px;
   color: var(--admin-muted);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
 }
 .contact a {
   border: 1px solid var(--admin-good-line);
@@ -110,7 +112,7 @@
   padding: 6px 10px;
   color: var(--admin-good);
   background: var(--admin-good-bg);
-  font-weight: 700;
+  font-weight: 500;
 }
 .contact a:hover { border-color: var(--admin-good); }
 .pager { padding: 14px; border-top: 1px solid var(--admin-line); justify-content: center; }

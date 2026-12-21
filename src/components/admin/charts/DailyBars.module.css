@@ -16,7 +16,7 @@
   margin: 14px 0 0; padding: 12px; border-radius: 10px; background: var(--surface-2);
 }
 .readout dt { font-size: 12px; color: var(--muted); }
-.readout dd { margin: 3px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; font-weight: 650; font-size: 17px; }
+.readout dd { margin: 3px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; font-weight: 600; font-size: 17px; }
 .readout small { font-size: 13px; }
 .negative { color: var(--negative); }
 .positive { color: var(--positive); }
@@ -24,7 +24,7 @@
 .plot > span { display: grid; }
 .plot svg { display: block; user-select: none; }
 .plot text { font-size: 11px; fill: var(--muted); }
-.plot .emphasis { fill: var(--text); font-weight: 700; }
+.plot .emphasis { fill: var(--text); font-weight: 500; }
 .plot:focus-visible, .tools button:focus-visible, .details summary:focus-visible {
   outline: 2px solid var(--accent); outline-offset: 4px;
 }
@@ -37,7 +37,7 @@
 .tools button:disabled { cursor: default; opacity: .5; }
 .tools button:enabled:hover { background: var(--accent-soft); }
 .details { border-top: 1px solid var(--border); margin-top: 12px; }
-.details summary { color: var(--accent); cursor: pointer; font-weight: 600; padding: 13px 0; }
+.details summary { color: var(--accent); cursor: pointer; font-weight: 500; padding: 13px 0; }
 .details table { width: 100%; text-align: left; table-layout: fixed; border-collapse: collapse; }
 .details td, .details th { padding: 8px 6px; overflow-wrap: anywhere; border-top: 1px solid var(--border); }
 .details tbody th { font-weight: 400; }

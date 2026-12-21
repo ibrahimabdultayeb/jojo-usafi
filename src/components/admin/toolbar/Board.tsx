@@ -2,6 +2,7 @@
 
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatedList } from "@/components/ui/AnimatedList";
+import { afterFontsReady } from "@/components/ui/afterFontsReady";
 import { fill } from "@/lib/i18n";
 import { useToolbarCopy } from "./useAdminList";
 import styles from "./Paging.module.css";
@@ -29,6 +30,7 @@ export function Board<Row>({columns, getKey, children, more, pending, label}: {
     if (selected instanceof HTMLElement) node.scrollLeft = selected.offsetLeft - (node.firstElementChild as HTMLElement).offsetLeft;
     function sync() {
       const first = node.children[0] as HTMLElement;
+      if (!first || !node.clientWidth || node.closest("[inert]")) return;
       const step = ((node.children[1] as HTMLElement | undefined)?.offsetLeft ?? node.clientWidth) - first.offsetLeft;
       const i = Math.round(node.scrollLeft / step) || 0;
       setIndex(i);
@@ -39,7 +41,11 @@ export function Board<Row>({columns, getKey, children, more, pending, label}: {
     }
     node.addEventListener("scroll", sync, { passive:true });
     if (selected) sync();
-    return () => node.removeEventListener("scroll", sync);
+    const stop = afterFontsReady(sync);
+    return () => {
+      stop();
+      node.removeEventListener("scroll", sync);
+    };
   }, []);
   return <div className={styles.board}>
     <div className={styles.indicator}>

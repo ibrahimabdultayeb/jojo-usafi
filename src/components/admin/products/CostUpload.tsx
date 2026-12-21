@@ -74,7 +74,7 @@ export function CostUpload({ products, locale }: { products: CostProduct[]; loca
   if (!products.length) return <p role="status">{t.empty}</p>;
   return <section lang={locale} className="relative space-y-5">
     <Card className="flex flex-wrap items-center justify-between gap-4 p-5">
-      <label className="min-w-0 flex-1 basis-80 font-bold">{t.file}
+      <label className="min-w-0 flex-1 basis-80 font-medium">{t.file}
         <span className="mt-1 block text-sm font-medium text-(--admin-muted)">{t.format}</span>
         <input type="file" accept=".csv,text/csv" disabled={reading || busy}
           className="mt-4 block w-full text-sm file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-lg file:bg-(--admin-selected) file:px-4 file:text-(--admin-blue)"
@@ -88,7 +88,7 @@ export function CostUpload({ products, locale }: { products: CostProduct[]; loca
       {rows.length > 0 && <Card>
         <div className="flex flex-wrap items-center justify-between gap-3 p-5">
           <div role="status">
-            <h2 className="font-display text-lg font-bold">{results ? t.results : t.preview}</h2>
+            <h2 className="text-lg font-semibold">{results ? t.results : t.preview}</h2>
             <div className="mt-2 flex flex-wrap gap-4 text-sm font-semibold tabular-nums">
               <span className="text-(--admin-good)">{results ? t.saved : t.ready} <CountTo key={results ? "saved" : "ready"} value={results ? saved : valid.length} /></span>
               <span>{t.skip} <CountTo value={rows.length - valid.length} /></span>
@@ -123,7 +123,7 @@ export function CostUpload({ products, locale }: { products: CostProduct[]; loca
                 ];
                 return cells.map((value, index) => {
                   const Cell = index === 1 ? "th" : "td";
-                  const style = index === 6 ? "min-w-36 font-semibold " + tone
+                  const style = index === 6 ? "min-w-36 font-medium " + tone
                     : index === 5 ? "md:max-w-64 whitespace-pre-wrap" : numericColumn(index) ? "md:min-w-16 md:text-right" : "md:min-w-16";
                   return <Cell key={columns[index]} scope={index === 1 ? "row" : undefined}
                     className={"px-4 py-1 wrap-anywhere max-md:flex max-md:justify-between max-md:gap-4 md:py-3 " + style}>

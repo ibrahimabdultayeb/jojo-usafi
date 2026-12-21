@@ -25,7 +25,7 @@
 .search input::-webkit-search-cancel-button { display:none; }
 .search:focus-within { border-color:var(--admin-focus); outline:2px solid var(--admin-focus); outline-offset:2px; }
 .root .search input:focus-visible { outline:none; }
-.root button,.pager button { cursor:pointer; justify-content:center; font-weight:600; }
+.root button,.pager button { cursor:pointer; justify-content:center; font-weight:500; }
 .root button:hover,.pager button:enabled:hover,.choices label:hover { background:var(--admin-hover); }
 .erase { position:absolute; right:57px; width:44px; height:44px; border-radius:12px; }
 .trigger { position:relative; width:46px; flex:none; }
@@ -74,7 +74,7 @@
 /* Phones (<820px): the same choices inside the shared bottom Sheet. */
 .sheetBody { margin-bottom:0; z-index:auto; }
 .sheetBody .head { position:static; justify-content:flex-end; background:none; padding:0 0 6px; }
-.panel legend,.sheetBody legend { float:left; width:100%; color:var(--admin-secondary); font-size:13px; font-weight:600; margin-bottom:6px; }
+.panel legend,.sheetBody legend { float:left; width:100%; color:var(--admin-secondary); font-size:13px; font-weight:500; margin-bottom:6px; }
 .segmentSort { clear:both; min-width:0; }
 .choices { clear:both; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr)); gap:4px; }
 .choices label { padding:6px 8px; border-radius:9px; gap:8px; overflow-wrap:anywhere; cursor:pointer; min-height:44px; line-height:1.35; }
@@ -109,6 +109,7 @@
 .preferences { justify-content:space-between; flex:1 0 auto; max-width:100%; }
 .preferences label { gap:7px; font-size:13px; font-weight:500; white-space:nowrap; }
 .preferences select {
+  font-weight:500; font-variant-numeric:tabular-nums;
   min-width:68px; min-height:46px; padding-inline:9px;
   border-radius:var(--admin-control-radius); border:1px solid var(--admin-edge);
   color:var(--admin-ink); background:var(--admin-surface); font-size:16px;

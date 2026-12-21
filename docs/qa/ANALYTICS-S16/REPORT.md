@@ -28,7 +28,7 @@ The **Products** panel on Website Journey now has two tabs, switched with the ad
 The plan's longer rules and checklists sit in a closed **How this is counted** disclosure at the bottom ([opened](owner-en-1440-how.jpg)). For each flag it gives the rule and what to check: the photo, the price against similar items, the description in both languages and the pack size. For an empty shelf, it says to receive stock. When nothing reaches a threshold, the tab says only "Nothing needs a look in this period."
 
 **Calm by design:**
-- Switching tabs is a crossfade in place: the panel keeps its height and nothing below it moves. It takes the admin's base 200 ms, or 120 ms with reduced motion.
+- Switching tabs: the card follows the open tab's height, gliding together with the crossfade; the heading, tab control and card top never move. *(Updated by the [Polish](#polish-before-release) below; S16 first kept one shared height.)*
 - When filters change, the tab stays open and rows fade in where they sit (the admin's list motion), with no sliding.
 - Numbers use tabular figures in aligned columns.
 - The new CSS sets no `font-family` and no weight above 600, so the coming calmer font carries straight through.
@@ -194,10 +194,55 @@ The longer rule sentences are shortened above; the full text is in the dictionar
   - **Its own windows:** it uses the alert's last-7-days and today counts, whole shop, regardless of the page's dates and filters. Stock is a "now" question, and the two screens never disagree.
   - **Clean counting:** it waits for the Lead's clean-counting date (`web_counts_from`), as the alert does. Until then it stays silent and the disclosure says so. **If that date isn't set on the live database yet, the Lead needs to set it** before this flag (or the Overview alert) can appear.
 - **Never demo orders.** Opportunities never counts demo orders, in units bought or in stock. The older Top products rankings keep their existing rules.
-- **Why the panel keeps one height.** Both tabs share one height so that switching never moves the page. When Opportunities is longer, Top products shows some empty space below its lists. Animating the height instead would break the admin's rule of animating only opacity and position.
+- **~~Why the panel keeps one height.~~ Superseded by the [Polish](#polish-before-release):** the card now follows the open tab, so Top products no longer has empty space below its lists.
 - **The crossfade runs in script.** The site-wide reduced-motion rule turns every CSS transition off. Like the admin's list fades, the crossfade runs as a short script animation, using the admin's own durations (200 ms, or 120 ms reduced).
-- **The open tab isn't in the address.** Switching never reloads the page, so it stays instant and calm. Reloading the page returns to Top products.
+- **~~The open tab isn't in the address.~~ Superseded by the [Polish](#polish-before-release):** it is now `?products=opportunities`, written without a reload.
 - **Price change shows only the date** of the last change in the period, not the old and new price. The plan asks only for "any price change".
 - **Font heads-up for the coming font change.** The S16 CSS has no `font-family` and nothing above 600. Some older Website Journey rules, from S14 and S15 and the shared panel headings, still use weight 700. Whoever makes the font change may want to sweep those; I didn't change them in this slice.
 - **Release order.** The migration must reach the live database (your step, with the Owner's approval) before or with this app version. Until then only the Opportunities tab shows *Try again*, as rehearsed.
 - **Housekeeping.** The throwaway `jojo-s15` stack and its network were stopped. Its data stays in a Docker volume named for `jojo-s15` and holds no test visits. The temporary runner stays in git-ignored `tmp/s15run/`. No live database, push or deployment was involved.
+
+## Polish before release
+
+I merged `setup/granular-workspace-2026-12-09` first (a clean fast-forward to `f339305f`). The polish is commits `bd76118f` and `af1b5ff5`. It has no database change. Everything ran locally on the throwaway `jojo-s15` stack, which was then stopped; nothing was pushed or deployed.
+
+**The problem.** On Top products the card stayed as tall as Opportunities, leaving about 250 px of empty white under the three lists at 1440. The "before" picture is `owner-en-1440-rankings.jpg` as of commit `8f4d5b99`. Re-running the S16 check regenerated that file, so it now shows the fixed card. The cause was my own S16 layout: both tabs were stacked in one grid cell, so the card took the taller one's height. No shared min-height was involved, so no other card is affected.
+
+**The fix** ([ProductTabs.tsx](../../../src/components/admin/overview/ProductTabs.tsx), [journey.module.css](../../../src/components/admin/overview/journey.module.css)):
+
+- **The card follows the open tab.** The hidden tab leaves the page flow, so the card is exactly as tall as the open one: on Top products at 1440, about 345 px instead of 570.
+- **Switching glides; nothing is ever cut off or drawn over the card below.** The card's height glides over 200 ms with the admin's in-out easing, together with the crossfade, interleaved so only the view that fits is visible while the edge moves:
+  - **Growing:** the short view fades as the card grows, then the tall view fades in.
+  - **Shrinking:** the tall view fades first, then the card shrinks as the short view fades in.
+
+  The whole switch takes 320 ms, and content below the card glides with its edge.
+- **Still in place.** The heading, the tab control and the card's top edge never move.
+- **Reduced motion.** One quick crossfade (120 ms). The height changes in a single step at its midpoint, while nothing is visible: no slow motion and no sudden pop of content.
+- **Changing your mind mid-switch** starts each fade from where it stands, so nothing blinks.
+- **A hitch found and removed.** The first version also hid the inactive tab with `visibility` and `pointer-events`. Both are inherited, so every element inside the tab changed. Under the site-wide reduced-motion rule, each of those changes starts its own tiny transition, and switching froze for **80–130 ms**. The inactive tab is now hidden with opacity alone plus `inert`, which still keeps it out of reach of clicks, the keyboard and screen readers. The freeze is gone (0 ms of late frames under reduced motion).
+- **Fonts.** The new CSS sets no `font-family` and no weight at all.
+
+**The tab is in the address**, as asked, because it fits how `?split=` and `?campaign=` work. Opportunities is `?products=opportunities`, and anything else (or nothing) is Top products ([journey.ts](../../../src/lib/admin/journey.ts), unit-tested). Switching updates the address quietly with no reload or refetch, so it stays instant. A refresh and a shared link open the same tab, and applying a filter keeps it (all three checked in the browser). The date-range picker and *Clear filters* carry it through the same link builder (unit-tested, not clicked).
+
+**Frame by frame** ([polish-check.mjs](polish-check.mjs), all frames and results in [polish-frames.json](polish-frames.json)): **404 of 404 checks passed**, with no page errors, and every test visit was removed afterwards. The browser recorded every animation frame of every switch: 48 normal switches (four back-and-forth at each of 12 combinations: Owner and order staff, English and Kiswahili, 390, 1440 and 2560 px) plus 8 under reduced motion, about 3,300 frames in all.
+
+| Measured on every frame | Worst result |
+| --- | --- |
+| Heading, tab control, card top edge | **0 px** movement |
+| Card below the Products card | Follows its edge exactly (0 px drift): it glides, never overlaps |
+| A visible view reaching past the moving edge (clipped) or out of the card | **0** frames |
+| Two views readable at once (the lower of the two opacities) | 0 |
+| Final height | Exactly the open tab's height, every time |
+| Height glide (normal motion) | 8 to 11 in-between frames, never backwards. At most 22% of the way per 1/60 s. 320 ms as scheduled (294–342 ms seen). |
+| Reduced motion | 120 ms as scheduled (≤ 159 ms seen). The height changes in one step, when both views are at most 0.17 opacity. The new view still fades in over several frames. |
+| Changing your mind mid-switch | Same results; settles on the chosen tab at exactly its height |
+| Refresh, shared link (order staff, Kiswahili, phone), unknown value, filter change | Behave as described above |
+
+The original S16 check ([check.mjs](check.mjs)) was updated for the new behaviour: the card is as tall as the open tab, the address records it, and reduced motion is all done within 120 ms. It passed **166 of 166** across both roles, both languages and all three widths. Both checks now share their test data ([fixture.mjs](fixture.mjs)).
+
+| After | 1440 px | 390 px |
+| --- | --- | --- |
+| English | [Top products](polish-en-1440-rankings.jpg) · [Opportunities](polish-en-1440-opportunities.jpg) | [Top products](polish-en-390-rankings.jpg) · [Opportunities](polish-en-390-opportunities.jpg) |
+| Kiswahili | [Top products](polish-sw-1440-rankings.jpg) · [Opportunities](polish-sw-1440-opportunities.jpg) | [Top products](polish-sw-390-rankings.jpg) · [Opportunities](polish-sw-390-opportunities.jpg) |
+
+**Gates:** typecheck passed. i18n check passed (2,379 keys, English and Kiswahili in sync). Unit tests: **1,545 passed** in 148 files, 2 of them new for the address. The build passed (227 static pages). Lint: 0 errors, and the same 12 old warnings.

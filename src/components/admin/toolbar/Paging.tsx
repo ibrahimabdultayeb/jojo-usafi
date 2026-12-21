@@ -1,6 +1,7 @@
 "use client";
 import { AnimatePresence, usePresence } from "motion/react";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { afterFontsReady } from "@/components/ui/afterFontsReady";
 import { fill } from "@/lib/i18n";
 import { AdminIcon } from "../kit/AdminIcon";
 import { pageLinks, pageRange } from "./model";
@@ -69,9 +70,10 @@ export function PageTransition({children, identity}: {children:ReactNode; identi
       height.current = next;
     }
     measure();
+    const stop = afterFontsReady(measure);
     const observer = new ResizeObserver(measure);
     observer.observe(current);
-    return () => observer.disconnect();
+    return () => { stop(); observer.disconnect(); };
   }, [identity]);
   return <div ref={container} className={styles.frame} data-page-frame="">
     <AnimatePresence>

@@ -1,5 +1,6 @@
 "use client";
 
+import { afterFontsReady } from "@/components/ui/afterFontsReady";
 import { AdminToastProvider } from "./motion/Toast";
 
 import { fill, localeTag, type Dictionary } from "@/lib/i18n";
@@ -221,12 +222,14 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
       nav.toggleAttribute("data-above", nav.scrollTop > 1);
       nav.toggleAttribute("data-below", nav.scrollHeight - nav.clientHeight - nav.scrollTop > 1);
     };
+    const stop = afterFontsReady(update);
     const observer = new ResizeObserver(update);
     observer.observe(nav);
     for (const group of nav.children) observer.observe(group);
     nav.addEventListener("scroll", update);
     update();
     return () => {
+      stop();
       nav.removeEventListener("scroll", update);
       observer.disconnect();
     };

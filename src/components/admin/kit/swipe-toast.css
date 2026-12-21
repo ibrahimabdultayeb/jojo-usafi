@@ -6,7 +6,7 @@
   touch-action: pinch-zoom;
   padding: 8px 8px 8px 14px;
   line-height: 1.45;
-  font-weight: 600;
+  font-weight: 500;
   box-shadow: var(--admin-shadow-pop);
 }
 .admin-toast[data-tone="success"] { --tone: var(--admin-good); --tone-bg: var(--admin-good-bg); }

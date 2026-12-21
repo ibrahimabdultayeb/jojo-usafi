@@ -1,3 +1,5 @@
+import { OrderSpeed } from "@/components/admin/progress/speed/OrderSpeed";
+import { getOrderSpeed } from "@/lib/admin/order-speed-reader";
 import { Goals } from "@/components/admin/progress/goals/Goals";
 import { redirect } from "next/navigation";
 import { ProgressScorecard, ProgressUnavailable } from "@/components/admin/progress/ProgressScorecard";
@@ -74,13 +76,14 @@ export default async function ProgressPage({ searchParams }: Props) {
   const week = rows.find(r => r.start === card.selected)!;
   // Delivery by zone and reason (S12) covers the scorecard's own weeks, so each
   // zone is judged against its own history with the same coverage.
-  const [data, records, deliveries] = await Promise.all([
+  const [data, records, deliveries, speed] = await Promise.all([
     getWeekChanges(
       { start: week.start, end: week.end, now: week.settings.now, tradingSince: week.settings.tradingSince },
       { finance: card.finance, activity: can(staff.role, "products.view") },
     ),
     loadRecords(rows, staff.role),
     getDeliveryWeeks(rows[0].start, rows[rows.length - 1].start),
+    getOrderSpeed(week),
   ]);
   let changes = null;
   try {
@@ -97,11 +100,12 @@ export default async function ProgressPage({ searchParams }: Props) {
   }
   const retry = `${PROGRESS_PATH}?week=${card.selected}`;
   // Plan W1 order: goals (S9) under the header, the weekly scorecard, What
-  // changed (S10), Records and streaks (S11), then Service (S12) at the bottom.
+  // changed (S10), Records and streaks (S11), then Service (S12 and S13).
   return <ProgressScorecard card={card} t={t} locale={locale} back={back}
     goals={<Goals weeks={rows} role={staff.role} locale={locale}/>}>
     <WhatChanged changes={changes} t={t} locale={locale} finance={card.finance} retry={retry}/>
     <RecordsStreaks records={records} t={t} locale={locale} retry={retry}/>
     <ServiceSection service={service} t={t} locale={locale} retry={retry}/>
+    <OrderSpeed weeks={speed} holdUntil={card.verdictsFrom} retry={retry}/>
   </ProgressScorecard>;
 }

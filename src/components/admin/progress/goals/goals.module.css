@@ -21,14 +21,14 @@
 .top { padding-block: 14px; }
 .heading { flex-wrap: wrap; gap: 2px 9px; }
 .heading svg { color: var(--admin-blue); }
-.heading h2 { font-weight: 600; font-size: 19px; letter-spacing: -.02em; }
+.heading h2 { font-weight: 600; font-size: 19px; letter-spacing: -0.01em; }
 .panel small, .compact small, .empty p, .guidance, .error {
   font-size: 13px;
   line-height: 1.45;
   color: var(--admin-secondary);
 }
 .error { flex-wrap: wrap; padding-block: 12px; }
-.error a { color: var(--admin-blue); font-weight: 600; padding-block: 10px; }
+.error a { color: var(--admin-blue); font-weight: 500; padding-block: 10px; }
 .empty { padding-block: 16px 20px; border-top: 1px solid var(--admin-line); }
 .row {
   display: grid;
@@ -51,7 +51,7 @@
   color: var(--admin-secondary);
   font-size: 14px;
 }
-.figures b { font-size: 21px; color: var(--admin-ink); letter-spacing: -.02em; font-weight: 600; }
+.figures b { font-size: 21px; color: var(--admin-ink); letter-spacing: -0.01em; font-weight: 600; }
 .figures > * { max-width: 100%; }
 .progress > span { gap: 0; }
 .progress > span > span:last-child {
@@ -65,7 +65,7 @@
 .status {
   font-size: 13px;
   line-height: 1.4;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--admin-selected-strong);
   background: var(--admin-selected);
   border-radius: 7px;
@@ -97,7 +97,7 @@
 /* Reserve space for guidance and validation. The shared Sheet restores
    focus, and the submit label stays in the layout behind PendingContent. */
 .form { display: grid; grid-template-columns: minmax(0,1fr); gap: 13px; line-height: 1.4; }
-.form label, .cadence { font-size: 14px; font-weight: 600; }
+.form label, .cadence { font-size: 14px; font-weight: 500; }
 .form label { display: grid; gap: 5px; }
 .form input, .form select {
   min-width: 0;
@@ -128,7 +128,7 @@
 .suggest button {
   flex-shrink: 0;
   max-width: 43%;
-  font-weight: 600;
+  font-weight: 500;
   min-height: 44px;
   padding: 6px 10px;
   background: var(--admin-surface);

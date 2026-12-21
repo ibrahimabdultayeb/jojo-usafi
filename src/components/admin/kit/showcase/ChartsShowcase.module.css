@@ -2,7 +2,7 @@
   container-type: inline-size; display: grid; gap: 14px; padding: clamp(10px, 2vw, 22px);
   background: var(--surface-2); border-radius: 18px; font-size: 14px; line-height: 1.45;
 }
-.sample h2, .sample h3 { color: var(--text); letter-spacing: -.02em; margin: 0; font-weight: 650; }
+.sample h2, .sample h3 { color: var(--text); letter-spacing: -0.01em; margin: 0; font-weight: 600; }
 .sample h2 { font-size: 19px; }
 .sample h3 { font-size: 16px; }
 .panel {
@@ -13,7 +13,7 @@
 .row { justify-content: space-between; }
 .sample button:not([role="slider"]):not([aria-label]) {
   min-height: 44px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 9px;
-  color: var(--muted); background: var(--surface); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  color: var(--muted); background: var(--surface); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
 }
 .sample button:is([aria-pressed="true"],[aria-checked="true"]):not([role="slider"]):not([aria-label]),
 .sample button:hover:not([role="slider"]):not([aria-label]) { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
@@ -24,7 +24,7 @@
 .layout, .minis { display: grid; gap: 14px; }
 .layout { grid-template-columns: minmax(0, 2.25fr) minmax(245px, 1fr); }
 .minis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.total { font-size: 23px; font-weight: 650; letter-spacing: -.02em; }
+.total { font-size: 23px; font-weight: 600; letter-spacing: -0.01em; }
 @container (max-width: 810px) {
   .layout, .minis { grid-template-columns: minmax(0, 1fr); }
   .presets { grid-template-columns: repeat(3, minmax(0, 1fr)); }

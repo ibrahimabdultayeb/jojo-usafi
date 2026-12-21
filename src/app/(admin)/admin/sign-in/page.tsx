@@ -32,7 +32,7 @@ export default async function AdminSignInPage() {
     return (
       <Panel title="You are signed in">
         <p className="admin-auth-copy">
-          Signed in as <span className="font-bold text-slate-900">{session.profile!.full_name}</span> —{" "}
+          Signed in as <span className="font-medium text-slate-900">{session.profile!.full_name}</span> —{" "}
           {ROLE_LABELS[session.profile!.role]}.
         </p>
         <Link
@@ -58,7 +58,7 @@ export default async function AdminSignInPage() {
             : "This account is signed in, but it is not a Jojo Usafi staff account. Ask the Owner to add you."}
         </p>
         <p className="admin-auth-copy mt-3">
-          Signed in as <span className="font-semibold text-slate-900">{session.email}</span>.
+          Signed in as <span className="font-medium text-slate-900">{session.email}</span>.
         </p>
         {!hasOwner && (
           <Link
@@ -79,7 +79,7 @@ export default async function AdminSignInPage() {
       {!hasOwner && (
         <p className="admin-auth-note admin-auth-warning mt-6">
           This shop has no Owner account yet.{" "}
-          <Link href="/admin/setup" className="font-bold underline">
+          <Link href="/admin/setup" className="font-medium underline">
             Set up the Owner account
           </Link>
           .

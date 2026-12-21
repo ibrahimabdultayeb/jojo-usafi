@@ -3,6 +3,7 @@
 // Adapted from React Bits Glide Select by David Haz. See THIRD_PARTY_NOTICES.md.
 // Keeps the corner pop and gliding highlight; adds form validation, scrollable
 // options and a viewport-positioned portal so menus cannot be clipped by cards.
+import { afterFontsReady } from "@/components/ui/afterFontsReady";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -100,10 +101,12 @@ export default function GlideSelect({ animateOptions, options, value, onChange, 
     window.visualViewport?.addEventListener("resize", place);
     const observer = new ResizeObserver(place);
     if (trigger.current) observer.observe(trigger.current);
+    const stop = trigger.current?.closest(".admin-root") ? afterFontsReady(place) : undefined;
     return () => {
       window.removeEventListener("resize", place);
       window.removeEventListener("scroll", place, true);
       window.visualViewport?.removeEventListener("resize", place);
+      stop?.();
       observer.disconnect();
     };
   }, [phase, options.length]);
@@ -114,11 +117,15 @@ export default function GlideSelect({ animateOptions, options, value, onChange, 
     const option = viewport?.querySelector<HTMLElement>(`[data-index="${active}"]`);
     const pill = viewport?.querySelector<HTMLElement>(".glide-select__pill");
     if (!option || !viewport || !pill) return;
-    pill.style.transform = `translateY(${option.offsetTop}px)`;
-    pill.style.height = `${option.offsetHeight}px`;
-    pill.style.opacity = "1";
-    if (option.offsetTop < viewport.scrollTop) viewport.scrollTop = option.offsetTop;
-    else if (option.offsetTop + option.offsetHeight > viewport.scrollTop + viewport.clientHeight) viewport.scrollTop = option.offsetTop + option.offsetHeight - viewport.clientHeight;
+    const align = () => {
+      pill.style.transform = `translateY(${option.offsetTop}px)`;
+      pill.style.height = `${option.offsetHeight}px`;
+      pill.style.opacity = "1";
+      if (option.offsetTop < viewport.scrollTop) viewport.scrollTop = option.offsetTop;
+      else if (option.offsetTop + option.offsetHeight > viewport.scrollTop + viewport.clientHeight) viewport.scrollTop = option.offsetTop + option.offsetHeight - viewport.clientHeight;
+    };
+    align();
+    if (viewport.closest(".admin-root")) return afterFontsReady(align);
   }, [active, phase, optionsKey, position.maxHeight]);
 
   useEffect(() => {

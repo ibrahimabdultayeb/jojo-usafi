@@ -11,6 +11,12 @@ function display(field: string, value: Json | undefined, locale: Locale = "en") 
   if (value == null || value === "") return t.notSet;
   if (typeof value === "boolean") return value ? t.yes : t.no;
   if (typeof value === "number" && field.endsWith("_tzs")) return formatTsh(value);
+  if (field === "opening_hours" && Array.isArray(value)) {
+    const weekday = new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB", { weekday: "short", timeZone: "UTC" });
+    const closed = getDictionary(locale).adminSpeed.closed;
+    return value.map((slot, i) => weekday.format(Date.UTC(2026, 0, 5 + i)) + " " +
+      (Array.isArray(slot) ? slot.join("–") : closed)).join(", ");
+  }
   return String(value);
 }
 

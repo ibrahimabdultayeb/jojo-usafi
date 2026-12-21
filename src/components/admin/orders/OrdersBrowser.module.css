@@ -7,7 +7,7 @@
 .count { margin:16px 0 9px; font-size:13px; color:var(--admin-muted); }
 .panel { border:1px solid var(--admin-line); border-radius:var(--admin-radius); background:var(--admin-surface); }
 .table { width:100%; text-align:left; table-layout:fixed; border-collapse:collapse; }
-.table th { background:var(--admin-raised); color:var(--admin-secondary); font-size:13px; font-weight:600; padding:12px 10px; }
+.table th { background:var(--admin-raised); color:var(--admin-secondary); font-size:13px; font-weight:500; padding:12px 10px; }
 .table th:first-child { width:16%; border-top-left-radius:var(--admin-radius); }
 .table th:nth-child(2) { width:22%; }
 .table th:nth-child(3) { width:18%; text-align:right; }
@@ -22,7 +22,7 @@
 .amount { text-align:right; }
 .amount strong { font-size:15px; }
 .identity a { display:block; width:fit-content; min-width:44px; min-height:44px; border-radius:4px; }
-.identity strong { color:var(--admin-blue); font-weight:700; }
+.identity strong { color:var(--admin-blue); font-weight:600; }
 .open a { display:flex; align-items:center; justify-content:flex-end; min-height:44px; color:var(--admin-secondary); }
 .open svg { width:16px; height:16px; }
 .identity a:hover strong,.open a:hover { text-decoration:underline; }

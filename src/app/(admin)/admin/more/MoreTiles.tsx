@@ -23,10 +23,10 @@ export function MoreTiles({ items, hidden }: { items: MoreTile[]; hidden: boolea
           </span>
           <span className="min-w-0 flex-1">
             <span className="flex flex-wrap items-center gap-2">
-              <span className="text-sm font-bold text-slate-900">{item.label}</span>
+              <span className="text-sm font-medium text-slate-900">{item.label}</span>
               {item.soon && <Badge tone="neutral">{soonLabel}</Badge>}
             </span>
-            <span className="block text-xs font-medium text-slate-500">{item.hint}</span>
+            <span className="block text-xs font-normal text-slate-500">{item.hint}</span>
           </span>
           <AdminIcon name="chevronRight" className="shrink-0 text-slate-300" size={16} />
         </Link></li>

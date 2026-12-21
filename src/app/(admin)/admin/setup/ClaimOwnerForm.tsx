@@ -28,7 +28,7 @@ export function ClaimOwnerForm({ suggestedName }: { suggestedName: string }) {
       <Appear show={!state.claimed} from="none">
         <form action={formAction} className="space-y-4">
           <div className="space-y-1.5">
-            <label htmlFor="fullName" className="block text-sm font-bold text-slate-900">
+            <label htmlFor="fullName" className="block text-sm font-medium text-slate-900">
               Your full name
             </label>
             <input
@@ -54,15 +54,15 @@ export function ClaimOwnerForm({ suggestedName }: { suggestedName: string }) {
 
           <AuthSubmit label="Make this the Owner account" pending={pending} hold={!!state.claimed}
             result={state.claimed ? "done" : state.error ? "failed" : null} resultKey={state}
-            className="min-h-12 w-full admin-setup-action px-6 text-base font-bold" />
+            className="min-h-12 w-full admin-setup-action px-6 text-base font-medium" />
         </form>
       </Appear>
 
       <Appear show={!!state.claimed}>
         <div ref={doneRef} tabIndex={-1} className="space-y-4 outline-none">
           {state.claimed && <>
-            <p className="rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-semibold text-brand-900">
-              Done. <span className="font-bold">{state.claimed.fullName}</span> is now the{" "}
+            <p className="rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-900">
+              Done. <span className="font-medium">{state.claimed.fullName}</span> is now the{" "}
               {ROLE_LABELS[state.claimed.role]} of Jojo Usafi.
             </p>
             <p className="text-sm text-slate-600">
@@ -71,7 +71,7 @@ export function ClaimOwnerForm({ suggestedName }: { suggestedName: string }) {
             </p>
             <Link
               href="/admin"
-              className="flex min-h-12 items-center justify-center admin-setup-action px-6 text-base font-bold"
+              className="flex min-h-12 items-center justify-center admin-setup-action px-6 text-base font-medium"
             >
               Go to the dashboard
             </Link>

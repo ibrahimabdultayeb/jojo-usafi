@@ -19,11 +19,11 @@ export function ComingSoon({
       <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
         <AdminIcon name={icon} size={24} />
       </span>
-      <h2 className="mt-4 font-display text-lg font-bold text-slate-900">{title}</h2>
-      <p className="mt-1.5 text-sm font-medium text-slate-500">{body}</p>
+      <h2 className="mt-4 text-lg font-semibold text-slate-900">{title}</h2>
+      <p className="mt-1.5 text-sm font-normal text-slate-500">{body}</p>
       <AnimatedList as="ul" className="mt-4 space-y-2">
         {bullets.map((bullet) => (
-          <li key={bullet} className="flex items-start gap-2.5 text-sm font-semibold text-slate-700">
+          <li key={bullet} className="flex items-start gap-2.5 text-sm font-medium text-slate-700">
             <AdminIcon name="check" className="mt-0.5 shrink-0 text-brand-600" size={16} />
             {bullet}
           </li>

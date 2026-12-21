@@ -58,14 +58,14 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 font-display text-sm font-bold text-white transition-colors hover:bg-brand-700"
+          className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-sm font-medium text-white transition-colors hover:bg-brand-700"
         >
           <WhatsAppIcon className="h-5 w-5" />
           {t.whatsapp}
         </a>
         <a
           href={telHref}
-          className="flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-4 font-display text-sm font-bold text-slate-900 transition-colors hover:bg-slate-50"
+          className="flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-4 text-sm font-medium text-slate-900 transition-colors hover:bg-slate-50"
         >
           <AdminIcon name="phone" size={16} />
           {dict.admin.order.call}
@@ -82,24 +82,24 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
       <Card className="mb-5 p-4">
         <dl className="grid gap-2 text-sm">
           <div className="flex justify-between gap-4">
-            <dt className="font-semibold text-slate-500">{dict.admin.order.phone}</dt>
-            <dd className="text-right font-bold text-slate-900 tabular-nums">{customer.phone}</dd>
+            <dt className="font-medium text-slate-500">{dict.admin.order.phone}</dt>
+            <dd className="text-right font-semibold text-slate-900 tabular-nums">{customer.phone}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="font-semibold text-slate-500">{t.email}</dt>
-            <dd className="text-right font-bold text-slate-900">{customer.email ?? t.notGiven}</dd>
+            <dt className="font-medium text-slate-500">{t.email}</dt>
+            <dd className="text-right font-medium text-slate-900">{customer.email ?? t.notGiven}</dd>
           </div>
         </dl>
         <AnimatedList as="ul" className="mt-3 space-y-2 border-t border-slate-100 pt-3">
           {addresses.length === 0 ? (
-            <li className="text-sm font-medium text-slate-500">{t.noAddress}</li>
+            <li className="text-sm font-normal text-slate-500">{t.noAddress}</li>
           ) : (
             addresses.map((address) => (
               <li key={address.zone + address.line} className="flex gap-2.5 text-sm">
                 <AdminIcon name="address" className="mt-0.5 shrink-0 text-brand-600" size={16} />
                 <span>
-                  <span className="block font-bold text-slate-900">{address.zone}</span>
-                  <span className="block font-medium text-slate-500">{address.line}</span>
+                  <span className="block font-medium text-slate-900">{address.zone}</span>
+                  <span className="block font-normal text-slate-500">{address.line}</span>
                 </span>
               </li>
             ))
@@ -110,7 +110,7 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
       <SectionTitle>{t.history}</SectionTitle>
       <Card className="divide-y divide-slate-100">
         {orders.length === 0 ? (
-          <p className="p-4 text-sm font-medium text-slate-500">{t.noOrders}</p>
+          <p className="p-4 text-sm font-normal text-slate-500">{t.noOrders}</p>
         ) : (
           orders.map((order) => {
             const totals = orderTotals(order);
@@ -122,15 +122,15 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
               >
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-2">
-                    <span className="font-display text-sm font-bold text-slate-900">{order.number}</span>
+                    <span className="text-sm font-medium text-slate-900">{order.number}</span>
                     {order.channel === "demo" && <DemoChip/>}
                     <Badge tone={STAGE_TONE[order.stage]}>{dict.admin.stages[order.stage]}</Badge>
                   </span>
-                  <span className="mt-0.5 block text-xs font-medium text-slate-500">
+                  <span className="mt-0.5 block text-xs font-normal text-slate-500">
                     {whenExactly(order.placed, locale)}
                   </span>
                 </span>
-                <span className="shrink-0 text-sm font-black text-slate-900 tabular-nums">
+                <span className="shrink-0 text-sm font-semibold text-slate-900 tabular-nums">
                   {formatTsh(totals.total)}
                 </span>
                 <AdminIcon name="chevronRight" className="shrink-0 text-slate-300" size={16} />

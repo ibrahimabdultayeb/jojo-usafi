@@ -3,12 +3,12 @@
   align-items:center;
   justify-content:center;
 }
-.pager, .board { font-variant-numeric:tabular-nums; font-size:14px; }
+.pager, .board { font-weight:400; font-variant-numeric:tabular-nums; font-size:14px; }
 .pager { justify-content:space-between; min-height:44px; gap:4px; color:var(--admin-secondary); }
 .links button, .wide > span, .compact > span, .indicator button {
   height:44px; min-width:44px; border-radius:var(--admin-control-radius); cursor:pointer;
 }
-.links button { gap:3px; padding-inline:7px; color:var(--admin-ink); font-weight:500; }
+.links button { font-variant-numeric:tabular-nums; gap:3px; padding-inline:7px; color:var(--admin-ink); font-weight:500; }
 .links button[aria-disabled=true] { color:var(--admin-muted); cursor:default; }
 .links button:hover:not([aria-disabled=true]), .more:hover { background:var(--admin-hover); }
 .links button[aria-current] { background:var(--admin-selected); color:var(--admin-selected-strong); }
@@ -37,8 +37,9 @@
   border-radius:var(--admin-radius);
   padding:10px;
 }
-.column h3 { justify-content:space-between; gap:6px; min-height:44px; padding:0 4px 8px; font-weight:600; }
+.column h3 { letter-spacing:-0.01em; justify-content:space-between; gap:6px; min-height:44px; padding:0 4px 8px; font-weight:600; }
 .column h3 span {
+  font-weight:600; font-variant-numeric:tabular-nums;
   padding:3px 8px; border-radius:10px; color:var(--admin-selected-strong); background:var(--admin-selected);
 }
 .column li {
@@ -70,7 +71,7 @@
 @container (max-width:600px) {
   .track { --lane:100%; }
   .indicator { display:flex; justify-content:flex-end; }
-  .indicator > span { margin-right:auto; font-size:13px; }
+  .indicator > span { font-weight:500; margin-right:auto; font-size:13px; }
   .indicator button { cursor:pointer; }
   .indicator button > span { background:var(--admin-muted); width:8px; height:8px; border-radius:10px; }
   .indicator button[aria-current=true] > span { background:var(--admin-blue); width:22px; }

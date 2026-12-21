@@ -1,0 +1,51 @@
+Local only http://127.0.0.1:54321 docs/qa/ADMIN-FONT-JAKARTA/../ADMIN-SIDEBAR-NO-JUMP/verify.mjs
+owner en 820 frames 14 21 intermediate 10 15 badges 2 maxY 0
+owner en 1024 frames 18 21 intermediate 14 15 badges 2 maxY 0
+owner en 1440 frames 20 23 intermediate 15 17 badges 2 maxY 0
+owner en 1920 frames 22 23 intermediate 17 17 badges 2 maxY 0
+owner en 2560 frames 21 23 intermediate 17 17 badges 2 maxY 0
+owner {"/admin":[38,100,20,20],"chevron-0":[240,150,16,16],"/admin/orders":[66,196,20,20],"/admin/order-issues":[66,241,20,20],"/admin/products":[66,286,20,20],"/admin/inventory":[66,331,20,20],"/admin/customers":[66,376,20,20],"/admin/more/analytics":[66,421,20,20],"chevron-1":[240,475,16,16],"/admin/more/delivery-zones":[66,521,20,20],"/admin/more/catalogue-sync":[66,566,20,20],"/admin/more/media":[66,611,20,20],"/admin/more/staff":[66,656,20,20],"/admin/more/settings":[66,701,20,20],"/admin/more/activity":[66,746,20,20],"/admin/more/website":[66,791,20,20],"logo":[90,33.5,40,40],"toggle":[36,33.5,20,20],"avatar":[36,1046,44,44]}
+owner en 3440 frames 22 23 intermediate 17 17 badges 2 maxY 0
+owner en 1024 reduced frames 4 4 intermediate 0 0 badges 2 maxY 0
+owner en 1440 reduced frames 4 4 intermediate 0 0 badges 2 maxY 0
+owner en 2560 reduced frames 4 5 intermediate 0 0 badges 2 maxY 0
+owner en scroll=0.5 frames 20 22 intermediate 17 17 badges 2 maxY 0
+owner en scroll=1 frames 20 22 intermediate 17 17 badges 2 maxY 0
+Keyboard, groups, account and phone navigation passed
+owner sw 820 frames 19 23 intermediate 15 17 badges 2 maxY 0
+owner sw 1024 frames 22 23 intermediate 17 17 badges 2 maxY 0
+owner sw 1440 frames 22 23 intermediate 17 17 badges 2 maxY 0
+owner sw 1920 frames 21 23 intermediate 17 17 badges 2 maxY 0
+owner sw 2560 frames 21 23 intermediate 17 17 badges 2 maxY 0
+owner sw 3440 frames 22 23 intermediate 17 17 badges 2 maxY 0
+owner sw 1024 reduced frames 4 4 intermediate 0 0 badges 2 maxY 0
+owner sw 1440 reduced frames 4 4 intermediate 0 0 badges 2 maxY 0
+owner sw 2560 reduced frames 4 5 intermediate 0 0 badges 2 maxY 0
+owner sw scroll=0.5 frames 20 22 intermediate 17 17 badges 2 maxY 0
+owner sw scroll=1 frames 21 22 intermediate 17 17 badges 2 maxY 0
+Keyboard, groups, account and phone navigation passed
+order_staff en 820 frames 20 22 intermediate 15 16 badges 2 maxY 0
+order_staff en 1024 frames 21 23 intermediate 17 17 badges 2 maxY 0
+order_staff en 1440 frames 21 23 intermediate 17 17 badges 2 maxY 0
+order_staff en 1920 frames 21 23 intermediate 17 17 badges 2 maxY 0
+order_staff en 2560 frames 22 23 intermediate 17 17 badges 2 maxY 0
+order_staff {"/admin":[38,100,20,20],"chevron-0":[240,150,16,16],"/admin/orders":[66,196,20,20],"/admin/order-issues":[66,241,20,20],"/admin/customers":[66,286,20,20],"chevron-1":[240,340,16,16],"/admin/more/activity":[66,386,20,20],"logo":[90,33.5,40,40],"toggle":[36,33.5,20,20],"avatar":[36,1046,44,44]}
+order_staff en 3440 frames 22 23 intermediate 17 17 badges 2 maxY 0
+order_staff en 1024 reduced frames 4 4 intermediate 0 0 badges 2 maxY 0
+order_staff en 1440 reduced frames 4 4 intermediate 0 0 badges 2 maxY 0
+order_staff en 2560 reduced frames 4 4 intermediate 0 0 badges 2 maxY 0
+order_staff en activity frames 21 22 intermediate 17 17 badges 2 maxY 0
+Keyboard, groups, account and phone navigation passed
+order_staff sw 820 frames 21 23 intermediate 17 17 badges 2 maxY 0
+order_staff sw 1024 frames 22 23 intermediate 17 17 badges 2 maxY 0
+order_staff sw 1440 frames 22 23 intermediate 17 17 badges 2 maxY 0
+order_staff sw 1920 frames 21 23 intermediate 17 17 badges 2 maxY 0
+order_staff sw 2560 frames 22 23 intermediate 17 17 badges 2 maxY 0
+order_staff sw 3440 frames 22 23 intermediate 17 17 badges 2 maxY 0
+order_staff sw 1024 reduced frames 4 4 intermediate 0 0 badges 2 maxY 0
+order_staff sw 1440 reduced frames 4 4 intermediate 0 0 badges 2 maxY 0
+order_staff sw 2560 reduced frames 4 4 intermediate 0 0 badges 2 maxY 0
+order_staff sw activity frames 21 23 intermediate 17 17 badges 2 maxY 0
+Keyboard, groups, account and phone navigation passed
+PASS sidebar motion
+Exit 0

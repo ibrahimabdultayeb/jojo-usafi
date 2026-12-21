@@ -1,0 +1,800 @@
+[
+  {
+    "name": "owner-en-390",
+    "reduced": false,
+    "stages": {
+      "confirm": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000016276041662877105,
+        "issues": []
+      },
+      "prepare": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000013427734359083843,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000017089843765916157,
+        "issues": []
+      },
+      "deliver": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000014160156240450306,
+        "issues": []
+      },
+      "total": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000017089843765916157,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 154,
+      "levels": 97,
+      "crossfadeFrames": 0,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 339,
+      "height": 249,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "editor": {
+      "width": 318,
+      "height": 514.78125,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "errorShift": 0
+  },
+  {
+    "name": "owner-sw-390",
+    "reduced": true,
+    "stages": {
+      "confirm": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000016276041662877105,
+        "issues": []
+      },
+      "prepare": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000013427734359083843,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000017089843765916157,
+        "issues": []
+      },
+      "deliver": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000014160156240450306,
+        "issues": []
+      },
+      "total": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000017089843765916157,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 154,
+      "levels": 5,
+      "crossfadeFrames": 20,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 339,
+      "height": 249,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "editor": {
+      "width": 318,
+      "height": 514.78125,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "errorShift": 0
+  },
+  {
+    "name": "owner-en-1440",
+    "reduced": false,
+    "stages": {
+      "confirm": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00002848307292424579,
+        "issues": []
+      },
+      "prepare": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00002929687502728484,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00003255208332575421,
+        "issues": []
+      },
+      "deliver": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00003222656255275069,
+        "issues": []
+      },
+      "total": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000027832031264551915,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 159,
+      "levels": 98,
+      "crossfadeFrames": 0,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 841,
+      "height": 209,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "editor": {
+      "width": 463,
+      "height": 514.78125,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "errorShift": 0
+  },
+  {
+    "name": "owner-sw-1440",
+    "reduced": true,
+    "stages": {
+      "confirm": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00002848307292424579,
+        "issues": []
+      },
+      "prepare": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00002929687502728484,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00003255208332575421,
+        "issues": []
+      },
+      "deliver": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00003222656255275069,
+        "issues": []
+      },
+      "total": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000027832031264551915,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 158,
+      "levels": 5,
+      "crossfadeFrames": 23,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 841,
+      "height": 209,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "editor": {
+      "width": 463,
+      "height": 514.78125,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "errorShift": 0
+  },
+  {
+    "name": "owner-en-2560",
+    "reduced": false,
+    "stages": {
+      "confirm": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000048828125045474735,
+        "issues": []
+      },
+      "prepare": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00002929687502728484,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00005696614584849158,
+        "issues": []
+      },
+      "deliver": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00003222656255275069,
+        "issues": []
+      },
+      "total": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000043945312427240424,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 160,
+      "levels": 97,
+      "crossfadeFrames": 0,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 880,
+      "height": 209,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "editor": {
+      "width": 463,
+      "height": 514.78125,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "errorShift": 0
+  },
+  {
+    "name": "owner-sw-2560",
+    "reduced": true,
+    "stages": {
+      "confirm": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000048828125045474735,
+        "issues": []
+      },
+      "prepare": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00002929687502728484,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00005696614584849158,
+        "issues": []
+      },
+      "deliver": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00003222656255275069,
+        "issues": []
+      },
+      "total": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000043945312427240424,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 156,
+      "levels": 5,
+      "crossfadeFrames": 25,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 880,
+      "height": 209,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "editor": {
+      "width": 463,
+      "height": 514.78125,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "errorShift": 0
+  },
+  {
+    "name": "staff-en-390",
+    "reduced": false,
+    "stages": {
+      "confirm": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000016276041662877105,
+        "issues": []
+      },
+      "prepare": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000013427734359083843,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000017089843765916157,
+        "issues": []
+      },
+      "deliver": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000014160156240450306,
+        "issues": []
+      },
+      "total": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000017089843765916157,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 158,
+      "levels": 97,
+      "crossfadeFrames": 0,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 339,
+      "height": 224.390625,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    }
+  },
+  {
+    "name": "staff-sw-390",
+    "reduced": true,
+    "stages": {
+      "confirm": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000016276041662877105,
+        "issues": []
+      },
+      "prepare": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000013427734359083843,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000017089843765916157,
+        "issues": []
+      },
+      "deliver": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000014160156240450306,
+        "issues": []
+      },
+      "total": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000017089843765916157,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 156,
+      "levels": 5,
+      "crossfadeFrames": 20,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 339,
+      "height": 224.390625,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    }
+  },
+  {
+    "name": "staff-en-1440",
+    "reduced": false,
+    "stages": {
+      "confirm": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00002848307292424579,
+        "issues": []
+      },
+      "prepare": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00002929687502728484,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00003255208332575421,
+        "issues": []
+      },
+      "deliver": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00003222656255275069,
+        "issues": []
+      },
+      "total": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000027832031264551915,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 155,
+      "levels": 97,
+      "crossfadeFrames": 0,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 841,
+      "height": 184.390625,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    }
+  },
+  {
+    "name": "staff-sw-1440",
+    "reduced": true,
+    "stages": {
+      "confirm": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00002848307292424579,
+        "issues": []
+      },
+      "prepare": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00002929687502728484,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00003255208332575421,
+        "issues": []
+      },
+      "deliver": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00003222656255275069,
+        "issues": []
+      },
+      "total": {
+        "width": 1077,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000027832031264551915,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 157,
+      "levels": 5,
+      "crossfadeFrames": 25,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 841,
+      "height": 184.390625,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    }
+  },
+  {
+    "name": "staff-en-2560",
+    "reduced": false,
+    "stages": {
+      "confirm": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000048828125045474735,
+        "issues": []
+      },
+      "prepare": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00002929687502728484,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00005696614584849158,
+        "issues": []
+      },
+      "deliver": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00003222656255275069,
+        "issues": []
+      },
+      "total": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000043945312427240424,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 159,
+      "levels": 97,
+      "crossfadeFrames": 0,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 880,
+      "height": 184.390625,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    }
+  },
+  {
+    "name": "staff-sw-2560",
+    "reduced": true,
+    "stages": {
+      "confirm": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000048828125045474735,
+        "issues": []
+      },
+      "prepare": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00002929687502728484,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00005696614584849158,
+        "issues": []
+      },
+      "deliver": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00003222656255275069,
+        "issues": []
+      },
+      "total": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000043945312427240424,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 156,
+      "levels": 5,
+      "crossfadeFrames": 24,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 880,
+      "height": 184.390625,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    }
+  }
+]

@@ -21,6 +21,8 @@ import {
   businessArguments, changedFields, fieldForMessage, findProblems, leaveDestination, rebase, savePlan,
   shouldWarn, socialArguments, valuesFrom, type FieldKey, type Problem,
 } from "./store-settings-model";
+import type { Hours } from "@/lib/admin/order-speed";
+import { OpeningHours } from "./Hours";
 import styles from "./StoreSettings.module.css";
 
 /**
@@ -59,7 +61,8 @@ function reveal(id: string, focus: boolean) {
   if (focus) (target.matches("input, button, [tabindex]") ? target : target.querySelector<HTMLElement>("input, button"))?.focus({ preventScroll: true });
 }
 
-export function StoreSettings({ updatedAt, business, reservation, gaps, role }: {
+export function StoreSettings({ updatedAt, hours, business, reservation, gaps, role }: {
+  hours?: Hours | null;
   updatedAt?: string;
   business: BusinessSettings;
   reservation: ReservationSettings;
@@ -231,6 +234,7 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
 
   const sections = [
     { id: SECTION.contact, label: t.contactTitle, tab: t.tabContact, needed: gaps.filter(gap => CONTACT_GAPS.includes(gap)).length as number | null },
+    { id: "opening-hours", label: dict.adminSpeed.hours, tab: dict.adminSpeed.tab, needed: null },
     { id: SECTION.holding, label: t.holdNav, tab: t.tabHolding, needed: gaps.includes("How long an unconfirmed order holds stock") ? 1 : 0 as number | null },
     ...(editable.socials ? [{ id: SECTION.social, label: t.socialNav, tab: t.tabSocial, needed: null as number | null }] : []),
     // Every role: it is this browser's own choice, saved at once and outside the Save bar.
@@ -362,6 +366,9 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
                 onVersion={next => { version.current = next; }} />
             </div>
           </section>
+
+          <OpeningHours hours={hours ?? null} editable={can(role, "settings.hours")} disabled={saving}
+            version={() => version.current} onVersion={next => { version.current = next; }} />
 
           <section className={styles.card} id={SECTION.holding} aria-labelledby={`${SECTION.holding}-title`}>
             <h2 id={`${SECTION.holding}-title`}>{t.holdNav}</h2>
