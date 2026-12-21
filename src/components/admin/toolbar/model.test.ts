@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matches, options, paginate, parseList, updateList } from "./model";
+import { deviceSize, pageLinks, pageRange, matches, options, paginate, parseList, updateList } from "./model";
 
 const facets = [
   { key: "brand", label: "Brand", options: options(["A,B", "C"]) },
@@ -27,5 +27,33 @@ describe("admin list URLs", () => {
   it("resets paging on a change without losing language or other facets", () => {
     const params = new URLSearchParams("lang=sw&page=3&filter=hidden&q=test");
     expect(updateList(params,{q:"",brand:["A,B","C"]}).toString()).toBe("lang=sw&filter=hidden&brand=A%2CB&brand=C");
+  });
+});
+
+describe("server paging", () => {
+  it("validates URL values and lets a link override only this device's default", () => {
+    const storage = { getItem: (key: string) => key === "admin.per:orders" ? "50" : "12" };
+    expect(deviceSize("orders", storage)).toBe(50);
+    expect(deviceSize("reorder", storage)).toBe(25);
+    const read = (q: string) => parseList(new URLSearchParams(q), [], options(["sku"]), deviceSize("orders", storage));
+    expect(read("per=10&view=board&page=3")).toMatchObject({ per:10, view:"board", page:3 });
+    expect(read("per=1e2&view=bad&page=2147483648")).toMatchObject({ per:50, view:"list", page:1 });
+    expect(parse("")).toMatchObject({ per:25, view:"list" });
+  });
+  it("clamps after deletions and resets list and board on query changes", () => {
+    expect(pageRange(26, 9, 25)).toEqual({ total:26, page:2, pages:2, from:26, to:26 });
+    expect(pageRange(0, 3, 10)).toMatchObject({ page:1, pages:1, from:0, to:0 });
+    for (const key of ["sort","q","per","stage"]) {
+      const url = updateList(new URLSearchParams("lang=sw&page=4&more.now=2"), { [key]:"10" });
+      expect(url.toString()).toBe("lang=sw&" + key + "=10");
+    }
+  });
+  it("always includes the current page and endpoints", () => {
+    expect(pageLinks(5, 10)).toEqual([1,null,4,5,6,null,10]);
+    for (const compact of [false,true]) for (let page = 1; page <= 21; ++page) {
+      const links = pageLinks(page, 21, compact);
+      expect(links).toHaveLength(compact ? 5 : 7);
+      expect(links).toEqual(expect.arrayContaining([1,page,21]));
+    }
   });
 });

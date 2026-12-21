@@ -3,6 +3,7 @@ import { getServerSupabase } from "@/lib/supabase/server";
 import { getStockForecast, parseForecast } from "./stock-forecast";
 import { reorderRows } from "@/components/admin/reorder/model";
 import { displayDate, forecastFigures } from "./forecast-display";
+import { forecastLoader } from "./forecast-page";
 import { stockWatch } from "./dashboard-operations";
 
 vi.mock("server-only", () => ({}));
@@ -85,4 +86,31 @@ it("keeps the shop date and includes the year across New Year", () => {
     expect(displayDate("2027-01-01", locale, payload.today)).toContain("2027");
     expect(displayDate("2026-12-24", locale, payload.today)).toContain("24");
   }
+});
+
+const request: import("@/components/admin/toolbar/model").PageRequest = { q:"  qa ", selected:{ urgency:["now"], filter:["slow"] }, sort:"priority",
+  per:10, page:1, view:"list" };
+const paged = { ...payload, page:1, total:1, counts:{out:0,now:1,soon:0,stocked:0}, columns:{},
+  slowCount:0, slowValue:null };
+
+it("limits the server response to order staff fields even if the database sends a privileged board", async () => {
+  rpc.mockResolvedValue({ data:{ ...paged, rows:[], columns:{ out:[], now:[row], soon:[], stocked:[] } } });
+  const result = await forecastLoader(false)({ ...request, view:"board" });
+  expect(rpc).toHaveBeenCalledWith("jojo_stock_forecast_page",expect.objectContaining({
+    p_q:"qa", p_stages:["now"], p_sort:"priority", p_per:10, p_view:"board", p_slow:false,
+  }));
+  expect(result.columns.now.rows[0].sku).toBe(row.sku);
+  expect(result.columns.now.rows[0]).not.toHaveProperty("stockValueTzs");
+  expect(result).not.toHaveProperty("suppliers");
+  expect(result).not.toHaveProperty("slowValue");
+});
+
+it("never turns incomplete pages, missing columns or failed requests into empty stock", async () => {
+  const load = forecastLoader(true);
+  rpc.mockResolvedValueOnce({ data:{ ...paged, rows:[] } })
+    .mockResolvedValueOnce({ data:{ ...paged, rows:[], columns:{ now:[row] } } })
+    .mockResolvedValueOnce({ error:new Error("offline") });
+  await expect(load(request)).rejects.toThrow();
+  await expect(load({ ...request, view:"board" })).rejects.toThrow();
+  await expect(load(request)).rejects.toThrow("offline");
 });

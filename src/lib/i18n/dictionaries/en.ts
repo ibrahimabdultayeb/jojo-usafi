@@ -326,6 +326,7 @@ export const en = {
     page: "Page {n} of {total}",
   },
   adminReorder: {
+    orderNow: "Order now", soon: "Order soon", stocked: "Stocked", priority: "Urgency",
     summary: "Default lead time · {lead} days",
     oneLead: "Default lead time · 1 day",
     target: "Keep {cover} days of stock",
@@ -361,7 +362,7 @@ export const en = {
     explain: "We use completed, paid sales and count only time in stock. We need at least 5 units sold and 7 days in stock. If the product was out for all 28 days, we check 90 days. Order enough for the lead time plus your target, less what’s available. The bar shows up to 7 days of stock.",
     lead: "Lead time · {n} days",
     oneDay: "Lead time · 1 day",
-    search: "Search by product or SKU",
+    search: "Product or SKU",
     empty: "No products yet",
     emptyBody: "Active products will appear here.",
     none: "No matching products",
@@ -1045,6 +1046,9 @@ export const en = {
     cancelLost: "The items have already been written off. Cancelling closes this order without returning any stock.",
   },
   adminToolbar: {
+    per: "Per page", view: "View", list: "List", board: "Board",
+    showing: "Showing {from}–{to} of {total}", more: "Show more ({n} left)",
+    column: "Column {index} of {total}",
     filters: "Filters and sorting",
     sort: "Sort by",
     clear: "Clear all",

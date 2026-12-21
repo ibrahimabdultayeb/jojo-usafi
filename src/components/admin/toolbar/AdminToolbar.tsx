@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { pageSizes } from "./model";
+import { NumberedPager } from "./Paging";
 import { Segment } from "../kit/Segment";
 import { GlideIndicator } from "../motion/GlideIndicator";
 import { Appear } from "../motion/Appear";
@@ -154,6 +156,7 @@ export function AdminToolbar({ list, label, segmentedSort }: { list: AdminList; 
   </>;
 
   return <div className={segmentedSort ? styles.root + " " + styles.segmented : styles.root} data-admin-toolbar="">
+    <div className={list.paging ? styles.controls : undefined}>
     <div className={styles.bar}>
       <label className={styles.search}>
         <AdminIcon name="search" />
@@ -184,6 +187,17 @@ export function AdminToolbar({ list, label, segmentedSort }: { list: AdminList; 
         {choices}
       </div>}
     </div>
+    {list.paging && <div className={styles.preferences}>
+      <label>{t.per}
+        <select value={list.per} onChange={event => list.change({per:event.target.value})}>
+          {pageSizes.map(value => <option key={value}>{value}</option>)}
+        </select>
+      </label>
+      {list.paging.board && <Segment label={t.view} size="sm" value={list.view}
+        items={[{value:"list",label:t.list},{value:"board",label:t.board}]}
+        onChange={view => list.change({view})}/>}
+    </div>}
+    </div>
     <Appear show={chips.length > 0} from="top">
       <div className={styles.chips}>
         {shown.map(chip => <Appear key={chip.key} show={chip.show} from="none" className="admin-chip-appear">
@@ -196,9 +210,10 @@ export function AdminToolbar({ list, label, segmentedSort }: { list: AdminList; 
   </div>;
 }
 
-export function Pager({ list, result }: { list: AdminList; result: {page: number; pages: number} }) {
+export function Pager({ list, result }: { list: AdminList; result: {page: number; pages: number; total: number} }) {
   const t = useToolbarCopy().adminToolbar;
   const {page, pages} = result;
+  if (list.paging) return <NumberedPager list={list} total={result.total} page={page}/>;
   if (pages <= 1) return null;
   function go(next: number) {
     list.change({page: next === 1 ? "" : String(next)});

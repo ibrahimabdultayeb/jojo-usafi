@@ -1,0 +1,40 @@
+{
+  "slow": "Delayed the first local response past the slow-loader threshold, then released it",
+  "middle": [
+    {
+      "per": 10,
+      "pageNumber": 11,
+      "first": "AL-101"
+    },
+    {
+      "per": 25,
+      "pageNumber": 5,
+      "first": "AL-101"
+    },
+    {
+      "per": 50,
+      "pageNumber": 3,
+      "first": "AL-101"
+    },
+    {
+      "per": 100,
+      "pageNumber": 2,
+      "first": "AL-101"
+    }
+  ],
+  "initial": "No fixture SKUs embedded in server page",
+  "sidebar": {
+    "frames": 68,
+    "items": 16,
+    "maxVerticalShift": 0
+  },
+  "keyboard": "Enter, Escape, filter, sort, reset, next",
+  "scroll": {
+    "top": 1040,
+    "after": 1040
+  },
+  "retry": "Simulated 503 gave an alert. Retry retained the query.",
+  "clamp": "987 to 9",
+  "snap": "Horizontal wheel gesture snapped to Order now",
+  "swipe": "Touch gesture advanced one column"
+}

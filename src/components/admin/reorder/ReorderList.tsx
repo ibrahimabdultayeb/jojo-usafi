@@ -1,22 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import { AdminToolbar, Pager } from "../toolbar/AdminToolbar";
+import { Board } from "../toolbar/Board";
+import { PageTransition } from "../toolbar/Paging";
+import { pageRange } from "../toolbar/model";
+import { useAdminList } from "../toolbar/useAdminList";
+import { usePagedData } from "../toolbar/usePagedData";
+import type { ForecastPage } from "@/lib/admin/forecast-page";
+import { reorderControls } from "./config";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import Link from "@/components/ui/LoadingLink";
 import { formatTsh } from "@/lib/admin/format";
-import type { Forecast, ForecastRow } from "@/lib/admin/stock-forecast";
+import type { ForecastRow } from "@/lib/admin/stock-forecast";
 import { fill, getDictionary, type Locale } from "@/lib/i18n";
 import { AdminIcon } from "../kit/AdminIcon";
-import { AdminState } from "../AdminState";
+import { AdminLoadingState, AdminState } from "../AdminState";
 import { StockMeter } from "../charts/Meters";
 import { ForecastSettings } from "./ForecastSettings";
 import { forecastFigures, forecastNumber as number } from "@/lib/admin/forecast-display";
-import { pageSize, reorderRows } from "./model";
 import styles from "./reorder.module.css";
 
-type Props = { data: Forecast; locale: Locale; manage: boolean };
+type Props = { locale: Locale; manage: boolean };
 
-function Product({ row: r, today, locale, manage }: Omit<Props, "data"> & { row: ForecastRow; today: string }) {
+function Product({ row: r, today, locale, manage }: Props & { row: ForecastRow; today: string }) {
   const dict = getDictionary(locale);
   const t = dict.adminReorder;
   const { out, order, urgent, runsOut, orderBy, pace, suggested, days, long } = forecastFigures(r, today, locale);
@@ -25,6 +31,7 @@ function Product({ row: r, today, locale, manage }: Omit<Props, "data"> & { row:
     <div className={styles.identity}>
       <strong>{r.name}</strong>
       <small>{r.sku}{long && <> · {t.long}</>}</small>
+      {r.slow && <small>{r.lastSaleDays == null ? t.never : fill(t.last,{n:r.lastSaleDays})}</small>}
       {status && <small>{status}</small>}
       {out && r.views !== null && <small>{fill(t.views, { n: number(r.views) })}</small>}
       {r.stockValueTzs != null && r.available !== 0 && <small>{t.value} · {formatTsh(r.stockValueTzs)}</small>}
@@ -56,57 +63,83 @@ function Product({ row: r, today, locale, manage }: Omit<Props, "data"> & { row:
   </li>;
 }
 
-export function ReorderList({ data, locale, manage }: Props) {
-  const t = getDictionary(locale).adminReorder;
-  const [query, setQuery] = useState("");
-  const [limit, setLimit] = useState(pageSize);
-  function search(value: string) { setQuery(value); setLimit(pageSize); }
-  const rows = reorderRows(data.rows, query);
-  const slow = manage ? rows.filter(r => r.slow) : [];
-  const knownCosts = slow.every(r => r.stockValueTzs != null);
+function ProductCard({ row:r, today, locale, manage }: Props & { row:ForecastRow; today:string }) {
+  const dict = getDictionary(locale);
+  const t = dict.adminReorder;
+  const figures = forecastFigures(r,today,locale);
+  return <article className={styles.card} data-sku={r.sku}>
+    <strong>{r.name}</strong><small>{r.sku}</small>
+    {r.available === null && <small>{t.noStock}</small>}
+    {r.pace === null && r.available !== null && <small>{figures.out ? t.noPace : t.unsure}</small>}
+    <dl>
+      <dt>{t.left}</dt><dd>{r.available === null ? "—" : number(r.available)}</dd>
+      <dt>{t.runsOut}</dt><dd>{figures.runsOut}</dd>
+      <dt>{t.orderBy}</dt><dd className={figures.urgent ? styles.urgent : undefined}>{figures.orderBy}</dd>
+      <dt>{t.suggest}</dt><dd>{figures.suggested}</dd>
+    </dl>
+    {manage && <Link prefetch={false} className={styles.receive}
+      href={"/admin/products/" + encodeURIComponent(r.sku) + "?receive=1#receive-stock"}>
+      <AdminIcon name="plus" size={16}/>{dict.adminOverview.operations.receive}
+      <span className="sr-only"> · {r.name}</span>
+    </Link>}
+  </article>;
+}
+
+export function ReorderList({ locale, manage }: Props) {
+  const dict = getDictionary(locale);
+  const t = dict.adminReorder;
+  const controls = reorderControls(dict,manage);
+  const list = useAdminList(controls.facets,controls.sorts,[],{id:"reorder",board:true});
+  const { data, pending, more, error, reload } = usePagedData<ForecastPage>(list,"/admin/more/analytics/reorder/records");
+  const result = data?.result;
+  const filtered = list.q.trim() || Object.values(list.selected).some(values => values.length);
+  const forbidden = error === 401 || error === 403;
+  if (!result && !error) return <AdminLoadingState/>;
   return <div className={styles.page}>
-    <ForecastSettings data={data}/>
-    <div className="admin-card">
-      <header className={styles.tools}>
-        <h2 aria-live="polite">{fill(t.rows, { n: rows.length })}</h2>
-        <label className={styles.search}><AdminIcon name="search"/>
-          <input type="search" placeholder={t.search} aria-label={t.search} value={query}
-            onChange={e => search(e.target.value)}/>
-        </label>
-      </header>
-      <div className={styles.note}>
-        <p>{t.period}</p>
-        <details><summary>{t.method}</summary><p>{t.explain}</p></details>
-      </div>
-      {rows.length > 0 ? <div data-manage={manage}>
-        <div className={styles.head} aria-hidden>
-          {[t.product,t.left,t.pace,t.runsOut,t.orderBy,t.suggest].map(label => <span key={label}>{label}</span>)}
+    {result && <ForecastSettings data={result} onSaved={reload}/>}
+    <div className={"admin-card " + styles.workspace}>
+      <div className={styles.controls}>
+        <AdminToolbar list={list} label={t.search} segmentedSort/>
+        <div data-page-bar="" aria-busy={pending}>
+        {result && data?.view === "list" ? <Pager list={{...list,per:data.per}} result={pageRange(result.total,result.page,data.per)}/>
+          : <div className={styles.total} role="status">{result && fill(t.rows,{n:result.total})}</div>}
         </div>
-        <AnimatedList as="ul" label={fill(t.rows, { n: rows.length })} resetKey={query}>
-          {rows.slice(0, limit).map(row => <Product key={row.sku} row={row} today={data.today} locale={locale} manage={manage}/>)}
-        </AnimatedList>
-        {rows.length > limit && <div className={styles.more}>
-          <button className="admin-link-button admin-link-secondary" onClick={() => setLimit(limit + pageSize)}>
-            {fill(t.more, { n: rows.length - limit })}<AdminIcon name="chevronDown" size={16}/>
-          </button>
-        </div>}
-      </div> : query ? <AdminState cardless icon="search" title={t.none} body={t.noneBody}
-        action={<button className="admin-link-button" onClick={() => search("")}>{t.clear}</button>}/> :
-        <AdminState cardless title={t.empty} body={t.emptyBody}/>}
+      </div>
+      <div aria-busy={pending} data-results="">
+        {error ? <AdminState cardless tone="error" icon="error" title={dict.adminOverview.error}
+          body={error === 401 ? dict.admin.auth.signedOut : forbidden ? dict.admin.auth.forbidden : t.error}
+          action={<button type="button" className="admin-link-button" onClick={reload}>{dict.adminOverview.retry}</button>}/>
+        : result && data && <PageTransition identity={data.key}>
+          {!result.total ? filtered ? <AdminState cardless icon="search" title={t.none} body={t.noneBody}
+            action={<button type="button" className="admin-link-button" onClick={list.clear}>{dict.adminToolbar.clear}</button>}/> :
+            <AdminState cardless title={t.empty} body={t.emptyBody}/>
+          : data.view === "board" ? <div className={styles.board}>
+            <Board columns={controls.columns.map(({value,label}) => ({id:value,title:label,...result.columns[value]}))}
+              label={dict.adminToolbar.board} getKey={r => r.sku} pending={pending} more={more}>
+              {row => <ProductCard row={row} today={result.today} locale={locale} manage={manage}/>}
+            </Board>
+          </div> : <div data-manage={manage}>
+            <div className={styles.head} aria-hidden>
+              {[t.product,t.left,t.pace,t.runsOut,t.orderBy,t.suggest].map(label => <span key={label}>{label}</span>)}
+            </div>
+            <AnimatedList as="ul" navigation label={fill(t.rows,{ n:result.total })}>
+              {result.rows.map(row => <Product key={row.sku} row={row} today={result.today} locale={locale} manage={manage}/>)}
+            </AnimatedList>
+          </div>}
+        </PageTransition>}
+      </div>
     </div>
-    {slow.length > 0 && <section className="admin-card">
-      <div className={styles.tools}><h2>{t.slow}</h2>
-        <strong>{t.value} · {knownCosts
-          ? formatTsh(slow.reduce((total, r) => total + r.stockValueTzs!, 0)) : t.unknown}</strong>
+    {manage && !!result?.slowCount && !error && <section className="admin-card">
+      <div className={styles.tools}>
+        <h2>{t.slow} · {result.slowCount}</h2>
+        <strong>{t.value} · {result.slowValue == null ? t.unknown : formatTsh(result.slowValue)}</strong>
+        <button type="button" className="admin-link-button admin-link-secondary"
+          onClick={() => list.toggle("filter","slow")}>{list.selected.filter.includes("slow") ? dict.adminToolbar.remove + " · " : ""}{t.slow}</button>
       </div>
       <p className={styles.note}>{t.slowNote}</p>
-      <AnimatedList as="ul" resetKey={query}>
-        {slow.map(r => <li key={r.sku} className={styles.slow}>
-          <div><strong>{r.name}</strong><small>{r.sku} · {t.left} {r.available}</small></div>
-          <span>{r.lastSaleDays == null ? t.never : fill(t.last, { n: r.lastSaleDays })}</span>
-          <strong>{r.stockValueTzs == null ? t.unknown : formatTsh(r.stockValueTzs)}</strong>
-        </li>)}
-      </AnimatedList>
     </section>}
+    <div className={styles.note}>
+      <details><summary>{t.method}</summary><p>{t.period} {t.explain}</p></details>
+    </div>
   </div>;
 }

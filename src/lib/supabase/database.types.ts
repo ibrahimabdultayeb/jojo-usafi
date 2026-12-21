@@ -2639,6 +2639,19 @@ export type Database = {
         }[]
       }
       jojo_stock_forecast: { Args: never; Returns: Json }
+      jojo_stock_forecast_page: {
+        Args: {
+          p_column?: string
+          p_page?: number
+          p_per?: number
+          p_q?: string
+          p_slow?: boolean
+          p_sort?: string
+          p_stages?: string[]
+          p_view?: string
+        }
+        Returns: Json
+      }
       jojo_touch_staff: { Args: never; Returns: undefined }
       jojo_track_order: {
         Args: { p_order_number: string; p_phone_e164: string }
