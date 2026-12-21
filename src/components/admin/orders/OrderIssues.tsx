@@ -1,38 +1,98 @@
-import Link from "@/components/ui/LoadingLink";
-import { getIssues } from "@/lib/admin/issues";
-import { whenExactly } from "@/lib/admin/format";
-import { adminLocale } from "@/lib/admin/locale";
-import { getDictionary } from "@/lib/i18n";
-import { Badge, Card } from "../ui";
-import { IssueList, ResolveIssue } from "./ResolveIssue";
+"use client";
 
-export async function OrderIssues({ orderId }: { orderId?: string }) {
-  const locale = await adminLocale();
-  const dict = getDictionary(locale);
+import { useLayoutEffect, useRef } from "react";
+import Link from "@/components/ui/LoadingLink";
+import { AnimatedList } from "@/components/ui/AnimatedList";
+import { useAdminLocale } from "../AdminLocale";
+import { AdminLoadingState } from "../AdminState";
+import { DemoChip } from "../DemoChip";
+import { StatusChip } from "../kit/StatusMark";
+import { AdminToolbar } from "../toolbar/AdminToolbar";
+import { Board } from "../toolbar/Board";
+import { PageTransition } from "../toolbar/Paging";
+import { useAdminList, useToolbarCopy } from "../toolbar/useAdminList";
+import { usePagedData } from "../toolbar/usePagedData";
+import { Button, Card } from "../ui";
+import { formatTsh, whenExactly } from "@/lib/admin/format";
+import type { IssueRow, IssuesPage } from "@/lib/admin/order-page";
+import { issueControls } from "./config";
+import { Age, detailHref, PageBar, PageError, useClock } from "./ListParts";
+import { ResolveIssue } from "./ResolveIssue";
+import styles from "./OrdersBrowser.module.css";
+import "./orders-motion.css";
+
+export function OrderIssues({ now }: { now:number }) {
+  const locale = useAdminLocale();
+  const dict = useToolbarCopy();
   const t = dict.admin.issues;
-  // The issue kinds share the toolbar's filter labels, so the filter and the card agree.
   const labels = dict.adminToolbar;
-  const { data, error } = await getIssues(orderId);
-  if (!data) return <p role="alert">{error}</p>;
-  if (!data.length && orderId) return null;
-  const rows = data.map(issue => <Card key={issue.id} className="p-4">
+  const controls = issueControls(dict);
+  const list = useAdminList(controls.facets,controls.sorts,[],{id:"order-issues",board:true});
+  const { data,pending,more,error,reload } = usePagedData<IssuesPage>(list,"/admin/order-issues/records");
+  const result = data?.result;
+  const filtered = !!list.q.trim() || list.selected.filter.length > 0;
+  const clock = useClock(now);
+  const root = useRef<HTMLDivElement>(null);
+  const resolved = useRef<{ id:string; index:number } | null>(null);
+
+  useLayoutEffect(() => {
+    const focus = resolved.current;
+    if (!focus || !result || pending) return;
+    resolved.current = null;
+    if (error || !root.current) return;
+    const rows = data.view === "board" ? result.columns.open.rows : result.rows;
+    const neighbor = rows[Math.min(focus.index,rows.length-1)];
+    const button = neighbor && document.getElementById("resolve-" + neighbor.id)?.querySelector("button");
+    const card = root.current.querySelector<HTMLElement>('[data-active=true] [data-issue="' + focus.id + '"] a');
+    (button ?? card ?? root.current.querySelector<HTMLElement>("[data-page-bar]"))?.focus({preventScroll:true});
+  },[pending,data,result,error]);
+
+  if (!data || !result) return error ? <PageError error={error} reload={reload}/> : <AdminLoadingState/>;
+  const board = data.view === "board";
+  const open = board ? result.columns.open.rows : result.rows;
+  function render(issue:IssueRow) {
+    const content = <>
       <div className="flex flex-wrap items-center gap-3">
-        {!orderId && <Link className="inline-flex min-h-11 items-center font-medium underline" href={"/admin/orders/" + issue.order_id}>
-          {issue.orders?.order_number ?? dict.admin.common.viewOrder}
-        </Link>}
+        <Link prefetch={false} className={styles.issueLink} href={detailHref(issue.orderId,list.resetKey,true)}>
+          <strong>{issue.number}</strong>
+        </Link>
+        {issue.channel === "demo" && <DemoChip/>}
         <strong>{labels[issue.kind]}</strong>
-        <Badge tone={issue.status === "open" ? "warn" : "good"}>{issue.status === "open" ? t.open : t.resolved}</Badge>
-        <time className="text-sm text-slate-500" dateTime={issue.created_at}>{whenExactly(issue.created_at, locale)}</time>
+        <StatusChip tone={issue.status === "open" ? "warning" : "success"}>{t[issue.status]}</StatusChip>
+        <time className="text-sm" dateTime={issue.at}>{whenExactly(issue.at,locale)}</time>
       </div>
-      <p className="mt-3 whitespace-pre-wrap text-sm leading-6 [overflow-wrap:anywhere]">{issue.message}</p>
-      {issue.status === "open" && <ResolveIssue id={issue.id}/>}
-    </Card>);
-  if (orderId) return <section aria-label={t.title} className="mb-5 grid min-w-0 grid-cols-1 gap-3">
-    <h2 className="text-lg font-semibold">{t.title}</h2>
-    {rows}
-  </section>;
-  return <IssueList empty={<Card className="p-5">{t.none}</Card>} entries={data.map((issue, index) => ({
-    id:issue.id, group:issue.kind, at:issue.created_at, row:rows[index],
-    text:[issue.orders?.order_number, labels[issue.kind], issue.message].join(" "),
-  }))}/>;
+      {board && <>
+        <div><strong>{issue.name}</strong> · {issue.zone}</div>
+        {issue.total !== undefined && <strong>{formatTsh(issue.total)}</strong>}
+        <Age at={issue.at} clock={clock} waiting={issue.status === "open"}/>
+      </>}
+      <p className="mt-2 whitespace-pre-wrap text-sm leading-6 [overflow-wrap:anywhere]">{issue.message}</p>
+      {issue.status === "open" && <ResolveIssue id={issue.id} onSaved={() => {
+        resolved.current = {id:issue.id,index:open.findIndex(row => row.id === issue.id)};
+        reload();
+      }}/>}
+    </>;
+    return <article data-issue={issue.id} className={board ? styles.card : undefined}>
+      {board ? content : <Card className="p-4">{content}</Card>}
+    </article>;
+  }
+
+  return <div ref={root} className={"admin-kit " + styles.page}>
+    <div className={styles.tools}><AdminToolbar list={list} label={labels.issue} segmentedSort/></div>
+    <PageBar list={list} data={data} pending={pending}/>
+    <section aria-label={labels.kind} aria-busy={pending} data-results="">
+      {error ? <PageError error={error} reload={reload}/> : <PageTransition identity={data.key}>
+        {!result.total ? <Card className="p-5">
+          <p role="status">{filtered ? labels.empty : t.none}</p>
+          {filtered && <Button variant="secondary" onClick={list.clear}>{dict.admin.common.clearFilters}</Button>}
+        </Card> : board ? <Board columns={controls.columns.map(c => ({...c,...result.columns[c.id]}))}
+          label={labels.board} getKey={issue => issue.id} pending={pending} more={more}>
+          {render}
+        </Board> : <AnimatedList items={result.rows} getKey={row => row.id} setKey={result.page} exit reorder
+          className="order-issue-list grid min-w-0 grid-cols-1 gap-3">
+          {render}
+        </AnimatedList>}
+      </PageTransition>}
+    </section>
+  </div>;
 }
