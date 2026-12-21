@@ -192,6 +192,7 @@
   .typical { flex-direction: row; align-items: baseline; gap: 6px; }
   .compare .gapLabel { justify-content: flex-start; }
   .cNow { font-size: 17px; }
+  .summary[data-blank] .cNow { display: none; }
   .panel { grid-template-columns: minmax(0, 1fr); padding: 2px 16px 20px; }
   .group h3 { padding-inline: 16px; }
   .moreToggle { padding-inline: 16px; }

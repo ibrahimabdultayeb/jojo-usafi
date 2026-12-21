@@ -41,7 +41,8 @@ async function session(who) {
 
 async function shot({ who, lang, width, week = "", open = [], all = false, name }) {
   const id = `${set}-${who}-${lang}-${width}${name ? "-" + name : ""}`;
-  if (filter && !id.includes(filter)) return;
+  // "=owner-en-1440" picks exactly one shot; any other filter matches part of the name.
+  if (filter && (filter.startsWith("=") ? id !== `${set}-${filter.slice(1)}` : !id.includes(filter))) return;
   const context = await browser.newContext({
     storageState: await session(who), viewport: { width, height: width === 390 ? 844 : width === 2560 ? 1440 : 900 },
     reducedMotion: "reduce", deviceScaleFactor: 1, isMobile: width === 390, hasTouch: width === 390,

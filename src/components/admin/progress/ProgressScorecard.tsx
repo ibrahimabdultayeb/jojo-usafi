@@ -55,7 +55,9 @@ function Row({ row, ctx }: { row: ScoreRow; ctx: Ctx }) {
   ] as const).filter((pair): pair is readonly [string, Comparison] => pair[1] !== null);
   return <li className={css.item}>
     <details className={css.row}>
-      <summary className={css.summary}>
+      {/* No number and no verdict: the verdict line already names the state. */}
+      <summary className={css.summary}
+        data-blank={row.value === null && row.verdict.verdict === null && row.state !== "covered" ? "" : undefined}>
         <span className={css.cVerdict}><Verdict c={row.verdict} state={row.state} t={t}/></span>
         <span className={css.cMeasure}>{p.metrics[row.id]}</span>
         <span className={css.cNow}><span className={css.cap}>{p.page.thisWeek} </span>
