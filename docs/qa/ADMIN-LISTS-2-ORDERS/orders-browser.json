@@ -1,0 +1,2901 @@
+{
+  "matrix": [
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1440,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1440,
+      "collapsed": "false",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 1075,
+      "lane": 220,
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1440,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1440,
+      "collapsed": "true",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 1279,
+      "lane": 220,
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 2560,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 2560,
+      "collapsed": "false",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 1540,
+      "lane": 246,
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 2560,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 2560,
+      "collapsed": "true",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 1540,
+      "lane": 246,
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 390,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 390,
+      "collapsed": "false",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 337,
+      "lane": 331,
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 390,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 390,
+      "collapsed": "true",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 337,
+      "lane": 331,
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 430,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 430
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 430,
+      "collapsed": "false",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 377,
+      "lane": 371,
+      "viewport": 430
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 430,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 430
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 430,
+      "collapsed": "true",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 377,
+      "lane": 371,
+      "viewport": 430
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 768,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 768
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 768,
+      "collapsed": "false",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 715,
+      "lane": 220,
+      "viewport": 768
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 768,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 768
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 768,
+      "collapsed": "true",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 715,
+      "lane": 220,
+      "viewport": 768
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1024,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1024
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1024,
+      "collapsed": "false",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 680,
+      "lane": 220,
+      "viewport": 1024
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1024,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1024
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1024,
+      "collapsed": "true",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 884,
+      "lane": 220,
+      "viewport": 1024
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1920,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1920
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1920,
+      "collapsed": "false",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 1539,
+      "lane": 246,
+      "viewport": 1920
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1920,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1920
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1920,
+      "collapsed": "true",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 1540,
+      "lane": 246,
+      "viewport": 1920
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 3440,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 3440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 3440,
+      "collapsed": "false",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 1540,
+      "lane": 246,
+      "viewport": 3440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 3440,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 3440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 3440,
+      "collapsed": "true",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 1540,
+      "lane": 246,
+      "viewport": 3440
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "collapsed": "false",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Mapya 202",
+        "Limethibitishwa 101",
+        "Linaandaliwa 101",
+        "Linasafirishwa 101",
+        "Limekamilika 101",
+        "Yaliyoghairiwa / yaliyoshindikana 202"
+      ],
+      "track": 1075,
+      "lane": 220,
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "collapsed": "true",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Mapya 202",
+        "Limethibitishwa 101",
+        "Linaandaliwa 101",
+        "Linasafirishwa 101",
+        "Limekamilika 101",
+        "Yaliyoghairiwa / yaliyoshindikana 202"
+      ],
+      "track": 1279,
+      "lane": 220,
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "collapsed": "false",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Mapya 202",
+        "Limethibitishwa 101",
+        "Linaandaliwa 101",
+        "Linasafirishwa 101",
+        "Limekamilika 101",
+        "Yaliyoghairiwa / yaliyoshindikana 202"
+      ],
+      "track": 1540,
+      "lane": 246,
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "collapsed": "true",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Mapya 202",
+        "Limethibitishwa 101",
+        "Linaandaliwa 101",
+        "Linasafirishwa 101",
+        "Limekamilika 101",
+        "Yaliyoghairiwa / yaliyoshindikana 202"
+      ],
+      "track": 1540,
+      "lane": 246,
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 390,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 390,
+      "collapsed": "false",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Mapya 202",
+        "Limethibitishwa 101",
+        "Linaandaliwa 101",
+        "Linasafirishwa 101",
+        "Limekamilika 101",
+        "Yaliyoghairiwa / yaliyoshindikana 202"
+      ],
+      "track": 337,
+      "lane": 331,
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 390,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 390,
+      "collapsed": "true",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Mapya 202",
+        "Limethibitishwa 101",
+        "Linaandaliwa 101",
+        "Linasafirishwa 101",
+        "Limekamilika 101",
+        "Yaliyoghairiwa / yaliyoshindikana 202"
+      ],
+      "track": 337,
+      "lane": 331,
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 1440,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 1440,
+      "collapsed": "false",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 1075,
+      "lane": 220,
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 1440,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 1440,
+      "collapsed": "true",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 1279,
+      "lane": 220,
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 2560,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 2560,
+      "collapsed": "false",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 1540,
+      "lane": 246,
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 2560,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 2560,
+      "collapsed": "true",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 1540,
+      "lane": 246,
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 390,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 390,
+      "collapsed": "false",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 337,
+      "lane": 331,
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 390,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 390,
+      "collapsed": "true",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "New 202",
+        "Confirmed 101",
+        "Preparing 101",
+        "Out for delivery 101",
+        "Completed 101",
+        "Cancelled / failed 202"
+      ],
+      "track": 337,
+      "lane": 331,
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 1440,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 1440,
+      "collapsed": "false",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Mapya 202",
+        "Limethibitishwa 101",
+        "Linaandaliwa 101",
+        "Linasafirishwa 101",
+        "Limekamilika 101",
+        "Yaliyoghairiwa / yaliyoshindikana 202"
+      ],
+      "track": 1075,
+      "lane": 220,
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 1440,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 1440,
+      "collapsed": "true",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Mapya 202",
+        "Limethibitishwa 101",
+        "Linaandaliwa 101",
+        "Linasafirishwa 101",
+        "Limekamilika 101",
+        "Yaliyoghairiwa / yaliyoshindikana 202"
+      ],
+      "track": 1279,
+      "lane": 220,
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 2560,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 2560,
+      "collapsed": "false",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Mapya 202",
+        "Limethibitishwa 101",
+        "Linaandaliwa 101",
+        "Linasafirishwa 101",
+        "Limekamilika 101",
+        "Yaliyoghairiwa / yaliyoshindikana 202"
+      ],
+      "track": 1540,
+      "lane": 246,
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 2560,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 2560,
+      "collapsed": "true",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Mapya 202",
+        "Limethibitishwa 101",
+        "Linaandaliwa 101",
+        "Linasafirishwa 101",
+        "Limekamilika 101",
+        "Yaliyoghairiwa / yaliyoshindikana 202"
+      ],
+      "track": 1540,
+      "lane": 246,
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 390,
+      "collapsed": "false",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 390,
+      "collapsed": "false",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Mapya 202",
+        "Limethibitishwa 101",
+        "Linaandaliwa 101",
+        "Linasafirishwa 101",
+        "Limekamilika 101",
+        "Yaliyoghairiwa / yaliyoshindikana 202"
+      ],
+      "track": 337,
+      "lane": 331,
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 390,
+      "collapsed": "true",
+      "view": "list",
+      "count": 10,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [],
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 390,
+      "collapsed": "true",
+      "view": "board",
+      "count": 60,
+      "overflow": -15,
+      "minTarget": 44,
+      "headings": [
+        "Mapya 202",
+        "Limethibitishwa 101",
+        "Linaandaliwa 101",
+        "Linasafirishwa 101",
+        "Limekamilika 101",
+        "Yaliyoghairiwa / yaliyoshindikana 202"
+      ],
+      "track": 337,
+      "lane": 331,
+      "viewport": 390
+    }
+  ],
+  "frames": [
+    {
+      "role": "owner",
+      "label": "page",
+      "frames": 48,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "mixed": 10
+    },
+    {
+      "role": "owner",
+      "label": "size",
+      "frames": 45,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "mixed": 10
+    },
+    {
+      "role": "owner",
+      "label": "view",
+      "frames": 48,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 12,
+      "mixed": 9
+    },
+    {
+      "role": "owner",
+      "label": "reduced view",
+      "frames": 54,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 2,
+      "mixed": 2
+    },
+    {
+      "role": "owner",
+      "label": "empty filter",
+      "frames": 56,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "mixed": 10
+    },
+    {
+      "role": "owner",
+      "label": "mobile page",
+      "frames": 47,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "mixed": 10
+    },
+    {
+      "role": "owner",
+      "label": "mobile size",
+      "frames": 44,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "mixed": 10
+    },
+    {
+      "role": "owner",
+      "label": "mobile view",
+      "frames": 47,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "mixed": 10
+    },
+    {
+      "role": "order_staff",
+      "label": "page",
+      "frames": 45,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "mixed": 10
+    },
+    {
+      "role": "order_staff",
+      "label": "size",
+      "frames": 45,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 14,
+      "mixed": 10
+    },
+    {
+      "role": "order_staff",
+      "label": "view",
+      "frames": 49,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "mixed": 10
+    },
+    {
+      "role": "order_staff",
+      "label": "reduced view",
+      "frames": 45,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 2,
+      "mixed": 4
+    },
+    {
+      "role": "order_staff",
+      "label": "empty filter",
+      "frames": 55,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "mixed": 10
+    },
+    {
+      "role": "order_staff",
+      "label": "mobile page",
+      "frames": 47,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "mixed": 10
+    },
+    {
+      "role": "order_staff",
+      "label": "mobile size",
+      "frames": 45,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "mixed": 10
+    },
+    {
+      "role": "order_staff",
+      "label": "mobile view",
+      "frames": 48,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "mixed": 10
+    }
+  ],
+  "network": [
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=2",
+      "bytes": 3343,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 7863,
+      "total": 808,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=25&view=board&page=1",
+      "bytes": 45922,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 25,
+        "completed": 25,
+        "confirmed": 25,
+        "preparing": 25,
+        "exceptions": 25,
+        "out_for_delivery": 25
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=25&view=list&page=1",
+      "bytes": 7863,
+      "total": 808,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&page=41&view=list",
+      "bytes": 3352,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=81",
+      "bytes": 2741,
+      "total": 808,
+      "length": 8,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 7863,
+      "total": 808,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=25&page=17&view=list",
+      "bytes": 7899,
+      "total": 808,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=25&view=list&page=33",
+      "bytes": 2741,
+      "total": 808,
+      "length": 8,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=25&view=list&page=1",
+      "bytes": 7863,
+      "total": 808,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=50&page=1",
+      "bytes": 15443,
+      "total": 808,
+      "length": 50,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=50&page=9&view=list",
+      "bytes": 15496,
+      "total": 808,
+      "length": 50,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=50&view=list&page=17",
+      "bytes": 2741,
+      "total": 808,
+      "length": 8,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=50&view=list&page=1",
+      "bytes": 15443,
+      "total": 808,
+      "length": 50,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=list&per=100&page=1",
+      "bytes": 30578,
+      "total": 808,
+      "length": 100,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=100&page=5&view=list",
+      "bytes": 30673,
+      "total": 808,
+      "length": 100,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=100&view=list&page=9",
+      "bytes": 2740,
+      "total": 808,
+      "length": 8,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=100&view=list&page=1",
+      "bytes": 30578,
+      "total": 808,
+      "length": 100,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=100&view=board&page=1",
+      "bytes": 182478,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 100,
+        "completed": 100,
+        "confirmed": 100,
+        "preparing": 100,
+        "exceptions": 100,
+        "out_for_delivery": 100
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=board&per=50&page=1",
+      "bytes": 91447,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 50,
+        "completed": 50,
+        "confirmed": 50,
+        "preparing": 50,
+        "exceptions": 50,
+        "out_for_delivery": 50
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=board&per=25&page=1",
+      "bytes": 45922,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 25,
+        "completed": 25,
+        "confirmed": 25,
+        "preparing": 25,
+        "exceptions": 25,
+        "out_for_delivery": 25
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=board&per=100&page=1",
+      "bytes": 182478,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 100,
+        "completed": 100,
+        "confirmed": 100,
+        "preparing": 100,
+        "exceptions": 100,
+        "out_for_delivery": 100
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=board&per=10&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=board&per=10&page=2&column=new",
+      "bytes": 3373,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=board&per=10&page=2&column=confirmed",
+      "bytes": 3357,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "confirmed": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=board&per=10&page=2&column=preparing",
+      "bytes": 3359,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "preparing": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=board&per=10&page=2&column=out_for_delivery",
+      "bytes": 3434,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=board&per=10&page=2&column=completed",
+      "bytes": 3358,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "completed": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&view=board&per=10&page=2&column=exceptions",
+      "bytes": 3388,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "exceptions": 10
+      }
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&q=NoSuchRecordAL2&page=1",
+      "bytes": 166,
+      "total": 0,
+      "length": 0,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=25&page=2&view=list",
+      "bytes": 7893,
+      "total": 808,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=25&view=list&page=3",
+      "bytes": 7873,
+      "total": 808,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&view=list&per=10&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "owner",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=2",
+      "bytes": 3343,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 7863,
+      "total": 808,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=25&view=board&page=1",
+      "bytes": 45922,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 25,
+        "completed": 25,
+        "confirmed": 25,
+        "preparing": 25,
+        "exceptions": 25,
+        "out_for_delivery": 25
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=25&view=list&page=1",
+      "bytes": 7863,
+      "total": 808,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&page=41&view=list",
+      "bytes": 3352,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=81",
+      "bytes": 2741,
+      "total": 808,
+      "length": 8,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 7863,
+      "total": 808,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=25&page=17&view=list",
+      "bytes": 7899,
+      "total": 808,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=25&view=list&page=33",
+      "bytes": 2741,
+      "total": 808,
+      "length": 8,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=25&view=list&page=1",
+      "bytes": 7863,
+      "total": 808,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=50&page=1",
+      "bytes": 15443,
+      "total": 808,
+      "length": 50,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=50&page=9&view=list",
+      "bytes": 15496,
+      "total": 808,
+      "length": 50,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=50&view=list&page=17",
+      "bytes": 2741,
+      "total": 808,
+      "length": 8,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=50&view=list&page=1",
+      "bytes": 15443,
+      "total": 808,
+      "length": 50,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=list&per=100&page=1",
+      "bytes": 30578,
+      "total": 808,
+      "length": 100,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=100&page=5&view=list",
+      "bytes": 30673,
+      "total": 808,
+      "length": 100,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=100&view=list&page=9",
+      "bytes": 2740,
+      "total": 808,
+      "length": 8,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=100&view=list&page=1",
+      "bytes": 30578,
+      "total": 808,
+      "length": 100,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=100&view=board&page=1",
+      "bytes": 182478,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 100,
+        "completed": 100,
+        "confirmed": 100,
+        "preparing": 100,
+        "exceptions": 100,
+        "out_for_delivery": 100
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=board&per=50&page=1",
+      "bytes": 91447,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 50,
+        "completed": 50,
+        "confirmed": 50,
+        "preparing": 50,
+        "exceptions": 50,
+        "out_for_delivery": 50
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=board&per=25&page=1",
+      "bytes": 45922,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 25,
+        "completed": 25,
+        "confirmed": 25,
+        "preparing": 25,
+        "exceptions": 25,
+        "out_for_delivery": 25
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=board&per=100&page=1",
+      "bytes": 182478,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 100,
+        "completed": 100,
+        "confirmed": 100,
+        "preparing": 100,
+        "exceptions": 100,
+        "out_for_delivery": 100
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=board&per=10&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=board&per=10&page=2&column=new",
+      "bytes": 3373,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=board&per=10&page=2&column=confirmed",
+      "bytes": 3357,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "confirmed": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=board&per=10&page=2&column=preparing",
+      "bytes": 3359,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "preparing": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=board&per=10&page=2&column=out_for_delivery",
+      "bytes": 3434,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "out_for_delivery": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=board&per=10&page=2&column=completed",
+      "bytes": 3358,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "completed": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&view=board&per=10&page=2&column=exceptions",
+      "bytes": 3388,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "exceptions": 10
+      }
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&q=NoSuchRecordAL2&page=1",
+      "bytes": 166,
+      "total": 0,
+      "length": 0,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=25&page=2&view=list",
+      "bytes": 7893,
+      "total": 808,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=25&view=list&page=3",
+      "bytes": 7873,
+      "total": 808,
+      "length": 25,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&view=list&per=10&page=1",
+      "bytes": 3333,
+      "total": 808,
+      "length": 10,
+      "lengths": {}
+    },
+    {
+      "role": "order_staff",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 18657,
+      "total": 808,
+      "length": 0,
+      "lengths": {
+        "new": 10,
+        "completed": 10,
+        "confirmed": 10,
+        "preparing": 10,
+        "exceptions": 10,
+        "out_for_delivery": 10
+      }
+    }
+  ],
+  "errors": [],
+  "owner": "sizes, first / middle / last, empty search, all column appends, Back, reload and saved size passed",
+  "order_staff": "sizes, first / middle / last, empty search, all column appends, Back, reload and saved size passed"
+}

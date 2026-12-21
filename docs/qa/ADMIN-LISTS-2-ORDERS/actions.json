@@ -1,0 +1,36 @@
+[
+  {
+    "role": "owner",
+    "newCount": 101,
+    "undo": true,
+    "advance": [
+      "JU-000003",
+      101,
+      100,
+      102
+    ],
+    "resolved": [
+      "JU-000808",
+      404,
+      403,
+      405
+    ]
+  },
+  {
+    "role": "order_staff",
+    "newCount": 101,
+    "undo": true,
+    "advance": [
+      "JU-000011",
+      100,
+      99,
+      103
+    ],
+    "resolved": [
+      "JU-000803",
+      403,
+      402,
+      406
+    ]
+  }
+]

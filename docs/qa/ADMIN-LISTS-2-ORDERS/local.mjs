@@ -25,9 +25,9 @@ export function sql(input) {
   return run("docker",["exec","-i",db,"psql","-XAtq","-v","ON_ERROR_STOP=1","-U","postgres","-d","postgres"],input);
 }
 export const anon = () => createClient(url, status.ANON_KEY, {auth:{persistSession:false,autoRefreshToken:false}});
-export async function login(role) {
+export async function login(role, suffix = "") {
   const admin = createClient(url, status.SERVICE_ROLE_KEY, {auth:{persistSession:false}});
-  const email = "al2o." + role + "@example.test";
+  const email = "al2o." + role + suffix + "@example.test";
   const password = randomUUID() + "aA9!";
   const users = await admin.auth.admin.listUsers();
   if (users.error) throw users.error;
