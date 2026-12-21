@@ -242,6 +242,63 @@
 .sameTimeItem svg { margin-top: 2px; color: var(--admin-secondary); }
 .day { font-size: 13px; line-height: 20px; color: var(--admin-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
+/* ----------------------------------------- Records and streaks (slice S11) */
+.records { gap: 20px; }
+.records h3 { font-size: 13px; font-weight: 700; line-height: 18px; color: var(--admin-ink); }
+
+.waiting { display: grid; gap: 16px; }
+.waitingText { display: flex; align-items: flex-start; gap: 10px; max-width: 72ch; font-size: 14px; line-height: 20px; color: var(--admin-secondary); }
+.waitingText svg { flex: none; color: var(--admin-muted); }
+.waitingText b { color: var(--admin-ink); }
+.waitingMeters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 32px; }
+.records .meter { grid-template-columns: 5.5rem minmax(0, 1fr); }
+
+/* On very wide screens the figures stay close to their measure names. */
+.recordTable, .streaks { max-width: 64rem; }
+/* Rows are separate grids with fixed tracks, so the three columns line up. */
+.recordHead, .record {
+  display: grid; column-gap: 24px;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 1.25fr) minmax(0, 1.25fr);
+}
+.recordHead { align-items: end; padding-bottom: 8px; font-size: 12px; font-weight: 700; line-height: 16px; color: var(--admin-muted); }
+.recordHead > * { min-width: 0; overflow-wrap: break-word; }
+.recordList { margin: 0; padding: 0; list-style: none; }
+.record { align-items: start; padding-block: 12px; border-top: 1px solid var(--admin-line); }
+.recordName { min-width: 0; font-size: 14px; font-weight: 600; line-height: 20px; color: var(--admin-ink); }
+.best { display: grid; justify-items: start; align-content: start; gap: 2px; min-width: 0; }
+/* The column heading names each cell on wide screens; a phone shows it in the cell. */
+.bestLabel { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.bestValue { font-size: 15px; font-weight: 700; line-height: 20px; color: var(--admin-ink); font-variant-numeric: tabular-nums; }
+.bestWhen { font-size: 12px; line-height: 16px; color: var(--admin-muted); font-variant-numeric: tabular-nums; }
+.none { font-size: 13px; line-height: 20px; color: var(--admin-muted); }
+.newRecord {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 1px 8px 1px 5px;
+  border: 1px solid var(--admin-good-line); border-radius: 999px; background: var(--admin-good-bg);
+  color: var(--admin-good); font-size: 12px; font-weight: 700; line-height: 16px; white-space: nowrap;
+}
+.newRecord svg { flex: none; }
+
+/* One column pinned to the card: the capped card grid would otherwise size it to
+   as many cards as fit in its 64rem cap, and overflow a phone. */
+.streakBlock { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 16px; border-top: 1px solid var(--admin-line); }
+.streaks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.streak {
+  display: grid; align-content: start; gap: 12px; min-width: 0; padding: 14px 16px;
+  border: 1px solid var(--admin-line); border-radius: var(--admin-radius); background: var(--admin-surface);
+}
+.streakName { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; font-weight: 600; line-height: 20px; color: var(--admin-ink); }
+.streakName svg { flex: none; color: var(--admin-blue); }
+.streakFigures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.streakFigures > div { display: grid; align-content: start; gap: 2px; min-width: 0; }
+.streakFigures dt { font-size: 12px; font-weight: 700; line-height: 16px; color: var(--admin-muted); }
+.streakFigures dd { display: grid; justify-items: start; gap: 2px; margin: 0; min-width: 0; }
+.streakFigures b { font-size: 16px; font-weight: 700; line-height: 22px; color: var(--admin-ink); font-variant-numeric: tabular-nums; }
+.streakFigures small { font-size: 12px; line-height: 16px; color: var(--admin-muted); font-variant-numeric: tabular-nums; }
+.streakFigures .newRecord { white-space: normal; }
+.streakHelp { font-size: 12px; line-height: 17px; color: var(--admin-secondary); }
+.paused { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 20px; color: var(--admin-secondary); }
+.paused svg { flex: none; margin-top: 2px; color: var(--admin-muted); }
+
 /* ------------------------------------------- Tablet and phone (plan W2) */
 @container overview (max-width: 1040px) {
   .moverGrid { grid-template-columns: minmax(0, 1fr); }
@@ -290,4 +347,15 @@
   .sameTimeItem .day:empty { display: none; }
   .sameTimeItem [data-text] { grid-area: text; }
   .part { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  /* Records: the measure on its own line, best week and best day labelled side by side. */
+  .waitingMeters { grid-template-columns: minmax(0, 1fr); }
+  .recordHead { display: none; }
+  .record { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "name name" "week day"; row-gap: 8px; column-gap: 16px; }
+  .recordName { grid-area: name; }
+  .record > .best:nth-child(2) { grid-area: week; }
+  .record > .best:nth-child(3) { grid-area: day; }
+  .bestLabel {
+    position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal;
+    font-size: 12px; font-weight: 500; line-height: 16px; color: var(--admin-muted);
+  }
 }

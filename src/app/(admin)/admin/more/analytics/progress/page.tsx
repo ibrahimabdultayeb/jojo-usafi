@@ -3,11 +3,13 @@ import { ProgressScorecard, ProgressUnavailable } from "@/components/admin/progr
 import { buildScorecard, PROGRESS_PATH } from "@/components/admin/progress/scorecard-model";
 import { buildChanges } from "@/components/admin/progress/changes-model";
 import { WhatChanged } from "@/components/admin/progress/WhatChanged";
+import { RecordsStreaks } from "@/components/admin/progress/RecordsStreaks";
+import { buildRecords, countedWeeks, recordSpan, RECORD_WEEKS, type Records } from "@/components/admin/progress/records-model";
 import { getWeekChanges } from "@/lib/admin/progress-changes";
 import { currentStaff } from "@/lib/admin/authorize";
 import { adminCopy, adminLocale } from "@/lib/admin/locale";
-import { can } from "@/lib/admin/permissions";
-import { getProgressWeeks } from "@/lib/admin/progress";
+import { can, type Role } from "@/lib/admin/permissions";
+import { getProgressDays, getProgressWeeks, type ProgressRow } from "@/lib/admin/progress";
 import { getDictionary } from "@/lib/i18n";
 
 export async function generateMetadata() {
@@ -18,6 +20,27 @@ export async function generateMetadata() {
 export const dynamic = "force-dynamic";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+
+/**
+ * Records and streaks (S11) cover every counted week and day so far: read only
+ * back to when counting began, reuse the scorecard's weeks when they reach far
+ * enough, and skip the daily read until some family has its 4 clean weeks.
+ * A failed read is "unavailable", never an empty "no records".
+ */
+async function loadRecords(rows: ProgressRow[], role: Role): Promise<Records | null> {
+  try {
+    const span = recordSpan(rows[0].settings);
+    const weeks = !span || span.weeks <= rows.length ? rows : await getProgressWeeks(span.weeks);
+    if (!weeks) return null;
+    const counted = countedWeeks(weeks);
+    const ready = counted.trading >= RECORD_WEEKS || counted.web >= RECORD_WEEKS;
+    const days = span && ready ? await getProgressDays(span.days) : [];
+    if (!days) return null;
+    return buildRecords({ weeks, days, role });
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Weekly scorecard (analytics plan F1, slice S3). Every staff role may read it;
@@ -45,10 +68,13 @@ export default async function ProgressPage({ searchParams }: Props) {
   // "What changed" (S10) for the selected week. Money parts only for roles that
   // may see money; Activity Log entries only for the roles that log serves.
   const week = rows.find(r => r.start === card.selected)!;
-  const data = await getWeekChanges(
-    { start: week.start, end: week.end, now: week.settings.now, tradingSince: week.settings.tradingSince },
-    { finance: card.finance, activity: can(staff.role, "products.view") },
-  );
+  const [data, records] = await Promise.all([
+    getWeekChanges(
+      { start: week.start, end: week.end, now: week.settings.now, tradingSince: week.settings.tradingSince },
+      { finance: card.finance, activity: can(staff.role, "products.view") },
+    ),
+    loadRecords(rows, staff.role),
+  ]);
   let changes = null;
   try {
     changes = data && buildChanges({ rows, start: card.selected, ...data, finance: card.finance });
@@ -57,5 +83,6 @@ export default async function ProgressPage({ searchParams }: Props) {
   }
   return <ProgressScorecard card={card} t={t} locale={locale} back={back}>
     <WhatChanged changes={changes} t={t} locale={locale} finance={card.finance} retry={`${PROGRESS_PATH}?week=${card.selected}`}/>
+    <RecordsStreaks records={records} t={t} locale={locale} retry={`${PROGRESS_PATH}?week=${card.selected}`}/>
   </ProgressScorecard>;
 }

@@ -62,3 +62,11 @@ it.each(["en","sw"] as const)("localises inclusive calendar labels in %s", local
   expect(text).toContain(locale==="sw" ? "Des" : "Dec");
   expect(text).not.toContain("2026-12");
 });
+
+it("names both months of a Kiswahili range across months (ICU drops the first)",()=>{
+  expect(formatPeriod("2026-09-28","2026-10-04","sw")).toBe("28 Sep – 4 Okt 2026");
+  expect(formatPeriod("2026-10-19","2026-11-08","sw")).toBe("19 Okt – 8 Nov 2026");
+  expect(formatPeriod("2026-12-28","2027-01-03","sw")).toBe("28 Des 2026 – 3 Jan 2027");
+  expect(formatPeriod("2026-12-14","2026-12-20","sw")).toMatch(/^14\s–\s20 Des 2026$/u);
+  expect(formatPeriod("2026-10-19","2026-11-08","en")).toMatch(/^19 Oct\s–\s8 Nov 2026$/u);
+});

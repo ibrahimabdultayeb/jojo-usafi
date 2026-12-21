@@ -12,13 +12,15 @@ import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// S10 shots and results go to their own folder; S3's stay where they were.
+// S10 and S11 shots and results go to their own folders; S3's stay where they were.
 const [setArg = "early"] = process.argv.slice(2);
-const here = setArg.startsWith("s10")
-  ? join(dirname(fileURLToPath(import.meta.url)), "..", "ANALYTICS-S10")
+const slice = setArg.match(/^s(10|11)/)?.[1];
+const here = slice
+  ? join(dirname(fileURLToPath(import.meta.url)), "..", `ANALYTICS-S${slice}`)
   : dirname(fileURLToPath(import.meta.url));
 mkdirSync(here, { recursive: true });
-const work = join(here, "..", "..", "..", "tmp", "analytics-s3");
+// S11 signs in afresh rather than reuse earlier slices' saved sessions.
+const work = join(here, "..", "..", "..", "tmp", slice === "11" ? "analytics-s11" : "analytics-s3");
 mkdirSync(work, { recursive: true });
 const base = "http://127.0.0.1:3017";
 const PATH = "/admin/more/analytics/progress";
@@ -64,7 +66,10 @@ async function shot({ who, lang, width, week = "", open = [], all = false, name 
   page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", e => errors.push(String(e)));
   // ?lang= sets the admin language cookie for this and later requests.
-  await page.goto(`${base}${PATH}?lang=${lang}${week ? "&week=" + week : ""}`, { waitUntil: "networkidle", timeout: 60000 });
+  const started = Date.now();
+  const response = await page.goto(`${base}${PATH}?lang=${lang}${week ? "&week=" + week : ""}`, { waitUntil: "networkidle", timeout: 60000 });
+  const loadMs = Date.now() - started;
+  if (!response?.ok()) errors.push(`HTTP ${response?.status()}`);
   if (all) await page.locator("details > summary", { hasText: lang === "sw" ? "Onyesha vipimo vyote" : "Show all" }).first().click();
   for (const label of open) await page.locator("summary", { hasText: label }).first().click();
   // Show the whole page at once and let row entrances finish, so no row is
@@ -103,6 +108,22 @@ async function shot({ who, lang, width, week = "", open = [], all = false, name 
         return issues;
       }),
       changes: document.querySelector("#progress-changes")?.closest("section")?.innerText ?? null,
+      // S11: the records section's text, and whether its columns line up. Rows are
+      // separate grids, so each column's left edge must match the heading's and
+      // every other row's (±0.5px) wherever the cells share a line.
+      records: document.querySelector("#progress-records")?.closest("section")?.innerText ?? null,
+      columnIssues: (() => {
+        const section = document.querySelector("#progress-records")?.closest("section");
+        if (!section) return [];
+        const rows = [...section.querySelectorAll("[data-align]")].filter(r => r.children.length === 3 && !r.querySelector(":scope > svg"));
+        const visible = rows.filter(r => r.getBoundingClientRect().height > 0);
+        const issues = [];
+        for (const col of [1, 2]) {
+          const lefts = visible.map(r => r.children[col].getBoundingClientRect().left);
+          if (lefts.length && Math.max(...lefts) - Math.min(...lefts) > 0.5) issues.push(`column ${col + 1} drifts ${(Math.max(...lefts) - Math.min(...lefts)).toFixed(1)}px`);
+        }
+        return issues;
+      })(),
       // Rows where the verdict badge runs into the measure name on the same line.
       badgeOverlaps: [...document.querySelectorAll("summary")].filter(s => {
         const badge = s.querySelector(":scope > span:first-child > span"), name = s.children[1];
@@ -115,10 +136,14 @@ async function shot({ who, lang, width, week = "", open = [], all = false, name 
       money: /TZS|Product sales|Revenue|Gross profit|Average order|Mauzo|Mapato|Faida/.test(document.querySelector("main")?.innerText ?? ""),
     };
   });
+  // A streak of nothing reads as words ("None right now"), never "0 weeks" / "wiki 0".
+  facts.zeroStreak = /\b0 (weeks?|days?)\b|\b(wiki|siku) 0\b/i.test(facts.records ?? "");
+  facts.recordsMoney = /TZS|Product sales|Mauzo ya bidhaa/.test(facts.records ?? "");
   await page.screenshot({ path: join(here, id + ".jpg"), fullPage: true, type: "jpeg", quality: 82 });
-  results.push({ id, url: page.url().replace(base, ""), errors, ...facts });
+  results.push({ id, url: page.url().replace(base, ""), loadMs, errors, ...facts });
   console.log(id, facts.overflowX ? "OVERFLOW" : "ok", facts.money ? "money" : "no-money",
-    `align:${facts.alignIssues.length}`, `badges:${facts.badgeOverlaps}`, errors.length ? errors : "");
+    `align:${facts.alignIssues.length}`, `columns:${facts.columnIssues.length}`, `badges:${facts.badgeOverlaps}`,
+    facts.recordsMoney ? "records-money" : "", facts.zeroStreak ? "ZERO-STREAK" : "", errors.length ? errors : "");
   await context.close();
 }
 
@@ -136,8 +161,8 @@ for (const who of ["owner", "staff"]) {
     for (const width of [390, 1440, 2560]) await shot({ who, lang, width });
   }
 }
-// "s10…": the What changed slice. The full grid above is all it needs.
-if (set.startsWith("s10")) {
+// "s10…" / "s11…": What changed, Records and streaks. The full grid above is all they need.
+if (slice) {
   await browser.close();
   save();
   process.exit(0);

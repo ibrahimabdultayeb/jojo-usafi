@@ -76,7 +76,15 @@ export function itemCount(count: number, locale: Locale = "en"): string {
 
 /** Inclusive shop calendar dates. UTC prevents a host timezone from shifting the date strings. */
 export function formatPeriod(start: string, end: string, locale: "en" | "sw") {
-  return new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB", {
+  const format = new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB", {
     day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
-  }).formatRange(new Date(start), new Date(end));
+  });
+  const from = new Date(start), to = new Date(end);
+  // ICU's Kiswahili range drops the first month across months in one year
+  // ("28 – 4 Okt 2026" for 28 Sep – 4 Oct). Name both months, with ICU's separator.
+  if (locale === "sw" && from.getUTCFullYear() === to.getUTCFullYear() && from.getUTCMonth() !== to.getUTCMonth()) {
+    const dayMonth = new Intl.DateTimeFormat("sw-TZ", { day: "numeric", month: "short", timeZone: "UTC" });
+    return `${dayMonth.format(from)} – ${format.format(to)}`;
+  }
+  return format.formatRange(from, to);
 }
