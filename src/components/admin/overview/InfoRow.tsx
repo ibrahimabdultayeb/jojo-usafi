@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Suspense } from "react";
 import { getDictionary, fill, type Locale } from "@/lib/i18n";
 import { CURRENCY_LABEL } from "@/lib/admin/format";
 import { coverage, type Traffic } from "@/lib/admin/journey";
@@ -49,7 +48,7 @@ export function InfoRow({ summary, finance, ...p }: Props & { finance: boolean; 
     {finance && box(c.sales, current?.product_sales, journey.completionBasis, "completed")}
     {finance && box(t.fees, current?.delivery_fees, c.fees, "paid")}
     <div><h3>{c.tracking}</h3>
-      <Suspense fallback={<span className={styles.pending}/>}><Tracking {...p}/></Suspense>
+      <Tracking {...p}/>
     </div>
   </div>;
 }

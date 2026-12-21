@@ -11,7 +11,7 @@ import Link from "@/components/ui/LoadingLink";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { Appear } from "@/components/admin/motion/Appear";
 import { useAdminToast } from "@/components/admin/motion/Toast";
-import { Button, EmptyState } from "@/components/admin/ui";
+import { Button, EmptyState, Sheet, useSheetPresence } from "@/components/admin/ui";
 import { Segment } from "@/components/admin/kit/Segment";
 import { PageHeader } from "@/components/admin/kit/PageHeader";
 import { AdminRoleContext } from "@/components/admin/AdminShell";
@@ -235,6 +235,20 @@ function Toolbar({ list, statuses }: {
   const sortIndex = list.sorts.findIndex(s => s.value === list.sort);
   const activeFilters = list.selected.category.length + list.selected.brand.length + (sortIndex > 0 ? 1 : 0);
   const anything = !!list.q || status.length > 0 || activeFilters > 0;
+  const inSheet = useSheetPresence(open);
+
+  const fields = <>
+    {select("category", copy.adminProduct.category)}
+    {select("brand", t.brand)}
+    <span className={`${styles.control} ${styles.select}`}>
+      <label htmlFor={id + "sort"}>{t.sort}</label>
+      <select id={id + "sort"} value={list.sort}
+        onChange={event => list.change({ sort: event.target.value === list.sorts[0].value ? "" : event.target.value })}>
+        {list.sorts.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
+      </select>
+      <AdminIcon name="chevronDown" size={16} />
+    </span>
+  </>;
 
   return <div className={styles.toolbar} data-admin-toolbar="">
     <div className={styles.bar}>
@@ -249,24 +263,15 @@ function Toolbar({ list, statuses }: {
       </label>
 
       <button type="button" className={`${styles.filtersButton} ${styles.phoneOnly}`} aria-expanded={open}
-        aria-controls={id + "filters"} onClick={() => setOpen(!open)}>
-        <AdminIcon name="filter" size={16} />{t.filters}{activeFilters > 0 && <span className={styles.count}>{activeFilters}</span>}
+        aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        <AdminIcon name="filter" size={16} />{t.filters}<span className={styles.count} style={{ visibility: activeFilters ? "visible" : "hidden" }}>{activeFilters}</span>
       </button>
 
-      <div className={styles.filters} id={id + "filters"} data-open={open}>
-        {select("category", copy.adminProduct.category)}
-        {select("brand", t.brand)}
-        <span className={`${styles.control} ${styles.select}`}>
-          <label htmlFor={id + "sort"}>{t.sort}</label>
-          <select id={id + "sort"} value={list.sort}
-            onChange={event => list.change({ sort: event.target.value === list.sorts[0].value ? "" : event.target.value })}>
-            {list.sorts.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
-          </select>
-          <AdminIcon name="chevronDown" size={16} />
-        </span>
-      </div>
-      {anything && <button type="button" className={styles.clear}
-        onClick={() => { list.clear(); input.current?.focus(); }}>{t.clear}</button>}
+      {inSheet ? <Sheet open={open} title={t.filters} onClose={() => setOpen(false)}>
+        <div className={styles.sheetFilters + " admin-kit"}>{fields}</div>
+      </Sheet> : <div className={styles.filters}>{fields}</div>}
+      <button type="button" className={styles.clear} style={{ visibility: anything ? "visible" : "hidden" }}
+        onClick={() => { list.clear(); input.current?.focus(); }}>{t.clear}</button>
     </div>
 
     <Segment label={t.status} items={statuses} value={status.length > 1 ? "__several" : status[0] ?? ""}

@@ -120,7 +120,7 @@
 .chip strong small { font: 650 14px/1 var(--font-inter),sans-serif; color: var(--admin-muted); letter-spacing: normal; }
 .chip[data-queue=collect] strong { color: var(--admin-blue); font-size: clamp(16px, 2cqi, 32px); flex-wrap: wrap; }
 .chip strong { align-self: baseline; }
-.context { color: var(--admin-muted); font-size: 13px; align-self: end; padding-top: 9px; }
+.context { min-height: calc(2lh + 9px); color: var(--admin-muted); font-size: 13px; align-self: end; padding-top: 9px; }
 .chip[data-tone=warn] { --tone: var(--admin-warn); border-color: var(--admin-warn-line); }
 .chip[data-tone=bad] { --tone: var(--admin-bad); border-color: var(--admin-bad-line); }
 .chip:is([data-tone=warn],[data-tone=bad]) {
@@ -142,6 +142,7 @@
   .chip strong small { font-size: 11px; }
   .context { font-size: 12px; padding-top: 6px; }
   .heading p { order: 3; flex-basis: 100%; }
+  .heading:has(> h2[id="dashboard-performance"]) p { min-height: 2lh; }
 }
 .grid {
   display: grid;

@@ -1,8 +1,7 @@
 "use client";
 
 // Adapted from React Bits Animated List by David Haz. See THIRD_PARTY_NOTICES.md.
-// Staff rows pop into view with the source spring. Storefront lists keep their
-// existing slide or stationary fade. Both render native content before hydration.
+// Staff lists fade new rows in place. Storefront lists keep their own entrance.
 import { AnimatePresence, motion, useReducedMotion, useIsPresent } from "motion/react";
 import { ADMIN_DURATION_MS, ADMIN_EASE, seconds } from "@/components/admin/motion/tokens";
 import { Children, type Key, createElement, isValidElement, useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
@@ -43,7 +42,7 @@ function Reveal({ children, as = "div", className = "", resetKey = "", label, na
   }, [fade, count]);
   useLayoutEffect(() => {
     const element = root.current;
-    if (element?.closest(".admin-root")) return observeRows(element, SPRING, fade);
+    if (element?.closest(".admin-root")) return observeRows(element, fade);
   }, [as, fade, resetKey]);
   const { reduced } = useShowroomMotion();
   const signature = Children.toArray(children).map((child, index) => isValidElement(child) ? child.key ?? index : index).join("|");
@@ -98,7 +97,7 @@ function Rows<T>({ as = "ul", items, getKey, children, setKey = "default", exit,
   const Group = as === "ul" ? motion.ul : motion.tbody;
   const root = useRef<HTMLUListElement & HTMLTableSectionElement>(null);
   useLayoutEffect(() => {
-    if (root.current) return observeRows(root.current, SPRING, fade);
+    if (root.current) return observeRows(root.current, fade);
   }, [as, setKey, fade]);
   const layout = !!reorder && shouldAnimateLayout(items.length, reduced);
   const rows = items.map((item, i) => (

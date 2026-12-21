@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import Link from "@/components/ui/LoadingLink";
 import { adminHref } from "@/lib/admin/dashboard-range";
 import { PROGRESS_PATH } from "../progress/scorecard-model";
@@ -50,8 +49,6 @@ async function Results({ weeks, locale, retry }: Props) {
 
 export function WeekCard(props: Props) {
   return <section className={styles.panel} aria-labelledby="overview-week">
-    <Suspense fallback={<div className={styles.pending} aria-busy="true"/>}>
-      <Results {...props}/>
-    </Suspense>
+    <Results {...props}/>
   </section>;
 }

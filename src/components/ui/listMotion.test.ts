@@ -1,8 +1,9 @@
 import { expect, it } from "vitest";
 import { nextRow, rowEntrance } from "./listMotion";
 
-it("starts each visible batch at 70% and caps the row delay on long pages", () => {
-  expect(rowEntrance(0, false)).toMatchObject({ delay: 0, from: { opacity: 0, scale: "0.7" } });
+it("fades new staff rows in place and caps the row delay on long pages", () => {
+  expect(rowEntrance(0, false).from).toEqual({ opacity: 0 });
+  expect(rowEntrance(0, false).delay).toBe(0);
   expect(rowEntrance(1, false).delay).toBeGreaterThan(0);
   expect(rowEntrance(24, false).delay).toBe(120);
   expect(rowEntrance(250, false).delay).toBe(120);

@@ -82,19 +82,21 @@ export function ShareLink({ origin, locale, copy, labels, categories, products }
         onChange={value => { if (isCampaign(value)) setCampaign(value); }}
         options={CAMPAIGNS.map(value => ({ value, label: labels[value] }))}/>
     </label>
-    <label className={css.field}><span>{copy.page}</span>
-      <GlideSelect className={css.select} animateOptions ariaLabel={copy.page} name="share-page" value={kind}
-        onChange={value => { if (value === "shop" || value === "category" || value === "product") setKind(value); }}
-        options={pages}/>
-    </label>
-    {kind === "category" && <label className={css.field}><span>{copy.category}</span>
-      <GlideSelect className={css.select} animateOptions ariaLabel={copy.category} name="share-category" value={category}
-        onChange={setCategory} options={choose(categories)}/>
-    </label>}
-    {kind === "product" && <label className={css.field}><span>{copy.product}</span>
-      <GlideSelect className={css.select} animateOptions ariaLabel={copy.product} name="share-product" value={product}
-        onChange={setProduct} options={choose(products)}/>
-    </label>}
+    <div className={css.destination} data-options={pages.length > 1}>
+      <label className={css.field}><span>{copy.page}</span>
+        <GlideSelect className={css.select} animateOptions ariaLabel={copy.page} name="share-page" value={kind}
+          onChange={value => { if (value === "shop" || value === "category" || value === "product") setKind(value); }}
+          options={pages}/>
+      </label>
+      {kind === "category" && <label className={css.field}><span>{copy.category}</span>
+        <GlideSelect className={css.select} animateOptions ariaLabel={copy.category} name="share-category" value={category}
+          onChange={setCategory} options={choose(categories)}/>
+      </label>}
+      {kind === "product" && <label className={css.field}><span>{copy.product}</span>
+        <GlideSelect className={css.select} animateOptions ariaLabel={copy.product} name="share-product" value={product}
+          onChange={setProduct} options={choose(products)}/>
+      </label>}
+    </div>
     <div className={css.field}>
       {/* The switch carries the same name for screen readers. */}
       <span aria-hidden="true">{copy.language}</span>
@@ -111,7 +113,10 @@ export function ShareLink({ origin, locale, copy, labels, categories, products }
     </div>
     <div className={css.copy}>
       <Button variant="primary" icon={done ? "check" : "copy"} onClick={copyLink} disabled={!link}>
-        {done ? copy.copied : copy.copy}
+        <span className={css.copyLabel}>
+          <span aria-hidden={done}>{copy.copy}</span>
+          <span aria-hidden={!done}>{copy.copied}</span>
+        </span>
       </Button>
       <p id={ids + "status"} role="status" data-failed={refused || undefined}>
         {refused ? copy.failed : <span className="sr-only">{done ? copy.copied : ""}</span>}

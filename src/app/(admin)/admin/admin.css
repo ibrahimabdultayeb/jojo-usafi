@@ -375,7 +375,7 @@
 .admin-branch-item[aria-current=page] { background:var(--admin-raised); color:var(--admin-ink); font-weight:700; box-shadow:inset 2px 0 var(--admin-blue); }
 
 .admin-page { display:flex; flex-direction:column; flex:1; min-width:0; }
-.admin-page.admin-appear { --appear-offset:translateY(var(--admin-shift)); }
+.admin-page.admin-appear { --appear-offset:none; }
 .admin-page > * { flex-shrink:0; }
 .admin-empty-fill { flex:1; min-height:340px; }
 .admin-page-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:20px; }
@@ -870,7 +870,7 @@ html:has(body.admin-root) { --admin-canvas:#F3F6FA; --admin-scrollbar:#8392AA; c
   animation:admin-overlay-out var(--admin-dur-exit) var(--admin-ease-in) both;
 }
 .admin-route-out *, .admin-fallback-out * { animation:none !important; transition-property:none !important; }
-.admin-route-content > [lang]:has(h1) { animation:admin-enter var(--admin-dur-base) var(--admin-ease-out); }
+.admin-route-content > [lang]:has(h1) { animation:admin-fade var(--admin-dur-base) var(--admin-ease-out); }
 .admin-route-content h1[tabindex="-1"]:focus { outline:none; box-shadow:none; }
 .admin-recovery.admin-appear {
   display:flex;

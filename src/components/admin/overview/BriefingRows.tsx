@@ -14,19 +14,29 @@ const glyph = {
 export function BriefingRows({ lines, more, less }: { lines: BriefingLine[]; more: string; less: string }) {
   const id = useId();
   const [open, setOpen] = useState(false);
+  function line({ topic, href, text }: BriefingLine) {
+    return <li key={topic}>
+      <Link href={href} prefetch={false} className={styles.row}>
+        <AdminIcon name={glyph[topic]}/>
+        <span>{text}</span>
+        <AdminIcon name="arrowRight" size={16}/>
+      </Link>
+    </li>;
+  }
   return <>
-    <ul id={id} className={styles.list} data-expanded={open}>
-      {lines.map(({ topic, href, text }) => <li key={topic}>
-        <Link href={href} prefetch={false} className={styles.row}>
-          <AdminIcon name={glyph[topic]}/>
-          <span>{text}</span>
-          <AdminIcon name="arrowRight" size={16}/>
-        </Link>
-      </li>)}
-    </ul>
-    {lines.length > 3 && <button type="button" className={styles.toggle} aria-expanded={open}
-      aria-controls={id} onClick={() => setOpen(!open)}>
-      {open ? less : more}<AdminIcon name={open ? "chevronUp" : "chevronDown"} size={16}/>
-    </button>}
+    <ul className={styles.list}>{lines.slice(0, 3).map(line)}</ul>
+    {lines.length > 3 && <>
+      <button type="button" className={styles.toggle} aria-expanded={open}
+        aria-controls={id} onClick={() => setOpen(!open)}>
+        <span>
+          <span aria-hidden={open}>{more}</span>
+          <span aria-hidden={!open}>{less}</span>
+        </span>
+        <AdminIcon name={open ? "chevronUp" : "chevronDown"} size={16}/>
+      </button>
+      <div id={id} className={styles.extra} data-expanded={open}>
+        <ul>{lines.slice(3).map(line)}</ul>
+      </div>
+    </>}
   </>;
 }
