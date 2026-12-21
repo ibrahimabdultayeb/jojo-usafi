@@ -1,6 +1,6 @@
 # S0c Tagged-link capture
 
-**Built and checked locally. Every gate passed.** I merged `setup/granular-workspace-2026-12-09` first. Slice S0c is commits `b3f1f966` to `4cbd3810`. The migration was tested only on a disposable local database. Production was not touched, and nothing was pushed or deployed. **The live database needs the migration applied by the Lead** (below).
+**Built and checked locally. Every gate passed.** I merged `setup/granular-workspace-2026-12-09` first. Slice S0c is commits `f0198294` to `5e8f482f`. The first is Granular's automatic checkpoint of the early tracker and route edits. The migration was tested only on a disposable local database. Production was not touched, and nothing was pushed or deployed. **The live database needs the migration applied by the Lead** (below).
 
 ## What the shop gets
 
@@ -73,7 +73,7 @@ The ready-made [rollback.sql](rollback.sql) puts back the exact previous version
    revoke all on jojo_private.web_campaign_archive from public, anon, authenticated, service_role;
    ```
 2. **Apply the rollback as a new migration.** Copy `rollback.sql` into `supabase/migrations` with a timestamp later than every other migration, and have the database owner apply it. It runs in one transaction and reloads the API's schema.
-3. **Restore the app to match.** Revert the S0c commits (`b3f1f966` to `4cbd3810`, except the documents). Then regenerate the types from the restored local database. The S0c app keeps working on the old database in the meantime, as described above.
+3. **Restore the app to match.** Revert the S0c commits (`f0198294` to `4cbd3810`, except the documents). Then regenerate the types from the restored local database. The S0c app keeps working on the old database in the meantime, as described above.
 
 **Rehearsed locally.**
 
