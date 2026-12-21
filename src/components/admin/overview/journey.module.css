@@ -159,6 +159,12 @@
 .how { font-size: 13px; line-height: 1.5; color: var(--admin-muted); }
 .how summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--admin-blue); font-weight: 500; cursor: pointer; }
 .how ul { display: flex; flex-direction: column; gap: 6px; max-width: 92ch; margin: 0; padding-left: 18px; list-style: disc; }
+/* JOURNEY-CALM: every card opens with one short line in its own text colour, and every card's
+   rules sit in the same "How this is counted" fold at its foot, starting on the heading's edge. */
+.lead { margin: 0; max-width: 72ch; line-height: 1.5; text-wrap: pretty; }
+.how summary { text-underline-offset: 3px; }
+.how summary:hover { text-decoration: underline; }
+.how[open] ul { padding-bottom: 6px; }
 @container overview (max-width: 740px) {
   .oppHead { display: none; }
   /* A card per product: name and flags across the top, then the figures three to a row. */

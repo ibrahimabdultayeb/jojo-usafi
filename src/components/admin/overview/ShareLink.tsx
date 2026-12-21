@@ -75,7 +75,7 @@ export function ShareLink({ origin, locale, copy, labels, categories, products }
     ...(products.length ? [{ value: "product", label: copy.pageProduct }] : [])];
 
   return <div className={css.share}>
-    <p>{copy.intro}</p>
+    <p className={css.lead} data-lead>{copy.intro}</p>
     <label className={css.field}><span>{copy.place}</span>
       {/* A name renders GlideSelect's native mirror, so these match the filter controls above. */}
       <GlideSelect className={css.select} animateOptions ariaLabel={copy.place} name="share-place" value={campaign}
