@@ -6,7 +6,7 @@ All seven remaining dropdowns now use Glide Select. The only native select left 
 
 ## What changed
 
-- Matched [React Bits Glide Select](https://reactbits.dev/micro/glide-select) for corner placement, the 180 ms opening, 120 ms closing, 220 ms highlight and three sizes. The checked row rests at 60% highlight. Jojo colours, icons, scrolling, viewport placement, validation and keyboard support remain. Scrollbar rules are unchanged.
+- Matched [React Bits Glide Select](https://reactbits.dev/micro/glide-select) for corner placement, the 180 ms opening, 120 ms closing, 220 ms highlight and three sizes. The checked row rests at 60% highlight. Jojo colours, icons, scrolling, viewport placement, validation and keyboard support remain. After merge f9f52adc, [Products sort in Chromium at 1440 × 388](scrollbar-1440.png) used the shared 8 px scrollbar with a rounded thumb (999 px radius) and scrolled through all 33 px of overflow.
 - Replaced the issue type, goal measure and start date, Products filters and sort, Orders filters and sort, and the shared page size picker. On phones the four Orders shortcuts now occupy two rows. The original multi-select filter panel remains available.
 - Fixed a cut-off Kiswahili sort label and a tap that moved focus away from disabled choices. Updated the React Bits credit. The downloaded source stayed in ignored `tmp/`.
 
