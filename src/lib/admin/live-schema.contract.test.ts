@@ -53,6 +53,14 @@ for (const name of ["jojo_progress_weeks", "jojo_progress_days"]) {
     authenticated_can_run: progressSql.includes("grant execute on function public." + name + "(integer) to authenticated;"),
   });
 }
+// S8 uses an authenticated, role-checked RPC. Keep the hosted snapshot historical.
+const rhythmSql = fs.readFileSync("supabase/migrations/20261222100000_customer_rhythm.sql", "utf8");
+snapshot.functions.push({
+  name: "jojo_customer_rhythm",
+  args: rhythmSql.split("create function public.jojo_customer_rhythm(")[1].split(")")[0],
+  authenticated_can_run: rhythmSql.includes("grant execute on function public.jojo_customer_rhythm() to authenticated;"),
+  service_can_run: rhythmSql.includes("grant execute on function public.jojo_customer_rhythm() to service_role;"),
+});
 // S5 and S7 postdate the historical schema snapshot. Verify both from their migrations.
 const alertsSql = fs.readFileSync("supabase/migrations/20261222090000_overview_alerts.sql", "utf8");
 snapshot.functions.push({
@@ -61,6 +69,7 @@ snapshot.functions.push({
   authenticated_can_run: alertsSql.includes("grant execute on function public.jojo_alerts() to authenticated;"),
   service_can_run: false,
 });
+// S7. Derive both signatures and grants without changing the hosted evidence.
 const forecastSql = fs.readFileSync("supabase/migrations/20261221190000_stock_forecast.sql", "utf8");
 for (const name of ["jojo_stock_forecast", "jojo_set_stock_forecast"]) {
   const args = forecastSql.split("create function public." + name + "(")[1].split(")")[0];

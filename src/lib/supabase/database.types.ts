@@ -2427,6 +2427,7 @@ export type Database = {
         Returns: Json
       }
       jojo_customer_id: { Args: never; Returns: string }
+      jojo_customer_rhythm: { Args: never; Returns: Json }
       jojo_dashboard_best_sellers: {
         Args: { p_by?: string; p_from: string; p_limit?: number; p_to: string }
         Returns: Json[]

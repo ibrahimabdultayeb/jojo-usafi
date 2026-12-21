@@ -153,7 +153,7 @@ export function AdminToolbar({ list, label, segmentedSort }: { list: AdminList; 
     </fieldset>
   </>;
 
-  return <div className={styles.root} data-admin-toolbar="">
+  return <div className={segmentedSort ? styles.root + " " + styles.segmented : styles.root} data-admin-toolbar="">
     <div className={styles.bar}>
       <label className={styles.search}>
         <AdminIcon name="search" />

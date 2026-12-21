@@ -160,18 +160,31 @@
 .keyDot { background: var(--admin-blue); }
 .keyOpen { background: var(--admin-surface); box-shadow: inset 0 0 0 1.5px var(--admin-blue); }
 
+/* Only the detail body changes height. The summary remains the scroll anchor. */
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.row, .more)::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition: block-size var(--admin-dur-slow) var(--admin-ease-inout),
+        content-visibility var(--admin-dur-slow) allow-discrete;
+    }
+    :is(.row, .more)[open]::details-content { block-size: auto; }
+  }
+}
 .more { border-top: 1px solid var(--admin-line); }
 .moreToggle {
-  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 20px;
+  display: grid; grid-template-columns: auto 16px; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 20px;
   font-weight: 700; line-height: 20px; color: var(--admin-blue); cursor: pointer; list-style: none;
 }
 .moreToggle::-webkit-details-marker { display: none; }
 .moreToggle:hover { background: var(--admin-hover); }
 .moreToggle:focus-visible { outline: 2px solid var(--admin-focus); outline-offset: -2px; }
 .moreToggle svg { transition: transform var(--admin-dur-base) var(--admin-ease-out); }
-.whenOpen { display: none; }
-.more[open] > .moreToggle .whenOpen { display: inline; }
-.more[open] > .moreToggle .whenClosed { display: none; }
+.whenClosed, .whenOpen { grid-area: 1 / 1; text-align: center; }
+.whenOpen, .more[open] > .moreToggle .whenClosed { visibility: hidden; }
+.more[open] > .moreToggle .whenOpen { visibility: visible; }
 .more[open] > .moreToggle svg { transform: rotate(180deg); }
 .group h3 {
   padding: 12px 20px; border-top: 1px solid var(--admin-line); background: var(--admin-raised);
@@ -252,7 +265,12 @@
   .group h3 { padding-inline: 16px; }
   .moreToggle { padding-inline: 16px; }
 }
+/* Reserve the line count of the longer weekly explanations. */
+@container overview (min-width: 1041px) and (max-width: 1280px) {
+  .summary:lang(sw) .cWhy { min-height: 4lh; }
+}
 @container overview (max-width: 640px) {
+  .summary:lang(sw) .cWhy { min-height: 3lh; }
   .weekNav { width: 100%; justify-content: space-between; }
   .weekLabel { min-width: 0; flex: 1; }
   .strip { gap: 8px; }

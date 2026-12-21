@@ -23,7 +23,7 @@ import { overviewHref, type OverviewRange } from "@/lib/admin/dashboard-range";
 import type { DashboardDay, DashboardSummary } from "@/lib/admin/dashboard";
 import { getDashboardSales, getDashboardDeliveries, getDemoOrderCount } from "@/lib/admin/dashboard";
 import { fill, getDictionary, type Locale } from "@/lib/i18n";
-import { ActionCard, BandsSkeleton, InsightSkeleton, Retry } from "./overview/DashboardCard";
+import { ActionCard, BandsSkeleton, InsightSkeleton, QueueSkeleton, Retry } from "./overview/DashboardCard";
 import { SalesCards, WebsiteCards, type Trends } from "./overview/KpiCard";
 import { DashboardMotion } from "./overview/DashboardMotion";
 import { OrderPipeline, Trend } from "./overview/Insights";
@@ -115,9 +115,7 @@ async function LiveBands({ role, locale, range, summary: request, trends, traffi
       </div>
       <div className={glance.cards}>
         <SalesCards {...{summary, finance, trends, range, locale, role, sales, retry}} today={shopDate(now)}/>
-        {finance && <Suspense fallback={<><div className={styles.placeholder}/><div className={styles.placeholder}/></>}>
-          <WebsiteCards {...{traffic, range, locale, retry}}/>
-        </Suspense>}
+        {finance && <WebsiteCards {...{traffic, range, locale, retry}}/>}
       </div>
       <InfoRow {...{ summary, finance, traffic, range, locale, retry }}/>
       {empty && <p className={styles.note}>
@@ -153,25 +151,24 @@ export function AdminOverview({ staffId, name, now, slots, ...data }: OverviewDa
           <h1>{adminTitle(greeting)}{name.trim() && ", " + adminTitle(name.trim().split(/\s+/)[0])}</h1>
         </div>
       </header>
-      <MorningBriefing {...{ locale, role, now, weeks, queue, stock }} summary={data.summary} retry={period}/>
-      <Suspense fallback={<div className={glance.band} aria-busy="true"><div className={styles.placeholder}/></div>}>
+      {/* Start the reads together, but never paint a later row under a temporary height. */}
+      <Suspense fallback={<QueueSkeleton rows={3}/>}>
+        <MorningBriefing {...{ locale, role, now, weeks, queue, stock }} summary={data.summary} retry={period}/>
         <PageRange {...data} today={shopDate(now)}/>
+        {can(role, "analytics.view") && <DemoNotice role={role} locale={locale} range={range}/>}
+        <ChartDay period={range.start + "/" + range.end}><DashboardMotion period={period}>
+          <Suspense fallback={<BandsSkeleton finance={can(role, "analytics.view")}/>}>
+            <LiveBands {...data} weeks={weeks} queue={queue} sales={sales} now={now}/>
+            <DashboardBands {...operationBands(role, range, locale, now, queue, sales, stock)} {...slots}
+              trend={<Suspense fallback={<InsightSkeleton/>}>
+                <Trend today={shopDate(now)} role={role} range={range} locale={locale} days={data.trends.days} previous={data.trends.previous}/>
+              </Suspense>}
+              pipeline={<Suspense fallback={<InsightSkeleton pipeline/>}>
+                <OrderPipeline summary={data.summary} range={range} locale={locale}/>
+              </Suspense>}/>
+          </Suspense>
+        </DashboardMotion></ChartDay>
       </Suspense>
-      {can(role, "analytics.view") && <Suspense fallback={null}>
-        <DemoNotice role={role} locale={locale} range={range}/>
-      </Suspense>}
-      <ChartDay period={range.start + "/" + range.end}><DashboardMotion period={period}>
-        <Suspense fallback={<BandsSkeleton finance={can(role, "analytics.view")}/>}>
-          <LiveBands {...data} weeks={weeks} queue={queue} sales={sales} now={now}/>
-        </Suspense>
-        <DashboardBands {...operationBands(role, range, locale, now, queue, sales, stock)} {...slots}
-          trend={<Suspense fallback={<InsightSkeleton/>}>
-            <Trend today={shopDate(now)} role={role} range={range} locale={locale} days={data.trends.days} previous={data.trends.previous}/>
-          </Suspense>}
-          pipeline={<Suspense fallback={<InsightSkeleton pipeline/>}>
-            <OrderPipeline summary={data.summary} range={range} locale={locale}/>
-          </Suspense>}/>
-      </DashboardMotion></ChartDay>
     </div>
   </AlertProvider>;
 }

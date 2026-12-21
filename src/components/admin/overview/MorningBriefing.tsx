@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { briefingPeriod, buildBriefing } from "@/lib/admin/briefing";
 import type { getStockForecast } from "@/lib/admin/stock-forecast";
 import type { DashboardSummary, getDashboardDeliveries } from "@/lib/admin/dashboard";
@@ -7,8 +6,6 @@ import { getProgressDays, type getProgressWeeks } from "@/lib/admin/progress";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { BriefingRows } from "./BriefingRows";
 import { Retry } from "./DashboardCard";
-import styles from "./briefing.module.css";
-import overview from "./overview.module.css";
 import weekly from "./weekly.module.css";
 
 type Props = {
@@ -42,10 +39,6 @@ export function MorningBriefing(props: Props) {
   const t = getDictionary(props.locale).adminOverview.briefing;
   return <section className={weekly.panel} aria-labelledby="overview-briefing">
     <div className={weekly.header}><h2 id="overview-briefing">{t.title}</h2></div>
-    <Suspense fallback={<div className={styles.pending} aria-busy="true">
-      <span className={overview.placeholder}/><span className={overview.placeholder}/><span className={overview.placeholder}/>
-    </div>}>
-      <Sentences {...props}/>
-    </Suspense>
+    <Sentences {...props}/>
   </section>;
 }

@@ -6,6 +6,7 @@ import { SubmitButton } from "@/components/ui/SubmitButton";
 import type { Forecast } from "@/lib/admin/stock-forecast";
 import { fill } from "@/lib/i18n";
 import { useAdminCopy } from "../AdminLocale";
+import { Sheet } from "../ui";
 import { AdminIcon } from "../kit/AdminIcon";
 import styles from "./reorder.module.css";
 
@@ -51,23 +52,26 @@ function Editor({ supplier, lead, cover }: {
 }
 
 export function ForecastSettings({ data }: { data: Forecast }) {
-  const t = useAdminCopy().adminReorder;
+  const copy = useAdminCopy();
+  const t = copy.adminReorder;
   const [editing, setEditing] = useState(false);
   return <section className={styles.settings}>
     <div className={styles.summary}>
       <span><AdminIcon name="outForDelivery"/>{fill(data.defaultLead === 1 ? t.oneLead : t.summary, { lead: data.defaultLead })}</span>
       <span><AdminIcon name="inventory"/>{fill(data.cover === 1 ? t.oneCover : t.target, { cover: data.cover })}</span>
-      {data.suppliers && <button type="button" aria-expanded={editing} className="admin-link-button admin-link-secondary"
-        onClick={() => setEditing(!editing)}>
-        <AdminIcon name={editing ? "close" : "edit"} size={16}/>{editing ? t.close : t.edit}
+      {data.suppliers && <button type="button" aria-haspopup="dialog" aria-expanded={editing} className="admin-link-button admin-link-secondary"
+        onClick={() => setEditing(true)}>
+        <AdminIcon name="edit" size={16}/>{t.edit}
       </button>}
     </div>
-    {editing && data.suppliers && <div className={styles.edit}>
-      <Editor lead={data.defaultLead} cover={data.cover}/>
-      {!!data.suppliers.length && <>
-        <h2>{t.supplier}</h2><p>{t.inherit}</p>
-        {data.suppliers.map(s => <Editor key={s.id} supplier={s} lead={s.lead}/>)}
-      </>}
-    </div>}
+    {data.suppliers && <Sheet open={editing} onClose={() => setEditing(false)} title={copy.admin.more.items.reorder.label}>
+      <div className={styles.edit}>
+        <Editor lead={data.defaultLead} cover={data.cover}/>
+        {!!data.suppliers.length && <>
+          <h2>{t.supplier}</h2><p>{t.inherit}</p>
+          {data.suppliers.map(s => <Editor key={s.id} supplier={s} lead={s.lead}/>)}
+        </>}
+      </div>
+    </Sheet>}
   </section>;
 }

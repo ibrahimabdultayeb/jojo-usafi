@@ -7,7 +7,6 @@
   box-shadow: var(--admin-depth);
   font-variant-numeric: tabular-nums;
 }
-.pending { min-height: 164px; background: var(--admin-raised); border-radius: 12px; }
 .header, .header a, .demo, .metric, .metric h3, .badge {
   display: flex;
   align-items: center;
@@ -77,5 +76,4 @@
   .rows li + li { margin-top: 14px; padding-top: 14px; border-left: none; border-top: 1px solid var(--admin-line); }
   .header h2, .progress { order: -1; }
   .demo { flex-basis: 100%; }
-  .pending { min-height: 390px; }
 }

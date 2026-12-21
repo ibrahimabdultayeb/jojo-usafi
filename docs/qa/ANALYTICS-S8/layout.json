@@ -1,0 +1,178 @@
+[
+  {
+    "lang": "en",
+    "width": 390,
+    "overflow": false,
+    "clipped": 0,
+    "rows": 3,
+    "offset": 0,
+    "centres": 0,
+    "desktopCentres": null,
+    "tabular": "tabular-nums"
+  },
+  {
+    "lang": "en",
+    "width": 430,
+    "overflow": false,
+    "clipped": 0,
+    "rows": 3,
+    "offset": 0,
+    "centres": 0,
+    "desktopCentres": null,
+    "tabular": "tabular-nums"
+  },
+  {
+    "lang": "en",
+    "width": 768,
+    "overflow": false,
+    "clipped": 0,
+    "rows": 3,
+    "offset": 0,
+    "centres": 0,
+    "desktopCentres": null,
+    "tabular": "tabular-nums"
+  },
+  {
+    "lang": "en",
+    "width": 1024,
+    "overflow": false,
+    "clipped": 0,
+    "rows": 3,
+    "offset": 0,
+    "centres": 0,
+    "desktopCentres": null,
+    "tabular": "tabular-nums"
+  },
+  {
+    "lang": "en",
+    "width": 1440,
+    "overflow": false,
+    "clipped": 0,
+    "rows": 3,
+    "offset": 0,
+    "centres": 0,
+    "desktopCentres": 0,
+    "tabular": "tabular-nums"
+  },
+  {
+    "lang": "en",
+    "width": 1920,
+    "overflow": false,
+    "clipped": 0,
+    "rows": 3,
+    "offset": 0,
+    "centres": 0,
+    "desktopCentres": 0,
+    "tabular": "tabular-nums"
+  },
+  {
+    "lang": "en",
+    "width": 2560,
+    "overflow": false,
+    "clipped": 0,
+    "rows": 3,
+    "offset": 0,
+    "centres": 0,
+    "desktopCentres": 0,
+    "tabular": "tabular-nums"
+  },
+  {
+    "lang": "en",
+    "width": 3440,
+    "overflow": false,
+    "clipped": 0,
+    "rows": 3,
+    "offset": 0,
+    "centres": 0,
+    "desktopCentres": 0,
+    "tabular": "tabular-nums"
+  },
+  {
+    "lang": "sw",
+    "width": 390,
+    "overflow": false,
+    "clipped": 0,
+    "rows": 3,
+    "offset": 0,
+    "centres": 0,
+    "desktopCentres": null,
+    "tabular": "tabular-nums"
+  },
+  {
+    "lang": "sw",
+    "width": 430,
+    "overflow": false,
+    "clipped": 0,
+    "rows": 3,
+    "offset": 0,
+    "centres": 0,
+    "desktopCentres": null,
+    "tabular": "tabular-nums"
+  },
+  {
+    "lang": "sw",
+    "width": 768,
+    "overflow": false,
+    "clipped": 0,
+    "rows": 3,
+    "offset": 0,
+    "centres": 0,
+    "desktopCentres": null,
+    "tabular": "tabular-nums"
+  },
+  {
+    "lang": "sw",
+    "width": 1024,
+    "overflow": false,
+    "clipped": 0,
+    "rows": 3,
+    "offset": 0,
+    "centres": 0,
+    "desktopCentres": null,
+    "tabular": "tabular-nums"
+  },
+  {
+    "lang": "sw",
+    "width": 1440,
+    "overflow": false,
+    "clipped": 0,
+    "rows": 3,
+    "offset": 0,
+    "centres": 0,
+    "desktopCentres": 0,
+    "tabular": "tabular-nums"
+  },
+  {
+    "lang": "sw",
+    "width": 1920,
+    "overflow": false,
+    "clipped": 0,
+    "rows": 3,
+    "offset": 0,
+    "centres": 0,
+    "desktopCentres": 0,
+    "tabular": "tabular-nums"
+  },
+  {
+    "lang": "sw",
+    "width": 2560,
+    "overflow": false,
+    "clipped": 0,
+    "rows": 3,
+    "offset": 0,
+    "centres": 0,
+    "desktopCentres": 0,
+    "tabular": "tabular-nums"
+  },
+  {
+    "lang": "sw",
+    "width": 3440,
+    "overflow": false,
+    "clipped": 0,
+    "rows": 3,
+    "offset": 0,
+    "centres": 0,
+    "desktopCentres": 0,
+    "tabular": "tabular-nums"
+  }
+]
