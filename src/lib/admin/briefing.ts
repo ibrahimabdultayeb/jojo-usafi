@@ -116,14 +116,22 @@ export function buildBriefing({ now, locale, role, actions, queue, stock, histor
     topic: "failed", text: fill(actions.failed === 1 ? t.failedOne : t.failedMany, { count: number(actions.failed) }),
     href: "/admin/orders?stage=delivery_failed",
   });
-  if (queue && queue.count > 0) lines.push({
-    topic: "deliveries", text: fill(queue.count === 1 ? t.deliveryOne : t.deliveryMany, { count: number(queue.count) }),
-    href: "/admin/orders?stage=confirmed,preparing,out_for_delivery",
-  });
   // Unpaid, dispatched orders only. Payment method is known on collection.
+  // When four topics already take priority, keep the amount in the delivery
+  // sentence instead of dropping it or adding a sixth line.
   const due = can(role, "analytics.view") ? actions?.to_collect_today : undefined;
-  if (due != null && due > 0) lines.push({
-    topic: "cash", text: fill(t.cash, { amount: formatTsh(due) }),
+  const amount = due != null && due > 0 ? formatTsh(due) : null;
+  const combine = amount && queue && queue.count > 0 && lines.length === 4;
+  if (queue && queue.count > 0) {
+    const template = combine ? (queue.count === 1 ? t.dueOne : t.dueMany)
+      : (queue.count === 1 ? t.deliveryOne : t.deliveryMany);
+    lines.push({
+      topic: "deliveries", text: fill(template, { count: number(queue.count), amount: amount ?? "" }),
+      href: "/admin/orders?stage=confirmed,preparing,out_for_delivery",
+    });
+  }
+  if (amount && !combine) lines.push({
+    topic: "cash", text: fill(t.cash, { amount }),
     href: "/admin/orders?stage=out_for_delivery&payment=unpaid",
   });
 

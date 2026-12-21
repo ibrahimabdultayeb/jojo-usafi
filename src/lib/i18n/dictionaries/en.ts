@@ -257,6 +257,8 @@ export const en = {
       failedMany: "{count} failed deliveries need attention.",
       deliveryOne: "1 delivery is in today’s queue.",
       deliveryMany: "{count} deliveries are in today’s queue.",
+      dueOne: "1 delivery is in today’s queue with {amount} to collect.",
+      dueMany: "{count} deliveries are in today’s queue with {amount} to collect.",
       cash: "Collect {amount} on orders out for delivery.",
     },
     weekly: {

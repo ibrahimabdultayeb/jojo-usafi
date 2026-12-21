@@ -263,6 +263,8 @@ export const sw: Dictionary = {
       failedMany: "Maagizo {count} hayakufikishwa na yanahitaji kufuatiliwa.",
       deliveryOne: "Agizo 1 lipo kwenye foleni ya usafirishaji ya leo.",
       deliveryMany: "Maagizo {count} yapo kwenye foleni ya usafirishaji ya leo.",
+      dueOne: "Agizo 1 lipo kwenye foleni ya leo na kiasi cha kukusanya ni {amount}.",
+      dueMany: "Maagizo {count} yapo kwenye foleni ya leo na kiasi cha kukusanya ni {amount}.",
       cash: "Kusanya {amount} kwa maagizo yaliyo njiani.",
     },
     weekly: {

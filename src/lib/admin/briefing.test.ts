@@ -139,5 +139,12 @@ describe.each(["en", "sw"] as const)("morning briefing in %s", locale => {
     const data = { queue: { count: 6 }, stock: [item], history: series([12]),
       actions: { ...actions, new: 1, failed: 2, to_collect_today: 86000 } };
     expect(brief(locale, data).lines.map(l => l.topic)).toEqual(["waiting", "progress", "stock", "failed", "deliveries"]);
+    expect(brief(locale, data).lines[4].text).toBe(sw
+      ? "Maagizo 6 yapo kwenye foleni ya leo na kiasi cha kukusanya ni TZS 86,000."
+      : "6 deliveries are in today’s queue with TZS 86,000 to collect.");
+    expect(brief(locale, { ...data, queue: { count: 1 } }).lines[4].text).toBe(sw
+      ? "Agizo 1 lipo kwenye foleni ya leo na kiasi cha kukusanya ni TZS 86,000."
+      : "1 delivery is in today’s queue with TZS 86,000 to collect.");
+    expect(brief(locale, { ...data, role: "order_staff" }).lines[4].text).not.toContain("TZS");
   });
 });
