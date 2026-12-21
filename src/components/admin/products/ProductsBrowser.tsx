@@ -33,14 +33,13 @@ export function ProductsBrowser({ showCosts, locale }: { showCosts: boolean; loc
   const canEdit = can(role, "products.editVisibility") && can(role, "products.editPricing");
   const workspace = useCatalogueList("products", showCosts);
   const { list, result, controls, reload } = workspace;
-  const costBySku = new Map(result?.rows.map(row => [row.sku, row.missingCost]));
 
   // ---------------------------------------------------------------- website switch
   const [local, setLocal] = useState<Record<string, { visible: boolean; updatedAt: string }>>({});
   const [pending, setPending] = useState<Record<string, boolean>>({});
   const inFlight = useRef(new Set<string>());
   const products = result?.rows;
-  const shown = useMemo(() => products?.map(product => withLocalVisibility(product, local[product.sku])) ?? [], [products, local]);
+  const shown = useMemo(() => products?.map(product => ({ ...withLocalVisibility(product, local[product.sku]), missingCost: product.missingCost })) ?? [], [products, local]);
   const latest = useRef(new Map<string, AdminProduct>());
   useEffect(() => { latest.current = new Map(shown.map(product => [product.sku, product])); }, [shown]);
 
@@ -85,23 +84,23 @@ export function ProductsBrowser({ showCosts, locale }: { showCosts: boolean; loc
       <CatalogueResults workspace={workspace} toolbar={<Toolbar list={list} statuses={choices}/>}>
         {() => <>
           <p className={styles.meta}>{p.barLegend}</p>
-        <div className={styles.list}>
-          <div className={styles.head} aria-hidden="true">
-            <span>{p.colProduct}</span>
-            <span className={styles.headSize}>{p.colSize}</span>
-            <span className={styles.headCategory}>{copy.adminProduct.category}</span>
-            <span className={styles.headPrice}>{copy.adminProduct.priceTitle}</span>
-            <span className={styles.headHold}>{p.colHold}</span>
-            <span className={styles.headStock}>{copy.adminProduct.available}</span>
-            <span className={styles.headWeb}>{p.colWebsite}</span>
+          <div className={styles.list}>
+            <div className={styles.head} aria-hidden="true">
+              <span>{p.colProduct}</span>
+              <span className={styles.headSize}>{p.colSize}</span>
+              <span className={styles.headCategory}>{copy.adminProduct.category}</span>
+              <span className={styles.headPrice}>{copy.adminProduct.priceTitle}</span>
+              <span className={styles.headHold}>{p.colHold}</span>
+              <span className={styles.headStock}>{copy.adminProduct.available}</span>
+              <span className={styles.headWeb}>{p.colWebsite}</span>
+            </div>
+            <AnimatedList as="ul" className={styles.rows} items={shown} getKey={product => product.sku}
+              setKey={result?.page} exit reorder>
+              {product => <ProductRecord query={list.resetKey} product={product} locale={locale} canEdit={canEdit}
+                missingCost={product.missingCost ?? false} pending={pending[product.sku]}
+                onToggle={(sku, next) => void setVisibility(sku, next)}/>}
+            </AnimatedList>
           </div>
-          <AnimatedList as="ul" className={styles.rows} items={shown} getKey={product => product.sku}
-            setKey={result?.page} exit reorder>
-            {product => <ProductRecord query={list.resetKey} product={product} locale={locale} canEdit={canEdit}
-              missingCost={costBySku.get(product.sku) ?? false} pending={pending[product.sku]}
-              onToggle={(sku, next) => void setVisibility(sku, next)}/>}
-          </AnimatedList>
-        </div>
         </>}
       </CatalogueResults>
     </div>

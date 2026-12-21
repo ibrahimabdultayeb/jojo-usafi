@@ -19,4 +19,15 @@
 .inventory { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; container-type: inline-size; }
 /* Reserve one line for selected filter chips, even while the strip fades out. */
 .inventory [data-admin-toolbar] { display: grid; grid-template-rows: auto 54px; }
-.inventory :global(.inventory-results) { margin-block: 0; }
+.tools { position: relative; }
+.units {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  color: var(--admin-secondary);
+  font-size: 13px;
+  transition: opacity 100ms;
+}
+.tools:has([data-admin-toolbar] > :global(.admin-appear)) .units { opacity: 0; pointer-events: none; }

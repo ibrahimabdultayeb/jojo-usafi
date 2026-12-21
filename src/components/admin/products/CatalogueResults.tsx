@@ -9,8 +9,9 @@ import { formatTsh } from "@/lib/admin/format";
 import { can } from "@/lib/admin/permissions";
 import type { CataloguePage, CatalogueRow } from "@/lib/admin/catalogue-page";
 import Link from "@/components/ui/LoadingLink";
+import { AdminState } from "../AdminState";
 import { AdminRoleContext } from "../AdminShell";
-import { CatalogueEmpty, CatalogueForbidden, CatalogueLoading, CatalogueRecovery } from "../CatalogueStates";
+import { CatalogueEmpty, CatalogueForbidden, CatalogueLoading } from "../CatalogueStates";
 import { AdminIcon } from "../kit/AdminIcon";
 import { Board } from "../toolbar/Board";
 import { Pager } from "../toolbar/AdminToolbar";
@@ -67,7 +68,7 @@ function CatalogueBoardCard({ row, kind, query }: { row: CatalogueRow; kind: Cat
 }
 
 export function CatalogueResults({ workspace, toolbar, children }: {
-  workspace: Workspace; toolbar: ReactNode; children: (rows: CatalogueRow[]) => ReactNode;
+  workspace: Workspace; toolbar: ReactNode; children: (rows: CatalogueRow[], page: number) => ReactNode;
 }) {
   const { list, kind, data, result, pending, error, reload, more, controls } = workspace;
   const t = useToolbarCopy();
@@ -75,12 +76,19 @@ export function CatalogueResults({ workspace, toolbar, children }: {
   if (!data && !error) return <CatalogueLoading/>;
   return <Pager list={list} data={data} pending={pending} toolbar={toolbar}
     boardSummary={result && <span className={styles.summary}>{result.total} {fill(t.admin.catalogue.countOf, { total: result.size })}</span>}
-    error={error ? <CatalogueRecovery reset={reload}/> : null}>
-    {result && data && (!result.total ? <CatalogueEmpty mode={kind} filtered={result.size > 0} clear={list.clear}/>
-          : data.view === "board" ? <div className={styles.board}><Board columns={controls.columns.map(({ value, label }) => ({
-              id: value, title: label, ...result.columns[value],
-            }))} label={t.adminToolbar.board} getKey={row => row.sku} pending={pending} more={more}>
+    error={error ? <AdminState cardless icon="error" tone="error" title={t.adminCatalogue.errorTitle}
+      body={t.adminCatalogue.errorBody}
+      action={<button type="button" className="admin-link-button" onClick={reload}>{t.adminCatalogue.retry}</button>}/> : null}>
+    {result && data && (!result.total
+      ? <CatalogueEmpty mode={kind} filtered={result.size > 0} clear={list.clear}/>
+      : data.view === "board" ? (
+        <div className={styles.board}>
+          <Board columns={controls.columns.map(({ value, label }) => ({
+            id: value, title: label, ...result.columns[value],
+          }))} label={t.adminToolbar.board} getKey={row => row.sku} pending={pending} more={more}>
             {row => <CatalogueBoardCard row={row} kind={kind} query={list.resetKey}/>}
-          </Board></div> : children(result.rows))}
+          </Board>
+        </div>
+      ) : children(result.rows, result.page))}
   </Pager>;
 }
