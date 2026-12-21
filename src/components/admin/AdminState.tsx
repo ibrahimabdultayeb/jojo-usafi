@@ -32,9 +32,9 @@ export function AdminLoadingState({ label: given, overlay = false, pending = tru
     return () => { window.clearTimeout(progress); window.clearTimeout(timer); };
   }, [pending, overlay]);
   return <section className={`admin-loading-state ${overlay ? "admin-navigation-loading" : "admin-route-loading"}`}
-    data-pending={pending} aria-hidden={!pending} aria-label={label}>
-    {(overlay || lattice) && !slow && <SectionLoader label={label} className="admin-loading-center" />}
-    {slow && <div className="admin-loading-slow">
+    data-pending={pending} data-slow={slow} aria-hidden={!pending} aria-label={label}>
+    {(overlay || (lattice && !slow)) && <SectionLoader label={label} className="admin-loading-center" />}
+    {(overlay || slow) && <div className="admin-loading-slow">
       <p role="status">{t.adminCatalogue.slow}</p>
       <button type="button" className="admin-link-button admin-link-secondary" onClick={() => window.location.reload()}>{t.adminCatalogue.reload}</button>
     </div>}

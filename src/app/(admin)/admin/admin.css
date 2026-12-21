@@ -726,15 +726,30 @@ html:has(body.admin-root) { --admin-canvas:#F3F6FA; --admin-scrollbar:#8392AA; c
 }
 .admin-navigation-loading .admin-loading-center {
   opacity:0;
-  transition:opacity var(--fade) ease-out;
+  visibility:hidden;
+  transition:opacity var(--fade) ease-out, visibility 0s linear var(--fade);
 }
-.admin-navigation-loading[data-pending=true] .admin-loading-center {
+.admin-navigation-loading[data-pending=true][data-slow=false] .admin-loading-center {
+  visibility:visible;
   opacity:1;
   transition-delay:calc(var(--admin-dur-quick) + var(--fade));
 }
 .admin-navigation-loading[data-pending=false] .lattice-loader__cell { animation-play-state:paused; }
 .admin-route-loading .admin-loading-center { animation:admin-fade var(--admin-dur-quick) var(--admin-ease-out); }
 .admin-loading-slow { pointer-events:auto; }
+/* The timeout replaces the loader. Never stack recovery text on its label. */
+.admin-navigation-loading .admin-loading-slow {
+  top:50%;
+  translate:0 -50%;
+  visibility:hidden;
+  opacity:0;
+  transition:opacity var(--fade), visibility 0s linear var(--fade);
+}
+.admin-navigation-loading[data-pending=true][data-slow=true] .admin-loading-slow {
+  visibility:visible;
+  opacity:1;
+  transition-delay:var(--fade);
+}
 .admin-state { display:flex; align-items:center; justify-content:center; padding:48px 24px; text-align:center; }
 .admin-state-content { display:flex; flex-direction:column; align-items:center; width:100%; max-width:470px; }
 .admin-state-icon { display:grid; place-items:center; width:68px; height:68px; margin-bottom:24px; border:1px solid var(--admin-line); border-radius:22px; color:var(--admin-secondary); background:var(--admin-raised); box-shadow:var(--admin-depth); }
@@ -791,8 +806,8 @@ html:has(body.admin-root) { --admin-canvas:#F3F6FA; --admin-scrollbar:#8392AA; c
 }
 @media(max-height:420px) {
   .admin-loading-center { gap:10px; }
-  .admin-loading-state:has(.admin-loading-slow) { display:flex; flex-direction:column; justify-content:flex-start; gap:14px; padding-block:16px; overflow-y:auto; }
-  .admin-loading-slow { position:static; gap:8px; }
+  .admin-route-loading[data-slow=true] { display:flex; flex-direction:column; justify-content:flex-start; gap:14px; padding-block:16px; overflow-y:auto; }
+  .admin-route-loading .admin-loading-slow { position:static; gap:8px; }
 }
 
 .admin-order-search:focus-within { border-color:var(--admin-focus); box-shadow:0 0 0 3px var(--admin-focus-soft); }
@@ -911,8 +926,9 @@ html:has(body.admin-root) { --admin-canvas:#F3F6FA; --admin-scrollbar:#8392AA; c
 @media (prefers-reduced-motion:reduce) {
   /* Keep brief fades even under the global reduced-motion duration reset. */
   .admin-navigation-loading { --fade:90ms; }
+  .admin-root .admin-workspace .admin-navigation-loading .admin-loading-slow,
   .admin-root .admin-workspace .admin-navigation-loading { transition-duration:var(--fade), 0s !important; }
-  .admin-root .admin-workspace .admin-navigation-loading .admin-loading-center { transition-duration:var(--fade) !important; }
+  .admin-root .admin-workspace .admin-navigation-loading .admin-loading-center { transition-duration:var(--fade), 0s !important; }
   .admin-root .admin-workspace .admin-route-out,
   .admin-root .admin-workspace .admin-route-content > [lang]:has(h1) { animation-duration:90ms !important; }
   .admin-root .admin-workspace .admin-appear.admin-page { transition-duration:90ms !important; }

@@ -73,8 +73,8 @@ function useRouteMotion(pathname: string, pending: boolean) {
       root.inert = true;
       return;
     }
-    const loader = document.querySelector(".admin-navigation-loading .admin-loading-center");
-    const exit = loader?.getAnimations() ?? [];
+    const loader = document.querySelector(".admin-navigation-loading");
+    const exit = Array.from(loader?.children ?? []).flatMap(child => child.getAnimations());
     if (!exit.length) {
       root.inert = false;
       return;
