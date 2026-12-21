@@ -18,7 +18,7 @@
   color: var(--admin-selected-strong);
 }
 .summary, .tools, .slow, .form, .note { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 24px; }
-.summary span, .form span, .search, .cell b, .receive { display: inline-flex; align-items: center; gap: 8px; }
+.summary span, .form > span, .search, .cell b, .receive { display: inline-flex; align-items: center; gap: 8px; }
 .summary span { font-weight: 650; }
 .summary button { margin-left: auto; }
 .edit { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--admin-accent-line); color: var(--admin-ink); }
@@ -35,8 +35,8 @@
   border-radius: var(--admin-control-radius);
   padding: 0 12px;
 }
-.form span { min-height: 44px; color: var(--admin-good); font-weight: 600; }
-.form span[data-error=true], .cell[data-out=true] b { color: var(--admin-bad); }
+.form > span { min-height: 44px; color: var(--admin-good); font-weight: 600; }
+.form > span[data-error=true], .cell[data-out=true] b { color: var(--admin-bad); }
 .tools { padding: 18px 20px 10px; justify-content: space-between; }
 .search { width: min(100%, 310px); color: var(--admin-muted); }
 .search input { width: 100%; min-width: 0; height: 100%; color: var(--admin-ink); }
@@ -63,7 +63,7 @@
 .line > *, .slow > * { min-width: 0; overflow-wrap: anywhere; }
 .cell { display: grid; justify-items: center; align-content: center; gap: 4px; }
 .cell > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.cell b { justify-content: center; gap: 5px; min-height: 26px; }
+.cell b { justify-content: center; gap: 5px; min-height: 30px; }
 .cell small { margin: 0; }
 .meter { width: 100%; max-width: 148px; }
 .urgent, .amount { padding: 4px 9px; border-radius: 8px; }
@@ -75,6 +75,14 @@
 .more { text-align: center; }
 .slow > div { flex: 1 1 240px; }
 .slow > span { color: var(--admin-secondary); }
+/* Keep the primary figures on the same centre line, even when the
+   date has a second line for the meter or supplier lead time. */
+@container (min-width: 931px) {
+  .cell { grid-template-rows: 1fr auto 1fr; }
+  .cell b { grid-row: 2; }
+  .meter, .cell small { grid-row: 3; }
+  .line { padding-block: 12px; }
+}
 @container (max-width: 930px) {
   .head { display: none; }
   .line, .page [data-manage=true] .line { grid-template-columns: repeat(5, minmax(0,1fr)); }
@@ -85,7 +93,7 @@
   .cell { align-self: start; }
 }
 @container (max-width: 600px) {
-  .page .line, .page [data-manage=true] .line { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; padding: 18px 14px; }
+  .page .line, .page [data-manage=true] .line { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 10px 6px; padding: 16px 14px; }
   .page [data-manage=true] .identity { grid-column: 1 / -1; }
   .identity strong { font-size: 15px; }
   .settings { padding: 14px; }
@@ -95,8 +103,9 @@
   .form label, .search { width: 100%; }
   .form input, .search input { font-size: 16px; }
   .note, .tools, .slow { padding-inline: 14px; }
-  .receive { grid-column: 2; grid-row: auto; justify-self: stretch; }
-  .cell { padding: 4px; gap: 2px; align-self: center; }
+  .receive { grid-column: 1 / -1; grid-row: 4; justify-self: stretch; }
+  .cell { grid-column: span 2; gap: 2px; }
   .cell b { font-size: 15px; }
-  .cell:last-of-type { align-self: center; }
+  .cell[data-out], .cell[data-out] + .cell { grid-column: span 3; grid-row: 3; }
+  .cell:last-of-type { grid-column: 5 / 7; grid-row: 2; }
 }

@@ -68,6 +68,7 @@ export function ReorderList({ data, locale, manage }: Props) {
   function search(value: string) { setQuery(value); setLimit(pageSize); }
   const rows = reorderRows(data.rows, query);
   const slow = manage ? rows.filter(r => r.slow) : [];
+  const knownCosts = slow.every(r => r.stockValueTzs != null);
   return <div className={styles.page}>
     <ForecastSettings data={data}/>
     <div className="admin-card">
@@ -99,7 +100,10 @@ export function ReorderList({ data, locale, manage }: Props) {
         <AdminState cardless title={t.empty} body={t.emptyBody}/>}
     </div>
     {slow.length > 0 && <section className="admin-card">
-      <div className={styles.tools}><h2>{t.slow}</h2></div>
+      <div className={styles.tools}><h2>{t.slow}</h2>
+        <strong>{t.value} · {knownCosts
+          ? formatTsh(slow.reduce((total, r) => total + r.stockValueTzs!, 0)) : t.unknown}</strong>
+      </div>
       <p className={styles.note}>{t.slowNote}</p>
       <AnimatedList as="ul" resetKey={query}>
         {slow.map(r => <li key={r.sku} className={styles.slow}>
