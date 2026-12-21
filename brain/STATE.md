@@ -391,11 +391,20 @@ Next image optimisation serves ~20 KB WebP from the 600 KB originals. Script: tm
   balanced goal dialog spacing; badge wording no longer repeated in explanations (Overview + Progress, EN/SW). Live migration
   `20261222130000_progress_goals` applied and recorded (rollback in docs/qa/ANALYTICS-S9/). 49 SW strings pending native
   review. Checks: typecheck, eslint src (0 errors), i18n 2,354 keys, 1,529 tests, build. Smoke 200/307, no runtime errors.
+- Wave 19 LIVE (22 Dec): `dpl_AxnjoDmbNaDhH1RiJZtQUPuq7fqx`, commit `8204c4b`. Ships: admin + sign-in font switched to
+  self-hosted Plus Jakarta Sans (one family, weights <= 600, tabular figures, inline first-paint subset so 0 px shift on
+  font load; 720 views checked; docs/qa/ADMIN-FONT-JAKARTA/); S12 Deliveries by zone and reason on Progress (counts only
+  under 20 sent); S13 Order speed on Progress + Opening hours in Store Settings (default Mon-Sat 08:00-18:00, Sunday closed,
+  from the plan; OWNER TO CONFIRM); S16 Opportunities tab on Website Journey (card height follows the tab, ?products=).
+  Live migrations `20261222140000_delivery_performance`, `20261222150000_product_opportunities` (renumbered from 121600),
+  `20261222153000_order_speed` applied and recorded. Checks: typecheck, eslint src (0 errors), i18n 2,457 keys, 1,566 tests,
+  build. Smoke / /sw /shop /track-order 200, /admin 307, /admin/sign-in 200; no runtime errors.
 - Admin font: owner says the dashboard feels bulky (Archivo 900 figures + Manrope labels). Four-way comparison on real
   screens at docs/design/admin-fonts/index.html (current, Inter, Geist, Plus Jakarta Sans). 22 Dec: OWNER CHOSE PLUS JAKARTA
   SANS (rule recorded in [[DESIGN]]). Frontend is switching the whole admin (evidence: docs/qa/ADMIN-FONT-JAKARTA/).
-- In progress: S16 Product opportunities (SEO Researcher); S12 Delivery by
-  zone and reason (Design Critic); S13 Order speed trends + opening hours (Backend). Each goes live as soon as it is merged and the 5 checks pass.
+- In progress: admin lists step 1 (shared paging / page size / List-Board kit + Reorder list, reconciling with the font
+  switch; Accessibility & Performance; plan docs/plans/ADMIN-LISTS-PLAN.md); S0d safer search vocabulary (Content &
+  Localisation); Website Journey calmer explanations (SEO Researcher). Each goes live as soon as it is merged and the 5 checks pass.
 - Note: the local Supabase lacked `jojo_dispatch_order` only because it was behind; it is in `20261221100000`, already live.
 
 ## Admin charcoal design restored — 19 December 2026
