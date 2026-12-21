@@ -25,7 +25,25 @@ The shop date is the date in Tanzania. The original forecast calculates an order
 
 “Soon” uses the forecast's existing suggestion. There is no new cutoff in days. “Stocked” is the remaining group and does not guarantee that a stock record exists.
 
-## Local verification
+## After merging the font switch
+
+The Reorder list and Board now inherit Plus Jakarta Sans from the admin. Body text uses 400, labels and controls use 500, and headings and key figures use 600. Numbers use equal-width digits. The Board indicator and the result container check their measurements again when fonts finish loading. The List / Board switch uses the updated shared segment. The numbered pager uses CSS sizing and stores no text widths.
+
+The merge is `35b64bf1` with setup `849ee9a9`. A second merge, `5c272cbe`, included the Product Opportunities migration rename from setup `8204c4be`. The rename left the SQL and application code unchanged. The forecast timestamp `20261222160000` already follows Product Opportunities at `20261222150000` and Order Speed at `20261222153000`.
+
+| Fresh local check | Result |
+| --- | --- |
+| Code and build | 1,571 tests in 150 files passed. TypeScript, 2,468 translation keys, schema check and the local production build passed. ESLint found zero errors and 12 existing warnings. The [font audit](../ADMIN-FONT-JAKARTA/audit.mjs) found a single admin family and only the three approved weights. |
+| [Database](database.json) | I applied Order Speed before the paged forecast in the separate local stack. All 201 test products matched the original in both roles. Permissions, sorting, search, counts and rollback with reapplication passed again. |
+| [Browser](browser.json) | 68 layout combinations passed, including both roles, both languages, both views, both sidebar settings and 390, 1440 and 2560 px. All sizes, individual column loads, saved links, Back, reload and empty search passed. Each List request returned at most one page. |
+| [Font loading](font-swap.json) | The [delayed download test](font-swap.mjs) held the full font until the initial font and rows were visible. Across 12 Owner cases in both languages and views, measured positions and sizes changed by 0 px. No clipping, overlaps or non-tabular digits were detected. |
+| [Motion and interaction](interaction.json) | The heading, toolbar and pager moved 0 px across 607 sampled frames. All 14 transitions crossfaded, including reduced motion. The sidebar moved 0 px vertically over 68 frames. Keyboard controls, slow loading, retry, scroll restoration and phone swipe passed. |
+
+All 24 List and Board screenshots were refreshed. The original [before image](before.jpg) is retained for comparison. [Owner Board at 1440 px](owner-en-1440-board.jpg) · [Order staff Board at 390 px in Kiswahili](order_staff-sw-390-board.jpg) · [Owner List at 2560 px](owner-en-2560-list.jpg).
+
+The results below describe the first implementation. The linked evidence files now show the merged version.
+
+## Original local verification
 
 I used a separate loopback Supabase project and a local production build. [The fixture](fixture.sql) contains 201 synthetic active products, including a missing inventory record and demo sales. Playwright used real local Supabase sign-ins for Owner and order staff. The sessions were set up directly with Supabase Auth. The sign-in form and a stock receipt submission were outside these checks.
 
@@ -68,4 +86,4 @@ The shared controls and URL state are in `src/components/admin/toolbar/`. The Re
 
 The database computes the existing forecast for the whole catalogue inside Postgres on each request, then filters, ranks and returns just the requested rows. This keeps the original demo exclusions, finance permissions and calculations intact. It reduces data sent to the app. The cost of computing the full forecast for a much larger shop remains unmeasured. With 100 selected, a column containing fewer than 100 products fits on its first page.
 
-The next step is review and integration with the parallel font work. The other lists keep their current behaviour until their adapters are added. No live database, remote push or deployment was involved.
+The font work is integrated. The next step is review for integration into the setup branch. The other lists keep their current behaviour until their adapters are added. No live database, remote push or deployment was involved.
