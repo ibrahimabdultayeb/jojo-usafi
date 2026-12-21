@@ -1,3 +1,5 @@
+import { OrderSpeed } from "@/components/admin/progress/speed/OrderSpeed";
+import { getOrderSpeed } from "@/lib/admin/order-speed-reader";
 import { Goals } from "@/components/admin/progress/goals/Goals";
 import { redirect } from "next/navigation";
 import { ProgressScorecard, ProgressUnavailable } from "@/components/admin/progress/ProgressScorecard";
@@ -69,12 +71,13 @@ export default async function ProgressPage({ searchParams }: Props) {
   // "What changed" (S10) for the selected week. Money parts only for roles that
   // may see money; Activity Log entries only for the roles that log serves.
   const week = rows.find(r => r.start === card.selected)!;
-  const [data, records] = await Promise.all([
+  const [data, records, speed] = await Promise.all([
     getWeekChanges(
       { start: week.start, end: week.end, now: week.settings.now, tradingSince: week.settings.tradingSince },
       { finance: card.finance, activity: can(staff.role, "products.view") },
     ),
     loadRecords(rows, staff.role),
+    getOrderSpeed(week),
   ]);
   let changes = null;
   try {
@@ -86,5 +89,6 @@ export default async function ProgressPage({ searchParams }: Props) {
     goals={<Goals weeks={rows} role={staff.role} locale={locale}/>}>
     <WhatChanged changes={changes} t={t} locale={locale} finance={card.finance} retry={`${PROGRESS_PATH}?week=${card.selected}`}/>
     <RecordsStreaks records={records} t={t} locale={locale} retry={`${PROGRESS_PATH}?week=${card.selected}`}/>
+    <OrderSpeed key={card.selected} weeks={speed} holdUntil={card.verdictsFrom} retry={`${PROGRESS_PATH}?week=${card.selected}`}/>
   </ProgressScorecard>;
 }
