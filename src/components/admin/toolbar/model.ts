@@ -19,6 +19,10 @@ export function pageRange(total: number, requested: number, per: PageSize) {
   return { total, pages, page, from: total ? (page - 1) * per + 1 : 0, to: Math.min(total, page * per) };
 }
 
+export function showBottomPager(count: number, tallerThanViewport: boolean) {
+  return count > 10 || (count > 0 && tallerThanViewport);
+}
+
 // Fixed slot count keeps Previous and Next still at both ends.
 export function pageLinks(page: number, pages: number, compact = false) {
   const limit = compact ? 5 : 7;
