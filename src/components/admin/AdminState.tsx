@@ -8,32 +8,32 @@ import { SectionLoader } from "@/components/ui/Loader";
 import { ADMIN_DURATION_MS } from "./motion/tokens";
 import { RouteFallback } from "./motion/Reveal";
 
-export function AdminRouteSkeleton({ shape, children }: {
+export function AdminRouteSkeleton({ children }: {
   shape: "list" | "detail" | "editor" | "cards" | "report" | "orders";
   children?: ReactNode;
 }) {
-  return <RouteFallback>
-    <div className="admin-route-shapes" data-shape={shape} aria-hidden="true">
-      <span className="admin-shape-heading"/>
-      <span className="admin-shape-toolbar"/>
-      <div>{Array.from({ length: 6 }, (_, index) => <span key={index}/>)}</div>
-    </div>
-    {children ?? <AdminLoadingState/>}
-  </RouteFallback>;
+  return <RouteFallback>{children ?? <AdminLoadingState/>}</RouteFallback>;
 }
 
-export function AdminLoadingState({ label: given, overlay = false }: { label?: string; overlay?: boolean }) {
+export function AdminLoadingState({ label: given, overlay = false, pending = true }: {
+  label?: string; overlay?: boolean; pending?: boolean;
+}) {
   const { t } = useLocale();
   const label = given ?? t.admin.shared.loadingWorkspace;
   const [lattice, setLattice] = useState(false);
   const [slow, setSlow] = useState(false);
   useEffect(() => {
-    const progress = window.setTimeout(() => setLattice(true), ADMIN_DURATION_MS.count * 2);
+    if (!pending) {
+      setSlow(false);
+      return;
+    }
+    const progress = overlay ? undefined : window.setTimeout(() => setLattice(true), ADMIN_DURATION_MS.count * 2);
     const timer = window.setTimeout(() => setSlow(true), 12000);
     return () => { window.clearTimeout(progress); window.clearTimeout(timer); };
-  }, []);
-  return <section className={`admin-loading-state ${overlay ? "admin-navigation-loading" : "admin-route-loading"}`} aria-label={label}>
-    {lattice && <SectionLoader label={label} className="admin-loading-center" />}
+  }, [pending, overlay]);
+  return <section className={`admin-loading-state ${overlay ? "admin-navigation-loading" : "admin-route-loading"}`}
+    data-pending={pending} aria-hidden={!pending} aria-label={label}>
+    {(overlay || lattice) && !slow && <SectionLoader label={label} className="admin-loading-center" />}
     {slow && <div className="admin-loading-slow">
       <p role="status">{t.adminCatalogue.slow}</p>
       <button type="button" className="admin-link-button admin-link-secondary" onClick={() => window.location.reload()}>{t.adminCatalogue.reload}</button>

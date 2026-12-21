@@ -58,12 +58,33 @@ export function AdminShell({ children, staff, newOrders = 0, openIssues = 0, ini
 }
 /** Next replaces the route subtree before its data finishes streaming. Retain
  * only a non-interactive visual layer across that commit, never a live page. */
-function useRouteMotion(pathname: string) {
+function useRouteMotion(pathname: string, pending: boolean) {
   const route = useRef<HTMLDivElement>(null);
   const previous = useRef(pathname);
   const snapshot = useRef<HTMLElement | null>(null);
   const positions = useRef(new Map<string, number>());
   const returning = useRef(false);
+
+  // The route must stay out of hit testing and the tab order through the
+  // lattice's exit. A navigation inside the delay has no animation to await.
+  useLayoutEffect(() => {
+    const root = route.current!;
+    if (pending) {
+      root.inert = true;
+      return;
+    }
+    const loader = document.querySelector(".admin-navigation-loading .admin-loading-center");
+    const exit = loader?.getAnimations() ?? [];
+    if (!exit.length) {
+      root.inert = false;
+      return;
+    }
+    let cancelled = false;
+    Promise.allSettled(exit.map(animation => animation.finished)).then(() => {
+      if (!cancelled) root.inert = false;
+    });
+    return () => { cancelled = true; };
+  }, [pending]);
 
   useLayoutEffect(() => {
     const root = route.current!;
@@ -126,20 +147,22 @@ function useRouteMotion(pathname: string) {
     const root = route.current!;
     const copy = snapshot.current;
     snapshot.current = null;
-    if (copy) {
-      copy.style.opacity = getComputedStyle(root).opacity;
+    // Only fade a snapshot on a fast commit. Never replay a page under the loader.
+    const cover = document.querySelector(".admin-navigation-loading");
+    if (copy && (!cover || getComputedStyle(cover).opacity === "0")) {
       root.closest(".admin-workspace")?.append(copy);
       Promise.allSettled(copy.getAnimations().map(a => a.finished)).then(() => copy.remove());
     }
 
     const restore = returning.current;
+    if (!restore && !location.hash) window.scrollTo({ top:0, behavior:"instant" });
     const y = positions.current.get(location.pathname + location.search);
     let frame = 0;
     // A streamed heading may arrive after the pathname or a sheet's focus return.
     const observer = new MutationObserver(arrive);
     function arrive() {
       const title = root.querySelector<HTMLElement>("h1");
-      if (!title || !title.getClientRects().length ||
+      if (root.inert || !title || !title.getClientRects().length ||
           document.querySelector(".admin-dialog-overlay:not([inert]) .admin-sheet-navigation")) return;
       observer.disconnect();
       title.tabIndex = -1;
@@ -171,7 +194,7 @@ function useRouteMotion(pathname: string) {
 function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollapsed }: { children: ReactNode; staff?: ShellStaff | null; newOrders: number; openIssues: number; initialCollapsed: boolean }) {
   const navigation = useNavigationFeedback();
   const pathname = usePathname();
-  const route = useRouteMotion(pathname);
+  const route = useRouteMotion(pathname, !!navigation?.pending);
   const [collapsed, setCollapsed] = useState(initialCollapsed);
   const sidebar = useRef<HTMLElement>(null);
   const [sidebarReady, setSidebarReady] = useState(false);
@@ -290,7 +313,7 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
       <header className="admin-mobile-header"><button className="admin-mobile-menu" type="button" aria-label={t.openNavigation} onClick={() => setMobileOpen(true)}><AdminIcon name="menu" size={24}/></button><strong>{title}</strong>{staff && <Link href="/admin/more" className="admin-avatar" aria-label={fill(t.mobileAccount, { initials: initialsOf(staff.name), name: staff.name, role: roleLabel })}>{initialsOf(staff.name)}</Link>}</header>
       <main id="admin-content" className="admin-content" aria-busy={navigation?.pending || undefined}><div ref={route} className="admin-route-content"><AdminRoleContext.Provider value={role}>{children}</AdminRoleContext.Provider></div></main>
     </div>
-    {navigation?.pending && <AdminLoadingState overlay label={t.openingPage}/>}
+    <AdminLoadingState overlay pending={navigation?.pending} label={t.openingPage}/>
     <nav className="admin-bottom-nav" aria-label={t.mobileNavigation}>
       <GlideIndicator active={pathname} selector='a[aria-current="page"]' />
       {mobile.map(item=><Link key={item.href} href={item.href} aria-label={item.accessibleLabel} aria-current={isActive(pathname,item.href)?"page":undefined}><span><AdminIcon name={item.icon}/>{item.href==="/admin/orders" && newOrders>0 && <b>{newOrders}</b>}</span>{item.href === "/admin" ? t.nav.home : item.label}</Link>)}</nav>
