@@ -1,26 +1,4 @@
-/**
- * ============================================================================
- * GENERATED FROM THE REAL DATABASE — DO NOT EDIT BY HAND
- * ============================================================================
- *
- * Produced by `npm run db:types`, which runs
- *
- *     supabase gen types typescript --project-id dyjhacbbedytcstxxjzl --schema public
- *
- * against the hosted Jojo Usafi development project. Every type below was read
- * out of PostgreSQL's own catalogue after the migrations in supabase/migrations
- * were applied to it, so a column here exists, is spelled this way and is
- * nullable exactly this much.
- *
- * Hand edits are lost on the next generation, and `npm run db:types:check`
- * fails the database gate if this file and the database have drifted apart.
- *
- * The friendly aliases the application imports — `ProductRow`, `OrderRow`,
- * `AdminRoleValue` and the rest — are derived from this file in `./types.ts`,
- * so they cannot describe a column that is not really there.
- * ============================================================================
- */
-
+// Generated from local migrations with supabase gen types typescript --local --schema public.
 export type Json =
   | string
   | number
@@ -30,11 +8,6 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: "14.5"
-  }
   public: {
     Tables: {
       admin_profiles: {
@@ -796,80 +769,46 @@ export type Database = {
           },
         ]
       }
-      product_costs: {
-        Row: {
-          created_at: string
-          effective_from: string
-          id: string
-          note: string | null
-          product_id: string
-          set_by: string | null
-          unit_cost_tzs: number
-        }
-        Insert: {
-          created_at?: string
-          effective_from?: string
-          id?: string
-          note?: string | null
-          product_id: string
-          set_by?: string | null
-          unit_cost_tzs: number
-        }
-        Update: {
-          created_at?: string
-          effective_from?: string
-          id?: string
-          note?: string | null
-          product_id?: string
-          set_by?: string | null
-          unit_cost_tzs?: number
-        }
-        Relationships: [{
-          foreignKeyName: "product_costs_product_id_fkey"
-          columns: ["product_id"]
-          isOneToOne: false
-          referencedRelation: "products"
-          referencedColumns: ["id"]
-        }]
-      }
       order_issues: {
         Row: {
+          created_at: string
           id: string
-          order_id: string
           kind: Database["public"]["Enums"]["order_issue_kind"]
           message: string
-          created_at: string
-          status: string
+          order_id: string
           resolved_at: string | null
           resolved_by: string | null
+          status: string
         }
         Insert: {
+          created_at?: string
           id?: string
-          order_id: string
           kind: Database["public"]["Enums"]["order_issue_kind"]
           message: string
-          created_at?: string
-          status?: string
+          order_id: string
           resolved_at?: string | null
           resolved_by?: string | null
+          status?: string
         }
         Update: {
+          created_at?: string
           id?: string
-          order_id?: string
           kind?: Database["public"]["Enums"]["order_issue_kind"]
           message?: string
-          created_at?: string
-          status?: string
+          order_id?: string
           resolved_at?: string | null
           resolved_by?: string | null
+          status?: string
         }
-        Relationships: [{
-          foreignKeyName: "order_issues_order_id_fkey"
-          columns: ["order_id"]
-          isOneToOne: false
-          referencedRelation: "orders"
-          referencedColumns: ["id"]
-        }]
+        Relationships: [
+          {
+            foreignKeyName: "order_issues_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       order_items: {
         Row: {
@@ -946,20 +885,20 @@ export type Database = {
       }
       order_staff_notes: {
         Row: {
-          order_id: string
           note: string
+          order_id: string
           updated_at: string
           updated_by: string | null
         }
         Insert: {
-          order_id: string
           note: string
+          order_id: string
           updated_at?: string
           updated_by?: string | null
         }
         Update: {
-          order_id?: string
           note?: string
+          order_id?: string
           updated_at?: string
           updated_by?: string | null
         }
@@ -1141,40 +1080,40 @@ export type Database = {
       }
       product_content: {
         Row: {
+          benefits: string | null
           created_at: string
           description: string | null
+          directions: string | null
           locale: string
           name: string
           product_id: string
+          safety: string | null
           updated_at: string
           usage_notes: string | null
-          benefits: string | null
-          directions: string | null
-          safety: string | null
         }
         Insert: {
+          benefits?: string | null
           created_at?: string
           description?: string | null
+          directions?: string | null
           locale: string
           name: string
           product_id: string
+          safety?: string | null
           updated_at?: string
           usage_notes?: string | null
-          benefits?: string | null
-          directions?: string | null
-          safety?: string | null
         }
         Update: {
+          benefits?: string | null
           created_at?: string
           description?: string | null
+          directions?: string | null
           locale?: string
           name?: string
           product_id?: string
+          safety?: string | null
           updated_at?: string
           usage_notes?: string | null
-          benefits?: string | null
-          directions?: string | null
-          safety?: string | null
         }
         Relationships: [
           {
@@ -1193,6 +1132,51 @@ export type Database = {
           },
           {
             foreignKeyName: "product_content_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_costs: {
+        Row: {
+          created_at: string
+          effective_from: string
+          id: string
+          note: string | null
+          product_id: string
+          set_by: string | null
+          unit_cost_tzs: number
+        }
+        Insert: {
+          created_at?: string
+          effective_from?: string
+          id?: string
+          note?: string | null
+          product_id: string
+          set_by?: string | null
+          unit_cost_tzs: number
+        }
+        Update: {
+          created_at?: string
+          effective_from?: string
+          id?: string
+          note?: string | null
+          product_id?: string
+          set_by?: string | null
+          unit_cost_tzs?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_costs_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "product_shelf"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_costs_product_id_fkey"
             columns: ["product_id"]
             isOneToOne: false
             referencedRelation: "products"
@@ -1587,17 +1571,33 @@ export type Database = {
           },
         ]
       }
+      progress_settings: {
+        Row: {
+          singleton: boolean
+          trading_since: string | null
+          web_counts_from: string | null
+        }
+        Insert: {
+          singleton?: boolean
+          trading_since?: string | null
+          web_counts_from?: string | null
+        }
+        Update: {
+          singleton?: boolean
+          trading_since?: string | null
+          web_counts_from?: string | null
+        }
+        Relationships: []
+      }
       shop_settings: {
         Row: {
           address_line: string | null
-          instagram_url: string | null
-          facebook_url: string | null
-          tiktok_url: string | null
           announcement_en: string | null
           announcement_sw: string | null
           category_order: string[] | null
           contact_email: string | null
           created_at: string
+          facebook_url: string | null
           hero_cta_href: string | null
           hero_cta_label_en: string | null
           hero_cta_label_sw: string | null
@@ -1606,6 +1606,7 @@ export type Database = {
           hero_sub_en: string | null
           hero_sub_sw: string | null
           id: boolean
+          instagram_url: string | null
           logo_media_id: string | null
           phone_e164: string | null
           promo_banner_en: string | null
@@ -1622,19 +1623,18 @@ export type Database = {
           show_featured: boolean
           show_how_it_works: boolean
           show_trust: boolean
+          tiktok_url: string | null
           updated_at: string
           whatsapp_e164: string | null
         }
         Insert: {
           address_line?: string | null
-          instagram_url?: string | null
-          facebook_url?: string | null
-          tiktok_url?: string | null
           announcement_en?: string | null
           announcement_sw?: string | null
           category_order?: string[] | null
           contact_email?: string | null
           created_at?: string
+          facebook_url?: string | null
           hero_cta_href?: string | null
           hero_cta_label_en?: string | null
           hero_cta_label_sw?: string | null
@@ -1643,6 +1643,7 @@ export type Database = {
           hero_sub_en?: string | null
           hero_sub_sw?: string | null
           id?: boolean
+          instagram_url?: string | null
           logo_media_id?: string | null
           phone_e164?: string | null
           promo_banner_en?: string | null
@@ -1659,19 +1660,18 @@ export type Database = {
           show_featured?: boolean
           show_how_it_works?: boolean
           show_trust?: boolean
+          tiktok_url?: string | null
           updated_at?: string
           whatsapp_e164?: string | null
         }
         Update: {
           address_line?: string | null
-          instagram_url?: string | null
-          facebook_url?: string | null
-          tiktok_url?: string | null
           announcement_en?: string | null
           announcement_sw?: string | null
           category_order?: string[] | null
           contact_email?: string | null
           created_at?: string
+          facebook_url?: string | null
           hero_cta_href?: string | null
           hero_cta_label_en?: string | null
           hero_cta_label_sw?: string | null
@@ -1680,6 +1680,7 @@ export type Database = {
           hero_sub_en?: string | null
           hero_sub_sw?: string | null
           id?: boolean
+          instagram_url?: string | null
           logo_media_id?: string | null
           phone_e164?: string | null
           promo_banner_en?: string | null
@@ -1696,6 +1697,7 @@ export type Database = {
           show_featured?: boolean
           show_how_it_works?: boolean
           show_trust?: boolean
+          tiktok_url?: string | null
           updated_at?: string
           whatsapp_e164?: string | null
         }
@@ -1731,7 +1733,15 @@ export type Database = {
           edited_by_label?: string | null
           id?: boolean
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "site_content_drafts_edited_by_fkey"
+            columns: ["edited_by"]
+            isOneToOne: false
+            referencedRelation: "admin_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       suppliers: {
         Row: {
@@ -2107,18 +2117,6 @@ export type Database = {
       }
     }
     Views: {
-      jojo_dashboard_lines: {
-        Row: {
-          completed_at: string | null
-          product_id: string | null
-          sku: string | null
-          product_name: string | null
-          quantity: number | null
-          cost: number | null
-          sales: number | null
-        }
-        Relationships: []
-      }
       inventory_ledger_check: {
         Row: {
           ledger_on_hand: number | null
@@ -2139,6 +2137,33 @@ export type Database = {
           },
           {
             foreignKeyName: "inventory_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      jojo_dashboard_lines: {
+        Row: {
+          completed_at: string | null
+          cost: number | null
+          product_id: string | null
+          product_name: string | null
+          quantity: number | null
+          sales: number | null
+          sku: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "product_shelf"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
             columns: ["product_id"]
             isOneToOne: false
             referencedRelation: "products"
@@ -2213,135 +2238,6 @@ export type Database = {
       }
     }
     Functions: {
-      // ADM-WEBSITE authored from the pending migration; regenerate after Lead applies.
-      jojo_save_website_draft: {
-        Args: { p_content: Json; p_version: string | null }
-        Returns: string | null
-      }
-      jojo_discard_website_draft: {
-        Args: { p_version: string }
-        Returns: boolean
-      }
-      jojo_publish_website_draft: {
-        Args: { p_version: string }
-        Returns: string[] | null
-      }
-      jojo_set_shop_logo: {
-        Args: { p_media_id: string | null }
-        Returns: string
-      }
-      jojo_analytics_overview: {
-        Args: {
-          p_category?: string
-          p_device?: string
-          p_from: string
-          p_source?: string
-          p_to: string
-          p_zone?: string
-        }
-        Returns: Json
-      }
-      jojo_analytics_sources_devices: {
-        Args: {
-          p_category?: string
-          p_device?: string
-          p_from: string
-          p_source?: string
-          p_to: string
-          p_zone?: string
-        }
-        Returns: Json
-      }
-      jojo_analytics_top_pages: {
-        Args: {
-          p_category?: string
-          p_device?: string
-          p_from: string
-          p_source?: string
-          p_to: string
-          p_zone?: string
-        }
-        Returns: Json
-      }
-      jojo_analytics_searches: {
-        Args: {
-          p_category?: string
-          p_device?: string
-          p_from: string
-          p_source?: string
-          p_to: string
-          p_zone?: string
-        }
-        Returns: Json
-      }
-      jojo_analytics_funnel: {
-        Args: {
-          p_category?: string
-          p_device?: string
-          p_from: string
-          p_source?: string
-          p_to: string
-          p_zone?: string
-        }
-        Returns: Json
-      }
-      jojo_analytics_products: {
-        Args: {
-          p_category?: string
-          p_device?: string
-          p_from: string
-          p_source?: string
-          p_to: string
-          p_zone?: string
-        }
-        Returns: Json
-      }
-      jojo_analytics_customers: {
-        Args: {
-          p_category?: string
-          p_device?: string
-          p_from: string
-          p_source?: string
-          p_to: string
-          p_zone?: string
-        }
-        Returns: Json
-      }
-      jojo_cleanup_web_events: { Args: never; Returns: number }
-      jojo_ingest_web_events: {
-        Args: {
-          p_device: string
-          p_events: Json
-          p_session_id: string
-          p_source: string
-        }
-        Returns: undefined
-      }
-      jojo_save_social_links: {
-        Args: { p_version: string; p_instagram: string | null; p_facebook: string | null; p_tiktok: string | null }
-        Returns: string | null
-      }
-      jojo_report_order_issue: {
-        Args: { p_order_number: string; p_phone: string; p_kind: Database["public"]["Enums"]["order_issue_kind"]; p_message: string }
-        Returns: boolean
-      }
-      jojo_dashboard_summary: {
-        Args: { p_from: string; p_to: string }
-        Returns: Json
-      }
-      jojo_dashboard_timeseries: {
-        Args: { p_from: string; p_to: string }
-        Returns: Json[]
-      }
-      jojo_dashboard_best_sellers: {
-        Args: { p_from: string; p_to: string; p_by?: string; p_limit?: number }
-        Returns: Json[]
-      }
-      // ADM-02 authored from the pending migration; regenerate after Lead applies.
-      jojo_resolve_sheet_conflict: {
-        Args: { p_conflict_id: string; p_choice: string; p_expected_value: Json }
-        Returns: Json
-      }
       jojo_add_stock:
         | {
             Args: {
@@ -2388,6 +2284,83 @@ export type Database = {
         }
         Returns: Json
       }
+      jojo_analytics_customers: {
+        Args: {
+          p_category?: string
+          p_device?: string
+          p_from: string
+          p_source?: string
+          p_to: string
+          p_zone?: string
+        }
+        Returns: Json
+      }
+      jojo_analytics_funnel: {
+        Args: {
+          p_category?: string
+          p_device?: string
+          p_from: string
+          p_source?: string
+          p_to: string
+          p_zone?: string
+        }
+        Returns: Json
+      }
+      jojo_analytics_overview: {
+        Args: {
+          p_category?: string
+          p_device?: string
+          p_from: string
+          p_source?: string
+          p_to: string
+          p_zone?: string
+        }
+        Returns: Json
+      }
+      jojo_analytics_products: {
+        Args: {
+          p_category?: string
+          p_device?: string
+          p_from: string
+          p_source?: string
+          p_to: string
+          p_zone?: string
+        }
+        Returns: Json
+      }
+      jojo_analytics_searches: {
+        Args: {
+          p_category?: string
+          p_device?: string
+          p_from: string
+          p_source?: string
+          p_to: string
+          p_zone?: string
+        }
+        Returns: Json
+      }
+      jojo_analytics_sources_devices: {
+        Args: {
+          p_category?: string
+          p_device?: string
+          p_from: string
+          p_source?: string
+          p_to: string
+          p_zone?: string
+        }
+        Returns: Json
+      }
+      jojo_analytics_top_pages: {
+        Args: {
+          p_category?: string
+          p_device?: string
+          p_from: string
+          p_source?: string
+          p_to: string
+          p_zone?: string
+        }
+        Returns: Json
+      }
       jojo_cancel_order: {
         Args: {
           p_actor_admin_id?: string
@@ -2419,13 +2392,34 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      jojo_cleanup_web_events: { Args: never; Returns: number }
       jojo_count_stock: {
         Args: { p_counted: number; p_product_id: string; p_reason: string }
         Returns: Json
       }
       jojo_customer_id: { Args: never; Returns: string }
+      jojo_dashboard_best_sellers: {
+        Args: { p_by?: string; p_from: string; p_limit?: number; p_to: string }
+        Returns: Json[]
+      }
+      jojo_dashboard_summary: {
+        Args: { p_from: string; p_to: string }
+        Returns: Json
+      }
+      jojo_dashboard_timeseries: {
+        Args: { p_from: string; p_to: string }
+        Returns: Json[]
+      }
+      jojo_discard_website_draft: {
+        Args: { p_version: string }
+        Returns: boolean
+      }
       jojo_dispatch_order: {
-        Args: { p_actor_admin_id: string; p_failed_at?: string; p_order_id: string }
+        Args: {
+          p_actor_admin_id: string
+          p_failed_at?: string
+          p_order_id: string
+        }
         Returns: Json
       }
       jojo_expire_reservations: { Args: { p_limit?: number }; Returns: Json }
@@ -2439,11 +2433,19 @@ export type Database = {
         Returns: Json
       }
       jojo_family_is_public: { Args: { p_family_id: string }; Returns: boolean }
+      jojo_ingest_web_events: {
+        Args: {
+          p_device: string
+          p_events: Json
+          p_session_id: string
+          p_source: string
+        }
+        Returns: undefined
+      }
       jojo_is_owner: { Args: never; Returns: boolean }
       jojo_is_staff: { Args: never; Returns: boolean }
       jojo_manages_catalogue: { Args: never; Returns: boolean }
       jojo_media_is_public: { Args: { p_media_id: string }; Returns: boolean }
-      jojo_touch_staff: { Args: never; Returns: undefined }
       jojo_owner_exists: { Args: never; Returns: boolean }
       jojo_owns_order: { Args: { p_order_id: string }; Returns: boolean }
       jojo_place_order: {
@@ -2464,15 +2466,56 @@ export type Database = {
         }
         Returns: Json
       }
+      jojo_place_order_attempt: {
+        Args: { p_attempt_key: string; p_intent: Json }
+        Returns: Json
+      }
       jojo_product_is_public: {
         Args: { p_product_id: string }
         Returns: boolean
+      }
+      jojo_progress_days: { Args: { p_days?: number }; Returns: Json[] }
+      jojo_progress_weeks: { Args: { p_weeks?: number }; Returns: Json[] }
+      jojo_publish_website_draft: {
+        Args: { p_version: string }
+        Returns: string[]
       }
       jojo_quote_order: {
         Args: { p_items: Json; p_zone_slug?: string }
         Returns: Json
       }
+      jojo_report_order_issue: {
+        Args: {
+          p_kind: Database["public"]["Enums"]["order_issue_kind"]
+          p_message: string
+          p_order_number: string
+          p_phone: string
+        }
+        Returns: boolean
+      }
       jojo_resolve_lines: { Args: { p_items: Json }; Returns: Json }
+      jojo_resolve_sheet_conflict: {
+        Args: {
+          p_choice: string
+          p_conflict_id: string
+          p_expected_value: Json
+        }
+        Returns: Json
+      }
+      jojo_save_social_links: {
+        Args: {
+          p_facebook: string
+          p_instagram: string
+          p_tiktok: string
+          p_version: string
+        }
+        Returns: string
+      }
+      jojo_save_website_draft: {
+        Args: { p_content: Json; p_version: string }
+        Returns: string
+      }
+      jojo_set_shop_logo: { Args: { p_media_id: string }; Returns: string }
       jojo_stale_reservations: {
         Args: never
         Returns: {
@@ -2484,10 +2527,16 @@ export type Database = {
           units: number
         }[]
       }
+      jojo_touch_staff: { Args: never; Returns: undefined }
       jojo_track_order: {
         Args: { p_order_number: string; p_phone_e164: string }
         Returns: Json
       }
+      jojo_website_draft_is_valid: {
+        Args: { p_content: Json }
+        Returns: boolean
+      }
+      jojo_website_draft_keys: { Args: never; Returns: string[] }
       next_order_number: { Args: never; Returns: string }
     }
     Enums: {
