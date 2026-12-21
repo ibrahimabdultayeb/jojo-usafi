@@ -1,0 +1,3814 @@
+{
+  "base": "http://127.0.0.1:3187",
+  "sections": {
+    "owner-en": {
+      "filters": {
+        "heading": null,
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "coverage": {
+        "heading": "21 Dec 2026",
+        "paragraphs": [
+          "vs 20 Dec 2026"
+        ],
+        "disclosures": [],
+        "lead": null
+      },
+      "sources": {
+        "heading": "Sessions by source",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "devices": {
+        "heading": "Sessions by device",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "tagged": {
+        "heading": "Sessions by tagged link",
+        "paragraphs": [
+          "Sessions that began on a link made with Share a tracked link."
+        ],
+        "disclosures": [
+          {
+            "label": "How this is counted",
+            "rules": [
+              "Each rate is the share of a link's sessions that placed an order.",
+              "A rate appears once a link has at least 30 sessions, with at least 5 that placed an order and 5 that did not."
+            ]
+          }
+        ],
+        "lead": "Sessions that began on a link made with Share a tracked link."
+      },
+      "share": {
+        "heading": "Share a tracked link",
+        "paragraphs": [
+          "Copy a link to post; its sessions show under Sessions by tagged link."
+        ],
+        "disclosures": [],
+        "lead": "Copy a link to post; its sessions show under Sessions by tagged link."
+      },
+      "funnel": {
+        "heading": "Purchase funnel",
+        "paragraphs": [
+          "The funnel above, with one row for each group.",
+          "Too early to tell"
+        ],
+        "disclosures": [
+          {
+            "label": "How this is counted",
+            "rules": [
+              "The rows add up to the funnel above.",
+              "Groups with fewer than 30 sessions are combined under Other.",
+              "Each percentage is out of the step before (for product views, out of sessions).",
+              "A percentage needs at least 30 sessions at the step before, with at least 5 that went on and 5 that did not."
+            ]
+          }
+        ],
+        "lead": "The funnel above, with one row for each group."
+      },
+      "exits": {
+        "heading": "Where visitors leave",
+        "paragraphs": [
+          "The last page of each session that ended without an order."
+        ],
+        "disclosures": [
+          {
+            "label": "How this is counted",
+            "rules": [
+              "Each share is out of all sessions that ended without an order.",
+              "A share appears once at least 30 sessions ended that way, with at least 5 on the page and 5 elsewhere."
+            ]
+          }
+        ],
+        "lead": "The last page of each session that ended without an order."
+      },
+      "abandoned": {
+        "heading": "Started checkout but did not send",
+        "paragraphs": [
+          "Sessions that added to the cart, opened checkout and sent no order.",
+          "Split by: Language"
+        ],
+        "disclosures": [
+          {
+            "label": "How this is counted",
+            "rules": [
+              "Adds made without opening a product page count too, so this can be higher than Checkout started above.",
+              "Did not send is out of the sessions that opened checkout with a cart.",
+              "A rate needs at least 30 such sessions, with at least 5 that sent the order and 5 that did not.",
+              "No name or phone number is kept until an order is sent, so these visitors cannot be contacted."
+            ]
+          }
+        ],
+        "lead": "Sessions that added to the cart, opened checkout and sent no order."
+      },
+      "pages": {
+        "heading": "Top landing pages",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "searches": {
+        "heading": "Top searches",
+        "paragraphs": [
+          "Total · 2 2 · Unlabelled searches · 0 0"
+        ],
+        "disclosures": [],
+        "lead": null
+      },
+      "misses": {
+        "heading": "Searches without results",
+        "paragraphs": [
+          "Total · 1 1"
+        ],
+        "disclosures": [],
+        "lead": null
+      },
+      "products": {
+        "heading": "Products",
+        "paragraphs": [],
+        "disclosures": [
+          {
+            "label": "How this is counted",
+            "rules": [
+              "Viewed often, rarely added: viewed in at least 30 sessions, and added to the cart in fewer than half as many of them as across the shop. Across the shop, 31.9% of viewing sessions added the product in this period.",
+              "Often removed from cart: removed at least 5 times, and at least 30% as often as it was added.",
+              "Out of stock while viewed: none available now, and viewed at least 10 times in the last 7 days or 3 times today, the same rule as the Overview alert.",
+              "For the first two, check the photo, the price against similar items, the description in both languages and the pack size. For the third, receive stock.",
+              "Viewed counts sessions, Added and Removed count times, Bought counts units on completed, paid orders (never demo orders), and In stock is what is available now.",
+              "Staff devices, automated browsers and test windows are never counted, and below these numbers nothing is flagged."
+            ]
+          }
+        ],
+        "lead": "Products that draw interest but don't sell."
+      },
+      "categories": {
+        "heading": "Categories",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "buyers": {
+        "heading": "Purchasers",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "filtersWithDevice": {
+        "paragraphs": [
+          "Source, device and tagged link limit sales to linked orders."
+        ],
+        "disclosures": [],
+        "lead": "Source, device and tagged link limit sales to linked orders."
+      }
+    },
+    "owner-sw": {
+      "filters": {
+        "heading": null,
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "coverage": {
+        "heading": "21 Des 2026",
+        "paragraphs": [
+          "dhidi ya 20 Des 2026"
+        ],
+        "disclosures": [],
+        "lead": null
+      },
+      "sources": {
+        "heading": "Vipindi kwa chanzo",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "devices": {
+        "heading": "Vipindi kwa kifaa",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "tagged": {
+        "heading": "Vipindi kwa kiungo maalum",
+        "paragraphs": [
+          "Vipindi vilivyoanzia kwenye kiungo kilichotengenezwa kwa Shiriki kiungo maalum."
+        ],
+        "disclosures": [
+          {
+            "label": "Jinsi inavyohesabiwa",
+            "rules": [
+              "Kila asilimia ni sehemu ya vipindi vya kiungo hicho vilivyoweka agizo.",
+              "Asilimia huonekana kiungo kikiwa na angalau vipindi 30, na angalau 5 vyenye agizo na 5 visivyo na agizo."
+            ]
+          }
+        ],
+        "lead": "Vipindi vilivyoanzia kwenye kiungo kilichotengenezwa kwa Shiriki kiungo maalum."
+      },
+      "share": {
+        "heading": "Shiriki kiungo maalum",
+        "paragraphs": [
+          "Nakili kiungo cha kuweka; vipindi vyake vinaonekana chini ya Vipindi kwa kiungo maalum."
+        ],
+        "disclosures": [],
+        "lead": "Nakili kiungo cha kuweka; vipindi vyake vinaonekana chini ya Vipindi kwa kiungo maalum."
+      },
+      "funnel": {
+        "heading": "Hatua za ununuzi",
+        "paragraphs": [
+          "Hatua za ununuzi zilizo juu, kila kundi kwenye safu yake.",
+          "Bado ni mapema kusema"
+        ],
+        "disclosures": [
+          {
+            "label": "Jinsi inavyohesabiwa",
+            "rules": [
+              "Safu zinajumlika kuwa hatua za ununuzi zilizo juu.",
+              "Makundi yenye vipindi chini ya 30 yanaunganishwa chini ya Mengineyo.",
+              "Kila asilimia ni ya hatua iliyotangulia (kwa kuangalia bidhaa, ni ya vipindi vyote).",
+              "Asilimia inahitaji angalau vipindi 30 kwenye hatua iliyotangulia, na angalau 5 vilivyoendelea na 5 visivyoendelea."
+            ]
+          }
+        ],
+        "lead": "Hatua za ununuzi zilizo juu, kila kundi kwenye safu yake."
+      },
+      "exits": {
+        "heading": "Mahali wageni wanapoondoka",
+        "paragraphs": [
+          "Ukurasa wa mwisho wa kila kipindi kilichoisha bila agizo."
+        ],
+        "disclosures": [
+          {
+            "label": "Jinsi inavyohesabiwa",
+            "rules": [
+              "Kila asilimia ni ya vipindi vyote vilivyoisha bila agizo.",
+              "Asilimia huonekana angalau vipindi 30 vikiwa vimeisha hivyo, na angalau 5 kwenye ukurasa huo na 5 kwingineko."
+            ]
+          }
+        ],
+        "lead": "Ukurasa wa mwisho wa kila kipindi kilichoisha bila agizo."
+      },
+      "abandoned": {
+        "heading": "Walianza malipo lakini hawakutuma agizo",
+        "paragraphs": [
+          "Vipindi vilivyoweka bidhaa kikapuni, vikafungua malipo bila kutuma agizo.",
+          "Gawanya kwa: Lugha"
+        ],
+        "disclosures": [
+          {
+            "label": "Jinsi inavyohesabiwa",
+            "rules": [
+              "Bidhaa zilizowekwa bila kufungua ukurasa wa bidhaa nazo zinahesabiwa, kwa hiyo idadi hii inaweza kuzidi Kuanza malipo hapo juu.",
+              "Hawakutuma agizo ni asilimia ya vipindi vilivyoanza malipo vikiwa na bidhaa kikapuni.",
+              "Asilimia inahitaji angalau vipindi 30 vya aina hii, na angalau 5 vilivyotuma agizo na 5 visivyotuma.",
+              "Hakuna jina wala namba ya simu inayohifadhiwa hadi agizo litumwe, kwa hiyo hatuwezi kuwasiliana na wageni hawa."
+            ]
+          }
+        ],
+        "lead": "Vipindi vilivyoweka bidhaa kikapuni, vikafungua malipo bila kutuma agizo."
+      },
+      "pages": {
+        "heading": "Kurasa za kwanza maarufu",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "searches": {
+        "heading": "Utafutaji maarufu",
+        "paragraphs": [
+          "Jumla · 2 2 · Utafutaji bila jina · 0 0"
+        ],
+        "disclosures": [],
+        "lead": null
+      },
+      "misses": {
+        "heading": "Utafutaji usio na matokeo",
+        "paragraphs": [
+          "Jumla · 1 1"
+        ],
+        "disclosures": [],
+        "lead": null
+      },
+      "products": {
+        "heading": "Bidhaa",
+        "paragraphs": [],
+        "disclosures": [
+          {
+            "label": "Jinsi inavyohesabiwa",
+            "rules": [
+              "Inatazamwa sana, haiwekwi kikapuni: imetazamwa katika angalau vipindi 30, na kuwekwa kikapuni katika chini ya nusu ya kiwango cha duka zima. Kwa duka zima, 31.9% ya vipindi vilivyotazama bidhaa viliiweka kikapuni kwa muda huu.",
+              "Inaondolewa kikapuni mara nyingi: imeondolewa angalau mara 5, na angalau 30% ya mara ilipowekwa.",
+              "Imeisha lakini inatazamwa: hakuna iliyopo sasa, na imetazamwa angalau mara 10 katika siku 7 zilizopita au mara 3 leo, kanuni ileile ya tahadhari ya Muhtasari.",
+              "Kwa mbili za kwanza, angalia picha, bei ukilinganisha na bidhaa zinazofanana, maelezo kwa lugha zote mbili na ukubwa wa kifurushi. Kwa ya tatu, pokea mzigo.",
+              "Walitazama huhesabu vipindi, Waliweka na Waliondoa huhesabu mara, Walinunua huhesabu idadi kwenye maagizo yaliyokamilika na kulipwa (si maagizo ya majaribio), na Zilizopo ni zinazopatikana sasa.",
+              "Vifaa vya wafanyakazi, vivinjari vya kiotomatiki na vipindi vya majaribio havihesabiwi kamwe, na chini ya idadi hizi hakuna kinachowekewa alama."
+            ]
+          }
+        ],
+        "lead": "Bidhaa zinazovutia wateja lakini haziuzwi."
+      },
+      "categories": {
+        "heading": "Aina za bidhaa",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "buyers": {
+        "heading": "Wanunuzi",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "filtersWithDevice": {
+        "paragraphs": [
+          "Chanzo, kifaa na kiungo maalum huchuja mauzo kwa maagizo yaliyounganishwa tu."
+        ],
+        "disclosures": [],
+        "lead": "Chanzo, kifaa na kiungo maalum huchuja mauzo kwa maagizo yaliyounganishwa tu."
+      }
+    },
+    "staff-en": {
+      "filters": {
+        "heading": null,
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "coverage": {
+        "heading": "21 Dec 2026",
+        "paragraphs": [
+          "vs 20 Dec 2026"
+        ],
+        "disclosures": [],
+        "lead": null
+      },
+      "sources": {
+        "heading": "Sessions by source",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "devices": {
+        "heading": "Sessions by device",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "tagged": {
+        "heading": "Sessions by tagged link",
+        "paragraphs": [
+          "Sessions that began on a link made with Share a tracked link."
+        ],
+        "disclosures": [
+          {
+            "label": "How this is counted",
+            "rules": [
+              "Each rate is the share of a link's sessions that placed an order.",
+              "A rate appears once a link has at least 30 sessions, with at least 5 that placed an order and 5 that did not."
+            ]
+          }
+        ],
+        "lead": "Sessions that began on a link made with Share a tracked link."
+      },
+      "share": {
+        "heading": "Share a tracked link",
+        "paragraphs": [
+          "Copy a link to post; its sessions show under Sessions by tagged link."
+        ],
+        "disclosures": [],
+        "lead": "Copy a link to post; its sessions show under Sessions by tagged link."
+      },
+      "funnel": {
+        "heading": "Purchase funnel",
+        "paragraphs": [
+          "The funnel above, with one row for each group.",
+          "Too early to tell"
+        ],
+        "disclosures": [
+          {
+            "label": "How this is counted",
+            "rules": [
+              "The rows add up to the funnel above.",
+              "Groups with fewer than 30 sessions are combined under Other.",
+              "Each percentage is out of the step before (for product views, out of sessions).",
+              "A percentage needs at least 30 sessions at the step before, with at least 5 that went on and 5 that did not."
+            ]
+          }
+        ],
+        "lead": "The funnel above, with one row for each group."
+      },
+      "exits": {
+        "heading": "Where visitors leave",
+        "paragraphs": [
+          "The last page of each session that ended without an order."
+        ],
+        "disclosures": [
+          {
+            "label": "How this is counted",
+            "rules": [
+              "Each share is out of all sessions that ended without an order.",
+              "A share appears once at least 30 sessions ended that way, with at least 5 on the page and 5 elsewhere."
+            ]
+          }
+        ],
+        "lead": "The last page of each session that ended without an order."
+      },
+      "abandoned": {
+        "heading": "Started checkout but did not send",
+        "paragraphs": [
+          "Sessions that added to the cart, opened checkout and sent no order.",
+          "Split by: Language"
+        ],
+        "disclosures": [
+          {
+            "label": "How this is counted",
+            "rules": [
+              "Adds made without opening a product page count too, so this can be higher than Checkout started above.",
+              "Did not send is out of the sessions that opened checkout with a cart.",
+              "A rate needs at least 30 such sessions, with at least 5 that sent the order and 5 that did not.",
+              "No name or phone number is kept until an order is sent, so these visitors cannot be contacted."
+            ]
+          }
+        ],
+        "lead": "Sessions that added to the cart, opened checkout and sent no order."
+      },
+      "pages": {
+        "heading": "Top landing pages",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "searches": {
+        "heading": "Top searches",
+        "paragraphs": [
+          "Total · 2 2 · Unlabelled searches · 0 0"
+        ],
+        "disclosures": [],
+        "lead": null
+      },
+      "misses": {
+        "heading": "Searches without results",
+        "paragraphs": [
+          "Total · 1 1"
+        ],
+        "disclosures": [],
+        "lead": null
+      },
+      "products": {
+        "heading": "Products",
+        "paragraphs": [],
+        "disclosures": [
+          {
+            "label": "How this is counted",
+            "rules": [
+              "Viewed often, rarely added: viewed in at least 30 sessions, and added to the cart in fewer than half as many of them as across the shop. Across the shop, 31.9% of viewing sessions added the product in this period.",
+              "Often removed from cart: removed at least 5 times, and at least 30% as often as it was added.",
+              "Out of stock while viewed: none available now, and viewed at least 10 times in the last 7 days or 3 times today, the same rule as the Overview alert.",
+              "For the first two, check the photo, the price against similar items, the description in both languages and the pack size. For the third, receive stock.",
+              "Viewed counts sessions, Added and Removed count times, Bought counts units on completed, paid orders (never demo orders), and In stock is what is available now.",
+              "Staff devices, automated browsers and test windows are never counted, and below these numbers nothing is flagged."
+            ]
+          }
+        ],
+        "lead": "Products that draw interest but don't sell."
+      },
+      "categories": {
+        "heading": "Categories",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "buyers": {
+        "heading": "Purchasers",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "filtersWithDevice": {
+        "paragraphs": [
+          "Source, device and tagged link limit sales to linked orders."
+        ],
+        "disclosures": [],
+        "lead": "Source, device and tagged link limit sales to linked orders."
+      }
+    },
+    "staff-sw": {
+      "filters": {
+        "heading": null,
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "coverage": {
+        "heading": "21 Des 2026",
+        "paragraphs": [
+          "dhidi ya 20 Des 2026"
+        ],
+        "disclosures": [],
+        "lead": null
+      },
+      "sources": {
+        "heading": "Vipindi kwa chanzo",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "devices": {
+        "heading": "Vipindi kwa kifaa",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "tagged": {
+        "heading": "Vipindi kwa kiungo maalum",
+        "paragraphs": [
+          "Vipindi vilivyoanzia kwenye kiungo kilichotengenezwa kwa Shiriki kiungo maalum."
+        ],
+        "disclosures": [
+          {
+            "label": "Jinsi inavyohesabiwa",
+            "rules": [
+              "Kila asilimia ni sehemu ya vipindi vya kiungo hicho vilivyoweka agizo.",
+              "Asilimia huonekana kiungo kikiwa na angalau vipindi 30, na angalau 5 vyenye agizo na 5 visivyo na agizo."
+            ]
+          }
+        ],
+        "lead": "Vipindi vilivyoanzia kwenye kiungo kilichotengenezwa kwa Shiriki kiungo maalum."
+      },
+      "share": {
+        "heading": "Shiriki kiungo maalum",
+        "paragraphs": [
+          "Nakili kiungo cha kuweka; vipindi vyake vinaonekana chini ya Vipindi kwa kiungo maalum."
+        ],
+        "disclosures": [],
+        "lead": "Nakili kiungo cha kuweka; vipindi vyake vinaonekana chini ya Vipindi kwa kiungo maalum."
+      },
+      "funnel": {
+        "heading": "Hatua za ununuzi",
+        "paragraphs": [
+          "Hatua za ununuzi zilizo juu, kila kundi kwenye safu yake.",
+          "Bado ni mapema kusema"
+        ],
+        "disclosures": [
+          {
+            "label": "Jinsi inavyohesabiwa",
+            "rules": [
+              "Safu zinajumlika kuwa hatua za ununuzi zilizo juu.",
+              "Makundi yenye vipindi chini ya 30 yanaunganishwa chini ya Mengineyo.",
+              "Kila asilimia ni ya hatua iliyotangulia (kwa kuangalia bidhaa, ni ya vipindi vyote).",
+              "Asilimia inahitaji angalau vipindi 30 kwenye hatua iliyotangulia, na angalau 5 vilivyoendelea na 5 visivyoendelea."
+            ]
+          }
+        ],
+        "lead": "Hatua za ununuzi zilizo juu, kila kundi kwenye safu yake."
+      },
+      "exits": {
+        "heading": "Mahali wageni wanapoondoka",
+        "paragraphs": [
+          "Ukurasa wa mwisho wa kila kipindi kilichoisha bila agizo."
+        ],
+        "disclosures": [
+          {
+            "label": "Jinsi inavyohesabiwa",
+            "rules": [
+              "Kila asilimia ni ya vipindi vyote vilivyoisha bila agizo.",
+              "Asilimia huonekana angalau vipindi 30 vikiwa vimeisha hivyo, na angalau 5 kwenye ukurasa huo na 5 kwingineko."
+            ]
+          }
+        ],
+        "lead": "Ukurasa wa mwisho wa kila kipindi kilichoisha bila agizo."
+      },
+      "abandoned": {
+        "heading": "Walianza malipo lakini hawakutuma agizo",
+        "paragraphs": [
+          "Vipindi vilivyoweka bidhaa kikapuni, vikafungua malipo bila kutuma agizo.",
+          "Gawanya kwa: Lugha"
+        ],
+        "disclosures": [
+          {
+            "label": "Jinsi inavyohesabiwa",
+            "rules": [
+              "Bidhaa zilizowekwa bila kufungua ukurasa wa bidhaa nazo zinahesabiwa, kwa hiyo idadi hii inaweza kuzidi Kuanza malipo hapo juu.",
+              "Hawakutuma agizo ni asilimia ya vipindi vilivyoanza malipo vikiwa na bidhaa kikapuni.",
+              "Asilimia inahitaji angalau vipindi 30 vya aina hii, na angalau 5 vilivyotuma agizo na 5 visivyotuma.",
+              "Hakuna jina wala namba ya simu inayohifadhiwa hadi agizo litumwe, kwa hiyo hatuwezi kuwasiliana na wageni hawa."
+            ]
+          }
+        ],
+        "lead": "Vipindi vilivyoweka bidhaa kikapuni, vikafungua malipo bila kutuma agizo."
+      },
+      "pages": {
+        "heading": "Kurasa za kwanza maarufu",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "searches": {
+        "heading": "Utafutaji maarufu",
+        "paragraphs": [
+          "Jumla · 2 2 · Utafutaji bila jina · 0 0"
+        ],
+        "disclosures": [],
+        "lead": null
+      },
+      "misses": {
+        "heading": "Utafutaji usio na matokeo",
+        "paragraphs": [
+          "Jumla · 1 1"
+        ],
+        "disclosures": [],
+        "lead": null
+      },
+      "products": {
+        "heading": "Bidhaa",
+        "paragraphs": [],
+        "disclosures": [
+          {
+            "label": "Jinsi inavyohesabiwa",
+            "rules": [
+              "Inatazamwa sana, haiwekwi kikapuni: imetazamwa katika angalau vipindi 30, na kuwekwa kikapuni katika chini ya nusu ya kiwango cha duka zima. Kwa duka zima, 31.9% ya vipindi vilivyotazama bidhaa viliiweka kikapuni kwa muda huu.",
+              "Inaondolewa kikapuni mara nyingi: imeondolewa angalau mara 5, na angalau 30% ya mara ilipowekwa.",
+              "Imeisha lakini inatazamwa: hakuna iliyopo sasa, na imetazamwa angalau mara 10 katika siku 7 zilizopita au mara 3 leo, kanuni ileile ya tahadhari ya Muhtasari.",
+              "Kwa mbili za kwanza, angalia picha, bei ukilinganisha na bidhaa zinazofanana, maelezo kwa lugha zote mbili na ukubwa wa kifurushi. Kwa ya tatu, pokea mzigo.",
+              "Walitazama huhesabu vipindi, Waliweka na Waliondoa huhesabu mara, Walinunua huhesabu idadi kwenye maagizo yaliyokamilika na kulipwa (si maagizo ya majaribio), na Zilizopo ni zinazopatikana sasa.",
+              "Vifaa vya wafanyakazi, vivinjari vya kiotomatiki na vipindi vya majaribio havihesabiwi kamwe, na chini ya idadi hizi hakuna kinachowekewa alama."
+            ]
+          }
+        ],
+        "lead": "Bidhaa zinazovutia wateja lakini haziuzwi."
+      },
+      "categories": {
+        "heading": "Aina za bidhaa",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "buyers": {
+        "heading": "Wanunuzi",
+        "paragraphs": [],
+        "disclosures": [],
+        "lead": null
+      },
+      "filtersWithDevice": {
+        "paragraphs": [
+          "Chanzo, kifaa na kiungo maalum huchuja mauzo kwa maagizo yaliyounganishwa tu."
+        ],
+        "disclosures": [],
+        "lead": "Chanzo, kifaa na kiungo maalum huchuja mauzo kwa maagizo yaliyounganishwa tu."
+      }
+    }
+  },
+  "layout": [
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 390,
+      "key": "filters",
+      "height": 475,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 390,
+      "key": "coverage",
+      "height": 439,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 390,
+      "key": "sources",
+      "height": 344,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 390,
+      "key": "devices",
+      "height": 240,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 390,
+      "key": "tagged",
+      "height": 1548,
+      "lead": {
+        "text": "Sessions that began on a link made with Share a tracked link.",
+        "words": 12,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 390,
+      "key": "share",
+      "height": 651,
+      "lead": {
+        "text": "Copy a link to post; its sessions show under Sessions by tagged link.",
+        "words": 13,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 390,
+      "key": "funnel",
+      "height": 947,
+      "lead": {
+        "text": "The funnel above, with one row for each group.",
+        "words": 9,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 390,
+      "key": "exits",
+      "height": 736,
+      "lead": {
+        "text": "The last page of each session that ended without an order.",
+        "words": 11,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 390,
+      "key": "abandoned",
+      "height": 508,
+      "lead": {
+        "text": "Sessions that added to the cart, opened checkout and sent no order.",
+        "words": 12,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 390,
+      "key": "pages",
+      "height": 396,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 390,
+      "key": "searches",
+      "height": 214,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 390,
+      "key": "misses",
+      "height": 162,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 390,
+      "key": "products",
+      "height": 1063,
+      "lead": {
+        "text": "Products that draw interest but don't sell.",
+        "words": 7,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 390,
+      "key": "categories",
+      "height": 625,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 390,
+      "key": "buyers",
+      "height": 282,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 390,
+      "key": "filters (device chosen)",
+      "height": 525,
+      "lead": {
+        "text": "Source, device and tagged link limit sales to linked orders.",
+        "words": 10,
+        "lines": 2,
+        "left": 39
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 1440,
+      "key": "filters",
+      "height": 202,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 1440,
+      "key": "coverage",
+      "height": 196,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 1440,
+      "key": "sources",
+      "height": 344,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 1440,
+      "key": "devices",
+      "height": 344,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 1440,
+      "key": "tagged",
+      "height": 1320,
+      "lead": {
+        "text": "Sessions that began on a link made with Share a tracked link.",
+        "words": 12,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 1440,
+      "key": "share",
+      "height": 1320,
+      "lead": {
+        "text": "Copy a link to post; its sessions show under Sessions by tagged link.",
+        "words": 13,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 1440,
+      "key": "funnel",
+      "height": 572,
+      "lead": {
+        "text": "The funnel above, with one row for each group.",
+        "words": 9,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [
+        "Product view × 414",
+        "Product view × 72.5%",
+        "Added to cart × 131",
+        "Added to cart × 31.6%",
+        "Checkout started × 69"
+      ],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 1440,
+      "key": "exits",
+      "height": 716,
+      "lead": {
+        "text": "The last page of each session that ended without an order.",
+        "words": 11,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 1440,
+      "key": "abandoned",
+      "height": 716,
+      "lead": {
+        "text": "Sessions that added to the cart, opened checkout and sent no order.",
+        "words": 12,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 1440,
+      "key": "pages",
+      "height": 396,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 1440,
+      "key": "searches",
+      "height": 214,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 1440,
+      "key": "misses",
+      "height": 214,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 1440,
+      "key": "products",
+      "height": 513,
+      "lead": {
+        "text": "Products that draw interest but don't sell.",
+        "words": 7,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 1440,
+      "key": "categories",
+      "height": 284,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 1440,
+      "key": "buyers",
+      "height": 181,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 1440,
+      "key": "filters (device chosen)",
+      "height": 231,
+      "lead": {
+        "text": "Source, device and tagged link limit sales to linked orders.",
+        "words": 10,
+        "lines": 1,
+        "left": 333
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 2560,
+      "key": "filters",
+      "height": 186,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 2560,
+      "key": "coverage",
+      "height": 165,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 2560,
+      "key": "sources",
+      "height": 352,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 2560,
+      "key": "devices",
+      "height": 352,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 2560,
+      "key": "tagged",
+      "height": 1328,
+      "lead": {
+        "text": "Sessions that began on a link made with Share a tracked link.",
+        "words": 12,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 2560,
+      "key": "share",
+      "height": 1328,
+      "lead": {
+        "text": "Copy a link to post; its sessions show under Sessions by tagged link.",
+        "words": 13,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 2560,
+      "key": "funnel",
+      "height": 580,
+      "lead": {
+        "text": "The funnel above, with one row for each group.",
+        "words": 9,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [
+        "Product view × 414",
+        "Product view × 72.5%",
+        "Added to cart × 131",
+        "Added to cart × 31.6%",
+        "Checkout started × 69"
+      ],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 2560,
+      "key": "exits",
+      "height": 724,
+      "lead": {
+        "text": "The last page of each session that ended without an order.",
+        "words": 11,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 2560,
+      "key": "abandoned",
+      "height": 724,
+      "lead": {
+        "text": "Sessions that added to the cart, opened checkout and sent no order.",
+        "words": 12,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 2560,
+      "key": "pages",
+      "height": 404,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 2560,
+      "key": "searches",
+      "height": 222,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 2560,
+      "key": "misses",
+      "height": 222,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 2560,
+      "key": "products",
+      "height": 521,
+      "lead": {
+        "text": "Products that draw interest but don't sell.",
+        "words": 7,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 2560,
+      "key": "categories",
+      "height": 292,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 2560,
+      "key": "buyers",
+      "height": 189,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "en",
+      "width": 2560,
+      "key": "filters (device chosen)",
+      "height": 215,
+      "lead": {
+        "text": "Source, device and tagged link limit sales to linked orders.",
+        "words": 10,
+        "lines": 1,
+        "left": 635.5
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 390,
+      "key": "filters",
+      "height": 475,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 390,
+      "key": "coverage",
+      "height": 542,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 390,
+      "key": "sources",
+      "height": 344,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 390,
+      "key": "devices",
+      "height": 240,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 390,
+      "key": "tagged",
+      "height": 1548,
+      "lead": {
+        "text": "Vipindi vilivyoanzia kwenye kiungo kilichotengenezwa kwa Shiriki kiungo maalum.",
+        "words": 9,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 390,
+      "key": "share",
+      "height": 651,
+      "lead": {
+        "text": "Nakili kiungo cha kuweka; vipindi vyake vinaonekana chini ya Vipindi kwa kiungo maalum.",
+        "words": 13,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 390,
+      "key": "funnel",
+      "height": 1008,
+      "lead": {
+        "text": "Hatua za ununuzi zilizo juu, kila kundi kwenye safu yake.",
+        "words": 10,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 390,
+      "key": "exits",
+      "height": 736,
+      "lead": {
+        "text": "Ukurasa wa mwisho wa kila kipindi kilichoisha bila agizo.",
+        "words": 9,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 390,
+      "key": "abandoned",
+      "height": 533,
+      "lead": {
+        "text": "Vipindi vilivyoweka bidhaa kikapuni, vikafungua malipo bila kutuma agizo.",
+        "words": 9,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 390,
+      "key": "pages",
+      "height": 396,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 390,
+      "key": "searches",
+      "height": 214,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 390,
+      "key": "misses",
+      "height": 162,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 390,
+      "key": "products",
+      "height": 1063,
+      "lead": {
+        "text": "Bidhaa zinazovutia wateja lakini haziuzwi.",
+        "words": 5,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 390,
+      "key": "categories",
+      "height": 625,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 390,
+      "key": "buyers",
+      "height": 282,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 390,
+      "key": "filters (device chosen)",
+      "height": 525,
+      "lead": {
+        "text": "Chanzo, kifaa na kiungo maalum huchuja mauzo kwa maagizo yaliyounganishwa tu.",
+        "words": 11,
+        "lines": 2,
+        "left": 39
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "key": "filters",
+      "height": 202,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "key": "coverage",
+      "height": 272,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "key": "sources",
+      "height": 344,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "key": "devices",
+      "height": 344,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "key": "tagged",
+      "height": 1340,
+      "lead": {
+        "text": "Vipindi vilivyoanzia kwenye kiungo kilichotengenezwa kwa Shiriki kiungo maalum.",
+        "words": 9,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "key": "share",
+      "height": 1340,
+      "lead": {
+        "text": "Nakili kiungo cha kuweka; vipindi vyake vinaonekana chini ya Vipindi kwa kiungo maalum.",
+        "words": 13,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "key": "funnel",
+      "height": 593,
+      "lead": {
+        "text": "Hatua za ununuzi zilizo juu, kila kundi kwenye safu yake.",
+        "words": 10,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [
+        "Kuangalia bidhaa × 414",
+        "Kuangalia bidhaa × 72.5%",
+        "Kuweka kikapuni × 131",
+        "Kuweka kikapuni × 31.6%",
+        "Kuanza malipo × 69"
+      ],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "key": "exits",
+      "height": 716,
+      "lead": {
+        "text": "Ukurasa wa mwisho wa kila kipindi kilichoisha bila agizo.",
+        "words": 9,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "key": "abandoned",
+      "height": 716,
+      "lead": {
+        "text": "Vipindi vilivyoweka bidhaa kikapuni, vikafungua malipo bila kutuma agizo.",
+        "words": 9,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "key": "pages",
+      "height": 396,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "key": "searches",
+      "height": 214,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "key": "misses",
+      "height": 214,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "key": "products",
+      "height": 513,
+      "lead": {
+        "text": "Bidhaa zinazovutia wateja lakini haziuzwi.",
+        "words": 5,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "key": "categories",
+      "height": 284,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "key": "buyers",
+      "height": 181,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "key": "filters (device chosen)",
+      "height": 231,
+      "lead": {
+        "text": "Chanzo, kifaa na kiungo maalum huchuja mauzo kwa maagizo yaliyounganishwa tu.",
+        "words": 11,
+        "lines": 1,
+        "left": 333
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "key": "filters",
+      "height": 186,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "key": "coverage",
+      "height": 206,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "key": "sources",
+      "height": 352,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "key": "devices",
+      "height": 352,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "key": "tagged",
+      "height": 1328,
+      "lead": {
+        "text": "Vipindi vilivyoanzia kwenye kiungo kilichotengenezwa kwa Shiriki kiungo maalum.",
+        "words": 9,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "key": "share",
+      "height": 1328,
+      "lead": {
+        "text": "Nakili kiungo cha kuweka; vipindi vyake vinaonekana chini ya Vipindi kwa kiungo maalum.",
+        "words": 13,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "key": "funnel",
+      "height": 580,
+      "lead": {
+        "text": "Hatua za ununuzi zilizo juu, kila kundi kwenye safu yake.",
+        "words": 10,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [
+        "Kuangalia bidhaa × 414",
+        "Kuangalia bidhaa × 72.5%",
+        "Kuweka kikapuni × 131",
+        "Kuweka kikapuni × 31.6%",
+        "Kuanza malipo × 69"
+      ],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "key": "exits",
+      "height": 724,
+      "lead": {
+        "text": "Ukurasa wa mwisho wa kila kipindi kilichoisha bila agizo.",
+        "words": 9,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "key": "abandoned",
+      "height": 724,
+      "lead": {
+        "text": "Vipindi vilivyoweka bidhaa kikapuni, vikafungua malipo bila kutuma agizo.",
+        "words": 9,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "key": "pages",
+      "height": 404,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "key": "searches",
+      "height": 222,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "key": "misses",
+      "height": 222,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "key": "products",
+      "height": 521,
+      "lead": {
+        "text": "Bidhaa zinazovutia wateja lakini haziuzwi.",
+        "words": 5,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "key": "categories",
+      "height": 292,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "key": "buyers",
+      "height": 189,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "key": "filters (device chosen)",
+      "height": 215,
+      "lead": {
+        "text": "Chanzo, kifaa na kiungo maalum huchuja mauzo kwa maagizo yaliyounganishwa tu.",
+        "words": 11,
+        "lines": 1,
+        "left": 635.5
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 390,
+      "key": "filters",
+      "height": 475,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 390,
+      "key": "coverage",
+      "height": 420,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 390,
+      "key": "sources",
+      "height": 344,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 390,
+      "key": "devices",
+      "height": 240,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 390,
+      "key": "tagged",
+      "height": 1548,
+      "lead": {
+        "text": "Sessions that began on a link made with Share a tracked link.",
+        "words": 12,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 390,
+      "key": "share",
+      "height": 651,
+      "lead": {
+        "text": "Copy a link to post; its sessions show under Sessions by tagged link.",
+        "words": 13,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 390,
+      "key": "funnel",
+      "height": 947,
+      "lead": {
+        "text": "The funnel above, with one row for each group.",
+        "words": 9,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 390,
+      "key": "exits",
+      "height": 736,
+      "lead": {
+        "text": "The last page of each session that ended without an order.",
+        "words": 11,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 390,
+      "key": "abandoned",
+      "height": 508,
+      "lead": {
+        "text": "Sessions that added to the cart, opened checkout and sent no order.",
+        "words": 12,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 390,
+      "key": "pages",
+      "height": 396,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 390,
+      "key": "searches",
+      "height": 214,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 390,
+      "key": "misses",
+      "height": 162,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 390,
+      "key": "products",
+      "height": 980,
+      "lead": {
+        "text": "Products that draw interest but don't sell.",
+        "words": 7,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 390,
+      "key": "categories",
+      "height": 625,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 390,
+      "key": "buyers",
+      "height": 282,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 390,
+      "key": "filters (device chosen)",
+      "height": 525,
+      "lead": {
+        "text": "Source, device and tagged link limit sales to linked orders.",
+        "words": 10,
+        "lines": 2,
+        "left": 39
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 1440,
+      "key": "filters",
+      "height": 202,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 1440,
+      "key": "coverage",
+      "height": 196,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 1440,
+      "key": "sources",
+      "height": 344,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 1440,
+      "key": "devices",
+      "height": 344,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 1440,
+      "key": "tagged",
+      "height": 1320,
+      "lead": {
+        "text": "Sessions that began on a link made with Share a tracked link.",
+        "words": 12,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 1440,
+      "key": "share",
+      "height": 1320,
+      "lead": {
+        "text": "Copy a link to post; its sessions show under Sessions by tagged link.",
+        "words": 13,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 1440,
+      "key": "funnel",
+      "height": 572,
+      "lead": {
+        "text": "The funnel above, with one row for each group.",
+        "words": 9,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [
+        "Product view × 414",
+        "Product view × 72.5%",
+        "Added to cart × 131",
+        "Added to cart × 31.6%",
+        "Checkout started × 69"
+      ],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 1440,
+      "key": "exits",
+      "height": 716,
+      "lead": {
+        "text": "The last page of each session that ended without an order.",
+        "words": 11,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 1440,
+      "key": "abandoned",
+      "height": 716,
+      "lead": {
+        "text": "Sessions that added to the cart, opened checkout and sent no order.",
+        "words": 12,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 1440,
+      "key": "pages",
+      "height": 396,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 1440,
+      "key": "searches",
+      "height": 214,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 1440,
+      "key": "misses",
+      "height": 214,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 1440,
+      "key": "products",
+      "height": 513,
+      "lead": {
+        "text": "Products that draw interest but don't sell.",
+        "words": 7,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 1440,
+      "key": "categories",
+      "height": 284,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 1440,
+      "key": "buyers",
+      "height": 181,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 1440,
+      "key": "filters (device chosen)",
+      "height": 231,
+      "lead": {
+        "text": "Source, device and tagged link limit sales to linked orders.",
+        "words": 10,
+        "lines": 1,
+        "left": 333
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 2560,
+      "key": "filters",
+      "height": 186,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 2560,
+      "key": "coverage",
+      "height": 165,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 2560,
+      "key": "sources",
+      "height": 352,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 2560,
+      "key": "devices",
+      "height": 352,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 2560,
+      "key": "tagged",
+      "height": 1328,
+      "lead": {
+        "text": "Sessions that began on a link made with Share a tracked link.",
+        "words": 12,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 2560,
+      "key": "share",
+      "height": 1328,
+      "lead": {
+        "text": "Copy a link to post; its sessions show under Sessions by tagged link.",
+        "words": 13,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 2560,
+      "key": "funnel",
+      "height": 580,
+      "lead": {
+        "text": "The funnel above, with one row for each group.",
+        "words": 9,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [
+        "Product view × 414",
+        "Product view × 72.5%",
+        "Added to cart × 131",
+        "Added to cart × 31.6%",
+        "Checkout started × 69"
+      ],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 2560,
+      "key": "exits",
+      "height": 724,
+      "lead": {
+        "text": "The last page of each session that ended without an order.",
+        "words": 11,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 2560,
+      "key": "abandoned",
+      "height": 724,
+      "lead": {
+        "text": "Sessions that added to the cart, opened checkout and sent no order.",
+        "words": 12,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 2560,
+      "key": "pages",
+      "height": 404,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 2560,
+      "key": "searches",
+      "height": 222,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 2560,
+      "key": "misses",
+      "height": 222,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 2560,
+      "key": "products",
+      "height": 521,
+      "lead": {
+        "text": "Products that draw interest but don't sell.",
+        "words": 7,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 2560,
+      "key": "categories",
+      "height": 292,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 2560,
+      "key": "buyers",
+      "height": 189,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "en",
+      "width": 2560,
+      "key": "filters (device chosen)",
+      "height": 215,
+      "lead": {
+        "text": "Source, device and tagged link limit sales to linked orders.",
+        "words": 10,
+        "lines": 1,
+        "left": 635.5
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 390,
+      "key": "filters",
+      "height": 475,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 390,
+      "key": "coverage",
+      "height": 488,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 390,
+      "key": "sources",
+      "height": 344,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 390,
+      "key": "devices",
+      "height": 240,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 390,
+      "key": "tagged",
+      "height": 1548,
+      "lead": {
+        "text": "Vipindi vilivyoanzia kwenye kiungo kilichotengenezwa kwa Shiriki kiungo maalum.",
+        "words": 9,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 390,
+      "key": "share",
+      "height": 651,
+      "lead": {
+        "text": "Nakili kiungo cha kuweka; vipindi vyake vinaonekana chini ya Vipindi kwa kiungo maalum.",
+        "words": 13,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 390,
+      "key": "funnel",
+      "height": 1008,
+      "lead": {
+        "text": "Hatua za ununuzi zilizo juu, kila kundi kwenye safu yake.",
+        "words": 10,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 390,
+      "key": "exits",
+      "height": 736,
+      "lead": {
+        "text": "Ukurasa wa mwisho wa kila kipindi kilichoisha bila agizo.",
+        "words": 9,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 390,
+      "key": "abandoned",
+      "height": 533,
+      "lead": {
+        "text": "Vipindi vilivyoweka bidhaa kikapuni, vikafungua malipo bila kutuma agizo.",
+        "words": 9,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 390,
+      "key": "pages",
+      "height": 396,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 390,
+      "key": "searches",
+      "height": 214,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 390,
+      "key": "misses",
+      "height": 162,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 390,
+      "key": "products",
+      "height": 980,
+      "lead": {
+        "text": "Bidhaa zinazovutia wateja lakini haziuzwi.",
+        "words": 5,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 390,
+      "key": "categories",
+      "height": 625,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 390,
+      "key": "buyers",
+      "height": 282,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 390,
+      "key": "filters (device chosen)",
+      "height": 525,
+      "lead": {
+        "text": "Chanzo, kifaa na kiungo maalum huchuja mauzo kwa maagizo yaliyounganishwa tu.",
+        "words": 11,
+        "lines": 2,
+        "left": 39
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 1440,
+      "key": "filters",
+      "height": 202,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 1440,
+      "key": "coverage",
+      "height": 196,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 1440,
+      "key": "sources",
+      "height": 344,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 1440,
+      "key": "devices",
+      "height": 344,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 1440,
+      "key": "tagged",
+      "height": 1340,
+      "lead": {
+        "text": "Vipindi vilivyoanzia kwenye kiungo kilichotengenezwa kwa Shiriki kiungo maalum.",
+        "words": 9,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 1440,
+      "key": "share",
+      "height": 1340,
+      "lead": {
+        "text": "Nakili kiungo cha kuweka; vipindi vyake vinaonekana chini ya Vipindi kwa kiungo maalum.",
+        "words": 13,
+        "lines": 2,
+        "left": 0
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 1440,
+      "key": "funnel",
+      "height": 593,
+      "lead": {
+        "text": "Hatua za ununuzi zilizo juu, kila kundi kwenye safu yake.",
+        "words": 10,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [
+        "Kuangalia bidhaa × 414",
+        "Kuangalia bidhaa × 72.5%",
+        "Kuweka kikapuni × 131",
+        "Kuweka kikapuni × 31.6%",
+        "Kuanza malipo × 69"
+      ],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 1440,
+      "key": "exits",
+      "height": 716,
+      "lead": {
+        "text": "Ukurasa wa mwisho wa kila kipindi kilichoisha bila agizo.",
+        "words": 9,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 1440,
+      "key": "abandoned",
+      "height": 716,
+      "lead": {
+        "text": "Vipindi vilivyoweka bidhaa kikapuni, vikafungua malipo bila kutuma agizo.",
+        "words": 9,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 1440,
+      "key": "pages",
+      "height": 396,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 1440,
+      "key": "searches",
+      "height": 214,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 1440,
+      "key": "misses",
+      "height": 214,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 1440,
+      "key": "products",
+      "height": 513,
+      "lead": {
+        "text": "Bidhaa zinazovutia wateja lakini haziuzwi.",
+        "words": 5,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 1440,
+      "key": "categories",
+      "height": 284,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 1440,
+      "key": "buyers",
+      "height": 181,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 1440,
+      "key": "filters (device chosen)",
+      "height": 231,
+      "lead": {
+        "text": "Chanzo, kifaa na kiungo maalum huchuja mauzo kwa maagizo yaliyounganishwa tu.",
+        "words": 11,
+        "lines": 1,
+        "left": 333
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 2560,
+      "key": "filters",
+      "height": 186,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 2560,
+      "key": "coverage",
+      "height": 165,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 2560,
+      "key": "sources",
+      "height": 352,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 2560,
+      "key": "devices",
+      "height": 352,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 2560,
+      "key": "tagged",
+      "height": 1328,
+      "lead": {
+        "text": "Vipindi vilivyoanzia kwenye kiungo kilichotengenezwa kwa Shiriki kiungo maalum.",
+        "words": 9,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 2560,
+      "key": "share",
+      "height": 1328,
+      "lead": {
+        "text": "Nakili kiungo cha kuweka; vipindi vyake vinaonekana chini ya Vipindi kwa kiungo maalum.",
+        "words": 13,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 2560,
+      "key": "funnel",
+      "height": 580,
+      "lead": {
+        "text": "Hatua za ununuzi zilizo juu, kila kundi kwenye safu yake.",
+        "words": 10,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [
+        "Kuangalia bidhaa × 414",
+        "Kuangalia bidhaa × 72.5%",
+        "Kuweka kikapuni × 131",
+        "Kuweka kikapuni × 31.6%",
+        "Kuanza malipo × 69"
+      ],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 2560,
+      "key": "exits",
+      "height": 724,
+      "lead": {
+        "text": "Ukurasa wa mwisho wa kila kipindi kilichoisha bila agizo.",
+        "words": 9,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 2560,
+      "key": "abandoned",
+      "height": 724,
+      "lead": {
+        "text": "Vipindi vilivyoweka bidhaa kikapuni, vikafungua malipo bila kutuma agizo.",
+        "words": 9,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 2560,
+      "key": "pages",
+      "height": 404,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 2560,
+      "key": "searches",
+      "height": 222,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 2560,
+      "key": "misses",
+      "height": 222,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 2560,
+      "key": "products",
+      "height": 521,
+      "lead": {
+        "text": "Bidhaa zinazovutia wateja lakini haziuzwi.",
+        "words": 5,
+        "lines": 1,
+        "left": 0
+      },
+      "toggleLeft": 0,
+      "toggleHeight": 44,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 2560,
+      "key": "categories",
+      "height": 292,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 2560,
+      "key": "buyers",
+      "height": 189,
+      "lead": null,
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false,
+      "pageSideScroll": false
+    },
+    {
+      "who": "staff",
+      "lang": "sw",
+      "width": 2560,
+      "key": "filters (device chosen)",
+      "height": 215,
+      "lead": {
+        "text": "Chanzo, kifaa na kiungo maalum huchuja mauzo kwa maagizo yaliyounganishwa tu.",
+        "words": 11,
+        "lines": 1,
+        "left": 635.5
+      },
+      "toggleLeft": null,
+      "toggleHeight": null,
+      "overlaps": [],
+      "outside": [],
+      "sideScroll": false
+    }
+  ],
+  "pageErrors": [],
+  "passed": true,
+  "cleanedUp": true
+}
