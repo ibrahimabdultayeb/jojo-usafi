@@ -2,8 +2,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
 
 type Reply = { error: { code: string } | null };
+type Rpc = (name: string, args: unknown) => { abortSignal: () => Promise<Reply> };
 const { rpc, pending } = vi.hoisted(() => ({
-  rpc:vi.fn((..._args:unknown[]) => ({ abortSignal:vi.fn(async ():Promise<Reply> => ({ error:null })) })),
+  rpc:vi.fn<Rpc>(() => ({ abortSignal:vi.fn(async ():Promise<Reply> => ({ error:null })) })),
   pending:[] as Array<() => Promise<void>>,
 }));
 vi.mock("next/server",()=>({ after:(job:()=>Promise<void>)=>pending.push(job) }));
