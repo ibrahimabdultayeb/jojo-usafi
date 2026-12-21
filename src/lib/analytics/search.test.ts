@@ -118,6 +118,20 @@ describe("catalogue words are labelled", () => {
   });
 });
 
+describe("local search events (docs/qa/ANALYTICS-S0d/REPORT.md)", () => {
+  it("keeps every label already stored in the local data", () => {
+    for (const label of ["handwash", "sabuni", "quack", "lemon", "laundry", "tile", "mop vinegar", "soap"]) {
+      expect(searchLabel(label), label).toBe(label);
+    }
+  });
+
+  it("labels the shop searches typed by QA scripts and still drops their nonsense ones", () => {
+    for (const query of ["soapy", "sabuni", "soap", "ozone", "lemon", "dawa ya choo", "quack"]) expect(searchLabel(query), query).toBe(query);
+    expect(searchLabel("DeTeRgEnT")).toBe("detergent");
+    for (const query of ["ap06nothingmatches", "zzzzzz", "qa02-no-such-product-xyz", "NO-MATCH-FIXTURE"]) expect(searchLabel(query), query).toBeNull();
+  });
+});
+
 describe("personal data stays null", () => {
   const names = ["Juma", "Asha Mushi", "John Mwakyusa", "Mama Neema", "Baraka Joseph", "Halima", "Mr Juma", "Neema"];
   const phones = [
