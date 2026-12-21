@@ -77,28 +77,31 @@ export function ShareLink({ origin, locale, copy, labels, categories, products }
   return <div className={css.share}>
     <p>{copy.intro}</p>
     <label className={css.field}><span>{copy.place}</span>
-      <GlideSelect className={css.select} animateOptions ariaLabel={copy.place} value={campaign}
+      {/* A name renders GlideSelect's native mirror, so these match the filter controls above. */}
+      <GlideSelect className={css.select} animateOptions ariaLabel={copy.place} name="share-place" value={campaign}
         onChange={value => { if (isCampaign(value)) setCampaign(value); }}
         options={CAMPAIGNS.map(value => ({ value, label: labels[value] }))}/>
     </label>
     <label className={css.field}><span>{copy.page}</span>
-      <GlideSelect className={css.select} animateOptions ariaLabel={copy.page} value={kind}
+      <GlideSelect className={css.select} animateOptions ariaLabel={copy.page} name="share-page" value={kind}
         onChange={value => { if (value === "shop" || value === "category" || value === "product") setKind(value); }}
         options={pages}/>
     </label>
     {kind === "category" && <label className={css.field}><span>{copy.category}</span>
-      <GlideSelect className={css.select} animateOptions ariaLabel={copy.category} value={category}
+      <GlideSelect className={css.select} animateOptions ariaLabel={copy.category} name="share-category" value={category}
         onChange={setCategory} options={choose(categories)}/>
     </label>}
     {kind === "product" && <label className={css.field}><span>{copy.product}</span>
-      <GlideSelect className={css.select} animateOptions ariaLabel={copy.product} value={product}
+      <GlideSelect className={css.select} animateOptions ariaLabel={copy.product} name="share-product" value={product}
         onChange={setProduct} options={choose(products)}/>
     </label>}
     <div className={css.field}>
       {/* The switch carries the same name for screen readers. */}
       <span aria-hidden="true">{copy.language}</span>
-      <Segment label={copy.language} value={language} onChange={setLanguage}
-        items={(["en", "sw"] as const).map(value => ({ value, label: localeName[value] }))}/>
+      <div className={css.choice}>
+        <Segment label={copy.language} value={language} onChange={setLanguage}
+          items={(["en", "sw"] as const).map(value => ({ value, label: localeName[value] }))}/>
+      </div>
     </div>
     <div className={css.field}>
       <span id={ids + "link"}>{copy.link}</span>

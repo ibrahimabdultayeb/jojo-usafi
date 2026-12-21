@@ -185,8 +185,10 @@ export default async function WebsiteJourney({searchParams}: Props) {
         {select("device",devices.map(slug=>({slug,name:t[slug]})))}
         <JourneySelect name="campaign" label={t.taggedLink} active={filters.campaign ?? ""}
           choices={[{value:"",label:t.all},...CAMPAIGNS.map(value=>({value,label:t.campaigns[value]}))]}/>
-        <button type="submit">{copy.ranges.apply}</button>
-        <Link prefetch={false} href={journeyHref(range,locale)}>{t.reset}</Link>
+        <div className={css.actions}>
+          <button type="submit">{copy.ranges.apply}</button>
+          <Link prefetch={false} href={journeyHref(range,locale)}>{t.reset}</Link>
+        </div>
       </JourneyForm>
       {(!categories || !zones) && retry}
       {(filters.zone || attributed) && <p>{t.linked}</p>}
