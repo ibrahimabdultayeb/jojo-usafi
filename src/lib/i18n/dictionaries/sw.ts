@@ -385,8 +385,8 @@ export const sw: Dictionary = {
       longestNow: "Mfululizo wako mrefu zaidi hadi sasa",
       noneNow: "Hakuna kwa sasa",
       noneYet: "Bado hakuna",
-      weeks: { one: "wiki {count}", many: "wiki {count}" },
-      days: { one: "siku {count}", many: "siku {count}" },
+      weeks: { one: "Wiki {count}", many: "Wiki {count}" },
+      days: { one: "Siku {count}", many: "Siku {count}" },
       paused: {
         weekOne: "Mfululizo umesimama kwa wiki {count} ambayo haikuhesabiwa. Pengo halivunji wala haliongezi mfululizo.",
         weekMany: "Mfululizo umesimama kwa wiki {count} ambazo hazikuhesabiwa. Pengo halivunji wala haliongezi mfululizo.",

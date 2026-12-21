@@ -250,8 +250,8 @@ describe("words: whole 0, 1 and many forms in English and Kiswahili", () => {
   it("names a streak's length", () => {
     expect([0, 1, 3].map(n => streakLength(en, "week", n, "now"))).toEqual(["None right now", "1 week", "3 weeks"]);
     expect([0, 1, 12].map(n => streakLength(en, "day", n, "ever"))).toEqual(["None yet", "1 day", "12 days"]);
-    expect([0, 1, 3].map(n => streakLength(sw, "week", n, "now"))).toEqual(["Hakuna kwa sasa", "wiki 1", "wiki 3"]);
-    expect([0, 1, 12].map(n => streakLength(sw, "day", n, "ever"))).toEqual(["Bado hakuna", "siku 1", "siku 12"]);
+    expect([0, 1, 3].map(n => streakLength(sw, "week", n, "now"))).toEqual(["Hakuna kwa sasa", "Wiki 1", "Wiki 3"]);
+    expect([0, 1, 12].map(n => streakLength(sw, "day", n, "ever"))).toEqual(["Bado hakuna", "Siku 1", "Siku 12"]);
   });
 
   it("agrees a pause note in number", () => {

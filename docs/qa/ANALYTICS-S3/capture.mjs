@@ -137,7 +137,7 @@ async function shot({ who, lang, width, week = "", open = [], all = false, name 
     };
   });
   // A streak of nothing reads as words ("None right now"), never "0 weeks" / "wiki 0".
-  facts.zeroStreak = /\b0 (weeks?|days?)\b|\b(wiki|siku) 0\b/.test(facts.records ?? "");
+  facts.zeroStreak = /\b0 (weeks?|days?)\b|\b(wiki|siku) 0\b/i.test(facts.records ?? "");
   facts.recordsMoney = /TZS|Product sales|Mauzo ya bidhaa/.test(facts.records ?? "");
   await page.screenshot({ path: join(here, id + ".jpg"), fullPage: true, type: "jpeg", quality: 82 });
   results.push({ id, url: page.url().replace(base, ""), loadMs, errors, ...facts });
