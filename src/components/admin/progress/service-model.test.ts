@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import type { ProgressRow } from "@/lib/admin/progress";
 import { deliveryWeek, REASONS, type DeliveryWeek, type ReasonCode } from "@/lib/admin/delivery";
 import { addDays, type CoverageState } from "@/lib/admin/progress/index";
+import { en } from "@/lib/i18n/dictionaries/en";
+import { sw } from "@/lib/i18n/dictionaries/sw";
+import { attemptsCaption, failedCaption, retriesLine, sentLine } from "./format";
 import type { Scorecard } from "./scorecard-model";
 import { buildService } from "./service-model";
 
@@ -117,6 +120,28 @@ describe("failed attempts and reasons", () => {
   it("keeps orders without a zone as their own row", () => {
     const zones = service(steady(), [{ sent: 2, firstTime: 2 }, { id: null, sent: 1, firstTime: 1 }]).zones;
     expect(zones.map(z => z.id)).toEqual([ZONE.a, null]);
+  });
+});
+
+describe("words: whole 0, 1 and many forms in English and Kiswahili", () => {
+  it("agrees the orders sent with their number", () => {
+    expect(sentLine(en, 1, 1)).toBe("1 of 1 order sent out");
+    expect(sentLine(en, 18, 20)).toBe("18 of 20 orders sent out");
+    expect(sentLine(sw, 1, 1)).toBe("1 kati ya agizo 1 lililotumwa");
+    expect(sentLine(sw, 18, 20)).toBe("18 kati ya maagizo 20 yaliyotumwa");
+  });
+
+  it("captions failed attempts and attempts, and reads zero as a sentence", () => {
+    expect([0, 1, 3].map(n => failedCaption(en, n))).toEqual([null, "failed attempt", "failed attempts"]);
+    expect([0, 1, 3].map(n => failedCaption(sw, n))).toEqual([null, "jaribio lililoshindikana", "majaribio yaliyoshindikana"]);
+    expect(en.adminProgress.service.failedNone).toBe("No failed attempts");
+    expect([1, 22].map(n => attemptsCaption(en, n))).toEqual(["delivery attempt", "delivery attempts"]);
+    expect([1, 22].map(n => attemptsCaption(sw, n))).toEqual(["jaribio la kufikisha", "majaribio ya kufikisha"]);
+  });
+
+  it("says nothing about retries when there were none", () => {
+    expect([0, 1, 2].map(n => retriesLine(en, n))).toEqual([null, "Sent again once", "Sent again 2 times"]);
+    expect([1, 2].map(n => retriesLine(sw, n))).toEqual(["Imetumwa tena mara moja", "Imetumwa tena mara 2"]);
   });
 });
 

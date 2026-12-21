@@ -57,7 +57,7 @@ describe.runIf(process.env.QA_DB_LOCAL === "1")("S12 delivery by zone and reason
         ${order("LOCAL S12 retried", ZONE.big, `'${RETRIED}'`, "completed", at(-5, "09:00"), at(-5, "10:00"), null)},
         ${order("LOCAL S12 demo", ZONE.big, `'${DEMO}'`, "delivery_failed", at(-6, "10:00"), null, "Nobody at the address", "demo")},
         ${Array.from({ length: 15 }, () => order("LOCAL S12 delivered", ZONE.small, "gen_random_uuid()", "completed", at(-4, "10:00"), at(-4, "10:45"), null)).join(",")},
-        ${failures.map(text => order("LOCAL S12 failed", ZONE.small, "gen_random_uuid()", "delivery_failed", at(-4, "10:00"), null, "Other")).join(",")};
+        ${failures.map(() => order("LOCAL S12 failed", ZONE.small, "gen_random_uuid()", "delivery_failed", at(-4, "10:00"), null, "Other")).join(",")};
       -- One dispatch per order at its dispatch time; the retried order gets its own history below.
       insert into public.order_events(order_id, kind, from_state, to_state, occurred_at)
         select id, 'state_changed', 'preparing', 'out_for_delivery', dispatched_at from public.orders
