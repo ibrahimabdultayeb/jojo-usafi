@@ -1,0 +1,1117 @@
+{
+  "base": "http://127.0.0.1:3187",
+  "checks": [
+    {
+      "name": "an in-stock product exists in the local catalogue",
+      "ok": true,
+      "detail": "bubbles-shower-gel-aqua-splash-5lt"
+    },
+    {
+      "name": "(a) the test browser does not identify as automated",
+      "ok": true
+    },
+    {
+      "name": "(a) a fresh browser starts unmarked",
+      "ok": true
+    },
+    {
+      "name": "(a) signing in marks this browser as a staff device",
+      "ok": true
+    },
+    {
+      "name": "(a) Store Settings has the This Device section",
+      "ok": true
+    },
+    {
+      "name": "(a) the switch shows Not Counted",
+      "ok": true
+    },
+    {
+      "name": "(a) the hint says visits from this device are not counted",
+      "ok": true
+    },
+    {
+      "name": "(a) opening the admin while signed in marks an unmarked browser",
+      "ok": true
+    },
+    {
+      "name": "(d) staff device: the browser sent nothing to /api/events",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "(d) staff device: web_events has no rows for its visit",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "(b) choosing Counted shows the saved message",
+      "ok": true,
+      "detail": "Saved on this device."
+    },
+    {
+      "name": "(b) the browser now holds the Counted choice",
+      "ok": true
+    },
+    {
+      "name": "(b) the hint now says visits are counted",
+      "ok": true
+    },
+    {
+      "name": "(b) after a reload the switch still shows Counted",
+      "ok": true
+    },
+    {
+      "name": "(b) after a reload the stored choice is still Counted",
+      "ok": true
+    },
+    {
+      "name": "(b) the saved message does not linger after the reload",
+      "ok": true
+    },
+    {
+      "name": "(b) opening the admin again does not overwrite Counted",
+      "ok": true
+    },
+    {
+      "name": "(b) a staff device set to Counted is recorded",
+      "ok": true,
+      "detail": [
+        "page_view /",
+        "page_view /shop"
+      ]
+    },
+    {
+      "name": "(c) a failed sign-in leaves a fresh browser unmarked",
+      "ok": true
+    },
+    {
+      "name": "(c) that browser's shop visits are still recorded",
+      "ok": true,
+      "detail": [
+        "page_view /"
+      ]
+    },
+    {
+      "name": "(c) a later correct sign-in in the same browser marks it",
+      "ok": true
+    },
+    {
+      "name": "(c) a failed sign-in leaves an earlier Counted choice alone",
+      "ok": true
+    },
+    {
+      "name": "(c) a failed sign-in leaves an earlier Not Counted choice alone",
+      "ok": true
+    },
+    {
+      "name": "(d) the shopper's browser started a visit",
+      "ok": true,
+      "detail": "1f3ca64c-9ee1-4d2e-99d3-720350e606bc"
+    },
+    {
+      "name": "(d) the shopper's browser sent events",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "(d) browsing the shop never marks a browser as staff",
+      "ok": true
+    },
+    {
+      "name": "(d) unmarked shopper: the visit, every page and the product view are stored",
+      "ok": true,
+      "detail": [
+        "session_start /",
+        "page_view /",
+        "page_view /shop",
+        "page_view /product/bubbles-shower-gel-aqua-splash-5lt",
+        "product_view /product/bubbles-shower-gel-aqua-splash-5lt",
+        "page_view /checkout"
+      ]
+    },
+    {
+      "name": "(d) checkout with an empty cart is not a checkout start",
+      "ok": true
+    },
+    {
+      "name": "(d) adding to the cart is stored",
+      "ok": true,
+      "detail": [
+        "session_start /",
+        "page_view /",
+        "page_view /shop",
+        "page_view /product/bubbles-shower-gel-aqua-splash-5lt",
+        "product_view /product/bubbles-shower-gel-aqua-splash-5lt",
+        "page_view /checkout",
+        "page_view /product/bubbles-shower-gel-aqua-splash-5lt",
+        "product_view /product/bubbles-shower-gel-aqua-splash-5lt",
+        "cart_add /product",
+        "page_view /checkout",
+        "checkout_start /checkout"
+      ]
+    },
+    {
+      "name": "(d) checkout with an item counts exactly once",
+      "ok": true,
+      "detail": [
+        "session_start /",
+        "page_view /",
+        "page_view /shop",
+        "page_view /product/bubbles-shower-gel-aqua-splash-5lt",
+        "product_view /product/bubbles-shower-gel-aqua-splash-5lt",
+        "page_view /checkout",
+        "page_view /product/bubbles-shower-gel-aqua-splash-5lt",
+        "product_view /product/bubbles-shower-gel-aqua-splash-5lt",
+        "cart_add /product",
+        "page_view /checkout",
+        "checkout_start /checkout"
+      ]
+    },
+    {
+      "name": "(auto) plain Playwright reports navigator.webdriver and HeadlessChrome",
+      "ok": true
+    },
+    {
+      "name": "(auto) an automated browser sends nothing to /api/events",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "(auto) web_events has no rows for the automated browser",
+      "ok": true
+    },
+    {
+      "name": "(auto) the events route answers every caller the same way (204)",
+      "ok": true,
+      "detail": {
+        "headlessChrome": {
+          "session": "7b72c67b-e1e3-4d6c-a40f-c417dc26fb9e",
+          "status": 204,
+          "rows": 0
+        },
+        "googlebot": {
+          "session": "2101b1fc-e555-4c65-b7b9-7a9b8e30b1ac",
+          "status": 204,
+          "rows": 0
+        },
+        "ordinaryChrome": {
+          "session": "d2312e92-4d7f-4582-be3e-4caab39f9622",
+          "status": 204,
+          "rows": 2
+        },
+        "cubotPhone": {
+          "session": "c4197856-f9b0-4c63-8658-c70e165ca5a6",
+          "status": 204,
+          "rows": 2
+        }
+      }
+    },
+    {
+      "name": "(auto) HeadlessChrome User-Agent: nothing stored",
+      "ok": true
+    },
+    {
+      "name": "(auto) Googlebot User-Agent: nothing stored",
+      "ok": true
+    },
+    {
+      "name": "(auto) ordinary Chrome User-Agent: stored",
+      "ok": true
+    },
+    {
+      "name": "(auto) a real phone whose name contains 'bot' (Cubot): stored",
+      "ok": true
+    },
+    {
+      "name": "(e) en 390px: heading reads This Device",
+      "ok": true
+    },
+    {
+      "name": "(e) en 390px: Not Counted is selected with the hint \"Your visits to the website from ...\"",
+      "ok": true
+    },
+    {
+      "name": "(e) en 390px: \"Not Counted\" text is centred in its half (dx 0, dy -0.5 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 390px: \"Not Counted\" fits, 13px, contrast 6.92:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 390px: \"Counted\" text is centred in its half (dx 0, dy -0.5 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 390px: \"Counted\" fits, 13px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 390px: both halves are the same width (157 / 157 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 390px: the switch is at least 40 px tall (44 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 390px: heading fits, 18px, contrast 16.98:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 390px: intro fits, 16px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 390px: label fits, 16px, contrast 16.98:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 390px: hint fits, 13px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 390px: saved message fits, 13px, contrast 5.42:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 390px: note fits, 13px, contrast 8.31:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 390px: the saved tick sits level with its text (dy 0.4 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 390px: the card lines up with the Contact card (left 0, width 0 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 390px: no sideways scrolling (0 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 1440px: heading reads This Device",
+      "ok": true
+    },
+    {
+      "name": "(e) en 1440px: Counted is selected with the hint \"Your visits from this device are...\"",
+      "ok": true
+    },
+    {
+      "name": "(e) en 1440px: \"Not Counted\" text is centred in its half (dx 0, dy -0.5 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 1440px: \"Not Counted\" fits, 13px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 1440px: \"Counted\" text is centred in its half (dx 0, dy -0.5 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 1440px: \"Counted\" fits, 13px, contrast 6.92:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 1440px: both halves are the same width (177 / 177 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 1440px: the switch is at least 40 px tall (44 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 1440px: heading fits, 18px, contrast 16.98:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 1440px: intro fits, 16px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 1440px: label fits, 16px, contrast 16.98:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 1440px: hint fits, 13px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 1440px: saved message fits, 13px, contrast 5.42:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 1440px: note fits, 13px, contrast 8.31:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 1440px: the saved tick sits level with its text (dy 0.4 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 1440px: the card lines up with the Contact card (left 0, width 0 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 1440px: no sideways scrolling (-15 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 2560px: heading reads This Device",
+      "ok": true
+    },
+    {
+      "name": "(e) en 2560px: Not Counted is selected with the hint \"Your visits to the website from ...\"",
+      "ok": true
+    },
+    {
+      "name": "(e) en 2560px: \"Not Counted\" text is centred in its half (dx 0, dy -0.5 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 2560px: \"Not Counted\" fits, 13px, contrast 6.92:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 2560px: \"Counted\" text is centred in its half (dx 0, dy -0.5 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 2560px: \"Counted\" fits, 13px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 2560px: both halves are the same width (177 / 177 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 2560px: the switch is at least 40 px tall (44 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 2560px: heading fits, 18px, contrast 16.98:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 2560px: intro fits, 16px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 2560px: label fits, 16px, contrast 16.98:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 2560px: hint fits, 13px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 2560px: saved message fits, 13px, contrast 5.42:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 2560px: note fits, 13px, contrast 8.31:1",
+      "ok": true
+    },
+    {
+      "name": "(e) en 2560px: the saved tick sits level with its text (dy 0.4 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 2560px: the card lines up with the Contact card (left 0, width 0 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) en 2560px: no sideways scrolling (-15 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 390px: heading reads Kifaa Hiki",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 390px: Hakihesabiwi is selected with the hint \"Ziara zako kwenye tovuti kutoka ...\"",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 390px: \"Hakihesabiwi\" text is centred in its half (dx 0, dy -0.5 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 390px: \"Hakihesabiwi\" fits, 13px, contrast 6.92:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 390px: \"Kinahesabiwa\" text is centred in its half (dx 0, dy -0.5 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 390px: \"Kinahesabiwa\" fits, 13px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 390px: both halves are the same width (157 / 157 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 390px: the switch is at least 40 px tall (44 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 390px: heading fits, 18px, contrast 16.98:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 390px: intro fits, 16px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 390px: label fits, 16px, contrast 16.98:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 390px: hint fits, 13px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 390px: saved message fits, 13px, contrast 5.42:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 390px: note fits, 13px, contrast 8.31:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 390px: the saved tick sits level with its text (dy 0.4 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 390px: the card lines up with the Contact card (left 0, width 0 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 390px: no sideways scrolling (0 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 1440px: heading reads Kifaa Hiki",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 1440px: Kinahesabiwa is selected with the hint \"Ziara zako kutoka kifaa hiki zin...\"",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 1440px: \"Hakihesabiwi\" text is centred in its half (dx 0, dy -0.5 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 1440px: \"Hakihesabiwi\" fits, 13px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 1440px: \"Kinahesabiwa\" text is centred in its half (dx 0, dy -0.5 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 1440px: \"Kinahesabiwa\" fits, 13px, contrast 6.92:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 1440px: both halves are the same width (177 / 177 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 1440px: the switch is at least 40 px tall (44 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 1440px: heading fits, 18px, contrast 16.98:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 1440px: intro fits, 16px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 1440px: label fits, 16px, contrast 16.98:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 1440px: hint fits, 13px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 1440px: saved message fits, 13px, contrast 5.42:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 1440px: note fits, 13px, contrast 8.31:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 1440px: the saved tick sits level with its text (dy 0.4 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 1440px: the card lines up with the Contact card (left 0, width 0 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 1440px: no sideways scrolling (-15 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 2560px: heading reads Kifaa Hiki",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 2560px: Hakihesabiwi is selected with the hint \"Ziara zako kwenye tovuti kutoka ...\"",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 2560px: \"Hakihesabiwi\" text is centred in its half (dx 0, dy -0.5 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 2560px: \"Hakihesabiwi\" fits, 13px, contrast 6.92:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 2560px: \"Kinahesabiwa\" text is centred in its half (dx 0, dy -0.5 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 2560px: \"Kinahesabiwa\" fits, 13px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 2560px: both halves are the same width (177 / 177 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 2560px: the switch is at least 40 px tall (44 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 2560px: heading fits, 18px, contrast 16.98:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 2560px: intro fits, 16px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 2560px: label fits, 16px, contrast 16.98:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 2560px: hint fits, 13px, contrast 5.62:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 2560px: saved message fits, 13px, contrast 5.42:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 2560px: note fits, 13px, contrast 8.31:1",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 2560px: the saved tick sits level with its text (dy 0.4 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 2560px: the card lines up with the Contact card (left 0, width 0 px)",
+      "ok": true
+    },
+    {
+      "name": "(e) sw 2560px: no sideways scrolling (-15 px)",
+      "ok": true
+    },
+    {
+      "name": "no uncaught page errors in any test browser",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "sessions": {
+    "staffNotCounted": "d8a8b90a-8dbf-45c9-8feb-8bf978a3f1be",
+    "staffCounted": "2100864e-f66f-4307-a5f4-d9c4bfe10312",
+    "afterFailedSignIn": "67f2c767-729a-4fde-9cb1-3079e29e613e",
+    "shopper": "1f3ca64c-9ee1-4d2e-99d3-720350e606bc",
+    "automatedBrowser": "7711de08-da8a-4bab-9d17-73be5bfbe0f2"
+  },
+  "server": {
+    "headlessChrome": {
+      "session": "7b72c67b-e1e3-4d6c-a40f-c417dc26fb9e",
+      "status": 204,
+      "rows": 0
+    },
+    "googlebot": {
+      "session": "2101b1fc-e555-4c65-b7b9-7a9b8e30b1ac",
+      "status": 204,
+      "rows": 0
+    },
+    "ordinaryChrome": {
+      "session": "d2312e92-4d7f-4582-be3e-4caab39f9622",
+      "status": 204,
+      "rows": 2
+    },
+    "cubotPhone": {
+      "session": "c4197856-f9b0-4c63-8658-c70e165ca5a6",
+      "status": 204,
+      "rows": 2
+    }
+  },
+  "layout": [
+    {
+      "lang": "en",
+      "width": 390,
+      "selected": "Not Counted",
+      "options": [
+        {
+          "label": "Not Counted",
+          "active": true,
+          "width": 157,
+          "height": 44,
+          "dx": 0,
+          "dy": -0.5,
+          "fits": true,
+          "fontPx": 13,
+          "contrast": 6.92
+        },
+        {
+          "label": "Counted",
+          "active": false,
+          "width": 157,
+          "height": 44,
+          "dx": 0,
+          "dy": -0.5,
+          "fits": true,
+          "fontPx": 13,
+          "contrast": 5.62
+        }
+      ],
+      "texts": {
+        "heading": {
+          "overflow": false,
+          "fontPx": 18,
+          "contrast": 16.98
+        },
+        "intro": {
+          "overflow": false,
+          "fontPx": 16,
+          "contrast": 5.62
+        },
+        "label": {
+          "overflow": false,
+          "fontPx": 16,
+          "contrast": 16.98
+        },
+        "hint": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 5.62
+        },
+        "saved message": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 5.42
+        },
+        "note": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 8.31
+        }
+      },
+      "statusIconDy": 0.4,
+      "switchWidth": 320,
+      "cardWidth": 354,
+      "cardInMain": {
+        "left": 18,
+        "right": 18,
+        "mainWidth": 390
+      },
+      "cardVsContact": {
+        "dLeft": 0,
+        "dWidth": 0
+      },
+      "overflowX": 0
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "selected": "Counted",
+      "options": [
+        {
+          "label": "Not Counted",
+          "active": false,
+          "width": 177,
+          "height": 44,
+          "dx": 0,
+          "dy": -0.5,
+          "fits": true,
+          "fontPx": 13,
+          "contrast": 5.62
+        },
+        {
+          "label": "Counted",
+          "active": true,
+          "width": 177,
+          "height": 44,
+          "dx": 0,
+          "dy": -0.5,
+          "fits": true,
+          "fontPx": 13,
+          "contrast": 6.92
+        }
+      ],
+      "texts": {
+        "heading": {
+          "overflow": false,
+          "fontPx": 18,
+          "contrast": 16.98
+        },
+        "intro": {
+          "overflow": false,
+          "fontPx": 16,
+          "contrast": 5.62
+        },
+        "label": {
+          "overflow": false,
+          "fontPx": 16,
+          "contrast": 16.98
+        },
+        "hint": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 5.62
+        },
+        "saved message": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 5.42
+        },
+        "note": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 8.31
+        }
+      },
+      "statusIconDy": 0.4,
+      "switchWidth": 360,
+      "cardWidth": 841,
+      "cardInMain": {
+        "left": 272,
+        "right": 36,
+        "mainWidth": 1149
+      },
+      "cardVsContact": {
+        "dLeft": 0,
+        "dWidth": 0
+      },
+      "overflowX": -15
+    },
+    {
+      "lang": "en",
+      "width": 2560,
+      "selected": "Not Counted",
+      "options": [
+        {
+          "label": "Not Counted",
+          "active": true,
+          "width": 177,
+          "height": 44,
+          "dx": 0,
+          "dy": -0.5,
+          "fits": true,
+          "fontPx": 13,
+          "contrast": 6.92
+        },
+        {
+          "label": "Counted",
+          "active": false,
+          "width": 177,
+          "height": 44,
+          "dx": 0,
+          "dy": -0.5,
+          "fits": true,
+          "fontPx": 13,
+          "contrast": 5.62
+        }
+      ],
+      "texts": {
+        "heading": {
+          "overflow": false,
+          "fontPx": 18,
+          "contrast": 16.98
+        },
+        "intro": {
+          "overflow": false,
+          "fontPx": 16,
+          "contrast": 5.62
+        },
+        "label": {
+          "overflow": false,
+          "fontPx": 16,
+          "contrast": 16.98
+        },
+        "hint": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 5.62
+        },
+        "saved message": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 5.42
+        },
+        "note": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 8.31
+        }
+      },
+      "statusIconDy": 0.4,
+      "switchWidth": 360,
+      "cardWidth": 880,
+      "cardInMain": {
+        "left": 522,
+        "right": 286,
+        "mainWidth": 1688
+      },
+      "cardVsContact": {
+        "dLeft": 0,
+        "dWidth": 0
+      },
+      "overflowX": -15
+    },
+    {
+      "lang": "sw",
+      "width": 390,
+      "selected": "Hakihesabiwi",
+      "options": [
+        {
+          "label": "Hakihesabiwi",
+          "active": true,
+          "width": 157,
+          "height": 44,
+          "dx": 0,
+          "dy": -0.5,
+          "fits": true,
+          "fontPx": 13,
+          "contrast": 6.92
+        },
+        {
+          "label": "Kinahesabiwa",
+          "active": false,
+          "width": 157,
+          "height": 44,
+          "dx": 0,
+          "dy": -0.5,
+          "fits": true,
+          "fontPx": 13,
+          "contrast": 5.62
+        }
+      ],
+      "texts": {
+        "heading": {
+          "overflow": false,
+          "fontPx": 18,
+          "contrast": 16.98
+        },
+        "intro": {
+          "overflow": false,
+          "fontPx": 16,
+          "contrast": 5.62
+        },
+        "label": {
+          "overflow": false,
+          "fontPx": 16,
+          "contrast": 16.98
+        },
+        "hint": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 5.62
+        },
+        "saved message": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 5.42
+        },
+        "note": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 8.31
+        }
+      },
+      "statusIconDy": 0.4,
+      "switchWidth": 320,
+      "cardWidth": 354,
+      "cardInMain": {
+        "left": 18,
+        "right": 18,
+        "mainWidth": 390
+      },
+      "cardVsContact": {
+        "dLeft": 0,
+        "dWidth": 0
+      },
+      "overflowX": 0
+    },
+    {
+      "lang": "sw",
+      "width": 1440,
+      "selected": "Kinahesabiwa",
+      "options": [
+        {
+          "label": "Hakihesabiwi",
+          "active": false,
+          "width": 177,
+          "height": 44,
+          "dx": 0,
+          "dy": -0.5,
+          "fits": true,
+          "fontPx": 13,
+          "contrast": 5.62
+        },
+        {
+          "label": "Kinahesabiwa",
+          "active": true,
+          "width": 177,
+          "height": 44,
+          "dx": 0,
+          "dy": -0.5,
+          "fits": true,
+          "fontPx": 13,
+          "contrast": 6.92
+        }
+      ],
+      "texts": {
+        "heading": {
+          "overflow": false,
+          "fontPx": 18,
+          "contrast": 16.98
+        },
+        "intro": {
+          "overflow": false,
+          "fontPx": 16,
+          "contrast": 5.62
+        },
+        "label": {
+          "overflow": false,
+          "fontPx": 16,
+          "contrast": 16.98
+        },
+        "hint": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 5.62
+        },
+        "saved message": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 5.42
+        },
+        "note": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 8.31
+        }
+      },
+      "statusIconDy": 0.4,
+      "switchWidth": 360,
+      "cardWidth": 841,
+      "cardInMain": {
+        "left": 272,
+        "right": 36,
+        "mainWidth": 1149
+      },
+      "cardVsContact": {
+        "dLeft": 0,
+        "dWidth": 0
+      },
+      "overflowX": -15
+    },
+    {
+      "lang": "sw",
+      "width": 2560,
+      "selected": "Hakihesabiwi",
+      "options": [
+        {
+          "label": "Hakihesabiwi",
+          "active": true,
+          "width": 177,
+          "height": 44,
+          "dx": 0,
+          "dy": -0.5,
+          "fits": true,
+          "fontPx": 13,
+          "contrast": 6.92
+        },
+        {
+          "label": "Kinahesabiwa",
+          "active": false,
+          "width": 177,
+          "height": 44,
+          "dx": 0,
+          "dy": -0.5,
+          "fits": true,
+          "fontPx": 13,
+          "contrast": 5.62
+        }
+      ],
+      "texts": {
+        "heading": {
+          "overflow": false,
+          "fontPx": 18,
+          "contrast": 16.98
+        },
+        "intro": {
+          "overflow": false,
+          "fontPx": 16,
+          "contrast": 5.62
+        },
+        "label": {
+          "overflow": false,
+          "fontPx": 16,
+          "contrast": 16.98
+        },
+        "hint": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 5.62
+        },
+        "saved message": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 5.42
+        },
+        "note": {
+          "overflow": false,
+          "fontPx": 13,
+          "contrast": 8.31
+        }
+      },
+      "statusIconDy": 0.4,
+      "switchWidth": 360,
+      "cardWidth": 880,
+      "cardInMain": {
+        "left": 522,
+        "right": 286,
+        "mainWidth": 1688
+      },
+      "cardVsContact": {
+        "dLeft": 0,
+        "dWidth": 0
+      },
+      "overflowX": -15
+    }
+  ],
+  "pageErrors": [],
+  "passed": true
+}
