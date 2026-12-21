@@ -106,6 +106,15 @@ export default async function WebsiteJourney({searchParams}: Props) {
   const attributed = Boolean(filters.source || filters.device || filters.campaign);
   const retry = <Retry href={href()} t={copy}/>;
   const count = (n: number) => <Figure value={n}/>;
+  /* JOURNEY-CALM: a card opens with one short line; its counting rules fold away at the bottom
+     under "How this is counted" (as S16's Opportunities), on the heading's left edge. */
+  const rule = (template: string) => template.replaceAll("{sessions}", String(RULES.rate.minTotal))
+    .replaceAll("{orders}", String(RULES.rate.minExpected));
+  const lead = (text: ReactNode) => <p className={css.lead} data-lead>{text}</p>;
+  function how(rules: ReactNode[]) {
+    return <details className={css.how} data-how><summary data-how-toggle>{t.how}</summary>
+      <ul data-how-body>{rules.map((text, i) => <li key={i}>{text}</li>)}</ul></details>;
+  }
   function gate(data: Coverage | null, body: ReactNode, traffic = true) {
     if (!data) return retry;
     const c = coverage(data,query.from,query.to);
@@ -165,20 +174,20 @@ export default async function WebsiteJourney({searchParams}: Props) {
     if (!opps || !flagged) return retry;
     const { rarelyAdded, outOfStock, removed } = OPPORTUNITY_RULES;
     const r = o.rules;
-    const how = <details className={css.how}><summary>{o.how}</summary><ul>
-      <li>{r.rarelyAdded.replace("{sessions}", String(rarelyAdded.minViewed))}
-        {flagged.shop.rate.ok && <> {r.shopRate.replace("{rate}", rate(flagged.shop.rate.rate))}</>}</li>
-      <li>{r.removed.replace("{removals}", String(removed.minRemovals)).replace("{share}", removed.ofAddsPercent + "%")}</li>
-      <li>{r.outOfStock.replace("{week}", String(outOfStock.minViewsWeek)).replace("{today}", String(outOfStock.minViewsToday))}
-        {!opps.clean_from && <> {r.cleanPending}</>}</li>
-      <li>{r.check}</li><li>{r.columns}</li><li>{r.quiet}</li>
-    </ul></details>;
-    if (!flagged.rows.length) return <><p>{o.intro}</p><p className={css.none}>{o.none}</p>{how}</>;
+    const counted = how([
+      <>{r.rarelyAdded.replace("{sessions}", String(rarelyAdded.minViewed))}
+        {flagged.shop.rate.ok && <> {r.shopRate.replace("{rate}", rate(flagged.shop.rate.rate))}</>}</>,
+      r.removed.replace("{removals}", String(removed.minRemovals)).replace("{share}", removed.ofAddsPercent + "%"),
+      <>{r.outOfStock.replace("{week}", String(outOfStock.minViewsWeek)).replace("{today}", String(outOfStock.minViewsToday))}
+        {!opps.clean_from && <> {r.cleanPending}</>}</>,
+      r.check, r.columns, r.quiet,
+    ]);
+    if (!flagged.rows.length) return <>{lead(o.intro)}<p className={css.none}>{o.none}</p>{counted}</>;
     // Added and Removed are both times, so they read as a pair; the add rate has its own line.
     const figures = (row: Opportunity) => [["viewed", row.viewed], ["added", row.adds], ["removed", row.removals],
       ["bought", row.units], ["inStock", row.available]] as const;
     return <>
-      <p>{o.intro}</p>
+      {lead(o.intro)}
       <div className={css.oppHead} aria-hidden="true" data-opp-head><span>{t.share.product}</span>
         {figures(flagged.rows[0]).map(([key]) => <span key={key}>{o[key]}</span>)}</div>
       <AnimatedList as="ol" className={css.opps} resetKey={href()}>{flagged.rows.map(row => {
@@ -200,7 +209,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
           </div>)}
         </li>;
       })}</AnimatedList>
-      {how}
+      {counted}
     </>;
   }
 
@@ -217,8 +226,9 @@ export default async function WebsiteJourney({searchParams}: Props) {
     // A database without S0c omits the field; S14 needs it, so say so rather than show zero.
     if (!groups.campaigns) return retry;
     const rows = campaignRows(groups.campaigns, report?.current ?? null);
-    const hint = <p>{t.taggedHint.replace("{sessions}", String(RULES.rate.minTotal)).replaceAll("{orders}", String(RULES.rate.minExpected))}</p>;
-    if (!rows.some(row => row.campaign)) return <>{hint}<p>{t.noTagged}</p></>;
+    const hint = lead(t.taggedLead);
+    const counted = how([t.taggedRules.base, rule(t.taggedRules.needs)]);
+    if (!rows.some(row => row.campaign)) return <>{hint}<p>{t.noTagged}</p>{counted}</>;
     const max = Math.max(...rows.map(row => row.sessions));
     return <>{hint}<AnimatedList as="ol" className={css.campaigns} resetKey={href()}>{rows.map((row,index)=>{
       const line = <>
@@ -233,11 +243,9 @@ export default async function WebsiteJourney({searchParams}: Props) {
       return <li key={row.campaign ?? "untagged"}>{row.campaign
         ? <Link prefetch={false} className={css.row} href={href({campaign:row.campaign})}>{line}</Link>
         : <div className={css.row} data-untagged>{line}</div>}</li>;
-    })}</AnimatedList></>;
+    })}</AnimatedList>{counted}</>;
   }
   /* ------------------------------------------- S15: split, exits, abandoned checkouts */
-  const rule = (template: string) => template.replaceAll("{sessions}", String(RULES.rate.minTotal))
-    .replaceAll("{orders}", String(RULES.rate.minExpected));
   const splitLabels: Record<FunnelSplit,string> = {source:t.source,device:t.device,locale:t.share.language,campaign:t.taggedLink};
   const steps = [t.view,t.cart,t.checkout,t.placed];
   /** A group's name; the reader has already refused any value the split cannot produce. */
@@ -264,7 +272,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
     if (!rows.length) return <p>{t.zero}</p>;
     const weak = rows.some(row => row.cells.some(cell => cell.weakest));
     return <>
-      <p>{rule(t.splitHint)}</p>
+      {lead(t.splitLead)}
       {!funnelBy.groups.length && <p>{rule(t.splitNone)}</p>}
       <div className={css.splitHead} aria-hidden="true" data-split-head><span>{splitLabels[split]}</span>{steps.map(step=><span key={step}>{step}</span>)}</div>
       <AnimatedList as="ol" className={css.split} resetKey={href()}>{rows.map(row=>
@@ -286,13 +294,15 @@ export default async function WebsiteJourney({searchParams}: Props) {
         <span>{mark(false)}{tooEarly}</span>
         {weak && <span><span className={css.weak} aria-hidden="true"/>{t.weakestHint}</span>}
       </p>
+      {how([t.splitRules.total, rule(t.splitRules.other), t.splitRules.base, rule(t.splitRules.needs)])}
     </>;
   }
   function exitsList() {
     if (!funnelBy) return retry;
     const {total,rows} = exitRows(funnelBy);
-    const hint = <p>{rule(t.exitsHint)}</p>;
-    if (!total) return <>{hint}<p>{t.noExits}</p></>;
+    const hint = lead(t.exitsLead);
+    const counted = how([t.exitsRules.base, rule(t.exitsRules.needs)]);
+    if (!total) return <>{hint}<p>{t.noExits}</p>{counted}</>;
     const max = Math.max(...rows.map(row => row.sessions));
     return <>{hint}<AnimatedList as="ol" className={css.campaigns} resetKey={href()}>{rows.map((row,index)=>
       <li key={row.path} data-path={row.path}><div className={css.row}>
@@ -302,13 +312,15 @@ export default async function WebsiteJourney({searchParams}: Props) {
           ? <span className={css.rate}><Figure kind="percent" value={row.share.rate}/></span>
           : <span className={css.early}><span>{tooEarly}</span></span>}</small>
       </div></li>)}
-    </AnimatedList></>;
+    </AnimatedList>{counted}</>;
   }
   function abandonedList() {
     if (!funnelBy) return retry;
     const all = checkoutTotal(funnelBy);
-    const hint = <p>{rule(t.abandonedHint)}</p>;
-    if (!all.reached) return <>{hint}<p>{t.noAbandoned}</p></>;
+    const hint = lead(t.abandonedLead);
+    const a = t.abandonedRules;
+    const counted = how([a.adds, a.base, rule(a.needs), a.contact]);
+    if (!all.reached) return <>{hint}<p>{t.noAbandoned}</p>{counted}</>;
     const rows = [{key:"all",name:t.allSessions,note:null as string | null,checkout:all},
       ...splitRows(funnelBy).map(row => ({key:row.group ?? "other",name:nameOf(row),
         note:row.members.length ? includes(row) : null,checkout:row.checkout}))];
@@ -326,7 +338,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
               : <span className={css.early}><span>{tooEarly}</span></span>}
           </small>
         </div></li>)}
-    </AnimatedList></>;
+    </AnimatedList>{counted}</>;
   }
 
   const prefix = locale === "sw" ? "/sw" : "";
@@ -357,7 +369,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
         </div>
       </JourneyForm>
       {(!categories || !zones) && retry}
-      {(filters.zone || attributed) && <p>{t.linked}</p>}
+      {(filters.zone || attributed) && lead([attributed && t.linkedSales, filters.zone && t.linkedZone].filter(Boolean).join(" "))}
     </section>
     <section id="coverage" className={css.coverage}>
       <div className={styles.heading}><h2>{formatPeriod(range.start, range.end, locale)}</h2>

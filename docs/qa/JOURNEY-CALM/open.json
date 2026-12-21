@@ -1,0 +1,252 @@
+{
+  "base": "http://127.0.0.1:3187",
+  "checks": [
+    {
+      "name": "en-390 campaigns: the fold opens with all 2 rules inside the card, filled in, no sideways scroll",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "shown": 2,
+        "inside": true,
+        "filled": true,
+        "sideways": false
+      }
+    },
+    {
+      "name": "en-390 campaigns: it closes again",
+      "ok": true
+    },
+    {
+      "name": "en-390 funnel: the fold opens with all 4 rules inside the card, filled in, no sideways scroll",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "shown": 4,
+        "inside": true,
+        "filled": true,
+        "sideways": false
+      }
+    },
+    {
+      "name": "en-390 funnel: it closes again",
+      "ok": true
+    },
+    {
+      "name": "en-390 exits: the fold opens with all 2 rules inside the card, filled in, no sideways scroll",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "shown": 2,
+        "inside": true,
+        "filled": true,
+        "sideways": false
+      }
+    },
+    {
+      "name": "en-390 exits: it closes again",
+      "ok": true
+    },
+    {
+      "name": "en-390 abandoned: the fold opens with all 4 rules inside the card, filled in, no sideways scroll",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "shown": 4,
+        "inside": true,
+        "filled": true,
+        "sideways": false
+      }
+    },
+    {
+      "name": "en-390 abandoned: it closes again",
+      "ok": true
+    },
+    {
+      "name": "sw-390 campaigns: the fold opens with all 2 rules inside the card, filled in, no sideways scroll",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "shown": 2,
+        "inside": true,
+        "filled": true,
+        "sideways": false
+      }
+    },
+    {
+      "name": "sw-390 campaigns: it closes again",
+      "ok": true
+    },
+    {
+      "name": "sw-390 funnel: the fold opens with all 4 rules inside the card, filled in, no sideways scroll",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "shown": 4,
+        "inside": true,
+        "filled": true,
+        "sideways": false
+      }
+    },
+    {
+      "name": "sw-390 funnel: it closes again",
+      "ok": true
+    },
+    {
+      "name": "sw-390 exits: the fold opens with all 2 rules inside the card, filled in, no sideways scroll",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "shown": 2,
+        "inside": true,
+        "filled": true,
+        "sideways": false
+      }
+    },
+    {
+      "name": "sw-390 exits: it closes again",
+      "ok": true
+    },
+    {
+      "name": "sw-390 abandoned: the fold opens with all 4 rules inside the card, filled in, no sideways scroll",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "shown": 4,
+        "inside": true,
+        "filled": true,
+        "sideways": false
+      }
+    },
+    {
+      "name": "sw-390 abandoned: it closes again",
+      "ok": true
+    },
+    {
+      "name": "en-1440 campaigns: the fold opens with all 2 rules inside the card, filled in, no sideways scroll",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "shown": 2,
+        "inside": true,
+        "filled": true,
+        "sideways": false
+      }
+    },
+    {
+      "name": "en-1440 campaigns: it closes again",
+      "ok": true
+    },
+    {
+      "name": "en-1440 funnel: the fold opens with all 4 rules inside the card, filled in, no sideways scroll",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "shown": 4,
+        "inside": true,
+        "filled": true,
+        "sideways": false
+      }
+    },
+    {
+      "name": "en-1440 funnel: it closes again",
+      "ok": true
+    },
+    {
+      "name": "en-1440 exits: the fold opens with all 2 rules inside the card, filled in, no sideways scroll",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "shown": 2,
+        "inside": true,
+        "filled": true,
+        "sideways": false
+      }
+    },
+    {
+      "name": "en-1440 exits: it closes again",
+      "ok": true
+    },
+    {
+      "name": "en-1440 abandoned: the fold opens with all 4 rules inside the card, filled in, no sideways scroll",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "shown": 4,
+        "inside": true,
+        "filled": true,
+        "sideways": false
+      }
+    },
+    {
+      "name": "en-1440 abandoned: it closes again",
+      "ok": true
+    },
+    {
+      "name": "en-1440: Enter opens a fold from the keyboard",
+      "ok": true
+    },
+    {
+      "name": "sw-2560 campaigns: the fold opens with all 2 rules inside the card, filled in, no sideways scroll",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "shown": 2,
+        "inside": true,
+        "filled": true,
+        "sideways": false
+      }
+    },
+    {
+      "name": "sw-2560 campaigns: it closes again",
+      "ok": true
+    },
+    {
+      "name": "sw-2560 funnel: the fold opens with all 4 rules inside the card, filled in, no sideways scroll",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "shown": 4,
+        "inside": true,
+        "filled": true,
+        "sideways": false
+      }
+    },
+    {
+      "name": "sw-2560 funnel: it closes again",
+      "ok": true
+    },
+    {
+      "name": "sw-2560 exits: the fold opens with all 2 rules inside the card, filled in, no sideways scroll",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "shown": 2,
+        "inside": true,
+        "filled": true,
+        "sideways": false
+      }
+    },
+    {
+      "name": "sw-2560 exits: it closes again",
+      "ok": true
+    },
+    {
+      "name": "sw-2560 abandoned: the fold opens with all 4 rules inside the card, filled in, no sideways scroll",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "shown": 4,
+        "inside": true,
+        "filled": true,
+        "sideways": false
+      }
+    },
+    {
+      "name": "sw-2560 abandoned: it closes again",
+      "ok": true
+    }
+  ],
+  "pageErrors": [],
+  "passed": true,
+  "cleanedUp": true
+}
