@@ -106,7 +106,7 @@ snapshot.functions.push({
   authenticated_can_run: false,
 });
 // S12 delivery by zone and reason is local until rollout. Derive it from its migration.
-const deliverySql = fs.readFileSync("supabase/migrations/20261222110000_delivery_performance.sql", "utf8");
+const deliverySql = fs.readFileSync("supabase/migrations/20261222140000_delivery_performance.sql", "utf8");
 snapshot.functions.push({
   name: "jojo_delivery_performance",
   args: deliverySql.split("create function public.jojo_delivery_performance(")[1].split(")")[0],

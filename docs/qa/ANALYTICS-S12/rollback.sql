@@ -8,7 +8,8 @@ begin;
 drop function public.jojo_delivery_performance(date, date);
 drop function jojo_private.delivery_reason(text);
 -- Let the migration be applied again later through the normal process.
-delete from supabase_migrations.schema_migrations where version = '20261222110000';
+-- (Renumbered from 20261222110000, which S15's web_funnel_split also used.)
+delete from supabase_migrations.schema_migrations where version = '20261222140000';
 
 do $$
 begin

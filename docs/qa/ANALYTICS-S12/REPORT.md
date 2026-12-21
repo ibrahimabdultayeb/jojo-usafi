@@ -86,7 +86,8 @@ Order numbers count from the first real trading day."), with no empty tables. A 
 
 ## The database function
 
-[20261222110000_delivery_performance.sql](../../../supabase/migrations/20261222110000_delivery_performance.sql)
+[20261222140000_delivery_performance.sql](../../../supabase/migrations/20261222140000_delivery_performance.sql)
+(first numbered 20261222110000; renumbered when merging, see "After merging Goals")
 is a **new** migration; no earlier migration was edited. It adds two functions and owns no data
 (no table, column, row or setting):
 
@@ -160,7 +161,7 @@ unavailable" card, and the rest of the page keeps working.
 | Read the last two weeks | fingerprint `47dc19eb0706e53941eae85f92f22e13`: 39 sent, 6 failed attempts, reasons nobody 1 · postponed 1 · address 1 · refused 0 · other 3 |
 | Run `rollback.sql` | `performance_removed t · mapper_removed t · scorecard_kept t`; history entry gone |
 | Read again | `function public.jojo_delivery_performance(date, date) does not exist` |
-| `supabase migration up --local` | "Applying migration 20261222110000_delivery_performance.sql… Local database is up to date." |
+| `supabase migration up --local` | "Applying migration 20261222110000_delivery_performance.sql… Local database is up to date." (its number at the time; rehearsed again under the new number, see "After merging Goals") |
 | Read again | **the same fingerprint** `47dc19eb…2e13`, same counts |
 
 **For the Lead:** apply the migration through the normal process before releasing this app. The
