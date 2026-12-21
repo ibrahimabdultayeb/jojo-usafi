@@ -140,7 +140,11 @@
 .feedback[data-success=true] { color: var(--admin-good); }
 @keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .row { animation-duration: .12s; }
+  /* The global motion reset uses !important. Preserve only this brief
+     opacity transition, without re-enabling any travel. */
+  [data-goals] ul .row, :global(.admin-dialog-overlay)[data-state]:has(.form) {
+    animation-duration: var(--admin-dur-quick, 120ms) !important;
+  }
   :global(.admin-dialog-overlay)[data-state="open"]:has(.form) { animation: reveal .12s linear; }
   :global(.admin-dialog-overlay)[data-state="closing"]:has(.form) { animation: reveal .12s linear reverse both; }
   :global(.admin-dialog-overlay)[data-state="closing"] :global(.admin-dialog):has(.form) { opacity: 1; }
