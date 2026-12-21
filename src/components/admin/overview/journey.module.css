@@ -139,7 +139,10 @@
 .step[data-weakest] .pct { color: var(--admin-warn); }
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
 .panel p.legend { margin: 2px 0 0; }
-.legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.legend > span { display: inline-flex; align-items: flex-start; gap: 6px; line-height: 1.45; }
+/* Each mark sits level with the first line of its words, also when they wrap on a phone. */
+.legend .mark { margin-top: calc((1.45em - 10px) / 2); }
+.legend .weak { height: 1.45em; font-size: inherit; }
 .panel p.by { margin: 0; font-weight: 600; color: var(--admin-secondary); }
 .campaigns .note { flex-basis: 100%; }
 .campaigns [data-total] > span:first-child { color: var(--admin-ink); font-weight: 700; }

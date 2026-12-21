@@ -1,7 +1,7 @@
 import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import Link from "next/link";
 import { JourneyForm, JourneySelect, JourneySplit } from "@/components/admin/overview/JourneyControls";
-import { CountLabel, Figure } from "@/components/admin/overview/Figures";
+import { Figure } from "@/components/admin/overview/Figures";
 import { Appear } from "@/components/admin/motion/Appear";
 import { formatPeriod } from "@/lib/admin/format";
 import { redirect } from "next/navigation";
@@ -185,6 +185,11 @@ export default async function WebsiteJourney({searchParams}: Props) {
     return value === UNTAGGED ? t.untagged : t.campaigns[value as Campaign];
   }
   const nameOf = (row: SplitRow) => row.group === null ? t.otherGroups : groupName(row.group);
+  /** "{count} sessions" with the count drawn like every other number on the page. */
+  function sessionsText(n: number) {
+    const [before, after] = (n === 1 ? t.sessionsOne : t.sessionsMany).split("{count}");
+    return <>{before}{count(n)}{after}</>;
+  }
   const includes = (row: SplitRow) => t.includes.replace("{groups}", row.members.map(groupName).join(" · "));
   /** The plan's "Too early to tell" circle; named for screen readers unless words follow it. */
   const mark = (named = true) => named
@@ -198,15 +203,15 @@ export default async function WebsiteJourney({searchParams}: Props) {
     return <>
       <p>{rule(t.splitHint)}</p>
       {!funnelBy.groups.length && <p>{rule(t.splitNone)}</p>}
-      <div className={css.splitHead} aria-hidden="true"><span>{splitLabels[split]}</span>{steps.map(step=><span key={step}>{step}</span>)}</div>
+      <div className={css.splitHead} aria-hidden="true" data-split-head><span>{splitLabels[split]}</span>{steps.map(step=><span key={step}>{step}</span>)}</div>
       <AnimatedList as="ol" className={css.split} resetKey={href()}>{rows.map(row=>
-        <li key={row.group ?? "other"} data-other={row.group === null || undefined}>
+        <li key={row.group ?? "other"} data-group={row.group ?? "other"} data-other={row.group === null || undefined}>
           <div className={css.splitName}>
             <b>{nameOf(row)}</b>
-            <small><CountLabel template={row.sessions === 1 ? t.sessionsOne : t.sessionsMany} values={{count:row.sessions}}/></small>
+            <small>{sessionsText(row.sessions)}</small>
             {row.members.length > 0 && <small>{includes(row)}</small>}
           </div>
-          {row.cells.map((cell,i)=><div key={cell.step} className={css.step} data-weakest={cell.weakest || undefined}>
+          {row.cells.map((cell,i)=><div key={cell.step} className={css.step} data-step={cell.step} data-weakest={cell.weakest || undefined}>
             <span className={css.stepName}>{steps[i]}</span>
             <span className={css.stepValue}><b>{count(cell.count)}</b>
               {cell.rate.ok ? <span className={css.pct}><Figure kind="percent" value={cell.rate.rate}/></span> : mark()}</span>
@@ -227,7 +232,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
     if (!total) return <>{hint}<p>{t.noExits}</p></>;
     const max = Math.max(...rows.map(row => row.sessions));
     return <>{hint}<AnimatedList as="ol" className={css.campaigns} resetKey={href()}>{rows.map((row,index)=>
-      <li key={row.path}><div className={css.row}>
+      <li key={row.path} data-path={row.path}><div className={css.row}>
         <span>{t.exitPages[row.path]}</span><b>{count(row.sessions)}</b>
         <i aria-hidden="true" style={{"--delay": Math.min(index, 6)*15+"ms", "--size":(100*row.sessions/max)+"%"} as CSSProperties}/>
         <small className={css.detail}>{row.share.ok
@@ -247,7 +252,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
     const max = Math.max(1,all.abandoned);
     return <>{hint}<p className={css.by}>{t.splitBy}: {splitLabels[split]}</p>
       <AnimatedList as="ol" className={css.campaigns} resetKey={href()}>{rows.map((row,index)=>
-        <li key={row.key}><div className={css.row} data-total={row.key === "all" || undefined}>
+        <li key={row.key} data-group={row.key}><div className={css.row} data-total={row.key === "all" || undefined}>
           <span>{row.name}</span><b>{count(row.checkout.abandoned)}</b>
           <i aria-hidden="true" style={{"--delay": Math.min(index, 6)*15+"ms", "--size":(100*row.checkout.abandoned/max)+"%"} as CSSProperties}/>
           <small className={css.detail}>
@@ -311,7 +316,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
     </div>
     {panel(t.funnel,<>{gate(funnel,funnel && <div className={css.funnel}>
       {(["product_view","cart_add","checkout_start","order_placed"] as const).map((step,i)=>
-        <div key={step}>{i+1} · {[t.view,t.cart,t.checkout,t.placed][i]}<b>{count(funnel[step])}</b>
+        <div key={step} data-step={step}>{i+1} · {[t.view,t.cart,t.checkout,t.placed][i]}<b>{count(funnel[step])}</b>
           {step!=="order_placed" && <small>{t.loss} · {drop(funnel.drop_off[step],funnel[step])}</small>}</div>)}
     </div>)}
       <div className={css.splitBar} id="split">
