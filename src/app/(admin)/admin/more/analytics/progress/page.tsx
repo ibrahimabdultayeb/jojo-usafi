@@ -1,3 +1,4 @@
+import { Goals } from "@/components/admin/progress/goals/Goals";
 import { redirect } from "next/navigation";
 import { ProgressScorecard, ProgressUnavailable } from "@/components/admin/progress/ProgressScorecard";
 import { buildScorecard, PROGRESS_PATH } from "@/components/admin/progress/scorecard-model";
@@ -95,7 +96,10 @@ export default async function ProgressPage({ searchParams }: Props) {
     service = null;
   }
   const retry = `${PROGRESS_PATH}?week=${card.selected}`;
-  return <ProgressScorecard card={card} t={t} locale={locale} back={back}>
+  // Plan W1 order: goals (S9) under the header, the weekly scorecard, What
+  // changed (S10), Records and streaks (S11), then Service (S12) at the bottom.
+  return <ProgressScorecard card={card} t={t} locale={locale} back={back}
+    goals={<Goals weeks={rows} role={staff.role} locale={locale}/>}>
     <WhatChanged changes={changes} t={t} locale={locale} finance={card.finance} retry={retry}/>
     <RecordsStreaks records={records} t={t} locale={locale} retry={retry}/>
     <ServiceSection service={service} t={t} locale={locale} retry={retry}/>

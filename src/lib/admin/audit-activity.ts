@@ -19,7 +19,7 @@ function fieldLabel(key: string, locale: Locale) {
   const recorded = key.replace(/_tzs$/, "").replaceAll("_", " ").replace(/^./, c => c.toUpperCase());
   if (locale === "en") return recorded;
   const t = getDictionary(locale).admin;
-  return (t.activity.fields as Record<string, string>)[key] ?? (t.website.columns as Record<string, string>)[key] ?? recorded;
+  return (t.activity.fields as Record<string, string>)[key === "target_tzs" ? "target" : key] ?? (t.website.columns as Record<string, string>)[key] ?? recorded;
 }
 
 function actionLabel(action: string, locale: Locale) {
@@ -31,6 +31,12 @@ function actionLabel(action: string, locale: Locale) {
 
 const SUBJECT_KEY: Record<string, "shopSettings" | "logo" | "website"> = { "Shop settings": "shopSettings", logo: "logo", website: "website" };
 function subjectLabel(table: string, key: string | null, locale: Locale) {
+  if (table === "progress_goals" && key) {
+    const [metric, period] = key.split("/");
+    const t = getDictionary(locale);
+    const name = (t.adminProgress.metrics as Record<string, string>)[metric];
+    if (name && (period === "week" || period === "month")) return name + " · " + t.adminGoals[period];
+  }
   const known = table === "shop_settings" && key ? SUBJECT_KEY[key] : undefined;
   return known && locale !== "en" ? getDictionary(locale).admin.activity.subjects[known] : key;
 }

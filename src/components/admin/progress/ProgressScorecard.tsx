@@ -151,8 +151,9 @@ export function ProgressUnavailable({ t, locale, back }: { t: Dictionary; locale
   </div>;
 }
 
-export function ProgressScorecard({ card, t, locale, back, children }: {
+export function ProgressScorecard({ card, t, locale, back, goals, children }: {
   card: Scorecard; t: Dictionary; locale: Locale; back: Back;
+  goals?: ReactNode;
   /** Sections under the scorecard, such as "What changed" (S10). */
   children?: ReactNode;
 }) {
@@ -174,6 +175,7 @@ export function ProgressScorecard({ card, t, locale, back, children }: {
 
   return <div lang={locale} className={`${overview.dashboard} ${css.page}`}>
     <Header card={card} ctx={ctx} back={back}/>
+    {goals}
 
     {card.verdictsFrom && <p className={css.notice} role="note">
       <AdminIcon name="pending" size={20}/><span>{fill(p.page.firstVerdicts, { date: longDate(locale)(card.verdictsFrom) })}</span>

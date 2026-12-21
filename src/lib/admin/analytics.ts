@@ -4,6 +4,8 @@ import { getServerSupabase } from "@/lib/supabase/server";
 import type { DashboardRange } from "./dashboard";
 import type { Device, Source } from "@/lib/analytics/tracker";
 import { CAMPAIGNS, type Campaign } from "@/lib/analytics/campaign";
+import { FUNNEL_SPLITS, type FunnelSplit } from "./journey";
+import { EXIT_PAGES, SPLIT_VALUES } from "./funnel-split";
 
 /** `campaign` (S0c) keeps only visits that landed on that tagged link. */
 export type AnalyticsFilters = { category?: string; zone?: string; source?: Source; device?: Device; campaign?: Campaign };
@@ -26,6 +28,11 @@ const period = z.object({
 const search = z.object({ query: z.string(), searches: count });
 const totals = z.object({
   category: z.string().nullable(), views: count, adds: count, added_units: count, purchased_units: count,
+});
+// S15: one group's buying steps, plus its checkouts with a cart and those never sent (F15).
+const tally = z.object({
+  sessions: count, product_view: count, cart_add: count, checkout_start: count, order_placed: count,
+  checkout_with_cart: count, abandoned: count,
 });
 const reports = {
   jojo_analytics_overview: metadata.extend({ current: period, previous: period }),
@@ -52,29 +59,39 @@ const reports = {
     purchasers: count, new_purchasers: count, returning_purchasers: count,
     repeat_purchasers: count, repeat_purchase_rate: rate,
   }),
+  // S15 (plan F13/F15). Groups and members must be values the split can produce.
+  jojo_analytics_funnel_by: metadata.extend({
+    dimension: z.enum(FUNNEL_SPLITS), min_sessions: count,
+    groups: z.array(tally.extend({ group: z.string() })),
+    other: tally.extend({ members: z.array(z.string()).min(1) }).nullable(),
+    exits: z.array(z.object({ path: z.enum(EXIT_PAGES), sessions: count })),
+  }).refine(report => [...report.groups.map(row => row.group), ...report.other?.members ?? []]
+    .every(value => SPLIT_VALUES[report.dimension].includes(value))),
 };
 export type AnalyticsReports = { [K in keyof typeof reports]: z.infer<(typeof reports)[K]> };
 
 // Use parseOverviewRange(...).query for inclusive EAT calendar selections.
 // null means unavailable, including contract drift. Never invent an empty result.
-function reader<K extends keyof AnalyticsReports>(name: K) {
-  return async (range: AnalyticsRange): Promise<AnalyticsReports[K] | null> => {
-    try {
-      const db = await getServerSupabase();
-      // p_campaign is sent only when filtering, so unfiltered reports also work on a
-      // database that does not have the S0c migration yet.
-      const { data, error } = await db.rpc(name, {
-        p_from: range.from, p_to: range.to, p_category: range.category, p_zone: range.zone,
-        p_source: range.source, p_device: range.device,
-        ...(range.campaign ? { p_campaign: range.campaign } : {}),
-      });
-      if (error) return null;
-      const parsed = reports[name].safeParse(data);
-      return parsed.success ? parsed.data as AnalyticsReports[K] : null;
-    } catch {
-      return null;
-    }
-  };
+async function read<K extends keyof AnalyticsReports>(name: K, range: AnalyticsRange,
+  extra: Record<string, string> = {}): Promise<AnalyticsReports[K] | null> {
+  try {
+    const db = await getServerSupabase();
+    // p_campaign is sent only when filtering, so unfiltered reports also work on a
+    // database that does not have the S0c migration yet.
+    const { data, error } = await db.rpc(name, {
+      p_from: range.from, p_to: range.to, p_category: range.category, p_zone: range.zone,
+      p_source: range.source, p_device: range.device,
+      ...(range.campaign ? { p_campaign: range.campaign } : {}), ...extra,
+    });
+    if (error) return null;
+    const parsed = reports[name].safeParse(data);
+    return parsed.success ? parsed.data as AnalyticsReports[K] : null;
+  } catch {
+    return null;
+  }
+}
+function reader<K extends Exclude<keyof AnalyticsReports, "jojo_analytics_funnel_by">>(name: K) {
+  return (range: AnalyticsRange) => read(name, range);
 }
 
 export const getAnalyticsOverview = reader("jojo_analytics_overview");
@@ -84,3 +101,6 @@ export const getAnalyticsSearches = reader("jojo_analytics_searches");
 export const getAnalyticsFunnel = reader("jojo_analytics_funnel");
 export const getAnalyticsProducts = reader("jojo_analytics_products");
 export const getAnalyticsCustomers = reader("jojo_analytics_customers");
+/** The buying steps split by `dimension`, exit pages and abandoned checkouts (S15). */
+export const getAnalyticsFunnelBy = (range: AnalyticsRange, dimension: FunnelSplit) =>
+  read("jojo_analytics_funnel_by", range, { p_dimension: dimension });

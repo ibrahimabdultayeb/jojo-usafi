@@ -303,6 +303,7 @@
    No font family and no weight above 600 here: the admin font is about to
    change, and these rules must follow it. */
 .service { gap: 20px; }
+.serviceEmpty { display: grid; justify-items: start; gap: 6px; }
 
 /* Totals: a big figure and its caption share one baseline. */
 .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 16px 32px; max-width: 64rem; }

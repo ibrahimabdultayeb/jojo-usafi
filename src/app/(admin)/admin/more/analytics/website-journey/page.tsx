@@ -1,6 +1,6 @@
 import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import Link from "next/link";
-import { JourneyForm, JourneySelect } from "@/components/admin/overview/JourneyControls";
+import { JourneyForm, JourneySelect, JourneySplit } from "@/components/admin/overview/JourneyControls";
 import { Figure } from "@/components/admin/overview/Figures";
 import { Appear } from "@/components/admin/motion/Appear";
 import { formatPeriod } from "@/lib/admin/format";
@@ -14,8 +14,12 @@ import { getDictionary } from "@/lib/i18n";
 import { adminCopy, adminLocale } from "@/lib/admin/locale";
 import { parseOverviewRange, overviewHref, type OverviewParams } from "@/lib/admin/dashboard-range";
 import { getAnalyticsOverview, getAnalyticsSourcesDevices, getAnalyticsTopPages, getAnalyticsSearches,
-  getAnalyticsFunnel, getAnalyticsProducts, getAnalyticsCustomers, type AnalyticsFilters } from "@/lib/admin/analytics";
-import { coverage, sources, devices, journeyHref, journeyPath, parseFilters, drop, rate, type Coverage } from "@/lib/admin/journey";
+  getAnalyticsFunnel, getAnalyticsProducts, getAnalyticsCustomers, getAnalyticsFunnelBy, type AnalyticsFilters } from "@/lib/admin/analytics";
+import { coverage, sources, devices, journeyHref, journeyPath, parseFilters, parseSplit, drop, rate,
+  DEFAULT_SPLIT, FUNNEL_SPLITS, type Coverage, type FunnelSplit, type JourneyState } from "@/lib/admin/journey";
+import { checkoutTotal, exitRows, splitRows, UNTAGGED, type SplitRow } from "@/lib/admin/funnel-split";
+import { localeName, type Locale } from "@/lib/i18n/config";
+import type { Campaign } from "@/lib/analytics/campaign";
 import { RangePicker } from "@/components/admin/overview/RangePicker";
 import { PROGRESS_PATH } from "@/components/admin/progress/scorecard-model";
 import { Retry } from "@/components/admin/overview/DashboardCard";
@@ -79,13 +83,16 @@ export default async function WebsiteJourney({searchParams}: Props) {
   const {journey:t,adminOverview:copy,adminProgress:{page:{title:progressTitle},verdicts:{tooEarly}}} = getDictionary(locale);
   const range = parseOverviewRange(params);
   const filters = parseFilters(params);
-  const href = (next: AnalyticsFilters = {}) => journeyHref(range,locale,{...filters,...next});
+  // "Split by" (S15) is a view choice, not a filter: links and the range keep it.
+  const split = parseSplit(params);
+  const state: JourneyState = {...filters,split};
+  const href = (next: JourneyState = {}) => journeyHref(range,locale,{...state,...next});
   const query = {...range.query,...filters};
-  const [report,groups,pages,searches,funnel,products,buyers,categories,zones,names,shelf] = await Promise.all([
+  const [report,groups,pages,searches,funnel,products,buyers,categories,zones,names,shelf,funnelBy] = await Promise.all([
     getAnalyticsOverview(query),getAnalyticsSourcesDevices(query),getAnalyticsTopPages(query),
     getAnalyticsSearches(query),getAnalyticsFunnel(query),getAnalyticsProducts(query),getAnalyticsCustomers(query),
     options("categories"),options("delivery_zones"),can(staff.role,"products.view") ? productNames() : null,
-    shelfPages(),
+    shelfPages(),getAnalyticsFunnelBy(query,split),
   ]);
   const meta = report ?? groups ?? pages ?? searches ?? funnel ?? products ?? buyers;
   // Like source and device, a tagged-link filter limits sales to linked orders.
@@ -165,6 +172,100 @@ export default async function WebsiteJourney({searchParams}: Props) {
         : <div className={css.row} data-untagged>{line}</div>}</li>;
     })}</AnimatedList></>;
   }
+  /* ------------------------------------------- S15: split, exits, abandoned checkouts */
+  const rule = (template: string) => template.replaceAll("{sessions}", String(RULES.rate.minTotal))
+    .replaceAll("{orders}", String(RULES.rate.minExpected));
+  const splitLabels: Record<FunnelSplit,string> = {source:t.source,device:t.device,locale:t.share.language,campaign:t.taggedLink};
+  const steps = [t.view,t.cart,t.checkout,t.placed];
+  /** A group's name; the reader has already refused any value the split cannot produce. */
+  function groupName(value: string) {
+    if (split === "source") return t[value as typeof sources[number]];
+    if (split === "device") return t[value as typeof devices[number]];
+    if (split === "locale") return localeName[value as Locale];
+    return value === UNTAGGED ? t.untagged : t.campaigns[value as Campaign];
+  }
+  const nameOf = (row: SplitRow) => row.group === null ? t.otherGroups : groupName(row.group);
+  /** "{count} sessions" with the count drawn like every other number on the page. */
+  function sessionsText(n: number) {
+    const [before, after] = (n === 1 ? t.sessionsOne : t.sessionsMany).split("{count}");
+    return <>{before}{count(n)}{after}</>;
+  }
+  const includes = (row: SplitRow) => t.includes.replace("{groups}", row.members.map(groupName).join(" · "));
+  /** The plan's "Too early to tell" circle; named for screen readers unless words follow it. */
+  const mark = (named = true) => named
+    ? <span className={css.mark} role="img" aria-label={tooEarly} title={tooEarly}/>
+    : <span className={css.mark} aria-hidden="true"/>;
+  function splitTable() {
+    if (!funnelBy) return retry;
+    const rows = splitRows(funnelBy);
+    if (!rows.length) return <p>{t.zero}</p>;
+    const weak = rows.some(row => row.cells.some(cell => cell.weakest));
+    return <>
+      <p>{rule(t.splitHint)}</p>
+      {!funnelBy.groups.length && <p>{rule(t.splitNone)}</p>}
+      <div className={css.splitHead} aria-hidden="true" data-split-head><span>{splitLabels[split]}</span>{steps.map(step=><span key={step}>{step}</span>)}</div>
+      <AnimatedList as="ol" className={css.split} resetKey={href()}>{rows.map(row=>
+        <li key={row.group ?? "other"} data-group={row.group ?? "other"} data-other={row.group === null || undefined}>
+          <div className={css.splitName}>
+            <b>{nameOf(row)}</b>
+            <small>{sessionsText(row.sessions)}</small>
+            {row.members.length > 0 && <small>{includes(row)}</small>}
+          </div>
+          {row.cells.map((cell,i)=><div key={cell.step} className={css.step} data-step={cell.step} data-weakest={cell.weakest || undefined}>
+            <span className={css.stepName}>{steps[i]}</span>
+            <span className={css.stepValue}><b>{count(cell.count)}</b>
+              {cell.rate.ok ? <span className={css.pct}><Figure kind="percent" value={cell.rate.rate}/></span> : mark()}</span>
+            {cell.weakest && <span className={css.weak}>{t.weakest}</span>}
+          </div>)}
+        </li>)}
+      </AnimatedList>
+      <p className={css.legend}>
+        <span>{mark(false)}{tooEarly}</span>
+        {weak && <span><span className={css.weak} aria-hidden="true"/>{t.weakestHint}</span>}
+      </p>
+    </>;
+  }
+  function exitsList() {
+    if (!funnelBy) return retry;
+    const {total,rows} = exitRows(funnelBy);
+    const hint = <p>{rule(t.exitsHint)}</p>;
+    if (!total) return <>{hint}<p>{t.noExits}</p></>;
+    const max = Math.max(...rows.map(row => row.sessions));
+    return <>{hint}<AnimatedList as="ol" className={css.campaigns} resetKey={href()}>{rows.map((row,index)=>
+      <li key={row.path} data-path={row.path}><div className={css.row}>
+        <span>{t.exitPages[row.path]}</span><b>{count(row.sessions)}</b>
+        <i aria-hidden="true" style={{"--delay": Math.min(index, 6)*15+"ms", "--size":(100*row.sessions/max)+"%"} as CSSProperties}/>
+        <small className={css.detail}>{row.share.ok
+          ? <span className={css.rate}><Figure kind="percent" value={row.share.rate}/></span>
+          : <span className={css.early}><span>{tooEarly}</span></span>}</small>
+      </div></li>)}
+    </AnimatedList></>;
+  }
+  function abandonedList() {
+    if (!funnelBy) return retry;
+    const all = checkoutTotal(funnelBy);
+    const hint = <p>{rule(t.abandonedHint)}</p>;
+    if (!all.reached) return <>{hint}<p>{t.noAbandoned}</p></>;
+    const rows = [{key:"all",name:t.allSessions,note:null as string | null,checkout:all},
+      ...splitRows(funnelBy).map(row => ({key:row.group ?? "other",name:nameOf(row),
+        note:row.members.length ? includes(row) : null,checkout:row.checkout}))];
+    const max = Math.max(1,all.abandoned);
+    return <>{hint}<p className={css.by}>{t.splitBy}: {splitLabels[split]}</p>
+      <AnimatedList as="ol" className={css.campaigns} resetKey={href()}>{rows.map((row,index)=>
+        <li key={row.key} data-group={row.key}><div className={css.row} data-total={row.key === "all" || undefined}>
+          <span>{row.name}</span><b>{count(row.checkout.abandoned)}</b>
+          <i aria-hidden="true" style={{"--delay": Math.min(index, 6)*15+"ms", "--size":(100*row.checkout.abandoned/max)+"%"} as CSSProperties}/>
+          <small className={css.detail}>
+            {row.note && <span className={css.note}>{row.note}</span>}
+            <span>{t.reachedCheckout} · {count(row.checkout.reached)}</span>
+            {row.checkout.rate.ok
+              ? <span>{t.notSent} · <span className={css.rate}><Figure kind="percent" value={row.checkout.rate.rate}/></span></span>
+              : <span className={css.early}><span>{tooEarly}</span></span>}
+          </small>
+        </div></li>)}
+    </AnimatedList></>;
+  }
+
   const prefix = locale === "sw" ? "/sw" : "";
   const dates = new URLSearchParams(overviewHref(range,locale).split("?")[1]);
   return <div lang={locale} className={styles.dashboard}>
@@ -174,11 +275,12 @@ export default async function WebsiteJourney({searchParams}: Props) {
           <Link prefetch={false} className="admin-back" href={PROGRESS_PATH}>{progressTitle} <AdminIcon name="arrowRight" size={16} /></Link>
         </span>
         <h1>{t.title}</h1></div>
-      <RangePicker period={formatPeriod(range.start, range.end, locale)} range={range} locale={locale} labels={copy.ranges} filters={filters}/>
+      <RangePicker period={formatPeriod(range.start, range.end, locale)} range={range} locale={locale} labels={copy.ranges} filters={state}/>
     </header>
     <section className={styles.card}>
       <JourneyForm key={href()} action={journeyPath}>
         {[...dates].map(([key,value])=><input key={key} type="hidden" name={key} value={value}/>)}
+        {split !== DEFAULT_SPLIT && <input type="hidden" name="split" value={split}/>}
         {select("category",categories?.map(row=>({...row,name:categoryLabel(row,locale)})) ?? null)}
         {select("zone",zones)}
         {select("source",sources.map(slug=>({slug,name:t[slug]})))}
@@ -187,7 +289,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
           choices={[{value:"",label:t.all},...CAMPAIGNS.map(value=>({value,label:t.campaigns[value]}))]}/>
         <div className={css.actions}>
           <button type="submit">{copy.ranges.apply}</button>
-          <Link prefetch={false} href={journeyHref(range,locale)}>{t.reset}</Link>
+          <Link prefetch={false} href={journeyHref(range,locale,{split})}>{t.reset}</Link>
         </div>
       </JourneyForm>
       {(!categories || !zones) && retry}
@@ -212,11 +314,22 @@ export default async function WebsiteJourney({searchParams}: Props) {
       {panel(t.share.title,<ShareLink origin={shareOrigin()} locale={locale} copy={t.share} labels={t.campaigns}
         categories={categories?.map(row=>({slug:row.slug,name:categoryLabel(row,locale)})) ?? []} products={shelf}/>,"share")}
     </div>
-    {panel(t.funnel,gate(funnel,funnel && <div className={css.funnel}>
+    {panel(t.funnel,<>{gate(funnel,funnel && <div className={css.funnel}>
       {(["product_view","cart_add","checkout_start","order_placed"] as const).map((step,i)=>
-        <div key={step}>{i+1} · {[t.view,t.cart,t.checkout,t.placed][i]}<b>{count(funnel[step])}</b>
+        <div key={step} data-step={step}>{i+1} · {[t.view,t.cart,t.checkout,t.placed][i]}<b>{count(funnel[step])}</b>
           {step!=="order_placed" && <small>{t.loss} · {drop(funnel.drop_off[step],funnel[step])}</small>}</div>)}
-    </div>),"funnel")}
+    </div>)}
+      <div className={css.splitBar} id="split">
+        <h3>{t.splitTitles[split]}</h3>
+        <JourneySplit key={split} label={t.splitBy} active={split}
+          choices={FUNNEL_SPLITS.map(value=>({value,label:splitLabels[value],href:href({split:value})}))}/>
+      </div>
+      {gate(funnelBy,funnelBy && splitTable())}
+    </>,"funnel")}
+    <div className={css.grid}>
+      {panel(t.exits,gate(funnelBy,funnelBy && exitsList()),"exits")}
+      {panel(t.abandoned,gate(funnelBy,funnelBy && abandonedList()),"abandoned")}
+    </div>
     {panel(t.pages,gate(pages,pages && bars(pages.pages.map(row=>({
       label:row.locale.toUpperCase()+" · "+row.path,value:row.sessions,
       href:/^\/[a-z0-9/-]*$/.test(row.path) && !row.path.startsWith("//")

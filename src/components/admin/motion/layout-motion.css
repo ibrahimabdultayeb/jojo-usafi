@@ -43,26 +43,6 @@
 .admin-placeholder { transition:opacity var(--admin-dur-exit) var(--admin-ease-in); }
 .admin-reveal[aria-busy=false] > .admin-placeholder { opacity:0; }
 .admin-placeholder + .admin-result { animation:admin-fade var(--admin-dur-base) var(--admin-ease-out); }
-.admin-fallback { display:flex; flex:1; flex-direction:column; }
-.admin-fallback-out {
-  position:fixed;
-  z-index:5;
-  pointer-events:none;
-  animation:admin-overlay-out var(--admin-dur-exit) var(--admin-ease-in) both;
-}
-.admin-order-skeleton { display:grid; gap:16px; }
-.admin-order-skeleton span {
-  display:block;
-  height:72px;
-  border-radius:13px;
-  background:var(--admin-raised);
-}
-.admin-order-skeleton span:nth-child(1) { width:40%; height:56px; }
-.admin-order-skeleton span:nth-child(2) { height:46px; }
-@media (max-width:768px) {
-  .admin-order-skeleton span:nth-child(n+3) { height:208px; }
-}
-
 .admin-glide {
   position:absolute;
   pointer-events:none;
@@ -80,13 +60,4 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .admin-glide { transition-property:none; }
-}
-
-/* Keep the existing slow-request recovery action above the Orders shapes. */
-.admin-fallback:has(.admin-order-skeleton) { display:grid; grid-template-columns:minmax(0,1fr); }
-.admin-fallback:has(.admin-order-skeleton) > * { grid-area:1/1; }
-.admin-fallback:has(.admin-order-skeleton) .admin-loading-center { opacity:0; }
-.admin-content:has(.admin-order-skeleton) { padding-block-start:32px; }
-@media (max-width:768px) {
-  .admin-content:has(.admin-order-skeleton) { padding-block-start:24px; }
 }

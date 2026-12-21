@@ -53,6 +53,16 @@ for (const name of ["jojo_progress_weeks", "jojo_progress_days"]) {
     authenticated_can_run: progressSql.includes("grant execute on function public." + name + "(integer) to authenticated;"),
   });
 }
+// S9 appends a revision through column grants. Keep the original snapshot untouched.
+const goalSql = fs.readFileSync("supabase/migrations/20261222130000_progress_goals.sql", "utf8");
+const goalColumns = goalSql.match(/grant select, insert \(([^)]+)\) on public\.progress_goals to authenticated;/)![1];
+snapshot.tables.push({ table: "progress_goals", columns: goalColumns.split(", "), authenticated_table_privileges: ["SELECT"] });
+snapshot.functions.push({
+  name: "jojo_progress_goals",
+  args: goalSql.split("create function public.jojo_progress_goals(")[1].split(")")[0],
+  authenticated_can_run: goalSql.includes("grant execute on function public.jojo_progress_goals() to authenticated;"),
+  service_can_run: goalSql.includes("grant execute on function public.jojo_progress_goals() to service_role;"),
+});
 // S8 uses an authenticated, role-checked RPC. Keep the hosted snapshot historical.
 const rhythmSql = fs.readFileSync("supabase/migrations/20261222100000_customer_rhythm.sql", "utf8");
 snapshot.functions.push({

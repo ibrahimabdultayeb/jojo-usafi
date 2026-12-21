@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "name": "before: both S15 functions exist",
+      "ok": true
+    },
+    {
+      "name": "rolled back: both functions are gone",
+      "ok": true
+    },
+    {
+      "name": "the page still loads, with the existing funnel cards",
+      "ok": true
+    },
+    {
+      "name": "the Split by control is still shown",
+      "ok": true
+    },
+    {
+      "name": "the split, exits and checkout parts each say Data unavailable · Try again (never zeros)",
+      "ok": true
+    },
+    {
+      "name": "other panels are unaffected (sources still listed)",
+      "ok": true
+    },
+    {
+      "name": "rolled forward: the migration file restores both functions",
+      "ok": true
+    },
+    {
+      "name": "the three parts are back, with no retry message",
+      "ok": true
+    },
+    {
+      "name": "3 visits under 30: one Other row, and three exit pages",
+      "ok": true
+    },
+    {
+      "name": "no uncaught page errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "pageErrors": [],
+  "passed": true,
+  "restored": true,
+  "cleanedUp": true
+}

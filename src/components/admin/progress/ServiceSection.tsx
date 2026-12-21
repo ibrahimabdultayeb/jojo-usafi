@@ -4,6 +4,7 @@ import { Rail } from "@/components/admin/charts/Rail";
 import { Retry } from "@/components/admin/overview/DashboardCard";
 import overview from "@/components/admin/overview/overview.module.css";
 import { REASONS, type ReasonCode } from "@/lib/admin/delivery";
+import type { CoverageState } from "@/lib/admin/progress/index";
 import { fill, type Dictionary, type Locale } from "@/lib/i18n";
 import {
   attemptsCaption, failedCaption, formatValue, longDate, reasonText, retriesLine, sentLine, unitWords, type UnitWords,
@@ -54,7 +55,8 @@ function Totals({ service, ctx }: { service: Service; ctx: Ctx }) {
   </div>;
 }
 
-function ZoneItem({ zone, ctx }: { zone: ZoneRow; ctx: Ctx }) {
+/** `state` is the week's trading coverage: a week still running badges as "Partial week", not as covered. */
+function ZoneItem({ zone, state, ctx }: { zone: ZoneRow; state: CoverageState; ctx: Ctx }) {
   const { t, locale, words } = ctx;
   const s = t.adminProgress.service;
   const retries = retriesLine(t, zone.retries);
@@ -81,7 +83,7 @@ function ZoneItem({ zone, ctx }: { zone: ZoneRow; ctx: Ctx }) {
         ? <span className={css.zoneFigure}><ProgressNumber value={zone.trip.minutes} unit="minutes" words={words} className={css.zoneValue}/></span>
         : <span className={css.dash}><span aria-hidden="true">—</span><span className="kit-sr">{s.noTrip}</span></span>}</span>
     <span className={css.zoneVerdict} data-area="verdict">
-      {zone.verdict ? <Verdict c={zone.verdict} state="covered" t={t}/> : <span className={css.countsOnly}>{s.countsOnly}</span>}
+      {zone.verdict ? <Verdict c={zone.verdict} state={state} t={t}/> : <span className={css.countsOnly}>{s.countsOnly}</span>}
     </span>
     {zone.verdict && <span className={css.zoneWhy}>{reasonText(t, zone.verdict.reason, "percent", locale)}</span>}
   </li>;
@@ -97,7 +99,7 @@ function Zones({ service, ctx }: { service: Service; ctx: Ctx }) {
       <span>{s.failedCol}</span><span>{s.trip}</span><span>{s.verdict}</span>
     </div>
     <AnimatedList as="ul" className={css.zoneList} resetKey={service.week}>
-      {shown.map(z => <ZoneItem key={z.id ?? "none"} zone={z} ctx={ctx}/>)}
+      {shown.map(z => <ZoneItem key={z.id ?? "none"} zone={z} state={service.state} ctx={ctx}/>)}
     </AnimatedList>
     {rest.length > 0 && <details className={css.more}>
       <summary className={css.moreToggle}>
@@ -105,7 +107,7 @@ function Zones({ service, ctx }: { service: Service; ctx: Ctx }) {
         <span className={css.whenOpen}>{s.showFewer}</span>
         <AdminIcon name="chevronDown" size={16}/>
       </summary>
-      <ul className={css.zoneList}>{rest.map(z => <ZoneItem key={z.id ?? "none"} zone={z} ctx={ctx}/>)}</ul>
+      <ul className={css.zoneList}>{rest.map(z => <ZoneItem key={z.id ?? "none"} zone={z} state={service.state} ctx={ctx}/>)}</ul>
     </details>}
   </div>;
 }
@@ -150,7 +152,11 @@ export function ServiceSection({ service, t, locale, retry }: {
       {service && <p>{fill(s.intro, { date: longDate(locale)(service.week) })}</p>}
     </header>
     {!service ? <Retry href={retry} t={t.adminOverview}/>
-      : service.empty ? <p className={css.quiet}>{reasonText(t, service.empty, "percent", locale)}</p>
+      // The badge names the state; the line under it explains, without repeating it (main's style).
+      : service.empty ? <div className={css.serviceEmpty}>
+        <Verdict c={{ verdict: null, reason: service.empty, direction: null, notes: [], held: false }} state={service.state} t={t}/>
+        <p className={css.quiet}>{reasonText(t, service.empty, "percent", locale)}</p>
+      </div>
       : quiet ? <p className={css.quiet}>{s.noDeliveries}</p>
       : <>
         <Totals service={service} ctx={ctx}/>

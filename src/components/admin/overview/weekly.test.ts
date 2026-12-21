@@ -55,6 +55,20 @@ describe("Overview weekly results", () => {
     expect(rows[0].explanation).toMatch(/four weeks.*36.*8/);
   });
 
+  it("explains tracking gaps once and keeps the reported figures in both languages", () => {
+    const weeks = series([30, 15, 0]);
+    const last = weeks[1];
+    for (const entry of [last.visits, last.conversion]) {
+      entry.cell = { ...entry.cell, state: "possibleGap", why: "gap" };
+    }
+    for (const locale of ["en", "sw"] as const) {
+      const { rows } = weeklySnapshot(weeks, locale)!;
+      const explanation = locale === "en" ? "Not judged until someone checks it." : "Haitolewi uamuzi hadi ikaguliwe.";
+      expect(rows[1]).toMatchObject({ status: "possibleGap", value: "300", explanation });
+      expect(rows[2]).toMatchObject({ status: "possibleGap", value: "6%", explanation });
+    }
+  });
+
   it("does not judge a partial week even if the numbers look decisive", () => {
     const weeks = series([10, 100, 0]);
     const current = weeks[1].completedOrders;

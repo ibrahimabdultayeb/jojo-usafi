@@ -104,7 +104,7 @@ async function LiveBands({ role, locale, range, summary: request, trends, traffi
     <Suspense fallback={<div className={styles.placeholder} aria-busy="true"/>}>
       <AlertCard t={t.alerts} retry={<Retry href={retry} t={t}/>}/>
     </Suspense>
-    <WeekCard weeks={weeks} locale={locale} retry={retry}/>
+    <WeekCard role={role} weeks={weeks} locale={locale} retry={retry}/>
     <section aria-labelledby="dashboard-performance">
       <div className={styles.heading}>
         <h2 id="dashboard-performance">{web.glance}</h2>

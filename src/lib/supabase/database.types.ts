@@ -1571,6 +1571,44 @@ export type Database = {
           },
         ]
       }
+      progress_goals: {
+        Row: {
+          created_at: string
+          id: string
+          metric: string
+          period: string
+          set_by: string
+          starts_on: string
+          target: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          metric: string
+          period: string
+          set_by?: string
+          starts_on: string
+          target: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          metric?: string
+          period?: string
+          set_by?: string
+          starts_on?: string
+          target?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "progress_goals_set_by_fkey"
+            columns: ["set_by"]
+            isOneToOne: false
+            referencedRelation: "admin_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       progress_settings: {
         Row: {
           singleton: boolean
@@ -2330,6 +2368,19 @@ export type Database = {
         }
         Returns: Json
       }
+      jojo_analytics_funnel_by: {
+        Args: {
+          p_campaign?: string
+          p_category?: string
+          p_device?: string
+          p_dimension: string
+          p_from: string
+          p_source?: string
+          p_to: string
+          p_zone?: string
+        }
+        Returns: Json
+      }
       jojo_analytics_overview: {
         Args: {
           p_campaign?: string
@@ -2510,6 +2561,7 @@ export type Database = {
         Returns: boolean
       }
       jojo_progress_days: { Args: { p_days?: number }; Returns: Json[] }
+      jojo_progress_goals: { Args: never; Returns: Json }
       jojo_progress_weeks: { Args: { p_weeks?: number }; Returns: Json[] }
       jojo_publish_website_draft: {
         Args: { p_version: string }
