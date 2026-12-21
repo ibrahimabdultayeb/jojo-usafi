@@ -1,0 +1,428 @@
+[
+  {
+    "name": "owner-sw-390",
+    "reduced": true,
+    "stages": {
+      "confirm": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000016276041662877105,
+        "issues": []
+      },
+      "prepare": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000013427734359083843,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000017089843765916157,
+        "issues": []
+      },
+      "deliver": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000014160156240450306,
+        "issues": []
+      },
+      "total": {
+        "width": 339,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000017089843765916157,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 158,
+      "levels": 5,
+      "crossfadeFrames": 20,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 339,
+      "height": 249,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "editor": {
+      "width": 318,
+      "height": 514.78125,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "errorShift": 0
+  },
+  {
+    "name": "owner-sw-430",
+    "reduced": true,
+    "stages": {
+      "confirm": {
+        "width": 379,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000016276041662877105,
+        "issues": []
+      },
+      "prepare": {
+        "width": 379,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000013427734359083843,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 379,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000017089843765916157,
+        "issues": []
+      },
+      "deliver": {
+        "width": 379,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000014160156240450306,
+        "issues": []
+      },
+      "total": {
+        "width": 379,
+        "height": 636.5625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000017089843765916157,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 153,
+      "levels": 5,
+      "crossfadeFrames": 19,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 379,
+      "height": 249,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "editor": {
+      "width": 358,
+      "height": 514.78125,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "errorShift": 0
+  },
+  {
+    "name": "owner-sw-768",
+    "reduced": true,
+    "stages": {
+      "confirm": {
+        "width": 717,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000024414062522737368,
+        "issues": []
+      },
+      "prepare": {
+        "width": 717,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000013427734359083843,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 717,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00003255208332575421,
+        "issues": []
+      },
+      "deliver": {
+        "width": 717,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00002929687502728484,
+        "issues": []
+      },
+      "total": {
+        "width": 717,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000021972656213620212,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 155,
+      "levels": 5,
+      "crossfadeFrames": 23,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 717,
+      "height": 225,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "editor": {
+      "width": 696,
+      "height": 514.78125,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "errorShift": 0
+  },
+  {
+    "name": "owner-sw-1024",
+    "reduced": true,
+    "stages": {
+      "confirm": {
+        "width": 681.8125,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.01171875,
+        "issues": []
+      },
+      "prepare": {
+        "width": 681.8125,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.01171875,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 681.8125,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.01171875,
+        "issues": []
+      },
+      "deliver": {
+        "width": 681.8125,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.01171875,
+        "issues": []
+      },
+      "total": {
+        "width": 681.8125,
+        "height": 566.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.01171875,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 156,
+      "levels": 5,
+      "crossfadeFrames": 23,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 681.8125,
+      "height": 233,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "editor": {
+      "width": 463,
+      "height": 514.78125,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "errorShift": 0
+  },
+  {
+    "name": "owner-sw-1920",
+    "reduced": true,
+    "stages": {
+      "confirm": {
+        "width": 1541,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000048828125045474735,
+        "issues": []
+      },
+      "prepare": {
+        "width": 1541,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00002929687502728484,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 1541,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00005696614584849158,
+        "issues": []
+      },
+      "deliver": {
+        "width": 1541,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00003222656255275069,
+        "issues": []
+      },
+      "total": {
+        "width": 1541,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000043945312427240424,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 156,
+      "levels": 5,
+      "crossfadeFrames": 23,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 880,
+      "height": 209,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "editor": {
+      "width": 463,
+      "height": 514.78125,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "errorShift": 0
+  },
+  {
+    "name": "owner-sw-3440",
+    "reduced": true,
+    "stages": {
+      "confirm": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000048828125045474735,
+        "issues": []
+      },
+      "prepare": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00002929687502728484,
+        "issues": []
+      },
+      "dispatch": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00005696614584849158,
+        "issues": []
+      },
+      "deliver": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.00003222656255275069,
+        "issues": []
+      },
+      "total": {
+        "width": 1600,
+        "height": 574.890625,
+        "dots": 14,
+        "segments": 10,
+        "maxDelta": 0.000043945312427240424,
+        "issues": []
+      }
+    },
+    "errors": [],
+    "motion": {
+      "frames": 156,
+      "levels": 5,
+      "crossfadeFrames": 21,
+      "maxEndpointDelta": 0
+    },
+    "heightChange": 0,
+    "settings": {
+      "width": 880,
+      "height": 209,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "editor": {
+      "width": 463,
+      "height": 514.78125,
+      "dots": 0,
+      "segments": 0,
+      "maxDelta": 0,
+      "issues": []
+    },
+    "errorShift": 0
+  }
+]
