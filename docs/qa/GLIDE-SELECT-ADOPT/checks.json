@@ -1,0 +1,54 @@
+{
+  "app": "92a323968df4b722f1e54de6b44f8c3c9a6940b3",
+  "mergedFrom": "819a607cf8fe38f233bb7aa1b93e28f5bcdcaa50",
+  "checks": {
+    "npm run typecheck": {
+      "exit": 0,
+      "summary": []
+    },
+    "npm run lint": {
+      "exit": 0,
+      "summary": [
+        "✖ 11 problems (0 errors, 11 warnings)"
+      ]
+    },
+    "npm run test": {
+      "exit": 0,
+      "summary": [
+        "Test Files  153 passed (153)",
+        "Tests  1679 passed (1679)"
+      ]
+    },
+    "npm run i18n:check": {
+      "exit": 0,
+      "summary": [
+        "i18n check passed — 2475 keys (dictionaries 2426, showroom 42, badges 2, categories 5), en + sw in sync."
+      ]
+    },
+    "npm run build": {
+      "exit": 0,
+      "summary": [
+        "Search words unchanged: 520 reviewed words, 46 more from the catalogue, 21 never kept.",
+        "✓ Compiled successfully in 9.9s",
+        "✓ Generating static pages (37/37)"
+      ]
+    }
+  },
+  "upstream": {
+    "source": "https://reactbits.dev/r/GlideSelect-TS-CSS.json",
+    "sha256": "8c900d9bdfbe25b94168f6be8578d9b8ad63c69a54c336feb60369ad6b08589e"
+  },
+  "browser": "Chromium 153.0.8010.12",
+  "localOnly": true,
+  "staticSearch": [
+    "src/components/ui/GlideSelect.tsx:265",
+    "src/components/ui/StableText.tsx:64"
+  ],
+  "scrollbarDiff": false,
+  "stableTextDiff": false,
+  "galleryPairs": 88,
+  "distinctScreenshots": 130,
+  "samples": 28,
+  "frames": 2368,
+  "maxDeltaPx": 0
+}

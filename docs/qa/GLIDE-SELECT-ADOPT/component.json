@@ -1,0 +1,36 @@
+{
+  "fixture": true,
+  "data": [
+    {
+      "name": "sm",
+      "height": 32,
+      "row": 28,
+      "closing": "0.12s",
+      "scroll": 847,
+      "remember": false,
+      "drag": "Item 4",
+      "end": "Item 39"
+    },
+    {
+      "name": "md",
+      "height": 38,
+      "row": 34,
+      "closing": "0.12s",
+      "scroll": 1087,
+      "remember": true,
+      "drag": "Item 4",
+      "end": "Item 39"
+    },
+    {
+      "name": "lg",
+      "height": 44,
+      "row": 40,
+      "closing": "0.12s",
+      "scroll": 1327,
+      "remember": true,
+      "drag": "Item 4",
+      "end": "Item 39"
+    }
+  ],
+  "blocked": true
+}
