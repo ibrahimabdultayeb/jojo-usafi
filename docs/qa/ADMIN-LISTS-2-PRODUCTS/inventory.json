@@ -1,0 +1,680 @@
+{
+  "frames": [
+    {
+      "label": "inventory 1440 page",
+      "frames": 42,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heights": 1,
+      "blend": 10
+    },
+    {
+      "label": "inventory 1440 size",
+      "frames": 38,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heights": 13,
+      "blend": 10
+    },
+    {
+      "label": "inventory 1440 view",
+      "frames": 42,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heights": 13,
+      "blend": 10
+    },
+    {
+      "label": "inventory 1440 reduced view",
+      "frames": 38,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heights": 2,
+      "blend": 5
+    },
+    {
+      "label": "inventory 1440 empty filter",
+      "frames": 51,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heights": 13,
+      "blend": 10
+    },
+    {
+      "label": "inventory 1440 reserved",
+      "frames": 40,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heights": 1,
+      "blend": 10
+    },
+    {
+      "label": "inventory 390 page",
+      "frames": 42,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heights": 1,
+      "blend": 10
+    },
+    {
+      "label": "inventory 390 size",
+      "frames": 40,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heights": 14,
+      "blend": 10
+    },
+    {
+      "label": "inventory 390 view",
+      "frames": 42,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heights": 14,
+      "blend": 10
+    },
+    {
+      "label": "inventory 390 reduced view",
+      "frames": 37,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heights": 2,
+      "blend": 6
+    },
+    {
+      "label": "inventory 390 empty filter",
+      "frames": 52,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heights": 13,
+      "blend": 10
+    },
+    {
+      "label": "inventory 2560 page",
+      "frames": 41,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heights": 1,
+      "blend": 10
+    },
+    {
+      "label": "inventory 2560 size",
+      "frames": 38,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heights": 13,
+      "blend": 10
+    },
+    {
+      "label": "inventory 2560 view",
+      "frames": 39,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heights": 13,
+      "blend": 10
+    },
+    {
+      "label": "inventory 2560 reduced view",
+      "frames": 39,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heights": 2,
+      "blend": 5
+    },
+    {
+      "label": "inventory 2560 empty filter",
+      "frames": 51,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heights": 13,
+      "blend": 10
+    }
+  ],
+  "requests": [
+    {
+      "url": "/admin/inventory/records?lang=en&per=10&view=list&page=1",
+      "rows": 10,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=10&view=list&page=2",
+      "rows": 10,
+      "total": 213,
+      "page": 2,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=25&page=1",
+      "rows": 25,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=board&page=1",
+      "rows": 0,
+      "total": 213,
+      "page": 1,
+      "columns": {
+        "out": 25,
+        "low": 25,
+        "healthy": 25
+      }
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=list&page=1",
+      "rows": 25,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=list&q=zz-no-match&page=1",
+      "rows": 0,
+      "total": 0,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=list&q=L+P+-+2+1+3&page=1",
+      "rows": 1,
+      "total": 1,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=list&page=1",
+      "rows": 25,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=list&filter=reserved&page=1",
+      "rows": 25,
+      "total": 142,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=10&view=list&page=1",
+      "rows": 10,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=10&view=list&page=2",
+      "rows": 10,
+      "total": 213,
+      "page": 2,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=25&page=1",
+      "rows": 25,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=board&page=1",
+      "rows": 0,
+      "total": 213,
+      "page": 1,
+      "columns": {
+        "out": 25,
+        "low": 25,
+        "healthy": 25
+      }
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=list&page=1",
+      "rows": 25,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=list&q=zz-no-match&page=1",
+      "rows": 0,
+      "total": 0,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=list&q=L+P+-+2+1+3&page=1",
+      "rows": 1,
+      "total": 1,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=list&page=1",
+      "rows": 25,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=10&view=list&page=1",
+      "rows": 10,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=10&view=list&page=2",
+      "rows": 10,
+      "total": 213,
+      "page": 2,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=25&page=1",
+      "rows": 25,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=board&page=1",
+      "rows": 0,
+      "total": 213,
+      "page": 1,
+      "columns": {
+        "out": 25,
+        "low": 25,
+        "healthy": 25
+      }
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=list&page=1",
+      "rows": 25,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=list&q=zz-no-match&page=1",
+      "rows": 0,
+      "total": 0,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=list&q=L+P+-+2+1+3&page=1",
+      "rows": 1,
+      "total": 1,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=list&page=1",
+      "rows": 25,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=10&view=list&page=1",
+      "rows": 10,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=25&page=1",
+      "rows": 25,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=25&page=5",
+      "rows": 25,
+      "total": 213,
+      "page": 5,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=25&page=9",
+      "rows": 13,
+      "total": 213,
+      "page": 9,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=25&page=1",
+      "rows": 25,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=board&page=1",
+      "rows": 0,
+      "total": 213,
+      "page": 1,
+      "columns": {
+        "out": 25,
+        "low": 25,
+        "healthy": 25
+      }
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=list&page=1",
+      "rows": 25,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=50&page=1",
+      "rows": 50,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=50&page=3",
+      "rows": 50,
+      "total": 213,
+      "page": 3,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=50&page=5",
+      "rows": 13,
+      "total": 213,
+      "page": 5,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=50&page=1",
+      "rows": 50,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=50&view=board&page=1",
+      "rows": 0,
+      "total": 213,
+      "page": 1,
+      "columns": {
+        "out": 50,
+        "low": 42,
+        "healthy": 50
+      }
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=50&view=list&page=1",
+      "rows": 50,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=100&page=1",
+      "rows": 100,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=100&page=2",
+      "rows": 100,
+      "total": 213,
+      "page": 2,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=100&page=3",
+      "rows": 13,
+      "total": 213,
+      "page": 3,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=100&page=1",
+      "rows": 100,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=100&view=board&page=1",
+      "rows": 0,
+      "total": 213,
+      "page": 1,
+      "columns": {
+        "out": 54,
+        "low": 42,
+        "healthy": 100
+      }
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=100&view=list&page=1",
+      "rows": 100,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=10&page=1",
+      "rows": 10,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=10&page=11",
+      "rows": 10,
+      "total": 213,
+      "page": 11,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=10&page=22",
+      "rows": 3,
+      "total": 213,
+      "page": 22,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=10&page=1",
+      "rows": 10,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=10&view=board&page=1",
+      "rows": 0,
+      "total": 213,
+      "page": 1,
+      "columns": {
+        "out": 10,
+        "low": 10,
+        "healthy": 10
+      }
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=10&view=list&page=1",
+      "rows": 10,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=10&view=list&page=1",
+      "rows": 10,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=25&page=1",
+      "rows": 25,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=25&page=9",
+      "rows": 13,
+      "total": 213,
+      "page": 9,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=25&view=list&page=3&sort=sku",
+      "rows": 25,
+      "total": 213,
+      "page": 3,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=10&view=board&page=1",
+      "rows": 0,
+      "total": 213,
+      "page": 1,
+      "columns": {
+        "out": 10,
+        "low": 10,
+        "healthy": 10
+      }
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=10&view=board&page=2&column=out",
+      "rows": 0,
+      "total": 213,
+      "page": 2,
+      "columns": {
+        "out": 10
+      }
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=10&view=board&page=2&column=low",
+      "rows": 0,
+      "total": 213,
+      "page": 2,
+      "columns": {
+        "low": 10
+      }
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&per=10&view=board&page=2&column=healthy",
+      "rows": 0,
+      "total": 213,
+      "page": 2,
+      "columns": {
+        "healthy": 10
+      }
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=board&per=10&page=1",
+      "rows": 0,
+      "total": 213,
+      "page": 1,
+      "columns": {
+        "out": 10,
+        "low": 10,
+        "healthy": 10
+      }
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=10&page=1",
+      "rows": 10,
+      "total": 213,
+      "page": 1,
+      "columns": {}
+    },
+    {
+      "url": "/admin/inventory/records?lang=en&view=list&per=10&page=2",
+      "rows": 10,
+      "total": 213,
+      "page": 2,
+      "columns": {}
+    }
+  ],
+  "actions": [
+    {
+      "kind": "inventory",
+      "bottomPagerFocus": true
+    },
+    {
+      "kind": "inventory",
+      "board": false,
+      "before": 911,
+      "after": 911,
+      "prior": "http://127.0.0.1:3276/admin/inventory?lang=en&per=25&view=list&page=3&sort=sku"
+    },
+    {
+      "kind": "inventory",
+      "board": true,
+      "before": 1901,
+      "after": 1901,
+      "prior": "http://127.0.0.1:3276/admin/inventory?lang=en&per=10&view=board&page=1&more.out=2&more.low=2&more.healthy=2"
+    },
+    {
+      "kind": "inventory",
+      "swipe": "low"
+    },
+    {
+      "kind": "inventory",
+      "retry": true
+    }
+  ],
+  "errors": []
+}

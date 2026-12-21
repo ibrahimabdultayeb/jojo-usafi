@@ -4,8 +4,8 @@ import { chromium } from "playwright";
 import { fileURLToPath } from "node:url";
 export const out = name => fileURLToPath(new URL(name,import.meta.url));
 export const url = base + "/admin/products";
-export async function session(role) {
-  const {email,password} = await login(role);
+export async function session(role,suite) {
+  const {email,password} = await login(role,suite);
   const browser = await chromium.launch({headless:true});
   const page = await browser.newPage({viewport:{width:1440,height:980}});
   await page.route("**/*", route => {

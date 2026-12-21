@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Products and Inventory · Local screenshots</title>
+<style>
+  :root{color-scheme:light;background:#f3f6fa;color:#142e52;font:100%/1.45 system-ui,sans-serif}
+  body{margin:0 auto;max-width:1640px;padding:clamp(12px,2vw,32px)}
+  header{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+  h1{font-size:1.3rem;font-weight:600;letter-spacing:-.01em;margin:0}
+  p,figcaption{margin:.3rem 0;font-size:.87rem;color:#465d78}
+  form{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  select,a{font:inherit;color:inherit;border:1px solid #bac9df;border-radius:9px;background:white;min-height:44px;padding-inline:12px}
+  a{display:inline-flex;align-items:center;text-decoration:none}
+  figure{margin:0;text-align:center}
+  img{display:block;max-width:100%;height:auto;margin:auto;border:1px solid #cdd9ee;border-radius:12px;box-sizing:border-box}
+  :focus-visible{outline:3px solid #0064c8;outline-offset:3px}
+</style>
+<header>
+  <div><h1>Products and Inventory</h1><p>Local screenshots · 213 test products · 171 photos</p></div>
+  <form id="picker">
+    <select aria-label="Section" id="kind"><option value="products">Products</option><option value="inventory">Inventory</option></select>
+    <select aria-label="View" id="mode"><option value="board">Board</option><option value="list">List</option><option value="before">Before</option><option value="denied">Order staff</option></select>
+    <select aria-label="Language" id="lang"><option value="en">English</option><option value="sw">Kiswahili</option></select>
+    <select aria-label="Screen width" id="width"><option>1440</option><option>390</option><option>2560</option></select>
+    <a id="open">Full size ↗</a>
+  </form>
+</header>
+<figure>
+  <img id="screen" alt="Owner viewing Products in Board view" src="owner-products-en-1440-board.jpg">
+  <figcaption aria-live="polite"></figcaption>
+</figure>
+<script>
+  const form=document.querySelector("form"),image=document.querySelector("img");
+  const {kind,mode,lang,width}=form.elements;
+  function show(){
+    const section=kind.value,view=mode.value;
+    const before=view==="before",denied=view==="denied";
+    lang.disabled=width.disabled=before||denied;
+    const file=before?"before-"+section:denied?"order_staff-"+section+"-sw-390-board":
+      ["owner",section,lang.value,width.value,view].join("-");
+    image.src=document.querySelector("#open").href=file+".jpg";
+    const label=[kind.selectedOptions[0].text,mode.selectedOptions[0].text,
+      before?"English · 1440":denied?"Kiswahili · 390":lang.selectedOptions[0].text+" · "+width.value].join(" · ")+" px";
+    image.alt=label;
+    document.querySelector("figcaption").textContent=label;
+  }
+  form.addEventListener("change",show);
+  show();
+</script>
+</html>

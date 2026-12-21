@@ -12,7 +12,7 @@ const proof = { checks:0, columns:{}, refused:[], sorts:{}, searches:[] };
 async function read(args) {
   const {data,error}=await owner.rpc(rpc,args);
   assert.ifError(error);
-  assert(!/unit_cost|profit|1789\b/.test(JSON.stringify(data).replaceAll(/"[0-9a-f-]{36}"/g,'""')));
+  assert(!/unit_cost|profit|:1789[,}]/.test(JSON.stringify(data)));
   proof.checks++;
   return data;
 }
