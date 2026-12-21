@@ -69,3 +69,43 @@ The unfiltered sales figures include orders without analytics, including any loa
 - Category and zone take slugs. Source and device take the groups above. Omit unused filters. The same filters apply to both comparison periods.
 - Category qualifies a session through a matching event or a linked basket containing that category. Zone requires a linked placement in that zone. With both filters, the same order must satisfy both. Keep the qualifying session's earlier events, including landing and checkout. A zone-filtered conversion rate describes buyers with a known zone and generally reaches 100%. It cannot measure demand among visitors who never ordered.
 - Sales use the order's delivery zone and whole matching basket for order counts and AOV. Product breakdowns count only matching lines. Source or device filters include only orders with matching placement attribution, even if placement preceded the completion period.
+
+## Progress verdicts
+
+Every progress number is judged by one library, [src/lib/admin/progress](../../src/lib/admin/progress/index.ts) (analytics plan Part 3, slice S1). It is pure code: S2 supplies the weekly and daily figures and settings, and the screens translate its keys.
+
+**Periods (decision D9).** A day runs midnight to midnight in Dar es Salaam (UTC+03). A week runs Monday 00:00 to Sunday 24:00. Periods are shop dates with an exclusive end.
+
+**Coverage, per family.** Website metrics depend on tracking; order and stock metrics depend on trading. Only a **covered** period is judged or used in "typical". A period with no data shows no number at all, never zero.
+
+| State | When | Number shown | Verdict |
+| --- | --- | --- | --- |
+| Covered | The whole period was tracked (website) or trading (orders) and has ended | Yes | Yes |
+| Partial | Tracking or trading started mid-period, the period is still running, the 13-month retention boundary falls inside it, or website test windows add up to **more than 3 hours** (3 hours or less only adds a footnote) | Yes, marked partial | No |
+| Not tracked | Before tracking began, not started yet, or wholly inside a test window | No (gap) | No |
+| Not trading yet | Before the Owner's trading start date (`trading_since`), or no date yet | No (gap) | No |
+| Before clean counting | A website period starting before `web_counts_from`, or that setting is not set yet | Yes, greyed | No |
+| Expired | Website period wholly before the 13-month retention boundary | No | No |
+| Possible gap | A covered website day with zero visits while storefront orders arrived, or zero visits when the typical same weekday has 20 or more, until the Lead confirms it | Yes, with a note | No |
+
+The 3-hour test-window limit applies to days as well as weeks.
+
+**Enough data, and a real change.** A verdict needs enough data and a change bigger than normal week-to-week wobble.
+
+| Kind | Enough data when | Real change when |
+| --- | --- | --- |
+| Count | The larger value is at least 10 | Gap ≥ 2 × √(a + b) **and** ≥ 10% |
+| Rate | Each period has ≥ 30 in the denominator and ≥ 5 expected of the rarer outcome (pooled rate × denominator) | Two-proportion z ≥ 2 **and** relative change ≥ 10% |
+| Median time | ≥ 10 orders in each period | ≥ 20% **and** ≥ 10 minutes |
+| Average money | ≥ 10 completed orders in each period | ≥ 10% **and** ≥ TSh 1,000 |
+| Money total | ≥ 10 completed orders in each period | ≥ 15% |
+
+**Typical.** The typical week is the median of the 4 most recent covered weeks before the one judged (typical day: the 4 most recent covered same weekdays). For a rate, it is the median rate with the median denominator; for times and money, the median value with the median order count. Holiday periods are left out whenever at least 2 non-holiday covered periods remain. With 2 or 3 periods the screen says "typical (n weeks)". With fewer than 2 there is no typical value.
+
+**Verdict.** Better, Same, Worse or Too early to tell. Each metric declares whether higher or lower is better. The headline compares with typical when it exists, otherwise with the week before (a day: the same weekday a week earlier). Both comparisons are always returned. A week before that is not covered is never compared, so a gap can never produce "Better than 0". When one week is too small to judge, the headline widens to the last 4 weeks against the 4 weeks before. All 8 weeks must be covered. Counts, rates and money are added up; medians cannot be added, so a median time widens only with 4-week medians supplied by the database.
+
+**Holidays.** The reviewed list is [holidays.ts](../../src/lib/admin/progress/holidays.ts): the 11 fixed-date national holidays, Good Friday and Easter Monday (calculated), and the moon-dated Eid al-Fitr (2 days), Eid al-Adha and Maulid. A moon-dated holiday counts **only once marked confirmed**; the 2027 entries are expected dates awaiting the official announcement. Christmas and Boxing Day add a Christmas note, New Year's Day a New Year note, and any other holiday a generic holiday note.
+
+**Wording.** Reasons and notes are whole-sentence templates in `adminProgress` in both dictionaries, with singular and plural forms where the noun needs them (`tooFewOrdersOne` / `tooFewOrdersMany`). Values arrive raw: the screen formats numbers in the metric's unit (rates as 0–1 fractions), dates, durations in minutes, and translates the holiday name.
+
+**Kiswahili: pending native review.** All `adminProgress` Kiswahili (verdicts, states, reasons, notes, holiday names) is a proposal from the analytics plan's Part 8 glossary. It must be reviewed by the native reviewer (the same reviewer as CONTENT-08) before the Progress page ships.
