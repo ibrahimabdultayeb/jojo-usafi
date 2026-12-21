@@ -9,7 +9,10 @@ export function monthLabel(day: string, locale: Locale) {
 export function goalValue(metric: Metric, value: number, locale: Locale) {
   if (metric === "productSales") return formatTsh(value);
   const formatted = new Intl.NumberFormat(localeTag[locale], { maximumFractionDigits: 2 });
-  if (isRate(metric)) return formatted.format(value / 100) + "%";
-  if (metric === "timeToConfirm") return formatted.format(value) + " " + getDictionary(locale).adminOverview.pipeline.minutes;
+  if (isRate(metric)) return (value > 0 && value < 1 ? "<0.01" : formatted.format(value / 100)) + "%";
+  if (metric === "timeToConfirm") {
+    const minutes = value > 0 && value < 1 ? "<1" : formatted.format(value);
+    return minutes + " " + getDictionary(locale).adminOverview.pipeline.minutes;
+  }
   return formatted.format(value);
 }

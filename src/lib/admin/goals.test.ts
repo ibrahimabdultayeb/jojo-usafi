@@ -1,3 +1,4 @@
+import { goalValue } from "@/components/admin/progress/goals/format";
 import { describe, expect, it } from "vitest";
 import { addDays, daysBetween } from "./progress/index";
 import { goalSchema, nextStart, reportSchema, suggest, thresholdPace, totalPace, weekdayPattern, type Goal } from "./goals-model";
@@ -48,6 +49,16 @@ describe("S9 straight-line and weekday-weighted pace", () => {
       .toMatchObject({ expected: 10, remaining: 30 });
     expect(daysBetween("2027-03-01","2027-03-31")).toHaveLength(31);
   });
+});
+
+it("keeps a measured sub-minute confirmation distinct from zero and no sample", () => {
+  const sample = { kind: "medianTime" as const, minutes: 0.0004, n: 34 };
+  const pace = thresholdPace({ ...goal, metric: "timeToConfirm" }, sample);
+  expect(pace?.actual).toBe(sample.minutes);
+  expect(goalValue("timeToConfirm", pace!.actual, "en")).toBe("<1 min");
+  expect(goalValue("timeToConfirm", pace!.actual, "sw")).toBe("<1 dk");
+  expect(goalValue("timeToConfirm", 0, "en")).toBe("0 min");
+  expect(goalValue("conversion", 0.05, "sw")).toBe("<0.01%");
 });
 
 it("raises volume and percentage targets, caps rates and shortens confirmation time", () => {

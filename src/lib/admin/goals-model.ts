@@ -125,13 +125,14 @@ export function thresholdPace(goal: Goal, sample: Sample | null) {
   if (!sample || (sample.kind !== "medianTime" && sample.kind !== "rate")) return null;
   const value = valueOf(sample);
   if (value === null) return null;
-  const actual = time ? Math.round(value * 10) / 10 : Math.round(value * 10000);
+  const actual = time ? value : value * 10000;
   const early = sample.kind === "rate" ? sample.total < RULES.rate.minTotal : sample.n < RULES.medianTime.minN;
-  const better = time ? actual < goal.target : actual > goal.target;
+  const threshold = time ? goal.target : goal.target / 10000;
+  const better = time ? value < threshold : value > threshold;
   return {
     actual, expected: goal.target,
     fraction: time ? (actual <= goal.target ? 1 : goal.target / actual) : Math.min(1,actual / goal.target),
-    status: early ? "early" : actual === goal.target ? "onPace" : better ? "ahead" : "behind",
+    status: early ? "early" : value === threshold ? "onPace" : better ? "ahead" : "behind",
   } as const;
 }
 
