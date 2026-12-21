@@ -59,7 +59,7 @@ export function overviewAlerts(data: unknown, role: Role, locale: Locale, now: D
         // S5 decides which alerts fire. S7 owns forecasts wherever they are shown,
         // including when this alert takes the stock slot in the morning briefing.
         const r = bySku.get(subject);
-        const text = forecast && r?.pace !== null && r?.runOut
+        const text = forecast && r?.runOut && r.pace !== null
           ? stockLine(r, forecast.today, role, locale).text
           : fill(t.checkStock, { name: figures.name });
         return item(text, dict.admin.more.items.reorder.label, reorderHref(locale));

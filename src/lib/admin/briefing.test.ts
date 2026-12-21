@@ -31,7 +31,7 @@ function brief(locale: Locale, data: Partial<Data> = {}) {
     role: "owner", locale, ...data });
   for (const line of result.lines) {
     expect(line.text).not.toMatch(/[{}]|undefined|NaN/);
-    expect(line.text).toMatch(/\.$/);
+    expect(line.text.replace(/(\d)\.(?=\d)/g, "$1")).toMatch(/^[^.]+\.$/);
     expect(line.href).toMatch(/^(\/admin\/|#overview-)/);
   }
   return result;
@@ -109,7 +109,7 @@ describe.each(["en", "sw"] as const)("morning briefing in %s", locale => {
 
   it("uses the S7 pace, run-out date and supplier deadline without rounding cover", () => {
     const line = brief(locale, { stock: forecast }).lines[0];
-    expect(line.text).toMatch(sw ? /mauzo ya 2 .*14 .*kufikia 10 / : /At 2 sold .*14 .*reorder by 10 /);
+    expect(line.text).toMatch(sw ? /mauzo ya 2 .*14 .*kufikia 10 / : /sells 2 per day .*14 .*reorder by 10 /);
     expect(line.href).toBe("/admin/more/analytics/reorder" + (sw ? "?lang=sw" : ""));
     const staff = brief(locale, { role: "order_staff", stock: forecast }).lines[0];
     expect(staff.href).toBe(line.href);
@@ -126,6 +126,7 @@ describe.each(["en", "sw"] as const)("morning briefing in %s", locale => {
     expect(stock({ daysLeft: 0.5, runOut: forecast.today, orderBy: "2027-03-05" }).text)
       .toContain(sw ? "kuisha leo — agiza tena sasa" : "run out today — reorder now");
     expect(stock({ orderBy: forecast.today }).text).toContain(sw ? "agiza tena leo" : "reorder today");
+    expect(stock({ pace: 1.25 }).text).toContain("1.25");
     expect(stock({ suggested: 0 }).text).not.toMatch(/agiza tena|reorder/);
   });
 

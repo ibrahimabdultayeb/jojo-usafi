@@ -44,11 +44,11 @@
   padding-block: 10px; gap: 10px; min-height: 76px;
 }
 .stockInfo {
-  display: grid; grid-template-columns: minmax(0,1fr) auto; min-height: 48px;
-  align-items: center; gap: 5px 12px;
+  display: grid; grid-template-columns: minmax(0,1fr) auto;
+  min-width: 0; min-height: 48px; overflow-wrap: anywhere;
+  align-items: center; gap: 10px 12px;
 }
 .stockInfo:only-child { grid-column: 1 / -1; }
-.stockInfo { min-width: 0; row-gap: 10px; overflow-wrap: anywhere; }
 .forecast {
   grid-column: 1 / -1;
   display: grid;
@@ -152,8 +152,6 @@
   .seller b { grid-column: 2 / -1; grid-row: 2; text-align: left; }
   .share { grid-column: 2 / -1; grid-row: 3; }
   .stock { grid-template-columns: 1fr; }
-  .stockInfo { grid-template-columns: minmax(0, 1fr) auto; }
-  .balance { justify-self: start; }
   .receive { justify-self: start; }
 }
 @container (min-width: 560px) and (max-width: 740px) {
