@@ -126,14 +126,29 @@ export async function getDashboardDeliveries(role: Role) {
   try {
     const db = await getServerSupabase();
     const finance = can(role, "analytics.view");
-    const columns = "id, order_number, customer_name, delivery_zone_name, delivery_instructions, state, order_items(quantity)";
+    const columns = "id, order_number, placed_at, confirmed_at, preparing_at, dispatched_at, failed_at, customer_name, delivery_zone_name, delivery_instructions, state, order_items(quantity)";
     const { data, error } = await allRows((first, last) => (finance
       ? db.from("orders").select(`${columns}, payment_status, total_tzs`, { count: "exact" })
       : db.from("orders").select(columns, { count: "exact" }))
-      .in("state", ["confirmed", "preparing", "out_for_delivery"])
+      .in("state", ["new", "awaiting_confirmation", "delivery_failed", "confirmed", "preparing", "out_for_delivery"])
       .order("placed_at").order("id").range(first, last));
     if (error || !data) return null;
-    return data.map(row => ({
+    // Share the queue snapshot with Right now. Only delivery rows reach the table.
+    const waiting = data.find(r => r.state === "new" || r.state === "awaiting_confirmation");
+    function oldest(state: string, field: "failed_at" | "confirmed_at" | "preparing_at" | "dispatched_at") {
+      return data?.reduce<string | null>((first, row) => {
+        const at = row[field];
+        return row.state === state && at && (!first || Date.parse(at) < Date.parse(first)) ? at : first;
+      }, null);
+    }
+    const context = {
+      confirm: waiting?.placed_at, number: waiting?.order_number,
+      failed: oldest("delivery_failed", "failed_at"), prepare: oldest("confirmed", "confirmed_at"),
+      preparing: oldest("preparing", "preparing_at"), dispatched: oldest("out_for_delivery", "dispatched_at"),
+      collect: finance ? data.filter(r => r.state === "out_for_delivery" &&
+        "payment_status" in r && r.payment_status === "unpaid").length : undefined,
+    };
+    const rows = data.filter(row => ["confirmed", "preparing", "out_for_delivery"].includes(row.state)).map(row => ({
       id: row.id, number: row.order_number, customer: row.customer_name, zone: row.delivery_zone_name,
       stage: row.state === "out_for_delivery" ? "dispatched" as const
         : row.state === "preparing" ? "preparing" as const : "confirmed" as const,
@@ -141,6 +156,7 @@ export async function getDashboardDeliveries(role: Role) {
       items: row.order_items.reduce((sum, line) => sum + line.quantity, 0),
       ...(finance && "payment_status" in row && "total_tzs" in row && typeof row.total_tzs === "number" ? { due: row.payment_status === "paid" ? 0 : row.total_tzs } : {}),
     })).sort(byTime);
+    return { rows, context };
   } catch {
     return null;
   }

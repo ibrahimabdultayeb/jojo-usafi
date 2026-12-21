@@ -2,8 +2,9 @@ import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { CardCover, Figure } from "./Figures";
 import type { ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
-import type { Dictionary } from "@/lib/i18n";
-import { formatDelta, formatTsh } from "@/lib/admin/format";
+import type { getDashboardDeliveries } from "@/lib/admin/dashboard";
+import { fill, type Dictionary } from "@/lib/i18n";
+import { CURRENCY_LABEL, formatDelta, formatTsh } from "@/lib/admin/format";
 import { deltaPercent, type actionsFor } from "@/lib/admin/dashboard-metrics";
 import styles from "./overview.module.css";
 
@@ -34,16 +35,40 @@ export function Retry({ href, t, trend = false }: { href: string; t: Copy; trend
   </div>;
 }
 
-export function ActionChip({ action, t, retry }: {
-  action: ReturnType<typeof actionsFor>[number]; t: Copy; retry: string;
+const glyph = {
+  confirm: "toConfirm", failed: "deliveryFailed", prepare: "toPrepare",
+  preparing: "preparing", dispatched: "outForDelivery", collect: "toCollect",
+} as const;
+
+type Snapshot = NonNullable<Awaited<ReturnType<typeof getDashboardDeliveries>>>["context"];
+function contextLine(key: keyof typeof glyph, snapshot: Snapshot | undefined, now: Date, t: Copy) {
+  if (!snapshot) return t.error;
+  const c = t.snapshot;
+  if (key === "collect") return snapshot.collect == null ? t.error : fill(c.collect, { count: snapshot.collect });
+  const since = snapshot[key];
+  if (!since) return t.error;
+  const minutes = Math.floor((now.getTime() - Date.parse(since)) / 60000);
+  if (!Number.isFinite(minutes) || minutes < 0) return t.error;
+  const age = minutes >= 1440 ? fill(c.days, { count: Math.floor(minutes / 1440) }) :
+    [minutes >= 60 && fill(c.hour, { count: Math.floor(minutes / 60) }),
+      minutes % 60 && fill(c.minute, { count: minutes % 60 })].filter(Boolean).join(" ") || c.recent;
+  return fill(c[key], { number: snapshot.number ?? "", age });
+}
+
+export function ActionCard({ action, t, retry, snapshot, now }: {
+  action: ReturnType<typeof actionsFor>[number]; t: Copy; retry: string; snapshot?: Snapshot; now: Date;
 }) {
-  const { key, value, stage, tone } = action;
-  const hint = key === "confirm" ? t.confirmHint : undefined;
+  const { key, value, stage } = action;
   if (value == null || !Number.isFinite(value)) return <Retry href={retry} t={t}/>;
+  const money = key === "collect";
+  const tone = value === 0 ? "neutral" : key === "confirm" ? "warn" : key === "failed" ? "bad" : "neutral";
   return <Link prefetch={false} className={styles.chip} href={"/admin/orders?stage=" + stage}
-    data-tone={value === 0 ? "neutral" : tone} title={hint}>
-    <strong><Figure value={value} kind={key === "collect" ? "money" : undefined}/></strong>
-    {t.actions[key]}{hint && <span className="sr-only"> ({hint})</span>}
+    data-tone={tone} data-queue={key} title={key === "confirm" ? t.confirmHint : undefined}>
+    <span className={styles.queueLabel}><AdminIcon name={glyph[key]} size={16}/>{t.actions[key]}</span>
+    <strong>{money && <small>{CURRENCY_LABEL}</small>}
+      <Figure value={value} kind={money ? "amount" : undefined}/>
+    </strong>
+    <span className={styles.context}>{!money && value === 0 ? t.snapshot.none : contextLine(key, snapshot, now, t)}</span>
   </Link>;
 }
 

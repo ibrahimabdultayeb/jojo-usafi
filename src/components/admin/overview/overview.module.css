@@ -3,11 +3,11 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: var(--admin-gap);
 }
 
 .dashboard {
-  max-width: 1360px;
+  max-width: var(--admin-width-wide);
   margin: 0 auto;
   font-size: 14px;
   line-height: 1.45;
@@ -28,7 +28,7 @@
 .header > div:first-child, .heading > *, .note, .compare {
   width: fit-content;
   background: var(--admin-page);
-  box-shadow: 0 0 12px 6px var(--admin-page);
+
 }
 .header time, .heading p, .controls { color: var(--admin-secondary); }
 .header h1, .heading h2, .amount {
@@ -38,7 +38,8 @@
   letter-spacing: -.03em;
 }
 .header h1 { font-size: clamp(24px, 2.7cqi, 30px); margin-top: 8px; }
-.heading { min-height: 36px; margin-bottom: 12px; }
+.heading { justify-content: flex-start; column-gap: 16px; min-height: 40px; margin: 12px 0 14px; }
+.heading > a { margin-left: auto; gap: 6px; }
 .heading h2 { font-size: 20px; }
 .heading p { font-size: 13px; }
 .heading p span { color: var(--admin-muted); }
@@ -88,38 +89,52 @@
 .custom input { width: 100%; background: var(--admin-raised); border: 1px solid var(--admin-edge); }
 .controls p { color: var(--admin-warn); flex-basis: 100%; }
 
+.demo, .live, .queueLabel { display: flex; align-items: center; gap: 8px; }
+.demo {
+  min-height: 50px; padding: 10px 16px; gap: 12px; color: var(--admin-warn); background: var(--admin-warn-bg);
+  border: 1px solid var(--admin-warn-line); border-radius: var(--admin-radius); font-weight: 550;
+}
+.live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--admin-good); }
 .strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); column-gap: 12px; margin-bottom: -12px;
 }
+.strip:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5,minmax(0,1fr)); }
 .chip {
-  --tone: var(--admin-secondary);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  flex: 1 0 136px;
-  min-width: 136px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--admin-line);
-  border-radius: 24px;
-  background: var(--admin-surface);
-  font-weight: 600;
-  font-size: 13px;
-  color: var(--admin-secondary);
+  --tone: var(--admin-blue);
+  display: grid; grid-row: span 3; grid-template-rows: subgrid; align-items: center;
+  margin-bottom: 12px; padding: 14px 16px; min-width: 0; container-type: inline-size;
+  border: 1px solid var(--admin-line); border-radius: var(--admin-radius);
+  background: var(--admin-surface); box-shadow: var(--admin-depth);
+  transition: border-color var(--admin-dur-quick), background var(--admin-dur-quick);
 }
-.chip strong { color: var(--tone); font-weight: 800; font-size: 16px; }
-.chip[data-tone=money] { --tone: var(--admin-blue); }
-.chip[data-tone=warn] { --tone: var(--admin-warn); }
-.chip[data-tone=bad] { --tone: var(--admin-bad); }
-.chip[data-tone=warn], .chip[data-tone=bad], .chip[data-tone=money] {
-  background: color-mix(in srgb, var(--tone) 7%, var(--admin-surface));
-  border-color: color-mix(in srgb, var(--tone) 27%, transparent);
-  color: var(--tone);
+.queueLabel { font-size: 14px; font-weight: 650; color: var(--admin-secondary); }
+.queueLabel svg { color: var(--tone); }
+.chip strong {
+  display: flex; align-items: baseline; gap: 5px; margin-top: 7px;
+  font: 700 32px/1.14 var(--font-display),sans-serif; letter-spacing: -.035em;
 }
+.chip strong small { font: 650 14px/1 var(--font-inter),sans-serif; color: var(--admin-muted); letter-spacing: normal; }
+.chip[data-queue=collect] strong { color: var(--admin-blue); font-size: clamp(17px, 14cqi, 32px); }
+.context { color: var(--admin-muted); font-size: 13px; align-self: end; padding-top: 9px; }
+.chip[data-tone=warn] { --tone: var(--admin-warn); border-color: var(--admin-warn-line); }
+.chip[data-tone=bad] { --tone: var(--admin-bad); border-color: var(--admin-bad-line); }
+.chip:is([data-tone=warn],[data-tone=bad]) {
+  background: linear-gradient(135deg,color-mix(in srgb,var(--tone) 6%,var(--admin-surface)),var(--admin-surface) 75%);
+}
+.chip:is([data-tone=warn],[data-tone=bad]) .queueLabel { color: var(--tone); }
 .chip:hover { border-color: var(--tone); background: var(--admin-hover); }
+@container overview (max-width: 1240px) {
+  .dashboard .strip { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@container overview (max-width: 660px) {
+  .dashboard .strip { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 10px; }
+  .chip { padding: 12px; }
+  .queueLabel { font-size: 13px; gap: 6px; }
+  .chip strong { margin-top: 5px; font-size: 27px; }
+  .chip strong small { font-size: 11px; }
+  .context { font-size: 12px; padding-top: 6px; }
+  .heading p { order: 3; flex-basis: 100%; }
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -139,7 +154,8 @@
   gap: 8px;
   padding: clamp(20px, 1.7cqi, 24px);
   background: var(--admin-surface);
-  border-radius: 12px;
+  box-shadow: var(--admin-depth);
+  border-radius: var(--admin-radius);
   border: 1px solid var(--admin-line);
 }
 .card > header { align-items: flex-start; }
@@ -259,17 +275,6 @@
   .custom { order: 3; display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .custom input { padding: 0 5px; }
   .custom p { grid-column: 1 / -1; }
-  .strip {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin: -6px;
-    padding: 6px;
-    scroll-snap-type: x proximity;
-    scroll-padding: 6px;
-    scrollbar-width: thin;
-    scrollbar-color: inherit;
-  }
-  .chip { flex-basis: auto; scroll-snap-align: start; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .grid > *, .grid > :first-child, .grid > :last-child { grid-column: 1 / -1; }
   .grid > .kpi:not(:only-child) { grid-column: span 1; }
@@ -299,13 +304,7 @@
   .kpi > header { min-height: 54px; }
   .kpi > header > div { min-width: 0; }
 }
-@container overview (min-width: 641px) and (max-width: 1279px) {
-  .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .chip { padding: 0 6px; text-align: center; }
-  .strip:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .strip:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
-  .strip:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; }
-}
+
 @container overview (max-width: 640px) {
   .kpi > header { display: flex; align-items: flex-start; }
   .kpi > header > div { display: block; }

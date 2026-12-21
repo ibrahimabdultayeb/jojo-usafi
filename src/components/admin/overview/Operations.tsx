@@ -2,7 +2,7 @@ import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { Suspense, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import {
-  getDashboardBestSellers, getDashboardDeliveries, getDashboardPayments, getDashboardSales,
+  getDashboardBestSellers, type getDashboardDeliveries, getDashboardPayments, getDashboardSales,
   getDashboardStock, getMissingCosts, getCatalogueImages, type DashboardSeller,
 } from "@/lib/admin/dashboard";
 import { completedHref, sellerForRole } from "@/lib/admin/dashboard-operations";
@@ -23,7 +23,7 @@ type Context = {
 };
 type Sales = { sales: ReturnType<typeof getDashboardSales> };
 
-export function operationBands(role: Role, range: OverviewRange, locale: Locale, now: Date) {
+export function operationBands(role: Role, range: OverviewRange, locale: Locale, now: Date, queue: ReturnType<typeof getDashboardDeliveries>) {
   const copy = getDictionary(locale).adminOverview;
   const finance = can(role, "analytics.view");
   const retry = overviewHref(range, locale);
@@ -34,7 +34,7 @@ export function operationBands(role: Role, range: OverviewRange, locale: Locale,
   return {
     bestSellers: band("sellers", <BestSellers {...props} sales={sales}/>),
     stockWatch: band("stock", <StockWatch {...props} now={now}/>),
-    deliveries: band("deliveries", <Deliveries {...props}/>),
+    deliveries: band("deliveries", <Deliveries {...props} queue={queue}/>),
     zones: band("zones", <Zones {...props} sales={sales}/>, 4),
     payments: finance && band("payments", <Payments {...props}/>, 3),
     health: band("health", <Health {...props}/>, finance ? 4 : 2),
@@ -96,8 +96,8 @@ async function StockWatch({ now, role, copy, t, retry }: Context & { now: Date }
   </DashboardCard>;
 }
 
-async function Deliveries({ role, finance, copy, t, retry }: Context) {
-  const rows = await getDashboardDeliveries(role);
+async function Deliveries({ queue, finance, copy, t, retry }: Context & { queue: ReturnType<typeof getDashboardDeliveries> }) {
+  const rows = (await queue)?.rows;
   const columns = [t.time, t.order, t.customer, t.zone, t.items, ...(finance ? [t.collect] : []), t.stage];
   return <DashboardCard title={t.delivery} period={t.queue} className={styles.panel}
     action={<Link href="/admin/orders" prefetch={false}>{copy.allOrders} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></Link>}>

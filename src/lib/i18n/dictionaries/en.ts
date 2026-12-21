@@ -160,7 +160,14 @@ export const en = {
     },
     actions: {
       confirm: "To confirm", prepare: "To prepare", preparing: "Preparing",
-      dispatched: "Out for delivery", failed: "Delivery failed", collect: "to collect",
+      dispatched: "Out for delivery", failed: "Delivery failed", collect: "To collect",
+    },
+    snapshot: {
+      waiting: "{count} orders waiting · updated {time}", none: "No orders in this stage",
+      confirm: "Oldest {number} waiting {age}", failed: "Oldest failure {age} ago",
+      prepare: "Oldest confirmed {age} ago", preparing: "Longest in preparation {age}",
+      dispatched: "Longest out {age}", collect: "Unpaid deliveries out now · {count}",
+      days: "{count} d", hour: "{count} h", minute: "{count} min", recent: "Less than a minute",
     },
     confirmHint: "New and awaiting confirmation",
     now: "Right now",
