@@ -1,6 +1,7 @@
 .page { container-type:inline-size; font-size:14px; font-variant-numeric:tabular-nums; color:var(--admin-ink); }
-.tools { display:flex; align-items:flex-start; gap:10px; margin:22px 0 12px; }
-.tools [data-admin-toolbar] { flex:1; margin:0; }
+.tools { display:flex; align-items:flex-start; gap:10px; margin:0; }
+/* Keep room for one scrollable row of active filters. */
+.tools [data-admin-toolbar] { flex:1; margin:0; min-height:100px; }
 .filter { background:var(--admin-surface); color:var(--admin-ink); border:1px solid var(--admin-edge); border-radius:var(--admin-control-radius); }
 .filter { padding:0 10px; min-height:46px; max-width:16%; }
 .table tr:hover { background:var(--admin-hover); }
@@ -41,26 +42,15 @@
   .status { grid-area:state; justify-self:end; max-width:155px; }
   .amount { grid-area:amount; max-width:148px; }
   .table tr td.step,.table tr td.open { padding-inline:0; align-self:stretch; display:flex; align-items:center; border-top:1px solid var(--admin-line); padding-block:4px; }
-  .step { grid-area:next; flex-wrap:wrap; gap:2px 8px; }
+  .table .step { grid-area:next; flex-wrap:wrap; gap:2px 8px; }
   .table .step button { flex:1; min-height:48px; }
-  .open { grid-area:open; }
+  .table .open { grid-area:open; }
   .open a { min-height:48px; }
   .table bdi { white-space:normal; }
-  .tools { margin:16px 0 8px; }
+  .panel { padding:0 10px 10px; }
 }
 
-/* Reserve the toolbar's one scrollable chip row, including when it is empty. */
-.tools [data-admin-toolbar] { min-height:100px; }
 .tools .filter { width:13%; min-width:0; }
-.pageBar {
-  display:grid; align-items:center; min-height:44px; margin:12px 0;
-  color:var(--admin-secondary); position:relative; font-variant-numeric:tabular-nums;
-}
-.pageBar::after {
-  content:""; height:2px; position:absolute; inset:auto 0 -5px;
-  background:var(--admin-blue); opacity:0; transition:opacity 90ms;
-}
-.pageBar[aria-busy=true]::after { opacity:1; }
 .card { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; overflow-wrap:anywhere; }
 .page strong { font-weight:600; }
 .card small, .card time { display:block; color:var(--admin-muted); margin-top:3px; font-size:12px; }
@@ -71,18 +61,16 @@
 .card .open { border-top:1px solid var(--admin-line); }
 .card .step button { width:100%; }
 .card p { white-space:pre-wrap; }
-@container (min-width:961px) and (max-width:1280px) {
+@container (min-width:961px) and (max-width:1220px) {
   .tools { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
   .tools [data-admin-toolbar] { grid-column:1/-1; }
   .tools .filter { width:100%; max-width:none; }
-}
-@container (max-width:850px) {
-  .pageBar { min-height:72px; text-align:center; }
 }
 @container (max-width:719px) {
   .tools [data-admin-toolbar] { min-height:158px; }
   .tools [data-admin-toolbar] > div:first-child > div:first-child { flex-basis:100%; }
 }
 @container (max-width:600px) {
-  .page [data-results] [aria-live=polite] { overflow-wrap:anywhere; }
+  .page [data-results] [aria-live=polite] { overflow-wrap:anywhere; font-size:12px; }
 }
+.page [data-results] [data-active] > div:has(> [aria-live]) { min-width:0; }

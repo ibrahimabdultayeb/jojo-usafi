@@ -2,11 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { AdminState } from "../AdminState";
-import { Pager } from "../toolbar/AdminToolbar";
-import { pageRange, type PageSize } from "../toolbar/model";
-import { useToolbarCopy, type AdminList } from "../toolbar/useAdminList";
-import { fill } from "@/lib/i18n";
+import { useToolbarCopy } from "../toolbar/useAdminList";
 import styles from "./OrdersBrowser.module.css";
+import { fill } from "@/lib/i18n";
 
 export function useClock(now:number) {
   const [clock,setClock] = useState(now);
@@ -27,17 +25,6 @@ export function Age({ clock, at, waiting = false, oldest = false }: {
       : fill(waiting ? o.waitingHours : o.age,{hours:Math.floor(minutes/60),minutes:minutes%60})}
     {oldest && " · " + o.oldest}
   </small>;
-}
-
-export function PageBar({ list, data, pending }: {
-  list:AdminList; data:{ result:{ total:number; page:number }; per:PageSize; view:AdminList["view"] }; pending:boolean;
-}) {
-  const t = useToolbarCopy().adminToolbar;
-  const { total,page } = data.result;
-  return <div className={styles.pageBar} data-page-bar="" aria-busy={pending} tabIndex={-1}>
-    {data.view === "list" ? <Pager list={{ ...list,per:data.per }} result={pageRange(total,page,data.per)}/>
-      : <span role="status">{t.board} · {total}</span>}
-  </div>;
 }
 
 export function PageError({ error,reload }: { error:number; reload:()=>void }) {

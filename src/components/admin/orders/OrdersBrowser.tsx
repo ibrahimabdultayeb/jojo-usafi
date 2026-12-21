@@ -4,9 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { DemoChip } from "@/components/admin/DemoChip";
 import Link from "@/components/ui/LoadingLink";
 import { AnimatedList } from "@/components/ui/AnimatedList";
-import { AdminToolbar } from "../toolbar/AdminToolbar";
+import { AdminToolbar, Pager } from "../toolbar/AdminToolbar";
 import { Board } from "../toolbar/Board";
-import { PageTransition } from "../toolbar/Paging";
 import { useAdminList, useToolbarCopy } from "../toolbar/useAdminList";
 import { usePagedData } from "../toolbar/usePagedData";
 import { options } from "../toolbar/model";
@@ -26,7 +25,7 @@ import { UndoAdvance, useQuickAdvances } from "./QuickAdvance";
 import { quickTarget } from "./delayedAdvance";
 import { STAGE_PROGRESS, stageTone } from "./orderDetailModel";
 import { orderControls, stages } from "./config";
-import { Age, detailHref, PageBar, PageError, useClock } from "./ListParts";
+import { Age, detailHref, PageError, useClock } from "./ListParts";
 import styles from "./OrdersBrowser.module.css";
 
 export function OrdersBrowser({ now, mayAdvance }: { now:number; mayAdvance:boolean }) {
@@ -98,42 +97,43 @@ export function OrdersBrowser({ now, mayAdvance }: { now:number; mayAdvance:bool
 
   return <section className={"admin-kit admin-page " + styles.page} data-admin-width="wide">
     <PageHeader title={o.title} description={fill(o.subtitle,{ count:result.all })}/>
-    <div className={styles.tools}>
-      <AdminToolbar segmentedSort list={list} label={t.order}/>
-      {["zone","payment","placed","sort"].map((key,i) => {
-        const facet = list.facets.find(f => f.key === key);
-        const values = facet ? list.selected[key] : [list.sort];
-        const label = facet?.label ?? t.sort;
-        return <select className={styles.filter} key={key} aria-label={label} value={values.join(",")}
-          onChange={e => list.change({ [key]:e.target.value })}>
-          {facet && <option value="">{[o.anyZone,o.anyPayment,o.anytime][i]}</option>}
-          {values.length > 1 && <option disabled value={values.join(",")}>{label} ({values.length})</option>}
-          {(facet?.options ?? list.sorts).map(opt => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
-        </select>;
-      })}
-    </div>
-    <Segment label={t.stage} items={shortcuts} value={selected.join(",")} onChange={stage => list.change({ stage })}/>
-    <PageBar list={list} data={data} pending={pending}/>
-    <div aria-busy={pending} data-results="">
-      {error ? <PageError error={error} reload={reload}/> : <PageTransition identity={data.key}>
-        {!result.total ? <EmptyState fillPage icon={result.all ? "search" : "orders"}
-          title={result.all ? o.noMatchTitle : o.firstTitle} body={result.all ? o.noMatchBody : o.firstBody}
-          action={hasFilters ? <Button variant="secondary" onClick={list.clear}>{dict.admin.common.clearFilters}</Button>
-            : <Link className="admin-link-button admin-link-secondary" href="/">{dict.admin.common.viewStore}</Link>}/>
-        : data.view === "board" ? <Board label={t.board} pending={pending} more={more}
-          columns={controls.columns.map(c => ({...c,...result.columns[c.id]}))} getKey={order => order.id}>
-          {order => render(order,true)}
-        </Board> : <div className={styles.panel}>
-          <table className={styles.table}>
-            <caption className="sr-only">{o.caption}</caption>
-            <thead><tr>{[o.identity,o.colCustomer,o.amount,o.colStatus,o.colNext].map(label =>
-              <th key={label} scope="col">{label}</th>)}<th scope="col"><span className="sr-only">{o.open}</span></th></tr></thead>
-            <AnimatedList as="tbody" items={result.rows} getKey={order => order.id} setKey={result.page} exit reorder>
-              {order => render(order,false)}
-            </AnimatedList>
-          </table>
-        </div>}
-      </PageTransition>}
-    </div>
+    <Pager list={list} data={data} pending={pending}
+      toolbar={<>
+        <div className={styles.tools}>
+          <AdminToolbar segmentedSort list={list} label={t.order}/>
+          {["zone","payment","placed","sort"].map((key,i) => {
+            const facet = list.facets.find(f => f.key === key);
+            const values = facet ? list.selected[key] : [list.sort];
+            const label = facet?.label ?? t.sort;
+            return <select className={styles.filter} key={key} aria-label={label} value={values.join(",")}
+              onChange={e => list.change({ [key]:e.target.value })}>
+              {facet && <option value="">{[o.anyZone,o.anyPayment,o.anytime][i]}</option>}
+              {values.length > 1 && <option disabled value={values.join(",")}>{label} ({values.length})</option>}
+              {(facet?.options ?? list.sorts).map(opt => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
+            </select>;
+          })}
+        </div>
+        <Segment label={t.stage} items={shortcuts} value={selected.join(",")} onChange={stage => list.change({ stage })}/>
+      </>}
+      boardSummary={t.board + " · " + result.total}
+      error={error ? <PageError error={error} reload={reload}/> : null}>
+      {!result.total ? <EmptyState fillPage icon={result.all ? "search" : "orders"}
+        title={result.all ? o.noMatchTitle : o.firstTitle} body={result.all ? o.noMatchBody : o.firstBody}
+        action={hasFilters ? <Button variant="secondary" onClick={list.clear}>{dict.admin.common.clearFilters}</Button>
+          : <Link className="admin-link-button admin-link-secondary" href="/">{dict.admin.common.viewStore}</Link>}/>
+      : data.view === "board" ? <Board label={t.board} pending={pending} more={more}
+        columns={controls.columns.map(c => ({...c,...result.columns[c.id]}))} getKey={order => order.id}>
+        {order => render(order,true)}
+      </Board> : <div className={styles.panel}>
+        <table className={styles.table}>
+          <caption className="sr-only">{o.caption}</caption>
+          <thead><tr>{[o.identity,o.colCustomer,o.amount,o.colStatus,o.colNext].map(label =>
+            <th key={label} scope="col">{label}</th>)}<th scope="col"><span className="sr-only">{o.open}</span></th></tr></thead>
+          <AnimatedList as="tbody" items={result.rows} getKey={order => order.id} setKey={result.page} exit reorder>
+            {order => render(order,false)}
+          </AnimatedList>
+        </table>
+      </div>}
+    </Pager>
   </section>;
 }

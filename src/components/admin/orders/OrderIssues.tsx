@@ -7,16 +7,15 @@ import { useAdminLocale } from "../AdminLocale";
 import { AdminLoadingState } from "../AdminState";
 import { DemoChip } from "../DemoChip";
 import { StatusChip } from "../kit/StatusMark";
-import { AdminToolbar } from "../toolbar/AdminToolbar";
+import { AdminToolbar, Pager } from "../toolbar/AdminToolbar";
 import { Board } from "../toolbar/Board";
-import { PageTransition } from "../toolbar/Paging";
 import { useAdminList, useToolbarCopy } from "../toolbar/useAdminList";
 import { usePagedData } from "../toolbar/usePagedData";
 import { Button, Card } from "../ui";
 import { formatTsh, whenExactly } from "@/lib/admin/format";
 import type { IssueRow, IssuesPage } from "@/lib/admin/order-page";
 import { issueControls } from "./config";
-import { Age, detailHref, PageBar, PageError, useClock } from "./ListParts";
+import { Age, detailHref, PageError, useClock } from "./ListParts";
 import { ResolveIssue } from "./ResolveIssue";
 import styles from "./OrdersBrowser.module.css";
 import "./orders-motion.css";
@@ -44,7 +43,7 @@ export function OrderIssues({ now }: { now:number }) {
     const neighbor = rows[Math.min(focus.index,rows.length-1)];
     const button = neighbor && document.getElementById("resolve-" + neighbor.id)?.querySelector("button");
     const card = root.current.querySelector<HTMLElement>('[data-active=true] [data-issue="' + focus.id + '"] a');
-    (button ?? card ?? root.current.querySelector<HTMLElement>("[data-page-bar]"))?.focus({preventScroll:true});
+    (button ?? card ?? root.current.querySelector<HTMLElement>('[data-admin-toolbar] input[type=search]'))?.focus({preventScroll:true});
   },[pending,data,result,error]);
 
   if (!data || !result) return error ? <PageError error={error} reload={reload}/> : <AdminLoadingState/>;
@@ -78,21 +77,20 @@ export function OrderIssues({ now }: { now:number }) {
   }
 
   return <div ref={root} className={"admin-kit " + styles.page}>
-    <div className={styles.tools}><AdminToolbar list={list} label={labels.issue} segmentedSort/></div>
-    <PageBar list={list} data={data} pending={pending}/>
-    <section aria-label={labels.kind} aria-busy={pending} data-results="">
-      {error ? <PageError error={error} reload={reload}/> : <PageTransition identity={data.key}>
-        {!result.total ? <Card className="p-5">
-          <p role="status">{filtered ? labels.empty : t.none}</p>
-          {filtered && <Button variant="secondary" onClick={list.clear}>{dict.admin.common.clearFilters}</Button>}
-        </Card> : board ? <Board columns={controls.columns.map(c => ({...c,...result.columns[c.id]}))}
-          label={labels.board} getKey={issue => issue.id} pending={pending} more={more}>
-          {render}
-        </Board> : <AnimatedList items={result.rows} getKey={row => row.id} setKey={result.page} exit reorder
-          className="order-issue-list grid min-w-0 grid-cols-1 gap-3">
-          {render}
-        </AnimatedList>}
-      </PageTransition>}
-    </section>
+    <Pager list={list} data={data} pending={pending}
+      toolbar={<div className={styles.tools}><AdminToolbar list={list} label={labels.issue} segmentedSort/></div>}
+      boardSummary={labels.board + " · " + result.total}
+      error={error ? <PageError error={error} reload={reload}/> : null}>
+      {!result.total ? <Card className="p-5">
+        <p role="status">{filtered ? labels.empty : t.none}</p>
+        {filtered && <Button variant="secondary" onClick={list.clear}>{dict.admin.common.clearFilters}</Button>}
+      </Card> : board ? <Board columns={controls.columns.map(c => ({...c,...result.columns[c.id]}))}
+        label={labels.board} getKey={issue => issue.id} pending={pending} more={more}>
+        {render}
+      </Board> : <AnimatedList items={result.rows} getKey={row => row.id} setKey={result.page} exit reorder
+        className="order-issue-list p-3 grid min-w-0 grid-cols-1 gap-3">
+        {render}
+      </AnimatedList>}
+    </Pager>
   </div>;
 }
