@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import GlideSelect from "@/components/ui/GlideSelect";
+import { useId, useState, type FormEvent } from "react";
 import { useLocale } from "@/lib/i18n/client";
 import { reportIssue } from "@/lib/commerce/report-issue";
 
@@ -9,6 +10,8 @@ const field = "mt-1 block min-h-12 w-full rounded-xl border border-slate-400 bg-
 export function ReportIssue() {
   const { t } = useLocale();
   const copy = t.issue;
+  const kindId = useId();
+  const [kind, setKind] = useState("");
   const [state, setState] = useState<"idle" | "pending" | Awaited<ReturnType<typeof reportIssue>>>("idle");
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -17,7 +20,7 @@ export function ReportIssue() {
     setState("pending");
     try {
       const result = await reportIssue(new FormData(form));
-      if (result === "sent") form.reset();
+      if (result === "sent") { form.reset(); setKind(""); }
       setState(result);
     } catch {
       setState("failed");
@@ -35,13 +38,15 @@ export function ReportIssue() {
           <input name="phone" type="tel" autoComplete="tel" required maxLength={64} className={field}
             aria-invalid={state === "phone"} aria-describedby="issue-response"/>
         </label>
-        <label className="sm:col-span-2">{copy.kind}
-          <select required name="kind" defaultValue="" className={field}>
-            <option value="" disabled>{copy.choose}</option>
-            {(["damaged","wrong_item","missing_item","other"] as const).map(kind =>
-              <option key={kind} value={kind}>{copy[kind]}</option>)}
-          </select>
-        </label>
+        <div className="sm:col-span-2">
+          <label htmlFor={kindId}>{copy.kind}</label>
+          <GlideSelect id={kindId} name="kind" ariaLabel={copy.kind} required disabled={state === "pending"}
+            className="mt-1 w-full" size="lg" value={kind} onChange={setKind}
+            options={[
+              { value: "", label: copy.choose, disabled: true },
+              ...(["damaged", "wrong_item", "missing_item", "other"] as const).map(value => ({ value, label: copy[value] })),
+            ]}/>
+        </div>
         <label className="sm:col-span-2">{copy.message}
           <textarea required name="message" maxLength={1000} rows={3} className={field}/>
         </label>

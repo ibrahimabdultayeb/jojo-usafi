@@ -1,0 +1,194 @@
+[
+  {
+    "route": "products",
+    "width": 430,
+    "count": 4,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "orders",
+    "width": 430,
+    "count": 5,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "goals",
+    "width": 430,
+    "count": 2,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "contact",
+    "width": 430,
+    "count": 1,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "products",
+    "width": 768,
+    "count": 4,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "orders",
+    "width": 768,
+    "count": 5,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "goals",
+    "width": 768,
+    "count": 2,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "contact",
+    "width": 768,
+    "count": 1,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "products",
+    "width": 1024,
+    "count": 4,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "orders",
+    "width": 1024,
+    "count": 5,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "goals",
+    "width": 1024,
+    "count": 2,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "contact",
+    "width": 1024,
+    "count": 1,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "products",
+    "width": 1440,
+    "count": 4,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "orders",
+    "width": 1440,
+    "count": 5,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "goals",
+    "width": 1440,
+    "count": 2,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "contact",
+    "width": 1440,
+    "count": 1,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "products",
+    "width": 1920,
+    "count": 4,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "orders",
+    "width": 1920,
+    "count": 5,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "goals",
+    "width": 1920,
+    "count": 2,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "contact",
+    "width": 1920,
+    "count": 1,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "products",
+    "width": 3440,
+    "count": 4,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "orders",
+    "width": 3440,
+    "count": 5,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "goals",
+    "width": 3440,
+    "count": 2,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  },
+  {
+    "route": "contact",
+    "width": 3440,
+    "count": 1,
+    "visible": true,
+    "overflow": false,
+    "cut": []
+  }
+]

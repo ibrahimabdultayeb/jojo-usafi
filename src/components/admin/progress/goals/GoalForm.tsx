@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import GlideSelect from "@/components/ui/GlideSelect";
+import { useId, useRef, useState, type FormEvent } from "react";
 import { saveGoal } from "@/app/(admin)/admin/more/analytics/progress/goal-actions";
 import { PendingContent } from "@/components/ui/Loader";
 import { useAdminCopy, useAdminLocale } from "@/components/admin/AdminLocale";
@@ -36,6 +37,7 @@ function editorState({ goals, today }: Props, metric: Metric, period: Period, da
 export function GoalForm(props: Props) {
   const { adminGoals: t, adminProgress: p } = useAdminCopy();
   const locale = useAdminLocale();
+  const id = useId();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
@@ -80,24 +82,24 @@ export function GoalForm(props: Props) {
     </button>
     <Sheet title={t.set} open={open} busy={busy} onClose={() => setOpen(false)}>
       <form onSubmit={submit} className={css.form} aria-busy={busy} data-goal-editor>
-        <label>{t.metric}
-          <select name="metric" value={metric} onChange={e => change(editorState(props, e.target.value as Metric, period))}>
-            {metrics.map(m => <option key={m} value={m}>{p.metrics[m]}</option>)}
-          </select>
-        </label>
+        <div className={css.field}>
+          <label htmlFor={id + "metric"}>{t.metric}</label>
+          <GlideSelect id={id + "metric"} name="metric" ariaLabel={t.metric} value={metric} size="lg"
+            options={metrics.map(value => ({ value, label: p.metrics[value] }))}
+            onChange={value => change(editorState(props, value as Metric, period))}/>
+        </div>
         <div className={css.cadence}>
           <span>{t.period}</span>
           <Segment<Period> label={t.period} value={period}
             items={[{ value: "month", label: t.month }, { value: "week", label: t.week }]}
             onChange={v => change(editorState(props, metric, v))}/>
         </div>
-        <label>{t.starts}
-          <select name="startsOn" value={startsOn} onChange={e => change(editorState(props, metric, period, e.target.value))}>
-            {dates.map(d => <option key={d} value={d}>
-              {period === "month" ? monthLabel(d,locale) : longDate(locale)(d)}
-            </option>)}
-          </select>
-        </label>
+        <div className={css.field}>
+          <label htmlFor={id + "startsOn"}>{t.starts}</label>
+          <GlideSelect id={id + "startsOn"} name="startsOn" ariaLabel={t.starts} value={startsOn} size="lg"
+            options={dates.map(value => ({ value, label: period === "month" ? monthLabel(value, locale) : longDate(locale)(value) }))}
+            onChange={value => change(editorState(props, metric, period, value))}/>
+        </div>
         <label>
           <span>{t.target}{unit && " · " + unit}</span>
           <input ref={input} name="target" inputMode={rate ? "decimal" : "numeric"} autoComplete="off"

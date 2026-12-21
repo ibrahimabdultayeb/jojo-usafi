@@ -6,6 +6,7 @@ import { fill, type Locale } from "@/lib/i18n";
 import { ListPreferences } from "@/components/admin/toolbar/AdminToolbar";
 import { useAdminList, useToolbarCopy } from "@/components/admin/toolbar/useAdminList";
 import { CatalogueResults, useCatalogueList } from "./CatalogueResults";
+import GlideSelect from "@/components/ui/GlideSelect";
 import Link from "@/components/ui/LoadingLink";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { useAdminToast } from "@/components/admin/motion/Toast";
@@ -138,12 +139,13 @@ function Toolbar({ list, statuses }: {
     const value = chosen.length > 1 ? "__several" : chosen[0] ?? "";
     return <span className={`${styles.control} ${styles.select}`}>
       <label htmlFor={id + key}>{label}</label>
-      <select id={id + key} value={value} onChange={event => list.change({ [key]: event.target.value === "__several" ? chosen : event.target.value })}>
-        <option value="">{p.all}</option>
-        {chosen.length > 1 && <option value="__several">{fill(p.selected, { count: chosen.length })}</option>}
-        {facet(key).options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-      </select>
-      <AdminIcon name="chevronDown" size={16} />
+      <GlideSelect id={id + key} ariaLabel={label} size="lg" value={value} menuWidth={248}
+        options={[
+          { value: "", label: p.all },
+          ...(chosen.length > 1 ? [{ value: "__several", label: fill(p.selected, { count: chosen.length }) }] : []),
+          ...facet(key).options,
+        ]}
+        onChange={next => list.change({ [key]: next === "__several" ? chosen : next })}/>
     </span>;
   };
 
@@ -159,11 +161,9 @@ function Toolbar({ list, statuses }: {
     {select("brand", t.brand)}
     <span className={`${styles.control} ${styles.select}`}>
       <label htmlFor={id + "sort"}>{t.sort}</label>
-      <select id={id + "sort"} value={list.sort}
-        onChange={event => list.change({ sort: event.target.value === list.sorts[0].value ? "" : event.target.value })}>
-        {list.sorts.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
-      </select>
-      <AdminIcon name="chevronDown" size={16} />
+      <GlideSelect id={id + "sort"} ariaLabel={t.sort} size="lg" value={list.sort} options={list.sorts}
+        align="right" menuWidth={232}
+        onChange={sort => list.change({ sort: sort === list.sorts[0].value ? "" : sort })}/>
     </span>
   </>;
 

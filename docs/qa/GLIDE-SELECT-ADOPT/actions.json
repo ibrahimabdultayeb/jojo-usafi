@@ -1,0 +1,29 @@
+{
+  "keyboard": "Tab, Shift+Tab, Space, Enter, Home, End, arrows, typeahead, Escape, focus and page reset passed",
+  "catalog": {
+    "summary": "2 selected",
+    "chosen": "Kijani",
+    "defaultSortRemoved": true
+  },
+  "orders": {
+    "summary": "Payment status (2)",
+    "zone": [
+      "Local, East"
+    ],
+    "disabledSkipped": true,
+    "placed": "month",
+    "sort": "total"
+  },
+  "orderStaffGoalEditor": false,
+  "goal": {
+    "metric": "newBuyers",
+    "startsOn": "2026-12-01",
+    "saved": true
+  },
+  "issue": {
+    "required": true,
+    "kind": "missing_item",
+    "saved": true,
+    "reset": true
+  }
+}
