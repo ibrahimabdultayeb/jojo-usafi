@@ -4,7 +4,6 @@
 .filter { background:var(--admin-surface); color:var(--admin-ink); border:1px solid var(--admin-edge); border-radius:var(--admin-control-radius); }
 .filter { padding:0 10px; min-height:46px; max-width:16%; }
 .table tr:hover { background:var(--admin-hover); }
-.count { margin:16px 0 9px; font-size:13px; color:var(--admin-muted); }
 .panel { border:1px solid var(--admin-line); border-radius:var(--admin-radius); background:var(--admin-surface); }
 .table { width:100%; text-align:left; table-layout:fixed; border-collapse:collapse; }
 .table th { background:var(--admin-raised); color:var(--admin-secondary); font-size:13px; font-weight:500; padding:12px 10px; }
@@ -48,5 +47,42 @@
   .open a { min-height:48px; }
   .table bdi { white-space:normal; }
   .tools { margin:16px 0 8px; }
-  .count { margin-top:10px; }
+}
+
+/* Reserve the toolbar's one scrollable chip row, including when it is empty. */
+.tools [data-admin-toolbar] { min-height:100px; }
+.tools .filter { width:13%; min-width:0; }
+.pageBar {
+  display:grid; align-items:center; min-height:44px; margin:12px 0;
+  color:var(--admin-secondary); position:relative; font-variant-numeric:tabular-nums;
+}
+.pageBar::after {
+  content:""; height:2px; position:absolute; inset:auto 0 -5px;
+  background:var(--admin-blue); opacity:0; transition:opacity 90ms;
+}
+.pageBar[aria-busy=true]::after { opacity:1; }
+.card { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; overflow-wrap:anywhere; }
+.page strong { font-weight:600; }
+.card small, .card time { display:block; color:var(--admin-muted); margin-top:3px; font-size:12px; }
+.card small.oldest { color:var(--admin-warn); }
+.card a, .issueLink { min-height:44px; display:inline-flex; align-items:center; flex-wrap:wrap; color:var(--admin-blue); }
+.card time { flex-basis:100%; }
+.card a:hover, .issueLink:hover { text-decoration:underline; }
+.card .open { border-top:1px solid var(--admin-line); }
+.card .step button { width:100%; }
+.card p { white-space:pre-wrap; }
+@container (min-width:961px) and (max-width:1280px) {
+  .tools { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .tools [data-admin-toolbar] { grid-column:1/-1; }
+  .tools .filter { width:100%; max-width:none; }
+}
+@container (max-width:850px) {
+  .pageBar { min-height:72px; text-align:center; }
+}
+@container (max-width:719px) {
+  .tools [data-admin-toolbar] { min-height:158px; }
+  .tools [data-admin-toolbar] > div:first-child > div:first-child { flex-basis:100%; }
+}
+@container (max-width:600px) {
+  .page [data-results] [aria-live=polite] { overflow-wrap:anywhere; }
 }
