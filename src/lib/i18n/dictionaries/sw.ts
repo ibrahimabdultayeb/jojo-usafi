@@ -293,6 +293,7 @@ export const sw: Dictionary = {
     page: "Ukurasa wa {n} kati ya {total}",
   },
   adminReorder: {
+    orderNow: "Agiza sasa", soon: "Agiza karibuni", stocked: "Zipo stoo", priority: "Uharaka",
     summary: "Muda wa kawaida wa kuleta · siku {lead}",
     oneLead: "Muda wa kawaida wa kuleta · siku 1",
     target: "Akiba ya siku {cover}",
@@ -1012,6 +1013,9 @@ export const sw: Dictionary = {
     cancelLost: "Bidhaa tayari zimeondolewa kwenye hesabu. Kughairi kutafunga agizo bila kurudisha bidhaa kwenye hesabu.",
   },
   adminToolbar: {
+    per: "Kwa ukurasa", view: "Mwonekano", list: "Orodha", board: "Ubao",
+    showing: "Inaonyesha {from}–{to} kati ya {total}", more: "Onyesha zaidi ({n} zimebaki)",
+    column: "Safu ya {index} kati ya {total}",
     filters: "Vichujio na mpangilio",
     sort: "Panga kwa",
     clear: "Ondoa vyote",

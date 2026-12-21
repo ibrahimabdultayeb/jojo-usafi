@@ -1,18 +1,19 @@
 "use client";
 import { useSearchParams } from "next/navigation";
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useState } from "react";
 import { useLocale } from "@/lib/i18n/client";
-import { matches, parseList, updateList, type Facet, type Option } from "./model";
+import { deviceSize, pageSize, readSize, matches, parseList, updateList, type Facet, type Option } from "./model";
 
 /** The dictionary in the admin's language (AdminLocaleProvider: `?lang=` or the remembered choice). */
 export function useToolbarCopy() {
   return useLocale().t;
 }
 
-function useListPosition() {
+export function useListPosition(ready = true) {
   // List components mount with their server-loaded rows. Save before Next
   // changes route, not on unmount when the document may have already shrunk.
   useLayoutEffect(() => {
+    if (!ready) return;
     const key = () => "admin.list:" + location.pathname + location.search;
     const initial = key();
     let frame = 0;
@@ -41,18 +42,43 @@ function useListPosition() {
       document.removeEventListener("click", leaving, true);
       window.removeEventListener("pagehide", save);
     };
-  }, []);
+  }, [ready]);
 }
 
-export function useAdminList(facets: Facet[], sorts: Option[], scopes: {label: string; keys: string[]}[] = []) {
+export function useAdminList(facets: Facet[], sorts: Option[], scopes: {label: string; keys: string[]}[] = [], paging?: { id: string; board: boolean }) {
   const query = useSearchParams().toString();
-  const state = parseList(new URLSearchParams(query), facets, sorts);
-  useListPosition();
+  const params = new URLSearchParams(query);
+  const state = parseList(params, facets, sorts);
+  const [ready, setReady] = useState(!paging);
+  const id = paging?.id;
+  const board = paging?.board;
+  useListPosition(!id);
+  useLayoutEffect(() => {
+    if (!id) return;
+    const url = new URL(location.href);
+    const p = url.searchParams;
+    let size = readSize(p.get("per"));
+    if (!size) {
+      try { size = deviceSize(id, localStorage); } catch { size = pageSize; }
+    }
+    const view = board && p.get("view") === "board" ? "board" : "list";
+    p.set("per", String(size));
+    p.set("view", view);
+    p.set("page", String(view === "board" ? 1 : state.page));
+    if (url.href !== location.href) history.replaceState(null, "", url);
+    setReady(true);
+  }, [id, board, query, state.page]);
 
   function change(values: Record<string, string | string[]>) {
     const url = new URL(window.location.href);
     url.search = updateList(url.searchParams, values).toString();
-    if (url.href !== location.href) window.history.replaceState(null, "", url.href);
+    if (paging) {
+      if (typeof values.per === "string" && readSize(values.per)) {
+        try { localStorage.setItem("admin.per:" + paging.id, values.per); } catch { /* URL still works. */ }
+      }
+      if (!url.searchParams.has("page")) url.searchParams.set("page", "1");
+      if (url.href !== location.href) history.pushState(null, "", url);
+    } else if (url.href !== location.href) window.history.replaceState(null, "", url.href);
   }
   function toggle(key: string, value: string) {
     const current = state.selected[key];
@@ -63,7 +89,7 @@ export function useAdminList(facets: Facet[], sorts: Option[], scopes: {label: s
     change(Object.fromEntries(keys.map(key => [key, ""])));
   }
   return {
-    ...state, facets, sorts, scopes, change, clear, toggle, resetKey: query,
+    ...state, paging, ready: ready && (!paging || (!!readSize(params.get('per')) && params.has('view') && params.has('page'))), facets, sorts, scopes, change, clear, toggle, resetKey: query,
     matches: (text: string, tags: Parameters<typeof matches>[2]) => matches(state, text, tags),
   };
 }

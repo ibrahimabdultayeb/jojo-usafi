@@ -74,7 +74,7 @@
 /* Phones (<820px): the same choices inside the shared bottom Sheet. */
 .sheetBody { margin-bottom:0; z-index:auto; }
 .sheetBody .head { position:static; justify-content:flex-end; background:none; padding:0 0 6px; }
-.panel legend,.sheetBody legend { float:left; width:100%; color:var(--admin-secondary); font-size:13px; font-weight:700; margin-bottom:6px; }
+.panel legend,.sheetBody legend { float:left; width:100%; color:var(--admin-secondary); font-size:13px; font-weight:600; margin-bottom:6px; }
 .segmentSort { clear:both; min-width:0; }
 .choices { clear:both; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr)); gap:4px; }
 .choices label { padding:6px 8px; border-radius:9px; gap:8px; overflow-wrap:anywhere; cursor:pointer; min-height:44px; line-height:1.35; }
@@ -97,3 +97,27 @@
   .choices label,.head { font-size:13px; }
 }
 @media (prefers-reduced-motion:reduce) { .panel { transition:none; } }
+
+.controls, .preferences, .preferences label {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  font-variant-numeric:tabular-nums;
+}
+.controls { flex-wrap:wrap; }
+.controls > .bar { flex:1 1 320px; min-width:0; }
+.preferences { justify-content:space-between; flex:1 0 auto; max-width:100%; }
+.preferences label { gap:7px; font-size:13px; font-weight:500; white-space:nowrap; }
+.preferences select {
+  min-width:68px; min-height:46px; padding-inline:9px;
+  border-radius:var(--admin-control-radius); border:1px solid var(--admin-edge);
+  color:var(--admin-ink); background:var(--admin-surface); font-size:16px;
+}
+.preferences button[role=radio] { font-weight:500; }
+.root:has(.controls) { min-height:0; margin:0; }
+@container (min-width:720px) { .preferences { flex:0 0 auto; gap:20px; } }
+@container (max-width:400px) {
+  .preferences { gap:4px; }
+  .preferences label { gap:4px; font-size:12px; }
+  .preferences select { min-width:58px; padding-inline:5px; }
+}

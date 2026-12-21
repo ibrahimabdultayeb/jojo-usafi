@@ -282,6 +282,7 @@ export const en = {
     page: "Page {n} of {total}",
   },
   adminReorder: {
+    orderNow: "Order now", soon: "Order soon", stocked: "Stocked", priority: "Urgency",
     summary: "Default lead time · {lead} days",
     oneLead: "Default lead time · 1 day",
     target: "Keep {cover} days of stock",
@@ -1001,6 +1002,9 @@ export const en = {
     cancelLost: "The items have already been written off. Cancelling closes this order without returning any stock.",
   },
   adminToolbar: {
+    per: "Per page", view: "View", list: "List", board: "Board",
+    showing: "Showing {from}–{to} of {total}", more: "Show more ({n} left)",
+    column: "Column {index} of {total}",
     filters: "Filters and sorting",
     sort: "Sort by",
     clear: "Clear all",
