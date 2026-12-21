@@ -188,21 +188,6 @@
 .detail b { color: var(--admin-secondary); font-weight: 600; }
 .coverage { color: var(--admin-warn); display: block; width: 100%; }
 .costLink { margin-block: auto; padding: 12px 0; }
-.deltaTarget { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; }
-.delta {
-  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
-  color: var(--admin-secondary);
-  background: var(--admin-hover);
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 4px 7px;
-  flex-shrink: 0;
-  max-width: 100%;
-}
-.delta:hover { text-decoration: underline; }
-.delta[data-direction=up] { color: var(--admin-good); background: var(--admin-good-bg); }
-.delta[data-direction=down] { color: var(--admin-bad); background: var(--admin-bad-bg); }
 .error, .trendError { color: var(--admin-secondary); font-size: 13px; margin-block: auto; }
 
 .ribbon, .ribbonPlaceholder, .trendError { margin-top: auto; height: 52px; }
@@ -291,7 +276,6 @@
   .amount { min-height: 32px; font-size: clamp(20px, 18cqi, 32px); gap: 4px; margin-top: 4px; }
   .amount small { font-size: 12px; }
   .detail { font-size: 12px; margin-bottom: 0; }
-  .delta { padding: 4px; font-size: 11px; }
   .heading p { font-size: 12px; }
   .heading h2 { font-size: 18px; }
 }
@@ -305,7 +289,6 @@
   .card header > div { display: contents; }
   .card h3 { font-size: 13px; grid-column: 1 / -1; }
   .card header p { margin-top: 0; }
-  .delta { max-width: 100%; justify-self: start; }
 }
 @container overview (min-width: 641px) {
   .kpi > header { min-height: 54px; }

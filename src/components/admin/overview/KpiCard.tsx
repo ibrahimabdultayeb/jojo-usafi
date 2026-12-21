@@ -12,7 +12,10 @@ import { Crossfade } from "../charts/motion";
 import { CountTo } from "../motion/CountTo";
 import { AdminIcon } from "../kit/AdminIcon";
 import { CardCover, Figure } from "./Figures";
-import { DeltaChip, Retry } from "./DashboardCard";
+import { Retry } from "./DashboardCard";
+import { valueOf } from "@/lib/admin/progress/index";
+import { VerdictBadge } from "./VerdictBadge";
+import { kpiVerdict, salesReading, webReading, type Measure, type Reading } from "./kpi";
 import { Mini } from "./ChartDay";
 import styles from "./glance.module.css";
 
@@ -22,7 +25,6 @@ export type Trends = {
 };
 type Common = { locale: Locale; range: OverviewRange; retry: string };
 type Sales = ReturnType<typeof getDashboardSales>;
-type Measure = "revenue" | "completed" | "average" | "units";
 
 async function Daily({ metric, trends, sales, role, today, label, ...p }: Common & {
   metric: Measure; sales: Sales; trends: Trends; role: Role; today: string; label: string;
@@ -51,33 +53,43 @@ async function Daily({ metric, trends, sales, role, today, label, ...p }: Common
     readings={{ dates: current.dates, values, label }}/>;
 }
 
-function KpiCard({ label, hint, value, previous, href, priorHref, unit, note, mini, ...p }: Common & {
-  label: string; hint: string; value: number | null | undefined; previous: number | null | undefined;
+function KpiCard({ label, hint, current, previous, href, priorHref, unit, note, mini, incomplete, ...p }: Common & {
+  label: string; hint: string; current: Reading; previous: Reading; incomplete?: boolean;
   href: string; priorHref: string; unit?: "money" | "rate"; note?: ReactNode; mini?: ReactNode;
 }) {
-  const { adminOverview: t, journey: web } = getDictionary(p.locale);
+  const { adminOverview: t, adminProgress, journey: web } = getDictionary(p.locale);
   const money = unit === "money";
-  const display = (n: number) => money ? formatTsh(n) : unit === "rate" ? rate(n) : n.toLocaleString("en-TZ");
-  const valid = typeof value === "number" && Number.isFinite(value);
-  const compared = p.range.compare && previous != null && valid;
+  function display(sample: Reading) {
+    if (typeof sample === "string") return adminProgress.states[sample];
+    const n = sample && valueOf(sample);
+    if (n == null) return "—";
+    return money ? formatTsh(n) : unit === "rate" ? rate(n) : n.toLocaleString("en-TZ");
+  }
+  const value = typeof current === "object" ? valueOf(current) : null;
+  const comparing = p.range.compare && current !== undefined;
+  const verdict = comparing ? kpiVerdict(current, previous, incomplete) : null;
   return <article className={styles.stat} data-kpi={label}>
     <CardCover/>
     <header><h3>{label}</h3><span title={hint} aria-label={hint} role="img"><AdminIcon name="info" size={16}/></span></header>
-    {value === undefined ? <Retry t={t} href={p.retry}/> :
-      <Link prefetch={false} href={href} className={styles.amount} title={valid ? display(value) : hint}>
-        {!valid ? <span className={styles.absent}>{unit === "rate" ? rate(null) : "—"}</span> :
+    {current === undefined ? <Retry t={t} href={p.retry}/> :
+      <Link prefetch={false} href={href} className={styles.amount} title={display(current)}>
+        {value == null ? <span className={styles.absent}>{display(current)}</span> :
           <>{money && <small>{CURRENCY_LABEL}</small>}
             {unit === "rate" ? <Figure kind="percent" value={value}/> : <CountTo value={value} money={money}/>}</>}
       </Link>}
     <div className={styles.meta}>
-      <Crossfade id={String(p.range.compare)}>
-        {compared ? <DeltaChip t={t} value={value} previous={previous} money={money} percent={unit === "rate"} href={priorHref}/> :
-          p.range.compare && value !== undefined && <span className={styles.noBase}>{t.noComparison}</span>}
+      <Crossfade id={verdict ?? "off"}>
+        {verdict && <VerdictBadge status={verdict} locale={p.locale}/>}
       </Crossfade>
       {mini}
     </div>
-    <div className={styles.foot}>{value !== undefined && (note ?? (compared
-      ? <Crossfade id={display(previous)}>{web.prior} · {display(previous)}</Crossfade> : hint))}</div>
+    <div className={styles.foot}>
+      {comparing && (previous !== undefined
+        ? <Link prefetch={false} href={priorHref}>
+          <Crossfade id={display(previous)}>{web.prior} · {display(previous)}</Crossfade>
+        </Link> : <Retry t={t} href={p.retry}/>)}
+      {current !== undefined && (note ?? (!comparing && hint))}
+    </div>
   </article>;
 }
 
@@ -86,11 +98,11 @@ export function SalesCards({ summary, finance, trends, sales, role, today, ...p 
 }) {
   const { adminOverview: t, journey: web } = getDictionary(p.locale);
   const { range } = p;
-  function card(metric: Measure, label: string, field: "revenue_collected" | "completed_orders" | "avg_order" | "units_sold") {
+  function card(metric: Measure, label: string) {
     const paid = metric === "revenue";
     const path = "/admin/orders?by=" + (paid ? "paid" : "completed");
     return <KpiCard {...p} label={label} hint={paid ? web.paymentBasis : metric === "average" ? t.perOrder : web.completionBasis}
-      value={summary?.current?.[field]} previous={summary?.previous?.[field]}
+      current={salesReading(metric, summary?.current)} previous={salesReading(metric, summary?.previous)}
       href={path + "&from=" + range.start + "&to=" + range.end}
       priorHref={path + "&from=" + range.previousStart + "&to=" + range.previousEnd}
       unit={paid || metric === "average" ? "money" : undefined}
@@ -99,9 +111,9 @@ export function SalesCards({ summary, finance, trends, sales, role, today, ...p 
       </Suspense>}/>;
   }
   return <>
-    {finance && card("revenue", t.revenue, "revenue_collected")}
-    {card("completed", web.completed, "completed_orders")}
-    {finance ? card("average", web.average, "avg_order") : card("units", t.glance.units, "units_sold")}
+    {finance && card("revenue", t.revenue)}
+    {card("completed", web.completed)}
+    {finance ? card("average", web.average) : card("units", t.glance.units)}
   </>;
 }
 
@@ -115,13 +127,14 @@ export async function WebsiteCards({ traffic, ...p }: Common & { traffic: Promis
   const previous = journeyHref({ ...r, preset: "custom", start: r.previousStart, end: r.previousEnd }, p.locale);
   function tile(key: "sessions" | "conversion", section: string) {
     const conversion = key === "conversion";
-    const status = current && !current.observed ? web[current.state] : null;
-    const note = status ?? (report && conversion
-      ? <>{web.converted} · <Figure value={report.current.sessions_with_order}/></>
-      : current?.state === "partial" ? web.partial : current && (!r.compare || !prior?.observed) ? web[current.state] : undefined);
+    const note = report && current?.observed && <>
+      {(current.state === "partial" || (r.compare && prior?.state === "partial")) && <p>{web.partial}</p>}
+      {conversion && <p>{web.converted} · <Figure value={report.current.sessions_with_order}/></p>}
+    </>;
     return <KpiCard {...p} label={web[key]} hint={conversion ? t.glance.conversion : web.trafficDef}
-      unit={conversion ? "rate" : undefined} value={status ? null : report?.current[key]}
-      previous={prior?.observed ? report?.previous[key] : null} note={note}
+      unit={conversion ? "rate" : undefined} current={webReading(key, report?.current, current)}
+      previous={webReading(key, report?.previous, prior)} note={note}
+      incomplete={current?.state !== "covered" || prior?.state !== "covered"}
       href={href + section} priorHref={previous + section}/>;
   }
   return <>{tile("sessions", "#sources")}{tile("conversion", "#funnel")}</>;
