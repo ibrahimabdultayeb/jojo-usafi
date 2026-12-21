@@ -82,12 +82,16 @@
 :is(.form, .share) .select:focus-within { outline: 2px solid var(--admin-blue); border-radius: var(--admin-control-radius); }
 
 /* S14: tagged-link rows and the Share-link helper. Text wraps rather than clipping. */
+/* At most 12 links and one untagged row: show them all rather than scroll inside the panel. */
+.panel ol.campaigns { max-height: none; overflow: visible; }
 .campaigns .detail { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: 13px; line-height: 1.45; color: var(--admin-muted); }
 .campaigns .rate { color: var(--admin-ink); font-weight: 700; }
-.early { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
+/* Always its own line, so every too-early row lines up the same way. */
+.early { display: flex; flex-wrap: wrap; flex-basis: 100%; align-items: center; gap: 2px 8px; min-width: 0; }
 .early > span:first-child { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--admin-secondary); }
 /* The plan's "Too early to tell" mark: a grey outline circle. */
 .early > span:first-child::before { content: ""; flex: none; width: 10px; height: 10px; border: 1.5px solid currentColor; border-radius: 50%; }
+.early > span:last-child { text-wrap: pretty; }
 .campaigns [data-untagged] > span:first-child { color: var(--admin-muted); }
 .campaigns [data-untagged] i::before { background: var(--admin-secondary); }
 .share { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
