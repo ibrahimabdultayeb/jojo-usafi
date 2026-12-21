@@ -4,8 +4,7 @@ import { Collapse } from "../motion/Collapse";
 import { Segment } from "../kit/Segment";
 import { useOptimistic, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { journeyHref } from "@/lib/admin/journey";
-import type { AnalyticsFilters } from "@/lib/admin/analytics";
+import { journeyHref, type JourneyState } from "@/lib/admin/journey";
 import { overviewHref, presets, type OverviewRange } from "@/lib/admin/dashboard-range";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { Icon } from "@/components/ui/Icon";
@@ -14,7 +13,8 @@ import styles from "./overview.module.css";
 export function RangePicker({ range, locale, filters, period, labels: t }: {
   range: OverviewRange;
   period: string;
-  filters?: AnalyticsFilters;
+  /** Website Journey's filters (and its "Split by" choice), kept when the range changes. */
+  filters?: JourneyState;
   locale: Locale;
   labels: Dictionary["adminOverview"]["ranges"];
 }) {
