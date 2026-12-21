@@ -83,7 +83,7 @@ function Identity({ row, list }: { row: RhythmRow; list: string }) {
 
 function CustomerRow({ row, copy, list }: { row: RhythmRow; copy: Copy; list: string }) {
   const { t, days, ago, date } = copy;
-  return <li className={styles.line} data-status={row.status}>
+  return <li className={styles.line} data-status={row.status} data-phone={row.phone}>
     <div className={styles.identity}>
       <Identity row={row} list={list}/>
       <small>{row.displayPhone || formatPhoneE164(row.phone)}</small>

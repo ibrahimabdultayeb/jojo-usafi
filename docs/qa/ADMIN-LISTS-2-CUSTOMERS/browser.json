@@ -1,0 +1,1330 @@
+{
+  "matrix": [
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 390,
+      "name": "customers",
+      "view": "list",
+      "total": 248,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 390,
+      "name": "customers",
+      "view": "board",
+      "total": 185,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 40,
+      "headings": [
+        "New 50",
+        "Returning 53",
+        "Due to reorder 50",
+        "Gone quiet 32"
+      ],
+      "track": 332,
+      "lane": 326,
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 390,
+      "name": "regular",
+      "view": "list",
+      "total": 135,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 390,
+      "name": "regular",
+      "view": "board",
+      "total": 135,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 30,
+      "headings": [
+        "Due now 82",
+        "Due soon 10",
+        "Later 43"
+      ],
+      "track": 332,
+      "lane": 326,
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 390,
+      "name": "activity",
+      "view": "list",
+      "total": 1448,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1440,
+      "name": "customers",
+      "view": "list",
+      "total": 248,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1440,
+      "name": "customers",
+      "view": "board",
+      "total": 185,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 40,
+      "headings": [
+        "New 50",
+        "Returning 53",
+        "Due to reorder 50",
+        "Gone quiet 32"
+      ],
+      "track": 1070,
+      "lane": 257,
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1440,
+      "name": "regular",
+      "view": "list",
+      "total": 135,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1440,
+      "name": "regular",
+      "view": "board",
+      "total": 135,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 30,
+      "headings": [
+        "Due now 82",
+        "Due soon 10",
+        "Later 43"
+      ],
+      "track": 1070,
+      "lane": 347,
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 1440,
+      "name": "activity",
+      "view": "list",
+      "total": 1448,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 2560,
+      "name": "customers",
+      "view": "list",
+      "total": 248,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 2560,
+      "name": "customers",
+      "view": "board",
+      "total": 185,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 40,
+      "headings": [
+        "New 50",
+        "Returning 53",
+        "Due to reorder 50",
+        "Gone quiet 32"
+      ],
+      "track": 1540,
+      "lane": 375,
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 2560,
+      "name": "regular",
+      "view": "list",
+      "total": 135,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 2560,
+      "name": "regular",
+      "view": "board",
+      "total": 135,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 30,
+      "headings": [
+        "Due now 82",
+        "Due soon 10",
+        "Later 43"
+      ],
+      "track": 1540,
+      "lane": 503,
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "en",
+      "width": 2560,
+      "name": "activity",
+      "view": "list",
+      "total": 1448,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 390,
+      "name": "customers",
+      "view": "list",
+      "total": 248,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 390,
+      "name": "customers",
+      "view": "board",
+      "total": 185,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 40,
+      "headings": [
+        "Wapya 50",
+        "Wanaorudi 53",
+        "Wanatarajiwa kununua tena 50",
+        "Wamekaa kimya 32"
+      ],
+      "track": 332,
+      "lane": 326,
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 390,
+      "name": "regular",
+      "view": "list",
+      "total": 135,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 390,
+      "name": "regular",
+      "view": "board",
+      "total": 135,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 30,
+      "headings": [
+        "Wanatarajiwa sasa 82",
+        "Wanatarajiwa karibuni 10",
+        "Baadaye 43"
+      ],
+      "track": 332,
+      "lane": 326,
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 390,
+      "name": "activity",
+      "view": "list",
+      "total": 1448,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 390
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "name": "customers",
+      "view": "list",
+      "total": 248,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "name": "customers",
+      "view": "board",
+      "total": 185,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 40,
+      "headings": [
+        "Wapya 50",
+        "Wanaorudi 53",
+        "Wanatarajiwa kununua tena 50",
+        "Wamekaa kimya 32"
+      ],
+      "track": 1070,
+      "lane": 257,
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "name": "regular",
+      "view": "list",
+      "total": 135,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "name": "regular",
+      "view": "board",
+      "total": 135,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 30,
+      "headings": [
+        "Wanatarajiwa sasa 82",
+        "Wanatarajiwa karibuni 10",
+        "Baadaye 43"
+      ],
+      "track": 1070,
+      "lane": 347,
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 1440,
+      "name": "activity",
+      "view": "list",
+      "total": 1448,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 1440
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "name": "customers",
+      "view": "list",
+      "total": 248,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "name": "customers",
+      "view": "board",
+      "total": 185,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 40,
+      "headings": [
+        "Wapya 50",
+        "Wanaorudi 53",
+        "Wanatarajiwa kununua tena 50",
+        "Wamekaa kimya 32"
+      ],
+      "track": 1540,
+      "lane": 375,
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "name": "regular",
+      "view": "list",
+      "total": 135,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "name": "regular",
+      "view": "board",
+      "total": 135,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 30,
+      "headings": [
+        "Wanatarajiwa sasa 82",
+        "Wanatarajiwa karibuni 10",
+        "Baadaye 43"
+      ],
+      "track": 1540,
+      "lane": 503,
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 2560
+    },
+    {
+      "role": "owner",
+      "lang": "sw",
+      "width": 2560,
+      "name": "activity",
+      "view": "list",
+      "total": 1448,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 390,
+      "name": "customers",
+      "view": "list",
+      "total": 248,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 390,
+      "name": "activity",
+      "view": "list",
+      "total": 1397,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 1440,
+      "name": "customers",
+      "view": "list",
+      "total": 248,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 1440,
+      "name": "activity",
+      "view": "list",
+      "total": 1397,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 2560,
+      "name": "customers",
+      "view": "list",
+      "total": 248,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "en",
+      "width": 2560,
+      "name": "activity",
+      "view": "list",
+      "total": 1397,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 390,
+      "name": "customers",
+      "view": "list",
+      "total": 248,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 390,
+      "name": "activity",
+      "view": "list",
+      "total": 1397,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 390
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 1440,
+      "name": "customers",
+      "view": "list",
+      "total": 248,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 1440,
+      "name": "activity",
+      "view": "list",
+      "total": 1397,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 1440
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 2560,
+      "name": "customers",
+      "view": "list",
+      "total": 248,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 2560
+    },
+    {
+      "role": "order_staff",
+      "lang": "sw",
+      "width": 2560,
+      "name": "activity",
+      "view": "list",
+      "total": 1397,
+      "overflow": -8,
+      "minTarget": 44,
+      "rows": 10,
+      "headings": [],
+      "tabular": true,
+      "maxWeight": 600,
+      "families": [
+        "jakarta"
+      ],
+      "viewport": 2560
+    }
+  ],
+  "network": [
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 10754,
+      "total": 185,
+      "rows": 0,
+      "columns": {
+        "due": 10,
+        "new": 10,
+        "quiet": 10,
+        "returning": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3861,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 10699,
+      "total": 135,
+      "rows": 0,
+      "columns": {
+        "now": 10,
+        "soon": 10,
+        "later": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3077,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 10754,
+      "total": 185,
+      "rows": 0,
+      "columns": {
+        "due": 10,
+        "new": 10,
+        "quiet": 10,
+        "returning": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3861,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 10699,
+      "total": 135,
+      "rows": 0,
+      "columns": {
+        "now": 10,
+        "soon": 10,
+        "later": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3077,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 10754,
+      "total": 185,
+      "rows": 0,
+      "columns": {
+        "due": 10,
+        "new": 10,
+        "quiet": 10,
+        "returning": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3861,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=board&page=1",
+      "bytes": 10699,
+      "total": 135,
+      "rows": 0,
+      "columns": {
+        "now": 10,
+        "soon": 10,
+        "later": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3077,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 10754,
+      "total": 185,
+      "rows": 0,
+      "columns": {
+        "due": 10,
+        "new": 10,
+        "quiet": 10,
+        "returning": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3861,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 10699,
+      "total": 135,
+      "rows": 0,
+      "columns": {
+        "now": 10,
+        "soon": 10,
+        "later": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3144,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 10754,
+      "total": 185,
+      "rows": 0,
+      "columns": {
+        "due": 10,
+        "new": 10,
+        "quiet": 10,
+        "returning": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3861,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 10699,
+      "total": 135,
+      "rows": 0,
+      "columns": {
+        "now": 10,
+        "soon": 10,
+        "later": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3144,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 10754,
+      "total": 185,
+      "rows": 0,
+      "columns": {
+        "due": 10,
+        "new": 10,
+        "quiet": 10,
+        "returning": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3861,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=sw&per=10&view=board&page=1",
+      "bytes": 10699,
+      "total": 135,
+      "rows": 0,
+      "columns": {
+        "now": 10,
+        "soon": 10,
+        "later": 10
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 3144,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "order_staff",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 1621,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "order_staff",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 2447,
+      "total": 1397,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "order_staff",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 1621,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "order_staff",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 2447,
+      "total": 1397,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "order_staff",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 1621,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "order_staff",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 2447,
+      "total": 1397,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "order_staff",
+      "path": "/admin/customers/records",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 1621,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "order_staff",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 2502,
+      "total": 1397,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "order_staff",
+      "path": "/admin/customers/records",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 1621,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "order_staff",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 2502,
+      "total": 1397,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "order_staff",
+      "path": "/admin/customers/records",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 1621,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "order_staff",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=sw&per=10&view=list&page=1",
+      "bytes": 2502,
+      "total": 1397,
+      "rows": 10,
+      "columns": {}
+    }
+  ],
+  "paging": [],
+  "back": [],
+  "frames": [],
+  "roles": [
+    {
+      "role": "owner",
+      "customersBoard": "List and Board",
+      "money": "shown",
+      "regularCustomers": "List and Board",
+      "activity": "all sources"
+    },
+    {
+      "role": "order_staff",
+      "customersBoard": "no switch; ?view=board becomes list; endpoint 403",
+      "money": "none in any response or screen",
+      "regularCustomers": "not-for-your-role state; endpoint 403",
+      "activity": "order events only"
+    }
+  ],
+  "errors": [],
+  "html": [
+    {
+      "role": "owner",
+      "path": "/admin/customers",
+      "bytes": 107550,
+      "records": 0
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers",
+      "bytes": 111379,
+      "records": 0
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity",
+      "bytes": 107697,
+      "records": 0
+    },
+    {
+      "role": "order_staff",
+      "path": "/admin/customers",
+      "bytes": 91796,
+      "records": 0
+    },
+    {
+      "role": "order_staff",
+      "path": "/admin/more/analytics/regular-customers",
+      "bytes": 97129,
+      "records": 0
+    },
+    {
+      "role": "order_staff",
+      "path": "/admin/more/activity",
+      "bytes": 91943,
+      "records": 0
+    }
+  ]
+}
