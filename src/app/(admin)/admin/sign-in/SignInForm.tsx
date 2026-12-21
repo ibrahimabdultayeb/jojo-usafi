@@ -2,6 +2,7 @@
 
 import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { useActionState, useEffect, useRef, useState } from "react";
+import { markStaffDevice, unmarkStaffDevice } from "@/lib/analytics/staff-device";
 import { signInAction, type SignInState } from "./actions";
 import { AuthLink, AuthSubmit, MessageSlot } from "./AuthMotion";
 
@@ -17,8 +18,13 @@ export function SignInForm() {
   const [edited, setEdited] = useState(false);
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
+  // Staff visits to the shop are not counted (analytics S0a). Success redirects away
+  // with the browser marked; a failed attempt takes back only a mark it added.
+  const marked = useRef(false);
   useEffect(() => {
     if (!state.error) return;
+    if (marked.current) unmarkStaffDevice();
+    marked.current = false;
     setAttempt((count) => count + 1);
     setEdited(false);
     // The email is kept; focus goes to the box that needs typing next.
@@ -29,7 +35,8 @@ export function SignInForm() {
 
   return (
     <>
-      <form action={formAction} className="admin-auth-form">
+      <form action={formAction} onSubmit={() => { marked.current = markStaffDevice() || marked.current; }}
+        className="admin-auth-form">
         <div className="admin-auth-field">
           <label htmlFor="email" className="admin-auth-label">Email address</label>
           <input ref={emailRef} id="email" name="email" type="email" autoComplete="username" inputMode="email"

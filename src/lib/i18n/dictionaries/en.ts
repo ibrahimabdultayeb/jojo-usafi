@@ -1007,6 +1007,18 @@ export const en = {
       leaveMany: "You have {count} unsaved changes. If you leave now, they will be lost.",
       leaveStay: "Stay On This Page",
       leaveGo: "Leave Without Saving",
+      // Analytics S0a: whether this browser's visits to the shop count. Saved on the device only.
+      deviceNav: "This Device",
+      tabDevice: "Device",
+      deviceBody: "Staff visits are left out of the website numbers, so they show customers only. This choice is saved on this device, not in your account.",
+      deviceLabel: "Count this device",
+      deviceSkip: "Not Counted",
+      deviceCount: "Counted",
+      deviceSkipHint: "Your visits to the website from this device are not counted.",
+      deviceCountHint: "Your visits from this device are counted like a customer's. Choose this only for a device customers also use.",
+      deviceSaved: "Saved on this device.",
+      deviceBlocked: "This browser did not save the choice. Allow this site to store data, then try again.",
+      deviceNote: "Each browser keeps its own choice. A private window or another browser is counted until you sign in to the admin there.",
     },
     logo: {
       shown: "This logo shows in the website header and footer.",

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { createTracker, deviceFor, sourceFor } from "./tracker";
+import { countsAsCheckout, createTracker, deviceFor, sourceFor } from "./tracker";
 import { searchLabel } from "./search";
+import { STAFF_DEVICE_KEY } from "./staff-device";
 
 const site = new URL("https://shop.example/sw/shop?q=private");
 const send = vi.fn<typeof fetch>();
@@ -68,8 +69,8 @@ it("caps batches by encoded bytes as well as count, even on pagehide", () => {
   expect(count).toBe(84);
 });
 
-it.each([{ doNotTrack:"1" },{ globalPrivacyControl:true },{ connection:{ saveData:true } }])(
-  "honours privacy and data saving before storage and again at flush", hints => {
+it.each([{ doNotTrack:"1" },{ globalPrivacyControl:true },{ connection:{ saveData:true } },{ webdriver:true }])(
+  "honours privacy, data saving and automation before storage and again at flush", hints => {
     const t = createTracker();
     vi.stubGlobal("navigator", hints);
     t.track({event:"page_view"});
@@ -81,6 +82,39 @@ it.each([{ doNotTrack:"1" },{ globalPrivacyControl:true },{ connection:{ saveDat
     expect(send).not.toHaveBeenCalled();
   },
 );
+
+it("records nothing from a staff device, before storage and again at flush", () => {
+  const device = new Map<string, string>();
+  vi.stubGlobal("localStorage", { getItem: (k: string) => device.get(k) ?? null,
+    setItem: (k: string, v: string) => device.set(k, v), removeItem: (k: string) => device.delete(k) });
+  device.set(STAFF_DEVICE_KEY, "1");
+  const t = createTracker();
+  t.track({ event:"page_view" });
+  vi.runAllTimers();
+  expect(storage.size).toBe(0);
+  expect(send).not.toHaveBeenCalled();
+
+  // Queued before the browser was marked (sign-in in another tab): still never sent.
+  device.delete(STAFF_DEVICE_KEY);
+  t.track({ event:"page_view" });
+  device.set(STAFF_DEVICE_KEY, "1");
+  t.flush();
+  expect(send).not.toHaveBeenCalled();
+
+  // "Counted", chosen in Store Settings, counts like any shopper.
+  device.set(STAFF_DEVICE_KEY, "0");
+  t.track({ event:"page_view" });
+  t.flush();
+  expect(send).toHaveBeenCalledTimes(1);
+});
+
+it("counts checkout only on the checkout page with something in the cart", () => {
+  expect(countsAsCheckout("/checkout", 2)).toBe(true);
+  expect(countsAsCheckout("/sw/checkout", 1)).toBe(true);
+  expect(countsAsCheckout("/checkout", 0)).toBe(false);
+  expect(countsAsCheckout("/sw/checkout", 0)).toBe(false);
+  for (const path of ["/cart", "/checkout/x", "/en/checkout", "/"]) expect(countsAsCheckout(path, 3)).toBe(false);
+});
 
 it("keeps only shopping vocabulary, normalises and limits search labels", () => {
   expect(searchLabel("  SABUNI  Ya maji ")).toBe("sabuni ya maji");

@@ -85,9 +85,8 @@ export async function StorefrontLayout({
         <LocaleProvider locale={locale}>
         <ShowroomMotion>
           <CatalogueProvider catalogue={catalogue}>
-          <StorefrontEvents />
           <ContactProvider contact={contact}>
-          <CartProvider><StorefrontNavigation>
+          <CartProvider><StorefrontEvents /><StorefrontNavigation>
             <a
               href="#main"
               className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-70 focus:rounded-full focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-slate-900 focus:shadow-xl"
