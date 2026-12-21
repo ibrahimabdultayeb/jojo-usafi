@@ -125,6 +125,11 @@ const SHARED_ON_PURPOSE = new Set([
   "product.photoAlt",
   // The store's name, used as the closing band's label in both languages.
   "showroom.closeLabel",
+  // Tagged-link places that are product names (S14). The analytics plan's glossary
+  // keeps "WhatsApp Status" as is in Kiswahili.
+  "journey.campaigns.wa-status",
+  "journey.campaigns.tiktok",
+  "journey.campaigns.facebook",
 ]);
 
 const problems = [];

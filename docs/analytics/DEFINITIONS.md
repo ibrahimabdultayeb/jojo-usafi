@@ -127,6 +127,19 @@ When a period is too small to judge, the reason quotes that period's own count i
 
 **The Progress page (slice S3).** `/admin/more/analytics/progress` shows one week at a time, by default the last finished week, against the week before and the typical week. Until Monday 11 January 2027 (the plan's first verdict day) every Better, Same or Worse is shown as "Too early to tell", with the reason that verdicts start that day. A website week recorded before clean counting is shown greyed as "before clean counting", with no number. A week before tracking began is hatched as "not tracked". Neither is ever zero. Money rows (product sales, revenue, average order, gross profit) appear only for the Owner and Manager: the database omits them for order staff, and the page also drops them for any role without money access.
 
+**What changed (slice S10).** Under the scorecard, the selected week is compared with the week before. Every part appears only when it has enough data by the S1 rules, and nothing is ever said to cause anything: the annotations are headed "At the same time".
+
+| Part | How it is counted | Who sees it |
+| --- | --- | --- |
+| Sales break-down | Product sales = completed orders × average order, an exact identity. Each part's change is shown, and its share of the movement is its size on a log scale over both parts. Shown only when both weeks are fully counted and each has at least 10 completed orders (the S1 money rule). | Owner and Manager |
+| Website break-down | Visits that ended in an order = visits × conversion, also exact. Shown only when both weeks are fully counted and conversion passes the S1 rate rule. | All staff |
+| Products and categories that moved | Units on completed, paid, non-demo orders, by completion time, against the week before (the same rule as the scorecard). Listed only when the S1 count rule has enough data **and** says the change is beyond normal ups and downs; at most 5, biggest change first. Product sales in TZS use the scorecard's discount allocation. | Units: all staff. TZS: Owner and Manager |
+| Activity Log | Changes a customer would see, dated in Dar es Salaam time: the website published, a product's price or website visibility, a delivery zone's fee, the announcement or promotion banner. One line per thing per day. | Owner and Manager (the Activity Log's own permission) |
+| Stock-outs | The top 20 sellers' days with nothing available, rebuilt from stock movements exactly as the scorecard's stock-out row is (demo orders removed). Products are named only when their days add up to the scorecard's total; otherwise only that total is shown. | All staff |
+| Holidays | The reviewed holiday list. | All staff |
+
+It reads existing tables as the signed-in staff member; no database change was needed. A failed read shows "Data unavailable · Try again", never an empty "nothing changed".
+
 ## Progress data
 
 The [weekly and daily reader](../../src/lib/admin/progress.ts) returns consecutive Dar es Salaam periods, oldest first, including the current unfinished period. The defaults are 13 weeks and 35 days. Maximum requests are 104 weeks and 730 days. A failed request or inconsistent history returns `null`. The reader passes each metric's coverage and sample to the S1 verdict library. A completed period with a known zero can be a baseline. A missing period cannot.

@@ -14,8 +14,8 @@ export function adminPathActive(path: string, href: string) {
   return href === "/admin" ? path === href : path === href || path.startsWith(`${href}/`);
 }
 
-export function BranchedMenu({ sections, pathname, onNavigate, compact = false }: {
-  sections: BranchSection[]; compact?: boolean; pathname: string; onNavigate?: () => void;
+export function BranchedMenu({ sections, pathname, onNavigate, compact = false, rail = false }: {
+  sections: BranchSection[]; compact?: boolean; rail?: boolean; pathname: string; onNavigate?: () => void;
 }) {
   // The Sheet retains the original tree geometry.
   const [ROW, GAP, PAD, TRUNK, RADIUS, INDENT] = compact ? [44, 1, 2, 8, 7, 26] : [44, 8, 6, 12, 9, 34];
@@ -62,7 +62,7 @@ export function BranchedMenu({ sections, pathname, onNavigate, compact = false }
       const height = PAD * 2 + section.items.length * ROW + Math.max(0, section.items.length - 1) * GAP;
       return <div className="admin-branch-section" key={section.id} data-open={open || undefined}>
         <button ref={element => { heads.current[index] = element; }} type="button" className="admin-branch-head"
-          aria-expanded={open} aria-controls={bodyId}
+          aria-expanded={open} aria-controls={bodyId} data-sidebar-tip={rail ? section.label : undefined}
           onClick={() => setFolded(current => open ? [...current, section.id] : current.filter(key => key !== section.id))}>
           <span>{section.label}</span><AdminIcon name="chevronDown" size={16} />
         </button>
@@ -79,7 +79,8 @@ export function BranchedMenu({ sections, pathname, onNavigate, compact = false }
                   </g>;
                 })}
               </svg>
-              {section.items.map(item => <Link key={item.href} href={item.href} aria-label={item.accessibleLabel} style={{ height: ROW, marginLeft: INDENT }} className="admin-branch-item"
+              {section.items.map(item => <Link key={item.href} href={item.href} aria-label={item.accessibleLabel} style={{ height: ROW, marginLeft: rail ? 0 : INDENT }} className="admin-branch-item"
+                data-sidebar-tip={rail ? item.label : undefined}
                 aria-current={adminPathActive(pathname, item.href) ? "page" : undefined} tabIndex={open ? 0 : -1}
                 onMouseEnter={() => setHovered(item.href)} onFocus={() => setHovered(item.href)} onBlur={() => setHovered(null)} onClick={onNavigate}>
                 <AdminIcon name={item.icon} /><span>{item.label}</span>

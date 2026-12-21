@@ -1597,6 +1597,7 @@ export type Database = {
           category_order: string[] | null
           contact_email: string | null
           created_at: string
+          default_lead_time_days: number
           facebook_url: string | null
           hero_cta_href: string | null
           hero_cta_label_en: string | null
@@ -1623,6 +1624,7 @@ export type Database = {
           show_featured: boolean
           show_how_it_works: boolean
           show_trust: boolean
+          stock_cover_target_days: number
           tiktok_url: string | null
           updated_at: string
           whatsapp_e164: string | null
@@ -1634,6 +1636,7 @@ export type Database = {
           category_order?: string[] | null
           contact_email?: string | null
           created_at?: string
+          default_lead_time_days?: number
           facebook_url?: string | null
           hero_cta_href?: string | null
           hero_cta_label_en?: string | null
@@ -1660,6 +1663,7 @@ export type Database = {
           show_featured?: boolean
           show_how_it_works?: boolean
           show_trust?: boolean
+          stock_cover_target_days?: number
           tiktok_url?: string | null
           updated_at?: string
           whatsapp_e164?: string | null
@@ -1671,6 +1675,7 @@ export type Database = {
           category_order?: string[] | null
           contact_email?: string | null
           created_at?: string
+          default_lead_time_days?: number
           facebook_url?: string | null
           hero_cta_href?: string | null
           hero_cta_label_en?: string | null
@@ -1697,6 +1702,7 @@ export type Database = {
           show_featured?: boolean
           show_how_it_works?: boolean
           show_trust?: boolean
+          stock_cover_target_days?: number
           tiktok_url?: string | null
           updated_at?: string
           whatsapp_e164?: string | null
@@ -1753,6 +1759,7 @@ export type Database = {
           country: string | null
           created_at: string
           id: string
+          lead_time_days: number | null
           name: string
           notes: string | null
           updated_at: string
@@ -1766,6 +1773,7 @@ export type Database = {
           country?: string | null
           created_at?: string
           id?: string
+          lead_time_days?: number | null
           name: string
           notes?: string | null
           updated_at?: string
@@ -1779,6 +1787,7 @@ export type Database = {
           country?: string | null
           created_at?: string
           id?: string
+          lead_time_days?: number | null
           name?: string
           notes?: string | null
           updated_at?: string
@@ -2537,6 +2546,10 @@ export type Database = {
         Returns: string
       }
       jojo_set_shop_logo: { Args: { p_media_id: string }; Returns: string }
+      jojo_set_stock_forecast: {
+        Args: { p_cover?: number; p_lead?: number; p_supplier?: string }
+        Returns: undefined
+      }
       jojo_stale_reservations: {
         Args: never
         Returns: {
@@ -2548,6 +2561,7 @@ export type Database = {
           units: number
         }[]
       }
+      jojo_stock_forecast: { Args: never; Returns: Json }
       jojo_touch_staff: { Args: never; Returns: undefined }
       jojo_track_order: {
         Args: { p_order_number: string; p_phone_e164: string }

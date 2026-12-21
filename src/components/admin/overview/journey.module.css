@@ -20,9 +20,12 @@
 .coverage small::before {display:inline-block;width:15px;height:10px;margin-right:5px;content:""}
 .timeline {display:flex;width:clamp(96px,22cqi,260px);height:10px;overflow:hidden}
 .timeline [data-covered=true] {background:var(--admin-blue);min-width:3px}
-.form {align-items:end;grid-template-columns:repeat(4,minmax(0,1fr)) auto auto}
-.form select,.form > button {display:block;width:100%;min-height:44px;margin-top:5px;padding:8px 12px;border:1px solid var(--admin-line);border-radius:var(--admin-control-radius);color:var(--admin-ink);background:var(--admin-surface);font-size:14px}
-.form > button {background:var(--admin-action);color:var(--admin-on-action);font-weight:700;cursor:pointer}
+/* Each filter keeps room for its longest label (about 210px in Kiswahili) plus the arrow,
+   so a chosen value is never cut off: three columns at 1440, one on a phone. */
+.form {align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.form select,.share select,.actions > button {display:block;width:100%;min-height:44px;margin-top:5px;padding:8px 12px;border:1px solid var(--admin-line);border-radius:var(--admin-control-radius);color:var(--admin-ink);background:var(--admin-surface);font-size:14px}
+.actions {display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;min-width:0}
+.actions > button {width:auto;margin-top:0;padding-inline:22px;background:var(--admin-action);color:var(--admin-on-action);font-weight:700;cursor:pointer}
 .form a {line-height:44px}
 .panel, .coverage {min-width:0;scroll-margin:90px}
 .panel h2 {font-size:17px;font-weight:700;letter-spacing:-.02em}
@@ -41,7 +44,7 @@
 .rankings .row {font-size:13px}
 .panel :focus-visible,.meta :focus-visible,.totals :focus-visible {outline:2px solid var(--admin-blue);outline-offset:2px}
 @container overview (max-width:1020px) {
-  .totals,.form {grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .totals {grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
   .totals > :last-child:nth-child(odd) {grid-column:1/-1}
 }
 @container overview (max-width:740px) {
@@ -60,8 +63,8 @@
 
 /* GlideSelect owns all interaction. Its aria-hidden form mirror preserves
    the existing native label, arrow and width at rest. */
-.form .select { display: block; position: relative; margin-top: 5px; }
-.form .select select {
+:is(.form, .share) .select { display: block; position: relative; margin-top: 5px; }
+:is(.form, .share) .select select {
   width: 100%;
   position: static;
   clip-path: none;
@@ -70,16 +73,43 @@
   margin: 0;
   pointer-events: none;
 }
-.form .select button {
+:is(.form, .share) .select button {
   position: absolute;
   inset: 0;
   height: 100%;
   opacity: 0;
 }
-.form .select:focus-within { outline: 2px solid var(--admin-blue); border-radius: var(--admin-control-radius); }
-.form[aria-busy=true] > button { opacity: .65; cursor: progress; }
+:is(.form, .share) .select:focus-within { outline: 2px solid var(--admin-blue); border-radius: var(--admin-control-radius); }
+
+/* S14: tagged-link rows and the Share-link helper. Text wraps rather than clipping. */
+/* At most 12 links and one untagged row: show them all rather than scroll inside the panel. */
+.panel ol.campaigns { max-height: none; overflow: visible; }
+.campaigns .detail { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: 13px; line-height: 1.45; color: var(--admin-muted); }
+.campaigns .rate { color: var(--admin-ink); font-weight: 700; }
+/* Always its own line, so every too-early row lines up the same way. */
+.early { display: flex; flex-wrap: wrap; flex-basis: 100%; align-items: center; gap: 2px 8px; min-width: 0; }
+.early > span:first-child { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--admin-secondary); }
+/* The plan's "Too early to tell" mark: a grey outline circle. */
+.early > span:first-child::before { content: ""; flex: none; width: 10px; height: 10px; border: 1.5px solid currentColor; border-radius: 50%; }
+.early > span:last-child { text-wrap: pretty; }
+.campaigns [data-untagged] > span:first-child { color: var(--admin-muted); }
+.campaigns [data-untagged] i::before { background: var(--admin-secondary); }
+.share { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.share > p { margin: 0; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 13px; font-weight: 600; color: var(--admin-secondary); }
+.field .select { margin-top: 0; }
+/* Two equal halves, like Store Settings → This Device. */
+.choice { max-width: 360px; }
+.choice :global(.rubber-segment), .choice :global(.rubber-segment__thumb) { grid-auto-columns: 1fr; }
+.choice > div, .choice :global(.rubber-segment) { min-width: 100%; }
+@container overview (max-width: 740px) { .choice { max-width: none; } }
+.link { display: block; min-height: 44px; padding: 11px 12px; border: 1px solid var(--admin-line); border-radius: var(--admin-control-radius); background: var(--admin-raised); color: var(--admin-ink); font: 500 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all; cursor: text; }
+.link:focus-visible { outline: 2px solid var(--admin-blue); outline-offset: 2px; }
+.copy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.copy p { margin: 0; font-size: 13px; font-weight: 600; color: var(--admin-bad); }
+.form[aria-busy=true] .actions > button { opacity: .65; cursor: progress; }
 .appear { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.panel p, .form > button, .tile small { transition: opacity var(--admin-dur-quick); }
+.panel p, .actions > button, .tile small { transition: opacity var(--admin-dur-quick); }
 @starting-style { .panel p, .tile small { opacity: 0; } }
 @media (prefers-reduced-motion:no-preference) {
   .row i::before { transform-origin: left; animation: fillBar var(--admin-dur-slow) var(--admin-ease-out) var(--delay) backwards; }

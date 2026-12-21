@@ -8,7 +8,7 @@ import { adminTitle } from "@/lib/admin/page-title";
 import Image from "next/image";
 import Link from "@/components/ui/LoadingLink";
 import { usePathname } from "next/navigation";
-import { Fragment, createContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { AdminIcon, type AdminIconName } from "./kit/AdminIcon";
 import { Spinner } from "@/components/ui/Spinner";
@@ -173,7 +173,6 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
   const pathname = usePathname();
   const route = useRouteMotion(pathname);
   const [collapsed, setCollapsed] = useState(initialCollapsed);
-  const [rail, setRail] = useState(initialCollapsed);
   const sidebar = useRef<HTMLElement>(null);
   const [sidebarReady, setSidebarReady] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -184,7 +183,6 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
       try {
         const saved = localStorage.getItem("jojo.admin.sidebar.collapsed") === "true";
         setCollapsed(saved);
-        setRail(saved);
         document.cookie = `jojo_admin_sidebar_collapsed=${saved}; Path=/admin; SameSite=Lax; Max-Age=31536000`;
       } catch { /* Navigation still works with storage disabled. */ }
     }
@@ -192,18 +190,6 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
     const first = requestAnimationFrame(() => { second = requestAnimationFrame(() => setSidebarReady(true)); });
     return () => { cancelAnimationFrame(first); cancelAnimationFrame(second); };
   }, []);
-  // Persist the choice immediately. Commit the layout only once per toggle,
-  // after the expanded labels have faded. Reversing cancels the pending swap.
-  useLayoutEffect(() => {
-    if (!collapsed || rail) return;
-    const nav = sidebar.current?.querySelector(".admin-nav-overview span");
-    let cancelled = false;
-    Promise.allSettled(nav?.getAnimations().map(a => a.finished) ?? []).then(() => {
-      if (!cancelled) setRail(true);
-    });
-    return () => { cancelled = true; };
-  }, [collapsed, rail]);
-
   // The menu can change height without a window resize when sections fold.
   useLayoutEffect(() => {
     const nav = sidebar.current?.querySelector("nav");
@@ -254,6 +240,7 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
   const toggleLabel = collapsed ? t.expand : t.collapse;
   const section = [...OPERATIONS, ...MANAGEMENT].find(item => isActive(pathname, item.href));
   const title = pathname === "/admin/more/analytics/website-journey" ? dictionary.journey.title
+    : pathname === "/admin/more/analytics/reorder" ? dictionary.admin.more.items.reorder.label
     : pathname === "/admin/more/analytics/progress" ? dictionary.adminProgress.page.title
     : pathname === "/admin/products/cost-prices" ? adminTitle(dictionary.adminCosts.bulk)
     : pathname.startsWith("/admin/products/") ? dictionary.admin.products.edit
@@ -261,58 +248,41 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
   const toggleSidebar = () => {
     const next = !collapsed;
     setCollapsed(next);
-    if (!next) setRail(false);
     try { localStorage.setItem("jojo.admin.sidebar.collapsed", String(next)); } catch { /* Keep the in-memory preference. */ }
     document.cookie = `jojo_admin_sidebar_collapsed=${next}; Path=/admin; SameSite=Lax; Max-Age=31536000`;
   };
   const overview = <Link href="/admin" className="admin-nav-overview" aria-current={pathname === "/admin" ? "page" : undefined} onClick={() => setMobileOpen(false)}><AdminIcon name="overview"/><span>{t.nav.overview}</span></Link>;
-  return <AdminToastProvider locale={locale}><div className="admin-workspace" data-sidebar-collapsed={rail} data-folding={collapsed && !rail} data-sidebar-ready={sidebarReady}>
+  return <AdminToastProvider locale={locale}><div className="admin-workspace" data-sidebar-collapsed={collapsed} data-sidebar-ready={sidebarReady}>
     <a className="admin-skip" href="#admin-content">{t.skip}</a>
     <aside ref={sidebar} className="admin-sidebar" aria-label={t.sidebar} lang={localeTag[locale]}>
       <div className="admin-sidebar-top">
         <button type="button" className="admin-sidebar-toggle" onClick={toggleSidebar} aria-expanded={!collapsed} aria-controls="admin-sidebar-navigation" aria-label={toggleLabel} data-sidebar-tip={toggleLabel}><AdminIcon name={collapsed ? "expand" : "collapse"}/></button>
-        <Link href="/admin" className="admin-brand" aria-label={fill(t.brandLink, { brand: dictionary.footer.company })}><Image src="/showroom/jojo-usafi.webp" alt="" width={40} height={40}/><span><strong>{brand} <b>{brandEnd}</b></strong>{" "}<small>{t.staffWorkspace}</small></span></Link>
+        <Link href="/admin" className="admin-brand" inert={collapsed} aria-label={fill(t.brandLink, { brand: dictionary.footer.company })}><Image src="/showroom/jojo-usafi.webp" alt="" width={40} height={40}/><span><strong>{brand} <b>{brandEnd}</b></strong>{" "}<small>{t.staffWorkspace}</small></span></Link>
       </div>
       <nav id="admin-sidebar-navigation" aria-label={t.navigation} className="admin-sidebar-nav">
-        <div className="admin-expanded-navigation">
-          <Link href="/admin" className="admin-nav-overview" aria-current={pathname === "/admin" ? "page" : undefined}>
+        <div className="admin-sidebar-links">
+          {collapsed && <GlideIndicator vertical active={pathname} selector='a[aria-current="page"]:not([inert] *)' />}
+          <Link href="/admin" className="admin-nav-overview" aria-current={pathname === "/admin" ? "page" : undefined}
+            data-sidebar-tip={collapsed ? t.nav.overview : undefined}>
             <AdminIcon name="overview"/><span>{t.nav.overview}</span>
           </Link>
-          <BranchedMenu sections={sections} pathname={pathname} compact/>
-        </div>
-        <div className="admin-rail-navigation">
-          <GlideIndicator active={pathname} selector='a[aria-current="page"]' />
-          <Link href="/admin" className="admin-rail-link" aria-current={pathname === "/admin" ? "page" : undefined}
-            aria-label={t.nav.overview} data-sidebar-tip={t.nav.overview}><AdminIcon name="overview"/></Link>
-          {sections.map(group => (
-            <Fragment key={group.id}>
-              <span className="admin-rail-divider" aria-hidden />
-              {group.items.map(item => (
-                <Link key={item.href} href={item.href} className="admin-rail-link"
-                  aria-label={item.accessibleLabel ?? item.label}
-                  data-sidebar-tip={item.label} aria-current={isActive(pathname,item.href) ? "page" : undefined}>
-                  <AdminIcon name={item.icon}/>
-                  {!!item.count && <b className="admin-rail-count">{item.count > 99 ? "99+" : item.count}</b>}
-                </Link>
-              ))}
-            </Fragment>
-          ))}
+          <BranchedMenu sections={sections} pathname={pathname} compact rail={collapsed}/>
         </div>
       </nav>
       {staff && <div className="admin-staff">
-        {rail && <button type="button" popoverTarget="admin-account-panel" className="admin-avatar"
+        {collapsed && <button type="button" popoverTarget="admin-account-panel" className="admin-avatar"
           aria-label={fill(t.account, { name: staff.name, role: roleLabel })} data-sidebar-tip={account}>
           {initialsOf(staff.name)}<AdminIcon name="chevronRight" size={16}/>
         </button>}
-        <div id="admin-account-panel" popover={rail ? "auto" : undefined} className="admin-account">
+        <div id="admin-account-panel" popover={collapsed ? "auto" : undefined} className="admin-account">
           <Link href="/admin/more" className="admin-staff-profile" aria-label={account}>
             <span className="admin-avatar">{initialsOf(staff.name)}</span>
             <span className="admin-staff-details"><strong>{staff.name}</strong><small>{roleLabel}</small></span>
           </Link>
-          <form action={signOutAction}><SignOutButton label={t.signOut} showLabel={rail}/></form>
+          <form action={signOutAction}><SignOutButton label={t.signOut} showLabel={collapsed}/></form>
         </div>
       </div>}
-      <SidebarTooltip key={locale} sidebar={sidebar} rail={rail}/>
+      <SidebarTooltip key={locale} sidebar={sidebar} rail={collapsed}/>
     </aside>
     <div className="admin-main-column">
       <header className="admin-desktop-header"><nav aria-label={t.breadcrumb}><span>{t.workspace}</span><AdminIcon name="chevronRight" size={16}/><strong aria-current="page">{title}</strong></nav><Link href="/" className="admin-store-link"><AdminIcon name="viewStore" size={16}/>{t.viewStore}</Link></header>

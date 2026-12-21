@@ -53,7 +53,7 @@ for (const name of ["jojo_progress_weeks", "jojo_progress_days"]) {
     authenticated_can_run: progressSql.includes("grant execute on function public." + name + "(integer) to authenticated;"),
   });
 }
-// Verify S5 against the tested local migration until rollout.
+// S5 and S7 postdate the historical schema snapshot. Verify both from their migrations.
 const alertsSql = fs.readFileSync("supabase/migrations/20261222090000_overview_alerts.sql", "utf8");
 snapshot.functions.push({
   name: "jojo_alerts",
@@ -61,6 +61,15 @@ snapshot.functions.push({
   authenticated_can_run: alertsSql.includes("grant execute on function public.jojo_alerts() to authenticated;"),
   service_can_run: false,
 });
+const forecastSql = fs.readFileSync("supabase/migrations/20261221190000_stock_forecast.sql", "utf8");
+for (const name of ["jojo_stock_forecast", "jojo_set_stock_forecast"]) {
+  const args = forecastSql.split("create function public." + name + "(")[1].split(")")[0];
+  const grant = forecastSql.split("grant execute on function public." + name + "(")[1].split(";")[0];
+  snapshot.functions.push({
+    name, args, service_can_run: grant.includes("service_role"),
+    authenticated_can_run: grant.endsWith(" to authenticated"),
+  });
+}
 // The keyed stock overload is pending rollout. Keep the historical three-argument
 // contract intact and check the editor against the migration it will require.
 const receiptSql = fs.readFileSync("supabase/migrations/20261221100100_stock_receipt_attempts.sql", "utf8");
