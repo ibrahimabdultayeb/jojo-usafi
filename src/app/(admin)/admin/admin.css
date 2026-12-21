@@ -687,6 +687,7 @@
 .admin-workspace .admin-product-thumbnail:has(img) { background:var(--admin-photo); }
 .admin-order-filters > .glide-select { min-width:160px; max-width:100%; }
 .admin-dialog { scrollbar-gutter:stable; }
+.admin-dialog::-webkit-scrollbar-track { margin-block:18px; border-radius:999px; }
 /* The page and portal panels share the staff palette. The thumb needs
    slightly more contrast than --admin-edge on the canvas (3.02:1). */
 html:has(body.admin-root) {
