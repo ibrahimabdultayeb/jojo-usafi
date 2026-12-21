@@ -32,6 +32,9 @@ export function JourneySplit({ label, active, choices }: {
         const choice = choices.find(option => option.value === next);
         if (!choice) return;
         setValue(next);
+        // Load this exact query on selection. Reusing a different split's cached
+        // route can reset scroll even with scroll: false.
+        router.prefetch(choice.href);
         start(() => router.push(choice.href, { scroll: false }));
       }}/>
   </label>;
