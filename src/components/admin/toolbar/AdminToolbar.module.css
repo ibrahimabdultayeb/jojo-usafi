@@ -85,6 +85,11 @@
 .segmented .chips { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
 .segmented .chips > * { flex:none; }
 .chips { margin-top:10px; gap:6px; flex-wrap:wrap; }
+/* Paged lists reserve no chip row, so open its space smoothly: content glides, never jumps. */
+.chipSpace { display:grid; grid-template-rows:0fr; transition:grid-template-rows var(--admin-dur-base) var(--admin-ease-out); }
+.chipSpace[data-open=true] { grid-template-rows:1fr; }
+.chipSpace > div { min-height:0; overflow:clip; overflow-clip-margin:6px; }
+@media (prefers-reduced-motion:reduce) { .chipSpace { transition:none; } }
 .chips button { font-size:13px; padding:6px 12px; min-height:44px; gap:6px; border-radius:20px; background:var(--admin-selected); overflow-wrap:anywhere; }
 .chips button.clearChip { background:none; color:var(--admin-blue); }
 .pager { justify-content:center; margin-block:20px; font-size:14px; font-variant-numeric:tabular-nums; }

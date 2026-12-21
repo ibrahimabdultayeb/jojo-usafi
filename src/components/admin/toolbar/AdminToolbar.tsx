@@ -190,15 +190,18 @@ export function AdminToolbar({ list, label, segmentedSort }: { list: AdminList; 
     </div>
     <ListPreferences list={list}/>
     </div>
-    <Appear show={chips.length > 0} from="top">
-      <div className={styles.chips}>
-        {shown.map(chip => <Appear key={chip.key} show={chip.show} from="none" className="admin-chip-appear">
-          <button type="button" aria-label={t.remove + " " + chip.label}
-            onClick={() => { chip.remove(); trigger.current?.focus(); }}>{chip.label}<AdminIcon name="close" size={16}/></button>
-        </Appear>)}
-        <button type="button" className={styles.clearChip} onClick={() => { list.clear(); input.current?.focus(); }}>{t.clear}</button>
-      </div>
-    </Appear>
+    {/* The row's space opens and closes smoothly, so the pager glides instead of jumping. */}
+    <div className={styles.chipSpace} data-open={chips.length > 0}><div>
+      <Appear show={chips.length > 0} from="top">
+        <div className={styles.chips}>
+          {shown.map(chip => <Appear key={chip.key} show={chip.show} from="none" className="admin-chip-appear">
+            <button type="button" aria-label={t.remove + " " + chip.label}
+              onClick={() => { chip.remove(); trigger.current?.focus(); }}>{chip.label}<AdminIcon name="close" size={16}/></button>
+          </Appear>)}
+          <button type="button" className={styles.clearChip} onClick={() => { list.clear(); input.current?.focus(); }}>{t.clear}</button>
+        </div>
+      </Appear>
+    </div></div>
   </div>;
 }
 

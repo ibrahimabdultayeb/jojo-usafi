@@ -2480,10 +2480,10 @@
     {
       "role": "owner",
       "path": "/admin/more/activity/records",
-      "query": "?lang=en&per=10&view=list&page=3",
-      "bytes": 2639,
+      "query": "?lang=en&per=25&view=list&page=3",
+      "bytes": 5981,
       "total": 1448,
-      "rows": 10,
+      "rows": 25,
       "columns": {}
     },
     {
@@ -2499,6 +2499,1086 @@
         "quiet": 10,
         "returning": 10
       }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=2",
+      "bytes": 1759,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&q=amina&page=1",
+      "bytes": 4355,
+      "total": 30,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=25&view=board&page=1",
+      "bytes": 26639,
+      "total": 185,
+      "rows": 0,
+      "columns": {
+        "due": 25,
+        "new": 25,
+        "quiet": 25,
+        "returning": 25
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=25&view=list&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3861,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=list&page=2",
+      "bytes": 3851,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 8938,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&q=amina&page=1",
+      "bytes": 6206,
+      "total": 17,
+      "rows": 17,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 8938,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=25&view=board&page=1",
+      "bytes": 20849,
+      "total": 135,
+      "rows": 0,
+      "columns": {
+        "now": 25,
+        "soon": 10,
+        "later": 25
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=25&view=list&page=1",
+      "bytes": 8938,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 3861,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3077,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=2",
+      "bytes": 2955,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 7125,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&q=asha&page=1",
+      "bytes": 6020,
+      "total": 569,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 7125,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=3",
+      "bytes": 5981,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 3077,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=2",
+      "bytes": 1759,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&q=amina&page=1",
+      "bytes": 4355,
+      "total": 30,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=25&view=board&page=1",
+      "bytes": 26639,
+      "total": 185,
+      "rows": 0,
+      "columns": {
+        "due": 25,
+        "new": 25,
+        "quiet": 25,
+        "returning": 25
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=25&view=list&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3861,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=list&page=2",
+      "bytes": 3851,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 8938,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&q=amina&page=1",
+      "bytes": 6206,
+      "total": 17,
+      "rows": 17,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 8938,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=25&view=board&page=1",
+      "bytes": 20849,
+      "total": 135,
+      "rows": 0,
+      "columns": {
+        "now": 25,
+        "soon": 10,
+        "later": 25
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=25&view=list&page=1",
+      "bytes": 8938,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 3861,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3077,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=2",
+      "bytes": 2955,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 7125,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&q=asha&page=1",
+      "bytes": 6020,
+      "total": 569,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 7125,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=3",
+      "bytes": 5981,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 3077,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=2",
+      "bytes": 1759,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&q=amina&page=1",
+      "bytes": 4355,
+      "total": 30,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1&filter=repeat",
+      "bytes": 4379,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=2",
+      "bytes": 1759,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&q=amina&page=1",
+      "bytes": 4355,
+      "total": 30,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1&filter=repeat",
+      "bytes": 4379,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1&filter=repeat&filter=first",
+      "bytes": 4305,
+      "total": 218,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=25&view=board&page=1",
+      "bytes": 26639,
+      "total": 185,
+      "rows": 0,
+      "columns": {
+        "due": 25,
+        "new": 25,
+        "quiet": 25,
+        "returning": 25
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=25&view=list&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3861,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=list&page=2",
+      "bytes": 3851,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 8938,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&q=amina&page=1",
+      "bytes": 6206,
+      "total": 17,
+      "rows": 17,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 8938,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&page=1&timing=now",
+      "bytes": 8937,
+      "total": 82,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&page=1&timing=now&timing=soon",
+      "bytes": 8937,
+      "total": 92,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 8938,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=25&view=board&page=1",
+      "bytes": 20849,
+      "total": 135,
+      "rows": 0,
+      "columns": {
+        "now": 25,
+        "soon": 10,
+        "later": 25
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=25&view=list&page=1",
+      "bytes": 8938,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 3861,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3077,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=2",
+      "bytes": 2955,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 7125,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&q=asha&page=1",
+      "bytes": 6020,
+      "total": 569,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 7125,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=1&filter=orders",
+      "bytes": 6020,
+      "total": 1397,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=1&filter=orders&filter=audit",
+      "bytes": 7056,
+      "total": 1412,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 7125,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=3",
+      "bytes": 5981,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 3077,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=10&view=list&page=2",
+      "bytes": 1759,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&q=amina&page=1",
+      "bytes": 4355,
+      "total": 30,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1&filter=repeat",
+      "bytes": 4379,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1&filter=repeat&filter=first",
+      "bytes": 4305,
+      "total": 218,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=25&view=board&page=1",
+      "bytes": 26639,
+      "total": 185,
+      "rows": 0,
+      "columns": {
+        "due": 25,
+        "new": 25,
+        "quiet": 25,
+        "returning": 25
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&per=25&view=list&page=1",
+      "bytes": 4305,
+      "total": 248,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/customers/records",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 1767,
+      "total": 248,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3861,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=10&view=list&page=2",
+      "bytes": 3851,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 8938,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&q=amina&page=1",
+      "bytes": 6206,
+      "total": 17,
+      "rows": 17,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 8938,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&page=1&timing=now",
+      "bytes": 8937,
+      "total": 82,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&page=1&timing=now&timing=soon",
+      "bytes": 8937,
+      "total": 92,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 8938,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=25&view=board&page=1",
+      "bytes": 20849,
+      "total": 135,
+      "rows": 0,
+      "columns": {
+        "now": 25,
+        "soon": 10,
+        "later": 25
+      }
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&per=25&view=list&page=1",
+      "bytes": 8938,
+      "total": 135,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/analytics/regular-customers/records",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 3861,
+      "total": 135,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=1",
+      "bytes": 3077,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&per=10&view=list&page=2",
+      "bytes": 2955,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 7125,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&q=asha&page=1",
+      "bytes": 6020,
+      "total": 569,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 7125,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=1&filter=orders",
+      "bytes": 6020,
+      "total": 1397,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=1&filter=orders&filter=audit",
+      "bytes": 7056,
+      "total": 1412,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=1",
+      "bytes": 7125,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=25&page=3",
+      "bytes": 5981,
+      "total": 1448,
+      "rows": 25,
+      "columns": {}
+    },
+    {
+      "role": "owner",
+      "path": "/admin/more/activity/records",
+      "query": "?lang=en&view=list&per=10&page=1",
+      "bytes": 3077,
+      "total": 1448,
+      "rows": 10,
+      "columns": {}
     }
   ],
   "paging": [
@@ -2690,16 +3770,641 @@
     },
     {
       "name": "activity",
-      "opened": "/admin/orders/8b01e2fc-71fb-4208-8081-c5fcefcfad4d",
+      "opened": "/admin/orders/a3215ba8-4158-4e36-a2ca-2b8ce7ba2315",
       "browserBack": {
         "page": 3,
-        "scrollBefore": 0,
-        "scrollAfter": 0,
+        "scrollBefore": 872,
+        "scrollAfter": 872,
         "sameRows": true
       }
     }
   ],
-  "frames": [],
+  "frames": [
+    {
+      "label": "customers 1440 page",
+      "frames": 49,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "customers 1440 size",
+      "frames": 62,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "customers 1440 search",
+      "frames": 57,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "customers 1440 clear search",
+      "frames": 46,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "customers 1440 first filter",
+      "frames": 47,
+      "shifts": [
+        0,
+        54,
+        54
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 9
+    },
+    {
+      "label": "customers 1440 second filter",
+      "frames": 46,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "customers 1440 clear filters",
+      "frames": 48,
+      "shifts": [
+        0,
+        54,
+        54
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 9
+    },
+    {
+      "label": "customers 1440 view",
+      "frames": 49,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "customers 1440 reduced view",
+      "frames": 47,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 2,
+      "crossfadeFrames": 6,
+      "pagerPositions": 1
+    },
+    {
+      "label": "regular 1440 page",
+      "frames": 48,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "regular 1440 size",
+      "frames": 65,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "regular 1440 search",
+      "frames": 57,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "regular 1440 clear search",
+      "frames": 47,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "regular 1440 first filter",
+      "frames": 46,
+      "shifts": [
+        0,
+        54,
+        54
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 9
+    },
+    {
+      "label": "regular 1440 second filter",
+      "frames": 47,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "regular 1440 clear filters",
+      "frames": 50,
+      "shifts": [
+        0,
+        54,
+        54
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 9
+    },
+    {
+      "label": "regular 1440 view",
+      "frames": 48,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "regular 1440 reduced view",
+      "frames": 47,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 2,
+      "crossfadeFrames": 5,
+      "pagerPositions": 1
+    },
+    {
+      "label": "activity 1440 page",
+      "frames": 49,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "activity 1440 size",
+      "frames": 65,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "activity 1440 search",
+      "frames": 58,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "activity 1440 clear search",
+      "frames": 47,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "activity 1440 first filter",
+      "frames": 47,
+      "shifts": [
+        0,
+        54,
+        54
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 9
+    },
+    {
+      "label": "activity 1440 second filter",
+      "frames": 46,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "activity 1440 clear filters",
+      "frames": 48,
+      "shifts": [
+        0,
+        54,
+        54
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 9
+    },
+    {
+      "label": "activity 1440 reduced page",
+      "frames": 43,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 5,
+      "pagerPositions": 1
+    },
+    {
+      "label": "customers 390 page",
+      "frames": 48,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "customers 390 size",
+      "frames": 64,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 14,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "customers 390 search",
+      "frames": 57,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "customers 390 clear search",
+      "frames": 45,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "customers 390 first filter",
+      "frames": 45,
+      "shifts": [
+        0,
+        54,
+        54
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 9
+    },
+    {
+      "label": "customers 390 second filter",
+      "frames": 46,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "customers 390 clear filters",
+      "frames": 49,
+      "shifts": [
+        0,
+        54,
+        54
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 8
+    },
+    {
+      "label": "customers 390 view",
+      "frames": 49,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "customers 390 reduced view",
+      "frames": 46,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 2,
+      "crossfadeFrames": 6,
+      "pagerPositions": 1
+    },
+    {
+      "label": "regular 390 page",
+      "frames": 48,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "regular 390 size",
+      "frames": 63,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "regular 390 search",
+      "frames": 58,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "regular 390 clear search",
+      "frames": 46,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "regular 390 first filter",
+      "frames": 45,
+      "shifts": [
+        0,
+        54,
+        54
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 9
+    },
+    {
+      "label": "regular 390 second filter",
+      "frames": 47,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "regular 390 clear filters",
+      "frames": 47,
+      "shifts": [
+        0,
+        54,
+        54
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 8
+    },
+    {
+      "label": "regular 390 view",
+      "frames": 49,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "regular 390 reduced view",
+      "frames": 46,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 2,
+      "crossfadeFrames": 5,
+      "pagerPositions": 1
+    },
+    {
+      "label": "activity 390 page",
+      "frames": 49,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 12,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "activity 390 size",
+      "frames": 61,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "activity 390 search",
+      "frames": 56,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "activity 390 clear search",
+      "frames": 47,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "activity 390 first filter",
+      "frames": 46,
+      "shifts": [
+        0,
+        54,
+        54
+      ],
+      "heightSamples": 13,
+      "crossfadeFrames": 10,
+      "pagerPositions": 9
+    },
+    {
+      "label": "activity 390 second filter",
+      "frames": 48,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 13,
+      "crossfadeFrames": 10,
+      "pagerPositions": 1
+    },
+    {
+      "label": "activity 390 clear filters",
+      "frames": 48,
+      "shifts": [
+        0,
+        54,
+        54
+      ],
+      "heightSamples": 1,
+      "crossfadeFrames": 10,
+      "pagerPositions": 9
+    },
+    {
+      "label": "activity 390 reduced page",
+      "frames": 46,
+      "shifts": [
+        0,
+        0,
+        0
+      ],
+      "heightSamples": 2,
+      "crossfadeFrames": 6,
+      "pagerPositions": 1
+    }
+  ],
   "roles": [
     {
       "role": "owner",

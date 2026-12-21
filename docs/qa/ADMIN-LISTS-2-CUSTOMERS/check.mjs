@@ -233,8 +233,11 @@ async function paging() {
         await update(() => radio(0).click());
       }
       // Back restores the page and the scroll position after opening a record.
-      body = await update(() => page.goto(base + path + "?lang=en&per=10&view=list&page=3"));
-      const row = page.locator(rowsOf[name]).nth(6);
+      // Activity rows are short, so use 25 there to make the page scroll.
+      body = await update(() => page.goto(base + path + "?lang=en&per=" + (name === "activity" ? 25 : 10) + "&view=list&page=3"));
+      const row = name === "activity"
+        ? page.locator(rowsOf[name]).filter({ has: page.locator("a[href^='/admin/orders/']") }).nth(14)
+        : page.locator(rowsOf[name]).nth(6);
       const link = name === "activity" ? row.locator("a[href^='/admin/orders/']").first()
         : name === "regular" ? row.locator("a[href^='/admin/customers/']").first() : row;
       await row.scrollIntoViewIfNeeded();
@@ -250,6 +253,7 @@ async function paging() {
       const after = { url: page.url(), y: await page.evaluate(() => scrollY), first: await page.locator(rowsOf[name]).first().getAttribute(rowsOf[name].slice(1, -1)) };
       assert.equal(new URL(after.url).searchParams.get("page"), "3");
       assert.equal(after.first, before.first);
+      assert(before.y > 100, "the Back test must start scrolled down");
       assert(Math.abs(after.y - before.y) <= 2, "scroll not restored " + before.y + " -> " + after.y);
       const result = { name, opened: new URL(opened).pathname, browserBack: { page: 3, scrollBefore: before.y, scrollAfter: after.y, sameRows: true } };
       if (name !== "activity") {
@@ -284,7 +288,7 @@ async function paging() {
 async function motion() {
   const s = await open("owner", { width: 1440, height: 1000 });
   const { page, update, radio, size, go } = s;
-  async function measure(label, action) {
+  async function measure(label, action, chips = false) {
     await page.evaluate(() => {
       window.alFrames = [];
       const box = selector => { const r = document.querySelector(selector)?.getBoundingClientRect(); return r && [r.x, r.y, r.width, r.height]; };
@@ -302,10 +306,14 @@ async function motion() {
     const shifts = frames[0].boxes.map((first, i) => Math.max(...frames.flatMap(f => f.boxes[i].map((v, j) => Math.abs(v - first[j])))));
     const heights = new Set(frames.map(f => f.height));
     const mixed = frames.filter(f => f.opacity.length === 2 && f.opacity.every(o => o > 0 && o < 1)).length;
-    const info = { label, frames: frames.length, shifts, heightSamples: heights.size, crossfadeFrames: mixed };
+    // Distinct vertical positions the page bar passed through: 2 would be an instant jump.
+    const steps = new Set(frames.map(f => Math.round(f.boxes[2][1]))).size;
+    const info = { label, frames: frames.length, shifts, heightSamples: heights.size, crossfadeFrames: mixed, pagerPositions: steps };
     proof.frames.push(info);
     console.log(info);
-    assert(Math.max(...shifts) < 1, label + ": heading / toolbar / pager moved");
+    assert(shifts[0] < 1, label + ": heading moved");
+    if (chips) assert(shifts[2] < 1 || steps > 4, label + ": the pager jumped instead of gliding");
+    else assert(Math.max(...shifts) < 1, label + ": heading / toolbar / pager moved");
     assert(mixed > 0, label + ": missing crossfade");
     assert(frames.every(f => Math.max(...f.opacity) > 0.35), label + ": blank frame");
     if (label.includes("reduced")) assert(heights.size <= 2, label + ": reduced motion animated the height");
@@ -322,6 +330,15 @@ async function motion() {
         await measure(tag + " size", () => size(25));
         await measure(tag + " search", () => page.getByRole("searchbox").fill(name === "activity" ? "asha" : "amina"));
         await measure(tag + " clear search", () => page.getByRole("searchbox").fill(""));
+        // Filters: the first one adds the kit's chip row; a further one only changes chips.
+        const filter = name === "regular" ? ["timing", "now", "soon"] : name === "customers" ? ["filter", "repeat", "first"] : ["filter", "orders", "audit"];
+        const pick = value => page.evaluate(([key, v]) => {
+          const url = new URL(location.href); url.searchParams.append(key, v); url.searchParams.set("page", "1");
+          history.pushState(null, "", url);
+        }, [filter[0], value]);
+        await measure(tag + " first filter", () => pick(filter[1]), true);
+        await measure(tag + " second filter", () => pick(filter[2]), true);
+        await measure(tag + " clear filters", () => page.locator("[data-admin-toolbar] button").filter({ hasText: /^(Clear all|Ondoa vyote)$/ }).last().click(), true);
         if (name !== "activity") {
           await measure(tag + " view", () => radio(1).click());
           await page.emulateMedia({ reducedMotion: "reduce" });
