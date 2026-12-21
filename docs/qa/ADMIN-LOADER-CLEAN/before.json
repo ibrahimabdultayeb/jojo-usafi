@@ -1,0 +1,106 @@
+[
+  {
+    "id": "customers-en-390-expanded-normal-pending",
+    "frames": 347,
+    "lit": 202,
+    "first": 837,
+    "loaders": 1,
+    "snapshots": 1,
+    "drift": 0,
+    "centre": 0.5,
+    "hits": 15,
+    "scroll": 0,
+    "gaps": 50,
+    "leaks": 182,
+    "labels": [
+      "Opening page",
+      "Loading workspace"
+    ],
+    "pending": {
+      "checked": 255195,
+      "count": 230516
+    },
+    "stream": {
+      "checked": 255195,
+      "count": 188197
+    }
+  },
+  {
+    "id": "customers-en-1440-expanded-normal-pending",
+    "frames": 420,
+    "lit": 276,
+    "first": 858,
+    "loaders": 1,
+    "snapshots": 1,
+    "drift": 0,
+    "centre": 0,
+    "hits": 25,
+    "scroll": 0,
+    "gaps": 50,
+    "leaks": 184,
+    "labels": [
+      "Opening page",
+      "Loading workspace"
+    ],
+    "pending": {
+      "checked": 945112,
+      "count": 844638
+    },
+    "stream": {
+      "checked": 945112,
+      "count": 607592
+    }
+  },
+  {
+    "id": "customers-en-390-collapsed-normal-pending",
+    "frames": 348,
+    "lit": 206,
+    "first": 852,
+    "loaders": 1,
+    "snapshots": 1,
+    "drift": 0,
+    "centre": 0.5,
+    "hits": 15,
+    "scroll": 0,
+    "gaps": 50,
+    "leaks": 186,
+    "labels": [
+      "Opening page",
+      "Loading workspace"
+    ],
+    "pending": {
+      "checked": 255195,
+      "count": 230516
+    },
+    "stream": {
+      "checked": 255195,
+      "count": 188197
+    }
+  },
+  {
+    "id": "customers-en-1440-collapsed-normal-pending",
+    "frames": 408,
+    "lit": 256,
+    "first": 839,
+    "loaders": 1,
+    "snapshots": 1,
+    "drift": 0,
+    "centre": 0,
+    "hits": 25,
+    "scroll": 0,
+    "gaps": 51,
+    "leaks": 236,
+    "labels": [
+      "Opening page",
+      "Loading workspace"
+    ],
+    "pending": {
+      "checked": 1114840,
+      "count": 1003554
+    },
+    "stream": {
+      "checked": 1114840,
+      "count": 724937
+    }
+  }
+]

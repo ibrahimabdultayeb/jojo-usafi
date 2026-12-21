@@ -319,7 +319,7 @@
 }
 .admin-main-column { min-width:0; flex:1; display:flex; flex-direction:column; min-height:100dvh; container-type:inline-size; }
 .admin-page-header > div,.admin-overview-header > div,.admin-result-count,.inventory-results > span,
-.admin-state:not(.admin-card,.admin-state-compact) > .admin-state-content,.admin-loading-center > .section-loader-label,.admin-loading-slow {
+.admin-state:not(.admin-card,.admin-state-compact) > .admin-state-content {
   background:var(--admin-page);
   box-shadow:0 0 14px 8px var(--admin-page);
 }
@@ -705,7 +705,51 @@ html:has(body.admin-root) { --admin-canvas:#F3F6FA; --admin-scrollbar:#8392AA; c
 .admin-loading-center { position:absolute; inset:0; display:grid; place-items:center; min-height:0; }
 .admin-loading-center > .section-loader-label { color:var(--admin-muted); font-size:14px; font-weight:550; letter-spacing:.01em; }
 .admin-loading-slow { position:absolute; top:calc(50% + 88px); inset-inline:20px; display:flex; flex-direction:column; align-items:center; gap:14px; font-size:14px; color:var(--admin-muted); text-align:center; }
-.admin-navigation-loading { position:fixed; inset:var(--admin-header-height) 0 0 var(--sidebar-width); z-index:35; min-height:0; pointer-events:none; }
+/* The cover reaches the page colour before the lattice appears. On exit,
+   fade the lattice away first, then uncover the destination. */
+.admin-navigation-loading {
+  --fade:var(--admin-dur-quick);
+  position:fixed;
+  inset:var(--admin-header-height) 0 0 var(--sidebar-width);
+  z-index:75;
+  background:var(--admin-page);
+  pointer-events:none;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity var(--fade) ease-out var(--fade),
+    visibility 0s linear calc(2 * var(--fade));
+}
+.admin-navigation-loading[data-pending=true] {
+  visibility:visible;
+  opacity:1;
+  transition-delay:var(--admin-dur-quick), 0s;
+}
+.admin-navigation-loading .admin-loading-center {
+  opacity:0;
+  visibility:hidden;
+  transition:opacity var(--fade) ease-out, visibility 0s linear var(--fade);
+}
+.admin-navigation-loading[data-pending=true][data-slow=false] .admin-loading-center {
+  visibility:visible;
+  opacity:1;
+  transition-delay:calc(var(--admin-dur-quick) + var(--fade));
+}
+.admin-navigation-loading[data-pending=false] .lattice-loader__cell { animation-play-state:paused; }
+.admin-route-loading .admin-loading-center { animation:admin-fade var(--admin-dur-quick) var(--admin-ease-out); }
+.admin-loading-slow { pointer-events:auto; }
+/* The timeout replaces the loader. Never stack recovery text on its label. */
+.admin-navigation-loading .admin-loading-slow {
+  top:50%;
+  translate:0 -50%;
+  visibility:hidden;
+  opacity:0;
+  transition:opacity var(--fade), visibility 0s linear var(--fade);
+}
+.admin-navigation-loading[data-pending=true][data-slow=true] .admin-loading-slow {
+  visibility:visible;
+  opacity:1;
+  transition-delay:var(--fade);
+}
 .admin-state { display:flex; align-items:center; justify-content:center; padding:48px 24px; text-align:center; }
 .admin-state-content { display:flex; flex-direction:column; align-items:center; width:100%; max-width:470px; }
 .admin-state-icon { display:grid; place-items:center; width:68px; height:68px; margin-bottom:24px; border:1px solid var(--admin-line); border-radius:22px; color:var(--admin-secondary); background:var(--admin-raised); box-shadow:var(--admin-depth); }
@@ -745,7 +789,7 @@ html:has(body.admin-root) { --admin-canvas:#F3F6FA; --admin-scrollbar:#8392AA; c
 .admin-customer-row { display:grid; grid-template-columns:44px minmax(0,1fr) auto 16px; align-items:center; gap:12px; padding:12px 16px; }
 .admin-customer-row:not(:has(.admin-customer-spend)) { grid-template-columns:44px minmax(0,1fr) 16px; }
 @media(max-width:819px) {
-  .admin-navigation-loading { inset:var(--admin-header-height) 0 calc(68px + env(safe-area-inset-bottom)); min-height:0; }
+  .admin-navigation-loading { inset:var(--admin-header-height) 0 calc(69px + env(safe-area-inset-bottom)); min-height:0; }
   .admin-feedback-toast { right:20px; bottom:calc(84px + env(safe-area-inset-bottom)); }
 }
 @container(max-width:479px) {
@@ -762,8 +806,8 @@ html:has(body.admin-root) { --admin-canvas:#F3F6FA; --admin-scrollbar:#8392AA; c
 }
 @media(max-height:420px) {
   .admin-loading-center { gap:10px; }
-  .admin-loading-state:has(.admin-loading-slow) { display:flex; flex-direction:column; justify-content:flex-start; gap:14px; padding-block:16px; overflow-y:auto; }
-  .admin-loading-slow { position:static; gap:8px; }
+  .admin-route-loading[data-slow=true] { display:flex; flex-direction:column; justify-content:flex-start; gap:14px; padding-block:16px; overflow-y:auto; }
+  .admin-route-loading .admin-loading-slow { position:static; gap:8px; }
 }
 
 .admin-order-search:focus-within { border-color:var(--admin-focus); box-shadow:0 0 0 3px var(--admin-focus-soft); }
@@ -855,21 +899,15 @@ html:has(body.admin-root) { --admin-canvas:#F3F6FA; --admin-scrollbar:#8392AA; c
   .admin-workspace .admin-collapse { transition-property:opacity; }
 }
 
-/* Native pending links keep their page and hit targets. The snapshot covers
-   only the handoff when Next swaps in the streamed loading boundary. */
-.admin-content > .admin-route-content { transition:opacity var(--admin-dur-quick) var(--admin-ease-out); }
-.admin-content[aria-busy=true] > .admin-route-content:not(:has(.admin-fallback)) {
-  opacity:.5;
-  transition-delay:var(--admin-dur-quick);
-}
+/* A cached route can replace the old DOM before the pending delay expires. */
 .admin-route-out {
   position:fixed;
   pointer-events:none;
   z-index:4;
   container-type:inline-size;
-  animation:admin-overlay-out var(--admin-dur-exit) var(--admin-ease-in) both;
+  animation:admin-overlay-out var(--admin-dur-quick) var(--admin-ease-in) both;
 }
-.admin-route-out *, .admin-fallback-out * { animation:none !important; transition-property:none !important; }
+.admin-route-out * { animation:none !important; transition-property:none !important; }
 .admin-route-content > [lang]:has(h1) { animation:admin-fade var(--admin-dur-base) var(--admin-ease-out); }
 .admin-route-content h1[tabindex="-1"]:focus { outline:none; box-shadow:none; }
 .admin-recovery.admin-appear {
@@ -878,45 +916,21 @@ html:has(body.admin-root) { --admin-canvas:#F3F6FA; --admin-scrollbar:#8392AA; c
   flex-direction:column;
   --appear-offset:translateY(var(--admin-shift));
 }
-.admin-route-content[data-restoring] :is(.admin-page,.admin-recovery,.admin-fallback,[lang]) {
+.admin-route-content[data-restoring] :is(.admin-page,.admin-recovery,[lang]) {
   animation-duration:0s;
   transition-property:none;
   opacity:1;
   transform:none;
 }
 .admin-route-content[data-restoring] .animated-list > * { opacity:1 !important; transform:none !important; }
-.admin-workspace:has(.admin-route-content[data-restoring]) > .admin-fallback-out { display:none; }
-
-.admin-route-content > .admin-fallback { animation:admin-fade var(--admin-dur-quick) var(--admin-ease-out); }
-.admin-loading-center { animation:admin-fade var(--admin-dur-quick) var(--admin-ease-out); }
-.admin-fallback > .admin-loading-state {
-  position:fixed;
-  inset:var(--admin-header-height) 0 0 var(--sidebar-width);
-  z-index:1;
-  pointer-events:none;
-}
-.admin-loading-slow { pointer-events:auto; }
-.admin-route-shapes { display:grid; gap:18px; }
-.admin-route-shapes span {
-  display:block;
-  border-radius:13px;
-  background:var(--admin-raised);
-  height:72px;
-}
-.admin-route-shapes > .admin-shape-heading { width:40%; height:56px; }
-.admin-route-shapes > .admin-shape-toolbar { height:46px; }
-.admin-route-shapes > div { display:grid; gap:12px; }
-.admin-route-shapes:is([data-shape=detail],[data-shape=editor]) > div { grid-template-columns:2fr 1fr; }
-.admin-route-shapes:is([data-shape=detail],[data-shape=editor]) > div span { height:176px; }
-.admin-route-shapes:is([data-shape=cards],[data-shape=report]) > div { grid-template-columns:repeat(3,1fr); }
-.admin-route-shapes[data-shape=cards] > div span { height:156px; }
-.admin-route-shapes[data-shape=report] > div span:nth-child(4) { grid-column:1/-1; height:260px; }
-@media (max-width:819px) {
-  .admin-fallback > .admin-loading-state { inset:var(--admin-header-height) 0 68px; }
-  .admin-route-shapes[data-shape] > div { grid-template-columns:1fr; }
-  .admin-route-shapes[data-shape=orders] > div span { height:208px; }
-}
 @media (prefers-reduced-motion:reduce) {
-  .admin-route-content > [lang]:has(h1) { animation-name:admin-fade; }
+  /* Keep brief fades even under the global reduced-motion duration reset. */
+  .admin-navigation-loading { --fade:90ms; }
+  .admin-root .admin-workspace .admin-navigation-loading .admin-loading-slow,
+  .admin-root .admin-workspace .admin-navigation-loading { transition-duration:var(--fade), 0s !important; }
+  .admin-root .admin-workspace .admin-navigation-loading .admin-loading-center { transition-duration:var(--fade), 0s !important; }
+  .admin-root .admin-workspace .admin-route-out,
+  .admin-root .admin-workspace .admin-route-content > [lang]:has(h1) { animation-duration:90ms !important; }
+  .admin-root .admin-workspace .admin-appear.admin-page { transition-duration:90ms !important; }
   .admin-workspace :is(.admin-page,.admin-recovery).admin-appear { --appear-offset:none; }
 }

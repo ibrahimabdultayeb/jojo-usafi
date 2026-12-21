@@ -1,6 +1,7 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useNavigationFeedback } from "@/components/ui/NavigationFeedback";
 import "./layout-motion.css";
 
 export function Reveal({ ready, skeleton, children, className = "" }: {
@@ -27,27 +28,15 @@ export function Reveal({ ready, skeleton, children, className = "" }: {
   </div>;
 }
 
-/** Next replaces loading.tsx wholesale. Keep only an inert visual copy for the exit. */
+/** Keep one shell loader through both link pending and streamed route work.
+ * Layout effects transfer ownership in the same commit, before the next paint. */
 export function RouteFallback({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const id = useId();
+  const notify = useNavigationFeedback()?.setLinkPending;
   useLayoutEffect(() => {
-    const node = ref.current!;
-    // Keep the outgoing loader outside the route so its :has() padding resets immediately.
-    const host = node.closest<HTMLElement>(".admin-workspace");
-    if (!host) return;
-    return () => {
-      const bounds = node.getBoundingClientRect();
-      if (!bounds.height || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const copy = node.cloneNode(true) as HTMLElement;
-      copy.inert = true;
-      copy.setAttribute("aria-hidden", "true");
-      copy.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
-      copy.classList.add("admin-fallback-out");
-      Object.assign(copy.style, { left: bounds.left + "px", top: bounds.top + "px",
-        width: bounds.width + "px", height: bounds.height + "px" });
-      host.append(copy);
-      Promise.allSettled(copy.getAnimations().map(a => a.finished)).then(() => copy.remove());
-    };
-  }, []);
-  return <div className="admin-fallback" ref={ref}>{children}</div>;
+    if (!notify) return;
+    notify(id, true);
+    return () => notify(id, false);
+  }, [id, notify]);
+  return notify ? <div className="admin-fallback" hidden/> : <>{children}</>;
 }
