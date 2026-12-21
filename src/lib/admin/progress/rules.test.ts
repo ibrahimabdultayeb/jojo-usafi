@@ -129,7 +129,18 @@ describe("median times: ≥ 10 orders each; real when ≥ 20% and ≥ 10 minutes
       verdict: "tooEarly", reason: "tooFewOrdersMany", values: { count: 9, needed: 10 },
     });
     expect(judge(confirmTime, time(35, 30), time(74, 1)).reason).toBe("tooFewOrdersOne");
-    expect(judge(confirmTime, time(35, 30), { kind: "medianTime", minutes: null, n: 0 }).reason).toBe("tooFewOrdersMany");
+    expect(judge(confirmTime, time(35, 30), { kind: "medianTime", minutes: null, n: 0 }).reason).toBe("tooFewOrdersNone");
+  });
+
+  it("gives 0, 1 and many their own reasons, so nothing reads 'Only 0'", () => {
+    const none = { kind: "medianTime", minutes: null, n: 0 } as const;
+    expect([0, 1, 5].map(n => judge(confirmTime, time(35, 30), n ? time(40, n) : none).reason))
+      .toEqual(["tooFewOrdersNone", "tooFewOrdersOne", "tooFewOrdersMany"]);
+    expect([0, 1, 6].map(n => judge(orders, count(0), count(n)).reason))
+      .toEqual(["tooFewCountNone", "tooFewCount", "tooFewCount"]); // "Only 1 so far" needs no noun
+    expect([0, 1, 25].map(n => judge(conversion, rate(9, 300), rate(0, n)).reason))
+      .toEqual(["tooFewBaseNone", "tooFewBase", "tooFewBase"]);
+    expect(judge(orders, count(0), count(0)).values).toEqual({ count: 0, needed: 10 });
   });
 
   it("quotes this week's own count when this week is the short one, so the reason matches the number shown", () => {
