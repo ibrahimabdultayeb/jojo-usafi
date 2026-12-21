@@ -54,6 +54,7 @@ export default async function AdminReportsPage() {
     <AdminPage
       title={r.title}
       action={<span className="flex flex-wrap items-center gap-x-6">
+        <NextLink className="admin-back" href="/admin/more/analytics/reorder">{dict.admin.more.items.reorder.label} <AdminIcon name="arrowRight" size={16}/></NextLink>
         <NextLink className="admin-back" href={PROGRESS_PATH}>{dict.adminProgress.page.title} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></NextLink>
         <NextLink className="admin-back" href={journeyPath}>{t.title} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></NextLink>
       </span>}
