@@ -10,7 +10,7 @@ export function JourneySelect({ name, label, active, choices }: {
 }) {
   const [value, setValue] = useState(active);
   return <label>{label}
-    <GlideSelect className={css.select} animateOptions options={choices} ariaLabel={label}
+    <GlideSelect className={css.select} size="lg" animateOptions options={choices} ariaLabel={label}
       name={name} value={value} onChange={setValue}/>
   </label>;
 }
@@ -26,8 +26,7 @@ export function JourneySplit({ label, active, choices }: {
   const [value, setValue] = useState(active);
   const [pending, start] = useTransition();
   return <label className={css.splitBy} aria-busy={pending}>{label}
-    {/* A name renders GlideSelect's native mirror, so it matches the filter controls. */}
-    <GlideSelect className={css.select} animateOptions ariaLabel={label} name="split-by" value={value}
+    <GlideSelect className={css.select} size="lg" animateOptions ariaLabel={label} name="split-by" value={value}
       options={choices.map(choice => ({ value: choice.value, label: choice.label }))}
       onChange={next => {
         const choice = choices.find(option => option.value === next);
