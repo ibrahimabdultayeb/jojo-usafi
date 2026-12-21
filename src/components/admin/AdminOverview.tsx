@@ -143,6 +143,7 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
         <h1>{adminTitle(greeting)}{name.trim() && ", " + adminTitle(name.trim().split(/\s+/)[0])}</h1>
       </div>
     </header>
+    <MorningBriefing {...{ locale, role, now, weeks, queue, stock }} summary={data.summary} retry={period}/>
     <Suspense fallback={<div className={glance.band} aria-busy="true"><div className={styles.placeholder}/></div>}>
       <PageRange {...data} today={shopDate(now)}/>
     </Suspense>
@@ -150,7 +151,6 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
       <DemoNotice role={role} locale={locale} range={range}/>
     </Suspense>}
     <ChartDay period={range.start + "/" + range.end}><DashboardMotion period={period}>
-      <MorningBriefing {...{ locale, role, now, weeks, queue, stock }} summary={data.summary} retry={period}/>
       <Suspense fallback={<BandsSkeleton finance={can(role, "analytics.view")}/>}>
         <LiveBands {...data} weeks={weeks} queue={queue} sales={sales} now={now}/>
       </Suspense>
