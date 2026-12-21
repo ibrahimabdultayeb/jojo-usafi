@@ -1,19 +1,27 @@
 "use client";
 
 import { useId, useState } from "react";
+import { fill } from "@/lib/i18n";
+import { useAlerts } from "./AlertProvider";
+import { withTopAlert } from "@/lib/admin/alert-state";
 import type { BriefingLine } from "@/lib/admin/briefing";
 import Link from "@/components/ui/LoadingLink";
 import { AdminIcon } from "../kit/AdminIcon";
 import styles from "./briefing.module.css";
 
 const glyph = {
-  waiting: "toConfirm", progress: "completed", stock: "lowStock", failed: "deliveryFailed",
+  alert: "error", waiting: "toConfirm", progress: "completed", stock: "lowStock", failed: "deliveryFailed",
   deliveries: "outForDelivery", cash: "toCollect", quiet: "check",
 } as const;
 
-export function BriefingRows({ lines, more, less }: { lines: BriefingLine[]; more: string; less: string }) {
+export function BriefingRows({ lines: base, more, moreOne, less }: {
+  lines: BriefingLine[]; more: string; moreOne: string; less: string;
+}) {
+  const { visible } = useAlerts();
+  const lines = withTopAlert(base, visible && visible[0]);
   const id = useId();
   const [open, setOpen] = useState(false);
+  if (!lines.length) return null;
   return <>
     <ul id={id} className={styles.list} data-expanded={open}>
       {lines.map(({ topic, href, text }) => <li key={topic}>
@@ -26,7 +34,7 @@ export function BriefingRows({ lines, more, less }: { lines: BriefingLine[]; mor
     </ul>
     {lines.length > 3 && <button type="button" className={styles.toggle} aria-expanded={open}
       aria-controls={id} onClick={() => setOpen(!open)}>
-      {open ? less : more}<AdminIcon name={open ? "chevronUp" : "chevronDown"} size={16}/>
+      {open ? less : lines.length === 4 ? moreOne : fill(more, { count: lines.length - 3 })}<AdminIcon name={open ? "chevronUp" : "chevronDown"} size={16}/>
     </button>}
   </>;
 }

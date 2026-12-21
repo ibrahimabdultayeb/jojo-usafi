@@ -1,6 +1,9 @@
 import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import NextLink from "next/link";
 import { getProgressWeeks } from "@/lib/admin/progress";
+import { getOverviewAlerts } from "@/lib/admin/alert-reader";
+import { AlertProvider } from "./overview/AlertProvider";
+import { AlertCard } from "./overview/AlertCard";
 import { MorningBriefing } from "./overview/MorningBriefing";
 import { WeekCard } from "./overview/WeekCard";
 import { InfoRow } from "./overview/InfoRow";
@@ -97,6 +100,9 @@ async function LiveBands({ role, locale, range, summary: request, trends, traffi
         {actions.every(a => a.value === 0) && <p className={styles.note}>{t.clear}</p>}
       </> : <Retry href={retry} t={t}/>}
     </section>
+    <Suspense fallback={<div className={styles.placeholder} aria-busy="true"/>}>
+      <AlertCard t={t.alerts} retry={<Retry href={retry} t={t}/>}/>
+    </Suspense>
     <WeekCard weeks={weeks} locale={locale} retry={retry}/>
     <section aria-labelledby="dashboard-performance">
       <div className={styles.heading}>
@@ -121,11 +127,12 @@ async function LiveBands({ role, locale, range, summary: request, trends, traffi
   </>;
 }
 
-export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
-  name: string; now: Date; slots?: OverviewSlots;
+export function AdminOverview({ staffId, name, now, slots, ...data }: OverviewData & {
+  staffId: string; name: string; now: Date; slots?: OverviewSlots;
 }) {
   const { role, locale, range } = data;
   const weeks = getProgressWeeks();
+  const alerts = getOverviewAlerts(role, locale, now);
   const queue = getDashboardDeliveries(role);
   const stock = getDashboardStock(now);
   const sales = getDashboardSales(range.query, role);
@@ -136,7 +143,8 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
   const greeting = hour < 12 ? t.morning : hour < 17 ? t.afternoon : t.evening;
   // Stable boundaries keep the last resolved cards during a range transition.
   const period = overviewHref(range, locale);
-  return <div lang={locale} className={styles.dashboard}>
+  return <AlertProvider key={staffId + shopDate(now)} request={alerts} staffId={staffId} day={shopDate(now)}>
+    <div lang={locale} className={styles.dashboard}>
     <header className={styles.header}>
       <div>
         <time dateTime={now.toISOString()}>{now.toLocaleDateString(language, { timeZone, dateStyle: "full" })}</time>
@@ -162,5 +170,6 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
           <OrderPipeline summary={data.summary} range={range} locale={locale}/>
         </Suspense>}/>
     </DashboardMotion></ChartDay>
-  </div>;
+    </div>
+  </AlertProvider>;
 }

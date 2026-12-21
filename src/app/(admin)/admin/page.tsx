@@ -35,6 +35,6 @@ export default async function AdminHomePage({ searchParams }: { searchParams: Pr
     days: history.then(rows => rows?.filter(row => row.day >= range.start && row.day <= range.end) ?? null),
     previous: range.compare ? getDashboardTimeseries(previousQuery(range)) : null,
   };
-  return <AdminOverview name={staff.name} role={staff.role} locale={locale}
+  return <AdminOverview staffId={staff.adminId} name={staff.name} role={staff.role} locale={locale}
     traffic={getAnalyticsOverview(range.query)} now={now} range={range} summary={summary} trends={trends}/>;
 }

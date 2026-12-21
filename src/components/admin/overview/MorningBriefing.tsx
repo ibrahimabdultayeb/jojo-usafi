@@ -3,7 +3,7 @@ import { briefingPeriod, buildBriefing } from "@/lib/admin/briefing";
 import type { DashboardSummary, getDashboardDeliveries, getDashboardStock } from "@/lib/admin/dashboard";
 import type { Role } from "@/lib/admin/permissions";
 import { getProgressDays, type getProgressWeeks } from "@/lib/admin/progress";
-import { fill, getDictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, type Locale } from "@/lib/i18n";
 import { BriefingRows } from "./BriefingRows";
 import { Retry } from "./DashboardCard";
 import styles from "./briefing.module.css";
@@ -30,10 +30,9 @@ async function Sentences({ locale, role, now, retry, summary, queue, stock, week
     queue: deliveries && { count: deliveries.rows.length, oldest: deliveries.context.confirm },
     history: progress?.map(row => row.completedOrders) ?? null,
   });
-  const extra = lines.length - 3;
+  const { less, more, moreOne } = t.briefing;
   return <>
-    {lines.length > 0 && <BriefingRows lines={lines} less={t.briefing.less}
-      more={extra === 1 ? t.briefing.moreOne : fill(t.briefing.more, { count: extra })}/>}
+    <BriefingRows lines={lines} {...{ less, more, moreOne }}/>
     {incomplete && <Retry href={retry} t={t}/>}
   </>;
 }

@@ -53,6 +53,14 @@ for (const name of ["jojo_progress_weeks", "jojo_progress_days"]) {
     authenticated_can_run: progressSql.includes("grant execute on function public." + name + "(integer) to authenticated;"),
   });
 }
+// Verify S5 against the tested local migration until rollout.
+const alertsSql = fs.readFileSync("supabase/migrations/20261222090000_overview_alerts.sql", "utf8");
+snapshot.functions.push({
+  name: "jojo_alerts",
+  args: alertsSql.split("create function public.jojo_alerts(")[1].split(")")[0],
+  authenticated_can_run: alertsSql.includes("grant execute on function public.jojo_alerts() to authenticated;"),
+  service_can_run: false,
+});
 // The keyed stock overload is pending rollout. Keep the historical three-argument
 // contract intact and check the editor against the migration it will require.
 const receiptSql = fs.readFileSync("supabase/migrations/20261221100100_stock_receipt_attempts.sql", "utf8");

@@ -17,7 +17,8 @@ type BriefingData = {
 };
 
 export type BriefingLine = {
-  topic: "waiting" | "progress" | "stock" | "failed" | "deliveries" | "cash" | "quiet";
+  sku?: string;
+  topic: "alert" | "waiting" | "progress" | "stock" | "failed" | "deliveries" | "cash" | "quiet";
   text: string;
   href: string;
 };
@@ -86,7 +87,7 @@ function stockLine(item: Stock, role: Role, t: Copy, now: Date, locale: Locale):
   const reorder = !manage || days == null ? "" : days < leadDays + 1 ? t.orderNow
     : fill(t.orderBy, { weekday: dayName(addDays(shopDateOf(now), Math.floor(days) - leadDays), locale) });
   return {
-    topic: "stock",
+    topic: "stock", sku,
     text: fill(template, { name, reorder, count: days == null ? "" : Math.round(days) }),
     href: manage ? "/admin/products/" + encodeURIComponent(sku) : "#overview-stock",
   };
@@ -111,17 +112,16 @@ export function buildBriefing({ now, locale, role, actions, queue, stock, histor
   }
   if (stock?.length) lines.push(stockLine(stock[0], role, t, now, locale));
 
-  // Existing Right now count, independent of the future alerts service.
+  // The Right now count is useful even without a zone alert.
   if (actions && actions.failed > 0) lines.push({
     topic: "failed", text: fill(actions.failed === 1 ? t.failedOne : t.failedMany, { count: number(actions.failed) }),
     href: "/admin/orders?stage=delivery_failed",
   });
   // Unpaid, dispatched orders only. Payment method is known on collection.
-  // When four topics already take priority, keep the amount in the delivery
-  // sentence instead of dropping it or adding a sixth line.
+  // Leave space for the highest visible alert after device dismissals.
   const due = can(role, "analytics.view") ? actions?.to_collect_today : undefined;
   const amount = due != null && due > 0 ? formatTsh(due) : null;
-  const combine = amount && queue && queue.count > 0 && lines.length === 4;
+  const combine = amount && queue && queue.count > 0 && lines.length >= 3;
   if (queue && queue.count > 0) {
     const template = combine ? (queue.count === 1 ? t.dueOne : t.dueMany)
       : (queue.count === 1 ? t.deliveryOne : t.deliveryMany);

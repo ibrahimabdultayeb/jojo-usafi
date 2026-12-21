@@ -131,7 +131,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
       {(!categories || !zones) && retry}
       {(filters.zone || attributed) && <p>{t.linked}</p>}
     </section>
-    <section>
+    <section id="coverage" className={css.panel}>
       <div className={styles.heading}><h2>{formatPeriod(range.start, range.end, locale)}</h2>
         {range.compare && <p>{copy.versus} {formatPeriod(range.previousStart, range.previousEnd, locale)}</p>}</div>
       <TotalsRow><JourneyTotals detail {...{range,locale,report,attributed}} role={staff.role} retry={href()}/></TotalsRow>
@@ -164,7 +164,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
         <p>{t.total} · {count(searches.zero_total)}</p>
         {searches.zero_results.length || !searches.zero_total
           ? bars(searches.zero_results.map(row=>({label:row.query,value:row.searches,href:prefix+"/shop?q="+encodeURIComponent(row.query)}))) : null}
-      </>))}
+      </>),"searches")}
     </div>
     {panel(t.products,rankings("products"))}
     {panel(t.categories,rankings("categories"))}
