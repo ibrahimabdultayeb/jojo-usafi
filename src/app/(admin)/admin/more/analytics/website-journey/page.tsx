@@ -20,7 +20,7 @@ import { OPPORTUNITY_RULES, opportunities, type Opportunity } from "@/lib/admin/
 import { ProductTabs } from "@/components/admin/overview/ProductTabs";
 import { Badge } from "@/components/admin/ui";
 import { adminHref } from "@/lib/admin/dashboard-range";
-import { coverage, sources, devices, journeyHref, journeyPath, parseFilters, parseSplit, drop, rate,
+import { coverage, sources, devices, journeyHref, journeyPath, parseFilters, parseSplit, parseProductTab, drop, rate,
   DEFAULT_SPLIT, FUNNEL_SPLITS, type Coverage, type FunnelSplit, type JourneyState } from "@/lib/admin/journey";
 import { checkoutTotal, exitRows, splitRows, UNTAGGED, type SplitRow } from "@/lib/admin/funnel-split";
 import { localeName, type Locale } from "@/lib/i18n/config";
@@ -90,7 +90,9 @@ export default async function WebsiteJourney({searchParams}: Props) {
   const filters = parseFilters(params);
   // "Split by" (S15) is a view choice, not a filter: links and the range keep it.
   const split = parseSplit(params);
-  const state: JourneyState = {...filters,split};
+  // The Products card's open tab (S16), kept in the address the same way.
+  const productTab = parseProductTab(params);
+  const state: JourneyState = {...filters,split,products:productTab};
   const href = (next: JourneyState = {}) => journeyHref(range,locale,{...state,...next});
   const query = {...range.query,...filters};
   const [report,groups,pages,searches,funnel,products,buyers,categories,zones,names,shelf,funnelBy,opps] = await Promise.all([
@@ -342,6 +344,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
       <JourneyForm key={href()} action={journeyPath}>
         {[...dates].map(([key,value])=><input key={key} type="hidden" name={key} value={value}/>)}
         {split !== DEFAULT_SPLIT && <input type="hidden" name="split" value={split}/>}
+        {productTab === "opportunities" && <input type="hidden" name="products" value={productTab}/>}
         {select("category",categories?.map(row=>({...row,name:categoryLabel(row,locale)})) ?? null)}
         {select("zone",zones)}
         {select("source",sources.map(slug=>({slug,name:t[slug]})))}
@@ -350,7 +353,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
           choices={[{value:"",label:t.all},...CAMPAIGNS.map(value=>({value,label:t.campaigns[value]}))]}/>
         <div className={css.actions}>
           <button type="submit">{copy.ranges.apply}</button>
-          <Link prefetch={false} href={journeyHref(range,locale,{split})}>{t.reset}</Link>
+          <Link prefetch={false} href={journeyHref(range,locale,{split,products:productTab})}>{t.reset}</Link>
         </div>
       </JourneyForm>
       {(!categories || !zones) && retry}
@@ -407,7 +410,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
           ? bars(searches.zero_results.map(row=>({label:row.query,value:row.searches,href:prefix+"/shop?q="+encodeURIComponent(row.query)}))) : null}
       </>),"searches")}
     </div>
-    {panel(t.products,<ProductTabs label={t.products} labels={{rankings:o.rankings,opportunities:o.tab}}
+    {panel(t.products,<ProductTabs label={t.products} labels={{rankings:o.rankings,opportunities:o.tab}} initial={productTab}
       count={flagged?.rows.length} rankings={rankings("products")}
       opportunities={gate(opps,opps && opportunitiesView())}/>,"products")}
     {panel(t.categories,rankings("categories"))}

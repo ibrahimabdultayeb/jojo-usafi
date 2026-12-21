@@ -1,6 +1,24 @@
 import { describe, expect, it } from "vitest";
 import type { AnalyticsReports } from "./analytics";
 import { FLAGS, OPPORTUNITY_RULES, flagsOf, opportunities, shopAddRate, type OpportunityProduct } from "./product-opportunities";
+import { journeyHref, parseProductTab } from "./journey";
+import { parseOverviewRange } from "./dashboard-range";
+
+describe("?products= in the address (S16 polish)", () => {
+  const range = parseOverviewRange({ range: "today" });
+  it("opens Opportunities only for exactly that value; anything else is Top products", () => {
+    expect(parseProductTab({ products: "opportunities" })).toBe("opportunities");
+    for (const value of [undefined, "", "rankings", "Opportunities", "opps", ["opportunities"]]) {
+      expect(parseProductTab({ products: value })).toBe("rankings");
+    }
+  });
+  it("writes the tab beside the filters and the split, and leaves the default out", () => {
+    expect(journeyHref(range, "en", { products: "rankings" })).not.toContain("products=");
+    const href = new URL(journeyHref(range, "en", { device: "mobile", split: "device", products: "opportunities" }), "http://x");
+    expect([href.searchParams.get("products"), href.searchParams.get("split"), href.searchParams.get("device")])
+      .toEqual(["opportunities", "device", "mobile"]);
+  });
+});
 
 type Report = AnalyticsReports["jojo_analytics_product_opportunities"];
 let n = 0;

@@ -20,8 +20,17 @@ export const DEFAULT_SPLIT: FunnelSplit = "locale";
 export function parseSplit(params: OverviewParams): FunnelSplit {
   return FUNNEL_SPLITS.find(s => s === params.split) ?? DEFAULT_SPLIT;
 }
-/** The page's state in its address: the filters, plus the split when it is not the default. */
-export type JourneyState = AnalyticsFilters & { split?: FunnelSplit };
+/**
+ * The Products card's open tab (S16): Top products by default, Opportunities as `?products=opportunities`,
+ * so a refresh or a shared link opens the same tab. Any other value is the default.
+ */
+export const PRODUCT_TABS = ["rankings", "opportunities"] as const;
+export type ProductTab = typeof PRODUCT_TABS[number];
+export function parseProductTab(params: OverviewParams): ProductTab {
+  return params.products === "opportunities" ? "opportunities" : "rankings";
+}
+/** The page's state in its address: the filters, plus the split and the Products tab when not the default. */
+export type JourneyState = AnalyticsFilters & { split?: FunnelSplit; products?: ProductTab };
 
 export function parseFilters(params: OverviewParams): AnalyticsFilters {
   const slug = (v: unknown) => typeof v === "string" && /^[a-z0-9-]{1,100}$/.test(v) ? v : undefined;
@@ -35,7 +44,7 @@ export function parseFilters(params: OverviewParams): AnalyticsFilters {
 export function journeyHref(range: OverviewRange, locale: string, filters: JourneyState = {}) {
   const params = new URLSearchParams(overviewHref(range, locale).split("?")[1]);
   for (const [key, value] of Object.entries(filters)) {
-    if (value && !(key === "split" && value === DEFAULT_SPLIT)) params.set(key, value);
+    if (value && !(key === "split" && value === DEFAULT_SPLIT) && !(key === "products" && value === "rankings")) params.set(key, value);
   }
   return journeyPath + "?" + params;
 }

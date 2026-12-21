@@ -12,12 +12,10 @@
 // Synthetic visits for today are added and removed again at the end; the stock, clean-counting
 // date and price it changes are put back. Every expected number is worked out in this file.
 import { chromium } from "playwright";
-import { createClient } from "@supabase/supabase-js";
-import { execFileSync } from "node:child_process";
-import { randomUUID } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { LOGINS, PASSWORD, setupFixture } from "./fixture.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const base = process.env.PROOF_BASE ?? "http://127.0.0.1:3187";
@@ -25,9 +23,6 @@ if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(base)) throw new Error("BLOCKED: local a
 if (!/^http:\/\/127\.0\.0\.1:63321\/?$/.test(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "")) {
   throw new Error("BLOCKED: run . ./tmp/s15run/Use-S15Supabase.ps1 first (throwaway jojo-s15 stack)");
 }
-const DB = "supabase_db_jojo-s15";
-const PASSWORD = "Local-Proof-2026-x!"; // throwaway, local database only
-const LOGINS = { owner: "proof.owner@example.test", staff: "proof.orderstaff@example.test" };
 const JOURNEY = base + "/admin/more/analytics/website-journey?range=today";
 const COPY = {
   en: { products: "Products", rankings: "Top products", tab: "Opportunities", how: "How this is counted", device: "Device", mobile: "Mobile",
@@ -45,79 +40,9 @@ function check(name, ok, detail) {
   console.log((ok ? "ok    " : "FAIL  ") + name + (detail === undefined ? "" : "  " + JSON.stringify(detail)));
   if (!ok) { save(); throw new Error("ASSERTION FAILED: " + name); }
 }
-const sql = query => execFileSync("docker", ["exec", "-i", DB, "psql", "-X", "-At", "-v", "ON_ERROR_STOP=1", "-U", "postgres", "-d", "postgres"],
-  { input: query, encoding: "utf8" }).trim();
-
-/* ----------------------------------------------------------- an order-staff login */
-const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
-if (!(await admin.from("admin_profiles").select("id").eq("email", LOGINS.staff).maybeSingle()).data) {
-  const made = await admin.auth.admin.createUser({ email: LOGINS.staff, password: PASSWORD, email_confirm: true });
-  if (made.error) throw made.error;
-  const row = await admin.from("admin_profiles").insert({ auth_user_id: made.data.user.id, full_name: "Proof Order Staff", email: LOGINS.staff, role: "order_staff", active: true });
-  if (row.error) throw row.error;
-}
-
-/* ------------------------------------------------------------------ today's data */
-if (Number(sql(`select extract(hour from now() at time zone 'Africa/Dar_es_Salaam');`)) < 2) throw new Error("BLOCKED: run after 02:00 in Tanzania");
-const pick = where => sql(`select p.id||'|'||p.sku||'|'||coalesce(p.category_slug,'')||'|'||concat_ws(' ',x.display_name,x.variant_label,x.pack_size_label)
-  ||'|'||i.on_hand||'|'||i.reserved||'|'||x.price_tzs
-  from public.product_shelf p join public.products x on x.id=p.id join public.inventory i on i.product_id=p.id and i.location_code='main'
-  where i.available>5 ${where} order by length(concat_ws(' ',x.display_name,x.variant_label,x.pack_size_label)) desc, p.sku limit 1;`).split("|");
-const P = {};
-for (const key of ["rarely", "healthy", "empty", "removed", "small"]) {
-  const taken = Object.values(P).map(p => `'${p.id}'`);
-  const [id, sku, category, name, onHand, reserved, price] = pick(taken.length ? `and p.id not in (${taken.join(",")})` : "");
-  P[key] = { id, sku, category, name, onHand: Number(onHand), reserved: Number(reserved), price: Number(price) };
-}
-// [viewing sessions, of them added, add-only sessions, removals]
-const PLAN = { rarely: [40, 1, 0, 0], healthy: [80, 36, 0, 0], empty: [12, 0, 0, 0], removed: [0, 0, 12, 6], small: [10, 0, 0, 0] };
-const sessions = [];
-const savedSettings = sql(`select coalesce(web_counts_from::text,'') from public.progress_settings;`);
-const markedTracking = sql(`insert into jojo_private.web_coverage(started) values (now()-interval '3 days') on conflict (singleton) do nothing returning 1;`) === "1";
-const SALE = randomUUID();
-{
-  const rows = [];
-  let n = 0;
-  const add = (key, session, event) => rows.push(`('${session}','${event}','/product','en','direct','mobile',now()-interval '50 minutes'+make_interval(secs=>${n++}),` +
-    `'${P[key].id}','${P[key].sku}',${P[key].category ? `'${P[key].category}'` : "null"},${event === "product_view" ? "null" : 1})`);
-  for (const [key, [viewed, added, addOnly, removals]] of Object.entries(PLAN)) {
-    for (let i = 0; i < viewed; i++) { const s = randomUUID(); sessions.push(s); add(key, s, "product_view"); if (i < added) add(key, s, "cart_add"); }
-    for (let i = 0; i < Math.max(addOnly, removals); i++) {
-      const s = randomUUID(); sessions.push(s);
-      if (i < addOnly) add(key, s, "cart_add");
-      if (i < removals) add(key, s, "cart_remove");
-    }
-  }
-  sql(`begin;
-    insert into public.web_events(session_id,event,path,locale,source,device,occurred_at,product_id,sku,category,quantity) values ${rows.join(",\n")};
-    update public.inventory set on_hand=0,reserved=0 where product_id='${P.empty.id}' and location_code='main';
-    update public.progress_settings set web_counts_from=((now() at time zone 'Africa/Dar_es_Salaam')::date-1);
-    insert into public.orders(id,customer_name,customer_phone_e164,delivery_zone_name,delivery_address,delivery_fee_tzs,subtotal_tzs,discount_tzs,
-      total_tzs,payment_preference,payment_method,payment_status,state,placed_at,confirmed_at,dispatched_at,completed_at,paid_at)
-      values ('${SALE}','LOCAL S16 check','+255700980316','LOCAL','LOCAL',0,3000,0,3000,'cash_on_delivery','cash','paid','completed',
-        now()-interval '40 minutes',now()-interval '35 minutes',now()-interval '30 minutes',now()-interval '20 minutes',now()-interval '20 minutes');
-    insert into public.order_items(order_id,product_id,sku,product_name,quantity,unit_price_tzs,line_total_tzs,position)
-      values ('${SALE}','${P.healthy.id}','${P.healthy.sku}','LOCAL',3,1000,3000,1);
-    update public.products set price_tzs=price_tzs+100 where id='${P.rarely.id}';
-    commit;`);
-  results.fixture = { products: Object.fromEntries(Object.entries(P).map(([k, p]) => [k, { sku: p.sku, name: p.name }])), plan: PLAN, events: rows.length };
-}
-function cleanup() {
-  sql(`begin;
-    delete from public.web_events where session_id = any(array[${sessions.map(s => `'${s}'`).join(",")}]::text[]);
-    delete from public.orders where id='${SALE}';
-    update public.inventory set on_hand=${P.empty.onHand},reserved=${P.empty.reserved} where product_id='${P.empty.id}' and location_code='main';
-    update public.products set price_tzs=${P.rarely.price} where id='${P.rarely.id}';
-    update public.progress_settings set web_counts_from=${savedSettings ? `'${savedSettings}'` : "null"};
-    ${markedTracking ? "delete from jojo_private.web_coverage;" : ""}
-    commit;`);
-}
-// The shop's add rate: (1 + 36) of (40 + 80 + 12 + 10) viewing sessions = 37 of 142.
-const EXPECT = [
-  { key: "empty", flags: ["outOfStock"], figures: [12, 0, 0, 0, 0] },
-  { key: "rarely", flags: ["rarelyAdded"], figures: [40, 1, 0, 0, P.rarely.onHand - P.rarely.reserved] },
-  { key: "removed", flags: ["removed"], figures: [0, 12, 6, 0, P.removed.onHand - P.removed.reserved] },
-];
+/* ------------------------------------------------- today's data (shared: fixture.mjs) */
+const { P, EXPECT, summary, cleanup, cleanedUp } = await setupFixture();
+results.fixture = summary;
 
 /* --------------------------------------------------------------------- browsers */
 const browser = await chromium.launch();
@@ -184,25 +109,21 @@ try {
   const tabName = await tabRadio(page, t, "tab").innerText();
   check("the Opportunities choice shows how many products are flagged (3)", /3\s*$/.test(tabName.trim()), tabName);
 
-  // Switching: a crossfade in place; the panel's height and everything below stay put.
-  const before = await page.evaluate(() => ({ panel: document.getElementById("products").getBoundingClientRect().height,
-    next: document.getElementById("products").nextElementSibling.getBoundingClientRect().top + scrollY }));
-  const fades = () => page.evaluate(() => [...document.querySelectorAll("#products [data-pane]")]
-    .map(pane => pane.getAnimations().filter(a => !(a instanceof CSSTransition) && !(a instanceof CSSAnimation))
-      .map(a => a.effect.getTiming().duration)).flat());
+  // Switching (checked frame by frame in polish-check.mjs): the card ends exactly as tall as
+  // the open view, and the address records the tab.
+  const fit = () => page.evaluate(() => {
+    const panes = document.querySelector("#products [data-pane]").parentElement;
+    return { panes: panes.getBoundingClientRect().height,
+      open: panes.querySelector('[data-pane][data-active="true"]').getBoundingClientRect().height };
+  });
+  const onRankings = await fit();
   await tabRadio(page, t, "tab").click();
-  const durations = await fades();
-  await page.waitForTimeout(60);
-  const mid = await page.evaluate(() => Number(getComputedStyle(document.querySelector('#products [data-pane="opportunities"]')).opacity));
-  await page.waitForTimeout(400);
-  const after = await page.evaluate(() => ({ panel: document.getElementById("products").getBoundingClientRect().height,
-    next: document.getElementById("products").nextElementSibling.getBoundingClientRect().top + scrollY }));
-  results.motion.standard = { before, durations, mid, after };
-  check("switching crossfades both views (opacity part-way after 60 ms) over the admin's base 200 ms",
-    mid > 0 && mid < 1 && durations.length === 2 && durations.every(d => d === 200), { mid, durations });
-  check("switching changes neither the panel's height nor the position of what follows",
-    Math.abs(before.panel - after.panel) < 0.5 && Math.abs(before.next - after.next) < 0.5, { before, after });
-  check("the address does not change when switching", new URL(page.url()).search === "?range=today");
+  await page.waitForTimeout(500);
+  const onOpportunities = await fit();
+  results.motion.standard = { onRankings, onOpportunities };
+  check("the card is exactly as tall as the open tab, before and after switching",
+    Math.abs(onRankings.panes - onRankings.open) < 0.5 && Math.abs(onOpportunities.panes - onOpportunities.open) < 0.5, { onRankings, onOpportunities });
+  check("the address records the tab (?products=opportunities)", new URL(page.url()).searchParams.get("products") === "opportunities");
 
   const rows = await rowsOf(page);
   results.ownerRows = rows;
@@ -246,17 +167,20 @@ try {
   check("following a product's link opens its admin page", (await page.locator("h1").first().innerText()).length > 0, page.url());
   await ownerContext.close();
 
-  // Reduced motion: a quicker crossfade, still in place.
+  // Reduced motion: one quick crossfade (frame by frame in polish-check.mjs).
   const { context: calm, page: still } = await signIn("owner", "en", { width: 1440, height: 1000 }, true);
   await open(still);
   await tabRadio(still, t, "tab").click();
-  // Only the script crossfade: the site-wide reduced-motion rule also gives every property change
-  // an instant (0.01 ms) CSS transition, which finishes at once and is listed separately.
-  const reduced = await still.evaluate(() => [...document.querySelectorAll("#products [data-pane]")]
-    .map(pane => pane.getAnimations().filter(a => !(a instanceof CSSTransition) && !(a instanceof CSSAnimation))
-      .map(a => a.effect.getTiming().duration)).flat());
+  // Only the script animations: the site-wide reduced-motion rule also gives every property
+  // change an instant (0.01 ms) CSS transition, which finishes at once and is listed separately.
+  const reduced = await still.evaluate(() => {
+    const panes = document.querySelector("#products [data-pane]").parentElement;
+    return [panes, ...panes.querySelectorAll("[data-pane]")].flatMap(el => el.getAnimations()
+      .filter(a => !(a instanceof CSSTransition) && !(a instanceof CSSAnimation))
+      .map(a => { const timing = a.effect.getTiming(); return timing.delay + timing.duration; }));
+  });
   results.motion.reduced = reduced;
-  check("with reduced motion it is still a crossfade, just quick (120 ms)", reduced.length === 2 && reduced.every(d => d === 120), reduced);
+  check("with reduced motion it is one quick crossfade, all done within 120 ms", reduced.length === 3 && Math.max(...reduced) === 120, reduced);
   await calm.close();
 
   /* --------------------------------------------------------------- order staff */
@@ -298,8 +222,7 @@ try {
   results.passed = true;
 } finally {
   cleanup();
-  results.cleanedUp = sql(`select (select count(*) from public.web_events where session_id = any(array[${sessions.map(s => `'${s}'`).join(",")}]::text[]))
-    + (select count(*) from public.orders where id='${SALE}');`) === "0";
+  results.cleanedUp = cleanedUp();
   console.log(results.cleanedUp ? "cleaned up: 0 test visits or orders remain; stock, price and settings restored" : "CLEANUP INCOMPLETE");
   save();
   await browser.close();

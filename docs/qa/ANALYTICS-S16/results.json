@@ -11,32 +11,21 @@
       "detail": "Opportunities\n3"
     },
     {
-      "name": "switching crossfades both views (opacity part-way after 60 ms) over the admin's base 200 ms",
+      "name": "the card is exactly as tall as the open tab, before and after switching",
       "ok": true,
       "detail": {
-        "mid": 0.487911,
-        "durations": [
-          200,
-          200
-        ]
-      }
-    },
-    {
-      "name": "switching changes neither the panel's height nor the position of what follows",
-      "ok": true,
-      "detail": {
-        "before": {
-          "panel": 568.234375,
-          "next": 2948.609375
+        "onRankings": {
+          "panes": 209.21875,
+          "open": 209.21875
         },
-        "after": {
-          "panel": 568.234375,
-          "next": 2948.609375
+        "onOpportunities": {
+          "panes": 431.59375,
+          "open": 431.59375
         }
       }
     },
     {
-      "name": "the address does not change when switching",
+      "name": "the address records the tab (?products=opportunities)",
       "ok": true
     },
     {
@@ -142,10 +131,11 @@
       "detail": "http://127.0.0.1:3187/admin/products/EP05-A03"
     },
     {
-      "name": "with reduced motion it is still a crossfade, just quick (120 ms)",
+      "name": "with reduced motion it is one quick crossfade, all done within 120 ms",
       "ok": true,
       "detail": [
-        120,
+        60,
+        60,
         120
       ]
     },
@@ -1272,22 +1262,18 @@
   ],
   "motion": {
     "standard": {
-      "before": {
-        "panel": 568.234375,
-        "next": 2948.609375
+      "onRankings": {
+        "panes": 209.21875,
+        "open": 209.21875
       },
-      "durations": [
-        200,
-        200
-      ],
-      "mid": 0.487911,
-      "after": {
-        "panel": 568.234375,
-        "next": 2948.609375
+      "onOpportunities": {
+        "panes": 431.59375,
+        "open": 431.59375
       }
     },
     "reduced": [
-      120,
+      60,
+      60,
       120
     ]
   },
