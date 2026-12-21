@@ -1,6 +1,8 @@
 import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import NextLink from "next/link";
-import { Figure } from "./overview/Figures";
+import { InfoRow } from "./overview/InfoRow";
+import { ChartDay } from "./overview/ChartDay";
+import glance from "./overview/glance.module.css";
 import { formatPeriod } from "@/lib/admin/format";
 import { adminTitle } from "@/lib/admin/page-title";
 import { Suspense, type ReactNode } from "react";
@@ -8,14 +10,14 @@ import Link from "@/components/ui/LoadingLink";
 import { can, type Role } from "@/lib/admin/permissions";
 import type { Traffic } from "@/lib/admin/journey";
 import { journeyHref } from "@/lib/admin/journey";
-import { Definitions, JourneyTotals, TotalsRow } from "./overview/JourneySummary";
+import { shopDate } from "@/lib/admin/dashboard-range";
 import { actionsFor } from "@/lib/admin/dashboard-metrics";
 import { overviewHref, type OverviewRange } from "@/lib/admin/dashboard-range";
 import type { DashboardDay, DashboardSummary } from "@/lib/admin/dashboard";
-import { getDashboardDeliveries, getDemoOrderCount } from "@/lib/admin/dashboard";
+import { getDashboardSales, getDashboardDeliveries, getDemoOrderCount } from "@/lib/admin/dashboard";
 import { fill, getDictionary, type Locale } from "@/lib/i18n";
 import { ActionCard, BandsSkeleton, InsightSkeleton, Retry } from "./overview/DashboardCard";
-import { KpiCard, type Trends } from "./overview/KpiCard";
+import { SalesCards, WebsiteCards, type Trends } from "./overview/KpiCard";
 import { DashboardMotion } from "./overview/DashboardMotion";
 import { TrendSelection } from "./overview/TrendPanel";
 import { OrderPipeline, Trend } from "./overview/Insights";
@@ -56,16 +58,8 @@ async function DemoNotice({ role, locale, range }: Pick<OverviewData, "role" | "
   </p>;
 }
 
-async function TrafficCards({ traffic, ...props }: Pick<OverviewData,"traffic" | "range" | "locale" | "role"> & { retry: string }) {
-  return <JourneyTotals {...props} report={await traffic}/>;
-}
-
-async function OverviewDefinitions({ traffic, ...props }: Pick<OverviewData,"traffic" | "range" | "locale">) {
-  return <Definitions {...props} meta={await traffic}/>;
-}
-
-async function LiveBands({ role, locale, range, summary: request, trends, traffic, queue, now }: OverviewData & {
-  queue: ReturnType<typeof getDashboardDeliveries>; now: Date;
+async function LiveBands({ role, locale, range, summary: request, trends, traffic, queue, sales, now }: OverviewData & {
+  queue: ReturnType<typeof getDashboardDeliveries>; sales: ReturnType<typeof getDashboardSales>; now: Date;
 }) {
   const t = getDictionary(locale).adminOverview;
   const [summary, deliveries] = await Promise.all([request, queue]);
@@ -97,22 +91,18 @@ async function LiveBands({ role, locale, range, summary: request, trends, traffi
     <section aria-labelledby="dashboard-performance">
       <div className={styles.heading}>
         <h2 id="dashboard-performance">{web.glance}</h2>
-        <NextLink prefetch={false} href={journeyHref(range, locale)}>{web.title} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></NextLink>
         <p>{label(range.start, range.end)}
-          {range.compare && <span> {t.versus} {label(range.previousStart, range.previousEnd)}</span>}
+          {range.compare && <span> {t.glance.comparing} {label(range.previousStart, range.previousEnd)}</span>}
         </p>
+        <NextLink prefetch={false} href={journeyHref(range, locale)}>{web.title} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></NextLink>
       </div>
-      <TotalsRow>
-        {finance && <KpiCard metric="revenue" {...{summary, trends, t, range, locale, retry}}/>}
-        <Suspense fallback={<div className={styles.placeholder} aria-busy="true"/>}>
-          <TrafficCards {...{traffic, range, locale, role, retry}}/>
-        </Suspense>
-      </TotalsRow>
-      {summary?.current && <p className={styles.note}>
-        {web.placement} · {web.placementBasis} <strong><Figure value={summary.current.orders}/></strong>
-        {finance && summary.current.product_sales != null && <> · {web.sales} · {web.completionBasis} <strong><Figure value={summary.current.product_sales} kind="money"/></strong></>}
-      </p>}
-      <Suspense fallback={null}><OverviewDefinitions {...{range, locale, traffic}}/></Suspense>
+      <div className={glance.cards}>
+        <SalesCards {...{summary, finance, trends, range, locale, role, sales, retry}} today={shopDate(now)}/>
+        {finance && <Suspense fallback={<><div className={styles.placeholder}/><div className={styles.placeholder}/></>}>
+          <WebsiteCards {...{traffic, range, locale, retry}}/>
+        </Suspense>}
+      </div>
+      <InfoRow {...{ summary, finance, traffic, range, locale, retry }}/>
       {empty && <p className={styles.note}>
         {finance && summary.current.revenue_collected === 0
           ? <>{t.noSales} <Link href="/admin/inventory">{t.stock} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></Link></> : t.noOrders}
@@ -126,6 +116,7 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
 }) {
   const { role, locale, range } = data;
   const queue = getDashboardDeliveries(role);
+  const sales = getDashboardSales(range.query, role);
   const t = getDictionary(locale).adminOverview;
   const timeZone = "Africa/Dar_es_Salaam";
   const language = locale === "sw" ? "sw-TZ" : "en-GB";
@@ -144,17 +135,17 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
     {can(role, "analytics.view") && <Suspense fallback={null}>
       <DemoNotice role={role} locale={locale} range={range}/>
     </Suspense>}
-    <DashboardMotion period={period}>
+    <ChartDay period={range.start + "/" + range.end}><DashboardMotion period={period}>
       <Suspense fallback={<BandsSkeleton finance={can(role, "analytics.view")}/>}>
-        <LiveBands {...data} queue={queue} now={now}/>
+        <LiveBands {...data} queue={queue} sales={sales} now={now}/>
       </Suspense>
-      <DashboardBands {...operationBands(role, range, locale, now, queue)} {...slots}
+      <DashboardBands {...operationBands(role, range, locale, now, queue, sales)} {...slots}
         trend={<TrendSelection><Suspense fallback={<InsightSkeleton/>}>
           <Trend role={role} range={range} locale={locale} days={data.trends.days} previous={data.trends.previous}/>
         </Suspense></TrendSelection>}
         pipeline={<Suspense fallback={<InsightSkeleton pipeline/>}>
           <OrderPipeline summary={data.summary} range={range} locale={locale}/>
         </Suspense>}/>
-    </DashboardMotion>
+    </DashboardMotion></ChartDay>
   </div>;
 }

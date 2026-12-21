@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import type { getDashboardDeliveries } from "@/lib/admin/dashboard";
 import { fill, type Dictionary } from "@/lib/i18n";
-import { CURRENCY_LABEL, formatDelta, formatTsh } from "@/lib/admin/format";
+import { CURRENCY_LABEL, formatPercentValue, formatDelta, formatTsh } from "@/lib/admin/format";
 import { deltaPercent, type actionsFor } from "@/lib/admin/dashboard-metrics";
 import styles from "./overview.module.css";
 
@@ -72,22 +72,23 @@ export function ActionCard({ action, t, retry, snapshot, now }: {
   </Link>;
 }
 
-export function DeltaChip({ href, value, previous, money, t }: {
+export function DeltaChip({ href, value, previous, money, percent, t }: {
   href: string;
-  value: number; previous: number | null | undefined; money: boolean; t: Copy;
+  value: number; previous: number | null | undefined; money: boolean; percent?: boolean; t: Copy;
 }) {
   if (previous == null || !Number.isFinite(previous)) return <span className={styles.delta}>{t.noComparison}</span>;
   const delta = value === previous ? 0 : deltaPercent(value, previous);
   const direction = value > previous ? "up" : value < previous ? "down" : "flat";
-  const before = money ? formatTsh(previous) : previous.toLocaleString("en-TZ");
+  const before = money ? formatTsh(previous) : percent ? formatPercentValue(100 * previous) + "%" : previous.toLocaleString("en-TZ");
   const change = formatDelta(delta, t.noBase);
-  return <Link href={href} prefetch={false} className={styles.delta} data-direction={direction} title={t.versus + " " + before}>
+  return <Link href={href} prefetch={false} className={styles.deltaTarget} title={t.versus + " " + before}>
+    <span className={styles.delta} data-direction={direction}>
     {delta !== null && direction !== "flat" && <>
       <AdminIcon name={direction === "up" ? "arrowUp" : "arrowDown"} size={16} className="inline-block align-text-bottom" />
       <span className="sr-only">{direction === "up" ? "+" : "−"}</span>
     </>}
     {delta == null ? change : <Figure kind="delta" value={delta}/>}
-    <span className="sr-only"> {t.versus} {before}</span>
+    <span className="sr-only"> {t.versus} {before}</span></span>
   </Link>;
 }
 

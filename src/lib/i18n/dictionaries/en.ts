@@ -162,6 +162,13 @@ export const en = {
       confirm: "To confirm", prepare: "To prepare", preparing: "Preparing",
       dispatched: "Out for delivery", failed: "Delivery failed", collect: "To collect",
     },
+    glance: {
+      placements: "Orders placed", placed: "By placement date, excluding cancelled orders",
+      sales: "Product sales", fees: "Included in revenue, excluded from product sales",
+      tracking: "Website tracking", days: "{count} of {total} days", units: "Units sold",
+      conversion: "Share of sessions with an order", comparing: "compared with",
+      pipeline: "Where orders are now and time spent at each stage", updating: "Updating figures…",
+    },
     snapshot: {
       waiting: "{count} orders waiting · updated {time}", none: "No orders in this stage",
       confirm: "Oldest {number} waiting {age}", failed: "Oldest failure {age} ago",

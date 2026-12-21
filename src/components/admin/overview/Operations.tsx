@@ -2,7 +2,7 @@ import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { Suspense, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import {
-  getDashboardBestSellers, type getDashboardDeliveries, getDashboardPayments, getDashboardSales,
+  getDashboardBestSellers, type getDashboardDeliveries, getDashboardPayments, type getDashboardSales,
   getDashboardStock, getMissingCosts, getCatalogueImages, type DashboardSeller,
 } from "@/lib/admin/dashboard";
 import { completedHref, sellerForRole } from "@/lib/admin/dashboard-operations";
@@ -23,12 +23,11 @@ type Context = {
 };
 type Sales = { sales: ReturnType<typeof getDashboardSales> };
 
-export function operationBands(role: Role, range: OverviewRange, locale: Locale, now: Date, queue: ReturnType<typeof getDashboardDeliveries>) {
+export function operationBands(role: Role, range: OverviewRange, locale: Locale, now: Date, queue: ReturnType<typeof getDashboardDeliveries>, sales: Sales["sales"]) {
   const copy = getDictionary(locale).adminOverview;
   const finance = can(role, "analytics.view");
   const retry = overviewHref(range, locale);
   const props = { role, range, locale, finance, copy, t: copy.operations, period: periodLabel(range, locale), retry };
-  const sales = getDashboardSales(range.query, role);
   const band = (key: string, node: ReactNode, rows = 5) =>
     <Suspense key={key} fallback={<QueueSkeleton rows={rows}/>}>{node}</Suspense>;
   return {

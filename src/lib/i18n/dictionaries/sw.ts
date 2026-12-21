@@ -170,6 +170,13 @@ export const sw: Dictionary = {
       confirm: "Ya kuthibitisha", prepare: "Ya kuandaa", preparing: "Yanaandaliwa",
       dispatched: "Yanasafirishwa", failed: "Hayakufikishwa", collect: "Za kukusanya",
     },
+    glance: {
+      placements: "Maagizo yaliyowekwa", placed: "Kwa tarehe ya kuagiza, bila yaliyofutwa",
+      sales: "Mauzo ya bidhaa", fees: "Zipo kwenye mapato, hazimo kwenye mauzo ya bidhaa",
+      tracking: "Ufuatiliaji wa tovuti", days: "Siku {count} kati ya {total}", units: "Bidhaa zilizouzwa",
+      conversion: "Asilimia ya ziara zilizoleta agizo", comparing: "ikilinganishwa na",
+      pipeline: "Hatua za maagizo sasa na muda katika kila hatua", updating: "Takwimu zinasasishwa…",
+    },
     snapshot: {
       waiting: "Maagizo {count} yanasubiri · imesasishwa {time}", none: "Hakuna maagizo katika hatua hii",
       confirm: "{number} limesubiri {age}", failed: "La kwanza lilishindikana {age} zilizopita",

@@ -34,7 +34,7 @@ export function column(x: number, size: number, base: number, end: number) {
 export function miniPoints(values: TrendSeries["values"], scale: ReturnType<typeof chartScale>) {
   const y = (n: number) => 7 + scale.y(n, 40);
   const points = values.map((value, i) => ({
-    x: (values.length === 1 ? 50 : 100 * i / (values.length - 1)) + "%",
+    x: barLayout(100, values.length, false).center(i) + "%",
     y: y(value ?? 0), value,
   }));
   const edges = points.flatMap((point, i) => {

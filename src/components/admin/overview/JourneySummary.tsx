@@ -16,19 +16,19 @@ function stamp(date: Date, locale: Locale) {
   });
 }
 
-export function Definitions({ range, locale, meta }: Omit<Props,"retry"> & { meta: Coverage | null }) {
+export function Definitions({ range, locale, meta, compact }: Omit<Props,"retry"> & { meta: Coverage | null; compact?: boolean }) {
   const t = getDictionary(locale).journey;
   const c = meta && coverage(meta, range.query.from, range.query.to);
-  return <div className={css.meta}>
+  return <div className={css.meta} data-compact={compact}>
     {c && meta && <div className={css.coverage}>
       <span>{c.state === "partial" && c.since
         ? (Date.parse(meta.retained_from) > Date.parse(meta.tracking_since!) ? t.retained : t.since)
           + " " + stamp(c.since,locale) : t[c.state]}</span>
       {c.state === "untracked" && meta.tracking_since && <span>{t.since} {stamp(new Date(meta.tracking_since),locale)}</span>}
-      <div className={css.timeline} aria-hidden="true">
+      {!compact && <div className={css.timeline} aria-hidden="true">
         {c.spans.map((duration,i) => duration > 0 && <i key={i} data-covered={i===1} style={{flex:duration}}/>)}
-      </div>
-      {c.spans[0]+c.spans[2]>0 && <small>{t.missing}</small>}
+      </div>}
+      {!compact && c.spans[0]+c.spans[2]>0 && <small>{t.missing}</small>}
     </div>}
     <details>
       <summary>{t.definitions}</summary>

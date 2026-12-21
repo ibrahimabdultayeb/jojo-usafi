@@ -1,92 +1,128 @@
-import { AdminIcon } from "@/components/admin/kit/AdminIcon";
-import { Figure } from "./Figures";
 import { Suspense, type ReactNode } from "react";
-import Link from "@/components/ui/LoadingLink";
-import { formatTsh } from "@/lib/admin/format";
-import type { DashboardDay, DashboardPeriod, DashboardSummary } from "@/lib/admin/dashboard";
-import { metricSeries, type CompletionCounts, type Metric } from "@/lib/admin/dashboard-metrics";
-import type { OverviewRange } from "@/lib/admin/dashboard-range";
+import Link from "next/link";
 import { getDictionary, type Locale } from "@/lib/i18n";
-import { ActivityRibbon } from "../ActivityRibbon";
-import { DashboardCard, DeltaChip, Retry, type Copy } from "./DashboardCard";
+import { CURRENCY_LABEL, formatTsh } from "@/lib/admin/format";
+import { coverage, journeyHref, rate, type Traffic } from "@/lib/admin/journey";
+import type { DashboardDay, DashboardSummary, getDashboardSales } from "@/lib/admin/dashboard";
+import type { OverviewRange } from "@/lib/admin/dashboard-range";
+import type { Role } from "@/lib/admin/permissions";
+import { alignDays } from "@/lib/admin/dashboard-trend";
+import { chartPeriod } from "../charts/period";
+import { Crossfade } from "../charts/motion";
 import { CountTo } from "../motion/CountTo";
-import styles from "./overview.module.css";
+import { AdminIcon } from "../kit/AdminIcon";
+import { CardCover, Figure } from "./Figures";
+import { DeltaChip, Retry } from "./DashboardCard";
+import { Mini } from "./ChartDay";
+import styles from "./glance.module.css";
 
 export type Trends = {
   days: Promise<DashboardDay[] | null>;
-  completions?: Promise<CompletionCounts | null>;
+  previous: Promise<DashboardDay[] | null> | null;
 };
+type Common = { locale: Locale; range: OverviewRange; retry: string };
+type Sales = ReturnType<typeof getDashboardSales>;
+type Measure = "revenue" | "completed" | "average" | "units";
 
-type ChartProps = {
-  metric: Metric; trends: Trends; range: OverviewRange; t: Copy; locale: Locale; retry: string;
-};
-
-async function Sparkline({ metric, trends, range, t, locale, retry }: ChartProps) {
-  const [days, counts] = await Promise.all([trends.days, metric === "average" ? trends.completions : null]);
-  const points = metricSeries(metric, days, counts ?? null);
-  if (!days || days.length !== range.days || !points) return <Retry href={retry} t={t} trend/>;
-  const date = new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB",
-    { day: "numeric", month: "short", timeZone: "UTC" });
-  return <ActivityRibbon label={t[metric]} values={points} money={metric !== "orders"}
-    dates={days.map(d => date.format(new Date(d.day)))} missing={t.noCost}/>;
-}
-
-const field = {
-  revenue: "revenue_collected", profit: "gross_profit", orders: "orders", average: "avg_order",
-} as const;
-const by = { revenue: "paid", profit: "completed", orders: "placed", average: "completed" };
-
-function labelled(template: string, token: string, value: ReactNode) {
-  const [before, after] = template.split(token);
-  return <span>{before}{value}{after}</span>;
-}
-
-function detail(metric: Metric, period: DashboardPeriod, t: Copy): ReactNode {
-  switch (metric) {
-    case "revenue":
-      return period.delivery_fees == null ? t.error : <>{t.fees} <b><Figure kind="money" value={period.delivery_fees}/></b></>;
-    case "profit":
-      return <>
-        {period.margin_pct != null && <span>{t.margin} <b><Figure kind="margin" value={period.margin_pct}/>%</b></span>}
-        {period.cost_coverage_pct != null && period.cost_coverage_pct < 100 &&
-          <span className={styles.coverage}>{labelled(t.coverage, "{percent}", <Figure kind="margin" value={period.cost_coverage_pct}/>)}</span>}
-      </>;
-    case "orders":
-      return labelled(t.completed, "{count}", <Figure value={period.completed_orders}/>);
-    case "average":
-      return t.perOrder;
+async function Daily({ metric, trends, sales, role, today, label, ...p }: Common & {
+  metric: Measure; sales: Sales; trends: Trends; role: Role; today: string; label: string;
+}) {
+  const { locale, range, retry } = p;
+  const t = getDictionary(locale).adminOverview;
+  const [rows, prior, grouped] = await Promise.all([
+    trends.days, metric === "revenue" ? trends.previous : null, metric === "revenue" ? null : sales,
+  ]);
+  const current = chartPeriod(rows, range, role);
+  if (!current) return <Retry href={retry} t={t} trend/>;
+  if (metric === "revenue") {
+    const previous = range.compare ? chartPeriod(prior, { ...range, start: range.previousStart }, role) : undefined;
+    return <Mini {...{ current, previous, today, locale }} metric="revenue" retryHref={retry}/>;
   }
+  // The grouped sales read already contains every completion timestamp.
+  const aligned = alignDays(rows, range.start, range.days);
+  if (!grouped || !aligned) return <Retry href={retry} t={t} trend/>;
+  const values = aligned.map(row => {
+    const count = grouped.completions.get(row.day) ?? 0;
+    if (metric === "completed") return count;
+    return count && row.product_sales != null ? Math.round(row.product_sales / count) : null;
+  });
+  if (values.every(v => v === null)) return null;
+  return <Mini current={null} today={today} locale={locale} metric={metric === "average" ? "revenue" : "orders"}
+    readings={{ dates: current.dates, values, label }}/>;
 }
 
-export function KpiCard({ summary, ...props }: ChartProps & { summary: DashboardSummary | null }) {
-  const { metric, range, retry, t } = props;
-  const current = summary?.current;
-  const value = current?.[field[metric]];
-  const previous = summary?.previous?.[field[metric]];
-  const money = metric !== "orders";
-  const noCosts = metric === "profit" && current?.cost_coverage_pct === 0;
-  const href = `/admin/orders?by=${by[metric]}&from=${range.start}&to=${range.end}`;
-  const available = current && value != null && Number.isFinite(value) &&
-    (metric !== "profit" || current.cost_coverage_pct != null);
-  const exact = value == null ? "" : money ? formatTsh(value) : value.toLocaleString("en-TZ");
+function KpiCard({ label, hint, value, previous, href, priorHref, unit, note, mini, ...p }: Common & {
+  label: string; hint: string; value: number | null | undefined; previous: number | null | undefined;
+  href: string; priorHref: string; unit?: "money" | "rate"; note?: ReactNode; mini?: ReactNode;
+}) {
+  const { adminOverview: t, journey: web } = getDictionary(p.locale);
+  const money = unit === "money";
+  const display = (n: number) => money ? formatTsh(n) : unit === "rate" ? rate(n) : n.toLocaleString("en-TZ");
+  const valid = typeof value === "number" && Number.isFinite(value);
+  const compared = p.range.compare && previous != null && valid;
+  return <article className={styles.stat} data-kpi={label}>
+    <CardCover/>
+    <header><h3>{label}</h3><span title={hint} aria-label={hint} role="img"><AdminIcon name="info" size={16}/></span></header>
+    {value === undefined ? <Retry t={t} href={p.retry}/> :
+      <Link prefetch={false} href={href} className={styles.amount} title={valid ? display(value) : hint}>
+        {!valid ? <span className={styles.absent}>{unit === "rate" ? rate(null) : "—"}</span> :
+          <>{money && <small>{CURRENCY_LABEL}</small>}
+            {unit === "rate" ? <Figure kind="percent" value={value}/> : <CountTo value={value} money={money}/>}</>}
+      </Link>}
+    <div className={styles.meta}>
+      <Crossfade id={String(p.range.compare)}>
+        {compared ? <DeltaChip t={t} value={value} previous={previous} money={money} percent={unit === "rate"} href={priorHref}/> :
+          p.range.compare && value !== undefined && <span className={styles.noBase}>{t.noComparison}</span>}
+      </Crossfade>
+      {mini}
+    </div>
+    <div className={styles.foot}>{value !== undefined && (note ?? (compared
+      ? <Crossfade id={display(previous)}>{web.prior} · {display(previous)}</Crossfade> : hint))}</div>
+  </article>;
+}
 
-  return <DashboardCard className={styles.kpi} title={t[metric]} period={metric === "revenue" ? getDictionary(props.locale).journey.paymentBasis : t.ranges[range.preset]}
-    action={range.compare && available && !noCosts &&
-      <DeltaChip href={`/admin/orders?by=${by[metric]}&from=${range.previousStart}&to=${range.previousEnd}`}
-        value={value} previous={previous} money={money} t={t}/>}>
-    {noCosts ? <Link className={styles.costLink} href="/admin/products?filter=missing-cost">{t.addCosts} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></Link>
-      : available ? <>
-        <Link prefetch={false} className={styles.amount} href={href} title={exact} aria-label={t[metric] + " · " + exact}>
-          {money && <small>TSh</small>}
-          <CountTo value={value} money={money}/>
-        </Link>
-        <Link prefetch={false} className={styles.detail}
-          href={metric === "orders" ? `/admin/orders?by=completed&from=${range.start}&to=${range.end}` : href}>
-          {detail(metric, current, t)}
-        </Link>
-      </> : <Retry href={retry} t={t}/>}
-    {!noCosts && <Suspense fallback={<div className={styles.ribbonPlaceholder}/>}>
-      <Sparkline {...props}/>
-    </Suspense>}
-  </DashboardCard>;
+export function SalesCards({ summary, finance, trends, sales, role, today, ...p }: Common & {
+  summary: DashboardSummary | null; finance: boolean; trends: Trends; sales: Sales; role: Role; today: string;
+}) {
+  const { adminOverview: t, journey: web } = getDictionary(p.locale);
+  const { range } = p;
+  function card(metric: Measure, label: string, field: "revenue_collected" | "completed_orders" | "avg_order" | "units_sold") {
+    const paid = metric === "revenue";
+    const path = "/admin/orders?by=" + (paid ? "paid" : "completed");
+    return <KpiCard {...p} label={label} hint={paid ? web.paymentBasis : metric === "average" ? t.perOrder : web.completionBasis}
+      value={summary?.current?.[field]} previous={summary?.previous?.[field]}
+      href={path + "&from=" + range.start + "&to=" + range.end}
+      priorHref={path + "&from=" + range.previousStart + "&to=" + range.previousEnd}
+      unit={paid || metric === "average" ? "money" : undefined}
+      mini={summary?.current && metric !== "units" && <Suspense fallback={<span className={styles.pending}/>}>
+        <Daily {...p} {...{ role, today, label, trends, sales, metric }}/>
+      </Suspense>}/>;
+  }
+  return <>
+    {finance && card("revenue", t.revenue, "revenue_collected")}
+    {card("completed", web.completed, "completed_orders")}
+    {finance ? card("average", web.average, "avg_order") : card("units", t.glance.units, "units_sold")}
+  </>;
+}
+
+export async function WebsiteCards({ traffic, ...p }: Common & { traffic: Promise<Traffic | null> }) {
+  const report = await traffic;
+  const { journey: web, adminOverview: t } = getDictionary(p.locale);
+  const r = p.range;
+  const current = report && coverage(report, r.query.from, r.query.to);
+  const prior = report && coverage(report, r.previousStart + "T00:00:00+03:00", r.query.from);
+  const href = journeyHref(r, p.locale);
+  const previous = journeyHref({ ...r, preset: "custom", start: r.previousStart, end: r.previousEnd }, p.locale);
+  function tile(key: "sessions" | "conversion", section: string) {
+    const conversion = key === "conversion";
+    const status = current && !current.observed ? web[current.state] : null;
+    const note = status ?? (report && conversion
+      ? <>{web.converted} · <Figure value={report.current.sessions_with_order}/></>
+      : current?.state === "partial" ? web.partial : current && (!r.compare || !prior?.observed) ? web[current.state] : undefined);
+    return <KpiCard {...p} label={web[key]} hint={conversion ? t.glance.conversion : web.trafficDef}
+      unit={conversion ? "rate" : undefined} value={status ? null : report?.current[key]}
+      previous={prior?.observed ? report?.previous[key] : null} note={note}
+      href={href + section} priorHref={previous + section}/>;
+  }
+  return <>{tile("sessions", "#sources")}{tile("conversion", "#funnel")}</>;
 }

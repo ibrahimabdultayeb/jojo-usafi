@@ -6,20 +6,23 @@ import { useChartMotion } from "./motion";
 import { dayText, pairedSeries, type DayChartProps } from "./period";
 import { keyDays, snapDay } from "./range";
 
-export function useDayChart(props: DayChartProps, mini = false) {
+export type MiniReadings = { dates: string[]; values: (number | null)[]; label: string };
+
+export function useDayChart(props: DayChartProps, mini = false, readings?: MiniReadings) {
   const { current, previous, metric, locale, today, selectedDay, onDayChange } = props;
   const t = getDictionary(locale).adminOverview, c = t.charts;
-  const label = metric === "revenue" ? t.trendRevenue : t[metric];
+  const label = readings?.label ?? (metric === "revenue" ? t.trendRevenue : t[metric]);
   const reduced = useChartMotion();
   const [cursor, setCursor] = useState<{ period: string; day: string }>();
   const help = useId();
   const short = useMemo(() => dayText(locale), [locale]);
   const full = useMemo(() => dayText(locale, true), [locale]);
   const model = useMemo(() => {
+    if (readings) return { now: readings, prior: null, scale: chartScale(readings.values) };
     const pair = pairedSeries({ current, previous, metric });
     if (!pair) return null;
     return { ...pair, scale: chartScale(pair.now.values, pair.prior?.values) };
-  }, [current, previous, metric]);
+  }, [current, previous, metric, readings]);
   if (!model) return null;
 
   const { now, prior } = model;
@@ -39,7 +42,7 @@ export function useDayChart(props: DayChartProps, mini = false) {
   const point = (e: PointerEvent<HTMLDivElement>) => {
     if (!e.isPrimary) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    if (rect.width) select(snapDay((e.clientX - rect.left) / rect.width, count, mini));
+    if (rect.width) select(snapDay((e.clientX - rect.left) / rect.width, count));
   };
   const key = (e: KeyboardEvent) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -50,7 +53,7 @@ export function useDayChart(props: DayChartProps, mini = false) {
   };
   const date = (day: string) => full(day) + (day === today ? " · " + c.today : "");
   const format = (n: number) => metric === "orders" ? n.toLocaleString("en-TZ") : formatTsh(n);
-  const amount = (value: number | null) => value === null ? t.noCost : format(value);
+  const amount = (value: number | null) => value === null ? readings ? "—" : t.noCost : format(value);
   const signed = (n: number) => (n > 0 ? "+" : n < 0 ? "−" : "") + format(Math.abs(n));
   const change = (i: number) => {
     const diff = prior && dayChange(now.values[i], prior.values[i]);
