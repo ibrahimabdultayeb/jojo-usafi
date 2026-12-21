@@ -1,5 +1,20 @@
 # S9 · Goals on Progress and Overview
 
+## Polish
+
+The goal editor now has **20 px of padding on all four sides**. A simulated 34 px phone safe area increased only the bottom to 54 px. Save messages replace the guidance above the button. The backdrop stays dim while saving. On Overview and Progress, the tracking-gap explanation now reads “Not judged until someone checks it.” or “Haitolewi uamuzi hadi ikaguliwe.” Other explanations now omit the repeated labels for tracking, trading, partial weeks, expired records and early verdicts. Figures and rules are unchanged.
+
+| Language | Width | Idle | Saving | Error and retry | Last week |
+| --- | ---: | --- | --- | --- | --- |
+| EN | 390 | [Form](polish-en-390-idle.jpg) | [Saving](polish-en-390-saving.jpg) | [Retry](polish-en-390-error.jpg) | [Overview](polish-en-390-overview.jpg) |
+| EN | 1440 | [Form](polish-en-1440-idle.jpg) | [Saving](polish-en-1440-saving.jpg) | [Retry](polish-en-1440-error.jpg) | — |
+| SW | 390 | [Form](polish-sw-390-idle.jpg) | [Saving](polish-sw-390-saving.jpg) | [Retry](polish-sw-390-error.jpg) | [Overview](polish-sw-390-overview.jpg) |
+| SW | 1440 | [Form](polish-sw-1440-idle.jpg) | [Saving](polish-sw-1440-saving.jpg) | [Retry](polish-sw-1440-error.jpg) | — |
+
+**[Frame measurements](polish-frames.json)** showed 0 px of movement or resizing of the dialog, title, input and button across 3,165 frames. Chromium exercised validation, saving, failure, retry and success at 390, 430, 768, 1024, 1440, 1920 and 3440 px in both languages with the admin and fallback fonts. Reduced motion also passed at 390 and 1440. Failure retained the target and focus. Repeated Enter did not submit twice. Escape restored focus after success.
+
+Verified `2b17ffd8` locally, including the spacing and copy changes in `72dca000`. `npm test` ran 1,529 tests, `npm run i18n:check` checked 2,354 keys, and `npm run typecheck` and `npm run build` passed. `npm run lint` reported 12 existing warnings and no errors. The build and browser checks used local HTTP fixtures for Supabase, including a simulated Owner session. No live database, push or deployment.
+
 ## What the team can do
 
 **Progress now shows goals above the scorecard.** The Owner can set a weekly or monthly target. The Overview week card shows the main goal, with monthly completed orders first when available. The goal panel always names the period it is measuring, even while looking at a previous scorecard week.
