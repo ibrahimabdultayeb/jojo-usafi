@@ -178,8 +178,57 @@
   font-size: 12px; font-weight: 700; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; color: var(--admin-muted);
 }
 
+/* ------------------------------------------------ What changed (slice S10) */
+.changes { gap: 20px; }
+.changesHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.changesHead p { font-size: 13px; line-height: 18px; color: var(--admin-muted); }
+.changes h3 { font-size: 13px; font-weight: 700; line-height: 18px; color: var(--admin-ink); }
+.quiet { font-size: 13px; line-height: 18px; color: var(--admin-muted); }
+
+.splits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 16px 32px; }
+.split { display: grid; align-content: start; gap: 10px; min-width: 0; }
+.splitText { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 20px; color: var(--admin-ink); }
+.splitText svg { flex: none; color: var(--admin-blue); }
+.shareLabel { font-size: 12px; font-weight: 700; line-height: 16px; color: var(--admin-muted); }
+.parts { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.part { display: grid; grid-template-columns: minmax(9rem, .9fr) minmax(0, 1.4fr); align-items: center; gap: 12px; min-height: 24px; }
+.partName { font-size: 13px; line-height: 18px; color: var(--admin-secondary); }
+.partName b { margin-left: 4px; color: var(--admin-ink); font-variant-numeric: tabular-nums; }
+
+.moverGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; padding-top: 16px; border-top: 1px solid var(--admin-line); }
+.movers { display: grid; align-content: start; gap: 8px; min-width: 0; }
+.moverHead, .mover {
+  display: grid; align-items: center; column-gap: 10px;
+  grid-template-columns: 16px minmax(0, 1fr) 4.75rem 5.5rem;
+}
+.moverHead[data-money], .mover[data-money] { grid-template-columns: 16px minmax(0, 1fr) 4.75rem 5.5rem 7.5rem; }
+.moverHead { font-size: 12px; font-weight: 700; line-height: 16px; color: var(--admin-muted); }
+.moverHead > :nth-child(n + 3), .moverNum, .moverSales { text-align: right; justify-self: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.moverList { margin: 0; padding: 0; list-style: none; }
+/* Rows align to the first line: a 16px icon sits 2px down a 20px line, so it
+   stays centred on the text even when a long name wraps. */
+.mover { align-items: start; min-height: 40px; padding-block: 10px; border-top: 1px solid var(--admin-line); }
+.mover svg { margin-top: 2px; color: var(--admin-secondary); }
+.moverName { min-width: 0; font-size: 14px; font-weight: 600; line-height: 20px; color: var(--admin-ink); }
+.moverSalesInline { display: none; }
+.moverNum { font-size: 14px; font-weight: 700; line-height: 20px; color: var(--admin-ink); }
+.moverNum[data-before] { font-weight: 600; color: var(--admin-secondary); }
+.moverSales { font-size: 14px; font-weight: 600; line-height: 20px; color: var(--admin-secondary); }
+
+.sameTime { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--admin-line); }
+.sameTimeList { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.sameTimeItem {
+  display: grid; grid-template-columns: 16px var(--day-col) minmax(0, 1fr); align-items: start; column-gap: 12px;
+  padding-block: 6px; font-size: 14px; line-height: 20px; color: var(--admin-ink);
+}
+.page { --day-col: 6.5rem; }
+.page:lang(sw) { --day-col: 9rem; }
+.sameTimeItem svg { margin-top: 2px; color: var(--admin-secondary); }
+.day { font-size: 13px; line-height: 20px; color: var(--admin-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
 /* ------------------------------------------- Tablet and phone (plan W2) */
 @container overview (max-width: 1040px) {
+  .moverGrid { grid-template-columns: minmax(0, 1fr); }
   .head { display: none; }
   .boardTitle { border-bottom: 1px solid var(--admin-line); }
   .summary {
@@ -209,4 +258,15 @@
   .history { grid-template-columns: minmax(0, 1fr); }
   .notice { align-items: flex-start; }
   .notice svg { margin-top: 0; }
+  /* Phone: sales move under the product name; the day sits above its line. */
+  .moverHead[data-money], .mover[data-money] { grid-template-columns: 16px minmax(0, 1fr) 3.5rem 4.75rem; }
+  .moverHead[data-money] > :last-child, .moverSales { display: none; }
+  .moverSalesInline { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; line-height: 16px; color: var(--admin-secondary); font-variant-numeric: tabular-nums; }
+  .moverHead, .mover { grid-template-columns: 16px minmax(0, 1fr) 3.5rem 4.75rem; }
+  .sameTimeItem { grid-template-columns: 16px minmax(0, 1fr); grid-template-areas: ". day" "icon text"; row-gap: 0; }
+  .sameTimeItem svg { grid-area: icon; }
+  .sameTimeItem .day { grid-area: day; font-size: 12px; line-height: 16px; }
+  .sameTimeItem .day:empty { display: none; }
+  .sameTimeItem [data-text] { grid-area: text; }
+  .part { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }

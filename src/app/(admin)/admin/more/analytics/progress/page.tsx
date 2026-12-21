@@ -1,6 +1,9 @@
 import { redirect } from "next/navigation";
 import { ProgressScorecard, ProgressUnavailable } from "@/components/admin/progress/ProgressScorecard";
-import { buildScorecard } from "@/components/admin/progress/scorecard-model";
+import { buildScorecard, PROGRESS_PATH } from "@/components/admin/progress/scorecard-model";
+import { buildChanges } from "@/components/admin/progress/changes-model";
+import { WhatChanged } from "@/components/admin/progress/WhatChanged";
+import { getWeekChanges } from "@/lib/admin/progress-changes";
 import { currentStaff } from "@/lib/admin/authorize";
 import { adminCopy, adminLocale } from "@/lib/admin/locale";
 import { can } from "@/lib/admin/permissions";
@@ -37,6 +40,22 @@ export default async function ProgressPage({ searchParams }: Props) {
     // An inconsistent history is unavailable, never an empty or zero scorecard.
     card = null;
   }
-  if (!card) return <ProgressUnavailable t={t} locale={locale} back={back}/>;
-  return <ProgressScorecard card={card} t={t} locale={locale} back={back}/>;
+  if (!card || !rows) return <ProgressUnavailable t={t} locale={locale} back={back}/>;
+
+  // "What changed" (S10) for the selected week. Money parts only for roles that
+  // may see money; Activity Log entries only for the roles that log serves.
+  const week = rows.find(r => r.start === card.selected)!;
+  const data = await getWeekChanges(
+    { start: week.start, end: week.end, now: week.settings.now, tradingSince: week.settings.tradingSince },
+    { finance: card.finance, activity: can(staff.role, "products.view") },
+  );
+  let changes = null;
+  try {
+    changes = data && buildChanges({ rows, start: card.selected, ...data, finance: card.finance });
+  } catch {
+    changes = null;
+  }
+  return <ProgressScorecard card={card} t={t} locale={locale} back={back}>
+    <WhatChanged changes={changes} t={t} locale={locale} finance={card.finance} retry={`${PROGRESS_PATH}?week=${card.selected}`}/>
+  </ProgressScorecard>;
 }

@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { AdminIcon, type AdminIconName } from "@/components/admin/kit/AdminIcon";
@@ -151,7 +151,11 @@ export function ProgressUnavailable({ t, locale, back }: { t: Dictionary; locale
   </div>;
 }
 
-export function ProgressScorecard({ card, t, locale, back }: { card: Scorecard; t: Dictionary; locale: Locale; back: Back }) {
+export function ProgressScorecard({ card, t, locale, back, children }: {
+  card: Scorecard; t: Dictionary; locale: Locale; back: Back;
+  /** Sections under the scorecard, such as "What changed" (S10). */
+  children?: ReactNode;
+}) {
   const p = t.adminProgress;
   const ctx: Ctx = {
     t, locale, words: unitWords(t), selected: card.selected,
@@ -224,6 +228,8 @@ export function ProgressScorecard({ card, t, locale, back }: { card: Scorecard; 
         })}
       </details>}
     </section>
+
+    {children}
 
     {card.hasDemoOrders && <p className={css.footnote}><AdminIcon name="info" size={16}/><span>{p.page.demo}</span></p>}
   </div>;
