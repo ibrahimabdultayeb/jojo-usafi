@@ -50,3 +50,22 @@ describe("paired daily geometry", () => {
     expect(dayChange(null, 10)).toBeNull();
   });
 });
+
+it("uses the exact same day centre and scaled height in a mini, label and bar pair", () => {
+  for (const days of [1, 7, 30, 61]) {
+    const values = Array.from({ length: days }, (_, i) => i === 3 ? null : (i - 2) * 137);
+    const scale = chartScale(values, [-900, 11000]);
+    const { points, edges } = miniPoints(values, scale);
+    const bars = barLayout(713, days, true);
+    points.forEach(({ x, y, value }, i) => {
+      const midpoint = (bars.x(i, false) + bars.x(i, true)) / 2;
+      expect(parseFloat(x) * 7.13).toBeCloseTo(midpoint, 9);
+      expect(midpoint).toBeCloseTo(713 * (i + .5) / days, 9);
+      expect((y - 7) / 40).toBeCloseTo(scale.y(value ?? 0, 188) / 188, 9);
+    });
+    for (const edge of edges) {
+      expect(edge.last).toBe(points[edge.i - 1]);
+      expect(edge.point).toBe(points[edge.i]);
+    }
+  }
+});

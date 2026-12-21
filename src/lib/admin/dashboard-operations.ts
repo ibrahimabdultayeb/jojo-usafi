@@ -36,12 +36,14 @@ export type CompletedSale = {
 };
 
 export function groupSales(rows: CompletedSale[], finance: boolean) {
+  const completions = new Map<string, number>();
   const zones = new Map<string, number>();
   const units = new Map<string, Map<string, number>>();
   for (const row of rows) {
     const zone = row.delivery_zone_name;
     if (!row.completed_at || !Array.isArray(row.order_items)) return null;
     const day = shopDate(new Date(row.completed_at));
+    completions.set(day, (completions.get(day) ?? 0) + 1);
     const value = finance ? Number(row.subtotal_tzs) - Number(row.discount_tzs) : 1;
     if (!Number.isFinite(value)) return null;
     zones.set(zone, (zones.get(zone) ?? 0) + value);
@@ -51,7 +53,7 @@ export function groupSales(rows: CompletedSale[], finance: boolean) {
       units.set(item.sku, series);
     }
   }
-  return { zones: [...zones].sort((a, b) => b[1] - a[1]), units };
+  return { completions, zones: [...zones].sort((a, b) => b[1] - a[1]), units };
 }
 
 export function completedHref(range: OverviewRange, scope: { sku: string } | { zone: string }) {

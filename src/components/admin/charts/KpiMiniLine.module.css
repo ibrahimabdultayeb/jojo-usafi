@@ -8,3 +8,12 @@
 .reading { border-top: 1px solid var(--border); padding-top: 8px; color: var(--text); font-size: 13px; }
 .reading strong { font-variant-numeric: tabular-nums; }
 .loss { color: var(--negative); }
+
+.mini[data-compact] { position: relative; flex: 1; min-width: 52px; }
+.mini[data-compact] .plot { margin-inline: 2px; }
+.mini[data-compact] .reading {
+  display: none; position: absolute; bottom: 100%; right: 0; z-index: 2;
+  min-width: 128px; padding: 8px; background: var(--surface); border: 1px solid var(--border);
+  box-shadow: var(--admin-depth); border-radius: 8px; pointer-events: none;
+}
+.mini[data-compact]:is(:hover,:focus-within) .reading { display: grid; }

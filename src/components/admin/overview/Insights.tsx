@@ -2,9 +2,12 @@ import { Figure } from "./Figures";
 import { formatPeriod } from "@/lib/admin/format";
 import Link from "@/components/ui/LoadingLink";
 import type { DashboardDay, DashboardSummary } from "@/lib/admin/dashboard";
-import { alignDays, formatStageTime, trendSeries } from "@/lib/admin/dashboard-trend";
+import { AdminIcon } from "../kit/AdminIcon";
+import { PipelineMeter } from "../charts/Meters";
+import { chartPeriod } from "../charts/period";
+import { formatStageTime } from "@/lib/admin/dashboard-trend";
 import { overviewHref, type OverviewRange } from "@/lib/admin/dashboard-range";
-import { can, type Role } from "@/lib/admin/permissions";
+import { type Role } from "@/lib/admin/permissions";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { DashboardCard, Retry } from "./DashboardCard";
 import { TrendPanel } from "./TrendPanel";
@@ -17,29 +20,20 @@ export function periodLabel(range: OverviewRange, locale: Locale) {
   return formatPeriod(range.start, range.end, locale);
 }
 
-export async function Trend({ range, locale, role, days, previous }: Band & {
-  role: Role;
+export async function Trend({ range, locale, role, days, previous, today }: Band & {
+  role: Role; today: string;
   days: Promise<DashboardDay[] | null>;
   previous: Promise<DashboardDay[] | null> | null;
 }) {
   const t = getDictionary(locale).adminOverview;
   const [currentRows, previousRows] = await Promise.all([days, previous]);
-  const period = (rows: DashboardDay[] | null, from: string) => {
-    const aligned = alignDays(rows, from, range.days);
-    if (!aligned) return null;
-    const series = trendSeries(aligned, role);
-    return series.length ? { series, dates: aligned.map(row => row.day) } : null;
-  };
-  const current = period(currentRows, range.start);
+  const current = chartPeriod(currentRows, range, role);
   const retry = overviewHref(range, locale);
   if (!current) return <DashboardCard title={t.trend.title} className={styles.trend}>
     <Retry t={t} href={retry}/>
   </DashboardCard>;
-  const finance = can(role, "analytics.view");
-  return <TrendPanel periodLabel={periodLabel(range, locale)} current={current} previous={range.compare ? period(previousRows, range.previousStart) : null}
-    labels={finance ? { revenue: t.trendRevenue, profit: t.profit, orders: t.orders } : { orders: t.orders }}
-    locale={locale} compare={range.compare} copy={t.trend} retry={retry} retryLabel={t.retry}
-    missing={finance ? t.noCost : t.error} costs={finance ? t.addCosts : undefined}/>;
+  return <TrendPanel periodLabel={periodLabel(range, locale)} {...{ current, today, locale, retry }}
+    previous={range.compare ? chartPeriod(previousRows, { ...range, start: range.previousStart }, role) : undefined}/>;
 }
 
 export async function OrderPipeline({ range, locale, summary }: Band & {
@@ -55,6 +49,8 @@ export async function OrderPipeline({ range, locale, summary }: Band & {
     new: "new", confirmed: "confirmed", preparing: "preparing", dispatched: "out_for_delivery",
     completed: "completed", failed: "delivery_failed", cancelled: "cancelled",
   };
+  const glyph = { new: "toConfirm", confirmed: "toPrepare", preparing: "preparing", dispatched: "outForDelivery",
+    completed: "completed", failed: "deliveryFailed", cancelled: "cancelled" } as const;
   const current = data?.current;
   const now = data?.now;
   const endCounts = { completed: current?.completed_orders, failed: current?.failed, cancelled: current?.cancelled };
@@ -76,27 +72,25 @@ export async function OrderPipeline({ range, locale, summary }: Band & {
       const scope = inRange ? `&by=${key}&from=${range.start}&to=${range.end}` : "";
       return <li key={key} data-stage={key}>
         <Link prefetch={false} href={`/admin/orders?stage=${stage[key]}${scope}`}>
-          <span>{t[key]}</span>
+          <span className={styles.stage}><AdminIcon name={glyph[key]} size={16}/>{t[key]}</span>
           <strong><Figure value={count}/></strong>
           {!inRange && <span className={styles.duration} title={seconds == null ? t.noTime : t.medianHint}>
             {formatStageTime(seconds, t)}
             {seconds == null && <span className="sr-only">{t.noTime}</span>}
           </span>}
-          <span className={styles.track} aria-hidden="true">
-            <span style={{ width: (sum ? 100 * count / sum : 0) + "%" }}/>
-          </span>
+          <span className={styles.meter}><PipelineMeter stage={key} count={count} total={sum} locale={locale}/></span>
         </Link>
       </li>;
     })}</ul>;
   }
 
-  return <DashboardCard title={t.title} period={periodLabel(range, locale)} className={styles.pipeline}>
+  return <DashboardCard title={t.title} period={copy.glance.pipeline} className={styles.pipeline}>
     <div className={styles.group}>
       <span>{t.active}</span>
       <span title={t.medianHint}>{t.median}<span className="sr-only"> · {t.medianHint}</span></span>
     </div>
     {rows(active)}
-    <div className={styles.group}>{t.outcomes}</div>
+    <div className={styles.group}>{t.outcomes}<span>{periodLabel(range, locale)}</span></div>
     {rows(outcomes)}
     {[...active, ...outcomes].every(key => counts[key] === 0) && <p className={styles.hint}>{t.quiet}</p>}
   </DashboardCard>;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { formatDelta, formatPercentValue, formatTsh } from "@/lib/admin/format";
+import { CURRENCY_LABEL, formatDelta, formatPercentValue, formatTsh } from "@/lib/admin/format";
 import { rate } from "@/lib/admin/journey";
 import { CountTo } from "../motion/CountTo";
 import { Reveal } from "../motion/Reveal";
@@ -9,6 +9,7 @@ import { useFirstRange } from "./DashboardMotion";
 import styles from "./overview.module.css";
 
 const formats = {
+  amount: (n: number) => formatTsh(n).slice(CURRENCY_LABEL.length).trim(),
   money: (n: number) => formatTsh(n),
   plain: String,
   margin: (n: number) => formatPercentValue(n / 1000),

@@ -35,7 +35,9 @@ function Drawing({ chart, width, ready }: { chart: DayChart; width: number; read
   const tween = ready && !reduced ? travel : { duration: 0 };
   const { slot, size, center, x } = barLayout(width, count, !!prior);
   const zero = scale.y(0, height);
-  const labels = tickIndices(count, Math.max(2, Math.floor(width / 65)));
+  // Thin labels without shifting a date away from its pair. Keep text inside the plot.
+  const inset = Math.min(Math.floor((count - 1) / 2), Math.max(0, Math.ceil(22 / slot - .5)));
+  const labels = tickIndices(count - 2 * inset, Math.max(2, Math.floor(width / 65))).map(i => i + inset);
   const highlight = column(center(index), Math.min(140, Math.max(2, slot - 2)), height + 8, -8);
 
   function bar(value: number | null, i: number, earlier: boolean) {
@@ -91,8 +93,8 @@ function Drawing({ chart, width, ready }: { chart: DayChart; width: number; read
       {prior?.values.map((v, i) => bar(v, i, true))}
     </AnimatePresence>
     <AnimatePresence initial={false}>
-      {labels.map(i => <motion.text key={now.dates[i]} initial={{ opacity: 0 }} exit={{ opacity: 0 }}
-        animate={{ opacity: 1, attrX: Math.max(20, Math.min(width - 20, center(i))) }}
+      {labels.map(i => <motion.text key={now.dates[i]} data-label-day={now.dates[i]} initial={{ opacity: 0 }} exit={{ opacity: 0 }}
+        animate={{ opacity: 1, attrX: center(i) }}
         transition={tween} y={height + 26} textAnchor="middle" className={i === index ? styles.emphasis : undefined}>
         {short(now.dates[i])}
       </motion.text>)}

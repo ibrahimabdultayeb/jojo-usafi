@@ -2,11 +2,12 @@ import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { Suspense, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import {
-  getDashboardBestSellers, getDashboardDeliveries, getDashboardPayments, getDashboardSales,
+  getDashboardBestSellers, type getDashboardDeliveries, getDashboardPayments, type getDashboardSales,
   getDashboardStock, getMissingCosts, getCatalogueImages, type DashboardSeller,
 } from "@/lib/admin/dashboard";
 import { completedHref, sellerForRole } from "@/lib/admin/dashboard-operations";
-import { overviewHref, type OverviewRange } from "@/lib/admin/dashboard-range";
+import { StockMeter } from "../charts/Meters";
+import { shopDate, overviewHref, type OverviewRange } from "@/lib/admin/dashboard-range";
 import { CountLabel, Figure } from "./Figures";
 import { can, type Role } from "@/lib/admin/permissions";
 import { getSyncOverview } from "@/lib/sheets/status";
@@ -23,25 +24,24 @@ type Context = {
 };
 type Sales = { sales: ReturnType<typeof getDashboardSales> };
 
-export function operationBands(role: Role, range: OverviewRange, locale: Locale, now: Date) {
+export function operationBands(role: Role, range: OverviewRange, locale: Locale, now: Date, queue: ReturnType<typeof getDashboardDeliveries>, sales: Sales["sales"]) {
   const copy = getDictionary(locale).adminOverview;
   const finance = can(role, "analytics.view");
   const retry = overviewHref(range, locale);
   const props = { role, range, locale, finance, copy, t: copy.operations, period: periodLabel(range, locale), retry };
-  const sales = getDashboardSales(range.query, role);
   const band = (key: string, node: ReactNode, rows = 5) =>
     <Suspense key={key} fallback={<QueueSkeleton rows={rows}/>}>{node}</Suspense>;
   return {
-    bestSellers: band("sellers", <BestSellers {...props} sales={sales}/>),
+    bestSellers: band("sellers", <BestSellers {...props} sales={sales} today={shopDate(now)}/>),
     stockWatch: band("stock", <StockWatch {...props} now={now}/>),
-    deliveries: band("deliveries", <Deliveries {...props}/>),
+    deliveries: band("deliveries", <Deliveries {...props} queue={queue}/>),
     zones: band("zones", <Zones {...props} sales={sales}/>, 4),
     payments: finance && band("payments", <Payments {...props}/>, 3),
     health: band("health", <Health {...props}/>, finance ? 4 : 2),
   };
 }
 
-async function BestSellers({ sales, range, locale, finance, copy, t, period, retry }: Context & Sales) {
+async function BestSellers({ sales, range, locale, finance, copy, t, period, retry, today }: Context & Sales & { today: string }) {
   const [units, revenue, profit, grouped] = await Promise.all([
     getDashboardBestSellers(range.query),
     finance ? getDashboardBestSellers(range.query, "revenue") : null,
@@ -51,9 +51,6 @@ async function BestSellers({ sales, range, locale, finance, copy, t, period, ret
   const safe = (rows: DashboardSeller[] | null) => rows?.map(row => sellerForRole(row, finance)) ?? null;
   const rankings = { units: safe(units), ...(finance ? { revenue: safe(revenue), profit: safe(profit) } : {}) };
   const skus = new Set(Object.values(rankings).flatMap(rows => rows?.map(row => row.sku) ?? []));
-  const format = new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB", {
-    day: "numeric", month: "short", timeZone: "UTC",
-  });
   const start = Date.parse(range.start);
   const days = grouped && skus.size ? Array.from({ length: range.days }, (_, i) =>
     new Date(start + i * 86400000).toISOString().slice(0, 10)) : [];
@@ -62,11 +59,11 @@ async function BestSellers({ sales, range, locale, finance, copy, t, period, ret
     return [sku, series && days.map(day => series.get(day) ?? 0)];
   }));
   return <SellerList {...{ range, period, rankings, trends, retry }} t={copy.sellers}
-    dates={days.map(day => format.format(new Date(day)))} error={copy.error} retryLabel={copy.retry}
+    dates={days} today={today} locale={locale} error={copy.error} retryLabel={copy.retry}
     money={finance ? { revenue: t.revenue, profit: t.profit, missing: copy.noCost, covered: copy.trend.covered } : undefined}/>;
 }
 
-async function StockWatch({ now, role, copy, t, retry }: Context & { now: Date }) {
+async function StockWatch({ now, role, copy, t, retry, locale }: Context & { now: Date }) {
   const rows = await getDashboardStock(now);
   const manage = can(role, "products.editStock");
   return <DashboardCard title={t.watch} period={t.velocity} className={styles.panel}
@@ -77,18 +74,21 @@ async function StockWatch({ now, role, copy, t, retry }: Context & { now: Date }
         <QueueRows className={styles.list}>
           {rows.map(row => {
             const href = "/admin/products/" + encodeURIComponent(row.sku);
-            const stock = <span className={styles.balance} data-out={row.available <= 0}>
-              <strong>{row.available <= 0 ? t.out : <CountLabel template={t.days} values={{ count: row.days_of_cover! }}/>}</strong>
-              <small><CountLabel template={t.available} values={{ count: row.available }}/></small>
-            </span>;
-            return <li key={row.product_id + row.sku} className={styles.stock}>
+            const stock = <>
               <span className={styles.identity}><strong>{row.name}</strong><small>{row.sku}</small></span>
+              <span className={styles.balance} data-out={row.available <= 0}>
+                <AdminIcon name={row.available <= 0 ? "outOfStock" : "lowStock"} size={16}/>
+                <CountLabel template={t.available} values={{ count: row.available }}/>
+              </span>
+              <span className={styles.stockMeter}><StockMeter stock={row} locale={locale}/></span>
+            </>;
+            return <li key={row.sku} className={styles.stock}>
               {manage ? <>
-                <Link prefetch={false} href={href}>{stock}</Link>
+                <Link prefetch={false} className={styles.stockInfo} href={href}>{stock}</Link>
                 <Link prefetch={false} href={href + "?receive=1#receive-stock"} className={styles.receive}>
                   {t.receive}<span className="sr-only"> · {row.name}</span>
                 </Link>
-              </> : stock}
+              </> : <div className={styles.stockInfo}>{stock}</div>}
             </li>;
           })}
         </QueueRows>
@@ -96,8 +96,8 @@ async function StockWatch({ now, role, copy, t, retry }: Context & { now: Date }
   </DashboardCard>;
 }
 
-async function Deliveries({ role, finance, copy, t, retry }: Context) {
-  const rows = await getDashboardDeliveries(role);
+async function Deliveries({ queue, finance, role, copy, t, retry }: Context & { queue: ReturnType<typeof getDashboardDeliveries> }) {
+  const rows = (await queue)?.rows;
   const columns = [t.time, t.order, t.customer, t.zone, t.items, ...(finance ? [t.collect] : []), t.stage];
   return <DashboardCard title={t.delivery} period={t.queue} className={styles.panel}
     action={<Link href="/admin/orders" prefetch={false}>{copy.allOrders} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></Link>}>
@@ -110,7 +110,9 @@ async function Deliveries({ role, finance, copy, t, retry }: Context) {
             return <tr key={row.id}>
               <td data-label={t.time}>{row.time ? <time dateTime={row.time}>{row.time}</time> : t.noTime}</td>
               <th scope="row"><Link href={href} prefetch={false}>{row.number} <AdminIcon name="chevronRight" size={16} className="inline-block align-text-bottom" /></Link></th>
-              <td data-label={t.customer}>{row.customer}</td>
+              <td data-label={t.customer}>{row.customerId && can(role, "customers.view")
+                ? <Link href={"/admin/customers/" + row.customerId} prefetch={false}>{row.customer}</Link>
+                : row.customer}</td>
               <td data-label={t.zone}>{row.zone}</td>
               <td data-label={t.items}><Figure kind="plain" value={row.items}/></td>
               {finance && <td data-label={t.collect}>{row.due == null ? copy.error : <Figure kind="money" value={row.due}/>}</td>}

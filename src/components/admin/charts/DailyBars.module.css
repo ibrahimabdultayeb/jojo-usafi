@@ -55,3 +55,12 @@
   .readout { display: flex; flex-direction: column; }
   .readout > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; }
 }
+
+.daily > span:not(:global(.kit-sr)) { display: grid; }
+.tools button { display: inline-grid; place-items: center; }
+.readout a:hover { color: var(--accent); }
+.details summary { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; list-style: none; }
+.details[open] summary svg { transform: rotate(90deg); }
+.readout dd { min-height: 44px; align-items: center; }
+.change { display: inline-flex; align-items: baseline; gap: 2px 6px; flex-wrap: wrap; }
+.readout a { min-height: 44px; display: inline-flex; align-items: center; }
