@@ -380,3 +380,75 @@ Points for the reviewer:
 - **Next useful steps:** native review of the Kiswahili above; the Lead applies the migration through
   the normal process. Once real zones are switched on, the "Show all zones" list will get its first
   real use.
+
+## After merging Goals
+
+S12 was reconciled with main, which now has Backend's S9 Goals (live) and a polish pass that stops a
+badge's words being repeated in the explanation under it.
+
+**What the merge changed:**
+
+1. **`page.tsx` (the only conflict): both kept.** S9's Goals section and its own data loading stay as
+   main has them. My delivery read and Service section stay too. The order follows the plan's
+   wireframe W1 and is recorded from the rendered page in every shot below: **Goals › Weeks ›
+   Weekly scorecard › What changed › Records and streaks › Deliveries by zone and reason** (Kiswahili:
+   Malengo › Wiki › Kadi ya matokeo ya wiki › Nini kimebadilika › Rekodi na mifululizo › Usafirishaji
+   kwa eneo na aina ya tatizo).
+2. **Main's badge style applied to Service.** Main removed "Not trading yet." from the start of the
+   matching explanations, because the badge already says it. Service showed that explanation on its
+   own, so with main's wording it would have lost the state. It now shows the **"Not trading yet"
+   badge with the explanation under it**, like the scorecard. While checking, I fixed a latent bug:
+   a zone's verdict badge was always told the week was "covered", so on a week still in progress it
+   would have shown the wrong label instead of "Partial week". No other Service badge repeats its
+   words underneath. For example, "Too early to tell" is followed by "Only 20 deliveries. Each week
+   needs at least 30 to judge it."
+3. **A migration number clash, found after the merge.** S15's `20261222110000_web_funnel_split.sql`
+   (already on main) has the same version number as my original `20261222110000_delivery_performance.sql`.
+   Supabase tracks migrations by that number, so on any database where one has run, the other would be
+   silently skipped. On the shared local database the funnel split was in fact pending behind mine.
+   Mine was never on main, so it moved to the next free number, **`20261222140000`**. The rollback
+   script and the contract test follow it. No other migration was changed.
+
+**Shared local database:**
+
+- I undid S12 under its old number, but only after checking that history entry was S12's. Then
+  `supabase migration up` applied S15's funnel split, **S9's `20261222130000_progress_goals`** and S12
+  in order. All three are applied and in step.
+- I wrote **no goals** there: S9's goals table is append-only, so a test goal could never be removed.
+- One relabel window for the shots (29 s). The demo fingerprint is still
+  `f834d163468f5adf5b7371dc9d11abe1` (262 demo orders), and both Progress settings are empty.
+
+**Gates on the merged code:**
+
+| Gate | Result |
+|---|---|
+| `npm run typecheck` | Pass |
+| `npm run i18n:check` | Pass: 2,389 keys (now including S9's), EN and SW in sync |
+| `npm test` | Pass: **1,545** tests in 148 files |
+| ESLint on the changed files | 0 problems |
+| `npm run build` (against the local stack) | Pass |
+| Local database suite (fresh disposable project, all **42** migrations from scratch in the new order) | Pass: **395 passed, 4 skipped**: S12's 6, S15's 7 and S9's 4 included |
+| Rollback under the new number | Rehearsed again: fingerprint `2dd3631d…` before, function gone after rollback, `20261222140000` re-applied, **same** fingerprint |
+
+**Screenshots, Owner, Goals and Service together** (each also switched to "By reason" for the
+no-jump check):
+
+| Data | 390 | 1440 | 2560 | "By reason" |
+|---|---|---|---|---|
+| Shared stack, relabelled demo (Goals' honest empty state, Service counts only), EN | [390](s12goals-owner-en-390.jpg) | [1440](s12goals-owner-en-1440.jpg) | [2560](s12goals-owner-en-2560.jpg) | [390](s12goals-owner-en-390-reasons.jpg) · [1440](s12goals-owner-en-1440-reasons.jpg) |
+| same, SW | [390](s12goals-owner-sw-390.jpg) | [1440](s12goals-owner-sw-1440.jpg) | [2560](s12goals-owner-sw-2560.jpg) | [390](s12goals-owner-sw-390-reasons.jpg) · [1440](s12goals-owner-sw-1440-reasons.jpg) |
+| Disposable stack (S9's test goals with bars; a 95% zone), EN | [390](s12goalsfixture-owner-en-390.jpg) | [1440](s12goalsfixture-owner-en-1440.jpg) | [2560](s12goalsfixture-owner-en-2560.jpg) | [390](s12goalsfixture-owner-en-390-reasons.jpg) · [1440](s12goalsfixture-owner-en-1440-reasons.jpg) |
+| same, SW | [390](s12goalsfixture-owner-sw-390.jpg) | [1440](s12goalsfixture-owner-sw-1440.jpg) | [2560](s12goalsfixture-owner-sw-2560.jpg) | [390](s12goalsfixture-owner-sw-390-reasons.jpg) · [1440](s12goalsfixture-owner-sw-1440-reasons.jpg) |
+
+Checks on all **20** shots ([s12goals-results.json](s12goals-results.json),
+[s12goalsfixture-results.json](s12goalsfixture-results.json)):
+
+| Check | Result |
+|---|---|
+| Alignment and overlap (icons on their first line ±1.5 px; no two pieces of a row overlapping) | **0 issues** |
+| Service and Records columns line up down their tables (±0.5 px) | **0 issues** |
+| No jump: Service height before and after switching to "By reason" | **0 px** in all 8 |
+| Verdict-badge overlaps, sideways overflow, browser errors | 0 · 0 · 0 |
+| Section order, as rendered | Goals first, Service last, in every shot |
+
+The disposable stack was removed afterwards (0 containers, 0 volumes); the app servers are stopped.

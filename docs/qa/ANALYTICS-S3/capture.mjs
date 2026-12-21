@@ -98,6 +98,8 @@ async function shot({ who, lang, width, week = "", open = [], all = false, name,
     const doc = document.documentElement;
     return {
       title: document.querySelector("h1")?.textContent,
+      // The page's section headings, top to bottom (the section order after merging S9 Goals).
+      sections: [...document.querySelectorAll("main h2")].map(h => h.textContent.trim()),
       week: document.querySelector("nav[aria-label] p")?.textContent,
       measures: text("summary > span:nth-child(2)"),
       verdicts: text("summary > span:first-child"),
