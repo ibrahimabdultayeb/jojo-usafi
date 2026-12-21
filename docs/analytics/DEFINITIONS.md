@@ -108,7 +108,11 @@ The 3-hour test-window limit applies to days as well as weeks.
 
 **Wording.** Reasons and notes are whole-sentence templates in `adminProgress` in both dictionaries, with singular and plural forms where the noun needs them (`tooFewOrdersOne` / `tooFewOrdersMany`). Values arrive raw: the screen formats numbers in the metric's unit (rates as 0–1 fractions), dates, durations in minutes, and translates the holiday name.
 
-**Kiswahili: pending native review.** All `adminProgress` Kiswahili (verdicts, states, reasons, notes, holiday names) is a proposal from the analytics plan's Part 8 glossary. It must be reviewed by the native reviewer (the same reviewer as CONTENT-08) before the Progress page ships.
+When a period is too small to judge, the reason quotes that period's own count if it is the short one, otherwise the comparison's.
+
+**Kiswahili: pending native review.** All `adminProgress` Kiswahili (verdicts, states, reasons, notes, holiday names, and the Progress page's labels, groups and measure names) is a proposal from the analytics plan's Part 8 glossary. It must be reviewed by the native reviewer (the same reviewer as CONTENT-08) before the Progress page ships.
+
+**The Progress page (slice S3).** `/admin/more/analytics/progress` shows one week at a time, by default the last finished week, against the week before and the typical week. Until Monday 11 January 2027 (the plan's first verdict day) every Better, Same or Worse is shown as "Too early to tell", with the reason that verdicts start that day. A website week recorded before clean counting is shown greyed as "before clean counting", with no number. A week before tracking began is hatched as "not tracked". Neither is ever zero. Money rows (product sales, revenue, average order, gross profit) appear only for the Owner and Manager: the database omits them for order staff, and the page also drops them for any role without money access.
 
 ## Progress data
 
