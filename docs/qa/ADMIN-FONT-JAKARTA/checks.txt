@@ -1,0 +1,121 @@
+Admin typography checks
+Application a151b875cace037cd784f2a546ba1d9f69c3027d
+Base f339305f5008d72aed3f7ef0dde2d47ca147b021
+Next and Supabase ran on loopback addresses.
+
+npm run test
+ Test Files  148 passed (148)
+      Tests  1543 passed (1543)
+   Duration  5.67s (import 51%, transform 31%, tests 15%, worker 3%)
+Exit 0
+
+npm run typecheck
+> tsc --noEmit
+Exit 0
+
+npm run i18n:check
+i18n check passed — 2379 keys (dictionaries 2330, showroom 42, badges 2, categories 5), en + sw in sync.
+Exit 0
+
+npm run lint
+docs\qa\ADM-MOTION-R0\capture.mjs
+  183:11  warning  'save' is assigned a value but never used  @typescript-eslint/no-unused-vars
+docs\qa\ADM-WEBSITE\capture.mjs
+  176:7  warning  'refused' is assigned a value but never used  @typescript-eslint/no-unused-vars
+docs\qa\MOB-HOME-B\desktop.mjs
+  6:34  warning  'readFileSync' is defined but never used  @typescript-eslint/no-unused-vars
+docs\qa\MOB-UX-R1-HOME-B\reconcile.mjs
+  73:11  warning  'rail' is assigned a value but never used  @typescript-eslint/no-unused-vars
+docs\qa\MOB-UX-R1-HOME-B\shots.mjs
+  41:11  warning  'r' is assigned a value but never used  @typescript-eslint/no-unused-vars
+docs\qa\MOB-UX-R2-LAPTOP\parity.mjs
+  160:43  warning  'motion' is defined but never used  @typescript-eslint/no-unused-vars
+docs\qa\SF-HOME-A\capture.mjs
+  126:45  warning  'sr' is assigned a value but never used   @typescript-eslint/no-unused-vars
+  187:9   warning  'nav' is assigned a value but never used  @typescript-eslint/no-unused-vars
+docs\qa\SF-HOME-A\ordering.mjs
+  32:11  warning  'geo' is assigned a value but never used  @typescript-eslint/no-unused-vars
+src\components\admin\orders\QuickAdvance.tsx
+  21:3  warning  React Hook useLayoutEffect received a function whose dependencies are unknown. Pass an inline function instead  react-hooks/exhaustive-deps
+src\components\product\PdpAddBar.tsx
+  24:54  warning  'quantity' is defined but never used  @typescript-eslint/no-unused-vars
+src\components\product\PhotoZoom.tsx
+  51:15  warning  The ref value 'trigger.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'trigger.current' to a variable inside the effect, and use that variable in the cleanup function  react-hooks/exhaustive-deps
+✖ 12 problems (0 errors, 12 warnings)
+Exit 0
+
+npm run build
+   ▲ Next.js 15.5.25
+ ✓ Compiled successfully in 15.4s
+ ✓ Generating static pages (227/227)
+Exit 0
+
+Application files changed (68)
+src/app/(admin)/admin/admin.css
+src/app/(admin)/admin/auth.css
+src/app/(admin)/admin/customers/[id]/page.tsx
+src/app/(admin)/admin/customers/page.tsx
+src/app/(admin)/admin/fonts/OFL.txt
+src/app/(admin)/admin/fonts/initial.json
+src/app/(admin)/admin/fonts/plus-jakarta-sans-latin-wght-normal.woff2
+src/app/(admin)/admin/layout.tsx
+src/app/(admin)/admin/more/MoreTiles.tsx
+src/app/(admin)/admin/more/activity/page.tsx
+src/app/(admin)/admin/more/analytics/page.tsx
+src/app/(admin)/admin/more/page.tsx
+src/app/(admin)/admin/setup/ClaimOwnerForm.tsx
+src/app/(admin)/admin/setup/page.tsx
+src/app/(admin)/admin/sign-in/page.tsx
+src/components/admin/AdminShell.tsx
+src/components/admin/BranchedMenu.tsx
+src/components/admin/ComingSoon.tsx
+src/components/admin/DemoChip.tsx
+src/components/admin/SidebarTooltip.tsx
+src/components/admin/charts/BarPlot.tsx
+src/components/admin/charts/DailyBars.module.css
+src/components/admin/charts/KpiMiniLine.module.css
+src/components/admin/charts/TrimRange.module.css
+src/components/admin/charts/TrimRange.tsx
+src/components/admin/kit/PageHeader.module.css
+src/components/admin/kit/Segment.module.css
+src/components/admin/kit/Segment.tsx
+src/components/admin/kit/feedback-buttons.css
+src/components/admin/kit/forms.module.css
+src/components/admin/kit/kit.css
+src/components/admin/kit/showcase/ChartsShowcase.module.css
+src/components/admin/kit/showcase/feedback-showcase.css
+src/components/admin/kit/showcase/kit-showcase.css
+src/components/admin/kit/swipe-toast.css
+src/components/admin/motion/GlideIndicator.tsx
+src/components/admin/orders/AmendSheet.tsx
+src/components/admin/orders/OrderDetail.module.css
+src/components/admin/orders/OrderIssues.tsx
+src/components/admin/orders/OrdersBrowser.module.css
+src/components/admin/overview/alerts.module.css
+src/components/admin/overview/briefing.module.css
+src/components/admin/overview/glance.module.css
+src/components/admin/overview/insights.module.css
+src/components/admin/overview/journey.module.css
+src/components/admin/overview/operations.module.css
+src/components/admin/overview/overview.module.css
+src/components/admin/overview/weekly.module.css
+src/components/admin/products/CostEditor.tsx
+src/components/admin/products/CostUpload.tsx
+src/components/admin/products/ProductsList.module.css
+src/components/admin/products/productEditor.module.css
+src/components/admin/progress/goals/goals.module.css
+src/components/admin/progress/progress.module.css
+src/components/admin/regular-customers/rhythm.module.css
+src/components/admin/reorder/reorder.module.css
+src/components/admin/settings/DeviceCounting.module.css
+src/components/admin/settings/LogoUploader.tsx
+src/components/admin/settings/StoreSettings.module.css
+src/components/admin/staff/StaffManager.tsx
+src/components/admin/sync/SyncManager.tsx
+src/components/admin/sync/breakdown.module.css
+src/components/admin/toolbar/AdminToolbar.module.css
+src/components/admin/ui.tsx
+src/components/admin/website/WebsiteSettings.tsx
+src/components/admin/zones/ZonesManager.tsx
+src/components/ui/GlideSelect.tsx
+src/components/ui/afterFontsReady.ts

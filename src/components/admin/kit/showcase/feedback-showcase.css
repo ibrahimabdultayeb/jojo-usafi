@@ -11,7 +11,7 @@
   background: var(--admin-surface);
   padding: 18px;
 }
-.admin-feedback-demo :is(h2, h3) { font-weight: 700; line-height: 1.3; }
+.admin-feedback-demo :is(h2, h3) { font-weight: 600; line-height: 1.3; }
 .admin-feedback-demo h2 { font-size: 21px; }
 .admin-feedback-demo h3 { font-size: 16px; }
 .admin-feedback-demo p { margin-top: 6px; color: var(--admin-secondary); }
@@ -30,7 +30,7 @@
   border-radius: var(--admin-control-radius);
   color: var(--admin-blue);
   background: var(--admin-raised);
-  font-weight: 600;
+  font-weight: 500;
 }
 .admin-demo-trigger:hover { background: var(--admin-hover); }
 .admin-demo-trigger:focus-visible { outline: 2px solid var(--admin-blue); outline-offset: 3px; }

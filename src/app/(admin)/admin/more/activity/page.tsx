@@ -30,7 +30,7 @@ export default async function ActivityPage(){
              <dl className="my-2 space-y-2">
                {e.changes.map(change => (
                  <div key={change.label}>
-                   <dt className="font-semibold">{change.label}</dt>
+                   <dt className="font-medium">{change.label}</dt>
                    <dd>{change.from} → {change.to}</dd>
                  </div>
                ))}

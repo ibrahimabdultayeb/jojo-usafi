@@ -8,7 +8,7 @@
   color: var(--admin-ink);
   line-height: 1.4;
 }
-.page h2 { font: 700 17px/1.3 var(--font-display), sans-serif; }
+.page h2 { font-size: 17px; line-height: 1.3; font-weight: 600; }
 .page small { display: block; margin-top: 3px; color: var(--admin-muted); font-size: 12px; }
 .settings {
   padding: 14px 18px;
@@ -19,14 +19,14 @@
 }
 .summary, .tools, .slow, .form, .note { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 24px; }
 .summary span, .form > span, .search, .cell b, .receive { display: inline-flex; align-items: center; gap: 8px; }
-.summary span { font-weight: 650; }
+.summary span { font-weight: 500; }
 .summary button { margin-left: auto; }
 .edit { container-type: inline-size; color: var(--admin-ink); font-size: 14px; }
-.edit h2 { font-weight: 700; margin: 20px 0 4px; }
+.edit h2 { font-weight: 600; margin: 20px 0 4px; }
 .edit p { color: var(--admin-secondary); margin-bottom: 10px; }
 .form { align-items: end; gap: 12px; }
 .form + .form { margin-top: 12px; }
-.form label { display: grid; gap: 6px; font-weight: 600; width: min(230px, 100%); }
+.form label { display: grid; gap: 6px; font-weight: 500; width: min(230px, 100%); }
 .form input, .search {
   min-width: 0;
   height: 44px;
@@ -35,7 +35,7 @@
   border-radius: var(--admin-control-radius);
   padding: 0 12px;
 }
-.form > span { min-height: 44px; color: var(--admin-good); font-weight: 600; }
+.form > span { min-height: 44px; color: var(--admin-good); font-weight: 500; }
 .form > span[data-error=true], .cell[data-out=true] b { color: var(--admin-bad); }
 .tools { padding: 18px 20px 10px; justify-content: space-between; }
 .search { width: min(100%, 310px); color: var(--admin-muted); }
@@ -43,7 +43,7 @@
 .search input:focus-visible { outline: none; }
 .search:focus-within { outline: 2px solid var(--admin-focus); }
 .note { padding: 0 20px 14px; font-size: 13px; color: var(--admin-secondary); gap: 4px 18px; }
-.note summary { color: var(--admin-blue); font-weight: 650; cursor: pointer; padding-block: 10px; }
+.note summary { color: var(--admin-blue); font-weight: 500; cursor: pointer; padding-block: 10px; }
 .note details p { max-width: 78ch; line-height: 1.6; }
 .head, .line {
   display: grid;
@@ -58,7 +58,7 @@
   grid-template-columns: minmax(0, 2.2fr) .65fr .8fr 1.25fr 1.2fr .75fr 140px;
 }
 .head { background: var(--admin-raised); padding-block: 13px; }
-.head, .cell > span { font-size: 12px; font-weight: 700; color: var(--admin-secondary); }
+.head, .cell > span { font-size: 12px; font-weight: 500; color: var(--admin-secondary); }
 .head > :first-child, .identity { text-align: left; }
 .line > *, .slow > * { min-width: 0; overflow-wrap: anywhere; }
 .cell { display: grid; justify-items: center; align-content: center; gap: 4px; }
@@ -69,7 +69,7 @@
 .urgent, .amount { padding: 4px 9px; border-radius: 8px; }
 .urgent { background: var(--admin-warn-bg); color: var(--admin-warn); }
 .amount { color: var(--admin-selected-strong); background: var(--admin-selected); font-size: 16px; }
-.receive { min-height: 44px; padding: 4px; gap: 5px; justify-content: center; color: var(--admin-blue); font-weight: 700; border-radius: 8px; }
+.receive { min-height: 44px; padding: 4px; gap: 5px; justify-content: center; color: var(--admin-blue); font-weight: 500; border-radius: 8px; }
 .receive:hover { background: var(--admin-selected); }
 .more, .slow { padding: 16px 20px; border-top: 1px solid var(--admin-line); }
 .more { text-align: center; }

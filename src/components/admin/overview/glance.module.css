@@ -26,12 +26,14 @@
 .foot p + p { margin-top: 3px; }
 .foot, .info p { color: var(--admin-muted); font-size: 13px; }
 .amount,.info strong {
-  font: 700 clamp(22px,2.45cqi,32px)/1.18 var(--font-display),sans-serif;
-  letter-spacing: -.035em; display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap;
+  font-size: clamp(22px,2.45cqi,32px);
+  line-height: 1.18;
+  font-weight: 600;
+  letter-spacing: -0.01em; display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap;
 }
 .amount { align-content: center; min-height: 44px; }
-.amount small,.info small { color: var(--admin-muted); font: 650 13px/1 var(--font-inter),sans-serif; letter-spacing: 0; }
-.absent { color: var(--admin-secondary); font: 650 14px/1.4 var(--font-inter),sans-serif; letter-spacing: normal; }
+.amount small,.info small { color: var(--admin-muted); font-size: 13px; line-height: 1; font-weight: 500; letter-spacing: 0; }
+.absent { color: var(--admin-secondary); font-size: 14px; line-height: 1.4; font-weight: 500; letter-spacing: normal; }
 .stat a:hover,.info a:hover { color: var(--admin-blue); }
 .info { grid-template-columns: repeat(4,minmax(0,1fr)); margin-top: var(--admin-gap); }
 .info > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; padding: clamp(14px,1.4cqi,20px); min-width: 0; }

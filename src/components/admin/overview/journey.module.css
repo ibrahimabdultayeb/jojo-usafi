@@ -7,9 +7,9 @@
 .tile {position:relative;overflow:hidden;color:var(--admin-secondary);font-size:13px}
 .tile small,.meta,.panel p,.panel small,.form label {font-size:13px;color:var(--admin-muted)}
 .tile small {margin-top:auto}
-.value {display:block;color:var(--admin-ink);font:700 clamp(21px,2.15cqi,32px)/1.2 var(--font-display),sans-serif;letter-spacing:-.035em;margin-block:6px}
+.value {display:block;color:var(--admin-ink);font-size:clamp(21px,2.15cqi,32px);line-height:1.2;font-weight:600;letter-spacing:-0.01em;margin-block:6px}
 .tile:last-child .value,.funnel b {color:var(--admin-blue)}
-.untracked {color:var(--admin-muted);font-weight:600}
+.untracked {color:var(--admin-muted);font-weight:500}
 .meta {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;padding-top:12px}
 .meta details[open] {width:100%}
 .meta summary,.form a,.panel a:hover,.tile a:hover {cursor:pointer;color:var(--admin-blue);text-decoration:underline;text-underline-offset:3px}
@@ -25,10 +25,10 @@
 .form {align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .form select,.share select,.actions > button {display:block;width:100%;min-height:44px;margin-top:5px;padding:8px 12px;border:1px solid var(--admin-line);border-radius:var(--admin-control-radius);color:var(--admin-ink);background:var(--admin-surface);font-size:14px}
 .actions {display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;min-width:0}
-.actions > button {width:auto;margin-top:0;padding-inline:22px;background:var(--admin-action);color:var(--admin-on-action);font-weight:700;cursor:pointer}
+.actions > button {width:auto;margin-top:0;padding-inline:22px;background:var(--admin-action);color:var(--admin-on-action);font-weight:500;cursor:pointer}
 .form a {line-height:44px}
 .panel, .coverage {min-width:0;scroll-margin:90px}
-.panel h2 {font-size:17px;font-weight:700;letter-spacing:-.02em}
+.panel h2 {font-size:17px;font-weight:600;letter-spacing:-0.01em}
 .panel h3 {margin:5px 0 10px;font-size:13px;color:var(--admin-secondary)}
 .panel ol {max-height:370px;overflow:auto;padding:4px;scroll-padding:10px}
 .row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 2px;color:var(--admin-secondary)}
@@ -38,7 +38,7 @@
 .panel:nth-child(even) .row i::before {background:var(--admin-secondary)}
 .funnel,.buyers {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .funnel > div,.buyers > div {padding:14px;border:1px solid var(--admin-line);border-radius:12px;background:var(--admin-surface)}
-.funnel b,.buyers b {display:block;font-size:24px}
+.funnel b,.buyers b { letter-spacing: -0.01em;display:block;font-size:24px}
 .rankings {grid-template-columns:repeat(3,minmax(0,1fr))}
 .rankings > div {min-width:0}
 .rankings .row {font-size:13px}
@@ -85,10 +85,10 @@
 /* At most 12 links and one untagged row: show them all rather than scroll inside the panel. */
 .panel ol.campaigns { max-height: none; overflow: visible; }
 .campaigns .detail { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: 13px; line-height: 1.45; color: var(--admin-muted); }
-.campaigns .rate { color: var(--admin-ink); font-weight: 700; }
+.campaigns .rate { color: var(--admin-ink); font-weight: 600; }
 /* Always its own line, so every too-early row lines up the same way. */
 .early { display: flex; flex-wrap: wrap; flex-basis: 100%; align-items: center; gap: 2px 8px; min-width: 0; }
-.early > span:first-child { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--admin-secondary); }
+.early > span:first-child { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--admin-secondary); }
 /* The plan's "Too early to tell" mark: a grey outline circle. */
 .early > span:first-child::before { content: ""; flex: none; width: 10px; height: 10px; border: 1.5px solid currentColor; border-radius: 50%; }
 .early > span:last-child { text-wrap: pretty; }
@@ -109,20 +109,20 @@
   }
   .share .link { min-height: calc(4lh + 24px); }
 }
-.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 13px; font-weight: 600; color: var(--admin-secondary); }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 13px; font-weight: 500; color: var(--admin-secondary); }
 .field .select { margin-top: 0; }
 /* Two equal halves, like Store Settings → This Device. */
 .choice { max-width: 360px; }
 .choice :global(.rubber-segment), .choice :global(.rubber-segment__thumb) { grid-auto-columns: 1fr; }
 .choice > div, .choice :global(.rubber-segment) { min-width: 100%; }
 @container overview (max-width: 740px) { .choice { max-width: none; } }
-.link { display: block; min-height: 44px; padding: 11px 12px; border: 1px solid var(--admin-line); border-radius: var(--admin-control-radius); background: var(--admin-raised); color: var(--admin-ink); font: 500 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all; cursor: text; }
+.link { display: block; min-height: 44px; padding: 11px 12px; border: 1px solid var(--admin-line); border-radius: var(--admin-control-radius); background: var(--admin-raised); color: var(--admin-ink); font-size: 13px; line-height: 1.45; font-weight: 500; overflow-wrap: anywhere; user-select: all; cursor: text; }
 .link:focus-visible { outline: 2px solid var(--admin-blue); outline-offset: 2px; }
 .copy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .copyLabel { display: grid; }
 .copyLabel > span { grid-area: 1 / 1; }
 .copyLabel [aria-hidden=true] { visibility: hidden; }
-.copy p { margin: 0; font-size: 13px; font-weight: 600; color: var(--admin-bad); }
+.copy p { margin: 0; font-size: 13px; font-weight: 400; color: var(--admin-bad); }
 .form[aria-busy=true] .actions > button { opacity: .65; cursor: progress; }
 
 /* S16: the Products panel's two views and Opportunities. No font-family and no weight above
@@ -141,13 +141,13 @@
 /* One grid for the header and every row: the product takes the room, then five compact
    figure columns (wide enough for the longest Kiswahili label). */
 .oppHead, .opps > li { display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, minmax(72px, 112px)); gap: 12px; }
-.oppHead { align-items: end; padding: 0 13px; font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--admin-secondary); }
+.oppHead { align-items: end; padding: 0 13px; font-size: 12px; font-weight: 500; line-height: 1.35; color: var(--admin-secondary); }
 .oppHead > span:not(:first-child) { text-align: right; }
 .panel ol.opps { display: flex; flex-direction: column; gap: 8px; max-height: none; overflow: visible; margin: 0; padding: 0; }
 .opps > li { align-items: start; padding: 12px; border: 1px solid var(--admin-line); border-radius: 12px; background: var(--admin-surface); }
 .oppName { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
 /* The name's line is as tall as a figure's, so names and numbers share a centre line. */
-.oppName > a, .oppName > span:first-child { color: var(--admin-ink); font-size: 15px; font-weight: 600; line-height: 22px; overflow-wrap: anywhere; }
+.oppName > a, .oppName > span:first-child { color: var(--admin-ink); font-size: 15px; font-weight: 500; line-height: 22px; overflow-wrap: anywhere; }
 .oppName > a { text-decoration: underline; text-decoration-color: var(--admin-line); text-underline-offset: 3px; }
 .oppName > a:hover { color: var(--admin-blue); text-decoration-color: currentColor; }
 .flags { display: flex; flex-wrap: wrap; gap: 6px; max-width: 100%; }
@@ -157,7 +157,7 @@
 /* The figure's name stays for screen readers; on a wide screen the header row shows it. */
 .figureName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .how { font-size: 13px; line-height: 1.5; color: var(--admin-muted); }
-.how summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--admin-blue); font-weight: 600; cursor: pointer; }
+.how summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--admin-blue); font-weight: 500; cursor: pointer; }
 .how ul { display: flex; flex-direction: column; gap: 6px; max-width: 92ch; margin: 0; padding-left: 18px; list-style: disc; }
 @container overview (max-width: 740px) {
   .oppHead { display: none; }
@@ -166,20 +166,20 @@
   .oppName { grid-column: 1 / -1; }
   .oppFigure { align-items: flex-start; }
   .figureName { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
-    font-size: 12px; line-height: 1.35; font-weight: 600; color: var(--admin-secondary); }
+    font-size: 12px; line-height: 1.35; font-weight: 500; color: var(--admin-secondary); }
 }
 
 /* S15: buying steps split by one dimension, where visitors leave, abandoned checkouts. */
 .splitBar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px;
   margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--admin-line); }
 /* As tall as the dropdown beside it, so the heading's words sit level with its value. */
-.panel .splitBar h3 { margin: 0; font-size: 15px; font-weight: 700; line-height: 44px; color: var(--admin-ink); text-wrap: balance; }
+.panel .splitBar h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 44px; color: var(--admin-ink); text-wrap: balance; }
 .splitBy { display: flex; flex-direction: column; flex: 0 1 260px; min-width: min(100%, 220px); font-size: 13px; color: var(--admin-muted); }
 .splitBy[aria-busy=true] .select { opacity: .65; cursor: progress; }
 .splitBy select { display: block; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--admin-line); border-radius: var(--admin-control-radius); color: var(--admin-ink); background: var(--admin-surface); font-size: 14px; }
 /* One grid for the header and every row: the group, then the four steps. */
 .splitHead, .split > li { display: grid; grid-template-columns: minmax(150px, 1.35fr) repeat(4, minmax(0, 1fr)); gap: 12px; align-items: center; }
-.splitHead { padding: 4px 13px 0; font-size: 12px; font-weight: 700; color: var(--admin-secondary); }
+.splitHead { padding: 4px 13px 0; font-size: 12px; font-weight: 500; color: var(--admin-secondary); }
 .panel ol.split { display: flex; flex-direction: column; gap: 8px; max-height: none; overflow: visible; margin: 0; padding: 0; }
 .split > li { padding: 12px; border: 1px solid var(--admin-line); border-radius: 12px; background: var(--admin-surface); }
 .split > li[data-other] { border-style: dashed; background: transparent; }
@@ -191,10 +191,10 @@
 .stepName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .stepValue { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; min-width: 0; }
 .stepValue b { color: var(--admin-ink); font-size: 18px; line-height: 1.3; font-variant-numeric: tabular-nums; }
-.pct { display: inline-flex; align-items: center; font-size: 13px; line-height: 1.3; font-weight: 700; color: var(--admin-secondary); font-variant-numeric: tabular-nums; }
+.pct { display: inline-flex; align-items: center; font-size: 13px; line-height: 1.3; font-weight: 600; color: var(--admin-secondary); font-variant-numeric: tabular-nums; }
 /* The plan's "Too early to tell" mark: a grey outline circle, as in S14. */
 .mark { display: inline-block; flex: none; width: 10px; height: 10px; border: 1.5px solid var(--admin-secondary); border-radius: 50%; }
-.weak { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 1.35; font-weight: 700; color: var(--admin-warn); }
+.weak { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 1.35; font-weight: 500; color: var(--admin-warn); }
 .weak::before { content: "▼"; font-size: 9px; line-height: 1; }
 .step[data-weakest] .pct { color: var(--admin-warn); }
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
@@ -203,9 +203,9 @@
 /* Each mark sits level with the first line of its words, also when they wrap on a phone. */
 .legend .mark { margin-top: calc((1.45em - 10px) / 2); }
 .legend .weak { height: 1.45em; font-size: inherit; }
-.panel p.by { margin: 0; font-weight: 600; color: var(--admin-secondary); }
+.panel p.by { margin: 0; font-weight: 500; color: var(--admin-secondary); }
 .campaigns .note { flex-basis: 100%; }
-.campaigns [data-total] > span:first-child { color: var(--admin-ink); font-weight: 700; }
+.campaigns [data-total] > span:first-child { color: var(--admin-ink); font-weight: 600; }
 @container overview (max-width: 740px) {
   .splitBy { flex: 1 1 100%; }
   .panel .splitBar h3 { line-height: 1.35; }
@@ -214,7 +214,7 @@
   .split > li { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; align-items: start; }
   .splitName { grid-column: 1 / -1; }
   .stepName { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
-    font-size: 12px; line-height: 1.35; font-weight: 600; color: var(--admin-secondary); }
+    font-size: 12px; line-height: 1.35; font-weight: 500; color: var(--admin-secondary); }
 }
 .appear { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .panel p, .actions > button, .tile small { transition: opacity var(--admin-dur-quick); }

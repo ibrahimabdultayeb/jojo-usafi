@@ -51,7 +51,7 @@ export default async function AdminSetupPage() {
         </p>
         <Link
           href="/admin/sign-in"
-          className="mt-5 flex min-h-12 items-center justify-center admin-setup-action px-6 text-base font-bold"
+          className="mt-5 flex min-h-12 items-center justify-center admin-setup-action px-6 text-base font-medium"
         >
           Sign in
         </Link>
@@ -68,7 +68,7 @@ export default async function AdminSetupPage() {
         </p>
         <Link
           href="/admin/sign-in"
-          className="mt-5 flex min-h-12 items-center justify-center admin-setup-action px-6 text-base font-bold"
+          className="mt-5 flex min-h-12 items-center justify-center admin-setup-action px-6 text-base font-medium"
         >
           Sign in
         </Link>
@@ -86,7 +86,7 @@ export default async function AdminSetupPage() {
       subtitle="This happens once. The Owner can then add every other staff member."
     >
       <p className="mb-5 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
-        You are signed in as <span className="font-bold text-[var(--admin-ink)]">{session.email}</span>.
+        You are signed in as <span className="font-medium text-[var(--admin-ink)]">{session.email}</span>.
         This is the account that will own the shop.
       </p>
       <ClaimOwnerForm suggestedName={suggestedName} />
@@ -106,7 +106,7 @@ function Panel({
   return (
     <main className="admin-auth-setup mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-5 py-10">
       <div className="admin-setup-panel admin-auth-enter p-6">
-        <h1 className="font-display text-2xl font-bold text-[var(--admin-ink)]">{adminTitle(title)}</h1>
+        <h1 className="text-2xl font-semibold text-[var(--admin-ink)]">{adminTitle(title)}</h1>
         {subtitle ? (
           <p className="mt-1.5 mb-6 text-sm text-[var(--admin-secondary)]">{subtitle}</p>
         ) : (

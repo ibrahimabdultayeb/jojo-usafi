@@ -18,11 +18,10 @@
 
 .title {
   margin: 0;
-  font-family: var(--font-display), sans-serif;
-  font-weight: 700;
+  font-weight: 600;
   font-size: clamp(22px, 2vw, 27px);
   line-height: 1.2;
-  letter-spacing: -.02em;
+  letter-spacing: -0.01em;
 }
 
 .description, .breadcrumb {

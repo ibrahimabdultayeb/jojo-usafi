@@ -2,6 +2,7 @@
 
 // Adapted from React Bits Branched Menu (MIT + Commons Clause).
 // See THIRD_PARTY_NOTICES.md. Uses real Next links and the shared admin icons.
+import { afterFontsReady } from "@/components/ui/afterFontsReady";
 import { ADMIN_DURATION_MS, ADMIN_EASE } from "./motion/tokens";
 import { Collapse } from "./motion/Collapse";
 import Link from "@/components/ui/LoadingLink";
@@ -49,9 +50,10 @@ export function BranchedMenu({ sections, pathname, onNavigate, compact = false, 
       });
     };
     place();
+    const stop = afterFontsReady(place);
     const observer = new ResizeObserver(place);
     if (nav.current) observer.observe(nav.current);
-    return () => { observer.disconnect(); glide?.cancel(); };
+    return () => { stop(); observer.disconnect(); glide?.cancel(); };
   }, [activeSection, markerShown]);
 
   return <div ref={nav} className="admin-branch-menu">

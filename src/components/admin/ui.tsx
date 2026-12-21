@@ -33,7 +33,7 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
     <div className="mb-3 flex items-baseline justify-between gap-3">
-      <h2 className="font-display text-base font-bold text-slate-900">{children}</h2>
+      <h2 className="text-base font-semibold text-slate-900">{children}</h2>
       {action}
     </div>
   );
@@ -41,10 +41,10 @@ export function SectionTitle({ children, action }: { children: ReactNode; action
 
 export function StatTile({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <Card className="p-4">
-      <p className="text-xs font-bold tracking-wide text-slate-500 uppercase">{label}</p>
-      <p className="mt-1 font-display text-xl font-black text-slate-900 tabular-nums sm:text-2xl">{value}</p>
-      {sub && <p className="mt-0.5 text-xs font-medium text-slate-500">{sub}</p>}
+    <Card className="px-3 py-4 sm:px-4">
+      <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">{label}</p>
+      <p className="mt-1 text-xl font-semibold tracking-[-0.01em] text-slate-900 tabular-nums sm:text-2xl">{value}</p>
+      {sub && <p className="mt-0.5 text-xs font-normal text-slate-500">{sub}</p>}
     </Card>
   );
 }
@@ -71,7 +71,7 @@ export function Badge({
   const style = tone in BADGE_TONES ? BADGE_TONES[tone as keyof typeof BADGE_TONES] : tone;
   return (
     <span
-      className={`admin-badge inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-bold whitespace-nowrap ring-1 ring-inset ${style} ${className}`}
+      className={`admin-badge inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap ring-1 ring-inset ${style} ${className}`}
     >
       {children}
     </span>
@@ -180,7 +180,7 @@ export function Button({
       {...useActionGuard(disabled, busy, onClick)}
       aria-busy={busy}
       title={title}
-      className={variant === "link" ? "admin-link-button relative" : `admin-button admin-button-${variant} inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 font-display text-sm font-bold transition-colors disabled:pointer-events-none disabled:opacity-40 ${
+      className={variant === "link" ? "admin-link-button relative" : `admin-button admin-button-${variant} inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-40 ${
         BUTTONS[variant]
       } ${full ? "w-full" : ""} ${className}`}
     >
@@ -214,7 +214,7 @@ export function PrimaryAction({
       type="button"
       {...useActionGuard(disabled, busy, onClick)}
       aria-busy={busy}
-      className="admin-primary-action flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 px-5 font-display text-base font-bold text-white shadow-sm transition-colors hover:bg-brand-700 disabled:pointer-events-none disabled:opacity-40"
+      className="admin-primary-action flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 px-5 text-base font-medium text-white shadow-sm transition-colors hover:bg-brand-700 disabled:pointer-events-none disabled:opacity-40"
     >
       <span id={labelId} className="admin-button-content">{icon && <AdminIcon name={icon} />}{children}</span>
       <Feedback state={feedback}/>
@@ -237,7 +237,7 @@ export function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 flex items-center gap-2 text-sm font-bold text-slate-900">
+      <span className="mb-1.5 flex items-center gap-2 text-sm font-medium text-slate-900">
         {label}
         {locked && (
           <Badge tone="neutral">
@@ -247,13 +247,13 @@ export function Field({
         )}
       </span>
       {children}
-      {hint && <span className="mt-1.5 block text-xs font-medium text-slate-500">{hint}</span>}
+      {hint && <span className="mt-1.5 block text-xs font-normal text-slate-500">{hint}</span>}
     </label>
   );
 }
 
 export const inputClass =
-  "h-12 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-base font-semibold text-slate-900 placeholder:font-medium placeholder:text-slate-400 focus:border-brand-500 focus:outline-none disabled:bg-slate-100 disabled:text-slate-400";
+  "h-12 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-base font-medium text-slate-900 placeholder:font-medium placeholder:text-slate-400 focus:border-brand-500 focus:outline-none disabled:bg-slate-100 disabled:text-slate-400";
 
 /** A switch, not a checkbox: easier to hit and easier to read at a glance. */
 export function Toggle({
@@ -281,8 +281,8 @@ export function Toggle({
       className="flex min-h-14 w-full items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-4 text-left transition-colors hover:bg-slate-50 disabled:opacity-40"
     >
       <span className="min-w-0">
-        <span className="block text-sm font-bold text-slate-900">{label}</span>
-        {hint && <span className="block text-xs font-medium text-slate-500">{hint}</span>}
+        <span className="block text-sm font-medium text-slate-900">{label}</span>
+        {hint && <span className="block text-xs font-normal text-slate-500">{hint}</span>}
       </span>
       <span className="admin-toggle-control relative">{busy && <span className="admin-button-progress"><Spinner size="medium"/></span>}<span
         className={`relative h-7 w-12 ${busy ? "opacity-0" : ""} shrink-0 rounded-full transition-colors ${checked ? "bg-brand-600" : "bg-slate-300"}`}
@@ -437,7 +437,7 @@ export function Sheet({
           onLostPointerCapture={() => { if (drag.current) release(false); }}
           onPointerCancel={() => release(false)}/>
         <div className="mb-4 flex items-start justify-between gap-3">
-          <h2 className="font-display text-lg font-bold text-slate-900">{title}</h2>
+          <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
           <button
             type="button"
             onClick={onClose}

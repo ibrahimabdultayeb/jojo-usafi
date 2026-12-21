@@ -43,6 +43,6 @@
     display: flex;
     justify-content: center;
     border-top: 1px solid var(--admin-line);
-    font-weight: 650;
+    font-weight: 500;
   }
 }

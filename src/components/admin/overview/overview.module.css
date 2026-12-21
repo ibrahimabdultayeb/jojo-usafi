@@ -32,10 +32,9 @@
 }
 .header time, .heading p, .controls { color: var(--admin-secondary); }
 .header h1, .heading h2, .amount {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -.03em;
+  letter-spacing: -0.01em;
 }
 .header h1 { font-size: clamp(24px, 2.7cqi, 30px); margin-top: 8px; }
 .heading { justify-content: flex-start; column-gap: 16px; min-height: 40px; margin: 12px 0 14px; }
@@ -45,7 +44,7 @@
 .heading p span { color: var(--admin-muted); }
 .heading a, .note a, .costLink, .error a, .trendError a {
   color: var(--admin-blue);
-  font-weight: 700;
+  font-weight: 500;
 }
 .heading a:hover, .note a:hover, .costLink:hover, .error a:hover, .trendError a:hover {
   text-decoration: underline;
@@ -61,7 +60,7 @@
   align-items: flex-end;
   max-width: 100%;
   gap: 0;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 13px;
 }
 .custom, .editRange {
@@ -95,7 +94,7 @@
 .demo, .live, .queueLabel { display: flex; align-items: center; gap: 8px; }
 .demo {
   min-height: 50px; padding: 10px 16px; gap: 12px; color: var(--admin-warn); background: var(--admin-warn-bg);
-  border: 1px solid var(--admin-warn-line); border-radius: var(--admin-radius); font-weight: 550;
+  border: 1px solid var(--admin-warn-line); border-radius: var(--admin-radius); font-weight: 500;
 }
 .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--admin-good); }
 .strip {
@@ -111,13 +110,15 @@
   background: var(--admin-surface); box-shadow: var(--admin-depth);
   transition: border-color var(--admin-dur-quick), background var(--admin-dur-quick);
 }
-.queueLabel { font-size: 14px; font-weight: 650; color: var(--admin-secondary); }
+.queueLabel { font-size: 14px; font-weight: 500; color: var(--admin-secondary); }
 .queueLabel svg { color: var(--tone); }
 .chip strong {
   display: flex; align-items: baseline; gap: 5px; margin-top: 7px;
-  font: 700 32px/1.14 var(--font-display),sans-serif; letter-spacing: -.035em;
+  font-size: 32px;
+  line-height: 1.14;
+  font-weight: 600; letter-spacing: -0.01em;
 }
-.chip strong small { font: 650 14px/1 var(--font-inter),sans-serif; color: var(--admin-muted); letter-spacing: normal; }
+.chip strong small { font-size: 14px; line-height: 1; font-weight: 500; color: var(--admin-muted); letter-spacing: normal; }
 .chip[data-queue=collect] strong { color: var(--admin-blue); font-size: clamp(16px, 2cqi, 32px); flex-wrap: wrap; }
 .chip strong { align-self: baseline; }
 .context { min-height: calc(2lh + 9px); color: var(--admin-muted); font-size: 13px; align-self: end; padding-top: 9px; }
@@ -168,7 +169,7 @@
   border: 1px solid var(--admin-line);
 }
 .card > header { align-items: flex-start; }
-.card h3 { font-size: 14px; font-weight: 700; color: var(--admin-ink); }
+.card h3 { font-size: 14px; font-weight: 600; color: var(--admin-ink); }
 .card header p, .card footer, .detail { color: var(--admin-muted); font-size: 13px; }
 .card header p { margin-top: 4px; }
 .card footer { border-top: 1px solid var(--admin-line); padding-top: 16px; margin-top: auto; }
@@ -183,7 +184,7 @@
   margin-top: 8px;
   width: fit-content;
 }
-.amount small { font: 700 15px var(--font-inter), sans-serif; letter-spacing: 0; color: var(--admin-blue); }
+.amount small { font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--admin-blue); }
 .amount:hover { color: var(--admin-blue); }
 .detail { gap: 2px 5px; margin-bottom: 8px; }
 .detail:hover, .detail:hover b { color: var(--admin-blue); }
@@ -205,7 +206,7 @@
   border: 1px solid var(--admin-edge);
   padding: 4px;
   border-radius: 6px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 12px;
   text-align: center;
   color: var(--admin-ink);

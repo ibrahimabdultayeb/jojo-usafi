@@ -64,8 +64,8 @@ export default async function AdminMorePage() {
       */}
       {allowed.length === 0 && (
         <Card className="mb-5 p-4">
-          <p className="text-sm font-bold text-slate-900">{t.noneTitle}</p>
-          <p className="mt-1 text-sm font-medium text-slate-500">
+          <p className="text-sm font-semibold text-slate-900">{t.noneTitle}</p>
+          <p className="mt-1 text-sm font-normal text-slate-500">
             {t.noneBody}
           </p>
         </Card>
@@ -75,10 +75,10 @@ export default async function AdminMorePage() {
         items={allowed.map(({ key, href, icon, soon }) => ({ href, label: t.items[key].label, hint: t.items[key].hint, icon, soon }))}/>
 
       <Card className="p-4">
-        <p className="text-sm font-bold text-slate-900">
+        <p className="text-sm font-medium text-slate-900">
           {staff ? fill(t.signedInAs, { name: staff.name }) : t.notSignedIn}
         </p>
-        <p className="mt-0.5 text-sm font-medium text-slate-500">
+        <p className="mt-0.5 text-sm font-normal text-slate-500">
           {staff
             ? `${dict.adminToolbar[role]} — ${t.roleSummary[role]}`
             : t.signInHint}
@@ -86,7 +86,7 @@ export default async function AdminMorePage() {
         <form action={signOutAction} className="mt-3">
           <SubmitButton
             type="submit"
-            className="min-h-12 w-full rounded-xl border-2 border-slate-200 bg-white px-4 font-display text-sm font-bold text-slate-900 transition-colors hover:bg-slate-50"
+            className="min-h-12 w-full rounded-xl border-2 border-slate-200 bg-white px-4 text-sm font-medium text-slate-900 transition-colors hover:bg-slate-50"
           >
             {staff ? t.signOut : t.goSignIn}
           </SubmitButton>

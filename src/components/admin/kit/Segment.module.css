@@ -30,7 +30,7 @@
   gap: 6px;
   height: 44px;
   padding-inline: 11px;
-  font-weight: 650;
+  font-weight: 500;
 }
 .strip[data-size=sm] :global(.rubber-segment__item) {
   padding-inline: 9px;

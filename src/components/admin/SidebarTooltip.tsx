@@ -2,6 +2,7 @@
 
 // Adapted from React Bits Warm Tooltip (MIT + Commons Clause).
 // A single portalled label serves the rail, outside the scrolling mask.
+import { afterFontsReady } from "@/components/ui/afterFontsReady";
 import { useEffect, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 
@@ -62,6 +63,9 @@ export function SidebarTooltip({ sidebar, rail }: {
     function escape(event: KeyboardEvent) {
       if (event.key === "Escape") hide();
     }
+    const stop = afterFontsReady(() => {
+      if (visible && current?.isConnected) place(current);
+    });
     root.addEventListener("mouseover", show);
     root.addEventListener("mouseout", leave);
     root.addEventListener("focusin", show);
@@ -71,6 +75,7 @@ export function SidebarTooltip({ sidebar, rail }: {
     window.addEventListener("keydown", escape);
     window.addEventListener("resize", hide);
     return () => {
+      stop();
       hide();
       root.removeEventListener("mouseover", show);
       root.removeEventListener("mouseout", leave);

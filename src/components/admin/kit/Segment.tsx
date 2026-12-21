@@ -1,5 +1,6 @@
 "use client";
 
+import { afterFontsReady } from "@/components/ui/afterFontsReady";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import RubberSegment from "@/components/ui/RubberSegment";
 import { revealOffset, visibleEdges } from "./segmentLayout";
@@ -37,12 +38,14 @@ export function Segment<Value extends string>({
       edges();
     }
     reveal();
+    const stop = afterFontsReady(reveal);
     const observer = new ResizeObserver(reveal);
     observer.observe(strip);
     observer.observe(active.parentElement!);
     observer.observe(active);
     strip.addEventListener("scroll", edges, { passive: true });
     return () => {
+      stop();
       observer.disconnect();
       strip.removeEventListener("scroll", edges);
     };
