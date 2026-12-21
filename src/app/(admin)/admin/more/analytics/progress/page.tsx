@@ -1,3 +1,4 @@
+import { Goals } from "@/components/admin/progress/goals/Goals";
 import { redirect } from "next/navigation";
 import { ProgressScorecard, ProgressUnavailable } from "@/components/admin/progress/ProgressScorecard";
 import { buildScorecard, PROGRESS_PATH } from "@/components/admin/progress/scorecard-model";
@@ -81,7 +82,8 @@ export default async function ProgressPage({ searchParams }: Props) {
   } catch {
     changes = null;
   }
-  return <ProgressScorecard card={card} t={t} locale={locale} back={back}>
+  return <ProgressScorecard card={card} t={t} locale={locale} back={back}
+    goals={<Goals weeks={rows} role={staff.role} locale={locale}/>}>
     <WhatChanged changes={changes} t={t} locale={locale} finance={card.finance} retry={`${PROGRESS_PATH}?week=${card.selected}`}/>
     <RecordsStreaks records={records} t={t} locale={locale} retry={`${PROGRESS_PATH}?week=${card.selected}`}/>
   </ProgressScorecard>;
