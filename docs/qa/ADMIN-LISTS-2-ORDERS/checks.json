@@ -1,0 +1,36 @@
+{
+  "revision": "5307e79010d741838bb95ed08c419fd4d5790400",
+  "gates": [
+    "> tsc --noEmit",
+    "> node scripts/i18n-check.mjs",
+    "i18n check passed — 2475 keys (dictionaries 2426, showroom 42, badges 2, categories 5), en + sw in sync.",
+    "> node scripts/schema-check.mjs",
+    "  46 migrations, 798 statements",
+    "  38 tables, 3 views, 17 enum types, 94 functions",
+    "> vitest run",
+    " Test Files  152 passed (152)",
+    "      Tests  1674 passed (1674)",
+    "> eslint .",
+    "✖ 11 problems (0 errors, 11 warnings)"
+  ],
+  "build": [
+    " ✓ Compiled successfully in 10.9s",
+    " ✓ Generating static pages (37/37)",
+    "├ ƒ /admin/order-issues/records                171 B         103 kB",
+    "├ ƒ /admin/orders/records                      171 B         103 kB"
+  ],
+  "db": [
+    "Applied, rolled back and reapplied",
+    "completed|101",
+    "awaiting_confirmation|101",
+    "delivery_failed|101",
+    "new|101",
+    "cancelled|101",
+    "out_for_delivery|101",
+    "preparing|101",
+    "confirmed|101",
+    "resolved|404",
+    "open|404",
+    "Database comparisons passed"
+  ]
+}

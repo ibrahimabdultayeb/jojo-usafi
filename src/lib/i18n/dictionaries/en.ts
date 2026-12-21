@@ -1235,6 +1235,10 @@ export const en = {
     },
     orders: {
       all: "All",
+      newColumn: "New",
+      exceptions: "Cancelled / failed",
+      age: "{hours} h {minutes} min ago",
+      unavailable: "Could not load these records. Please try again.",
       waitingHours: "Waiting {hours} h {minutes} min",
       anyZone: "Any zone",
       anyPayment: "Any payment",
@@ -1433,7 +1437,7 @@ export const en = {
     issues: {
       title: "Order issues",
       metaTitle: "Order Issues",
-      subtitle: "Open customer reports, oldest first. Resolve a report once you have handled it.",
+      subtitle: "List shows open reports. Board also shows resolved reports.",
       open: "Open",
       resolved: "Resolved",
       none: "No open order issues.",

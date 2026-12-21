@@ -2562,6 +2562,18 @@ export type Database = {
       jojo_is_staff: { Args: never; Returns: boolean }
       jojo_manages_catalogue: { Args: never; Returns: boolean }
       jojo_media_is_public: { Args: { p_media_id: string }; Returns: boolean }
+      jojo_order_page: {
+        Args: {
+          p_column?: string
+          p_filters: Json
+          p_issues: boolean
+          p_page: number
+          p_per: number
+          p_sort: string
+          p_view: string
+        }
+        Returns: Json
+      }
       jojo_order_speed: { Args: { p_week: string }; Returns: Json }
       jojo_owner_exists: { Args: never; Returns: boolean }
       jojo_owns_order: { Args: { p_order_id: string }; Returns: boolean }

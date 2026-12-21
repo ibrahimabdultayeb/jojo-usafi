@@ -9,6 +9,6 @@ export async function generateMetadata() {
 export default async function IssuesPage() {
   const t = (await adminCopy()).admin.issues;
   return <AdminPage title={t.title} subtitle={t.subtitle}>
-    <OrderIssues />
+    <OrderIssues now={Date.now()} />
   </AdminPage>;
 }

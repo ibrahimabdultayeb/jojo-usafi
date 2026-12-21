@@ -10,14 +10,14 @@ export async function countOpenIssues() {
   return count;
 }
 
-export async function getIssues(orderId?: string) {
+export async function getIssues(orderId: string) {
   const access = await authorize("orders.view");
   if (!access.ok) return { error: access.message, data: null };
   const db = await getServerSupabase();
   const result = await allRows((from, to) => {
     const query = db.from("order_issues")
       .select("id,order_id,kind,message,created_at,status,orders(order_number)", { count: "exact" });
-    return (orderId ? query.eq("order_id", orderId) : query.eq("status", "open"))
+    return query.eq("order_id", orderId)
       .order("created_at").order("id").range(from, to);
   });
   if (result.error || !result.data) throw new Error("Could not load order issues. Please try again.");

@@ -18,13 +18,13 @@ type Pending = {
 export function UndoAdvance({ pending, undo }: { pending: Pending; undo: () => void }) {
   const { orders } = useToolbarCopy().admin;
   const { action } = pending;
-  useLayoutEffect(action.attach, [action]);
+  useLayoutEffect(() => action.attach(), [action]);
   return <FuseButton durationMs={action.remaining()} label={orders.undo}
     timeLeft={count => fill(orders.seconds, {count})} undone={orders.undone} expired={orders.saving}
     onExpire={action.flush} onUndo={undo}/>;
 }
 
-export function useQuickAdvances() {
+export function useQuickAdvances(onSaved?:()=>void) {
   const router = useRouter();
   const { toast, copy } = useAdminToast();
   const { orders } = useToolbarCopy().admin;
@@ -53,7 +53,7 @@ export function useQuickAdvances() {
     };
   }, [pending]);
 
-  function start(order: AdminOrder, target: Target) {
+  function start(order: Pick<AdminOrder, "id" | "number">, target: Target) {
     const { id, number } = order;
     if (pending.has(id)) return;
     const action = delayedAdvance(async () => {
@@ -66,6 +66,7 @@ export function useQuickAdvances() {
       if (!response.ok) throw new Error();
       const result = await response.json();
       if (!result.ok) throw new Error();
+      onSaved?.();
       pending.delete(id);
       toast({ message: result.message });
       // Keep the saving state until the refreshed server rows commit.
@@ -83,7 +84,7 @@ export function useQuickAdvances() {
     redraw();
   }
 
-  function undo(order: AdminOrder) {
+  function undo(order: Pick<AdminOrder, "id" | "number">) {
     if (!pending.get(order.id)?.action.undo()) return;
     pending.delete(order.id);
     redraw();

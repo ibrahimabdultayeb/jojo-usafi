@@ -1,0 +1,10 @@
+{
+  "orders": {
+    "bytes": 940152,
+    "distinctNumbers": 808
+  },
+  "order-issues": {
+    "bytes": 1520478,
+    "distinctNumbers": 404
+  }
+}

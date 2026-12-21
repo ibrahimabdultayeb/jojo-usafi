@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition, type CSSProperties, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "@/components/ui/LoadingLink";
 import { AdminIcon } from "../kit/AdminIcon";
 import { DemoChip } from "@/components/admin/DemoChip";
@@ -63,6 +63,11 @@ export function OrderWorkspace({ order: current, role, catalogue, openIssues, sl
   order: AdminOrder; role: Role; catalogue: readonly AmendableProduct[]; openIssues: number; slots: OrderSlots;
 }) {
   const router = useRouter();
+  const params = useSearchParams();
+  const fromIssues = params.get("origin") === "order-issues";
+  const origin = fromIssues ? "/admin/order-issues" : "/admin/orders";
+  const query = new URLSearchParams(params.get("list") ?? "").toString();
+  const back = query ? origin + "?" + query : origin;
   const dict = useToolbarCopy();
   const locale = useAdminLocale();
   const t = dict.admin.order;
@@ -206,7 +211,7 @@ export function OrderWorkspace({ order: current, role, catalogue, openIssues, sl
   return <div className={`admin-kit ${styles.page}`} data-admin-width="wide" data-order-stage={stage}>
     <div className={styles.headerWrap}>
       <PageHeader
-        breadcrumb={<Link href="/admin/orders" className={styles.back}><AdminIcon name="arrowLeft" size={16} />{dict.admin.orders.title}</Link>}
+        breadcrumb={<Link href={back} className={styles.back}><AdminIcon name="arrowLeft" size={16} />{fromIssues ? dict.admin.issues.title : dict.admin.orders.title}</Link>}
         title={current.number}
         description={<>
           <span className={styles.chips}>

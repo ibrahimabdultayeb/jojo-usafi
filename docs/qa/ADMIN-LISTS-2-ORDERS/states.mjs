@@ -1,0 +1,63 @@
+import {session,out} from "./browser.mjs";
+import {base} from "./local.mjs";
+import {writeFileSync} from "node:fs";
+import assert from "node:assert/strict";
+const log=[];
+const {page,browser}=await session("order_staff","-states");
+const ready=async()=>{
+  await page.locator("[data-results][aria-busy=false]").waitFor();
+  await page.waitForTimeout(550);
+};
+try {
+  for(const path of ["orders","order-issues"]) {
+    const issues=path==="order-issues";
+    const url=base+"/admin/"+path;
+    const id=issues?"open":"new";
+    const match="**/"+path+"/records?*";
+    const row=issues?"[data-issue]":"[data-order]";
+    const entry={path};
+    let release;
+    const wait=new Promise(ok=>{release=ok});
+    await page.route(match,async r=>{await wait;await r.continue()},{times:1});
+    await page.goto(url+"?lang=en&per=10&view=board&more."+id+"=2");
+    await page.locator('.admin-route-loading[data-slow=true]').waitFor({timeout:20000});
+    assert.equal(await page.locator(row).count(),0);
+    release();
+    await ready();
+    entry.slow=true;
+    const cards=page.locator('[data-column="'+id+'"] '+row);
+    assert.equal(await cards.count(),20);
+    const link=cards.nth(15).locator("a").first();
+    await link.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+    await page.waitForTimeout(600);
+    const before=page.url(),top=await page.evaluate(()=>scrollY);
+    await link.click();
+    await page.locator("[data-order-stage]").waitFor();
+    await page.goBack();
+    await page.waitForURL(before);
+    await ready();
+    const after=await page.evaluate(()=>scrollY);
+    entry.boardBack={top,after,cards:await cards.count()};
+    console.log(entry);
+    assert.equal(await cards.count(),20);
+    assert(top>200&&Math.abs(top-after)<2);
+    await page.goto(url+"?lang=sw&per=25&page=987");
+    await ready();
+    entry.clamped=Number(new URL(page.url()).searchParams.get("page"));
+    assert.equal(entry.clamped,issues?17:33);
+    await page.goto(url+(issues?"?lang=sw&q=Bidhaa+iliyo+haribika":"?lang=sw&sku=RARE&zone=Local%2C+East&stage=preparing"));
+    await ready();
+    if(issues) assert((await page.locator(row).first().innerText()).includes("Bidhaa iliyoharibika"));
+    else assert((await page.locator(row).first().innerText()).includes("JU-000804"));
+    entry.filtered=await page.locator(row).count();
+    await page.route(match,r=>r.fulfill({status:403}),{times:1});
+    const denied=page.waitForResponse(r=>r.url().includes("/records?")&&r.status()===403);
+    await page.getByRole("searchbox").fill("permission");
+    await denied;
+    await page.locator("[data-tone=error] [role=alert]").waitFor();
+    assert.equal(await page.locator(row).count(),0);
+    entry.simulatedForbiddenClearsRows=true;
+    log.push(entry);
+    writeFileSync(out("states.json"),JSON.stringify(log,null,2)+"\n");
+  }
+} finally {await browser.close();}

@@ -1247,6 +1247,10 @@ export const sw: Dictionary = {
     },
     orders: {
       all: "Yote",
+      newColumn: "Mapya",
+      exceptions: "Yaliyoghairiwa / yaliyoshindikana",
+      age: "Saa {hours} na dakika {minutes} zilizopita",
+      unavailable: "Imeshindikana kupakia rekodi. Jaribu tena.",
       waitingHours: "Linasubiri kwa saa {hours} na dakika {minutes}",
       anyZone: "Maeneo yote",
       anyPayment: "Malipo yote",
@@ -1444,7 +1448,7 @@ export const sw: Dictionary = {
     issues: {
       title: "Matatizo ya maagizo",
       metaTitle: "Matatizo Ya Maagizo",
-      subtitle: "Taarifa za wateja ambazo bado ziko wazi, za zamani kwanza. Funga taarifa ukishaishughulikia.",
+      subtitle: "Orodha inaonyesha taarifa zilizo wazi. Ubao unaonyesha pia zilizotatuliwa.",
       open: "Wazi",
       resolved: "Imetatuliwa",
       none: "Hakuna matatizo ya maagizo yaliyo wazi.",
