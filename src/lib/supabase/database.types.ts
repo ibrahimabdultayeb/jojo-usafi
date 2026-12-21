@@ -2291,6 +2291,18 @@ export type Database = {
       }
     }
     Functions: {
+      jojo_activity_page: {
+        Args: {
+          p_actors?: string[]
+          p_labels: Json
+          p_page?: number
+          p_per?: number
+          p_q?: string
+          p_sort?: string
+          p_sources?: string[]
+        }
+        Returns: Json
+      }
       jojo_add_stock:
         | {
             Args: {
@@ -2508,7 +2520,31 @@ export type Database = {
         Returns: Json
       }
       jojo_customer_id: { Args: never; Returns: string }
+      jojo_customer_page: {
+        Args: {
+          p_column?: string
+          p_groups?: string[]
+          p_page?: number
+          p_per?: number
+          p_q?: string
+          p_sort?: string
+          p_view?: string
+        }
+        Returns: Json
+      }
       jojo_customer_rhythm: { Args: never; Returns: Json }
+      jojo_customer_rhythm_page: {
+        Args: {
+          p_column?: string
+          p_lanes?: string[]
+          p_page?: number
+          p_per?: number
+          p_q?: string
+          p_sort?: string
+          p_view?: string
+        }
+        Returns: Json
+      }
       jojo_dashboard_best_sellers: {
         Args: { p_by?: string; p_from: string; p_limit?: number; p_to: string }
         Returns: Json[]

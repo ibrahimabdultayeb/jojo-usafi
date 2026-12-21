@@ -122,6 +122,20 @@ snapshot.functions.push({
   authenticated_can_run: orderPageSql.includes("grant execute on function public.jojo_order_page(boolean,jsonb,text,integer,integer,text,text) to authenticated;"),
   service_can_run: false,
 });
+// Local Customers, Regular customers and Activity Log readers, pending release.
+for (const [file, name, signature] of [
+  ["20261222190000_paged_customers.sql", "jojo_customer_page", "text,text[],text,integer,integer,text,text"],
+  ["20261222191000_paged_customer_rhythm.sql", "jojo_customer_rhythm_page", "text,text[],text,integer,integer,text,text"],
+  ["20261222192000_paged_activity.sql", "jojo_activity_page", "jsonb,text,text[],text[],text,integer,integer"],
+]) {
+  const listSql = fs.readFileSync("supabase/migrations/" + file, "utf8");
+  snapshot.functions.push({
+    name,
+    args: listSql.split("create function public." + name + "(")[1].split(") returns")[0],
+    authenticated_can_run: listSql.includes("grant execute on function public." + name + "(" + signature + ") to authenticated;"),
+    service_can_run: false,
+  });
+}
 // The keyed stock overload is pending rollout. Keep the historical three-argument
 // contract intact and check the editor against the migration it will require.
 const receiptSql = fs.readFileSync("supabase/migrations/20261221100100_stock_receipt_attempts.sql", "utf8");

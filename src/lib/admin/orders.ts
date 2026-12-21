@@ -177,7 +177,7 @@ export async function getAdminOrder(id: string): Promise<AdminOrder | null> {
  * summary is used only for the events whose summary is genuinely a person's
  * sentence: a cancellation reason, a failed delivery, a note.
  */
-const EVENT_LABEL: Record<string, string> = {
+export const EVENT_LABEL: Record<string, string> = {
   order_created: "Order placed on the website",
   state_changed: "Order moved on",
   confirmed: "Order confirmed",
@@ -208,7 +208,7 @@ const ARRIVED_AT: Record<string, string> = {
  * The kinds whose stored summary is written for a person and worth showing —
  * a cancellation reason, what went wrong with a delivery, a staff note.
  */
-const SUMMARY_IS_HUMAN = new Set([
+export const SUMMARY_IS_HUMAN = new Set([
   "cancelled",
   "delivery_failed",
   "payment_recorded",
@@ -217,7 +217,7 @@ const SUMMARY_IS_HUMAN = new Set([
   "order_amended",
 ]);
 
-interface EventRow {
+export interface EventRow {
   from_state: string | null;
   kind: string;
   summary: string | null;
@@ -233,13 +233,13 @@ interface EventRow {
  * Stored summaries (a cancellation reason, a note) are a person's words and are
  * shown as written.
  */
-const ARRIVED_KEY: Record<string, keyof Dictionary["admin"]["history"]> = {
+export const ARRIVED_KEY: Record<string, keyof Dictionary["admin"]["history"]> = {
   new: "arrivedNew", awaiting_confirmation: "arrivedAwaiting", confirmed: "arrivedConfirmed",
   preparing: "arrivedPreparing", out_for_delivery: "arrivedOut", completed: "arrivedCompleted",
   cancelled: "arrivedCancelled", delivery_failed: "arrivedFailed",
 };
 
-function sentenceFor(event: EventRow, locale: Locale = "en"): string {
+export function sentenceFor(event: EventRow, locale: Locale = "en"): string {
   const t = getDictionary(locale).admin.history;
   if (event.from_state === "delivery_failed" && event.to_state === "out_for_delivery") {
     return t.sentAgain;
@@ -250,7 +250,7 @@ function sentenceFor(event: EventRow, locale: Locale = "en"): string {
 }
 
 /** Who did it. `system` and `checkout` are actor codes, not names. */
-function actorFor(event: EventRow, locale: Locale = "en"): string {
+export function actorFor(event: EventRow, locale: Locale = "en"): string {
   const label = event.actor_label?.trim();
   if (label && label !== "system" && label !== "checkout") return label;
   if (event.actor_type === "customer" || label === "checkout") return getDictionary(locale).admin.history.website;

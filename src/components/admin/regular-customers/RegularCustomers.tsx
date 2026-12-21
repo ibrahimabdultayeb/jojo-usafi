@@ -1,17 +1,25 @@
+"use client";
+
 import Link from "@/components/ui/LoadingLink";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { formatTsh } from "@/lib/admin/format";
 import { formatPhoneE164 } from "@/lib/domain/phone";
 import { fill, getDictionary, localeTag, type Locale } from "@/lib/i18n";
-import { reminderHref, weeklyShare, type CustomerRhythm, type RegularCustomer } from "@/lib/admin/customer-rhythm-model";
+import { reminderHref, weeklyShare, type RhythmSummary } from "@/lib/admin/customer-rhythm-model";
+import type { RhythmPage, RhythmRow } from "@/lib/admin/customer-rhythm-page";
 import { AdminIcon } from "../kit/AdminIcon";
-import { AdminState } from "../AdminState";
+import { Segment } from "../kit/Segment";
+import { AdminLoadingState, AdminState } from "../AdminState";
+import { customerHref } from "../customers/CustomersBrowser";
+import { AdminToolbar, Pager } from "../toolbar/AdminToolbar";
+import { Board } from "../toolbar/Board";
+import { useAdminList } from "../toolbar/useAdminList";
+import { usePagedData } from "../toolbar/usePagedData";
+import { rhythmControls, rhythmLanes } from "./config";
 import styles from "./rhythm.module.css";
 
 const path = "/admin/more/analytics/regular-customers";
-const pageSize = 12;
-type Props = { data: CustomerRhythm; locale: Locale; all: boolean; page: number };
 
 function labels(locale: Locale) {
   const t = getDictionary(locale).adminRhythm;
@@ -27,7 +35,7 @@ function labels(locale: Locale) {
 
 type Copy = ReturnType<typeof labels>;
 
-function Summary({ data, copy }: { data: CustomerRhythm; copy: Copy }) {
+function Summary({ data, copy }: { data: RhythmSummary; copy: Copy }) {
   const { t, days, percent } = copy;
   const weekly = weeklyShare(data);
   return <section className={styles.summary} aria-label={t.share}>
@@ -53,18 +61,31 @@ function Summary({ data, copy }: { data: CustomerRhythm; copy: Copy }) {
   </section>;
 }
 
-function CustomerRow({ row, copy }: { row: RegularCustomer; copy: Copy }) {
-  const { t, days, ago, date } = copy;
+function statusText(row: RhythmRow, { t, date }: Copy) {
+  return row.status === "later" && row.dueDate ? fill(t.later, { date: date(row.dueDate) }) : t[row.status];
+}
+
+/** WhatsApp only with the customer's current, explicit consent (S8, unchanged). */
+function Contact({ row, copy: { t } }: { row: RhythmRow; copy: Copy }) {
   const href = reminderHref(row);
-  const status = row.status === "later" && row.dueDate
-    ? fill(t.later, { date: date(row.dueDate) }) : t[row.status];
+  return href ? <a href={href} target="_blank" rel="noopener noreferrer" aria-label={fill(t.message, { name: row.name })}
+    title={t.consent}><WhatsAppIcon className="size-4 shrink-0"/>WhatsApp</a>
+    : <span><AdminIcon name="lock" size={16}/>{t.noConsent}</span>;
+}
+
+function Identity({ row, list }: { row: RhythmRow; list: string }) {
+  return row.id
+    ? <Link href={customerHref(row.id, list, "regular")} prefetch={false}>
+        <strong>{row.name}</strong><AdminIcon name="chevronRight" size={16}/>
+      </Link>
+    : <strong>{row.name}</strong>;
+}
+
+function CustomerRow({ row, copy, list }: { row: RhythmRow; copy: Copy; list: string }) {
+  const { t, days, ago, date } = copy;
   return <li className={styles.line} data-status={row.status}>
     <div className={styles.identity}>
-      {row.id
-        ? <Link href={"/admin/customers/" + row.id} prefetch={false}>
-            <strong>{row.name}</strong><AdminIcon name="chevronRight" size={16}/>
-          </Link>
-        : <strong>{row.name}</strong>}
+      <Identity row={row} list={list}/>
       <small>{row.displayPhone || formatPhoneE164(row.phone)}</small>
     </div>
     <div className={styles.cell}>
@@ -83,54 +104,81 @@ function CustomerRow({ row, copy }: { row: RegularCustomer; copy: Copy }) {
       <span>{t.buys}</span>
       {row.products.length ? row.products.map((item, i) => <div key={i}>{item}</div>) : "—"}
     </div>
-    <div className={styles.contact}>
-      {href ? <a href={href} target="_blank" rel="noopener noreferrer" aria-label={fill(t.message, { name: row.name })}
-        title={t.consent}><WhatsAppIcon className="size-4 shrink-0"/>WhatsApp</a>
-        : <span><AdminIcon name="lock" size={16}/>{t.noConsent}</span>}
-    </div>
-    <div className={styles.status}><span>{status}</span></div>
+    <div className={styles.contact}><Contact row={row} copy={copy}/></div>
+    <div className={styles.status}><span>{statusText(row, copy)}</span></div>
   </li>;
 }
 
-export function RegularCustomers({ data, locale, all, page }: Props) {
+function CustomerCard({ row, copy, list }: { row: RhythmRow; copy: Copy; list: string }) {
+  const { t, ago } = copy;
+  return <article className={styles.card} data-status={row.status} data-phone={row.phone}>
+    <div className={styles.identity}>
+      <Identity row={row} list={list}/>
+      <small>{row.displayPhone || formatPhoneE164(row.phone)}</small>
+    </div>
+    <span className={styles.badge}>{statusText(row, copy)}</span>
+    <dl>
+      <dt>{t.orders}</dt><dd>{row.orders}</dd>
+      <dt>{t.spend}</dt><dd>{formatTsh(row.spendTzs)}</dd>
+      <dt>{t.last}</dt><dd>{ago(row.daysSince)}</dd>
+    </dl>
+    <div className={styles.contact}><Contact row={row} copy={copy}/></div>
+  </article>;
+}
+
+export function RegularCustomers({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
   const copy = labels(locale);
   const { t } = copy;
-  const due = data.customers.filter(c => c.status === "overdue" || c.status === "due");
-  const rows = all ? data.customers : due;
-  const pages = Math.ceil(rows.length / pageSize);
-  const current = Number.isSafeInteger(page) && page >= 1 && page <= pages ? page : 1;
-  const href = (n: number) => path + (all ? "?view=all&page=" : "?page=") + n;
-  const heading = all ? t.all : t.dueList;
+  const controls = rhythmControls(dict);
+  const list = useAdminList(controls.facets, controls.sorts, [], { id: "regular-customers", board: true });
+  const { data, pending, more, error, reload } = usePagedData<RhythmPage>(list, path + "/records");
+  const failure = error ? <AdminState cardless tone="error" icon="error" title={dict.adminOverview.error}
+    body={error === 401 ? dict.admin.auth.signedOut : error === 403 ? dict.admin.auth.forbidden : t.unavailable}
+    action={<button type="button" className="admin-link-button" onClick={reload}>{dict.adminOverview.retry}</button>}/> : null;
+  if (!data) return failure ?? <AdminLoadingState/>;
+  const result = data.result;
+  const selected = list.selected.timing;
+  const filtered = !!list.q.trim() || selected.length > 0;
+  const shortcuts = [
+    { value: "", label: t.everyone, count: rhythmLanes.reduce((n, lane) => n + result.counts[lane], 0) },
+    ...controls.columns.map(c => ({ value: c.id as string, label: c.title, count: result.counts[c.id] })),
+  ];
+  if (selected.length > 1) shortcuts.push({ value: selected.join(","),
+    label: selected.map(id => controls.columns.find(c => c.id === id)!.title).join(" + "), count: result.total });
+
   return <div className={styles.page}>
-    <Summary data={data} copy={copy}/>
+    <Summary data={result} copy={copy}/>
     <aside className={styles.notice}><AdminIcon name="info"/><p>{t.notice}</p></aside>
-    <section className="admin-card">
-      <div className={styles.top}>
-        <h2>{heading}<span>{rows.length}</span></h2>
-        {!!data.customers.length && <Link prefetch={false} className="admin-link-button admin-link-secondary"
-          href={all ? path : path + "?view=all"}>
-          {all ? t.dueList : t.all}<AdminIcon name="arrowRight" size={16}/>
-        </Link>}
-      </div>
-      <details className={styles.help}><summary>{t.how}</summary><p>{t.method}</p></details>
-      {rows.length ? <>
+    <Pager list={list} data={data} pending={pending}
+      toolbar={<>
+        <AdminToolbar segmentedSort list={list} label={t.search}/>
+        <Segment label={t.timing} items={shortcuts} value={selected.join(",")}
+          onChange={value => list.change({ timing: value ? value.split(",") : "" })}/>
+      </>}
+      boardSummary={dict.adminToolbar.board + " · " + result.total}
+      error={failure}>
+      {!result.regulars ? <AdminState cardless icon="customers" title={t.empty} body={t.emptyBody}/>
+      : !result.total ? <AdminState cardless icon="search" title={filtered ? t.noMatch : t.none}
+        body={filtered ? t.noMatchBody : t.noneBody}
+        action={filtered ? <button type="button" className="admin-link-button" onClick={list.clear}>{dict.adminToolbar.clear}</button> : undefined}/>
+      : data.view === "board" ? <div className={styles.board}>
+        <Board label={dict.adminToolbar.board} pending={pending} more={more} getKey={row => row.phone}
+          columns={controls.columns.map(c => ({ ...c, ...result.columns[c.id] }))}>
+          {row => <CustomerCard row={row} copy={copy} list={list.resetKey}/>}
+        </Board>
+      </div> : <div>
         <div className={styles.head} aria-hidden>
           {[t.customer, t.orders, t.usual, t.last, t.buys, t.contact].map(key => <span key={key}>{key}</span>)}
         </div>
-        <AnimatedList as="ul" label={heading} resetKey={href(current)}>
-          {rows.slice((current - 1) * pageSize, current * pageSize).map(row =>
-            <CustomerRow key={row.phone} row={row} copy={copy}/>)}
+        <AnimatedList as="ul" navigation label={fill(dict.adminToolbar.showing, {
+          from: (result.page - 1) * data.per + 1, to: (result.page - 1) * data.per + result.rows.length, total: result.total })}>
+          {result.rows.map(row => <CustomerRow key={row.phone} row={row} copy={copy} list={list.resetKey}/>)}
         </AnimatedList>
-        {pages > 1 && <div className={styles.pager}>
-          {current > 1 && <Link className="admin-link-button admin-link-secondary" href={href(current-1)}>
-            <AdminIcon name="chevronLeft" size={16}/>{t.previous}</Link>}
-          <span>{fill(t.page, { n: current, total: pages })}</span>
-          {current < pages && <Link className="admin-link-button admin-link-secondary" href={href(current+1)}>
-            {t.next}<AdminIcon name="chevronRight" size={16}/></Link>}
-        </div>}
-      </> : <AdminState cardless icon="customers"
-        title={data.customers.length ? t.none : t.empty}
-        body={data.customers.length ? t.noneBody : t.emptyBody}/>}
-    </section>
+      </div>}
+    </Pager>
+    <div className={styles.help}>
+      <details><summary>{t.how}</summary><p>{t.method}</p><p>{t.lanesHow}</p></details>
+    </div>
   </div>;
 }

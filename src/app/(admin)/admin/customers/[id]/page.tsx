@@ -19,12 +19,20 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return { title: found ? adminTitle(found.customer.name) : getDictionary(await adminLocale()).admin.customers.customer };
 }
 
-export default async function AdminCustomerPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+export default async function AdminCustomerPage({ params, searchParams }: {
+  params: Promise<{ id: string }>; searchParams: Promise<{ list?: string | string[]; origin?: string | string[] }>;
+}) {
+  const [{ id }, query] = await Promise.all([params, searchParams]);
   const [found, locale] = await Promise.all([getAdminCustomer(id), adminLocale()]);
   if (!found) notFound();
   const dict = getDictionary(locale);
   const t = dict.admin.customers;
+  // Back returns to the list page the record was opened from: one of two fixed paths
+  // plus that list's own address (page, size, view, search, filters).
+  const regular = query.origin === "regular";
+  const listQuery = typeof query.list === "string" ? new URLSearchParams(query.list).toString() : "";
+  const backPath = regular ? "/admin/more/analytics/regular-customers" : "/admin/customers";
+  const back = { href: listQuery ? backPath + "?" + listQuery : backPath, label: regular ? dict.adminRhythm.title : t.all };
 
   const { customer, orders } = found;
   const digits = customer.phone.replace(/[^0-9]/g, "");
@@ -51,7 +59,7 @@ export default async function AdminCustomerPage({ params }: { params: Promise<{ 
       title={customer.name}
       action={customer.isDemo && <DemoChip/>}
       subtitle={customer.phone}
-      back={{ href: "/admin/customers", label: t.all }}
+      back={back}
     >
       <div className="mb-5 grid gap-2 sm:grid-cols-2">
         <a

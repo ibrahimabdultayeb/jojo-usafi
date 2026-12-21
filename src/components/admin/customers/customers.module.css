@@ -1,0 +1,32 @@
+/* Rows keep the shared .admin-customer-row; the list sits flush inside the results card. */
+.rows { padding:0; border-top:1px solid var(--admin-line); }
+.rows > li + li { border-top:1px solid var(--admin-line); }
+
+.board { padding:0 6px 6px; }
+.card {
+  display:grid; gap:4px; min-height:44px; color:var(--admin-ink); text-decoration:none;
+  font-size:14px; line-height:1.45; font-weight:400;
+}
+.card:focus-visible { outline:2px solid var(--admin-focus); outline-offset:6px; border-radius:6px; }
+.card strong { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-weight:600; letter-spacing:-0.01em; }
+.card:hover strong { color:var(--admin-blue); }
+.phone, .facts { font-size:13px; color:var(--admin-secondary); font-variant-numeric:tabular-nums; }
+.phone { font-weight:500; }
+.badge {
+  justify-self:start; margin-block:2px; padding:2px 8px; border-radius:10px;
+  font-size:12px; font-weight:500; line-height:1.5; font-variant-numeric:tabular-nums;
+  color:var(--admin-selected-strong); background:var(--admin-selected);
+}
+.badge[data-tone=warn] { color:var(--admin-warn); background:var(--admin-warn-bg); }
+.badge[data-tone=bad] { color:var(--admin-bad); background:var(--admin-bad-bg); }
+.money { font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-0.01em; }
+.money small { font-size:13px; font-weight:400; color:var(--admin-muted); letter-spacing:0; }
+
+.outside {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px;
+  margin:0 6px 12px; padding:10px 14px; border-radius:var(--admin-control-radius);
+  background:var(--admin-raised); color:var(--admin-secondary); font-size:14px; font-variant-numeric:tabular-nums;
+}
+.note { margin-top:16px; color:var(--admin-secondary); font-size:14px; line-height:1.6; max-width:var(--admin-width-reading); }
+.note summary { display:flex; align-items:center; min-height:44px; cursor:pointer; font-weight:500; color:var(--admin-ink); }
+.note p { padding-bottom:8px; }

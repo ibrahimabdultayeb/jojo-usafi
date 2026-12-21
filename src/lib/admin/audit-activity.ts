@@ -28,15 +28,15 @@ function fieldLabel(key: string, locale: Locale) {
   return (t.activity.fields as Record<string, string>)[key === "target_tzs" ? "target" : key] ?? (t.website.columns as Record<string, string>)[key] ?? recorded;
 }
 
-function actionLabel(action: string, locale: Locale) {
+export function actionLabel(action: string, locale: Locale) {
   const recorded = action.replaceAll(".", " ").replaceAll("_", " ");
   if (locale === "en") return recorded;
   const key = action.replace(/[._]([a-z])/g, (_, letter: string) => letter.toUpperCase());
   return (getDictionary(locale).admin.activity.actions as Record<string, string>)[key] ?? recorded;
 }
 
-const SUBJECT_KEY: Record<string, "shopSettings" | "logo" | "website"> = { "Shop settings": "shopSettings", logo: "logo", website: "website" };
-function subjectLabel(table: string, key: string | null, locale: Locale) {
+export const SUBJECT_KEY: Record<string, "shopSettings" | "logo" | "website"> ={ "Shop settings": "shopSettings", logo: "logo", website: "website" };
+export function subjectLabel(table: string, key: string | null, locale: Locale) {
   if (table === "progress_goals" && key) {
     const [metric, period] = key.split("/");
     const t = getDictionary(locale);
