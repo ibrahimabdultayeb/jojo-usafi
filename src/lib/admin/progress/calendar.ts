@@ -17,7 +17,8 @@ const EAT_OFFSET_MS = 3 * 3_600_000;
 const DATE = /^\d{4}-\d\d-\d\d$/;
 
 export function isShopDate(value: string): boolean {
-  return DATE.test(value) && addDays(value, 0) === value;
+  // An impossible month or day ("2026-13-45") parses to NaN: reject it rather than throw.
+  return DATE.test(value) && Number.isFinite(Date.parse(`${value}T00:00:00Z`)) && addDays(value, 0) === value;
 }
 
 /** The shop date an instant falls on. */
