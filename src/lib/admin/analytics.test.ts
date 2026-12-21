@@ -30,6 +30,27 @@ it("returns unavailable on session, transport, role and contract failures",async
   }
 });
 
+it("filters by tagged link only when asked and reads campaign rows, failing closed on unknown labels", async () => {
+  const meta = { ...range, tracking_since: range.from, retained_from: range.from,
+    refreshed_at: range.to, time_zone: "Africa/Dar_es_Salaam" };
+  const traffic = { ...meta, sources: [{ source: "campaign", sessions: 3 }], devices: [{ device: "mobile", sessions: 3 }] };
+  const campaigns = [{ campaign: "wa-status", sessions: 2, sessions_with_order: 1 }, { campaign: "other", sessions: 1, sessions_with_order: 0 }];
+
+  rpc.mockResolvedValueOnce({ data: { ...traffic, campaigns }, error: null });
+  expect(await getAnalyticsSourcesDevices({ ...range, campaign: "wa-status" })).toEqual({ ...traffic, campaigns });
+  expect(rpc).toHaveBeenLastCalledWith("jojo_analytics_sources_devices", expect.objectContaining({ p_campaign: "wa-status" }));
+
+  // A database without the S0c migration answers without campaigns and is never asked for one.
+  rpc.mockResolvedValueOnce({ data: traffic, error: null });
+  expect(await getAnalyticsSourcesDevices(range)).toEqual(traffic);
+  expect(rpc.mock.lastCall?.[1]).not.toHaveProperty("p_campaign");
+
+  for (const drift of [[{ campaign: "Asha", sessions: 1, sessions_with_order: 0 }], [{ campaign: "tiktok", sessions: -1, sessions_with_order: 0 }]]) {
+    rpc.mockResolvedValueOnce({ data: { ...traffic, campaigns: drift }, error: null });
+    expect(await getAnalyticsSourcesDevices(range)).toBeNull();
+  }
+});
+
 it("retains valid windows and fails closed on invalid exclusions", async () => {
   const data = { ...range, tracking_since: range.from, retained_from: range.from,
     refreshed_at: range.to, time_zone: "Africa/Dar_es_Salaam", pages: [] };

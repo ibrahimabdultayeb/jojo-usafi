@@ -27,6 +27,8 @@ it("classifies the first external host without query strings or lookalike domain
   expect(sourceFor(site, "https://m.facebook.com/share")).toBe("social");
   expect(sourceFor(site, "https://facebook.com.example")).toBe("referral");
   expect(sourceFor(new URL("?utm_source=private",site),"https://twitter.com")).toBe("campaign");
+  expect(sourceFor(new URL("?src=wa-status",site),"https://google.com/")).toBe("campaign");
+  expect(sourceFor(new URL("?src=",site),"https://google.com/")).toBe("search");
   expect([390,767,768,1023,1024,1920].map(deviceFor)).toEqual(["mobile","mobile","tablet","tablet","desktop","desktop"]);
 });
 
@@ -106,6 +108,62 @@ it("records nothing from a staff device, before storage and again at flush", () 
   t.track({ event:"page_view" });
   t.flush();
   expect(send).toHaveBeenCalledTimes(1);
+});
+
+const bodyOf = (call: number) => String(send.mock.calls[call][1]?.body);
+
+it("tags a visit that lands on a tagged link for the whole tab, first touch only", () => {
+  vi.stubGlobal("location", new URL("https://shop.example/sw/shop?src=wa-status"));
+  const landing = createTracker();
+  landing.track({ event: "page_view" });
+  landing.flush();
+  const first = JSON.parse(bodyOf(0));
+  expect(first).toMatchObject({ source: "campaign", campaign: "wa-status",
+    events: [{ event: "session_start", path: "/shop", locale: "sw" }, { event: "page_view" }] });
+
+  // The next page in the same tab carries another tag: the landing's label still wins.
+  vi.stubGlobal("location", new URL("https://shop.example/cart?src=tiktok"));
+  const later = createTracker();
+  later.track({ event: "page_view" });
+  later.flush();
+  expect(JSON.parse(bodyOf(1))).toMatchObject({ session_id: first.session_id, source: "campaign", campaign: "wa-status",
+    events: [{ event: "page_view", path: "/cart" }] });
+});
+
+it("stores an unknown tag as other, never its text, and leaves untagged visits without one", () => {
+  vi.stubGlobal("location", new URL("https://shop.example/shop?src=Asha%20%2B255%20712%20234%20567"));
+  const unknown = createTracker();
+  unknown.track({ event: "page_view" });
+  unknown.flush();
+  expect(JSON.parse(bodyOf(0))).toMatchObject({ source: "campaign", campaign: "other" });
+  expect(bodyOf(0)).not.toMatch(/Asha|255|712/);
+  expect(storage.get("jojo.tab.v1")).not.toMatch(/Asha|255|712/);
+
+  storage.clear();
+  vi.stubGlobal("location", site);
+  const plain = createTracker();
+  plain.track({ event: "page_view" });
+  plain.flush();
+  const untagged = JSON.parse(bodyOf(1));
+  expect(untagged.source).toBe("search");
+  expect(untagged).not.toHaveProperty("campaign");
+});
+
+it("restores tabs from before tagged links and repairs a tampered label", () => {
+  const id = "ce3a5862-aeaa-4560-94a3-0ceb589b62d5";
+  storage.set("jojo.tab.v1", JSON.stringify({ session_id: id, source: "direct", device: "mobile" }));
+  const older = createTracker();
+  older.track({ event: "page_view" });
+  older.flush();
+  expect(JSON.parse(bodyOf(0))).toEqual({ session_id: id, source: "direct", device: "mobile",
+    events: [{ event: "page_view", path: "/shop", locale: "sw" }] });
+
+  storage.set("jojo.tab.v1", JSON.stringify({ session_id: id, source: "direct", device: "mobile", campaign: "Call 0712 234 567" }));
+  const tampered = createTracker();
+  tampered.track({ event: "page_view" });
+  tampered.flush();
+  expect(JSON.parse(bodyOf(1))).toMatchObject({ source: "campaign", campaign: "other" });
+  expect(bodyOf(1)).not.toMatch(/0712/);
 });
 
 it("counts checkout only on the checkout page with something in the cart", () => {

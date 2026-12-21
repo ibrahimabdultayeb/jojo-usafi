@@ -2055,6 +2055,7 @@ export type Database = {
       }
       web_events: {
         Row: {
+          campaign: string | null
           category: string | null
           device: string
           event: string
@@ -2072,6 +2073,7 @@ export type Database = {
           source: string
         }
         Insert: {
+          campaign?: string | null
           category?: string | null
           device: string
           event: string
@@ -2089,6 +2091,7 @@ export type Database = {
           source: string
         }
         Update: {
+          campaign?: string | null
           category?: string | null
           device?: string
           event?: string
@@ -2286,6 +2289,7 @@ export type Database = {
       }
       jojo_analytics_customers: {
         Args: {
+          p_campaign?: string
           p_category?: string
           p_device?: string
           p_from: string
@@ -2297,6 +2301,7 @@ export type Database = {
       }
       jojo_analytics_funnel: {
         Args: {
+          p_campaign?: string
           p_category?: string
           p_device?: string
           p_from: string
@@ -2308,6 +2313,7 @@ export type Database = {
       }
       jojo_analytics_overview: {
         Args: {
+          p_campaign?: string
           p_category?: string
           p_device?: string
           p_from: string
@@ -2319,6 +2325,7 @@ export type Database = {
       }
       jojo_analytics_products: {
         Args: {
+          p_campaign?: string
           p_category?: string
           p_device?: string
           p_from: string
@@ -2330,6 +2337,7 @@ export type Database = {
       }
       jojo_analytics_searches: {
         Args: {
+          p_campaign?: string
           p_category?: string
           p_device?: string
           p_from: string
@@ -2341,6 +2349,7 @@ export type Database = {
       }
       jojo_analytics_sources_devices: {
         Args: {
+          p_campaign?: string
           p_category?: string
           p_device?: string
           p_from: string
@@ -2352,6 +2361,7 @@ export type Database = {
       }
       jojo_analytics_top_pages: {
         Args: {
+          p_campaign?: string
           p_category?: string
           p_device?: string
           p_from: string
@@ -2435,6 +2445,7 @@ export type Database = {
       jojo_family_is_public: { Args: { p_family_id: string }; Returns: boolean }
       jojo_ingest_web_events: {
         Args: {
+          p_campaign?: string
           p_device: string
           p_events: Json
           p_session_id: string
