@@ -1,10 +1,10 @@
 "use client";
-import Image from "next/image";
+import { CataloguePhoto } from "./products/CataloguePhoto";
+import { productHref } from "./products/catalogueControls";
 import Link from "@/components/ui/LoadingLink";
 import type { AdminCatalogueProduct } from "@/lib/catalogue/admin";
 import { Badge } from "./ui";
 import { CatalogueEmpty } from "./CatalogueStates";
-import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { AdminToolbar, Pager } from "@/components/admin/toolbar/AdminToolbar";
 import { useAdminList, useToolbarCopy } from "@/components/admin/toolbar/useAdminList";
 import { options, paginate } from "@/components/admin/toolbar/model";
@@ -36,7 +36,7 @@ function Inventory() {
       <span>{c.units}</span>
     </div>}
     <CatalogueResults workspace={workspace}>
-      {rows => <CatalogueRows rows={rows} page={result!.page} media={false}/>}
+      {rows => <CatalogueRows query={list.resetKey} rows={rows} page={result!.page} media={false}/>}
     </CatalogueResults>
   </div>;
 }
@@ -68,7 +68,7 @@ function Media({ products }: { products: AdminCatalogueProduct[] }) {
   </>;
 }
 
-function CatalogueRows({rows, page, media}: {rows: AdminCatalogueProduct[]; page: number; media: boolean}) {
+function CatalogueRows({rows, page, media, query = ""}: {query?: string; rows: AdminCatalogueProduct[]; page: number; media: boolean}) {
   const { locale, t: dict } = useLocale();
   const t = dict.adminToolbar;
   const c = dict.admin.catalogue;
@@ -79,12 +79,10 @@ function CatalogueRows({rows, page, media}: {rows: AdminCatalogueProduct[]; page
         {product => {
           const empty = product.available <= 0;
           const low = !empty && product.available <= product.lowStockThreshold;
-          const href = `/admin/products/${encodeURIComponent(product.sku)}${locale === "sw" ? "?lang=sw" : ""}`;
+          const href = media ? "/admin/products/" + encodeURIComponent(product.sku) : productHref(product.sku, "inventory", query, locale);
           return <div data-sku={product.sku} className="inventory-card" data-stock={empty ? "out" : low ? "low" : "healthy"}>
             <Link prefetch={false} href={href} className="inventory-product">
-              <span className={`inventory-photo ${product.imageUrl ? "" : "inventory-photo-missing"}`}>
-                {product.imageUrl ? <Image src={product.imageUrl} alt="" width={40} height={40} sizes="40px" className="inventory-product-image"/> : <AdminIcon name="photo" />}
-              </span>
+              <CataloguePhoto src={product.imageUrl}/>
               <span className="inventory-identity">
                 <strong>{product.name}</strong>
                 <span>{[product.brandName, product.packSize, product.sku, product.categoryName].filter(Boolean).join(" · ")}</span>

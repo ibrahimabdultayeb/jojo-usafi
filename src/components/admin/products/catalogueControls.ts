@@ -45,3 +45,12 @@ export function catalogueControls(kind: CatalogueKind, dict: Dictionary, values:
     ],
   };
 }
+
+export function productHref(sku: string, kind: CatalogueKind, query: string, locale: string, receive = false) {
+  const params = new URLSearchParams();
+  if (locale === "sw") params.set("lang", "sw");
+  if (receive) params.set("receive", "1");
+  params.set("from", kind);
+  params.set("list", query);
+  return "/admin/products/" + encodeURIComponent(sku) + "?" + params + (receive ? "#receive-stock" : "");
+}

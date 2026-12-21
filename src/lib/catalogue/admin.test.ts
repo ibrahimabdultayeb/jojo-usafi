@@ -1,6 +1,6 @@
 import { beforeEach, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
-const mocks = vi.hoisted(() => ({ rpc: vi.fn(), from: vi.fn(), shelf: vi.fn(), count: vi.fn(), rows: vi.fn() }));
+const mocks = vi.hoisted(() => ({ rpc: vi.fn(), from: vi.fn(), shelf: vi.fn(), count: vi.fn(), rows: vi.fn(), eq: vi.fn() }));
 vi.mock("@/lib/supabase/server", () => ({ getServerSupabase: async () => mocks }));
 vi.mock("@/lib/supabase/public", () => ({
   getPublicSupabase: () => ({ from: mocks.shelf }),
@@ -15,7 +15,7 @@ beforeEach(() => {
   mocks.shelf.mockReturnValue({ select: async () => ({ count: 0, error: null }) });
   mocks.from.mockReturnValue({ select: (_columns: string, options?: {head?: boolean}) => {
     if (options?.head) return mocks.count();
-    const q = { order: () => q, range: async () => { const result = await mocks.rows(); return { ...result, count: result.data?.length }; } }; return q;
+    const q = { eq: mocks.eq, order: () => q, range: async () => { const result = await mocks.rows(); return { ...result, count: result.data?.length }; } }; return q;
   } });
 });
 it.each([true, false, null])("rejects identity failure with data %s", async (data) => {
@@ -76,4 +76,10 @@ it("returns normal staff rows without extra counts or public substitution", asyn
   });
   expect(mocks.shelf).not.toHaveBeenCalled();
   expect(mocks.count).not.toHaveBeenCalled();
+});
+
+it("requests only the opened SKU and distinguishes missing detail from an empty catalogue", async () => {
+  await expect(getAdminCatalogue("LP-001")).resolves.toMatchObject({ products: [] });
+  expect(mocks.eq).toHaveBeenCalledWith("sku", "LP-001");
+  expect(mocks.shelf).not.toHaveBeenCalled();
 });

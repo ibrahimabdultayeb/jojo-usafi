@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useContext, type ReactNode } from "react";
-import Image from "next/image";
+import { CataloguePhoto } from "./CataloguePhoto";
 import { fill } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 import { formatTsh } from "@/lib/admin/format";
@@ -18,7 +18,7 @@ import { PageTransition } from "../toolbar/Paging";
 import { pageRange, parseList } from "../toolbar/model";
 import { useAdminList, useToolbarCopy } from "../toolbar/useAdminList";
 import { usePagedData } from "../toolbar/usePagedData";
-import { catalogueControls, requestedChoices, type CatalogueKind } from "./catalogueControls";
+import { catalogueControls, productHref, requestedChoices, type CatalogueKind } from "./catalogueControls";
 import styles from "./CatalogueResults.module.css";
 
 export function useCatalogueList(kind: CatalogueKind, costs = false) {
@@ -35,20 +35,17 @@ export function useCatalogueList(kind: CatalogueKind, costs = false) {
 
 type Workspace = ReturnType<typeof useCatalogueList>;
 
-export function CatalogueBoardCard({ row, kind }: { row: CatalogueRow; kind: CatalogueKind }) {
+function CatalogueBoardCard({ row, kind, query }: { row: CatalogueRow; kind: CatalogueKind; query: string }) {
   const { t, locale } = useLocale();
   const role = useContext(AdminRoleContext);
   const inventory = kind === "inventory";
   const receive = inventory && can(role, "products.editStock");
-  const href = "/admin/products/" + encodeURIComponent(row.sku);
-  const language = locale === "sw" ? "?lang=sw" : "";
-  const target = receive ? href + (language || "?") + (language ? "&" : "") + "receive=1#receive-stock" : href + language;
+  const href = productHref(row.sku, kind, query, locale);
+  const target = receive ? productHref(row.sku, kind, query, locale, true) : href;
   const p = t.adminProduct;
   return <article data-sku={row.sku} className={styles.card}>
-    <Link prefetch={false} className="inventory-product" href={href + language}>
-      <span className={"inventory-photo" + (row.imageUrl ? "" : " inventory-photo-missing")}>
-        {row.imageUrl ? <Image src={row.imageUrl} width={40} height={40} sizes="40px" alt=""/> : <AdminIcon name="photo"/>}
-      </span>
+    <Link prefetch={false} className="inventory-product" href={href}>
+      <CataloguePhoto src={row.imageUrl}/>
       <span className="inventory-identity"><strong>{row.name}</strong>
         <span>{[row.sku, row.brandName, row.packSize].filter(Boolean).join(" · ")}</span>
       </span>
@@ -90,7 +87,7 @@ export function CatalogueResults({ workspace, children }: {
           : board ? <Board columns={controls.columns.map(({ value, label }) => ({
               id: value, title: label, ...result.columns[value],
             }))} label={t.adminToolbar.board} getKey={row => row.sku} pending={pending} more={more}>
-            {row => <CatalogueBoardCard row={row} kind={kind}/>}
+            {row => <CatalogueBoardCard row={row} kind={kind} query={list.resetKey}/>}
           </Board> : children(result.rows)}
       </PageTransition>
     </div>

@@ -1,7 +1,8 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import Image from "next/image";
+import { CataloguePhoto } from "./CataloguePhoto";
+import { productHref } from "./catalogueControls";
 import Link from "@/components/ui/LoadingLink";
 import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { StatusChip } from "@/components/admin/kit/StatusMark";
@@ -19,9 +20,10 @@ import styles from "./ProductsList.module.css";
  * Category and On hand · Reserved join at the wide tier via a container query.
  * "Open" stretches over the record, so a row is one tab stop plus its switch.
  */
-export function ProductRecord({ product, locale, missingCost, canEdit, pending, onToggle }: {
+export function ProductRecord({ product, locale, query, missingCost, canEdit, pending, onToggle }: {
   product: AdminProduct;
   locale: Locale;
+  query: string;
   missingCost: boolean;
   canEdit: boolean;
   /** The value being saved, while a save is in flight. */
@@ -37,15 +39,11 @@ export function ProductRecord({ product, locale, missingCost, canEdit, pending, 
   const visible = saving ? pending : product.visible;
   const editable = canEdit && visibilityPatch(product, !product.visible) !== null;
   const selling = product.offerPrice ?? product.price;
-  const href = `/admin/products/${encodeURIComponent(product.sku)}${locale === "sw" ? "?lang=sw" : ""}`;
+  const href = productHref(product.sku, "products", query, locale);
 
   return (
     <div className={styles.record} data-sku={product.sku}>
-      <span className={`${styles.photo} admin-product-thumbnail`} data-empty={product.image ? undefined : ""}>
-        {product.image
-          ? <Image src={product.image.src} alt="" fill sizes="48px"/>
-          : <AdminIcon name="photo" />}
-      </span>
+      <CataloguePhoto large src={product.image?.src}/>
 
       <div className={styles.product}>
         <span className={styles.name}>{product.name}</span>

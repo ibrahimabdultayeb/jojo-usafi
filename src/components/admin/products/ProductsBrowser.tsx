@@ -79,8 +79,8 @@ export function ProductsBrowser({ showCosts, locale }: { showCosts: boolean; loc
     <div className={`admin-kit ${styles.root}`}>
       <PageHeader title={heading} description={description} toolbar={<Toolbar list={list} statuses={choices}/>}
         actions={showCosts ? <Link prefetch={false} className={styles.action} href="/admin/products/cost-prices">
-      <AdminIcon name="money" size={16} />{copy.adminCosts.bulk}
-    </Link> : undefined}/>
+          <AdminIcon name="money" size={16} />{copy.adminCosts.bulk}
+        </Link> : undefined}/>
 
       <CatalogueResults workspace={workspace}>
         {() => <>
@@ -97,7 +97,7 @@ export function ProductsBrowser({ showCosts, locale }: { showCosts: boolean; loc
           </div>
           <AnimatedList as="ul" className={styles.rows} items={shown} getKey={product => product.sku}
             setKey={result?.page} exit reorder>
-            {product => <ProductRecord product={product} locale={locale} canEdit={canEdit}
+            {product => <ProductRecord query={list.resetKey} product={product} locale={locale} canEdit={canEdit}
               missingCost={costBySku.get(product.sku) ?? false} pending={pending[product.sku]}
               onToggle={(sku, next) => void setVisibility(sku, next)}/>}
           </AnimatedList>
