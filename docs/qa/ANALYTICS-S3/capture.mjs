@@ -12,7 +12,12 @@ import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const here = dirname(fileURLToPath(import.meta.url));
+// S10 shots and results go to their own folder; S3's stay where they were.
+const [setArg = "early"] = process.argv.slice(2);
+const here = setArg.startsWith("s10")
+  ? join(dirname(fileURLToPath(import.meta.url)), "..", "ANALYTICS-S10")
+  : dirname(fileURLToPath(import.meta.url));
+mkdirSync(here, { recursive: true });
 const work = join(here, "..", "..", "..", "tmp", "analytics-s3");
 mkdirSync(work, { recursive: true });
 const base = "http://127.0.0.1:3017";
@@ -77,6 +82,27 @@ async function shot({ who, lang, width, week = "", open = [], all = false, name 
       measures: text("summary > span:nth-child(2)"),
       verdicts: text("summary > span:first-child"),
       reasons: text("summary > span:nth-child(5)"),
+      // S10 rows: the icon must sit on the centre of its text's FIRST line (±1.5px),
+      // and no two pieces of a row may overlap side by side.
+      alignIssues: [...document.querySelectorAll("[data-align]")].flatMap(row => {
+        const icon = row.querySelector(":scope > svg"), text = row.querySelector("[data-text]");
+        const issues = [];
+        if (icon && text) {
+          const range = document.createRange();
+          range.selectNodeContents(text);
+          const first = range.getClientRects()[0], box = icon.getBoundingClientRect();
+          const gap = first ? Math.abs((box.top + box.bottom) / 2 - (first.top + first.bottom) / 2) : 0;
+          if (gap > 1.5) issues.push(`icon ${gap.toFixed(1)}px off: ${text.textContent.trim().slice(0, 40)}`);
+        }
+        const parts = [...row.children].map(c => c.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0)
+          .sort((a, b) => a.left - b.left);
+        for (let i = 1; i < parts.length; i++) {
+          const a = parts[i - 1], b = parts[i];
+          if (a.bottom > b.top && b.bottom > a.top && a.right > b.left + 0.5) issues.push(`overlap in: ${row.textContent.trim().slice(0, 40)}`);
+        }
+        return issues;
+      }),
+      changes: document.querySelector("#progress-changes")?.closest("section")?.innerText ?? null,
       // Rows where the verdict badge runs into the measure name on the same line.
       badgeOverlaps: [...document.querySelectorAll("summary")].filter(s => {
         const badge = s.querySelector(":scope > span:first-child > span"), name = s.children[1];
@@ -91,7 +117,8 @@ async function shot({ who, lang, width, week = "", open = [], all = false, name 
   });
   await page.screenshot({ path: join(here, id + ".jpg"), fullPage: true, type: "jpeg", quality: 82 });
   results.push({ id, url: page.url().replace(base, ""), errors, ...facts });
-  console.log(id, facts.overflowX ? "OVERFLOW" : "ok", facts.money ? "money" : "no-money", errors.length ? errors : "");
+  console.log(id, facts.overflowX ? "OVERFLOW" : "ok", facts.money ? "money" : "no-money",
+    `align:${facts.alignIssues.length}`, `badges:${facts.badgeOverlaps}`, errors.length ? errors : "");
   await context.close();
 }
 
@@ -108,6 +135,12 @@ for (const who of ["owner", "staff"]) {
   for (const lang of ["en", "sw"]) {
     for (const width of [390, 1440, 2560]) await shot({ who, lang, width });
   }
+}
+// "s10…": the What changed slice. The full grid above is all it needs.
+if (set.startsWith("s10")) {
+  await browser.close();
+  save();
+  process.exit(0);
 }
 // Details: opened rows with their 13-week line, the full list, and a week before tracking began.
 const rows = { en: ["Completed orders", "Visits"], sw: ["Maagizo yaliyokamilika", "Vipindi vya kutembelea"] };
