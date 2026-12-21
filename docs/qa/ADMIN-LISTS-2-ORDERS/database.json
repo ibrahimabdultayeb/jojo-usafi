@@ -1,0 +1,112 @@
+{
+  "anon": "Both denied (42501)",
+  "nonstaff": "Both denied (42501)",
+  "owner": {
+    "listComparisons": 52,
+    "boards": [
+      [
+        "new",
+        202,
+        10,
+        10
+      ],
+      [
+        "completed",
+        101,
+        10,
+        10
+      ],
+      [
+        "confirmed",
+        101,
+        10,
+        10
+      ],
+      [
+        "preparing",
+        101,
+        10,
+        10
+      ],
+      [
+        "exceptions",
+        202,
+        10,
+        10
+      ],
+      [
+        "out_for_delivery",
+        101,
+        10,
+        10
+      ],
+      [
+        "open",
+        404,
+        10,
+        10
+      ],
+      [
+        "resolved",
+        404,
+        10,
+        10
+      ]
+    ],
+    "invalidRejected": 3
+  },
+  "order_staff": {
+    "listComparisons": 52,
+    "boards": [
+      [
+        "new",
+        202,
+        10,
+        10
+      ],
+      [
+        "completed",
+        101,
+        10,
+        10
+      ],
+      [
+        "confirmed",
+        101,
+        10,
+        10
+      ],
+      [
+        "preparing",
+        101,
+        10,
+        10
+      ],
+      [
+        "exceptions",
+        202,
+        10,
+        10
+      ],
+      [
+        "out_for_delivery",
+        101,
+        10,
+        10
+      ],
+      [
+        "open",
+        404,
+        10,
+        10
+      ],
+      [
+        "resolved",
+        404,
+        10,
+        10
+      ]
+    ],
+    "invalidRejected": 3
+  }
+}

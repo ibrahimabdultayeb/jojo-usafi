@@ -107,6 +107,13 @@ snapshot.functions.push({
   authenticated_can_run: pagingSql.includes("grant execute on function public.jojo_stock_forecast_page(text,text[],text,integer,integer,text,text,boolean) to authenticated;"),
   service_can_run: false,
 });
+const orderPageSql = fs.readFileSync("supabase/migrations/20261222171000_paged_orders.sql", "utf8");
+snapshot.functions.push({
+  name: "jojo_order_page",
+  args: orderPageSql.split("create function public.jojo_order_page(")[1].split(")")[0],
+  authenticated_can_run: orderPageSql.includes("grant execute on function public.jojo_order_page(boolean,jsonb,text,integer,integer,text,text) to authenticated;"),
+  service_can_run: false,
+});
 // The keyed stock overload is pending rollout. Keep the historical three-argument
 // contract intact and check the editor against the migration it will require.
 const receiptSql = fs.readFileSync("supabase/migrations/20261221100100_stock_receipt_attempts.sql", "utf8");

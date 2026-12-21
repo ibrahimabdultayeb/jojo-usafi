@@ -1,0 +1,16 @@
+import { sql, login } from "./local.mjs";
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+const migration = readFileSync("supabase/migrations/20261222171000_paged_orders.sql","utf8");
+const read = name => readFileSync(new URL(name,import.meta.url),"utf8");
+const exists = () => sql("select count(*) from pg_proc where proname='jojo_order_page'");
+if (exists() === "0") sql(migration);
+assert.equal(exists(),"1");
+sql(read("rollback.sql"));
+assert.equal(exists(),"0");
+sql(migration);
+assert.equal(exists(),"1");
+console.log("Applied, rolled back and reapplied");
+await login("owner");
+if (sql("select count(*) from orders") === "0") sql(read("fixture.sql"));
+console.log(sql("select state,count(*) from orders group by 1; select status,count(*) from order_issues group by 1"));
