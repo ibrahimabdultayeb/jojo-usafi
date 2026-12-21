@@ -7,7 +7,7 @@ import type { PageResult } from "./model";
 // Never mix in-flight responses, or refetch adjacent columns on Show more.
 export function usePagedData<T extends PageResult<unknown>>(list: AdminList, endpoint: string) {
   const { ready, per, resetKey: query } = list;
-  const [data, setData] = useState<{ result: T; key: string; view: AdminList["view"] }>();
+  const [data, setData] = useState<{ result: T; key: string; per: AdminList["per"]; view: AdminList["view"] }>();
   const [error, setError] = useState<number>();
   const [pending, setPending] = useState(true);
   const [revision, setRevision] = useState(0);
@@ -19,7 +19,7 @@ export function usePagedData<T extends PageResult<unknown>>(list: AdminList, end
     const { signal } = controller;
     const params = new URLSearchParams(query);
     const base = new URLSearchParams(params);
-    for (const key of params.keys()) if (key.startsWith("more.") || key === "column") base.delete(key);
+    for (const key of params.keys()) if (key.startsWith("more.") || key === "column" || key === "lane") base.delete(key);
     const view = base.get("view") === "board" ? "board" : "list";
     const key = endpoint + "?" + base;
     async function read(search: URLSearchParams): Promise<T> {
@@ -52,12 +52,12 @@ export function usePagedData<T extends PageResult<unknown>>(list: AdminList, end
         if (target > 1) url.searchParams.set(field, String(target));
         else url.searchParams.delete(field);
       }
-      if (signal.aborted || location.search.slice(1) !== query) return;
+      if (signal.aborted || new URLSearchParams(location.search).toString() !== query) return;
       const complete = { ...result, columns };
       base.set("page", String(result.page));
       const settled = endpoint + "?" + base;
       cache.current = { key:settled, result:complete };
-      setData({ result:complete, key:settled, view });
+      setData({ result:complete, key:settled, per, view });
       setPending(false);
       if (url.href !== location.href) history.replaceState(null, "", url);
     }

@@ -1,5 +1,5 @@
 "use client";
-import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
+import { AnimatePresence, usePresence } from "motion/react";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { fill } from "@/lib/i18n";
 import { AdminIcon } from "../kit/AdminIcon";
@@ -35,24 +35,34 @@ export function NumberedPager({list, total, page}: { list:AdminList; total:numbe
   </nav>;
 }
 
+// Run both Web Animations in the same layout phase. A slow render must
+// never consume the exit before the incoming page has started painting.
 function Layer({children}: {children:ReactNode}) {
-  const present = useIsPresent();
-  return <div inert={!present}>{children}</div>;
+  const [present, remove] = usePresence();
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fade = ref.current!.animate([{opacity:present ? 0 : 1},{opacity:present ? 1 : 0}],
+      { duration:reduced ? 100 : 180, fill:"both" });
+    if (!present) fade.onfinish = () => remove?.();
+    return () => fade.cancel();
+  }, [present,remove]);
+  return <div ref={ref} inert={!present} data-active={present}>{children}</div>;
 }
 
 // A separate height animation leaves the toolbar, nav and text unscaled.
 export function PageTransition({children, identity}: {children:ReactNode; identity:string}) {
-  const reduced = useReducedMotion();
+
   const container = useRef<HTMLDivElement>(null);
   const height = useRef<number>(0);
   const animation = useRef<Animation | null>(null);
   useLayoutEffect(() => {
     const node = container.current!;
-    const current = node.lastElementChild!;
+    const current = node.querySelector<HTMLElement>('[data-active=true]')!;
     function measure() {
       const next = current.getBoundingClientRect().height;
       const from = animation.current?.playState === "running" ? node.getBoundingClientRect().height : height.current;
-      if (from && next !== height.current && !reduced) {
+      if (from && next !== height.current && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         animation.current?.cancel();
         animation.current = node.animate([{height:from+"px"},{height:next+"px"}],{duration:200,easing:"ease-out"});
       }
@@ -62,13 +72,10 @@ export function PageTransition({children, identity}: {children:ReactNode; identi
     const observer = new ResizeObserver(measure);
     observer.observe(current);
     return () => observer.disconnect();
-  }, [identity,reduced]);
+  }, [identity]);
   return <div ref={container} className={styles.frame} data-page-frame="">
-    <AnimatePresence initial={false} mode="popLayout">
-      <motion.div key={identity} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0,pointerEvents:"none"}}
-        transition={{duration: reduced ? 0.09 : 0.18}}>
-        <Layer>{children}</Layer>
-      </motion.div>
+    <AnimatePresence>
+      <Layer key={identity}>{children}</Layer>
     </AnimatePresence>
   </div>;
 }

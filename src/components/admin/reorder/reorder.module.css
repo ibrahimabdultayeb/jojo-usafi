@@ -117,3 +117,10 @@
   .controls { padding:12px 10px; gap:8px; }
   .board { padding-inline:6px; }
 }
+
+.controls [data-page-bar] { position:relative; }
+.controls [data-page-bar]::after {
+  content:""; height:2px; position:absolute; inset:auto 0 -5px;
+  background:var(--admin-blue); opacity:0; transition:opacity 90ms;
+}
+.controls [data-page-bar][aria-busy=true]::after { opacity:1; }

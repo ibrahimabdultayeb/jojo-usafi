@@ -71,6 +71,7 @@ export function parseList(params: URLSearchParams, facets: Facet[], sorts: Optio
 export function updateList(params: URLSearchParams, changes: Record<string, string[] | string>) {
   const next = new URLSearchParams(params);
   next.delete("page");
+  next.delete("lane");
   for (const key of Array.from(next.keys())) if (key.startsWith("more.")) next.delete(key);
   for (const [key, value] of Object.entries(changes)) {
     next.delete(key);

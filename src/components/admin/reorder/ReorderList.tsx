@@ -100,12 +100,14 @@ export function ReorderList({ locale, manage }: Props) {
     <div className={"admin-card " + styles.workspace}>
       <div className={styles.controls}>
         <AdminToolbar list={list} label={t.search} segmentedSort/>
-        {result && data?.view === "list" ? <Pager list={list} result={pageRange(result.total,result.page,list.per)}/>
+        <div data-page-bar="" aria-busy={pending}>
+        {result && data?.view === "list" ? <Pager list={{...list,per:data.per}} result={pageRange(result.total,result.page,data.per)}/>
           : <div className={styles.total} role="status">{result && fill(t.rows,{n:result.total})}</div>}
+        </div>
       </div>
       <div aria-busy={pending} data-results="">
         {error ? <AdminState cardless tone="error" icon="error" title={dict.adminOverview.error}
-          body={forbidden ? dict.admin.auth.forbidden : t.error}
+          body={error === 401 ? dict.admin.auth.signedOut : forbidden ? dict.admin.auth.forbidden : t.error}
           action={<button type="button" className="admin-link-button" onClick={reload}>{dict.adminOverview.retry}</button>}/>
         : result && data && <PageTransition identity={data.key}>
           {!result.total ? filtered ? <AdminState cardless icon="search" title={t.none} body={t.noneBody}

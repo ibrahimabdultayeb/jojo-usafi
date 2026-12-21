@@ -20,15 +20,16 @@ export function Board<Row>({columns, getKey, children, more, pending, label}: {
   function go(i:number) {
     const node = track.current!;
     const target = node.children[i] as HTMLElement;
-    node.scrollTo({left:target.offsetLeft,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+    node.scrollTo({left:target.offsetLeft - (node.firstElementChild as HTMLElement).offsetLeft,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
   }
   useLayoutEffect(() => {
     const node = track.current!;
     const position = new URL(location.href).searchParams.get("lane");
     const selected = Array.from(node.children).find(el => el.getAttribute("data-column") === position);
-    if (selected instanceof HTMLElement) node.scrollLeft = selected.offsetLeft;
+    if (selected instanceof HTMLElement) node.scrollLeft = selected.offsetLeft - (node.firstElementChild as HTMLElement).offsetLeft;
     function sync() {
-      const step = (node.children[1] as HTMLElement | undefined)?.offsetLeft || node.clientWidth;
+      const first = node.children[0] as HTMLElement;
+      const step = ((node.children[1] as HTMLElement | undefined)?.offsetLeft ?? node.clientWidth) - first.offsetLeft;
       const i = Math.round(node.scrollLeft / step) || 0;
       setIndex(i);
       const url = new URL(location.href);
@@ -36,8 +37,9 @@ export function Board<Row>({columns, getKey, children, more, pending, label}: {
       else url.searchParams.delete("lane");
       if (url.href !== location.href) history.replaceState(null, "", url);
     }
-    node.addEventListener("scrollend", sync);
-    return () => node.removeEventListener("scrollend", sync);
+    node.addEventListener("scroll", sync, { passive:true });
+    if (selected) sync();
+    return () => node.removeEventListener("scroll", sync);
   }, []);
   return <div className={styles.board}>
     <div className={styles.indicator}>

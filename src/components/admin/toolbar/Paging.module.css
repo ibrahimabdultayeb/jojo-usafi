@@ -13,6 +13,8 @@
 .links button:hover:not([aria-disabled=true]), .more:hover { background:var(--admin-hover); }
 .links button[aria-current] { background:var(--admin-selected); color:var(--admin-selected-strong); }
 .wide > span, .compact > span { display:grid; place-items:center; cursor:default; }
+.wide { width:308px; }
+.compact { width:220px; }
 .compact, .indicator { display:none; }
 .frame { position:relative; overflow:clip; overflow-anchor:none; }
 .board { max-width:1540px; margin-inline:auto; }
@@ -59,6 +61,10 @@
   .wide { display:none; }
   .compact { display:flex; }
   .links button { padding-inline:0; }
+  .compact > span { min-width:44px; }
+}
+@container (max-width:330px) {
+  .compact { width:auto; }
   .compact > span { min-width:16px; }
 }
 @container (max-width:600px) {
@@ -69,3 +75,5 @@
   .indicator button > span { background:var(--admin-muted); width:8px; height:8px; border-radius:10px; }
   .indicator button[aria-current=true] > span { background:var(--admin-blue); width:22px; }
 }
+
+.frame > [inert] { position:absolute; inset:0 0 auto; pointer-events:none; }
