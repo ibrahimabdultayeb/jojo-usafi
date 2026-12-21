@@ -5,7 +5,7 @@
  */
 import { formatPercentValue, formatTsh } from "@/lib/admin/format";
 import { fill, type Dictionary, type Locale } from "@/lib/i18n";
-import type { HolidayId, Note, ShopDate, Values } from "@/lib/admin/progress/index";
+import type { Grain, HolidayId, Note, ShopDate, Values } from "@/lib/admin/progress/index";
 import { dayText } from "@/components/admin/charts/period";
 import type { ReasonRef, SampleNoun, Unit } from "./scorecard-model";
 
@@ -59,4 +59,27 @@ export function reasonText(t: Dictionary, ref: ReasonRef, unit: Unit, locale: Lo
 
 export function noteText(t: Dictionary, note: Note, unit: Unit, locale: Locale): string {
   return fill(t.adminProgress.notes[note.key], values(t, note.values, unit, locale));
+}
+
+/** "Sat 23 Jan 2027": a day record always names its day (plan F9). */
+export function dayDate(locale: Locale) {
+  const format = new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB", {
+    weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+  });
+  return (day: ShopDate) => format.format(new Date(day));
+}
+
+/** A streak's length. Zero reads as words ("None right now" / "None yet"), one and many as whole forms. */
+export function streakLength(t: Dictionary, grain: Grain, count: number, when: "now" | "ever"): string {
+  const r = t.adminProgress.records;
+  if (count === 0) return when === "now" ? r.noneNow : r.noneYet;
+  const forms = grain === "week" ? r.weeks : r.days;
+  return fill(count === 1 ? forms.one : forms.many, { count: count.toLocaleString("en-TZ") });
+}
+
+/** "Paused over 1 week that was not counted…": only ever shown for 1 or more. */
+export function pausedText(t: Dictionary, grain: Grain, count: number): string {
+  const p = t.adminProgress.records.paused;
+  const template = grain === "week" ? (count === 1 ? p.weekOne : p.weekMany) : (count === 1 ? p.dayOne : p.dayMany);
+  return fill(template, { count: count.toLocaleString("en-TZ") });
 }

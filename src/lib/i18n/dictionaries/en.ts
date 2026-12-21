@@ -356,6 +356,56 @@ export const en = {
         stockOutTotalMany: "{count} stock-out days across the top 20 sellers",
       },
     },
+    // ANALYTICS S11: records and streaks. Nothing is a record before 4 clean
+    // weeks; a period that was not counted pauses a streak.
+    records: {
+      title: "Records and streaks",
+      intro: "Your best so far, from fully counted weeks and days.",
+      waitingTitle: "Records start after 4 clean weeks.",
+      waitingBody: "Before that, every early week would be a record, so none are shown. Streaks start at the same time.",
+      progress: "{count} of 4 clean weeks",
+      waitingTrading: "Order records and streaks start after 4 clean weeks: {count} of 4 so far.",
+      waitingWeb: "Website records and streaks start after 4 clean weeks: {count} of 4 so far.",
+      bestWeek: "Best week",
+      bestDay: "Best day",
+      newRecord: "New record!",
+      noWeek: "No week with enough data yet",
+      noDay: "No day with enough data yet",
+      rule: "Only fully counted weeks and days can hold a record. A rate needs at least {rate} behind it, and a time at least {orders} orders.",
+      streaks: "Streaks",
+      now: "Now",
+      longest: "Longest",
+      since: "since {date}",
+      longestNow: "Your longest so far",
+      noneNow: "None right now",
+      noneYet: "None yet",
+      weeks: { one: "{count} week", many: "{count} weeks" },
+      days: { one: "{count} day", many: "{count} days" },
+      paused: {
+        weekOne: "Paused over {count} week that was not counted. A gap never breaks or extends a streak.",
+        weekMany: "Paused over {count} weeks that were not counted. A gap never breaks or extends a streak.",
+        dayOne: "Paused over {count} day that was not counted. A gap never breaks or extends a streak.",
+        dayMany: "Paused over {count} days that were not counted. A gap never breaks or extends a streak.",
+      },
+      kinds: {
+        ordersTypical: {
+          name: "Weeks at or above typical completed orders",
+          help: "A counted week adds to the streak when completed orders reach your typical week (the middle of the 4 counted weeks before it).",
+        },
+        visitsTypical: {
+          name: "Weeks at or above typical visits",
+          help: "A counted week adds to the streak when visits reach your typical week (the middle of the 4 counted weeks before it).",
+        },
+        deliveries: {
+          name: "Days with every delivery made first time",
+          help: "Every order sent out that day was delivered on the first try. Days with no deliveries are skipped.",
+        },
+        stock: {
+          name: "Days with no best seller out of stock",
+          help: "None of your 20 best sellers ran out that day.",
+        },
+      },
+    },
   },
   adminOverview: {
     briefing: {

@@ -361,6 +361,57 @@ export const sw: Dictionary = {
         stockOutTotalMany: "Siku {count} za kukosekana kwa bidhaa 20 zinazouzwa zaidi",
       },
     },
+    // ANALYTICS S11: PENDING NATIVE REVIEW. "Rekodi", "Rekodi mpya!", "Mfululizo",
+    // "Wiki bora kuliko zote" and "Mfululizo umesimama" follow the plan's glossary.
+    // wiki/siku are n-class: singular "haikuhesabiwa", plural "hazikuhesabiwa".
+    records: {
+      title: "Rekodi na mifululizo",
+      intro: "Matokeo yako bora hadi sasa, kutoka wiki na siku zilizohesabiwa kikamilifu.",
+      waitingTitle: "Rekodi zinaanza baada ya wiki 4 safi.",
+      waitingBody: "Kabla ya hapo kila wiki ya mwanzo ingekuwa rekodi, kwa hiyo hakuna inayoonyeshwa. Mifululizo inaanza wakati huo huo.",
+      progress: "{count} kati ya wiki 4 safi",
+      waitingTrading: "Rekodi na mifululizo ya maagizo zinaanza baada ya wiki 4 safi: {count} kati ya 4 hadi sasa.",
+      waitingWeb: "Rekodi na mifululizo ya tovuti zinaanza baada ya wiki 4 safi: {count} kati ya 4 hadi sasa.",
+      bestWeek: "Wiki bora kuliko zote",
+      bestDay: "Siku bora kuliko zote",
+      newRecord: "Rekodi mpya!",
+      noWeek: "Bado hakuna wiki yenye data ya kutosha",
+      noDay: "Bado hakuna siku yenye data ya kutosha",
+      rule: "Wiki na siku zilizohesabiwa kikamilifu tu ndizo zinaweza kuwa rekodi. Kiwango kinahitaji angalau {rate}, na muda unahitaji angalau maagizo {orders}.",
+      streaks: "Mifululizo",
+      now: "Sasa",
+      longest: "Mrefu zaidi",
+      since: "tangu {date}",
+      longestNow: "Mfululizo wako mrefu zaidi hadi sasa",
+      noneNow: "Hakuna kwa sasa",
+      noneYet: "Bado hakuna",
+      weeks: { one: "wiki {count}", many: "wiki {count}" },
+      days: { one: "siku {count}", many: "siku {count}" },
+      paused: {
+        weekOne: "Mfululizo umesimama kwa wiki {count} ambayo haikuhesabiwa. Pengo halivunji wala haliongezi mfululizo.",
+        weekMany: "Mfululizo umesimama kwa wiki {count} ambazo hazikuhesabiwa. Pengo halivunji wala haliongezi mfululizo.",
+        dayOne: "Mfululizo umesimama kwa siku {count} ambayo haikuhesabiwa. Pengo halivunji wala haliongezi mfululizo.",
+        dayMany: "Mfululizo umesimama kwa siku {count} ambazo hazikuhesabiwa. Pengo halivunji wala haliongezi mfululizo.",
+      },
+      kinds: {
+        ordersTypical: {
+          name: "Wiki zenye maagizo yaliyokamilika ya kawaida au zaidi",
+          help: "Wiki iliyohesabiwa inaongeza mfululizo pale maagizo yaliyokamilika yanapofikia wiki yako ya kawaida (kiwango cha kati cha wiki 4 zilizohesabiwa kabla yake).",
+        },
+        visitsTypical: {
+          name: "Wiki zenye vipindi vya kutembelea vya kawaida au zaidi",
+          help: "Wiki iliyohesabiwa inaongeza mfululizo pale vipindi vya kutembelea vinapofikia wiki yako ya kawaida (kiwango cha kati cha wiki 4 zilizohesabiwa kabla yake).",
+        },
+        deliveries: {
+          name: "Siku ambazo kila agizo lilifika mara ya kwanza",
+          help: "Kila agizo lililotumwa siku hiyo lilifika mara ya kwanza. Siku zisizo na usafirishaji zinarukwa.",
+        },
+        stock: {
+          name: "Siku bila bidhaa bora kuisha",
+          help: "Hakuna kati ya bidhaa zako 20 zinazouzwa zaidi iliyoisha siku hiyo.",
+        },
+      },
+    },
   },
   adminOverview: {
     briefing: {
