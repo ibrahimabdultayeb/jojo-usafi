@@ -168,7 +168,10 @@ try {
         new URL(page.url()).searchParams.get("products") === (tab === "opportunities" ? "opportunities" : null));
       if (who === "owner" && (width === 1440 || width === 390) && n < 2) {
         await page.mouse.move(0, 0);
+        // A card taller than a phone screen is stitched together; keep the fixed bars out of it.
+        await page.evaluate(() => { for (const el of document.querySelectorAll("body *")) if (["fixed", "sticky"].includes(getComputedStyle(el).position)) { el.dataset.v = el.style.visibility; el.style.visibility = "hidden"; } });
         await page.locator("#products").screenshot({ path: join(here, `polish-${lang}-${width}-${tab}.jpg`), type: "jpeg", quality: 72 });
+        await page.evaluate(() => { for (const el of document.querySelectorAll("[data-v]")) { el.style.visibility = el.dataset.v; delete el.dataset.v; } });
       }
     }
     await context.close();
