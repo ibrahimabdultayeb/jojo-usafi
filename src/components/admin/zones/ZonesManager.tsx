@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Card, Field, SaveState, Sheet, Toggle, inputClass, useSheetPresence } from "@/components/admin/ui";
 import { parseMoneyInput } from "@/lib/domain/money";
-import { formatTsh } from "@/lib/admin/format";
+import { CURRENCY_LABEL, formatTsh } from "@/lib/admin/format";
 import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { can, type Role } from "@/lib/admin/permissions";
 import { saveZoneAction, type ZonePatch } from "@/lib/admin/actions";
@@ -73,6 +73,13 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
     flash([row.id]);
   }, [zones, flash]);
 
+  // A new draft must cancel the previous success timer, including on a fast failed save.
+  useEffect(() => {
+    if (save !== "saved") return;
+    const timer = window.setTimeout(() => setSave("idle"), 3000);
+    return () => window.clearTimeout(timer);
+  }, [save]);
+
   const mayEdit = can(role, "delivery.manage");
 
   function edit(draft: ZoneDraft, activate = false) {
@@ -110,7 +117,6 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
         toast({ message: activating ? copy.zoneActivated : copy.zoneSaved });
         glowNext.current = { id: draft.id, name: draft.name, known: new Set(zones.map(z => z.id)) };
         router.refresh();
-        window.setTimeout(() => setSave("idle"), 3000);
       } else {
         setSave("failed");
         setProblem(result.message);
@@ -178,7 +184,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
                         {t.activate}
                       </Button>
                     )}
-                    <Button variant="secondary" disabled={pending} onClick={() => edit(toDraft(zone))}>
+                    <Button listOpener variant="secondary" disabled={pending} onClick={() => edit(toDraft(zone))}>
                       {t.edit}
                     </Button>
                   </div>
@@ -201,8 +207,10 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
             <p>{t.activateBody}</p>
             <div className="grid gap-2 sm:grid-cols-2">
               <Button variant="secondary" disabled={pending} onClick={() => setEditorOpen(false)}>{t.keepInactive}</Button>
-              <Button variant="accent" busy={pending} disabled={pending} state={save === "failed" ? "failed" : "idle"}
-                onClick={() => upsert({ ...editing, active: true })}>{t.activate}</Button>
+              <Button variant="accent" busy={pending} disabled={pending}
+                onClick={() => upsert({ ...editing, active: true })}>
+                {save === "failed" ? dict.admin.settings.retry : t.activate}
+              </Button>
             </div>
           </div>
         </Sheet>
@@ -271,7 +279,7 @@ function ZoneEditor({
         >
           <div className="relative">
             <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-sm font-bold text-slate-400">
-              TSh
+              {CURRENCY_LABEL}
             </span>
             <input
               value={draft.freeDelivery ? "" : feeInput}
@@ -323,13 +331,13 @@ function ZoneEditor({
           <Button variant="secondary" disabled={pending} onClick={onCancel} full>
             {dict.admin.common.cancel}
           </Button>
-          <Button busy={pending} state={failed ? "failed" : "idle"}
+          <Button busy={pending}
             variant="accent"
             onClick={() => { if (!fieldProblem) onSave({ ...draft, feeTzs: draft.freeDelivery ? 0 : fee.ok ? fee.value : 0, sortPriority: Number(priorityInput) }); }}
             disabled={draft.name.trim().length < 2 || !!fieldProblem || pending}
             full
           >
-            {isNew ? t.saveInactive : t.saveChanges}
+            {failed ? dict.admin.settings.retry : isNew ? t.saveInactive : t.saveChanges}
           </Button>
         </div>
       </div>

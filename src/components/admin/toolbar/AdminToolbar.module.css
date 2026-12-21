@@ -22,21 +22,23 @@
 .search { flex:1; min-width:0; color:var(--admin-muted); padding:0 12px; }
 .search input { text-overflow:ellipsis; flex:1; min-width:0; height:44px; color:var(--admin-ink); background:none; }
 .search input::-webkit-search-cancel-button { display:none; }
-.search:focus-within { border-color:var(--admin-blue); box-shadow:0 0 0 2px var(--admin-selected); }
+.search:focus-within { border-color:var(--admin-focus); outline:2px solid var(--admin-focus); outline-offset:2px; }
 .root .search input:focus-visible { outline:none; }
 .search:has(+ .erase) { padding-right:44px; }
-.root svg { width:18px; height:18px; flex:none; }
 .root button,.pager button { cursor:pointer; justify-content:center; font-weight:600; }
 .root button:hover,.pager button:enabled:hover,.choices label:hover { background:var(--admin-hover); }
-.erase { position:absolute; right:57px; width:43px; height:42px; border-radius:12px; }
+.erase { position:absolute; right:57px; width:44px; height:44px; border-radius:12px; }
 .trigger { position:relative; width:46px; flex:none; }
 .trigger[aria-expanded=true],.trigger:has(span) { background:var(--admin-selected); color:var(--admin-blue); }
 .trigger span {
+  display:grid;
+  place-items:center;
+  font-variant-numeric:tabular-nums;
   position:absolute;
   top:-6px;
   right:-5px;
   background:var(--admin-blue);
-  color:var(--admin-page);
+  color:var(--admin-on-action);
   font-size:11px;
   border-radius:20px;
   min-width:20px;
@@ -67,7 +69,7 @@
 .panel[data-open=true] { visibility:visible; opacity:1; transform:none; transition-delay:0s; }
 .head { position:sticky; top:0; z-index:1; background:var(--admin-raised); padding:6px 0; }
 .head strong { flex:1; }
-.head button { min-height:44px; min-width:38px; color:var(--admin-blue); border-radius:9px; }
+.head button { min-height:44px; min-width:44px; color:var(--admin-blue); border-radius:9px; }
 .panel fieldset,.sheetBody fieldset { min-width:0; border-top:1px solid var(--admin-line); padding:10px 0; }
 /* Phones (<820px): the same choices inside the shared bottom Sheet. */
 .sheetBody { margin-bottom:0; z-index:auto; }
@@ -79,13 +81,12 @@
 .choices input { width:17px; height:17px; flex:none; accent-color:var(--admin-blue); }
 .choices label:has(:checked) { background:var(--admin-selected); color:var(--admin-ink); }
 .chips { margin-top:10px; gap:6px; flex-wrap:wrap; }
-.chips button { font-size:13px; padding:6px 12px; min-height:36px; gap:6px; border-radius:20px; background:var(--admin-selected); overflow-wrap:anywhere; }
+.chips button { font-size:13px; padding:6px 12px; min-height:44px; gap:6px; border-radius:20px; background:var(--admin-selected); overflow-wrap:anywhere; }
 .chips button.clearChip { background:none; color:var(--admin-blue); }
-.chips svg { width:14px; height:14px; }
 .pager { justify-content:center; margin-block:20px; font-size:14px; font-variant-numeric:tabular-nums; }
 .pager button { padding:0 14px; }
 .pager button:disabled { cursor:default; color:var(--admin-muted); }
-.numbers dt,.numbers dd { text-align:center; font-variant-numeric:tabular-nums; }
+.numbers dt,.numbers dd { text-align:right; font-variant-numeric:tabular-nums; }
 @media (max-width:600px) {
   .search input { font-size:16px; }
   .panel { padding-inline:12px; max-height:min(55dvh, max(160px, 100dvh - 360px)); }

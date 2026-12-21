@@ -143,7 +143,7 @@ export function StaffManager({
 
       {invitePresent && <InviteSheet
         open={inviteOpen}
-        error={result && !result.ok ? result.message : null}
+        error={workingKey === "invite" && result && !result.ok ? result.message : null}
         pending={pending && workingKey === "invite"}
         onClose={() => setInviteOpen(false)}
         onInvite={(name, email, inviteRole) =>
@@ -290,7 +290,7 @@ function InviteSheet({
                 disabled={pending}
                 onClick={() => setRole(option)}
                 aria-pressed={role === option}
-                className={`flex min-h-14 items-start justify-between rounded-xl border-2 px-4 py-2 text-left transition-colors ${
+                className={`flex min-h-14 items-center justify-between gap-2 rounded-xl border-2 px-4 py-2 text-left transition-colors ${
                   role === option
                     ? "border-brand-500 bg-brand-50"
                     : "border-slate-200 bg-white hover:bg-slate-50"
@@ -304,7 +304,7 @@ function InviteSheet({
                     {option === "order_staff" ? tm.orderStaffHint : tm.managerHint}
                   </span>
                 </span>
-                {role === option && <AdminIcon name="check" className="mt-1 text-brand-600" size={16} />}
+                {role === option && <AdminIcon name="check" className="text-brand-600" size={16} />}
               </button>
             ))}
           </div>
@@ -323,7 +323,7 @@ function InviteSheet({
             disabled={pending || name.trim().length < 2 || email.trim() === ""}
             onClick={() => onInvite(name, email, role)}
           >
-            {tm.addThem}
+            {error ? dict.admin.settings.retry : tm.addThem}
           </Button>
         </div>
       </div>

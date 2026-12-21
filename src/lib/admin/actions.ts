@@ -33,6 +33,7 @@ export interface ActionResult {
   readonly ok: boolean;
   readonly message: string;
   readonly updatedAt?: string;
+  readonly uncertain?: boolean;
 }
 
 const failed = (message: string): ActionResult => ({ ok: false, message });
@@ -297,20 +298,28 @@ export async function addStockAction(
   productId: string,
   quantity: number,
   reference: string,
+  attemptKey: string,
 ): Promise<ActionResult> {
   const auth = await authorize("products.editStock");
   if (!auth.ok) return failed(auth.message);
 
+  // Never let a missing key fall through to the legacy unkeyed RPC.
+  if (!attemptKey) return failed((await adminCopy()).adminProduct.saveFailed);
   const parsed = parseStockInput(String(quantity), "add");
   if (!parsed.ok) return failed(parsed.reason);
 
   const supabase = await getServerSupabase();
-  const { data, error } = await supabase.rpc("jojo_add_stock", {
+  const { data, error, status } = await supabase.rpc("jojo_add_stock", {
+    p_attempt_key: attemptKey,
     p_product_id: productId,
     p_quantity: quantity,
-    p_reference: reference.trim() || undefined,
+    p_reference: reference.trim(),
   });
 
+  // A transport failure can arrive after the database already committed.
+  if (status === 0 || status === 408 || status >= 500 || (!error && !data)) {
+    return { ok: false, uncertain: true, message: (await adminCopy()).adminProduct.receiptUncertain };
+  }
   if (error) return failed(readable(error));
   revalidateTag("catalogue");
   revalidatePath("/admin/products");

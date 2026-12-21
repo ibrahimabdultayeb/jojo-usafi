@@ -5,7 +5,7 @@ import { Segment } from "../kit/Segment";
 import { GlideIndicator } from "../motion/GlideIndicator";
 import { Appear } from "../motion/Appear";
 import { Sheet } from "../ui";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "../kit/AdminIcon";
 import { useToolbarCopy, type AdminList } from "./useAdminList";
 import styles from "./AdminToolbar.module.css";
 import "./lists-motion.css";
@@ -156,18 +156,18 @@ export function AdminToolbar({ list, label, segmentedSort }: { list: AdminList; 
   return <div className={styles.root} data-admin-toolbar="">
     <div className={styles.bar}>
       <label className={styles.search}>
-        <Icon name="search" />
+        <AdminIcon name="search" />
         <input ref={input} type="search" aria-label={label} placeholder={label} value={draft}
           onChange={e => search(e.target.value, true)}
           onBlur={() => { if (draft !== list.q) search(draft); }}
           onKeyDown={e => { if (e.key === "Enter") search(draft); }} />
       </label>
       {draft && <button className={styles.erase} type="button" aria-label={adminCatalogue.clearSearch}
-        onClick={() => { search(""); input.current?.focus(); }}><Icon name="close"/></button>}
+        onClick={() => { search(""); input.current?.focus(); }}><AdminIcon name="close"/></button>}
       <button ref={trigger} type="button" className={styles.trigger} aria-haspopup="dialog" aria-controls={narrow ? undefined : id}
         aria-expanded={open} aria-label={count ? t.filters + " (" + count + ")" : t.filters}
         onClick={() => setOpen(!open)}>
-        <Icon name="settings"/>{count > 0 && <span>{count}</span>}
+        <AdminIcon name="filter"/>{count > 0 && <span>{count}</span>}
       </button>
       {narrow ? <Sheet open={open} onClose={close} title={t.filters}>
         <div className={`${styles.root} ${styles.sheetBody}`} onKeyDown={arrows}>
@@ -179,7 +179,7 @@ export function AdminToolbar({ list, label, segmentedSort }: { list: AdminList; 
         <div className={styles.head}>
           <strong>{t.filters}</strong>
           <button type="button" onClick={list.clear}>{t.clear}</button>
-          <button type="button" aria-label={t.close} onClick={close}><Icon name="close"/></button>
+          <button type="button" aria-label={t.close} onClick={close}><AdminIcon name="close"/></button>
         </div>
         {choices}
       </div>}
@@ -188,7 +188,7 @@ export function AdminToolbar({ list, label, segmentedSort }: { list: AdminList; 
       <div className={styles.chips}>
         {shown.map(chip => <Appear key={chip.key} show={chip.show} from="none" className="admin-chip-appear">
           <button type="button" aria-label={t.remove + " " + chip.label}
-            onClick={() => { chip.remove(); trigger.current?.focus(); }}>{chip.label}<Icon name="close"/></button>
+            onClick={() => { chip.remove(); trigger.current?.focus(); }}>{chip.label}<AdminIcon name="close" size={16}/></button>
         </Appear>)}
         <button type="button" className={styles.clearChip} onClick={() => { list.clear(); input.current?.focus(); }}>{t.clear}</button>
       </div>

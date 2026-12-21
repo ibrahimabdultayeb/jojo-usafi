@@ -83,9 +83,24 @@ describe("ADM-01 honest write results", () => {
     expect(revalidateTag).toHaveBeenCalledWith("catalogue");
     expect(revalidatePath).toHaveBeenCalledWith("/admin","layout");
   });
+  it("keeps the key and flags a receipt with no confirmation", async () => {
+    const key = crypto.randomUUID();
+    const rpc = vi.fn().mockResolvedValue({ data: null, status: 0, error: { message: "connection lost" } });
+    vi.mocked(getServerSupabase).mockResolvedValue({ rpc } as never);
+    const result = await addStockAction("p", 3, "  note ", key);
+    expect(result).toMatchObject({ ok: false, uncertain: true });
+    expect(rpc).toHaveBeenCalledWith("jojo_add_stock", {
+      p_product_id: "p", p_quantity: 3, p_reference: "note", p_attempt_key: key,
+    });
+    expect(revalidatePath).not.toHaveBeenCalled();
+  });
+  it("never falls back to an unkeyed receipt if the form sends no key", async () => {
+    expect((await addStockAction("p", 3, "", "")).ok).toBe(false);
+    expect(getServerSupabase).not.toHaveBeenCalled();
+  });
   it.each(["add","count"])("refreshes stock consumers after %s", async mode => {
     vi.mocked(getServerSupabase).mockResolvedValue({rpc:vi.fn().mockResolvedValue({data:{available:5,delta:1,changed:true},error:null})} as never);
-    const result = mode === "add" ? await addStockAction("p",1,"fixture") : await countStockAction("p",5,"fixture");
+    const result = mode === "add" ? await addStockAction("p",1,"fixture",crypto.randomUUID()) : await countStockAction("p",5,"fixture");
     expect(result.ok).toBe(true);
     expect(revalidatePath).toHaveBeenCalledWith("/admin","layout");
   });

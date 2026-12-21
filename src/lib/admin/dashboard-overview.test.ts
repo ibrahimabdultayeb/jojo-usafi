@@ -1,4 +1,4 @@
-import { formatTsh, formatDelta, formatPercentValue } from "./format";
+import { CURRENCY_LABEL, formatTsh, formatDelta, formatPercentValue } from "./format";
 import { describe, expect, it } from "vitest";
 import { actionsFor, deltaPercent, metricsFor, metricSeries } from "./dashboard-metrics";
 import { overviewHref, parseOverviewRange } from "./dashboard-range";
@@ -56,8 +56,10 @@ it("divides by completions, preserves uncosted days and isolates chart failures"
   expect(metricSeries("orders", null, null)).toBeNull();
 });
 
-it("keeps full TSh rows and scales headlines beside the currency label", () => {
-  expect(formatTsh(1_520_400)).toBe("TSh 1,520,400");
+it("keeps full TZS rows and scales headlines beside the currency label", () => {
+  expect(CURRENCY_LABEL).toBe("TZS");
+  expect(formatTsh(32_200)).toBe("TZS 32,200");
+  expect(formatTsh(1_520_400)).toBe("TZS 1,520,400");
   expect(formatTsh(99_999, "headline")).toBe("99,999");
   expect(formatTsh(100_000, "headline")).toBe("100.0K");
   expect(formatTsh(216_364, "headline")).toBe("216.4K");

@@ -25,7 +25,7 @@ it("shows recorded audit activity and surfaces failures",async()=>{
 it("formats only recorded pairs, including cleared offers and visibility", () => {
   expect(auditChanges(["offer_price_tzs", "storefront_visible"], { offer_price_tzs: 12000, storefront_visible: true },
     { offer_price_tzs: null, storefront_visible: false })).toEqual([
-    { label: "Offer price", from: "TSh 12,000", to: "Not set" },
+    { label: "Offer price", from: "TZS 12,000", to: "Not set" },
     { label: "Storefront visible", from: "Yes", to: "No" },
   ]);
   expect(auditChanges(null, null, { price_tzs: 2000 })).toEqual([]);

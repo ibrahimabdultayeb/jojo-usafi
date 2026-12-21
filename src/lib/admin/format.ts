@@ -8,6 +8,8 @@
 
 import { fill, getDictionary, type Locale } from "@/lib/i18n";
 
+export const CURRENCY_LABEL = "TZS";
+
 const compactAmount = new Intl.NumberFormat("en-TZ", {
   minimumFractionDigits: 1, maximumFractionDigits: 1,
 });
@@ -17,7 +19,7 @@ export function formatTsh(amount: number, mode: "full" | "headline" = "full"): s
     const millions = Math.abs(amount) >= 1_000_000;
     return compactAmount.format(amount / (millions ? 1_000_000 : 1_000)) + (millions ? "M" : "K");
   }
-  return (mode === "full" ? "TSh " : "") + amount.toLocaleString("en-TZ");
+  return (mode === "full" ? CURRENCY_LABEL + " " : "") + amount.toLocaleString("en-TZ");
 }
 
 export function formatPercentValue(value: number): string {

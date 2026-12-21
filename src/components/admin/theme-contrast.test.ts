@@ -44,7 +44,19 @@ it("guards the Navy rail palette and primary UI contrast", () => {
   for (const ui of ["edge", "focus"]) expect(contrast(ui, "surface"), ui).toBeGreaterThanOrEqual(3);
 });
 
+it("keeps both layers of the admin Segment readable while the selection loads", () => {
+  const styles = readFileSync("src/components/admin/kit/Segment.module.css", "utf8");
+  // The shared storefront control has an opacity of 0.5 on its disabled wrapper.
+  expect(styles).toMatch(/\.strip\[aria-busy=true\] :global\(\.rubber-segment\)\s*\{\s*opacity: 1;/);
+  readable("muted", "surface");
+  readable("muted", "raised");
+  readable("selected-ink", "selected");
+  readable("on-action", "action");
+  expect(contrast("focus", "selected")).toBeGreaterThanOrEqual(3);
+});
+
 it("keeps the navy rail readable", () => {
+  expect(contrast("rail-focus", "rail-panel")).toBeGreaterThanOrEqual(3);
   for (const text of ["rail-ink", "rail-text", "rail-muted", "rail-accent", "rail-brand"]) readable(text, "rail-panel");
   readable("rail-count-ink", "rail-count");
   readable("rail-ink", "rail-avatar");
