@@ -23,7 +23,13 @@ export function GlideIndicator({ active, selector = '[aria-selected="true"]', cl
       const width = bar.offsetWidth || item.offsetWidth;
       bar.style.width = width + "px";
       bar.style.height = item.offsetHeight + "px";
-      bar.style.transform = `translateX(${item.offsetLeft}px) translateY(${item.offsetTop}px) scaleX(${item.offsetWidth / width})`;
+      // Sidebar links can be inside positioned branch groups.
+      let x = item.offsetLeft, y = item.offsetTop;
+      for (let parent = item.offsetParent; parent instanceof HTMLElement && parent !== group; parent = parent.offsetParent) {
+        x += parent.offsetLeft;
+        y += parent.offsetTop;
+      }
+      bar.style.transform = `translateX(${x}px) translateY(${y}px) scaleX(${item.offsetWidth / width})`;
       bar.hidden = false;
     }
     measure();
@@ -31,7 +37,7 @@ export function GlideIndicator({ active, selector = '[aria-selected="true"]', cl
     resize.observe(group);
     for (const child of group.children) if (child !== bar) resize.observe(child);
     const labels = new MutationObserver(measure);
-    labels.observe(group, { childList:true, characterData:true, subtree:true });
+    labels.observe(group, { childList:true, characterData:true, subtree:true, attributeFilter:["inert"] });
     return () => { resize.disconnect(); labels.disconnect(); };
   }, [active, selector]);
 
