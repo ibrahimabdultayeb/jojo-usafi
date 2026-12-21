@@ -23,6 +23,7 @@ async function SettingsContent() {
   return (
     <StoreSettings
       updatedAt={settings.updatedAt}
+      hours={settings.hours}
       business={settings.business}
       reservation={settings.reservation}
       gaps={launchGaps(settings)}

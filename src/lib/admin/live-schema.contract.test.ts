@@ -53,6 +53,17 @@ for (const name of ["jojo_progress_weeks", "jojo_progress_days"]) {
     authenticated_can_run: progressSql.includes("grant execute on function public." + name + "(integer) to authenticated;"),
   });
 }
+// S13 is a local extension of the historical snapshot.
+const speedSql = fs.readFileSync("supabase/migrations/20261222153000_order_speed.sql", "utf8");
+snapshot.tables.find(t => t.table === "shop_settings")!.columns.push("opening_hours");
+for (const name of ["jojo_order_speed", "jojo_set_opening_hours"]) {
+  const args = speedSql.split("create function public." + name + "(")[1].split(")")[0];
+  const grant = speedSql.split("grant execute on function ")[1].split(";")[0];
+  snapshot.functions.push({
+    name, args, service_can_run: grant.includes("service_role"),
+    authenticated_can_run: grant.includes("public." + name + "(") && grant.endsWith("to authenticated"),
+  });
+}
 // S9 appends a revision through column grants. Keep the original snapshot untouched.
 const goalSql = fs.readFileSync("supabase/migrations/20261222130000_progress_goals.sql", "utf8");
 const goalColumns = goalSql.match(/grant select, insert \(([^)]+)\) on public\.progress_goals to authenticated;/)![1];

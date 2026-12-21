@@ -1,4 +1,5 @@
 import "server-only";
+import { hoursSchema, type Hours } from "./order-speed";
 import type { SocialLinks } from "@/lib/socials";
 
 import { getServerSupabase } from "@/lib/supabase/server";
@@ -60,6 +61,7 @@ export interface ReservationSettings {
 }
 
 export interface ShopSettings {
+  hours?: Hours | null;
   updatedAt?: string;
   website: WebsiteContent;
   business: BusinessSettings;
@@ -67,7 +69,7 @@ export interface ShopSettings {
 }
 
 const SELECT = `
-  updated_at,
+  updated_at, opening_hours,
   announcement_en, announcement_sw, show_announcement,
   hero_heading_en, hero_heading_sw, hero_sub_en, hero_sub_sw,
   hero_cta_label_en, hero_cta_label_sw, hero_cta_href,
@@ -97,6 +99,7 @@ export async function getShopSettings(): Promise<ShopSettings> {
 
   return {
     updatedAt: data.updated_at,
+    hours: hoursSchema.safeParse(data.opening_hours).data ?? null,
     website: {
       announcementEn: data.announcement_en,
       announcementSw: data.announcement_sw,
