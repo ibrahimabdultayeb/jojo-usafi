@@ -1,0 +1,601 @@
+# Jojo Usafi: reviewed shop search words (analytics slice S0d)
+#
+# THE RULE
+# When a shopper searches the website, the analytics keep what they typed only
+# if EVERY word is a known shop word: a word on this list, a word from the
+# product catalogue (added automatically whenever the site is built), or a pack
+# size such as 5LT, "750 ml" or "lita 5". Anything else is thrown away on the
+# shop's own server before it is stored, and the search is only counted, as
+# "unlabelled". So a name, phone number or email typed into the search box is
+# never kept.
+#
+# HOW TO READ AND EDIT THIS FILE
+# - One word or short phrase per line, lower case. A phrase is only there to be
+#   readable: each of its words is then allowed on its own.
+# - Text after "#" is a comment. "# check" marks a word waiting for a native
+#   speaker's review. It counts until someone deletes the line.
+# - A line starting with "!" is NEVER kept, even if a product name uses it.
+#   These are given names that are also ordinary words.
+# - Letters only. Never add people's names, place names (areas, streets,
+#   towns), numbers, or anything else that could point to a person.
+# - Capital letters, accents, hyphens and a plural "s" or "es" are handled
+#   automatically, so "Mops" and "multi-purpose" need no extra line.
+# - After editing, run: npm run search-words:build (every site build does it too).
+
+# ── English: what people buy ──
+soap
+bar soap
+liquid soap
+hand soap
+detergent
+washing powder
+soap powder
+laundry detergent
+liquid detergent
+washing liquid
+fabric softener
+fabric conditioner
+stain remover
+bleach
+toilet cleaner
+drain cleaner
+drain unblocker
+tile cleaner
+grout
+floor cleaner
+glass cleaner
+window cleaner
+oven cleaner
+degreaser
+multipurpose cleaner
+multi purpose
+all purpose cleaner
+surface cleaner
+disinfectant
+antiseptic
+antibacterial
+sanitizer
+sanitiser
+hand sanitizer
+handwash
+hand wash
+body wash
+shower gel
+bubble bath
+body lotion
+lotion
+cream
+petroleum jelly
+body oil
+hair oil
+shampoo
+conditioner
+toothpaste
+toothbrush
+mouthwash
+deodorant
+roll on
+perfume
+body spray
+air freshener
+room spray
+insecticide
+mosquito repellent
+mosquito coil
+cockroach killer
+rat poison
+car wash
+car shampoo
+car wax
+tyre shine
+dashboard polish
+carpet shampoo
+upholstery cleaner
+furniture polish
+shoe polish
+dishwashing liquid
+dishwashing paste
+dish soap
+washing up liquid
+dishwasher tablets
+scouring powder
+scouring pad
+steel wool
+sponge
+scrubber
+scrub brush
+toilet brush
+broom
+mop
+mop head
+squeegee
+bucket
+dustpan
+dustbin
+bin bags
+trash bags
+garbage bags
+rubber gloves
+microfiber cloth
+duster
+wet wipes
+baby wipes
+tissue
+toilet paper
+toilet roll
+kitchen towel
+paper towel
+serviette
+napkin
+diapers
+nappies
+sanitary pads
+cotton wool
+cotton buds
+vinegar
+baking soda
+caustic soda
+methylated spirit
+
+# ── English: jobs and places in the home ──
+cleaning
+washing
+laundry
+clothes
+dishes
+plates
+pots
+pans
+utensils
+kitchen
+bathroom
+washroom
+toilet
+shower
+bath
+sink
+basin
+tiles
+floor
+surface
+window
+mirror
+carpet
+rug
+sofa
+furniture
+car
+motorbike
+bike
+house
+home
+office
+hands
+hair
+skin
+face
+teeth
+baby
+kids
+stains
+grease
+dirt
+germs
+smell
+odour
+odor
+mould
+mold
+rust
+limescale
+
+# ── English: scents, colours and descriptions ──
+lemon
+lime
+orange
+apple
+strawberry
+coconut
+aloe vera
+lavender
+rose
+pine
+eucalyptus
+ocean
+breeze
+fresh
+floral
+flower
+vanilla
+mint
+citrus
+tropical
+jasmine                 # check: also a given name
+oud
+musk
+mango
+pineapple
+berry
+peach
+cherry
+bubblegum
+avocado
+shea butter
+honey
+milk
+cocoa
+unscented
+fragrance
+scent
+original
+regular
+classic
+sensitive
+gentle
+mild
+strong
+extra
+power
+ultra
+max
+concentrated
+non alcoholic
+alcohol free
+natural
+herbal
+white
+blue
+pink
+green
+red
+yellow
+purple
+black
+colour
+color
+clear
+soft
+
+# ── English: packs and buying ──
+bottle
+jerrycan
+jerry can
+drum
+tub
+sachet
+refill
+pack
+packet
+carton
+box
+bulk
+wholesale
+retail
+size
+small
+medium
+large
+big
+family
+mini
+price
+offer
+discount
+cheap
+cheapest
+best
+new
+buy
+shop
+product
+dozen
+
+# ── English: small joining words ──
+and
+for
+with
+of
+the
+in
+on
+to
+without
+
+# ── Kiswahili: what people buy ──
+sabuni
+sabuni ya maji
+sabuni ya kipande
+sabuni ya unga
+sabuni ya kufulia
+sabuni ya vyombo
+sabuni ya mikono
+sabuni ya kuogea
+sabuni ya magari
+vipande
+poda
+dawa ya choo
+dawa ya mbu
+dawa ya mende
+dawa ya wadudu
+dawa ya panya
+dawa ya mchwa
+dawa ya kunguni
+dawa ya meno
+dawa ya madoa
+dawa ya kusafishia
+dawa ya kuua vijidudu
+kisafishaji
+visafishaji
+kilainishi              # check: "softener", spelling
+vilainishi              # check: plural of the above
+kilainisha
+vilainisha
+jeli ya kuoga
+losheni
+mafuta ya mwili
+mafuta ya nywele
+krimu                   # check: loanword spelling of "cream"
+shampuu                 # check: loanword spelling of "shampoo"
+manukato
+marashi
+pafyumu                 # check: loanword spelling of "perfume"
+udi
+uturi                   # check: "perfume oil"
+kiondoa harufu          # check: "deodoriser"
+fagio
+ufagio
+mopu                    # check: loanword spelling of "mop"
+deki                    # check: "mop", as in "piga deki"
+ndoo
+sponji
+dodoki
+brashi
+mswaki
+taulo
+kitambaa
+vitambaa
+glavu
+mfuko
+mifuko ya taka
+karatasi ya chooni
+tishu
+pedi                    # check: "sanitary pads"
+pampasi                 # check: "diapers", from the Pampers brand
+nepi                    # check: "nappies"
+siki
+magadi                  # check: "soda" for washing and baking
+
+# ── Kiswahili: pests ──
+mbu
+mende
+wadudu
+panya
+mchwa
+kunguni
+siafu
+sisimizi
+nzi
+viroboto                # check: "fleas"
+
+# ── Kiswahili: jobs and places in the home ──
+kufua
+kufulia
+kuosha
+kuoshea
+kunawa
+kunawia
+kuoga
+kuogea
+kusafisha
+kusafishia
+kudeki                  # check: "to mop"
+kupiga deki
+kung'arisha             # check: "to make shine"; stored without the apostrophe
+kuua
+kuondoa
+kuzuia
+nguo
+vyombo
+mikono
+mkono
+mwili
+nywele
+ngozi
+uso
+meno
+choo
+chooni
+bafu
+bafuni
+jiko
+jikoni
+sakafu
+vigae
+kigae
+dirisha
+madirisha
+kioo
+vioo
+zulia
+mazulia
+kochi                   # check: "sofa"
+gari
+magari
+pikipiki
+nyumba
+nyumbani
+ofisi
+usafi
+safi
+uchafu
+madoa
+doa
+harufu
+vijidudu
+bakteria
+kujitunza
+usafi wa nyumba
+usafi wa magari
+
+# ── Kiswahili: scents, colours and descriptions ──
+ndimu
+limau
+chungwa
+machungwa
+nanasi
+nazi
+parachichi
+tufaha                  # check: "apple"
+embe
+waridi
+lavenda                 # check: loanword spelling of "lavender"
+mnanaa                  # check: "mint"
+asali
+maziwa
+harufu nzuri
+nyeupe
+weupe                   # check: "whiteness"
+bluu
+rangi
+kubwa
+ndogo
+kati                    # check: "medium" size
+mpya
+bora
+laini
+kali
+asili
+bila harufu
+
+# ── Kiswahili: packs and buying ──
+chupa
+dumu                    # check: "jerrycan"
+galoni
+pakiti
+kopo
+boksi
+lita
+kilo
+gramu
+bei
+punguzo
+ofa
+jumla
+rejareja
+bidhaa
+nunua
+duka
+
+# ── Kiswahili: small joining words ──
+na
+ya
+za
+wa
+la
+kwa
+cha
+vya
+kwa ajili ya
+yenye
+zenye
+lenye
+wenye
+
+# ── Brands shoppers in Tanzania search for that this shop may not sell ──
+# The shop's own brands come from the catalogue automatically.
+omo
+ariel                   # check: also a given name
+persil
+sunlight
+toss                    # check: is it sold in Tanzania?
+foma                    # check: brand name and spelling
+jik
+harpic
+domestos
+dettol
+savlon
+vim
+morning fresh
+lifebuoy
+lux
+protex
+imperial leather
+geisha                  # check: is it sold in Tanzania?
+ushindi                 # check: is it sold in Tanzania?
+jamaa                   # check: is it sold in Tanzania?
+kiboko                  # check: is it sold in Tanzania?
+glade
+air wick
+ambi pur
+doom
+baygon
+raid
+mortein
+vaseline
+nivea
+colgate
+whitedent               # check: brand name and spelling
+close up
+sensodyne
+movit                   # check: is it sold in Tanzania?
+johnsons                # check: written "Johnson's"; "johnson" alone is a surname and stays unlabelled
+pampers
+molfix
+huggies
+always
+kotex
+downy
+comfort
+sta soft                # check: brand name and spelling
+mr muscle
+cif                     # check: is it sold in Tanzania?
+kiwi
+
+# ── Common spellings and English-Kiswahili mixes ──
+detergant
+detegent
+sabun
+saboni                  # check
+deterjenti              # check: loanword spelling
+sanitaiza               # check: loanword spelling
+freshner
+airfreshener
+airfreshner
+softner
+lavander
+lavendar
+alovera
+aloevera
+deodrant
+dishwash
+closeup
+airwick
+ambipur
+shampo
+toiletpaper
+handwashing
+blichi                  # check: loanword spelling of "bleach"
+jiki                    # check: "Jik", used for any bleach
+
+# ── Never kept: given names that are also ordinary words ──
+!amani
+!baraka
+!neema
+!zawadi
+!imani
+!upendo
+!furaha
+!rehema
+!tumaini
+!faraja
+!subira
+!salama
+!bahati
+!grace
+!faith
+!hope
+!joy
+!mercy
+!blessing
+!precious
+!gift
