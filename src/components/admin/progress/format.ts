@@ -7,7 +7,7 @@ import { formatPercentValue, formatTsh } from "@/lib/admin/format";
 import { fill, type Dictionary, type Locale } from "@/lib/i18n";
 import type { HolidayId, Note, ShopDate, Values } from "@/lib/admin/progress/index";
 import { dayText } from "@/components/admin/charts/period";
-import type { ReasonRef, Unit } from "./scorecard-model";
+import type { ReasonRef, SampleNoun, Unit } from "./scorecard-model";
 
 /** Unit words for durations, taken from the Overview's existing pipeline copy. */
 export type UnitWords = { minutes: string; hours: string };
@@ -45,10 +45,14 @@ function values(t: Dictionary, raw: Values, unit: Unit, locale: Locale): Record<
   return out;
 }
 
+/** Which whole sentence a count needs: 0 and 1 read as words, never "Only 0". */
+export const plural = (count: number): "none" | "one" | "many" => count === 0 ? "none" : count === 1 ? "one" : "many";
+
 /** One verdict reason as a sentence. The S1 reason keys stay in `adminProgress.reasons`. */
 export function reasonText(t: Dictionary, ref: ReasonRef, unit: Unit, locale: Locale): string {
   const template = ref.key === "firstVerdicts" ? t.adminProgress.page.firstVerdicts
     : ref.key === "noProfit" ? t.adminOverview.addCosts
+    : ref.key === "fewSample" ? t.adminProgress.samples[ref.values.noun as SampleNoun][plural(Number(ref.values.count))]
     : t.adminProgress.reasons[ref.key];
   return fill(template, values(t, ref.values, unit, locale));
 }

@@ -22,8 +22,9 @@ export const REASON_KEYS = [
   "abovePrevious", "belowPrevious", "withinPrevious",
   "aboveSameDay", "belowSameDay", "withinSameDay",
   "aboveFourWeeks", "belowFourWeeks", "withinFourWeeks",
-  // Too early to tell.
-  "tooFewCount", "tooFewBase", "tooFewEvents", "tooFewOrdersOne", "tooFewOrdersMany", "noHistory",
+  // Too early to tell. A count of 0 has its own sentence ("None so far"), never "Only 0".
+  "tooFewCount", "tooFewCountNone", "tooFewBase", "tooFewBaseNone", "tooFewEvents",
+  "tooFewOrdersNone", "tooFewOrdersOne", "tooFewOrdersMany", "noHistory",
   // No verdict at all, because of coverage (§3.1).
   "notTracked", "notTrackedYet", "excludedWindow", "notStarted", "expired",
   "notTrading", "notTradingYet", "beforeClean",

@@ -112,8 +112,11 @@ export const en = {
       belowFourWeeks: "Too early to judge one week. Over the last 4 weeks: {value} against {previous} in the 4 weeks before, clearly below normal ups and downs.",
       withinFourWeeks: "Too early to judge one week. Over the last 4 weeks: {value} against {previous} in the 4 weeks before, within normal ups and downs.",
       tooFewCount: "Only {count} so far. At least {needed} are needed to judge.",
+      tooFewCountNone: "None so far. At least {needed} are needed to judge.",
       tooFewBase: "This rate rests on only {count}. Each week needs at least {needed} to judge it.",
+      tooFewBaseNone: "Nothing to base this rate on yet. Each week needs at least {needed} to judge it.",
       tooFewEvents: "Too few events behind this rate to judge it yet. Each week needs about {needed} or more.",
+      tooFewOrdersNone: "No orders yet. At least {needed} are needed to judge.",
       tooFewOrdersOne: "Only {count} order. At least {needed} are needed to judge.",
       tooFewOrdersMany: "Only {count} orders. At least {needed} are needed to judge.",
       noHistory: "Nothing earlier to compare with yet.",
@@ -220,6 +223,50 @@ export const en = {
       firstTimeDelivery: "Delivered first time",
       issueRate: "Issues per 100 orders",
       stockOutDays: "Stock-out days, top 20 sellers",
+    },
+    // "Too early" when a week is short of what the measure is built on, named
+    // per measure. Whole sentences: none, one and many each read naturally.
+    samples: {
+      orders: {
+        none: "No orders yet. Each week needs at least {needed} to judge it.",
+        one: "Only {count} order. Each week needs at least {needed} to judge it.",
+        many: "Only {count} orders. Each week needs at least {needed} to judge it.",
+      },
+      completedOrders: {
+        none: "No completed orders yet. Each week needs at least {needed} to judge it.",
+        one: "Only {count} completed order. Each week needs at least {needed} to judge it.",
+        many: "Only {count} completed orders. Each week needs at least {needed} to judge it.",
+      },
+      visits: {
+        none: "No visits yet. Each week needs at least {needed} to judge it.",
+        one: "Only {count} visit. Each week needs at least {needed} to judge it.",
+        many: "Only {count} visits. Each week needs at least {needed} to judge it.",
+      },
+      productVisits: {
+        none: "No visits have viewed a product yet. Each week needs at least {needed} to judge it.",
+        one: "Only {count} visit viewed a product. Each week needs at least {needed} to judge it.",
+        many: "Only {count} visits viewed a product. Each week needs at least {needed} to judge it.",
+      },
+      checkouts: {
+        none: "No checkouts started yet. Each week needs at least {needed} to judge it.",
+        one: "Only {count} checkout started. Each week needs at least {needed} to judge it.",
+        many: "Only {count} checkouts started. Each week needs at least {needed} to judge it.",
+      },
+      searches: {
+        none: "No searches yet. Each week needs at least {needed} to judge it.",
+        one: "Only {count} search. Each week needs at least {needed} to judge it.",
+        many: "Only {count} searches. Each week needs at least {needed} to judge it.",
+      },
+      deliveries: {
+        none: "No deliveries yet. Each week needs at least {needed} to judge it.",
+        one: "Only {count} delivery. Each week needs at least {needed} to judge it.",
+        many: "Only {count} deliveries. Each week needs at least {needed} to judge it.",
+      },
+      payments: {
+        none: "No payments yet. At least {needed} are needed to judge.",
+        one: "Only {count} payment. At least {needed} are needed to judge.",
+        many: "Only {count} payments. At least {needed} are needed to judge.",
+      },
     },
   },
   adminOverview: {

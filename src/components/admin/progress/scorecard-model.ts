@@ -27,9 +27,19 @@ export type Unit = "count" | "percent" | "per100" | "minutes" | "tzs";
 export type Group = "sales" | "orders" | "website" | "customers" | "service" | "stock";
 export const GROUPS: readonly Group[] = ["sales", "orders", "website", "customers", "service", "stock"];
 
+/**
+ * What a measure's sample counts, when it is not simply "orders": a rate's
+ * denominator, or revenue's payments. A "too few" reason then names it
+ * ("No deliveries yet") instead of a bare number ("This rate rests on only 0").
+ */
+export const SAMPLE_NOUNS = [
+  "orders", "completedOrders", "visits", "productVisits", "checkouts", "searches", "deliveries", "payments",
+] as const;
+export type SampleNoun = typeof SAMPLE_NOUNS[number];
+
 type Money = NonNullable<ProgressRow["money"]>;
 type Spec = Metric & {
-  id: string; group: Group; unit: Unit; money?: true;
+  id: string; group: Group; unit: Unit; money?: true; noun?: SampleNoun;
   /** undefined: not available to this caller. null: no value this week (gross profit only). */
   entry: (row: ProgressRow) => Entry | null | undefined;
   /** S2's median over the 4 weeks ending with this row, for widening median times. */
@@ -40,25 +50,25 @@ const money = (pick: (m: Money) => Entry | null) => (row: ProgressRow) => row.mo
 
 export const SPECS = [
   { id: "productSales", group: "sales", kind: "moneyTotal", better: "higher", unit: "tzs", money: true, entry: money(m => m.productSales) },
-  { id: "revenue", group: "sales", kind: "moneyTotal", better: "higher", unit: "tzs", money: true, entry: money(m => m.revenue) },
+  { id: "revenue", group: "sales", kind: "moneyTotal", better: "higher", unit: "tzs", money: true, noun: "payments", entry: money(m => m.revenue) },
   { id: "averageOrder", group: "sales", kind: "averageMoney", better: "higher", unit: "tzs", money: true, entry: money(m => m.averageOrder) },
   { id: "grossProfit", group: "sales", kind: "moneyTotal", better: "higher", unit: "tzs", money: true, entry: money(m => m.grossProfit) },
   { id: "ordersPlaced", group: "orders", kind: "count", better: "higher", unit: "count", entry: r => r.ordersPlaced },
   { id: "completedOrders", group: "orders", kind: "count", better: "higher", unit: "count", entry: r => r.completedOrders },
-  { id: "cancellationRate", group: "orders", kind: "rate", better: "lower", unit: "percent", entry: r => r.cancellationRate },
+  { id: "cancellationRate", group: "orders", kind: "rate", better: "lower", unit: "percent", noun: "orders", entry: r => r.cancellationRate },
   { id: "visits", group: "website", kind: "count", better: "higher", unit: "count", entry: r => r.visits },
-  { id: "conversion", group: "website", kind: "rate", better: "higher", unit: "percent", entry: r => r.conversion },
-  { id: "addToCart", group: "website", kind: "rate", better: "higher", unit: "percent", entry: r => r.addToCart },
-  { id: "checkoutCompletion", group: "website", kind: "rate", better: "higher", unit: "percent", entry: r => r.checkoutCompletion },
-  { id: "searchMisses", group: "website", kind: "rate", better: "lower", unit: "percent", entry: r => r.searchMisses },
+  { id: "conversion", group: "website", kind: "rate", better: "higher", unit: "percent", noun: "visits", entry: r => r.conversion },
+  { id: "addToCart", group: "website", kind: "rate", better: "higher", unit: "percent", noun: "productVisits", entry: r => r.addToCart },
+  { id: "checkoutCompletion", group: "website", kind: "rate", better: "higher", unit: "percent", noun: "checkouts", entry: r => r.checkoutCompletion },
+  { id: "searchMisses", group: "website", kind: "rate", better: "lower", unit: "percent", noun: "searches", entry: r => r.searchMisses },
   { id: "newBuyers", group: "customers", kind: "count", better: "higher", unit: "count", entry: r => r.newBuyers },
-  { id: "returningShare", group: "customers", kind: "rate", better: "higher", unit: "percent", entry: r => r.returningShare },
+  { id: "returningShare", group: "customers", kind: "rate", better: "higher", unit: "percent", noun: "completedOrders", entry: r => r.returningShare },
   { id: "timeToConfirm", group: "service", kind: "medianTime", better: "lower", unit: "minutes", entry: r => r.timeToConfirm,
     four: r => r.fourWeeks?.timeToConfirm ?? null },
   { id: "timeToDeliver", group: "service", kind: "medianTime", better: "lower", unit: "minutes", entry: r => r.timeToDeliver,
     four: r => r.fourWeeks?.timeToDeliver ?? null },
-  { id: "firstTimeDelivery", group: "service", kind: "rate", better: "higher", unit: "percent", entry: r => r.firstTimeDelivery },
-  { id: "issueRate", group: "service", kind: "rate", better: "lower", unit: "per100", entry: r => r.issueRate },
+  { id: "firstTimeDelivery", group: "service", kind: "rate", better: "higher", unit: "percent", noun: "deliveries", entry: r => r.firstTimeDelivery },
+  { id: "issueRate", group: "service", kind: "rate", better: "lower", unit: "per100", noun: "completedOrders", entry: r => r.issueRate },
   { id: "stockOutDays", group: "stock", kind: "count", better: "lower", unit: "count", entry: r => r.stockOutDays },
 ] as const satisfies readonly Spec[];
 
@@ -69,7 +79,8 @@ export function headlineIds(finance: boolean): MetricId[] {
   return ["completedOrders", finance ? "productSales" : "ordersPlaced", "visits", "conversion", "timeToConfirm", "firstTimeDelivery"];
 }
 
-export type ReasonRef = { key: ReasonKey | "firstVerdicts" | "noProfit"; values: Values };
+/** "fewSample" carries `noun` and `count` in its values; the screen picks the none/one/many sentence. */
+export type ReasonRef = { key: ReasonKey | "firstVerdicts" | "noProfit" | "fewSample"; values: Values };
 export type Comparison = {
   verdict: Verdict | null;
   reason: ReasonRef;
@@ -126,11 +137,21 @@ export function displayState(cell: CoverageCell, s: Settings): CoverageState {
   return clean === null || clean > toInstant(cell.start) ? "beforeClean" : cell.state;
 }
 
-function comparison(j: Judgement, hold: boolean): Comparison {
+/** S1's "too few" reasons about a period's sample size (not about the count itself). */
+const SAMPLE_SHORT: ReadonlySet<ReasonKey> = new Set([
+  "tooFewBase", "tooFewBaseNone", "tooFewOrdersNone", "tooFewOrdersOne", "tooFewOrdersMany",
+]);
+
+/** Name what the sample counts when the measure says so; otherwise keep S1's own sentence. */
+export function sampleReason(key: ReasonKey, values: Values, noun?: SampleNoun): ReasonRef {
+  return noun && SAMPLE_SHORT.has(key) ? { key: "fewSample", values: { ...values, count: values.count ?? 0, noun } } : { key, values };
+}
+
+function comparison(j: Judgement, hold: boolean, noun?: SampleNoun): Comparison {
   const held = hold && (j.verdict === "better" || j.verdict === "same" || j.verdict === "worse");
   return held
     ? { verdict: "tooEarly", reason: { key: "firstVerdicts", values: { date: FIRST_VERDICT_DAY } }, direction: null, notes: j.notes, held }
-    : { verdict: j.verdict, reason: { key: j.reason, values: j.values }, direction: j.direction, notes: j.notes, held };
+    : { verdict: j.verdict, reason: sampleReason(j.reason, j.values, noun), direction: j.direction, notes: j.notes, held };
 }
 
 function noVerdict(reason: ReasonRef, notes: Note[] = []): Comparison {
@@ -187,9 +208,9 @@ function scoreRow(spec: Spec, rows: ProgressRow[], index: number, hold: boolean,
   return {
     ...base,
     typical: j.typical && { value: j.typical.value, count: j.typical.count },
-    verdict: comparison(j.headline, hold),
-    vsTypical: j.vsTypical && comparison(j.vsTypical, hold),
-    vsPrevious: j.vsPrevious && comparison(j.vsPrevious, hold),
+    verdict: comparison(j.headline, hold, spec.noun),
+    vsTypical: j.vsTypical && comparison(j.vsTypical, hold, spec.noun),
+    vsPrevious: j.vsPrevious && comparison(j.vsPrevious, hold, spec.noun),
   };
 }
 

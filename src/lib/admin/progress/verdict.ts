@@ -126,8 +126,12 @@ const SUFFIX = { typical: "Typical", previous: "Previous", sameDay: "SameDay", f
 /** Turn a rules result into a verdict and reason for one comparison. */
 export function toJudgement(metric: Metric, check: TooEarly | Change, against: Against, notes: Note[] = []): Judgement {
   if (!check.ok) {
+    // Zero and one read as words ("No orders yet", "Only 1 order"), never "Only 0".
+    const none = check.count === 0;
     const reason: ReasonKey = check.reason === "tooFewOrders"
-      ? (check.count === 1 ? "tooFewOrdersOne" : "tooFewOrdersMany")
+      ? (none ? "tooFewOrdersNone" : check.count === 1 ? "tooFewOrdersOne" : "tooFewOrdersMany")
+      : check.reason === "tooFewCount" && none ? "tooFewCountNone"
+      : check.reason === "tooFewBase" && none ? "tooFewBaseNone"
       : check.reason;
     return { verdict: "tooEarly", reason, values: { count: check.count, needed: check.needed }, against, direction: null, notes };
   }

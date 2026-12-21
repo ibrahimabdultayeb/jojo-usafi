@@ -55,7 +55,10 @@ function reasonOutputs(): { reason: ReasonKey; values: Values }[] {
       out.push(toJudgement(orders, change, against));
     }
   }
-  for (const [reason, n] of [["tooFewCount", 6], ["tooFewBase", 25], ["tooFewEvents", 2], ["tooFewOrders", 1], ["tooFewOrders", 7]] as const) {
+  for (const [reason, n] of [
+    ["tooFewCount", 6], ["tooFewCount", 0], ["tooFewBase", 25], ["tooFewBase", 0], ["tooFewEvents", 2],
+    ["tooFewOrders", 0], ["tooFewOrders", 1], ["tooFewOrders", 7],
+  ] as const) {
     const early: TooEarly = { ok: false, reason, count: n, needed: 10 };
     out.push(toJudgement(orders, early, "typical"));
   }
@@ -107,6 +110,27 @@ describe("every sentence fills completely, in both languages", () => {
 
   it("covers every note key with a real library output", () => {
     expect(new Set(noteOutputs().map(n => n.key))).toEqual(new Set(NOTE_KEYS));
+  });
+
+  it("reads 0 and 1 as words in both languages, never 'Only 0'", () => {
+    const say = (lang: keyof typeof dictionaries, key: ReasonKey, count: number) =>
+      fill(dictionaries[lang].adminProgress.reasons[key], { count, needed: 10 });
+    expect(say("en", "tooFewOrdersNone", 0)).toBe("No orders yet. At least 10 are needed to judge.");
+    expect(say("en", "tooFewOrdersOne", 1)).toBe("Only 1 order. At least 10 are needed to judge.");
+    expect(say("en", "tooFewOrdersMany", 6)).toBe("Only 6 orders. At least 10 are needed to judge.");
+    expect(say("en", "tooFewCountNone", 0)).toBe("None so far. At least 10 are needed to judge.");
+    expect(say("en", "tooFewBaseNone", 0)).toMatch(/^Nothing to base this rate on yet\./);
+    expect(say("sw", "tooFewOrdersNone", 0)).toBe("Bado hakuna agizo. Yanahitajika angalau 10 ili kuamua.");
+    expect(say("sw", "tooFewOrdersOne", 1)).toBe("Agizo 1 tu. Yanahitajika angalau 10 ili kuamua.");
+    expect(say("sw", "tooFewOrdersMany", 6)).toBe("Maagizo 6 tu. Yanahitajika angalau 10 ili kuamua.");
+    expect(say("sw", "tooFewCountNone", 0)).toMatch(/^Bado hakuna hata moja\./);
+    // Every reason the library really returns for a count of 0, in both languages.
+    for (const { reason, values } of reasonOutputs().filter(o => o.values.count === 0)) {
+      for (const lang of ["en", "sw"] as const) {
+        expect(fill(dictionaries[lang].adminProgress.reasons[reason], values), `${lang}.${reason}`)
+          .not.toMatch(/\bOnly 0\b|\bonly 0\b| 0 tu\b|\bni 0\b|na 0 tu/);
+      }
+    }
   });
 
   for (const lang of ["en", "sw"] as const) {

@@ -8,7 +8,7 @@
 // <set> names the data state, used as a file-name prefix ("empty", "early").
 // Writes JPEGs next to this file and a JSON summary of what each page showed.
 import { chromium } from "playwright";
-import { mkdirSync, writeFileSync, existsSync } from "node:fs";
+import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,6 +23,13 @@ const [set = "early", filter = ""] = process.argv.slice(2);
 
 const browser = await chromium.launch();
 const results = [];
+// Re-shooting some images replaces their entries and keeps the rest of the record.
+const resultsFile = join(here, `${set}-results.json`);
+function save() {
+  const earlier = existsSync(resultsFile) ? JSON.parse(readFileSync(resultsFile, "utf8")) : [];
+  const fresh = new Set(results.map(r => r.id));
+  writeFileSync(resultsFile, JSON.stringify([...earlier.filter(r => !fresh.has(r.id)), ...results], null, 2));
+}
 
 async function session(who) {
   const state = join(work, `${who}-state.json`);
@@ -69,6 +76,15 @@ async function shot({ who, lang, width, week = "", open = [], all = false, name 
       week: document.querySelector("nav[aria-label] p")?.textContent,
       measures: text("summary > span:nth-child(2)"),
       verdicts: text("summary > span:first-child"),
+      reasons: text("summary > span:nth-child(5)"),
+      // Rows where the verdict badge runs into the measure name on the same line.
+      badgeOverlaps: [...document.querySelectorAll("summary")].filter(s => {
+        const badge = s.querySelector(":scope > span:first-child > span"), name = s.children[1];
+        if (!badge || !name) return false;
+        const a = badge.getBoundingClientRect(), b = name.getBoundingClientRect();
+        return a.right > b.left - 4 && a.bottom > b.top && b.bottom > a.top;
+      }).length,
+      onlyZero: /\b[Oo]nly 0\b| 0 tu\b|\bni 0 tu|na 0 tu/.test(document.querySelector("main")?.innerText ?? ""),
       overflowX: doc.scrollWidth > doc.clientWidth,
       money: /TZS|Product sales|Revenue|Gross profit|Average order|Mauzo|Mapato|Faida/.test(document.querySelector("main")?.innerText ?? ""),
     };
@@ -77,6 +93,15 @@ async function shot({ who, lang, width, week = "", open = [], all = false, name 
   results.push({ id, url: page.url().replace(base, ""), errors, ...facts });
   console.log(id, facts.overflowX ? "OVERFLOW" : "ok", facts.money ? "money" : "no-money", errors.length ? errors : "");
   await context.close();
+}
+
+// "zero": the zero-count wording fix. A counted week with no orders, payments
+// or deliveries (7 Dec), every measure shown, Owner, 1440, EN and SW.
+if (set === "zero") {
+  for (const lang of ["en", "sw"]) await shot({ who: "owner", lang, width: 1440, week: "2026-12-07", all: true });
+  await browser.close();
+  save();
+  process.exit(0);
 }
 
 for (const who of ["owner", "staff"]) {
@@ -95,4 +120,4 @@ for (const lang of ["en", "sw"]) {
   await shot({ who: "staff", lang, width: 390, week: "2026-11-23", name: "not-tracked" });
 }
 await browser.close();
-writeFileSync(join(here, `${set}-results.json`), JSON.stringify(results, null, 2));
+save();

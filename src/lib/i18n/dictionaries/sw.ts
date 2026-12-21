@@ -118,8 +118,11 @@ export const sw: Dictionary = {
       belowFourWeeks: "Bado ni mapema kuamua kwa wiki moja. Katika wiki 4 zilizopita: {value}, wiki 4 za kabla yake {previous}. Imeshuka kuliko mabadiliko ya kawaida.",
       withinFourWeeks: "Bado ni mapema kuamua kwa wiki moja. Katika wiki 4 zilizopita: {value}, wiki 4 za kabla yake {previous}. Ni ndani ya mabadiliko ya kawaida.",
       tooFewCount: "Idadi ni {count} tu. Inahitajika angalau {needed} ili kuamua.",
+      tooFewCountNone: "Bado hakuna hata moja. Inahitajika angalau {needed} ili kuamua.",
       tooFewBase: "Kiwango hiki kinatokana na {count} tu. Kila wiki inahitaji angalau {needed} ili kuamua.",
+      tooFewBaseNone: "Bado hakuna cha kukokotoa kiwango hiki. Kila wiki inahitaji angalau {needed} ili kuamua.",
       tooFewEvents: "Matukio ni machache mno kuamua kiwango hiki bado. Kila wiki inahitaji takriban {needed} au zaidi.",
+      tooFewOrdersNone: "Bado hakuna agizo. Yanahitajika angalau {needed} ili kuamua.",
       tooFewOrdersOne: "Agizo {count} tu. Yanahitajika angalau {needed} ili kuamua.",
       tooFewOrdersMany: "Maagizo {count} tu. Yanahitajika angalau {needed} ili kuamua.",
       noHistory: "Bado hakuna kipindi cha awali cha kulinganisha.",
@@ -226,6 +229,50 @@ export const sw: Dictionary = {
       firstTimeDelivery: "Imefika mara ya kwanza",
       issueRate: "Malalamiko kwa kila maagizo 100",
       stockOutDays: "Siku za kuisha bidhaa, 20 bora",
+    },
+    // PENDING NATIVE REVIEW. Noun classes: agizo/maagizo (ji-ma),
+    // kipindi/vipindi (ki-vi), malipo (ma), utafutaji counted with "mara".
+    samples: {
+      orders: {
+        none: "Bado hakuna agizo. Kila wiki inahitaji angalau {needed} ili kuamua.",
+        one: "Agizo {count} tu. Kila wiki inahitaji angalau {needed} ili kuamua.",
+        many: "Maagizo {count} tu. Kila wiki inahitaji angalau {needed} ili kuamua.",
+      },
+      completedOrders: {
+        none: "Bado hakuna agizo lililokamilika. Kila wiki inahitaji angalau {needed} ili kuamua.",
+        one: "Agizo {count} tu lililokamilika. Kila wiki inahitaji angalau {needed} ili kuamua.",
+        many: "Maagizo {count} tu yaliyokamilika. Kila wiki inahitaji angalau {needed} ili kuamua.",
+      },
+      visits: {
+        none: "Bado hakuna kipindi cha kutembelea. Kila wiki inahitaji angalau {needed} ili kuamua.",
+        one: "Kipindi {count} tu cha kutembelea. Kila wiki inahitaji angalau {needed} ili kuamua.",
+        many: "Vipindi {count} tu vya kutembelea. Kila wiki inahitaji angalau {needed} ili kuamua.",
+      },
+      productVisits: {
+        none: "Bado hakuna kipindi kilichotazama bidhaa. Kila wiki inahitaji angalau {needed} ili kuamua.",
+        one: "Kipindi {count} tu kilichotazama bidhaa. Kila wiki inahitaji angalau {needed} ili kuamua.",
+        many: "Vipindi {count} tu vilivyotazama bidhaa. Kila wiki inahitaji angalau {needed} ili kuamua.",
+      },
+      checkouts: {
+        none: "Bado hakuna kipindi kilichoanza malipo. Kila wiki inahitaji angalau {needed} ili kuamua.",
+        one: "Kipindi {count} tu kilichoanza malipo. Kila wiki inahitaji angalau {needed} ili kuamua.",
+        many: "Vipindi {count} tu vilivyoanza malipo. Kila wiki inahitaji angalau {needed} ili kuamua.",
+      },
+      searches: {
+        none: "Bado hakuna utafutaji. Kila wiki inahitaji angalau {needed} ili kuamua.",
+        one: "Utafutaji mara {count} tu. Kila wiki inahitaji angalau {needed} ili kuamua.",
+        many: "Utafutaji mara {count} tu. Kila wiki inahitaji angalau {needed} ili kuamua.",
+      },
+      deliveries: {
+        none: "Bado hakuna agizo lililotumwa. Kila wiki inahitaji angalau {needed} ili kuamua.",
+        one: "Agizo {count} tu lililotumwa. Kila wiki inahitaji angalau {needed} ili kuamua.",
+        many: "Maagizo {count} tu yaliyotumwa. Kila wiki inahitaji angalau {needed} ili kuamua.",
+      },
+      payments: {
+        none: "Bado hakuna malipo. Yanahitajika angalau {needed} ili kuamua.",
+        one: "Malipo {count} tu. Yanahitajika angalau {needed} ili kuamua.",
+        many: "Malipo {count} tu. Yanahitajika angalau {needed} ili kuamua.",
+      },
     },
   },
   adminOverview: {

@@ -4,6 +4,8 @@ import {
   addDays, coverageCell, shopDateOf, toInstant, weekStart,
   type CoverageCell, type Period, type ProgressSettings, type Sample,
 } from "@/lib/admin/progress/index";
+import { getDictionary } from "@/lib/i18n";
+import { reasonText } from "./format";
 import { buildScorecard, FIRST_VERDICT_DAY, headlineIds } from "./scorecard-model";
 
 /*
@@ -176,6 +178,37 @@ describe("honest weeks: never zero", () => {
     const card = buildScorecard(weeks(settings({ now: "2026-12-23T10:00:00+03:00", webCountsFrom: "2026-12-21" })), "owner");
     expect(card.weeks.at(-1)).toMatchObject({ start: "2026-12-21", web: "partial", current: true });
     expect(card.weeks.at(-2)).toMatchObject({ start: "2026-12-14", web: "beforeClean" });
+  });
+});
+
+describe("zero counts read as words, never 'Only 0'", () => {
+  // A quiet week: no orders, visits, deliveries or payments anywhere.
+  const card = buildScorecard(weeks(settings({ now: "2027-01-05T10:00:00+03:00" })), "owner");
+  const say = (locale: "en" | "sw", id: string) => {
+    const r = row(card, id);
+    return reasonText(getDictionary(locale), r.verdict.reason, r.unit, locale);
+  };
+
+  it("names what each measure is short of", () => {
+    expect(say("en", "firstTimeDelivery")).toBe("No deliveries yet. Each week needs at least 30 to judge it.");
+    expect(say("en", "conversion")).toBe("No visits yet. Each week needs at least 30 to judge it.");
+    expect(say("en", "revenue")).toBe("No payments yet. At least 10 are needed to judge.");
+    expect(say("en", "timeToConfirm")).toBe("No orders yet. At least 10 are needed to judge.");
+    expect(say("en", "completedOrders")).toBe("None so far. At least 10 are needed to judge.");
+    expect(say("sw", "firstTimeDelivery")).toBe("Bado hakuna agizo lililotumwa. Kila wiki inahitaji angalau 30 ili kuamua.");
+    expect(say("sw", "timeToConfirm")).toBe("Bado hakuna agizo. Yanahitajika angalau 10 ili kuamua.");
+  });
+
+  it("no row or comparison anywhere says 'only 0', in either language", () => {
+    for (const locale of ["en", "sw"] as const) {
+      for (const r of card.rows) {
+        for (const c of [r.verdict, r.vsTypical, r.vsPrevious]) {
+          if (!c) continue;
+          expect(reasonText(getDictionary(locale), c.reason, r.unit, locale), `${locale} ${r.id}`)
+            .not.toMatch(/\b[Oo]nly 0\b| 0 tu\b|\bni 0\b|na 0 tu/);
+        }
+      }
+    }
   });
 });
 
