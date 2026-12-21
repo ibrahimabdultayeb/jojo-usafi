@@ -77,6 +77,31 @@ export function streakLength(t: Dictionary, grain: Grain, count: number, when: "
   return fill(count === 1 ? forms.one : forms.many, { count: count.toLocaleString("en-TZ") });
 }
 
+/* ------------------------------------------------ Service (slice S12) */
+
+/** "18 of 20 orders sent out": the noun agrees with the number sent (shown only when something was sent). */
+export function sentLine(t: Dictionary, firstTime: number, sent: number): string {
+  const s = t.adminProgress.service;
+  return fill(sent === 1 ? s.sentOne : s.sentMany, { count: count(firstTime), sent: count(sent) });
+}
+
+/** The caption beside a big count of failed attempts; null for zero, which reads as a whole sentence instead. */
+export function failedCaption(t: Dictionary, n: number): string | null {
+  const s = t.adminProgress.service;
+  return n === 0 ? null : n === 1 ? s.failedOne : s.failedMany;
+}
+
+export function attemptsCaption(t: Dictionary, n: number): string {
+  const s = t.adminProgress.service;
+  return n === 1 ? s.attemptsOne : s.attemptsMany;
+}
+
+/** "Sent again once" / "Sent again 3 times"; null when nothing was sent again. */
+export function retriesLine(t: Dictionary, n: number): string | null {
+  const s = t.adminProgress.service;
+  return n === 0 ? null : fill(n === 1 ? s.retriesOne : s.retriesMany, { count: count(n) });
+}
+
 /** "Paused over 1 week that was not counted…": only ever shown for 1 or more. */
 export function pausedText(t: Dictionary, grain: Grain, count: number): string {
   const p = t.adminProgress.records.paused;
