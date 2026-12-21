@@ -2,7 +2,7 @@
 
 ## What changed
 
-**Built and checked locally on 21 December 2026.** Open **Reports → Reorder list** or **More → Reorder list**. Order staff can use More without opening financial reports. No push, deployment or live database access took place. Overview is unchanged and still needs the handoff below.
+**Built and checked locally on 21 December 2026.** Open **Reports → Reorder list** or **More → Reorder list**. Order staff can use More without opening financial reports. No push, deployment or live database access took place. The [Overview follow-up](#overview-parity-check) is now complete locally.
 
 The setup merge advanced the worktree to `6f2e60a9`. The code under test includes these commits.
 
@@ -30,7 +30,26 @@ Owners and managers can edit the shop defaults and each supplier’s delivery ti
 
 1. Use the new reader’s `rows` and keep the existing retry state if the result is null. Use active products with known `available`. For the current watch threshold, keep sold products with zero available or a known `daysLeft < 7`. Compare the raw value before rounding. Keep missing pace unknown.
 2. Use `product_id`, `sku`, `name`, `available` and `units` directly. Use `pace` as units per in-stock day. Map `daysLeft` to `days_of_cover` for StockMeter, rounding only the displayed value to one decimal. Do not recalculate from units or calendar days. Use `windowDays` to mark the 90-day fallback and update the old 30-day caption. Link to `/admin/more/analytics/reorder`.
-3. After integration, compare the same SKUs in both screens, including the 8-day fixture and the 90-day fallback. **Cross-screen parity remains unverified** because another worker owns Overview.
+3. After integration, compare the same SKUs in both screens, including the 8-day fixture and the 90-day fallback. See the completed check below.
+
+## Overview parity check
+
+**Passed on 21 December 2026.** Signed-in Playwright checks compared the same synthetic SKUs by code on Stock watch and Reorder list using isolated local Supabase. The briefing, expanded Best sellers cover and running-out alert also use S7 figures. S5 still determines which alerts fire.
+
+| SKU | Sales and time in stock | Result on both screens |
+| --- | --- | --- |
+| S7-08 | 16 units in 8 of 28 days, excluding a demo sale and reservation | 2/day, out for 5 days, order 34 now |
+| S7-90 | 20 units in 10 days using the marked 90-day fallback | 2/day, out for 40 days, order 34 now |
+| S7-PACE | 56 units in 28 days, 9 available, two-day supplier lead | 2/day, 4.5 days left, runs out 25 Dec, order 23 units by 23 Dec |
+
+The owner briefing matched the pace and both dates. Order staff saw the same pace and run-out date without purchasing instructions, costs, currency or stock-edit links. Six days of evidence gave S7-SHORT no forecast and kept it off Stock watch. Both languages passed layout checks from 390 to 3440 pixels. Typecheck, 2,199 translation keys, 1,462 unit tests and production build passed. ESLint had 12 existing warnings and no errors.
+
+| Signed-in view | Stock watch | Reorder list | Briefing |
+| --- | --- | --- | --- |
+| Owner · EN | [390](parity-overview-owner-en-390.jpg) · [1440](parity-overview-owner-en-1440.jpg) | [390](parity-reorder-owner-en-390.jpg) · [1440](parity-reorder-owner-en-1440.jpg) | [390](parity-briefing-owner-en-390.jpg) · [1440](parity-briefing-owner-en-1440.jpg) |
+| Owner · SW | [390](parity-overview-owner-sw-390.jpg) · [1440](parity-overview-owner-sw-1440.jpg) | [390](parity-reorder-owner-sw-390.jpg) · [1440](parity-reorder-owner-sw-1440.jpg) | [390](parity-briefing-owner-sw-390.jpg) · [1440](parity-briefing-owner-sw-1440.jpg) |
+| Order staff · EN | [390](parity-overview-staff-en-390.jpg) · [1440](parity-overview-staff-en-1440.jpg) | [390](parity-reorder-staff-en-390.jpg) · [1440](parity-reorder-staff-en-1440.jpg) | Checked in browser |
+| Order staff · SW | [390](parity-overview-staff-sw-390.jpg) · [1440](parity-overview-staff-sw-1440.jpg) | [390](parity-reorder-staff-sw-390.jpg) · [1440](parity-reorder-staff-sw-1440.jpg) | Checked in browser |
 
 ## Checks and screenshots
 
@@ -67,4 +86,4 @@ I ran the [rollback rehearsal](rollback.sql) inside a local transaction. Both fu
 
 For a real rollback, restore the previous app first. The additive database changes can stay in place. If removal is necessary, privately preserve the shop defaults and supplier overrides. Have the database owner use the two function drops and two table alterations from the rehearsal in a new migration, reload the schema cache and regenerate types. The rehearsal itself always rolls back. No orders or stock movements need to be removed.
 
-The next integration step is the Overview change above. S7’s migration still needs a separately authorised rollout before a deployed app can use these functions.
+The project owner confirmed S7’s migration is live. The Overview follow-up used the existing migration locally and made no database changes outside the disposable test stack.
