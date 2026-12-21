@@ -128,11 +128,14 @@
 /* S16: the Products panel's two views and Opportunities. No font-family and no weight above
    600 in this block: text inherits the admin font, so a calmer family later carries through. */
 .tabs { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-/* Both views share one grid cell: switching never changes the panel's height. The crossfade
-   itself runs in ProductTabs.tsx (base duration, or quick with reduced motion). */
-.panes { display: grid; min-width: 0; }
-.pane { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.pane[data-active=false] { opacity: 0; visibility: hidden; pointer-events: none; }
+/* The hidden view leaves the flow, so the card is exactly as tall as the open view. The
+   height glide and crossfade between them run in ProductTabs.tsx. It is hidden with opacity
+   alone (not inherited) and `inert` (no pointer, keyboard or screen reader): inherited
+   properties such as visibility would change on every element inside it, and under the
+   site-wide reduced-motion rule each of those starts its own transition, a visible hitch. */
+.panes { position: relative; min-width: 0; }
+.pane { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pane[data-active=false] { position: absolute; inset: 0 0 auto 0; opacity: 0; }
 .panel .pane > p { margin: 0; }
 .panel .pane > p.none { color: var(--admin-secondary); }
 /* One grid for the header and every row: the product takes the room, then five compact
