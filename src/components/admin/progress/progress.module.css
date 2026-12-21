@@ -240,6 +240,8 @@
 .waitingMeters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 32px; }
 .records .meter { grid-template-columns: 5.5rem minmax(0, 1fr); }
 
+/* On very wide screens the figures stay close to their measure names. */
+.recordTable, .streaks { max-width: 64rem; }
 /* Rows are separate grids with fixed tracks, so the three columns line up. */
 .recordHead, .record {
   display: grid; column-gap: 24px;
@@ -263,7 +265,9 @@
 }
 .newRecord svg { flex: none; }
 
-.streakBlock { display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid var(--admin-line); }
+/* One column pinned to the card: the capped card grid would otherwise size it to
+   as many cards as fit in its 64rem cap, and overflow a phone. */
+.streakBlock { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 16px; border-top: 1px solid var(--admin-line); }
 .streaks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
 .streak {
   display: grid; align-content: start; gap: 12px; min-width: 0; padding: 14px 16px;
