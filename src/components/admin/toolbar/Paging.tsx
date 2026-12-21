@@ -1,18 +1,132 @@
 "use client";
 import { AnimatePresence, usePresence } from "motion/react";
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { afterFontsReady } from "@/components/ui/afterFontsReady";
 import { fill } from "@/lib/i18n";
 import { AdminIcon } from "../kit/AdminIcon";
-import { pageLinks, pageRange } from "./model";
+import { pageLinks, pageRange, showBottomPager, type PageResult } from "./model";
 import { type AdminList, useToolbarCopy } from "./useAdminList";
 import styles from "./Paging.module.css";
 
-export function NumberedPager({list, total, page}: { list:AdminList; total:number; page:number }) {
+type PageData = {
+  key: string;
+  per: AdminList["per"];
+  view: AdminList["view"];
+  result: PageResult<unknown>;
+};
+
+export type PagedResultsProps = {
+  list: AdminList;
+  data: PageData | undefined;
+  pending: boolean;
+  toolbar: ReactNode;
+  boardSummary?: ReactNode;
+  error?: ReactNode;
+  children: ReactNode;
+};
+
+// Keep the footer in the same measured, fading layer as its rows. Only the
+// rows decide whether a short page overflows, so the footer cannot toggle itself.
+function PagedRows({ count, children, footer }: { count: number; children: ReactNode; footer: ReactNode }) {
+  const rows = useRef<HTMLDivElement>(null);
+  const [tall, setTall] = useState(false);
+  useLayoutEffect(() => {
+    if (!count || count > 10) return;
+    const node = rows.current!;
+    const measure = () => setTall(node.getBoundingClientRect().height > window.innerHeight);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [count]);
+  return <>
+    <div ref={rows} data-page-rows="">{children}</div>
+    {showBottomPager(count, tall) && <div className={styles.footer}>{footer}</div>}
+  </>;
+}
+
+export function PagedResults({ list, data, pending, toolbar, boardSummary, error, children }: PagedResultsProps) {
+  const t = useToolbarCopy().adminToolbar;
+  const card = useRef<HTMLDivElement>(null);
+  const returnTo = useRef<string | null>(null);
+  const page = data?.view === "list" ? data.result : null;
+
+  function go(n: number, position: "top" | "bottom") {
+    list.change({ page: String(n) });
+    returnTo.current = position === "bottom" ? new URLSearchParams(location.search).toString() : null;
+  }
+
+  // A short last page can clamp the document scroll offset before the
+  // browser even starts scrolling. Preserve its scroll range, out of flow.
+  useLayoutEffect(() => {
+    if (returnTo.current !== list.resetKey) return;
+    const node = card.current!;
+    const distance = Math.ceil(window.innerHeight - node.getBoundingClientRect().top);
+    node.dataset.pageReturn = "";
+    node.style.setProperty("--page-travel", distance + "px");
+    return () => {
+      delete node.dataset.pageReturn;
+      node.style.removeProperty("--page-travel");
+    };
+  }, [list.resetKey]);
+
+  useLayoutEffect(() => {
+    if (returnTo.current === null) return;
+    if (error || returnTo.current !== list.resetKey) {
+      card.current?.style.removeProperty("--page-travel");
+      returnTo.current = null;
+      return;
+    }
+    if (pending || !page || page.page !== list.page) return;
+    returnTo.current = null;
+    const node = card.current!;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const release = () => node.style.removeProperty("--page-travel");
+    node.focus({ preventScroll: true });
+    node.scrollIntoView({ block: "start", behavior: reduced ? "instant" : "smooth" });
+    if (reduced) { release(); return; }
+    window.addEventListener("scrollend", release, { once: true });
+    const fallback = window.setTimeout(release, 2000);
+    return () => {
+      window.removeEventListener("scrollend", release);
+      window.clearTimeout(fallback);
+    };
+  }, [list.resetKey, list.page, page, pending, error]);
+
+  function pager(position: "top" | "bottom") {
+    return data && page && <NumberedPager list={{...list, per:data.per}} total={page.total} page={page.page}
+      position={position} onPage={go}/>;
+  }
+
+  return <div className={"admin-card " + styles.results} ref={card} tabIndex={-1} role="region" aria-label={t.results}>
+    <div className={styles.controls}>
+      {toolbar}
+      <div data-page-bar="" aria-busy={pending}>
+        {page ? pager("top") : <div className={styles.total} role="status">{boardSummary}</div>}
+      </div>
+    </div>
+    <div aria-busy={pending} data-results="">
+      {error || (data && <PageTransition identity={data.key}>
+        {page ? <PagedRows count={page.rows.length} footer={pager("bottom")}>{children}</PagedRows> : children}
+      </PageTransition>)}
+    </div>
+  </div>;
+}
+
+export function NumberedPager({ list, total, page, position = "top", onPage }: {
+  list: AdminList; total: number; page: number; position?: "top" | "bottom";
+  onPage?: (page: number, position: "top" | "bottom") => void;
+}) {
   const t = useToolbarCopy().adminToolbar;
   const { from, to, pages } = pageRange(total,page,list.per);
   function jump(n: number) {
-    if (n !== page && n > 0 && n <= pages) list.change({page:String(n)});
+    if (n === page || n < 1 || n > pages) return;
+    if (onPage) onPage(n, position);
+    else list.change({page:String(n)});
   }
   function links(compact: boolean) {
     return <div className={compact ? styles.compact : styles.wide}>
@@ -22,8 +136,8 @@ export function NumberedPager({list, total, page}: { list:AdminList; total:numbe
           aria-label={t.page + " " + n} aria-current={n===page ? "page" : undefined}>{n}</button>)}
     </div>;
   }
-  return <nav className={styles.pager} aria-label={t.page} data-pager="">
-    <span role="status" aria-atomic="true">{fill(t.showing,{from,to,total})}</span>
+  return <nav className={styles.pager} aria-label={position === "top" ? t.pagesTop : t.pagesBottom} data-pager={position}>
+    <span role={position === "top" ? "status" : undefined} aria-atomic="true">{fill(t.showing,{from,to,total})}</span>
     <div className={styles.links}>
       <button type="button" aria-label={t.prev} aria-disabled={page<=1} onClick={() => jump(page-1)}>
         <AdminIcon name="chevronLeft" size={16}/><span>{t.prev}</span>

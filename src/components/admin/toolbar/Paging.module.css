@@ -1,3 +1,29 @@
+.results {
+  --results-offset:calc(var(--admin-header-height) + 16px);
+  position:relative;
+  scroll-margin-block-start:var(--results-offset);
+}
+.results[data-page-return]::after {
+  content:""; position:absolute; top:0; left:0; width:1px; pointer-events:none;
+  height:var(--page-travel, 0px);
+  min-height:calc(100dvh - var(--results-offset));
+}
+.results:focus-visible { outline:2px solid var(--admin-focus); outline-offset:3px; }
+.controls { padding:16px 18px 12px; display:grid; gap:12px; grid-template-columns:minmax(0,1fr); }
+.total { display:flex; align-items:center; height:44px; color:var(--admin-secondary); }
+.footer { padding:12px 18px 16px; border-top:1px solid var(--admin-line); }
+@container (max-width:850px) { .total { height:72px; justify-content:center; } }
+@container (max-width:600px) {
+  .controls { padding:12px 10px; gap:8px; }
+  .footer { padding:12px 10px; }
+}
+.controls [data-page-bar] { position:relative; }
+.controls [data-page-bar]::after {
+  content:""; height:2px; position:absolute; inset:auto 0 -5px;
+  background:var(--admin-blue); opacity:0; transition:opacity 90ms;
+}
+.controls [data-page-bar][aria-busy=true]::after { opacity:1; }
+
 .pager, .links, .wide, .compact, .links button, .indicator, .indicator button, .column h3 {
   display:flex;
   align-items:center;

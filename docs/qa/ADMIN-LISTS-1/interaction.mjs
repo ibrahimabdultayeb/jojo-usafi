@@ -65,7 +65,7 @@ try {
   assert.equal(params().get("sort"),"sku");
   await page.keyboard.press("Escape");
   assert(await toggle.evaluate(el=>document.activeElement===el));
-  await page.getByRole("button",{name:"Next",exact:true}).focus();
+  await page.locator("[data-pager=top]").getByRole("button",{name:"Next",exact:true}).focus();
   await wait(()=>page.keyboard.press("Enter"));
   assert.equal(params().get("page"),"2");
   assert.equal(await page.locator("[data-sku]").first().getAttribute("data-sku"),"AL-101");

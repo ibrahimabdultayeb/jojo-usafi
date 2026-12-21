@@ -1046,6 +1046,7 @@ export const en = {
     cancelLost: "The items have already been written off. Cancelling closes this order without returning any stock.",
   },
   adminToolbar: {
+    pagesTop: "Pages, top", pagesBottom: "Pages, bottom", results: "Results",
     per: "Per page", view: "View", list: "List", board: "Board",
     showing: "Showing {from}–{to} of {total}", more: "Show more ({n} left)",
     column: "Column {index} of {total}",
