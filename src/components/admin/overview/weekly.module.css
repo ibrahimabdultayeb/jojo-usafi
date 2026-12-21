@@ -23,7 +23,9 @@
   font-size: 20px;
 }
 .header a { color: var(--admin-blue); min-height: 44px; font-weight: 650; }
-.demo { margin-left: auto; color: var(--admin-muted); }
+.header .progress { margin-left: auto; font-size: 14px; font-weight: 700; gap: 6px; }
+.progress:hover { text-decoration: underline; text-underline-offset: 4px; }
+.demo { color: var(--admin-muted); }
 .tag { color: var(--admin-blue); }
 .rows {
   display: grid;
@@ -73,6 +75,7 @@
   .rows { grid-template-columns: 1fr; }
   .rows li { padding: 0; gap: 6px; }
   .rows li + li { margin-top: 14px; padding-top: 14px; border-left: none; border-top: 1px solid var(--admin-line); }
+  .header h2, .progress { order: -1; }
   .demo { flex-basis: 100%; }
   .pending { min-height: 390px; }
 }

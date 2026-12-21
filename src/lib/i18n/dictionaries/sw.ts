@@ -315,6 +315,7 @@ export const sw: Dictionary = {
       cash: "Kusanya {amount} kwa maagizo yaliyo njiani.",
     },
     weekly: {
+      seeProgress: "Tazama maendeleo",
       thisWeek: "Wiki hii", lastWeek: "Wiki iliyopita", visits: "Ziara", conversion: "Asilimia ya walioagiza",
       holiday: "Wiki ya sikukuu", early: "Bado ni mapema", demo: "Maagizo ya majaribio hayajajumuishwa",
       typical: "Kiwango cha kawaida kwa wiki {count} ni {typical}.",

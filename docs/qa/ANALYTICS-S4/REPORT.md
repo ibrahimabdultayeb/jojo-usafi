@@ -48,6 +48,8 @@ The [English](example-en.jpg) and [Kiswahili](example-sw.jpg) examples show the 
 
 The local checks used Chromium with simulated screen widths. The local app server was stopped. Nothing was pushed or deployed.
 
-The separate S3 Progress page was absent from the merged branch. The Overview has no link to that missing destination. Connect the card to `/admin/more/analytics/progress` once the route is available. The Kiswahili wording is ready for native review.
+**Follow-up after S6.** The weekly card now links to the merged S3 scorecard for the displayed week. See [See progress on desktop](progress-en-1440.jpg) and [Tazama maendeleo on a phone](progress-sw-390.jpg). The screenshots show Last week because the check ran on Monday. The Kiswahili wording is ready for native review.
+
+In local Chromium, the Owner used Enter and order staff clicked the link in English at 1440 px and Kiswahili at 390 px. All four visits kept the language and selected 14–20 December even with the Overview range set to November. The link was 44 px high, aligned with the title and arrow, and fully visible. The staff scorecard showed no money rows. Typecheck, build, 2,022 translation keys and 1,337 unit tests passed. ESLint reported 12 existing warnings and no errors.
 
 The weekly card and explanation logic are in `WeekCard.tsx` and `weekly.ts` at `59d3594c`. The date-range comparisons are in `KpiCard.tsx` and `kpi.ts` at `521000bc`. The final alignment, translations and extra tests are in `c33362e3`. These files are under `src/components/admin/overview/`, with the integration in `AdminOverview.tsx` and translations in the English and Kiswahili dictionaries.

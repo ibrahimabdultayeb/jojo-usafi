@@ -64,12 +64,15 @@ export function parseOverviewRange(params: OverviewParams, now = new Date()): Ov
 }
 
 export function overviewHref(range: Pick<OverviewRange, "preset" | "start" | "end" | "compare">, locale: string) {
-  const params = new URLSearchParams();
-  if (range.preset === "custom") {
-    params.set("from", range.start);
-    params.set("to", range.end);
-  } else params.set("range", range.preset);
-  if (!range.compare) params.set("compare", "0");
+  const query: Record<string, string> = range.preset === "custom"
+    ? { from: range.start, to: range.end } : { range: range.preset };
+  if (!range.compare) query.compare = "0";
+  return adminHref("/admin", locale, query);
+}
+
+// Admin routes carry the language in the query, outside the storefront's /sw tree.
+export function adminHref(path: string, locale: string, query: Record<string, string> = {}) {
+  const params = new URLSearchParams(query);
   if (locale === "sw") params.set("lang", locale);
-  return "/admin?" + params;
+  return params.size ? path + "?" + params : path;
 }
