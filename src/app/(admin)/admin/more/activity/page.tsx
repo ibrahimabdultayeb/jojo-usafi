@@ -24,7 +24,7 @@ export default async function ActivityPage(){
      <>
        {e.changes ? (
          <details>
-           <summary className="cursor-pointer py-2"><strong>{e.text}</strong></summary>
+           <summary className="min-h-11 cursor-pointer py-2.5"><strong>{e.text}</strong></summary>
            {e.href && <Link href={e.href} className="underline">{t.openProduct}</Link>}
            {e.changes.length ? (
              <dl className="my-2 space-y-2">

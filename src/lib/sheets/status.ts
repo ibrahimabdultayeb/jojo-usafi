@@ -1,3 +1,4 @@
+import { formatTsh } from "@/lib/admin/format";
 import { allRows } from "@/lib/admin/pagination";
 import type { Json } from "@/lib/supabase/types";
 import { currentConflictValue } from "./conflict-values";
@@ -118,7 +119,7 @@ export interface OpenConflict {
 function display(field: string, value: unknown): string {
   if (value === null || value === undefined || value === "") return "—";
   if (field === "priceTzs" || field === "offerPriceTzs") {
-    return `TSh ${Number(value).toLocaleString("en-TZ")}`;
+    return formatTsh(Number(value));
   }
   if (typeof value === "boolean") return value ? "Yes" : "No";
   return String(value);

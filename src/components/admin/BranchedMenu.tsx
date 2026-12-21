@@ -18,7 +18,7 @@ export function BranchedMenu({ sections, pathname, onNavigate, compact = false }
   sections: BranchSection[]; compact?: boolean; pathname: string; onNavigate?: () => void;
 }) {
   // The Sheet retains the original tree geometry.
-  const [ROW, GAP, PAD, TRUNK, RADIUS, INDENT] = compact ? [38, 2, 4, 8, 7, 26] : [44, 8, 6, 12, 9, 34];
+  const [ROW, GAP, PAD, TRUNK, RADIUS, INDENT] = compact ? [44, 1, 2, 8, 7, 26] : [44, 8, 6, 12, 9, 34];
   const rowY = (index: number) => PAD + index * (ROW + GAP) + ROW / 2;
   const branch = (index: number) => `M ${TRUNK} ${rowY(index) - RADIUS} A ${RADIUS} ${RADIUS} 0 0 0 ${TRUNK + RADIUS} ${rowY(index)} H ${INDENT - 5}`;
   const reach = (index: number) => `M ${TRUNK} 0 V ${rowY(index) - RADIUS} A ${RADIUS} ${RADIUS} 0 0 0 ${TRUNK + RADIUS} ${rowY(index)} H ${INDENT - 5}`;

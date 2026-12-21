@@ -114,6 +114,9 @@
 .filters { display: contents; }
 
 .count {
+  display: inline-grid;
+  place-items: center;
+  min-height: 22px;
   min-width: 22px;
   padding: 1px 6px;
   border-radius: 6px;
@@ -219,6 +222,8 @@
 .size { grid-area: size; min-width: 0; }
 .sizeChip {
   display: inline-flex;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
   max-width: 100%;
   padding: 2px 8px;
   border: 1px solid var(--kit-edge);
@@ -236,13 +241,13 @@
 .amount { display: block; font-size: 15px; font-weight: 700; }
 .was { display: block; color: var(--kit-muted); font-size: 12px; text-decoration: line-through; }
 
-.hold { grid-area: hold; display: none; justify-self: end; color: var(--kit-secondary); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hold { text-align: right; grid-area: hold; display: none; justify-self: end; color: var(--kit-secondary); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .stock { grid-area: stock; display: grid; gap: 6px; min-width: 0; }
-.stockTop { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.stockTop { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; }
 .units { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .note { color: var(--kit-muted); font-size: 12px; }
-.stockTop :global(.kit-chip) { min-height: 24px; font-size: 12px; }
+.stockTop :global(.kit-chip) { align-self: center; min-height: 24px; font-size: 12px; }
 .track { position: relative; height: 4px; border-radius: 2px; background: var(--kit-line); }
 .fill {
   position: absolute;
@@ -289,6 +294,13 @@
 .open:focus-visible { outline: none; }
 .open:focus-visible::after { outline: 2px solid var(--kit-accent); outline-offset: -3px; border-radius: var(--kit-radius-sm); }
 .openText { display: none; }
+
+/* Keep quantity figures on the same right edge, regardless of the stock note. */
+@container products (min-width: 880px) {
+  .headStock { text-align: right; }
+  .stockTop { justify-content: flex-end; }
+  .units { order: 1; text-align: right; }
+}
 
 /* Full table: room for the "Open" word. */
 @container products (min-width: 1200px) {

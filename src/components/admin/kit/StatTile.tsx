@@ -22,7 +22,7 @@ export interface StatTileProps {
   /** `null` shows "—" (no data). */
   value: number | null;
   format?: (value: number) => string;
-  /** Visible unit before the figure, e.g. "TSh"; also spoken before it. */
+  /** Visible unit before the figure, e.g. "TZS"; also spoken before it. */
   prefix?: string;
   /** Spoken after the figure, e.g. "per cent". */
   srSuffix?: string;

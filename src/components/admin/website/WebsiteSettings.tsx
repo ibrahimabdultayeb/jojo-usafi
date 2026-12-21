@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatedList } from "@/components/ui/AnimatedList";
 import { Appear } from "../motion/Appear";
 import { useAdminToast } from "../motion/Toast";
 import { Flash, NoticeSlot, useFlash, useG2Copy } from "../settings/motion-parts";
@@ -421,9 +422,9 @@ export function WebsiteSettings({
         <p className="text-sm font-medium text-slate-600">
           {t.publishBody}
         </p>
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm font-semibold text-slate-800">
+        <AnimatedList as="ul" className="mt-3 list-disc space-y-1 pl-5 text-sm font-semibold text-slate-800">
           {changes.length === 0 ? <li>{t.noVisible}</li> : changes.map((label) => <li key={label}>{label}</li>)}
-        </ul>
+        </AnimatedList>
         <div className="mt-5 flex flex-wrap justify-end gap-2">
           <Button variant="secondary" onClick={() => setConfirm(null)} disabled={pending}>{dict.admin.order.notYet}</Button>
           <Button variant="accent" onClick={runConfirmed} busy={pending} state={confirmState("publish")}>{t.publishNow}</Button>

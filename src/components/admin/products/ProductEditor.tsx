@@ -23,6 +23,7 @@ import { EditorCard, EditorField, EditorSwitch, Fold } from "./EditorParts";
 import { Collapse } from "../motion/Collapse";
 import { Appear } from "../motion/Appear";
 import { useAdminToast } from "../motion/Toast";
+import { receiptAttempt } from "./receiptAttempt";
 import styles from "./productEditor.module.css";
 
 /**
@@ -96,6 +97,10 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
 
   const [stockOpen, setStockOpen] = useState(editStock && !!receive);
   useEffect(() => { if (stockOpen) amount.current?.focus({ preventScroll: true }); }, [stockOpen]);
+  const [receipt, setReceipt] = useState(() =>
+    editStock && receive && typeof window !== "undefined" ? receiptAttempt(null, "open") : null
+  );
+  const uncertain = !!receipt?.uncertain;
   const [stockAmount, setStockAmount] = useState("");
   const [stockMode, setStockMode] = useState<"add" | "count">("add");
   const [stockNote, setStockNote] = useState("");
@@ -123,12 +128,9 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
     setSave("saving");
     setProblem(null);
     startTransition(async () => {
-      let result;
+      let result: ActionResult;
       try { result = await operation(); } catch {
-        setSave("failed");
-        setProblem(t.saveFailed, repeat);
-        inFlight.current = false;
-        return;
+        result = { ok: false, message: t.saveFailed, uncertain: true };
       }
       inFlight.current = false;
       if (result.ok) {
@@ -139,7 +141,11 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
         toast({ message: savedLabel });
       } else {
         setSave("failed");
-        setProblem(result.message, repeat);
+        if (key === "stock" && stockMode === "add" && result.uncertain) {
+          setReceipt(receiptAttempt(receipt, "uncertain"));
+        } else {
+          setProblem(result.message, repeat);
+        }
       }
     });
   }
@@ -189,18 +195,20 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
     const n = parsed.value;
 
     if (stockMode === "add") {
-      run(() => addStockAction(product.id, n, stockNote.trim() || t.receivedDefault), reset);
+      if (!receipt) return;
+      run(() => addStockAction(product.id, n, stockNote.trim() || t.receivedDefault, receipt.key), resetStock);
     } else {
       const reason = [countReason, stockNote.trim()].filter(Boolean).join(" — ");
-      run(() => countStockAction(product.id, n, reason), reset);
+      run(() => countStockAction(product.id, n, reason), resetStock);
     }
+  }
 
-    function reset() {
-      setStockAmount("");
-      setStockNote("");
-      setCountReason("");
-      setStockOpen(false);
-    }
+  function resetStock() {
+    if (stockMode === "add") setReceipt(receiptAttempt(receipt, "reset"));
+    setStockAmount("");
+    setStockNote("");
+    setCountReason("");
+    setStockOpen(false);
   }
 
   const stockEntry = parseStockInput(stockAmount, stockMode);
@@ -315,10 +323,14 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
 
           {editStock && (
             <div className={styles.actions}>
-              <Button variant="secondary" icon="plus" disabled={pending} onClick={() => { setStockMode("add"); setStockOpen(true); }}>
+              <Button variant="secondary" icon="plus" disabled={pending || uncertain} onClick={() => {
+                setReceipt(receiptAttempt(receipt, "open"));
+                setStockMode("add");
+                setStockOpen(true);
+              }}>
                 {t.receiveStock}
               </Button>
-              <Button variant="secondary" icon="check" disabled={pending} onClick={() => { setStockMode("count"); setStockOpen(true); }}>
+              <Button variant="secondary" icon="check" disabled={pending || uncertain} onClick={() => { setStockMode("count"); setStockOpen(true); }}>
                 {t.countStock}
               </Button>
             </div>
@@ -333,7 +345,7 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
               >
                 <input
                   ref={amount}
-                  disabled={pending}
+                  disabled={pending || uncertain}
                   aria-invalid={stockAmount !== "" && !stockEntry.ok}
                   value={stockAmount}
                   onChange={(e) => setStockAmount(e.target.value)}
@@ -366,7 +378,7 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
 
               <EditorField label={stockMode === "add" ? t.receiveNote : t.countNote} hint={t.noteHint}>
                 <input
-                  disabled={pending}
+                  disabled={pending || uncertain}
                   value={stockNote}
                   onChange={(e) => setStockNote(e.target.value)}
                   className={inputClass}
@@ -374,10 +386,18 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
                 />
               </EditorField>
 
+              {uncertain && (
+                <p role="alert" className={styles.notice}>
+                  <AdminIcon name="error" size={16} /> {t.receiptUncertain}
+                </p>
+              )}
               <div className={styles.pair}>
-                <Button variant="secondary" disabled={pending} onClick={() => setStockOpen(false)} full>{t.cancel}</Button>
+                <Button variant="secondary" disabled={pending} full
+                  onClick={stockMode === "add" ? resetStock : () => setStockOpen(false)}>
+                  {t.cancel}
+                </Button>
                 <Button state={feedback("stock")} busy={pending && workingKey === "stock"} variant="accent" onClick={applyStock} disabled={!canApplyStock} full>
-                  {stockMode === "add" ? t.addToStock : t.saveCount}
+                  {uncertain ? t.retryReceipt : stockMode === "add" ? t.addToStock : t.saveCount}
                 </Button>
               </div>
             </div>

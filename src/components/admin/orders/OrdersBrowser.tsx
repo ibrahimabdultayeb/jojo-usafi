@@ -155,8 +155,10 @@ export function OrdersBrowser({ orders: allOrders, now, mayAdvance }: {
                 : stage === "completed" && order.payment.received ? o.paid : next?.becomes && stage !== "cancelled" && stage !== "completed" ? dict.admin.nextAction[stage] : null;
               return <>
                 <td className={styles.identity}>
-                  <Link href={href}>{order.number}</Link> {order.channel === "demo" && <DemoChip/>}
-                  <time dateTime={order.placed}>{whenExactly(order.placed,locale)}</time>
+                  <Link href={href}>
+                    <strong>{order.number}</strong> {order.channel === "demo" && <DemoChip/>}
+                    <time dateTime={order.placed}>{whenExactly(order.placed,locale)}</time>
+                  </Link>
                 </td>
                 <td className={styles.customer}><strong>{order.customer.name}</strong>
                   <small><bdi>{formatPhoneE164(order.customer.phone)}</bdi> · {order.delivery.zone}</small></td>

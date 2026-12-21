@@ -1,3 +1,4 @@
+import { AnimatedList } from "@/components/ui/AnimatedList";
 import { Card } from "@/components/admin/ui";
 import { AdminIcon, type AdminIconName } from "@/components/admin/kit/AdminIcon";
 
@@ -20,14 +21,14 @@ export function ComingSoon({
       </span>
       <h2 className="mt-4 font-display text-lg font-bold text-slate-900">{title}</h2>
       <p className="mt-1.5 text-sm font-medium text-slate-500">{body}</p>
-      <ul className="mt-4 space-y-2">
+      <AnimatedList as="ul" className="mt-4 space-y-2">
         {bullets.map((bullet) => (
           <li key={bullet} className="flex items-start gap-2.5 text-sm font-semibold text-slate-700">
             <AdminIcon name="check" className="mt-0.5 shrink-0 text-brand-600" size={16} />
             {bullet}
           </li>
         ))}
-      </ul>
+      </AnimatedList>
     </Card>
   );
 }

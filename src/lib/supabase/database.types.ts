@@ -2342,10 +2342,24 @@ export type Database = {
         Args: { p_conflict_id: string; p_choice: string; p_expected_value: Json }
         Returns: Json
       }
-      jojo_add_stock: {
-        Args: { p_product_id: string; p_quantity: number; p_reference?: string }
-        Returns: Json
-      }
+      jojo_add_stock:
+        | {
+            Args: {
+              p_product_id: string
+              p_quantity: number
+              p_reference?: string
+            }
+            Returns: Json
+          }
+        | {
+            Args: {
+              p_attempt_key: string
+              p_product_id: string
+              p_quantity: number
+              p_reference: string
+            }
+            Returns: Json
+          }
       jojo_add_web_exclusion: {
         Args: { p_ends_at: string; p_reason: string; p_starts_at: string }
         Returns: undefined
