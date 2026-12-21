@@ -1,0 +1,31 @@
+{
+  "owner": {
+    "identicalRows": 201,
+    "counts": {
+      "out": 50,
+      "now": 50,
+      "soon": 50,
+      "stocked": 51
+    },
+    "board": "first and second page of every column match",
+    "access": "pass"
+  },
+  "order_staff": {
+    "identicalRows": 201,
+    "counts": {
+      "out": 50,
+      "now": 50,
+      "soon": 50,
+      "stocked": 51
+    },
+    "board": "first and second page of every column match",
+    "access": "pass"
+  },
+  "filters": "search, literal wildcards, multi-stage, slow, clamping, invalid size, all sorts passed",
+  "denied": [
+    "anonymous",
+    "nonstaff",
+    "order staff slow stock"
+  ],
+  "rollback": "dropped, original still returned 201, reapplied and read 201 total"
+}

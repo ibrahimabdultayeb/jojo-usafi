@@ -89,6 +89,13 @@ for (const name of ["jojo_stock_forecast", "jojo_set_stock_forecast"]) {
     authenticated_can_run: grant.endsWith(" to authenticated"),
   });
 }
+const pagingSql = fs.readFileSync("supabase/migrations/20261222160000_paged_stock_forecast.sql", "utf8");
+snapshot.functions.push({
+  name: "jojo_stock_forecast_page",
+  args: pagingSql.split("create function public.jojo_stock_forecast_page(")[1].split(")")[0],
+  authenticated_can_run: pagingSql.includes("grant execute on function public.jojo_stock_forecast_page(text,text[],text,integer,integer,text,text,boolean) to authenticated;"),
+  service_can_run: false,
+});
 // The keyed stock overload is pending rollout. Keep the historical three-argument
 // contract intact and check the editor against the migration it will require.
 const receiptSql = fs.readFileSync("supabase/migrations/20261221100100_stock_receipt_attempts.sql", "utf8");
