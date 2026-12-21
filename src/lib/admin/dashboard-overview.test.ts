@@ -1,7 +1,7 @@
 import { CURRENCY_LABEL, formatTsh, formatDelta, formatPercentValue } from "./format";
 import { describe, expect, it } from "vitest";
 import { actionsFor, deltaPercent, metricsFor, metricSeries } from "./dashboard-metrics";
-import { overviewHref, parseOverviewRange } from "./dashboard-range";
+import { adminHref, overviewHref, parseOverviewRange } from "./dashboard-range";
 
 describe("Dar es Salaam overview dates", () => {
   const now = new Date("2024-02-29T21:00:00Z");
@@ -15,6 +15,14 @@ describe("Dar es Salaam overview dates", () => {
     ["last-month", "2024-02-01", "2024-02-29", 29],
   ] as const)("resolves %s at EAT midnight", (range, start, end, days) => {
     expect(parseOverviewRange({ range }, now)).toMatchObject({ start, end, days, compare: true });
+  });
+  it("links to just the displayed week in the admin language", () => {
+    const path = "/admin/more/analytics/progress";
+    const query = { week: "2026-12-14" };
+    expect(adminHref(path, "sw", query)).toBe(path + "?week=2026-12-14&lang=sw");
+    expect(adminHref(path, "en", query)).toBe(path + "?week=2026-12-14");
+    expect(adminHref(path, "sw")).toBe(path + "?lang=sw");
+    expect(adminHref(path, "en")).toBe(path);
   });
   it("round trips inclusive dates and compares the same number of days", () => {
     const r = parseOverviewRange({ from: "2025-12-31", to: "2026-01-01", compare: "0" });

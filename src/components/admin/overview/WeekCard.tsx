@@ -1,4 +1,7 @@
 import { Suspense } from "react";
+import Link from "@/components/ui/LoadingLink";
+import { adminHref } from "@/lib/admin/dashboard-range";
+import { PROGRESS_PATH } from "../progress/scorecard-model";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { formatPeriod } from "@/lib/admin/format";
@@ -14,9 +17,14 @@ const glyph = { completedOrders: "completed", visits: "website", conversion: "re
 async function Results({ weeks, locale, retry }: Props) {
   const { adminOverview: { weekly: t, retry: tryAgain }, journey } = getDictionary(locale);
   const snapshot = weeklySnapshot(await weeks ?? [], locale);
+  const progress = <Link className={styles.progress} prefetch={false}
+    href={adminHref(PROGRESS_PATH, locale, snapshot ? { week: snapshot.start } : undefined)}>
+    {t.seeProgress} <AdminIcon name="arrowRight" size={16}/>
+  </Link>;
   if (!snapshot) return <div className={styles.header} role="status">
     <h2 id="overview-week">{t.unavailable}</h2>
     <a href={retry}>{tryAgain} <AdminIcon name="arrowRight" size={16}/></a>
+    {progress}
   </div>;
 
   return <>
@@ -25,6 +33,7 @@ async function Results({ weeks, locale, retry }: Props) {
       <span>{formatPeriod(snapshot.start, snapshot.end, locale)}</span>
       {snapshot.holiday && <span className={styles.tag}>{t.holiday}</span>}
       {snapshot.demo && <span className={styles.demo}><AdminIcon name="info" size={16}/>{t.demo}</span>}
+      {progress}
     </div>
     <AnimatedList as="ul" className={styles.rows} resetKey={snapshot.start}>
       {snapshot.rows.map(row => <li key={row.key} data-week-metric={row.key}>

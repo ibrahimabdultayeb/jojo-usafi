@@ -262,6 +262,7 @@ export const en = {
       cash: "Collect {amount} on orders out for delivery.",
     },
     weekly: {
+      seeProgress: "See progress",
       thisWeek: "This week", lastWeek: "Last week", visits: "Visits", conversion: "Conversion",
       holiday: "Holiday week", early: "Too early", demo: "Demo orders excluded",
       typical: "Typical across {count} weeks was {typical}.",
