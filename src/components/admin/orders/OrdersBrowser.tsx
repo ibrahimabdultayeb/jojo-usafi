@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { DemoChip } from "@/components/admin/DemoChip";
+import GlideSelect from "@/components/ui/GlideSelect";
 import Link from "@/components/ui/LoadingLink";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { AdminToolbar, Pager } from "../toolbar/AdminToolbar";
@@ -105,12 +106,15 @@ export function OrdersBrowser({ now, mayAdvance }: { now:number; mayAdvance:bool
             const facet = list.facets.find(f => f.key === key);
             const values = facet ? list.selected[key] : [list.sort];
             const label = facet?.label ?? t.sort;
-            return <select className={styles.filter} key={key} aria-label={label} value={values.join(",")}
-              onChange={e => list.change({ [key]:e.target.value })}>
-              {facet && <option value="">{[o.anyZone,o.anyPayment,o.anytime][i]}</option>}
-              {values.length > 1 && <option disabled value={values.join(",")}>{label} ({values.length})</option>}
-              {(facet?.options ?? list.sorts).map(opt => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
-            </select>;
+            const value = values.join(",");
+            return <GlideSelect className={styles.filter} key={key} ariaLabel={label} size="lg"
+              value={value} onChange={next => list.change({ [key]: next })}
+              align={i % 2 ? "right" : "left"} menuWidth={208}
+              options={[
+                ...(facet ? [{ value: "", label: [o.anyZone, o.anyPayment, o.anytime][i] }] : []),
+                ...(values.length > 1 ? [{ value, label: label + " (" + values.length + ")", disabled: true }] : []),
+                ...(facet?.options ?? list.sorts),
+              ]}/>;
           })}
         </div>
         <Segment label={t.stage} items={shortcuts} value={selected.join(",")} onChange={stage => list.change({ stage })}/>

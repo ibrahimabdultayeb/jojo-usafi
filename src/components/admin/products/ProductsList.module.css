@@ -69,31 +69,11 @@
 }
 .erase:hover { background: var(--kit-hover); color: var(--kit-ink); }
 
-.select { position: relative; gap: 6px; padding-left: 12px; flex: 0 1 auto; min-width: 0; }
+.select { gap: 6px; padding-left: 12px; flex: 1 1 0; min-width: 0; }
 .select label { color: var(--kit-muted); font-size: 14px; white-space: nowrap; }
-.select select {
-  appearance: none;
-  min-width: 0;
-  max-width: 16rem;
-  min-height: var(--kit-target);
-  padding: 0 34px 0 2px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  text-overflow: ellipsis;
-  outline: none;
-  cursor: pointer;
-}
-.select select option { background: var(--kit-surface); color: var(--kit-ink); }
-.select > :global(svg) {
-  position: absolute;
-  right: 12px;
-  pointer-events: none;
-  color: var(--kit-muted);
-}
+.select > :global(.glide-select) { flex: 1; }
+.select :global(.glide-select__trigger) { padding-left: 4px; box-shadow: none; }
+.select :global(.glide-select__trigger):focus-visible { outline: none; }
 
 .filtersButton, .clear {
   display: inline-flex;
@@ -115,7 +95,7 @@
 
 .filters { display: contents; }
 .sheetFilters { display: grid; gap: 12px; }
-.sheetFilters .select select { flex: 1; max-width: none; }
+.sheetFilters .select { width: 100%; }
 
 .count {
   display: inline-grid;

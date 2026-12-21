@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import GlideSelect from "@/components/ui/GlideSelect";
 import { pageSizes } from "./model";
 import { NumberedPager, PagedResults, type PagedResultsProps } from "./Paging";
 import { Segment } from "../kit/Segment";
@@ -227,12 +228,13 @@ function LegacyPager({ list, result }: LegacyPagerProps) {
 /** Also used by the Products header with its status tabs. */
 export function ListPreferences({ list }: { list: AdminList }) {
   const t = useToolbarCopy().adminToolbar;
+  const id = useId();
   if (!list.paging) return null;
   return <div className={styles.preferences}>
-      <label>{t.per}
-        <select value={list.per} onChange={event => list.change({per:event.target.value})}>
-          {pageSizes.map(value => <option key={value}>{value}</option>)}
-        </select>
+      <label htmlFor={id}>{t.per}
+        <GlideSelect id={id} ariaLabel={t.per} size="lg" align="right" menuWidth={110}
+          className={styles.per} value={String(list.per)} onChange={per => list.change({ per })}
+          options={pageSizes.map(size => ({ value: String(size), label: String(size) }))}/>
       </label>
       {list.paging.board && <Segment label={t.view} size="sm" value={list.view}
         items={[{value:"list",label:t.list},{value:"board",label:t.board}]}
