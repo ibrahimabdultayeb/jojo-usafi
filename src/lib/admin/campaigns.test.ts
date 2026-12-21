@@ -1,5 +1,15 @@
 import { expect, it } from "vitest";
+import { CAMPAIGNS } from "@/lib/analytics/campaign";
+import { en } from "@/lib/i18n/dictionaries/en";
+import { sw } from "@/lib/i18n/dictionaries/sw";
 import { campaignRate, campaignRows } from "./campaigns";
+
+it("names exactly the fixed list in English and Kiswahili", () => {
+  for (const dict of [en, sw]) {
+    expect(Object.keys(dict.journey.campaigns).sort()).toEqual([...CAMPAIGNS].sort());
+    for (const label of Object.values(dict.journey.campaigns)) expect(label.trim()).not.toBe("");
+  }
+});
 
 it("shows a rate only with 30 sessions and 5 of each outcome (plan §3.2)", () => {
   expect(campaignRate(29, 10)).toEqual({ ok: false, reason: "sessions", count: 29, needed: 30 });

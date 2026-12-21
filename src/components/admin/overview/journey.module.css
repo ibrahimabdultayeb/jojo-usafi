@@ -20,8 +20,8 @@
 .coverage small::before {display:inline-block;width:15px;height:10px;margin-right:5px;content:""}
 .timeline {display:flex;width:clamp(96px,22cqi,260px);height:10px;overflow:hidden}
 .timeline [data-covered=true] {background:var(--admin-blue);min-width:3px}
-.form {align-items:end;grid-template-columns:repeat(4,minmax(0,1fr)) auto auto}
-.form select,.form > button {display:block;width:100%;min-height:44px;margin-top:5px;padding:8px 12px;border:1px solid var(--admin-line);border-radius:var(--admin-control-radius);color:var(--admin-ink);background:var(--admin-surface);font-size:14px}
+.form {align-items:end;grid-template-columns:repeat(5,minmax(0,1fr)) auto auto}
+.form select,.share select,.form > button {display:block;width:100%;min-height:44px;margin-top:5px;padding:8px 12px;border:1px solid var(--admin-line);border-radius:var(--admin-control-radius);color:var(--admin-ink);background:var(--admin-surface);font-size:14px}
 .form > button {background:var(--admin-action);color:var(--admin-on-action);font-weight:700;cursor:pointer}
 .form a {line-height:44px}
 .panel {min-width:0;scroll-margin:90px}
@@ -60,8 +60,8 @@
 
 /* GlideSelect owns all interaction. Its aria-hidden form mirror preserves
    the existing native label, arrow and width at rest. */
-.form .select { display: block; position: relative; margin-top: 5px; }
-.form .select select {
+:is(.form, .share) .select { display: block; position: relative; margin-top: 5px; }
+:is(.form, .share) .select select {
   width: 100%;
   position: static;
   clip-path: none;
@@ -70,13 +70,31 @@
   margin: 0;
   pointer-events: none;
 }
-.form .select button {
+:is(.form, .share) .select button {
   position: absolute;
   inset: 0;
   height: 100%;
   opacity: 0;
 }
-.form .select:focus-within { outline: 2px solid var(--admin-blue); border-radius: var(--admin-control-radius); }
+:is(.form, .share) .select:focus-within { outline: 2px solid var(--admin-blue); border-radius: var(--admin-control-radius); }
+
+/* S14: tagged-link rows and the Share-link helper. Text wraps rather than clipping. */
+.campaigns .detail { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: 13px; line-height: 1.45; color: var(--admin-muted); }
+.campaigns .rate { color: var(--admin-ink); font-weight: 700; }
+.early { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
+.early > span:first-child { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--admin-secondary); }
+/* The plan's "Too early to tell" mark: a grey outline circle. */
+.early > span:first-child::before { content: ""; flex: none; width: 10px; height: 10px; border: 1.5px solid currentColor; border-radius: 50%; }
+.campaigns [data-untagged] > span:first-child { color: var(--admin-muted); }
+.campaigns [data-untagged] i::before { background: var(--admin-secondary); }
+.share { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.share > p { margin: 0; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 13px; font-weight: 600; color: var(--admin-secondary); }
+.field .select { margin-top: 0; }
+.link { display: block; min-height: 44px; padding: 11px 12px; border: 1px solid var(--admin-line); border-radius: var(--admin-control-radius); background: var(--admin-subtle); color: var(--admin-ink); font: 500 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all; cursor: text; }
+.link:focus-visible { outline: 2px solid var(--admin-blue); outline-offset: 2px; }
+.copy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.copy p { margin: 0; font-size: 13px; font-weight: 600; color: var(--admin-bad); }
 .form[aria-busy=true] > button { opacity: .65; cursor: progress; }
 .appear { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .panel p, .form > button, .tile small { transition: opacity var(--admin-dur-quick); }

@@ -20,6 +20,12 @@ import { RangePicker } from "@/components/admin/overview/RangePicker";
 import { PROGRESS_PATH } from "@/components/admin/progress/scorecard-model";
 import { Retry } from "@/components/admin/overview/DashboardCard";
 import { Definitions, JourneyTotals, TotalsRow } from "@/components/admin/overview/JourneySummary";
+import { ShareLink } from "@/components/admin/overview/ShareLink";
+import { AnimatedList } from "@/components/ui/AnimatedList";
+import { CAMPAIGNS } from "@/lib/analytics/campaign";
+import { campaignRows, type CampaignRate } from "@/lib/admin/campaigns";
+import { RULES } from "@/lib/admin/progress/rules";
+import { siteOrigin } from "@/lib/seo/origin";
 import css from "@/components/admin/overview/journey.module.css";
 import styles from "@/components/admin/overview/overview.module.css";
 
@@ -48,21 +54,42 @@ async function productNames() {
   return names;
 }
 
+/** Products on the public shelf, for the Share-link helper (S14). */
+async function shelfPages() {
+  try {
+    const db = await getServerSupabase();
+    const {data,error} = await db.from("product_shelf").select("slug,display_name,variant_label,pack_size_label").order("display_name");
+    if (error) return [];
+    return (data ?? []).flatMap(p => p.slug ? [{slug:p.slug,
+      name:[p.display_name,p.variant_label,p.pack_size_label].filter(Boolean).join(" ")}] : []);
+  } catch { return []; }
+}
+
+/** The shop's configured public address, or null so the helper uses its own (local, staging). */
+function shareOrigin() {
+  try {
+    const origin = siteOrigin();
+    return origin.configured ? origin.base : null;
+  } catch { return null; }
+}
+
 export default async function WebsiteJourney({searchParams}: Props) {
   const [staff, params, locale] = await Promise.all([currentStaff(),searchParams,adminLocale()]);
   if (!staff || !can(staff.role,"orders.view")) redirect("/admin/sign-in");
-  const {journey:t,adminOverview:copy,adminProgress:{page:{title:progressTitle}}} = getDictionary(locale);
+  const {journey:t,adminOverview:copy,adminProgress:{page:{title:progressTitle},verdicts:{tooEarly}}} = getDictionary(locale);
   const range = parseOverviewRange(params);
   const filters = parseFilters(params);
   const href = (next: AnalyticsFilters = {}) => journeyHref(range,locale,{...filters,...next});
   const query = {...range.query,...filters};
-  const [report,groups,pages,searches,funnel,products,buyers,categories,zones,names] = await Promise.all([
+  const [report,groups,pages,searches,funnel,products,buyers,categories,zones,names,shelf] = await Promise.all([
     getAnalyticsOverview(query),getAnalyticsSourcesDevices(query),getAnalyticsTopPages(query),
     getAnalyticsSearches(query),getAnalyticsFunnel(query),getAnalyticsProducts(query),getAnalyticsCustomers(query),
     options("categories"),options("delivery_zones"),can(staff.role,"products.view") ? productNames() : null,
+    shelfPages(),
   ]);
   const meta = report ?? groups ?? pages ?? searches ?? funnel ?? products ?? buyers;
-  const attributed = Boolean(filters.source || filters.device);
+  // Like source and device, a tagged-link filter limits sales to linked orders.
+  const attributed = Boolean(filters.source || filters.device || filters.campaign);
   const retry = <Retry href={href()} t={copy}/>;
   const count = (n: number) => <Figure value={n}/>;
   function gate(data: Coverage | null, body: ReactNode, traffic = true) {
@@ -107,6 +134,37 @@ export default async function WebsiteJourney({searchParams}: Props) {
         {gate(products,bars(rows),metric!=="purchased_units" || attributed)}</div>;
     })}</div>;
   }
+  /** Why a row shows no rate yet, as a whole sentence per language (plan §3.3). */
+  function reason(rate: Extract<CampaignRate,{ok:false}>) {
+    const n = rate.count;
+    const key = rate.reason === "sessions" ? (n === 1 ? "rateSessionsOne" : "rateSessionsMany")
+      : rate.reason === "orders" ? (n === 0 ? "rateOrdersNone" : n === 1 ? "rateOrdersOne" : "rateOrdersMany")
+      : n === 1 ? "rateWithoutOne" : "rateWithoutMany";
+    return t[key].replace("{count}", n.toLocaleString("en-TZ")).replace("{needed}", String(rate.needed));
+  }
+  function tagged() {
+    if (!groups) return retry;
+    // A database without S0c omits the field; S14 needs it, so say so rather than show zero.
+    if (!groups.campaigns) return retry;
+    const rows = campaignRows(groups.campaigns, report?.current ?? null);
+    const hint = <p>{t.taggedHint.replace("{sessions}", String(RULES.rate.minTotal)).replaceAll("{orders}", String(RULES.rate.minExpected))}</p>;
+    if (!rows.some(row => row.campaign)) return <>{hint}<p>{t.noTagged}</p></>;
+    const max = Math.max(...rows.map(row => row.sessions));
+    return <>{hint}<AnimatedList as="ol" className={css.campaigns} resetKey={href()}>{rows.map((row,index)=>{
+      const line = <>
+        <span>{row.campaign ? t.campaigns[row.campaign] : t.untagged}</span><b>{count(row.sessions)}</b>
+        <i aria-hidden="true" style={{"--delay": Math.min(index, 6)*15+"ms", "--size":(100*row.sessions/max)+"%"} as CSSProperties}/>
+        <small className={css.detail}>
+          <span>{t.withOrder} · {count(row.orders)}</span>
+          {row.rate.ok ? <span className={css.rate}><Figure kind="percent" value={row.rate.rate}/></span>
+            : <span className={css.early}><span>{tooEarly}</span> <span>{reason(row.rate)}</span></span>}
+        </small>
+      </>;
+      return <li key={row.campaign ?? "untagged"}>{row.campaign
+        ? <Link prefetch={false} className={css.row} href={href({campaign:row.campaign})}>{line}</Link>
+        : <div className={css.row} data-untagged>{line}</div>}</li>;
+    })}</AnimatedList></>;
+  }
   const prefix = locale === "sw" ? "/sw" : "";
   const dates = new URLSearchParams(overviewHref(range,locale).split("?")[1]);
   return <div lang={locale} className={styles.dashboard}>
@@ -125,6 +183,8 @@ export default async function WebsiteJourney({searchParams}: Props) {
         {select("zone",zones)}
         {select("source",sources.map(slug=>({slug,name:t[slug]})))}
         {select("device",devices.map(slug=>({slug,name:t[slug]})))}
+        <JourneySelect name="campaign" label={t.taggedLink} active={filters.campaign ?? ""}
+          choices={[{value:"",label:t.all},...CAMPAIGNS.map(value=>({value,label:t.campaigns[value]}))]}/>
         <button type="submit">{copy.ranges.apply}</button>
         <Link prefetch={false} href={journeyHref(range,locale)}>{t.reset}</Link>
       </JourneyForm>
@@ -144,6 +204,11 @@ export default async function WebsiteJourney({searchParams}: Props) {
       {panel(t.devices,gate(groups,groups && bars(groups.devices.map(({device,sessions})=>({
         label:t[device as typeof devices[number]] ?? device,value:sessions,href:href({device:device as AnalyticsFilters["device"]}),
       })))))}
+    </div>
+    <div className={css.grid}>
+      {panel(t.tagged,gate(groups,groups && tagged()),"campaigns")}
+      {panel(t.share.title,<ShareLink origin={shareOrigin()} locale={locale} copy={t.share} labels={t.campaigns}
+        categories={categories?.map(row=>({slug:row.slug,name:categoryLabel(row,locale)})) ?? []} products={shelf}/>,"share")}
     </div>
     {panel(t.funnel,gate(funnel,funnel && <div className={css.funnel}>
       {(["product_view","cart_add","checkout_start","order_placed"] as const).map((step,i)=>
