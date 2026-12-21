@@ -10,7 +10,8 @@ import styles from "./overview.module.css";
 
 export type Copy = Dictionary["adminOverview"];
 
-export function DashboardCard({ title, period, action, children, footer, className = "" }: {
+export function DashboardCard({ id, title, period, action, children, footer, className = "" }: {
+  id?: string;
   title: string;
   period?: string;
   action?: ReactNode;
@@ -18,7 +19,7 @@ export function DashboardCard({ title, period, action, children, footer, classNa
   footer?: ReactNode;
   className?: string;
 }) {
-  return <article className={`${styles.card} ${className}`}>
+  return <article id={id} className={`${styles.card} ${className}`}>
     <CardCover/>
     <header>
       <div><h3>{title}</h3>{period && <p>{period}</p>}</div>

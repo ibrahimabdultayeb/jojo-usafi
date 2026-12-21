@@ -101,7 +101,8 @@
 .strip {
   display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); column-gap: 12px; margin-bottom: -12px;
 }
-.strip:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5,minmax(0,1fr)); }
+/* The five-card staff default must yield to both narrow container layouts. */
+.strip:has(> :where(:nth-child(5):last-child)) { grid-template-columns: repeat(5,minmax(0,1fr)); }
 .chip {
   --tone: var(--admin-blue);
   display: grid; grid-row: span 3; grid-template-rows: subgrid; align-items: center;

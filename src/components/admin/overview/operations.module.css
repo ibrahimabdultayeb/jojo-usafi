@@ -1,3 +1,4 @@
+.panel[id] { scroll-margin-top: calc(var(--admin-header-height) + 16px); }
 .panel {
   container-type: inline-size;
   min-width: 0;

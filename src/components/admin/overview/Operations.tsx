@@ -3,7 +3,7 @@ import { Suspense, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import {
   getDashboardBestSellers, type getDashboardDeliveries, getDashboardPayments, type getDashboardSales,
-  getDashboardStock, getMissingCosts, getCatalogueImages, type DashboardSeller,
+  type getDashboardStock, getMissingCosts, getCatalogueImages, type DashboardSeller,
 } from "@/lib/admin/dashboard";
 import { completedHref, sellerForRole } from "@/lib/admin/dashboard-operations";
 import { StockMeter } from "../charts/Meters";
@@ -24,7 +24,7 @@ type Context = {
 };
 type Sales = { sales: ReturnType<typeof getDashboardSales> };
 
-export function operationBands(role: Role, range: OverviewRange, locale: Locale, now: Date, queue: ReturnType<typeof getDashboardDeliveries>, sales: Sales["sales"]) {
+export function operationBands(role: Role, range: OverviewRange, locale: Locale, now: Date, queue: ReturnType<typeof getDashboardDeliveries>, sales: Sales["sales"], stock: ReturnType<typeof getDashboardStock>) {
   const copy = getDictionary(locale).adminOverview;
   const finance = can(role, "analytics.view");
   const retry = overviewHref(range, locale);
@@ -33,7 +33,7 @@ export function operationBands(role: Role, range: OverviewRange, locale: Locale,
     <Suspense key={key} fallback={<QueueSkeleton rows={rows}/>}>{node}</Suspense>;
   return {
     bestSellers: band("sellers", <BestSellers {...props} sales={sales} today={shopDate(now)}/>),
-    stockWatch: band("stock", <StockWatch {...props} now={now}/>),
+    stockWatch: band("stock", <StockWatch {...props} stock={stock}/>),
     deliveries: band("deliveries", <Deliveries {...props} queue={queue}/>),
     zones: band("zones", <Zones {...props} sales={sales}/>, 4),
     payments: finance && band("payments", <Payments {...props}/>, 3),
@@ -63,10 +63,10 @@ async function BestSellers({ sales, range, locale, finance, copy, t, period, ret
     money={finance ? { revenue: t.revenue, profit: t.profit, missing: copy.noCost, covered: copy.trend.covered } : undefined}/>;
 }
 
-async function StockWatch({ now, role, copy, t, retry, locale }: Context & { now: Date }) {
-  const rows = await getDashboardStock(now);
+async function StockWatch({ stock, role, copy, t, retry, locale }: Context & { stock: ReturnType<typeof getDashboardStock> }) {
+  const rows = await stock;
   const manage = can(role, "products.editStock");
-  return <DashboardCard title={t.watch} period={t.velocity} className={styles.panel}
+  return <DashboardCard id="overview-stock" title={t.watch} period={t.velocity} className={styles.panel}
     footer={rows?.length ? t.coverNote : undefined}
     action={manage && <Link prefetch={false} href="/admin/inventory">{t.inventory} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></Link>}>
     {!rows ? <Retry href={retry} t={copy}/> : !rows.length ? <p className={styles.empty}>{t.noStock}</p> :
