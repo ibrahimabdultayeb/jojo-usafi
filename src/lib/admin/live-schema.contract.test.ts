@@ -53,6 +53,16 @@ for (const name of ["jojo_progress_weeks", "jojo_progress_days"]) {
     authenticated_can_run: progressSql.includes("grant execute on function public." + name + "(integer) to authenticated;"),
   });
 }
+// S7 is local only. Derive both signatures and grants without changing the hosted evidence.
+const forecastSql = fs.readFileSync("supabase/migrations/20261221190000_stock_forecast.sql", "utf8");
+for (const name of ["jojo_stock_forecast", "jojo_set_stock_forecast"]) {
+  const args = forecastSql.split("create function public." + name + "(")[1].split(")")[0];
+  const grant = forecastSql.split("grant execute on function public." + name + "(")[1].split(";")[0];
+  snapshot.functions.push({
+    name, args, service_can_run: grant.includes("service_role"),
+    authenticated_can_run: grant.endsWith(" to authenticated"),
+  });
+}
 // The keyed stock overload is pending rollout. Keep the historical three-argument
 // contract intact and check the editor against the migration it will require.
 const receiptSql = fs.readFileSync("supabase/migrations/20261221100100_stock_receipt_attempts.sql", "utf8");
