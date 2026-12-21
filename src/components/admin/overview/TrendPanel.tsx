@@ -1,88 +1,61 @@
 "use client";
 
 import { AdminIcon } from "@/components/admin/kit/AdminIcon";
-import { createContext, useContext, useState, type ReactNode } from "react";
-import Link from "@/components/ui/LoadingLink";
+import { useState } from "react";
+import Link from "next/link";
 import { Figure } from "./Figures";
 import { Segment } from "../kit/Segment";
 import { getDictionary, type Locale } from "@/lib/i18n";
-import type { TrendMetric, TrendSeries } from "@/lib/admin/dashboard-trend";
-import { ActivityRibbon } from "../ActivityRibbon";
-import { DashboardCard, type Copy } from "./DashboardCard";
+import type { TrendMetric } from "@/lib/admin/dashboard-trend";
+import { DailyBars } from "../charts/DailyBars";
+import type { ChartPeriod } from "../charts/period";
+import { Crossfade } from "../charts/motion";
+import { DashboardCard } from "./DashboardCard";
+import { useChartDay } from "./ChartDay";
 import styles from "./insights.module.css";
-
-export type PeriodSeries = { dates: string[]; series: TrendSeries[] };
-type Props = {
-  periodLabel: string;
-  current: PeriodSeries;
-  previous: PeriodSeries | null;
-  compare: boolean;
-  locale: Locale;
-  copy: Copy["trend"];
-  labels: Partial<Record<TrendMetric, string>>;
-  retry: string;
-  retryLabel: string;
-  missing: string;
-  costs?: string;
-};
 
 const basis = { revenue: "paid", profit: "completed", orders: "placed" };
 
-const Choice = createContext<[TrendMetric | null, (metric: TrendMetric) => void] | null>(null);
-
-// Keep the selected metric when the date controls refresh the streamed series.
-export function TrendSelection({ children }: { children: ReactNode }) {
-  const state = useState<TrendMetric | null>(null);
-  return <Choice.Provider value={state}>{children}</Choice.Provider>;
-}
-
-export function TrendPanel({ periodLabel, current, previous, compare, locale, copy, labels, retry, retryLabel, missing, costs }: Props) {
-  const [choice, setChoice] = useContext(Choice)!;
-  const selected = current.series.find(s => s.metric === choice) ?? current.series[0];
-  const { metric, values, best, total } = selected;
-  const { journey, adminOverview } = getDictionary(locale);
-  const caption = { revenue: adminOverview.revenue + " · " + journey.paymentBasis,
+export function TrendPanel({ periodLabel, current, previous, today, locale, retry }: {
+  periodLabel: string; current: ChartPeriod; previous?: ChartPeriod | null;
+  today: string; locale: Locale; retry: string;
+}) {
+  const [choice, setChoice] = useState<TrendMetric>();
+  const cursor = useChartDay();
+  const { metric, values, best, total } = current.series.find(s => s.metric === choice) ?? current.series[0];
+  const { journey, adminOverview: t } = getDictionary(locale);
+  const copy = t.trend;
+  const caption = { revenue: t.revenue + " · " + journey.paymentBasis,
     orders: journey.placement + " · " + journey.placementBasis, profit: journey.completionBasis };
+  const labels = { revenue: t.trendRevenue, orders: t.orders, profit: t.profit };
   const prior = previous?.series.find(s => s.metric === metric);
-  const money = metric !== "orders";
-  const format = (n: number | null) => n == null ? missing : <Figure value={n} kind={money ? "money" : undefined}/>;
-  const dates = current.dates;
   const calendar = new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB", {
     day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
   });
-  const orders = (period: string[], day?: number) => {
-    const from = period[day ?? 0];
-    const to = period[day ?? period.length - 1];
-    return `/admin/orders?by=${basis[metric]}&from=${from}&to=${to}`;
-  };
+  function amount(value: number | null, dates: string[], day?: number) {
+    if (value === null) return <strong>—</strong>;
+    const href = "/admin/orders?by=" + basis[metric] + "&from=" + dates[day ?? 0] + "&to=" + dates[day ?? dates.length - 1];
+    return <Link prefetch={false} href={href}><Figure value={value} kind={metric === "orders" ? undefined : "money"}/></Link>;
+  }
   const controls = current.series.length > 1 ?
     <Segment size="sm" label={copy.choose} value={metric} onChange={setChoice}
-      items={current.series.map(s => ({ value: s.metric, label: labels[s.metric] }))}/> : <span className={styles.single}>{labels[metric]}</span>;
-
+      items={current.series.map(s => ({ value: s.metric, label: labels[s.metric] }))}/> :
+    <span className={styles.single}>{labels[metric]}</span>;
   return <DashboardCard className={styles.trend} title={copy.title}
-    period={periodLabel + " · " + caption[metric]}
-    action={controls} footer={<div className={styles.stats}>
-      <div>
-        <span>{copy.total}</span>
-        {total === null ? <strong>—</strong> :
-          <Link prefetch={false} href={orders(dates)}>{format(total)}</Link>}
+    period={caption[metric] + " · " + periodLabel} action={controls}
+    footer={<Crossfade id={[metric, periodLabel, !!prior].join("/")}>
+      <div className={styles.stats}>
+        <div><span>{copy.total}</span>{amount(total, current.dates)}</div>
+        {previous && prior && <div><span>{copy.previous}</span>{amount(prior.total, previous.dates)}</div>}
+        <div>
+          <span>{copy.best}{best !== null && " · " + calendar.format(new Date(current.dates[best]))}</span>
+          {best === null ? <strong>—</strong> : amount(values[best], current.dates, best)}
+        </div>
       </div>
-      {previous && prior && <div>
-        <span>{copy.previous}</span>
-        {prior.total === null ? <strong>—</strong> :
-          <Link prefetch={false} href={orders(previous.dates)}>{format(prior.total)}</Link>}
-      </div>}
-      <div>
-        <span>{copy.best}{best !== null && " · " + calendar.format(new Date(dates[best]))}</span>
-        {best === null ? <strong>—</strong> :
-          <Link prefetch={false} href={orders(dates, best)}>{format(values[best])}</Link>}
-      </div>
-    </div>}>
-    <ActivityRibbon daily basis={basis[metric]} label={labels[metric] ?? copy.title} values={values} dates={dates} money={money}
-      previous={previous && prior ? { dates: previous.dates, values: prior.values } : undefined}
-      copy={copy} locale={locale} missing={missing}/>
-    {compare && !prior && <p className={styles.hint} role="status">{copy.unavailable} <a href={retry}>{retryLabel}</a></p>}
-    {total === null ? <Link className={styles.hint} href="/admin/products?filter=missing-cost">{costs} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></Link>
+    </Crossfade>}>
+    <DailyBars {...{ current, previous, metric, locale, today }} {...cursor} retryHref={retry} orderBasis={basis[metric]}/>
+    {total === null ? <Link className={styles.hint} href="/admin/products?filter=missing-cost">
+      {t.addCosts} <AdminIcon name="arrowRight" size={16}/></Link>
       : best === null ? <p className={styles.hint}>{copy.quiet}</p>
       : metric === "profit" && <p className={styles.hint}>{copy.covered}</p>}
   </DashboardCard>;

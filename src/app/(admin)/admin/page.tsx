@@ -18,8 +18,20 @@ export default async function AdminHomePage({ searchParams }: { searchParams: Pr
   const now = new Date();
   const range = parseOverviewRange(params, now);
   const summary = getDashboardSummary(range.query);
+  // Widen the existing daily read for the ruler. Anchor older custom ranges to
+  // their own calendar so a short historical selection never loads years of data.
+  const lastMonth = parseOverviewRange({ range: "last-month" }, now);
+  const today = parseOverviewRange({ range: "today" }, now);
+  const historic = range.end < lastMonth.start;
+  const historyRange = historic
+    ? parseOverviewRange({ from: new Date(Date.parse(range.start) - 14 * 86400000).toISOString().slice(0, 10),
+        to: new Date(Date.parse(range.end) + 14 * 86400000).toISOString().slice(0, 10) }, now)
+    : parseOverviewRange({ from: range.start < lastMonth.start ? range.start : lastMonth.start,
+        to: range.end > today.end ? range.end : today.end }, now);
+  const history = getDashboardTimeseries(historyRange.query);
   const trends = {
-    days: getDashboardTimeseries(range.query),
+    history, historyRange,
+    days: history.then(rows => rows?.filter(row => row.day >= range.start && row.day <= range.end) ?? null),
     previous: range.compare ? getDashboardTimeseries(previousQuery(range)) : null,
   };
   return <AdminOverview name={staff.name} role={staff.role} locale={locale}

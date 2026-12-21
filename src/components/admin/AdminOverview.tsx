@@ -19,10 +19,10 @@ import { fill, getDictionary, type Locale } from "@/lib/i18n";
 import { ActionCard, BandsSkeleton, InsightSkeleton, Retry } from "./overview/DashboardCard";
 import { SalesCards, WebsiteCards, type Trends } from "./overview/KpiCard";
 import { DashboardMotion } from "./overview/DashboardMotion";
-import { TrendSelection } from "./overview/TrendPanel";
 import { OrderPipeline, Trend } from "./overview/Insights";
 import { operationBands } from "./overview/Operations";
-import { RangePicker } from "./overview/RangePicker";
+import { RangeBand } from "./overview/RangeBand";
+import { chartPeriod } from "./charts/period";
 import styles from "./overview/overview.module.css";
 
 type OverviewData = {
@@ -31,7 +31,7 @@ type OverviewData = {
   range: OverviewRange;
   traffic: Promise<Traffic | null>;
   summary: Promise<DashboardSummary | null>;
-  trends: Trends & { previous: Promise<DashboardDay[] | null> | null };
+  trends: Trends & { history: Promise<DashboardDay[] | null>; historyRange: OverviewRange };
 };
 
 type OverviewSlots = Partial<Record<
@@ -46,6 +46,11 @@ export function DashboardBands({ trend, pipeline, bestSellers, stockWatch, deliv
     {deliveries}
     {(zones || payments || health) && <div className={`${styles.grid} ${payments ? styles.thirds : styles.pair}`}>{zones}{payments}{health}</div>}
   </>;
+}
+
+async function PageRange({ trends, range, role, locale, today }: OverviewData & { today: string }) {
+  const history = chartPeriod(await trends.history, trends.historyRange, role);
+  return <RangeBand {...{ history, range, locale, today }}/>;
 }
 
 async function DemoNotice({ role, locale, range }: Pick<OverviewData, "role" | "locale" | "range">) {
@@ -130,8 +135,10 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
         <time dateTime={now.toISOString()}>{now.toLocaleDateString(language, { timeZone, dateStyle: "full" })}</time>
         <h1>{adminTitle(greeting)}{name.trim() && ", " + adminTitle(name.trim().split(/\s+/)[0])}</h1>
       </div>
-      <RangePicker period={formatPeriod(range.start, range.end, locale)} range={range} locale={locale} labels={t.ranges}/>
     </header>
+    <Suspense fallback={<div className={glance.band} aria-busy="true"><div className={styles.placeholder}/></div>}>
+      <PageRange {...data} today={shopDate(now)}/>
+    </Suspense>
     {can(role, "analytics.view") && <Suspense fallback={null}>
       <DemoNotice role={role} locale={locale} range={range}/>
     </Suspense>}
@@ -140,9 +147,9 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
         <LiveBands {...data} queue={queue} sales={sales} now={now}/>
       </Suspense>
       <DashboardBands {...operationBands(role, range, locale, now, queue, sales)} {...slots}
-        trend={<TrendSelection><Suspense fallback={<InsightSkeleton/>}>
-          <Trend role={role} range={range} locale={locale} days={data.trends.days} previous={data.trends.previous}/>
-        </Suspense></TrendSelection>}
+        trend={<Suspense fallback={<InsightSkeleton/>}>
+          <Trend today={shopDate(now)} role={role} range={range} locale={locale} days={data.trends.days} previous={data.trends.previous}/>
+        </Suspense>}
         pipeline={<Suspense fallback={<InsightSkeleton pipeline/>}>
           <OrderPipeline summary={data.summary} range={range} locale={locale}/>
         </Suspense>}/>

@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminIcon } from "../kit/AdminIcon";
 import { BarPlot } from "./BarPlot";
 import { ChartError } from "./ChartError";
 import { Crossfade } from "./motion";
@@ -8,7 +9,7 @@ import { RollingNumber } from "./RollingNumber";
 import { useDayChart, type DayChart } from "./useDayChart";
 import styles from "./DailyBars.module.css";
 
-export type DailyBarsProps = DayChartProps;
+export type DailyBarsProps = DayChartProps & { orderBasis?: string };
 
 function Legend({ chart }: { chart: DayChart }) {
   const { now, prior, t, c, today } = chart;
@@ -26,7 +27,7 @@ function Legend({ chart }: { chart: DayChart }) {
 function DailyTable({ chart }: { chart: DayChart }) {
   const { now, prior, index, date, amount, label, change, c, t } = chart;
   return <details className={styles.details}>
-    <summary>{c.table}</summary>
+    <summary><AdminIcon name="chevronRight" size={16}/>{c.table}</summary>
     <table>
       <caption className="kit-sr">{label}</caption>
       <thead><tr>
@@ -55,36 +56,38 @@ export function DailyBars(props: DailyBarsProps) {
   const reading = (series: typeof now, label: string) => {
     const value = series.values[index];
     const day = date(series.dates[index]);
+    const amount = <RollingNumber value={value} format={format} empty={t.noCost}/>;
+    const iso = series.dates[index];
     return <div>
       <dt><span className="kit-sr">{label} </span><Crossfade id={day}>{day}</Crossfade></dt>
       <dd className={value !== null && value < 0 ? styles.negative : undefined}>
-        <RollingNumber value={value} format={format} empty={t.noCost}/>
+        {props.orderBasis ? <a href={"/admin/orders?by=" + props.orderBasis + "&from=" + iso + "&to=" + iso}>{amount}</a> : amount}
       </dd>
     </div>;
   };
 
   return <div className={styles.daily}>
-    <Legend chart={chart}/>
-    <dl className={styles.readout}>
+    <Crossfade id={props.metric + "/" + !!prior + "/" + now.dates[0] + "/" + count}><Legend chart={chart}/></Crossfade>
+    <Crossfade id={String(!!prior)}><dl className={styles.readout}>
       {reading(now, t.trend.current)}
       {prior && <>
         {reading(prior, t.trend.previous)}
         <div>
           <dt>{c.change}</dt>
           <dd className={tone}>
-            <RollingNumber value={diff.value} format={signed} empty={t.error}/>
-            {diff.pct && <small><Crossfade id={diff.pct}>{diff.pct}</Crossfade></small>}
+            <span className={styles.change}><RollingNumber value={diff.value} format={signed} empty={t.error}/>
+            {diff.pct && <small><Crossfade id={diff.pct}>{diff.pct}</Crossfade></small>}</span>
           </dd>
         </div>
       </>}
-    </dl>
+    </dl></Crossfade>
     <BarPlot chart={chart}/>
     <div className={styles.tools}>
       <span id={chart.help}>{c.explore}</span>
       <div>
-        <button type="button" aria-label={c.back} disabled={index === 0} onClick={() => select(index - 1)}>‹</button>
+        <button type="button" aria-label={c.back} disabled={index === 0} onClick={() => select(index - 1)}><AdminIcon name="chevronLeft" size={16}/></button>
         <span><RollingNumber value={index + 1}/> / {count}</span>
-        <button type="button" aria-label={c.next} disabled={index === count - 1} onClick={() => select(index + 1)}>›</button>
+        <button type="button" aria-label={c.next} disabled={index === count - 1} onClick={() => select(index + 1)}><AdminIcon name="chevronRight" size={16}/></button>
       </div>
     </div>
     <span className="kit-sr" role="status" aria-atomic="true">{chart.slider["aria-valuetext"]}</span>

@@ -159,6 +159,17 @@
   padding: 4px 0;
 }
 .rows a:has(.duration) { grid-template-columns: 1fr auto minmax(64px, auto); }
+.rows a { min-height: 58px; align-items: center; gap: 1px 10px; }
+.stage { display: inline-flex; align-items: center; gap: 7px; }
+.stage svg { color: var(--tone); }
+.meter { grid-column: 1 / -1; }
+.meter > span > span:last-child { text-align: right; min-width: 7ch; }
+.rows strong { text-align: end; }
+.trend footer > span { display: grid; }
+.trend :is(a,summary) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; gap: 5px; }
+.trend summary { cursor: pointer; }
+.group { flex-wrap: wrap; }
+.pipeline { gap: 6px; }
 .rows strong { color: var(--admin-ink); font-size: 15px; }
 .rows a:hover > span:first-child { color: var(--admin-blue); text-decoration: underline; }
 .duration { color: var(--admin-muted); text-align: right; white-space: nowrap; }

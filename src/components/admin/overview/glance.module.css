@@ -60,3 +60,15 @@
   .meta { flex-wrap: wrap; }
   .meta > :last-child:not(:first-child) { min-width: 80px; }
 }
+
+.band {
+  padding: clamp(14px,1.5cqi,22px); border-radius: var(--admin-radius); border: 1px solid var(--admin-line);
+  background: var(--admin-surface); box-shadow: var(--admin-depth); min-width: 0;
+}
+.options { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.band[aria-busy=true] { border-color: var(--admin-focus); }
+.band[aria-busy=true] section { cursor: progress; }
+@container overview (max-width: 660px) {
+  .options { gap: 4px; margin-bottom: 6px; }
+  .options > :first-child { width: 100%; }
+}
