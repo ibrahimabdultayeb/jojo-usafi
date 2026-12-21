@@ -457,7 +457,7 @@
 .admin-stock-row > span { flex:1; min-width:0; }
 .admin-stock-row > strong { font-size:14px; }
 .admin-stock-row small { display:block; color:var(--admin-muted); }
-.admin-order-tabs { display:flex; gap:2px; overflow-x:auto; scrollbar-width:thin; border-bottom:1px solid var(--admin-line); }
+.admin-order-tabs { display:flex; gap:2px; overflow-x:auto; border-bottom:1px solid var(--admin-line); }
 .admin-order-tabs button { display:flex; align-items:center; gap:7px; flex:none; min-height:44px; padding:0 12px; border-bottom:2px solid transparent; color:var(--admin-muted); font-size:12px; font-weight:500; }
 .admin-order-tabs button[aria-pressed=true] { color:var(--admin-blue); border-bottom-color:var(--admin-blue); }
 .admin-order-tabs span { min-width:20px; padding:2px 6px; border-radius:10px; background:var(--admin-raised); font-size:11px; }
@@ -687,8 +687,16 @@
 .admin-workspace .admin-product-thumbnail:has(img) { background:var(--admin-photo); }
 .admin-order-filters > .glide-select { min-width:160px; max-width:100%; }
 .admin-dialog { scrollbar-gutter:stable; }
-/* Native scrollbar on the light staff workspace. <html> sits above the body tokens, so it keeps its own two. */
-html:has(body.admin-root) { --admin-canvas:#F3F6FA; --admin-scrollbar:#8392AA; color-scheme:light; background:var(--admin-canvas); scrollbar-color:var(--admin-scrollbar) var(--admin-canvas); }
+/* The page and portal panels share the staff palette. The thumb needs
+   slightly more contrast than --admin-edge on the canvas (3.02:1). */
+html:has(body.admin-root) {
+  --admin-canvas:#F3F6FA;
+  --admin-scrollbar:#808FA7;
+  --scroll-thumb:var(--admin-scrollbar);
+  --scroll-track:var(--admin-canvas);
+  color-scheme:light;
+  background:var(--admin-canvas);
+}
 @media(max-width:640px) { .admin-order-filters > .glide-select { flex:1; min-width:140px; } }
 
 

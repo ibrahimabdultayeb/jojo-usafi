@@ -47,8 +47,31 @@
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
     scrollbar-gutter: stable;
-    /* Native scrollbar shape, Jojo colours: navy-blue thumb on a soft blue-grey track. */
-    scrollbar-color: #2b5fae #e8eef6;
+    --scroll-thumb: #2b5fae;
+    --scroll-track: #e8eef6;
+  }
+
+  /* Chrome ignores its scrollbar parts when a standard width or inherited
+     colour is set. Keep the two paths separate, including on nested panels. */
+  @media not (forced-colors: active) {
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track { background-color: var(--scroll-track); }
+    ::-webkit-scrollbar-thumb {
+      background-color: var(--scroll-thumb);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: color-mix(in srgb, var(--scroll-thumb), black 15%);
+    }
+    ::-webkit-scrollbar-button { display: none; }
+
+    @supports not selector(::-webkit-scrollbar) {
+      html { scrollbar-color: var(--scroll-thumb) var(--scroll-track); }
+      * { scrollbar-width: thin; }
+    }
   }
 
   body {
