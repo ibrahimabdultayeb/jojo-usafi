@@ -169,6 +169,22 @@ export const sw: Dictionary = {
     },
   },
   adminOverview: {
+    weekly: {
+      thisWeek: "Wiki hii", lastWeek: "Wiki iliyopita", visits: "Ziara", conversion: "Asilimia ya walioagiza",
+      holiday: "Wiki ya sikukuu", early: "Bado ni mapema", demo: "Maagizo ya majaribio hayajajumuishwa",
+      typical: "Kiwango cha kawaida kwa wiki {count} ni {typical}.",
+      previous: "Kiwango cha wiki ya kabla yake kilikuwa {previous}.",
+      fourWeeks: "Wiki nne zilizopita zilifikia {value} dhidi ya {previous} katika wiki nne za awali.",
+      inProgress: "Wiki hii bado haijaisha.",
+      clean: "Hesabu safi za tovuti bado hazijaanza.",
+      untrackedFrom: "Hesabu inaanza tarehe {date}.",
+      notTrading: "Biashara inaanza tarehe {date}.",
+      notTradingYet: "Tunasubiri siku ya kwanza ya biashara.",
+      noTracking: "Ufuatiliaji wa tovuti bado haujaanza.",
+      smallBase: "Kila wiki inahitaji angalau ziara {needed}.",
+      smallEvents: "Bado hakuna maagizo ya kutosha kufanya uamuzi.",
+      unavailable: "Maendeleo ya wiki hayapatikani.",
+    },
     charts: {
       historyRevenue: "Mapato ya kila siku", historyOrders: "Maagizo ya kila siku",
       drag: "Buruta ukingo au sogeza kipindi",

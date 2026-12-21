@@ -163,6 +163,22 @@ export const en = {
     },
   },
   adminOverview: {
+    weekly: {
+      thisWeek: "This week", lastWeek: "Last week", visits: "Visits", conversion: "Conversion",
+      holiday: "Holiday week", early: "Too early", demo: "Demo orders excluded",
+      typical: "Typical across {count} weeks was {typical}.",
+      previous: "The week before was {previous}.",
+      fourWeeks: "The last four weeks reached {value} against {previous} in the four before.",
+      inProgress: "This week is still in progress.",
+      clean: "Clean website counts have not started yet.",
+      untrackedFrom: "Counting starts on {date}.",
+      notTrading: "Trading starts on {date}.",
+      notTradingYet: "Waiting for the first trading day.",
+      noTracking: "Website tracking has not started yet.",
+      smallBase: "Each week needs at least {needed} visits.",
+      smallEvents: "Too few orders per visit to judge yet.",
+      unavailable: "Weekly progress is unavailable.",
+    },
     charts: {
       historyRevenue: "Daily revenue", historyOrders: "Daily orders",
       drag: "Drag either end or move the selection",

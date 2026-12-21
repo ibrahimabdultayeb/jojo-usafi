@@ -1,0 +1,78 @@
+.panel {
+  padding: clamp(16px, 1.7cqi, 24px);
+  color: var(--admin-secondary);
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-line);
+  border-radius: var(--admin-radius);
+  box-shadow: var(--admin-depth);
+  font-variant-numeric: tabular-nums;
+}
+.pending { min-height: 164px; background: var(--admin-raised); border-radius: 12px; }
+.header, .header a, .demo, .metric, .metric h3, .badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.header { flex-wrap: wrap; gap: 8px 14px; font-size: 13px; }
+.header h2, .metric strong {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  color: var(--admin-ink);
+  line-height: 1.25;
+  font-size: 20px;
+}
+.header a { color: var(--admin-blue); min-height: 44px; font-weight: 650; }
+.demo { margin-left: auto; color: var(--admin-muted); }
+.tag { color: var(--admin-blue); }
+.rows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--admin-line);
+  padding-top: 16px;
+  margin-top: 14px;
+}
+.rows li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  justify-items: start;
+  gap: 8px;
+  padding-inline: clamp(14px, 1.6cqi, 24px);
+}
+.rows li:first-child { padding-left: 0; }
+.rows li:last-child { padding-right: 0; }
+.rows li + li { border-left: 1px solid var(--admin-line); }
+.metric { width: 100%; justify-content: space-between; flex-wrap: wrap; }
+.metric h3 { font-weight: 650; font-size: 14px; }
+.metric svg { color: var(--admin-blue); }
+.metric strong { font-size: 19px; }
+.rows p { color: var(--admin-muted); font-size: 13px; text-wrap: pretty; }
+.badge {
+  display: inline-flex;
+  min-height: 27px;
+  gap: 5px;
+  border-radius: 7px;
+  padding: 5px 8px;
+  color: var(--admin-secondary);
+  background: var(--admin-raised);
+  font-weight: 650;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.badge i { width: 9px; height: 9px; border: 1.5px solid currentColor; border-radius: 50%; }
+.badge i, .badge svg, .panel svg { flex: none; }
+.badge[data-verdict=same] i { background: currentColor; }
+.badge[data-verdict=better] { color: var(--admin-good); background: var(--admin-good-bg); }
+.badge[data-verdict=worse] { color: var(--admin-warn); background: var(--admin-warn-bg); }
+.badge:is([data-verdict=untracked],[data-verdict=expired],[data-verdict=notTrading]) i {
+  border-radius: 2px;
+  background: repeating-linear-gradient(-45deg, currentColor 0 1px, transparent 1px 3px);
+}
+@container overview (max-width: 770px) {
+  .rows { grid-template-columns: 1fr; }
+  .rows li { padding: 0; gap: 6px; }
+  .rows li + li { margin-top: 14px; padding-top: 14px; border-left: none; border-top: 1px solid var(--admin-line); }
+  .demo { flex-basis: 100%; }
+  .pending { min-height: 390px; }
+}

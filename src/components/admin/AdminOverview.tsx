@@ -1,5 +1,7 @@
 import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import NextLink from "next/link";
+import { getProgressWeeks } from "@/lib/admin/progress";
+import { WeekCard } from "./overview/WeekCard";
 import { InfoRow } from "./overview/InfoRow";
 import { ChartDay } from "./overview/ChartDay";
 import glance from "./overview/glance.module.css";
@@ -63,7 +65,8 @@ async function DemoNotice({ role, locale, range }: Pick<OverviewData, "role" | "
   </p>;
 }
 
-async function LiveBands({ role, locale, range, summary: request, trends, traffic, queue, sales, now }: OverviewData & {
+async function LiveBands({ role, locale, range, summary: request, trends, traffic, queue, sales, now, weeks }: OverviewData & {
+  weeks: ReturnType<typeof getProgressWeeks>;
   queue: ReturnType<typeof getDashboardDeliveries>; sales: ReturnType<typeof getDashboardSales>; now: Date;
 }) {
   const t = getDictionary(locale).adminOverview;
@@ -93,6 +96,7 @@ async function LiveBands({ role, locale, range, summary: request, trends, traffi
         {actions.every(a => a.value === 0) && <p className={styles.note}>{t.clear}</p>}
       </> : <Retry href={retry} t={t}/>}
     </section>
+    <WeekCard weeks={weeks} locale={locale} retry={retry}/>
     <section aria-labelledby="dashboard-performance">
       <div className={styles.heading}>
         <h2 id="dashboard-performance">{web.glance}</h2>
@@ -120,6 +124,7 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
   name: string; now: Date; slots?: OverviewSlots;
 }) {
   const { role, locale, range } = data;
+  const weeks = getProgressWeeks();
   const queue = getDashboardDeliveries(role);
   const sales = getDashboardSales(range.query, role);
   const t = getDictionary(locale).adminOverview;
@@ -144,7 +149,7 @@ export function AdminOverview({ name, now, slots, ...data }: OverviewData & {
     </Suspense>}
     <ChartDay period={range.start + "/" + range.end}><DashboardMotion period={period}>
       <Suspense fallback={<BandsSkeleton finance={can(role, "analytics.view")}/>}>
-        <LiveBands {...data} queue={queue} sales={sales} now={now}/>
+        <LiveBands {...data} weeks={weeks} queue={queue} sales={sales} now={now}/>
       </Suspense>
       <DashboardBands {...operationBands(role, range, locale, now, queue, sales)} {...slots}
         trend={<Suspense fallback={<InsightSkeleton/>}>
