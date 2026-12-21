@@ -1647,6 +1647,7 @@ export type Database = {
           id: boolean
           instagram_url: string | null
           logo_media_id: string | null
+          opening_hours: Json
           phone_e164: string | null
           promo_banner_en: string | null
           promo_banner_sw: string | null
@@ -1686,6 +1687,7 @@ export type Database = {
           id?: boolean
           instagram_url?: string | null
           logo_media_id?: string | null
+          opening_hours?: Json
           phone_e164?: string | null
           promo_banner_en?: string | null
           promo_banner_sw?: string | null
@@ -1725,6 +1727,7 @@ export type Database = {
           id?: boolean
           instagram_url?: string | null
           logo_media_id?: string | null
+          opening_hours?: Json
           phone_e164?: string | null
           promo_banner_en?: string | null
           promo_banner_sw?: string | null
@@ -2528,6 +2531,7 @@ export type Database = {
       jojo_is_staff: { Args: never; Returns: boolean }
       jojo_manages_catalogue: { Args: never; Returns: boolean }
       jojo_media_is_public: { Args: { p_media_id: string }; Returns: boolean }
+      jojo_order_speed: { Args: { p_week: string }; Returns: Json }
       jojo_owner_exists: { Args: never; Returns: boolean }
       jojo_owns_order: { Args: { p_order_id: string }; Returns: boolean }
       jojo_place_order: {
@@ -2596,6 +2600,10 @@ export type Database = {
       }
       jojo_save_website_draft: {
         Args: { p_content: Json; p_version: string }
+        Returns: string
+      }
+      jojo_set_opening_hours: {
+        Args: { p_hours: Json; p_version: string }
         Returns: string
       }
       jojo_set_shop_logo: { Args: { p_media_id: string }; Returns: string }
