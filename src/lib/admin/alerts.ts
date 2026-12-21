@@ -1,5 +1,8 @@
 import { z } from "zod";
 import { fill, getDictionary, type Locale } from "@/lib/i18n";
+import type { Forecast } from "./stock-forecast";
+import { stockLine } from "./briefing";
+import { reorderHref } from "./forecast-display";
 import { adminHref } from "./dashboard-range";
 import { journeyPath, rate } from "./journey";
 import { can, type Role } from "./permissions";
@@ -32,8 +35,11 @@ export type OverviewAlert = Pick<AlertRow, "severity" | "kind"> & {
 
 // Project only the localized, staff-safe fields. An invalid response fails
 // the read instead of turning a missing figure into a zero or an all-clear.
-export function overviewAlerts(data: unknown, role: Role, locale: Locale, now: Date): OverviewAlert[] {
-  const t = getDictionary(locale).adminOverview.alerts;
+export function overviewAlerts(data: unknown, role: Role, locale: Locale, now: Date,
+  forecast: Pick<Forecast, "today" | "rows"> | null = null): OverviewAlert[] {
+  const dict = getDictionary(locale);
+  const t = dict.adminOverview.alerts;
+  const bySku = new Map(forecast?.rows.map(row => [row.sku, row]));
   const today = shopDateOf(now);
   const monday = weekStart(today);
   const manage = can(role, "products.editStock");
@@ -50,10 +56,13 @@ export function overviewAlerts(data: unknown, role: Role, locale: Locale, now: D
         return item(fill(t.out, { name: figures.name, count: number(figures.count) }), manage ? t.receive : t.notify,
           manage ? adminHref(product, locale, { receive: "1" }) + "#receive-stock" : null);
       case "running_out": {
-        const days = Math.round(figures.days);
-        const text = fill(figures.days < 1 ? t.low : days === 1 ? t.day : t.days, { days, name: figures.name });
-        // F4's reorder list is not available yet.
-        return item(text, manage ? t.product : t.notify, manage ? adminHref(product, locale) : null);
+        // S5 decides which alerts fire. S7 owns forecasts wherever they are shown,
+        // including when this alert takes the stock slot in the morning briefing.
+        const r = bySku.get(subject);
+        const text = forecast && r?.pace !== null && r?.runOut
+          ? stockLine(r, forecast.today, role, locale).text
+          : fill(t.checkStock, { name: figures.name });
+        return item(text, dict.admin.more.items.reorder.label, reorderHref(locale));
       }
       case "waiting":
         return item(fill(figures.count === 1 ? t.waitingOne : t.waiting, { count: number(figures.count) }),

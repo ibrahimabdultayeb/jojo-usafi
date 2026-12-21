@@ -1,3 +1,4 @@
+import type { ForecastRow } from "./stock-forecast";
 import type { DashboardSeller } from "./dashboard";
 import { shopDate, type OverviewRange } from "./dashboard-range";
 
@@ -11,11 +12,12 @@ export function byTime(a: { time: string | null }, b: { time: string | null }) {
   return (a.time ?? "24:00").localeCompare(b.time ?? "24:00");
 }
 
-export function stockWatch(rows: DashboardSeller[]) {
-  return rows.filter(row => row.product_id && row.units > 0 &&
-    (row.available <= 0 || (row.days_of_cover != null && row.days_of_cover < 7)))
-    .sort((a, b) => Number(a.available <= 0) - Number(b.available <= 0)
-      || (a.days_of_cover ?? 0) - (b.days_of_cover ?? 0) || b.units - a.units);
+export function stockWatch(rows: readonly ForecastRow[]) {
+  return rows.filter((row): row is ForecastRow & { available: number } =>
+    row.lifecycle === "active" && row.available !== null && row.units > 0 &&
+    (row.available === 0 || (row.daysLeft !== null && row.daysLeft < 7)))
+    .sort((a, b) => Number(a.available === 0) - Number(b.available === 0)
+      || (a.daysLeft ?? 0) - (b.daysLeft ?? 0) || b.units - a.units || a.sku.localeCompare(b.sku));
 }
 
 // Whitelist fields crossing the client boundary independently of the RPC's RLS.

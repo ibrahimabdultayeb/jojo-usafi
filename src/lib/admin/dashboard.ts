@@ -1,5 +1,5 @@
 import "server-only";
-import { byTime, groupSales, preferredTime, stockWatch } from "./dashboard-operations";
+import { byTime, groupSales, preferredTime } from "./dashboard-operations";
 import { can, type Role } from "./permissions";
 import { allRows } from "./pagination";
 import { shopDate } from "./dashboard-range";
@@ -102,21 +102,6 @@ export async function getDashboardCompletions({ from, to }: DashboardRange) {
       counts[key] = (counts[key] ?? 0) + 1;
     }
     return counts;
-  } catch {
-    return null;
-  }
-}
-
-// The watch list uses the same rolling window as D1's velocity denominator.
-// Page through the whole ranking so a slow-selling SKU can still surface.
-export async function getDashboardStock(now: Date) {
-  try {
-    const db = await getServerSupabase();
-    const { data, error } = await allRows((first, last) => db.rpc("jojo_dashboard_best_sellers", {
-      p_from: new Date(now.getTime() - 30 * 86400000).toISOString(), p_to: now.toISOString(),
-      p_by: "units", p_limit: 2147483647,
-    }, { count: "exact" }).range(first, last));
-    return error || !data ? null : stockWatch(data as DashboardSeller[]);
   } catch {
     return null;
   }

@@ -3,11 +3,13 @@ import { Suspense, type ReactNode } from "react";
 import Link from "@/components/ui/LoadingLink";
 import {
   getDashboardBestSellers, type getDashboardDeliveries, getDashboardPayments, type getDashboardSales,
-  type getDashboardStock, getMissingCosts, getCatalogueImages, type DashboardSeller,
+  getMissingCosts, getCatalogueImages, type DashboardSeller,
 } from "@/lib/admin/dashboard";
-import { completedHref, sellerForRole } from "@/lib/admin/dashboard-operations";
+import type { getStockForecast } from "@/lib/admin/stock-forecast";
+import { forecastFigures, meterDays, reorderHref } from "@/lib/admin/forecast-display";
+import { completedHref, sellerForRole, stockWatch } from "@/lib/admin/dashboard-operations";
 import { StockMeter } from "../charts/Meters";
-import { shopDate, overviewHref, type OverviewRange } from "@/lib/admin/dashboard-range";
+import { adminHref, shopDate, overviewHref, type OverviewRange } from "@/lib/admin/dashboard-range";
 import { CountLabel, Figure } from "./Figures";
 import { can, type Role } from "@/lib/admin/permissions";
 import { getSyncOverview } from "@/lib/sheets/status";
@@ -22,9 +24,10 @@ type Context = {
   role: Role; range: OverviewRange; locale: Locale; finance: boolean;
   copy: Copy; t: Copy["operations"]; period: string; retry: string;
 };
+type Stock = { stock: ReturnType<typeof getStockForecast> };
 type Sales = { sales: ReturnType<typeof getDashboardSales> };
 
-export function operationBands(role: Role, range: OverviewRange, locale: Locale, now: Date, queue: ReturnType<typeof getDashboardDeliveries>, sales: Sales["sales"], stock: ReturnType<typeof getDashboardStock>) {
+export function operationBands(role: Role, range: OverviewRange, locale: Locale, now: Date, queue: ReturnType<typeof getDashboardDeliveries>, sales: Sales["sales"], stock: Stock["stock"]) {
   const copy = getDictionary(locale).adminOverview;
   const finance = can(role, "analytics.view");
   const retry = overviewHref(range, locale);
@@ -32,7 +35,7 @@ export function operationBands(role: Role, range: OverviewRange, locale: Locale,
   const band = (key: string, node: ReactNode, rows = 5) =>
     <Suspense key={key} fallback={<QueueSkeleton rows={rows}/>}>{node}</Suspense>;
   return {
-    bestSellers: band("sellers", <BestSellers {...props} sales={sales} today={shopDate(now)}/>),
+    bestSellers: band("sellers", <BestSellers {...props} stock={stock} sales={sales} today={shopDate(now)}/>),
     stockWatch: band("stock", <StockWatch {...props} stock={stock}/>),
     deliveries: band("deliveries", <Deliveries {...props} queue={queue}/>),
     zones: band("zones", <Zones {...props} sales={sales}/>, 4),
@@ -41,14 +44,17 @@ export function operationBands(role: Role, range: OverviewRange, locale: Locale,
   };
 }
 
-async function BestSellers({ sales, range, locale, finance, copy, t, period, retry, today }: Context & Sales & { today: string }) {
-  const [units, revenue, profit, grouped] = await Promise.all([
+async function BestSellers({ stock, sales, range, locale, finance, copy, t, period, retry, today }: Context & Sales & Stock & { today: string }) {
+  const [units, revenue, profit, grouped, forecast] = await Promise.all([
     getDashboardBestSellers(range.query),
     finance ? getDashboardBestSellers(range.query, "revenue") : null,
     finance ? getDashboardBestSellers(range.query, "profit") : null,
-    sales,
+    sales, stock,
   ]);
-  const safe = (rows: DashboardSeller[] | null) => rows?.map(row => sellerForRole(row, finance)) ?? null;
+  // The ranking can change with the range. The expanded cover is always current.
+  const cover = new Map(forecast?.rows.map(row => [row.sku, meterDays(row.daysLeft)]));
+  const safe = (rows: DashboardSeller[] | null) => rows?.map(row =>
+    sellerForRole({ ...row, days_of_cover: cover.get(row.sku) ?? null }, finance)) ?? null;
   const rankings = { units: safe(units), ...(finance ? { revenue: safe(revenue), profit: safe(profit) } : {}) };
   const skus = new Set(Object.values(rankings).flatMap(rows => rows?.map(row => row.sku) ?? []));
   const start = Date.parse(range.start);
@@ -63,32 +69,47 @@ async function BestSellers({ sales, range, locale, finance, copy, t, period, ret
     money={finance ? { revenue: t.revenue, profit: t.profit, missing: copy.noCost, covered: copy.trend.covered } : undefined}/>;
 }
 
-async function StockWatch({ stock, role, copy, t, retry, locale }: Context & { stock: ReturnType<typeof getDashboardStock> }) {
-  const rows = await stock;
+async function StockWatch({ stock, role, copy, t, retry, locale }: Context & Stock) {
+  const forecast = await stock;
+  const rows = forecast && stockWatch(forecast.rows);
   const manage = can(role, "products.editStock");
+  const { adminReorder: labels, admin } = getDictionary(locale);
   return <DashboardCard id="overview-stock" title={t.watch} period={t.velocity} className={styles.panel}
     footer={rows?.length ? t.coverNote : undefined}
-    action={manage && <Link prefetch={false} href="/admin/inventory">{t.inventory} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></Link>}>
-    {!rows ? <Retry href={retry} t={copy}/> : !rows.length ? <p className={styles.empty}>{t.noStock}</p> :
+    action={<Link prefetch={false} href={reorderHref(locale)}>
+      {admin.more.items.reorder.label} <AdminIcon name="arrowRight" size={16}/>
+    </Link>}>
+    {!forecast || !rows ? <Retry href={retry} t={copy}/> : !rows.length ? <p className={styles.empty}>{t.noStock}</p> :
       <QueuePreview count={rows.length} more={<CountLabel template={t.more} values={{ count: rows.length }}/>} less={t.less}>
         <QueueRows className={styles.list}>
           {rows.map(row => {
-            const href = "/admin/products/" + encodeURIComponent(row.sku);
-            const stock = <>
-              <span className={styles.identity}><strong>{row.name}</strong><small>{row.sku}</small></span>
-              <span className={styles.balance} data-out={row.available <= 0}>
-                <AdminIcon name={row.available <= 0 ? "outOfStock" : "lowStock"} size={16}/>
+            const path = "/admin/products/" + encodeURIComponent(row.sku);
+            const { out, runsOut, orderBy, suggested, pace, days, long } = forecastFigures(row, forecast.today, locale);
+            const details = <>
+              <span className={styles.identity} data-sku={row.sku}>
+                <strong>{row.name}</strong><small>{row.sku}{long && " · " + labels.long}</small>
+              </span>
+              <span className={styles.balance} data-out={out}>
+                <AdminIcon name={out ? "outOfStock" : "lowStock"} size={16}/>
                 <CountLabel template={t.available} values={{ count: row.available }}/>
               </span>
-              <span className={styles.stockMeter}><StockMeter stock={row} locale={locale}/></span>
+              <span className={styles.forecast}>
+                <span>{labels.pace}<b>{pace}</b></span>
+                <span>{labels.runsOut}<b>{runsOut}</b></span>
+                <span>{labels.orderBy}<b>{orderBy}</b></span>
+                <span>{labels.suggest}<b>{suggested}</b></span>
+              </span>
+              {!out && <span className={styles.stockMeter}>
+                <StockMeter stock={{ available: row.available, days_of_cover: days }} locale={locale}/>
+              </span>}
             </>;
-            return <li key={row.sku} className={styles.stock}>
+            return <li key={row.product_id} className={styles.stock}>
               {manage ? <>
-                <Link prefetch={false} className={styles.stockInfo} href={href}>{stock}</Link>
-                <Link prefetch={false} href={href + "?receive=1#receive-stock"} className={styles.receive}>
+                <Link prefetch={false} className={styles.stockInfo} href={adminHref(path, locale)}>{details}</Link>
+                <Link prefetch={false} href={adminHref(path, locale, { receive: "1" }) + "#receive-stock"} className={styles.receive}>
                   {t.receive}<span className="sr-only"> · {row.name}</span>
                 </Link>
-              </> : <div className={styles.stockInfo}>{stock}</div>}
+              </> : <div className={styles.stockInfo}>{details}</div>}
             </li>;
           })}
         </QueueRows>

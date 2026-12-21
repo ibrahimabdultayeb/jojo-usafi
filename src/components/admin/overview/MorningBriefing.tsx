@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { briefingPeriod, buildBriefing } from "@/lib/admin/briefing";
-import type { DashboardSummary, getDashboardDeliveries, getDashboardStock } from "@/lib/admin/dashboard";
+import type { getStockForecast } from "@/lib/admin/stock-forecast";
+import type { DashboardSummary, getDashboardDeliveries } from "@/lib/admin/dashboard";
 import type { Role } from "@/lib/admin/permissions";
 import { getProgressDays, type getProgressWeeks } from "@/lib/admin/progress";
 import { getDictionary, type Locale } from "@/lib/i18n";
@@ -14,7 +15,7 @@ type Props = {
   locale: Locale; role: Role; now: Date; retry: string;
   summary: Promise<DashboardSummary | null>;
   queue: ReturnType<typeof getDashboardDeliveries>;
-  stock: ReturnType<typeof getDashboardStock>;
+  stock: ReturnType<typeof getStockForecast>;
   weeks: ReturnType<typeof getProgressWeeks>;
 };
 

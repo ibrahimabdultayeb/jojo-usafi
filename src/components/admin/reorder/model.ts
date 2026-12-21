@@ -12,10 +12,3 @@ export function reorderRows(rows: ForecastRow[], query = "") {
       || (b.views ?? 0) - (a.views ?? 0)
       || a.sku.localeCompare(b.sku));
 }
-
-export function displayDate(date: string, locale: "en" | "sw", today: string) {
-  return new Intl.DateTimeFormat(locale + "-TZ", {
-    day: "numeric", month: "short", timeZone: "UTC",
-    year: date.slice(0, 4) !== today.slice(0, 4) ? "numeric" : undefined,
-  }).format(new Date(date));
-}

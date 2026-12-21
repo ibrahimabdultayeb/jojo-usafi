@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { byTime, completedHref, groupSales, preferredTime, sellerForRole, stockWatch } from "./dashboard-operations";
+import { byTime, completedHref, groupSales, preferredTime, sellerForRole } from "./dashboard-operations";
 import { parseOverviewRange } from "./dashboard-range";
 
 const item = { product_id: "1", sku: "A", name: "Soap", units: 8, share_pct: 25,
@@ -12,13 +12,6 @@ it("places valid delivery times first and keeps untimed orders in queue order", 
   for (const bad of ["24:00", "00:60", "9:01", "12:001"]) expect(time(bad)).toBeNull();
   expect(preferredTime("Call before 13:00")).toBeNull();
   expect(preferredTime(null)).toBeNull();
-});
-
-it("prioritises selling stock below seven days, then recent sellouts", () => {
-  expect(stockWatch([{ ...item, available: 0, days_of_cover: 0 }, { ...item, units: 0 },
-    { ...item, product_id: null }, { ...item, days_of_cover: null }, item,
-    { ...item, days_of_cover: 7 }, { ...item, days_of_cover: 1.1 }])
-    .map(row => row.days_of_cover)).toEqual([1.1, 6.99, 0]);
 });
 
 it("removes money from seller details and counts completed orders by zone for order staff", () => {

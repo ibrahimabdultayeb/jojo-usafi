@@ -1,6 +1,7 @@
 import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import NextLink from "next/link";
 import { getProgressWeeks } from "@/lib/admin/progress";
+import { getStockForecast } from "@/lib/admin/stock-forecast";
 import { getOverviewAlerts } from "@/lib/admin/alert-reader";
 import { AlertProvider } from "./overview/AlertProvider";
 import { AlertCard } from "./overview/AlertCard";
@@ -20,7 +21,7 @@ import { shopDate } from "@/lib/admin/dashboard-range";
 import { actionsFor } from "@/lib/admin/dashboard-metrics";
 import { overviewHref, type OverviewRange } from "@/lib/admin/dashboard-range";
 import type { DashboardDay, DashboardSummary } from "@/lib/admin/dashboard";
-import { getDashboardSales, getDashboardDeliveries, getDashboardStock, getDemoOrderCount } from "@/lib/admin/dashboard";
+import { getDashboardSales, getDashboardDeliveries, getDemoOrderCount } from "@/lib/admin/dashboard";
 import { fill, getDictionary, type Locale } from "@/lib/i18n";
 import { ActionCard, BandsSkeleton, InsightSkeleton, Retry } from "./overview/DashboardCard";
 import { SalesCards, WebsiteCards, type Trends } from "./overview/KpiCard";
@@ -132,9 +133,9 @@ export function AdminOverview({ staffId, name, now, slots, ...data }: OverviewDa
 }) {
   const { role, locale, range } = data;
   const weeks = getProgressWeeks();
-  const alerts = getOverviewAlerts(role, locale, now);
   const queue = getDashboardDeliveries(role);
-  const stock = getDashboardStock(now);
+  const stock = getStockForecast(role);
+  const alerts = getOverviewAlerts(role, locale, now, stock);
   const sales = getDashboardSales(range.query, role);
   const t = getDictionary(locale).adminOverview;
   const timeZone = "Africa/Dar_es_Salaam";

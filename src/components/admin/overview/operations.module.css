@@ -48,6 +48,21 @@
   align-items: center; gap: 5px 12px;
 }
 .stockInfo:only-child { grid-column: 1 / -1; }
+.stockInfo { min-width: 0; row-gap: 10px; overflow-wrap: anywhere; }
+.forecast {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  color: var(--admin-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.forecast > span { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 3px; align-items: center; }
+.forecast b { color: var(--admin-ink); font-size: 13px; font-weight: 650; }
+@container (max-width: 550px) {
+  .forecast { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .stockMeter { grid-column: 1/-1; }
 .stockMeter > span > span:last-child { text-align: right; min-width: 10ch; }
 .balance { display: inline-flex; align-items: center; justify-content: end; gap: 5px; color: var(--admin-warn); font-weight: 600; }
@@ -137,7 +152,7 @@
   .seller b { grid-column: 2 / -1; grid-row: 2; text-align: left; }
   .share { grid-column: 2 / -1; grid-row: 3; }
   .stock { grid-template-columns: 1fr; }
-  .stockInfo { grid-template-columns: 1fr; }
+  .stockInfo { grid-template-columns: minmax(0, 1fr) auto; }
   .balance { justify-self: start; }
   .receive { justify-self: start; }
 }

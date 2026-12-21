@@ -20,13 +20,18 @@ function series(counts: (number | null)[], now = tuesday): Entry[] {
 }
 
 const actions = { new: 0, awaiting_confirmation: 0, failed: 0, confirmed: 0, preparing: 0, dispatched: 0, to_collect_today: 0 };
-const item = { name: "Multix 5L", sku: "M/5", days_of_cover: 5, units: 10, available: 2 };
+const item = {
+  product_id: "p1", name: "Multix 5L", sku: "M/5", lifecycle: "active", available: 11,
+  units: 16, inStockDays: 8, windowDays: 28, pace: 2, daysLeft: 5.5, outDays: null, views: null,
+  leadDays: 4, runOut: "2027-03-14", orderBy: "2027-03-10", suggested: 25,
+} as const;
+const forecast = { today: "2027-03-09", rows: [item] };
 function brief(locale: Locale, data: Partial<Data> = {}) {
-  const result = buildBriefing({ now: tuesday, history: series([null]), actions, stock: [], queue: { count: 0 },
+  const result = buildBriefing({ now: tuesday, history: series([null]), actions, stock: { ...forecast, rows: [] }, queue: { count: 0 },
     role: "owner", locale, ...data });
   for (const line of result.lines) {
     expect(line.text).not.toMatch(/[{}]|undefined|NaN/);
-    expect(line.text).toMatch(/^[^.]+\.$/);
+    expect(line.text).toMatch(/\.$/);
     expect(line.href).toMatch(/^(\/admin\/|#overview-)/);
   }
   return result;
@@ -102,18 +107,26 @@ describe.each(["en", "sw"] as const)("morning briefing in %s", locale => {
     expect(waiting(2880)).toContain(sw ? "siku 2" : "2 days");
   });
 
-  it("distinguishes out of stock, unknown cover, low samples and reorder dates", () => {
-    const stock = (days: number | null, units = 10) => first({ stock: [{ ...item, days_of_cover: days, units }] });
-    expect(first({ stock: [{ ...item, available: 0 }] })).toBe(sw ? "Multix 5L imeisha." : "Multix 5L is out of stock.");
-    expect(stock(null)).toContain(sw ? "imebaki kidogo" : "low on stock");
-    expect(stock(3, 4)).toBe(stock(null));
-    expect(stock(0.4)).toContain(sw ? "kabla ya siku moja" : "less than a day");
-    expect(stock(1)).toContain(sw ? "siku 1 hivi — agiza tena leo" : "about 1 day — reorder today");
-    expect(stock(5)).toContain(sw ? "siku 5 hivi — agiza tena kufikia Alhamisi" : "about 5 days — reorder by Thursday");
-    expect(brief(locale, { stock: [item] }).lines[0].href).toBe("/admin/products/M%2F5");
-    const staff = brief(locale, { role: "order_staff", stock: [item] }).lines[0];
-    expect(staff.href).toBe("#overview-stock");
-    expect(staff.text).not.toMatch(/agiza tena|reorder/);
+  it("uses the S7 pace, run-out date and supplier deadline without rounding cover", () => {
+    const line = brief(locale, { stock: forecast }).lines[0];
+    expect(line.text).toMatch(sw ? /mauzo ya 2 .*14 .*kufikia 10 / : /At 2 sold .*14 .*reorder by 10 /);
+    expect(line.href).toBe("/admin/more/analytics/reorder" + (sw ? "?lang=sw" : ""));
+    const staff = brief(locale, { role: "order_staff", stock: forecast }).lines[0];
+    expect(staff.href).toBe(line.href);
+    expect(staff.text).toContain("14 ");
+    expect(staff.text).not.toMatch(/agiza tena|reorder|TZS/);
+  });
+
+  it("keeps unknown pace unknown and distinguishes today, overdue and no order due", () => {
+    const stock = (overrides: Partial<NonNullable<Data["stock"]>["rows"][number]>) =>
+      brief(locale, { stock: { ...forecast, rows: [{ ...item, ...overrides }] } }).lines[0];
+    const unknown = { pace: null, daysLeft: null, orderBy: null, suggested: null, runOut: null };
+    expect(stock(unknown).topic).toBe("quiet");
+    expect(stock({ ...unknown, available: 0 }).text).toBe(sw ? "Multix 5L imeisha." : "Multix 5L is out of stock.");
+    expect(stock({ daysLeft: 0.5, runOut: forecast.today, orderBy: "2027-03-05" }).text)
+      .toContain(sw ? "kuisha leo — agiza tena sasa" : "run out today — reorder now");
+    expect(stock({ orderBy: forecast.today }).text).toContain(sw ? "agiza tena leo" : "reorder today");
+    expect(stock({ suggested: 0 }).text).not.toMatch(/agiza tena|reorder/);
   });
 
   it("inflects deliveries and excludes zero counts", () => {
@@ -136,7 +149,7 @@ describe.each(["en", "sw"] as const)("morning briefing in %s", locale => {
   });
 
   it("limits six eligible sentences to five in priority order", () => {
-    const data = { queue: { count: 6 }, stock: [item], history: series([12]),
+    const data = { queue: { count: 6 }, stock: forecast, history: series([12]),
       actions: { ...actions, new: 1, failed: 2, to_collect_today: 86000 } };
     expect(brief(locale, data).lines.map(l => l.topic)).toEqual(["waiting", "progress", "stock", "failed", "deliveries"]);
     expect(brief(locale, data).lines[4].text).toBe(sw

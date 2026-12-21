@@ -1,18 +1,20 @@
 import { fill, getDictionary, type Dictionary, type Locale } from "@/lib/i18n";
-import type { DashboardSeller, DashboardSummary } from "./dashboard";
+import type { DashboardSummary } from "./dashboard";
+import { stockWatch } from "./dashboard-operations";
+import { forecastFigures, reorderHref } from "./forecast-display";
+import type { Forecast, ForecastRow } from "./stock-forecast";
 import { formatTsh } from "./format";
 import { can, type Role } from "./permissions";
 import { addDays, judgeDay, judgeWeek, shopDateOf, weekday, type Entry } from "./progress/index";
 
 type Copy = Dictionary["adminOverview"]["briefing"];
-type Stock = Pick<DashboardSeller, "name" | "sku" | "available" | "days_of_cover" | "units">;
 type BriefingData = {
   now: Date;
   role: Role;
   locale: Locale;
   actions: DashboardSummary["now"] | null;
   queue: { count: number; oldest?: string } | null;
-  stock: readonly Stock[] | null;
+  stock: Pick<Forecast, "rows" | "today"> | null;
   history: readonly Entry[] | null;
 };
 
@@ -76,20 +78,16 @@ function progressLine(history: readonly Entry[], now: Date, locale: Locale, t: C
     : `/admin/orders?by=completed&from=${start}&to=${start}` };
 }
 
-function stockLine(item: Stock, role: Role, t: Copy, now: Date, locale: Locale): BriefingLine {
-  const { name, sku, available, days_of_cover: days } = item;
-  const template = available <= 0 ? t.out : days == null || item.units < 5 ? t.low
-    : days < 1 ? t.today : Math.round(days) === 1 ? t.tomorrow : t.soon;
-  // D8's three-day default until supplier lead times are available. Whole
-  // days only for the deadline, so rounding cover up cannot defer an order.
-  const manage = can(role, "products.editStock");
-  const leadDays = 3;
-  const reorder = !manage || days == null ? "" : days < leadDays + 1 ? t.orderNow
-    : fill(t.orderBy, { weekday: dayName(addDays(shopDateOf(now), Math.floor(days) - leadDays), locale) });
+/** Use S7's dates verbatim. Never infer the supplier lead from rounded cover. */
+export function stockLine(row: ForecastRow, today: string, role: Role, locale: Locale): BriefingLine {
+  const t = getDictionary(locale).adminOverview.briefing;
+  const { out, pace, runsOut, order, orderBy } = forecastFigures(row, today, locale);
+  const reorder = !can(role, "products.editStock") || !order ? ""
+    : order < today || out ? t.orderNow : order === today ? t.orderToday : fill(t.orderBy, { date: orderBy });
+  const template = out ? t.out : row.runOut === today ? t.today : t.soon;
   return {
-    topic: "stock", sku,
-    text: fill(template, { name, reorder, count: days == null ? "" : Math.round(days) }),
-    href: manage ? "/admin/products/" + encodeURIComponent(sku) : "#overview-stock",
+    topic: "stock", sku: row.sku, href: reorderHref(locale),
+    text: fill(template, { name: row.name, pace, date: runsOut, reorder }),
   };
 }
 
@@ -110,7 +108,8 @@ export function buildBriefing({ now, locale, role, actions, queue, stock, histor
     const progress = progressLine(history, now, locale, t);
     if (progress) lines.push(progress);
   }
-  if (stock?.length) lines.push(stockLine(stock[0], role, t, now, locale));
+  const first = stock && stockWatch(stock.rows)[0];
+  if (first) lines.push(stockLine(first, stock.today, role, locale));
 
   // The Right now count is useful even without a zone alert.
   if (actions && actions.failed > 0) lines.push({

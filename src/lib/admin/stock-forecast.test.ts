@@ -1,7 +1,9 @@
 import { beforeEach, expect, it, vi } from "vitest";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { getStockForecast, parseForecast } from "./stock-forecast";
-import { displayDate, reorderRows } from "@/components/admin/reorder/model";
+import { reorderRows } from "@/components/admin/reorder/model";
+import { displayDate, forecastFigures } from "./forecast-display";
+import { stockWatch } from "./dashboard-operations";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase/server", () => ({ getServerSupabase: vi.fn() }));
@@ -19,6 +21,29 @@ const row = {
   slow: false, lastSaleDays: 2, stockValueTzs: 2400,
 } as const;
 const payload = { today: "2026-12-21", defaultLead: 3, cover: 14, suppliers: [], rows: [row] };
+
+it("uses unrounded S7 cover for active, sold, known stock and puts sellouts last", () => {
+  const watched = stockWatch([
+    { ...row, available: 0, daysLeft: 0, windowDays: 90 },
+    { ...row, available: null }, { ...row, units: 0 }, { ...row, lifecycle: "hidden" },
+    { ...row, daysLeft: null }, { ...row, daysLeft: 7 }, { ...row, daysLeft: 6.999 }, row,
+  ]);
+  expect(watched.map(r => r.daysLeft)).toEqual([3, 6.999, 0]);
+  expect(forecastFigures(watched[1], payload.today, "en").days).toBe(7);
+});
+
+it("shows identical pace and suggestions for the eight-day and fallback stockouts", () => {
+  for (const locale of ["en", "sw"] as const) {
+    for (const long of [false, true]) {
+      const sold = { ...row, available: 0, daysLeft: 0, suggested: 34, runOut: payload.today,
+        units: long ? 20 : 16, inStockDays: long ? 10 : 8, orderBy: "2026-12-18" };
+      expect(forecastFigures({ ...sold, windowDays: long ? 90 : 28 }, payload.today, locale))
+        .toMatchObject({ pace: "2", days: 0, suggested: "+34", orderBy: locale === "sw" ? "Sasa" : "Now", long });
+    }
+    expect(forecastFigures({ ...row, pace: null, daysLeft: null, runOut: null, orderBy: null, suggested: null },
+      payload.today, locale)).toMatchObject({ pace: "—", orderBy: "—", runsOut: "—", days: null, suggested: "—" });
+  }
+});
 
 it("whitelists staff fields and preserves manager values", async () => {
   rpc.mockResolvedValue({ data: payload, error: null });

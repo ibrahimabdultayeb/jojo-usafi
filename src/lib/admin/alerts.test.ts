@@ -19,7 +19,12 @@ const rows = [
 
 describe.each(["en", "sw"] as const)("Overview alerts in %s", locale => {
   const sw = locale === "sw";
-  const owner = overviewAlerts(rows, "owner", locale, now);
+  const forecast = { today: "2026-12-21", rows: [{
+    product_id: "p1", sku: "B", name: "Blue", lifecycle: "active" as const, available: 7,
+    pace: 2, inStockDays: 8, units: 16, daysLeft: 3.5, runOut: "2026-12-24", orderBy: "2026-12-22",
+    leadDays: 2, suggested: 25, windowDays: 28 as const, views: null, outDays: null,
+  }] };
+  const owner = overviewAlerts(rows, "owner", locale, now, forecast);
   it("renders the eight rules, localized counts, dates and safe links", () => {
     expect(owner).toHaveLength(8);
     const [out, low, waiting, issue, zone, conversion, search, missing] = owner;
@@ -29,7 +34,8 @@ describe.each(["en", "sw"] as const)("Overview alerts in %s", locale => {
     }
     expect(out.text).toContain(sw ? "imetazamwa mara 12" : "12 views");
     expect(out.href).toContain("/admin/products/A%2FB?receive=1");
-    expect(low.text).toContain(sw ? "siku 2" : "2 days");
+    expect(low.text).toMatch(/2 .*24 .*22 /);
+    expect(low.href).toContain("/admin/more/analytics/reorder");
     expect(waiting.text).toContain(sw ? "Maagizo 3" : "3 orders");
     expect(waiting.href).toContain("stage=new%2Cawaiting_confirmation");
     expect(issue.text).toContain("JU-234567");
@@ -43,7 +49,7 @@ describe.each(["en", "sw"] as const)("Overview alerts in %s", locale => {
     expect(missing.href).toMatch(/from=2026-12-14&to=2026-12-20.*#coverage$/);
   });
 
-  it("covers singular counts, sub-day stock and possible tracking gaps", () => {
+  it("avoids stale S5 estimates when S7 is unavailable and handles possible tracking gaps", () => {
     const [one, low, day, gap] = overviewAlerts([
       row("waiting", "confirmation", { count: 1 }),
       row("running_out", "A", { name: "A", days: 0.9 }),
@@ -51,18 +57,20 @@ describe.each(["en", "sw"] as const)("Overview alerts in %s", locale => {
       row("tracking", "tracking", { gap: "2026-12-18" }),
     ], "manager", locale, now);
     expect(one.text).toContain(sw ? "Agizo 1" : "1 order has");
-    expect(low.text).toContain(sw ? "siku moja" : "less than a day");
-    expect(day.text).toContain(sw ? "siku 1" : "1 day of stock");
-    expect(day.href).toContain("/admin/products/B");
+    expect(low.text).toContain(sw ? "Kagua akiba" : "Check the remaining stock");
+    expect(day.text).not.toMatch(/\d/);
+    expect(day.href).toContain("/admin/more/analytics/reorder");
     expect(gap.text).toContain(sw ? "18 Desemba" : "18 December");
     expect(gap.href).toMatch(/from=2026-12-18&to=2026-12-18.*#coverage$/);
   });
 
   it("keeps order staff alerts actionable without sending forbidden actions or raw figures", () => {
     const staff = overviewAlerts(rows.map(r => ({ ...r, figures: { ...r.figures, price_tzs: 45678 } })),
-      "order_staff", locale, now);
+      "order_staff", locale, now, forecast);
     expect(staff.map(a => a.id)).toEqual(owner.map(a => a.id));
-    expect(staff.slice(0, 2).every(a => a.href === null)).toBe(true);
+    expect(staff[0].href).toBeNull();
+    expect(staff[1].href).toBe(owner[1].href);
+    expect(staff[1].text).not.toMatch(/agiza tena|reorder/);
     expect(staff.slice(2)).toEqual(owner.slice(2));
     expect(JSON.stringify(staff)).not.toMatch(/45678|tzs|receive|products|private/i);
     expect(withTopAlert([], staff[0])[0].href).toBe("#overview-alerts");
