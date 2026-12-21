@@ -117,6 +117,15 @@ describe("failed attempts and reasons", () => {
     expect(ten.trip).toEqual({ minutes: 30, n: 10 });
   });
 
+  it("lists a zone only when something was sent out, attempted or failed that week", () => {
+    const zones = service(steady(), [
+      { id: ZONE.a, sent: 0, firstTime: 0, trips: 5, tripMinutes: 30 },
+      { id: ZONE.b, sent: 0, firstTime: 0, retries: 1 },
+    ]).zones;
+    expect(zones.map(z => z.id)).toEqual([ZONE.b]);
+    expect(zones[0]).toMatchObject({ sent: 0, attempts: 1, retries: 1, rate: null, verdict: null });
+  });
+
   it("keeps orders without a zone as their own row", () => {
     const zones = service(steady(), [{ sent: 2, firstTime: 2 }, { id: null, sent: 1, firstTime: 1 }]).zones;
     expect(zones.map(z => z.id)).toEqual([ZONE.a, null]);

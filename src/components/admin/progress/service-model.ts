@@ -84,7 +84,9 @@ export function buildService({ card, rows, weeks }: { card: Scorecard; rows: Pro
   const nothing = cell.state === "notTrading" || cell.why === "future";
   const why = nothing ? coverageReason(cell) : null;
 
-  const zones = week.zones.map((z): ZoneRow => {
+  // A zone is listed when something was sent out, attempted or failed that week.
+  // One with only deliveries completed (sent the week before) has nothing to show.
+  const zones = week.zones.filter(z => z.sent + z.attempts + z.failed > 0).map((z): ZoneRow => {
     const judged = z.rate === null ? null : judgeWeek(METRIC, zoneEntries(rows, weeks, z.id), { at: card.selected });
     return {
       id: z.id, name: z.name, sent: z.sent, firstTime: z.firstTime, rate: z.rate,

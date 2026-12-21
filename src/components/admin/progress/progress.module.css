@@ -314,20 +314,11 @@
 .figureSub { margin: 0; font-size: 12px; line-height: 16px; color: var(--admin-muted); font-variant-numeric: tabular-nums; }
 
 /* By zone / By reason: both views share one grid cell, so switching never
-   changes the section's height. The new view fades in with a small move;
-   with reduced motion it is a quick crossfade without travel. */
+   changes the section's height. The fade itself runs in ServiceViews (Motion),
+   like the charts' Crossfade. */
 .serviceViews { display: grid; gap: 14px; padding-top: 16px; border-top: 1px solid var(--admin-line); }
 .viewStack { display: grid; }
-.view {
-  grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; transform: translateY(var(--admin-shift));
-  transition: opacity var(--admin-dur-base) var(--admin-ease-out), transform var(--admin-dur-base) var(--admin-ease-out),
-    visibility 0s linear var(--admin-dur-base);
-}
-.view[data-active] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-@media (prefers-reduced-motion: reduce) {
-  .view { transform: none; transition: opacity var(--admin-dur-quick) linear, visibility 0s linear var(--admin-dur-quick); }
-  .view[data-active] { transition-delay: 0s; }
-}
+.view { grid-area: 1 / 1; min-width: 0; }
 
 /* Rows are separate grids with fixed tracks, so the columns line up; figures right-aligned. */
 .zoneTable, .reasonTable { display: grid; min-width: 0; max-width: 72rem; }

@@ -521,6 +521,7 @@ export const en = {
       noZone: "No delivery zone",
       ofSent: "of {sent}",
       countsOnly: "Counts only",
+      noneSent: "No orders first sent out this week",
       noTrip: "Fewer than 10 deliveries to time",
       zoneReason: "{reason}: {count}",
       shareOf: "{count} of {total}",

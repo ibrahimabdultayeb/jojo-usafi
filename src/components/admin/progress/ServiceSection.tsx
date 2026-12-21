@@ -69,8 +69,10 @@ function ZoneItem({ zone, ctx }: { zone: ZoneRow; ctx: Ctx }) {
       {zone.rate !== null
         ? <span className={css.zoneFigure}><ProgressNumber value={zone.rate} unit="percent" words={words} className={css.zoneValue}/>
           <small>{fill(s.shareOf, { count: zone.firstTime, total: zone.sent })}</small></span>
-        : <span className={css.zoneFigure}><ProgressNumber value={zone.firstTime} unit="count" words={words} className={css.zoneValue}/>
-          <small>{fill(s.ofSent, { sent: zone.sent })}</small></span>}</span>
+        : zone.sent > 0
+          ? <span className={css.zoneFigure}><ProgressNumber value={zone.firstTime} unit="count" words={words} className={css.zoneValue}/>
+            <small>{fill(s.ofSent, { sent: zone.sent })}</small></span>
+          : <span className={css.dash}><span aria-hidden="true">—</span><span className="kit-sr">{s.noneSent}</span></span>}</span>
     <span className={css.zoneCell} data-area="failed"><span className={css.cellLabel}>{s.failedCol}</span>
       <span className={css.zoneFigure}><ProgressNumber value={zone.failed} unit="count" words={words} className={css.zoneValue}/></span>
       {extra.length > 0 && <small className={css.zoneExtra}>{extra.join(" · ")}</small>}</span>

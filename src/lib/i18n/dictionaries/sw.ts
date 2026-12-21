@@ -529,6 +529,7 @@ export const sw: Dictionary = {
       noZone: "Hakuna eneo la usafirishaji",
       ofSent: "kati ya {sent}",
       countsOnly: "Idadi tu",
+      noneSent: "Hakuna agizo lililotumwa kwa mara ya kwanza wiki hii",
       noTrip: "Safari chini ya 10 za kupima muda",
       zoneReason: "{reason}: mara {count}",
       shareOf: "{count} kati ya {total}",

@@ -217,16 +217,21 @@ async function probe(reduced) {
     const before = section.getBoundingClientRect().height;
     const start = performance.now();
     radio.click();
+    // Every animation frame for 400ms: the timing of React's render cannot hide the fade.
     const out = [];
-    for (const at of [0, 30, 60, 100, 160, 260, 500]) {
-      await new Promise(done => setTimeout(done, Math.max(0, at - (performance.now() - start))));
-      out.push({
-        ms: Math.round(performance.now() - start),
-        reasons: Number(getComputedStyle(reasons).opacity).toFixed(2), zones: Number(getComputedStyle(zones).opacity).toFixed(2),
-        heightChange: section.getBoundingClientRect().height - before,
-      });
-    }
-    return out;
+    await new Promise(done => {
+      const frame = () => {
+        out.push({
+          ms: Math.round(performance.now() - start),
+          reasons: Number(getComputedStyle(reasons).opacity).toFixed(2), zones: Number(getComputedStyle(zones).opacity).toFixed(2),
+          heightChange: section.getBoundingClientRect().height - before,
+        });
+        if (performance.now() - start < 400) requestAnimationFrame(frame); else done();
+      };
+      requestAnimationFrame(frame);
+    });
+    // Keep the frames where something is changing, plus the first and last.
+    return out.filter((s, i) => i === 0 || i === out.length - 1 || s.reasons !== out[i - 1].reasons);
   });
   await context.close();
   const id = `${set}-probe-${reduced ? "reduced" : "full"}`;
