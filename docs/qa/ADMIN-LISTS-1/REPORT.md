@@ -25,6 +25,26 @@ The shop date is the date in Tanzania. The original forecast calculates an order
 
 “Soon” uses the forecast's existing suggestion. There is no new cutoff in days. “Stocked” is the remaining group and does not guarantee that a stock record exists.
 
+## Bottom pager follow-up
+
+At the end of the original Owner page with 25 rows, the single pager was 1,766 px above the viewport. The shared [Pager](../../../src/components/admin/toolbar/AdminToolbar.tsx) now puts a second set of controls after long lists. [Desktop, Owner in English](bottom-1440.jpg) and [phone, order staff in Kiswahili](bottom-390.jpg) show the settled result.
+
+The footer shares the measured crossfade with the rows. The kit measures the rows separately so the footer cannot trigger its own visibility. During a bottom request, a short final page keeps enough scroll space for the browser to reach the card. That space stays available while the top pager requests the next page. The other six list implementations and Board column paging are unchanged.
+
+### Local verification for this change
+
+I tested `36dae509` including `487f21cd`, based on `a1f20d4c`. The [browser checks](bottom.mjs) used Chromium with Owner and order staff signed into the isolated local Supabase fixture of 201 products. The [measurements](bottom.json) are separate from the earlier Step 1 runs below.
+
+- All 48 List combinations passed across EN and SW, 390, 1440 and 2560 px, and 10, 25, 50 and 100 rows per page. Of these, 44 had a bottom pager. All four 10-row cases at 2560 × 1440 fit without one. Owner EN also passed layout checks at 430, 768, 1024, 1920 and 3440 px. Resizing across the height threshold toggled the footer on the 10-row screen.
+- 68 bottom page changes focused the named region with the incoming rows present. The top of the card landed 16 px below the sticky header. All 12 reduced-motion returns used one instant scroll. The 12 one-row final pages dropped the footer. Keyboard use of the top pager kept the button focused and the scroll position steady, including the return from a short page.
+- Across 75 page changes and 5,097 sampled frames, the largest shift of the heading, toolbar or top pager in document coordinates was 0 px. The gap between the animated frame and following content varied by at most 0 px. Crossfades showed both layers without a blank frame. The tests measured the deliberate upward scroll separately.
+- In 12 Board checks, each screen had four column controls and no page pager. A simulated 503 displayed an error with no rows or bottom pager. Retry returned the requested page. The two screenshot cases also delayed the page request to check that focus and scroll waited for the new rows.
+- `npm test` passed 1,572 tests in 150 files. `npm run typecheck`, `npm run i18n:check` (2,471 keys), `node docs/qa/ADMIN-FONT-JAKARTA/audit.mjs` and the production build passed. `npm run lint` reported zero errors and 12 pre-existing warnings. The font check found one admin family and weights 400, 500 and 600.
+
+I also checked pointer navigation at 390 px. Starting a search while a bottom request was waiting left focus on the search field, with no footer on the empty result. In Kiswahili, **Onyesha zaidi** added ten cards to just the selected Board column. These separate spot checks are outside the frame measurements.
+
+To repeat with the isolated stack described below, run `node docs/qa/ADMIN-LISTS-1/app.mjs build`, then `node docs/qa/ADMIN-LISTS-1/app.mjs start`. Run `node docs/qa/ADMIN-LISTS-1/bottom.mjs` in a second terminal. These checks cover keyboard focus and accessible names in Chromium. A physical phone and spoken screen-reader output remain untested. No live database, push or deployment was involved.
+
 ## After merging the font switch
 
 The Reorder list and Board now inherit Plus Jakarta Sans from the admin. Body text uses 400, labels and controls use 500, and headings and key figures use 600. Numbers use equal-width digits. The Board indicator and the result container check their measurements again when fonts finish loading. The List / Board switch uses the updated shared segment. The numbered pager uses CSS sizing and stores no text widths.
@@ -77,8 +97,27 @@ Use the prior Reorder app version with [rollback.sql](rollback.sql). The script 
 1. Define the permitted facets, sort choices and column IDs in one shared configuration. Reorder's [config.ts](../../../src/components/admin/reorder/config.ts) is an example. Omit restricted choices on the server as well as the screen.
 2. Implement a staff-authorized, private, uncached GET endpoint. Parse with `parseList` from [model.ts](../../../src/components/admin/toolbar/model.ts). Implement `ListLoader<Row, Extra>` with a deterministic last sort key. Apply filters and sorting before counting and paging. Clamp the page after counting. Validate the response and return an error if data is unavailable.
 3. Return `{ total, page, rows, columns }`. List sends one page and empty columns. Board sends empty rows and one `{ total, rows }` per column. For a request with `column` and `page`, return only that column's requested page. Extra fields can carry safe summaries.
-4. Call `useAdminList(facets, sorts, [], { id, board })` with a stable per-list ID and pass the result to `usePagedData` and `AdminToolbar`. Set `board` to false for lists without stages. Keep the heading and pager outside `PageTransition`. Render the existing row in List and pass a keyed card renderer and the hook's `more` callback to `Board`. See [ReorderList.tsx](../../../src/components/admin/reorder/ReorderList.tsx).
-5. Check the real role responses, empty results, retry and saved links before enabling another list. Never send all rows in the page component alongside the paged endpoint.
+4. Call `useAdminList(facets, sorts, [], { id, board })` with a stable per-list ID. Set `board` to false for lists without stages. Pass that list to `usePagedData` and `AdminToolbar`. See [ReorderList.tsx](../../../src/components/admin/reorder/ReorderList.tsx) for a working example with empty states and permission errors.
+5. Import `Pager` and `AdminToolbar` from [toolbar/AdminToolbar.tsx](../../../src/components/admin/toolbar/AdminToolbar.tsx). Use **one** `Pager` around the contents of the results card. Keep the page heading and any summaries outside it. The `data` prop is the complete value returned as `data` by `usePagedData`. This keeps the visible page, size and view together while the next request is pending.
+
+```tsx
+const { data, pending, error, reload, more } = usePagedData(list, endpoint);
+
+<Pager list={list} data={data} pending={pending}
+  toolbar={<AdminToolbar list={list} label={searchLabel} />}
+  boardSummary={boardCount}
+  error={error ? renderError(error, reload) : null}>
+  {data && (data.view === "board"
+    ? renderBoard(data.result.columns, more)
+    : renderRowsOrEmpty(data.result.rows))}
+</Pager>
+```
+
+The render helpers in the example belong to the adopting list. Keep the initial loader before the card. Omit `boardSummary` for a list-only screen. Pass the existing keyed card renderer and `more` to `Board`. The kit owns the card, the results region, both pagers and `PageTransition`. Adding a second `Pager` or another transition would duplicate them. The older `<Pager list={list} result={result} />` remains available to the lists awaiting conversion.
+
+The upper control stays in place. The lower one follows the last row when **more than 10 rows are displayed or the rows exceed the viewport height**. A short last page uses the actual row count. Top and bottom share the same range, buttons and page state. Only the upper range is a live status. Scope keyboard tests to the navigation named **Pages, top** or **Pages, bottom** (**Kurasa, juu** or **Kurasa, chini**). After a successful bottom request, focus moves to **Results** (**Matokeo**) and the card scrolls below the sticky header. Reduced motion makes the scroll instant. Board keeps its column controls only.
+
+6. Check real role responses, empty results, retry, saved links, keyboard navigation, a short final page and both motion settings before enabling another list. Never send all rows in the page component alongside the paged endpoint.
 
 ## Handoff
 
@@ -86,4 +125,4 @@ The shared controls and URL state are in `src/components/admin/toolbar/`. The Re
 
 The database computes the existing forecast for the whole catalogue inside Postgres on each request, then filters, ranks and returns just the requested rows. This keeps the original demo exclusions, finance permissions and calculations intact. It reduces data sent to the app. The cost of computing the full forecast for a much larger shop remains unmeasured. With 100 selected, a column containing fewer than 100 products fits on its first page.
 
-The font work is integrated. The next step is review for integration into the setup branch. The other lists keep their current behaviour until their adapters are added. No live database, remote push or deployment was involved.
+Step 1 is integrated into the setup branch. The next step is to review the local pager commits for inclusion in the same release. OrdersBrowser, ProductsBrowser, CatalogueWorkspace, StaffManager, ResolveIssue and RecordList retain their existing calls until their owners adopt the shared results card.

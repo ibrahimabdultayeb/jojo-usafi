@@ -104,24 +104,10 @@
 
 .page :is(strong,b) { font-weight:600; }
 .amount, .card strong, .card dd { letter-spacing:-0.01em; }
-.workspace { min-width:0; }
-.controls { padding:16px 18px 12px; display:grid; gap:12px; grid-template-columns:minmax(0,1fr); }
-.total { display:flex; align-items:center; height:44px; color:var(--admin-secondary); }
 .board { padding-inline:12px; }
 .card dl { display:grid; grid-template-columns:1fr auto; align-items:center; gap:6px; margin-top:12px; }
 .card dt { font-weight:500; font-size:13px; color:var(--admin-secondary); }
 .card dd { font-weight:600; font-variant-numeric:tabular-nums; text-align:right; justify-self:end; }
 .card .receive { width:100%; margin-top:12px; background:var(--admin-selected); }
 .card .receive:hover { background:var(--admin-hover); }
-@container (max-width:850px) { .total { height:72px; justify-content:center; } }
-@container (max-width:600px) {
-  .controls { padding:12px 10px; gap:8px; }
-  .board { padding-inline:6px; }
-}
-
-.controls [data-page-bar] { position:relative; }
-.controls [data-page-bar]::after {
-  content:""; height:2px; position:absolute; inset:auto 0 -5px;
-  background:var(--admin-blue); opacity:0; transition:opacity 90ms;
-}
-.controls [data-page-bar][aria-busy=true]::after { opacity:1; }
+@container (max-width:600px) { .board { padding-inline:6px; } }

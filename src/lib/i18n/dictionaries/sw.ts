@@ -1057,6 +1057,7 @@ export const sw: Dictionary = {
     cancelLost: "Bidhaa tayari zimeondolewa kwenye hesabu. Kughairi kutafunga agizo bila kurudisha bidhaa kwenye hesabu.",
   },
   adminToolbar: {
+    pagesTop: "Kurasa, juu", pagesBottom: "Kurasa, chini", results: "Matokeo",
     per: "Kwa ukurasa", view: "Mwonekano", list: "Orodha", board: "Ubao",
     showing: "Inaonyesha {from}–{to} kati ya {total}", more: "Onyesha zaidi ({n} zimebaki)",
     column: "Safu ya {index} kati ya {total}",
