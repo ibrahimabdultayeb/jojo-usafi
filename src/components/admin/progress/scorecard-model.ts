@@ -18,6 +18,8 @@ import {
 } from "@/lib/admin/progress/index";
 import { can, type Role } from "@/lib/admin/permissions";
 
+export const PROGRESS_PATH = "/admin/more/analytics/progress";
+
 /** Plan Part 1: the first week-against-week verdicts arrive on Monday 11 January 2027. */
 export const FIRST_VERDICT_DAY: ShopDate = "2027-01-11";
 
@@ -161,7 +163,8 @@ function scoreRow(spec: Spec, rows: ProgressRow[], index: number, hold: boolean,
   if (entry === null) {
     const cell = row.coverage.trading;
     const coverage = coverageReason(cell);
-    const reason: ReasonRef = coverage && cell.state !== "partial" ? coverage : { key: "noProfit", values: {} };
+    const reason: ReasonRef = coverage && cell.state !== "partial"
+      ? { key: coverage.reason, values: coverage.values } : { key: "noProfit", values: {} };
     return { ...base, typical: null, verdict: noVerdict(reason), vsTypical: null, vsPrevious: null };
   }
 
