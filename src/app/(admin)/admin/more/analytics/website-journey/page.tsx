@@ -17,6 +17,7 @@ import { getAnalyticsOverview, getAnalyticsSourcesDevices, getAnalyticsTopPages,
   getAnalyticsFunnel, getAnalyticsProducts, getAnalyticsCustomers, type AnalyticsFilters } from "@/lib/admin/analytics";
 import { coverage, sources, devices, journeyHref, journeyPath, parseFilters, drop, rate, type Coverage } from "@/lib/admin/journey";
 import { RangePicker } from "@/components/admin/overview/RangePicker";
+import { PROGRESS_PATH } from "@/components/admin/progress/scorecard-model";
 import { Retry } from "@/components/admin/overview/DashboardCard";
 import { Definitions, JourneyTotals, TotalsRow } from "@/components/admin/overview/JourneySummary";
 import css from "@/components/admin/overview/journey.module.css";
@@ -50,7 +51,7 @@ async function productNames() {
 export default async function WebsiteJourney({searchParams}: Props) {
   const [staff, params, locale] = await Promise.all([currentStaff(),searchParams,adminLocale()]);
   if (!staff || !can(staff.role,"orders.view")) redirect("/admin/sign-in");
-  const {journey:t,adminOverview:copy} = getDictionary(locale);
+  const {journey:t,adminOverview:copy,adminProgress:{page:{title:progressTitle}}} = getDictionary(locale);
   const range = parseOverviewRange(params);
   const filters = parseFilters(params);
   const href = (next: AnalyticsFilters = {}) => journeyHref(range,locale,{...filters,...next});
@@ -110,7 +111,10 @@ export default async function WebsiteJourney({searchParams}: Props) {
   const dates = new URLSearchParams(overviewHref(range,locale).split("?")[1]);
   return <div lang={locale} className={styles.dashboard}>
     <header className={styles.header}>
-      <div><Link prefetch={false} className="admin-back" href={overviewHref(range,locale)}><AdminIcon name="arrowLeft" size={16} /> {t.overview}</Link>
+      <div><span className="flex flex-wrap items-center gap-x-6">
+          <Link prefetch={false} className="admin-back" href={overviewHref(range,locale)}><AdminIcon name="arrowLeft" size={16} /> {t.overview}</Link>
+          <Link prefetch={false} className="admin-back" href={PROGRESS_PATH}>{progressTitle} <AdminIcon name="arrowRight" size={16} /></Link>
+        </span>
         <h1>{t.title}</h1></div>
       <RangePicker period={formatPeriod(range.start, range.end, locale)} range={range} locale={locale} labels={copy.ranges} filters={filters}/>
     </header>

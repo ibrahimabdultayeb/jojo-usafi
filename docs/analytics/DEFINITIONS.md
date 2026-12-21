@@ -15,19 +15,32 @@ From the release that includes analytics slice S0a ([plan](../design/analytics/P
 - **Staff devices.** Submitting the admin sign-in, or opening the admin while signed in, sets `jojo.staff-device` to `"1"` in that browser's localStorage, unless a choice is already stored. A failed sign-in removes a mark it added. **Store Settings → This Device** switches the browser between *Not Counted* (`"1"`) and *Counted* (`"0"`). A deliberate *Counted* choice is never overwritten. Each browser and private window is separate, so it counts until somebody signs in to the admin there.
 
 Events recorded before that release (tracking began on 19 December 2026) can include staff and automated visits. The analytics plan treats those weeks as "before clean counting" and never uses them as a baseline.
-- Events carry a storefront route and EN or SW locale. Product URLs and categories are resolved from public SKUs. The tracker sends no URL query strings, referrer URLs, contact details, payment data, raw user agents or IP fields. An order link is a UUID, so treat the data as pseudonymous. No staff report exposes individual identifiers.
+- Events carry a storefront route and EN or SW locale. Product URLs and categories are resolved from public SKUs. The tracker sends no URL query strings, referrer URLs, contact details, payment data, raw user agents or IP fields. A tagged link's `src` is reduced to a label from a fixed list before anything is stored or sent ([Tagged links](#tagged-links)). An order link is a UUID, so treat the data as pseudonymous. No staff report exposes individual identifiers.
 - Shop searches count rendered results, including zero. Only queries composed entirely of recognised English or Kiswahili shopping terms and pack sizes get a label. Labels are lowercased, whitespace-normalised and limited to 100 characters. Other terms are discarded before telemetry and counted under `unlabelled`. This deliberately limits discovery of novel search terms.
 - Retain events for 13 months. The Lead must arrange daily execution of `public.jojo_cleanup_web_events()`. It removes expired events and old rate counters while keeping orders and the original coverage timestamp.
+
+## Tagged links
+
+From the release that includes analytics slice S0c, a shared link can say where it was posted, for example `/sw/shop?src=wa-status`. This shows WhatsApp and other promotions as their own traffic instead of "direct".
+
+- **Fixed list.** The label is always one of `wa-status`, `wa-broadcast`, `wa-chat`, `wa-order` (links in order messages), `instagram-bio`, `instagram-post`, `tiktok`, `facebook`, `flyer-qr`, `bag-qr` or `other`. The list lives in [campaign.ts](../../src/lib/analytics/campaign.ts) and in the database check, and a unit test keeps the two equal.
+- **Never free text.** Letter case, spaces and underscores are forgiven (`WA_Status` is `wa-status`). Any other value is recorded as `other`. A blank `src` means an untagged visit. The tracker and the events route apply this rule. The database accepts only exact labels, stores anything else as `other`, and its check refuses every other value, so the column can hold nothing else.
+- **Which value.** `src` is read first. Without it, a `utm_source` is matched against the same list, and anything else becomes `other`.
+- **First touch only, like source.** The label is decided on the tab's first eligible event and kept with the visit in sessionStorage. Later pages, including ones with a different tag, keep the landing's label. A tagged visit always has source `campaign`, whatever the referrer said.
+- **Stored.** Every event of a tagged visit has `source = campaign` and `campaign = <label>`. Untagged visits, and all events before S0c, have no label. Before S0c a `utm_source` visit counted as campaign without a label; those rows stay as they are.
+- **Release order.** If the app reaches a database that does not yet have the S0c migration, the events route keeps the visit as source `campaign` and drops only its label. Reports work as before until a campaign filter is used.
 
 ## Excluding a known test window
 
 The Lead can mark a confirmed test run with `public.jojo_add_web_exclusion(p_starts_at, p_ends_at, p_reason)` as the database owner, service role or an active shop Owner. Supply exact times with an offset and a short reason without personal details. For example, a window from 11:00 to 12:00 in Tanzania includes 11:00 and ends just before noon. Use `+03:00` for both timestamps. Only the times are returned to staff. No window is added automatically.
 
-Reports ignore each event received in that window, including placement links used by category, zone, source and device filters. A session can still count through activity outside the window. Its first retained, eligible page view determines its landing. The first tracking timestamp, raw events and 13-month retention schedule stay unchanged. Paid orders, units and buyers still count by completion time without a traffic filter. A source or device filter needs a non-excluded placement link.
+Reports ignore each event received in that window, including placement links used by category, zone, source, device and campaign filters. A session can still count through activity outside the window. Its first retained, eligible page view determines its landing. The first tracking timestamp, raw events and 13-month retention schedule stay unchanged. Paid orders, units and buyers still count by completion time without a traffic filter. A source, device or campaign filter needs a non-excluded placement link.
 
 ## Reading a report
 
 Use `parseOverviewRange(...).query` with the server readers in [analytics.ts](../../src/lib/admin/analytics.ts). Pass the inclusive start and exclusive end as timestamps at midnight in Africa/Dar_es_Salaam (UTC+03). For a single day, end at the next day's midnight. The overview compares the immediately preceding period of equal duration with the same filters. The database accepts exact instants and rejects empty or reversed ranges.
+
+Every reader takes optional `category`, `zone`, `source`, `device` and `campaign` filters. `campaign` (S0c) keeps the events of visits tagged with that label. Sales follow the order's placement event, as they do for source and device. A label not on the list matches nothing. The reader sends `campaign` only when it is set, so unfiltered reports also work on a database without the S0c migration.
 
 Every report includes `from`, `to`, `time_zone`, `refreshed_at`, `tracking_since`, `retained_from` and `exclusions`. Each exclusion has `starts_at` and `ends_at` and overlaps the selection or its equal-length comparison period. Check each period separately with `coverage()`. Display the refresh time in Tanzania time.
 
@@ -42,14 +55,14 @@ Every report includes `from`, `to`, `time_zone`, `refreshed_at`, `tracking_since
 | Covered range with zero observed sessions | Zero recorded activity. This alone cannot prove collection was uninterrupted. |
 | Rate or average has no denominator | Show a dash. A missing money field means the role has no access. |
 
-Order-based metrics can exist before tracking began. Do not suppress those figures solely because there are no events. Source and device filters require a retained order link.
+Order-based metrics can exist before tracking began. Do not suppress those figures solely because there are no events. Source, device and campaign filters require a retained order link.
 
 ## Measures
 
 | Report | Counting rule |
 | --- | --- |
 | Overview | Count distinct tab IDs with any event in the period. Count each session with at least one accepted `order_placed` once. Conversion is sessions with orders divided by sessions. Two orders in one session still give one conversion. Placement counts even if later cancelled. |
-| Sources and devices | Count sessions by the first recorded source and device, reported separately. A non-empty `utm_source` wins as campaign. Recognised search and social hosts form their own groups, other external hosts are referral, internal or absent referrers are direct. Store only the group. First viewport width below 768 CSS pixels is mobile, 768–1023 is tablet, and 1024 or more is desktop. |
+| Sources and devices | Count sessions by the first recorded source and device, reported separately. A tagged link (`src`, else a non-empty `utm_source`) wins as campaign. Recognised search and social hosts form their own groups, other external hosts are referral, internal or absent referrers are direct. Store only the group. First viewport width below 768 CSS pixels is mobile, 768–1023 is tablet, and 1024 or more is desktop. `campaigns` (S0c) lists tagged sessions by their first-touch label, with how many of them placed an order. Untagged sessions, including campaign visits from before S0c, are not listed there. Older databases omit the field. |
 | Top pages | Rank the top 20 first retained page views by path and locale. Count a landing only if that view occurred in the selected period. Crossing midnight does not create a second landing. |
 | Searches | Count search events, including repeated queries. Show total, zero-result and unlabelled counts. Rank the 20 most frequent labelled terms and 20 most frequent labelled misses separately. |
 | Funnel | Count a session once at each successive step reached in order within the period. Product view → cart add → checkout start → order placed. Other events may intervene. Drop-off is the number reaching one step but missing the next. A direct cart add may convert without completing this funnel. `checkout_start` is sent once per arrival at `/checkout`, after the saved cart has loaded, and only when the cart holds at least one item for a product on the shelf. That is the checkout page's own rule for "not empty". Before slice S0a every view of `/checkout` sent it, even with an empty cart. Raw checkout counts from those days are inflated, but this funnel was barely affected because it already required an earlier cart add. |
@@ -108,7 +121,11 @@ The 3-hour test-window limit applies to days as well as weeks.
 
 **Wording.** Reasons and notes are whole-sentence templates in `adminProgress` in both dictionaries, with singular and plural forms where the noun needs them (`tooFewOrdersOne` / `tooFewOrdersMany`). Values arrive raw: the screen formats numbers in the metric's unit (rates as 0–1 fractions), dates, durations in minutes, and translates the holiday name.
 
-**Kiswahili: pending native review.** All `adminProgress` Kiswahili (verdicts, states, reasons, notes, holiday names) is a proposal from the analytics plan's Part 8 glossary. It must be reviewed by the native reviewer (the same reviewer as CONTENT-08) before the Progress page ships.
+When a period is too small to judge, the reason quotes that period's own count if it is the short one, otherwise the comparison's.
+
+**Kiswahili: pending native review.** All `adminProgress` Kiswahili (verdicts, states, reasons, notes, holiday names, and the Progress page's labels, groups and measure names) is a proposal from the analytics plan's Part 8 glossary. It must be reviewed by the native reviewer (the same reviewer as CONTENT-08) before the Progress page ships.
+
+**The Progress page (slice S3).** `/admin/more/analytics/progress` shows one week at a time, by default the last finished week, against the week before and the typical week. Until Monday 11 January 2027 (the plan's first verdict day) every Better, Same or Worse is shown as "Too early to tell", with the reason that verdicts start that day. A website week recorded before clean counting is shown greyed as "before clean counting", with no number. A week before tracking began is hatched as "not tracked". Neither is ever zero. Money rows (product sales, revenue, average order, gross profit) appear only for the Owner and Manager: the database omits them for order staff, and the page also drops them for any role without money access.
 
 ## Progress data
 

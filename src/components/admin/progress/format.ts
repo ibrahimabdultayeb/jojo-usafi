@@ -1,0 +1,58 @@
+/**
+ * Words and numbers for the Progress page. Pure, so the server-rendered reason
+ * sentences and the client's rolling figures always print a value the same way.
+ * Money always uses the shared TZS label through `formatTsh`.
+ */
+import { formatPercentValue, formatTsh } from "@/lib/admin/format";
+import { fill, type Dictionary, type Locale } from "@/lib/i18n";
+import type { HolidayId, Note, ShopDate, Values } from "@/lib/admin/progress/index";
+import { dayText } from "@/components/admin/charts/period";
+import type { ReasonRef, Unit } from "./scorecard-model";
+
+/** Unit words for durations, taken from the Overview's existing pipeline copy. */
+export type UnitWords = { minutes: string; hours: string };
+export const unitWords = (t: Dictionary): UnitWords => ({ minutes: t.adminOverview.pipeline.minutes, hours: t.adminOverview.pipeline.hours });
+
+const count = (n: number) => n.toLocaleString("en-TZ", { maximumFractionDigits: 1 });
+
+/** Rates arrive as 0–1 fractions; issues per 100 completed orders likewise. */
+export function formatValue(unit: Unit, n: number, words: UnitWords): string {
+  switch (unit) {
+    case "count": return count(n);
+    case "percent": return formatPercentValue(n * 100) + "%";
+    case "per100": return count(n * 100);
+    case "minutes": return n < 60 ? `${Math.round(n)} ${words.minutes}` : `${count(Math.round(n / 6) / 10)} ${words.hours}`;
+    case "tzs": return formatTsh(Math.round(n));
+  }
+}
+
+/** The number a chart plots: rates in percent so the shared whole-step scale reads naturally. */
+export const plotValue = (unit: Unit, n: number) => unit === "percent" || unit === "per100" ? n * 100 : n;
+
+export const shortDate = (locale: Locale) => dayText(locale);
+export const longDate = (locale: Locale) => dayText(locale, true);
+
+function values(t: Dictionary, raw: Values, unit: Unit, locale: Locale): Record<string, string | number> {
+  const words = unitWords(t), date = longDate(locale);
+  const out: Record<string, string | number> = {};
+  for (const [key, v] of Object.entries(raw)) {
+    if ((key === "value" || key === "typical" || key === "previous") && typeof v === "number") out[key] = formatValue(unit, v, words);
+    else if (key === "date" && typeof v === "string" && v) out[key] = date(v as ShopDate);
+    else if (key === "duration" && typeof v === "number") out[key] = formatValue("minutes", v, words);
+    else if (key === "holiday" && typeof v === "string") out[key] = t.adminProgress.holidays[v as HolidayId] ?? v;
+    else out[key] = typeof v === "number" ? count(v) : v;
+  }
+  return out;
+}
+
+/** One verdict reason as a sentence. The S1 reason keys stay in `adminProgress.reasons`. */
+export function reasonText(t: Dictionary, ref: ReasonRef, unit: Unit, locale: Locale): string {
+  const template = ref.key === "firstVerdicts" ? t.adminProgress.page.firstVerdicts
+    : ref.key === "noProfit" ? t.adminOverview.addCosts
+    : t.adminProgress.reasons[ref.key];
+  return fill(template, values(t, ref.values, unit, locale));
+}
+
+export function noteText(t: Dictionary, note: Note, unit: Unit, locale: Locale): string {
+  return fill(t.adminProgress.notes[note.key], values(t, note.values, unit, locale));
+}
