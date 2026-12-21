@@ -46,7 +46,7 @@
 .count {
   display: inline-grid;
   place-items: center;
-  min-width: 20px;
+  min-width: calc(3ch + 10px);
   min-height: 20px;
   padding: 2px 5px;
   line-height: 1;

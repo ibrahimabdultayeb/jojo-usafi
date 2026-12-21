@@ -21,8 +21,8 @@
 .summary span, .form > span, .search, .cell b, .receive { display: inline-flex; align-items: center; gap: 8px; }
 .summary span { font-weight: 650; }
 .summary button { margin-left: auto; }
-.edit { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--admin-accent-line); color: var(--admin-ink); }
-.edit h2 { margin: 20px 0 4px; }
+.edit { container-type: inline-size; color: var(--admin-ink); font-size: 14px; }
+.edit h2 { font-weight: 700; margin: 20px 0 4px; }
 .edit p { color: var(--admin-secondary); margin-bottom: 10px; }
 .form { align-items: end; gap: 12px; }
 .form + .form { margin-top: 12px; }

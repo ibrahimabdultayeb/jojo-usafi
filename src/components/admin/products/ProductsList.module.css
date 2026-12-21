@@ -42,7 +42,7 @@
 }
 .control:focus-within { outline: 2px solid var(--kit-accent); outline-offset: 2px; }
 
-.search { flex: 1 0 216px; gap: 8px; padding: 0 4px 0 12px; min-width: 0; }
+.search { position: relative; flex: 1 0 216px; gap: 8px; padding: 0 48px 0 12px; min-width: 0; }
 .search > :global(svg) { color: var(--kit-muted); }
 .search input {
   flex: 1;
@@ -58,6 +58,7 @@
 .search input::placeholder { color: var(--kit-muted); }
 .search input::-webkit-search-cancel-button { display: none; }
 .erase {
+  position: absolute; right: 4px;
   display: grid;
   place-items: center;
   width: 40px;
@@ -112,6 +113,8 @@
 }
 
 .filters { display: contents; }
+.sheetFilters { display: grid; gap: 12px; }
+.sheetFilters .select select { flex: 1; max-width: none; }
 
 .count {
   display: inline-grid;
@@ -333,10 +336,7 @@
   .bar { flex-wrap: wrap; }
   .phoneOnly { display: flex; }
   .search { flex-basis: 100%; }
-  .filters { display: none; flex-wrap: wrap; gap: 10px; width: 100%; }
-  .filters[data-open="true"] { display: flex; }
-  .filters .select { flex: 1 1 100%; }
-  .filters .select select { max-width: none; flex: 1; }
+  .filters { display: none; }
   .head { display: none; }
   .list {
     --cols: 48px minmax(0, 1fr) auto;

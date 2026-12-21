@@ -34,8 +34,8 @@ import { getDictionary, localeTag, type Locale } from "@/lib/i18n";
  * client component and must not be able to ask the database who it is.
  */
 
-const inter = localFont({ src: "../../../../public/showroom/manrope.woff2", variable: "--font-inter", display: "swap", weight: "200 800" });
-const spaceGrotesk = localFont({ src: "../../../../public/showroom/archivo.woff2", variable: "--font-display", display: "swap", weight: "100 900" });
+const inter = localFont({ src: "../../../../public/showroom/manrope.woff2", variable: "--font-inter", display: "optional", weight: "200 800" });
+const spaceGrotesk = localFont({ src: "../../../../public/showroom/archivo.woff2", variable: "--font-display", display: "optional", weight: "100 900" });
 
 export const metadata: Metadata = {
   title: { default: "Jojo Usafi Admin", template: "%s · Jojo Usafi Admin" },
