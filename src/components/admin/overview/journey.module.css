@@ -38,7 +38,7 @@
 .panel:nth-child(even) .row i::before {background:var(--admin-secondary)}
 .funnel,.buyers {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .funnel > div,.buyers > div {padding:14px;border:1px solid var(--admin-line);border-radius:12px;background:var(--admin-surface)}
-.funnel b,.buyers b {display:block;font-size:24px}
+.funnel b,.buyers b { letter-spacing: -0.01em;display:block;font-size:24px}
 .rankings {grid-template-columns:repeat(3,minmax(0,1fr))}
 .rankings > div {min-width:0}
 .rankings .row {font-size:13px}

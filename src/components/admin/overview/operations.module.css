@@ -130,7 +130,7 @@
 .payment small { grid-column: 1 / -1; margin-left: 17px; font-size: 13px; }
 .payment strong { font-size: 17px; }
 .imageTotal { display: flex; flex-direction: column; gap: 8px; padding-block: 12px; }
-.imageTotal strong { color: var(--admin-ink); font-size: 20px; }
+.imageTotal strong { letter-spacing: -0.01em; color: var(--admin-ink); font-size: 20px; }
 .imageTotal > span { background: var(--admin-line); height: 6px; border-radius: 6px; }
 .imageTotal > span span { display: block; height: 100%; background: var(--admin-good); border-radius: inherit; }
 .check { grid-template-columns: 1fr minmax(0, auto); }

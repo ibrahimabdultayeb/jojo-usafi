@@ -111,7 +111,7 @@
 .kvTop { margin-top: 0; }
 .kv dt { color: var(--admin-muted); }
 .kv dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; white-space: pre-line; }
-.big { font-size: 20px; font-weight: 600 !important; font-variant-numeric: tabular-nums; }
+.big { letter-spacing: -0.01em; font-size: 20px; font-weight: 600 !important; font-variant-numeric: tabular-nums; }
 .customerNote { margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--admin-warn-bg); color: var(--admin-ink); overflow-wrap: anywhere; }
 .customerNote b { display: block; font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--admin-warn); }
 
@@ -124,7 +124,7 @@
 .sheetStack { display: grid; gap: 16px; }
 .sheetActions { display: grid; gap: 10px; margin-top: 18px; }
 .amount { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; padding: 14px 16px; border-radius: 12px; background: var(--admin-raised); }
-.amount strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+.amount strong { letter-spacing: -0.01em; font-size: 22px; font-variant-numeric: tabular-nums; }
 .noteInput { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid var(--admin-edge); border-radius: var(--admin-control-radius); background: var(--admin-page); color: var(--admin-ink); font: inherit; }
 .noteInput:focus { outline: none; border-color: var(--admin-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--admin-blue) 22%, transparent); }
 .fieldLabel { display: grid; gap: 6px; font-weight: 500; }

@@ -5,7 +5,7 @@
 /* ---------------------------------------------------------------- header */
 .header { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:16px; padding:20px; background:var(--admin-surface); border:1px solid var(--admin-line); border-radius:12px; }
 .identity { min-width:0; flex:1 1 320px; display:flex; flex-direction:column; gap:8px; }
-.name { font-size:22px; line-height:1.25; font-weight:500; color:var(--admin-ink); overflow-wrap:anywhere; }
+.name { font-size:22px; line-height:1.25; font-weight:600; color:var(--admin-ink); overflow-wrap:anywhere; }
 .meta { font-size:14px; line-height:1.4; color:var(--admin-secondary); }
 .meta b { color:var(--admin-ink); font-weight:500; }
 .chips { display:flex; flex-wrap:wrap; gap:8px; }
@@ -34,7 +34,7 @@
 .fields { display:grid; gap:16px; }
 .field { display:flex; flex-direction:column; gap:6px; min-width:0; }
 .label { font-size:14px; font-weight:500; color:var(--admin-ink); }
-.hint { font-size:13px; line-height:1.45; color:var(--admin-muted); }
+.hint { font-weight:400; font-size:13px; line-height:1.45; color:var(--admin-muted); }
 .hintBad { font-size:13px; line-height:1.45; color:var(--admin-bad); font-weight:500; }
 .money { position:relative; }
 .moneyPrefix { position:absolute; top:50%; left:14px; transform:translateY(-50%); font-size:14px; font-weight:500; color:var(--admin-muted); pointer-events:none; }
