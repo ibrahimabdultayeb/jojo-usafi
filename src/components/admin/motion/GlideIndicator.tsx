@@ -1,5 +1,6 @@
 "use client";
 
+import { afterFontsReady } from "@/components/ui/afterFontsReady";
 import { useLayoutEffect, useRef } from "react";
 import "./layout-motion.css";
 
@@ -35,12 +36,13 @@ export function GlideIndicator({ active, selector = '[aria-selected="true"]', cl
       bar.hidden = false;
     }
     measure();
+    const stop = afterFontsReady(measure);
     const resize = new ResizeObserver(measure);
     resize.observe(group);
     for (const child of group.children) if (child !== bar) resize.observe(child);
     const labels = new MutationObserver(measure);
     labels.observe(group, { childList:true, characterData:true, subtree:true, attributeFilter:["inert"] });
-    return () => { resize.disconnect(); labels.disconnect(); };
+    return () => { stop(); resize.disconnect(); labels.disconnect(); };
   }, [active, selector, vertical]);
 
   return <span aria-hidden="true" hidden={vertical} ref={ref} className={`admin-glide ${className}`} />;

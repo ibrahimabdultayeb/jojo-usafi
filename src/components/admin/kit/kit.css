@@ -66,8 +66,8 @@
 .kit-card { background: var(--kit-surface); border: 1px solid var(--kit-line); border-radius: var(--kit-radius); padding: var(--kit-pad); min-width: 0; box-shadow: var(--admin-depth, none); }
 .kit-card--raised { background: var(--kit-raised); }
 .kit-grid { display: grid; gap: var(--kit-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
-.kit-figure { font-family: var(--font-display), sans-serif; font-size: var(--kit-figure); font-weight: 650; line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--kit-ink); }
-.kit-label { font-size: var(--kit-label); font-weight: 600; line-height: 1.4; color: var(--kit-muted); }
+.kit-figure { font-size: var(--kit-figure); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--kit-ink); }
+.kit-label { font-size: var(--kit-label); font-weight: 500; line-height: 1.4; color: var(--kit-muted); }
 .kit-foot { font-size: var(--kit-foot); line-height: 1.5; color: var(--kit-muted); }
 .kit-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
@@ -102,9 +102,9 @@
 .kit-stat__value { container-type: inline-size; }
 @container (max-width: 180px) { .kit-stat .kit-figure { font-size: 28px; } }
 .kit-stat__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 0; }
-.kit-stat__label { font-size: var(--kit-label); font-weight: 600; line-height: 1.4; color: var(--kit-secondary); overflow-wrap: anywhere; }
+.kit-stat__label { font-size: var(--kit-label); font-weight: 500; line-height: 1.4; color: var(--kit-secondary); overflow-wrap: anywhere; }
 .kit-stat__value { display: flex; align-items: baseline; gap: 4px; min-width: 0; flex-wrap: wrap; }
-.kit-stat__unit { line-height: 1.1; font-size: 14px; font-weight: 700; color: var(--kit-muted); letter-spacing: .02em; }
+.kit-stat__unit { line-height: 1.1; font-size: 14px; font-weight: 500; color: var(--kit-muted); letter-spacing: .02em; }
 .kit-stat__empty { color: var(--kit-muted); }
 .kit-stat__meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 28px; min-width: 0; }
 .kit-stat__meta:empty { min-height: 0; }
@@ -119,7 +119,7 @@
 
 /* Change badge: direction is shown by the arrow and the words, never colour alone. */
 .kit-change { display: inline-flex; align-items: center; gap: 4px; min-height: 26px; padding: 2px 8px; border-radius: var(--kit-radius-sm);
-  font-size: 13px; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  font-size: 13px; font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .kit-change, .kit-chip, .kit-switch { vertical-align: middle; }
 .kit-change svg, .kit-chip .kit-mark { display: block; flex: none; }
 .kit-change[data-tone="good"] { color: var(--kit-success-fg); background: var(--kit-success-bg); }
@@ -182,7 +182,7 @@
 @keyframes kit-settle { 0% { scale: 1; } 25% { scale: .88; } 60% { scale: 1.075; } 100% { scale: 1; } }
 
 .kit-chip { display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; gap: 6px; max-width: 100%; min-height: 28px; padding: 3px 9px; border-radius: var(--kit-radius-sm);
-  font-size: 13px; font-weight: 650; line-height: 1.35; white-space: normal; overflow-wrap: anywhere;
+  font-size: 13px; font-weight: 500; line-height: 1.35; white-space: normal; overflow-wrap: anywhere;
   color: var(--kit-neutral-fg); background: var(--kit-neutral-bg); box-shadow: inset 0 0 0 1px var(--kit-line); }
 .kit-chip .kit-mark { width: 16px; height: 16px; }
 .kit-chip[data-tone="info"] { color: var(--kit-info-fg); background: var(--kit-info-bg); }
@@ -210,7 +210,7 @@
 .kit-switch__hit[aria-busy="true"] { cursor: wait; }
 .kit-switch__hit:disabled .kit-switch__track { opacity: .45; }
 .kit-switch__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.kit-switch__label { font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--kit-ink); overflow-wrap: anywhere; cursor: pointer; }
+.kit-switch__label { font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--kit-ink); overflow-wrap: anywhere; cursor: pointer; }
 .kit-switch__desc { font-size: 13px; line-height: 1.5; color: var(--kit-muted); overflow-wrap: anywhere; }
 .kit-switch[data-disabled] .kit-switch__label { color: var(--kit-muted); cursor: not-allowed; }
 

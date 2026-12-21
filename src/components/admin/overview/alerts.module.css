@@ -10,7 +10,7 @@
   color: var(--admin-blue);
   min-height: 44px;
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 500;
 }
 .controls button:hover, .action:hover { text-decoration: underline; text-underline-offset: 3px; }
 .card :is(button, a):focus-visible {
@@ -39,7 +39,7 @@
 }
 .icon[data-level=urgent] { color: var(--admin-bad); background: var(--admin-bad-bg); }
 .message { color: var(--admin-ink); line-height: 1.5; overflow-wrap: anywhere; text-wrap: pretty; }
-.note { font-weight: 600; font-size: 14px; }
+.note { font-weight: 400; font-size: 14px; }
 .dismiss { justify-content: center; border-radius: 50%; color: var(--admin-muted); }
 .dismiss:hover { color: var(--admin-ink); background: var(--admin-hover); }
 @container overview (max-width: 620px) {

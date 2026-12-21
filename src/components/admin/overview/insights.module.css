@@ -9,7 +9,7 @@
   gap: 12px;
 }
 .trend h3, .pipeline h3 { font-size: 16px; }
-.single { font-size: 13px; color: var(--admin-secondary); font-weight: 700; }
+.single { font-size: 13px; color: var(--admin-secondary); font-weight: 600; }
 
 .daily {
   --series: var(--admin-secondary);
@@ -125,7 +125,7 @@
 .stats a, .stats strong {
   color: var(--admin-ink);
   font-size: 17px;
-  font-weight: 750;
+  font-weight: 600;
 }
 .stats a:hover, .hint a, a.hint { color: var(--admin-blue); text-decoration: underline; text-underline-offset: 3px; }
 .hint { color: var(--admin-secondary); font-size: 13px; margin-bottom: 4px; }
@@ -138,7 +138,7 @@
   margin-top: 8px;
   font-size: 12px;
   color: var(--admin-muted);
-  font-weight: 600;
+  font-weight: 500;
 }
 .group > span[title] { cursor: help; text-decoration: underline dotted; text-underline-offset: 4px; }
 .rows { display: flex; flex-direction: column; }

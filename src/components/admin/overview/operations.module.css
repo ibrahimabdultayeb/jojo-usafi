@@ -12,7 +12,7 @@
   align-items: center;
   min-height: 44px;
   min-width: 44px;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--admin-blue);
 }
 .panel a:hover, .more:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -22,7 +22,7 @@
 .list li + li, .health > * + * { border-top: 1px solid var(--admin-line); }
 .rank {
   display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px;
-  color: var(--admin-selected-ink); background: var(--admin-selected); font-weight: 700;
+  color: var(--admin-selected-ink); background: var(--admin-selected); font-weight: 500;
 }
 .seller {
   display: grid; min-height: 76px; padding: 12px 0; text-align: left; width: 100%;
@@ -36,7 +36,7 @@
 .share > span > span:last-child { min-width: 7ch; text-align: right; }
 .identity { display: grid; gap: 3px; min-width: 0; }
 .identity strong, .seller b, .zone strong, .payment strong, .figures strong, .deliveries time {
-  color: var(--admin-ink); font-weight: 650;
+  color: var(--admin-ink); font-weight: 600;
 }
 .seller:hover .identity strong, .seller[aria-expanded=true] .identity strong { color: var(--admin-blue); }
 .stock {
@@ -59,7 +59,7 @@
   font-variant-numeric: tabular-nums;
 }
 .forecast > span { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 3px; align-items: center; }
-.forecast b { color: var(--admin-ink); font-size: 13px; font-weight: 650; }
+.forecast b { color: var(--admin-ink); font-size: 13px; font-weight: 600; }
 @container (max-width: 550px) {
   .forecast { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -87,17 +87,17 @@
 .deliveries tr > :first-child { padding-left: 0; }
 .deliveries tr > :nth-child(5), .deliveries tr > :nth-child(6) { text-align: right; }
 .deliveries tr > :last-child { padding-right: 0; text-align: right; }
-.deliveries thead th { overflow-wrap: normal; color: var(--admin-muted); font-weight: 550; font-size: 12px; }
+.deliveries thead th { overflow-wrap: normal; color: var(--admin-muted); font-weight: 500; font-size: 12px; }
 .deliveries tbody tr { position: relative; border-top: 1px solid var(--admin-line); }
 .deliveries tbody tr:hover, .deliveries tbody tr:focus-within { background: var(--admin-hover); }
 .deliveries a {
   display: inline-flex; align-items: center; gap: 4px; min-height: 44px; min-width: 44px;
-  color: var(--admin-blue); font-weight: 650;
+  color: var(--admin-blue); font-weight: 500;
 }
 .deliveries tbody :is(td,th) { vertical-align: middle; }
 .stage {
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 500;
   display: inline-flex; align-items: center; justify-content: center; min-height: 28px; line-height: 1.3;
   padding: 5px 9px;
   border-radius: 8px;

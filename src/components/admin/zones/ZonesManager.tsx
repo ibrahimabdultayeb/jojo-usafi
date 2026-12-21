@@ -157,7 +157,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
             <Card className={`p-4 transition-opacity ${zone.active ? "" : "opacity-80"}`}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-display text-base font-bold text-slate-900">
+                  <p className="text-base font-medium text-slate-900">
                     {zone.name || t.untitled}
                   </p>
                   <p className="mt-1 flex flex-wrap items-center gap-1.5">
@@ -194,7 +194,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
         )}
       </AnimatedList>
 
-      <p className="mt-4 flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
+      <p className="mt-4 flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-normal text-slate-600">
         <AdminIcon name="info" className="mt-0.5 shrink-0 text-slate-400" size={16} />
         {t.note}
       </p>
@@ -202,7 +202,7 @@ export function ZonesManager({ zones, role }: { zones: AdminZoneRow[]; role: Rol
       {editorPresent && editing && activating && (
         <Sheet open={editorOpen} busy={pending} error={problem} onClose={() => setEditorOpen(false)} title={t.activateTitle}>
           <div className="space-y-4">
-            <p className="font-bold [overflow-wrap:anywhere]">{editing.name}</p>
+            <p className="font-medium [overflow-wrap:anywhere]">{editing.name}</p>
             <p>{editing.freeDelivery ? t.free : formatTsh(editing.feeTzs)}</p>
             <p>{t.activateBody}</p>
             <div className="grid gap-2 sm:grid-cols-2">
@@ -257,7 +257,7 @@ function ZoneEditor({
     <Sheet open={open} busy={pending} error={problem} onClose={onCancel} title={isNew ? t.addTitle : fill(t.editTitle, { name: zone.name })}>
       <div className="space-y-4">
         {draft.isDevelopmentFixture && (
-          <p className="rounded-xl bg-amber-50 p-3 text-xs font-bold text-amber-900">
+          <p className="rounded-xl bg-amber-50 p-3 text-xs font-medium text-amber-900">
             {t.fixture}
           </p>
         )}
@@ -278,7 +278,7 @@ function ZoneEditor({
           hint={draft.freeDelivery ? t.feeFree : fill(t.feeStart, { fee: formatTsh(DEFAULT_ZONE_FEE) })}
         >
           <div className="relative">
-            <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-sm font-bold text-slate-400">
+            <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-sm font-medium text-slate-400">
               {CURRENCY_LABEL}
             </span>
             <input
@@ -323,7 +323,7 @@ function ZoneEditor({
         {/* Opens its own space and rises in, instead of pushing the buttons down in one jump. */}
         <Collapse open={!!fieldProblem} className="my-0">
           <Appear show={!!fieldProblem} from="top">
-            <p role="alert" className="pb-4 text-sm font-semibold text-rose-700">{shownProblem}</p>
+            <p role="alert" className="pb-4 text-sm font-medium text-rose-700">{shownProblem}</p>
           </Appear>
         </Collapse>
 

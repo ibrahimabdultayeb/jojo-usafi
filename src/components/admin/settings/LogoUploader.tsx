@@ -121,8 +121,8 @@ export function LogoUploader({
 
   return (
     <div className="rounded-xl bg-slate-50 p-3" data-logo-uploader>
-      <p className="text-xs font-bold text-slate-700">{dict.admin.settings.logo}</p>
-      <p className="mt-0.5 text-xs font-medium text-slate-500">
+      <p className="text-xs font-medium text-slate-700">{dict.admin.settings.logo}</p>
+      <p className="mt-0.5 text-xs font-normal text-slate-500">
         {current ? t.shown : t.missing}
       </p>
 
@@ -166,11 +166,11 @@ export function LogoUploader({
             {current && !file && <Button variant="danger" disabled={pending} onClick={remove}>{t.remove}</Button>}
           </div>
         ) : (
-          <p className="text-xs font-medium text-slate-500">{t.ownerOnly}</p>
+          <p className="text-xs font-normal text-slate-500">{t.ownerOnly}</p>
         )}
       </div>
 
-      <p className="mt-2 text-xs font-medium text-slate-500">
+      <p className="mt-2 text-xs font-normal text-slate-500">
         {t.rules}
       </p>
       <NoticeSlot message={problem} gap="pt-2"/>

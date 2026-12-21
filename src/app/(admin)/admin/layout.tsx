@@ -20,9 +20,7 @@ import { getDictionary, localeTag, type Locale } from "@/lib/i18n";
  * The admin dashboard's own root layout.
  *
  * Admin sits outside the localized route tree — it is English-first in V1 (see
- * docs/DECISIONS.md) — so it never becomes `/en/admin`. It shares the
- * storefront's fonts and design tokens, but not its header, footer or WhatsApp
- * button.
+ * docs/DECISIONS.md) — so it never becomes `/en/admin`. It has its own font, shell and design tokens.
  *
  * `src/middleware.ts` matches `/admin` only, refreshes the Supabase session
  * cookies so a signed-in staff member is not quietly logged out mid-shift, and
@@ -34,8 +32,14 @@ import { getDictionary, localeTag, type Locale } from "@/lib/i18n";
  * client component and must not be able to ask the database who it is.
  */
 
-const inter = localFont({ src: "../../../../public/showroom/manrope.woff2", variable: "--font-inter", display: "optional", weight: "200 800" });
-const spaceGrotesk = localFont({ src: "../../../../public/showroom/archivo.woff2", variable: "--font-display", display: "optional", weight: "100 900" });
+// Plus Jakarta Sans, Latin variable (Fontsource 5.3.1). See fonts/OFL.txt.
+const jakarta = localFont({
+  src: "./fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+  variable: "--font-admin",
+  display: "swap",
+  adjustFontFallback: "Arial",
+  weight: "200 800",
+});
 
 export const metadata: Metadata = {
   title: { default: "Jojo Usafi Admin", template: "%s · Jojo Usafi Admin" },
@@ -66,8 +70,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   // The document declares the admin's language (ADMIN-I18N), chosen with ?lang= and remembered.
   const locale = await adminLocale();
   return (
-    <html lang={localeTag[locale]} className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body className="admin-root font-sans antialiased">
+    <html lang={localeTag[locale]} className={jakarta.variable}>
+      <body className="admin-root antialiased">
         <AdminBackground />
         <Suspense fallback={<div className="admin-boot-state"><AdminLoadingState label={getDictionary(locale).admin.common.opening}/></div>}>
           <AdminFrame locale={locale}>{children}</AdminFrame>

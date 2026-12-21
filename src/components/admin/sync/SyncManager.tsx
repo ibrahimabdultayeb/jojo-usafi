@@ -86,8 +86,8 @@ export function SyncManager({
       <Card className="mb-5 p-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-sm font-bold text-slate-900">Google Sheet</p>
-            <p className="mt-0.5 text-sm font-medium text-slate-500">
+            <p className="text-sm font-medium text-slate-900">Google Sheet</p>
+            <p className="mt-0.5 text-sm font-normal text-slate-500">
               {overview.connected
                 ? fill(t.configured, { hint: overview.spreadsheetHint ?? "" })
                 : t.notConnectedYet}
@@ -99,7 +99,7 @@ export function SyncManager({
         </div>
 
         {!overview.connected && (
-          <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs font-semibold text-amber-900">
+          <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs font-medium text-amber-900">
             {t.waiting}
           </p>
         )}
@@ -125,7 +125,7 @@ export function SyncManager({
       </Card>
       {overview.lastRun?.error && (
         <div className="mb-5"><AdminNotice>
-          <p className="font-bold">{fill(t.lastFailed, { when: lastRunWhen })}</p>
+          <p className="font-medium">{fill(t.lastFailed, { when: lastRunWhen })}</p>
           <p className="mt-1">{overview.lastRun.error}</p>
         </AdminNotice></div>
       )}
@@ -142,7 +142,7 @@ export function SyncManager({
         </div>
       ) : (
         <Card className="mb-5 p-4">
-          <p className="text-sm font-medium text-slate-500">
+          <p className="text-sm font-normal text-slate-500">
             {t.ownersOnly}
           </p>
         </Card>
@@ -151,7 +151,7 @@ export function SyncManager({
       {/* While a sync runs: an honest "working" bar (the sheet gives no percentage). */}
       {maySync && <Collapse open={pending} className="my-0">
         <div className="pb-5" role="status">
-          <p className="mb-2 text-xs font-semibold text-slate-500">
+          <p className="mb-2 text-xs font-medium text-slate-500">
             {workingKey === "sync" ? copy.syncing : workingKey === "check" ? copy.checking : copy.resolving}
           </p>
           {pending && <Progress label={workingKey === "sync" ? copy.syncing : workingKey === "check" ? copy.checking : copy.resolving}/>}
@@ -162,7 +162,7 @@ export function SyncManager({
 
       <Collapse open={!!result} className="my-0">
         {shownResult && <div className="pb-5"><AdminNotice tone={shownResult.ok ? "success" : "error"}>
-          <p className="font-bold">
+          <p className="font-medium">
             {shownResult.headline}
           </p>
           {shownResult.detail.length > 0 && (
@@ -179,17 +179,17 @@ export function SyncManager({
       {conflicts.length > 0 && (
         <>
           <SectionTitle>{t.needsDecision}</SectionTitle>
-          <p className="mb-3 text-sm font-medium text-slate-500">
+          <p className="mb-3 text-sm font-normal text-slate-500">
             {t.conflictBody}
           </p>
           {/* A resolved conflict folds away; the rest slide up. */}
           <AnimatedList as="ul" className="mb-5 grid gap-2.5" items={conflicts} getKey={conflict => conflict.id} exit reorder>
             {(conflict) => (
                 <Card className="p-4">
-                  <p className="font-display text-base font-bold text-slate-900">
+                  <p className="text-base font-medium text-slate-900">
                     {conflict.productName}
                   </p>
-                  <p className="text-xs font-semibold text-slate-400">
+                  <p className="text-xs font-medium text-slate-400">
                     {conflict.sku} · {conflict.fieldLabel}
                   </p>
 
@@ -219,7 +219,7 @@ export function SyncManager({
         </>
       )}
 
-      <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
+      <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-normal text-slate-600">
         <AdminIcon name="info" className="mt-0.5 shrink-0 text-slate-400" size={16} />
         {t.stockNote}
       </p>
@@ -235,9 +235,9 @@ export function SyncManager({
 function CountTile({ label, value, sub }: { label: string; value: number; sub: string }) {
   return (
     <Card className="p-4">
-      <p className="text-xs font-bold tracking-wide text-slate-500 uppercase">{label}</p>
-      <p className="mt-1 font-display text-xl font-black text-slate-900 tabular-nums sm:text-2xl"><CountTo value={value} format={String}/></p>
-      <p className="mt-0.5 text-xs font-medium text-slate-500">{sub}</p>
+      <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">{label}</p>
+      <p className="mt-1 text-xl font-semibold tracking-[-0.01em] text-slate-900 tabular-nums sm:text-2xl"><CountTo value={value} format={String}/></p>
+      <p className="mt-0.5 text-xs font-normal text-slate-500">{sub}</p>
     </Card>
   );
 }
@@ -270,9 +270,9 @@ function ConflictChoice({
       className="admin-conflict-choice relative flex min-h-16 flex-col items-start justify-center rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-left transition-colors hover:border-brand-400 hover:bg-brand-50 disabled:pointer-events-none disabled:opacity-40"
     >
       <span className="admin-conflict-content flex flex-col items-start gap-1">
-        <span className="text-sm font-bold tracking-wide text-slate-400 uppercase">{who}</span>
-        <span className="font-display text-base font-bold text-slate-900">{value}</span>
-        <span className="text-sm font-semibold text-brand-700">{useThis}</span>
+        <span className="text-sm font-medium tracking-wide text-slate-400 uppercase">{who}</span>
+        <span className="text-base font-medium text-slate-900">{value}</span>
+        <span className="text-sm font-medium text-brand-700">{useThis}</span>
       </span>
       {busy && <span className="admin-button-progress"><Spinner size="medium"/></span>}
     </button>

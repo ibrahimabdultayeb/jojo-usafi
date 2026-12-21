@@ -56,7 +56,7 @@ export function CostEditor({ sku, selling, history, locale, embedded = false }: 
           [t.selling, formatTsh(selling)], [t.margin, margin(current)]].map(([label, value]) =>
           <div key={label} className="flex items-baseline justify-between gap-2 sm:block">
             <dt className="text-sm text-(--admin-muted)">{label}</dt>
-            <dd className="text-lg font-bold tabular-nums">{value}</dd>
+            <dd className="text-lg font-semibold tabular-nums">{value}</dd>
           </div>)}
       </dl>
       <form className={`mt-4 grid items-end gap-4 ${embedded ? "sm:grid-cols-2" : "md:grid-cols-[1fr_1.6fr_auto]"}`}
@@ -108,7 +108,7 @@ export function CostEditor({ sku, selling, history, locale, embedded = false }: 
     <SectionTitle>{t.title}</SectionTitle>
     <Card className="p-4 sm:p-5">
       {body}
-      <h3 className="mt-5 border-t border-(--admin-line) pt-4 text-sm font-bold">{t.history}</h3>
+      <h3 className="mt-5 border-t border-(--admin-line) pt-4 text-sm font-semibold">{t.history}</h3>
       {log}
     </Card>
   </section>;

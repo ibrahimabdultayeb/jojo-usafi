@@ -1,3 +1,4 @@
+import { afterFontsReady } from "@/components/ui/afterFontsReady";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { barLayout, column } from "./geometry";
@@ -17,10 +18,11 @@ export function BarPlot({ chart }: { chart: DayChart }) {
     const node = ref.current!;
     const measure = () => { if (node.clientWidth) resize(node.clientWidth); };
     measure();
+    const stop = afterFontsReady(measure);
     const observer = new ResizeObserver(measure);
     observer.observe(node);
     const frame = requestAnimationFrame(() => setReady(true));
-    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+    return () => { stop(); observer.disconnect(); cancelAnimationFrame(frame); };
   }, []);
   return <div ref={ref} className={styles.plot} {...chart.slider}>
     <Crossfade id={chart.artKey}>

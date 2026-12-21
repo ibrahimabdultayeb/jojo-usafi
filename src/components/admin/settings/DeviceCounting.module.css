@@ -4,7 +4,7 @@
 .choice > div, .choice :global(.rubber-segment) { min-width: 100%; }
 /* Holds the Segment's height until the browser's own choice has been read. */
 .placeholder { height: 44px; border-radius: var(--admin-control-radius); background: var(--admin-raised); }
-.status { display: flex; align-items: center; gap: 6px; min-height: 20px; margin: 0; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--admin-good); }
+.status { display: flex; align-items: center; gap: 6px; min-height: 20px; margin: 0; font-size: 13px; font-weight: 500; line-height: 1.45; color: var(--admin-good); }
 .status:empty { min-height: 0; }
 .status[data-failed] { color: var(--admin-bad); }
 

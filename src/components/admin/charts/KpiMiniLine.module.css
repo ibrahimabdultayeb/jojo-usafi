@@ -2,7 +2,7 @@
 .plot { margin: 0 8px; touch-action: pan-y pinch-zoom; cursor: crosshair; }
 .plot > span { display: grid; }
 .plot svg { display: block; user-select: none; overflow: visible; }
-.plot text { font-size: 14px; font-weight: 700; }
+.plot text { font-size: 14px; font-weight: 500; }
 .plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .dates, .reading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 10px; margin-top: 6px; }
 .reading { border-top: 1px solid var(--border); padding-top: 8px; color: var(--text); font-size: 13px; }

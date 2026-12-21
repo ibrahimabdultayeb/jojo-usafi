@@ -111,7 +111,7 @@ export function StaffManager({
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-slate-500">
+        <p className="text-sm font-medium text-slate-500">
           <CountTo value={active.length} format={String}/> {active.length === 1 ? tm.canSignInOne : tm.canSignInMany}
         </p>
         <Button variant="accent" icon="plus" disabled={pending} onClick={() => { setResult(null); setInviteOpen(true); }}>
@@ -128,7 +128,7 @@ export function StaffManager({
       </AnimatedList>
 
       <Appear show={inactive.length > 0} from="none">
-        <p className="mb-2 text-sm font-bold text-slate-500">{tm.offSection}</p>
+        <p className="mb-2 text-sm font-medium text-slate-500">{tm.offSection}</p>
         <AnimatedList as="ul" className="mb-5 grid min-w-0 grid-cols-1 gap-2.5" items={inactive}
           getKey={person => person.id} setKey={resultPage.page} exit reorder rowClassName={() => "min-w-0"}>
           {card}
@@ -136,7 +136,7 @@ export function StaffManager({
       </Appear>
 
       <Pager list={list} result={resultPage}/>
-      <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
+      <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-normal text-slate-600">
         <AdminIcon name="security" className="mt-0.5 shrink-0 text-slate-400" size={16} />
         {tm.privacy}
       </p>
@@ -183,11 +183,11 @@ function StaffCard({
     <Card className={`p-4 ${person.active ? "" : "opacity-60"}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 max-w-full [overflow-wrap:anywhere]">
-          <p className="font-display text-base font-bold text-slate-900">
+          <p className="text-base font-medium text-slate-900">
             {person.name}
-            {isYou && <span className="ml-2 text-xs font-semibold text-slate-400">{tm.you}</span>}
+            {isYou && <span className="ml-2 text-xs font-medium text-slate-400">{tm.you}</span>}
           </p>
-          <p title={person.email ?? undefined} className="text-sm font-medium text-slate-500">{person.email ?? tm.noEmail}</p>
+          <p title={person.email ?? undefined} className="text-sm font-normal text-slate-500">{person.email ?? tm.noEmail}</p>
           <p className="mt-1 flex flex-wrap items-center gap-1.5">
             <Badge tone={person.role === "owner" ? "good" : "neutral"}>
               {roles[person.role]}
@@ -205,7 +205,7 @@ function StaffCard({
       {!locked && (
         <div className="mt-3 grid grid-cols-1 gap-2 border-t border-slate-100 pt-3 sm:grid-cols-2">
           <label className="block min-w-0">
-            <span className="mb-1 block text-xs font-bold text-slate-500">{tm.whatCan}</span>
+            <span className="mb-1 block text-xs font-medium text-slate-500">{tm.whatCan}</span>
             <GlideSelect ariaLabel={fill(tm.roleFor, { name: person.name })} value={person.role} disabled={pending || !person.active}
               busy={pending && workingKey === `${person.id}:role`} onChange={value => onRole(value as Role)} className="w-full"
               options={[{value:"order_staff",label:roles.order_staff},{value:"manager",label:roles.manager},{value:"owner",label:roles.owner}]}/>
@@ -227,7 +227,7 @@ function StaffCard({
       )}
 
       {person.isLastOwner && (
-        <p className="mt-3 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+        <p className="mt-3 border-t border-slate-100 pt-3 text-xs font-normal text-slate-500">
           {tm.lastOwnerNote}
         </p>
       )}
@@ -281,7 +281,7 @@ function InviteSheet({
         </Field>
 
         <div>
-          <p className="mb-1.5 text-sm font-bold text-slate-900">{tm.whatCanThey}</p>
+          <p className="mb-1.5 text-sm font-medium text-slate-900">{tm.whatCanThey}</p>
           <div className="grid gap-2">
             {(["order_staff", "manager"] as const).map((option) => (
               <button
@@ -297,10 +297,10 @@ function InviteSheet({
                 }`}
               >
                 <span>
-                  <span className="block text-sm font-bold text-slate-900">
+                  <span className="block text-sm font-medium text-slate-900">
                     {dict.adminToolbar[option]}
                   </span>
-                  <span className="block text-xs font-medium text-slate-500">
+                  <span className="block text-xs font-normal text-slate-500">
                     {option === "order_staff" ? tm.orderStaffHint : tm.managerHint}
                   </span>
                 </span>
@@ -308,7 +308,7 @@ function InviteSheet({
               </button>
             ))}
           </div>
-          <p className="mt-2 text-xs font-medium text-slate-500">
+          <p className="mt-2 text-xs font-normal text-slate-500">
             {tm.ownerNote}
           </p>
         </div>
