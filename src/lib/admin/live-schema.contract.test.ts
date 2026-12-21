@@ -116,6 +116,14 @@ snapshot.functions.push({
   service_can_run: dispatchSql.includes("grant execute on function public.jojo_dispatch_order(uuid, uuid, timestamptz) to service_role;"),
   authenticated_can_run: false,
 });
+// S12 delivery by zone and reason is local until rollout. Derive it from its migration.
+const deliverySql = fs.readFileSync("supabase/migrations/20261222140000_delivery_performance.sql", "utf8");
+snapshot.functions.push({
+  name: "jojo_delivery_performance",
+  args: deliverySql.split("create function public.jojo_delivery_performance(")[1].split(")")[0],
+  authenticated_can_run: deliverySql.includes("grant execute on function public.jojo_delivery_performance(date, date) to authenticated;"),
+  service_can_run: /grant execute on function public\.jojo_delivery_performance\(date, date\) to [^;]*service_role/.test(deliverySql),
+});
 function files(dir:string):string[]{return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):/\.(ts|tsx)$/.test(e.name)&&!e.name.includes(".test.")?[path.join(dir,e.name)]:[]);}
 const paths = [...files("src/lib/admin"),...files("src/lib/sheets"),...files("src/lib/catalogue"),
   ...files("src/app/(admin)"),"src/lib/commerce/actions.ts","src/lib/commerce/checkout.ts","src/lib/commerce/report-issue.ts"];

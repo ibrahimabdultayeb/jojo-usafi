@@ -23,7 +23,7 @@ function stateLabel(t: Dictionary, state: CoverageState, day = false) {
 }
 
 /** ▲/▼ follow the number; green (better) or amber (worse) follow the verdict (plan §3.3). */
-function Verdict({ c, state, t }: { c: Comparison; state: CoverageState; t: Dictionary }) {
+export function Verdict({ c, state, t }: { c: Comparison; state: CoverageState; t: Dictionary }) {
   const p = t.adminProgress;
   if (!c.verdict) {
     const known = state !== "covered";

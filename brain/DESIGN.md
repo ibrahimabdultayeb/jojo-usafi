@@ -42,9 +42,45 @@ latest implemented checkpoint; reproduce each reported issue before fixing it.
   accents, and still avoid washed-out white panels, weak text contrast, cramped data and
   isolated CSS fixes. Colours come only from tokens. The chosen option is recorded in
   docs/design/admin-mockups/themes.md once picked.
+- 2026-12-20: CHOSEN theme = **B · Navy rail**: light working area (page #F3F6FA, white
+  cards, navy text, Jojo blue accent) framed by a deep brand-navy sidebar; navy top bar
+  on phones. Token values live in docs/design/admin-mockups/themes.md.
+- Admin icons: the owner wants better icons than the hand-drawn set in ui/Icon.tsx. The
+  admin uses **Hugeicons** (free set, MIT; the set React Bits components use) via a
+  meaning-named AdminIcon. Storefront icons are unchanged unless the owner asks.
+- 2026-12-20 owner feedback on the live admin:
+  - Currency in the admin is written **TZS** (capitals), never "TSh". Storefront undecided.
+  - Admin lists use React Bits [Animated List](https://reactbits.dev/components/animated-list) with its full
+    effect (scale/fade in on scroll, gradient edges, arrow-key selection) via the shared
+    src/components/ui/AnimatedList.tsx.
+  - Be keen on alignment: icons, labels and numbers optically centred; big number + small text share a
+    baseline; tabular numbers in columns.
+  - Charts: dots must sit exactly on their values and line up with their bars/days. No curve smoothing and
+    no decorative overlays that don't match the data.
+- 2026-12-21 owner feedback: collapsing or expanding the admin sidebar must move things ONLY sideways.
+  Every icon, the toggle and the avatar keep the same vertical position in both states and during the
+  animation. Section headings keep their height (fade the text, never remove the row), and row pitch is
+  identical in both states. Generally: any toggle, collapse or state change must not make unrelated
+  content jump. Check positions frame by frame, not only the end states.
+- 2026-12-22 owner: the admin felt overwhelming because the type was "too bulky, numbers and text don't go well".
+  After a four-way comparison on real screens (docs/design/admin-fonts/index.html) the owner CHOSE **Plus Jakarta Sans**
+  (SIL OFL 1.1, self-hosted) as the ONE admin font for headings, labels, body and figures; Archivo and Manrope leave the
+  admin. Weights: 600 max (big figures, page titles, card headings), 500 labels/buttons, 400 body. Tabular figures on all
+  numbers, amounts and dates; letter-spacing on large figures about -0.01em. Never hardcode a font-family or a weight above
+  600 in admin CSS. The storefront keeps its own fonts unless the owner asks.
+- Every admin filter or segmented choice uses React Bits
+  [Rubber Segment](https://reactbits.dev/micro/rubber-segment) (already adapted at
+  src/components/ui/RubberSegment.tsx). Dropdowns stay dropdowns.
 - Charts must look intentional and work: every colour and mark has a stated meaning,
   with working metric/range/compare controls and hover, tap and keyboard readouts
   (docs/design/admin-mockups/charts.md).
+- 2026-12-20, owner rejected the first chart prototype: when ANY filter changes (range,
+  metric, compare, selected day) everything must animate - bars morph, axes glide,
+  numbers roll, rows slide. Nothing may pop in from nowhere. Under reduced motion use
+  quick crossfades, never instant swaps.
+- The date range selector is React Bits [Trim Range](https://reactbits.dev/micro/trim-range)
+  (drag handles over a strip of daily bars), ALWAYS visible with the dates written out.
+  No pop-up or on-demand custom date editor.
 - Login uses the Jojo Usafi inner wordmark/swoosh motif; remove the globe motif.
 - Sidebar supports collapse/expand and a sufficiently wide expanded state. Keep
   the staff member's name readable. Use clear grouped/branched navigation.
@@ -71,6 +107,7 @@ the current implementation before installing a second copy or dependency.
 - [Glide select](https://reactbits.dev/c/micro/glide-select)
 - [Rubber segment](https://reactbits.dev/c/micro/rubber-segment)
 - [Animated list](https://reactbits.dev/c/components/animated-list)
+- [Trim range](https://reactbits.dev/micro/trim-range) - Overview date range selector
 
 ## Acceptance evidence
 
