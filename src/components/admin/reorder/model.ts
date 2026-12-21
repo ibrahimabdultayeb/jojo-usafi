@@ -1,6 +1,6 @@
 import type { ForecastRow } from "@/lib/admin/stock-forecast";
 
-export const pageSize = 12;
+// Reference for parity tests. The paged list sorts inside Postgres.
 
 /** Put actionable orders first. An unknown pace never produces a deadline. */
 export function reorderRows(rows: ForecastRow[], query = "") {
