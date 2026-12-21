@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getServiceRoleSupabase } from "@/lib/supabase/admin";
 import { searchLabel } from "@/lib/analytics/search";
 import { isAutomatedAgent } from "@/lib/analytics/automation";
+import { campaignLabel } from "@/lib/analytics/campaign";
 
 const path = z.enum(["/", "/shop", "/contact", "/track-order", "/checkout", "/cart", "/product"]);
 const sku = z.string().regex(/^[A-Z0-9][A-Z0-9._-]{1,47}$/);
@@ -22,6 +23,8 @@ const batch = z.object({
   session_id: z.string().regex(/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/),
   source: z.enum(["direct", "search", "social", "referral", "campaign"]),
   device: z.enum(["mobile", "tablet", "desktop"]),
+  // Tagged link (S0c): only a label from the fixed list is forwarded; anything else is "other".
+  campaign: z.string().max(64).transform(campaignLabel).optional(),
   events: z.array(event).min(1).max(20),
 }).strict();
 
@@ -61,13 +64,20 @@ export async function POST(request: Request) {
   try {
     const parsed = batch.safeParse(await readBody(request));
     if (!parsed.success) return empty();
-    const { session_id, source, device, events } = parsed.data;
+    const { session_id, source, device, events, campaign } = parsed.data;
+    // A visit that landed on a tagged link is a campaign visit, whatever else it says.
+    const args = { p_session_id: session_id, p_source: campaign ? "campaign" : source, p_device: device, p_events: events };
     after(async () => {
       try {
         // The database enforces both quotas across all server instances.
-        await getServiceRoleSupabase().rpc("jojo_ingest_web_events", {
-          p_session_id: session_id, p_source: source, p_device: device, p_events: events,
-        }).abortSignal(AbortSignal.timeout(2500));
+        const db = getServiceRoleSupabase();
+        const { error } = await db.rpc("jojo_ingest_web_events", campaign ? { ...args, p_campaign: campaign } : args)
+          .abortSignal(AbortSignal.timeout(2500));
+        // A database without the S0c migration has no p_campaign (PGRST202: no such function).
+        // Keep the visit and lose only its label; nothing was written by the failed call.
+        if (campaign && error?.code === "PGRST202") {
+          await db.rpc("jojo_ingest_web_events", args).abortSignal(AbortSignal.timeout(2500));
+        }
       } catch { /* Best effort. Never log shopper input or retry indefinitely. */ }
     });
   } catch { /* Malformed, truncated or aborted requests are dropped. */ }

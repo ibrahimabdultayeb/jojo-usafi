@@ -1,4 +1,5 @@
 import { isAutomatedBrowser } from "./automation";
+import { campaignFor, campaignLabel, type Campaign } from "./campaign";
 import { isStaffDevice } from "./staff-device";
 
 export type Device = "mobile" | "tablet" | "desktop";
@@ -12,7 +13,8 @@ export type Signal =
   | { event: "order_placed"; order_id: string };
 
 type Entry = Signal & { path: string; locale: "en" | "sw" };
-type Session = { session_id: string; source: Source; device: Device };
+/** `campaign` is present only for a visit that landed on a tagged link (S0c). */
+type Session = { session_id: string; source: Source; device: Device; campaign?: Campaign };
 type Hints = Navigator & { globalPrivacyControl?: boolean; connection?: { saveData?: boolean } };
 
 export function deviceFor(width: number): Device {
@@ -20,7 +22,8 @@ export function deviceFor(width: number): Device {
 }
 
 export function sourceFor(url: URL, referrer: string): Source {
-  if (url.searchParams.get("utm_source")?.trim()) return "campaign";
+  // A tagged link (`src`, or a `utm_source`) wins over whatever the referrer says.
+  if (campaignFor(url)) return "campaign";
   try {
     const host = new URL(referrer).hostname;
     if (!host || host === url.hostname) return "direct";
@@ -79,14 +82,19 @@ export function createTracker() {
       if (!session) {
         const saved = sessionStorage.getItem(storageKey);
         if (saved) {
-          const { session_id, source, device } = JSON.parse(saved);
+          const { session_id, source, device, campaign: stored } = JSON.parse(saved);
           if (!/^[a-f0-9-]{36}$/.test(session_id) ||
               !["direct","search","social","referral","campaign"].includes(source) ||
               !["mobile","tablet","desktop"].includes(device)) return;
-          session = { session_id, source, device };
+          // Tabs from before S0c have no campaign. Anything unexpected is "other", never text.
+          const campaign = stored == null ? null : campaignLabel(String(stored));
+          session = campaign ? { session_id, source: "campaign", device, campaign } : { session_id, source, device };
         } else {
-          session = { session_id: crypto.randomUUID(), source: sourceFor(new URL(location.href), document.referrer),
-            device: deviceFor(window.innerWidth) };
+          // First touch only: later pages in this tab keep the landing's source and campaign.
+          const landing = new URL(location.href);
+          const campaign = campaignFor(landing);
+          session = { session_id: crypto.randomUUID(), source: sourceFor(landing, document.referrer),
+            device: deviceFor(window.innerWidth), ...(campaign ? { campaign } : {}) };
           sessionStorage.setItem(storageKey, JSON.stringify(session));
           queue.push({ event: "session_start", path, locale });
         }
