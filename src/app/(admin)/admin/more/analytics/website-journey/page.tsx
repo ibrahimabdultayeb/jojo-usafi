@@ -1,3 +1,4 @@
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import Link from "next/link";
 import { JourneyForm, JourneySelect } from "@/components/admin/overview/JourneyControls";
 import { Figure } from "@/components/admin/overview/Figures";
@@ -109,7 +110,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
   const dates = new URLSearchParams(overviewHref(range,locale).split("?")[1]);
   return <div lang={locale} className={styles.dashboard}>
     <header className={styles.header}>
-      <div><Link prefetch={false} className="admin-back" href={overviewHref(range,locale)}>← {t.overview}</Link>
+      <div><Link prefetch={false} className="admin-back" href={overviewHref(range,locale)}><AdminIcon name="arrowLeft" size={16} /> {t.overview}</Link>
         <h1>{t.title}</h1></div>
       <RangePicker period={formatPeriod(range.start, range.end, locale)} range={range} locale={locale} labels={copy.ranges} filters={filters}/>
     </header>

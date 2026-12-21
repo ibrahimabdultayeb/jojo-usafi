@@ -3,7 +3,7 @@ import Link from "@/components/ui/LoadingLink";
 import { AdminPage } from "@/components/admin/AdminShell";
 import { EmptyState } from "@/components/admin/ui";
 import { formatTsh, whenWords } from "@/lib/admin/format";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { DemoChip } from "@/components/admin/DemoChip";
 import { getAdminCustomers } from "@/lib/admin/orders";
 import { adminLocale } from "@/lib/admin/locale";
@@ -23,7 +23,7 @@ export default async function AdminCustomersPage() {
     <AdminPage title={t.title} subtitle={t.subtitle}>
       {customers.length === 0 ? (
         <EmptyState
-          icon="message"
+          icon="customers"
           title={t.emptyTitle}
           body={t.emptyBody}
         />
@@ -57,7 +57,7 @@ export default async function AdminCustomersPage() {
                 </span>
                 <span className="block text-[13px] font-medium text-slate-400">{t.spent}</span>
               </span>}
-              <Icon name="chevronRight" className="h-4 w-4 shrink-0 text-slate-300" />
+              <AdminIcon name="chevronRight" className="shrink-0 text-slate-300" size={16} />
             </Link>
           ),
         }))}/>

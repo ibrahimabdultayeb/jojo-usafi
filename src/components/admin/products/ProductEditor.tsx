@@ -6,7 +6,7 @@ import { ADMIN_DURATION_MS, ADMIN_EASE, seconds } from "../motion/tokens";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button, SaveState, inputClass } from "@/components/admin/ui";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { can, type Role } from "@/lib/admin/permissions";
 import {
   addStockAction,
@@ -23,6 +23,7 @@ import { EditorCard, EditorField, EditorSwitch, Fold } from "./EditorParts";
 import { Collapse } from "../motion/Collapse";
 import { Appear } from "../motion/Appear";
 import { useAdminToast } from "../motion/Toast";
+import { receiptAttempt } from "./receiptAttempt";
 import styles from "./productEditor.module.css";
 
 /**
@@ -96,6 +97,10 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
 
   const [stockOpen, setStockOpen] = useState(editStock && !!receive);
   useEffect(() => { if (stockOpen) amount.current?.focus({ preventScroll: true }); }, [stockOpen]);
+  const [receipt, setReceipt] = useState(() =>
+    editStock && receive && typeof window !== "undefined" ? receiptAttempt(null, "open") : null
+  );
+  const uncertain = !!receipt?.uncertain;
   const [stockAmount, setStockAmount] = useState("");
   const [stockMode, setStockMode] = useState<"add" | "count">("add");
   const [stockNote, setStockNote] = useState("");
@@ -123,12 +128,9 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
     setSave("saving");
     setProblem(null);
     startTransition(async () => {
-      let result;
+      let result: ActionResult;
       try { result = await operation(); } catch {
-        setSave("failed");
-        setProblem(t.saveFailed, repeat);
-        inFlight.current = false;
-        return;
+        result = { ok: false, message: t.saveFailed, uncertain: true };
       }
       inFlight.current = false;
       if (result.ok) {
@@ -139,7 +141,11 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
         toast({ message: savedLabel });
       } else {
         setSave("failed");
-        setProblem(result.message, repeat);
+        if (key === "stock" && stockMode === "add" && result.uncertain) {
+          setReceipt(receiptAttempt(receipt, "uncertain"));
+        } else {
+          setProblem(result.message, repeat);
+        }
       }
     });
   }
@@ -189,18 +195,20 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
     const n = parsed.value;
 
     if (stockMode === "add") {
-      run(() => addStockAction(product.id, n, stockNote.trim() || t.receivedDefault), reset);
+      if (!receipt) return;
+      run(() => addStockAction(product.id, n, stockNote.trim() || t.receivedDefault, receipt.key), resetStock);
     } else {
       const reason = [countReason, stockNote.trim()].filter(Boolean).join(" — ");
-      run(() => countStockAction(product.id, n, reason), reset);
+      run(() => countStockAction(product.id, n, reason), resetStock);
     }
+  }
 
-    function reset() {
-      setStockAmount("");
-      setStockNote("");
-      setCountReason("");
-      setStockOpen(false);
-    }
+  function resetStock() {
+    if (stockMode === "add") setReceipt(receiptAttempt(receipt, "reset"));
+    setStockAmount("");
+    setStockNote("");
+    setCountReason("");
+    setStockOpen(false);
   }
 
   const stockEntry = parseStockInput(stockAmount, stockMode);
@@ -238,7 +246,7 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
         <div className={styles.headerSide}>
           {live ? (
             <Link className={styles.viewLink} href={localePath(locale, `/product/${product.slug}`)} target="_blank" rel="noopener noreferrer">
-              <Icon name="arrowUpRight" className="h-4 w-4" />{t.viewOnWebsite}
+              <AdminIcon name="arrowUpRight" size={16} />{t.viewOnWebsite}
             </Link>
           ) : (
             <span className={styles.muted}>{t.notLive}</span>
@@ -315,10 +323,14 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
 
           {editStock && (
             <div className={styles.actions}>
-              <Button variant="secondary" icon="plus" disabled={pending} onClick={() => { setStockMode("add"); setStockOpen(true); }}>
+              <Button variant="secondary" icon="plus" disabled={pending || uncertain} onClick={() => {
+                setReceipt(receiptAttempt(receipt, "open"));
+                setStockMode("add");
+                setStockOpen(true);
+              }}>
                 {t.receiveStock}
               </Button>
-              <Button variant="secondary" icon="check" disabled={pending} onClick={() => { setStockMode("count"); setStockOpen(true); }}>
+              <Button variant="secondary" icon="check" disabled={pending || uncertain} onClick={() => { setStockMode("count"); setStockOpen(true); }}>
                 {t.countStock}
               </Button>
             </div>
@@ -333,7 +345,7 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
               >
                 <input
                   ref={amount}
-                  disabled={pending}
+                  disabled={pending || uncertain}
                   aria-invalid={stockAmount !== "" && !stockEntry.ok}
                   value={stockAmount}
                   onChange={(e) => setStockAmount(e.target.value)}
@@ -357,7 +369,7 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
                         className={`${styles.reason} ${countReason === option ? styles.reasonOn : ""}`}
                       >
                         {option}
-                        {countReason === option && <Icon name="check" className="h-4 w-4" />}
+                        {countReason === option && <AdminIcon name="check" size={16} />}
                       </button>
                     ))}
                   </div>
@@ -366,7 +378,7 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
 
               <EditorField label={stockMode === "add" ? t.receiveNote : t.countNote} hint={t.noteHint}>
                 <input
-                  disabled={pending}
+                  disabled={pending || uncertain}
                   value={stockNote}
                   onChange={(e) => setStockNote(e.target.value)}
                   className={inputClass}
@@ -374,10 +386,18 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
                 />
               </EditorField>
 
+              {uncertain && (
+                <p role="alert" className={styles.notice}>
+                  <AdminIcon name="error" size={16} /> {t.receiptUncertain}
+                </p>
+              )}
               <div className={styles.pair}>
-                <Button variant="secondary" disabled={pending} onClick={() => setStockOpen(false)} full>{t.cancel}</Button>
+                <Button variant="secondary" disabled={pending} full
+                  onClick={stockMode === "add" ? resetStock : () => setStockOpen(false)}>
+                  {t.cancel}
+                </Button>
                 <Button state={feedback("stock")} busy={pending && workingKey === "stock"} variant="accent" onClick={applyStock} disabled={!canApplyStock} full>
-                  {stockMode === "add" ? t.addToStock : t.saveCount}
+                  {uncertain ? t.retryReceipt : stockMode === "add" ? t.addToStock : t.saveCount}
                 </Button>
               </div>
             </div>
@@ -422,13 +442,13 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
           <p className={styles.cardSub}>{t.moreIntro}</p>
         </div>
 
-        <Fold title={t.descriptionTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+        <Fold title={t.descriptionTitle}>
           <EditorField label={t.descriptionTitle} hint={t.descriptionHint}>
             <textarea className={styles.textarea} defaultValue={product.description} rows={4} placeholder={t.descriptionNone} readOnly />
           </EditorField>
         </Fold>
 
-        <Fold title={t.detailsTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+        <Fold title={t.detailsTitle}>
           <p className={styles.hint}>{t.detailsHint}</p>
           <div className={styles.twoCol}>
             <EditorField label={t.name}><input defaultValue={product.name} className={inputClass} readOnly /></EditorField>
@@ -439,7 +459,7 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
           </div>
         </Fold>
 
-        <Fold title={t.identifiersTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+        <Fold title={t.identifiersTitle}>
           <p className={styles.hint}>{t.identifiersHint}</p>
           <div className={styles.twoCol}>
             <EditorField label={t.sku}><input defaultValue={product.sku} className={inputClass} readOnly disabled /></EditorField>
@@ -449,27 +469,27 @@ export function ProductEditor({ product, role, receive, photo, costSection, loca
           </div>
         </Fold>
 
-        <Fold title={t.syncTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+        <Fold title={t.syncTitle}>
           <p className={styles.hint}>{t.syncText}</p>
           <Link className={styles.textLink} href="/admin/more/catalogue-sync">{t.syncLink}</Link>
         </Fold>
 
-        <Fold title={t.historyTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+        <Fold title={t.historyTitle}>
           <p className={styles.hint}>{t.historyText}</p>
           <Link className={styles.textLink} href="/admin/more/activity">{t.historyLink}</Link>
         </Fold>
 
         {/* No delete: products are archived, never destroyed. */}
-        <Fold title={t.retireTitle} chevron={<Icon name="chevronDown" className="h-4 w-4" />}>
+        <Fold title={t.retireTitle}>
           <p className={styles.hint}>{t.retireText}</p>
           <div className={styles.actions}>
             {lifecycle === "archived" ? (
-              <Button variant="secondary" icon="package" state={feedback("lifecycle")} busy={pending && workingKey === "lifecycle"} disabled={!editVisibility || pending}
+              <Button variant="secondary" icon="unarchive" state={feedback("lifecycle")} busy={pending && workingKey === "lifecycle"} disabled={!editVisibility || pending}
                 onClick={() => saveEveryday({ lifecycle: "active" })}>
                 {t.unarchive}
               </Button>
             ) : (
-              <Button variant="secondary" icon="package" state={feedback("lifecycle")} busy={pending && workingKey === "lifecycle"} disabled={!editVisibility || pending}
+              <Button variant="secondary" icon="archive" state={feedback("lifecycle")} busy={pending && workingKey === "lifecycle"} disabled={!editVisibility || pending}
                 // Archiving also takes it off the shop: an archived product that
                 // is still buyable is a contradiction the customer would find.
                 onClick={() => saveEveryday({ lifecycle: "archived", storefrontVisible: false })}>

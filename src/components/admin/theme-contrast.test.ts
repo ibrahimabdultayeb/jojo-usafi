@@ -15,9 +15,14 @@ function luminance(name: string) {
   return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
 }
 
+// WCAG contrast: the lighter colour over the darker one, whichever is the text.
+function contrast(a: string, b: string) {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+}
+
 function readable(text: string, surface: string) {
-  const ratio = (luminance(text) + 0.05) / (luminance(surface) + 0.05);
-  expect(ratio, text + " on " + surface).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(text, surface), text + " on " + surface).toBeGreaterThanOrEqual(4.5);
 }
 
 it.each(["page", "surface", "raised", "hover", "selected"])("keeps admin labels and data readable on %s", bg => {
@@ -29,9 +34,37 @@ it("keeps status and action text readable", () => {
   for (const action of ["action", "action-hover"]) readable("white", action);
 });
 
-it("guards the charcoal palette and primary UI contrast", () => {
-  expect(palette.get("page")).toBe("0b0c0e");
-  expect(palette.get("surface")).toBe("121417");
+it("guards the Navy rail palette and primary UI contrast", () => {
+  expect(palette.get("page")?.toLowerCase()).toBe("f3f6fa");
+  expect(palette.get("surface")?.toLowerCase()).toBe("ffffff");
   expect(css).toContain("--admin-panel:var(--admin-surface)");
-  expect((luminance("action") + 0.05) / (luminance("surface") + 0.05)).toBeGreaterThanOrEqual(3);
+  expect(css).toMatch(/\.admin-root \{[^}]*color-scheme:light;/);
+  expect(contrast("action", "surface")).toBeGreaterThanOrEqual(3);
+  // Borders, switch outlines and focus rings need 3:1 against the cards they sit on.
+  for (const ui of ["edge", "focus"]) expect(contrast(ui, "surface"), ui).toBeGreaterThanOrEqual(3);
+});
+
+it("keeps both layers of the admin Segment readable while the selection loads", () => {
+  const styles = readFileSync("src/components/admin/kit/Segment.module.css", "utf8");
+  // The shared storefront control has an opacity of 0.5 on its disabled wrapper.
+  expect(styles).toMatch(/\.strip\[aria-busy=true\] :global\(\.rubber-segment\)\s*\{\s*opacity: 1;/);
+  readable("muted", "surface");
+  readable("muted", "raised");
+  readable("selected-ink", "selected");
+  readable("on-action", "action");
+  expect(contrast("focus", "selected")).toBeGreaterThanOrEqual(3);
+});
+
+it("keeps the navy rail readable", () => {
+  expect(contrast("rail-focus", "rail-panel")).toBeGreaterThanOrEqual(3);
+  for (const text of ["rail-ink", "rail-text", "rail-muted", "rail-accent", "rail-brand"]) readable(text, "rail-panel");
+  readable("rail-count-ink", "rail-count");
+  readable("rail-ink", "rail-avatar");
+  readable("tip-ink", "tip-bg");
+});
+
+it("defines the twelve chart tokens on the admin root", () => {
+  for (const name of ["surface", "surface-2", "border", "text", "muted", "accent", "accent-soft", "compare", "grid", "positive", "negative", "warning"]) {
+    expect(css, name).toMatch(new RegExp(`\\n  --${name}:#[\\da-f]{6};`, "i"));
+  }
 });

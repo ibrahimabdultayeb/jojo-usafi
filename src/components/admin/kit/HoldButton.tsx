@@ -2,7 +2,7 @@
 
 // Adapted from React Bits Hold Button (David Haz). See THIRD_PARTY_NOTICES.md.
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { Spinner } from "@/components/ui/Spinner";
 import { createHold, HOLD_MS, type HoldPhase } from "./hold";
 import "./feedback-buttons.css";
@@ -84,13 +84,13 @@ export function HoldButton({ hint, instruction, confirmed, failed, disabled, onC
       <span aria-hidden="true" className="admin-hold-fill"
         style={{ "--hold-time": HOLD_MS + "ms" } as CSSProperties} />
       <span aria-hidden="true" className="admin-hold-label" data-show={phase === "idle" || phase === "holding"}>
-        <Icon name="clock"/>{hint}
+        <AdminIcon name="hold" />{hint}
       </span>
       <span aria-hidden="true" className="admin-hold-label" data-show={done}>
-        <Icon name="check"/>{confirmed}
+        <AdminIcon name="success" />{confirmed}
       </span>
       <span aria-hidden="true" className="admin-hold-label" data-show={phase === "failed"}>
-        <Icon name="close"/>{failed}
+        <AdminIcon name="error" />{failed}
       </span>
       {busy && <span className="admin-hold-label" data-show><Spinner size="medium"/></span>}
     </button>

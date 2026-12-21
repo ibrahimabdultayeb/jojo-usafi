@@ -10,7 +10,7 @@ import Link from "@/components/ui/LoadingLink";
 import { usePathname } from "next/navigation";
 import { Fragment, createContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { AdminIcon, type AdminIconName } from "./kit/AdminIcon";
 import { Spinner } from "@/components/ui/Spinner";
 import { can, type Role, type Capability } from "@/lib/admin/permissions";
 import { signOutAction } from "@/app/(admin)/admin/sign-in/actions";
@@ -22,36 +22,38 @@ import { Sheet } from "./ui";
 import { NavigationFeedbackProvider, useNavigationFeedback } from "@/components/ui/NavigationFeedback";
 import { AdminLoadingState } from "./AdminState";
 
-interface NavItem { href: string; key: keyof Dictionary["admin"]["shell"]["nav"]; icon: IconName; capability?: Capability }
+interface NavItem { href: string; key: keyof Dictionary["admin"]["shell"]["nav"]; icon: AdminIconName; capability?: Capability }
 const OPERATIONS: NavItem[] = [
-  { href: "/admin", key: "overview", icon: "dashboard" },
-  { href: "/admin/orders", key: "orders", icon: "bag", capability: "orders.view" },
-  { href: "/admin/order-issues", key: "issues", icon: "message", capability: "orders.view" },
-  { href: "/admin/products", key: "products", icon: "package", capability: "products.view" },
-  { href: "/admin/inventory", key: "inventory", icon: "store", capability: "products.view" },
-  { href: "/admin/customers", key: "customers", icon: "users", capability: "customers.view" },
-  { href: "/admin/more/analytics", key: "reports", icon: "chart", capability: "analytics.view" },
+  { href: "/admin", key: "overview", icon: "overview" },
+  { href: "/admin/orders", key: "orders", icon: "orders", capability: "orders.view" },
+  { href: "/admin/order-issues", key: "issues", icon: "orderIssues", capability: "orders.view" },
+  { href: "/admin/products", key: "products", icon: "products", capability: "products.view" },
+  { href: "/admin/inventory", key: "inventory", icon: "inventory", capability: "products.view" },
+  { href: "/admin/customers", key: "customers", icon: "customers", capability: "customers.view" },
+  { href: "/admin/more/analytics", key: "reports", icon: "reports", capability: "analytics.view" },
 ];
 const MANAGEMENT: NavItem[] = [
-  { href: "/admin/more/delivery-zones", key: "zones", icon: "mapPin", capability: "delivery.manage" },
-  { href: "/admin/more/catalogue-sync", key: "sync", icon: "sync", capability: "catalogue.sync" },
-  { href: "/admin/more/media", key: "media", icon: "image", capability: "products.view" },
-  { href: "/admin/more/staff", key: "team", icon: "shield", capability: "staff.manage" },
-  { href: "/admin/more/settings", key: "settings", icon: "settings", capability: "settings.socials" },
-  { href: "/admin/more/activity", key: "activity", icon: "clock", capability: "orders.view" },
-  { href: "/admin/more/website", key: "website", icon: "house", capability: "website.manage" },
+  { href: "/admin/more/delivery-zones", key: "zones", icon: "deliveryZones", capability: "delivery.manage" },
+  { href: "/admin/more/catalogue-sync", key: "sync", icon: "catalogueSync", capability: "catalogue.sync" },
+  { href: "/admin/more/media", key: "media", icon: "mediaLibrary", capability: "products.view" },
+  { href: "/admin/more/staff", key: "team", icon: "team", capability: "staff.manage" },
+  { href: "/admin/more/settings", key: "settings", icon: "storeSettings", capability: "settings.socials" },
+  { href: "/admin/more/activity", key: "activity", icon: "activityLog", capability: "orders.view" },
+  { href: "/admin/more/website", key: "website", icon: "website", capability: "website.manage" },
 ];
 const BARE_ROUTES = ["/admin/sign-in", "/admin/setup", "/admin/forgot-password", "/admin/set-password"];
+/** Sign-in, setup and password screens: no workspace shell around them. */
+export const isBareAdminRoute = (pathname: string) => BARE_ROUTES.some(route => pathname === route || pathname.startsWith(`${route}/`));
 export const AdminRoleContext = createContext<Role>("order_staff");
 export interface ShellStaff { name: string; role: Role }
 function initialsOf(name: string) { return name.trim().split(/\s+/).map(p => p[0]).slice(0, 2).join("").toUpperCase(); }
 function SignOutButton({ label, showLabel }: { label: string; showLabel: boolean }) {
   const { pending } = useFormStatus();
-  return <button className="admin-signout" type="submit" aria-label={label} data-sidebar-tip={showLabel ? undefined : label} disabled={pending} aria-busy={pending}>{pending ? <Spinner /> : <Icon name="logout" />}{showLabel && label}</button>;
+  return <button className="admin-signout" type="submit" aria-label={label} data-sidebar-tip={showLabel ? undefined : label} disabled={pending} aria-busy={pending}>{pending ? <Spinner /> : <AdminIcon name="signOut" />}{showLabel && label}</button>;
 }
 export function AdminShell({ children, staff, newOrders = 0, openIssues = 0, initialCollapsed = false }: { children: ReactNode; staff?: ShellStaff | null; newOrders?: number; openIssues?: number; initialCollapsed?: boolean }) {
   const pathname = usePathname();
-  if (BARE_ROUTES.some(route => pathname === route || pathname.startsWith(`${route}/`))) return <>{children}</>;
+  if (isBareAdminRoute(pathname)) return <>{children}</>;
   return <NavigationFeedbackProvider><WorkspaceShell staff={staff} newOrders={newOrders} openIssues={openIssues} initialCollapsed={initialCollapsed}>{children}</WorkspaceShell></NavigationFeedbackProvider>;
 }
 /** Next replaces the route subtree before its data finishes streaming. Retain
@@ -247,7 +249,7 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
   ].filter(section => section.items.length);
   const mobile: BranchLink[] = [
     ...operations.filter(item => !["/admin/order-issues", "/admin/inventory", "/admin/more/analytics"].includes(item.href)),
-    { href: "/admin/more", label: t.nav.more, icon: "menu" },
+    { href: "/admin/more", label: t.nav.more, icon: "more" },
   ];
   const toggleLabel = collapsed ? t.expand : t.collapse;
   const section = [...OPERATIONS, ...MANAGEMENT].find(item => isActive(pathname, item.href));
@@ -262,25 +264,25 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
     try { localStorage.setItem("jojo.admin.sidebar.collapsed", String(next)); } catch { /* Keep the in-memory preference. */ }
     document.cookie = `jojo_admin_sidebar_collapsed=${next}; Path=/admin; SameSite=Lax; Max-Age=31536000`;
   };
-  const overview = <Link href="/admin" className="admin-nav-overview" aria-current={pathname === "/admin" ? "page" : undefined} onClick={() => setMobileOpen(false)}><Icon name="dashboard"/><span>{t.nav.overview}</span></Link>;
+  const overview = <Link href="/admin" className="admin-nav-overview" aria-current={pathname === "/admin" ? "page" : undefined} onClick={() => setMobileOpen(false)}><AdminIcon name="overview"/><span>{t.nav.overview}</span></Link>;
   return <AdminToastProvider locale={locale}><div className="admin-workspace" data-sidebar-collapsed={rail} data-folding={collapsed && !rail} data-sidebar-ready={sidebarReady}>
     <a className="admin-skip" href="#admin-content">{t.skip}</a>
     <aside ref={sidebar} className="admin-sidebar" aria-label={t.sidebar} lang={localeTag[locale]}>
       <div className="admin-sidebar-top">
-        <button type="button" className="admin-sidebar-toggle" onClick={toggleSidebar} aria-expanded={!collapsed} aria-controls="admin-sidebar-navigation" aria-label={toggleLabel} data-sidebar-tip={toggleLabel}><Icon name={collapsed ? "panelExpand" : "panelCollapse"}/></button>
+        <button type="button" className="admin-sidebar-toggle" onClick={toggleSidebar} aria-expanded={!collapsed} aria-controls="admin-sidebar-navigation" aria-label={toggleLabel} data-sidebar-tip={toggleLabel}><AdminIcon name={collapsed ? "expand" : "collapse"}/></button>
         <Link href="/admin" className="admin-brand" aria-label={fill(t.brandLink, { brand: dictionary.footer.company })}><Image src="/showroom/jojo-usafi.webp" alt="" width={40} height={40}/><span><strong>{brand} <b>{brandEnd}</b></strong>{" "}<small>{t.staffWorkspace}</small></span></Link>
       </div>
       <nav id="admin-sidebar-navigation" aria-label={t.navigation} className="admin-sidebar-nav">
         <div className="admin-expanded-navigation">
           <Link href="/admin" className="admin-nav-overview" aria-current={pathname === "/admin" ? "page" : undefined}>
-            <Icon name="dashboard"/><span>{t.nav.overview}</span>
+            <AdminIcon name="overview"/><span>{t.nav.overview}</span>
           </Link>
           <BranchedMenu sections={sections} pathname={pathname} compact/>
         </div>
         <div className="admin-rail-navigation">
           <GlideIndicator active={pathname} selector='a[aria-current="page"]' />
           <Link href="/admin" className="admin-rail-link" aria-current={pathname === "/admin" ? "page" : undefined}
-            aria-label={t.nav.overview} data-sidebar-tip={t.nav.overview}><Icon name="dashboard"/></Link>
+            aria-label={t.nav.overview} data-sidebar-tip={t.nav.overview}><AdminIcon name="overview"/></Link>
           {sections.map(group => (
             <Fragment key={group.id}>
               <span className="admin-rail-divider" aria-hidden />
@@ -288,7 +290,7 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
                 <Link key={item.href} href={item.href} className="admin-rail-link"
                   aria-label={item.accessibleLabel ?? item.label}
                   data-sidebar-tip={item.label} aria-current={isActive(pathname,item.href) ? "page" : undefined}>
-                  <Icon name={item.icon}/>
+                  <AdminIcon name={item.icon}/>
                   {!!item.count && <b className="admin-rail-count">{item.count > 99 ? "99+" : item.count}</b>}
                 </Link>
               ))}
@@ -299,7 +301,7 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
       {staff && <div className="admin-staff">
         {rail && <button type="button" popoverTarget="admin-account-panel" className="admin-avatar"
           aria-label={fill(t.account, { name: staff.name, role: roleLabel })} data-sidebar-tip={account}>
-          {initialsOf(staff.name)}<Icon name="chevronRight"/>
+          {initialsOf(staff.name)}<AdminIcon name="chevronRight" size={16}/>
         </button>}
         <div id="admin-account-panel" popover={rail ? "auto" : undefined} className="admin-account">
           <Link href="/admin/more" className="admin-staff-profile" aria-label={account}>
@@ -312,14 +314,14 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
       <SidebarTooltip key={locale} sidebar={sidebar} rail={rail}/>
     </aside>
     <div className="admin-main-column">
-      <header className="admin-desktop-header"><nav aria-label={t.breadcrumb}><span>{t.workspace}</span><Icon name="chevronRight"/><strong aria-current="page">{title}</strong></nav><Link href="/" className="admin-store-link"><Icon name="store"/>{t.viewStore}</Link></header>
-      <header className="admin-mobile-header"><button className="admin-mobile-menu" type="button" aria-label={t.openNavigation} onClick={() => setMobileOpen(true)}><Icon name="menu"/></button><strong>{title}</strong>{staff && <Link href="/admin/more" className="admin-avatar" aria-label={fill(t.mobileAccount, { initials: initialsOf(staff.name), name: staff.name, role: roleLabel })}>{initialsOf(staff.name)}</Link>}</header>
+      <header className="admin-desktop-header"><nav aria-label={t.breadcrumb}><span>{t.workspace}</span><AdminIcon name="chevronRight" size={16}/><strong aria-current="page">{title}</strong></nav><Link href="/" className="admin-store-link"><AdminIcon name="viewStore" size={16}/>{t.viewStore}</Link></header>
+      <header className="admin-mobile-header"><button className="admin-mobile-menu" type="button" aria-label={t.openNavigation} onClick={() => setMobileOpen(true)}><AdminIcon name="menu" size={24}/></button><strong>{title}</strong>{staff && <Link href="/admin/more" className="admin-avatar" aria-label={fill(t.mobileAccount, { initials: initialsOf(staff.name), name: staff.name, role: roleLabel })}>{initialsOf(staff.name)}</Link>}</header>
       <main id="admin-content" className="admin-content" aria-busy={navigation?.pending || undefined}><div ref={route} className="admin-route-content"><AdminRoleContext.Provider value={role}>{children}</AdminRoleContext.Provider></div></main>
     </div>
     {navigation?.pending && <AdminLoadingState overlay label={t.openingPage}/>}
     <nav className="admin-bottom-nav" aria-label={t.mobileNavigation}>
       <GlideIndicator active={pathname} selector='a[aria-current="page"]' />
-      {mobile.map(item=><Link key={item.href} href={item.href} aria-label={item.accessibleLabel} aria-current={isActive(pathname,item.href)?"page":undefined}><span><Icon name={item.icon}/>{item.href==="/admin/orders" && newOrders>0 && <b>{newOrders}</b>}</span>{item.href === "/admin" ? t.nav.home : item.label}</Link>)}</nav>
+      {mobile.map(item=><Link key={item.href} href={item.href} aria-label={item.accessibleLabel} aria-current={isActive(pathname,item.href)?"page":undefined}><span><AdminIcon name={item.icon}/>{item.href==="/admin/orders" && newOrders>0 && <b>{newOrders}</b>}</span>{item.href === "/admin" ? t.nav.home : item.label}</Link>)}</nav>
     {/* Preserve hidden links until Next finishes navigating, so closing the menu
         doesn't clear the shared loading state before the destination is ready. */}
     <Sheet open={mobileOpen} keepMounted title={t.sheetTitle} onClose={() => setMobileOpen(false)}><nav className="admin-sheet-navigation" aria-label={t.allPages}>{overview}<BranchedMenu sections={sections} pathname={pathname} onNavigate={() => setMobileOpen(false)}/></nav></Sheet>
@@ -338,5 +340,5 @@ export function AdminRecovery({ children }: { children: ReactNode }) {
 }
 
 export function AdminPage({title,subtitle,back,action,children}: {title:string;subtitle?:string;back?:{href:string;label:string};action?:ReactNode;children:ReactNode}) {
-  return <Appear show className="admin-page">{back && <Link href={back.href} className="admin-back"><Icon name="arrowLeft"/>{back.label}</Link>}<div className="admin-page-header"><div><h1>{adminTitle(title)}</h1>{subtitle && <p>{subtitle}</p>}</div>{action}</div>{children}</Appear>;
+  return <Appear show className="admin-page">{back && <Link href={back.href} className="admin-back"><AdminIcon name="arrowLeft" size={16}/>{back.label}</Link>}<div className="admin-page-header"><div><h1>{adminTitle(title)}</h1>{subtitle && <p>{subtitle}</p>}</div>{action}</div>{children}</Appear>;
 }

@@ -1,12 +1,13 @@
 "use client";
 
+import { AnimatedList } from "@/components/ui/AnimatedList";
 import { Appear } from "../motion/Appear";
 import { useAdminToast } from "../motion/Toast";
 import { Flash, NoticeSlot, useFlash, useG2Copy } from "../settings/motion-parts";
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Card, Field, SaveState, SectionTitle, Sheet, Toggle, inputClass } from "@/components/admin/ui";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { can, type Role } from "@/lib/admin/permissions";
 import { discardWebsiteDraftAction, publishWebsiteAction, saveWebsiteDraftAction } from "@/lib/admin/website-actions";
 import { changedColumns, columnLabel, contentToDraft } from "@/lib/admin/website-draft";
@@ -242,7 +243,7 @@ export function WebsiteSettings({
       className="admin-link-button g2-preview"
       style={previewBlocked ? { opacity: 0.4, pointerEvents: "none" } : undefined}
     >
-      <Icon name="arrowUpRight" />{label}
+      <AdminIcon name="arrowUpRight" />{label}
     </a>
   );
 
@@ -267,7 +268,7 @@ export function WebsiteSettings({
           <div className="flex flex-wrap gap-2">
             {previewLink("en", t.previewEn)}
             {previewLink("sw", t.previewSw)}
-            <Button variant="accent" icon="check" disabled={!hasDraft || unsaved || pending} state={triggerState("publish")}
+            <Button variant="accent" icon="publish" disabled={!hasDraft || unsaved || pending} state={triggerState("publish")}
               onClick={() => { setOutcome(null); setConfirm("publish"); }}>{t.publishTrigger}</Button>
             <Button variant="secondary" disabled={!hasDraft || pending} state={triggerState("discard")}
               onClick={() => { setOutcome(null); setConfirm("discard"); }}>{t.discardTrigger}</Button>
@@ -407,7 +408,7 @@ export function WebsiteSettings({
       )}
 
       <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
-        <Icon name="sparkle" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+        <AdminIcon name="info" className="mt-0.5 shrink-0 text-slate-400" size={16} />
         {t.note}
       </p>
 
@@ -421,9 +422,9 @@ export function WebsiteSettings({
         <p className="text-sm font-medium text-slate-600">
           {t.publishBody}
         </p>
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm font-semibold text-slate-800">
+        <AnimatedList as="ul" className="mt-3 list-disc space-y-1 pl-5 text-sm font-semibold text-slate-800">
           {changes.length === 0 ? <li>{t.noVisible}</li> : changes.map((label) => <li key={label}>{label}</li>)}
-        </ul>
+        </AnimatedList>
         <div className="mt-5 flex flex-wrap justify-end gap-2">
           <Button variant="secondary" onClick={() => setConfirm(null)} disabled={pending}>{dict.admin.order.notYet}</Button>
           <Button variant="accent" onClick={runConfirmed} busy={pending} state={confirmState("publish")}>{t.publishNow}</Button>

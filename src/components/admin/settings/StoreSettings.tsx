@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type HTMLAttributes, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "@/components/ui/LoadingLink";
-import RubberSegment from "@/components/ui/RubberSegment";
-import { Icon } from "@/components/ui/Icon";
+import { Segment } from "@/components/admin/kit/Segment";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { PageHeader } from "@/components/admin/kit/PageHeader";
 import { Button } from "@/components/admin/ui";
 import { useAdminCopy } from "@/components/admin/AdminLocale";
@@ -16,6 +16,7 @@ import { parseReservationMinutes } from "@/lib/admin/reservation-input";
 import { saveBusinessAction, saveSocialLinks } from "@/lib/admin/owner-actions";
 import type { BusinessSettings, ReservationSettings } from "@/lib/admin/settings";
 import { LogoUploader } from "./LogoUploader";
+import { DeviceCounting } from "./DeviceCounting";
 import {
   businessArguments, changedFields, fieldForMessage, findProblems, leaveDestination, rebase, savePlan,
   shouldWarn, socialArguments, valuesFrom, type FieldKey, type Problem,
@@ -36,7 +37,7 @@ import styles from "./StoreSettings.module.css";
  */
 
 const TOTAL_NEEDED = 6; // launchGaps() can report six things.
-const SECTION = { contact: "settings-contact", holding: "settings-holding", social: "settings-social" } as const;
+const SECTION = { contact: "settings-contact", holding: "settings-holding", social: "settings-social", device: "settings-device" } as const;
 const LOGO_ID = "settings-logo";
 const fieldId = (key: FieldKey) => `settings-${key}`;
 /** launchGaps() keeps English records; each points at what fills it. */
@@ -232,6 +233,8 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
     { id: SECTION.contact, label: t.contactTitle, tab: t.tabContact, needed: gaps.filter(gap => CONTACT_GAPS.includes(gap)).length as number | null },
     { id: SECTION.holding, label: t.holdNav, tab: t.tabHolding, needed: gaps.includes("How long an unconfirmed order holds stock") ? 1 : 0 as number | null },
     ...(editable.socials ? [{ id: SECTION.social, label: t.socialNav, tab: t.tabSocial, needed: null as number | null }] : []),
+    // Every role: it is this browser's own choice, saved at once and outside the Save bar.
+    { id: SECTION.device, label: t.deviceNav, tab: t.tabDevice, needed: null as number | null },
   ];
   const sectionKey = sections.map(section => section.id).join("|");
   const [active, setActive] = useState<string>(SECTION.contact);
@@ -312,7 +315,7 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
       <i style={{ "--done": `${(doneCount / TOTAL_NEEDED) * 100}%` } as CSSProperties} />
     </span>
     {firstGap && <a className={styles.next} href={`#${GAP_TARGET[firstGap]}`} onClick={jumpLink(GAP_TARGET[firstGap], true)}>
-      {fill(t.progressNext, { item: gapLabels[firstGap] ?? firstGap })}<Icon name="arrowRight" />
+      {fill(t.progressNext, { item: gapLabels[firstGap] ?? firstGap })}<AdminIcon name="arrowRight" size={16} />
     </a>}
   </div>;
 
@@ -321,7 +324,7 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
       <div className={styles.layout}>
         <div className={styles.head}>
           <PageHeader
-            breadcrumb={<Link href="/admin/more"><Icon name="arrowLeft" className="mr-2 h-4 w-4" />{dict.admin.common.more}</Link>}
+            breadcrumb={<Link href="/admin/more"><AdminIcon name="arrowLeft" size={16} className="mr-2" />{dict.admin.common.more}</Link>}
             title={t.title}
             description={t.subtitle}
             actions={progress}
@@ -334,17 +337,15 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
             onClick={jumpLink(section.id, false)}>
             <span>{section.label}</span>
             {section.needed ? <span className={styles.needed}>{fill(section.needed === 1 ? t.neededOne : t.neededCount, { count: section.needed })}</span>
-              : section.needed === 0 ? <span className={styles.done} role="img" aria-label={t.sectionDone}><Icon name="check" /></span> : null}
+              : section.needed === 0 ? <span className={styles.done} role="img" aria-label={t.sectionDone}><AdminIcon name="check" size={16} /></span> : null}
           </a>)}
         </nav>
 
         <div className={styles.form} data-admin-width="form" aria-busy={saving || undefined}>
           <div className={styles.segment}>
-            <RubberSegment size="lg" equalSlots aria-label={t.sectionsLabel} value={active}
+            <Segment label={t.sectionsLabel} value={active}
               items={sections.map(section => ({ value: section.id, label: section.tab }))}
-              onChange={jump} onReselect={jump}
-              trackColor="var(--admin-surface)" thumbColor="var(--admin-selected)"
-              textColor="var(--admin-secondary)" activeTextColor="var(--admin-ink)" />
+              onChange={jump} onReselect={jump} />
           </div>
 
           {lockedContact && <p className={styles.readOnly}>{t.ownerOnly}</p>}
@@ -373,7 +374,7 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
                 {textField("expiry", { input: { inputMode: "numeric", autoComplete: "off" }, unit: t.minutesUnit, disabled: lockedContact,
                   hint: expiry.ok && expiry.value === null ? t.releaseOff : t.releaseHint })}
               </div>
-              <p className={styles.note}><Icon name="clock" />
+              <p className={styles.note}><AdminIcon name="pending" />
                 <span>{expiryShown === null ? t.nothingExpires : fill(t.releasesAfter, { minutes: expiryShown })}</span></p>
             </div>
           </section>
@@ -400,6 +401,8 @@ export function StoreSettings({ updatedAt, business, reservation, gaps, role }: 
               </div>
             </div>
           </section>}
+
+          <DeviceCounting id={SECTION.device} />
 
           {(dirty || saving) && <div className={styles.saveBar} role="region" aria-label={t.saveBar} data-failed={failure ? "" : undefined}>
             <span className={styles.dot} aria-hidden="true" />

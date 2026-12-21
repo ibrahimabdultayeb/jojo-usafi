@@ -2,6 +2,7 @@ import { after } from "next/server";
 import { z } from "zod";
 import { getServiceRoleSupabase } from "@/lib/supabase/admin";
 import { searchLabel } from "@/lib/analytics/search";
+import { isAutomatedAgent } from "@/lib/analytics/automation";
 
 const path = z.enum(["/", "/shop", "/contact", "/track-order", "/checkout", "/cart", "/product"]);
 const sku = z.string().regex(/^[A-Z0-9][A-Z0-9._-]{1,47}$/);
@@ -50,7 +51,9 @@ export async function POST(request: Request) {
   // sends its actual authority (including the port) in Host and Origin.
   const url = new URL(request.url);
   const origin = url.protocol + "//" + (h.get("host") ?? url.host);
-  if (h.get("dnt") === "1" || h.get("sec-gpc") === "1" || h.get("save-data") === "on" ||
+  // The User-Agent only decides here. It is never stored or forwarded.
+  if (isAutomatedAgent(h.get("user-agent")) ||
+    h.get("dnt") === "1" || h.get("sec-gpc") === "1" || h.get("save-data") === "on" ||
     (h.has("sec-fetch-site") && h.get("sec-fetch-site") !== "same-origin") ||
     (h.has("origin") && h.get("origin") !== origin) ||
     h.get("content-type")?.split(";")[0].trim() !== "application/json" ||

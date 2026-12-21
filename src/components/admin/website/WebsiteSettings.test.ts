@@ -19,10 +19,11 @@ function toggles(overrides: Partial<WebsiteContent> = {}) {
     "../AdminState": { AdminNotice: Container },
     // Motion pieces render their children (or nothing) here; motion is covered by the G2 strips.
     "../motion/Appear": { Appear: Container },
+    "@/components/ui/AnimatedList": { AnimatedList: Container },
     "../motion/Toast": { useAdminToast: () => ({ toast: () => () => {}, copy: {} }) },
     "../settings/motion-parts": { NoticeSlot: () => null, Flash: Container,
       useFlash: () => [new Set(), () => {}], useG2Copy: () => ({ draftSaved: "Draft Saved" }) },
-    "@/components/ui/Icon": { Icon: () => null },
+    "@/components/admin/kit/AdminIcon": { AdminIcon: () => null },
     "@/lib/admin/permissions": { can: () => true },
     "@/lib/admin/website-actions": {
       saveWebsiteDraftAction: () => { throw new Error("No writes permitted in render test"); },

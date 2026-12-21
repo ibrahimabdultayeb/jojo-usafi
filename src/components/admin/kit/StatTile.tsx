@@ -6,6 +6,7 @@
 // Changed for the admin: edge only (no fill, grain or ambient loop), listeners on
 // the card itself (no window-wide tracking or proximity), one write per frame in viewport
 // coordinates, and nothing on touch or with reduced motion.
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { memo, useCallback, useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { Counter } from "./Counter";
 import { changeTone, createSpotlight, type StatChange } from "./stat";
@@ -21,7 +22,7 @@ export interface StatTileProps {
   /** `null` shows "—" (no data). */
   value: number | null;
   format?: (value: number) => string;
-  /** Visible unit before the figure, e.g. "TSh"; also spoken before it. */
+  /** Visible unit before the figure, e.g. "TZS"; also spoken before it. */
   prefix?: string;
   /** Spoken after the figure, e.g. "per cent". */
   srSuffix?: string;
@@ -38,11 +39,7 @@ export interface StatTileProps {
   className?: string;
 }
 
-const ARROWS = {
-  up: "M6 9.5V2.5M2.75 5.75 6 2.5l3.25 3.25",
-  down: "M6 2.5v7M2.75 6.25 6 9.5l3.25-3.25",
-  flat: "M2.5 6h7",
-};
+const ARROWS = { up: "arrowUp", down: "arrowDown", flat: "unchanged" } as const;
 
 export const StatTile = memo(function StatTile({ label, hint, hintLabel, value, format, prefix, srSuffix, emptyLabel, change, sparkline,
   footnote, loading = false, loadingLabel, className = "" }: StatTileProps) {
@@ -102,9 +99,7 @@ export const StatTile = memo(function StatTile({ label, hint, hintLabel, value, 
 
 export function ChangeBadge({ change }: { change: StatChange }) {
   return <span className="kit-change" data-tone={changeTone(change)} data-direction={change.direction}>
-    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={ARROWS[change.direction]}/>
-    </svg>
+    <AdminIcon name={ARROWS[change.direction]} size={16} />
     <span aria-hidden={change.srLabel ? true : undefined}>{change.label}</span>
     {change.srLabel && <span className="kit-sr">{change.srLabel}</span>}
   </span>;
@@ -125,9 +120,7 @@ function Hint({ label, children }: { label: string; children: ReactNode }) {
     onKeyDown={event => { if (event.key === "Escape" && open) { event.stopPropagation(); setOpen(false); } }}>
     <button type="button" className="kit-hint__button" aria-label={label} aria-expanded={open} aria-controls={id} aria-describedby={open ? id : undefined}
       onClick={() => setOpen(value => !value)}>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-        <circle cx="8" cy="8" r="6.25"/><path d="M8 7.25v3.5M8 5.1v.01"/>
-      </svg>
+      <AdminIcon name="info" size={16} />
     </button>
     <span id={id} role="note" className="kit-hint__bubble" hidden={!open}>{children}</span>
   </span>;

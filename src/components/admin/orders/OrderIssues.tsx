@@ -17,7 +17,7 @@ export async function OrderIssues({ orderId }: { orderId?: string }) {
   if (!data.length && orderId) return null;
   const rows = data.map(issue => <Card key={issue.id} className="p-4">
       <div className="flex flex-wrap items-center gap-3">
-        {!orderId && <Link className="font-semibold underline" href={"/admin/orders/" + issue.order_id}>
+        {!orderId && <Link className="inline-flex min-h-11 items-center font-semibold underline" href={"/admin/orders/" + issue.order_id}>
           {issue.orders?.order_number ?? dict.admin.common.viewOrder}
         </Link>}
         <strong>{labels[issue.kind]}</strong>

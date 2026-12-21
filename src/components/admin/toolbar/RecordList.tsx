@@ -41,13 +41,15 @@ export function RecordList({ mode, entries, empty }: { empty?: ReactNode; mode: 
       return (list.sort === "oldest" ? 1 : -1) * (Date.parse(a.at) - Date.parse(b.at));
     });
   const result = paginate(visible, list.page);
-  const rows = result.rows.map(entry => entry.row);
   return <>
-    <AdminToolbar list={list} label={t[mode]}/>
+    <AdminToolbar segmentedSort list={list} label={t[mode]}/>
     {!entries.length ? empty : issues
       ? <p className="admin-result-count" role="status">{visible.length ? visible.length + " / " + entries.length : t.empty}</p>
       : <p className="admin-result-count" role="status">{visible.length ? <><CountTo value={visible.length} format={String}/>{" / " + entries.length}</> : <span className="admin-list-fade">{t.empty}</span>}</p>}
-    {rows.length > 0 && (issues ? <section aria-label={t.kind} className="mb-5 grid min-w-0 grid-cols-1 gap-3">{rows}</section> :
+    {result.rows.length > 0 && (issues ? <section aria-label={t.kind} className="mb-5">
+      <AnimatedList as="ul" items={result.rows} getKey={entry => entry.id} setKey={result.page} exit reorder
+        className="grid min-w-0 grid-cols-1 gap-3">{entry => entry.row}</AnimatedList>
+    </section> :
       <Card><AnimatedList as="ul" className={customer ? "" : "admin-timeline"} items={result.rows} getKey={entry => entry.id}
         setKey={result.page} exit reorder rowClassName={customer ? undefined : () => "min-w-0 [overflow-wrap:anywhere]"}>
         {entry => entry.row}

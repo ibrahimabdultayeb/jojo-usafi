@@ -7,7 +7,7 @@
  * their values. Nothing here applies to a page until it opts in.
  */
 .admin-kit {
-  /* Surfaces: page #0b0c0e, cards #121417, raised #181b1f, 1 px hairlines at 9 % white. */
+  /* Surfaces follow the admin theme (B · Navy rail: light page, white cards, 1 px hairlines). */
   --kit-page: var(--admin-page);
   --kit-surface: var(--admin-surface);
   --kit-raised: var(--admin-raised);
@@ -23,10 +23,14 @@
   --kit-muted: var(--admin-muted);
   --kit-accent: var(--admin-blue);
   --kit-action: var(--admin-action);
-  --kit-switch-off: #2a2d31;
-  --kit-switch-edge: var(--admin-muted);
+  --kit-switch-off: var(--admin-track);
+  --kit-switch-edge: var(--admin-edge);
+  --kit-thumb: var(--admin-thumb);
+  --kit-shade: var(--admin-veil);
+  --kit-shadow-pop: var(--admin-shadow-pop);
+  --kit-glow: var(--admin-glow);
 
-  /* Tones (text on tinted ground; all pairs are WCAG AA or better on the dark surfaces). */
+  /* Status text and tints follow the active admin palette. */
   --kit-neutral-fg: var(--admin-secondary);
   --kit-neutral-bg: var(--admin-raised);
   --kit-info-fg: var(--admin-blue);
@@ -59,7 +63,7 @@
 @media (max-width: 819.98px) { .admin-kit { --kit-target: 48px; } }
 
 /* ------------------------------------------------------------- utilities */
-.kit-card { background: var(--kit-surface); border: 1px solid var(--kit-line); border-radius: var(--kit-radius); padding: var(--kit-pad); min-width: 0; }
+.kit-card { background: var(--kit-surface); border: 1px solid var(--kit-line); border-radius: var(--kit-radius); padding: var(--kit-pad); min-width: 0; box-shadow: var(--admin-depth, none); }
 .kit-card--raised { background: var(--kit-raised); }
 .kit-grid { display: grid; gap: var(--kit-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 .kit-figure { font-family: var(--font-display), sans-serif; font-size: var(--kit-figure); font-weight: 650; line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--kit-ink); }
@@ -71,7 +75,7 @@
 /* Tabular numerals make every digit the same width, so nothing is measured:
    each digit is a 0–9 strip that slides with one transform transition. */
 .kit-counter { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.kit-counter__row { display: inline-flex; }
+.kit-counter__row { display: inline-flex; align-items: baseline; }
 .kit-counter__digit { position: relative; display: inline-block; overflow: hidden; }
 .kit-counter__sizer { visibility: hidden; }
 /* The strip is ten digit-windows tall; moving it by 10 % of its own height moves one numeral. */
@@ -86,7 +90,7 @@
 /* 176 px minimum fits the five Overview tiles in one row at 1440 beside the expanded sidebar. */
 .kit-stat-row { display: grid; column-gap: var(--kit-gap); row-gap: var(--kit-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 176px), 1fr)); }
 .kit-stat { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 10px; min-width: 0;
-  background: var(--kit-surface); border: 1px solid var(--kit-line); border-radius: var(--kit-radius); padding: var(--kit-pad); }
+  background: var(--kit-surface); border: 1px solid var(--kit-line); border-radius: var(--kit-radius); padding: var(--kit-pad); box-shadow: var(--admin-depth, none); }
 /* Same four slots in every tile; subgrid lines them up across a row, so a long
    label grows the whole row evenly and no tile has an empty middle. */
 @supports (grid-template-rows: subgrid) {
@@ -100,7 +104,7 @@
 .kit-stat__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 0; }
 .kit-stat__label { font-size: var(--kit-label); font-weight: 600; line-height: 1.4; color: var(--kit-secondary); overflow-wrap: anywhere; }
 .kit-stat__value { display: flex; align-items: baseline; gap: 4px; min-width: 0; flex-wrap: wrap; }
-.kit-stat__unit { font-size: 14px; font-weight: 700; color: var(--kit-muted); letter-spacing: .02em; }
+.kit-stat__unit { line-height: 1.1; font-size: 14px; font-weight: 700; color: var(--kit-muted); letter-spacing: .02em; }
 .kit-stat__empty { color: var(--kit-muted); }
 .kit-stat__meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 28px; min-width: 0; }
 .kit-stat__meta:empty { min-height: 0; }
@@ -116,7 +120,8 @@
 /* Change badge: direction is shown by the arrow and the words, never colour alone. */
 .kit-change { display: inline-flex; align-items: center; gap: 4px; min-height: 26px; padding: 2px 8px; border-radius: var(--kit-radius-sm);
   font-size: 13px; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.kit-change svg { width: 12px; height: 12px; flex: none; }
+.kit-change, .kit-chip, .kit-switch { vertical-align: middle; }
+.kit-change svg, .kit-chip .kit-mark { display: block; flex: none; }
 .kit-change[data-tone="good"] { color: var(--kit-success-fg); background: var(--kit-success-bg); }
 .kit-change[data-tone="bad"] { color: var(--kit-danger-fg); background: var(--kit-danger-bg); }
 .kit-change[data-tone="flat"] { color: var(--kit-neutral-fg); background: var(--kit-neutral-bg); }
@@ -132,16 +137,16 @@
 .kit-hint__button svg { width: 16px; height: 16px; }
 .kit-hint__bubble { position: absolute; z-index: 5; top: calc(var(--kit-pad) + var(--kit-target) - 8px); right: 12px; width: max-content; max-width: min(260px, 100% - 24px); overflow-wrap: anywhere;
   padding: 8px 10px; border-radius: var(--kit-radius-sm); background: var(--kit-raised); border: 1px solid var(--kit-edge);
-  box-shadow: 0 12px 28px rgb(0 0 0 / 40%); font-size: 13px; line-height: 1.5; color: var(--kit-secondary);
+  box-shadow: var(--kit-shadow-pop); font-size: 13px; line-height: 1.5; color: var(--kit-secondary);
   transition: opacity var(--kit-base) var(--kit-ease-out), translate var(--kit-base) var(--kit-ease-out); }
 .kit-hint__bubble[hidden] { display: block; opacity: 0; translate: 0 -4px; pointer-events: none; visibility: hidden; }
 
 /* Spotlight edge light (adapted from React Bits Spotlight Card): a 1 px ring lit
    near the pointer. Mouse and pen only; off on touch and with reduced motion. */
 .kit-spot__edge { position: absolute; inset: -1px; z-index: 1; pointer-events: none; border-radius: inherit; padding: 1px; opacity: 0;
-  background: radial-gradient(160px circle at var(--kit-point, 50% 0%), rgb(139 188 255 / 55%), transparent 70%) fixed;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  background: radial-gradient(160px circle at var(--kit-point, 50% 0%), var(--kit-glow, var(--admin-glow)), transparent 70%) fixed;
+  -webkit-mask: linear-gradient(currentColor 0 0) content-box, linear-gradient(currentColor 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(currentColor 0 0) content-box exclude, linear-gradient(currentColor 0 0);
   transition: opacity var(--kit-slow) var(--kit-ease-out); }
 .kit-spot[data-lit] > .kit-spot__edge { opacity: 1; }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .kit-spot__edge { display: none; } }
@@ -176,10 +181,10 @@
 @keyframes kit-spin { to { transform: rotate(1turn); } }
 @keyframes kit-settle { 0% { scale: 1; } 25% { scale: .88; } 60% { scale: 1.075; } 100% { scale: 1; } }
 
-.kit-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 28px; padding: 3px 10px 3px 8px; border-radius: var(--kit-radius-sm);
+.kit-chip { display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; gap: 6px; max-width: 100%; min-height: 28px; padding: 3px 9px; border-radius: var(--kit-radius-sm);
   font-size: 13px; font-weight: 650; line-height: 1.35; white-space: normal; overflow-wrap: anywhere;
   color: var(--kit-neutral-fg); background: var(--kit-neutral-bg); box-shadow: inset 0 0 0 1px var(--kit-line); }
-.kit-chip .kit-mark { width: 14px; height: 14px; }
+.kit-chip .kit-mark { width: 16px; height: 16px; }
 .kit-chip[data-tone="info"] { color: var(--kit-info-fg); background: var(--kit-info-bg); }
 .kit-chip[data-tone="warning"] { color: var(--kit-warning-fg); background: var(--kit-warning-bg); }
 .kit-chip[data-tone="danger"] { color: var(--kit-danger-fg); background: var(--kit-danger-bg); }
@@ -192,13 +197,13 @@
   touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; cursor: pointer; }
 .admin-kit .kit-switch__hit:focus-visible { outline: 2px solid var(--kit-accent); outline-offset: 2px; }
 .kit-switch__track { position: relative; display: block; width: 46px; height: 28px; border-radius: 999px;
-  background: var(--kit-switch-off); box-shadow: inset 0 1px 3px rgb(0 0 0 / 35%);
+  background: var(--kit-switch-off); box-shadow: inset 0 1px 3px var(--kit-shade);
   transition: background-color var(--kit-base) ease; }
 .kit-switch__hit[aria-checked="false"] .kit-switch__track { outline: 1px solid var(--kit-switch-edge); outline-offset: -1px; }
 .kit-switch__hit[aria-checked="true"] .kit-switch__track { background: var(--kit-action); }
-.kit-switch__thumb { position: absolute; top: 3px; left: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px;
-  background: var(--kit-ink); box-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 3px 6px -2px rgb(0 0 0 / 40%); }
-.kit-switch__spin { width: 12px; height: 12px; border-radius: 999px; border: 2px solid rgb(11 12 14 / 25%); border-top-color: #0b0c0e; }
+.kit-switch__thumb { position: absolute; inset-block: 0; margin-block: auto; left: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px;
+  background: var(--kit-thumb); box-shadow: 0 1px 2px var(--kit-shade), 0 3px 6px -2px var(--kit-shade); }
+.kit-switch__spin { width: 12px; height: 12px; border-radius: 999px; border: 2px solid var(--kit-line); border-top-color: var(--kit-ink); }
 @media (prefers-reduced-motion: no-preference) { .kit-switch__spin { animation: kit-rotate .8s linear infinite; } }
 @keyframes kit-rotate { to { transform: rotate(1turn); } }
 .kit-switch__hit:disabled, .kit-switch__hit[aria-disabled="true"] { cursor: not-allowed; }

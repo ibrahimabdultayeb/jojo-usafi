@@ -7,3 +7,5 @@ export { Counter, type CounterProps } from "./Counter";
 export { StatTile, ChangeBadge, type StatTileProps, type StatChange } from "./StatTile";
 export { StatusMark, StatusChip, type StatusGlyph, type StatusTone } from "./StatusMark";
 export { SquishSwitch, type SquishSwitchProps } from "./SquishSwitch";
+export { Segment, type SegmentProps } from "./Segment";
+export { AdminIcon, type AdminIconName, type AdminIconProps } from "./AdminIcon";

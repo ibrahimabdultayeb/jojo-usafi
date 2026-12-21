@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { JellyRadio } from "../JellyRadio";
 import { PageHeader } from "../PageHeader";
 import { ScrubField } from "../ScrubField";
@@ -57,9 +57,9 @@ export function FormsShowcase({ locale = "en", copy = samples[locale] }: {
   return (
     <section className={styles.showcase} lang={locale}>
       <PageHeader headingLevel={2} title={copy.title} description={copy.description}
-        breadcrumb={<>{copy.kit}<Icon name="chevronRight" width={14} height={14} />{copy.forms}</>}
+        breadcrumb={<>{copy.kit}<AdminIcon name="chevronRight" size={16} />{copy.forms}</>}
         actions={<button type="button" className="admin-link-button admin-link-secondary" onClick={restore}>
-          <Icon name="sync" />{copy.reset}
+          <AdminIcon name="reset" />{copy.reset}
         </button>}
         toolbar={<>
           <SpringCheck label={copy.errors} checked={errors} onChange={setErrors} />

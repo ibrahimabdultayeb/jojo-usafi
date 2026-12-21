@@ -1,11 +1,15 @@
 "use client";
 
+import { AnimatedList } from "@/components/ui/AnimatedList";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import type { Breakdown, ColumnSummary } from "@/lib/sheets/breakdown";
 import styles from "./breakdown.module.css";
 
+const numericColumn = (header: string) => /^(PRICE TZS|OFFER PRICE TZS|SYSTEM AVAILABLE STOCK)$/.test(header);
+
 function cell(value: string, header: string, sw: boolean) {
   if (value === "") return <em>{sw ? "Tupu" : "Blank"}</em>;
-  if (/^(PRICE TZS|OFFER PRICE TZS|SYSTEM AVAILABLE STOCK)$/.test(header) && /^\d+$/.test(value)) {
+  if (numericColumn(header) && /^\d+$/.test(value)) {
     return Number(value).toLocaleString("en-TZ");
   }
   return value;
@@ -22,16 +26,16 @@ function Column({ column, sw }: { column: ColumnSummary; sw: boolean }) {
     <details className={styles.column}>
       <summary>{label}</summary>
       {count > examples.length && <p>{sw ? "Mifano 20 ya kwanza" : "First 20 examples"}</p>}
-      <ul>
+      <AnimatedList as="ul" className={styles.examples} fade="self" label={header}>
         {examples.map(example => (
-          <li key={example.sku}>
+          <li key={example.sku} data-numeric={numericColumn(header) || undefined}>
             <strong>{example.sku}</strong>
             <span><span className="sr-only">{sw ? "Awali" : "Before"} </span>{cell(example.before, header, sw)}</span>
-            <span aria-hidden>→</span>
+            <span><AdminIcon name="arrowRight" size={16} /></span>
             <span><span className="sr-only">{sw ? "Sasa" : "After"} </span>{cell(example.after, header, sw)}</span>
           </li>
         ))}
-      </ul>
+      </AnimatedList>
     </details>
   );
 }
@@ -42,11 +46,15 @@ function Group({ title, columns, sw }: { title: string; columns: ColumnSummary[]
   return (
     <section>
       <h4>{title}</h4>
-      {shown.map(c => <Column key={c.header} column={c} sw={sw}/>)}
+      <AnimatedList as="ul" label={title}>
+        {shown.map(c => <li key={c.header}><Column column={c} sw={sw}/></li>)}
+      </AnimatedList>
       {!!rest.length && (
         <details className={styles.more}>
           <summary>{sw ? "Safu wima nyingine zenye sifuri" : "Other columns with zero rows"} ({rest.length})</summary>
-          {rest.map(c => <Column key={c.header} column={c} sw={sw}/>)}
+          <AnimatedList as="ul">
+            {rest.map(c => <li key={c.header}><Column column={c} sw={sw}/></li>)}
+          </AnimatedList>
         </details>
       )}
     </section>

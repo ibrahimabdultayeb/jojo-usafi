@@ -40,7 +40,7 @@ export function IssueList({ entries, empty }: { entries: Entry[]; empty: ReactNo
   }, [entries, result.rows]);
 
   return <>
-    <AdminToolbar list={list} label={t.issue}/>
+    <AdminToolbar segmentedSort list={list} label={t.issue}/>
     {!entries.length && empty}
     <p ref={count} tabIndex={-1} className={entries.length ? "admin-result-count" : "sr-only"} role="status">
       {visible.length || !entries.length
@@ -48,7 +48,7 @@ export function IssueList({ entries, empty }: { entries: Entry[]; empty: ReactNo
     </p>
     <section aria-label={t.kind} className={result.rows.length ? "mb-5" : ""}
       onFocusCapture={event => { focused.current = event.target.closest<HTMLElement>("[data-issue]")?.dataset.issue ?? null; }}>
-      <AnimatedList items={result.rows} getKey={row => row.id} exit reorder
+      <AnimatedList items={result.rows} getKey={row => row.id} setKey={result.page} exit reorder
         className="order-issue-list grid min-w-0 grid-cols-1 gap-3">
         {row => <div data-issue={row.id}>{row.row}</div>}
       </AnimatedList>

@@ -1,14 +1,14 @@
 "use client";
 
 // Adapted from React Bits Branched Menu (MIT + Commons Clause).
-// See THIRD_PARTY_NOTICES.md. Uses real Next links and the existing icon set.
+// See THIRD_PARTY_NOTICES.md. Uses real Next links and the shared admin icons.
 import { ADMIN_DURATION_MS, ADMIN_EASE } from "./motion/tokens";
 import { Collapse } from "./motion/Collapse";
 import Link from "@/components/ui/LoadingLink";
 import { useId, useLayoutEffect, useRef, useState } from "react";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { AdminIcon, type AdminIconName } from "./kit/AdminIcon";
 
-export interface BranchLink { href: string; label: string; icon: IconName; count?: number; accessibleLabel?: string }
+export interface BranchLink { href: string; label: string; icon: AdminIconName; count?: number; accessibleLabel?: string }
 export interface BranchSection { id: string; label: string; items: BranchLink[] }
 export function adminPathActive(path: string, href: string) {
   return href === "/admin" ? path === href : path === href || path.startsWith(`${href}/`);
@@ -18,7 +18,7 @@ export function BranchedMenu({ sections, pathname, onNavigate, compact = false }
   sections: BranchSection[]; compact?: boolean; pathname: string; onNavigate?: () => void;
 }) {
   // The Sheet retains the original tree geometry.
-  const [ROW, GAP, PAD, TRUNK, RADIUS, INDENT] = compact ? [38, 2, 4, 8, 7, 26] : [44, 8, 6, 12, 9, 34];
+  const [ROW, GAP, PAD, TRUNK, RADIUS, INDENT] = compact ? [44, 1, 2, 8, 7, 26] : [44, 8, 6, 12, 9, 34];
   const rowY = (index: number) => PAD + index * (ROW + GAP) + ROW / 2;
   const branch = (index: number) => `M ${TRUNK} ${rowY(index) - RADIUS} A ${RADIUS} ${RADIUS} 0 0 0 ${TRUNK + RADIUS} ${rowY(index)} H ${INDENT - 5}`;
   const reach = (index: number) => `M ${TRUNK} 0 V ${rowY(index) - RADIUS} A ${RADIUS} ${RADIUS} 0 0 0 ${TRUNK + RADIUS} ${rowY(index)} H ${INDENT - 5}`;
@@ -64,7 +64,7 @@ export function BranchedMenu({ sections, pathname, onNavigate, compact = false }
         <button ref={element => { heads.current[index] = element; }} type="button" className="admin-branch-head"
           aria-expanded={open} aria-controls={bodyId}
           onClick={() => setFolded(current => open ? [...current, section.id] : current.filter(key => key !== section.id))}>
-          <span>{section.label}</span><Icon name="chevronDown" />
+          <span>{section.label}</span><AdminIcon name="chevronDown" size={16} />
         </button>
         <div id={bodyId}>
           <Collapse open={open}>
@@ -82,7 +82,7 @@ export function BranchedMenu({ sections, pathname, onNavigate, compact = false }
               {section.items.map(item => <Link key={item.href} href={item.href} aria-label={item.accessibleLabel} style={{ height: ROW, marginLeft: INDENT }} className="admin-branch-item"
                 aria-current={adminPathActive(pathname, item.href) ? "page" : undefined} tabIndex={open ? 0 : -1}
                 onMouseEnter={() => setHovered(item.href)} onFocus={() => setHovered(item.href)} onBlur={() => setHovered(null)} onClick={onNavigate}>
-                <Icon name={item.icon} /><span>{item.label}</span>
+                <AdminIcon name={item.icon} /><span>{item.label}</span>
                 {!!item.count && <b className="admin-nav-count">{item.count}</b>}
               </Link>)}
             </div>

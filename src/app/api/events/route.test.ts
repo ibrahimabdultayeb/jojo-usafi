@@ -54,6 +54,25 @@ describe("event intake",()=>{
     expect(pending).toHaveLength(0);
   });
 
+  it("drops obvious headless browsers and crawlers but keeps real phones, never forwarding the agent",async()=>{
+    const automated = [
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36",
+      "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Mobile Safari/537.36 Chrome-Lighthouse",
+      "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+    ];
+    for (const agent of automated) await post(sample,{"user-agent":agent});
+    expect(pending).toHaveLength(0);
+    const phones = [
+      "Mozilla/5.0 (Linux; Android 13; SM-A145F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+      "Mozilla/5.0 (Linux; Android 10; CUBOT_X30) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
+    ];
+    for (const agent of phones) await post(sample,{"user-agent":agent});
+    expect(pending).toHaveLength(2);
+    await pending[0]();
+    expect(JSON.stringify(rpc.mock.calls)).not.toMatch(/Mozilla|Android|SM-A145F/);
+  });
+
   it("uses the byte limit even without a trustworthy length and accepts 20 events",async()=>{
     await post({...sample,events:[{...event,search_query:"é".repeat(2100)}]},{"content-length":"12"});
     expect(pending).toHaveLength(0);

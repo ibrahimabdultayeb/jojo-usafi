@@ -117,6 +117,8 @@ export interface TimelineEntry {
   at: string;
   by: string;
   done: boolean;
+  /** The stage this event moved the order into, when it moved it (ADMIN-UI W3 order timeline). */
+  stage?: OrderStage;
 }
 
 /** One order, in the shape every admin screen reads. Built in `orders.ts`. */

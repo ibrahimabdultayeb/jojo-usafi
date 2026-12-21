@@ -60,21 +60,20 @@
   font-weight: 600;
   font-size: 13px;
 }
-.presets, .compactRange select, .custom, .compactRange button {
+.custom, .editRange {
   border: 1px solid var(--admin-edge);
   background: var(--admin-surface);
   border-radius: 12px;
   padding: 4px;
 }
-.presets { display: flex; gap: 2px; }
-.controls button, .controls select, .custom input {
+.custom button, .editRange, .controls .compare, .custom input {
   min-height: 44px;
   padding: 0 12px;
   border-radius: 8px;
 }
-.presets button, .compare { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-.presets button:hover, .compactRange button:hover, .custom button:hover { background: var(--admin-hover); }
-.presets button[aria-pressed=true], .custom button[type=submit] {
+.compare { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.editRange:hover, .custom button:hover { background: var(--admin-hover); }
+.custom button[type=submit] {
   background: var(--admin-action);
   color: white;
 }
@@ -83,7 +82,7 @@
 .compare span::after { content: ""; display: block; background: white; width: 14px; height: 14px; border-radius: 50%; }
 .compare[aria-checked=true] span { background: var(--admin-action); }
 .compare[aria-checked=true] span::after { transform: translateX(12px); }
-.compactRange { display: none; }
+.editRange { display: none; }
 .custom { padding: 12px; align-items: flex-end; max-width: 100%; margin-top: 8px; }
 .custom label { display: grid; gap: 4px; min-width: 0; }
 .custom input { width: 100%; background: var(--admin-raised); border: 1px solid var(--admin-edge); }
@@ -254,9 +253,7 @@
   .header { flex-direction: column; align-items: flex-start; }
 }
 @container overview (max-width: 640px) {
-  .presets { display: none; }
-  .compactRange { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .compactRange select { padding-right: 8px; color: var(--admin-ink); }
+  .editRange { display: block; }
   .controls { flex-direction: row; flex-wrap: wrap; justify-content: space-between; width: 100%; gap: 8px; }
   .controls .compare { gap: 6px; font-size: 12px; padding: 0; }
   .custom { order: 3; display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -315,10 +312,6 @@
   .kpi h3 { font-size: 13px; }
 }
 
-.presets { position: relative; isolation: isolate; }
-.presets > :global(.admin-glide) { z-index: -1; background: var(--admin-action); border-radius: 8px; }
-.presets > :global(.admin-glide):not([data-moving]) { visibility: hidden; }
-.presets:has(> :global(.admin-glide)[data-moving]) button[aria-pressed=true] { background: transparent; }
 .rangeFold { max-width: 100%; }
 .rangeFold[data-open=false] { position: absolute; visibility: hidden; }
 .dashboard:has(.controls[aria-busy=true]) > :not(.header) { opacity: .6; }
@@ -346,21 +339,6 @@
   background-repeat: no-repeat;
 }
 
-.rangeSelect select {
-  position: static;
-  clip-path: none;
-  opacity: 1;
-  height: 44px;
-  width: auto;
-  pointer-events: none;
-}
-.compactRange .rangeSelect button {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
-}
-.rangeSelect:focus-within { outline: 2px solid var(--admin-blue); border-radius: 8px; }
 .dashboard :global(.admin-collapse) { transition-property: opacity, transform; transform-origin: top; }
 @media (prefers-reduced-motion: no-preference) {
   .dashboard :global(.admin-collapse[data-open=false]) { transform: translateY(-4px); }

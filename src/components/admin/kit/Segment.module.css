@@ -1,0 +1,62 @@
+.strip {
+  --fade-left: 0px;
+  --fade-right: 0px;
+  --opaque: var(--admin-ink);
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  mask-image: linear-gradient(to right, transparent, var(--opaque) var(--fade-left),
+    var(--opaque) calc(100% - var(--fade-right)), transparent);
+}
+.strip[data-left] { --fade-left: 16px; }
+.strip[data-right] { --fade-right: 16px; }
+.strip::-webkit-scrollbar { display: none; }
+.strip :global(.rubber-segment) {
+  --rs-idle: 1;
+  --rs-hover: 1;
+  display: grid;
+  width: max-content;
+  border: none;
+  box-shadow: inset 0 0 0 1px var(--admin-line);
+}
+/* The storefront halves opacity while busy. Retain contrast on both the track and thumb. */
+.strip[aria-busy=true] { cursor: progress; }
+.strip[aria-busy=true] :global(.rubber-segment) { opacity: 1; }
+.strip :global(.rubber-segment__item) {
+  min-width: 44px;
+  gap: 6px;
+  height: 44px;
+  padding-inline: 11px;
+  font-weight: 650;
+}
+.strip[data-size=sm] :global(.rubber-segment__item) {
+  padding-inline: 9px;
+}
+.strip button[role=radio]:hover {
+  background: var(--admin-raised);
+  color: var(--admin-ink);
+}
+.strip button[role=radio]:focus-visible {
+  outline: 2px solid var(--admin-focus);
+  outline-offset: 0;
+}
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  min-height: 20px;
+  padding: 2px 5px;
+  line-height: 1;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  background: var(--admin-raised);
+  border-radius: 6px;
+}
+/* Keep the count legible and make the current choice distinct even without a hover. */
+.strip :global(.rubber-segment__copy) .count {
+  color: var(--admin-on-action);
+  background: var(--admin-action);
+}

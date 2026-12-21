@@ -1,7 +1,7 @@
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { AdminPage } from "@/components/admin/AdminShell";
 import { Card } from "@/components/admin/ui";
-import type { IconName } from "@/components/ui/Icon";
+import type { AdminIconName } from "@/components/admin/kit/AdminIcon";
 import { MoreTiles } from "./MoreTiles";
 import { can, type Capability } from "@/lib/admin/permissions";
 import { currentStaff } from "@/lib/admin/authorize";
@@ -19,20 +19,20 @@ type ItemKey = keyof Dictionary["admin"]["more"]["items"];
 const ITEMS: {
   key: ItemKey;
   href: string;
-  icon: IconName;
+  icon: AdminIconName;
   capability: Capability;
   soon?: boolean;
 }[] = [
-  {key:"issues",href:"/admin/order-issues",icon:"message",capability:"orders.view"},
-  {key:"inventory",href:"/admin/inventory",icon:"store",capability:"products.view"},
-  {key:"media",href:"/admin/more/media",icon:"image",capability:"products.view"},
-  {key:"activity",href:"/admin/more/activity",icon:"clock",capability:"orders.view"},
-  {key:"zones",href:"/admin/more/delivery-zones",icon:"truck",capability:"delivery.manage"},
-  {key:"sync",href:"/admin/more/catalogue-sync",icon:"sparkle",capability:"catalogue.sync"},
-  {key:"website",href:"/admin/more/website",icon:"sparkle",capability:"website.manage"},
-  {key:"reports",href:"/admin/more/analytics",icon:"star",capability:"analytics.view"},
-  {key:"staff",href:"/admin/more/staff",icon:"shield",capability:"staff.manage"},
-  {key:"settings",href:"/admin/more/settings",icon:"wallet",capability:"settings.socials"},
+  {key:"issues",href:"/admin/order-issues",icon:"orderIssues",capability:"orders.view"},
+  {key:"inventory",href:"/admin/inventory",icon:"inventory",capability:"products.view"},
+  {key:"media",href:"/admin/more/media",icon:"mediaLibrary",capability:"products.view"},
+  {key:"activity",href:"/admin/more/activity",icon:"activityLog",capability:"orders.view"},
+  {key:"zones",href:"/admin/more/delivery-zones",icon:"deliveryZones",capability:"delivery.manage"},
+  {key:"sync",href:"/admin/more/catalogue-sync",icon:"catalogueSync",capability:"catalogue.sync"},
+  {key:"website",href:"/admin/more/website",icon:"website",capability:"website.manage"},
+  {key:"reports",href:"/admin/more/analytics",icon:"reports",capability:"analytics.view"},
+  {key:"staff",href:"/admin/more/staff",icon:"team",capability:"staff.manage"},
+  {key:"settings",href:"/admin/more/settings",icon:"storeSettings",capability:"settings.socials"},
 ];
 
 /**

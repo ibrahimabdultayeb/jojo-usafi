@@ -6,7 +6,7 @@ export const sources = ["direct", "search", "social", "referral", "campaign"] as
 export const devices = ["mobile", "tablet", "desktop"] as const;
 export const journeyPath = "/admin/more/analytics/website-journey";
 export type Traffic = AnalyticsReports["jojo_analytics_overview"];
-export type Coverage = Pick<Traffic, "tracking_since" | "retained_from" | "refreshed_at">;
+export type Coverage = Pick<Traffic, "tracking_since" | "retained_from" | "refreshed_at" | "exclusions">;
 
 export function parseFilters(params: OverviewParams): AnalyticsFilters {
   const slug = (v: unknown) => typeof v === "string" && /^[a-z0-9-]{1,100}$/.test(v) ? v : undefined;
@@ -36,14 +36,41 @@ export function coverage(meta: Coverage, from: string, to: string) {
   const retained = Date.parse(meta.retained_from);
   const last = Date.parse(meta.refreshed_at);
   const available = Math.max(first, retained);
-  const state = first >= end || start >= last ? "untracked"
-    : retained >= end ? "expired" : available > start ? "partial" : "covered";
   const before = Math.min(end, Math.max(start, available));
   const until = Math.max(before, Math.min(end, last));
+
+  // Walk the union of the gaps once. A window can cross the tracking,
+  // retention, comparison or refresh boundary, or overlap another window.
+  const windows = (meta.exclusions ?? []).map(window => ({
+    start: Math.max(before, Date.parse(window.starts_at)),
+    end: Math.min(until, Date.parse(window.ends_at)),
+  })).filter(window => window.start < window.end).sort((a, b) => a.start - b.start);
+  const tracked: { start: number; end: number }[] = [];
+  let cursor = before;
+  for (const window of windows) {
+    if (cursor < window.start) tracked.push({ start: cursor, end: window.start });
+    cursor = Math.max(cursor, window.end);
+  }
+  if (cursor < until) tracked.push({ start: cursor, end: until });
+
+  const duration = tracked.reduce((sum, span) => sum + (span.end - span.start), 0);
+  const excludedMs = until - before - duration;
+  const observed = duration > 0;
+  const hour = 3_600_000;
+  const shortWeeklyGap = end - start === 7 * 24 * hour && excludedMs <= 3 * hour;
+  // "missing" is the existing EN/SW "Not tracked" label. "untracked"
+  // says "Not tracked yet", which only fits a period outside collection.
+  const state = first >= end || start >= last ? "untracked"
+    : retained >= end ? "expired" : !observed ? "missing"
+    : available > start || (excludedMs > 0 && !shortWeeklyGap) ? "partial" : "covered";
+
+  // The existing summary accepts three durations. Preserve the leading gap,
+  // total observed time and remaining missing time. Keep exact intervals too.
+  const leading = (tracked[0]?.start ?? until) - start;
   return {
-    state, observed: state === "covered" || state === "partial",
-    since: available === Infinity ? null : new Date(available),
-    spans: [before - start, until - before, end - until],
+    state, observed, excludedMs, tracked,
+    since: available === Infinity || (state === "partial" && available <= start) ? null : new Date(available),
+    spans: [leading, duration, end - start - leading - duration],
   } as const;
 }
 

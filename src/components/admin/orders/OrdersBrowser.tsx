@@ -17,9 +17,10 @@ import { fill } from "@/lib/i18n";
 
 import { orderTotals, nextOrderAction, STAGE_LABEL, type AdminOrder, type OrderStage } from "@/lib/admin/model";
 
+import { Segment } from "../kit/Segment";
 import { PageHeader } from "../kit/PageHeader";
 import { StatusChip } from "../kit/StatusMark";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { UndoAdvance, useQuickAdvances } from "./QuickAdvance";
 import { quickTarget } from "./delayedAdvance";
 import styles from "./OrdersBrowser.module.css";
@@ -112,10 +113,13 @@ export function OrdersBrowser({ orders: allOrders, now, mayAdvance }: {
     { value: "", label: o.all, count: matching.length },
     ...stages.filter(value => value !== "awaiting_confirmation" || selected.includes(value) || allOrders.some(row => row.stage === value)).map(value => ({value, label: dict.admin.stages[value], count: matching.filter(row => row.stage === value).length})),
   ];
+  // Dashboard links and the checkbox panel can select a combination of stages.
+  if (selected.length > 1) shortcuts.push({ value: selected.join(","),
+    label: selected.map(stage => t[stage as OrderStage]).join(" + "), count: visible.length });
   return <section className={`admin-kit admin-page ${styles.page}`} data-admin-width="wide">
     <PageHeader title={o.title} description={fill(o.subtitle, { count: allOrders.length })}/>
     <div className={styles.tools}>
-      <AdminToolbar list={list} label={t.order}/>
+      <AdminToolbar segmentedSort list={list} label={t.order}/>
       {["zone","payment","placed","sort"].map((key,i) => {
         const facet = list.facets.find(f => f.key === key);
         const values = facet ? list.selected[key] : [list.sort];
@@ -128,17 +132,9 @@ export function OrdersBrowser({ orders: allOrders, now, mayAdvance }: {
         </select>;
       })}
     </div>
-    <div className={styles.stages} role="group" aria-label={t.stage}>
-      {shortcuts.map(({value,label,count}) => <button type="button" key={value} data-urgent={value === "new"} data-failed={value === "delivery_failed"} aria-pressed={value ? selected.includes(value) : !selected.length}
-        onClick={() => list.change({ stage: value })}>{label} <span>{count}</span></button>)}
-    </div>
-    <select className={styles.mobileStage} aria-label={t.stage} value={selected.join(",")}
-      onChange={e => list.change({ stage:e.target.value })}>
-      {selected.length > 1 && <option disabled value={selected.join(",")}>{t.stage} ({selected.length})</option>}
-      {shortcuts.map(({value,label,count}) => <option key={value} value={value}>{label} · {count}</option>)}
-    </select>
+    <Segment label={t.stage} items={shortcuts} value={selected.join(",")} onChange={stage => list.change({ stage })}/>
     <p className={styles.count} role="status">{fill(o.showing, { start: visible.length ? start + 1 : 0, end: start + result.rows.length, count: visible.length })} · {list.sorts.find(s => s.value === list.sort)?.label}</p>
-    {!visible.length?<Appear show from="none" className="admin-list-empty"><EmptyState fillPage icon={allOrders.length ? "search" : "bag"} title={allOrders.length ? o.noMatchTitle : o.firstTitle} body={allOrders.length ? o.noMatchBody : o.firstBody} action={hasFilters ? <Button variant="secondary" onClick={list.clear}>{dict.admin.common.clearFilters}</Button> : <Link className="admin-link-button admin-link-secondary" href="/">{dict.admin.common.viewStore}</Link>}/></Appear>:<>
+    {!visible.length?<Appear show from="none" className="admin-list-empty"><EmptyState fillPage icon={allOrders.length ? "search" : "orders"} title={allOrders.length ? o.noMatchTitle : o.firstTitle} body={allOrders.length ? o.noMatchBody : o.firstBody} action={hasFilters ? <Button variant="secondary" onClick={list.clear}>{dict.admin.common.clearFilters}</Button> : <Link className="admin-link-button admin-link-secondary" href="/">{dict.admin.common.viewStore}</Link>}/></Appear>:<>
       <div className={styles.panel}>
         <table className={styles.table}>
           <caption className="sr-only">{o.caption}</caption>
@@ -159,8 +155,10 @@ export function OrdersBrowser({ orders: allOrders, now, mayAdvance }: {
                 : stage === "completed" && order.payment.received ? o.paid : next?.becomes && stage !== "cancelled" && stage !== "completed" ? dict.admin.nextAction[stage] : null;
               return <>
                 <td className={styles.identity}>
-                  <Link href={href}>{order.number}</Link> {order.channel === "demo" && <DemoChip/>}
-                  <time dateTime={order.placed}>{whenExactly(order.placed,locale)}</time>
+                  <Link href={href}>
+                    <strong>{order.number}</strong> {order.channel === "demo" && <DemoChip/>}
+                    <time dateTime={order.placed}>{whenExactly(order.placed,locale)}</time>
+                  </Link>
                 </td>
                 <td className={styles.customer}><strong>{order.customer.name}</strong>
                   <small><bdi>{formatPhoneE164(order.customer.phone)}</bdi> · {order.delivery.zone}</small></td>
@@ -176,7 +174,7 @@ export function OrdersBrowser({ orders: allOrders, now, mayAdvance }: {
                     {minutes < 60 ? fill(o.waiting, {minutes}) : fill(o.waitingHours, {hours: Math.floor(minutes / 60), minutes: minutes % 60})}{order.id === oldest?.id && " · " + o.oldest}
                   </small>}
                 </td>
-                <td className={styles.open}><Link href={href} aria-label={o.open + " " + order.number}>{o.open}<Icon name="chevronRight"/></Link></td>
+                <td className={styles.open}><Link href={href} aria-label={o.open + " " + order.number}>{o.open}<AdminIcon name="chevronRight" size={16} /></Link></td>
               </>;
             }}
           </AnimatedList>

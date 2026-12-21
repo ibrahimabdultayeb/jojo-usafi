@@ -3,7 +3,7 @@
 // Adapted from React Bits Swipe Toast (David Haz). See THIRD_PARTY_NOTICES.md.
 import { useRef, useState, type PointerEvent, type Ref } from "react";
 import { motion, useIsPresent, useMotionValue, useReducedMotion } from "motion/react";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 import { toastTone, type Toast } from "../motion/feedback";
 import { ADMIN_DURATION_MS, ADMIN_EASE, ADMIN_SHIFT_PX, seconds } from "../motion/tokens";
 import { useCountdown } from "./useCountdown";
@@ -12,7 +12,6 @@ import "./fuse.css";
 import "./swipe-toast.css";
 
 const lifetime = 4000;
-const icons = { success: "check", error: "close", info: "message" } as const;
 
 export function SwipeToast({ item, copy, dismiss, ref }: {
   item: Toast;
@@ -72,14 +71,14 @@ export function SwipeToast({ item, copy, dismiss, ref }: {
       onPointerUp={event => end(event)}
       onPointerCancel={event => end(event, true)}
       onLostPointerCapture={event => end(event, true)}>
-      <div className="admin-toast-icon"><Icon name={icons[tone]}/></div>
+      <div className="admin-toast-icon"><AdminIcon name={tone} /></div>
       <div className="admin-toast-content">
         <span>{item.message}</span>
         {actions.map(({ label, run }, index) =>
           <button type="button" key={index} onClick={run}>{label}</button>)}
       </div>
       <button type="button" aria-label={copy.dismiss} onClick={dismissOnly}>
-        <Icon name="close" className="size-4"/>
+        <AdminIcon name="close" size={16} />
       </button>
       {!persistent && <span className="admin-fuse" aria-hidden="true" style={{
         animationDuration: lifetime + "ms", animationPlayState: paused ? "paused" : "running",

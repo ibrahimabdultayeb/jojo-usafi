@@ -9,6 +9,7 @@ import { countOpenIssues } from "@/lib/admin/issues";
 import { getNewOrderCount, readTile } from "@/lib/admin/orders";
 import { AdminBackground } from "@/components/admin/AdminBackground";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { StaffDeviceMark } from "@/components/admin/StaffDeviceMark";
 import { AdminLoadingState } from "@/components/admin/AdminState";
 import { AdminLocaleProvider } from "@/components/admin/AdminLocale";
 import { currentStaff } from "@/lib/admin/authorize";
@@ -46,7 +47,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0b0c0e",
+  // Matches the navy phone header (theme B · Navy rail, --admin-rail-solid).
+  themeColor: "#0E2A5C",
 };
 
 async function AdminFrame({ locale, children }: { locale: Locale; children: React.ReactNode }) {
@@ -55,6 +57,7 @@ async function AdminFrame({ locale, children }: { locale: Locale; children: Reac
     ? await Promise.all([readTile(getNewOrderCount), readTile(countOpenIssues)]) : [null, null];
   const initialCollapsed = (await cookies()).get("jojo_admin_sidebar_collapsed")?.value === "true";
   return <AdminLocaleProvider locale={locale}>
+    {staff && <StaffDeviceMark />}
     <AdminShell staff={staff && { name: staff.name, role: staff.role }} newOrders={newOrders ?? undefined} openIssues={openIssues ?? undefined} initialCollapsed={initialCollapsed}>{children}</AdminShell>
   </AdminLocaleProvider>;
 }

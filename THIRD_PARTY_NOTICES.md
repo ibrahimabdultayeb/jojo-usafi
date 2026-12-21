@@ -32,7 +32,7 @@ Jelly Radio and Spring Check use native form inputs, local icons and reduced-mot
 
 Adapted for compact action indicators, localization, reduced motion, and optional timers. Logo Loop uses storefront navigation. Branched Menu is adapted to route-aware Next.js links, permission-filtered sections, keyboard access, and the existing icon set.
 
-Star Border uses a CSS perimeter path for its star and glow, paused outside the viewport. Glide Select adds viewport placement, native form validation, long-list scrolling and loading feedback. Rubber Segment supports touch scrolling and keyboard activation. Animated List uses the source spring curve and reveal pattern with semantic document lists/tables, capped staggering and reduced-motion support.
+Star Border uses a CSS perimeter path for its star and glow, paused outside the viewport. Glide Select adds viewport placement, native form validation, long-list scrolling and loading feedback. Rubber Segment supports touch scrolling and keyboard activation. Animated List adapts the spring curve, viewport reveal, edge fades and arrow-key selection to native lists and tables. Staff rows scale from 70% with a capped stagger, use native links or disclosures for opening, and fade only with reduced motion. Motion handles keyed exits and reordering.
 
 MIT + Commons Clause License Condition v1.0
 
@@ -55,6 +55,33 @@ The same restriction covers the React Bits tools (Background Studio, Texture Lab
 What you make with the tools is yours to use. You can use exported code, images, videos, and audio files in any personal or commercial application, website, or product, including paid ones. **You may not sell or redistribute the exports on their own, either individually or as the product itself, such as a sound, texture, background, or template pack.**
 
 ## No Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## Hugeicons for the staff admin
+
+- @hugeicons/core-free-icons 4.5.0 (https://www.npmjs.com/package/@hugeicons/core-free-icons/v/4.5.0)
+- @hugeicons/react 1.1.11 (https://www.npmjs.com/package/@hugeicons/react/v/1.1.11)
+
+MIT License
+
+Copyright (c) 2025 Hugeicons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

@@ -6,7 +6,7 @@ import Link from "@/components/ui/LoadingLink";
 import { AdminPage } from "@/components/admin/AdminShell";
 import { fill } from "@/lib/i18n";
 import { Badge, Card, SectionTitle } from "@/components/admin/ui";
-import { Icon } from "@/components/ui/Icon";
+import { AdminIcon } from "@/components/admin/kit/AdminIcon";
 
 import { can } from "@/lib/admin/permissions";
 import { currentStaff } from "@/lib/admin/authorize";
@@ -52,12 +52,12 @@ export default async function AdminReportsPage() {
   return (
     <AdminPage
       title={r.title}
-      action={<NextLink className="admin-back" href={journeyPath}>{t.title} →</NextLink>}
+      action={<NextLink className="admin-back" href={journeyPath}>{t.title} <AdminIcon name="arrowRight" size={16} className="inline-block align-text-bottom" /></NextLink>}
       subtitle={r.subtitle}
       back={back}
     >
       <details className="mb-4 text-sm text-[var(--admin-secondary)]">
-        <summary className="cursor-pointer font-bold text-[var(--admin-blue)]">{t.definitions}</summary>
+        <summary className="min-h-11 cursor-pointer py-3 font-bold text-[var(--admin-blue)]">{t.definitions}</summary>
         <p className="mt-2 max-w-prose">{t.salesDef}</p>
       </details>
       {periods.map(([label, period]) => (
@@ -77,7 +77,7 @@ export default async function AdminReportsPage() {
                   <dt className="text-sm font-semibold text-[var(--admin-secondary)]">
                     {metric}<span className="block text-xs font-normal text-[var(--admin-muted)]">{basis}</span>
                   </dt>
-                  <dd className="shrink-0 font-display text-base font-bold tabular-nums text-[var(--admin-ink)]">{value}</dd>
+                  <dd className="shrink-0 text-right font-display text-base font-bold tabular-nums text-[var(--admin-ink)]">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -85,20 +85,24 @@ export default async function AdminReportsPage() {
         </section>
       ))}
       <SectionTitle>{r.statusTitle}</SectionTitle>
-      <Card className="mb-5 divide-y divide-slate-100">
-        <Row label={r.completed} value={endings.completed} tone="good" />
-        <Row label={r.open} value={endings.open} tone="neutral" />
-        <Row label={r.cancelled} value={endings.cancelled} tone="warn" />
-        <Row label={r.failed} value={endings.deliveryFailed} tone="bad" />
+      <Card className="mb-5">
+        <AnimatedList as="ul" className="divide-y divide-slate-100">
+          <Row label={r.completed} value={endings.completed} tone="good" />
+          <Row label={r.open} value={endings.open} tone="neutral" />
+          <Row label={r.cancelled} value={endings.cancelled} tone="warn" />
+          <Row label={r.failed} value={endings.deliveryFailed} tone="bad" />
+        </AnimatedList>
       </Card>
 
       <SectionTitle>{r.paymentTitle}</SectionTitle>
-      <Card className="mb-5 divide-y divide-slate-100">
-        <Row label={r.cash} value={payment.cash} tone="neutral" />
-        <Row label={r.digital} value={payment.digital} tone="neutral" />
-        {payment.unrecorded > 0 && (
-          <Row label={r.unrecorded} value={payment.unrecorded} tone="bad" />
-        )}
+      <Card className="mb-5">
+        <AnimatedList as="ul" className="divide-y divide-slate-100">
+          <Row label={r.cash} value={payment.cash} tone="neutral" />
+          <Row label={r.digital} value={payment.digital} tone="neutral" />
+          {payment.unrecorded > 0 && (
+            <Row label={r.unrecorded} value={payment.unrecorded} tone="bad" />
+          )}
+        </AnimatedList>
       </Card>
 
       <SectionTitle>{r.itemsTitle}</SectionTitle>
@@ -186,7 +190,7 @@ export default async function AdminReportsPage() {
                         {row.sku} · {r.lifecycle[row.lifecycle as keyof typeof r.lifecycle] ?? row.lifecycle}
                       </span>
                     </span>
-                    <Icon name="chevronRight" className="h-4 w-4 shrink-0 text-slate-300" />
+                    <AdminIcon name="chevronRight" className="shrink-0 text-slate-300" size={16} />
                   </Link>
                 </li>
               ))}
@@ -220,7 +224,7 @@ export default async function AdminReportsPage() {
       )}
 
       <p className="flex items-start gap-2 rounded-xl bg-slate-100 p-3 text-xs font-medium text-slate-600">
-        <Icon name="shield" className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+        <AdminIcon name="security" className="mt-0.5 shrink-0 text-slate-400" size={16} />
         {r.privacy}
       </p>
     </AdminPage>
@@ -229,9 +233,9 @@ export default async function AdminReportsPage() {
 
 function Row({ label, value, tone }: { label: string; value: number; tone: string }) {
   return (
-    <div className="flex items-center justify-between gap-3 p-4">
+    <li className="flex items-center justify-between gap-3 p-4">
       <span className="text-sm font-semibold text-slate-600">{label}</span>
       <Badge tone={tone}><Figure kind="plain" value={value}/></Badge>
-    </div>
+    </li>
   );
 }

@@ -19,16 +19,16 @@ describe("kit Counter", () => {
     const modules: Record<string, unknown> = { react: React, "./counter-slots": { counterView }, "./kit.css": {} };
     const exports = {} as { Counter: React.ComponentType<CounterProps> };
     new Function("React", "require", "exports", outputText)(React, (id: string) => modules[id], exports);
-    const html = renderToStaticMarkup(React.createElement(exports.Counter, { value: 29, srPrefix: "TSh" }));
-    expect(html).toContain('<span class="kit-sr">TSh 29</span><span class="kit-counter__row" aria-hidden="true">');
+    const html = renderToStaticMarkup(React.createElement(exports.Counter, { value: 29, srPrefix: "TZS" }));
+    expect(html).toContain('<span class="kit-sr">TZS 29</span><span class="kit-counter__row" aria-hidden="true">');
     expect(html.match(/0\n1\n2\n3\n4\n5\n6\n7\n8\n9/g)).toHaveLength(2);
     expect(html).toContain("translateY(-20%)");
     expect(html).toContain("translateY(-90%)");
   });
 
   it("shows the final value: spoken in full, every digit slot on its final digit", () => {
-    const view = counterView({ value: 6026130, srPrefix: "TSh" });
-    expect(view).toMatchObject({ kind: "number", text: "6,026,130", spoken: "TSh 6,026,130", still: false });
+    const view = counterView({ value: 6026130, srPrefix: "TZS" });
+    expect(view).toMatchObject({ kind: "number", text: "6,026,130", spoken: "TZS 6,026,130", still: false });
     expect(digits(view)).toBe("6,026,130");
   });
 
