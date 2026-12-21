@@ -20,9 +20,10 @@ export function withTopAlert(lines: BriefingLine[], top: OverviewAlert | null | 
   const facts = lines.filter(line => line.topic !== "quiet");
   if (top === null) return facts;
   const alert: BriefingLine = { topic: "alert", href: top.href ?? "#overview-alerts", text: top.text };
+  const stockAlert = top.kind === "out_of_stock" || top.kind === "running_out";
   const first = facts.filter(line => line.topic === "progress"
     || (line.topic === "waiting" && top.kind !== "waiting")
-    || (line.topic === "stock" && top.id !== top.kind + ":" + line.sku));
+    || (line.topic === "stock" && !(stockAlert && top.id === top.kind + ":" + line.sku)));
   if (top.kind === "waiting") first.unshift(alert);
   else first.push(alert);
   const last = facts.filter(line => line.topic === "deliveries" || line.topic === "cash");

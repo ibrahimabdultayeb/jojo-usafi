@@ -131,7 +131,7 @@ export default async function WebsiteJourney({searchParams}: Props) {
       {(!categories || !zones) && retry}
       {(filters.zone || attributed) && <p>{t.linked}</p>}
     </section>
-    <section id="coverage" className={css.panel}>
+    <section id="coverage" className={css.coverage}>
       <div className={styles.heading}><h2>{formatPeriod(range.start, range.end, locale)}</h2>
         {range.compare && <p>{copy.versus} {formatPeriod(range.previousStart, range.previousEnd, locale)}</p>}</div>
       <TotalsRow><JourneyTotals detail {...{range,locale,report,attributed}} role={staff.role} retry={href()}/></TotalsRow>

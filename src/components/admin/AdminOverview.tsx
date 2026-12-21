@@ -143,33 +143,34 @@ export function AdminOverview({ staffId, name, now, slots, ...data }: OverviewDa
   const greeting = hour < 12 ? t.morning : hour < 17 ? t.afternoon : t.evening;
   // Stable boundaries keep the last resolved cards during a range transition.
   const period = overviewHref(range, locale);
-  return <AlertProvider key={staffId + shopDate(now)} request={alerts} staffId={staffId} day={shopDate(now)}>
+  const day = shopDate(now);
+  return <AlertProvider key={staffId + day} request={alerts} staffId={staffId} day={day}>
     <div lang={locale} className={styles.dashboard}>
-    <header className={styles.header}>
-      <div>
-        <time dateTime={now.toISOString()}>{now.toLocaleDateString(language, { timeZone, dateStyle: "full" })}</time>
-        <h1>{adminTitle(greeting)}{name.trim() && ", " + adminTitle(name.trim().split(/\s+/)[0])}</h1>
-      </div>
-    </header>
-    <MorningBriefing {...{ locale, role, now, weeks, queue, stock }} summary={data.summary} retry={period}/>
-    <Suspense fallback={<div className={glance.band} aria-busy="true"><div className={styles.placeholder}/></div>}>
-      <PageRange {...data} today={shopDate(now)}/>
-    </Suspense>
-    {can(role, "analytics.view") && <Suspense fallback={null}>
-      <DemoNotice role={role} locale={locale} range={range}/>
-    </Suspense>}
-    <ChartDay period={range.start + "/" + range.end}><DashboardMotion period={period}>
-      <Suspense fallback={<BandsSkeleton finance={can(role, "analytics.view")}/>}>
-        <LiveBands {...data} weeks={weeks} queue={queue} sales={sales} now={now}/>
+      <header className={styles.header}>
+        <div>
+          <time dateTime={now.toISOString()}>{now.toLocaleDateString(language, { timeZone, dateStyle: "full" })}</time>
+          <h1>{adminTitle(greeting)}{name.trim() && ", " + adminTitle(name.trim().split(/\s+/)[0])}</h1>
+        </div>
+      </header>
+      <MorningBriefing {...{ locale, role, now, weeks, queue, stock }} summary={data.summary} retry={period}/>
+      <Suspense fallback={<div className={glance.band} aria-busy="true"><div className={styles.placeholder}/></div>}>
+        <PageRange {...data} today={shopDate(now)}/>
       </Suspense>
-      <DashboardBands {...operationBands(role, range, locale, now, queue, sales, stock)} {...slots}
-        trend={<Suspense fallback={<InsightSkeleton/>}>
-          <Trend today={shopDate(now)} role={role} range={range} locale={locale} days={data.trends.days} previous={data.trends.previous}/>
-        </Suspense>}
-        pipeline={<Suspense fallback={<InsightSkeleton pipeline/>}>
-          <OrderPipeline summary={data.summary} range={range} locale={locale}/>
-        </Suspense>}/>
-    </DashboardMotion></ChartDay>
+      {can(role, "analytics.view") && <Suspense fallback={null}>
+        <DemoNotice role={role} locale={locale} range={range}/>
+      </Suspense>}
+      <ChartDay period={range.start + "/" + range.end}><DashboardMotion period={period}>
+        <Suspense fallback={<BandsSkeleton finance={can(role, "analytics.view")}/>}>
+          <LiveBands {...data} weeks={weeks} queue={queue} sales={sales} now={now}/>
+        </Suspense>
+        <DashboardBands {...operationBands(role, range, locale, now, queue, sales, stock)} {...slots}
+          trend={<Suspense fallback={<InsightSkeleton/>}>
+            <Trend today={shopDate(now)} role={role} range={range} locale={locale} days={data.trends.days} previous={data.trends.previous}/>
+          </Suspense>}
+          pipeline={<Suspense fallback={<InsightSkeleton pipeline/>}>
+            <OrderPipeline summary={data.summary} range={range} locale={locale}/>
+          </Suspense>}/>
+      </DashboardMotion></ChartDay>
     </div>
   </AlertProvider>;
 }
