@@ -29,6 +29,14 @@ const search = z.object({ query: z.string(), searches: count });
 const totals = z.object({
   category: z.string().nullable(), views: count, adds: count, added_units: count, purchased_units: count,
 });
+// S16: one product's interest and sales for the Opportunities tab (plan F12). The price
+// change is sent to the Owner and Manager only, so it is optional here.
+const opportunity = z.object({
+  product_id: z.uuid(), sku: z.string(), name: z.string(),
+  viewed: count, viewed_added: count, adds: count, removals: count, units: count,
+  available: z.number().int().nullable(), views_7d: count, views_today: count,
+  price_changed_at: instant.nullable().optional(),
+}).refine(p => p.viewed_added <= p.viewed && p.views_today <= p.views_7d);
 // S15: one group's buying steps, plus its checkouts with a cart and those never sent (F15).
 const tally = z.object({
   sessions: count, product_view: count, cart_add: count, checkout_start: count, order_placed: count,
@@ -67,6 +75,10 @@ const reports = {
     exits: z.array(z.object({ path: z.enum(EXIT_PAGES), sessions: count })),
   }).refine(report => [...report.groups.map(row => row.group), ...report.other?.members ?? []]
     .every(value => SPLIT_VALUES[report.dimension].includes(value))),
+  // S16 (plan F12). `clean_from`: when the out-of-stock views began to count (null: not yet).
+  jojo_analytics_product_opportunities: metadata.extend({
+    clean_from: instant.nullable(), products: z.array(opportunity),
+  }),
 };
 export type AnalyticsReports = { [K in keyof typeof reports]: z.infer<(typeof reports)[K]> };
 
@@ -101,6 +113,8 @@ export const getAnalyticsSearches = reader("jojo_analytics_searches");
 export const getAnalyticsFunnel = reader("jojo_analytics_funnel");
 export const getAnalyticsProducts = reader("jojo_analytics_products");
 export const getAnalyticsCustomers = reader("jojo_analytics_customers");
+/** Per-product interest, removals, sales and stock for the Opportunities tab (S16). */
+export const getAnalyticsProductOpportunities = reader("jojo_analytics_product_opportunities");
 /** The buying steps split by `dimension`, exit pages and abandoned checkouts (S15). */
 export const getAnalyticsFunnelBy = (range: AnalyticsRange, dimension: FunnelSplit) =>
   read("jojo_analytics_funnel_by", range, { p_dimension: dimension });

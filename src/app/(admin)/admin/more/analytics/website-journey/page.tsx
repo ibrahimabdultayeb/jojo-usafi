@@ -14,7 +14,12 @@ import { getDictionary } from "@/lib/i18n";
 import { adminCopy, adminLocale } from "@/lib/admin/locale";
 import { parseOverviewRange, overviewHref, type OverviewParams } from "@/lib/admin/dashboard-range";
 import { getAnalyticsOverview, getAnalyticsSourcesDevices, getAnalyticsTopPages, getAnalyticsSearches,
-  getAnalyticsFunnel, getAnalyticsProducts, getAnalyticsCustomers, getAnalyticsFunnelBy, type AnalyticsFilters } from "@/lib/admin/analytics";
+  getAnalyticsFunnel, getAnalyticsProducts, getAnalyticsCustomers, getAnalyticsFunnelBy, getAnalyticsProductOpportunities,
+  type AnalyticsFilters } from "@/lib/admin/analytics";
+import { OPPORTUNITY_RULES, opportunities, type Opportunity } from "@/lib/admin/product-opportunities";
+import { ProductTabs } from "@/components/admin/overview/ProductTabs";
+import { Badge } from "@/components/admin/ui";
+import { adminHref } from "@/lib/admin/dashboard-range";
 import { coverage, sources, devices, journeyHref, journeyPath, parseFilters, parseSplit, drop, rate,
   DEFAULT_SPLIT, FUNNEL_SPLITS, type Coverage, type FunnelSplit, type JourneyState } from "@/lib/admin/journey";
 import { checkoutTotal, exitRows, splitRows, UNTAGGED, type SplitRow } from "@/lib/admin/funnel-split";
@@ -88,11 +93,11 @@ export default async function WebsiteJourney({searchParams}: Props) {
   const state: JourneyState = {...filters,split};
   const href = (next: JourneyState = {}) => journeyHref(range,locale,{...state,...next});
   const query = {...range.query,...filters};
-  const [report,groups,pages,searches,funnel,products,buyers,categories,zones,names,shelf,funnelBy] = await Promise.all([
+  const [report,groups,pages,searches,funnel,products,buyers,categories,zones,names,shelf,funnelBy,opps] = await Promise.all([
     getAnalyticsOverview(query),getAnalyticsSourcesDevices(query),getAnalyticsTopPages(query),
     getAnalyticsSearches(query),getAnalyticsFunnel(query),getAnalyticsProducts(query),getAnalyticsCustomers(query),
     options("categories"),options("delivery_zones"),can(staff.role,"products.view") ? productNames() : null,
-    shelfPages(),getAnalyticsFunnelBy(query,split),
+    shelfPages(),getAnalyticsFunnelBy(query,split),getAnalyticsProductOpportunities(query),
   ]);
   const meta = report ?? groups ?? pages ?? searches ?? funnel ?? products ?? buyers;
   // Like source and device, a tagged-link filter limits sales to linked orders.
@@ -141,6 +146,62 @@ export default async function WebsiteJourney({searchParams}: Props) {
         {gate(products,bars(rows),metric!=="purchased_units" || attributed)}</div>;
     })}</div>;
   }
+  /* ------------------------------------------------- S16: product opportunities */
+  const o = t.opportunities;
+  const role = staff.role;
+  const flagged = opps ? opportunities(opps) : null;
+  const shopDay = new Intl.DateTimeFormat(locale === "sw" ? "sw-TZ" : "en-GB",
+    { day: "numeric", month: "short", timeZone: "Africa/Dar_es_Salaam" });
+  /** The product admin page; for a product to restock, straight to Receive stock (as the Overview alert). */
+  function productHref(row: Opportunity) {
+    if (!can(role, "products.view")) return null;
+    const page = "/admin/products/" + encodeURIComponent(row.sku);
+    return row.flags.includes("outOfStock") && can(role, "products.editStock")
+      ? adminHref(page, locale, { receive: "1" }) + "#receive-stock" : adminHref(page, locale);
+  }
+  function opportunitiesView() {
+    if (!opps || !flagged) return retry;
+    const { rarelyAdded, outOfStock, removed } = OPPORTUNITY_RULES;
+    const r = o.rules;
+    const how = <details className={css.how}><summary>{o.how}</summary><ul>
+      <li>{r.rarelyAdded.replace("{sessions}", String(rarelyAdded.minViewed))}
+        {flagged.shop.rate.ok && <> {r.shopRate.replace("{rate}", rate(flagged.shop.rate.rate))}</>}</li>
+      <li>{r.removed.replace("{removals}", String(removed.minRemovals)).replace("{share}", removed.ofAddsPercent + "%")}</li>
+      <li>{r.outOfStock.replace("{week}", String(outOfStock.minViewsWeek)).replace("{today}", String(outOfStock.minViewsToday))}
+        {!opps.clean_from && <> {r.cleanPending}</>}</li>
+      <li>{r.check}</li><li>{r.columns}</li><li>{r.quiet}</li>
+    </ul></details>;
+    if (!flagged.rows.length) return <><p>{o.intro}</p><p className={css.none}>{o.none}</p>{how}</>;
+    // Added and Removed are both times, so they read as a pair; the add rate has its own line.
+    const figures = (row: Opportunity) => [["viewed", row.viewed], ["added", row.adds], ["removed", row.removals],
+      ["bought", row.units], ["inStock", row.available]] as const;
+    return <>
+      <p>{o.intro}</p>
+      <div className={css.oppHead} aria-hidden="true" data-opp-head><span>{t.share.product}</span>
+        {figures(flagged.rows[0]).map(([key]) => <span key={key}>{o[key]}</span>)}</div>
+      <AnimatedList as="ol" className={css.opps} resetKey={href()}>{flagged.rows.map(row => {
+        const link = productHref(row);
+        const week = row.views_7d >= outOfStock.minViewsWeek || row.views_today < outOfStock.minViewsToday;
+        return <li key={row.sku} data-sku={row.sku}>
+          <div className={css.oppName}>
+            {link ? <Link prefetch={false} href={link}>{row.name}</Link> : <span>{row.name}</span>}
+            <span className={css.flags}>{row.flags.map(flag =>
+              <Badge key={flag} tone={flag === "outOfStock" ? "bad" : "neutral"}>{o.flags[flag]}</Badge>)}</span>
+            {row.flags.includes("rarelyAdded") && <small>{o.addedIn.replace("{added}", row.viewed_added.toLocaleString("en-TZ"))
+              .replace("{viewed}", row.viewed.toLocaleString("en-TZ"))}</small>}
+            {row.flags.includes("outOfStock") && <small>{(week ? o.viewsWeek : o.viewsToday)
+              .replace("{count}", (week ? row.views_7d : row.views_today).toLocaleString("en-TZ"))}</small>}
+            {row.price_changed_at && <small>{o.priceChanged.replace("{date}", shopDay.format(new Date(row.price_changed_at)))}</small>}
+          </div>
+          {figures(row).map(([key, value]) => <div key={key} className={css.oppFigure} data-figure={key}>
+            <span className={css.figureName}>{o[key]}</span><b>{value === null ? "—" : count(value)}</b>
+          </div>)}
+        </li>;
+      })}</AnimatedList>
+      {how}
+    </>;
+  }
+
   /** Why a row shows no rate yet, as a whole sentence per language (plan §3.3). */
   function reason(rate: Extract<CampaignRate,{ok:false}>) {
     const n = rate.count;
@@ -346,7 +407,9 @@ export default async function WebsiteJourney({searchParams}: Props) {
           ? bars(searches.zero_results.map(row=>({label:row.query,value:row.searches,href:prefix+"/shop?q="+encodeURIComponent(row.query)}))) : null}
       </>),"searches")}
     </div>
-    {panel(t.products,rankings("products"))}
+    {panel(t.products,<ProductTabs label={t.products} labels={{rankings:o.rankings,opportunities:o.tab}}
+      count={flagged?.rows.length} rankings={rankings("products")}
+      opportunities={gate(opps,opps && opportunitiesView())}/>,"products")}
     {panel(t.categories,rankings("categories"))}
     {panel(t.buyers,gate(buyers,buyers && <div className={css.buyers}>
       <div>{t.total}<b>{count(buyers.purchasers)}</b></div>
