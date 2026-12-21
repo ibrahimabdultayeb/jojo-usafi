@@ -2278,6 +2278,16 @@ export type Database = {
         }
         Returns: Json
       }
+      jojo_alerts: {
+        Args: never
+        Returns: {
+          figures: Json
+          kind: string
+          severity: string
+          since: string
+          subject: string
+        }[]
+      }
       jojo_amend_order: {
         Args: {
           p_actor_admin_id?: string
