@@ -186,7 +186,8 @@
 .quiet { font-size: 13px; line-height: 18px; color: var(--admin-muted); }
 
 .splits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 16px 32px; }
-.split { display: grid; align-content: start; gap: 10px; min-width: 0; }
+/* A single break-down keeps its meters close to their labels on wide screens. */
+.split { display: grid; align-content: start; gap: 10px; min-width: 0; max-width: 46rem; }
 .splitText { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 20px; color: var(--admin-ink); }
 .splitText svg { flex: none; color: var(--admin-blue); }
 .shareLabel { font-size: 12px; font-weight: 700; line-height: 16px; color: var(--admin-muted); }
@@ -202,8 +203,10 @@
   grid-template-columns: 16px minmax(0, 1fr) 4.75rem 5.5rem;
 }
 .moverHead[data-money], .mover[data-money] { grid-template-columns: 16px minmax(0, 1fr) 4.75rem 5.5rem 7.5rem; }
-.moverHead { font-size: 12px; font-weight: 700; line-height: 16px; color: var(--admin-muted); }
-.moverHead > :nth-child(n + 3), .moverNum, .moverSales { text-align: right; justify-self: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.moverHead { align-items: end; font-size: 12px; font-weight: 700; line-height: 16px; color: var(--admin-muted); }
+.moverNum, .moverSales { text-align: right; justify-self: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Headings may wrap ("Wiki ya kabla yake" on a phone) but never run into each other. */
+.moverHead > :nth-child(n + 3) { min-width: 0; text-align: right; justify-self: stretch; overflow-wrap: break-word; }
 .moverList { margin: 0; padding: 0; list-style: none; }
 /* Rows align to the first line: a 16px icon sits 2px down a 20px line, so it
    stays centred on the text even when a long name wraps. */

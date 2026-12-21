@@ -284,6 +284,7 @@ export const sw: Dictionary = {
       share: "Sehemu ya mabadiliko",
       parts: { orders: "Maagizo yaliyokamilika", average: "Wastani wa agizo", visits: "Vipindi vya kutembelea", conversion: "Asilimia ya walioagiza" },
       noSplit: "Bado hakuna maagizo au ziara za kutosha kuchambua wiki hii.",
+      noSplitVisits: "Bado hakuna ziara za kutosha kuchambua wiki hii.",
       products: "Bidhaa zilizobadilika",
       categories: "Aina za bidhaa zilizobadilika",
       steadyProducts: "Hakuna bidhaa iliyobadilika zaidi ya mabadiliko ya kawaida.",

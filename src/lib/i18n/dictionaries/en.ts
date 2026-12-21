@@ -279,6 +279,7 @@ export const en = {
       share: "Share of the movement",
       parts: { orders: "Completed orders", average: "Average order", visits: "Visits", conversion: "Conversion" },
       noSplit: "Not enough orders or visits yet to break this week down.",
+      noSplitVisits: "Not enough visits yet to break this week down.",
       products: "Products that moved",
       categories: "Categories that moved",
       steadyProducts: "No product moved beyond normal ups and downs.",

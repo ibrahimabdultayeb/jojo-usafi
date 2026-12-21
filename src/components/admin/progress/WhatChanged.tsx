@@ -42,9 +42,10 @@ export function splitText(t: Dictionary, s: Split): string {
     : fill(t.adminProgress.changes.website, { change: signed(s.change), visits: part.visits, conversion: part.conversion });
 }
 
-function Splits({ splits, t }: { splits: Split[]; t: Dictionary }) {
+function Splits({ splits, t, finance }: { splits: Split[]; t: Dictionary; finance: boolean }) {
   const c = t.adminProgress.changes;
-  if (!splits.length) return <p className={css.quiet}>{c.noSplit}</p>;
+  // Order staff never get the sales break-down, so for them only visits can be missing.
+  if (!splits.length) return <p className={css.quiet}>{finance ? c.noSplit : c.noSplitVisits}</p>;
   const share = new Intl.NumberFormat("en-TZ", { style: "percent", maximumFractionDigits: 0 });
   return <div className={css.splits}>
     {splits.map(s => <div key={s.key} className={css.split}>
@@ -73,7 +74,7 @@ function Movers({ title, list, kind, t, locale, finance }: {
   return <div className={css.movers}>
     <h3>{title}</h3>
     {empty ? <p className={css.quiet}>{empty}</p> : <>
-      <div className={css.moverHead} data-money={finance ? "" : undefined} aria-hidden="true">
+      <div className={css.moverHead} data-money={finance ? "" : undefined} data-align="" aria-hidden="true">
         <span/><span/><span>{p.thisWeek}</span><span>{p.weekBefore}</span>{finance && <span>{t.adminProgress.metrics.productSales}</span>}
       </div>
       <AnimatedList as="ul" className={css.moverList}>
@@ -102,7 +103,7 @@ export function WhatChanged({ changes, t, locale, finance, retry }: {
       {changes && <p>{changes.against ? fill(c.against, { date: longDate(locale)(changes.against) }) : c.noAgainst}</p>}
     </header>
     {!changes ? <Retry href={retry} t={t.adminOverview}/> : <>
-      <Splits splits={changes.splits} t={t}/>
+      <Splits splits={changes.splits} t={t} finance={finance}/>
       <div className={css.moverGrid}>
         <Movers title={c.products} list={changes.products} kind="products" t={t} locale={locale} finance={finance}/>
         <Movers title={c.categories} list={changes.categories} kind="categories" t={t} locale={locale} finance={finance}/>
