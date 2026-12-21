@@ -19,11 +19,17 @@ Events recorded before that release (tracking began on 19 December 2026) can inc
 - Shop searches count rendered results, including zero. Only queries composed entirely of recognised English or Kiswahili shopping terms and pack sizes get a label. Labels are lowercased, whitespace-normalised and limited to 100 characters. Other terms are discarded before telemetry and counted under `unlabelled`. This deliberately limits discovery of novel search terms.
 - Retain events for 13 months. The Lead must arrange daily execution of `public.jojo_cleanup_web_events()`. It removes expired events and old rate counters while keeping orders and the original coverage timestamp.
 
+## Excluding a known test window
+
+The Lead can mark a confirmed test run with `public.jojo_add_web_exclusion(p_starts_at, p_ends_at, p_reason)` as the database owner, service role or an active shop Owner. Supply exact times with an offset and a short reason without personal details. For example, a window from 11:00 to 12:00 in Tanzania includes 11:00 and ends just before noon. Use `+03:00` for both timestamps. Only the times are returned to staff. No window is added automatically.
+
+Reports ignore each event received in that window, including placement links used by category, zone, source and device filters. A session can still count through activity outside the window. Its first retained, eligible page view determines its landing. The first tracking timestamp, raw events and 13-month retention schedule stay unchanged. Paid orders, units and buyers still count by completion time without a traffic filter. A source or device filter needs a non-excluded placement link.
+
 ## Reading a report
 
 Use `parseOverviewRange(...).query` with the server readers in [analytics.ts](../../src/lib/admin/analytics.ts). Pass the inclusive start and exclusive end as timestamps at midnight in Africa/Dar_es_Salaam (UTC+03). For a single day, end at the next day's midnight. The overview compares the immediately preceding period of equal duration with the same filters. The database accepts exact instants and rejects empty or reversed ranges.
 
-Every report includes `from`, `to`, `time_zone`, `refreshed_at`, `tracking_since` and `retained_from`. Display the refresh time in Tanzania time.
+Every report includes `from`, `to`, `time_zone`, `refreshed_at`, `tracking_since`, `retained_from` and `exclusions`. Each exclusion has `starts_at` and `ends_at` and overlaps the selection or its equal-length comparison period. Check each period separately with `coverage()`. Display the refresh time in Tanzania time.
 
 | Condition | Display |
 | --- | --- |
@@ -31,6 +37,8 @@ Every report includes `from`, `to`, `time_zone`, `refreshed_at`, `tracking_since
 | No first accepted event yet, or the range ends before tracking began | Not yet tracked. |
 | Range predates the 13-month retention window | Historical events unavailable. |
 | Range straddles tracking start or retention boundary | Partial coverage, with the applicable start date. Check the comparison period separately. |
+| All otherwise observable time falls inside one or more test windows | **Not tracked**. Hide activity counts and rates, even when the aggregate contains a numeric zero. |
+| Only part of the range falls inside test windows | Count the remaining time and flag partial coverage. For a week, up to three excluded hours only add a missing-time note. Longer gaps make the week partial. Overlaps count once. |
 | Covered range with zero observed sessions | Zero recorded activity. This alone cannot prove collection was uninterrupted. |
 | Rate or average has no denominator | Show a dash. A missing money field means the role has no access. |
 
