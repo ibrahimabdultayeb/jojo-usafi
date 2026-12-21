@@ -8,6 +8,8 @@
 
 const JOURNEY_S14 = /^journey\.(linked|taggedLink|tagged|taggedHint|untagged|withOrder|noTagged|rate(Sessions|Orders|Without)\w*|campaigns\..+|share\..+)$/;
 const JOURNEY_S15 = /^journey\.(splitBy|splitTitles\..+|splitHint|splitNone|otherGroups|includes|sessionsOne|sessionsMany|weakest|weakestHint|exits|exitsHint|noExits|exitPages\..+|abandoned|abandonedHint|allSessions|reachedCheckout|notSent|noAbandoned)$/;
+/** The opening-hours editor in Store Settings; the rest of adminSpeed is the Progress page's Order speed. */
+const HOURS = /^adminSpeed\.(hours|tab|note|open|closed|from|to|next|edit|save|saved|invalid|conflict|saveFailed|missing|day)$/;
 const ACTIVITY = new Set([
   "admin.activity.actions.goalSet", "admin.activity.fields.target", "admin.activity.fields.target_percent",
   "admin.activity.fields.starts_on", "admin.activity.fields.opening_hours",
@@ -30,9 +32,10 @@ export const AREAS = [
   },
   { id: "changes", title: "Progress page: What changed", match: key => key.startsWith("adminProgress.changes."), slice: () => "S10" },
   { id: "records", title: "Progress page: Records and streaks", match: key => key.startsWith("adminProgress.records."), slice: () => "S11" },
-  { id: "service", title: "Progress page: Delivery by area", match: key => key.startsWith("adminProgress.service."), slice: () => "S12" },
+  { id: "service", title: "Progress page: Deliveries by zone and reason", match: key => key.startsWith("adminProgress.service."), slice: () => "S12" },
   { id: "goals", title: "Goals (Progress page and Overview)", match: key => key.startsWith("adminGoals."), slice: () => "S9" },
-  { id: "speed", title: "Order speed (Progress page) and opening hours (Store Settings)", match: key => key.startsWith("adminSpeed."), slice: () => "S13" },
+  { id: "speed", title: "Progress page: Order speed", match: key => key.startsWith("adminSpeed.") && !HOURS.test(key), slice: () => "S13" },
+  { id: "hours", title: "Store Settings: Opening hours", match: key => HOURS.test(key), slice: () => "S13" },
   {
     id: "reorder", title: "Reports: Reorder list and its settings",
     match: key => key.startsWith("adminReorder.") || key.startsWith("admin.more.items.reorder."), slice: () => "S7",
