@@ -15,6 +15,7 @@ import ArrowUp01Icon from "@hugeicons/core-free-icons/ArrowUp01Icon";
 import ArrowUp02Icon from "@hugeicons/core-free-icons/ArrowUp02Icon";
 import ArrowUpRight03Icon from "@hugeicons/core-free-icons/ArrowUpRight03Icon";
 import BanIcon from "@hugeicons/core-free-icons/BanIcon";
+import Calendar03Icon from "@hugeicons/core-free-icons/Calendar03Icon";
 import CallIcon from "@hugeicons/core-free-icons/CallIcon";
 import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon";
 import ChartColumnIncreasingIcon from "@hugeicons/core-free-icons/ChartColumnIncreasingIcon";
@@ -111,6 +112,8 @@ export const adminGlyphs = {
   arrowUpRight: ArrowUpRight03Icon,
 
   // Order and stock status
+  /** When an order was placed (a date, not a wait: "pending" keeps the clock). */
+  placed: Calendar03Icon,
   toConfirm: ClipboardClockIcon,
   deliveryFailed: TruckReturnIcon,
   toPrepare: PackageOpenIcon,

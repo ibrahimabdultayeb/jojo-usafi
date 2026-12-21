@@ -19,11 +19,17 @@ Events recorded before that release (tracking began on 19 December 2026) can inc
 - Shop searches count rendered results, including zero. Only queries composed entirely of recognised English or Kiswahili shopping terms and pack sizes get a label. Labels are lowercased, whitespace-normalised and limited to 100 characters. Other terms are discarded before telemetry and counted under `unlabelled`. This deliberately limits discovery of novel search terms.
 - Retain events for 13 months. The Lead must arrange daily execution of `public.jojo_cleanup_web_events()`. It removes expired events and old rate counters while keeping orders and the original coverage timestamp.
 
+## Excluding a known test window
+
+The Lead can mark a confirmed test run with `public.jojo_add_web_exclusion(p_starts_at, p_ends_at, p_reason)` as the database owner, service role or an active shop Owner. Supply exact times with an offset and a short reason without personal details. For example, a window from 11:00 to 12:00 in Tanzania includes 11:00 and ends just before noon. Use `+03:00` for both timestamps. Only the times are returned to staff. No window is added automatically.
+
+Reports ignore each event received in that window, including placement links used by category, zone, source and device filters. A session can still count through activity outside the window. Its first retained, eligible page view determines its landing. The first tracking timestamp, raw events and 13-month retention schedule stay unchanged. Paid orders, units and buyers still count by completion time without a traffic filter. A source or device filter needs a non-excluded placement link.
+
 ## Reading a report
 
 Use `parseOverviewRange(...).query` with the server readers in [analytics.ts](../../src/lib/admin/analytics.ts). Pass the inclusive start and exclusive end as timestamps at midnight in Africa/Dar_es_Salaam (UTC+03). For a single day, end at the next day's midnight. The overview compares the immediately preceding period of equal duration with the same filters. The database accepts exact instants and rejects empty or reversed ranges.
 
-Every report includes `from`, `to`, `time_zone`, `refreshed_at`, `tracking_since` and `retained_from`. Display the refresh time in Tanzania time.
+Every report includes `from`, `to`, `time_zone`, `refreshed_at`, `tracking_since`, `retained_from` and `exclusions`. Each exclusion has `starts_at` and `ends_at` and overlaps the selection or its equal-length comparison period. Check each period separately with `coverage()`. Display the refresh time in Tanzania time.
 
 | Condition | Display |
 | --- | --- |
@@ -31,6 +37,8 @@ Every report includes `from`, `to`, `time_zone`, `refreshed_at`, `tracking_since
 | No first accepted event yet, or the range ends before tracking began | Not yet tracked. |
 | Range predates the 13-month retention window | Historical events unavailable. |
 | Range straddles tracking start or retention boundary | Partial coverage, with the applicable start date. Check the comparison period separately. |
+| All otherwise observable time falls inside one or more test windows | **Not tracked**. Hide activity counts and rates, even when the aggregate contains a numeric zero. |
+| Only part of the range falls inside test windows | Count the remaining time and flag partial coverage. For a week, up to three excluded hours only add a missing-time note. Longer gaps make the week partial. Overlaps count once. |
 | Covered range with zero observed sessions | Zero recorded activity. This alone cannot prove collection was uninterrupted. |
 | Rate or average has no denominator | Show a dash. A missing money field means the role has no access. |
 
@@ -61,3 +69,68 @@ The unfiltered sales figures include orders without analytics, including any loa
 - Category and zone take slugs. Source and device take the groups above. Omit unused filters. The same filters apply to both comparison periods.
 - Category qualifies a session through a matching event or a linked basket containing that category. Zone requires a linked placement in that zone. With both filters, the same order must satisfy both. Keep the qualifying session's earlier events, including landing and checkout. A zone-filtered conversion rate describes buyers with a known zone and generally reaches 100%. It cannot measure demand among visitors who never ordered.
 - Sales use the order's delivery zone and whole matching basket for order counts and AOV. Product breakdowns count only matching lines. Source or device filters include only orders with matching placement attribution, even if placement preceded the completion period.
+
+## Progress verdicts
+
+Every progress number is judged by one library, [src/lib/admin/progress](../../src/lib/admin/progress/index.ts) (analytics plan Part 3, slice S1). It is pure code: S2 supplies the weekly and daily figures and settings, and the screens translate its keys.
+
+**Periods (decision D9).** A day runs midnight to midnight in Dar es Salaam (UTC+03). A week runs Monday 00:00 to Sunday 24:00. Periods are shop dates with an exclusive end.
+
+**Coverage, per family.** Website metrics depend on tracking; order and stock metrics depend on trading. Only a **covered** period is judged or used in "typical". A period with no data shows no number at all, never zero.
+
+| State | When | Number shown | Verdict |
+| --- | --- | --- | --- |
+| Covered | The whole period was tracked (website) or trading (orders) and has ended | Yes | Yes |
+| Partial | Tracking or trading started mid-period, the period is still running, the 13-month retention boundary falls inside it, or website test windows add up to **more than 3 hours** (3 hours or less only adds a footnote) | Yes, marked partial | No |
+| Not tracked | Before tracking began, not started yet, or wholly inside a test window | No (gap) | No |
+| Not trading yet | Before the Owner's trading start date (`trading_since`), or no date yet | No (gap) | No |
+| Before clean counting | Progress treats a period before `web_counts_from`, or with no clean date yet, as untracked | No (gap) | No |
+| Expired | Website period wholly before the 13-month retention boundary | No | No |
+| Possible gap | A covered website day with zero visits while storefront orders arrived, or zero visits when the typical same weekday has 20 or more, until the Lead confirms it | Yes, with a note | No |
+
+The 3-hour test-window limit applies to days as well as weeks.
+
+**Enough data, and a real change.** A verdict needs enough data and a change bigger than normal week-to-week wobble.
+
+| Kind | Enough data when | Real change when |
+| --- | --- | --- |
+| Count | The larger value is at least 10 | Gap ≥ 2 × √(a + b) **and** ≥ 10% |
+| Rate | Each period has ≥ 30 in the denominator and ≥ 5 expected of the rarer outcome (pooled rate × denominator) | Two-proportion z ≥ 2 **and** relative change ≥ 10% |
+| Median time | ≥ 10 orders in each period | ≥ 20% **and** ≥ 10 minutes |
+| Average money | ≥ 10 completed orders in each period | ≥ 10% **and** ≥ TSh 1,000 |
+| Money total | ≥ 10 completed orders in each period | ≥ 15% |
+
+**Typical.** The typical week is the median of the 4 most recent covered weeks before the one judged (typical day: the 4 most recent covered same weekdays). For a rate, it is the median rate with the median denominator; for times and money, the median value with the median order count. Holiday periods are left out whenever at least 2 non-holiday covered periods remain. With 2 or 3 periods the screen says "typical (n weeks)". With fewer than 2 there is no typical value.
+
+**Verdict.** Better, Same, Worse or Too early to tell. Each metric declares whether higher or lower is better. The headline compares with typical when it exists, otherwise with the week before (a day: the same weekday a week earlier). Both comparisons are always returned. A week before that is not covered is never compared, so a gap can never produce "Better than 0". When one week is too small to judge, the headline widens to the last 4 weeks against the 4 weeks before. All 8 weeks must be covered. Counts, rates and money are added up; medians cannot be added, so a median time widens only with 4-week medians supplied by the database.
+
+**Holidays.** The reviewed list is [holidays.ts](../../src/lib/admin/progress/holidays.ts): the 11 fixed-date national holidays, Good Friday and Easter Monday (calculated), and the moon-dated Eid al-Fitr (2 days), Eid al-Adha and Maulid. A moon-dated holiday counts **only once marked confirmed**; the 2027 entries are expected dates awaiting the official announcement. Christmas and Boxing Day add a Christmas note, New Year's Day a New Year note, and any other holiday a generic holiday note.
+
+**Wording.** Reasons and notes are whole-sentence templates in `adminProgress` in both dictionaries, with singular and plural forms where the noun needs them (`tooFewOrdersOne` / `tooFewOrdersMany`). Values arrive raw: the screen formats numbers in the metric's unit (rates as 0–1 fractions), dates, durations in minutes, and translates the holiday name.
+
+**Kiswahili: pending native review.** All `adminProgress` Kiswahili (verdicts, states, reasons, notes, holiday names) is a proposal from the analytics plan's Part 8 glossary. It must be reviewed by the native reviewer (the same reviewer as CONTENT-08) before the Progress page ships.
+
+## Progress data
+
+The [weekly and daily reader](../../src/lib/admin/progress.ts) returns consecutive Dar es Salaam periods, oldest first, including the current unfinished period. The defaults are 13 weeks and 35 days. Maximum requests are 104 weeks and 730 days. A failed request or inconsistent history returns `null`. The reader passes each metric's coverage and sample to the S1 verdict library. A completed period with a known zero can be a baseline. A missing period cannot.
+
+**Start dates.** Only the Owner can edit `trading_since` in the shop. An empty date uses the local date of the first paid, completed non-demo order. Without either, trading measures are unavailable. The Lead sets `web_counts_from` after clean counting is verified. Until set, website measures are unavailable. Progress starts website observation at the later of that date and the first accepted event, subject to retention. A period spanning that start is partial. Fully excluded periods return null. Overlapping windows count once, and their reasons stay private. Paid sales remain independent of website tracking.
+
+**Demo activity.** All Progress measures exclude demo orders, including their placement links, cost lines, delivery attempts and issue reports. A flag records whether the database contains any demo orders. The separate Website Journey reports retain their existing rules.
+
+| Progress measure | How to read it |
+| --- | --- |
+| Orders placed and cancellation rate | Count placements that have not been cancelled. Divide cancellations in the placement cohort by all placements in that cohort. |
+| Completed orders and product sales | Use paid completions by completion time. Sales are merchandise subtotals less discounts. Divide by completions and round to whole TZS for average order value. |
+| Revenue collected | Sum payments by payment time, including delivery and excluding cancellations. The sample is the number of payments. |
+| Gross profit | Use the dashboard's whole-shilling allocation of discounts across lines. Subtract captured costs from discounted sales of lines with known costs. Show profit only when those lines cover at least 80% of discounted sales. Missing costs never become zero costs. |
+| Visits and conversion | Count distinct sessions with an eligible event. Divide sessions with a placement by visits. A session spanning several days counts once in a week. |
+| Add to cart and checkout completion | Among sessions viewing a product, count those also adding an item. Among sessions reaching checkout, count those also placing an order. Each ratio counts each eligible session once per period. |
+| Search misses | Divide searches returning zero results by all searches. |
+| Buyers | Count the first paid completion for each phone across its non-demo history as a new buyer. Returning share is the fraction of completions that are subsequent orders. No phone leaves the function. |
+| Service times | Median minutes from placement to confirmation for orders placed Monday through Saturday from 08:00 up to 18:00, the plan's provisional hours. Delivery time uses placement to paid completion by completion date. Four-week medians use individual orders. |
+| First-time delivery | Group each order by its first recorded dispatch. Count completed orders without a failed attempt over all dispatched orders. A retry does not create a new first dispatch. |
+| Issues per 100 completions | Divide reports filed in the period by paid completions and multiply by 100 for display. Several issues may concern one order. |
+| Stock-out days | Rank the top 20 products by units sold in the trailing 28 days at each period end. Count each product once per local day with a recorded interval of zero or negative available stock at the main location. Sum these product-days. |
+
+Only the Owner and Manager receive the money group, including cost coverage. A rate with no denominator, a median with no timed orders and an average with no completions have no value. The reader checks full days for potential gaps using eligible storefront orders and prior covered same weekdays in the requested history. It withholds verdicts on affected periods.

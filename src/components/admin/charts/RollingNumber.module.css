@@ -1,0 +1,10 @@
+/* The Overview need not be inside .admin-kit. */
+.number {
+  --kit-count: 390ms;
+  --kit-base: 190ms;
+  --kit-ease-out: cubic-bezier(.23, .82, .27, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .number { --kit-base: 0ms; --kit-count: 0ms; }
+}
+.number :global(.kit-counter__symbol) { white-space: pre; }

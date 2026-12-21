@@ -6,7 +6,12 @@ import type { Device, Source } from "@/lib/analytics/tracker";
 
 export type AnalyticsFilters = { category?: string; zone?: string; source?: Source; device?: Device };
 export type AnalyticsRange = DashboardRange & AnalyticsFilters;
+const instant = z.iso.datetime({ offset: true });
+const exclusion = z.object({ starts_at: instant, ends_at: instant })
+  .refine(window => Date.parse(window.starts_at) < Date.parse(window.ends_at));
 const metadata = z.object({
+  // Older databases omit this field until the Lead applies the migration.
+  exclusions: z.array(exclusion).optional(),
   tracking_since: z.string().nullable(), retained_from: z.string(), refreshed_at: z.string(),
   from: z.string(), to: z.string(), time_zone: z.literal("Africa/Dar_es_Salaam"),
 });
