@@ -260,7 +260,7 @@ function WorkspaceShell({ children, staff, newOrders, openIssues, initialCollaps
       </div>
       <nav id="admin-sidebar-navigation" aria-label={t.navigation} className="admin-sidebar-nav">
         <div className="admin-sidebar-links">
-          {collapsed && <GlideIndicator active={pathname} selector='a[aria-current="page"]:not([inert] *)' />}
+          {collapsed && <GlideIndicator vertical active={pathname} selector='a[aria-current="page"]:not([inert] *)' />}
           <Link href="/admin" className="admin-nav-overview" aria-current={pathname === "/admin" ? "page" : undefined}
             data-sidebar-tip={collapsed ? t.nav.overview : undefined}>
             <AdminIcon name="overview"/><span>{t.nav.overview}</span>

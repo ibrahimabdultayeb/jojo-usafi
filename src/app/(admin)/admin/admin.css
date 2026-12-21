@@ -241,12 +241,15 @@
 .admin-sidebar-nav[data-below] { --bottom-edge:24px; }
 /* One set of rows for both widths. Only horizontal indentation changes.
    Keep text out of the height calculation even while width is interpolating. */
-.admin-sidebar-links { position:relative; isolation:isolate; padding:10px 13px 10px 14px; }
-.admin-sidebar .admin-nav-overview { margin:0 0 6px 2px; min-height:44px; padding:0 12px; overflow:clip; }
+.admin-sidebar-links {
+  --nav-left:14px; --nav-right:13px; /* 44px targets inside the 72px rail and its 1px border */
+  position:relative; isolation:isolate; padding:10px var(--nav-right) 10px var(--nav-left);
+}
+.admin-sidebar .admin-nav-overview { margin:0 0 6px 2px; height:44px; min-height:44px; white-space:nowrap; padding:0 12px; overflow:clip; }
 .admin-sidebar .admin-branch-menu { margin-left:4px; padding-left:0; }
 .admin-sidebar .admin-branch-section + .admin-branch-section { margin-top:8px; }
 .admin-sidebar .admin-branch-head {
-  position:relative; justify-content:flex-end; height:44px; padding:0 14px;
+  position:relative; justify-content:flex-end; height:44px; overflow:clip; padding:0 14px;
   font-size:11px; text-transform:uppercase; letter-spacing:.105em; color:var(--admin-muted);
 }
 .admin-sidebar .admin-branch-head span { position:absolute; left:10px; white-space:nowrap; }
@@ -275,10 +278,10 @@
 .admin-sidebar .admin-branch-item:has(.admin-nav-count) { padding-right:8px; }
 .admin-workspace[data-sidebar-collapsed=true] { --sidebar-width:72px; }
 [data-sidebar-collapsed=true] .admin-sidebar :is(.admin-branch-menu,.admin-nav-overview) { margin-left:0; }
-[data-sidebar-collapsed=true] .admin-sidebar :is(.admin-branch-lines,.admin-branch-marker),
+[data-sidebar-collapsed=true] .admin-sidebar .admin-branch-menu :is(.admin-branch-lines,.admin-branch-marker),
 [data-sidebar-collapsed=true] .admin-sidebar .admin-branch-menu::before { opacity:0; }
 [data-sidebar-collapsed=true] .admin-sidebar .admin-branch-item:has(.admin-nav-count)::after {
-  content:""; position:absolute; top:6px; right:6px; width:8px; height:8px; border-radius:50%;
+  content:""; position:absolute; top:6px; left:30px; width:8px; height:8px; border-radius:50%;
   background:var(--admin-rail-count); box-shadow:0 0 0 2px var(--admin-rail-solid);
 }
 .admin-staff { flex:none; padding:12px 14px; border-top:1px solid var(--admin-line); }
@@ -812,13 +815,19 @@ html:has(body.admin-root) { --admin-canvas:#F3F6FA; --admin-scrollbar:#8392AA; c
   [data-sidebar-ready=true][data-sidebar-collapsed=false] .admin-sidebar :is(.admin-nav-overview span,.admin-branch-head span,.admin-branch-item span,.admin-nav-count,.admin-brand) {
     transition-delay:var(--admin-dur-base);
   }
+  [data-sidebar-ready=true] .admin-sidebar .admin-branch-lines { transition-duration:var(--admin-dur-quick); }
+  [data-sidebar-ready=true][data-sidebar-collapsed=false] .admin-sidebar .admin-branch-lines { transition-delay:var(--admin-dur-base); }
+  [data-sidebar-ready=true] .admin-account:not([popover]) :is(.admin-staff-details,.admin-signout) {
+    transition:opacity var(--admin-dur-quick) var(--admin-ease-out) var(--admin-dur-base);
+    @starting-style { opacity:0; }
+  }
   [data-sidebar-ready=true] .admin-sidebar :is(.admin-nav-overview,.admin-branch-menu,.admin-branch-item) {
     transition:margin-left var(--admin-dur-slow) var(--admin-ease-inout),
       background-color var(--admin-dur-quick) var(--admin-ease-out), color var(--admin-dur-quick) var(--admin-ease-out);
   }
 }
 :is(.admin-bottom-nav,.admin-sidebar-links) > .admin-glide { z-index:-1; }
-.admin-sidebar-links > .admin-glide { border-radius:11px; }
+.admin-sidebar-links > .admin-glide { left:var(--nav-left); right:var(--nav-right); border-radius:11px; }
 .admin-bottom-nav > .admin-glide { border-radius:0; background:var(--admin-selected); box-shadow:inset 0 2px var(--admin-blue); }
 .admin-bottom-nav:has(> .admin-glide[style]:not([hidden])) > a[aria-current=page] { color:var(--admin-selected-ink); }
 /* The phone menu sheet is the navy rail on a small screen. */

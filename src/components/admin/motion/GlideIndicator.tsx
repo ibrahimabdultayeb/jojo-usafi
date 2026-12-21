@@ -4,10 +4,12 @@ import { useLayoutEffect, useRef } from "react";
 import "./layout-motion.css";
 
 /** Place inside a positioned group, alongside the selectable items. */
-export function GlideIndicator({ active, selector = '[aria-selected="true"]', className = "" }: {
+export function GlideIndicator({ active, selector = '[aria-selected="true"]', className = "", vertical = false }: {
   active: string | number;
   selector?: string;
   className?: string;
+  /** Use the group's CSS gutters for width, even during a sidebar resize. */
+  vertical?: boolean;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
@@ -19,17 +21,17 @@ export function GlideIndicator({ active, selector = '[aria-selected="true"]', cl
         bar.hidden = true;
         return;
       }
-      // Normalize against the first item so only the transform interpolates.
-      const width = bar.offsetWidth || item.offsetWidth;
-      bar.style.width = width + "px";
       bar.style.height = item.offsetHeight + "px";
-      // Sidebar links can be inside positioned branch groups.
-      let x = item.offsetLeft, y = item.offsetTop;
-      for (let parent = item.offsetParent; parent instanceof HTMLElement && parent !== group; parent = parent.offsetParent) {
-        x += parent.offsetLeft;
-        y += parent.offsetTop;
+      if (vertical) {
+        // Links inside positioned branch groups have a different offset parent.
+        const y = item.getBoundingClientRect().top - group.getBoundingClientRect().top;
+        bar.style.transform = `translateY(${y}px)`;
+      } else {
+        // Normalize against the first item so only the transform interpolates.
+        const width = bar.offsetWidth || item.offsetWidth;
+        bar.style.width = width + "px";
+        bar.style.transform = `translateX(${item.offsetLeft}px) translateY(${item.offsetTop}px) scaleX(${item.offsetWidth / width})`;
       }
-      bar.style.transform = `translateX(${x}px) translateY(${y}px) scaleX(${item.offsetWidth / width})`;
       bar.hidden = false;
     }
     measure();
@@ -39,7 +41,7 @@ export function GlideIndicator({ active, selector = '[aria-selected="true"]', cl
     const labels = new MutationObserver(measure);
     labels.observe(group, { childList:true, characterData:true, subtree:true, attributeFilter:["inert"] });
     return () => { resize.disconnect(); labels.disconnect(); };
-  }, [active, selector]);
+  }, [active, selector, vertical]);
 
-  return <span aria-hidden="true" ref={ref} className={`admin-glide ${className}`} />;
+  return <span aria-hidden="true" hidden={vertical} ref={ref} className={`admin-glide ${className}`} />;
 }
