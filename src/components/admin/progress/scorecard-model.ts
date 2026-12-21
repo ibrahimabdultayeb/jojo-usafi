@@ -147,7 +147,8 @@ export function sampleReason(key: ReasonKey, values: Values, noun?: SampleNoun):
   return noun && SAMPLE_SHORT.has(key) ? { key: "fewSample", values: { ...values, count: values.count ?? 0, noun } } : { key, values };
 }
 
-function comparison(j: Judgement, hold: boolean, noun?: SampleNoun): Comparison {
+/** An S1 judgement as the page shows it, held as "Too early" before the first verdict day. */
+export function comparison(j: Judgement, hold: boolean, noun?: SampleNoun): Comparison {
   const held = hold && (j.verdict === "better" || j.verdict === "same" || j.verdict === "worse");
   return held
     ? { verdict: "tooEarly", reason: { key: "firstVerdicts", values: { date: FIRST_VERDICT_DAY } }, direction: null, notes: j.notes, held }

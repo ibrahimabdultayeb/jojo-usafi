@@ -2440,6 +2440,10 @@ export type Database = {
         Args: { p_from: string; p_to: string }
         Returns: Json[]
       }
+      jojo_delivery_performance: {
+        Args: { p_from: string; p_to: string }
+        Returns: Json[]
+      }
       jojo_discard_website_draft: {
         Args: { p_version: string }
         Returns: boolean
