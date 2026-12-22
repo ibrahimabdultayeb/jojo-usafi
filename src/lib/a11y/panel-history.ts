@@ -89,12 +89,29 @@ export function usePanelHistory(panel: Panel, open: boolean, toggle: Toggle) {
     panels.set(panel, value => handler.current(value));
     // Refresh keeps the existing entry. Reattach the UI once the header's
     // initial page setup has run, without pushing another Back step.
-    const frame = requestAnimationFrame(() => {
-      const entry = current();
-      if (active || returning || entry?.panel !== panel) return;
-      window.scrollTo({ top: entry.y, behavior: "instant" });
-      handler.current(true);
-    });
+    let frame = 0;
+    if (current()?.panel === panel) {
+      // The initial streamed shell can be much shorter than the actual page.
+      const start = performance.now();
+      let height = 0;
+      let changed = start;
+      const resume = (now: number) => {
+        const entry = current();
+        if (active || returning || entry?.panel !== panel) return;
+        if (height !== document.documentElement.scrollHeight) {
+          height = document.documentElement.scrollHeight;
+          changed = now;
+        }
+        if (now - start < 2500 && (height < entry.y + innerHeight ||
+            document.fonts.status === "loading" || now - changed < 150)) {
+          frame = requestAnimationFrame(resume);
+          return;
+        }
+        window.scrollTo({ top: entry.y, behavior: "instant" });
+        handler.current(true);
+      };
+      frame = requestAnimationFrame(resume);
+    }
     return () => {
       cancelAnimationFrame(frame);
       panels.delete(panel);
