@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jojo Usafi · Mobile audit 22 Dec · Device gallery</title>
+<style>
+  :root {
+    --ink: #0f1b33; --muted: #5b6577; --line: #dfe4ec; --page: #f4f6f9; --card: #fff;
+    --accent: #1d4ed8; --bezel: #15171c; --zoom: .6;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); background: var(--page);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  header.top { position: sticky; top: 0; z-index: 5; background: rgb(255 255 255 / .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 1680px; margin: 0 auto; padding: 0 24px; }
+  .title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 14px 0 8px; }
+  h1 { font-size: 18px; margin: 0; font-weight: 650; }
+  .meta { font-size: 13px; color: var(--muted); }
+  .meta a { color: var(--accent); }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 6px 0 12px; }
+  .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .group > span { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-right: 2px; }
+  button.chip { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  button.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  button.chip:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .picks { padding-bottom: 12px; }
+  label.zoom { font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+  main { padding: 26px 0 80px; }
+  h2 { font-size: 22px; margin: 0 0 4px; font-weight: 650; }
+  .lead { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 34px 30px; align-items: flex-start; }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .frame { background: var(--bezel); padding: calc(10px * var(--zoom) / .6); border-radius: calc(36px * var(--zoom) / .6); box-shadow: 0 12px 30px rgb(15 27 51 / .18); position: relative; }
+  .frame.tablet { border-radius: calc(26px * var(--zoom) / .6); padding: calc(14px * var(--zoom) / .6); }
+  .frame.landscape { border-radius: calc(30px * var(--zoom) / .6); }
+  .screen { display: block; overflow: hidden; border-radius: calc(26px * var(--zoom) / .6); background: #e9edf3; position: relative; }
+  .frame.tablet .screen { border-radius: calc(12px * var(--zoom) / .6); }
+  .frame.landscape .screen { border-radius: calc(20px * var(--zoom) / .6); }
+  .screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .screen .missing { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; text-align: center; padding: 12px; }
+  figcaption { font-size: 13px; line-height: 1.45; max-width: 100%; }
+  figcaption b { font-weight: 650; }
+  figcaption .sub { color: var(--muted); }
+  figcaption .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 2px; }
+  figcaption a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  figcaption a:hover { text-decoration: underline; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: #e8eefc; color: var(--accent); margin-left: 4px; vertical-align: 1px; }
+  .badge.sw { background: #e6f6ee; color: #11734a; }
+  .note { margin-top: 40px; font-size: 13px; color: var(--muted); max-width: 900px; line-height: 1.55; }
+  @media (max-width: 700px) { .wrap { padding: 0 14px; } :root { --zoom: .5; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="title">
+      <h1>Jojo Usafi customer website · phones &amp; tablets</h1>
+      <span class="meta" id="meta">Mobile audit 1 of 4 · <a href="../1-design.md">Read the design critique</a></span>
+    </div>
+    <div class="controls">
+      <div class="group" role="group" aria-label="View by">
+        <span>View by</span>
+        <button class="chip" data-mode="screen" aria-pressed="true">Screen</button>
+        <button class="chip" data-mode="device" aria-pressed="false">Device</button>
+      </div>
+      <div class="group" role="group" aria-label="Language">
+        <span>Language</span>
+        <button class="chip" data-lang="en" aria-pressed="true">English</button>
+        <button class="chip" data-lang="sw" aria-pressed="true">Kiswahili</button>
+      </div>
+      <label class="zoom">Size <input type="range" id="zoom" min="35" max="100" value="60" aria-label="Frame size"></label>
+    </div>
+    <div class="group picks" role="group" id="picks" aria-label="Choose"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 id="heading"></h2>
+  <p class="lead" id="lead"></p>
+  <div class="grid" id="grid"></div>
+  <p class="note">
+    Real screenshots of a local production build (local test data, never the live site) in Chromium with touch emulation
+    and a phone or tablet browser identity. Each frame shows the <b>first screen</b> a shopper sees on arrival, before any scrolling.
+    <b>Full page</b> opens the whole page, captured after scrolling slowly to the bottom so scroll-revealed sections and lazy photos
+    are really there. Bars that float over the page (header, bottom dock, add-to-cart bar) appear once in a full-page capture.
+    Overlays (search, menu, cart drawer) are fixed to the screen, so they have a first screen only. Kiswahili was captured at 390 and 768.
+  </p>
+  <p class="note">
+    <b>Why the home page has a tall empty navy band in its full-page capture:</b> on phones taller than 680px the
+    “Shop by Need” section is <i>pinned</i>: it stays stuck on screen while the shopper scrolls through its five slides.
+    A full-page photo can only show the slide once, so the scrolling distance it uses shows up as empty navy. Shoppers do not
+    see a blank area, but they do scroll that whole distance. The design critique discusses this.
+  </p>
+  <p class="note">
+    <b>Test data you can ignore:</b> the top banner sometimes reads “PROOF DRAFT — Free delivery mxtrh21l” and the Contact page says
+    “Contact details coming soon”. Both come from the local test database, not from the live shop’s settings. The banner rotates
+    between messages, which is why it differs from frame to frame.
+  </p>
+</main>
+
+<script id="manifest" type="application/json">{"captured":"2026-12-22T09:41:24.676Z","product":"multix-multipurpose-detergent-lemon-fresh-5lt","devices":[{"id":"320x568","label":"Small phone","note":"iPhone SE (1st gen) class","width":320,"height":568,"kind":"phone"},{"id":"360x800","label":"Android phone","note":"Galaxy A / S class","width":360,"height":800,"kind":"phone"},{"id":"390x844","label":"iPhone","note":"iPhone 13 / 14 / 15","width":390,"height":844,"kind":"phone","sw":true},{"id":"430x932","label":"Large iPhone","note":"iPhone Pro Max / Plus","width":430,"height":932,"kind":"phone"},{"id":"844x390","label":"Phone, landscape","note":"iPhone 14 turned sideways","width":844,"height":390,"kind":"landscape"},{"id":"768x1024","label":"iPad mini","note":"small tablet, portrait","width":768,"height":1024,"kind":"tablet","sw":true},{"id":"820x1180","label":"iPad Air","note":"tablet, portrait","width":820,"height":1180,"kind":"tablet"},{"id":"1024x1366","label":"iPad Pro 12.9\"","note":"large tablet, portrait","width":1024,"height":1366,"kind":"tablet"}],"screens":[{"id":"home","label":"Home","full":true},{"id":"shop","label":"Shop","full":true},{"id":"category","label":"Category (Laundry Care)","full":true},{"id":"product","label":"Product","full":true},{"id":"search","label":"Search open","full":false},{"id":"menu","label":"Menu open","full":false},{"id":"drawer","label":"Cart drawer","full":false},{"id":"cart","label":"Cart","full":true},{"id":"checkout","label":"Checkout","full":true},{"id":"track","label":"Track order","full":true},{"id":"contact","label":"Contact","full":true},{"id":"notfound","label":"404 page","full":true}],"shots":{"390x844_en_home":{"first":[780,1688],"full":[390,6694],"screens":7.9,"status":200,"failed":false},"390x844_sw_home":{"first":[780,1688],"full":[390,6813],"screens":8.1,"status":200,"failed":false},"390x844_en_shop":{"first":[780,1688],"full":[390,5232],"screens":6.2,"status":200,"failed":false},"390x844_sw_shop":{"first":[780,1688],"full":[390,5232],"screens":6.2,"status":200,"failed":false},"390x844_en_category":{"first":[780,1688],"full":[390,4098],"screens":4.9,"status":200,"failed":false},"390x844_sw_category":{"first":[780,1688],"full":[390,4098],"screens":4.9,"status":200,"failed":false},"390x844_sw_product":{"first":[780,1688],"full":[390,2329],"screens":2.8,"status":200,"failed":false},"390x844_en_product":{"first":[780,1688],"full":[390,2306],"screens":2.7,"status":200,"failed":false},"390x844_sw_search":{"first":[780,1688],"full":null,"screens":null,"status":200,"failed":false},"390x844_en_search":{"first":[780,1688],"full":null,"screens":null,"status":200,"failed":false},"390x844_en_menu":{"first":[780,1688],"full":null,"screens":null,"status":200,"failed":false},"390x844_sw_menu":{"first":[780,1688],"full":null,"screens":null,"status":200,"failed":false},"390x844_en_drawer":{"first":[780,1688],"full":null,"screens":null,"status":200,"failed":false},"390x844_sw_drawer":{"first":[780,1688],"full":null,"screens":null,"status":200,"failed":false},"390x844_en_cart":{"first":[780,1688],"full":[390,1929],"screens":2.3,"status":200,"failed":false},"390x844_sw_cart":{"first":[780,1688],"full":[390,1965],"screens":2.3,"status":200,"failed":false},"390x844_en_checkout":{"first":[780,1688],"full":[390,2435],"screens":2.9,"status":200,"failed":false},"390x844_sw_checkout":{"first":[780,1688],"full":[390,2435],"screens":2.9,"status":200,"failed":false},"390x844_en_track":{"first":[780,1688],"full":[390,1807],"screens":2.1,"status":200,"failed":false},"390x844_sw_track":{"first":[780,1688],"full":[390,1805],"screens":2.1,"status":200,"failed":false},"390x844_en_contact":{"first":[780,1688],"full":[390,1415],"screens":1.7,"status":200,"failed":false},"390x844_sw_contact":{"first":[780,1688],"full":[390,1415],"screens":1.7,"status":200,"failed":false},"390x844_en_notfound":{"first":[780,1688],"full":[390,1626],"screens":1.9,"status":404,"failed":false},"390x844_sw_notfound":{"first":[780,1688],"full":[390,1647],"screens":2,"status":404,"failed":false},"320x568_en_home":{"first":[640,1136],"full":[320,5839],"screens":10.3,"status":200,"failed":false},"360x800_en_home":{"first":[720,1600],"full":[360,6522],"screens":8.2,"status":200,"failed":false},"430x932_en_home":{"first":[860,1864],"full":[430,6991],"screens":7.5,"status":200,"failed":false},"320x568_en_shop":{"first":[640,1136],"full":[320,5174],"screens":9.1,"status":200,"failed":false},"360x800_en_shop":{"first":[720,1600],"full":[360,4997],"screens":6.2,"status":200,"failed":false},"430x932_en_shop":{"first":[860,1864],"full":[430,5353],"screens":5.7,"status":200,"failed":false},"320x568_en_category":{"first":[640,1136],"full":[320,4005],"screens":7.1,"status":200,"failed":false},"360x800_en_category":{"first":[720,1600],"full":[360,3947],"screens":4.9,"status":200,"failed":false},"430x932_en_category":{"first":[860,1864],"full":[430,4250],"screens":4.6,"status":200,"failed":false},"320x568_en_product":{"first":[640,1136],"full":[320,2103],"screens":3.7,"status":200,"failed":false},"360x800_en_product":{"first":[720,1600],"full":[360,2321],"screens":2.9,"status":200,"failed":false},"430x932_en_product":{"first":[860,1864],"full":[430,2345],"screens":2.5,"status":200,"failed":false},"320x568_en_search":{"first":[640,1136],"full":null,"screens":null,"status":200,"failed":false},"360x800_en_search":{"first":[720,1600],"full":null,"screens":null,"status":200,"failed":false},"430x932_en_search":{"first":[860,1864],"full":null,"screens":null,"status":200,"failed":false},"320x568_en_menu":{"first":[640,1136],"full":null,"screens":null,"status":200,"failed":false},"360x800_en_menu":{"first":[720,1600],"full":null,"screens":null,"status":200,"failed":false},"430x932_en_menu":{"first":[860,1864],"full":null,"screens":null,"status":200,"failed":false},"320x568_en_drawer":{"first":[640,1136],"full":null,"screens":null,"status":200,"failed":false},"360x800_en_drawer":{"first":[720,1600],"full":null,"screens":null,"status":200,"failed":false},"430x932_en_drawer":{"first":[860,1864],"full":null,"screens":null,"status":200,"failed":false},"320x568_en_cart":{"first":[640,1136],"full":[320,2129],"screens":3.7,"status":200,"failed":false},"360x800_en_cart":{"first":[720,1600],"full":[360,1929],"screens":2.4,"status":200,"failed":false},"430x932_en_cart":{"first":[860,1864],"full":[430,1903],"screens":2,"status":200,"failed":false},"320x568_en_checkout":{"first":[640,1136],"full":[320,2542],"screens":4.5,"status":200,"failed":false},"360x800_en_checkout":{"first":[720,1600],"full":[360,2458],"screens":3.1,"status":200,"failed":false},"430x932_en_checkout":{"first":[860,1864],"full":[430,2391],"screens":2.6,"status":200,"failed":false},"320x568_en_track":{"first":[640,1136],"full":[320,1829],"screens":3.2,"status":200,"failed":false},"360x800_en_track":{"first":[720,1600],"full":[360,1807],"screens":2.3,"status":200,"failed":false},"320x568_en_contact":{"first":[640,1136],"full":[320,1318],"screens":2.3,"status":200,"failed":false},"430x932_en_track":{"first":[860,1864],"full":[430,1769],"screens":1.9,"status":200,"failed":false},"360x800_en_contact":{"first":[720,1600],"full":[360,1371],"screens":1.7,"status":200,"failed":false},"320x568_en_notfound":{"first":[640,1136],"full":[320,1391],"screens":2.4,"status":404,"failed":false},"430x932_en_contact":{"first":[860,1864],"full":[430,1503],"screens":1.6,"status":200,"failed":false},"360x800_en_notfound":{"first":[720,1600],"full":[360,1659],"screens":2.1,"status":404,"failed":false},"430x932_en_notfound":{"first":[860,1864],"full":[430,1702],"screens":1.8,"status":404,"failed":false},"844x390_en_home":{"first":[1300,601],"full":[844,3785],"screens":9.7,"status":200,"failed":false},"768x1024_en_home":{"first":[1100,1467],"full":[768,7296],"screens":7.1,"status":200,"failed":false},"844x390_en_shop":{"first":[1300,601],"full":[844,3537],"screens":9.1,"status":200,"failed":false},"768x1024_sw_home":{"first":[1100,1467],"full":[768,7369],"screens":7.2,"status":200,"failed":false},"844x390_en_category":{"first":[1300,601],"full":[844,2941],"screens":7.5,"status":200,"failed":false},"768x1024_en_shop":{"first":[1100,1467],"full":[768,8009],"screens":7.8,"status":200,"failed":false},"768x1024_sw_shop":{"first":[1100,1467],"full":[768,8009],"screens":7.8,"status":200,"failed":false},"844x390_en_product":{"first":[1300,601],"full":[844,2327],"screens":6,"status":200,"failed":false},"768x1024_en_category":{"first":[1100,1467],"full":[768,6295],"screens":6.1,"status":200,"failed":false},"768x1024_sw_category":{"first":[1100,1467],"full":[768,6295],"screens":6.1,"status":200,"failed":false},"768x1024_en_product":{"first":[1100,1467],"full":[768,2736],"screens":2.7,"status":200,"failed":false},"768x1024_sw_product":{"first":[1100,1467],"full":[768,2736],"screens":2.7,"status":200,"failed":false},"844x390_en_search":{"first":[1300,601],"full":null,"screens":null,"status":200,"failed":false},"768x1024_en_search":{"first":[1100,1467],"full":null,"screens":null,"status":200,"failed":false},"768x1024_sw_search":{"first":[1100,1467],"full":null,"screens":null,"status":200,"failed":false},"844x390_en_menu":{"first":[1300,601],"full":null,"screens":null,"status":200,"failed":false},"768x1024_en_menu":{"first":[1100,1467],"full":null,"screens":null,"status":200,"failed":false},"768x1024_sw_menu":{"first":[1100,1467],"full":null,"screens":null,"status":200,"failed":false},"844x390_en_drawer":{"first":[1300,601],"full":null,"screens":null,"status":200,"failed":false},"844x390_en_cart":{"first":[1300,601],"full":[844,2170],"screens":5.6,"status":200,"failed":false},"768x1024_en_drawer":{"first":[1100,1467],"full":null,"screens":null,"status":200,"failed":false},"768x1024_sw_drawer":{"first":[1100,1467],"full":null,"screens":null,"status":200,"failed":false},"844x390_en_checkout":{"first":[1300,601],"full":[844,2553],"screens":6.5,"status":200,"failed":false},"768x1024_en_cart":{"first":[1100,1467],"full":[768,2170],"screens":2.1,"status":200,"failed":false},"768x1024_sw_cart":{"first":[1100,1467],"full":[768,2170],"screens":2.1,"status":200,"failed":false},"844x390_en_track":{"first":[1300,601],"full":[844,2037],"screens":5.2,"status":200,"failed":false},"768x1024_en_checkout":{"first":[1100,1467],"full":[768,2553],"screens":2.5,"status":200,"failed":false},"768x1024_sw_checkout":{"first":[1100,1467],"full":[768,2553],"screens":2.5,"status":200,"failed":false},"844x390_en_contact":{"first":[1300,601],"full":[844,1585],"screens":4.1,"status":200,"failed":false},"768x1024_en_track":{"first":[1100,1467],"full":[768,2037],"screens":2,"status":200,"failed":false},"768x1024_sw_track":{"first":[1100,1467],"full":[768,2037],"screens":2,"status":200,"failed":false},"844x390_en_notfound":{"first":[1300,601],"full":[844,1745],"screens":4.5,"status":404,"failed":false},"768x1024_en_contact":{"first":[1100,1467],"full":[768,1845],"screens":1.8,"status":200,"failed":false},"768x1024_sw_contact":{"first":[1100,1467],"full":[768,1845],"screens":1.8,"status":200,"failed":false},"768x1024_en_notfound":{"first":[1100,1467],"full":[768,1845],"screens":1.8,"status":404,"failed":false},"768x1024_sw_notfound":{"first":[1100,1467],"full":[768,1845],"screens":1.8,"status":404,"failed":false},"820x1180_en_home":{"first":[1100,1583],"full":[820,7730],"screens":6.6,"status":200,"failed":false},"1024x1366_en_home":{"first":[1100,1467],"full":[1024,8199],"screens":6,"status":200,"failed":false},"820x1180_en_shop":{"first":[1100,1583],"full":[820,8337],"screens":7.1,"status":200,"failed":false},"1024x1366_en_shop":{"first":[1100,1467],"full":[1024,11221],"screens":8.2,"status":200,"failed":false},"820x1180_en_category":{"first":[1100,1583],"full":[820,6541],"screens":5.5,"status":200,"failed":false},"1024x1366_en_category":{"first":[1100,1467],"full":[1024,3153],"screens":2.3,"status":200,"failed":false},"820x1180_en_product":{"first":[1100,1583],"full":[820,2761],"screens":2.3,"status":200,"failed":false},"1024x1366_en_product":{"first":[1100,1467],"full":[1024,2414],"screens":1.8,"status":200,"failed":false},"820x1180_en_search":{"first":[1100,1583],"full":null,"screens":null,"status":200,"failed":false},"1024x1366_en_search":{"first":[1100,1467],"full":null,"screens":null,"status":200,"failed":false},"820x1180_en_menu":{"first":[1100,1583],"full":null,"screens":null,"status":200,"failed":false},"1024x1366_en_menu":{"first":[1100,1467],"full":null,"screens":null,"status":200,"failed":false},"820x1180_en_drawer":{"first":[1100,1583],"full":null,"screens":null,"status":200,"failed":false},"1024x1366_en_drawer":{"first":[1100,1467],"full":null,"screens":null,"status":200,"failed":false},"820x1180_en_cart":{"first":[1100,1583],"full":[820,2102],"screens":1.8,"status":200,"failed":false},"1024x1366_en_cart":{"first":[1100,1467],"full":[1024,1863],"screens":1.4,"status":200,"failed":false},"820x1180_en_checkout":{"first":[1100,1583],"full":[820,2553],"screens":2.2,"status":200,"failed":false},"1024x1366_en_checkout":{"first":[1100,1467],"full":[1024,2187],"screens":1.6,"status":200,"failed":false},"820x1180_en_track":{"first":[1100,1583],"full":[820,2037],"screens":1.7,"status":200,"failed":false},"1024x1366_en_track":{"first":[1100,1467],"full":[1024,1863],"screens":1.4,"status":200,"failed":false},"820x1180_en_contact":{"first":[1100,1583],"full":[820,2001],"screens":1.7,"status":200,"failed":false},"1024x1366_en_contact":{"first":[1100,1467],"full":[1024,2131],"screens":1.6,"status":200,"failed":false},"820x1180_en_notfound":{"first":[1100,1583],"full":[820,2001],"screens":1.7,"status":404,"failed":false},"1024x1366_en_notfound":{"first":[1100,1467],"full":[1024,1863],"screens":1.4,"status":404,"failed":false}}}</script>
+<script>
+(() => {
+  const data = JSON.parse(document.getElementById("manifest").textContent || "{}");
+  const devices = data.devices || [];
+  const screens = data.screens || [];
+  const shots = data.shots || {};
+  const state = { mode: "screen", pick: null, langs: new Set(["en", "sw"]) };
+  const $ = id => document.getElementById(id);
+
+  if (data.captured) {
+    const when = new Date(data.captured);
+    $("meta").insertAdjacentText("afterbegin", "Captured " + when.toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) + " · ");
+  }
+
+  function readHash() {
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (h.get("device") && devices.some(d => d.id === h.get("device"))) { state.mode = "device"; state.pick = h.get("device"); }
+    else if (h.get("screen") && screens.some(s => s.id === h.get("screen"))) { state.mode = "screen"; state.pick = h.get("screen"); }
+    if (h.get("lang")) state.langs = new Set(h.get("lang").split(",").filter(l => l === "en" || l === "sw"));
+    if (!state.langs.size) state.langs = new Set(["en"]);
+  }
+  function writeHash() {
+    const h = new URLSearchParams();
+    h.set(state.mode, state.pick);
+    if (state.langs.size === 1) h.set("lang", [...state.langs][0]);
+    history.replaceState(null, "", "#" + h.toString());
+  }
+
+  function frame(device, screen, lang) {
+    const key = device.id + "_" + lang + "_" + screen.id;
+    const shot = shots[key];
+    const zoom = Number($("zoom").value) / 100;
+    const w = Math.round(device.width * zoom), h = Math.round(device.height * zoom);
+    const fig = document.createElement("figure");
+    const box = document.createElement("div");
+    box.className = "frame " + device.kind;
+    const link = document.createElement("a");
+    link.className = "screen";
+    link.style.width = w + "px"; link.style.height = h + "px";
+    const firstSrc = "shots/" + key + ".jpg", fullSrc = "full/" + key + ".jpg";
+    const hasFull = screen.full && shot && shot.full;
+    link.href = hasFull ? fullSrc : firstSrc;
+    link.target = "_blank"; link.rel = "noopener";
+    link.setAttribute("aria-label", screen.label + " on " + device.label + (lang === "sw" ? " in Kiswahili" : "") + (hasFull ? ", open full page" : ", open screenshot"));
+    if (shot && shot.first) {
+      const img = document.createElement("img");
+      img.loading = "lazy"; img.decoding = "async";
+      img.width = w; img.height = h; img.alt = "";
+      img.src = firstSrc;
+      img.onerror = () => { img.remove(); link.insertAdjacentHTML("beforeend", '<span class="missing">Not captured</span>'); };
+      link.append(img);
+    } else {
+      link.insertAdjacentHTML("beforeend", '<span class="missing">Not captured</span>');
+    }
+    box.append(link);
+    const cap = document.createElement("figcaption");
+    cap.style.width = (w + 24) + "px";
+    const title = state.mode === "screen"
+      ? "<b>" + device.label + "</b> " + device.width + "×" + device.height
+      : "<b>" + screen.label + "</b>";
+    const sub = state.mode === "screen" ? device.note : device.label + " " + device.width + "×" + device.height;
+    const lenText = shot && shot.screens ? " · page is " + shot.screens + " screens long" : "";
+    const langBadge = lang === "sw" ? '<span class="badge sw">SW</span>' : '<span class="badge">EN</span>';
+    cap.innerHTML = title + langBadge + '<div class="sub">' + sub + lenText + "</div>" +
+      '<div class="links"><a href="' + firstSrc + '" target="_blank" rel="noopener">First screen ↗</a>' +
+      (hasFull ? '<a href="' + fullSrc + '" target="_blank" rel="noopener">Full page ↗</a>' : '<span class="sub">overlay, no full page</span>') + "</div>";
+    fig.append(box, cap);
+    return fig;
+  }
+
+  function render() {
+    document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
+    document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(state.langs.has(b.dataset.lang))));
+    const list = state.mode === "screen" ? screens : devices;
+    if (!list.some(x => x.id === state.pick)) state.pick = list[0] && list[0].id;
+    const picks = $("picks");
+    picks.innerHTML = "<span>" + (state.mode === "screen" ? "Screen" : "Device") + "</span>";
+    for (const item of list) {
+      const b = document.createElement("button");
+      b.className = "chip";
+      b.textContent = state.mode === "screen" ? item.label : item.label + " " + item.width + "×" + item.height;
+      b.setAttribute("aria-pressed", String(item.id === state.pick));
+      b.onclick = () => { state.pick = item.id; render(); };
+      picks.append(b);
+    }
+    const grid = $("grid");
+    grid.innerHTML = "";
+    if (state.mode === "screen") {
+      const screen = screens.find(s => s.id === state.pick);
+      $("heading").textContent = screen ? screen.label : "";
+      $("lead").textContent = "Every device, first screen. Click a frame to open the full page.";
+      for (const lang of ["en", "sw"]) {
+        if (!state.langs.has(lang)) continue;
+        for (const device of devices) {
+          if (lang === "sw" && !shots[device.id + "_sw_" + screen.id]) continue;
+          grid.append(frame(device, screen, lang));
+        }
+      }
+    } else {
+      const device = devices.find(d => d.id === state.pick);
+      $("heading").textContent = device ? device.label + " · " + device.width + "×" + device.height : "";
+      $("lead").textContent = device ? device.note + ". Every screen, first screen. Click a frame to open the full page." : "";
+      for (const screen of screens) for (const lang of ["en", "sw"]) {
+        if (!state.langs.has(lang)) continue;
+        if (lang === "sw" && !shots[device.id + "_sw_" + screen.id]) continue;
+        grid.append(frame(device, screen, lang));
+      }
+    }
+    if (!grid.children.length) grid.innerHTML = '<p class="lead">Nothing captured for this choice (Kiswahili exists at 390×844 and 768×1024 only).</p>';
+    writeHash();
+  }
+
+  document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { state.mode = b.dataset.mode; state.pick = null; render(); });
+  document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
+    const l = b.dataset.lang;
+    if (state.langs.has(l) && state.langs.size > 1) state.langs.delete(l); else state.langs.add(l);
+    render();
+  });
+  $("zoom").oninput = () => { document.documentElement.style.setProperty("--zoom", $("zoom").value / 100); render(); };
+  readHash();
+  render();
+})();
+</script>
+</body>
+</html>
