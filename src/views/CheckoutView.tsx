@@ -22,6 +22,7 @@ import { useLocale } from "@/lib/i18n/client";
 import { placeOrderAction, quoteAction } from "@/lib/commerce/actions";
 import { attemptOutcome, saveAttempt, loadAttempt, probeStorage, prepareAttempt, readIntent, dispatchAttempt, clearAttempt, type CheckoutAttempt } from "@/lib/commerce/attempt-client";
 import { checkoutAttemptFeedback } from "@/lib/commerce/attempt-presentation";
+import { allowedStep, DRAFT_KEY, historyStep, readDraft, type CheckoutStep } from "@/lib/commerce/checkout-draft";
 import { checkoutFields, contactFields, deliveryFields, validateFields, type CheckoutField, type FieldErrors } from "@/lib/commerce/checkout-fields";
 import { emptyCheckoutState } from "@/lib/commerce/state";
 import type { CartLine, CheckoutZone, Quote } from "@/lib/commerce/checkout";
@@ -83,8 +84,11 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       probeStorage(window.sessionStorage);
       const saved = loadAttempt(window.sessionStorage);
       setAttempt(saved);
-      if (saved) {
-        restoreFocus.current = true;
+      const draft = readDraft(window.sessionStorage);
+      // A pending order always wins over the draft. Only an explicit recovery
+      // may retry its saved key. A definitely rejected order can still be edited.
+      if (saved && (saved.status !== "correctable" || !draft)) {
+        restoreFocus.current = saved.status !== "correctable";
         const { fullName, phone, email, address, instructions } = saved.intent;
         const restored = splitDeliveryTime(instructions);
         setTime(restored.time);
@@ -92,7 +96,18 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
         setZoneSlug(saved.intent.zoneSlug);
         setPaymentPreference(saved.intent.paymentPreference);
         setDone([true, true, false]);
-        setStep(3);
+        setStep(saved.status === "correctable" ? 1 : 3);
+      } else if (draft) {
+        setDetails(draft.details);
+        setTime(draft.time);
+        setRemember(draft.remember);
+        setPrefilled(draft.remember);
+        setZoneSlug(draft.zoneSlug);
+        setPaymentPreference(draft.paymentPreference);
+        setErrors(draft.errors);
+        const step = allowedStep(historyStep(location.hash), draft);
+        setDone([step > 1, step === 3, false]);
+        setStep(step);
       }
       setStorageReady(true);
     } catch { setStorageError(true); }
@@ -101,6 +116,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   useEffect(() => {
     if (!window.matchMedia("(max-width: 1023.98px)").matches) return;
     try {
+      if (readDraft(window.sessionStorage) || loadAttempt(window.sessionStorage)) return;
       const raw = window.localStorage.getItem(REMEMBER_KEY);
       if (!raw) return;
       const saved = JSON.parse(raw) as Partial<typeof details>;
@@ -112,6 +128,48 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       setPrefilled(true);
     } catch { /* unreadable storage is simply ignored */ }
   }, []);
+
+  // Only the tab holds a draft. Never write the initial empty form over a
+  // restored one, or overwrite an unresolved attempt with an editable snapshot.
+  useEffect(() => {
+    if (!storageReady || !hydrated || !count || state.placed || (attempt && attempt.status !== "correctable")) return;
+    try {
+      window.sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
+        details, zoneSlug, time, paymentPreference, remember, errors,
+      }));
+    } catch { /* prepareAttempt still checks storage before any order can be sent. */ }
+  }, [storageReady, hydrated, count, state.placed, attempt, details, zoneSlug, time, paymentPreference, remember, errors]);
+
+  useEffect(() => {
+    // A page revived by Back may predate a change of language or a completed
+    // order. Read the current tab's records again before enabling the form.
+    const resume = (event: PageTransitionEvent) => { if (event.persisted) location.reload(); };
+    window.addEventListener("pageshow", resume);
+    return () => window.removeEventListener("pageshow", resume);
+  }, []);
+
+  useEffect(() => {
+    if (!storageReady || state.placed || (attempt && attempt.status !== "correctable")) return;
+    const pathname = location.pathname;
+    function navigate() {
+      if (pathname !== location.pathname) return;
+      const draft = readDraft(window.sessionStorage);
+      if (!draft) return;
+      const requested = historyStep(location.hash);
+      const target = allowedStep(requested, draft);
+      if (target < requested && history.state?.checkoutStep === requested) {
+        history.go(target - requested);
+        return;
+      }
+      setStep(target);
+      setDone([target > 1, target === 3, false]);
+      requestAnimationFrame(() => {
+        document.getElementById("step-" + target)?.scrollIntoView({ block: "start", behavior: "instant" });
+      });
+    }
+    window.addEventListener("popstate", navigate);
+    return () => window.removeEventListener("popstate", navigate);
+  }, [storageReady, attempt, state.placed]);
 
   useEffect(() => {
     if (!attempt || !restoreFocus.current) return;
@@ -222,6 +280,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   useEffect(() => {
     if (state.placed) {
       if (state.placed.orderId) track({ event: "order_placed", order_id: state.placed.orderId });
+      try { window.sessionStorage.removeItem(DRAFT_KEY); } catch { /* Storage may be blocked. */ }
       // Confirmation has rendered before the completed attempt/cart are cleared.
       try { if (attempt) clearAttempt(window.sessionStorage, attempt.key); } catch { /* Keep recovery record if storage fails. */ }
       try {
@@ -273,8 +332,25 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   const doneCount = done.filter(Boolean).length;
   const bodyHide = (n: number) => (step === n ? "" : "min-[2px]:max-lg:hidden");
 
-  function goStep(n: 1 | 2 | 3) {
+  function moveTo(n: CheckoutStep) {
+    if (window.matchMedia("(max-width: 1023.98px)").matches) {
+      const current = historyStep(location.hash);
+      // Edit and a server-side field correction walk back over the same
+      // entries. A fresh Continue naturally replaces any forward branch.
+      if (n < current && history.state?.checkoutStep === current) {
+        history.go(n - current);
+      } else if (n !== current) {
+        const url = location.pathname + location.search + (n === 1 ? "" : "#step-" + n);
+        const entry = { ...history.state, checkoutStep: n };
+        if (n > current) history.pushState(entry, "", url);
+        else history.replaceState(entry, "", url);
+      }
+    }
     setStep(n);
+  }
+
+  function goStep(n: CheckoutStep) {
+    moveTo(n);
     setTimeout(() => document.getElementById("step-" + n)?.scrollIntoView({ block: "start", behavior: reduced ? "instant" : "smooth" }), 60);
   }
 
@@ -292,7 +368,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     if (!trigger || trigger.getAttribute("aria-expanded") === "true") return;
     if (scroll) trigger.scrollIntoView({ block: "center", behavior: reduced ? "instant" : "smooth" });
     afterScroll(() => {
-      if (trigger.getAttribute("aria-expanded") === "true") return;
+      if (!trigger.getClientRects().length || trigger.getAttribute("aria-expanded") === "true") return;
       trigger.focus({ preventScroll: true });
       trigger.click();
     });
@@ -309,7 +385,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     if (!first) return false;
     setErrors(previous => ({ ...previous, ...next }));
     const target = contactFields.some(field => field === first) ? 1 : 2;
-    setStep(target);
+    moveTo(target);
     setDone(previous => previous.map((done, index) => index < target - 1 && done) as typeof previous);
     setFocusField(first);
     return true;
@@ -620,7 +696,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   <label htmlFor="zoneSlug" className={label}>
                     {t.checkout.zone} <Required text={t.checkout.required} />
                   </label>
-                  <GlideSelect size="checkout" radius={16} placeholder={t.checkout.zoneChoose} animateOptions id="zoneSlug" name="zoneSlug" ariaLabel={t.checkout.zone} required value={zoneSlug} {...errorProps("zoneSlug")}
+                  <GlideSelect key={step} size="checkout" radius={16} placeholder={t.checkout.zoneChoose} animateOptions id="zoneSlug" name="zoneSlug" ariaLabel={t.checkout.zone} required value={zoneSlug} {...errorProps("zoneSlug")}
                     onChange={value => { clearIfCorrected("zoneSlug", value); setZoneSlug(value); }}
                     className="w-full" disabled={placingOrder} busy={quoting && !!zoneSlug}
                     options={zones.map(zone=>({value:zone.slug,label:`${zone.name} — ${zone.freeDelivery ? t.checkout.free : formatPrice(zone.feeTzs)}`}))}/>

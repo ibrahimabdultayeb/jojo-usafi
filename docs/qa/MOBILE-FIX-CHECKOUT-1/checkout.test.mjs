@@ -83,3 +83,40 @@ for (const locale of ["en", "sw"]) {
     assert.equal(await page.evaluate(() => document.activeElement.id), "phone");
   });
 }
+
+test("Back, Forward, reload and a language change preserve an editable tab draft", async t => {
+  const page = await checkout(t, "en");
+  const name = page.locator("#fullName");
+  const address = page.locator("#address");
+  await name.fill("Local Checkout");
+  await page.locator("#phone").fill("0712884210");
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector("#fullName")?.value === "Local Checkout");
+  await page.locator(action).tap();
+  await page.locator("#zoneSlug-options [role=option]").first().tap();
+  await address.fill("Local street");
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector("#address")?.value === "Local street");
+  await page.locator(action).tap();
+  await page.locator("#step-3 input").first().waitFor({ state: "visible" });
+  await page.reload();
+  await page.locator("#step-3 input").first().waitFor({ state: "visible" });
+  await page.goBack();
+  await address.waitFor();
+  await page.goBack();
+  await name.waitFor();
+  await page.goBack();
+  assert.equal(new URL(page.url()).pathname, "/cart");
+  await page.goForward();
+  await page.locator(action).waitFor();
+  assert.equal(await name.inputValue(), "Local Checkout");
+  await page.goForward();
+  await address.waitFor();
+  await page.goForward();
+  await page.locator("#step-3 input").first().waitFor({ state: "visible" });
+  await page.locator('[data-language-switch=bar] [lang=sw]:visible').first().tap();
+  await page.waitForURL("**/sw/checkout#step-3");
+  await page.locator("#step-3 input").first().waitFor({ state: "visible" });
+  assert.equal(await address.inputValue(), "Local street");
+  assert.equal(await page.evaluate(() => sessionStorage.getItem("jojo.checkout-attempt.v1")), null);
+});

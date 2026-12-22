@@ -47,7 +47,13 @@ export function switchLocale(locale: Locale, pathname: string, fromMenu = false)
     try { sessionStorage.setItem(menuKey, destination); } catch { /* Storage is optional. */ }
   }
   // Each language has its own root layout, so this is a full navigation.
-  window.location.assign(destination);
+  if (stripLocale(pathname) === "/checkout") {
+    // Changing language keeps the open step without adding a second Back stop.
+    const step = /^#step-[23]$/.test(location.hash) ? location.hash : "";
+    window.location.replace(destination + step);
+  } else {
+    window.location.assign(destination);
+  }
 }
 
 /**
