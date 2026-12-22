@@ -1,5 +1,6 @@
 "use client";
 
+import { afterPageUnlock } from "@/lib/a11y/scroll-lock";
 import { ShopSheet } from "./ShopSheet";
 import "./shop.css";
 import { shopCategories } from "./shop-categories";
@@ -169,9 +170,14 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
     <ShopSheet active={active} selected={selected.map(b => b.slug)} sort={activeSort} options={sortOptions}
       categories={[{ value: "all", label: t.shop.filterAll }, ...choices.map(c => ({ value: c.filter + ":" + c.key, label: c.label }))]}
       pending={sorting || filtering} apply={next => {
-        resetPosition();
-        setFeedback(null);
-        startSort(() => router.push(next.size ? pathname + "?" + next : pathname, { scroll: false }));
+        // Replacing the results can move the viewport even with scroll: false.
+        // Keep the current page intact until the closing sheet has left.
+        afterPageUnlock(() => {
+          if (!bar.current?.isConnected) return;
+          resetPosition();
+          setFeedback(null);
+          startSort(() => router.push(next.size ? pathname + "?" + next : pathname, { scroll: false }));
+        });
       }} />
     <div data-qa-anchor="shop-sort" className="shop-sort relative grid w-full shrink-0 grid-cols-1 grid-rows-1 xl:w-auto">
       <GlideSelect animateOptions id="sort" ariaLabel={t.shop.sortLabel} value={optimisticSort} onChange={value => startSort(() => {

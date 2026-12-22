@@ -1,5 +1,6 @@
 "use client";
 
+import { useModalScrollLock } from "@/lib/a11y/use-modal-scroll-lock";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useSwipeClose } from "@/components/layout/useSwipeClose";
 import { gsap } from "gsap";
@@ -26,6 +27,8 @@ export function SlideOver({ open, onClose, label, closeLabel, restoreLanguage = 
   const reduced = restoreLanguage || motion.reduced || motion.systemReduced;
   const present = open || (mounted && !reduced);
 
+  useModalScrollLock(panelRef, present, onClose);
+
   // React Bits StaggeredMenu reveal. Keep the dialog and its focus targets mounted.
   useLayoutEffect(() => {
     if (!present || reduced || !panelRef.current || matchMedia("(width < 1024px)").matches) return;
@@ -43,22 +46,13 @@ export function SlideOver({ open, onClose, label, closeLabel, restoreLanguage = 
     const dialog = dialogRef.current;
     if (!dialog) return;
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const previous = document.body.style.overflow;
-    // Swap the classic gutter for equal page padding while locked. The
-    // top-layer dialog can then use the whole viewport, including its rail.
-    const root = document.documentElement;
-    const gutter = window.innerWidth - root.getBoundingClientRect().width;
-    root.style.setProperty("--drawer-gutter", Math.max(0, gutter) + "px");
-    document.body.style.overflow = "hidden";
     dialog.showModal();
     const selection = restoreLanguage ? dialog.querySelector<HTMLButtonElement>('button[aria-pressed="true"]') : null;
     const restoreFocus = containModal(dialog, selection ?? dialog.querySelector<HTMLButtonElement>(".slide-over-panel button"));
     selection?.scrollIntoView({ block: "nearest", behavior: "instant" });
     return () => {
       dialog.close();
-      root.style.removeProperty("--drawer-gutter");
       restoreFocus();
-      document.body.style.overflow = previous;
       // React removes the dialog before this dependency cleanup runs, so the
       // browser may already have cleared its native focus restoration target.
       if (opener?.isConnected) opener.focus({ preventScroll: true });

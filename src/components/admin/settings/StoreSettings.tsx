@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type HTMLAttributes, type MouseEvent } from "react";
+import { useModalScrollLock } from "@/lib/a11y/use-modal-scroll-lock";
+import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type CSSProperties, type HTMLAttributes, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "@/components/ui/LoadingLink";
 import { Segment } from "@/components/admin/kit/Segment";
@@ -209,7 +210,8 @@ export function StoreSettings({ updatedAt, hours, business, reservation, gaps, r
     };
   }, [dirty]);
 
-  useEffect(() => {
+  useModalScrollLock(dialog, !!leaveTo, stay);
+  useLayoutEffect(() => {
     const box = dialog.current;
     if (leaveTo && box && !box.open) box.showModal();
   }, [leaveTo]);

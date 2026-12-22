@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modal scroll checks · Jojo Usafi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#112d51;background:#f3f6fb;font:16px/1.55 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:clamp(14px,5vw,56px) 16px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:26px;font-weight:650;font-size:.9rem}
+img{width:46px;height:46px;object-fit:contain}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.12;letter-spacing:-.04em;margin:0}
+h2{font-size:1.12rem;letter-spacing:-.02em;margin:28px 0 0}
+p{max-width:74ch;color:#43566c;margin:.65rem 0 1.25rem}
+b{color:#006149}
+section{border:1px solid #dce3ec;border-radius:18px;overflow:auto;background:white}
+table{width:100%;border-spacing:0;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:12px clamp(6px,2vw,20px);border-bottom:1px solid #e4edf6}
+th:first-child{text-align:left}
+tbody th{font-weight:550}
+thead{background:#103967;color:white;font-size:.86rem}
+td:last-child{color:#006149;font-weight:650}
+tbody tr:last-child>*{border-bottom:0}
+@media(max-width:520px){table,thead{font-size:.75rem}td,th{padding:10px 4px}th:first-child{padding-left:9px}td:last-child,th:last-child{padding-right:9px}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="../../../public/showroom/jojo-usafi.webp" alt="Jojo Usafi">Local production build · 22 December 2026</header>
+<h1>Background scrolling in pop-ups</h1>
+<p><b>0 px of page movement</b> across 1,920 checks. The largest measured difference between the language card’s centre and the visible screen centre was 0.008 px.</p>
+<section aria-label="Passed checks by browser">
+<table>
+<thead><tr><th scope="col">Pop-up</th><th scope="col">Chromium</th><th scope="col">WebKit</th><th scope="col">Page shift</th></tr></thead>
+<tbody>
+<tr><th scope="row">Language chooser</th><td>120</td><td>120</td><td>0 px</td></tr>
+<tr><th scope="row">Menu</th><td>120</td><td>120</td><td>0 px</td></tr>
+<tr><th scope="row">Cart</th><td>120</td><td>120</td><td>0 px</td></tr>
+<tr><th scope="row">Mobile search</th><td>120</td><td>120</td><td>0 px</td></tr>
+<tr><th scope="row">Filter & Sort</th><td>120</td><td>120</td><td>0 px</td></tr>
+<tr><th scope="row">Photo zoom</th><td>120</td><td>120</td><td>0 px</td></tr>
+<tr><th scope="row">Admin dialog</th><td>120</td><td>120</td><td>0 px</td></tr>
+<tr><th scope="row">Leave Store Settings</th><td>120</td><td>120</td><td>0 px</td></tr>
+</tbody>
+</table>
+</section>
+<h2>What each count covers</h2>
+<p>At 320 × 568, 390 × 844, 844 × 390, 768 × 1024 and 1440 × 900, each pop-up opened at the top, middle and bottom of a long page. Tests ran in English and Kiswahili with both motion settings and both scrollbar layouts.</p>
+<p>Each check tried wheel movement, trackpad and touch gestures, a scrollbar drag and scrolling keys. Tests checked that the page stayed still and that closing the pop-up restored the original position.</p>
+<h2>Test limits</h2>
+<p>Trackpad, momentum and touch were simulated. WebKit ran on Windows. A real iPhone was not tested. Admin checks used isolated components. The desktop checks opened phone controls through the test setup where necessary.</p>
+</main>
+</body>
+</html>
