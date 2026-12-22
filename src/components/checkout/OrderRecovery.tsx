@@ -51,7 +51,7 @@ export function OrderRecovery({ total, checking, conflict, storageError, code, r
   const disconnected = automatic && offline;
   const title = disconnected ? copy.offlineTitle : checking ? copy.checkingTitle : copy.needsCheckingTitle;
   const message = storageError ? copy.storageUnavailable : disconnected ? copy.offlineBody
-    : checking ? copy.pending : conflict ? copy.ATTEMPT_CONFLICT
+    : checking ? null : conflict ? copy.ATTEMPT_CONFLICT
     : code === "ATTEMPT_KEY_INVALID" ? copy.ATTEMPT_KEY_INVALID : copy.CHECKOUT_UNCERTAIN;
 
   return (
@@ -60,19 +60,22 @@ export function OrderRecovery({ total, checking, conflict, storageError, code, r
         className="mx-auto max-w-2xl rounded-3xl border border-brand-200 bg-brand-50 p-5">
         <div role="status" aria-live="polite" aria-atomic="true">
           <h1 ref={heading} tabIndex={-1} id="attempt-recovery-title"
-            className="font-display text-xl font-bold focus:outline-none focus:[box-shadow:none]">{title}</h1>
-          <p className="mt-2">{message}</p>
+            className="flex items-center gap-2 font-display text-xl font-bold focus:outline-none focus:[box-shadow:none]">
+            {checking && !disconnected && <Spinner />}
+            {title}
+          </h1>
+          {message && <p className="mt-2">{message}</p>}
         </div>
         {total !== null && (
           <p className="mt-4 flex justify-between gap-2 font-bold">
             <span>{t.checkout.total}</span><span data-qa-anchor="submitted-total">{formatPrice(total)}</span>
           </p>
         )}
-        {!storageError && (
+        {!storageError && (!checking || disconnected) && (
           <button type="button" data-qa-anchor="checkout-recover" disabled={checking}
             onClick={() => retry(false)} aria-busy={checking}
             className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-bold text-white disabled:opacity-70">
-            {checking ? <><Spinner /><span className="sr-only">{copy.pending}</span></> : conflict ? copy.recover : t.checkout.tryAgain}
+            {conflict ? copy.recover : t.checkout.tryAgain}
           </button>
         )}
         {conflict && !storageError && (

@@ -93,10 +93,13 @@ for (const locale of ["en", "sw"]) {
     await page.locator("#step-3 input:checked").waitFor({ state: "visible" });
     const summary = await page.locator("[data-checkout-bar]").innerText();
     const requests = [];
+    let release;
+    const delayed = new Promise(resolve => { release = resolve; });
     // Deny every POST from this point, including the recovery. No database writes.
-    await page.route("**/*", route => {
+    await page.route("**/*", async route => {
       if (route.request().method() !== "POST") return route.fallback();
       requests.push(route.request().postData());
+      if (requests.length === 1) await delayed;
       return route.abort("internetdisconnected");
     });
     await page.context().setOffline(true);
@@ -110,6 +113,15 @@ for (const locale of ["en", "sw"]) {
     assert.equal(await page.locator("[data-checkout-bar]").count(), 0);
     const next = () => page.waitForRequest(req => req.method() === "POST" && req.postData()?.includes(key));
     await Promise.all([next(), page.context().setOffline(false)]);
+    try {
+      await recovery.locator("h1 .action-spinner").waitFor();
+      assert.equal(await recovery.locator("button").count(), 0);
+      assert.equal(await recovery.locator('[role="status"] p').count(), 0);
+      assert.ok(summary.includes(await recovery.locator('[data-qa-anchor="submitted-total"]').innerText()));
+    } finally {
+      release();
+    }
+    await recovery.locator("button").waitFor();
     await Promise.all([next(), recovery.locator("button").tap()]);
     assert.equal(requests.length, 2);
     assert.ok(requests.every(body => body.includes(key)));
