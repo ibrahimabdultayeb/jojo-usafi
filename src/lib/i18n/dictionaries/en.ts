@@ -2295,6 +2295,8 @@ export const en = {
   },
 
   shop: {
+    offline: "No connection.",
+    retry: "Try Again",
     filters: "Filter & Sort",
     closeFilters: "Close Filters",
     brand: "Brand",

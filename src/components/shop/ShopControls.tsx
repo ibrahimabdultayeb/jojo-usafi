@@ -1,6 +1,7 @@
 "use client";
 
 import { afterPageUnlock } from "@/lib/a11y/scroll-lock";
+import { useShopPosition } from "./ShopReturn";
 import { ShopSheet } from "./ShopSheet";
 import "./shop.css";
 import { shopCategories } from "./shop-categories";
@@ -15,7 +16,10 @@ import { Icon } from "@/components/ui/Icon";
 import { fill, localeVariants } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 
+type FilterChange = { href: string; filter?: string; sort?: string };
+
 interface ShopControlsProps {
+  resultsKey: string;
   categories: Category[];
   activeCategory?: string;
   selected: { slug: string; name: string }[];
@@ -26,7 +30,7 @@ interface ShopControlsProps {
 }
 
 // All-products and sort labels reserve their widest translation; categories use canonical localized names.
-export function ShopControls({ categories, activeCategory, selected, kitchen, kitchenAvailable, activeSort, categoryOrder }: ShopControlsProps) {
+export function ShopControls({ resultsKey, categories, activeCategory, selected, kitchen, kitchenAvailable, activeSort, categoryOrder }: ShopControlsProps) {
   const router = useRouter();
   const [sorting, startSort] = useTransition();
   const [filtering, startFilter] = useTransition();
@@ -65,17 +69,18 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
   const bar = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const header = document.querySelector<HTMLElement>(".showroom-header");
-    if (!header) return;
-    const measure = () => bar.current?.style.setProperty("--shop-top", header.offsetHeight + "px");
+    const toolbar = bar.current;
+    if (!header || !toolbar) return;
+    const measure = () => {
+      toolbar.style.setProperty("--shop-top", header.offsetHeight + "px");
+      toolbar.parentElement?.style.setProperty("--shop-feedback-top", header.offsetHeight + toolbar.offsetHeight + "px");
+    };
     const observer = new ResizeObserver(measure);
     measure();
     observer.observe(header);
+    observer.observe(toolbar);
     return () => observer.disconnect();
   }, []);
-
-  function resetPosition() {
-    if (matchMedia("(max-width: 1023.98px)").matches) window.scrollTo({ top: 0, behavior: "instant" });
-  }
 
   const sortOptions = [
     { value: "featured", label: t.shop.sortFeatured },
@@ -111,16 +116,39 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
     ...localeVariants((d) => d.shop.sortName),
   ];
 
-  function selectFilter(value: string) {
-    resetPosition();
-    setFeedback({ value, elapsed: false });
-    startFilter(() => {
-      const [key, slug] = value.split(":");
-      router.push(hrefWith(key === "need" ? "need" : "category", slug), { scroll: false });
+  const [retry, setRetry] = useState<FilterChange | null>(null);
+  useEffect(() => {
+    const clear = () => {
+      setRetry(null);
+      setFeedback(null);
+    };
+    window.addEventListener("popstate", clear);
+    return () => window.removeEventListener("popstate", clear);
+  }, []);
+  function navigate(change: FilterChange) {
+    // Next falls back to a full document navigation when an offline route
+    // request fails. Keep both the current results and the intended URL.
+    if (!navigator.onLine) {
+      setRetry(change);
+      return;
+    }
+    setRetry(null);
+    const { href, filter, sort } = change;
+    setFeedback(filter ? { value: filter, elapsed: false } : null);
+    const start = filter ? startFilter : startSort;
+    start(() => {
+      if (sort) setOptimisticSort(sort);
+      router.push(href, { scroll: false });
     });
   }
 
+  function selectFilter(value: string) {
+    const [key, slug] = value.split(":");
+    navigate({ href: hrefWith(key === "need" ? "need" : "category", slug), filter: value });
+  }
+
   const [loading, setLoading] = useState(false);
+  useShopPosition(resultsKey, loading);
   const pending = filtering || sorting;
   const shownAt = useRef(0);
   useEffect(() => {
@@ -143,7 +171,11 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
   ];
   const chips = selected.map(({ slug, name }) => (
         <p key={slug} className="mb-3 max-lg:mb-0 max-lg:shrink-0 max-lg:max-w-full">
-          <Link href={hrefWith("brand", slug)} scroll={false} aria-label={fill(t.shop.removeBrand, { brand: name })}
+          <Link href={hrefWith("brand", slug)} scroll={false}
+            onNavigate={event => {
+              event.preventDefault();
+              navigate({ href: hrefWith("brand", slug) });
+            }} aria-label={fill(t.shop.removeBrand, { brand: name })}
             className="inline-flex min-h-11 max-lg:max-w-full max-lg:[overflow-wrap:anywhere] items-center gap-2 rounded-full bg-brand-50 px-4 text-sm font-bold text-brand-900 ring-1 ring-brand-300 transition-colors hover:bg-brand-100">
             {fill(t.shop.brandChip, { brand: name })}
             <Icon name="close" className="h-3.5 w-3.5" />
@@ -153,7 +185,7 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
   return <>
   <div ref={bar} className={`shop-bar mb-8 flex flex-col gap-4 border-y border-slate-100 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6 ${chips.length ? "max-lg:h-auto! max-lg:flex-wrap! max-lg:gap-y-0!" : ""}`}>
     {chips.length > 0 && (
-      <div data-qa="shop-context" className="flex min-w-0 basis-full gap-2 overflow-x-auto p-1 lg:hidden">
+      <div data-qa="shop-context" className="-order-2 flex min-w-0 basis-full gap-2 overflow-x-auto p-1 lg:hidden">
         {chips}
       </div>
     )}
@@ -174,20 +206,21 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
         // Keep the current page intact until the closing sheet has left.
         afterPageUnlock(() => {
           if (!bar.current?.isConnected) return;
-          resetPosition();
-          setFeedback(null);
-          startSort(() => router.push(next.size ? pathname + "?" + next : pathname, { scroll: false }));
+          navigate({ href: next.size ? pathname + "?" + next : pathname });
         });
       }} />
     <div data-qa-anchor="shop-sort" className="shop-sort relative grid w-full shrink-0 grid-cols-1 grid-rows-1 xl:w-auto">
-      <GlideSelect animateOptions id="sort" ariaLabel={t.shop.sortLabel} value={optimisticSort} onChange={value => startSort(() => {
-        setOptimisticSort(value);
-        router.push(hrefWith("sort", value), { scroll: false });
-      })}
+      <GlideSelect animateOptions id="sort" ariaLabel={t.shop.sortLabel} value={optimisticSort} onChange={value => navigate({ href: hrefWith("sort", value), sort: value })}
         options={sortOptions} busy={sorting} disabled={filtering} className="col-start-1 row-start-1 w-full"/>
       <WidthReserver className="h-12 rounded-xl border border-transparent pr-12 pl-4 text-sm font-bold" variants={sortReserveVariants}/>
     </div>
   </div>
+  {retry && <div role="status" className="sticky z-20 -mt-2 mb-3 flex items-center justify-between gap-2 rounded-xl bg-slate-100 px-3 text-sm text-slate-900 top-[var(--shop-feedback-top)] lg:static">
+    {t.shop.offline}
+    <button type="button" className="min-h-11 shrink-0 font-bold text-brand-800 underline" onClick={() => navigate(retry)}>
+      {t.shop.retry}
+    </button>
+  </div>}
   {loading && <div role="status" className="shop-loading grid grid-cols-2 gap-3 lg:hidden">
     <span className="sr-only">{t.common.loading}</span>
     {[0, 1, 2, 3].map(index => <div key={index} className="rounded-2xl border border-slate-200 bg-white p-3">

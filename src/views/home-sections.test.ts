@@ -139,6 +139,7 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
   function controls() {
     return loadSource("src/components/shop/ShopControls.tsx", {
       "./ShopSheet": { ShopSheet: () => null },
+      "./ShopReturn": { useShopPosition: () => {} },
       "@/lib/a11y/scroll-lock": { afterPageUnlock: (run: () => void) => run() },
       "./shop.css": {},
       "./shop-categories": { shopCategories },

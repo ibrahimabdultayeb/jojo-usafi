@@ -4,6 +4,65 @@ import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 
+/** Use the server-rendered filters as the signal that results are ready.
+ * On Back the URL can change a whole request before the new grid arrives. */
+export function useShopPosition(list: string, loading: boolean) {
+  const offsets = useRef(new Map<number, number>());
+  const previous = useRef(list);
+  const destination = useRef<{ list: string; id: number } | undefined>(undefined);
+  useLayoutEffect(() => {
+    // Next may replace this state while fetching the destination. Preserve
+    // its identity without changing the browser's scroll restoration policy.
+    function onPop(event: PopStateEvent) {
+      destination.current = event.state?.shopEntry;
+    }
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (loading) return;
+    const entry = destination.current ?? history.state?.shopEntry;
+    const id = entry?.list === list ? entry.id : performance.now();
+    const saved = offsets.current.get(id);
+    const changed = previous.current !== list;
+    const remember = () => {
+      if (history.state?.shopEntry?.id === id) offsets.current.set(id, scrollY);
+    };
+    // Stop native smooth history scrolling immediately. Check once after
+    // the brand row and back-to-top control have reached their final sizes.
+    let timer = 0;
+    const interrupt = () => clearTimeout(timer);
+    const frame = requestAnimationFrame(() => {
+      destination.current = undefined;
+      previous.current = list;
+      history.replaceState({ ...history.state, shopEntry: { list, id } }, "");
+      if (saved !== undefined) {
+        const restore = () => window.scrollTo({ top: saved, behavior: "instant" });
+        restore();
+        timer = window.setTimeout(() => {
+          if (scrollY !== saved && history.state?.shopEntry?.id === id) restore();
+        }, 100);
+        window.addEventListener("pointerdown", interrupt, { once: true });
+        window.addEventListener("wheel", interrupt, { once: true, passive: true });
+        window.addEventListener("keydown", interrupt, { once: true });
+      } else if (changed && matchMedia("(max-width: 1023.98px)").matches) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      remember();
+      window.addEventListener("scroll", remember, { passive: true });
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      interrupt();
+      window.removeEventListener("pointerdown", interrupt);
+      window.removeEventListener("wheel", interrupt);
+      window.removeEventListener("keydown", interrupt);
+      window.removeEventListener("scroll", remember);
+    };
+  }, [list, loading]);
+}
+
 type Visit = { list: string; product: string; y: number };
 let lastVisit: Visit | undefined;
 let returning: Visit | undefined;

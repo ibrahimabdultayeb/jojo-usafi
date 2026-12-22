@@ -52,6 +52,21 @@ function scrollRange(section: HTMLElement) {
   return { top, distance };
 }
 
+/** Read the last painted selection before the resize observer recalculates it. */
+export function needStop(section: Element) {
+  const buttons = Array.from(section.querySelectorAll(".need-bars button"));
+  const current = buttons.findIndex(b => b.hasAttribute("aria-current"));
+  return current >= 0 && buttons.length > 1 ? current / (buttons.length - 1) : null;
+}
+
+export function restoreNeed(section: HTMLElement, stop: number) {
+  const range = scrollRange(section);
+  // In landscape or reduced motion the deck can be unpinned. Its React
+  // selection is already correct, so just bring it back into view.
+  const top = range ? range.top + range.distance * stop : section.getBoundingClientRect().top - 64;
+  window.scrollBy({ top, behavior: "instant" });
+}
+
 export function NeedCarousel({ children, intro, labels, locale }: {
   children: ReactNode;
   intro: ReactNode;
