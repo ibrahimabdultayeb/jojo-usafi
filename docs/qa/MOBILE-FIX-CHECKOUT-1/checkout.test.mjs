@@ -235,6 +235,9 @@ test("a refreshed receipt is read-only and sends the matching phone only in a lo
   await page.locator("[data-language-switch=bar] [lang=sw]:visible").first().tap();
   await page.waitForURL(site + "/sw/checkout#received");
   await receipt.waitFor();
+  // As on reload above, wait for the streamed form to leave before opening Menu.
+  assert.equal(await page.locator("#checkout-form:visible").count(), 0);
+  await page.locator("#checkout-form").waitFor({ state: "detached" });
   await page.locator("[data-qa-anchor=menu]").first().tap();
   await panelBack(page, "menu");
   assert.ok((await receipt.innerText()).includes(fixture.order.orderNumber));
