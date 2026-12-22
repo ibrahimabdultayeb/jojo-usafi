@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useModalScrollLock } from "@/lib/a11y/use-modal-scroll-lock";
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "./Icon";
 import "./BottomSheet.css";
 
@@ -18,6 +19,8 @@ export function BottomSheet({ open, title, closeLabel, onClose, children, footer
   const ref = useRef<HTMLDialogElement>(null);
   const drag = useRef<number | null>(null);
   const id = useId();
+  const [mounted, setMounted] = useState(open);
+  useModalScrollLock(ref, open || mounted, onClose);
 
   useLayoutEffect(() => {
     const dialog = ref.current!;
@@ -25,18 +28,18 @@ export function BottomSheet({ open, title, closeLabel, onClose, children, footer
       if (!dialog.open) return;
       dialog.removeAttribute("data-entered");
       const delay = parseFloat(getComputedStyle(dialog).transitionDuration) * 1000;
-      const timer = setTimeout(() => dialog.close(), delay);
+      const timer = setTimeout(() => {
+        dialog.close();
+        setMounted(false);
+      }, delay);
       return () => clearTimeout(timer);
     }
-    const root = document.documentElement;
-    const overflow = root.style.overflow;
-    root.style.overflow = "hidden";
-    dialog.showModal();
+    setMounted(true);
+    if (!dialog.open) dialog.showModal();
     dialog.querySelector("button")?.focus({ preventScroll: true });
     dialog.querySelector(".overflow-y-auto")?.scrollTo(0, 0);
     dialog.getBoundingClientRect();
     dialog.setAttribute("data-entered", "");
-    return () => { root.style.overflow = overflow; };
   }, [open]);
 
   return (

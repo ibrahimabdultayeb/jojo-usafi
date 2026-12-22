@@ -1,5 +1,7 @@
 "use client";
 
+import { useModalScrollLock } from "@/lib/a11y/use-modal-scroll-lock";
+import { isTopModal } from "@/lib/a11y/scroll-lock";
 import { AnimatePresence, motion } from "motion/react";
 import { ADMIN_DURATION_MS, ADMIN_EASE, seconds } from "./motion/tokens";
 import { shouldDismissSheet } from "./motion/feedback";
@@ -333,6 +335,7 @@ export function Sheet({
   const [hasOpened, setHasOpened] = useState(open);
   useEffect(() => { if (open) setHasOpened(true); }, [open]);
   const dialog = useRef<HTMLDivElement>(null);
+  useModalScrollLock(dialog, present, onClose);
   const drag = useRef<{ id: number; start: number; time: number } | null>(null);
   const [offset, setOffset] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -371,12 +374,11 @@ export function Sheet({
   }, [busy, present]);
   useEffect(() => {
     if (!present) return;
-    const previous = document.body.style.overflow;
     const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    document.body.style.overflow = "hidden";
     const focusable = () => Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]') ?? []).filter(el => !el.closest("[inert]") && el.getClientRects().length > 0);
-    (focusable()[0] ?? dialog.current)?.focus();
+    (focusable()[0] ?? dialog.current)?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
+      if (!dialog.current || !isTopModal(dialog.current)) return;
       if (e.key === "Escape") { e.preventDefault(); if (!working.current) close.current(); }
       if (e.key === "Tab") {
         const nodes = focusable(), first = nodes[0], last = nodes.at(-1);
@@ -387,9 +389,8 @@ export function Sheet({
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKey);
-      if (trigger?.isConnected) trigger.focus();
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
     };
   }, [present]);
 

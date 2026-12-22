@@ -1,7 +1,9 @@
 "use client";
 
+import { useModalScrollLock } from "@/lib/a11y/use-modal-scroll-lock";
+import { containModal } from "@/lib/a11y/modal-focus";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/ui/Icon";
 import { useLocale } from "@/lib/i18n/client";
@@ -19,8 +21,8 @@ export function PhotoZoom({ image, alt }: { image: { src: string; width: number;
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<View>({ s: 1, x: 0, y: 0 });
   const [animate, setAnimate] = useState(false);
-  const trigger = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const gesture = useRef({ startDist: 0, startScale: 1, startView: { s: 1, x: 0, y: 0 }, startMid: { x: 0, y: 0 }, lastTap: 0, lastTapAt: { x: 0, y: 0 }, moved: false });
@@ -33,24 +35,20 @@ export function PhotoZoom({ image, alt }: { image: { src: string; width: number;
     if (pushed.current) { pushed.current = false; window.history.back(); }
   }, []);
 
-  useEffect(() => {
-    if (!open) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+  const present = open && !!image;
+  useModalScrollLock(dialog, present, () => { pushed.current = false; setOpen(false); });
+  useLayoutEffect(() => {
+    if (!present || !dialog.current) return;
+    const restore = containModal(dialog.current, closeButton.current);
     window.history.pushState(window.history.state, "", window.location.href);
     pushed.current = true;
-    const onPop = () => { pushed.current = false; setOpen(false); };
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { event.stopPropagation(); close(); } };
-    window.addEventListener("popstate", onPop);
     window.addEventListener("keydown", onKey, true);
-    closeButton.current?.focus({ preventScroll: true });
     return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("popstate", onPop);
       window.removeEventListener("keydown", onKey, true);
-      trigger.current?.focus({ preventScroll: true });
+      restore();
     };
-  }, [open, close]);
+  }, [present, close]);
 
   if (!image) return null;
 
@@ -108,7 +106,7 @@ export function PhotoZoom({ image, alt }: { image: { src: string; width: number;
 
   return (
     <>
-      <button ref={trigger} type="button" aria-label={t.product.zoomPhoto} onClick={() => { setView({ s: 1, x: 0, y: 0 }); setOpen(true); }}
+      <button type="button" aria-label={t.product.zoomPhoto} onClick={() => { setView({ s: 1, x: 0, y: 0 }); setOpen(true); }}
         className="absolute inset-0 z-10 cursor-zoom-in rounded-[2rem] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand-600 lg:hidden">
         <span className="pdp-zoom-label hidden">
           <Icon name="search" className="size-4" />
@@ -116,7 +114,7 @@ export function PhotoZoom({ image, alt }: { image: { src: string; width: number;
         </span>
       </button>
       {open && typeof document !== "undefined" && createPortal(
-        <div role="dialog" aria-modal="true" aria-label={alt} className="fixed inset-0 z-60 bg-white" style={{ touchAction: "none" }}>
+        <div ref={dialog} role="dialog" aria-modal="true" aria-label={alt} className="fixed inset-0 z-60 bg-white" style={{ touchAction: "none" }}>
           <div ref={stage} className="absolute inset-0 overflow-hidden" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
             onWheel={event => { setAnimate(false); setView(v => clamp({ ...v, s: Math.max(1, Math.min(MAX_SCALE, v.s * (event.deltaY < 0 ? 1.12 : 0.89))) })); }}>
             <div className={`absolute inset-0 ${animate ? "transition-transform duration-200 ease-out" : ""}`} style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.s})`, transformOrigin: "center" }}>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useModalScrollLock } from "@/lib/a11y/use-modal-scroll-lock";
 import "./mobile-navigation.css";
 import { useMobileNavigation } from "./useMobileNavigation";
 import { containModal } from "@/lib/a11y/modal-focus";
@@ -8,7 +9,7 @@ import { useSwipeClose } from "./useSwipeClose";
 import { MobileDock } from "./MobileDock";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useRef, useState, useTransition, type FormEvent } from "react";
+import { Suspense, useEffect, useLayoutEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import Link from "@/components/ui/LoadingLink";
 import { fullProductNameWith, searchProducts } from "@/lib/catalogue/format";
 import { shopCategories } from "@/components/shop/shop-categories";
@@ -55,13 +56,11 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   const mobile = useMobileNavigation();
   const sheet = mobile && searchOpen;
   const swipe = useSwipeClose(() => setSearchOpen(false));
-  useEffect(() => {
+  useModalScrollLock(form, sheet, () => setSearchOpen(false));
+  useLayoutEffect(() => {
     if (!sheet || !form.current) return;
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const restore = containModal(form.current, input.current);
     return () => {
-      document.body.style.overflow = overflow;
       restore();
       searchOpener.current?.focus({ preventScroll: true });
       searchOpener.current = null;
