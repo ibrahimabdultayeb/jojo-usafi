@@ -2295,6 +2295,8 @@ export const en = {
   },
 
   shop: {
+    offline: "No connection.",
+    retry: "Try Again",
     filters: "Filter & Sort",
     closeFilters: "Close Filters",
     brand: "Brand",
@@ -2450,6 +2452,15 @@ export const en = {
     emailPlaceholder: "you@example.com",
     emailHelp: "Optional contact detail for this order.",
     zone: "Delivery Area",
+    errors: {
+      fullName: "Enter your name using 2 to 120 characters.",
+      phoneRequired: "Enter the phone number the rider can call.",
+      phoneDigits: "Use digits for the phone number, for example 0712 884 210.",
+      email: "Enter a valid email address or leave this field blank.",
+      zoneSlug: "Choose your delivery area.",
+      address: "Enter delivery directions using 4 to 400 characters.",
+      instructions: "Shorten your delivery notes to 400 characters including the time.",
+    },
     zoneChoose: "Choose Your Area",
     zoneNone: "We have not set up delivery areas yet. Please message us to order.",
     notes: "Delivery Notes",
@@ -2495,7 +2506,7 @@ export const en = {
   confirmation: {
     eyebrow: "Order received",
     title: "Order Received",
-    subtitle: "Thank you, {name}. We will call you to confirm.",
+    subtitle: "Thank you, {name}. We will call {phone} to confirm.",
     orderNumberLabel: "Your Order Number",
     keepSafe: "Keep this number — you will need it to track your order.",
     items: "What You Ordered",
@@ -2563,7 +2574,7 @@ export const en = {
     another: "Track Another Order",
     checkSaved: "Check Order {order}",
     forgetSaved: "Forget This Order",
-    savedHint: "Saved on this phone only.",
+    savedHint: "Saved in this tab only.",
     needHelp: "Need Help?",
     retryEdit: "Check Your Details",
     retryAgain: "Try Again",

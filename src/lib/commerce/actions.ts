@@ -4,6 +4,7 @@ import { checkoutLinesSchema, checkoutSchema, placeOrder, quoteCart, type CartLi
 import { getPublicSupabase } from "@/lib/supabase/public";
 import type { CheckoutState, TrackState, TrackedOrder } from "./state";
 import { emptyCheckoutState } from "./state";
+import { fieldIssues, phoneIssue } from "./checkout-fields";
 import { attemptKeySchema } from "./attempt";
 import { getDictionary } from "@/lib/i18n";
 import { parseTanzanianPhone } from "@/lib/domain/phone";
@@ -72,12 +73,13 @@ export async function placeOrderAction(
   if (!parsed.success) {
     return {
       ...initial,
+      fieldErrors: fieldIssues(parsed.error.issues),
       error: parsed.error.issues[0]?.message ?? "Please check the form and try again.",
     };
   }
 
   const phone = parseTanzanianPhone(parsed.data.phone);
-  if (!phone.ok) return { ...initial, error: phone.reason };
+  if (!phone.ok) return { ...initial, error: phone.reason, fieldErrors: { phone: phoneIssue(phone.reason) } };
 
   // The placement transaction checks a new basket under lock. Do not re-quote
   // here: current availability must never prevent recovery of a committed order.

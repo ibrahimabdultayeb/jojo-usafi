@@ -27,7 +27,6 @@ function loadSource(path: string, modules: Record<string, unknown>): Record<stri
 }
 const leaf = (tag: string): Component => function FixtureLeaf({ children, ...props }) { return React.createElement(tag, props, children as React.ReactNode); };
 const common = {
-  "@/components/ui/StarBorder": { StarBorder: ({ as, ...props }: Record<string, unknown>) => React.createElement(as as Component, props) },
   "@/lib/catalogue/category-labels": { categoryLabel },
   "@/lib/catalogue/category-order": { orderCategories },
   react: React,
@@ -140,6 +139,7 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
   function controls() {
     return loadSource("src/components/shop/ShopControls.tsx", {
       "./ShopSheet": { ShopSheet: () => null },
+      "./ShopReturn": { useShopPosition: () => {} },
       "@/lib/a11y/scroll-lock": { afterPageUnlock: (run: () => void) => run() },
       "./shop.css": {},
       "./shop-categories": { shopCategories },

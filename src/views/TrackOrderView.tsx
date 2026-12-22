@@ -16,6 +16,7 @@ import { useWhatsAppLink } from "@/lib/ContactContext";
 import { formatPrice } from "@/lib/format";
 import { fill } from "@/lib/i18n";
 import { trackOrderAction } from "@/lib/commerce/actions";
+import { LAST_ORDER_KEY, RECEIPT_KEY, trackFromTab } from "@/lib/commerce/checkout-receipt";
 import { emptyTrackState } from "@/lib/commerce/state";
 import type { OrderState } from "@/lib/domain/orders";
 
@@ -28,7 +29,6 @@ import type { OrderState } from "@/lib/domain/orders";
  * could be read by counting upward. The projection the server returns carries
  * nothing internal: no staff notes, no actor identities, no payment reference.
  */
-const LAST_ORDER_KEY = "jojo-usafi.last-order.v1";
 
 export function TrackOrderView() {
   const { t, path, locale } = useLocale();
@@ -41,23 +41,29 @@ export function TrackOrderView() {
   const resultRef = useRef<HTMLElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const errorRef = useRef<HTMLDivElement>(null);
-  // Phones: remember the last order looked up, on this phone only.
+  // Keep lookup details in this tab only, including on larger screens.
   const [saved, setSaved] = useState<{ order: string; phone: string } | null>(null);
   const [autoCheck, setAutoCheck] = useState(false);
   useEffect(() => {
-    const queryOrder = new URLSearchParams(window.location.search).get("order");
-    if (queryOrder) setOrderNumber(queryOrder.toUpperCase().slice(0, 40));
-    if (!window.matchMedia("(max-width: 1023.98px)").matches) return;
+    const query = new URLSearchParams(window.location.search).get("order")?.toUpperCase().slice(0, 40) ?? "";
+    if (query) setOrderNumber(query);
+    // Retire the old automatic device-wide cache. The checkout opt-in is separate.
+    try { window.localStorage.removeItem(LAST_ORDER_KEY); } catch { /* storage may be blocked */ }
     try {
-      const raw = window.localStorage.getItem(LAST_ORDER_KEY);
-      if (raw) setSaved(JSON.parse(raw));
-    } catch { /* ignore unreadable storage */ }
+      const lookup = trackFromTab(window.sessionStorage, query);
+      if (!lookup) return;
+      setSaved({ order: lookup.order, phone: lookup.phone });
+      if (lookup.autoCheck) {
+        setPhone(lookup.phone);
+        setAutoCheck(true);
+      }
+    } catch { /* Manual lookup still works. */ }
   }, []);
   useEffect(() => {
-    if (!state.order || !window.matchMedia("(max-width: 1023.98px)").matches) return;
+    if (!state.order) return;
     try {
       const next = { order: state.order.order_number, phone };
-      window.localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(next));
+      window.sessionStorage.setItem(LAST_ORDER_KEY, JSON.stringify(next));
       setSaved(next);
     } catch { /* storage may be blocked */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -66,7 +72,10 @@ export function TrackOrderView() {
     if (autoCheck && orderNumber && phone) { setAutoCheck(false); formRef.current?.requestSubmit(); }
   }, [autoCheck, orderNumber, phone]);
   function forgetSaved() {
-    try { window.localStorage.removeItem(LAST_ORDER_KEY); } catch { /* ignore */ }
+    try {
+      window.sessionStorage.removeItem(LAST_ORDER_KEY);
+      window.sessionStorage.removeItem(RECEIPT_KEY);
+    } catch { /* ignore */ }
     setSaved(null);
   }
   useEffect(() => {

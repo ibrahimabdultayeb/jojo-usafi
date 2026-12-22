@@ -1,3 +1,5 @@
+import type { FieldErrors } from "./checkout-fields";
+
 /**
  * The shapes the checkout and track-order forms hand back and forth.
  *
@@ -39,6 +41,7 @@ export type CheckoutErrorCode =
   | "CHECKOUT_UNCERTAIN";
 
 export interface CheckoutState {
+  readonly fieldErrors?: FieldErrors;
   readonly code: CheckoutErrorCode | null;
   readonly attemptKey: string | null;
   readonly replayed: boolean;

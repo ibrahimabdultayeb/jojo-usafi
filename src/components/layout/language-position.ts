@@ -68,7 +68,9 @@ function takePlace(): Place | undefined {
 }
 
 function align(place: Place) {
-  if (location.hash) return;
+  // Checkout fragments identify the current step or receipt. Other pages
+  // use fragments as links to a specific part of the translated page.
+  if (location.hash && stripLocale(location.pathname) !== "/checkout") return;
   const anchor = place.product
     ? Array.from(document.querySelectorAll<HTMLElement>(cards)).find(node => productPath(node) === place.product)
     : document.querySelectorAll<HTMLElement>(sections)[place.section];

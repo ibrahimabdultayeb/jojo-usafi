@@ -102,7 +102,7 @@ export function attemptOutcome(attempt: CheckoutAttempt, response: CheckoutState
   return { ...attempt, status };
 }
 
-const confirmationSchema = z.object({
+export const confirmationSchema = z.object({
   orderNumber: z.string().min(1), totalTzs: z.number().int().nonnegative(),
   subtotalTzs: z.number().int().nonnegative(), deliveryFeeTzs: z.number().int().nonnegative(),
   zoneName: z.string(), address: z.string(), paymentPreference: z.string(),

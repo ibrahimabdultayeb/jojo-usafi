@@ -29,6 +29,18 @@ function checkoutForm(cart: unknown) {
 describe("guest checkout validation", () => {
   beforeEach(() => vi.resetAllMocks());
 
+  it.each([
+    ["phone", "12345", "phone"], ["phone", "abc", "phoneDigits"], ["phone", "", "phoneRequired"],
+    ["email", "invalid", "email"], ["fullName", " ", "fullName"],
+    ["zoneSlug", "", "zoneSlug"], ["address", " a ", "address"],
+  ])("returns a field reason for %s before calling the database", async (field, value, reason) => {
+    const form = checkoutForm([{ sku: "EP01-A02", quantity: 1 }]);
+    form.set(field, value);
+    const result = await placeOrderAction(emptyCheckoutState, form);
+    expect(result).toMatchObject({ code: "VALIDATION_ERROR", fieldErrors: { [field]: reason } });
+    expect(placeOrder).not.toHaveBeenCalled();
+  });
+
   it("refuses a mixed basket instead of silently leaving out an invalid item", async () => {
     const form = checkoutForm([
       { sku: "EP01-A02", quantity: 1 },

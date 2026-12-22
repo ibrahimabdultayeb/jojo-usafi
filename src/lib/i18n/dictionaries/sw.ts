@@ -2304,6 +2304,8 @@ export const sw: Dictionary = {
   },
 
   shop: {
+    offline: "Hakuna intaneti.",
+    retry: "Jaribu Tena",
     filters: "Chuja Na Panga",
     closeFilters: "Funga Vichujio",
     brand: "Chapa",
@@ -2462,6 +2464,15 @@ export const sw: Dictionary = {
     emailPlaceholder: "wewe@mfano.com",
     emailHelp: "Si lazima. Kwa mawasiliano kuhusu agizo hili.",
     zone: "Eneo La Usafirishaji",
+    errors: {
+      fullName: "Andika jina lako kwa kutumia herufi 2 hadi 120.",
+      phoneRequired: "Weka namba ya simu ambayo msafirishaji anaweza kukupigia.",
+      phoneDigits: "Tumia tarakimu kuandika namba ya simu, kwa mfano 0712 884 210.",
+      email: "Weka anwani sahihi ya barua pepe au acha nafasi hii wazi.",
+      zoneSlug: "Chagua eneo la kufikishiwa bidhaa.",
+      address: "Andika maelekezo ya kufika kwa kutumia herufi 4 hadi 400.",
+      instructions: "Fupisha maelekezo ya usafirishaji yasizidi herufi 400 pamoja na muda.",
+    },
     zoneChoose: "Chagua Eneo Lako",
     zoneNone: "Bado hatujaweka maeneo ya usafirishaji. Tafadhali tuandikie ili kuagiza.",
     notes: "Maelezo Ya Usafirishaji",
@@ -2507,7 +2518,7 @@ export const sw: Dictionary = {
   confirmation: {
     eyebrow: "Agizo limepokelewa",
     title: "Agizo Limepokelewa",
-    subtitle: "Asante, {name}. Tutakupigia simu kuthibitisha.",
+    subtitle: "Asante, {name}. Tutakupigia simu kwenye namba {phone} ili kuthibitisha agizo lako.",
     orderNumberLabel: "Namba Ya Agizo Lako",
     keepSafe: "Hifadhi namba hii — utaihitaji kufuatilia agizo lako.",
     items: "Ulichoagiza",
@@ -2575,7 +2586,7 @@ export const sw: Dictionary = {
     another: "Fuatilia Agizo Lingine",
     checkSaved: "Angalia Agizo {order}",
     forgetSaved: "Sahau Agizo Hili",
-    savedHint: "Imehifadhiwa kwenye simu hii tu.",
+    savedHint: "Imehifadhiwa kwenye kichupo hiki tu.",
     needHelp: "Unahitaji Msaada?",
     retryEdit: "Kagua Taarifa Zako",
     retryAgain: "Jaribu Tena",

@@ -1,8 +1,9 @@
 "use client";
 
 import { deferPanelNavigation, usePanelHistory } from "@/lib/a11y/panel-history";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { Icon } from "@/components/ui/Icon";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { kitchenProducts } from "@/lib/catalogue/collections";
@@ -39,13 +40,6 @@ export function ShopSheet({ active, selected, sort, options, categories, apply, 
   const count = filtered.filter(p => !brands.length || brands.includes(catalogue.brandsById.get(p.brandId)?.slug ?? "")).length;
   const badge = selected.length + Number(active !== "all") + Number(sort !== "featured");
 
-  useEffect(() => {
-    const wide = matchMedia("(min-width: 1024px)");
-    const close = () => setOpen(false);
-    wide.addEventListener("change", close);
-    return () => wide.removeEventListener("change", close);
-  }, []);
-
   function submit() {
     const next = new URLSearchParams(params);
     for (const key of ["brand", "category", "need", "sort", "page"]) next.delete(key);
@@ -61,15 +55,23 @@ export function ShopSheet({ active, selected, sort, options, categories, apply, 
 
   return <>
     <button type="button" aria-haspopup="dialog" aria-expanded={open} aria-busy={pending}
-      className="flex h-11 shrink-0 items-center gap-1 rounded-full bg-slate-900 px-3 text-sm font-bold text-white lg:hidden"
+      className="shop-sheet-trigger flex min-h-11 shrink-0 items-center gap-1 max-lg:rounded-full max-lg:bg-slate-900 max-lg:px-3 max-lg:text-sm max-lg:font-bold max-lg:text-white"
       onClick={() => {
         setOrder(sort);
         setCategory(active);
         setBrands(selected);
         setOpen(true);
       }}>
-      {t.shop.filters}
-      {badge > 0 && <span className="grid size-5 place-items-center rounded-full bg-white text-xs text-slate-900">{badge}</span>}
+      <span className="lg:hidden">{t.shop.filters}</span>
+      {badge > 0 && <span className="lg:hidden grid size-5 place-items-center rounded-full bg-white text-xs text-slate-900">{badge}</span>}
+      <span className="hidden lg:block">
+        <span className="glide-select">
+          <span className="glide-select__trigger">
+            {t.shop.brand}{selected.length > 0 && ` (${selected.length})`}
+            <Icon name="chevronDown" className="glide-select__chevron" />
+          </span>
+        </span>
+      </span>
     </button>
     <BottomSheet open={open} title={t.shop.filters} closeLabel={t.shop.closeFilters} onClose={() => setOpen(false)}
       footer={<>
@@ -80,7 +82,14 @@ export function ShopSheet({ active, selected, sort, options, categories, apply, 
           <span aria-live="polite">{fill(count === 1 ? t.shop.showOne : t.shop.showMany, { count })}</span>
         </button>
       </>}>
-      <fieldset>
+      <fieldset className="flex flex-wrap gap-2">
+        <legend className="mb-2 font-bold">{t.shop.category}</legend>
+        {categories.map(item => <label key={item.value} className="shop-choice">
+          <input className="sr-only" type="radio" name="shop-category" checked={item.value === category}
+            onChange={() => setCategory(item.value)} />{item.label}
+        </label>)}
+      </fieldset>
+      <fieldset className="mt-4">
         <legend className="font-bold">{t.shop.sortLabel}</legend>
         {options.map(item => <label key={item.value} className="flex min-h-11 items-center gap-3">
           <input type="radio" name="shop-sort" className="size-5 accent-brand-700" checked={order === item.value}
@@ -95,13 +104,6 @@ export function ShopSheet({ active, selected, sort, options, categories, apply, 
               onChange={event => setBrands(event.target.checked ? [...brands, b.slug] : brands.filter(slug => slug !== b.slug))} />
             {b.name}
           </label>)}
-      </fieldset>
-      <fieldset className="mt-4 flex flex-wrap gap-2">
-        <legend className="mb-2 font-bold">{t.shop.category}</legend>
-        {categories.map(item => <label key={item.value} className="shop-choice">
-          <input className="sr-only" type="radio" name="shop-category" checked={item.value === category}
-            onChange={() => setCategory(item.value)} />{item.label}
-        </label>)}
       </fieldset>
     </BottomSheet>
   </>;

@@ -32,12 +32,17 @@ export function switchLocale(locale: Locale, pathname: string, fromMenu?: boolea
   } catch {
     // A blocked storage quota must never stop the shopper changing language.
   }
-  const destination = localePath(locale, stripLocale(pathname)) + location.search + location.hash;
+  const path = stripLocale(pathname);
+  const checkout = path === "/checkout";
+  const hash = !checkout || /^#(step-[23]|received)$/.test(location.hash) ? location.hash : "";
+  const destination = localePath(locale, path) + location.search + hash;
   const navigate = () => {
-    // Measure the uncovered page, after the menu and its scrollbar compensation
-    // have left. The first-visit chooser never saves a position.
+    // Measure after the menu releases the page. The first-visit chooser
+    // never saves a position.
     if (fromMenu !== undefined) rememberLanguagePosition(destination, fromMenu);
-    window.location.assign(destination);
+    // Checkout already has one history entry per step, including the receipt.
+    if (checkout) window.location.replace(destination);
+    else window.location.assign(destination);
   };
   if (!fromMenu || !deferPanelNavigation(navigate)) navigate();
 }
