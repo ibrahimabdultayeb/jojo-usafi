@@ -70,8 +70,12 @@ for (const size of sizes) {
         // Clip each target to the scroll container that shows it.
         const clip = (el, r) => { const sc = el.parentElement?.closest(".rail, .cats, .gal-track, .sizes, .sh-b"); if (!sc) return r; const s = sc.getBoundingClientRect(); const c = { left: Math.max(r.left, s.left), right: Math.min(r.right, s.right), top: Math.max(r.top, s.top), bottom: Math.min(r.bottom, s.bottom) }; c.width = c.right - c.left; c.height = c.bottom - c.top; return c; };
         for (const el of targets) {
-          const r = clip(el, el.getBoundingClientRect());
+          const raw = el.getBoundingClientRect();
+          const r = clip(el, raw);
           if (r.width <= 1 || r.height <= 1) continue;
+          // Cut off by the edge of a scrolling area (or the screen): its full size is what counts.
+          const partly = Math.round(r.width) < Math.round(raw.width) || Math.round(r.height) < Math.round(raw.height) || raw.bottom > vh || raw.top < 0;
+          if (partly && raw.width >= 43.5 && raw.height >= 43.5) { rects.push([el, r]); continue; }
           if (inScroller(el) && (r.right > vw || r.left < 0)) continue;
           const inline = el.closest("p") && el.tagName === "A";
           const hitArea = el.matches(".stand"); // 44px hit area drawn by ::after
@@ -86,6 +90,18 @@ for (const size of sizes) {
           if (!!a.closest(CHROME) !== !!b.closest(CHROME)) continue;
           const x = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), y = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
           if (x > 2 && y > 2) overlaps.push(`${a.className || a.tagName} × ${b.className || b.tagName} (${Math.round(x)}x${Math.round(y)})`);
+        }
+        // Text running under a control: prices and stock notes vs the button in the same row.
+        for (const row of scope.querySelectorAll(".buy, .srow, .lrow, .line .ctl, .abar, .pbar, .mini .row, .ordno")) {
+          if (!visible(row)) continue;
+          const btn = row.querySelector("button, a.btn"); if (!btn) continue;
+          const b = btn.getBoundingClientRect();
+          for (const tx of row.querySelectorAll(".price, .note, .tx b, .tx span")) {
+            if (btn.contains(tx) || !visible(tx)) continue;
+            const r = tx.getBoundingClientRect();
+            const x = Math.min(r.right, b.right) - Math.max(r.left, b.left), y = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
+            if (x > 1 && y > 1) overlaps.push(`text "${tx.textContent.trim().slice(0, 16)}" under ${btn.className || btn.tagName} (${Math.round(x)}x${Math.round(y)})`);
+          }
         }
         const fontset = {};
         for (const el of scope.querySelectorAll("*")) {

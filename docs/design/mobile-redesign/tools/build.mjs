@@ -20,7 +20,7 @@ const nowDir = path.join(base, "now");
 const now = fs.existsSync(nowDir) ? fs.readdirSync(nowDir).filter(f => /^\d+x\d+_(en|sw)_[a-z]+(\.full)?\.jpg$/.test(f)).map(f => {
   const [dev, lang, rest] = f.replace(/\.jpg$/, "").split("_");
   const [screen, full] = rest.split(".");
-  return { dev, lang, screen, full: !!full, src: `now/${f}`, note: "Captured 23 Dec from today's site (local build), same method as the audit." };
+  return { dev, lang, screen, full: !!full, src: `now/${f}`, note: "Captured 22 Dec from today's site (local build of the latest setup branch), same method as the audit." };
 }) : [];
 const best = Object.values(now.reduce((a, n) => { const k = `${n.dev}_${n.lang}_${n.screen}`; if (!a[k] || n.full) a[k] = n; return a; }, {}));
 

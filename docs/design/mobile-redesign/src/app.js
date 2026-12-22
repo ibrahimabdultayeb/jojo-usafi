@@ -377,7 +377,7 @@
         <div class="sh-b" data-sres>${q ? (res.length ? res.slice(0, 8).map(row).join("") + `<button class="btn btn-s btn-block" style="margin-top:14px" data-act="sall">${t(res.length === 1 ? "seeOne" : "seeAll", { count: res.length })}</button>` : `<div class="empty" style="padding:32px 8px"><h2 class="h-sec">${t("none", { q: esc(S.search) })}</h2><p class="muted">${t("emptyBody")}</p></div>`)
           : `<span class="sk">${t("popular")}</span>${popular.map(row).join("")}<span class="sk">${t("byCategory")}</span>${tiles("mtiles")}`}</div></div>`;
     }
-    if (o === "menu") return `<div class="scrim" data-act="close"></div><div class="sheet side-panel" role="dialog" aria-modal="true" aria-label="${t("menu")}"><div class="grab"></div>
+    if (o === "menu") return `<div class="scrim" data-act="close"></div><div class="sheet side-panel pop" role="dialog" aria-modal="true" aria-label="${t("menu")}"><div class="grab"></div>
       <div class="sh-h">${logo()}<span style="flex:1"></span><button class="ibtn ibtn-soft" data-act="close" aria-label="${t("close")}">${I("close")}</button></div>
       <div class="sh-b"><button class="hsearch" style="width:100%;margin-bottom:14px" data-act="open" data-ov="search">${I("search", "ic-s")}<span>${t("searchPh")}</span></button>
         <span class="sk">${t("byCategory")}</span>${tiles("mtiles", "arrowUpRight")}
