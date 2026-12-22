@@ -29,6 +29,8 @@ import { checkoutFields, contactFields, deliveryFields, validateFields, type Che
 import { emptyCheckoutState } from "@/lib/commerce/state";
 import type { CartLine, CheckoutZone, Quote } from "@/lib/commerce/checkout";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
+import { OrderRecovery } from "@/components/checkout/OrderRecovery";
+import { canRecover, rememberSubmission, submittedTotal, SUBMITTED_KEY } from "@/lib/commerce/checkout-recovery";
 import { OrderReceived } from "@/components/checkout/OrderReceived";
 import { CheckoutBar } from "@/components/checkout/CheckoutBar";
 import { TimeChips } from "@/components/checkout/TimeChips";
@@ -58,8 +60,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
   const { reduced } = useShowroomMotion();
   const errorRef = useRef<HTMLDivElement>(null);
-  const recoveryTitleRef = useRef<HTMLHeadingElement>(null);
-  const restoreFocus = useRef(false);
+  const [submittedAmount, setSubmittedAmount] = useState<number | null>(null);
 
   const [zoneSlug, setZoneSlug] = useState("");
   const [time, setTime] = useState("");
@@ -106,10 +107,9 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
         location.replace(localePath(draft.locale, "/checkout") + location.search + location.hash);
         return;
       }
-      // A pending order always wins over the draft. Only an explicit recovery
-      // may retry its saved key. A definitely rejected order can still be edited.
+      // A pending order always wins over a draft. Only a confirmed rejection can be edited.
       if (saved && (saved.status !== "correctable" || !draft)) {
-        restoreFocus.current = saved.status !== "correctable";
+        setSubmittedAmount(submittedTotal(window.sessionStorage, saved));
         const { fullName, phone, email, address, instructions } = saved.intent;
         const restored = splitDeliveryTime(instructions);
         setTime(restored.time);
@@ -204,13 +204,6 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   }, [storageReady, attempt, receipt, state.placed]);
 
   useEffect(() => {
-    if (!attempt || !restoreFocus.current) return;
-    restoreFocus.current = false;
-    recoveryTitleRef.current?.focus({ preventScroll: true });
-    recoveryTitleRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
-  }, [attempt]);
-
-  useEffect(() => {
     if (!focusField || placingOrder) return;
     const input = document.getElementById(focusField);
     input?.focus({ preventScroll: true });
@@ -218,16 +211,27 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     setFocusField(null);
   }, [focusField, placingOrder]);
 
-  async function submit(data: FormData | null, mode: "draft" | "recover" = "draft") {
+  async function submit(data: FormData | null, mode: "draft" | "recover" = "draft", automatic = false) {
     if (inFlight.current || !storageReady) return;
     inFlight.current = true;
     setPlacingOrder(true);
     try {
       const stored = loadAttempt(window.sessionStorage);
-      if ((mode === "recover" || attempt) && !stored) throw new Error("No saved attempt");
+      if (mode === "recover" && !canRecover(window.sessionStorage, attempt, stored, automatic)) return;
+      if (mode === "draft" && (stored?.key !== attempt?.key || (stored && stored.status !== "correctable"))) return;
       const intent = mode === "recover" ? stored!.intent : readIntent(data!);
       const saved = prepareAttempt(window.sessionStorage, intent, () => crypto.randomUUID(), mode);
       setAttempt(saved);
+      if (mode === "draft" && quote) {
+        setSubmittedAmount(quote.total_tzs);
+        rememberSubmission(window.sessionStorage, saved.key, quote.total_tzs);
+      }
+      // The shopper has submitted. Even a drop before the first byte leaves
+      // must retain the original key and original form for reconnection.
+      if (!navigator.onLine) {
+        setState({ ...emptyCheckoutState, attemptKey: saved.key, code: "CHECKOUT_UNCERTAIN" });
+        return;
+      }
       const response = await dispatchAttempt(placeOrderAction, saved);
       // A late response must not overwrite a separately chosen new order.
       try {
@@ -238,6 +242,9 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       }
       const next = attemptOutcome(saved, response);
       if (!response.placed) saveAttempt(window.sessionStorage, next);
+      if (response.code !== "CHECKOUT_UNCERTAIN") {
+        try { window.sessionStorage.removeItem(SUBMITTED_KEY); } catch { /* A confirmed result still wins. */ }
+      }
       setAttempt(next);
       if (response.code === "VALIDATION_ERROR" && response.fieldErrors && showErrors(response.fieldErrors)) {
         setState(emptyCheckoutState);
@@ -255,7 +262,8 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       setAttempt(null);
       setState(emptyCheckoutState);
       setNewOrderChosen(true);
-      document.getElementById("fullName")?.focus();
+      moveTo(1);
+      setFocusField("fullName");
     } catch { setStorageReady(false); setStorageError(true); }
   }
 
@@ -267,7 +275,8 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   const [quoted, setQuoted] = useState<{ request: typeof quoteRequest; result: Quote | null } | null>(null);
   const currentQuote = quoted?.request === quoteRequest ? quoted : null;
   const quote = currentQuote?.result ?? null;
-  const needsQuote = hydrated && items.length > 0;
+  const recovering = attempt && attempt.status !== "correctable";
+  const needsQuote = storageReady && hydrated && items.length > 0 && !recovering && !receipt && !state.placed;
   const quoting = needsQuote && !currentQuote;
 
   function changeDetail(field: keyof typeof details, value: string) {
@@ -302,11 +311,11 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   }, [needsQuote, quoteRequest]);
 
   useEffect(() => {
-    if (!state.error) return;
+    if (!state.error || recovering) return;
     setQuoteAttempt((attempt) => attempt + 1);
     errorRef.current?.focus({ preventScroll: true });
     errorRef.current?.scrollIntoView({ block: "center", behavior: reduced ? "instant" : "smooth" });
-  }, [state, reduced]);
+  }, [state, reduced, recovering]);
 
   // The basket has done its job once the order exists in the database.
   useEffect(() => {
@@ -341,6 +350,14 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     : receipt;
   if (confirmed) {
     return <div data-qa-anchor="checkout-confirmation"><OrderReceived {...confirmed} /></div>;
+  }
+
+  if (recovering) {
+    return (
+      <OrderRecovery total={submittedAmount} checking={placingOrder} conflict={attempt.status === "conflict"}
+        storageError={storageError} code={state.code} retry={automatic => void submit(null, "recover", automatic)}
+        chooseNew={chooseNewOrder} />
+    );
   }
 
   if (storageReady && hydrated && items.length === 0 && !attempt) {
@@ -561,29 +578,6 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
       {storageError && <p role="alert" className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-900">{t.checkout.attempt.storageUnavailable}</p>}
       {newOrderChosen && <p role="status" className="mt-6 rounded-2xl bg-blue-50 p-4">{t.checkout.attempt.newOrderReady}</p>}
-      {attempt && attempt.status !== "correctable" && !placingOrder && !state.placed && (
-        <section aria-labelledby="attempt-recovery-title" data-qa-anchor="checkout-recovery" className="mt-6 rounded-3xl border border-brand-200 bg-brand-50 p-5">
-          <h2 ref={recoveryTitleRef} tabIndex={-1} id="attempt-recovery-title" className="font-display text-xl font-bold">{t.checkout.attempt.recoveryTitle}</h2>
-          <p className="mt-2">{t.checkout.attempt.recoveryBody}</p>
-          <p role="status" aria-live="polite" className="mt-2 font-semibold">
-            {t.checkout.attempt.ready}
-          </p>
-          <button type="button" data-qa-anchor="checkout-recover" disabled={!storageReady || placingOrder}
-            onClick={() => void submit(null, "recover")} aria-busy={placingOrder}
-            className="mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-bold text-white disabled:opacity-50">
-            <PendingContent pending={placingOrder}>{t.checkout.attempt.recover}</PendingContent>
-          </button>
-          {attempt.status === "conflict" && (
-            <div className="mt-4 border-t border-brand-200 pt-4">
-              <p role="alert">{t.checkout.attempt.newOrderWarning}</p>
-              <button type="button" data-qa-anchor="checkout-new-order" disabled={!storageReady || placingOrder}
-                onClick={chooseNewOrder} className="mt-2 min-h-12 rounded-full border border-slate-400 px-6 py-3 font-bold disabled:opacity-50">
-                {t.checkout.attempt.newOrder}
-              </button>
-            </div>
-          )}
-        </section>
-      )}
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         <form

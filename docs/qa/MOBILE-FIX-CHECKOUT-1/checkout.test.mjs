@@ -176,7 +176,7 @@ test("a refreshed receipt is read-only and sends the matching phone only in a lo
   assert.equal(await page.evaluate(phone => JSON.stringify(localStorage).includes(phone), fixture.phone), false);
 });
 
-test("an unresolved order keeps its key, its recovery panel and a disabled Place Order", async t => {
+test("an unresolved order keeps its key, its recovery panel and no Place Order", async t => {
   const page = await checkout(t, "en");
   const key = "11111111-1111-4111-8111-111111111111";
   await page.evaluate(key => {
@@ -190,9 +190,9 @@ test("an unresolved order keeps its key, its recovery panel and a disabled Place
     }));
   }, key);
   await page.reload();
-  await ready(page);
   await page.locator('[data-qa-anchor="checkout-recovery"]').waitFor();
-  assert.equal(await page.locator(action).isDisabled(), true);
-  assert.equal(await page.locator("#fullName").inputValue(), "Pending fixture");
+  await page.locator("#checkout-form").waitFor({ state: "detached" });
+  assert.equal(await page.locator(action).count(), 0);
+  assert.equal(await page.locator('[data-qa-anchor="checkout-recover"]').innerText(), "Try Again");
   assert.equal(await page.evaluate(() => JSON.parse(sessionStorage.getItem("jojo.checkout-attempt.v1")).key), key);
 });

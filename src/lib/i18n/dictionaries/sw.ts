@@ -2412,6 +2412,9 @@ export const sw: Dictionary = {
 
   checkout: {
     attempt: {
+  "offlineTitle": "Hakuna muunganisho wa intaneti",
+  "offlineBody": "Huenda agizo lako halijatumwa. Tutakagua mara tu utakapounganishwa tena na intaneti.",
+  "checkingTitle": "Tunakagua agizo lako",
   "needsCheckingTitle": "Agizo lako linahitaji kukaguliwa",
   "VALIDATION_ERROR": "Tafadhali kagua taarifa zako na ujaribu tena. Usiache agizo hili unapofanya marekebisho.",
   "CHECKOUT_REJECTED": "Ombi hili halikuweka agizo. Kagua kikapu chako na taarifa za usafirishaji, kisha ujaribu tena.",

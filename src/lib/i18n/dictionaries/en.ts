@@ -2401,6 +2401,9 @@ export const en = {
 
   checkout: {
     attempt: {
+  "offlineTitle": "No internet connection",
+  "offlineBody": "Your order may not have been sent. We’ll check when you’re back online.",
+  "checkingTitle": "Checking your order",
   "needsCheckingTitle": "Your order needs checking",
   "VALIDATION_ERROR": "Please check your details and try again. Keep this order open while you make corrections.",
   "CHECKOUT_REJECTED": "This request did not place an order. Review your cart and delivery details, then try again.",
