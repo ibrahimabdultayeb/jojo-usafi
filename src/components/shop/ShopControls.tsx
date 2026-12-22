@@ -1,6 +1,7 @@
 "use client";
 
 import { afterPageUnlock } from "@/lib/a11y/scroll-lock";
+import { useShopPosition } from "./ShopReturn";
 import { ShopSheet } from "./ShopSheet";
 import "./shop.css";
 import { shopCategories } from "./shop-categories";
@@ -73,10 +74,6 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
     return () => observer.disconnect();
   }, []);
 
-  function resetPosition() {
-    if (matchMedia("(max-width: 1023.98px)").matches) window.scrollTo({ top: 0, behavior: "instant" });
-  }
-
   const sortOptions = [
     { value: "featured", label: t.shop.sortFeatured },
     { value: "price-asc", label: t.shop.sortPriceAsc },
@@ -112,7 +109,6 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
   ];
 
   function selectFilter(value: string) {
-    resetPosition();
     setFeedback({ value, elapsed: false });
     startFilter(() => {
       const [key, slug] = value.split(":");
@@ -121,6 +117,7 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
   }
 
   const [loading, setLoading] = useState(false);
+  useShopPosition(params.toString(), loading);
   const pending = filtering || sorting;
   const shownAt = useRef(0);
   useEffect(() => {
@@ -174,7 +171,6 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
         // Keep the current page intact until the closing sheet has left.
         afterPageUnlock(() => {
           if (!bar.current?.isConnected) return;
-          resetPosition();
           setFeedback(null);
           startSort(() => router.push(next.size ? pathname + "?" + next : pathname, { scroll: false }));
         });

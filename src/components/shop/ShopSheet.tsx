@@ -80,7 +80,14 @@ export function ShopSheet({ active, selected, sort, options, categories, apply, 
           <span aria-live="polite">{fill(count === 1 ? t.shop.showOne : t.shop.showMany, { count })}</span>
         </button>
       </>}>
-      <fieldset>
+      <fieldset className="flex flex-wrap gap-2">
+        <legend className="mb-2 font-bold">{t.shop.category}</legend>
+        {categories.map(item => <label key={item.value} className="shop-choice">
+          <input className="sr-only" type="radio" name="shop-category" checked={item.value === category}
+            onChange={() => setCategory(item.value)} />{item.label}
+        </label>)}
+      </fieldset>
+      <fieldset className="mt-4">
         <legend className="font-bold">{t.shop.sortLabel}</legend>
         {options.map(item => <label key={item.value} className="flex min-h-11 items-center gap-3">
           <input type="radio" name="shop-sort" className="size-5 accent-brand-700" checked={order === item.value}
@@ -95,13 +102,6 @@ export function ShopSheet({ active, selected, sort, options, categories, apply, 
               onChange={event => setBrands(event.target.checked ? [...brands, b.slug] : brands.filter(slug => slug !== b.slug))} />
             {b.name}
           </label>)}
-      </fieldset>
-      <fieldset className="mt-4 flex flex-wrap gap-2">
-        <legend className="mb-2 font-bold">{t.shop.category}</legend>
-        {categories.map(item => <label key={item.value} className="shop-choice">
-          <input className="sr-only" type="radio" name="shop-category" checked={item.value === category}
-            onChange={() => setCategory(item.value)} />{item.label}
-        </label>)}
       </fieldset>
     </BottomSheet>
   </>;

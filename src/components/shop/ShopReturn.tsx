@@ -4,6 +4,41 @@ import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 
+/** Each visit has its own offset, even for A → B → A. Do not change the
+ * browser's restoration policy or write to history on every scroll. */
+export function useShopPosition(list: string, loading: boolean) {
+  const offsets = useRef(new Map<number, number>());
+  const previous = useRef(list);
+  useLayoutEffect(() => {
+    if (loading) return;
+    const entry = history.state?.shopEntry;
+    const id = entry?.list === list ? entry.id : performance.now();
+    const saved = offsets.current.get(id);
+    if (entry?.list !== list) {
+      history.replaceState({ ...history.state, shopEntry: { list, id } }, "");
+    }
+    const filters = (query: string) => {
+      const params = new URLSearchParams(query);
+      params.delete("page");
+      return params.toString();
+    };
+    const changed = filters(previous.current) !== filters(list);
+    previous.current = list;
+    const remember = () => offsets.current.set(id, scrollY);
+    const frame = requestAnimationFrame(() => {
+      if (saved !== undefined || (changed && matchMedia("(max-width: 1023.98px)").matches)) {
+        window.scrollTo({ top: saved ?? 0, behavior: "instant" });
+      }
+      remember();
+      window.addEventListener("scroll", remember, { passive: true });
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", remember);
+    };
+  }, [list, loading]);
+}
+
 type Visit = { list: string; product: string; y: number };
 let lastVisit: Visit | undefined;
 let returning: Visit | undefined;
