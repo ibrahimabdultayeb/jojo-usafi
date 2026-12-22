@@ -6,6 +6,7 @@ latest implemented checkpoint; reproduce each reported issue before fixing it.
 
 ## Common standards
 
+- Owner rule (2026-12-22) — The page behind any modal pop-up must never scroll while it is open.
 - This is a final product, not a demo. Use a restrained, consistent design system:
   readable hierarchy, deliberate spacing, aligned icons/labels and complete states.
 - Mobile first, including staff who are not technical. Large obvious actions;
