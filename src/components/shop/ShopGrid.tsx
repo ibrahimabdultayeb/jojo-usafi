@@ -3,6 +3,7 @@
 import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { replacePageUrl } from "@/lib/a11y/panel-history";
 import { keepOnRotation } from "@/lib/a11y/rotation";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import type { Product } from "@/lib/catalogue/types";
@@ -51,7 +52,7 @@ export function ShopGrid({ products, locale }: { products: Product[]; locale: Lo
       const needed = Math.ceil((products.findIndex(p => p.sku === sku) + 1) / batch);
       if (!desktop() && needed > (Number(url.searchParams.get("page")) || 1)) {
         url.searchParams.set("page", String(needed));
-        history.replaceState({ shopEntry: history.state?.shopEntry }, "", url);
+        replacePageUrl(url, { shopEntry: history.state?.shopEntry });
       }
     });
   }, [products]);

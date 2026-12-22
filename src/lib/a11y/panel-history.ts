@@ -4,14 +4,14 @@ import { useLayoutEffect, useRef } from "react";
 import { afterPageUnlock } from "./scroll-lock";
 
 type Panel = "menu" | "cart" | "search" | "filter" | "photo";
-type Entry = { panel: Panel; url: string; y: number };
+type Entry = { panel: Panel; url: string; y: number; originalUrl?: string };
 type Toggle = (open: boolean) => void;
 
 // A single same-URL entry belongs to the storefront, not to a particular
 // drawer component. Menu -> Search/Cart replaces the owner of that entry.
 const panels = new Map<Panel, Toggle>();
 let active: Entry | undefined;
-let returning: string | undefined;
+let returning: Entry | undefined;
 let pending: (() => void) | undefined;
 
 function current(): Entry | undefined {
@@ -19,11 +19,21 @@ function current(): Entry | undefined {
   return entry?.url === location.href ? entry : undefined;
 }
 
+/** A list can expand to another batch during rotation. Keep the panel on
+ * that URL and carry it back to the page underneath when it becomes current. */
+export function replacePageUrl(url: URL, state: object) {
+  const entry = current();
+  if (!entry) return history.replaceState(state, "", url);
+  const updated = { ...entry, originalUrl: entry.originalUrl ?? entry.url, url: url.href };
+  if (active) active = updated;
+  history.replaceState({ ...state, jojoPanel: updated }, "", url);
+}
+
 function show(panel: Panel) {
-  active = { panel, url: location.href, y: window.scrollY };
+  const entry = current();
+  active = { ...entry, panel, url: location.href, y: window.scrollY };
   if (returning) return; // A quick reopen must finish the previous Back first.
   const state = { ...history.state, jojoPanel: active };
-  const entry = current();
   if (!entry) {
     history.pushState(state, "");
     // Forward should leave the shopper wherever they are now.
@@ -38,15 +48,20 @@ function hide(panel: Panel) {
   active = undefined;
   // React unmounts the old panel before it attaches the next one's effects.
   queueMicrotask(() => {
-    if (active || returning || !current()) return;
-    returning = location.href;
+    const entry = current();
+    if (active || returning || !entry) return;
+    returning = entry;
     history.back();
   });
 }
 
 function onPop(event: PopStateEvent) {
+  const previous = returning ?? active;
+  if (previous?.originalUrl === location.href && !current()) {
+    history.replaceState(history.state, "", previous.url);
+  }
   if (returning) {
-    const url = returning;
+    const url = returning.url;
     returning = undefined;
     const navigate = pending;
     pending = undefined;

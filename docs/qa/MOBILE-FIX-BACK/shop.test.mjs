@@ -50,15 +50,23 @@ for (const [width, height, index] of [[390, 844, 10], [768, 1024, 10], [1024, 76
     assert.ok(await brand.locator("input").isChecked());
     assert.ok(await sheet.locator('[name="shop-sort"]').nth(1).isChecked());
     assert.equal(await page.evaluate(() => history.state?.jojoPanel?.panel), "filter");
+    const list = page.url();
+    if (index >= 24) assert.equal(new URL(list).searchParams.get("page"), "2");
     await dismiss();
-    assert.equal(new URL(page.url()).searchParams.has("brand"), false);
+    assert.equal(page.url(), list);
+    assert.equal(new URL(list).searchParams.has("brand"), false);
     assert.equal(await tile.locator(".product-card-title-link").getAttribute("href"), product);
     const rect = await tile.boundingBox();
     assert.ok(rect.y + rect.height > 120 && rect.y < width - 70, JSON.stringify(rect));
     await page.goForward({ waitUntil: "commit" });
     await sheet.waitFor();
     assert.ok(await brand.locator("input").isChecked());
+    const depth = await page.evaluate(() => history.length);
+    await page.reload();
+    await sheet.waitFor();
+    assert.equal(await page.evaluate(() => history.length), depth);
     await dismiss();
+    assert.equal(page.url(), list);
   });
 }
 
@@ -101,6 +109,7 @@ for (const [width, height, lang] of [[390, 844, "en"], [1024, 768, "sw"], [1440,
         await page.waitForURL(expected);
         await page.waitForTimeout(800);
         assert.equal(await sheet.isVisible(), false);
+        assert.equal(await page.locator('.shop-bar a[aria-label]:visible').count() > 0, expected === filtered);
         const actual = await position();
         assert.ok(Math.abs(actual - y) <= 2, `${direction}, offline=${offline}, expected ${y}, got ${actual}`);
       };

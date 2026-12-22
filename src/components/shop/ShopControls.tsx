@@ -132,11 +132,13 @@ export function ShopControls({ resultsKey, categories, activeCategory, selected,
       setRetry(change);
       return;
     }
-    setRetry(null);
     const { href, filter, sort } = change;
     setFeedback(filter ? { value: filter, elapsed: false } : null);
     const start = filter ? startFilter : startSort;
     start(() => {
+      // Remove the retry notice with the new results. Removing it earlier
+      // lets scroll anchoring overwrite the saved position of the old list.
+      setRetry(null);
       if (sort) setOptimisticSort(sort);
       router.push(href, { scroll: false });
     });
