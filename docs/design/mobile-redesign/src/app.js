@@ -1,0 +1,674 @@
+/* Jojo Usafi · mobile & tablet redesign · clickable prototype (no framework).
+   Data: window.JOJO_DATA (exported from the LOCAL catalogue). Wording: STR. */
+(() => {
+  const D = window.JOJO_DATA;
+  const FAMS = D.families;
+  const byId = new Map(FAMS.map(f => [f.id, f]));
+  const bySku = new Map();
+  FAMS.forEach(f => f.sizes.forEach(s => bySku.set(s.sku, { f, s })));
+  const zones = D.zones.filter(z => !/qa/i.test(z.slug));
+  const CAT_ORDER = ["laundry-care", "kitchen", "washroom-and-surface-care", "housekeeping", "personal-care", "vehicle-care"];
+  const TILE = { "laundry-care": ["laundry", "ozone-15l.webp"], kitchen: ["kitchen", "chap-chap-750ml.webp"], "washroom-and-surface-care": ["washroom", "quack-750ml.webp"], housekeeping: ["housekeeping", "multix-5l.webp"], "personal-care": ["personal", "softi-500ml.webp"], "vehicle-care": ["vehicle", "cut-vehicle.webp"] };
+  const TYPES = /^(Multipurpose Detergent|Dishwashing Liquid|Floor Disinfectant|Toilet Cleaner|Liquid Laundry Detergent|Fabric Softener|Bleach|Handwash|Shower Gel|Hand Sanitizer)\s+(.+)$/;
+  const SAMPLE = { name: "Asha Juma", phone: "0712 884 210", order: "JU-10428", directions: "Mikocheni B, near the market" };
+
+  const saved = (() => { try { return JSON.parse(localStorage.getItem("jojo-mockup") || "{}"); } catch { return {}; } })();
+  const S = {
+    lang: saved.lang || "en", cart: saved.cart || [], sel: {}, top: saved.top || "a", reduce: !!saved.reduce,
+    route: { name: "home", id: null, q: {} }, ov: null, ovData: {},
+    shop: { cat: null, sort: "best", brands: [], q: "", limit: 24 }, draft: null,
+    co: { step: 1, name: "", phone: "", email: "", remember: true, zone: null, directions: "", notes: "", time: "any", pay: "cash", err: {} },
+    order: null, track: { shown: false, no: "", phone: "" }, open: {}, search: "", allBrands: false, annIdx: 0,
+  };
+  const persist = () => { try { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: S.lang, cart: S.cart, top: S.top, reduce: S.reduce })); } catch {} };
+
+  /* ---------- helpers ---------- */
+  const t = (k, v = {}) => { let s = STR[S.lang][k] ?? STR.en[k] ?? k; if (typeof s === "string") for (const [a, b] of Object.entries(v)) s = s.replaceAll(`{${a}}`, b); return s; };
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const fmt = n => Number(n).toLocaleString("en-US");
+  const P = (n, cls = "") => `<span class="price ${cls}"><span class="cur">TSh</span>${fmt(n)}</span>`;
+  const catName = slug => t("cats")[slug] ?? slug;
+  const parts = f => { const m = TYPES.exec(f.name); return m ? { main: `${f.brandName} ${m[2]}`, sub: m[1] } : { main: f.brandName, sub: f.name }; };
+  const full = f => `${f.brandName} ${f.name}`;
+  const defaultSku = f => {
+    const cur = D.curated.find(sku => f.sizes.some(s => s.sku === sku));
+    return (cur || (f.sizes.find(s => s.bestSeller && s.inStock) || f.sizes.find(s => s.inStock) || f.sizes[0]).sku);
+  };
+  const selSku = f => S.sel[f.id] || defaultSku(f);
+  const qtyOf = sku => S.cart.find(l => l.sku === sku)?.qty || 0;
+  const cartCount = () => S.cart.reduce((a, l) => a + l.qty, 0);
+  const cartTotal = () => S.cart.reduce((a, l) => a + l.qty * (bySku.get(l.sku)?.s.price || 0), 0);
+  const isPhone = () => innerWidth < 600;
+  const inCat = (f, cat) => !cat || (cat === "kitchen" ? f.kitchen : f.category === cat);
+
+  const PATHS = {
+    search: ["M11 11m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0", "m21 21-4.3-4.3"], cart: ["M8 21m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0", "M19 21m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0", "M2 3h2l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21 7H6"],
+    menu: ["M4 7h16", "M4 12h16", "M4 17h16"], close: ["m6 6 12 12", "m18 6-12 12"], plus: ["M12 5v14", "M5 12h14"], minus: ["M5 12h14"],
+    trash: ["M4 7h16", "M10 11v6", "M14 11v6", "M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12", "M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"],
+    arrowRight: ["M5 12h14", "m13 5 7 7-7 7"], arrowLeft: ["M19 12H5", "m11 19-7-7 7-7"], arrowUpRight: ["M7 17 17 7", "M7 7h10v10"],
+    bag: ["M4 7h16l1 14H3L4 7Z", "M8 9V6a4 4 0 0 1 8 0v3"], house: ["m3 10 9-7 9 7", "M5 9v12h14V9", "M10 21v-7h4v7"],
+    store: ["M4 10v11h16V10", "M3 10l2-6h14l2 6", "M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0", "M9 21v-6h6v6"],
+    chevronDown: ["m6 9 6 6 6-6"], chevronRight: ["m9 6 6 6-6 6"], chevronLeft: ["m15 6-6 6 6 6"], shield: ["M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z", "m9 12 2 2 4-4"],
+    truck: ["M3 6h11v9H3z", "M14 9h4l3 3v3h-7z", "M7.5 18m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0", "M17.5 18m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"],
+    mapPin: ["M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 1 1 16 0Z", "M12 10m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"],
+    phone: ["M15.5 21A13.5 13.5 0 0 1 3 8.5 2.5 2.5 0 0 1 5.5 6h1.8a1 1 0 0 1 1 .8l.7 3a1 1 0 0 1-.5 1.1l-1.3.7a11 11 0 0 0 4.7 4.7l.7-1.3a1 1 0 0 1 1.1-.5l3 .7a1 1 0 0 1 .8 1v1.8A2.5 2.5 0 0 1 15.5 21Z"],
+    mail: ["M3 6h18v12H3z", "m3 7 9 6 9-6"], package: ["M21 8 12 3 3 8v8l9 5 9-5z", "m3 8 9 5 9-5", "M12 13v8"], check: ["m5 13 4 4L19 7"],
+    wallet: ["M3 7h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z", "M3 7a2 2 0 0 1 2-2h11", "M16 13h2"], message: ["M21 12a8 8 0 0 1-11.9 7L4 20l1.1-3.9A8 8 0 1 1 21 12Z"],
+    sliders: ["M4 6h10", "M18 6h2", "M4 12h4", "M12 12h8", "M4 18h12", "M20 18h0", "M16 4v4", "M10 10v4", "M18 16v4"], globe: ["M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0", "M3 12h18", "M12 3a14 14 0 0 1 0 18", "M12 3a14 14 0 0 0 0 18"],
+    zoom: ["M11 11m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0", "m21 21-4.3-4.3", "M11 8v6", "M8 11h6"], copy: ["M9 9h11v11H9z", "M5 15H4V4h11v1"], alert: ["M12 9v4", "M12 17h.01", "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"], play: ["M8 5v14l11-7z"],
+  };
+  const I = (n, c = "ic") => n === "whatsapp"
+    ? `<svg class="${c}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.01ZM12.05 20.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.24 8.22Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>`
+    : `<svg class="${c}" viewBox="0 0 24 24" fill="${n === "play" ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(PATHS[n] || []).map(d => `<path d="${d}"/>`).join("")}</svg>`;
+
+  /* ---------- shared pieces ---------- */
+  const logo = (light = false) => `<a class="logo" href="#/home" aria-label="${t("homeLabel")}"><img src="assets/s/jojo-usafi.webp" alt="" width="36" height="36"><span${light ? ' style="color:#fff"' : ""}>JOJO <i>USAFI</i></span></a>`;
+  const badge = () => cartCount() ? `<span class="badge" data-badge>${cartCount()}</span>` : `<span class="badge" data-badge hidden></span>`;
+
+  function header(opts = {}) {
+    if (opts.slim) return `<header class="hdr slim">
+      <a class="ibtn ibtn-soft" href="#/cart" aria-label="${t("yourCart")}">${I("arrowLeft")}</a>
+      <span class="ttl">${t("checkoutTitle")}</span>
+      <a class="ibtn ibtn-soft" href="#/contact" aria-label="${t("help")}">${I("message")}</a></header>`;
+    const route = S.route.name;
+    return `<header class="hdr">
+      ${logo()}
+      <button class="hsearch" data-act="open" data-ov="search" aria-label="${t("searchLabel")}">${I("search", "ic-s")}<span>${t("searchPh")}</span></button>
+      <div class="hact">
+        <div class="lang" role="group" aria-label="${t("language")}"><button data-act="lang" data-l="en" aria-pressed="${S.lang === "en"}">EN</button><button data-act="lang" data-l="sw" aria-pressed="${S.lang === "sw"}">SW</button></div>
+        <a class="hlink" href="#/track">${I("truck", "ic-s")}${t("trackOrder")}</a>
+        <button class="ibtn ibtn-soft cartbtn" data-act="open" data-ov="cart" aria-label="${t("yourCart")}">${I("bag")}${badge()}</button>
+        <button class="ibtn ibtn-soft" data-act="open" data-ov="menu" aria-label="${t("menu")}">${I("menu")}</button>
+      </div></header>
+      <nav class="catnav" aria-label="${t("byCategory")}"><a href="#/shop" ${route === "shop" && !S.shop.cat ? 'aria-current="page"' : ""}>${t("allProducts")}</a>${CAT_ORDER.map(c => `<a href="#/shop?cat=${c}" ${route === "shop" && S.shop.cat === c ? 'aria-current="page"' : ""}>${catName(c)}</a>`).join("")}</nav>`;
+  }
+
+  function dock() {
+    const r = S.route.name;
+    const cur = n => (r === n ? 'aria-current="page"' : "");
+    return `<nav class="dock" aria-label="Main">
+      <a href="#/home" ${cur("home")}>${I("house")}<span class="lbl">${t("home")}</span></a>
+      <a href="#/shop" ${r === "shop" || r === "p" ? 'aria-current="page"' : ""}>${I("store")}<span class="lbl">${t("shop")}</span></a>
+      <button data-act="open" data-ov="cart">${I("cart")}<span class="lbl">${t("cart")}</span>${badge()}</button>
+      <a href="#/contact" ${cur("contact")}>${I("message")}<span class="lbl">${t("help")}</span></a>
+      <button data-act="open" data-ov="menu">${I("menu")}<span class="lbl">${t("menu")}</span></button></nav>`;
+  }
+
+  function footer() {
+    return `<footer class="foot">
+      ${logo(true)}
+      <p>${t("footerBlurb")}</p>
+      <nav><a href="#/shop">${t("allProducts")}${I("chevronRight", "ic-s")}</a><a href="#/track">${t("trackYour")}${I("chevronRight", "ic-s")}</a><a href="#/contact">${t("contactUs")}${I("chevronRight", "ic-s")}</a><a href="#/contact?open=returns">${t("returnsTitle")}${I("chevronRight", "ic-s")}</a></nav>
+      <small>${t("rights")}</small></footer>`;
+  }
+
+  function noteFor(s) {
+    const q = qtyOf(s.sku);
+    if (!s.inStock) return ["out", t("soldOut")];
+    if (q) return ["ok", "✓ " + t("inCart", { count: q })];
+    if (s.low) return ["low", t("onlyLeft", { count: s.available })];
+    return ["", ""];
+  }
+
+  /* One card per product. Sizes inside; choosing one changes the photo, price, stock note and what Add adds. */
+  function card(f, o = {}) {
+    const sku = selSku(f), s = bySku.get(sku).s, p = parts(f), [nc, nt] = noteFor(s);
+    const tag = o.badge && f.bestSeller ? `<span class="tag tag-best">${t("bestSeller")}</span>` : "";
+    const chips = f.sizes.length > 1
+      ? f.sizes.map(z => `<button class="chip ${z.inStock ? "" : "out"}" data-act="size" data-f="${f.id}" data-sku="${z.sku}" aria-pressed="${z.sku === sku}" aria-label="${z.size}${z.inStock ? "" : " · " + t("soldOut")}"><span>${z.size}</span></button>`).join("")
+      : `<span class="chip one"><span>${s.size}</span></span>`;
+    return `<article class="pc" data-card="${f.id}">
+      <a class="pc-photo" href="#/p/${f.id}?s=${sku}" aria-label="${esc(full(f))}, ${s.size}">${tag}<img src="${s.image}" alt="" loading="lazy" style="aspect-ratio:${s.ratio}"></a>
+      <div class="pc-body">
+        <a class="pc-name" href="#/p/${f.id}?s=${sku}"><b>${esc(p.main)}</b><span>${esc(p.sub)}</span></a>
+        <div class="sizes" role="group" aria-label="${t("chooseSize")}">${chips}</div>
+        <div class="buy"><div class="pr">${P(s.price)}<span class="note ${nc}">${nt}</span></div>
+          <button class="ibtn ibtn-p" data-act="add" data-sku="${sku}" ${s.inStock ? "" : "disabled"} aria-label="${esc(t("addAria", { name: `${full(f)} ${s.size}` }))}">${I("plus")}</button></div>
+      </div></article>`;
+  }
+
+  function rail(fams, o = {}) {
+    return `<ul class="rail" data-rail data-drag aria-label="${esc(o.label || "")}">${fams.map(f => `<li>${card(f, o)}</li>`).join("")}</ul>${o.bar ? `<div class="sbar" data-sbar aria-hidden="true"><i></i></div>` : ""}`;
+  }
+
+  function tiles(cls = "tiles", arrow = "arrowRight") {
+    return `<div class="${cls}">${CAT_ORDER.map((c, i) => { const [k, img] = TILE[c]; return `<a class="tile tile-${k}" href="#/shop?cat=${c}"><span class="num">${String(i + 1).padStart(2, "0")}</span><img src="assets/s/${img}" alt="" loading="lazy"><span class="lbl">${catName(c)}${I(arrow)}</span></a>`; }).join("")}</div>`;
+  }
+
+  /* ---------- Home ---------- */
+  function hero(b) {
+    const stand = [["softi", "EP09-A07", "softi-500ml.webp", 53.9, 55], ["multix", "EP01-A02", "multix-5l.webp", 66.6, 29.5], ["ozone", "EP05-A03", "ozone-15l.webp", 72.2, 42.5]];
+    return `<section class="hero ${b ? "hero-b" : ""}" aria-labelledby="hero-t">
+      <div class="hero-canvas" aria-hidden="false"><img class="bg" src="assets/s/showroom-panorama.webp" alt="" fetchpriority="high">
+        ${stand.map(([k, sku, img]) => { const { f, s } = bySku.get(sku); return `<a class="stand stand-${k}" href="#/p/${f.id}?s=${sku}" aria-label="${t("viewProduct")} · ${esc(full(f))} · ${s.size}"><img src="assets/s/${img}" alt=""></a>`; }).join("")}
+        ${stand.map(([k, sku, , x, y]) => { const { f } = bySku.get(sku); return `<a class="cue" style="left:${x}%;top:${y}%" href="#/p/${f.id}?s=${sku}" tabindex="-1" aria-hidden="true">${I("arrowUpRight", "ic-s")}</a>`; }).join("")}
+      </div>
+      <div class="hero-copy">
+        <h1 class="h-hero" id="hero-t">${t("heroLines")[0]}<span>${t("heroLines")[1]}</span></h1>
+        <p class="hero-lede">${t("heroBody")}</p>
+        <div class="actions">${isPhone() ? `<a class="tlink" href="#/shop">${t("shopAll")}${I("arrowRight", "ic-s")}</a>` : `<a class="btn btn-p" href="#/shop">${t("shopAll")}${I("arrowRight", "ic-s")}</a><a class="tlink" href="#categories">${t("byCategory")}${I("arrowUpRight", "ic-s")}</a>`}</div>
+      </div></section>`;
+  }
+  function standStrip() {
+    return `<section class="stand-strip" aria-label="${t("onStand")}"><span class="sk">${t("onStand")}</span>${D.stand.map(sku => { const { f, s } = bySku.get(sku); return `<div class="mini"><span class="nm">${esc(f.brandName)} · ${s.size}</span><div class="row">${P(s.price)}<button class="ibtn ibtn-p" data-act="add" data-sku="${sku}" aria-label="${esc(t("addAria", { name: `${full(f)} ${s.size}` }))}">${I("plus")}</button></div></div>`; }).join("")}</section>`;
+  }
+  const curated = () => D.curated.map(sku => bySku.get(sku)?.f).filter(Boolean);
+  const shelfSec = () => `<section class="sec" aria-labelledby="shelf-t"><div class="wrap sec-h"><h2 class="h-sec" id="shelf-t">${t("featuredTitle")}</h2><a class="tlink" href="#/shop">${t("viewAll")}${I("arrowRight", "ic-s")}</a></div>${rail(curated(), { label: t("featuredTitle"), bar: true })}</section>`;
+  const tilesSec = () => `<section class="sec" id="categories" aria-labelledby="cat-t"><div class="wrap"><div class="sec-h"><h2 class="h-sec" id="cat-t">${t("byCategory")}</h2></div>${tiles()}</div></section>`;
+  function needsSec() {
+    const cards = t("needCards");
+    return `<section class="sec" aria-labelledby="need-t"><div class="wrap sec-h"><div><h2 class="h-sec" id="need-t">${t("needs")}</h2><p class="t14 muted">${t("needsTitle")}</p></div></div>
+      <ul class="rail needs" data-rail data-drag data-dots="need" aria-label="${t("needs")}">${cards.map(([k, slug, title, brands, cta], i) => `<li><a class="need need-${k}" href="#/shop?cat=${slug}" aria-label="${esc(title)} · ${esc(cta)}">
+        <span class="nk"><i>${catName(slug)}</i><span>${String(i + 1).padStart(2, "0")} / 05</span></span><h3>${title}</h3><p>${brands}</p><span class="cta">${cta}${I("arrowRight", "ic-s")}</span><img src="assets/s/needs/${k}-720.webp" alt="" loading="lazy"></a></li>`).join("")}</ul>
+      <div class="dots" data-dotsfor="need">${cards.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></section>`;
+  }
+  function logosSec() {
+    const names = ["multix", "chap-chap", "ozone", "tashu", "quack", "softi", "win", "oxy", "krystal", "greez-off", "zero-stain", "drainex", "flax", "surfex", "zaptic", "simba", "soapy-soaker", "bubbles", "wow", "lumira"];
+    const row = names.map(n => `<a href="#/shop?brand=${n}" aria-label="${n}"><img src="assets/s/${n}.webp" alt="${n}" loading="lazy"></a>`).join("");
+    return `<section class="logos sec" aria-label="${t("brandFamily")}"><span class="k">${t("brandFamily")}</span><div class="loop">${row}${S.reduce ? "" : row}</div></section>`;
+  }
+  function surfexSec() {
+    const { f, s } = bySku.get("EP18-A07") || {};
+    return `<section class="sec" aria-labelledby="sx-t"><div class="wrap two"><div><h2 class="h-sec" id="sx-t" style="margin-bottom:12px">${t("surfexTitle")}</h2>
+      <button class="video" data-act="video" aria-label="${t("playVideo")} · ${t("surfexVideo")}"><img src="assets/s/surfex-poster.webp" alt="" loading="lazy"><span class="play">${I("play", "ic-s")}${t("playVideo")}</span></button></div>
+      <div><p class="t16" style="margin-top:14px">${t("surfexBody")}</p>
+      ${f ? `<div class="box" style="margin-top:14px"><div class="lrow"><img src="${s.image}" alt="" style="width:44px;height:56px;object-fit:contain"><div class="tx"><b>${esc(full(f))}</b><span>${s.size}</span></div>${P(s.price)}<button class="ibtn ibtn-p" data-act="add" data-sku="${s.sku}" aria-label="${esc(t("addAria", { name: full(f) }))}">${I("plus")}</button></div></div>` : ""}
+      </div></div></section>`;
+  }
+  const stepsSec = () => `<section class="sec" aria-labelledby="st-t"><div class="wrap"><h2 class="h-sec" id="st-t" style="margin-bottom:12px">${t("ordering")}</h2><ol class="box steps-list" style="list-style:none;margin:0">${t("steps").map(([a, b], i) => `<li class="lrow"><span class="num">${i + 1}</span><div class="tx"><b>${a}</b><span>${b}</span></div></li>`).join("")}</ol></div></section>`;
+
+  function homeScreen() {
+    const b = S.top === "b";
+    return `<div class="ann" role="note"><b data-ann>${t("announcements")[S.annIdx % 2]}</b></div>${header()}
+      <main class="page enter" id="main">${hero(b)}${b ? standStrip() + tilesSec() + shelfSec() : shelfSec() + tilesSec()}${needsSec()}${logosSec()}${surfexSec()}${stepsSec()}${footer()}</main>`;
+  }
+
+  /* ---------- Shop ---------- */
+  function shopList(sh = S.shop) {
+    let list = FAMS.filter(f => inCat(f, sh.cat) && (!sh.brands.length || sh.brands.includes(f.brand)));
+    if (sh.q) { const q = sh.q.toLowerCase(); list = list.filter(f => `${full(f)} ${catName(f.category)} ${f.sizes.map(s => s.size).join(" ")}`.toLowerCase().includes(q)); }
+    const price = f => bySku.get(selSku(f)).s.price;
+    if (sh.sort === "best") list.sort((a, b) => (b.bestSeller - a.bestSeller) || a.order - b.order);
+    if (sh.sort === "low") list.sort((a, b) => price(a) - price(b));
+    if (sh.sort === "high") list.sort((a, b) => price(b) - price(a));
+    if (sh.sort === "az") list.sort((a, b) => full(a).localeCompare(full(b)));
+    return list;
+  }
+  function shopScreen() {
+    const sh = S.shop, list = shopList(), shown = list.slice(0, sh.limit), nFilters = sh.brands.length + (sh.sort !== "best" ? 1 : 0);
+    const title = sh.q ? t("resultsFor", { q: esc(sh.q) }) : sh.cat ? catName(sh.cat) : t("allProducts");
+    const grouped = sh.sort === "best" && !sh.q;
+    let cards = "";
+    if (!list.length) cards = `<div class="empty" style="grid-column:1/-1"><span class="ic-big">${I("search")}</span><h2 class="h-sec">${t("emptyTitle", { q: esc(sh.q) })}</h2><p class="muted">${t("emptyBody")}</p><a class="btn btn-p" href="#/shop" data-act="clearq">${t("emptyCta")}</a></div>`;
+    else shown.forEach((f, i) => {
+      if (grouped && i === 0 && f.bestSeller) cards += `<p class="gsplit">${t("bestSellers")}</p>`;
+      if (grouped && !f.bestSeller && i > 0 && shown[i - 1].bestSeller) cards += `<p class="gsplit">${t("moreProducts")}</p>`;
+      cards += card(f, { badge: !grouped });
+    });
+    const side = `<aside class="side"><h3>${t("category")}</h3>${[null, ...CAT_ORDER].map(c => `<button data-act="cat" data-c="${c || ""}" aria-pressed="${(sh.cat || null) === c}">${c ? catName(c) : t("allProducts")}<span>${FAMS.filter(f => inCat(f, c)).length}</span></button>`).join("")}
+      <h3>${t("sortLabel")}</h3>${Object.entries(t("sorts")).map(([k, v]) => `<button data-act="sort" data-s="${k}" aria-pressed="${sh.sort === k}">${v}</button>`).join("")}</aside>`;
+    return `${header()}<main class="page enter" id="main">
+      <div class="ptitle"><h1 class="h-page">${title}</h1><span class="muted">${t(list.length === 1 ? "countOne" : "countMany", { count: list.length })}</span></div>
+      ${sh.cat && !sh.q ? `<p class="blurb">${t("blurbs")[sh.cat] || ""}</p>` : ""}
+      <div class="stb">${sh.q ? `<button class="qchip" data-act="clearq">${esc(sh.q)}${I("close", "ic-s")}<span class="vh">${t("clearSearch")}</span></button>` : ""}
+        <div class="cats" data-drag role="group" aria-label="${t("category")}">${[null, ...CAT_ORDER].map(c => `<button class="pill" data-act="cat" data-c="${c || ""}" aria-pressed="${(sh.cat || null) === c}"><span>${c ? catName(c) : t("allProducts")}</span></button>`).join("")}</div>
+        <button class="fbtn" data-act="open" data-ov="filter" aria-label="${t("filters")}">${I("sliders", "ic-s")}${t("filter")}${nFilters ? `<span class="badge">${nFilters}</span>` : ""}</button></div>
+      <div class="shop-layout">${side}<div class="wrap"><div class="grid">${cards}</div>
+      ${list.length > shown.length ? `<div class="more"><button class="btn btn-s" data-act="more">${t("more", { count: list.length - shown.length })}</button></div>` : ""}</div></div>
+      ${footer()}</main>`;
+  }
+
+  /* ---------- Product page ---------- */
+  function productScreen() {
+    const f = byId.get(S.route.id) || byId.get("ep01-a");
+    if (S.route.q.s && f.sizes.some(s => s.sku === S.route.q.s) && !S.ovData.keepSel) S.sel[f.id] = S.route.q.s;
+    const sku = selSku(f), s = bySku.get(sku).s, q = qtyOf(sku), [nc, nt] = noteFor(s);
+    const idx = f.sizes.findIndex(z => z.sku === sku);
+    const related = FAMS.filter(x => x.id !== f.id && inCat(x, f.category)).slice(0, 8);
+    const pq = S.pdpQty || 1;
+    return `${header()}<main class="page enter" id="main">
+      <a class="back" href="#/shop?cat=${f.category}">${I("chevronLeft", "ic-s")}${catName(f.category)}</a>
+      <div class="pdp">
+        <div class="gal" aria-roledescription="carousel" aria-label="${esc(full(f))}">
+          <div class="gal-track" data-gal="${f.id}" data-drag>${f.sizes.map((z, i) => `<div class="gal-slide" role="group" aria-label="${t("photoOf", { n: i + 1, total: f.sizes.length })} · ${z.size}"><img src="${z.image}" alt="${esc(full(f))}, ${z.size}"></div>`).join("")}</div>
+          <button class="ibtn ibtn-soft zbtn" data-act="open" data-ov="zoom" aria-label="${t("zoomPhoto")}">${I("zoom")}</button>
+          ${f.sizes.length > 1 ? `<div class="dots" data-dotsfor="gal">${f.sizes.map((z, i) => `<i class="${i === idx ? "on" : ""}"></i>`).join("")}</div>` : ""}
+          <div class="thumbs">${f.sizes.map(z => `<button data-act="size" data-f="${f.id}" data-sku="${z.sku}" aria-current="${z.sku === sku}" aria-label="${z.size}"><img src="${z.image}" alt=""></button>`).join("")}</div>
+        </div>
+        <div>
+          <section class="pinfo">
+            <p class="brandln">${esc(f.brandName)} <span>· ${catName(f.category)}</span>${f.bestSeller ? ` <span class="tag tag-best">${t("bestSeller")}</span>` : ""}</p>
+            <h1 class="h-page">${esc(f.name)}</h1>
+            <div class="pprice" data-pprice>${P(s.price, "price-l")}<span class="note ${nc || "ok"}">${nt || t("inStock")}</span></div>
+            ${f.sizes.length > 1 ? `<div class="psizes"><span class="k">${t("chooseSize")}</span><div class="sizes" role="group" aria-label="${t("chooseSize")}">${f.sizes.map(z => `<button class="chip ${z.inStock ? "" : "out"}" data-act="size" data-f="${f.id}" data-sku="${z.sku}" aria-pressed="${z.sku === sku}"><span>${z.size}</span></button>`).join("")}</div></div>` : `<p class="t14 muted" style="margin-top:8px">${t("packSize")}: ${s.size}</p>`}
+            <div class="addrow" data-addrow>
+              <div class="qty"><button data-act="pq" data-d="-1" aria-label="${t("decrease")}" ${pq <= 1 ? "disabled" : ""}>${I("minus", "ic-s")}</button><output aria-live="polite">${pq}</output><button data-act="pq" data-d="1" aria-label="${t("increase")}" ${!s.inStock || pq >= s.available ? "disabled" : ""}>${I("plus", "ic-s")}</button></div>
+              <button class="btn btn-p" data-act="addq" data-sku="${sku}" ${s.inStock ? "" : "disabled"}>${s.inStock ? t("addToCart") : t("soldOut")}</button>
+            </div>
+          </section>
+          <section class="promises">
+            <div class="lrow"><span class="ic-c">${I("wallet", "ic-s")}</span><div class="tx"><b>${t("promisePay")}</b></div></div>
+            <div class="lrow"><span class="ic-c">${I("truck", "ic-s")}</span><div class="tx"><b>${t("promiseDelivery")}</b><span>${t("feeNote")}</span></div></div>
+            <div class="lrow"><span class="ic-c">${I("shield", "ic-s")}</span><div class="tx"><b>${t("promiseGenuine")}</b></div></div>
+          </section>
+          <section class="acc">
+            ${acc("desc", t("description"), `<p class="muted">${t("noDescription")}</p>`)}
+            ${acc("det", t("details"), `<dl class="dl"><dt>${t("brand")}</dt><dd>${esc(f.brandName)}</dd><dt>${t("packSize")}</dt><dd>${s.size}</dd><dt>${t("category")}</dt><dd>${catName(f.category)}</dd><dt>${t("packType")}</dt><dd>${esc((s.pack || "").replace(/^./, c => c.toUpperCase()))}</dd></dl>`)}
+            ${acc("ret", t("returnsTitle"), t("returns").map(x => `<p style="margin-bottom:8px">${x}</p>`).join(""))}
+          </section>
+        </div>
+      </div>
+      ${related.length ? `<section class="sec"><div class="wrap sec-h"><h2 class="h-sec">${t("goesWith")}</h2><a class="tlink" href="#/shop?cat=${f.category}">${t("viewAll")}${I("arrowRight", "ic-s")}</a></div>${rail(related, { label: t("goesWith") })}</section>` : ""}
+      ${footer()}</main>
+      <div class="pbar" data-pbar aria-hidden="true"><div class="tx"><b>${esc(parts(f).main)} · ${s.size}</b>${P(s.price)}${q ? ` <span class="note ok">✓ ${t("inCart", { count: q })}</span>` : ""}</div><button class="btn btn-p" data-act="addq" data-sku="${sku}" ${s.inStock ? "" : "disabled"} tabindex="-1">${s.inStock ? t("addToCart") : t("soldOut")}</button></div>`;
+  }
+  const acc = (k, title, body) => `<button data-act="acc" data-k="${k}" aria-expanded="${!!S.open[k]}">${title}${I("chevronDown", "ic-s")}</button><div class="ab" ${S.open[k] ? "" : "hidden"}>${body}</div>`;
+
+  /* ---------- Cart ---------- */
+  function line(l) {
+    const { f, s } = bySku.get(l.sku);
+    return `<div class="line" data-line="${l.sku}"><img src="${s.image}" alt=""><div class="tx"><b>${esc(full(f))}</b><span>${s.size} · ${P(s.price)} ${t("each")}</span></div>
+      <div class="ctl"><div class="qty sm">${l.qty === 1 ? `<button data-act="qty" data-sku="${l.sku}" data-d="-1" aria-label="${esc(t("remove", { name: full(f) }))}">${I("trash", "ic-s")}</button>` : `<button data-act="qty" data-sku="${l.sku}" data-d="-1" aria-label="${t("decrease")}">${I("minus", "ic-s")}</button>`}<output>${l.qty}</output><button data-act="qty" data-sku="${l.sku}" data-d="1" aria-label="${t("increase")}" ${l.qty >= s.available ? "disabled" : ""}>${I("plus", "ic-s")}</button></div>${P(l.qty * s.price)}</div>
+      ${l.qty >= s.available ? `<span class="note low" style="grid-column:2">${t("onlyLeft", { count: s.available })}</span>` : ""}</div>`;
+  }
+  const emptyCart = () => `<div class="empty"><span class="ic-big">${I("bag")}</span><h2 class="h-sec">${t("emptyCartTitle")}</h2><p class="muted">${t("emptyCartBody")}</p><a class="btn btn-p" href="#/shop" data-act="close">${t("startShopping")}</a></div>`;
+  function cartScreen() {
+    const n = cartCount();
+    const also = FAMS.filter(f => !S.cart.some(l => bySku.get(l.sku).f.id === f.id) && f.bestSeller).slice(0, 8);
+    return `${header()}<main class="page enter" id="main"><div class="ptitle"><h1 class="h-page">${t("yourCart")}</h1><span class="muted">${t(n === 1 ? "itemsOne" : "itemsMany", { count: n })}</span></div>
+      <div class="wrap">${n ? `<div class="cart-layout"><div><div class="panel flat">${S.cart.map(line).join("")}</div><a class="tlink" href="#/shop">${I("arrowLeft", "ic-s")}${t("continueShopping")}</a></div>
+        <aside class="panel" style="padding:16px"><h2 class="h-sec" style="margin-bottom:12px">${t("orderSummary")}</h2><div class="sum"><div><span>${t("subtotal")}</span>${P(cartTotal())}</div><div><span>${t("deliveryRow")}</span><span class="muted t14">${t("calculated")}</span></div><div class="tot"><span>${t("totalSoFar")}</span>${P(cartTotal())}</div></div>
+        <a class="btn btn-p btn-block wide-only" href="#/checkout/1" style="margin-top:16px">${t("checkout")}${I("arrowRight", "ic-s")}</a></aside></div>` : emptyCart()}</div>
+      ${n && also.length ? `<section class="sec"><div class="wrap sec-h"><h2 class="h-sec">${t("alsoNeed")}</h2></div>${rail(also, { label: t("alsoNeed") })}</section>` : ""}${footer()}</main>
+      ${n ? `<div class="abar"><div class="tx"><span>${t("subtotal")}</span>${P(cartTotal(), "price-m")}</div><a class="btn btn-p" href="#/checkout/1">${t("checkout")}${I("arrowRight", "ic-s")}</a></div>` : ""}`;
+  }
+
+  /* ---------- Checkout ---------- */
+  const zoneOf = () => zones.find(z => z.slug === S.co.zone);
+  function coScreen() {
+    const c = S.co, step = c.step, z = zoneOf();
+    const prog = `<ol class="prog" aria-label="Checkout progress">${[t("yourDetails"), t("deliveryStep"), t("payment")].map((x, i) => `<li class="${i + 1 === step ? "on" : i + 1 < step ? "done" : ""}" ${i + 1 === step ? 'aria-current="step"' : ""}>${i + 1} ${x}</li>`).join("")}</ol>`;
+    const done = [];
+    if (step > 1) done.push(`<div class="done-step"><span class="ic-c">${I("check", "ic-s")}</span><div class="tx"><b>${t("yourDetails")}</b><span>${esc(c.name)} · ${esc(c.phone)}</span></div><button class="tlink" data-act="costep" data-n="1">${t("edit")}</button></div>`);
+    if (step > 2) done.push(`<div class="done-step"><span class="ic-c">${I("check", "ic-s")}</span><div class="tx"><b>${t("deliveryStep")}</b><span>${esc(z?.name.replace(" (local)", "") || "")}${c.directions ? " · " + esc(c.directions) : ""}</span></div><button class="tlink" data-act="costep" data-n="2">${t("edit")}</button></div>`);
+    const fld = (k, label, type, ph, opt = {}) => `<div class="fld ${c.err[k] ? "err" : ""}"><label for="f-${k}">${label}<em>${opt.optional ? t("optional") : t("required")}</em></label>
+      ${type === "textarea" ? `<textarea class="inp" id="f-${k}" data-co="${k}" placeholder="${esc(ph)}">${esc(c[k])}</textarea>` : `<input class="inp" id="f-${k}" data-co="${k}" type="${type}" inputmode="${opt.mode || "text"}" autocomplete="${opt.ac || "off"}" placeholder="${esc(ph)}" value="${esc(c[k])}">`}
+      ${c.err[k] ? `<span class="msg" role="alert">${I("alert", "ic-s")}${c.err[k]}</span>` : opt.help ? `<span class="help">${opt.help}</span>` : ""}</div>`;
+    let body = "";
+    if (step === 1) body = `<section class="form"><h2 class="h-sec">${t("yourDetails")}</h2>${fld("name", t("fullName"), "text", t("fullNamePh"), { ac: "name" })}${fld("phone", t("phone"), "tel", t("phonePh"), { mode: "tel", ac: "tel", help: t("phoneHelp") })}${fld("email", t("email"), "email", t("emailPh"), { optional: true, mode: "email", ac: "email" })}
+      <button class="check" data-act="remember" aria-checked="${c.remember}" role="checkbox"><i>${c.remember ? I("check", "ic-s") : ""}</i><span><b class="w6">${t("remember")}</b><span class="t14 muted" style="display:block">${t("rememberHint")}</span></span></button></section>`;
+    if (step === 2) body = `<section class="form"><h2 class="h-sec">${t("deliveryStep")}</h2>
+      <div class="fld ${c.err.zone ? "err" : ""}"><span class="lb">${t("zone")}<em>${t("required")}</em></span><div role="radiogroup" aria-label="${t("zone")}">${zones.map(o => `<button class="opt" role="radio" data-act="zone" data-z="${o.slug}" aria-checked="${c.zone === o.slug}"><span class="radio-dot"></span><span class="tx"><b>${esc(o.name.replace(" (local)", ""))}</b></span>${P(o.fee)}</button>`).join("")}</div>
+      <span class="help"><span class="tag tag-sample">${t("sampleData")}</span></span>${c.err.zone ? `<span class="msg" role="alert">${I("alert", "ic-s")}${t("zoneChoose")}</span>` : ""}</div>
+      ${fld("directions", t("directions"), "text", t("directionsPh"), { ac: "street-address" })}${fld("notes", t("notes"), "textarea", t("notesPh"), { optional: true })}
+      <div class="fld"><span class="lb">${t("preferredTime")}<em>${t("optional")}</em></span><div class="fchips">${[["any", t("noPreference")], ["morning", t("morning")], ["afternoon", t("afternoon")], ["evening", t("evening")]].map(([k, v]) => `<button class="pill" data-act="time" data-t="${k}" aria-pressed="${c.time === k}"><span>${v}</span></button>`).join("")}</div></div></section>`;
+    if (step === 3) body = `<section class="form"><h2 class="h-sec">${t("payHow")}</h2><div role="radiogroup">${[["cash", t("cash"), t("cashNote"), "wallet"], ["digital", t("digital"), t("digitalNote"), "phone"]].map(([k, a, b, ic]) => `<button class="opt" role="radio" data-act="pay" data-p="${k}" aria-checked="${c.pay === k}"><span class="radio-dot"></span><span class="tx"><b>${a}</b><span>${b}</span></span>${I(ic, "ic-s")}</button>`).join("")}</div>
+      <h2 class="h-sec" style="margin:20px 0 4px">${t("orderSummary")}</h2>${S.cart.map(l => { const { f, s } = bySku.get(l.sku); return `<div class="lrow" style="min-height:56px"><span class="tx"><b class="t14">${esc(full(f))}</b><span>${s.size} × ${l.qty}</span></span>${P(s.price * l.qty)}</div>`; }).join("")}
+      <div class="sum" style="margin-top:12px"><div><span>${t("subtotal")}</span>${P(cartTotal())}</div><div><span>${t("deliveryRow")}</span>${P(z?.fee || 0)}</div><div class="tot"><span>${t("total")}</span>${P(cartTotal() + (z?.fee || 0))}</div></div></section>`;
+    const fee = z ? z.fee : null;
+    const action = step === 1 ? t("toDelivery") : step === 2 ? t("toPayment") : t("placeOrder", { total: "TSh " + fmt(cartTotal() + (fee || 0)) });
+    const aside = `<aside class="co-aside panel" style="padding:16px"><h2 class="h-sec" style="margin-bottom:8px">${t("orderSummary")}</h2>${S.cart.map(l => { const { f, s } = bySku.get(l.sku); return `<div class="lrow" style="min-height:56px"><img src="${s.image}" alt="" style="width:40px;height:48px;object-fit:contain"><span class="tx"><b class="t14">${esc(full(f))}</b><span>${s.size} × ${l.qty}</span></span>${P(s.price * l.qty)}</div>`; }).join("")}
+      <div class="sum" style="margin-top:12px"><div><span>${t("subtotal")}</span>${P(cartTotal())}</div><div><span>${t("deliveryRow")}</span>${fee == null ? `<span class="muted t14">${t("calculated")}</span>` : P(fee)}</div><div class="tot"><span>${t("total")}</span>${P(cartTotal() + (fee || 0))}</div></div>
+      <button class="btn btn-p btn-block" data-act="conext" style="margin-top:16px">${action}</button></aside>`;
+    return `${header({ slim: true })}${prog}<main class="page enter" id="main"><div class="co-layout"><div>${done.join("")}${body}</div>${aside}</div></main>
+      <div class="abar"><div class="tx"><span>${fee == null ? t("subtotal") + " · " + t("plusDelivery") : t("total")}</span>${P(cartTotal() + (fee || 0))}</div><button class="btn btn-p" data-act="conext">${step === 3 ? t("placeOrder", { total: "" }).replace(/[—\s]+$/, "") : action}</button></div>`;
+  }
+
+  /* ---------- Order received, track, contact ---------- */
+  function orderScreen() {
+    const o = S.order || { name: SAMPLE.name, phone: SAMPLE.phone, lines: S.cart.length ? S.cart : [{ sku: "EP01-A02", qty: 1 }], zone: zones[0], pay: "cash", directions: SAMPLE.directions, sample: true };
+    const sub = o.lines.reduce((a, l) => a + l.qty * bySku.get(l.sku).s.price, 0), fee = o.zone?.fee || 0;
+    return `${header()}<main class="page enter" id="main"><div class="wrap" style="max-width:640px;padding-top:24px">
+      <div style="display:grid;justify-items:center;gap:10px;text-align:center"><span class="okmark">${I("check")}</span><h1 class="h-page">${t("received")}</h1><p class="t16">${t("thanks", { name: esc(o.name), phone: `<b class="w6">${esc(o.phone)}</b>` })}</p></div>
+      <div class="ordno" style="margin-top:20px"><div><span class="t14 muted">${t("orderNumber")}</span><div class="price">${SAMPLE.order}</div><span class="tag tag-sample" style="margin-top:4px">${t("sample")}</span></div><button class="btn btn-s" data-act="copy" style="min-height:44px">${I("copy", "ic-s")}<span data-copy>${t("copy")}</span></button></div>
+      <p class="t14 muted" style="margin-top:8px">${t("keepSafe")}</p>
+      <div class="panel" style="margin-top:16px;padding:12px 16px"><h2 class="h-sec" style="margin-bottom:4px">${t("items")}</h2>${o.lines.map(l => { const { f, s } = bySku.get(l.sku); return `<div class="lrow" style="min-height:56px"><span class="tx"><b class="t14">${esc(full(f))}</b><span>${s.size} × ${l.qty}</span></span>${P(s.price * l.qty)}</div>`; }).join("")}
+        <div class="sum" style="margin-top:8px"><div><span>${t("subtotal")}</span>${P(sub)}</div><div><span>${t("deliveryRow")}</span>${P(fee)}</div><div class="tot"><span>${t("total")}</span>${P(sub + fee)}</div></div></div>
+      <div class="panel" style="margin-top:12px;padding:4px 16px"><div class="lrow"><span class="ic-c">${I("mapPin", "ic-s")}</span><div class="tx"><b>${t("deliveringTo")}</b><span>${esc(o.zone?.name.replace(" (local)", "") || "")} · ${esc(o.directions)}</span></div></div><div class="lrow"><span class="ic-c">${I("wallet", "ic-s")}</span><div class="tx"><b>${t("payingBy")}</b><span>${o.pay === "cash" ? t("cash") : t("digital")}</span></div></div></div>
+      <div style="display:grid;gap:4px;margin-top:20px"><a class="btn btn-p btn-block" href="#/track?no=${SAMPLE.order}">${t("trackThis")}</a><a class="tlink" style="justify-content:center" href="#/shop">${t("keepShopping")}</a><a class="tlink" style="justify-content:center" href="#/contact?open=returns">${t("returnsTitle")}</a></div>
+      </div>${footer()}</main>`;
+  }
+  function trackScreen() {
+    const tr = S.track;
+    const result = tr.shown ? `<div class="panel" style="margin-top:20px;padding:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 class="h-sec">${SAMPLE.order}</h2><span class="tag tag-sample">${t("sample")}</span></div>
+      <p class="t14 muted" style="margin:4px 0 16px">${t("status")}: <b class="w6" style="color:var(--blue)">${t("stages")[1][0]}</b></p>
+      <ol class="tl">${t("stages").map(([a, b], i) => `<li class="${i < 1 ? "done" : i === 1 ? "now" : ""}"><span class="dot">${i < 1 ? I("check", "ic-s") : ""}</span><div><b>${a}</b><span>${b}</span></div></li>`).join("")}</ol>
+      <button class="tlink" data-act="trackagain">${t("another")}</button></div>` : "";
+    return `${header()}<main class="page enter" id="main"><div class="wrap" style="max-width:640px">
+      <div class="ptitle" style="padding-inline:0"><h1 class="h-page">${t("trackTitle")}</h1></div><p class="t16 muted">${t("trackSub")}</p>
+      ${tr.shown ? result : `<section class="panel" style="margin-top:16px;padding:16px">
+        <div class="fld"><label for="t-no">${t("orderNo")}</label><input class="inp" id="t-no" data-tr="no" placeholder="JU-10428" value="${esc(tr.no)}"><span class="help">${t("orderNoHelp")}</span></div>
+        <div class="fld"><label for="t-ph">${t("phone")}</label><input class="inp" id="t-ph" data-tr="phone" type="tel" inputmode="tel" placeholder="${t("phonePh")}" value="${esc(tr.phone)}"><span class="help">${t("sameNumber")}</span></div>
+        <button class="btn btn-p btn-block" data-act="track">${t("trackSubmit")}</button></section>`}
+      <section class="acc" style="margin-top:16px;border-radius:16px">${acc("stages", t("stagesTitle"), `<ol class="tl">${t("stages").map(([a, b]) => `<li><span class="dot"></span><div><b>${a}</b><span>${b}</span></div></li>`).join("")}</ol>`)}</section>
+      <a class="tlink" href="#/contact">${I("message", "ic-s")}${t("needHelp")}</a></div>${footer()}</main>`;
+  }
+  function contactScreen() {
+    const sample = `<span class="tag tag-sample">${t("sample")}</span>`;
+    return `${header()}<main class="page enter" id="main"><div class="wrap" style="max-width:720px">
+      <div class="ptitle" style="padding-inline:0"><h1 class="h-page">${t("talk")}</h1></div><p class="t16 muted">${t("talkSub")}</p>
+      <div class="box" style="margin-top:16px">
+        <a class="lrow" href="#/contact"><span class="ic-c" style="background:#e3f6ea;color:#1a7f3c">${I("whatsapp", "ic-s")}</span><div class="tx"><b>${t("whatsapp")} ${sample}</b><span>${t("whatsappBody")}</span></div>${I("chevronRight", "ic-s")}</a>
+        <a class="lrow" href="#/contact"><span class="ic-c">${I("phone", "ic-s")}</span><div class="tx"><b>${t("callUs")} ${sample}</b><span>${t("callBody")}</span></div>${I("chevronRight", "ic-s")}</a>
+        <a class="lrow" href="#/contact"><span class="ic-c">${I("mail", "ic-s")}</span><div class="tx"><b>${t("emailTitle")} ${sample}</b><span>${t("emailBody")}</span></div>${I("chevronRight", "ic-s")}</a>
+        <a class="lrow" href="#/track"><span class="ic-c">${I("package", "ic-s")}</span><div class="tx"><b>${t("trackYour")}</b><span>${t("trackSub")}</span></div>${I("chevronRight", "ic-s")}</a>
+      </div>
+      <section class="acc" style="margin-top:12px;border-radius:16px">
+        ${acc("report", t("report"), `<p class="t14 muted" style="margin-bottom:12px">${t("reportHelp")}</p>${S.reportSent ? `<p class="mnote" role="status">${t("reportSent")}</p>` : `<div class="fld"><label for="r-no">${t("orderNo")}</label><input class="inp" id="r-no" placeholder="JU-10428"></div><div class="fld"><label for="r-ph">${t("phone")}</label><input class="inp" id="r-ph" type="tel" placeholder="${t("phonePh")}"></div>
+          <div class="fld"><span class="lb">${t("whatWrong")}</span><div class="fchips">${t("problems").map((p, i) => `<button class="pill" data-act="prob" data-i="${i}" aria-pressed="${S.prob === i}"><span>${p}</span></button>`).join("")}</div></div>
+          <div class="fld"><label for="r-msg">${t("reportDetails")}</label><textarea class="inp" id="r-msg"></textarea></div><button class="btn btn-p btn-block" data-act="report">${t("sendReport")}</button>`}`)}
+        ${acc("where", t("whereDeliver"), `<p style="margin-bottom:10px">${t("whereBody")}</p>${zones.map(z => `<div class="lrow" style="min-height:48px"><span class="tx"><b class="t16">${esc(z.name.replace(" (local)", ""))}</b></span>${P(z.fee)}</div>`).join("")}<span class="tag tag-sample">${t("sampleData")}</span>`)}
+        ${acc("returns", t("returnsTitle"), t("returns").map(x => `<p style="margin-bottom:8px">${x}</p>`).join(""))}
+      </section></div>${footer()}</main>`;
+  }
+
+  /* ---------- Overlays ---------- */
+  function ovHTML() {
+    const o = S.ov;
+    if (o === "search") {
+      const q = S.search.trim().toLowerCase();
+      const res = q ? FAMS.filter(f => `${full(f)} ${catName(f.category)}`.toLowerCase().includes(q)) : [];
+      const row = f => { const s = bySku.get(selSku(f)).s, p = parts(f); return `<div class="srow"><a href="#/p/${f.id}?s=${s.sku}" data-act="close" style="display:contents"><img src="${s.image}" alt=""><span class="tx"><b>${esc(p.main)}</b><span>${esc(p.sub)} · ${s.size}</span></span></a>${P(s.price)}<button class="ibtn ibtn-p" data-act="add" data-sku="${s.sku}" ${s.inStock ? "" : "disabled"} aria-label="${esc(t("addAria", { name: full(f) }))}">${I("plus")}</button></div>`; };
+      const popular = FAMS.filter(f => f.bestSeller).slice(0, 4);
+      return `<div class="scrim" data-act="close"></div><div class="sheet full top" role="dialog" aria-modal="true" aria-label="${t("searchLabel")}">
+        <div class="sh-h"><label class="sfield">${I("search", "ic-s")}<input data-search type="search" enterkeyhint="search" placeholder="${t("searchPh")}" value="${esc(S.search)}" aria-label="${t("searchLabel")}">${S.search ? `<button class="ibtn" data-act="sclear" aria-label="${t("clearSearch")}">${I("close", "ic-s")}</button>` : ""}</label><button class="ibtn ibtn-soft" data-act="close" aria-label="${t("close")}">${I("close")}</button></div>
+        <div class="sh-b" data-sres>${q ? (res.length ? res.slice(0, 8).map(row).join("") + `<button class="btn btn-s btn-block" style="margin-top:14px" data-act="sall">${t(res.length === 1 ? "seeOne" : "seeAll", { count: res.length })}</button>` : `<div class="empty" style="padding:32px 8px"><h2 class="h-sec">${t("none", { q: esc(S.search) })}</h2><p class="muted">${t("emptyBody")}</p></div>`)
+          : `<span class="sk">${t("popular")}</span>${popular.map(row).join("")}<span class="sk">${t("byCategory")}</span>${tiles("mtiles")}`}</div></div>`;
+    }
+    if (o === "menu") return `<div class="scrim" data-act="close"></div><div class="sheet side-panel" role="dialog" aria-modal="true" aria-label="${t("menu")}"><div class="grab"></div>
+      <div class="sh-h">${logo()}<span style="flex:1"></span><button class="ibtn ibtn-soft" data-act="close" aria-label="${t("close")}">${I("close")}</button></div>
+      <div class="sh-b"><button class="hsearch" style="width:100%;margin-bottom:14px" data-act="open" data-ov="search">${I("search", "ic-s")}<span>${t("searchPh")}</span></button>
+        <span class="sk">${t("byCategory")}</span>${tiles("mtiles", "arrowUpRight")}
+        <nav class="mlist" style="margin-top:12px"><a href="#/shop" data-act="close">${I("store")}${t("allProducts")}${I("chevronRight", "ic-s end")}</a><a href="#/track" data-act="close">${I("truck")}${t("trackOrder")}${I("chevronRight", "ic-s end")}</a><a href="#/contact" data-act="close">${I("message")}${t("contactUs")}${I("chevronRight", "ic-s end")}</a>
+        <button data-act="open" data-ov="lang">${I("globe")}${t("language")}<span class="end">${t("langName")}${I("chevronRight", "ic-s")}</span></button></nav>
+        <p class="mnote">${t("announcements")[1]}</p></div></div>`;
+    if (o === "cart") {
+      const n = cartCount();
+      return `<div class="scrim" data-act="close"></div><div class="sheet side-panel" role="dialog" aria-modal="true" aria-label="${t("yourCart")}"><div class="grab"></div>
+        <div class="sh-h"><h2 class="h-sec">${t("yourCart")} <span class="t14 muted" style="font-family:var(--sans);font-weight:400">${t(n === 1 ? "itemsOne" : "itemsMany", { count: n })}</span></h2><button class="ibtn ibtn-soft" data-act="close" aria-label="${t("close")}">${I("close")}</button></div>
+        <div class="sh-b" style="padding-top:0">${n ? S.cart.map(line).join("") : emptyCart()}</div>
+        ${n ? `<div class="sh-f" style="flex-direction:column;gap:6px"><div class="sum"><div><span class="w6">${t("subtotal")}</span>${P(cartTotal())}</div></div><p class="t14 muted">${t("feeNote")}</p><a class="btn btn-p btn-block" href="#/checkout/1" data-act="close">${t("checkout")}${I("arrowRight", "ic-s")}</a><a class="tlink" style="justify-content:center" href="#/cart" data-act="close">${t("viewFullCart")}</a></div>` : ""}</div>`;
+    }
+    if (o === "filter") {
+      const d = S.draft, n = shopList(d).length;
+      const brands = D.brands.filter(b => FAMS.some(f => f.brand === b.slug && inCat(f, d.cat)));
+      const shownB = S.allBrands ? brands : brands.slice(0, 8);
+      return `<div class="scrim" data-act="close"></div><div class="sheet side-panel" role="dialog" aria-modal="true" aria-label="${t("filters")}"><div class="grab"></div>
+        <div class="sh-h"><h2 class="h-sec">${t("filters")}</h2><button class="ibtn ibtn-soft" data-act="close" aria-label="${t("close")}">${I("close")}</button></div>
+        <div class="sh-b"><div class="fgroup"><h3>${t("category")}</h3><div class="fchips">${[null, ...CAT_ORDER].map(c => `<button class="pill" data-act="dcat" data-c="${c || ""}" aria-pressed="${(d.cat || null) === c}"><span>${c ? catName(c) : t("allProducts")} · ${FAMS.filter(f => inCat(f, c)).length}</span></button>`).join("")}</div></div>
+          <div class="fgroup"><h3>${t("sortLabel")}</h3><div role="radiogroup">${Object.entries(t("sorts")).map(([k, v]) => `<button class="radio" role="radio" data-act="dsort" data-s="${k}" aria-checked="${d.sort === k}"><i></i>${v}</button>`).join("")}</div></div>
+          <div class="fgroup"><h3>${t("brand")}</h3><div class="fchips">${shownB.map(b => `<button class="pill" data-act="dbrand" data-b="${b.slug}" aria-pressed="${d.brands.includes(b.slug)}"><span>${esc(b.name)}</span></button>`).join("")}</div>${brands.length > 8 && !S.allBrands ? `<button class="tlink" data-act="allbrands">${t("allBrands")}</button>` : ""}</div></div>
+        <div class="sh-f"><button class="btn btn-s" data-act="dclear">${t("clear")}</button><button class="btn btn-p" data-act="dapply">${t(n === 1 ? "showOne" : "showMany", { count: n })}</button></div></div>`;
+    }
+    if (o === "lang") return `<div class="lang-layer"><div class="lang-card" role="dialog" aria-modal="true" aria-labelledby="lang-t"><img src="assets/s/jojo-usafi.webp" alt="Jojo Usafi">
+      <h2 id="lang-t">${t("chooserTitle")}</h2><p class="sub">${STR[S.lang === "en" ? "sw" : "en"].chooserTitle}</p>
+      <div class="lchoices">${[["en", "English", STR.en.continueEnglish], ["sw", "Kiswahili", STR.sw.continueSwahili]].map(([k, n, c]) => `<button class="lchoice" lang="${k}" data-act="pick" data-l="${k}" aria-current="${S.lang === k}"><span class="tx"><b>${n}</b>${c}</span><span class="cueb">${I("arrowRight", "ic-s")}</span></button>`).join("")}</div>
+      <p class="note2">${STR.en.chooserNote}<br>${STR.sw.chooserNote}</p></div></div>`;
+    if (o === "zoom") {
+      const f = byId.get(S.route.id) || byId.get("ep01-a"), s = bySku.get(selSku(f)).s;
+      return `<div class="zoom" role="dialog" aria-modal="true" aria-label="${t("zoomPhoto")}"><div class="zh"><span class="t14 muted">${t("pinch")}</span><button class="ibtn ibtn-soft" data-act="close" aria-label="${t("closePhoto")}">${I("close")}</button></div><div class="zi" data-zi><img src="${s.image}" alt="${esc(full(f))}"></div></div>`;
+    }
+    return "";
+  }
+
+  /* ---------- render ---------- */
+  const root = document.getElementById("app"), ovRoot = document.getElementById("ov");
+  let lastY = 0, pbarObs = null, opener = null;
+  function screenKey() {
+    if (S.ov === "search") return "search"; if (S.ov === "menu") return "menu"; if (S.ov === "cart") return "drawer"; if (S.ov === "filter") return "filter";
+    const r = S.route.name; if (r === "p") return "product"; if (r === "checkout") return "checkout" + S.co.step; return r;
+  }
+  const tell = () => { try { parent.postMessage({ jojo: "route", screen: screenKey(), lang: S.lang }, "*"); } catch {} };
+
+  function render(keepScroll) {
+    const r = S.route.name;
+    const dockOn = ["home", "shop", "track", "contact", "order"].includes(r);
+    document.documentElement.classList.toggle("has-dock", dockOn);
+    document.documentElement.classList.toggle("has-abar", (r === "cart" && cartCount() > 0) || r === "checkout");
+    document.documentElement.classList.toggle("reduce", S.reduce);
+    document.documentElement.lang = S.lang;
+    const y = scrollY;
+    root.innerHTML = ({ home: homeScreen, shop: shopScreen, p: productScreen, cart: cartScreen, checkout: coScreen, order: orderScreen, track: trackScreen, contact: contactScreen }[r] || homeScreen)() + (dockOn ? dock() : "");
+    if (keepScroll) scrollTo({ top: y, behavior: "instant" }); else { scrollTo({ top: 0, behavior: "instant" }); document.documentElement.dataset.head = "shown"; }
+    after();
+    tell();
+  }
+  function after() {
+    document.querySelectorAll("[data-rail]").forEach(railBehaviour);
+    const gal = root.querySelector("[data-gal]");
+    if (gal) {
+      const f = byId.get(gal.dataset.gal), i = f.sizes.findIndex(z => z.sku === selSku(f));
+      gal.scrollLeft = gal.clientWidth * i;
+      gal.addEventListener("scroll", () => {
+        const k = Math.round(gal.scrollLeft / gal.clientWidth), z = f.sizes[k];
+        root.querySelectorAll("[data-dotsfor=gal] i").forEach((d, j) => d.classList.toggle("on", j === k));
+        clearTimeout(gal._t); gal._t = setTimeout(() => { if (z && z.sku !== selSku(f)) { S.sel[f.id] = z.sku; S.pdpQty = 1; refreshPdp(); } }, 140);
+      }, { passive: true });
+    }
+    pbarObs?.disconnect();
+    const add = root.querySelector("[data-addrow]"), bar = root.querySelector("[data-pbar]");
+    if (add && bar) { pbarObs = new IntersectionObserver(([e]) => { const show = !e.isIntersecting && e.boundingClientRect.top < 0; bar.classList.toggle("show", show); bar.setAttribute("aria-hidden", !show); bar.querySelector("button").tabIndex = show ? 0 : -1; }); pbarObs.observe(add); }
+    document.querySelectorAll("[data-drag]").forEach(dragScroll);
+  }
+  function refreshPdp() { S.ovData.keepSel = true; render(true); S.ovData.keepSel = false; }
+
+  function updateCards(fid) {
+    const f = byId.get(fid);
+    document.querySelectorAll(`[data-card="${fid}"]`).forEach(el => {
+      const badgeOn = !!el.querySelector(".tag-best");
+      const tmp = document.createElement("div"); tmp.innerHTML = card(f, { badge: badgeOn });
+      const fresh = tmp.firstElementChild; el.replaceWith(fresh);
+      fresh.querySelector(".pr .price")?.classList.add("swap");
+    });
+  }
+  function updateBadges(pop) {
+    const n = cartCount();
+    document.querySelectorAll("[data-badge]").forEach(b => { b.textContent = n; b.hidden = !n; if (pop && n) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); } });
+  }
+  function addToCart(sku, q = 1) {
+    const { s } = bySku.get(sku); if (!s.inStock) return;
+    const l = S.cart.find(x => x.sku === sku);
+    if (l) l.qty = Math.min(s.available, l.qty + q); else S.cart.push({ sku, qty: Math.min(q, s.available) });
+    persist(); updateBadges(true); announce(t("added"));
+  }
+  function announce(msg) { let r = document.getElementById("live"); r.textContent = ""; setTimeout(() => { r.textContent = msg; }, 30); }
+
+  /* Overlays: the page behind never scrolls. */
+  function lock(on) { document.documentElement.classList.toggle("locked", on); }
+  function openOv(name, from) {
+    if (S.ov && S.ov !== name) { closeOv(true); }
+    if (name === "filter") { S.draft = JSON.parse(JSON.stringify(S.shop)); S.allBrands = false; }
+    if (name === "search") S.search = S.shop.q && S.route.name === "shop" ? S.shop.q : "";
+    opener = from || document.activeElement; S.ov = name; lock(true);
+    ovRoot.innerHTML = `<div class="ov">${ovHTML()}</div>`;
+    const ov = ovRoot.firstElementChild;
+    requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add("open")));
+    setTimeout(() => {
+      const box = ov.querySelector("[role=dialog]");
+      const target = ov.querySelector("[data-search]") || box;
+      if (target === box) box.tabIndex = -1;
+      target?.focus({ preventScroll: true });
+    }, S.reduce ? 30 : 120);
+    ov.querySelectorAll("[data-drag]").forEach(dragScroll);
+    tell();
+  }
+  function refreshOv() {
+    const ov = ovRoot.firstElementChild; if (!ov) return;
+    const body = ov.querySelector(".sh-b"), y = body?.scrollTop || 0;
+    ov.innerHTML = ovHTML(); const b2 = ov.querySelector(".sh-b"); if (b2) b2.scrollTop = y;
+  }
+  function closeOv(instant) {
+    const ov = ovRoot.firstElementChild; const was = S.ov; S.ov = null;
+    if (!ov) { lock(false); return; }
+    ov.classList.remove("open");
+    const done = () => { if (!S.ov) { ovRoot.innerHTML = ""; lock(false); } };
+    if (instant) { ovRoot.innerHTML = ""; } else setTimeout(done, S.reduce ? 170 : 250);
+    if (!instant) { opener?.focus?.({ preventScroll: true }); tell(); }
+    return was;
+  }
+
+  /* ---------- routing ---------- */
+  function parse() {
+    const h = location.hash.replace(/^#\/?/, "") || "home";
+    const [path, qs] = h.split("?");
+    const q = Object.fromEntries(new URLSearchParams(qs || ""));
+    const [name, id] = path.split("/");
+    return { name: name || "home", id: id || null, q };
+  }
+  function onRoute() {
+    const r = parse();
+    if (r.name === "categories") return;
+    if (S.ov) closeOv(true), lock(false);
+    const prev = S.route.name;
+    S.route = r;
+    if (r.name === "shop") { const fresh = prev !== "shop"; S.shop.cat = r.q.cat || null; S.shop.brands = r.q.brand ? [r.q.brand] : []; S.shop.q = r.q.q || ""; S.shop.limit = 24; if (fresh) S.shop.sort = "best"; }
+    if (r.name === "checkout") { S.co.step = Math.min(3, Math.max(1, +r.id || 1)); if (!S.cart.length) seedCart(); }
+    if (r.name === "p") S.pdpQty = 1;
+    if (r.name === "track" && r.q.no) { S.track.no = r.q.no; S.track.shown = true; }
+    if (r.name === "track" && !r.q.no) S.track.shown = false;
+    if (r.name === "contact" && r.q.open) S.open[r.q.open] = true;
+    render();
+  }
+  function seedCart() { S.cart = [{ sku: "EP01-A02", qty: 1 }, { sku: "EP05-A03", qty: 2 }, { sku: "EP09-A07", qty: 3 }]; persist(); }
+  const go = h => { if (location.hash === h) onRoute(); else location.hash = h; };
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href^='#']");
+    const el = e.target.closest("[data-act]");
+    if (a && a.getAttribute("href") === "#categories") { e.preventDefault(); document.getElementById("categories")?.scrollIntoView({ behavior: S.reduce ? "instant" : "smooth" }); return; }
+    if (!el) { if (a && S.ov) { closeOv(true); lock(false); } return; }
+    const act = el.dataset.act, d = el.dataset;
+    if (act === "close") { if (a) { closeOv(true); lock(false); return; } e.preventDefault(); closeOv(); return; }
+    e.preventDefault();
+    switch (act) {
+      case "open": openOv(d.ov, el); break;
+      case "size": { const f = byId.get(d.f); S.sel[f.id] = d.sku; if (S.route.name === "p" && S.route.id === f.id && !el.closest(".pc")) { S.pdpQty = 1; refreshPdp(); } else updateCards(f.id); break; }
+      case "add": { addToCart(d.sku); const { f } = bySku.get(d.sku); updateCards(f.id); if (S.ov === "search") refreshOv(); if (el.closest(".stand-strip")) { el.innerHTML = I("check"); setTimeout(() => { el.innerHTML = I("plus"); }, 1200); } break; }
+      case "addq": { addToCart(d.sku, S.pdpQty || 1); S.pdpQty = 1; refreshPdp(); break; }
+      case "pq": { const s = bySku.get(selSku(byId.get(S.route.id))).s; S.pdpQty = Math.max(1, Math.min(s.available, (S.pdpQty || 1) + +d.d)); refreshPdp(); break; }
+      case "qty": { const l = S.cart.find(x => x.sku === d.sku); if (!l) break; l.qty += +d.d; if (l.qty <= 0) S.cart = S.cart.filter(x => x !== l); persist(); updateBadges(); if (S.ov) refreshOv(); if (["cart", "checkout"].includes(S.route.name) || (S.route.name !== "p" && !S.ov)) render(true); else document.querySelectorAll(`[data-card="${bySku.get(d.sku).f.id}"]`).length && updateCards(bySku.get(d.sku).f.id); break; }
+      case "lang": setLang(d.l); break;
+      case "pick": { closeOv(true); lock(false); setLang(d.l); break; }
+      case "cat": go(`#/shop${d.c ? `?cat=${d.c}` : ""}`); break;
+      case "sort": S.shop.sort = d.s; render(true); break;
+      case "more": S.shop.limit += 24; render(true); break;
+      case "clearq": go("#/shop"); break;
+      case "dcat": S.draft.cat = d.c || null; S.draft.brands = []; refreshOv(); break;
+      case "dsort": S.draft.sort = d.s; refreshOv(); break;
+      case "dbrand": { const b = S.draft.brands; S.draft.brands = b.includes(d.b) ? b.filter(x => x !== d.b) : [...b, d.b]; refreshOv(); break; }
+      case "allbrands": S.allBrands = true; refreshOv(); break;
+      case "dclear": S.draft = { ...S.draft, cat: null, brands: [], sort: "best" }; refreshOv(); break;
+      case "dapply": { S.shop = { ...S.draft, limit: 24 }; closeOv(true); lock(false); history.replaceState(null, "", `#/shop${S.shop.cat ? `?cat=${S.shop.cat}` : ""}`); S.route = parse(); render(); break; }
+      case "sclear": S.search = ""; refreshOv(); document.querySelector("[data-search]")?.focus(); break;
+      case "sall": { const q = S.search; closeOv(true); lock(false); go(`#/shop?q=${encodeURIComponent(q)}`); break; }
+      case "acc": S.open[d.k] = !S.open[d.k]; { const btn = el, body = btn.nextElementSibling; btn.setAttribute("aria-expanded", S.open[d.k]); body.hidden = !S.open[d.k]; } break;
+      case "video": { const v = document.createElement("video"); v.src = "assets/s/surfex-demo.mp4"; v.controls = true; v.autoplay = true; v.muted = true; v.playsInline = true; v.setAttribute("aria-label", t("surfexVideo")); el.replaceWith(Object.assign(document.createElement("div"), { className: "video" })); document.querySelector(".video:not(button)").append(v); break; }
+      case "remember": S.co.remember = !S.co.remember; render(true); break;
+      case "zone": S.co.zone = d.z; S.co.err.zone = null; render(true); break;
+      case "time": S.co.time = d.t; render(true); break;
+      case "pay": S.co.pay = d.p; render(true); break;
+      case "costep": go(`#/checkout/${d.n}`); break;
+      case "conext": coNext(); break;
+      case "copy": { const sp = el.querySelector("[data-copy]"); sp.textContent = t("copied"); setTimeout(() => { sp.textContent = t("copy"); }, 1500); break; }
+      case "track": S.track.shown = true; render(true); break;
+      case "trackagain": S.track.shown = false; render(true); break;
+      case "prob": S.prob = +d.i; render(true); break;
+      case "report": S.reportSent = true; render(true); break;
+    }
+  });
+  document.addEventListener("input", e => {
+    const el = e.target;
+    if (el.matches("[data-search]")) { S.search = el.value; const pos = el.selectionStart; refreshOv(); const n = document.querySelector("[data-search]"); n.focus(); n.setSelectionRange(pos, pos); }
+    if (el.dataset.co) { S.co[el.dataset.co] = el.value; }
+    if (el.dataset.tr) { S.track[el.dataset.tr] = el.value; }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && S.ov) { e.preventDefault(); closeOv(); }
+    if (e.key === "Enter" && e.target.matches("[data-search]") && S.search.trim()) { const q = S.search; closeOv(true); lock(false); go(`#/shop?q=${encodeURIComponent(q)}`); }
+    if (e.key === "Tab" && S.ov) { const box = ovRoot.querySelector("[role=dialog]"); if (!box) return; const f = [...box.querySelectorAll("button, a, input, textarea")].filter(x => !x.disabled && x.offsetParent); if (!f.length) return; if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); } }
+  });
+  // Touches on the dimmed page are absorbed, so the page behind cannot scroll.
+  document.addEventListener("touchmove", e => { if (S.ov && !e.target.closest(".sh-b, .zi, [data-drag]")) e.preventDefault(); }, { passive: false });
+  document.addEventListener("wheel", e => { if (S.ov && !e.target.closest(".sh-b, .zi")) e.preventDefault(); }, { passive: false });
+
+  function coNext() {
+    const c = S.co; c.err = {};
+    if (c.step === 1) {
+      if (!c.name.trim()) c.err.name = t("nameNeeded");
+      if (!/^0[67]\d{8}$/.test(c.phone.replace(/\s+/g, ""))) c.err.phone = t("invalidPhone");
+      if (Object.keys(c.err).length) { render(true); document.querySelector(".fld.err .inp")?.focus(); return; }
+      go("#/checkout/2"); return;
+    }
+    if (c.step === 2) {
+      if (!c.zone) c.err.zone = true;
+      if (!c.directions.trim()) c.err.directions = t("directionsPh");
+      if (Object.keys(c.err).length) { render(true); document.querySelector(".fld.err")?.scrollIntoView({ block: "center", behavior: "instant" }); return; }
+      go("#/checkout/3"); return;
+    }
+    S.order = { name: c.name, phone: c.phone, lines: S.cart.map(l => ({ ...l })), zone: zoneOf(), pay: c.pay, directions: c.directions };
+    S.cart = []; persist(); go("#/order");
+  }
+  function setLang(l) { if (!STR[l]) return; S.lang = l; persist(); if (S.ov) { const o = S.ov; closeOv(true); render(true); openOv(o); } else render(true); }
+
+  /* Rails: custom scrollbar (approved for the Curated Shelf) and position dots. */
+  function railBehaviour(r) {
+    const bar = r.nextElementSibling?.matches("[data-sbar]") ? r.nextElementSibling : null;
+    const dots = r.dataset.dots ? root.querySelector(`[data-dotsfor="${r.dataset.dots}"]`) : null;
+    const upd = () => {
+      if (bar) { const w = r.clientWidth / r.scrollWidth, x = r.scrollLeft / r.scrollWidth; const th = bar.firstElementChild; th.style.width = w * 100 + "%"; th.style.left = x * 100 + "%"; }
+      if (dots) { const items = r.children, k = Math.round(r.scrollLeft / (items[0].offsetWidth + 10)); [...dots.children].forEach((d, j) => d.classList.toggle("on", j === Math.min(k, items.length - 1))); }
+    };
+    r.addEventListener("scroll", upd, { passive: true }); upd();
+    if (bar) bar.addEventListener("pointerdown", e => {
+      const rect = bar.getBoundingClientRect(); const move = ev => { r.scrollLeft = ((ev.clientX - rect.left) / rect.width) * r.scrollWidth - r.clientWidth / 2; };
+      move(e); bar.setPointerCapture(e.pointerId); bar.onpointermove = move; bar.onpointerup = () => { bar.onpointermove = null; };
+    });
+  }
+  /* Mouse drag on swipe rows (touch already swipes natively). */
+  function dragScroll(el) {
+    if (el._drag) return; el._drag = true;
+    let x0 = 0, s0 = 0, moved = false, down = false;
+    el.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = true; moved = false; x0 = e.clientX; s0 = el.scrollLeft; el.style.scrollSnapType = "none"; });
+    addEventListener("pointermove", e => { if (!down) return; const dx = e.clientX - x0; if (Math.abs(dx) > 4) moved = true; el.scrollLeft = s0 - dx; });
+    addEventListener("pointerup", () => { if (!down) return; down = false; el.style.scrollSnapType = ""; });
+    el.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  }
+
+  /* Header gets out of the way while browsing on phones; returns on the way up. */
+  addEventListener("scroll", () => {
+    const y = scrollY, dy = y - lastY; lastY = y;
+    if (!isPhone() || S.route.name === "checkout" || S.ov) return;
+    const h = document.documentElement;
+    if (y < 80) h.dataset.head = "shown"; else if (dy > 6) h.dataset.head = "hidden"; else if (dy < -6) h.dataset.head = "shown";
+  }, { passive: true });
+  setInterval(() => { const b = document.querySelector("[data-ann]"); if (!b || S.reduce) return; S.annIdx++; b.style.opacity = 0; setTimeout(() => { b.textContent = t("announcements")[S.annIdx % 2]; b.style.opacity = 1; }, 220); }, 6000);
+
+  /* Messages from the viewer around the frame. */
+  addEventListener("message", e => {
+    const m = e.data; if (!m || m.jojo !== "cmd") return;
+    if (m.lang && m.lang !== S.lang) { S.lang = m.lang; persist(); }
+    if (typeof m.reduce === "boolean") { S.reduce = m.reduce; persist(); }
+    if (m.top) { S.top = m.top; persist(); }
+    if (m.resetCart) { S.cart = []; persist(); }
+    if (m.screen) return showScreen(m.screen);
+    if (S.ov) { const o = S.ov; closeOv(true); render(true); openOv(o); } else render(true);
+  });
+  function showScreen(k) {
+    const need = ["drawer", "cart", "checkout1", "checkout2", "checkout3", "order"];
+    if (need.includes(k) && !S.cart.length) seedCart();
+    if (k === "checkout2" || k === "checkout3") { Object.assign(S.co, { name: S.co.name || SAMPLE.name, phone: S.co.phone || SAMPLE.phone, directions: S.co.directions || SAMPLE.directions, zone: S.co.zone || (k === "checkout3" ? zones[0]?.slug : S.co.zone), err: {} }); }
+    if (k === "order" && !S.order) S.order = null;
+    const map = { home: "#/home", search: "#/home", menu: "#/home", shop: "#/shop", filter: "#/shop", product: "#/p/ep01-a?s=EP01-A02", drawer: "#/p/ep01-a?s=EP01-A02", cart: "#/cart", checkout1: "#/checkout/1", checkout2: "#/checkout/2", checkout3: "#/checkout/3", order: "#/order", track: "#/track", contact: "#/contact" };
+    if (S.ov) { closeOv(true); lock(false); }
+    go(map[k] || "#/home");
+    const ov = { search: "search", menu: "menu", filter: "filter", drawer: "cart" }[k];
+    if (ov) setTimeout(() => openOv(ov), 30);
+  }
+
+  addEventListener("hashchange", onRoute);
+  addEventListener("resize", () => { clearTimeout(window._rz); window._rz = setTimeout(() => { if (!S.ov) render(true); }, 120); });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches && saved.reduce === undefined) S.reduce = true;
+  onRoute();
+  try { parent.postMessage({ jojo: "ready" }, "*"); } catch {}
+})();

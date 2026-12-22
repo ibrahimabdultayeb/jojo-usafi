@@ -1,0 +1,139 @@
+/**
+ * Checks the prototype at every size and language and photographs each screen.
+ *
+ *   node docs/design/mobile-redesign/tools/check.mjs [outDir] [--only=home,shop] [--sizes=390x844]
+ *
+ * Reports: sideways scroll, elements running off the screen, overlapping tap
+ * targets, tap targets under 44px, text sizes/weights in use, bars while
+ * browsing, and (at 390x844) whether Home and Shop show a price and an Add
+ * button above the bottom bar on arrival.
+ */
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { chromium, devices } from "playwright";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const url = pathToFileURL(path.resolve(here, "../index.html")).href + "?app";
+const args = process.argv.slice(2);
+const out = args.find(a => !a.startsWith("--")) || path.join(os.tmpdir(), "jojo-mock");
+const only = (args.find(a => a.startsWith("--only=")) || "").slice(7).split(",").filter(Boolean);
+const sizes = ((args.find(a => a.startsWith("--sizes=")) || "").slice(8) || "320x568,360x800,390x844,430x932,820x1180,1180x820").split(",");
+const langs = ((args.find(a => a.startsWith("--langs=")) || "").slice(8) || "en,sw").split(",");
+fs.mkdirSync(out, { recursive: true });
+const SCREENS = ["home", "shop", "filter", "product", "search", "menu", "drawer", "cart", "checkout1", "checkout2", "checkout3", "order", "track", "contact", "homeB", "lang"].filter(s => !only.length || only.includes(s));
+
+const browser = await chromium.launch();
+const report = [];
+const fonts = new Map();
+for (const size of sizes) {
+  const [w, h] = size.split("x").map(Number);
+  for (const lang of langs) {
+    const context = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, userAgent: w >= 600 ? devices["iPad Pro 11"].userAgent : devices["iPhone 14 Pro"].userAgent });
+    await context.addInitScript(([l]) => { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: l, cart: [], top: "a", reduce: true })); }, [lang]);
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", e => errors.push(String(e)));
+    await page.goto(url + "#/home");
+    await page.waitForTimeout(500);
+    for (const screen of SCREENS) {
+      const cmd = screen === "homeB" ? { jojo: "cmd", top: "b", screen: "home" } : screen === "lang" ? { jojo: "cmd", screen: "menu" } : { jojo: "cmd", top: "a", screen };
+      await page.evaluate(m => window.postMessage(m, "*"), cmd);
+      await page.waitForTimeout(450);
+      if (screen === "lang") { await page.click("[data-ov='lang']"); await page.waitForTimeout(350); }
+      await page.evaluate(() => Promise.all([...document.images].filter(i => !i.complete && i.loading !== "lazy").map(i => new Promise(r => { i.onload = i.onerror = r; }))));
+      await page.waitForTimeout(150);
+      const m = await page.evaluate(() => {
+        const vw = innerWidth, vh = innerHeight;
+        const visible = el => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && cs.display !== "none" && r.bottom > 0 && r.top < vh; };
+        const inScroller = el => !!el.closest(".rail, .cats, .gal-track, .sizes, .loop, .logos, .catnav, .stb .cats, .sh-b, .v-now");
+        const overlay = document.querySelector(".ov [role=dialog], .ov .zoom");
+        const scope = overlay || document.body;
+        const offscreen = [];
+        for (const el of scope.querySelectorAll("*")) {
+          if (!visible(el) || inScroller(el) || el.closest(".hero-canvas")) continue;
+          const r = el.getBoundingClientRect();
+          if (r.right > vw + 0.5 || r.left < -0.5) offscreen.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} ${Math.round(r.left)}..${Math.round(r.right)}`);
+        }
+        const clipped = [];
+        for (const el of scope.querySelectorAll("b, span, p, h1, h2, h3, a, button, label")) {
+          if (!visible(el) || inScroller(el)) continue;
+          const cs = getComputedStyle(el);
+          if (cs.textOverflow === "ellipsis" || el.closest(".pc-name, .note, .srow, .mini .nm, .pbar, .abar, .hsearch")) continue;
+          if (el.scrollWidth > el.clientWidth + 1 && cs.overflow !== "visible") clipped.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} "${el.textContent.trim().slice(0, 30)}"`);
+        }
+        const targets = [...scope.querySelectorAll("a[href], button, input, textarea, [role=radio], [role=checkbox]")].filter(el => visible(el) && !el.closest("[aria-hidden=true]") && !el.disabled);
+        const small = [];
+        const rects = [];
+        const CHROME = ".dock, .abar, .pbar, .hdr, .stb, .catnav, .prog";
+        // Clip each target to the scroll container that shows it.
+        const clip = (el, r) => { const sc = el.parentElement?.closest(".rail, .cats, .gal-track, .sizes, .sh-b"); if (!sc) return r; const s = sc.getBoundingClientRect(); const c = { left: Math.max(r.left, s.left), right: Math.min(r.right, s.right), top: Math.max(r.top, s.top), bottom: Math.min(r.bottom, s.bottom) }; c.width = c.right - c.left; c.height = c.bottom - c.top; return c; };
+        for (const el of targets) {
+          const r = clip(el, el.getBoundingClientRect());
+          if (r.width <= 1 || r.height <= 1) continue;
+          if (inScroller(el) && (r.right > vw || r.left < 0)) continue;
+          const inline = el.closest("p") && el.tagName === "A";
+          const hitArea = el.matches(".stand"); // 44px hit area drawn by ::after
+          if (!inline && !hitArea && (r.width < 43.5 || r.height < 43.5)) small.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} "${(el.getAttribute("aria-label") || el.textContent).trim().slice(0, 24)}" ${Math.round(r.width)}x${Math.round(r.height)}`);
+          rects.push([el, r]);
+        }
+        const overlaps = [];
+        for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
+          const [a, ra] = rects[i], [b, rb] = rects[j];
+          if (a.contains(b) || b.contains(a)) continue;
+          // Page content scrolling under a fixed or sticky bar is normal: the bar is on top.
+          if (!!a.closest(CHROME) !== !!b.closest(CHROME)) continue;
+          const x = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), y = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+          if (x > 2 && y > 2) overlaps.push(`${a.className || a.tagName} × ${b.className || b.tagName} (${Math.round(x)}x${Math.round(y)})`);
+        }
+        const fontset = {};
+        for (const el of scope.querySelectorAll("*")) {
+          if (!visible(el)) continue;
+          if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+          const cs = getComputedStyle(el);
+          const k = `${cs.fontFamily.split(",")[0].replace(/"/g, "")} ${cs.fontSize} ${cs.fontWeight}`;
+          fontset[k] = (fontset[k] || 0) + 1;
+        }
+        const bars = [...document.querySelectorAll(".hdr, .dock, .stb, .pbar.show, .abar, .catnav, .prog")].filter(visible).map(el => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return { c: el.className.split(" ")[0], top: Math.round(r.top), h: Math.round(Math.min(r.bottom, vh) - Math.max(r.top, 0)), pos: cs.position }; });
+        let firstBuy = null;
+        const dockTop = document.querySelector(".dock") && visible(document.querySelector(".dock")) ? document.querySelector(".dock").getBoundingClientRect().top : vh;
+        const buy = [...document.querySelectorAll(".pc .buy, .stand-strip .mini .row")].find(visible);
+        if (buy) { const r = buy.getBoundingClientRect(); firstBuy = { bottom: Math.round(r.bottom), dockTop: Math.round(dockTop), clear: r.bottom <= dockTop }; }
+        return { overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth, offscreen: offscreen.slice(0, 6), clipped: clipped.slice(0, 6), small: small.slice(0, 8), overlaps: overlaps.slice(0, 6), fontset, bars, firstBuy, pageH: document.documentElement.scrollHeight };
+      });
+      for (const [k, v] of Object.entries(m.fontset)) fonts.set(k, (fonts.get(k) || 0) + v);
+      const file = path.join(out, `${size}_${lang}_${screen}.jpg`);
+      await page.screenshot({ path: file, type: "jpeg", quality: 70 });
+      let browsing = null;
+      if ((screen === "shop" || screen === "home") && w < 600) {
+        for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, 260); await page.waitForTimeout(90); }
+        await page.waitForTimeout(450);
+        browsing = await page.evaluate(() => { const vh = innerHeight; let px = 0; for (const el of document.querySelectorAll(".hdr, .dock, .stb")) { const r = el.getBoundingClientRect(); if (r.bottom > 1 && r.top < vh - 1 && getComputedStyle(el).display !== "none") px += Math.min(r.bottom, vh) - Math.max(r.top, 0); } return { px: Math.round(px), share: Math.round(px / vh * 100) }; });
+        await page.screenshot({ path: path.join(out, `${size}_${lang}_${screen}-browsing.jpg`), type: "jpeg", quality: 70 });
+        await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+      }
+      report.push({ size, lang, screen, ...m, browsing, errors: errors.splice(0) });
+      if (screen === "lang" || screen === "homeB") await page.keyboard.press("Escape");
+    }
+    await context.close();
+  }
+}
+await browser.close();
+fs.writeFileSync(path.join(out, "report.json"), JSON.stringify({ report, fonts: [...fonts].sort((a, b) => b[1] - a[1]) }, null, 1));
+let problems = 0;
+for (const r of report) {
+  const issues = [];
+  if (r.overflowX > 0) issues.push(`sideways scroll ${r.overflowX}px`);
+  if (r.offscreen.length) issues.push(`off screen: ${r.offscreen.join("; ")}`);
+  if (r.clipped.length) issues.push(`clipped: ${r.clipped.join("; ")}`);
+  if (r.overlaps.length) issues.push(`overlap: ${r.overlaps.join("; ")}`);
+  if (r.small.length) issues.push(`small targets: ${r.small.join("; ")}`);
+  if (r.errors.length) issues.push(`errors: ${r.errors.join("; ")}`);
+  if (issues.length) { problems++; console.log(`${r.size} ${r.lang} ${r.screen}: ${issues.join(" | ")}`); }
+}
+for (const r of report.filter(r => r.size === "390x844" && ["home", "shop", "homeB"].includes(r.screen))) console.log(`FIRST BUY ${r.lang} ${r.screen}: ${JSON.stringify(r.firstBuy)} browsing ${JSON.stringify(r.browsing)}`);
+for (const r of report.filter(r => r.browsing && r.size !== "390x844")) console.log(`browsing ${r.size} ${r.lang} ${r.screen}: ${JSON.stringify(r.browsing)}`);
+const sizesUsed = new Set([...fonts.keys()].map(k => k.split(" ").at(-2))), weights = new Set([...fonts.keys()].map(k => k.split(" ").at(-1)));
+console.log("font sizes used:", [...sizesUsed].sort((a, b) => parseFloat(a) - parseFloat(b)).join(", "), "| weights:", [...weights].sort().join(", "));
+console.log(`${report.length} screens checked, ${problems} with something to look at. Screenshots: ${out}`);
