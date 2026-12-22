@@ -189,7 +189,43 @@ There are **no product descriptions** in the local data. The product page says s
 Also new: the missing-description line, the "enter your name" message, and the Kitchen blurb. The thank-you line now includes the phone number. All new lines are marked `// new` in `src/strings.js`.
 
 ## How it was checked
-_(writing…)_
+
+**Screenshots and measurements.** Every screen was captured with touch emulation and measured by `tools/check.mjs`:
+- **Screens:** the 14 screens plus Home version B and the language pop-up.
+- **Sizes:** 320×568, 360×800, 390×844, 430×932, 820×1180 and 1180×820.
+- **Languages:** English and Kiswahili.
+
+That is 192 screenshots per run. I looked at them and refined the design three times; each round fixed things I saw, not only what the tool reported. For example: Add buttons lost their colour; cart lines broke apart; the price ran under the Add button on a 320 phone; the tablet menu was half empty; category tiles overlapped their pictures; categories appeared three times on the sideways tablet.
+
+**Final run:**
+
+| Check | Result |
+|---|---|
+| Sideways scroll | None, all 192 screens |
+| Anything running off the screen | None |
+| Clipped text | None |
+| Overlapping controls, or text running under a control | None |
+| Tap targets under 44px | None. Controls half-scrolled out of a swipe row are measured at full size. |
+| Text sizes in use | Exactly 12, 14, 16, 20, 26 and 34px |
+| Weights in use | Exactly 400, 600 and 800 |
+| First price and Add on arrival, 390×844 | Home: ends at 723px, bottom bar starts at 784px. Shop: ends at 468px. Same in Kiswahili, and clear at 360, 430 and on tablets too. |
+| Bars while browsing | 14% on Shop and 7% on Home at 390×844 (target: about 15%). 14% and 8% at 360, 12% and 6% at 430. On the 320×568 small phone Shop reaches 20%, because the category row and bottom bar take a bigger share of a short screen. |
+| Card rows while browsing, 390×844 | About 2.4 (a row every 299px) |
+| Home length | 3.9 screens at 390×844 (today 7.9). 2.8 on the 820 tablet. |
+| Dark bands on Home | Only the footer |
+
+**Click-through tests (`tools/check-viewer.mjs`): 19 of 19 passed.** It drives the viewer as the owner would and the shop as a shopper would. It confirms that:
+- **Viewer controls reach the frame:** screen, language, device and Version B all change what the frame shows, and changing device does not reload the prototype.
+- **Cards work:** choosing a size changes the price, Add updates the badge and the card, and a sold-out size disables Add.
+- **The page behind the menu does not move** when you scroll.
+- **Panels behave:** tapping outside closes the menu, the drawer lists what was added, and search shows live results that open in the shop.
+- **The product bar** appears once Add To Cart scrolls away.
+- **Checkout works end to end:** a bad phone number is caught on step 1, and checkout runs through to Order Received.
+- **No page errors** appear.
+
+**Motion.** The screenshot runs use the reduced-motion version and the click-through runs use normal motion, so both are exercised.
+
+**Not checked:** a real iPhone or Android phone (the plan asks for that before the real build is finished), screen readers beyond basic labels and focus order, and slow-network behaviour.
 
 ## Choices still open for the owner
 
