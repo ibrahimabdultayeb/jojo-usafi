@@ -1,0 +1,860 @@
+{
+ "390x844@3x": {
+  "404": {
+   "images": [
+    {
+     "name": "ozone-15l",
+     "src": "/showroom/ozone-15l.webp",
+     "box": [
+      106,
+      573.81,
+      66,
+      110
+     ],
+     "drawn": [
+      47.5,
+      110
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "0px"
+    },
+    {
+     "name": "chap-chap-750ml",
+     "src": "/showroom/chap-chap-750ml.webp",
+     "box": [
+      287,
+      573.81,
+      66,
+      110
+     ],
+     "drawn": [
+      37.8,
+      110
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "0px"
+    },
+    {
+     "name": "quack-750ml",
+     "src": "/showroom/quack-750ml.webp",
+     "box": [
+      106,
+      764.81,
+      66,
+      110
+     ],
+     "drawn": [
+      43.4,
+      110
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "0px"
+    },
+    {
+     "name": "multix-5l",
+     "src": "/showroom/multix-5l.webp",
+     "box": [
+      287,
+      764.81,
+      66,
+      110
+     ],
+     "drawn": [
+      66,
+      105.6
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "0px"
+    },
+    {
+     "name": "softi-500ml",
+     "src": "/showroom/softi-500ml.webp",
+     "box": [
+      287,
+      955.81,
+      66,
+      90
+     ],
+     "drawn": [
+      38.2,
+      90
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "0px"
+    }
+   ],
+   "placeKB": 874.9,
+   "allCutoutKB": 918.9,
+   "files": [
+    {
+     "url": "/showroom/ozone-15l.webp",
+     "kb": 41.8
+    },
+    {
+     "url": "/showroom/chap-chap-750ml.webp",
+     "kb": 44.9
+    },
+    {
+     "url": "/showroom/quack-750ml.webp",
+     "kb": 40
+    },
+    {
+     "url": "/showroom/multix-5l.webp",
+     "kb": 710.1
+    },
+    {
+     "url": "/showroom/softi-500ml.webp",
+     "kb": 38.1
+    },
+    {
+     "url": "/showroom/hero/multix-5l-240.webp",
+     "kb": 20.1
+    },
+    {
+     "url": "/showroom/hero/ozone-15l-144.webp",
+     "kb": 14
+    },
+    {
+     "url": "/showroom/hero/softi-500ml-112.webp",
+     "kb": 9.9
+    }
+   ],
+   "errors": []
+  },
+  "home": {
+   "images": [
+    {
+     "name": "multix-5l",
+     "src": "/showroom/multix-5l.webp",
+     "box": [
+      28,
+      20,
+      127.73,
+      134.11
+     ],
+     "drawn": [
+      64.7,
+      103.5
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "15.3281px"
+    },
+    {
+     "name": "ozone-15l",
+     "src": "/showroom/ozone-15l.webp",
+     "box": [
+      191.73,
+      20,
+      127.73,
+      134.11
+     ],
+     "drawn": [
+      44.7,
+      103.5
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "15.3281px"
+    },
+    {
+     "name": "softi-500ml",
+     "src": "/showroom/softi-500ml.webp",
+     "box": [
+      355.47,
+      20,
+      127.73,
+      134.11
+     ],
+     "drawn": [
+      43.9,
+      103.5
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "15.3281px"
+    },
+    {
+     "name": "chap-chap-750ml",
+     "src": "/showroom/chap-chap-750ml.webp",
+     "box": [
+      519.2,
+      20,
+      127.73,
+      134.11
+     ],
+     "drawn": [
+      35.5,
+      103.5
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "15.3281px"
+    },
+    {
+     "name": "quack-750ml",
+     "src": "/showroom/quack-750ml.webp",
+     "box": [
+      682.94,
+      20,
+      127.73,
+      134.11
+     ],
+     "drawn": [
+      40.8,
+      103.5
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "15.3281px"
+    },
+    {
+     "name": "tashu-15l",
+     "src": "/showroom/tashu-15l.webp",
+     "box": [
+      846.67,
+      20,
+      127.73,
+      134.11
+     ],
+     "drawn": [
+      44.7,
+      103.5
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "15.3281px"
+    }
+   ],
+   "placeKB": 905.4,
+   "allCutoutKB": 949.4,
+   "files": [
+    {
+     "url": "/showroom/hero/multix-5l-240.webp",
+     "kb": 20.1
+    },
+    {
+     "url": "/showroom/hero/ozone-15l-144.webp",
+     "kb": 14
+    },
+    {
+     "url": "/showroom/hero/softi-500ml-112.webp",
+     "kb": 9.9
+    },
+    {
+     "url": "/showroom/multix-5l.webp",
+     "kb": 710.1
+    },
+    {
+     "url": "/showroom/ozone-15l.webp",
+     "kb": 41.8
+    },
+    {
+     "url": "/showroom/softi-500ml.webp",
+     "kb": 38.1
+    },
+    {
+     "url": "/showroom/chap-chap-750ml.webp",
+     "kb": 44.9
+    },
+    {
+     "url": "/showroom/quack-750ml.webp",
+     "kb": 40
+    },
+    {
+     "url": "/showroom/tashu-15l.webp",
+     "kb": 30.5
+    }
+   ],
+   "errors": []
+  }
+ },
+ "768x1024@2x": {
+  "404": {
+   "images": [
+    {
+     "name": "ozone-15l",
+     "src": "/showroom/ozone-15l.webp",
+     "box": [
+      167.66,
+      566.56,
+      66,
+      110
+     ],
+     "drawn": [
+      47.5,
+      110
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "0px"
+    },
+    {
+     "name": "chap-chap-750ml",
+     "src": "/showroom/chap-chap-750ml.webp",
+     "box": [
+      412.33,
+      566.56,
+      66,
+      110
+     ],
+     "drawn": [
+      37.8,
+      110
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "0px"
+    },
+    {
+     "name": "quack-750ml",
+     "src": "/showroom/quack-750ml.webp",
+     "box": [
+      657,
+      566.56,
+      66,
+      110
+     ],
+     "drawn": [
+      43.4,
+      110
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "0px"
+    },
+    {
+     "name": "multix-5l",
+     "src": "/showroom/multix-5l.webp",
+     "box": [
+      167.66,
+      767.56,
+      66,
+      110
+     ],
+     "drawn": [
+      66,
+      105.6
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "0px"
+    },
+    {
+     "name": "softi-500ml",
+     "src": "/showroom/softi-500ml.webp",
+     "box": [
+      412.33,
+      767.56,
+      66,
+      110
+     ],
+     "drawn": [
+      46.7,
+      110
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "0px"
+    }
+   ],
+   "placeKB": 874.9,
+   "allCutoutKB": 943.4,
+   "files": [
+    {
+     "url": "/showroom/ozone-15l.webp",
+     "kb": 41.8
+    },
+    {
+     "url": "/showroom/chap-chap-750ml.webp",
+     "kb": 44.9
+    },
+    {
+     "url": "/showroom/quack-750ml.webp",
+     "kb": 40
+    },
+    {
+     "url": "/showroom/multix-5l.webp",
+     "kb": 710.1
+    },
+    {
+     "url": "/showroom/softi-500ml.webp",
+     "kb": 38.1
+    },
+    {
+     "url": "/showroom/hero/multix-5l-340.webp",
+     "kb": 32.6
+    },
+    {
+     "url": "/showroom/hero/ozone-15l-200.webp",
+     "kb": 20.6
+    },
+    {
+     "url": "/showroom/hero/softi-500ml-160.webp",
+     "kb": 15.3
+    }
+   ],
+   "errors": []
+  },
+  "home": {
+   "images": [
+    {
+     "name": "multix-5l",
+     "src": "/showroom/multix-5l.webp",
+     "box": [
+      36,
+      28,
+      188,
+      197.39
+     ],
+     "drawn": [
+      95.2,
+      152.3
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "22.5469px"
+    },
+    {
+     "name": "ozone-15l",
+     "src": "/showroom/ozone-15l.webp",
+     "box": [
+      284,
+      28,
+      188,
+      197.39
+     ],
+     "drawn": [
+      65.8,
+      152.3
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "22.5469px"
+    },
+    {
+     "name": "softi-500ml",
+     "src": "/showroom/softi-500ml.webp",
+     "box": [
+      532,
+      28,
+      188,
+      197.39
+     ],
+     "drawn": [
+      64.7,
+      152.3
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "22.5469px"
+    },
+    {
+     "name": "chap-chap-750ml",
+     "src": "/showroom/chap-chap-750ml.webp",
+     "box": [
+      780,
+      28,
+      188,
+      197.39
+     ],
+     "drawn": [
+      52.3,
+      152.3
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "22.5469px"
+    },
+    {
+     "name": "quack-750ml",
+     "src": "/showroom/quack-750ml.webp",
+     "box": [
+      1028,
+      28,
+      188,
+      197.39
+     ],
+     "drawn": [
+      60,
+      152.3
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "22.5469px"
+    },
+    {
+     "name": "tashu-15l",
+     "src": "/showroom/tashu-15l.webp",
+     "box": [
+      1276,
+      28,
+      188,
+      197.39
+     ],
+     "drawn": [
+      65.8,
+      152.3
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "22.5469px"
+    }
+   ],
+   "placeKB": 905.4,
+   "allCutoutKB": 973.9,
+   "files": [
+    {
+     "url": "/showroom/hero/multix-5l-340.webp",
+     "kb": 32.6
+    },
+    {
+     "url": "/showroom/hero/ozone-15l-200.webp",
+     "kb": 20.6
+    },
+    {
+     "url": "/showroom/hero/softi-500ml-160.webp",
+     "kb": 15.3
+    },
+    {
+     "url": "/showroom/multix-5l.webp",
+     "kb": 710.1
+    },
+    {
+     "url": "/showroom/ozone-15l.webp",
+     "kb": 41.8
+    },
+    {
+     "url": "/showroom/softi-500ml.webp",
+     "kb": 38.1
+    },
+    {
+     "url": "/showroom/chap-chap-750ml.webp",
+     "kb": 44.9
+    },
+    {
+     "url": "/showroom/quack-750ml.webp",
+     "kb": 40
+    },
+    {
+     "url": "/showroom/tashu-15l.webp",
+     "kb": 30.5
+    }
+   ],
+   "errors": []
+  }
+ },
+ "1440x900@2x": {
+  "404": {
+   "images": [
+    {
+     "name": "ozone-15l",
+     "src": "/showroom/ozone-15l.webp",
+     "box": [
+      248.19,
+      685.78,
+      66,
+      110
+     ],
+     "drawn": [
+      47.5,
+      110
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "0px"
+    },
+    {
+     "name": "chap-chap-750ml",
+     "src": "/showroom/chap-chap-750ml.webp",
+     "box": [
+      497.39,
+      685.78,
+      66,
+      110
+     ],
+     "drawn": [
+      37.8,
+      110
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "0px"
+    },
+    {
+     "name": "quack-750ml",
+     "src": "/showroom/quack-750ml.webp",
+     "box": [
+      746.59,
+      685.78,
+      66,
+      110
+     ],
+     "drawn": [
+      43.4,
+      110
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "0px"
+    },
+    {
+     "name": "multix-5l",
+     "src": "/showroom/multix-5l.webp",
+     "box": [
+      995.8,
+      685.78,
+      66,
+      110
+     ],
+     "drawn": [
+      66,
+      105.6
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "0px"
+    },
+    {
+     "name": "softi-500ml",
+     "src": "/showroom/softi-500ml.webp",
+     "box": [
+      1244.98,
+      685.78,
+      66,
+      110
+     ],
+     "drawn": [
+      46.7,
+      110
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "0px"
+    }
+   ],
+   "placeKB": 874.9,
+   "allCutoutKB": 983.1,
+   "files": [
+    {
+     "url": "/showroom/ozone-15l.webp",
+     "kb": 41.8
+    },
+    {
+     "url": "/showroom/chap-chap-750ml.webp",
+     "kb": 44.9
+    },
+    {
+     "url": "/showroom/quack-750ml.webp",
+     "kb": 40
+    },
+    {
+     "url": "/showroom/multix-5l.webp",
+     "kb": 710.1
+    },
+    {
+     "url": "/showroom/softi-500ml.webp",
+     "kb": 38.1
+    },
+    {
+     "url": "/showroom/hero/multix-5l-480.webp",
+     "kb": 51.4
+    },
+    {
+     "url": "/showroom/hero/ozone-15l-298.webp",
+     "kb": 35.6
+    },
+    {
+     "url": "/showroom/hero/softi-500ml-210.webp",
+     "kb": 21.2
+    }
+   ],
+   "errors": []
+  },
+  "home": {
+   "images": [
+    {
+     "name": "multix-5l",
+     "src": "/showroom/multix-5l.webp",
+     "box": [
+      36,
+      28,
+      232,
+      244
+     ],
+     "drawn": [
+      137.5,
+      220
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "12px 16px"
+    },
+    {
+     "name": "ozone-15l",
+     "src": "/showroom/ozone-15l.webp",
+     "box": [
+      328,
+      28,
+      232,
+      244
+     ],
+     "drawn": [
+      95,
+      220
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "12px 16px"
+    },
+    {
+     "name": "softi-500ml",
+     "src": "/showroom/softi-500ml.webp",
+     "box": [
+      620,
+      28,
+      232,
+      244
+     ],
+     "drawn": [
+      93.4,
+      220
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "12px 16px"
+    },
+    {
+     "name": "chap-chap-750ml",
+     "src": "/showroom/chap-chap-750ml.webp",
+     "box": [
+      912,
+      28,
+      232,
+      244
+     ],
+     "drawn": [
+      75.6,
+      220
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "12px 16px"
+    },
+    {
+     "name": "quack-750ml",
+     "src": "/showroom/quack-750ml.webp",
+     "box": [
+      1204,
+      28,
+      232,
+      244
+     ],
+     "drawn": [
+      86.7,
+      220
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "12px 16px"
+    },
+    {
+     "name": "tashu-15l",
+     "src": "/showroom/tashu-15l.webp",
+     "box": [
+      1496,
+      28,
+      232,
+      244
+     ],
+     "drawn": [
+      95,
+      220
+     ],
+     "loading": "lazy",
+     "complete": true,
+     "fit": "contain",
+     "padding": "12px 16px"
+    }
+   ],
+   "placeKB": 905.4,
+   "allCutoutKB": 1013.6,
+   "files": [
+    {
+     "url": "/showroom/hero/multix-5l-480.webp",
+     "kb": 51.4
+    },
+    {
+     "url": "/showroom/hero/ozone-15l-298.webp",
+     "kb": 35.6
+    },
+    {
+     "url": "/showroom/hero/softi-500ml-210.webp",
+     "kb": 21.2
+    },
+    {
+     "url": "/showroom/multix-5l.webp",
+     "kb": 710.1
+    },
+    {
+     "url": "/showroom/ozone-15l.webp",
+     "kb": 41.8
+    },
+    {
+     "url": "/showroom/softi-500ml.webp",
+     "kb": 38.1
+    },
+    {
+     "url": "/showroom/chap-chap-750ml.webp",
+     "kb": 44.9
+    },
+    {
+     "url": "/showroom/quack-750ml.webp",
+     "kb": 40
+    },
+    {
+     "url": "/showroom/tashu-15l.webp",
+     "kb": 30.5
+    }
+   ],
+   "errors": []
+  }
+ }
+}

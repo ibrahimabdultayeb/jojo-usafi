@@ -12,6 +12,7 @@ import { productName } from "@/lib/catalogue/format";
 import { formatPrice } from "@/lib/format";
 import { showroomCopy } from "@/components/home/showroom-copy";
 import * as heroCutouts from "@/components/home/hero-cutouts";
+import * as cutoutFiles from "@/components/home/cutout-files";
 import { hasKitchenCollection, kitchenProducts } from "@/lib/catalogue/collections";
 import type { Catalogue, Product } from "@/lib/catalogue/types";
 
@@ -74,7 +75,7 @@ const showroom = loadSource("src/components/home/Showroom.tsx", {
   "./LogoLoop": { LogoLoop: () => React.createElement("section", { className: "showroom-brands" }) },
 });
 const shelf = loadSource("src/components/home/FeaturedShelf.tsx", {
-  ...common, "./Showroom": showroom,
+  ...common, "./Showroom": showroom, "./cutout-files": cutoutFiles,
   "@/components/product/AddToCartControl": { AddToCartControl: () => null },
   "./ShelfScrollbar": { ShelfScrollbar: () => null },
   "@/components/layout/ShowroomMotion": { useShowroomMotion: () => ({ reduced: true }) },
@@ -129,7 +130,16 @@ describe.each(["en", "sw"] as const)("homepage contract %s", locale => {
       const slugs = [...html.matchAll(/class="showroom-shelf-product" href="[^"]*\/product\/([^"]+)"/g)].map(m => m[1]);
       expect(slugs.map(slug => catalogue.products.find(p => p.slug === slug)?.sku)).toEqual(test.expect.shelfSkus ?? []);
       if (test.id === "C-05") {
-        expect([...html.matchAll(/<img[^>]*src="([^"]+)"/g)].map(m => m[1])).toEqual(["multix-5l","ozone-15l","softi-500ml","chap-chap-750ml","quack-750ml","tashu-15l"].map(name => "/showroom/" + name + ".webp"));
+        // The approved cut-outs, as sized copies with a srcset (never the full originals), still lazy.
+        const names = ["multix-5l","ozone-15l","softi-500ml","chap-chap-750ml","quack-750ml","tashu-15l"] as const;
+        const tags = [...html.matchAll(/<img[^>]*>/g)].map(m => m[0]);
+        expect(tags.map(tag => /src="([^"]+)"/.exec(tag)![1])).toEqual(names.map(name => cutoutFiles.cutoutFile(name, cutoutFiles.cutoutWidths[name][2])));
+        for (const [index, name] of names.entries()) {
+          expect(tags[index]).toMatch(new RegExp(`srcSet="/showroom/cutouts/${name}-\\d+\\.webp \\d+w`, "i"));
+          expect(tags[index]).toContain(`sizes="${cutoutFiles.shelfSizes(name)}"`);
+          expect(tags[index]).toContain('loading="lazy"');
+          expect(tags[index]).not.toContain(`/showroom/${name}.webp`);
+        }
         expect(html).not.toContain("/products/TEST.webp");
       }
       if (test.expect.sections) expect(sections(await home(resolveContent(null,locale),catalogue,locale))).toEqual(test.expect.sections.filter((name: string) => !["proof", "why"].includes(name)));
@@ -146,8 +156,8 @@ describe.each(["en", "sw"] as const)("hero stands %s (audit H15)", locale => {
     expect(stands).toHaveLength(3);
     for (const [index, image] of ["multix-5l", "ozone-15l", "softi-500ml"].entries()) {
       const tag = /<img[^>]*>/.exec(stands[index])![0];
-      expect(tag).toContain(`src="/showroom/hero/${image}-`);
-      expect(tag).toMatch(new RegExp(`srcSet="/showroom/hero/${image}-\\d+\\.webp \\d+w`, "i"));
+      expect(tag).toContain(`src="/showroom/cutouts/${image}-`);
+      expect(tag).toMatch(new RegExp(`srcSet="/showroom/cutouts/${image}-\\d+\\.webp \\d+w`, "i"));
       expect(tag).toMatch(/sizes="\(max-width: 899px\)/);
       expect(tag).not.toContain(`/showroom/${image}.webp`);
     }

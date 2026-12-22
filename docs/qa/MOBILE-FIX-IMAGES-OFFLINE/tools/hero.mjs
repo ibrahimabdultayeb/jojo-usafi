@@ -85,7 +85,7 @@ try {
         const s = await stands(page);
         const done = await page.evaluate(() => window.__bottlesDone);
         // Only the three hero cut-outs (originals or sized copies), not the brand logos.
-        const files = Object.values(req).filter(r => /\/showroom\/(hero\/)?(multix-5l|ozone-15l|softi-500ml)[-.]/.test(r.url));
+        const files = Object.values(req).filter(r => /\/showroom\/(hero\/|cutouts\/)?(multix-5l|ozone-15l|softi-500ml)[-.]/.test(r.url));
         const bottleBytes = files.reduce((a, f) => a + (f.bytes ?? 0), 0);
         const lastFinish = Math.max(...files.map(f => (f.end - t0) * 1000));
         const allBytes = Object.values(req).reduce((a, f) => a + (f.bytes ?? 0), 0);

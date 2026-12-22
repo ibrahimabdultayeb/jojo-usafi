@@ -7,13 +7,14 @@
 - **Home bottles:** the three hero bottles now finish loading in **0.9–1.2 s** on simulated 4G, instead of **3.9–5.1 s**. Phones download **30–44 KB** for them instead of **790 KB**. Positions, pedestal alignment and the look are unchanged: no bottle moved by even 1 px, and the close-ups look the same.
 - **Track Order with no connection:** the form and the typed order number and phone now stay. The page shows the existing "We could not look that up just now… Try Again" message, in Kiswahili on the Kiswahili site. Back online, Try Again finds the order. Before, the whole page became an unstyled crash screen (8 out of 8 runs).
 - **General error page:** its styles now load with every page, so it looks right even when nothing can be downloaded (4 out of 4 runs; it was unstyled 4 out of 4 before).
+- **Follow-up, Home featured shelf and error/404 tiles:** they now use the same sized files. The shelf downloads **86–164 KB** instead of **905 KB**, and the tiles **60–84 KB** instead of **875 KB**. Nothing moved (0 px), and lazy loading is unchanged ([section 3](#3-featured-shelf-and-error404-tiles-follow-up)).
 
 ## 1. Home bottles load in pieces (plan item 18, audit H15)
 
 **What was wrong.** The hero sent every screen the full original cut-outs, including a 737 px, 726 KB lossless Multix file for a slot about 67 px wide on a phone. Image optimisation is switched off in `next.config.ts` (hosting cost), so Next sent the originals as they are.
 
 **What changed.**
-- `scripts/build-hero-cutouts.mjs` writes transparent WebP copies of the three cut-outs at a few widths into `public/showroom/hero/` (17 files, 3–94 KB each). The originals in `public/showroom/` are untouched; the featured shelf, the error page tiles and the cut-out mapping still use them.
+- `scripts/build-hero-cutouts.mjs` writes transparent WebP copies of the three cut-outs at a few widths into `public/showroom/hero/` (17 files, 3–94 KB each). The originals in `public/showroom/` are untouched; the cut-out mapping still uses them. *(Since [section 3](#3-featured-shelf-and-error404-tiles-follow-up): the script is `scripts/build-showroom-cutouts.mjs`, and the files live in `public/showroom/cutouts/`, shared with the shelf and tiles.)*
 - `src/components/home/hero-cutouts.ts` lists the widths and a `sizes` rule for each bottle. The rule follows the slot each bottle really renders in, which I measured on the production build at 26 screen widths and 3 heights each (78 layouts: [hero-slots.json](measurements/hero-slots.json)). The slots depend only on the screen width.
 - `src/components/home/Showroom.tsx` now draws each bottle with `srcset` and `sizes`, plus a matching preload, so the browser picks the smallest file that is still sharp at the phone's pixel density. The layout CSS is unchanged.
 
@@ -80,6 +81,62 @@ Now that Track Order no longer reaches it, I forced the error page with a failin
 
 Screenshots: [before](before/error-page-offline-en-360x640-r1.png) · after [EN](after/error-page-offline-en-360x640-r1.webp) · [SW](after/error-page-offline-sw-360x640-r1.webp)
 
+## 3. Featured shelf and error/404 tiles (follow-up)
+
+**What was wrong.** The Home featured shelf (six cards) and the five tiles on the error and 404 pages still showed the full originals. Image optimisation is off, so Next sent them as they are: **905 KB** for the shelf and **875 KB** for the tiles, mostly the 709 KB Multix file, for packs drawn only 17–138 px wide.
+
+**What changed.**
+- **One shared set of sized files** for all six product cut-outs (Multix, Ozone, Softi, Chap Chap, Quack, Tashu), listed in `src/components/home/cutout-files.ts`. Thirty-two transparent WebP files (3–94 KB each) in `public/showroom/cutouts/` are made by `scripts/build-showroom-cutouts.mjs`: the same method as before, renamed because it now covers every place. The hero's files moved into this folder too, so the hero and the shelf on Home reuse each other's downloads. The hero's sizes and look are unchanged, except that Softi's largest file is now its full 293 px original width (it was 280).
+- **`FeaturedShelf.tsx`:** a plain `<img>` with exactly the attributes Next's image component produced before (`loading="lazy"`, `decoding="async"`, the same fill styling), plus `srcset` and `sizes`.
+- **`RecoverySurface.tsx`** (error page, 404 page and the root error page): the same attributes as before (`width="100" height="150" loading="lazy"`), plus `srcset` and `sizes`. The small short-phone size is offered only on the 404 page, because only the 404 page's CSS shrinks the tiles there.
+- **The `sizes` rules** follow the size each pack is really drawn at. Packs are drawn "contain", so the height of their box decides. I measured this on the production build at 27 screen widths and 2–3 heights (63 layouts: [cutout-slots.json](measurements/cutout-slots.json)). Each set of files reaches 3× the largest drawn size, or the original's full width where that is smaller, so every place stays sharp at 3×.
+- **Not changed:** the originals, `next.config.ts`, the page layouts, CSS, and the Supabase product photos.
+
+**Other places checked.** These three places (hero, shelf, tiles) are the only storefront users of the six product cut-outs. The brand logos, the Jojo logo and the Shop by Need scenes are not product cut-outs (the scenes already have 720 px phone versions). The Surfex video poster (960×540, not transparent) can't take a `srcset`, and it isn't oversized: the video is drawn 342–580 px wide, which needs 1,026–1,160 px at phone and tablet density. Only a 1× laptop could use a smaller poster.
+
+### Downloads, before → after
+
+Each size was loaded with an empty cache, then the shelf was scrolled through so all six lazy images loaded ([before](measurements/cutouts-before.json), [after](measurements/cutouts-after.json), [comparison](measurements/cutouts-compare.json)).
+
+| Screen | Featured shelf | All cut-outs on Home (hero + shelf) | Error / 404 tiles |
+|---|---|---|---|
+| 390×844 @3× | 905 → **86 KB** | 949 → **96 KB** | 875 → **84 KB** |
+| 768×1024 @2× | 905 → **105 KB** | 974 → **105 KB** | 875 → **60 KB** |
+| 1440×900 @2× | 905 → **164 KB** | 1,014 → **164 KB** | 875 → **60 KB** |
+
+On a 390 px phone at 3× the shelf uses Multix 240, Ozone 144, Softi 160, Chap Chap 112, Quack 132 and Tashu 144 px files. At 768 and 1440 the shelf reuses the files the hero already downloaded, so the Home total equals the shelf alone.
+
+### Look unchanged
+
+- **Positions:** all six shelf images and all five tiles are in exactly the same place at all three sizes (0 px difference).
+- **Lazy loading:** kept on all 11 images.
+- **Pixels:** the shelf and tile screenshots differ by an average of under 1 out of 255, with at most 0.7% of pixels noticeably different (resampling only).
+- **Console:** no errors.
+- **Close-ups**, before on the left and after on the right:
+  - shelf start: [390 @3×](after/closeup-shelf-start-390x844@3x.webp) · [768 @2×](after/closeup-shelf-start-768x1024@2x.webp) · [1440 @2×](after/closeup-shelf-start-1440x900@2x.webp)
+  - shelf end: [390](after/closeup-shelf-end-390x844@3x.webp) · [768](after/closeup-shelf-end-768x1024@2x.webp) · [1440](after/closeup-shelf-end-1440x900@2x.webp)
+  - 404 tiles: [390](after/closeup-tiles-390x844@3x.webp) · [768](after/closeup-tiles-768x1024@2x.webp) · [1440](after/closeup-tiles-1440x900@2x.webp)
+
+### Checks for the follow-up
+
+| Check | Result |
+|---|---|
+| Typecheck | Pass |
+| ESLint | 0 errors; 13 warnings, none in files changed here |
+| Unit tests | 1,780 of 1,780 pass (161 files) |
+| Production build | Pass, 225 pages |
+
+New and updated tests:
+- `src/components/home/cutout-files.test.ts` (new):
+  - every listed file exists at its width, with the original's shape and transparency;
+  - the stated shapes match the real originals;
+  - each place is sharp at 3×;
+  - the shelf and tile `sizes` never ask for less than the measured drawn size at any of the 63 layouts, and never far more;
+  - the error page never gets the 404-only short-phone size;
+  - the rendered error and 404 tiles use the sized files, stay lazy and keep `width`/`height`.
+- `src/views/home-sections.test.ts`: the shelf renders the sized files with `srcset`, `sizes` and lazy loading.
+- `src/components/home/hero-cutouts.test.ts`: updated for the new folder.
+
 ## Checks
 
 | Check | Result |
@@ -97,8 +154,8 @@ New regression tests:
 
 ## Notes and limits
 
-- **Same large file elsewhere:** the featured shelf further down Home (loaded when scrolled to) and the small tiles on the error and 404 pages still use the 726 KB Multix original. They are outside this task's hero scope; the same treatment would suit them.
+- **Same large file elsewhere:** the featured shelf further down Home and the small tiles on the error and 404 pages still used the 726 KB Multix original. Fixed in the follow-up, [section 3](#3-featured-shelf-and-error404-tiles-follow-up).
 - **Pure no-JavaScript visits** could not be tested: the Track page's content is streamed and needs JavaScript to appear (true before this change too). The server-rendered form still carries the server action, so an early tap before the main code loads posts as before.
 - **Simulated only:** Chromium with simulated 4G and processor slowdown, not a real phone or network. No real iPhone Safari.
-- **Reproducing:** the scripts are in [`tools/`](tools/). `hero.mjs run|shots|early|slots`, `offline.mjs track|errorpage`, `compare.mjs`, `closeup.mjs`. Run `. ./scripts/dev/Use-LocalSupabase.ps1` and serve a production build on port 3403 first. The full-frame comparison screenshots behind `hero-compare.json` were kept out of the repository to save space (17 MB); `hero.mjs shots before|after` regenerates them.
+- **Reproducing:** the scripts are in [`tools/`](tools/). `hero.mjs run|shots|early|slots`, `offline.mjs track|errorpage`, `compare.mjs`, `closeup.mjs`, and for section 3 `cutouts.mjs slots|run`, `cutouts-compare.mjs`, `poster-slot.mjs`. Run `. ./scripts/dev/Use-LocalSupabase.ps1` and serve a production build on port 3403 first. The full-frame comparison screenshots behind `hero-compare.json` were kept out of the repository to save space (17 MB); `hero.mjs shots before|after` regenerates them.
 - **Housekeeping:** at first my scripts saved some screenshots under a mis-encoded path, a folder named `C:\Users\ADMIN\Granular%20Worktrees\...` beside the real one. I moved all of mine back here and removed only my empty branch of that folder. It still holds one file from another worker (`granular-jojo-design-critic-a108f3\docs\qa\ADM-PRODUCT-EDIT\before-owner-1440.jpg`), which I left untouched.

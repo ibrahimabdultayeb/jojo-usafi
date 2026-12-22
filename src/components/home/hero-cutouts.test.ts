@@ -93,9 +93,9 @@ describe("hero cut-out sizes", () => {
 describe("hero markup", () => {
   it("builds a srcset of every width, with a mid-size fallback src", () => {
     const multix = heroCutoutImage("multix-5l");
-    expect(multix.src).toBe("/showroom/hero/multix-5l-240.webp");
+    expect(multix.src).toBe("/showroom/cutouts/multix-5l-240.webp");
     expect(multix.srcSet.split(", ")).toHaveLength(heroCutouts["multix-5l"].widths.length);
-    expect(multix.srcSet).toContain("/showroom/hero/multix-5l-737.webp 737w");
+    expect(multix.srcSet).toContain("/showroom/cutouts/multix-5l-737.webp 737w");
     expect(multix.sizes).toBe(heroCutouts["multix-5l"].sizes);
   });
 
