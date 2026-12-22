@@ -150,7 +150,7 @@
       </div></section>`;
   }
   function standStrip() {
-    return `<section class="stand-strip" aria-label="${t("onStand")}"><span class="sk">${t("onStand")}</span>${D.stand.map(sku => { const { f, s } = bySku.get(sku); return `<div class="mini"><span class="nm">${esc(f.brandName)} · ${s.size}</span><div class="row">${P(s.price)}<button class="ibtn ibtn-p" data-act="add" data-sku="${sku}" aria-label="${esc(t("addAria", { name: `${full(f)} ${s.size}` }))}">${I("plus")}</button></div></div>`; }).join("")}</section>`;
+    return `<section class="stand-strip" aria-label="${t("onStand")}"><span class="sk">${t("onStand")}</span>${D.stand.map(sku => { const { f, s } = bySku.get(sku); return `<div class="mini"><span class="nm">${esc(f.brandName)} · ${s.size}</span><div class="row">${P(s.price)}<button class="btn btn-p" data-act="add" data-sku="${sku}" aria-label="${esc(t("addAria", { name: `${full(f)} ${s.size}` }))}">${I("plus", "ic-s")}${t("add")}</button></div></div>`; }).join("")}</section>`;
   }
   const curated = () => D.curated.map(sku => bySku.get(sku)?.f).filter(Boolean);
   const shelfSec = () => `<section class="sec" aria-labelledby="shelf-t"><div class="wrap sec-h"><h2 class="h-sec" id="shelf-t">${t("featuredTitle")}</h2><a class="tlink" href="#/shop">${t("viewAll")}${I("arrowRight", "ic-s")}</a></div>${rail(curated(), { label: t("featuredTitle"), bar: true })}</section>`;
@@ -205,12 +205,14 @@
       if (grouped && !f.bestSeller && i > 0 && shown[i - 1].bestSeller) cards += `<p class="gsplit">${t("moreProducts")}</p>`;
       cards += card(f, { badge: !grouped });
     });
-    const side = `<aside class="side"><h3>${t("category")}</h3>${[null, ...CAT_ORDER].map(c => `<button data-act="cat" data-c="${c || ""}" aria-pressed="${(sh.cat || null) === c}">${c ? catName(c) : t("allProducts")}<span>${FAMS.filter(f => inCat(f, c)).length}</span></button>`).join("")}
-      <h3>${t("sortLabel")}</h3>${Object.entries(t("sorts")).map(([k, v]) => `<button data-act="sort" data-s="${k}" aria-pressed="${sh.sort === k}">${v}</button>`).join("")}</aside>`;
+    // Wide tablets: categories live in the header bar, so the sidebar only refines (sort, brand).
+    const brandsHere = D.brands.filter(b => FAMS.some(f => f.brand === b.slug && inCat(f, sh.cat)));
+    const side = `<aside class="side"><h3>${t("sortLabel")}</h3>${Object.entries(t("sorts")).map(([k, v]) => `<button data-act="sort" data-s="${k}" aria-pressed="${sh.sort === k}">${v}</button>`).join("")}
+      <h3>${t("brand")}</h3>${brandsHere.map(b => `<button data-act="sbrand" data-b="${b.slug}" aria-pressed="${sh.brands.includes(b.slug)}">${esc(b.name)}<span>${FAMS.filter(f => f.brand === b.slug && inCat(f, sh.cat)).length}</span></button>`).join("")}</aside>`;
     return `${header()}<main class="page enter" id="main">
-      <div class="ptitle"><h1 class="h-page">${title}</h1><span class="muted">${t(list.length === 1 ? "countOne" : "countMany", { count: list.length })}</span></div>
+      <div class="ptitle"><h1 class="h-page">${title}</h1><span class="muted">${t(list.length === 1 ? "countOne" : "countMany", { count: list.length })}</span>${sh.q ? `<button class="tlink wide-only" data-act="clearq">${t("clearSearch")}${I("close", "ic-s")}</button>` : ""}</div>
       ${sh.cat && !sh.q ? `<p class="blurb">${t("blurbs")[sh.cat] || ""}</p>` : ""}
-      <div class="stb">${sh.q ? `<button class="qchip" data-act="clearq">${esc(sh.q)}${I("close", "ic-s")}<span class="vh">${t("clearSearch")}</span></button>` : ""}
+      <div class="stb wide-hide">${sh.q ? `<button class="qchip" data-act="clearq">${esc(sh.q)}${I("close", "ic-s")}<span class="vh">${t("clearSearch")}</span></button>` : ""}
         <div class="cats" data-drag role="group" aria-label="${t("category")}">${[null, ...CAT_ORDER].map(c => `<button class="pill" data-act="cat" data-c="${c || ""}" aria-pressed="${(sh.cat || null) === c}"><span>${c ? catName(c) : t("allProducts")}</span></button>`).join("")}</div>
         <button class="fbtn" data-act="open" data-ov="filter" aria-label="${t("filters")}">${I("sliders", "ic-s")}${t("filter")}${nFilters ? `<span class="badge">${nFilters}</span>` : ""}</button></div>
       <div class="shop-layout">${side}<div class="wrap"><div class="grid">${cards}</div>
@@ -311,7 +313,7 @@
       <div class="sum" style="margin-top:12px"><div><span>${t("subtotal")}</span>${P(cartTotal())}</div><div><span>${t("deliveryRow")}</span>${fee == null ? `<span class="muted t14">${t("calculated")}</span>` : P(fee)}</div><div class="tot"><span>${t("total")}</span>${P(cartTotal() + (fee || 0))}</div></div>
       <button class="btn btn-p btn-block" data-act="conext" style="margin-top:16px">${action}</button></aside>`;
     return `${header({ slim: true })}${prog}<main class="page enter" id="main"><div class="co-layout"><div>${done.join("")}${body}</div>${aside}</div></main>
-      <div class="abar"><div class="tx"><span>${fee == null ? t("subtotal") + " · " + t("plusDelivery") : t("total")}</span>${P(cartTotal() + (fee || 0))}</div><button class="btn btn-p" data-act="conext">${step === 3 ? t("placeOrder", { total: "" }).replace(/[—\s]+$/, "") : action}</button></div>`;
+      <div class="abar"><div class="tx"><span>${fee == null ? t("subtotal") : t("total")}</span>${P(cartTotal() + (fee || 0))}${fee == null ? `<span class="plus">${t("plusDelivery")}</span>` : ""}</div><button class="btn btn-p" data-act="conext">${step === 3 ? t("placeOrder", { total: "" }).replace(/[—\s]+$/, "") : action}</button></div>`;
   }
 
   /* ---------- Order received, track, contact ---------- */
@@ -544,7 +546,7 @@
     switch (act) {
       case "open": openOv(d.ov, el); break;
       case "size": { const f = byId.get(d.f); S.sel[f.id] = d.sku; if (S.route.name === "p" && S.route.id === f.id && !el.closest(".pc")) { S.pdpQty = 1; refreshPdp(); } else updateCards(f.id); break; }
-      case "add": { addToCart(d.sku); const { f } = bySku.get(d.sku); updateCards(f.id); if (S.ov === "search") refreshOv(); if (el.closest(".stand-strip")) { el.innerHTML = I("check"); setTimeout(() => { el.innerHTML = I("plus"); }, 1200); } break; }
+      case "add": { addToCart(d.sku); const { f } = bySku.get(d.sku); updateCards(f.id); if (S.ov === "search") refreshOv(); if (el.closest(".stand-strip")) { el.innerHTML = I("check", "ic-s") + qtyOf(d.sku); setTimeout(() => { el.innerHTML = I("plus", "ic-s") + t("add"); }, 1400); } break; }
       case "addq": { addToCart(d.sku, S.pdpQty || 1); S.pdpQty = 1; refreshPdp(); break; }
       case "pq": { const s = bySku.get(selSku(byId.get(S.route.id))).s; S.pdpQty = Math.max(1, Math.min(s.available, (S.pdpQty || 1) + +d.d)); refreshPdp(); break; }
       case "qty": { const l = S.cart.find(x => x.sku === d.sku); if (!l) break; l.qty += +d.d; if (l.qty <= 0) S.cart = S.cart.filter(x => x !== l); persist(); updateBadges(); if (S.ov) refreshOv(); if (["cart", "checkout"].includes(S.route.name) || (S.route.name !== "p" && !S.ov)) render(true); else document.querySelectorAll(`[data-card="${bySku.get(d.sku).f.id}"]`).length && updateCards(bySku.get(d.sku).f.id); break; }
@@ -552,6 +554,7 @@
       case "pick": { closeOv(true); lock(false); setLang(d.l); break; }
       case "cat": go(`#/shop${d.c ? `?cat=${d.c}` : ""}`); break;
       case "sort": S.shop.sort = d.s; render(true); break;
+      case "sbrand": { const b = S.shop.brands; S.shop.brands = b.includes(d.b) ? b.filter(x => x !== d.b) : [...b, d.b]; S.shop.limit = 24; render(true); break; }
       case "more": S.shop.limit += 24; render(true); break;
       case "clearq": go("#/shop"); break;
       case "dcat": S.draft.cat = d.c || null; S.draft.brands = []; refreshOv(); break;
@@ -655,10 +658,10 @@
     if (S.ov) { const o = S.ov; closeOv(true); render(true); openOv(o); } else render(true);
   });
   function showScreen(k) {
-    const need = ["drawer", "cart", "checkout1", "checkout2", "checkout3", "order"];
+    const need = ["drawer", "cart", "checkout1", "checkout2", "checkout3"];
     if (need.includes(k) && !S.cart.length) seedCart();
+    if (k === "order" && !S.order) { S.order = { name: SAMPLE.name, phone: SAMPLE.phone, lines: [{ sku: "EP01-A02", qty: 1 }, { sku: "EP05-A03", qty: 2 }, { sku: "EP09-A07", qty: 3 }], zone: zones[0], pay: "cash", directions: SAMPLE.directions }; S.cart = []; persist(); }
     if (k === "checkout2" || k === "checkout3") { Object.assign(S.co, { name: S.co.name || SAMPLE.name, phone: S.co.phone || SAMPLE.phone, directions: S.co.directions || SAMPLE.directions, zone: S.co.zone || (k === "checkout3" ? zones[0]?.slug : S.co.zone), err: {} }); }
-    if (k === "order" && !S.order) S.order = null;
     const map = { home: "#/home", search: "#/home", menu: "#/home", shop: "#/shop", filter: "#/shop", product: "#/p/ep01-a?s=EP01-A02", drawer: "#/p/ep01-a?s=EP01-A02", cart: "#/cart", checkout1: "#/checkout/1", checkout2: "#/checkout/2", checkout3: "#/checkout/3", order: "#/order", track: "#/track", contact: "#/contact" };
     if (S.ov) { closeOv(true); lock(false); }
     go(map[k] || "#/home");
