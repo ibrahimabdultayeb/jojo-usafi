@@ -29,8 +29,8 @@ export function useShopPosition(list: string, loading: boolean) {
     const remember = () => {
       if (history.state?.shopEntry?.id === id) offsets.current.set(id, scrollY);
     };
-    // Restoring too early lets the outgoing "back to top" button wrap
-    // the brand row and change the scroll offset again as it disappears.
+    // Stop native smooth history scrolling immediately. Check once after
+    // the brand row and back-to-top control have reached their final sizes.
     let timer = 0;
     const interrupt = () => clearTimeout(timer);
     const frame = requestAnimationFrame(() => {
@@ -38,7 +38,11 @@ export function useShopPosition(list: string, loading: boolean) {
       previous.current = list;
       history.replaceState({ ...history.state, shopEntry: { list, id } }, "");
       if (saved !== undefined) {
-        timer = window.setTimeout(() => window.scrollTo({ top: saved, behavior: "instant" }), 80);
+        const restore = () => window.scrollTo({ top: saved, behavior: "instant" });
+        restore();
+        timer = window.setTimeout(() => {
+          if (scrollY !== saved && history.state?.shopEntry?.id === id) restore();
+        }, 100);
         window.addEventListener("pointerdown", interrupt, { once: true });
         window.addEventListener("wheel", interrupt, { once: true, passive: true });
         window.addEventListener("keydown", interrupt, { once: true });
