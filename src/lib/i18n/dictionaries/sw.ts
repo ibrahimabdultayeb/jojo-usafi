@@ -2304,6 +2304,8 @@ export const sw: Dictionary = {
   },
 
   shop: {
+    offline: "Hakuna intaneti.",
+    retry: "Jaribu Tena",
     filters: "Chuja Na Panga",
     closeFilters: "Funga Vichujio",
     brand: "Chapa",
