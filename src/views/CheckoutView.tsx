@@ -288,7 +288,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     // Delivery starts with the area, so an unchosen area is the first thing to fix there.
     if (n === 2 && !zoneSlug) {
       setAreaMissing(true);
-      document.getElementById("zoneSlug")?.focus();
+      offerArea(true);
       return;
     }
     for (const id of n === 1 ? ["fullName", "phone", "email"] : ["address"]) {
@@ -302,28 +302,22 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     if (n === 1 && !zoneSlug) setTimeout(() => offerArea(false), 80);
   }
 
-  /**
-   * Phones: the bottom bar always offers the next action for the step that is open
-   * (MOB-UX-R3 issue 2). Once Details and Delivery are both complete, or Payment is
-   * open, it places the order as before.
-   */
-  const barStep: 1 | 2 | 3 = step === 3 || (done[0] && done[1] && zoneSlug) ? 3 : step;
-  const barLabel = placingOrder ? t.checkout.placing
-    : barStep === 1 ? t.checkout.barToDelivery
-    : !zoneSlug ? (barStep === 2 ? t.checkout.zoneChoose : t.checkout.chooseAreaBar)
-    : barStep === 2 ? t.checkout.barToPayment : t.checkout.placeOrder;
-  const barDisabled = placingOrder || (barStep === 3 && !!zoneSlug && !canOrder);
+  // Completed steps can be reopened. Both mobile controls follow the open step.
+  const actionLabel = placingOrder ? t.checkout.placing
+    : step === 1 ? t.checkout.barToDelivery
+    : !zoneSlug ? (step === 2 ? t.checkout.zoneChoose : t.checkout.chooseAreaBar)
+    : step === 2 ? t.checkout.barToPayment : t.checkout.placeOrder;
+  const actionDisabled = placingOrder || (step === 3 && !!zoneSlug && !canOrder);
 
-  function pressBar() {
-    if (placingOrder) return;
-    if (barStep === 1) { advance(1); return; }
+  function runStepAction() {
+    if (actionDisabled || inFlight.current) return;
+    if (step !== 3) { advance(step); return; }
     if (!zoneSlug) {
       setAreaMissing(true);
-      if (step !== 2) { goStep(2); setTimeout(() => offerArea(false), 80); }
-      else offerArea(true);
+      goStep(2);
+      setTimeout(() => offerArea(false), 80);
       return;
     }
-    if (barStep === 2) { advance(2); return; }
     placeFromBar();
   }
 
@@ -372,12 +366,13 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   }
 
   function continueButton(n: 1 | 2) {
+    if (step !== n) return null;
     return (
       <div className="lg:hidden">
         {n === 2 && areaMissing && !zoneSlug && <p role="alert" className="mb-2 text-base font-bold text-red-700">{t.checkout.zoneChoose}</p>}
-        <button type="button" onClick={() => advance(n)}
+        <button type="button" onClick={runStepAction} disabled={actionDisabled}
           className="flex min-h-12 w-full items-center justify-center rounded-full border-2 border-slate-900 bg-white px-6 font-display text-base font-bold text-slate-900">
-          {t.checkout.stepContinue}
+          {actionLabel}
         </button>
       </div>
     );
@@ -444,6 +439,11 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
           id="checkout-form"
           onSubmit={(event) => {
             event.preventDefault();
+            // Enter can trigger the desktop submit button even while it is hidden.
+            if (step !== 3 && window.matchMedia("(max-width: 1023.98px)").matches) {
+              runStepAction();
+              return;
+            }
             if (!canOrder || inFlight.current) return;
             void submit(new FormData(event.currentTarget));
           }}
@@ -797,10 +797,10 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
           // Delivery not known yet: show the shop's subtotal, clearly marked as before delivery.
           // While the shop's quote loads, the cart's own subtotal (as on the Cart page) stands in.
           : { totalLabel: t.checkout.subtotal, total: formatPrice(quote ? quote.subtotal_tzs : subtotal), note: t.checkout.plusDelivery })}
-        label={barLabel}
-        disabled={barDisabled}
+        label={actionLabel}
+        disabled={actionDisabled}
         busy={placingOrder}
-        onPress={pressBar}
+        onPress={runStepAction}
       />
     </div>
   );

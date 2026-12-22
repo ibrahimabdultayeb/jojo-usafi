@@ -46,6 +46,10 @@ async function localCheckout(t, locale) {
   await page.locator(".product-tile button").first().tap();
   await page.locator(".cart-count-feedback").filter({ hasText: "1" }).first().waitFor({ state: "attached" });
   await page.goto(path + "/checkout");
+  // Wait for the streamed form to replace the loading state before targeting a field.
+  await page.waitForFunction(() =>
+    document.querySelectorAll("#fullName").length === 1 &&
+    document.querySelector("[data-checkout-bar] button")?.offsetHeight > 0);
   await page.locator("#fullName").fill("Local Regression");
   await page.locator("#phone").fill("0712000000");
   await page.locator(action).tap();
@@ -78,3 +82,28 @@ test("T4 – the checkout action owns its area above every footer row", async t 
   await page.goto("/cart");
   await checkFooter(page, bar, true);
 });
+
+for (const locale of ["en", "sw"]) {
+  test("T5 – editing Details and Delivery keeps both actions in step (" + locale + ")", async t => {
+    const page = await localCheckout(t, locale);
+    const fixed = page.locator(action);
+    const next = locale === "en"
+      ? ["Continue To Delivery", "Continue To Payment"]
+      : ["Endelea Kwa Usafirishaji", "Endelea Kwa Malipo"];
+    for (const edit of [2, 1]) {
+      await page.locator("#step-" + edit + " button[aria-label]:visible").first().tap();
+      const field = page.locator(edit === 1 ? "#fullName" : "#address");
+      await field.fill(edit === 1 ? "Local Updated" : "Local street updated");
+      await field.blur();
+      for (let step = edit; step <= 2; step++) {
+        const inline = page.locator("#step-" + step + " button:visible").last();
+        assert.equal((await inline.innerText()).trim(), next[step - 1]);
+        assert.equal((await fixed.innerText()).trim(), next[step - 1]);
+        await (edit === 2 || step === 1 ? fixed : inline).tap();
+        await page.waitForTimeout(450);
+        assert.equal(await page.evaluate(() => window.orderSubmits), 0);
+      }
+      assert.equal((await fixed.innerText()).trim(), payment[locale]);
+    }
+  });
+}
