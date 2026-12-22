@@ -215,6 +215,8 @@ The table uses the longest browser Event Timing duration per action, from input 
 
 **Scope and repeatability.** I fast-forwarded the assigned branch to the local setup branch at `a57e32ce4468d2f6532a021b676c068cb0b2850f`. I ran `. ./scripts/dev/Use-LocalSupabase.ps1`, checked the generated search index with `node scripts/build-search-words.mjs --check`, then ran `node node_modules/next/dist/bin/next build` and `node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3402`. All 225 pages built. The build warned about an unused variable in PdpAddBar and a ref cleanup in PhotoZoom. I used the local catalogue only and blocked nonlocal requests in the test browser. The server on port 3402 was stopped after testing. No app edits, shared-data scripts, accounts, orders, live visits, pushes or deployments.
 
+**Version note.** Setup advanced to `79acfd3d` during the audit. I compared the source changes. They affect the first-visit language chooser and its wording. The chooser screenshot below shows the version I tested at `a57e32ce`. I did not run the new chooser. H3 covers the separate header switch after a shopper has already chosen a language.
+
 **What the tests cover**
 
 - Playwright with touch-enabled Chromium 153.0.8010.12, mobile viewport and 2× pixel density. Two fresh normal-motion sessions per size and language, then one reduced-motion pass per combination. Each finding was repeated at least twice. The two normal passes agreed on page height, first price and pinned distance. I measured the Add button again with the section fully revealed. No page-wide horizontal overflow in the measured sections.
