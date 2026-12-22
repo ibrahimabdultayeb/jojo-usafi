@@ -1,11 +1,10 @@
 "use client";
 
-import { containModal, focusContent } from "@/lib/a11y/modal-focus";
 import Image from "next/image";
 import { createPortal } from "react-dom";
+import { containModal, focusContent } from "@/lib/a11y/modal-focus";
 import { Icon } from "@/components/ui/Icon";
 import { InlineLoader } from "@/components/ui/Loader";
-import styles from "./LanguageGate.module.css";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { switchLocale } from "@/components/layout/LanguageSwitcher";
@@ -18,6 +17,7 @@ import {
   locales,
   type Locale,
 } from "@/lib/i18n";
+import styles from "./LanguageGate.module.css";
 
 /**
  * First-visit language chooser, and the remembered preference.
@@ -42,7 +42,6 @@ export function LanguageGate() {
   const [open, setOpen] = useState(false);
   const [changing, setChanging] = useState<Locale | null>(null);
   const dialog = useRef<HTMLDivElement>(null);
-  const firstButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let stored: string | null = null;
@@ -83,11 +82,16 @@ export function LanguageGate() {
     const layer = card?.parentElement;
     if (!open || !card || !layer) return;
 
-    // Keep the page's stable scrollbar gutter. A fixed inset alone would
-    // centre the card inside that narrower area, even with scrolling locked.
+    // Replace the classic scrollbar gutter with equal page padding. The
+    // backdrop can now cover the full screen without moving the storefront.
     const root = document.documentElement;
-    const previous = root.style.overflow;
+    const { overflow, paddingRight, scrollbarGutter } = root.style;
+    const width = root.getBoundingClientRect().width;
     root.style.overflow = "hidden";
+    root.style.scrollbarGutter = "auto";
+    const gutter = root.getBoundingClientRect().width - width;
+    if (gutter > 0) root.style.paddingRight = `${gutter}px`;
+
     const viewport = window.visualViewport;
     function fitViewport() {
       if (!viewport || !layer) return;
@@ -100,13 +104,14 @@ export function LanguageGate() {
     viewport?.addEventListener("resize", fitViewport);
     viewport?.addEventListener("scroll", fitViewport);
 
-    const restoreFocus = containModal(card, card.scrollHeight > card.clientHeight ? card : firstButton.current);
+    // Start at the bilingual prompt, with neither language preselected.
+    const restoreFocus = containModal(card, card);
     const enter = animateChooser(layer, card, false);
     return () => {
       enter.cancel();
       viewport?.removeEventListener("resize", fitViewport);
       viewport?.removeEventListener("scroll", fitViewport);
-      root.style.overflow = previous;
+      Object.assign(root.style, { overflow, paddingRight, scrollbarGutter });
       restoreFocus();
     };
   }, [open]);
@@ -172,12 +177,11 @@ export function LanguageGate() {
         <p lang={other} className={styles.subtitle}>{secondary.chooserTitle}</p>
 
         <div className={styles.choices}>
-          {locales.map((option, i) => {
+          {locales.map((option) => {
             const pending = changing === option && option !== locale;
             return (
               <button
                 key={option}
-                ref={i === 0 ? firstButton : undefined}
                 type="button"
                 lang={option}
                 onClick={() => choose(option)}
