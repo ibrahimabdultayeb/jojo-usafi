@@ -33,6 +33,7 @@ interface Props {
   busy?: boolean;
   placeholder?: string;
   className?: string;
+  "aria-invalid"?: boolean;
   "aria-describedby"?: string;
 }
 const textOf = (option: GlideSelectOption) => option.textValue ?? (typeof option.label === "string" ? option.label : option.value);
@@ -47,7 +48,7 @@ const popOut = Math.round(pop * 2 / 3);
 
 export default function GlideSelect({
   animateOptions, options, value, onChange, ariaLabel, id, name, required, disabled, busy,
-  placeholder = "Select…", className = "", "aria-describedby": describedBy,
+  placeholder = "Select…", className = "", "aria-describedby": describedBy, "aria-invalid": fieldInvalid,
   size = "md", radius = 12, menuWidth = 176, placement = "bottom", align = "left",
   rememberPosition = true, showTags = true,
 }: Props) {
@@ -250,7 +251,7 @@ export default function GlideSelect({
   return <span ref={root} className={`glide-select ${className}`} style={dimensions} data-size={size} data-disabled={blocked || undefined}>
     <button ref={trigger} id={triggerId} type="button" role="combobox" aria-haspopup="listbox" aria-expanded={phase === "open"}
       aria-controls={phase !== "closed" ? listId : undefined} aria-activedescendant={phase === "open" && active >= 0 ? `${listId}-${active}` : undefined}
-      aria-label={ariaLabel} aria-describedby={describedBy} aria-required={required || undefined} aria-invalid={invalid || undefined} aria-busy={busy || undefined}
+      aria-label={ariaLabel} aria-describedby={describedBy} aria-required={required || undefined} aria-invalid={fieldInvalid || invalid || undefined} aria-busy={busy || undefined}
       disabled={blocked} className="glide-select__trigger" onClick={() => phase === "open" ? close() : open()} onKeyDown={onKeyDown}>
       <span className="glide-select__width">
         <WidthReserver variants={options.map(textOf)}/>

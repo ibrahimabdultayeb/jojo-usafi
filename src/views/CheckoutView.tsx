@@ -22,6 +22,7 @@ import { useLocale } from "@/lib/i18n/client";
 import { placeOrderAction, quoteAction } from "@/lib/commerce/actions";
 import { attemptOutcome, saveAttempt, loadAttempt, probeStorage, prepareAttempt, readIntent, dispatchAttempt, clearAttempt, type CheckoutAttempt } from "@/lib/commerce/attempt-client";
 import { checkoutAttemptFeedback } from "@/lib/commerce/attempt-presentation";
+import { checkoutFields, contactFields, deliveryFields, validateFields, type CheckoutField, type FieldErrors } from "@/lib/commerce/checkout-fields";
 import { emptyCheckoutState } from "@/lib/commerce/state";
 import type { CartLine, CheckoutZone, Quote } from "@/lib/commerce/checkout";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
@@ -65,7 +66,8 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [done, setDone] = useState<[boolean, boolean, boolean]>([false, false, false]);
-  const [areaMissing, setAreaMissing] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [focusField, setFocusField] = useState<CheckoutField | null>(null);
   const [remember, setRemember] = useState(false);
   const [prefilled, setPrefilled] = useState(false);
   const [quoteAttempt, setQuoteAttempt] = useState(0);
@@ -118,6 +120,14 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     recoveryTitleRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
   }, [attempt]);
 
+  useEffect(() => {
+    if (!focusField || placingOrder) return;
+    const input = document.getElementById(focusField);
+    input?.focus({ preventScroll: true });
+    input?.scrollIntoView({ block: "center", behavior: "instant" });
+    setFocusField(null);
+  }, [focusField, placingOrder]);
+
   async function submit(data: FormData | null, mode: "draft" | "recover" = "draft") {
     if (inFlight.current || !storageReady) return;
     inFlight.current = true;
@@ -139,6 +149,10 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       const next = attemptOutcome(saved, response);
       if (!response.placed) saveAttempt(window.sessionStorage, next);
       setAttempt(next);
+      if (response.code === "VALIDATION_ERROR" && response.fieldErrors && showErrors(response.fieldErrors)) {
+        setState(emptyCheckoutState);
+        return;
+      }
       setState(response);
     } catch { setStorageReady(false); setStorageError(true); }
     finally { inFlight.current = false; setPlacingOrder(false); }
@@ -167,6 +181,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   const quoting = needsQuote && !currentQuote;
 
   function changeDetail(field: keyof typeof details, value: string) {
+    clearIfCorrected(field, field === "instructions" ? withDeliveryTime(value, time) : value);
     setDetails((previous) => ({ ...previous, [field]: value }));
   }
 
@@ -240,12 +255,13 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   }
 
   const field =
-    "h-14 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 text-base font-semibold placeholder:text-slate-600 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100 user-invalid:border-red-500 user-invalid:bg-red-50";
+    "h-14 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 text-base font-semibold placeholder:text-slate-600 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100 aria-invalid:border-red-600! aria-invalid:ring-1 aria-invalid:ring-red-600";
   const label = "mb-1.5 block text-sm font-bold text-slate-900";
 
   const feedback = checkoutAttemptFeedback(state.code, t.checkout);
   const notesTooLong = details.instructions.length > notesWithTimeLimit;
-  const canOrder = storageReady && (!attempt || attempt.status === "correctable") && hydrated && count > 0 && Boolean(zoneSlug && quote?.ok && quote.zone?.slug === zoneSlug);
+  const editable = storageReady && (!attempt || attempt.status === "correctable") && hydrated && count > 0;
+  const canOrder = editable && Boolean(zoneSlug && quote?.ok && quote.zone?.slug === zoneSlug);
 
   const stepTitle = [t.checkout.yourDetails, t.checkout.delivery, t.checkout.stepPayment];
   const zoneName = zones.find((zone) => zone.slug === zoneSlug)?.name ?? "";
@@ -282,20 +298,49 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     });
   }
 
+  function clearIfCorrected(field: CheckoutField, value: string) {
+    if (!errors[field]) return;
+    const issue = validateFields({ ...details, zoneSlug, [field]: value }, [field])[field];
+    setErrors(previous => ({ ...previous, [field]: issue }));
+  }
+
+  function showErrors(next: FieldErrors) {
+    const first = checkoutFields.find(field => next[field]);
+    if (!first) return false;
+    setErrors(previous => ({ ...previous, ...next }));
+    const target = contactFields.some(field => field === first) ? 1 : 2;
+    setStep(target);
+    setDone(previous => previous.map((done, index) => index < target - 1 && done) as typeof previous);
+    setFocusField(first);
+    return true;
+  }
+
+  function validate(fields: readonly CheckoutField[] = checkoutFields) {
+    const values = { ...details, zoneSlug, instructions: withDeliveryTime(details.instructions, time) };
+    const next = validateFields(values, fields);
+    if (fields.includes("zoneSlug") && !zones.some(zone => zone.slug === zoneSlug)) next.zoneSlug = "zoneSlug";
+    return !showErrors(next);
+  }
+
+  function errorProps(field: CheckoutField) {
+    return {
+      "aria-invalid": errors[field] ? true : undefined,
+      "aria-describedby": errors[field] ? field + "-error" : undefined,
+    };
+  }
+
+  function fieldError(field: CheckoutField) {
+    const key = errors[field];
+    if (!key) return null;
+    return (
+      <p id={field + "-error"} role="alert" className="mt-1.5 text-sm font-bold text-red-700">
+        {key === "phone" ? t.track.invalidPhone : t.checkout.errors[key]}
+      </p>
+    );
+  }
+
   function advance(n: 1 | 2) {
-    const form = formRef.current;
-    if (!form) return;
-    // Delivery starts with the area, so an unchosen area is the first thing to fix there.
-    if (n === 2 && !zoneSlug) {
-      setAreaMissing(true);
-      offerArea(true);
-      return;
-    }
-    for (const id of n === 1 ? ["fullName", "phone", "email"] : ["address"]) {
-      const el = form.querySelector<HTMLInputElement | HTMLTextAreaElement>("#" + id);
-      if (el && !el.checkValidity()) { el.reportValidity(); return; }
-    }
-    setAreaMissing(false);
+    if (!validate(n === 1 ? contactFields : deliveryFields)) return;
     setDone((previous) => previous.map((value, index) => (index === n - 1 ? true : value)) as [boolean, boolean, boolean]);
     goStep((n + 1) as 2 | 3);
     // When Delivery opens without an area, offer the area list straight away.
@@ -312,23 +357,8 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   function runStepAction() {
     if (actionDisabled || inFlight.current) return;
     if (step !== 3) { advance(step); return; }
-    if (!zoneSlug) {
-      setAreaMissing(true);
-      goStep(2);
-      setTimeout(() => offerArea(false), 80);
-      return;
-    }
-    placeFromBar();
-  }
-
-  function placeFromBar() {
-    const form = formRef.current;
-    if (!form || !canOrder || inFlight.current) return;
-    if (form.checkValidity()) { form.requestSubmit(); return; }
-    const bad = form.querySelector(":invalid");
-    const n = Number(bad?.closest("[data-step]")?.getAttribute("data-step"));
-    if (n === 1 || n === 2 || n === 3) setStep(n);
-    setTimeout(() => form.reportValidity(), 80);
+    if (!zoneSlug) { validate(deliveryFields); return; }
+    if (canOrder) formRef.current?.requestSubmit();
   }
 
   function toggleRemember(on: boolean) {
@@ -369,7 +399,6 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     if (step !== n) return null;
     return (
       <div className="lg:hidden">
-        {n === 2 && areaMissing && !zoneSlug && <p role="alert" className="mb-2 text-base font-bold text-red-700">{t.checkout.zoneChoose}</p>}
         <button type="button" onClick={runStepAction} disabled={actionDisabled}
           className="flex min-h-12 w-full items-center justify-center rounded-full border-2 border-slate-900 bg-white px-6 font-display text-base font-bold text-slate-900">
           {actionLabel}
@@ -409,12 +438,12 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
       {storageError && <p role="alert" className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-900">{t.checkout.attempt.storageUnavailable}</p>}
       {newOrderChosen && <p role="status" className="mt-6 rounded-2xl bg-blue-50 p-4">{t.checkout.attempt.newOrderReady}</p>}
-      {attempt && !state.placed && (
+      {attempt && attempt.status !== "correctable" && !placingOrder && !state.placed && (
         <section aria-labelledby="attempt-recovery-title" data-qa-anchor="checkout-recovery" className="mt-6 rounded-3xl border border-brand-200 bg-brand-50 p-5">
           <h2 ref={recoveryTitleRef} tabIndex={-1} id="attempt-recovery-title" className="font-display text-xl font-bold">{t.checkout.attempt.recoveryTitle}</h2>
           <p className="mt-2">{t.checkout.attempt.recoveryBody}</p>
           <p role="status" aria-live="polite" className="mt-2 font-semibold">
-            {placingOrder ? t.checkout.attempt.pending : attempt.status === "correctable" ? t.checkout.attempt.correct : t.checkout.attempt.ready}
+            {t.checkout.attempt.ready}
           </p>
           <button type="button" data-qa-anchor="checkout-recover" disabled={!storageReady || placingOrder}
             onClick={() => void submit(null, "recover")} aria-busy={placingOrder}
@@ -437,6 +466,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
         <form
           ref={formRef}
           id="checkout-form"
+          noValidate
           onSubmit={(event) => {
             event.preventDefault();
             // Enter can trigger the desktop submit button even while it is hidden.
@@ -444,7 +474,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
               runStepAction();
               return;
             }
-            if (!canOrder || inFlight.current) return;
+            if (inFlight.current || !validate() || !canOrder) return;
             void submit(new FormData(event.currentTarget));
           }}
           className="space-y-6"
@@ -492,6 +522,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                 </label>
                 <input
                   id="fullName"
+                  {...errorProps("fullName")}
                   name="fullName"
                   required
                   autoComplete="name" autoCapitalize="words"
@@ -501,6 +532,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   className={field}
                   placeholder={t.checkout.fullNamePlaceholder}
                 />
+                {fieldError("fullName")}
               </div>
 
               <div>
@@ -509,6 +541,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                 </label>
                 <input
                   id="phone"
+                  {...errorProps("phone")}
                   name="phone"
                   type="tel"
                   required
@@ -520,6 +553,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   className={field}
                   placeholder={t.checkout.phonePlaceholder}
                 />
+                {fieldError("phone")}
                 <p className="mt-1.5 text-xs max-lg:text-sm font-semibold text-slate-600">
                   {t.checkout.phoneHelp}
                 </p>
@@ -534,6 +568,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                 </label>
                 <input
                   id="email"
+                  {...errorProps("email")}
                   name="email"
                   type="email"
                   autoComplete="email"
@@ -543,6 +578,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   className={field}
                   placeholder={t.checkout.emailPlaceholder}
                 />
+                {fieldError("email")}
                 <p className="mt-1.5 text-xs max-lg:text-sm font-semibold text-slate-600">
                   {t.checkout.emailHelp}
                 </p>
@@ -584,9 +620,11 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   <label htmlFor="zoneSlug" className={label}>
                     {t.checkout.zone} <Required text={t.checkout.required} />
                   </label>
-                  <GlideSelect animateOptions id="zoneSlug" name="zoneSlug" ariaLabel={t.checkout.zone} required value={zoneSlug} onChange={setZoneSlug}
+                  <GlideSelect animateOptions id="zoneSlug" name="zoneSlug" ariaLabel={t.checkout.zone} required value={zoneSlug} {...errorProps("zoneSlug")}
+                    onChange={value => { clearIfCorrected("zoneSlug", value); setZoneSlug(value); }}
                     className="w-full" disabled={placingOrder} busy={quoting && !!zoneSlug}
                     options={[{value:"",label:t.checkout.zoneChoose},...zones.map(zone=>({value:zone.slug,label:`${zone.name} — ${zone.freeDelivery ? t.checkout.free : formatPrice(zone.feeTzs)}`}))]}/>
+                  {fieldError("zoneSlug")}
 
                 </div>
 
@@ -596,6 +634,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   </label>
                   <textarea
                     id="address"
+                    {...errorProps("address")}
                     name="address"
                     autoComplete="street-address"
                     required
@@ -603,9 +642,10 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                     minLength={4} maxLength={400} disabled={placingOrder}
                     value={details.address}
                     onChange={(event) => changeDetail("address", event.target.value)}
-                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-base font-semibold placeholder:text-slate-600 focus:border-brand-500 focus:bg-white focus:outline-none"
+                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-base font-semibold placeholder:text-slate-600 focus:border-brand-500 focus:bg-white focus:outline-none aria-invalid:border-red-600! aria-invalid:ring-1 aria-invalid:ring-red-600"
                     placeholder={t.checkout.directionsPlaceholder}
                   />
+                  {fieldError("address")}
                 </div>
 
                 <div>
@@ -617,12 +657,14 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   </label>
                   <input
                     id="instructions"
+                    {...errorProps("instructions")}
                     maxLength={time ? notesWithTimeLimit : 400} disabled={placingOrder}
                     value={details.instructions}
                     onChange={(event) => changeDetail("instructions", event.target.value)}
                     className={field}
                     placeholder={t.checkout.notesPlaceholder}
                   />
+                  {fieldError("instructions")}
                   <input type="hidden" name="instructions" value={withDeliveryTime(details.instructions, time)} />
                 </div>
                 <div>
@@ -671,7 +713,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
           <div className="max-lg:hidden"><PlaceOrderButton
             pending={placingOrder}
-            disabled={!canOrder}
+            disabled={!editable || (!!zoneSlug && !canOrder)}
             quoting={quoting}
             checking={t.checkout.checkingPrices}
             total={canOrder && quote ? formatPrice(quote.total_tzs) : ""}
