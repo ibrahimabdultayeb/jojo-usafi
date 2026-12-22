@@ -11,6 +11,7 @@ import { fill, getDictionary, localePath, localeVariants, type Locale } from "@/
 import { productName } from "@/lib/catalogue/format";
 import { formatPrice } from "@/lib/format";
 import { showroomCopy } from "@/components/home/showroom-copy";
+import * as heroCutouts from "@/components/home/hero-cutouts";
 import { hasKitchenCollection, kitchenProducts } from "@/lib/catalogue/collections";
 import type { Catalogue, Product } from "@/lib/catalogue/types";
 
@@ -60,6 +61,8 @@ describe("Shop by Need scroll stops", () => {
 
 const showroom = loadSource("src/components/home/Showroom.tsx", {
   ...common,
+  "react-dom": { preload: () => undefined },
+  "./hero-cutouts": heroCutouts,
   "@/components/ui/ArrowSwap": loadSource("src/components/ui/ArrowSwap.tsx", {
     "./ArrowSwap.module.css": { default: { arrow: "arrow" } },
   }),
@@ -135,6 +138,22 @@ describe.each(["en", "sw"] as const)("homepage contract %s", locale => {
   }
 });
 
+
+describe.each(["en", "sw"] as const)("hero stands %s (audit H15)", locale => {
+  it("render the three sized cut-outs with srcset and sizes, never the full originals", async () => {
+    const html = await home(resolveContent(null, locale), catalogueFor(catalogues.cases[0]), locale);
+    const hero = html.slice(html.indexOf('class="showroom-hero"'), html.indexOf('class="showroom-hero-overlay"'));
+    const stands = [...hero.matchAll(/<a[^>]*showroom-stand-product[^>]*>(.*?)<\/a>/g)].map(m => m[1]);
+    expect(stands).toHaveLength(3);
+    for (const [index, image] of ["multix-5l", "ozone-15l", "softi-500ml"].entries()) {
+      const tag = /<img[^>]*>/.exec(stands[index])![0];
+      expect(tag).toContain(`src="/showroom/hero/${image}-`);
+      expect(tag).toMatch(new RegExp(`srcSet="/showroom/hero/${image}-\\d+\\.webp \\d+w`, "i"));
+      expect(tag).toMatch(/sizes="\(max-width: 899px\)/);
+      expect(tag).not.toContain(`/showroom/${image}.webp`);
+    }
+  });
+});
 
 describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
   function controls() {
