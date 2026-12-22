@@ -1,12 +1,51 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { keepOnRotation } from "@/lib/a11y/rotation";
+import { needStop, restoreNeed } from "./NeedCarousel";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
+
+function keepHomePosition(root: HTMLElement) {
+  const rail = root.querySelector<HTMLElement>(".showroom-shelf-rail");
+  const sections = [...root.querySelectorAll<HTMLElement>(":scope > section")];
+  const footer = document.querySelector("footer");
+  if (footer) sections.push(footer);
+  let stop: number | null = null;
+  return keepOnRotation(() => {
+    if (!scrollY) return null;
+    const middle = innerHeight / 2;
+    const section = sections.find(node => node.getBoundingClientRect().bottom > middle);
+    if (!section) return null;
+    const rect = section.getBoundingClientRect();
+    const fraction = (middle - rect.top) / rect.height;
+    const card = rail && section.contains(rail)
+      ? [...rail.children].find(el => el.getBoundingClientRect().left >= rail.getBoundingClientRect().left - 2)
+      : null;
+    return { section, fraction, card };
+  }, ({ section, fraction, card }) => {
+    if (stop !== null) return restoreNeed(section, stop);
+    if (card && rail) {
+      const first = rail.firstElementChild!;
+      const left = card.getBoundingClientRect().left - first.getBoundingClientRect().left;
+      rail.scrollTo({ left, behavior: "instant" });
+      const top = rail.getBoundingClientRect().top - Math.max(72, (innerHeight - rail.offsetHeight) / 2);
+      window.scrollBy({ top, behavior: "instant" });
+      return;
+    }
+    const rect = section.getBoundingClientRect();
+    window.scrollBy({ top: rect.top + fraction * rect.height - innerHeight / 2, behavior: "instant" });
+  }, ({ section }) => {
+    stop = section.id === "shop-by-need" ? needStop(section) : null;
+  }, rail);
+}
 
 /** Progressive enhancement: content is visible before hydration and without JS. */
 export function HomeMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const { reduced, systemReduced } = useShowroomMotion();
+  useEffect(() => {
+    if (root.current) return keepHomePosition(root.current);
+  }, []);
   useEffect(() => {
     const list = root.current?.querySelector<HTMLOListElement>(".showroom-order-steps");
     if (!list || reduced || systemReduced) return;

@@ -9,6 +9,7 @@ export function keepOnRotation<T>(
   read: () => T | null,
   place: (anchor: T) => void,
   prepare?: (anchor: T) => void,
+  rail?: Element | null,
 ) {
   if (!navigator.maxTouchPoints) return;
   let width = innerWidth;
@@ -46,7 +47,7 @@ export function keepOnRotation<T>(
     pending = true;
     prepare?.(anchor);
     afterPageUnlock(() => {
-      if (!pending) return;
+      if (!pending || frame) return;
       frame = requestAnimationFrame(() => {
         frame = requestAnimationFrame(() => {
           if (anchor) place(anchor);
@@ -57,12 +58,14 @@ export function keepOnRotation<T>(
     });
   };
   window.addEventListener("scroll", onScroll, { passive: true });
+  rail?.addEventListener("scroll", remember, { passive: true });
   window.addEventListener("resize", rotate);
   const inputs = ["pointerdown", "wheel", "keydown", "touchmove"];
   inputs.forEach(type => window.addEventListener(type, resume, { capture: true, passive: true }));
   return () => {
     cancel();
     window.removeEventListener("scroll", onScroll);
+    rail?.removeEventListener("scroll", remember);
     window.removeEventListener("resize", rotate);
     inputs.forEach(type => window.removeEventListener(type, resume, true));
   };
