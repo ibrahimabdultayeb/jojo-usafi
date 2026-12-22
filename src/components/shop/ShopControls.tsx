@@ -69,11 +69,16 @@ export function ShopControls({ resultsKey, categories, activeCategory, selected,
   const bar = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const header = document.querySelector<HTMLElement>(".showroom-header");
-    if (!header) return;
-    const measure = () => bar.current?.style.setProperty("--shop-top", header.offsetHeight + "px");
+    const toolbar = bar.current;
+    if (!header || !toolbar) return;
+    const measure = () => {
+      toolbar.style.setProperty("--shop-top", header.offsetHeight + "px");
+      toolbar.parentElement?.style.setProperty("--shop-feedback-top", header.offsetHeight + toolbar.offsetHeight + "px");
+    };
     const observer = new ResizeObserver(measure);
     measure();
     observer.observe(header);
+    observer.observe(toolbar);
     return () => observer.disconnect();
   }, []);
 
@@ -112,6 +117,14 @@ export function ShopControls({ resultsKey, categories, activeCategory, selected,
   ];
 
   const [retry, setRetry] = useState<FilterChange | null>(null);
+  useEffect(() => {
+    const clear = () => {
+      setRetry(null);
+      setFeedback(null);
+    };
+    window.addEventListener("popstate", clear);
+    return () => window.removeEventListener("popstate", clear);
+  }, []);
   function navigate(change: FilterChange) {
     // Next falls back to a full document navigation when an offline route
     // request fails. Keep both the current results and the intended URL.
@@ -202,7 +215,7 @@ export function ShopControls({ resultsKey, categories, activeCategory, selected,
       <WidthReserver className="h-12 rounded-xl border border-transparent pr-12 pl-4 text-sm font-bold" variants={sortReserveVariants}/>
     </div>
   </div>
-  {retry && <div role="status" className="sticky z-20 -mt-2 mb-3 flex items-center justify-between gap-2 rounded-xl bg-slate-100 px-3 text-sm text-slate-900 top-36 lg:static">
+  {retry && <div role="status" className="sticky z-20 -mt-2 mb-3 flex items-center justify-between gap-2 rounded-xl bg-slate-100 px-3 text-sm text-slate-900 top-[var(--shop-feedback-top)] lg:static">
     {t.shop.offline}
     <button type="button" className="min-h-11 shrink-0 font-bold text-brand-800 underline" onClick={() => navigate(retry)}>
       {t.shop.retry}
