@@ -414,11 +414,22 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       } else if (n !== current) {
         const url = location.pathname + location.search + (n === 1 ? "" : "#step-" + n);
         const entry = { ...history.state, checkoutStep: n };
+        if (current === 1 && n === 3) {
+          history.pushState({ ...history.state, checkoutStep: 2 }, "", "#step-2");
+        }
         if (n > current) history.pushState(entry, "", url);
         else history.replaceState(entry, "", url);
       }
     }
     setStep(n);
+  }
+
+  function openFocusedStep(target: CheckoutStep) {
+    if (target === step) return;
+    const draft = readDraft(window.sessionStorage);
+    if (!draft || allowedStep(target, draft) !== target) return;
+    setDone([target > 1, target === 3, false]);
+    moveTo(target);
   }
 
   function goStep(n: CheckoutStep) {
@@ -566,7 +577,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
   return (
     <div className="shell py-8 md:py-12 max-lg:pb-[calc(var(--bottom-bar-h,0px)+env(safe-area-inset-bottom)+16px)]">
-      <KeepFieldVisible />
+      <KeepFieldVisible checkoutStep={{ step, open: openFocusedStep }} />
       <Breadcrumbs label={t.a11y.breadcrumb} links={[
         { href: path("/"), label: t.shop.breadcrumbHome },
         { href: path("/cart"), label: t.checkout.breadcrumbCart },

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import type { CheckoutStep } from "@/lib/commerce/checkout-draft";
 
 /**
  * Phones and tablets only: when a form field gets focus (the on-screen keyboard
@@ -9,7 +10,11 @@ import { useEffect } from "react";
  * It never runs while the person scrolls by hand: only on focus and resize.
  * Renders nothing; laptops (and mouse devices) are not affected.
  */
-export function KeepFieldVisible() {
+export function KeepFieldVisible({ checkoutStep }: {
+  checkoutStep?: { step: CheckoutStep; open: (step: CheckoutStep) => void };
+}) {
+  const checkout = useRef(checkoutStep);
+  useLayoutEffect(() => { checkout.current = checkoutStep; }, [checkoutStep]);
   useEffect(() => {
     const phone = window.matchMedia("(max-width: 1023.98px) and (pointer: coarse)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -49,14 +54,88 @@ export function KeepFieldVisible() {
       window.scrollBy({ top: delta, behavior: smooth && !reduced.matches ? "smooth" : "auto" });
     };
 
-    const onFocus = () => { window.clearTimeout(timer); timer = window.setTimeout(() => centre(true), 120); };
-    const onResize = () => { window.clearTimeout(timer); timer = window.setTimeout(() => centre(false), 60); };
+    const layout = window.matchMedia("(min-width: 1024px)");
+    let wide = layout.matches;
+    let turning = false;
+    let lastScroll = -Infinity;
+    let focused: HTMLElement | null = null;
 
+    function respectScroll() {
+      lastScroll = performance.now();
+      window.clearTimeout(timer);
+      turning = false;
+    }
+
+    function alignStep() {
+      turning = false;
+      const step = checkout.current?.step;
+      if (!step || document.documentElement.hasAttribute("data-bottom-bar-covered")) return;
+      const section = document.getElementById("step-" + step);
+      if (!section) return;
+      const active = focused && section.contains(focused) && focused.getClientRects().length ? focused : null;
+      const target = active?.closest("label") ?? active ?? section;
+      const rect = target.getBoundingClientRect();
+      const header = document.querySelector("header")?.getBoundingClientRect();
+      const bar = document.querySelector("[data-checkout-bar]")?.getBoundingClientRect();
+      const top = Math.max(header?.bottom ?? 0, vv?.offsetTop ?? 0) + 12;
+      const bottom = Math.min(bar?.height ? bar.top : innerHeight, (vv?.offsetTop ?? 0) + (vv?.height ?? innerHeight)) - 12;
+      // A tall section only needs its heading and first controls in view.
+      if (rect.top >= top && rect.top + (active ? rect.height : Math.min(220, rect.height)) <= bottom) return;
+      window.scrollBy({ top: rect.top - top, behavior: "instant" });
+    }
+
+    const onFocus = () => {
+      focused = document.activeElement instanceof HTMLElement && document.activeElement.closest("#checkout-form [data-step]")
+        ? document.activeElement : null;
+      if (turning) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => centre(true), 120);
+    };
+    const onBlur = () => {
+      // A width change can hide the focused field before resize is delivered.
+      if (!turning && layout.matches === wide) focused = null;
+    };
+    const onResize = () => {
+      window.clearTimeout(timer);
+      if (checkout.current) {
+        const changed = layout.matches !== wide;
+        wide = layout.matches;
+        if (performance.now() - lastScroll < 300) return;
+        if (changed) {
+          turning = true;
+          if (!wide) {
+            const section = Number(focused?.closest("[data-step]")?.getAttribute("data-step"));
+            if (section === 1 || section === 2 || section === 3) checkout.current.open(section);
+          }
+        }
+        if (turning) {
+          timer = window.setTimeout(alignStep, 80);
+          return;
+        }
+      }
+      timer = window.setTimeout(() => centre(false), 60);
+    };
+    const keys = (event: KeyboardEvent) => {
+      if (["PageUp", "PageDown", "ArrowUp", "ArrowDown", "Home", "End", " "].includes(event.key)) respectScroll();
+    };
+    const watchScroll = !!checkout.current;
+    if (watchScroll) {
+      document.addEventListener("focusout", onBlur);
+      window.addEventListener("touchmove", respectScroll, { passive: true });
+      window.addEventListener("wheel", respectScroll, { passive: true });
+      window.addEventListener("keydown", keys);
+    }
     document.addEventListener("focusin", onFocus);
     vv?.addEventListener("resize", onResize);
     window.addEventListener("resize", onResize);
     return () => {
       window.clearTimeout(timer);
+      if (watchScroll) {
+        document.removeEventListener("focusout", onBlur);
+        window.removeEventListener("touchmove", respectScroll);
+        window.removeEventListener("wheel", respectScroll);
+        window.removeEventListener("keydown", keys);
+      }
       document.removeEventListener("focusin", onFocus);
       vv?.removeEventListener("resize", onResize);
       window.removeEventListener("resize", onResize);
