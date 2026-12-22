@@ -21,6 +21,16 @@ function productPath(card: Element) {
   return link && stripLocale(link.pathname);
 }
 
+// A product can be partway through its entrance animation. Use the layout
+// position on both pages so the final alignment does not include that transform.
+function pageTop(element: HTMLElement) {
+  let top = 0;
+  for (let node: HTMLElement | null = element; node; node = node.offsetParent as HTMLElement | null) {
+    top += node.offsetTop;
+  }
+  return top;
+}
+
 function visible(element: Element, top: number, bottom: number) {
   const box = element.getBoundingClientRect();
   return box.width && box.height && box.right > 0 && box.left < innerWidth &&
@@ -30,16 +40,16 @@ function visible(element: Element, top: number, bottom: number) {
 /** Only an explicit switch writes this. Never infer a return from the URL alone. */
 export function rememberLanguagePosition(destination: string, menu: boolean) {
   const top = document.querySelector(".showroom-header")?.getBoundingClientRect().bottom ?? 0;
-  const card = Array.from(document.querySelectorAll(cards))
+  const card = Array.from(document.querySelectorAll<HTMLElement>(cards))
     .find(node => visible(node, top, innerHeight));
-  const regions = Array.from(document.querySelectorAll(sections));
+  const regions = Array.from(document.querySelectorAll<HTMLElement>(sections));
   const section = regions.findIndex(node => visible(node, top, innerHeight));
   const anchor = card ?? regions[section];
   const place: Place = {
     source: location.href.split("#")[0], destination, menu, time: Date.now(), y: scrollY,
     product: card ? productPath(card) ?? undefined : undefined,
     left: card?.closest(".showroom-shelf-rail")?.scrollLeft,
-    section, top: anchor?.getBoundingClientRect().top,
+    section, top: anchor ? pageTop(anchor) - scrollY : undefined,
   };
   try { sessionStorage.setItem(key, JSON.stringify(place)); } catch { /* Storage is optional. */ }
 }
@@ -60,12 +70,12 @@ function takePlace(): Place | undefined {
 function align(place: Place) {
   if (location.hash) return;
   const anchor = place.product
-    ? Array.from(document.querySelectorAll(cards)).find(node => productPath(node) === place.product)
-    : document.querySelectorAll(sections)[place.section];
+    ? Array.from(document.querySelectorAll<HTMLElement>(cards)).find(node => productPath(node) === place.product)
+    : document.querySelectorAll<HTMLElement>(sections)[place.section];
   const rail = anchor?.closest(".showroom-shelf-rail");
   if (rail && place.left !== undefined) rail.scrollTo({ left: place.left, behavior: "instant" });
   const top = place.y && anchor && place.top !== undefined
-    ? scrollY + anchor.getBoundingClientRect().top - place.top : place.y;
+    ? pageTop(anchor) - place.top : place.y;
   window.scrollTo({ top, behavior: "instant" });
 }
 
@@ -88,10 +98,11 @@ export function restoreLanguagePosition(reopenMenu: () => void) {
     clearTimeout(deadline);
   }
   function update() {
-    if (signal.aborted || !place) return;
-    align(place);
+    // A scroll can itself resize pinned Home sections. Only debounce here,
+    // never scroll in response to each individual resize.
+    if (signal.aborted) return;
     clearTimeout(timer);
-    if (ready) timer = window.setTimeout(finish, 180);
+    if (ready) timer = window.setTimeout(finish, 350);
   }
   function finish() {
     if (signal.aborted || !place) return;
@@ -106,6 +117,6 @@ export function restoreLanguagePosition(reopenMenu: () => void) {
   const loaded = () => document.fonts.ready.then(() => { ready = true; update(); });
   if (document.readyState === "complete") void loaded();
   else window.addEventListener("load", loaded, { once: true, signal });
-  update();
+  align(place);
   return cancel;
 }
