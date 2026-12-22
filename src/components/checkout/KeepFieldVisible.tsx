@@ -74,14 +74,20 @@ export function KeepFieldVisible({ checkoutStep }: {
       if (!section) return;
       const active = focused && section.contains(focused) && focused.getClientRects().length ? focused : null;
       const target = active?.closest("label") ?? active ?? section;
-      const rect = target.getBoundingClientRect();
       const header = document.querySelector("header")?.getBoundingClientRect();
       const bar = document.querySelector("[data-checkout-bar]")?.getBoundingClientRect();
       const top = Math.max(header?.bottom ?? 0, vv?.offsetTop ?? 0) + 12;
       const bottom = Math.min(bar?.height ? bar.top : innerHeight, (vv?.offsetTop ?? 0) + (vv?.height ?? innerHeight)) - 12;
+      // A separate label can otherwise end up just behind the sticky header.
+      const label = active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement ||
+        active instanceof HTMLSelectElement ? active.labels?.[0] : null;
+      const rect = target.getBoundingClientRect();
+      const labelTop = label?.getBoundingClientRect().top;
+      const start = labelTop !== undefined && labelTop < rect.top && rect.bottom - labelTop <= bottom - top
+        ? labelTop : rect.top;
       // A tall section only needs its heading and first controls in view.
-      if (rect.top >= top && rect.top + (active ? rect.height : Math.min(220, rect.height)) <= bottom) return;
-      window.scrollBy({ top: rect.top - top, behavior: "instant" });
+      if (start >= top && rect.top + (active ? rect.height : Math.min(220, rect.height)) <= bottom) return;
+      window.scrollBy({ top: start - top, behavior: "instant" });
     }
 
     const onFocus = () => {

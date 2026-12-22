@@ -124,6 +124,19 @@ for (const locale of ["en", "sw"]) {
     await recovery.locator("button").waitFor();
     await Promise.all([next(), recovery.locator("button").tap()]);
     assert.equal(requests.length, 2);
+    await recovery.locator("button").waitFor();
+    await page.goBack({ waitUntil: "commit" });
+    await page.waitForURL("**/checkout#step-2");
+    await recovery.waitFor();
+    assert.equal(await page.locator("#checkout-form").count(), 0);
+    assert.equal(requests.length, 2);
+
+    // The saved submission takes priority over the older step on reload.
+    await Promise.all([next(), page.reload()]);
+    await recovery.locator("button").waitFor();
+    assert.equal(await page.locator(action).count(), 0);
+    assert.ok(summary.includes(await recovery.locator('[data-qa-anchor="submitted-total"]').innerText()));
+    assert.equal(requests.length, 3);
     assert.ok(requests.every(body => body.includes(key)));
   });
 }
@@ -138,6 +151,8 @@ test("tablet rotations keep each step or its focused field below the header", as
         const r = el.getBoundingClientRect();
         const header = document.querySelector("header").getBoundingClientRect();
         const bar = document.querySelector("[data-checkout-bar]").getBoundingClientRect();
+        const label = el.labels?.[0]?.getBoundingClientRect();
+        if (label && label.top < header.bottom) return false;
         return r.height > 0 && r.top >= header.bottom && r.bottom <= (bar.height ? bar.top : innerHeight);
       }), selector + " at " + width);
     }
