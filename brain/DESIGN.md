@@ -27,6 +27,8 @@ latest implemented checkpoint; reproduce each reported issue before fixing it.
   Check both background cropping and product/pedestal alignment at each width.
 - Product images stay contained within their image region and never cover text,
   prices or controls. Keep navbar hover, active and focus states consistent.
+- 2026-12-22 owner: never use the Star Border effect (a glowing light or star travelling
+  around a button's edge) anywhere. Removed from the hero button.
 - Brand logos loop continuously on a single clipped track with no visible
   scrollbar; pause on hover. The user rejected a separate playback control.
   Respect reduced motion rather than forcing motion for those users.

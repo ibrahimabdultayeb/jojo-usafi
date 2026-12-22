@@ -399,6 +399,12 @@ Next image optimisation serves ~20 KB WebP from the 600 KB originals. Script: tm
   Live migrations `20261222140000_delivery_performance`, `20261222150000_product_opportunities` (renumbered from 121600),
   `20261222153000_order_speed` applied and recorded. Checks: typecheck, eslint src (0 errors), i18n 2,457 keys, 1,566 tests,
   build. Smoke / /sw /shop /track-order 200, /admin 307, /admin/sign-in 200; no runtime errors.
+- Wave 20 LIVE (22 Dec): `dpl_99i2u16PEB3WxMfUjc9Hfw1pMm82`, commit `e8298c9b`. Ships: Place Order / Cart bar no longer covered by
+  footer links, matching checkout actions (docs/qa/CHECKOUT-BAR-FIX/); centred bilingual language pop-up; shared scroll lock for all
+  modals; Glide Select everywhere; 8px scrollbars; paged admin lists with List/Board; calmer Website Journey; S0d search words.
+  Live migrations `20261222160000`, `171000`, `180000`, `190000`, `191000`, `192000` applied and recorded (new read functions only).
+  Checks: typecheck, eslint src (0 errors), i18n 2,515 keys, 1,694 tests (first run had 2 failures under load, not identified; full
+  rerun passed), build. Signed-in admin lists not checked on live. Next: docs/plans/MOBILE-REDESIGN-PLAN.md.
 - Admin font: owner says the dashboard feels bulky (Archivo 900 figures + Manrope labels). Four-way comparison on real
   screens at docs/design/admin-fonts/index.html (current, Inter, Geist, Plus Jakarta Sans). 22 Dec: OWNER CHOSE PLUS JAKARTA
   SANS (rule recorded in [[DESIGN]]). Frontend is switching the whole admin (evidence: docs/qa/ADMIN-FONT-JAKARTA/).

@@ -1,5 +1,5 @@
 
-## React Bits — Lattice Loader, Logo Loop, Branched Menu, Warm Tooltip, Glide Select, Rubber Segment, Animated List, Star Border, Magic Bento, Activity Ribbon, Context Meter, Pattern Waves, Counter, Spotlight Card, Status Mark, Squish Switch, Hold Button, Fuse Button, Swipe Toast, Jelly Radio, Spring Check, Scrub Field and Trim Range
+## React Bits — Lattice Loader, Logo Loop, Branched Menu, Warm Tooltip, Glide Select, Rubber Segment, Animated List, Magic Bento, Activity Ribbon, Context Meter, Pattern Waves, Counter, Spotlight Card, Status Mark, Squish Switch, Hold Button, Fuse Button, Swipe Toast, Jelly Radio, Spring Check, Scrub Field and Trim Range
 
 Sources:
 - https://reactbits.dev/micro/lattice-loader
@@ -32,7 +32,7 @@ Jelly Radio and Spring Check use native form inputs, local icons and reduced-mot
 
 Adapted for compact action indicators, localization, reduced motion, and optional timers. Logo Loop uses storefront navigation. Branched Menu is adapted to route-aware Next.js links, permission-filtered sections, keyboard access, and the existing icon set.
 
-Star Border uses a CSS perimeter path for its star and glow, paused outside the viewport. Glide Select adds viewport placement, native form validation, long-list scrolling and loading feedback. Rubber Segment supports touch scrolling and keyboard activation. Animated List adapts the spring curve, viewport reveal, edge fades and arrow-key selection to native lists and tables. Staff rows scale from 70% with a capped stagger, use native links or disclosures for opening, and fade only with reduced motion. Motion handles keyed exits and reordering.
+Glide Select adds viewport placement, native form validation, long-list scrolling and loading feedback. Rubber Segment supports touch scrolling and keyboard activation. Animated List adapts the spring curve, viewport reveal, edge fades and arrow-key selection to native lists and tables. Staff rows scale from 70% with a capped stagger, use native links or disclosures for opening, and fade only with reduced motion. Motion handles keyed exits and reordering.
 
 MIT + Commons Clause License Condition v1.0
 
