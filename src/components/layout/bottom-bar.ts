@@ -21,8 +21,8 @@ import { useLayoutEffect } from "react";
  *   sets data-bottom-bar-covered. The underlying owner and reserve stay
  *   stable until dismissal, but its controls are hidden and inaccessible.
  *
- * Z-order (unchanged contract): 10 announcement · 40 header · 50 floating
- * actions / dock / bottom bars · 60 drawers, menu and sheets · 70 skip link.
+ * Z-order: 10 announcement · 30 cart/checkout · 40 header · 50 dock/Add
+ * and floating actions · 60 drawers, menu and sheets · 70 skip link.
  */
 export type BottomBarName = "dock" | "pdp-add" | "checkout-total";
 

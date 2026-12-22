@@ -101,6 +101,8 @@ export async function StorefrontLayout({
                   Retrying a suspended child must not reclaim the already hydrated main. */}
               <Fragment key="route-content">{children}</Fragment>
             </main>
+            {/* Keep fixed cart/checkout actions after the form in tab order, outside main's z-0 layer. */}
+            <div id="checkout-bar-root" className="contents" />
             <Footer locale={locale} />
             {!contact.placeholder.whatsapp && <SupportButton />}
             <CartDrawer />

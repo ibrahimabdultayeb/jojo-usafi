@@ -202,7 +202,7 @@
     scroll-padding-top: calc(78px + env(safe-area-inset-top));
   }
   html { --bottom-bar-h: 0px; }
-  html[data-bottom-bar-covered] :is([data-pdp-bar], [data-qa="mobile-dock"]) {
+  html[data-bottom-bar-covered] :is([data-checkout-bar], [data-pdp-bar], [data-qa="mobile-dock"]) {
     visibility: hidden;
     pointer-events: none;
   }

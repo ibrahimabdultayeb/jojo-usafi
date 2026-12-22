@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useBottomBarSlot } from "@/components/layout/bottom-bar";
 import { Spinner } from "@/components/ui/Spinner";
 import Link from "@/components/ui/LoadingLink";
@@ -54,15 +55,19 @@ export function CheckoutBar({
   href?: string;
   hrefLabel?: React.ReactNode;
 }) {
+  const [host, setHost] = useState<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    setHost(document.getElementById("checkout-bar-root"));
+  }, []);
   const keyboard = useKeyboardOpen();
   const show = visible && !keyboard;
   useBottomBarSlot("checkout-total", show, 68);
-  if (!show) return null;
+  if (!show || !host) return null;
   const buttonClass = "flex min-h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-brand-600 px-4 text-center font-display text-base leading-tight font-bold text-white shadow-md transition-colors disabled:cursor-not-allowed disabled:opacity-40 max-[360px]:text-sm";
-  return (
+  return createPortal(
     <div
       data-checkout-bar
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 shadow-[0_-8px_24px_rgb(15_23_42/0.08)] backdrop-blur lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 shadow-[0_-8px_24px_rgb(15_23_42/0.08)] backdrop-blur lg:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <div className="shell flex h-[68px] items-center gap-3">
@@ -74,12 +79,13 @@ export function CheckoutBar({
         {href ? (
           <Link href={href} className={buttonClass}>{hrefLabel ?? label}</Link>
         ) : (
-          <button type="button" disabled={disabled} onClick={onPress} aria-busy={busy} className={buttonClass}>
+          <button type="button" form="checkout-form" disabled={disabled} onClick={onPress} aria-busy={busy} className={buttonClass}>
             {busy && <Spinner />}
             {label}
           </button>
         )}
       </div>
-    </div>
+    </div>,
+    host,
   );
 }
