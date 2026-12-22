@@ -1,0 +1,634 @@
+[
+ {
+  "key": "320x568@3x",
+  "bytesKB": {
+   "before": 790,
+   "after": 30.5
+  },
+  "downloadsFinishMs": {
+   "before": 3611,
+   "after": 491
+  },
+  "allThreeCompleteMs": {
+   "before": 3872,
+   "after": 870
+  },
+  "pageKB": {
+   "before": 1636,
+   "after": 869
+  },
+  "wholeFrame": {
+   "meanDiff": 0.09,
+   "changedPct": 0.09
+  },
+  "stands": [
+   {
+    "name": "multix",
+    "movedPx": 0,
+    "slotCss": [
+     56,
+     90
+    ],
+    "fileBefore": "multix-5l.webp",
+    "fileAfter": "multix-5l-180.webp",
+    "naturalAfter": [
+     56,
+     89
+    ],
+    "pixels": {
+     "meanDiff": 1.94,
+     "changedPct": 2.02
+    }
+   },
+   {
+    "name": "ozone",
+    "movedPx": 0,
+    "slotCss": [
+     32,
+     74
+    ],
+    "fileBefore": "ozone-15l.webp",
+    "fileAfter": "ozone-15l-108.webp",
+    "naturalAfter": [
+     32,
+     74
+    ],
+    "pixels": {
+     "meanDiff": 0.22,
+     "changedPct": 0.03
+    }
+   },
+   {
+    "name": "softi",
+    "movedPx": 0,
+    "slotCss": [
+     23,
+     55
+    ],
+    "fileBefore": "softi-500ml.webp",
+    "fileAfter": "softi-500ml-84.webp",
+    "naturalAfter": [
+     23,
+     55
+    ],
+    "pixels": {
+     "meanDiff": 0,
+     "changedPct": 0
+    }
+   }
+  ]
+ },
+ {
+  "key": "390x844@3x",
+  "bytesKB": {
+   "before": 790,
+   "after": 44
+  },
+  "downloadsFinishMs": {
+   "before": 3645,
+   "after": 531
+  },
+  "allThreeCompleteMs": {
+   "before": 4307,
+   "after": 914
+  },
+  "pageKB": {
+   "before": 1636,
+   "after": 824
+  },
+  "wholeFrame": {
+   "meanDiff": 0.27,
+   "changedPct": 0.25
+  },
+  "stands": [
+   {
+    "name": "multix",
+    "movedPx": 0,
+    "slotCss": [
+     67,
+     108
+    ],
+    "fileBefore": "multix-5l.webp",
+    "fileAfter": "multix-5l-240.webp",
+    "naturalAfter": [
+     68,
+     109
+    ],
+    "pixels": {
+     "meanDiff": 5.06,
+     "changedPct": 5.56
+    }
+   },
+   {
+    "name": "ozone",
+    "movedPx": 0,
+    "slotCss": [
+     38,
+     88
+    ],
+    "fileBefore": "ozone-15l.webp",
+    "fileAfter": "ozone-15l-144.webp",
+    "naturalAfter": [
+     39,
+     90
+    ],
+    "pixels": {
+     "meanDiff": 3.32,
+     "changedPct": 1.25
+    }
+   },
+   {
+    "name": "softi",
+    "movedPx": 0,
+    "slotCss": [
+     28,
+     65
+    ],
+    "fileBefore": "softi-500ml.webp",
+    "fileAfter": "softi-500ml-112.webp",
+    "naturalAfter": [
+     28,
+     67
+    ],
+    "pixels": {
+     "meanDiff": 4.06,
+     "changedPct": 3.17
+    }
+   }
+  ]
+ },
+ {
+  "key": "390x844@2x",
+  "bytesKB": {
+   "before": 790,
+   "after": 30.5
+  },
+  "downloadsFinishMs": {
+   "before": 3655,
+   "after": 494
+  },
+  "allThreeCompleteMs": {
+   "before": 3934,
+   "after": 1002
+  },
+  "pageKB": {
+   "before": 1636,
+   "after": 810
+  },
+  "wholeFrame": {
+   "meanDiff": 0.28,
+   "changedPct": 0.24
+  },
+  "stands": [
+   {
+    "name": "multix",
+    "movedPx": 0,
+    "slotCss": [
+     67,
+     108
+    ],
+    "fileBefore": "multix-5l.webp",
+    "fileAfter": "multix-5l-180.webp",
+    "naturalAfter": [
+     68,
+     109
+    ],
+    "pixels": {
+     "meanDiff": 4.72,
+     "changedPct": 4.23
+    }
+   },
+   {
+    "name": "ozone",
+    "movedPx": 0,
+    "slotCss": [
+     38,
+     88
+    ],
+    "fileBefore": "ozone-15l.webp",
+    "fileAfter": "ozone-15l-108.webp",
+    "naturalAfter": [
+     39,
+     90
+    ],
+    "pixels": {
+     "meanDiff": 4.57,
+     "changedPct": 3.22
+    }
+   },
+   {
+    "name": "softi",
+    "movedPx": 0,
+    "slotCss": [
+     28,
+     65
+    ],
+    "fileBefore": "softi-500ml.webp",
+    "fileAfter": "softi-500ml-84.webp",
+    "naturalAfter": [
+     28,
+     67
+    ],
+    "pixels": {
+     "meanDiff": 4.31,
+     "changedPct": 3.33
+    }
+   }
+  ]
+ },
+ {
+  "key": "430x932@3x",
+  "bytesKB": {
+   "before": 790,
+   "after": 44
+  },
+  "downloadsFinishMs": {
+   "before": 3654,
+   "after": 523
+  },
+  "allThreeCompleteMs": {
+   "before": 4116,
+   "after": 961
+  },
+  "pageKB": {
+   "before": 1647,
+   "after": 835
+  },
+  "wholeFrame": {
+   "meanDiff": 0.27,
+   "changedPct": 0.23
+  },
+  "stands": [
+   {
+    "name": "multix",
+    "movedPx": 0,
+    "slotCss": [
+     74,
+     119
+    ],
+    "fileBefore": "multix-5l.webp",
+    "fileAfter": "multix-5l-240.webp",
+    "naturalAfter": [
+     75,
+     120
+    ],
+    "pixels": {
+     "meanDiff": 4.86,
+     "changedPct": 5.12
+    }
+   },
+   {
+    "name": "ozone",
+    "movedPx": 0,
+    "slotCss": [
+     42,
+     97
+    ],
+    "fileBefore": "ozone-15l.webp",
+    "fileAfter": "ozone-15l-144.webp",
+    "naturalAfter": [
+     43,
+     99
+    ],
+    "pixels": {
+     "meanDiff": 3.31,
+     "changedPct": 1.28
+    }
+   },
+   {
+    "name": "softi",
+    "movedPx": 0,
+    "slotCss": [
+     31,
+     72
+    ],
+    "fileBefore": "softi-500ml.webp",
+    "fileAfter": "softi-500ml-112.webp",
+    "naturalAfter": [
+     31,
+     73
+    ],
+    "pixels": {
+     "meanDiff": 4.27,
+     "changedPct": 3.23
+    }
+   }
+  ]
+ },
+ {
+  "key": "768x1024@2x",
+  "bytesKB": {
+   "before": 790,
+   "after": 68.5
+  },
+  "downloadsFinishMs": {
+   "before": 4960,
+   "after": 808
+  },
+  "allThreeCompleteMs": {
+   "before": 4990,
+   "after": 1034
+  },
+  "pageKB": {
+   "before": 2213,
+   "after": 1495
+  },
+  "wholeFrame": {
+   "meanDiff": 0.27,
+   "changedPct": 0.17
+  },
+  "stands": [
+   {
+    "name": "multix",
+    "movedPx": 0,
+    "slotCss": [
+     120,
+     193
+    ],
+    "fileBefore": "multix-5l.webp",
+    "fileAfter": "multix-5l-340.webp",
+    "naturalAfter": [
+     134,
+     215
+    ],
+    "pixels": {
+     "meanDiff": 3.64,
+     "changedPct": 2.87
+    }
+   },
+   {
+    "name": "ozone",
+    "movedPx": 0,
+    "slotCss": [
+     68,
+     158
+    ],
+    "fileBefore": "ozone-15l.webp",
+    "fileAfter": "ozone-15l-200.webp",
+    "naturalAfter": [
+     76,
+     177
+    ],
+    "pixels": {
+     "meanDiff": 2.8,
+     "changedPct": 0.75
+    }
+   },
+   {
+    "name": "softi",
+    "movedPx": 0,
+    "slotCss": [
+     50,
+     117
+    ],
+    "fileBefore": "softi-500ml.webp",
+    "fileAfter": "softi-500ml-160.webp",
+    "naturalAfter": [
+     56,
+     132
+    ],
+    "pixels": {
+     "meanDiff": 2.99,
+     "changedPct": 1.16
+    }
+   }
+  ]
+ },
+ {
+  "key": "1024x768@2x",
+  "bytesKB": {
+   "before": 790,
+   "after": 68.5
+  },
+  "downloadsFinishMs": {
+   "before": 5038,
+   "after": 633
+  },
+  "allThreeCompleteMs": {
+   "before": 5042,
+   "after": 1078
+  },
+  "pageKB": {
+   "before": 2260,
+   "after": 1533
+  },
+  "wholeFrame": {
+   "meanDiff": 0.39,
+   "changedPct": 0.26
+  },
+  "stands": [
+   {
+    "name": "multix",
+    "movedPx": 0,
+    "slotCss": [
+     141,
+     226
+    ],
+    "fileBefore": "multix-5l.webp",
+    "fileAfter": "multix-5l-340.webp",
+    "naturalAfter": [
+     141,
+     225
+    ],
+    "pixels": {
+     "meanDiff": 3.61,
+     "changedPct": 2.85
+    }
+   },
+   {
+    "name": "ozone",
+    "movedPx": 0,
+    "slotCss": [
+     80,
+     185
+    ],
+    "fileBefore": "ozone-15l.webp",
+    "fileAfter": "ozone-15l-200.webp",
+    "naturalAfter": [
+     80,
+     185
+    ],
+    "pixels": {
+     "meanDiff": 3.35,
+     "changedPct": 1.84
+    }
+   },
+   {
+    "name": "softi",
+    "movedPx": 0,
+    "slotCss": [
+     58,
+     137
+    ],
+    "fileBefore": "softi-500ml.webp",
+    "fileAfter": "softi-500ml-160.webp",
+    "naturalAfter": [
+     57,
+     136
+    ],
+    "pixels": {
+     "meanDiff": 2.93,
+     "changedPct": 1.13
+    }
+   }
+  ]
+ },
+ {
+  "key": "1440x900@2x",
+  "bytesKB": {
+   "before": 790,
+   "after": 108.2
+  },
+  "downloadsFinishMs": {
+   "before": 5118,
+   "after": 739
+  },
+  "allThreeCompleteMs": {
+   "before": 5133,
+   "after": 1193
+  },
+  "pageKB": {
+   "before": 2280,
+   "after": 1601
+  },
+  "wholeFrame": {
+   "meanDiff": 0.36,
+   "changedPct": 0.22
+  },
+  "stands": [
+   {
+    "name": "multix",
+    "movedPx": 0,
+    "slotCss": [
+     193,
+     310
+    ],
+    "fileBefore": "multix-5l.webp",
+    "fileAfter": "multix-5l-480.webp",
+    "naturalAfter": [
+     194,
+     311
+    ],
+    "pixels": {
+     "meanDiff": 3.39,
+     "changedPct": 2.69
+    }
+   },
+   {
+    "name": "ozone",
+    "movedPx": 0,
+    "slotCss": [
+     110,
+     255
+    ],
+    "fileBefore": "ozone-15l.webp",
+    "fileAfter": "ozone-15l-298.webp",
+    "naturalAfter": [
+     110,
+     256
+    ],
+    "pixels": {
+     "meanDiff": 1.4,
+     "changedPct": 0
+    }
+   },
+   {
+    "name": "softi",
+    "movedPx": 0,
+    "slotCss": [
+     80,
+     189
+    ],
+    "fileBefore": "softi-500ml.webp",
+    "fileAfter": "softi-500ml-210.webp",
+    "naturalAfter": [
+     80,
+     190
+    ],
+    "pixels": {
+     "meanDiff": 2.83,
+     "changedPct": 1.17
+    }
+   }
+  ]
+ },
+ {
+  "key": "1920x1080@1x",
+  "bytesKB": {
+   "before": 790,
+   "after": 44
+  },
+  "downloadsFinishMs": {
+   "before": 5086,
+   "after": 557
+  },
+  "allThreeCompleteMs": {
+   "before": 5102,
+   "after": 1070
+  },
+  "pageKB": {
+   "before": 2326,
+   "after": 854
+  },
+  "wholeFrame": {
+   "meanDiff": 0.49,
+   "changedPct": 0.43
+  },
+  "stands": [
+   {
+    "name": "multix",
+    "movedPx": 0,
+    "slotCss": [
+     226,
+     361
+    ],
+    "fileBefore": "multix-5l.webp",
+    "fileAfter": "multix-5l-240.webp",
+    "naturalAfter": [
+     226,
+     361
+    ],
+    "pixels": {
+     "meanDiff": 4.99,
+     "changedPct": 5.33
+    }
+   },
+   {
+    "name": "ozone",
+    "movedPx": 0,
+    "slotCss": [
+     128,
+     297
+    ],
+    "fileBefore": "ozone-15l.webp",
+    "fileAfter": "ozone-15l-144.webp",
+    "naturalAfter": [
+     128,
+     296
+    ],
+    "pixels": {
+     "meanDiff": 3.34,
+     "changedPct": 1.36
+    }
+   },
+   {
+    "name": "softi",
+    "movedPx": 0,
+    "slotCss": [
+     93,
+     220
+    ],
+    "fileBefore": "softi-500ml.webp",
+    "fileAfter": "softi-500ml-112.webp",
+    "naturalAfter": [
+     93,
+     219
+    ],
+    "pixels": {
+     "meanDiff": 4.17,
+     "changedPct": 3.1
+    }
+   }
+  ]
+ }
+]

@@ -2,7 +2,9 @@ import { ArrowSwap } from "@/components/ui/ArrowSwap";
 import { orderCategories } from "@/lib/catalogue/category-order";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
 import Image from "next/image";
+import { preload } from "react-dom";
 import { LogoLoop } from "./LogoLoop";
+import { heroCutoutImage } from "./hero-cutouts";
 import Link from "@/components/ui/LoadingLink";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { productName } from "@/lib/catalogue/format";
@@ -86,16 +88,24 @@ export function ShowroomHero({ locale, content, products, categories, kitchenAva
           {["one", "two", "three", "four"].map((position) => (
             <span className={`showroom-bubble showroom-bubble-${position}`} aria-hidden="true" key={position} />
           ))}
-          {stands.map(({ name, image, width, height, product }) => (
-            <Link key={name} className={`group showroom-stand-product showroom-stand-${name}`}
-              href={localePath(locale, `/product/${product.slug}`)}
-              aria-label={`${copy.viewProduct} · ${productName(product)} · ${product.packSize}`}>
-              <Image src={showroomAsset(image)} width={width} height={height} alt="" priority />
-              <span className="showroom-stand-cue" aria-hidden="true">
-                <span>{copy.viewProduct}</span><ArrowSwap />
-              </span>
-            </Link>
-          ))}
+          {stands.map(({ name, image, width, height, product }) => {
+            // Sized copies (hero-cutouts.ts): each screen downloads only what its slot needs.
+            // Preloaded with the same srcset, as `priority` did for the single original.
+            const cutout = heroCutoutImage(image);
+            preload(cutout.src, { as: "image", imageSrcSet: cutout.srcSet, imageSizes: cutout.sizes, fetchPriority: "high" });
+            return (
+              <Link key={name} className={`group showroom-stand-product showroom-stand-${name}`}
+                href={localePath(locale, `/product/${product.slug}`)}
+                aria-label={`${copy.viewProduct} · ${productName(product)} · ${product.packSize}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- image optimisation is off (next.config.ts); next/image would send the full original. */}
+                <img src={cutout.src} srcSet={cutout.srcSet} sizes={cutout.sizes} width={width} height={height} alt=""
+                  decoding="async" fetchPriority="high" style={{ color: "transparent" }} />
+                <span className="showroom-stand-cue" aria-hidden="true">
+                  <span>{copy.viewProduct}</span><ArrowSwap />
+                </span>
+              </Link>
+            );
+          })}
         </div>
       </div>
       <div className="showroom-hero-overlay">

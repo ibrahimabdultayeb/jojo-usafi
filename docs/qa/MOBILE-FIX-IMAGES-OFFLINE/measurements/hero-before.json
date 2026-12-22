@@ -1,0 +1,2406 @@
+{
+ "320x568@3x": {
+  "medianBottlesCompleteMs": 3872,
+  "medianDownloadsFinishMs": 3611,
+  "bottleKB": 810.4,
+  "pageKB": 1636,
+  "runs": [
+   {
+    "bottlesCompleteMs": 4330,
+    "bottleDownloadsFinishMs": 3656,
+    "bottleKB": 810.4,
+    "pageKB": 1636,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 3656
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 746
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 1262
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2749
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2844
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       124.61,
+       470.53,
+       56.38,
+       90.23
+      ],
+      "img": [
+       124.61,
+       470.53,
+       56.38,
+       90.23
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       225.69,
+       501.61,
+       32.03,
+       74.16
+      ],
+      "img": [
+       225.69,
+       501.61,
+       32.03,
+       74.16
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       65.89,
+       534.48,
+       23.31,
+       54.95
+      ],
+      "img": [
+       65.89,
+       534.48,
+       23.31,
+       54.95
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   },
+   {
+    "bottlesCompleteMs": 3872,
+    "bottleDownloadsFinishMs": 3611,
+    "bottleKB": 810.4,
+    "pageKB": 1636,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 3611
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 753
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 753
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2720
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2782
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       124.61,
+       470.53,
+       56.38,
+       90.23
+      ],
+      "img": [
+       124.61,
+       470.53,
+       56.38,
+       90.23
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       225.69,
+       501.61,
+       32.03,
+       74.16
+      ],
+      "img": [
+       225.69,
+       501.61,
+       32.03,
+       74.16
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       65.89,
+       534.48,
+       23.31,
+       54.95
+      ],
+      "img": [
+       65.89,
+       534.48,
+       23.31,
+       54.95
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   },
+   {
+    "bottlesCompleteMs": 3619,
+    "bottleDownloadsFinishMs": 3610,
+    "bottleKB": 810.4,
+    "pageKB": 1568,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 3610
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 740
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 724
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2651
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2712
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       124.61,
+       470.53,
+       56.38,
+       90.23
+      ],
+      "img": [
+       124.61,
+       470.53,
+       56.38,
+       90.23
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       225.69,
+       501.61,
+       32.03,
+       74.16
+      ],
+      "img": [
+       225.69,
+       501.61,
+       32.03,
+       74.16
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       65.89,
+       534.48,
+       23.31,
+       54.95
+      ],
+      "img": [
+       65.89,
+       534.48,
+       23.31,
+       54.95
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "390x844@3x": {
+  "medianBottlesCompleteMs": 4307,
+  "medianDownloadsFinishMs": 3645,
+  "bottleKB": 810.4,
+  "pageKB": 1636,
+  "runs": [
+   {
+    "bottlesCompleteMs": 4442,
+    "bottleDownloadsFinishMs": 3645,
+    "bottleKB": 810.4,
+    "pageKB": 1636,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 3645
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 770
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 759
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2666
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2773
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       152.83,
+       544.88,
+       67.17,
+       107.53
+      ],
+      "img": [
+       152.83,
+       544.88,
+       67.17,
+       107.53
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       273.29,
+       581.92,
+       38.17,
+       88.36
+      ],
+      "img": [
+       273.29,
+       581.92,
+       38.17,
+       88.36
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       82.85,
+       621.09,
+       27.8,
+       65.48
+      ],
+      "img": [
+       82.85,
+       621.09,
+       27.8,
+       65.48
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   },
+   {
+    "bottlesCompleteMs": 4307,
+    "bottleDownloadsFinishMs": 3622,
+    "bottleKB": 810.4,
+    "pageKB": 1636,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 3622
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 751
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 747
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2641
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2765
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       152.83,
+       544.88,
+       67.17,
+       107.53
+      ],
+      "img": [
+       152.83,
+       544.88,
+       67.17,
+       107.53
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       273.29,
+       581.92,
+       38.17,
+       88.36
+      ],
+      "img": [
+       273.29,
+       581.92,
+       38.17,
+       88.36
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       82.85,
+       621.09,
+       27.8,
+       65.48
+      ],
+      "img": [
+       82.85,
+       621.09,
+       27.8,
+       65.48
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   },
+   {
+    "bottlesCompleteMs": 3727,
+    "bottleDownloadsFinishMs": 3657,
+    "bottleKB": 810.4,
+    "pageKB": 1567,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 3657
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 782
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 769
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2783
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2845
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       152.83,
+       544.88,
+       67.17,
+       107.53
+      ],
+      "img": [
+       152.83,
+       544.88,
+       67.17,
+       107.53
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       273.29,
+       581.92,
+       38.17,
+       88.36
+      ],
+      "img": [
+       273.29,
+       581.92,
+       38.17,
+       88.36
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       82.85,
+       621.09,
+       27.8,
+       65.48
+      ],
+      "img": [
+       82.85,
+       621.09,
+       27.8,
+       65.48
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "390x844@2x": {
+  "medianBottlesCompleteMs": 3934,
+  "medianDownloadsFinishMs": 3655,
+  "bottleKB": 810.4,
+  "pageKB": 1636,
+  "runs": [
+   {
+    "bottlesCompleteMs": 3666,
+    "bottleDownloadsFinishMs": 3643,
+    "bottleKB": 810.4,
+    "pageKB": 1636,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 3643
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 765
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 734
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2678
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2786
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       152.83,
+       544.88,
+       67.17,
+       107.53
+      ],
+      "img": [
+       152.83,
+       544.88,
+       67.17,
+       107.53
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       273.29,
+       581.92,
+       38.17,
+       88.36
+      ],
+      "img": [
+       273.29,
+       581.92,
+       38.17,
+       88.36
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       82.85,
+       621.09,
+       27.8,
+       65.48
+      ],
+      "img": [
+       82.85,
+       621.09,
+       27.8,
+       65.48
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   },
+   {
+    "bottlesCompleteMs": 3934,
+    "bottleDownloadsFinishMs": 3655,
+    "bottleKB": 810.4,
+    "pageKB": 1636,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 3655
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 785
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 769
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2661
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2779
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       152.83,
+       544.88,
+       67.17,
+       107.53
+      ],
+      "img": [
+       152.83,
+       544.88,
+       67.17,
+       107.53
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       273.29,
+       581.92,
+       38.17,
+       88.36
+      ],
+      "img": [
+       273.29,
+       581.92,
+       38.17,
+       88.36
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       82.85,
+       621.09,
+       27.8,
+       65.48
+      ],
+      "img": [
+       82.85,
+       621.09,
+       27.8,
+       65.48
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   },
+   {
+    "bottlesCompleteMs": 4023,
+    "bottleDownloadsFinishMs": 3656,
+    "bottleKB": 810.4,
+    "pageKB": 1636,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 3656
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 786
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 770
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2666
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2808
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       152.83,
+       544.88,
+       67.17,
+       107.53
+      ],
+      "img": [
+       152.83,
+       544.88,
+       67.17,
+       107.53
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       273.29,
+       581.92,
+       38.17,
+       88.36
+      ],
+      "img": [
+       273.29,
+       581.92,
+       38.17,
+       88.36
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       82.85,
+       621.09,
+       27.8,
+       65.48
+      ],
+      "img": [
+       82.85,
+       621.09,
+       27.8,
+       65.48
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "430x932@3x": {
+  "medianBottlesCompleteMs": 4116,
+  "medianDownloadsFinishMs": 3654,
+  "bottleKB": 810.4,
+  "pageKB": 1647,
+  "runs": [
+   {
+    "bottlesCompleteMs": 4116,
+    "bottleDownloadsFinishMs": 3644,
+    "bottleKB": 810.4,
+    "pageKB": 1647,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 3644
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 757
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 742
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2670
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2779
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       168.51,
+       566.62,
+       74.06,
+       118.56
+      ],
+      "img": [
+       168.51,
+       566.62,
+       74.06,
+       118.56
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       301.32,
+       607.46,
+       42.09,
+       97.42
+      ],
+      "img": [
+       301.32,
+       607.46,
+       42.09,
+       97.42
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       91.36,
+       650.65,
+       30.64,
+       72.2
+      ],
+      "img": [
+       91.36,
+       650.65,
+       30.64,
+       72.2
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   },
+   {
+    "bottlesCompleteMs": 3930,
+    "bottleDownloadsFinishMs": 3654,
+    "bottleKB": 810.4,
+    "pageKB": 1647,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 3654
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 763
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 763
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2690
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2798
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       168.51,
+       566.62,
+       74.06,
+       118.56
+      ],
+      "img": [
+       168.51,
+       566.62,
+       74.06,
+       118.56
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       301.32,
+       607.46,
+       42.09,
+       97.42
+      ],
+      "img": [
+       301.32,
+       607.46,
+       42.09,
+       97.42
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       91.36,
+       650.65,
+       30.64,
+       72.2
+      ],
+      "img": [
+       91.36,
+       650.65,
+       30.64,
+       72.2
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   },
+   {
+    "bottlesCompleteMs": 4415,
+    "bottleDownloadsFinishMs": 3657,
+    "bottleKB": 810.4,
+    "pageKB": 1647,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 3657
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 772
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 757
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2652
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2759
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       168.51,
+       566.62,
+       74.06,
+       118.56
+      ],
+      "img": [
+       168.51,
+       566.62,
+       74.06,
+       118.56
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       301.32,
+       607.46,
+       42.09,
+       97.42
+      ],
+      "img": [
+       301.32,
+       607.46,
+       42.09,
+       97.42
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       91.36,
+       650.65,
+       30.64,
+       72.2
+      ],
+      "img": [
+       91.36,
+       650.65,
+       30.64,
+       72.2
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "768x1024@2x": {
+  "medianBottlesCompleteMs": 4990,
+  "medianDownloadsFinishMs": 4960,
+  "bottleKB": 820.9,
+  "pageKB": 2213,
+  "runs": [
+   {
+    "bottlesCompleteMs": 4990,
+    "bottleDownloadsFinishMs": 4976,
+    "bottleKB": 820.9,
+    "pageKB": 2213,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 4976
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 771
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 755
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2660
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2790
+     },
+     {
+      "url": "/showroom/softi.webp",
+      "kb": 10.5,
+      "finishMs": 4471
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       308.51,
+       599.69,
+       120.27,
+       192.5
+      ],
+      "img": [
+       308.51,
+       599.69,
+       120.27,
+       192.5
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       524.16,
+       665.98,
+       68.34,
+       158.2
+      ],
+      "img": [
+       524.16,
+       665.98,
+       68.34,
+       158.2
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       183.24,
+       736.14,
+       49.77,
+       117.23
+      ],
+      "img": [
+       183.24,
+       736.14,
+       49.77,
+       117.23
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   },
+   {
+    "bottlesCompleteMs": 5010,
+    "bottleDownloadsFinishMs": 4960,
+    "bottleKB": 820.9,
+    "pageKB": 2213,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 4960
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 761
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 744
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2663
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2767
+     },
+     {
+      "url": "/showroom/softi.webp",
+      "kb": 10.5,
+      "finishMs": 4472
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       308.51,
+       599.69,
+       120.27,
+       192.5
+      ],
+      "img": [
+       308.51,
+       599.69,
+       120.27,
+       192.5
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       524.16,
+       665.98,
+       68.34,
+       158.2
+      ],
+      "img": [
+       524.16,
+       665.98,
+       68.34,
+       158.2
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       183.24,
+       736.14,
+       49.77,
+       117.23
+      ],
+      "img": [
+       183.24,
+       736.14,
+       49.77,
+       117.23
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   },
+   {
+    "bottlesCompleteMs": 4940,
+    "bottleDownloadsFinishMs": 4937,
+    "bottleKB": 820.9,
+    "pageKB": 2213,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 4937
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 704
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 1234
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2704
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2801
+     },
+     {
+      "url": "/showroom/softi.webp",
+      "kb": 10.5,
+      "finishMs": 4493
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       308.51,
+       599.69,
+       120.27,
+       192.5
+      ],
+      "img": [
+       308.51,
+       599.69,
+       120.27,
+       192.5
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       524.16,
+       665.98,
+       68.34,
+       158.2
+      ],
+      "img": [
+       524.16,
+       665.98,
+       68.34,
+       158.2
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       183.24,
+       736.14,
+       49.77,
+       117.23
+      ],
+      "img": [
+       183.24,
+       736.14,
+       49.77,
+       117.23
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "1024x768@2x": {
+  "medianBottlesCompleteMs": 5042,
+  "medianDownloadsFinishMs": 5038,
+  "bottleKB": 820.9,
+  "pageKB": 2260,
+  "runs": [
+   {
+    "bottlesCompleteMs": 5016,
+    "bottleDownloadsFinishMs": 5011,
+    "bottleKB": 820.9,
+    "pageKB": 2260,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 5011
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 750
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 730
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2126
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2171
+     },
+     {
+      "url": "/showroom/softi.webp",
+      "kb": 10.5,
+      "finishMs": 2125
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       622.53,
+       275.3,
+       140.94,
+       225.59
+      ],
+      "img": [
+       622.53,
+       275.3,
+       140.94,
+       225.59
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       875.25,
+       353,
+       80.09,
+       185.39
+      ],
+      "img": [
+       875.25,
+       353,
+       80.09,
+       185.39
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       475.73,
+       435.2,
+       58.31,
+       137.39
+      ],
+      "img": [
+       475.73,
+       435.2,
+       58.31,
+       137.39
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   },
+   {
+    "bottlesCompleteMs": 5042,
+    "bottleDownloadsFinishMs": 5038,
+    "bottleKB": 820.9,
+    "pageKB": 2260,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 5038
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 720
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 1245
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2182
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2218
+     },
+     {
+      "url": "/showroom/softi.webp",
+      "kb": 10.5,
+      "finishMs": 2121
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       622.53,
+       275.3,
+       140.94,
+       225.59
+      ],
+      "img": [
+       622.53,
+       275.3,
+       140.94,
+       225.59
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       875.25,
+       353,
+       80.09,
+       185.39
+      ],
+      "img": [
+       875.25,
+       353,
+       80.09,
+       185.39
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       475.73,
+       435.2,
+       58.31,
+       137.39
+      ],
+      "img": [
+       475.73,
+       435.2,
+       58.31,
+       137.39
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   },
+   {
+    "bottlesCompleteMs": 5075,
+    "bottleDownloadsFinishMs": 5047,
+    "bottleKB": 820.9,
+    "pageKB": 2260,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 5047
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 767
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 743
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2621
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2644
+     },
+     {
+      "url": "/showroom/softi.webp",
+      "kb": 10.5,
+      "finishMs": 2582
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       622.53,
+       275.3,
+       140.94,
+       225.59
+      ],
+      "img": [
+       622.53,
+       275.3,
+       140.94,
+       225.59
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       875.25,
+       353,
+       80.09,
+       185.39
+      ],
+      "img": [
+       875.25,
+       353,
+       80.09,
+       185.39
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       475.73,
+       435.2,
+       58.31,
+       137.39
+      ],
+      "img": [
+       475.73,
+       435.2,
+       58.31,
+       137.39
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "1440x900@2x": {
+  "medianBottlesCompleteMs": 5133,
+  "medianDownloadsFinishMs": 5118,
+  "bottleKB": 820.9,
+  "pageKB": 2280,
+  "runs": [
+   {
+    "bottlesCompleteMs": 5126,
+    "bottleDownloadsFinishMs": 5090,
+    "bottleKB": 820.9,
+    "pageKB": 2280,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 5090
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 761
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 751
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2671
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2763
+     },
+     {
+      "url": "/showroom/softi.webp",
+      "kb": 10.5,
+      "finishMs": 2873
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       846.6,
+       321.44,
+       193.47,
+       309.69
+      ],
+      "img": [
+       846.6,
+       321.44,
+       193.47,
+       309.69
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       1193.53,
+       428.11,
+       109.95,
+       254.5
+      ],
+      "img": [
+       1193.53,
+       428.11,
+       109.95,
+       254.5
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       645.07,
+       540.95,
+       80.05,
+       188.61
+      ],
+      "img": [
+       645.07,
+       540.95,
+       80.05,
+       188.61
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   },
+   {
+    "bottlesCompleteMs": 5133,
+    "bottleDownloadsFinishMs": 5118,
+    "bottleKB": 820.9,
+    "pageKB": 2280,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 5118
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 764
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 749
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2650
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2774
+     },
+     {
+      "url": "/showroom/softi.webp",
+      "kb": 10.5,
+      "finishMs": 2868
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       846.6,
+       321.44,
+       193.47,
+       309.69
+      ],
+      "img": [
+       846.6,
+       321.44,
+       193.47,
+       309.69
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       1193.53,
+       428.11,
+       109.95,
+       254.5
+      ],
+      "img": [
+       1193.53,
+       428.11,
+       109.95,
+       254.5
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       645.07,
+       540.95,
+       80.05,
+       188.61
+      ],
+      "img": [
+       645.07,
+       540.95,
+       80.05,
+       188.61
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   },
+   {
+    "bottlesCompleteMs": 5164,
+    "bottleDownloadsFinishMs": 5122,
+    "bottleKB": 820.9,
+    "pageKB": 2280,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 5122
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 787
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 771
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2669
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2808
+     },
+     {
+      "url": "/showroom/softi.webp",
+      "kb": 10.5,
+      "finishMs": 2885
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       846.6,
+       321.44,
+       193.47,
+       309.69
+      ],
+      "img": [
+       846.6,
+       321.44,
+       193.47,
+       309.69
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       1193.53,
+       428.11,
+       109.95,
+       254.5
+      ],
+      "img": [
+       1193.53,
+       428.11,
+       109.95,
+       254.5
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       645.07,
+       540.95,
+       80.05,
+       188.61
+      ],
+      "img": [
+       645.07,
+       540.95,
+       80.05,
+       188.61
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "1920x1080@1x": {
+  "medianBottlesCompleteMs": 5102,
+  "medianDownloadsFinishMs": 5086,
+  "bottleKB": 820.9,
+  "pageKB": 2326,
+  "runs": [
+   {
+    "bottlesCompleteMs": 5102,
+    "bottleDownloadsFinishMs": 5085,
+    "bottleKB": 820.9,
+    "pageKB": 2326,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 5085
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 752
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 737
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2626
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2782
+     },
+     {
+      "url": "/showroom/softi.webp",
+      "kb": 10.5,
+      "finishMs": 2840
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       1108.37,
+       355.17,
+       225.72,
+       361.31
+      ],
+      "img": [
+       1108.37,
+       355.17,
+       225.72,
+       361.31
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       1513.12,
+       479.63,
+       128.28,
+       296.92
+      ],
+      "img": [
+       1513.12,
+       479.63,
+       128.28,
+       296.92
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       873.26,
+       611.28,
+       93.39,
+       220.05
+      ],
+      "img": [
+       873.26,
+       611.28,
+       93.39,
+       220.05
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   },
+   {
+    "bottlesCompleteMs": 5092,
+    "bottleDownloadsFinishMs": 5086,
+    "bottleKB": 820.9,
+    "pageKB": 2326,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 5086
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 725
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 716
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2646
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2715
+     },
+     {
+      "url": "/showroom/softi.webp",
+      "kb": 10.5,
+      "finishMs": 2842
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       1108.37,
+       355.17,
+       225.72,
+       361.31
+      ],
+      "img": [
+       1108.37,
+       355.17,
+       225.72,
+       361.31
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       1513.12,
+       479.63,
+       128.28,
+       296.92
+      ],
+      "img": [
+       1513.12,
+       479.63,
+       128.28,
+       296.92
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       873.26,
+       611.28,
+       93.39,
+       220.05
+      ],
+      "img": [
+       873.26,
+       611.28,
+       93.39,
+       220.05
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   },
+   {
+    "bottlesCompleteMs": 5152,
+    "bottleDownloadsFinishMs": 5138,
+    "bottleKB": 820.9,
+    "pageKB": 2326,
+    "files": [
+     {
+      "url": "/showroom/multix-5l.webp",
+      "kb": 710.1,
+      "finishMs": 5138
+     },
+     {
+      "url": "/showroom/ozone-15l.webp",
+      "kb": 41.8,
+      "finishMs": 778
+     },
+     {
+      "url": "/showroom/softi-500ml.webp",
+      "kb": 38.1,
+      "finishMs": 767
+     },
+     {
+      "url": "/showroom/multix.webp",
+      "kb": 9.6,
+      "finishMs": 2783
+     },
+     {
+      "url": "/showroom/ozone.webp",
+      "kb": 10.9,
+      "finishMs": 2814
+     },
+     {
+      "url": "/showroom/softi.webp",
+      "kb": 10.5,
+      "finishMs": 3001
+     }
+    ],
+    "stands": [
+     {
+      "name": "multix",
+      "link": [
+       1108.37,
+       355.17,
+       225.72,
+       361.31
+      ],
+      "img": [
+       1108.37,
+       355.17,
+       225.72,
+       361.31
+      ],
+      "src": "/showroom/multix-5l.webp",
+      "natural": [
+       737,
+       1179
+      ]
+     },
+     {
+      "name": "ozone",
+      "link": [
+       1513.12,
+       479.63,
+       128.28,
+       296.92
+      ],
+      "img": [
+       1513.12,
+       479.63,
+       128.28,
+       296.92
+      ],
+      "src": "/showroom/ozone-15l.webp",
+      "natural": [
+       298,
+       690
+      ]
+     },
+     {
+      "name": "softi",
+      "link": [
+       873.26,
+       611.28,
+       93.39,
+       220.05
+      ],
+      "img": [
+       873.26,
+       611.28,
+       93.39,
+       220.05
+      ],
+      "src": "/showroom/softi-500ml.webp",
+      "natural": [
+       293,
+       690
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

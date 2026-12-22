@@ -1,0 +1,138 @@
+{
+ "en-360x640-r1": {
+  "beforeError": {
+   "recoveryStylesLoaded": false,
+   "errorPageShown": false,
+   "errorPageStyled": null,
+   "firstIconWidth": null
+  },
+  "after": {
+   "target": "/track-order",
+   "linkFound": true,
+   "url": "/track-order",
+   "dataAllowed": 2,
+   "blocked": 11,
+   "recoveryStylesLoaded": false,
+   "errorPageShown": true,
+   "errorPageStyled": false,
+   "firstIconWidth": 360
+  },
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console ChunkLoadError: Loading chunk 3128 failed.\n(error: http://127.0.0.1:3403/_next/static/chunks/3128-cd7a2cb7c6d25b5e.js)\n    at r.f.j (http://127.0.0.1:3403/_next",
+   "pageerror Event",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "en-360x640-r2": {
+  "beforeError": {
+   "recoveryStylesLoaded": false,
+   "errorPageShown": false,
+   "errorPageStyled": null,
+   "firstIconWidth": null
+  },
+  "after": {
+   "target": "/track-order",
+   "linkFound": true,
+   "url": "/track-order",
+   "dataAllowed": 2,
+   "blocked": 11,
+   "recoveryStylesLoaded": false,
+   "errorPageShown": true,
+   "errorPageStyled": false,
+   "firstIconWidth": 360
+  },
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console ChunkLoadError: Loading chunk 3128 failed.\n(error: http://127.0.0.1:3403/_next/static/chunks/3128-cd7a2cb7c6d25b5e.js)\n    at r.f.j (http://127.0.0.1:3403/_next",
+   "pageerror Event",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "sw-360x640-r1": {
+  "beforeError": {
+   "recoveryStylesLoaded": false,
+   "errorPageShown": false,
+   "errorPageStyled": null,
+   "firstIconWidth": null
+  },
+  "after": {
+   "target": "/sw/track-order",
+   "linkFound": true,
+   "url": "/sw/track-order",
+   "dataAllowed": 2,
+   "blocked": 11,
+   "recoveryStylesLoaded": false,
+   "errorPageShown": true,
+   "errorPageStyled": false,
+   "firstIconWidth": 360
+  },
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console ChunkLoadError: Loading chunk 3128 failed.\n(error: http://127.0.0.1:3403/_next/static/chunks/3128-cd7a2cb7c6d25b5e.js)\n    at r.f.j (http://127.0.0.1:3403/_next",
+   "pageerror Event",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "sw-360x640-r2": {
+  "beforeError": {
+   "recoveryStylesLoaded": false,
+   "errorPageShown": false,
+   "errorPageStyled": null,
+   "firstIconWidth": null
+  },
+  "after": {
+   "target": "/sw/track-order",
+   "linkFound": true,
+   "url": "/sw/track-order",
+   "dataAllowed": 2,
+   "blocked": 11,
+   "recoveryStylesLoaded": false,
+   "errorPageShown": true,
+   "errorPageStyled": false,
+   "firstIconWidth": 360
+  },
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console ChunkLoadError: Loading chunk 3128 failed.\n(error: http://127.0.0.1:3403/_next/static/chunks/3128-cd7a2cb7c6d25b5e.js)\n    at r.f.j (http://127.0.0.1:3403/_next",
+   "pageerror Event",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ }
+}
