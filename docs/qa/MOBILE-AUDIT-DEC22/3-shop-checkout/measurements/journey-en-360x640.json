@@ -1,0 +1,1820 @@
+{
+ "taps": 35,
+ "typedFields": 6,
+ "screens": [
+  {
+   "name": "home + language chooser",
+   "atTap": 0
+  },
+  {
+   "name": "shop",
+   "atTap": 2
+  },
+  {
+   "name": "filter sheet",
+   "atTap": 3
+  },
+  {
+   "name": "shop filtered",
+   "atTap": 5
+  },
+  {
+   "name": "filter sheet",
+   "atTap": 6
+  },
+  {
+   "name": "shop all",
+   "atTap": 8
+  },
+  {
+   "name": "shop filtered",
+   "atTap": 9
+  },
+  {
+   "name": "product page",
+   "atTap": 10
+  },
+  {
+   "name": "product page (5LT)",
+   "atTap": 11
+  },
+  {
+   "name": "product page (1500ML)",
+   "atTap": 12
+  },
+  {
+   "name": "cart drawer",
+   "atTap": 16
+  },
+  {
+   "name": "cart page",
+   "atTap": 17
+  },
+  {
+   "name": "checkout step 1",
+   "atTap": 18
+  },
+  {
+   "name": "checkout step 2",
+   "atTap": 28
+  },
+  {
+   "name": "checkout step 3",
+   "atTap": 32
+  },
+  {
+   "name": "order received",
+   "atTap": 34
+  },
+  {
+   "name": "track order",
+   "atTap": 35
+  }
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "name": "home-language-gate",
+   "url": "/",
+   "taps": 0
+  },
+  {
+   "n": 2,
+   "name": "home",
+   "url": "/",
+   "taps": 1
+  },
+  {
+   "n": 3,
+   "name": "shop",
+   "url": "/shop",
+   "taps": 2
+  },
+  {
+   "n": 4,
+   "name": "filter-sheet",
+   "url": "/shop",
+   "taps": 3
+  },
+  {
+   "n": 5,
+   "name": "filter-sheet-laundry",
+   "url": "/shop",
+   "taps": 4
+  },
+  {
+   "n": 6,
+   "name": "shop-laundry",
+   "url": "/shop?category=laundry-care",
+   "taps": 5
+  },
+  {
+   "n": 7,
+   "name": "filter-sheet-cleared",
+   "url": "/shop?category=laundry-care",
+   "taps": 7
+  },
+  {
+   "n": 8,
+   "name": "shop-undone",
+   "url": "/shop",
+   "taps": 8,
+   "count1": "Filter & Sort",
+   "count2": "Filter & Sort"
+  },
+  {
+   "n": 9,
+   "name": "shop-laundry-tab",
+   "url": "/shop?category=laundry-care",
+   "taps": 9
+  },
+  {
+   "n": 10,
+   "name": "pdp",
+   "url": "/product/ozone-liquid-laundry-detergent-ocean-breeze-5lt",
+   "taps": 10
+  },
+  {
+   "n": 11,
+   "name": "pdp-5lt",
+   "url": "/product/ozone-liquid-laundry-detergent-ocean-breeze-5lt",
+   "taps": 11
+  },
+  {
+   "n": 12,
+   "name": "pdp-qty3",
+   "url": "/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml",
+   "taps": 14
+  },
+  {
+   "n": 13,
+   "name": "pdp-added",
+   "url": "/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml",
+   "taps": 15
+  },
+  {
+   "n": 14,
+   "name": "cart-drawer",
+   "url": "/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml",
+   "taps": 16
+  },
+  {
+   "n": 15,
+   "name": "cart",
+   "url": "/cart",
+   "taps": 17
+  },
+  {
+   "n": 16,
+   "name": "checkout-1",
+   "url": "/checkout",
+   "taps": 18
+  },
+  {
+   "n": 17,
+   "name": "checkout-1-empty-submit",
+   "url": "/checkout",
+   "taps": 19
+  },
+  {
+   "n": 18,
+   "name": "kb-name",
+   "url": "/checkout",
+   "taps": 20
+  },
+  {
+   "n": 19,
+   "name": "kb-phone",
+   "url": "/checkout",
+   "taps": 21
+  },
+  {
+   "n": 20,
+   "name": "kb-email",
+   "url": "/checkout",
+   "taps": 22
+  },
+  {
+   "n": 21,
+   "name": "checkout-1-wrong-submit",
+   "url": "/checkout",
+   "taps": 24
+  },
+  {
+   "n": 22,
+   "name": "checkout-1-filled",
+   "url": "/checkout",
+   "taps": 27
+  },
+  {
+   "n": 23,
+   "name": "checkout-2-auto-area",
+   "url": "/checkout",
+   "taps": 28
+  },
+  {
+   "n": 24,
+   "name": "checkout-2-area-menu",
+   "url": "/checkout",
+   "taps": 28
+  },
+  {
+   "n": 25,
+   "name": "checkout-2-area-chosen",
+   "url": "/checkout",
+   "taps": 29
+  },
+  {
+   "n": 26,
+   "name": "kb-address",
+   "url": "/checkout",
+   "taps": 30
+  },
+  {
+   "n": 27,
+   "name": "checkout-2-filled",
+   "url": "/checkout",
+   "taps": 31
+  },
+  {
+   "n": 28,
+   "name": "checkout-3",
+   "url": "/checkout",
+   "taps": 32
+  },
+  {
+   "n": 29,
+   "name": "checkout-3-digital",
+   "url": "/checkout",
+   "taps": 33
+  },
+  {
+   "n": 30,
+   "name": "order-received",
+   "url": "/checkout",
+   "taps": 34
+  },
+  {
+   "n": 31,
+   "name": "track-from-confirmation",
+   "url": "/track-order?order=JU-000008",
+   "taps": 35
+  }
+ ],
+ "notes": [
+  "5LT (1 left): increase button disabled = true",
+  "PDP bar after add: TSh 66,0003 itemsAdd To CartView Cart · 3 items",
+  "Empty submit -> focus/validation: fullName: Please fill out this field.",
+  "Wrong phone/email submit -> email: Please include an '@' in the email address. 'mwanaisha.not-an-email' is missing an '@'.",
+  "Area list opened automatically: true",
+  "Area options: Choose Your Area | Kariakoo (local) — TSh 4,000 | Masaki (local) — TSh 4,000 | Mikocheni (local) — TSh 4,000 | Upanga (local) — TSh 4,000 | Local QA Review — TSh 4,000",
+  "no time chip found",
+  "Bar before placing: Place Order",
+  "ORDER JU-000008 placed after 34 taps (6 fields typed) and 16 screens"
+ ],
+ "measures": {
+  "shop": {
+   "vw": 360,
+   "vh": 640,
+   "url": "/shop",
+   "scrollWidth": 360,
+   "overflowX": 0,
+   "docHeight": 4997,
+   "pastEdge": [],
+   "smallTargets": [
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Toilet Cleaner Pine Blast\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Shower Gel Bubblegum\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Shower Gel Bubblegum\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Shower Gel Romantic\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Shower Gel Romantic\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Shower Gel Aqua Splash\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Shower Gel Aqua Splash\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Shower Gel Limette & Aloevera\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Shower Gel Limette & Aloevera\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Car Wash Shampoo\"",
+     "w": 140,
+     "h": 16,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Dishwashing Liquid Lemon Fresh\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Dishwashing Liquid Lemon Fresh\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    }
+   ],
+   "smallText": [
+    {
+     "el": "a.loading-link \"Home\"",
+     "size": 12,
+     "text": "Home"
+    },
+    {
+     "el": "a.loading-link \"Shop\"",
+     "size": 12,
+     "text": "Shop"
+    },
+    {
+     "el": "button \"Search\"",
+     "size": 12,
+     "text": "Search"
+    },
+    {
+     "el": "button \"Cart\"",
+     "size": 12,
+     "text": "Cart"
+    },
+    {
+     "el": "a \"Help\"",
+     "size": 12,
+     "text": "Help"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"MULTIX\"",
+     "size": 12,
+     "text": "Multix"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"MULTIX\"",
+     "size": 12,
+     "text": "Multix"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"MULTIX\"",
+     "size": 12,
+     "text": "Multix"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"MULTIX\"",
+     "size": 12,
+     "text": "Multix"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"MULTIX\"",
+     "size": 12,
+     "text": "Multix"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"QUACK\"",
+     "size": 12,
+     "text": "Quack"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    }
+   ],
+   "lowContrast": [],
+   "fields": [],
+   "truncated": [],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW\"",
+     "pos": "sticky",
+     "top": 44,
+     "bottom": 104,
+     "h": 60,
+     "w": 360
+    },
+    {
+     "el": "nav.fixed.inset-x-0.bottom-0 \"Main navigation\"",
+     "pos": "fixed",
+     "top": 584,
+     "bottom": 640,
+     "h": 56,
+     "w": 360
+    },
+    {
+     "el": "div.shop-bar.mb-8.flex \"All Products Laundry Care Kitchen Washroom Hou",
+     "pos": "sticky",
+     "top": 208,
+     "bottom": 260,
+     "h": 52,
+     "w": 328
+    }
+   ],
+   "covered": [
+    "button.rubber-segment__item \"Kitchen\" under button.flex.h-11.shrink-0 \"Filter & Sort\"",
+    "button.instant-action.absolute.inset-y-0 \"Add Multix Multipurpose Detergent Lemon Fresh 5LT \" under a.loading-link \"Shop\"",
+    "button.instant-action.absolute.inset-y-0 \"Add Multix Multipurpose Detergent Lemon Fresh 750M\" under svg \"\""
+   ],
+   "cls": 0,
+   "shifts": [],
+   "lcp": 784,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP01-A02/primary.webp",
+     "natural": 800,
+     "shown": 156,
+     "complete": true,
+     "loading": "auto"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP01-A06/primary.webp",
+     "natural": 800,
+     "shown": 156,
+     "complete": true,
+     "loading": "auto"
+    }
+   ]
+  },
+  "sheet": {
+   "vw": 360,
+   "vh": 640,
+   "url": "/shop",
+   "scrollWidth": 360,
+   "overflowX": 0,
+   "docHeight": 4997,
+   "pastEdge": [],
+   "smallTargets": [
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Toilet Cleaner Pine Blast\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Shower Gel Bubblegum\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Shower Gel Bubblegum\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Shower Gel Romantic\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Shower Gel Romantic\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Shower Gel Aqua Splash\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Shower Gel Aqua Splash\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Shower Gel Limette & Aloevera\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Shower Gel Limette & Aloevera\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Car Wash Shampoo\"",
+     "w": 140,
+     "h": 16,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Dishwashing Liquid Lemon Fresh\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Dishwashing Liquid Lemon Fresh\"",
+     "w": 140,
+     "h": 40,
+     "inline": false
+    }
+   ],
+   "smallText": [
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"MULTIX\"",
+     "size": 12,
+     "text": "Multix"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"MULTIX\"",
+     "size": 12,
+     "text": "Multix"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"MULTIX\"",
+     "size": 12,
+     "text": "Multix"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"MULTIX\"",
+     "size": 12,
+     "text": "Multix"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"MULTIX\"",
+     "size": 12,
+     "text": "Multix"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"QUACK\"",
+     "size": 12,
+     "text": "Quack"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"BUBBLES\"",
+     "size": 12,
+     "text": "Bubbles"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"BUBBLES\"",
+     "size": 12,
+     "text": "Bubbles"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"BEST SELLER\"",
+     "size": 10,
+     "text": "Best Seller"
+    }
+   ],
+   "lowContrast": [],
+   "fields": [],
+   "truncated": [],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW\"",
+     "pos": "sticky",
+     "top": 44,
+     "bottom": 104,
+     "h": 60,
+     "w": 360
+    },
+    {
+     "el": "div.shop-bar.mb-8.flex \"All Products Laundry Care Kitchen Washroom Hou",
+     "pos": "sticky",
+     "top": 208,
+     "bottom": 260,
+     "h": 52,
+     "w": 328
+    },
+    {
+     "el": "dialog.bottom-sheet \"Filter & Sort Sort Products Best Sellers First Pr",
+     "pos": "fixed",
+     "top": 77,
+     "bottom": 640,
+     "h": 563,
+     "w": 360
+    }
+   ],
+   "covered": [
+    "button.absolute.top-1/2.right-0 \"Dismiss Announcement\" under dialog.bottom-sheet \"Filter & Sort Sort Products Best Seller",
+    "a.loading-link.showroom-logo.flex \"Jojo Usafi Home\" under dialog.bottom-sheet \"Filter & Sort Sort Products Best Seller",
+    "button.instant-action.min-h-11.min-w-11 \"EN\" under dialog.bottom-sheet \"Filter & Sort Sort Products Best Seller",
+    "button.instant-action.min-h-11.min-w-11 \"SW\" under dialog.bottom-sheet \"Filter & Sort Sort Products Best Seller",
+    "button.flex.h-11.w-11 \"Search Products\" under dialog.bottom-sheet \"Filter & Sort Sort Products Best Seller",
+    "button.showroom-cart-button.relative.flex \"Your Cart, 0 items\" under dialog.bottom-sheet \"Filter & Sort Sort Products Best Seller",
+    "button.flex.h-11.w-11 \"Open Menu\" under dialog.bottom-sheet \"Filter & Sort Sort Products Best Seller",
+    "button.rubber-segment__item \"All Products\" under label.flex.min-h-11.items-center \"Price: Low To High\"",
+    "button.rubber-segment__item \"Laundry Care\" under label.flex.min-h-11.items-center \"Price: Low To High\"",
+    "button.rubber-segment__item \"Kitchen\" under label.flex.min-h-11.items-center \"Price: Low To High\""
+   ],
+   "cls": 0,
+   "shifts": [],
+   "lcp": 784,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP01-A02/primary.webp",
+     "natural": 800,
+     "shown": 156,
+     "complete": true,
+     "loading": "auto"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP01-A06/primary.webp",
+     "natural": 800,
+     "shown": 156,
+     "complete": true,
+     "loading": "auto"
+    }
+   ]
+  },
+  "pdp": {
+   "vw": 360,
+   "vh": 640,
+   "url": "/product/ozone-liquid-laundry-detergent-ocean-breeze-5lt",
+   "scrollWidth": 360,
+   "overflowX": 0,
+   "docHeight": 2120,
+   "pastEdge": [],
+   "smallTargets": [
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Fabric Softener Ocean Paradise\"",
+     "w": 128,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Bleach Regular\"",
+     "w": 128,
+     "h": 40,
+     "inline": false
+    }
+   ],
+   "smallText": [
+    {
+     "el": "a.loading-link \"Home\"",
+     "size": 12,
+     "text": "Home"
+    },
+    {
+     "el": "a.loading-link \"Shop\"",
+     "size": 12,
+     "text": "Shop"
+    },
+    {
+     "el": "button \"Search\"",
+     "size": 12,
+     "text": "Search"
+    },
+    {
+     "el": "button \"Cart\"",
+     "size": 12,
+     "text": "Cart"
+    },
+    {
+     "el": "a \"Help\"",
+     "size": 12,
+     "text": "Help"
+    },
+    {
+     "el": "span.pdp-zoom-label.hidden \"Zoom Photo\"",
+     "size": 13,
+     "text": "Zoom Photo"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"TASHU\"",
+     "size": 12,
+     "text": "Tashu"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"WIN\"",
+     "size": 12,
+     "text": "Win"
+    },
+    {
+     "el": "span \"© 2026 Jojo Usafi. All rights reserved.\"",
+     "size": 13,
+     "text": "© 2026 Jojo Usafi. All rights reserved."
+    },
+    {
+     "el": "span \"Delivering across selected Dar es Salaam areas\"",
+     "size": 13,
+     "text": "Delivering across selected Dar es Salaam"
+    }
+   ],
+   "lowContrast": [],
+   "fields": [
+    {
+     "el": "input.absolute.inset-0.h-full \"Quantity\"",
+     "type": "text",
+     "inputmode": "numeric",
+     "autocomplete": "off",
+     "font": 18,
+     "h": 54,
+     "w": 44
+    }
+   ],
+   "truncated": [],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW\"",
+     "pos": "sticky",
+     "top": 0,
+     "bottom": 60,
+     "h": 60,
+     "w": 360
+    },
+    {
+     "el": "nav.fixed.inset-x-0.bottom-0 \"Main navigation\"",
+     "pos": "fixed",
+     "top": 584,
+     "bottom": 640,
+     "h": 56,
+     "w": 360
+    }
+   ],
+   "covered": [
+    "input.absolute.inset-0.h-full \"Quantity\" under span.absolute.inset-0.flex \"\""
+   ],
+   "cls": 0,
+   "shifts": [],
+   "lcp": 784,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-A02/primary.webp",
+     "natural": 800,
+     "shown": 129,
+     "complete": true,
+     "loading": "auto"
+    }
+   ]
+  },
+  "drawer": {
+   "vw": 360,
+   "vh": 640,
+   "url": "/product/ozone-liquid-laundry-detergent-ocean-breeze-1500ml",
+   "scrollWidth": 360,
+   "overflowX": 0,
+   "docHeight": 2088,
+   "pastEdge": [],
+   "smallTargets": [],
+   "smallText": [],
+   "lowContrast": [],
+   "fields": [],
+   "truncated": [],
+   "fixed": [
+    {
+     "el": "dialog.slide-over \"Your Cart\"",
+     "pos": "fixed",
+     "top": 0,
+     "bottom": 640,
+     "h": 640,
+     "w": 360
+    },
+    {
+     "el": "div.cart-drawer-header.flex.h-16 \"Your Cart (3) Close\"",
+     "pos": "sticky",
+     "top": 0,
+     "bottom": 52,
+     "h": 52,
+     "w": 360
+    }
+   ],
+   "covered": [
+    "button.slide-over-backdrop \"Close Cart\" under span.flex.flex-wrap.items-center \"TSh 48,200\""
+   ],
+   "cls": 0,
+   "shifts": [],
+   "lcp": 784,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-A03/primary.webp",
+     "natural": 800,
+     "shown": 129,
+     "complete": true,
+     "loading": "auto"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-A03/primary.webp",
+     "natural": 800,
+     "shown": 62,
+     "complete": true,
+     "loading": "lazy"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-B02/primary.webp",
+     "natural": 800,
+     "shown": 44,
+     "complete": true,
+     "loading": "lazy"
+    }
+   ]
+  },
+  "cart": {
+   "vw": 360,
+   "vh": 640,
+   "url": "/cart",
+   "scrollWidth": 360,
+   "overflowX": 0,
+   "docHeight": 1535,
+   "pastEdge": [],
+   "smallTargets": [],
+   "smallText": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "size": 11,
+     "text": "3"
+    },
+    {
+     "el": "p.font-black.tracking-widest.text-brand-700 \"OZONE\"",
+     "size": 10,
+     "text": "Ozone"
+    },
+    {
+     "el": "p.text-xs.font-bold.whitespace-nowrap \"Delivery Fee At Checkout\"",
+     "size": 12,
+     "text": "Delivery Fee At Checkout"
+    },
+    {
+     "el": "span \"© 2026 Jojo Usafi. All rights reserved.\"",
+     "size": 13,
+     "text": "© 2026 Jojo Usafi. All rights reserved."
+    },
+    {
+     "el": "span \"Delivering across selected Dar es Salaam areas\"",
+     "size": 13,
+     "text": "Delivering across selected Dar es Salaam"
+    }
+   ],
+   "lowContrast": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "ratio": 3.68,
+     "size": 11,
+     "fg": "rgb(255, 255, 255)",
+     "text": "3"
+    }
+   ],
+   "fields": [],
+   "truncated": [],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW 3\"",
+     "pos": "sticky",
+     "top": 0,
+     "bottom": 60,
+     "h": 60,
+     "w": 360
+    },
+    {
+     "el": "div.fixed.inset-x-0.bottom-0 \"Subtotal TSh 66,000 Delivery Fee At Chec",
+     "pos": "fixed",
+     "top": 571,
+     "bottom": 640,
+     "h": 69,
+     "w": 360
+    }
+   ],
+   "covered": [],
+   "cls": 0,
+   "shifts": [],
+   "lcp": 784,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-A03/primary.webp",
+     "natural": 800,
+     "shown": 62,
+     "complete": true,
+     "loading": "lazy"
+    }
+   ]
+  },
+  "checkout1": {
+   "vw": 360,
+   "vh": 640,
+   "url": "/checkout",
+   "scrollWidth": 360,
+   "overflowX": 0,
+   "docHeight": 2358,
+   "pastEdge": [],
+   "smallTargets": [],
+   "smallText": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "size": 11,
+     "text": "3"
+    },
+    {
+     "el": "p.text-xs.font-bold.whitespace-nowrap \"+ Delivery\"",
+     "size": 12,
+     "text": "+ Delivery"
+    },
+    {
+     "el": "span \"© 2026 Jojo Usafi. All rights reserved.\"",
+     "size": 13,
+     "text": "© 2026 Jojo Usafi. All rights reserved."
+    },
+    {
+     "el": "span \"Delivering across selected Dar es Salaam areas\"",
+     "size": 13,
+     "text": "Delivering across selected Dar es Salaam"
+    }
+   ],
+   "lowContrast": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "ratio": 3.68,
+     "size": 11,
+     "fg": "rgb(255, 255, 255)",
+     "text": "3"
+    }
+   ],
+   "fields": [
+    {
+     "el": "input#fullName.h-14.w-full.rounded-2xl \"Your full name\"",
+     "type": "text",
+     "inputmode": "",
+     "autocomplete": "name",
+     "font": 16,
+     "h": 56,
+     "w": 286
+    },
+    {
+     "el": "input#phone.h-14.w-full.rounded-2xl \"07XX XXX XXX\"",
+     "type": "tel",
+     "inputmode": "tel",
+     "autocomplete": "tel",
+     "font": 16,
+     "h": 56,
+     "w": 286
+    },
+    {
+     "el": "input#email.h-14.w-full.rounded-2xl \"you@example.com\"",
+     "type": "email",
+     "inputmode": "",
+     "autocomplete": "email",
+     "font": 16,
+     "h": 56,
+     "w": 286
+    }
+   ],
+   "truncated": [],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW 3\"",
+     "pos": "sticky",
+     "top": 0,
+     "bottom": 60,
+     "h": 60,
+     "w": 360
+    },
+    {
+     "el": "div.fixed.inset-x-0.bottom-0 \"Subtotal TSh 66,000 + Delivery Continue ",
+     "pos": "fixed",
+     "top": 571,
+     "bottom": 640,
+     "h": 69,
+     "w": 360
+    }
+   ],
+   "covered": [],
+   "cls": 0,
+   "shifts": [],
+   "lcp": 784,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    }
+   ]
+  },
+  "checkout2": {
+   "vw": 360,
+   "vh": 640,
+   "url": "/checkout",
+   "scrollWidth": 360,
+   "overflowX": 0,
+   "docHeight": 2366,
+   "pastEdge": [],
+   "smallTargets": [
+    {
+     "el": "button#zoneSlug.glide-select__trigger \"Delivery Area\"",
+     "w": 286,
+     "h": 38,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-0.glide-select__option \"Choose Your Area\"",
+     "w": 278,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-1.glide-select__option \"Kariakoo (local) — TSh 4,000\"",
+     "w": 278,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-2.glide-select__option \"Masaki (local) — TSh 4,000\"",
+     "w": 278,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-3.glide-select__option \"Mikocheni (local) — TSh 4,000\"",
+     "w": 278,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-4.glide-select__option \"Upanga (local) — TSh 4,000\"",
+     "w": 278,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-5.glide-select__option \"Local QA Review — TSh 4,000\"",
+     "w": 278,
+     "h": 34,
+     "inline": false
+    }
+   ],
+   "smallText": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "size": 11,
+     "text": "3"
+    },
+    {
+     "el": "span.glide-select__label \"Choose Your Area\"",
+     "size": 13,
+     "text": "Choose Your Area"
+    },
+    {
+     "el": "p.text-xs.font-bold.whitespace-nowrap \"+ Delivery\"",
+     "size": 12,
+     "text": "+ Delivery"
+    },
+    {
+     "el": "span \"© 2026 Jojo Usafi. All rights reserved.\"",
+     "size": 13,
+     "text": "© 2026 Jojo Usafi. All rights reserved."
+    },
+    {
+     "el": "span \"Delivering across selected Dar es Salaam areas\"",
+     "size": 13,
+     "text": "Delivering across selected Dar es Salaam"
+    },
+    {
+     "el": "span.glide-select__name \"Choose Your Area\"",
+     "size": 13,
+     "text": "Choose Your Area"
+    },
+    {
+     "el": "span.glide-select__name \"Kariakoo (local) — TSh 4,000\"",
+     "size": 13,
+     "text": "Kariakoo (local) — TSh 4,000"
+    },
+    {
+     "el": "span.glide-select__name \"Masaki (local) — TSh 4,000\"",
+     "size": 13,
+     "text": "Masaki (local) — TSh 4,000"
+    },
+    {
+     "el": "span.glide-select__name \"Mikocheni (local) — TSh 4,000\"",
+     "size": 13,
+     "text": "Mikocheni (local) — TSh 4,000"
+    },
+    {
+     "el": "span.glide-select__name \"Upanga (local) — TSh 4,000\"",
+     "size": 13,
+     "text": "Upanga (local) — TSh 4,000"
+    },
+    {
+     "el": "span.glide-select__name \"Local QA Review — TSh 4,000\"",
+     "size": 13,
+     "text": "Local QA Review — TSh 4,000"
+    }
+   ],
+   "lowContrast": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "ratio": 3.68,
+     "size": 11,
+     "fg": "rgb(255, 255, 255)",
+     "text": "3"
+    }
+   ],
+   "fields": [
+    {
+     "el": "textarea#address.w-full.rounded-2xl.border \"Street, building, landmark near you\"",
+     "type": "textarea",
+     "inputmode": "",
+     "autocomplete": "street-address",
+     "font": 16,
+     "h": 106,
+     "w": 286
+    },
+    {
+     "el": "input#instructions.h-14.w-full.rounded-2xl \"Gate colour, floor, best time to call\"",
+     "type": "text",
+     "inputmode": "",
+     "autocomplete": "",
+     "font": 16,
+     "h": 56,
+     "w": 286
+    }
+   ],
+   "truncated": [
+    "p.truncate.text-sm.font-semibold \"Mwanaisha Abdallah Rajab Mohamed Kassim Al-Hinawy \" 546>183"
+   ],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW 3\"",
+     "pos": "sticky",
+     "top": 0,
+     "bottom": 60,
+     "h": 60,
+     "w": 360
+    },
+    {
+     "el": "div.fixed.inset-x-0.bottom-0 \"Subtotal TSh 66,000 + Delivery Choose Yo",
+     "pos": "fixed",
+     "top": 571,
+     "bottom": 640,
+     "h": 69,
+     "w": 360
+    },
+    {
+     "el": "div.glide-select__menu \"Choose Your Area Kariakoo (local) — TSh 4,000 ",
+     "pos": "fixed",
+     "top": 313,
+     "bottom": 530,
+     "h": 217,
+     "w": 286
+    }
+   ],
+   "covered": [
+    "textarea#address.w-full.rounded-2xl.border \"Street, building, landmark near you\" under span.glide-select__name \"Masaki (local) — TSh 4,000\""
+   ],
+   "cls": 0,
+   "shifts": [],
+   "lcp": 784,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    }
+   ]
+  },
+  "areaMenu": {
+   "vw": 360,
+   "vh": 640,
+   "url": "/checkout",
+   "scrollWidth": 360,
+   "overflowX": 0,
+   "docHeight": 2366,
+   "pastEdge": [],
+   "smallTargets": [
+    {
+     "el": "button#zoneSlug.glide-select__trigger \"Delivery Area\"",
+     "w": 286,
+     "h": 38,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-0.glide-select__option \"Choose Your Area\"",
+     "w": 278,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-1.glide-select__option \"Kariakoo (local) — TSh 4,000\"",
+     "w": 278,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-2.glide-select__option \"Masaki (local) — TSh 4,000\"",
+     "w": 278,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-3.glide-select__option \"Mikocheni (local) — TSh 4,000\"",
+     "w": 278,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-4.glide-select__option \"Upanga (local) — TSh 4,000\"",
+     "w": 278,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-5.glide-select__option \"Local QA Review — TSh 4,000\"",
+     "w": 278,
+     "h": 34,
+     "inline": false
+    }
+   ],
+   "smallText": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "size": 11,
+     "text": "3"
+    },
+    {
+     "el": "span.glide-select__label \"Choose Your Area\"",
+     "size": 13,
+     "text": "Choose Your Area"
+    },
+    {
+     "el": "p.text-xs.font-bold.whitespace-nowrap \"+ Delivery\"",
+     "size": 12,
+     "text": "+ Delivery"
+    },
+    {
+     "el": "span \"© 2026 Jojo Usafi. All rights reserved.\"",
+     "size": 13,
+     "text": "© 2026 Jojo Usafi. All rights reserved."
+    },
+    {
+     "el": "span \"Delivering across selected Dar es Salaam areas\"",
+     "size": 13,
+     "text": "Delivering across selected Dar es Salaam"
+    },
+    {
+     "el": "span.glide-select__name \"Choose Your Area\"",
+     "size": 13,
+     "text": "Choose Your Area"
+    },
+    {
+     "el": "span.glide-select__name \"Kariakoo (local) — TSh 4,000\"",
+     "size": 13,
+     "text": "Kariakoo (local) — TSh 4,000"
+    },
+    {
+     "el": "span.glide-select__name \"Masaki (local) — TSh 4,000\"",
+     "size": 13,
+     "text": "Masaki (local) — TSh 4,000"
+    },
+    {
+     "el": "span.glide-select__name \"Mikocheni (local) — TSh 4,000\"",
+     "size": 13,
+     "text": "Mikocheni (local) — TSh 4,000"
+    },
+    {
+     "el": "span.glide-select__name \"Upanga (local) — TSh 4,000\"",
+     "size": 13,
+     "text": "Upanga (local) — TSh 4,000"
+    },
+    {
+     "el": "span.glide-select__name \"Local QA Review — TSh 4,000\"",
+     "size": 13,
+     "text": "Local QA Review — TSh 4,000"
+    }
+   ],
+   "lowContrast": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "ratio": 3.68,
+     "size": 11,
+     "fg": "rgb(255, 255, 255)",
+     "text": "3"
+    }
+   ],
+   "fields": [
+    {
+     "el": "textarea#address.w-full.rounded-2xl.border \"Street, building, landmark near you\"",
+     "type": "textarea",
+     "inputmode": "",
+     "autocomplete": "street-address",
+     "font": 16,
+     "h": 106,
+     "w": 286
+    },
+    {
+     "el": "input#instructions.h-14.w-full.rounded-2xl \"Gate colour, floor, best time to call\"",
+     "type": "text",
+     "inputmode": "",
+     "autocomplete": "",
+     "font": 16,
+     "h": 56,
+     "w": 286
+    }
+   ],
+   "truncated": [
+    "p.truncate.text-sm.font-semibold \"Mwanaisha Abdallah Rajab Mohamed Kassim Al-Hinawy \" 546>183"
+   ],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW 3\"",
+     "pos": "sticky",
+     "top": 0,
+     "bottom": 60,
+     "h": 60,
+     "w": 360
+    },
+    {
+     "el": "div.fixed.inset-x-0.bottom-0 \"Subtotal TSh 66,000 + Delivery Choose Yo",
+     "pos": "fixed",
+     "top": 571,
+     "bottom": 640,
+     "h": 69,
+     "w": 360
+    },
+    {
+     "el": "div.glide-select__menu \"Choose Your Area Kariakoo (local) — TSh 4,000 ",
+     "pos": "fixed",
+     "top": 313,
+     "bottom": 530,
+     "h": 217,
+     "w": 286
+    }
+   ],
+   "covered": [
+    "textarea#address.w-full.rounded-2xl.border \"Street, building, landmark near you\" under span.glide-select__name \"Masaki (local) — TSh 4,000\""
+   ],
+   "cls": 0,
+   "shifts": [],
+   "lcp": 784,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    }
+   ]
+  },
+  "checkout3": {
+   "vw": 360,
+   "vh": 640,
+   "url": "/checkout",
+   "scrollWidth": 360,
+   "overflowX": 0,
+   "docHeight": 1996,
+   "pastEdge": [],
+   "smallTargets": [],
+   "smallText": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "size": 11,
+     "text": "3"
+    },
+    {
+     "el": "span \"© 2026 Jojo Usafi. All rights reserved.\"",
+     "size": 13,
+     "text": "© 2026 Jojo Usafi. All rights reserved."
+    },
+    {
+     "el": "span \"Delivering across selected Dar es Salaam areas\"",
+     "size": 13,
+     "text": "Delivering across selected Dar es Salaam"
+    }
+   ],
+   "lowContrast": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "ratio": 3.68,
+     "size": 11,
+     "fg": "rgb(255, 255, 255)",
+     "text": "3"
+    }
+   ],
+   "fields": [],
+   "truncated": [
+    "p.truncate.text-sm.font-semibold \"Mwanaisha Abdallah Rajab Mohamed Kassim Al-Hinawy \" 546>183",
+    "p.truncate.text-sm.font-semibold \"Kariakoo (local) · Mikocheni B, Mtaa wa Kilimani k\" 1395>183"
+   ],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW 3\"",
+     "pos": "sticky",
+     "top": 0,
+     "bottom": 60,
+     "h": 60,
+     "w": 360
+    },
+    {
+     "el": "div.fixed.inset-x-0.bottom-0 \"Total TSh 70,000 Place Order\"",
+     "pos": "fixed",
+     "top": 571,
+     "bottom": 640,
+     "h": 69,
+     "w": 360
+    }
+   ],
+   "covered": [],
+   "cls": 0,
+   "shifts": [],
+   "lcp": 784,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    }
+   ]
+  },
+  "received": {
+   "vw": 360,
+   "vh": 640,
+   "url": "/checkout",
+   "scrollWidth": 360,
+   "overflowX": 0,
+   "docHeight": 2102,
+   "pastEdge": [],
+   "smallTargets": [],
+   "smallText": [
+    {
+     "el": "p.mt-4.text-xs.font-black \"ORDER RECEIVED\"",
+     "size": 12,
+     "text": "Order received"
+    },
+    {
+     "el": "span \"© 2026 Jojo Usafi. All rights reserved.\"",
+     "size": 13,
+     "text": "© 2026 Jojo Usafi. All rights reserved."
+    },
+    {
+     "el": "span \"Delivering across selected Dar es Salaam areas\"",
+     "size": 13,
+     "text": "Delivering across selected Dar es Salaam"
+    }
+   ],
+   "lowContrast": [],
+   "fields": [],
+   "truncated": [],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW\"",
+     "pos": "sticky",
+     "top": 44,
+     "bottom": 104,
+     "h": 60,
+     "w": 360
+    }
+   ],
+   "covered": [],
+   "cls": 0,
+   "shifts": [],
+   "lcp": 784,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    }
+   ]
+  },
+  "track": {
+   "vw": 360,
+   "vh": 640,
+   "url": "/track-order?order=JU-000008",
+   "scrollWidth": 360,
+   "overflowX": 0,
+   "docHeight": 1807,
+   "pastEdge": [],
+   "smallTargets": [
+    {
+     "el": "a.loading-link.py-3.font-bold \"Need Help?\"",
+     "w": 77,
+     "h": 43,
+     "inline": true
+    }
+   ],
+   "smallText": [
+    {
+     "el": "a.loading-link \"Home\"",
+     "size": 12,
+     "text": "Home"
+    },
+    {
+     "el": "a.loading-link \"Shop\"",
+     "size": 12,
+     "text": "Shop"
+    },
+    {
+     "el": "button \"Search\"",
+     "size": 12,
+     "text": "Search"
+    },
+    {
+     "el": "button \"Cart\"",
+     "size": 12,
+     "text": "Cart"
+    },
+    {
+     "el": "a \"Help\"",
+     "size": 12,
+     "text": "Help"
+    },
+    {
+     "el": "span \"© 2026 Jojo Usafi. All rights reserved.\"",
+     "size": 13,
+     "text": "© 2026 Jojo Usafi. All rights reserved."
+    },
+    {
+     "el": "span \"Delivering across selected Dar es Salaam areas\"",
+     "size": 13,
+     "text": "Delivering across selected Dar es Salaam"
+    }
+   ],
+   "lowContrast": [],
+   "fields": [
+    {
+     "el": "input#order-number.h-14.w-full.rounded-2xl \"JU-000008\"",
+     "type": "text",
+     "inputmode": "text",
+     "autocomplete": "off",
+     "font": 16,
+     "h": 56,
+     "w": 286
+    },
+    {
+     "el": "input#phone.h-14.w-full.rounded-2xl \"07XX XXX XXX\"",
+     "type": "tel",
+     "inputmode": "tel",
+     "autocomplete": "tel",
+     "font": 16,
+     "h": 56,
+     "w": 286
+    }
+   ],
+   "truncated": [],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW\"",
+     "pos": "sticky",
+     "top": 44,
+     "bottom": 104,
+     "h": 60,
+     "w": 360
+    },
+    {
+     "el": "nav.fixed.inset-x-0.bottom-0 \"Main navigation\"",
+     "pos": "fixed",
+     "top": 584,
+     "bottom": 640,
+     "h": 56,
+     "w": 360
+    }
+   ],
+   "covered": [],
+   "cls": 0,
+   "shifts": [],
+   "lcp": 784,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    }
+   ]
+  }
+ },
+ "order": "JU-000008",
+ "tapsToOrder": 34,
+ "screensToOrder": 16,
+ "log": {
+  "blocked": [],
+  "console": [],
+  "pageErrors": [],
+  "failed": [
+   "net::ERR_ABORTED http://127.0.0.1:3403/shop?_rsc=gacvGND0f8P7HLj8",
+   "net::ERR_ABORTED http://127.0.0.1:3403/shop?_rsc=VJqACDWj84mlNKZe",
+   "net::ERR_ABORTED http://127.0.0.1:3403/shop?category=laundry-care&_rsc=_Vr80TswopJbYZCP",
+   "net::ERR_ABORTED http://127.0.0.1:3403/checkout"
+  ]
+ }
+}
