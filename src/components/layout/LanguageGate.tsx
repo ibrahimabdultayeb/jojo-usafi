@@ -1,18 +1,23 @@
 "use client";
 
 import { containModal, focusContent } from "@/lib/a11y/modal-focus";
-import { PendingContent } from "@/components/ui/Loader";
+import Image from "next/image";
+import { createPortal } from "react-dom";
+import { Icon } from "@/components/ui/Icon";
+import { InlineLoader } from "@/components/ui/Loader";
+import styles from "./LanguageGate.module.css";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { switchLocale } from "@/components/layout/LanguageSwitcher";
 import { useLocale } from "@/lib/i18n/client";
 import {
   LOCALE_STORAGE_KEY,
+  getDictionary,
   isLocale,
   localeName,
   locales,
   type Locale,
-} from "@/lib/i18n/config";
+} from "@/lib/i18n";
 
 /**
  * First-visit language chooser, and the remembered preference.
@@ -35,6 +40,7 @@ export function LanguageGate() {
   const { locale, t } = useLocale();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [changing, setChanging] = useState<Locale | null>(null);
   const dialog = useRef<HTMLDivElement>(null);
   const firstButton = useRef<HTMLButtonElement>(null);
 
@@ -72,27 +78,39 @@ export function LanguageGate() {
     setOpen(true);
   }, [locale, pathname]);
 
-  useEffect(() => {
-    if (!open) return;
-    if (!dialog.current) return;
-    const restoreFocus = containModal(dialog.current, firstButton.current);
+  useLayoutEffect(() => {
+    const card = dialog.current;
+    const layer = card?.parentElement;
+    if (!open || !card || !layer) return;
 
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") choose(locale);
-    };
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
+    // Keep the page's stable scrollbar gutter. A fixed inset alone would
+    // centre the card inside that narrower area, even with scrolling locked.
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
+    const viewport = window.visualViewport;
+    function fitViewport() {
+      if (!viewport || !layer) return;
+      layer.style.width = `${viewport.width}px`;
+      layer.style.height = `${viewport.height}px`;
+      layer.style.left = `${viewport.offsetLeft}px`;
+      layer.style.top = `${viewport.offsetTop}px`;
+    }
+    fitViewport();
+    viewport?.addEventListener("resize", fitViewport);
+    viewport?.addEventListener("scroll", fitViewport);
+
+    const restoreFocus = containModal(card, card.scrollHeight > card.clientHeight ? card : firstButton.current);
+    const enter = animateChooser(layer, card, false);
     return () => {
-      document.body.style.overflow = previous;
-      window.removeEventListener("keydown", onKey);
+      enter.cancel();
+      viewport?.removeEventListener("resize", fitViewport);
+      viewport?.removeEventListener("scroll", fitViewport);
+      root.style.overflow = previous;
       restoreFocus();
     };
-    // `choose` is stable for the lifetime of this component.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, locale]);
+  }, [open]);
 
-  const [changing, setChanging] = useState<Locale | null>(null);
   // A full locale navigation can restore this exact React tree from bfcache.
   useEffect(() => {
     const reset = () => setChanging(null);
@@ -101,6 +119,9 @@ export function LanguageGate() {
   }, []);
 
   function choose(chosen: Locale) {
+    const card = dialog.current;
+    if (changing || !card?.parentElement) return;
+    setChanging(chosen);
     try {
       window.localStorage.setItem(LOCALE_STORAGE_KEY, chosen);
       window.sessionStorage.setItem(SESSION_APPLIED_KEY, "1");
@@ -108,76 +129,94 @@ export function LanguageGate() {
       // Carry on: the shopper still gets the language they asked for.
     }
     if (chosen === locale) {
-      setOpen(false);
+      const exit = animateChooser(card.parentElement, card, true);
+      exit.onfinish = () => {
+        setOpen(false);
+        setChanging(null);
+      };
       return;
     }
-    setChanging(chosen);
+    // A different locale replaces the document. Keep progress visible
+    // until it arrives, without delaying navigation for an animation.
     try { switchLocale(chosen, pathname); } catch { setChanging(null); }
   }
 
   if (!open) return null;
 
-  const continueLabel: Record<Locale, string> = {
-    en: t.language.continueEnglish,
-    sw: t.language.continueSwahili,
-  };
-
-  return (
-    <div className="fixed inset-0 z-60 flex items-end justify-center p-4 sm:items-center">
-      <div aria-hidden className="fade-in absolute inset-0 bg-slate-900/50 backdrop-blur-sm" />
-
+  const other = locale === "en" ? "sw" : "en";
+  const secondary = getDictionary(other).language;
+  return createPortal(
+    <div className={styles.layer}>
       <div
         ref={dialog}
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="language-chooser-title"
-        className="fade-in relative w-full max-w-md rounded-[2rem] bg-white p-6 shadow-2xl sm:p-8"
+        className={styles.card}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") choose(locale);
+        }}
+        onFocus={(event) => {
+          // The shared trap wraps focus with preventScroll. Reveal the
+          // focused row within a short card, including on Shift+Tab.
+          if (event.target !== event.currentTarget) {
+            event.target.scrollIntoView({ block: "nearest", behavior: "instant" });
+          }
+        }}
       >
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 font-display text-xl font-black text-brand-700">
-          J
-        </span>
-
-        <h2
-          id="language-chooser-title"
-          className="mt-4 font-display text-2xl font-bold tracking-tight text-slate-900"
-        >
+        <Image src="/showroom/jojo-usafi.webp" alt="Jojo Usafi" width={60} height={60} className={styles.logo} />
+        <h2 id="language-chooser-title" lang={locale} className={styles.title}>
           {t.language.chooserTitle}
         </h2>
-        <p className="mt-2 text-sm leading-relaxed font-medium text-slate-500">
-          {t.language.chooserBody}
-        </p>
+        <p lang={other} className={styles.subtitle}>{secondary.chooserTitle}</p>
 
-        <div className="mt-6 space-y-3">
-          {locales.map((option, i) => (
-            <button
-              key={option}
-              ref={i === 0 ? firstButton : undefined}
-              type="button"
-              lang={option}
-              onClick={() => choose(option)}
-              disabled={Boolean(changing)} aria-busy={changing === option}
-              className="instant-action flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border-2 border-slate-200 px-5 text-left transition-colors hover:border-brand-500 hover:bg-brand-50"
-            >
-              <PendingContent pending={changing === option} spread><span>
-                <span className="block font-display text-base font-bold text-slate-900">
-                  {localeName[option]}
+        <div className={styles.choices}>
+          {locales.map((option, i) => {
+            const pending = changing === option && option !== locale;
+            return (
+              <button
+                key={option}
+                ref={i === 0 ? firstButton : undefined}
+                type="button"
+                lang={option}
+                onClick={() => choose(option)}
+                disabled={changing !== null}
+                aria-busy={pending}
+                className={`instant-action ${styles.choice}`}
+              >
+                <span>
+                  <span className={styles.name}>{localeName[option]}</span>
+                  {option === "en" ? t.language.continueEnglish : t.language.continueSwahili}
                 </span>
-                <span className="block text-xs font-semibold text-slate-500">
-                  {continueLabel[option]}
+                <span className={styles.cue}>
+                  {pending ? <InlineLoader /> : <Icon name="arrowRight" width={20} height={20} />}
                 </span>
-              </span>
-              <span className="shrink-0 rounded-full bg-slate-900 px-3 py-1 text-[11px] font-black tracking-widest text-white uppercase">
-                {option}
-              </span></PendingContent>
-            </button>
-          ))}
+              </button>
+            );
+          })}
         </div>
 
-        <p className="mt-5 text-center text-xs font-medium text-slate-600">
-          {t.language.chooserNote}
+        <p className={styles.note}>
+          <span lang={locale}>{t.language.chooserNote}</span>
+          <span lang={other}>{secondary.chooserNote}</span>
         </p>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
+}
+
+function animateChooser(layer: HTMLElement, card: HTMLElement, closing: boolean) {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
+    || document.documentElement.hasAttribute("data-showroom-reduced");
+  const timing: KeyframeAnimationOptions = {
+    duration: 200,
+    easing: closing ? "ease-in" : "ease-out",
+    fill: closing ? "forwards" : "none",
+  };
+  if (!reduced) {
+    card.animate({ scale: closing ? [1, 0.975] : [0.975, 1] }, timing);
+  }
+  return layer.animate({ opacity: closing ? [1, 0] : [0, 1] }, timing);
 }
