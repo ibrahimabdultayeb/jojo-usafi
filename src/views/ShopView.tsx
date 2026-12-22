@@ -80,7 +80,8 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
       </header>
 
       <Suspense fallback={<div className="mb-8 h-24 border-y border-slate-100" />}>
-        <ShopControls categoryOrder={content.categoryOrder} categories={categories} activeCategory={categorySlug} selected={selected} kitchen={kitchen} kitchenAvailable={hasKitchenCollection({ products: allProducts, brands })} activeSort={sort} />
+        <ShopControls resultsKey={JSON.stringify([categorySlug, kitchen, brandSlugs, query, sort])}
+          categoryOrder={content.categoryOrder} categories={categories} activeCategory={categorySlug} selected={selected} kitchen={kitchen} kitchenAvailable={hasKitchenCollection({ products: allProducts, brands })} activeSort={sort} />
       </Suspense>
 
       {query && (

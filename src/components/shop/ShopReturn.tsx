@@ -4,28 +4,35 @@ import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 
-/** Each visit has its own offset, even for A → B → A. Do not change the
- * browser's restoration policy or write to history on every scroll. */
+/** Use the server-rendered filters as the signal that results are ready.
+ * On Back the URL can change a whole request before the new grid arrives. */
 export function useShopPosition(list: string, loading: boolean) {
   const offsets = useRef(new Map<number, number>());
   const previous = useRef(list);
+  const destination = useRef<{ list: string; id: number } | undefined>(undefined);
+  useLayoutEffect(() => {
+    // Next may replace this state while fetching the destination. Preserve
+    // its identity without changing the browser's scroll restoration policy.
+    function onPop(event: PopStateEvent) {
+      destination.current = event.state?.shopEntry;
+    }
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
   useLayoutEffect(() => {
     if (loading) return;
-    const entry = history.state?.shopEntry;
+    const entry = destination.current ?? history.state?.shopEntry;
     const id = entry?.list === list ? entry.id : performance.now();
     const saved = offsets.current.get(id);
-    if (entry?.list !== list) {
-      history.replaceState({ ...history.state, shopEntry: { list, id } }, "");
-    }
-    const filters = (query: string) => {
-      const params = new URLSearchParams(query);
-      params.delete("page");
-      return params.toString();
+    const changed = previous.current !== list;
+    const remember = () => {
+      if (history.state?.shopEntry?.id === id) offsets.current.set(id, scrollY);
     };
-    const changed = filters(previous.current) !== filters(list);
-    previous.current = list;
-    const remember = () => offsets.current.set(id, scrollY);
     const frame = requestAnimationFrame(() => {
+      destination.current = undefined;
+      previous.current = list;
+      history.replaceState({ ...history.state, shopEntry: { list, id } }, "");
       if (saved !== undefined || (changed && matchMedia("(max-width: 1023.98px)").matches)) {
         window.scrollTo({ top: saved ?? 0, behavior: "instant" });
       }

@@ -19,6 +19,7 @@ import { useLocale } from "@/lib/i18n/client";
 type FilterChange = { href: string; filter?: string; sort?: string };
 
 interface ShopControlsProps {
+  resultsKey: string;
   categories: Category[];
   activeCategory?: string;
   selected: { slug: string; name: string }[];
@@ -29,7 +30,7 @@ interface ShopControlsProps {
 }
 
 // All-products and sort labels reserve their widest translation; categories use canonical localized names.
-export function ShopControls({ categories, activeCategory, selected, kitchen, kitchenAvailable, activeSort, categoryOrder }: ShopControlsProps) {
+export function ShopControls({ resultsKey, categories, activeCategory, selected, kitchen, kitchenAvailable, activeSort, categoryOrder }: ShopControlsProps) {
   const router = useRouter();
   const [sorting, startSort] = useTransition();
   const [filtering, startFilter] = useTransition();
@@ -134,7 +135,7 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
   }
 
   const [loading, setLoading] = useState(false);
-  useShopPosition(params.toString(), loading);
+  useShopPosition(resultsKey, loading);
   const pending = filtering || sorting;
   const shownAt = useRef(0);
   useEffect(() => {

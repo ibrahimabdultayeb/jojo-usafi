@@ -51,7 +51,7 @@ export function ShopGrid({ products, locale }: { products: Product[]; locale: Lo
       const needed = Math.ceil((products.findIndex(p => p.sku === sku) + 1) / batch);
       if (!desktop() && needed > (Number(url.searchParams.get("page")) || 1)) {
         url.searchParams.set("page", String(needed));
-        history.replaceState(null, "", url);
+        history.replaceState({ shopEntry: history.state?.shopEntry }, "", url);
       }
     });
   }, [products]);
@@ -83,7 +83,7 @@ export function ShopGrid({ products, locale }: { products: Product[]; locale: Lo
         const url = new URL(location.href);
         url.searchParams.set("page", String(limit / batch + 1));
         nextFocus.current = limit;
-        history.replaceState(null, "", url);
+        history.replaceState({ shopEntry: history.state?.shopEntry }, "", url);
       }}>{fill(t.shop.more, { count: left })}</button>}
     {toolbar && !wide && createPortal(<button type="button" aria-label={t.shop.top}
       className="order-first grid size-11 shrink-0 place-items-center rounded-full bg-slate-900 text-white shadow-lg"
