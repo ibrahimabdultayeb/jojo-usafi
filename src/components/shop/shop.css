@@ -26,6 +26,7 @@
     --rs-pad: 12px !important;
   }
   .shop-shell .product-tile { scroll-margin-top: 128px; }
+  .shop-shell button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
 }
 
 /* On small phones the dock already links Home. Keep the longer category trail. */
@@ -64,7 +65,7 @@
   cursor: pointer;
 }
 .shop-choice:has(:checked) { background: #dbeafe; color: #1e3a8a; border-color: #1d4ed8; }
-.shop-choice:focus-within, .shop-shell button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.shop-choice:focus-within, .shop-sheet-trigger:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
 
 /* One trigger and one sheet across breakpoints, including an open draft. */
 @media (min-width: 1024px) {
@@ -77,6 +78,6 @@
   .shop-sheet-trigger .glide-select__trigger { gap: 16px; }
 }
 @media (1024px <= width < 1280px) {
-  .shop-bar { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  .shop-bar { display: grid; align-items: center; grid-template-columns: auto minmax(0, 1fr); }
   .shop-bar [data-qa-anchor="shop-filters"] { grid-column: 1 / -1; }
 }

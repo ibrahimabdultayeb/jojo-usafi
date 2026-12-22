@@ -29,18 +29,31 @@ export function useShopPosition(list: string, loading: boolean) {
     const remember = () => {
       if (history.state?.shopEntry?.id === id) offsets.current.set(id, scrollY);
     };
+    // Restoring too early lets the outgoing "back to top" button wrap
+    // the brand row and change the scroll offset again as it disappears.
+    let timer = 0;
+    const interrupt = () => clearTimeout(timer);
     const frame = requestAnimationFrame(() => {
       destination.current = undefined;
       previous.current = list;
       history.replaceState({ ...history.state, shopEntry: { list, id } }, "");
-      if (saved !== undefined || (changed && matchMedia("(max-width: 1023.98px)").matches)) {
-        window.scrollTo({ top: saved ?? 0, behavior: "instant" });
+      if (saved !== undefined) {
+        timer = window.setTimeout(() => window.scrollTo({ top: saved, behavior: "instant" }), 80);
+        window.addEventListener("pointerdown", interrupt, { once: true });
+        window.addEventListener("wheel", interrupt, { once: true, passive: true });
+        window.addEventListener("keydown", interrupt, { once: true });
+      } else if (changed && matchMedia("(max-width: 1023.98px)").matches) {
+        window.scrollTo({ top: 0, behavior: "instant" });
       }
       remember();
       window.addEventListener("scroll", remember, { passive: true });
     });
     return () => {
       cancelAnimationFrame(frame);
+      interrupt();
+      window.removeEventListener("pointerdown", interrupt);
+      window.removeEventListener("wheel", interrupt);
+      window.removeEventListener("keydown", interrupt);
       window.removeEventListener("scroll", remember);
     };
   }, [list, loading]);

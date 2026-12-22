@@ -172,7 +172,7 @@ export function ShopControls({ resultsKey, categories, activeCategory, selected,
   return <>
   <div ref={bar} className={`shop-bar mb-8 flex flex-col gap-4 border-y border-slate-100 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6 ${chips.length ? "max-lg:h-auto! max-lg:flex-wrap! max-lg:gap-y-0!" : ""}`}>
     {chips.length > 0 && (
-      <div data-qa="shop-context" className="flex min-w-0 basis-full gap-2 overflow-x-auto p-1 lg:hidden">
+      <div data-qa="shop-context" className="-order-2 flex min-w-0 basis-full gap-2 overflow-x-auto p-1 lg:hidden">
         {chips}
       </div>
     )}
