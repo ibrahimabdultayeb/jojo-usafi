@@ -2504,7 +2504,7 @@ export const en = {
   confirmation: {
     eyebrow: "Order received",
     title: "Order Received",
-    subtitle: "Thank you, {name}. We will call you to confirm.",
+    subtitle: "Thank you, {name}. We will call {phone} to confirm.",
     orderNumberLabel: "Your Order Number",
     keepSafe: "Keep this number — you will need it to track your order.",
     items: "What You Ordered",
@@ -2572,7 +2572,7 @@ export const en = {
     another: "Track Another Order",
     checkSaved: "Check Order {order}",
     forgetSaved: "Forget This Order",
-    savedHint: "Saved on this phone only.",
+    savedHint: "Saved in this tab only.",
     needHelp: "Need Help?",
     retryEdit: "Check Your Details",
     retryAgain: "Try Again",

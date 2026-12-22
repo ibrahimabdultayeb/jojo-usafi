@@ -22,6 +22,7 @@ import { useLocale } from "@/lib/i18n/client";
 import { placeOrderAction, quoteAction } from "@/lib/commerce/actions";
 import { attemptOutcome, saveAttempt, loadAttempt, probeStorage, prepareAttempt, readIntent, dispatchAttempt, clearAttempt, type CheckoutAttempt } from "@/lib/commerce/attempt-client";
 import { checkoutAttemptFeedback } from "@/lib/commerce/attempt-presentation";
+import { readReceipt, saveReceipt, type Receipt } from "@/lib/commerce/checkout-receipt";
 import { allowedStep, DRAFT_KEY, historyStep, readDraft, type CheckoutStep } from "@/lib/commerce/checkout-draft";
 import { checkoutFields, contactFields, deliveryFields, validateFields, type CheckoutField, type FieldErrors } from "@/lib/commerce/checkout-fields";
 import { emptyCheckoutState } from "@/lib/commerce/state";
@@ -73,6 +74,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   const [prefilled, setPrefilled] = useState(false);
   const [quoteAttempt, setQuoteAttempt] = useState(0);
   const [state, setState] = useState(emptyCheckoutState);
+  const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [placingOrder, setPlacingOrder] = useState(false);
   const inFlight = useRef(false);
   const [attempt, setAttempt] = useState<CheckoutAttempt | null>(null);
@@ -84,6 +86,14 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       probeStorage(window.sessionStorage);
       const saved = loadAttempt(window.sessionStorage);
       setAttempt(saved);
+      if (!saved && location.hash === "#received") {
+        const completed = readReceipt(window.sessionStorage);
+        if (completed) {
+          setReceipt(completed);
+          setStorageReady(true);
+          return;
+        }
+      }
       const draft = readDraft(window.sessionStorage);
       // A pending order always wins over the draft. Only an explicit recovery
       // may retry its saved key. A definitely rejected order can still be edited.
@@ -132,13 +142,13 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   // Only the tab holds a draft. Never write the initial empty form over a
   // restored one, or overwrite an unresolved attempt with an editable snapshot.
   useEffect(() => {
-    if (!storageReady || !hydrated || !count || state.placed || (attempt && attempt.status !== "correctable")) return;
+    if (!storageReady || !hydrated || !count || receipt || state.placed || (attempt && attempt.status !== "correctable")) return;
     try {
       window.sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
         details, zoneSlug, time, paymentPreference, remember, errors,
       }));
     } catch { /* prepareAttempt still checks storage before any order can be sent. */ }
-  }, [storageReady, hydrated, count, state.placed, attempt, details, zoneSlug, time, paymentPreference, remember, errors]);
+  }, [storageReady, hydrated, count, receipt, state.placed, attempt, details, zoneSlug, time, paymentPreference, remember, errors]);
 
   useEffect(() => {
     // A page revived by Back may predate a change of language or a completed
@@ -149,7 +159,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   }, []);
 
   useEffect(() => {
-    if (!storageReady || state.placed || (attempt && attempt.status !== "correctable")) return;
+    if (!storageReady || receipt || state.placed || (attempt && attempt.status !== "correctable")) return;
     const pathname = location.pathname;
     function navigate() {
       if (pathname !== location.pathname) return;
@@ -169,7 +179,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     }
     window.addEventListener("popstate", navigate);
     return () => window.removeEventListener("popstate", navigate);
-  }, [storageReady, attempt, state.placed]);
+  }, [storageReady, attempt, receipt, state.placed]);
 
   useEffect(() => {
     if (!attempt || !restoreFocus.current) return;
@@ -280,6 +290,14 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   useEffect(() => {
     if (state.placed) {
       if (state.placed.orderId) track({ event: "order_placed", order_id: state.placed.orderId });
+      // Only a fresh success runs these side effects. A restored receipt is read-only.
+      if (attempt) {
+        const { fullName, phone } = attempt.intent;
+        try {
+          saveReceipt(window.sessionStorage, { order: state.placed, name: fullName.trim(), phone: phone.trim() });
+          history.replaceState({ ...history.state, checkoutStep: undefined }, "", "#received");
+        } catch { /* Keep showing the confirmed order if storage becomes unavailable. */ }
+      }
       try { window.sessionStorage.removeItem(DRAFT_KEY); } catch { /* Storage may be blocked. */ }
       // Confirmation has rendered before the completed attempt/cart are cleared.
       try { if (attempt) clearAttempt(window.sessionStorage, attempt.key); } catch { /* Keep recovery record if storage fails. */ }
@@ -296,8 +314,11 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.placed]);
 
-  if (state.placed) {
-    return <div data-qa-anchor="checkout-confirmation"><OrderReceived order={state.placed} /></div>;
+  const confirmed = state.placed && attempt
+    ? { order: state.placed, name: attempt.intent.fullName.trim(), phone: attempt.intent.phone.trim() }
+    : receipt;
+  if (confirmed) {
+    return <div data-qa-anchor="checkout-confirmation"><OrderReceived {...confirmed} /></div>;
   }
 
   if (storageReady && hydrated && items.length === 0 && !attempt) {

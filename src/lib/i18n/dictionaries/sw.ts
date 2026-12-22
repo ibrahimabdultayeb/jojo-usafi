@@ -2516,7 +2516,7 @@ export const sw: Dictionary = {
   confirmation: {
     eyebrow: "Agizo limepokelewa",
     title: "Agizo Limepokelewa",
-    subtitle: "Asante, {name}. Tutakupigia simu kuthibitisha.",
+    subtitle: "Asante, {name}. Tutakupigia simu kwenye namba {phone} ili kuthibitisha agizo lako.",
     orderNumberLabel: "Namba Ya Agizo Lako",
     keepSafe: "Hifadhi namba hii — utaihitaji kufuatilia agizo lako.",
     items: "Ulichoagiza",
@@ -2584,7 +2584,7 @@ export const sw: Dictionary = {
     another: "Fuatilia Agizo Lingine",
     checkSaved: "Angalia Agizo {order}",
     forgetSaved: "Sahau Agizo Hili",
-    savedHint: "Imehifadhiwa kwenye simu hii tu.",
+    savedHint: "Imehifadhiwa kwenye kichupo hiki tu.",
     needHelp: "Unahitaji Msaada?",
     retryEdit: "Kagua Taarifa Zako",
     retryAgain: "Jaribu Tena",

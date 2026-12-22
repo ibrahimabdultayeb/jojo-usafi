@@ -11,7 +11,7 @@ import { formatPrice } from "@/lib/format";
 import { fill } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 import { useWhatsAppLink } from "@/lib/ContactContext";
-import type { PlacedOrderSummary } from "@/lib/commerce/state";
+import type { Receipt } from "@/lib/commerce/checkout-receipt";
 
 /**
  * The order already exists before this screen renders.
@@ -21,7 +21,7 @@ import type { PlacedOrderSummary } from "@/lib/commerce/state";
  * number. WhatsApp is offered underneath as support — a way to ask a question
  * about an order that is already placed, never the way to place one.
  */
-export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
+export function OrderReceived({ order, name, phone }: Receipt) {
   const { t, path } = useLocale();
   const helpHref = useWhatsAppLink(fill(t.confirmation.whatsappMessage, { order: order.orderNumber }));
 
@@ -60,6 +60,9 @@ export function OrderReceived({ order }: { order: PlacedOrderSummary }) {
           <h1 ref={heading} tabIndex={-1} className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 md:text-4xl">
             {t.confirmation.title}
           </h1>
+          <p className="mt-2 wrap-anywhere text-base font-semibold text-slate-900">
+            {fill(t.confirmation.subtitle, { name, phone })}
+          </p>
 
           <p className="mt-4 text-sm font-bold text-slate-600">
             {t.confirmation.orderNumberLabel}

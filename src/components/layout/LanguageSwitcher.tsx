@@ -49,7 +49,7 @@ export function switchLocale(locale: Locale, pathname: string, fromMenu = false)
   // Each language has its own root layout, so this is a full navigation.
   if (stripLocale(pathname) === "/checkout") {
     // Changing language keeps the open step without adding a second Back stop.
-    const step = /^#step-[23]$/.test(location.hash) ? location.hash : "";
+    const step = /^#(step-[23]|received)$/.test(location.hash) ? location.hash : "";
     window.location.replace(destination + step);
   } else {
     window.location.assign(destination);
