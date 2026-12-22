@@ -6,6 +6,7 @@ import { deliverySlots, withDeliveryTime } from "./delivery-time";
 // This is editable form data only. No cart, submit token, prices or pending action.
 export const DRAFT_KEY = "jojo-usafi.checkout-draft.v1";
 const draftSchema = z.object({
+  locale: z.enum(["en", "sw"]),
   details: z.object({
     fullName: z.string(), phone: z.string(), email: z.string(),
     address: z.string(), instructions: z.string(),

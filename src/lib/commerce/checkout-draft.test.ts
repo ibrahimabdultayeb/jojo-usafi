@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { allowedStep, historyStep, readDraft, type CheckoutDraft } from "./checkout-draft";
 
 const draft: CheckoutDraft = {
+  locale: "en",
   details: { fullName: "Local QA", phone: "0712000000", email: "", address: "Test road", instructions: "Gate" },
   zoneSlug: "local", time: "09:30", paymentPreference: "digital_on_delivery", remember: false, errors: {},
 };

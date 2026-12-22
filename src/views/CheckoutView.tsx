@@ -18,6 +18,7 @@ import { useCart } from "@/lib/cart";
 import { productName } from "@/lib/catalogue/format";
 import { formatPrice } from "@/lib/format";
 import { fill } from "@/lib/i18n";
+import { localePath } from "@/lib/i18n/config";
 import { useLocale } from "@/lib/i18n/client";
 import { placeOrderAction, quoteAction } from "@/lib/commerce/actions";
 import { attemptOutcome, saveAttempt, loadAttempt, probeStorage, prepareAttempt, readIntent, dispatchAttempt, clearAttempt, type CheckoutAttempt } from "@/lib/commerce/attempt-client";
@@ -95,6 +96,16 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
         }
       }
       const draft = readDraft(window.sessionStorage);
+      // A copied step URL without this tab's draft starts a fresh checkout.
+      if (!draft && !saved && historyStep(location.hash) !== 1) {
+        history.replaceState({ ...history.state, checkoutStep: 1 }, "", location.pathname + location.search);
+      }
+      // A language change replaces the current document. Older entries still
+      // point to the former language. Keep Back/Forward in the chosen language.
+      if (draft && history.state?.checkoutStep && draft.locale !== locale && !saved) {
+        location.replace(localePath(draft.locale, "/checkout") + location.search + location.hash);
+        return;
+      }
       // A pending order always wins over the draft. Only an explicit recovery
       // may retry its saved key. A definitely rejected order can still be edited.
       if (saved && (saved.status !== "correctable" || !draft)) {
@@ -111,7 +122,12 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
         setDetails(draft.details);
         setTime(draft.time);
         setRemember(draft.remember);
-        setPrefilled(draft.remember);
+        try { setPrefilled(draft.remember && !!localStorage.getItem(REMEMBER_KEY)); } catch { /* optional */ }
+        const available = zones.some(zone => zone.slug === draft.zoneSlug);
+        if (draft.zoneSlug && !available) {
+          draft.zoneSlug = "";
+          draft.errors.zoneSlug = "zoneSlug";
+        }
         setZoneSlug(draft.zoneSlug);
         setPaymentPreference(draft.paymentPreference);
         setErrors(draft.errors);
@@ -121,7 +137,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
       }
       setStorageReady(true);
     } catch { setStorageError(true); }
-  }, []);
+  }, [locale, zones]);
 
   useEffect(() => {
     if (!window.matchMedia("(max-width: 1023.98px)").matches) return;
@@ -145,10 +161,10 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     if (!storageReady || !hydrated || !count || receipt || state.placed || (attempt && attempt.status !== "correctable")) return;
     try {
       window.sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
-        details, zoneSlug, time, paymentPreference, remember, errors,
+        locale, details, zoneSlug, time, paymentPreference, remember, errors,
       }));
     } catch { /* prepareAttempt still checks storage before any order can be sent. */ }
-  }, [storageReady, hydrated, count, receipt, state.placed, attempt, details, zoneSlug, time, paymentPreference, remember, errors]);
+  }, [storageReady, hydrated, count, receipt, state.placed, attempt, locale, details, zoneSlug, time, paymentPreference, remember, errors]);
 
   useEffect(() => {
     // A page revived by Back may predate a change of language or a completed
@@ -161,6 +177,12 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   useEffect(() => {
     if (!storageReady || receipt || state.placed || (attempt && attempt.status !== "correctable")) return;
     const pathname = location.pathname;
+    // A full document replacement loses history.state, but the URL fragment
+    // still identifies this step. Store only its number in browser history.
+    const initial = historyStep(location.hash);
+    if (history.state?.checkoutStep !== initial) {
+      history.replaceState({ ...history.state, checkoutStep: initial }, "");
+    }
     function navigate() {
       if (pathname !== location.pathname) return;
       const draft = readDraft(window.sessionStorage);
@@ -384,12 +406,16 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   }
 
   /** Phones: open the area list (the first thing Delivery needs) with the field in view. */
-  function offerArea(scroll: boolean) {
+  function offerArea() {
     const trigger = document.getElementById("zoneSlug");
     if (!trigger || trigger.getAttribute("aria-expanded") === "true") return;
-    if (scroll) trigger.scrollIntoView({ block: "center", behavior: reduced ? "instant" : "smooth" });
     afterScroll(() => {
       if (!trigger.getClientRects().length || trigger.getAttribute("aria-expanded") === "true") return;
+      const bar = document.querySelector("[data-checkout-bar]")?.getBoundingClientRect();
+      if (bar?.height) {
+        const overlap = trigger.getBoundingClientRect().bottom + 8 - bar.top;
+        if (overlap > 0) window.scrollBy({ top: overlap, behavior: "instant" });
+      }
       trigger.focus({ preventScroll: true });
       trigger.click();
     });
@@ -441,7 +467,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     setDone((previous) => previous.map((value, index) => (index === n - 1 ? true : value)) as [boolean, boolean, boolean]);
     goStep((n + 1) as 2 | 3);
     // When Delivery opens without an area, offer the area list straight away.
-    if (n === 1 && !zoneSlug) setTimeout(() => offerArea(false), 80);
+    if (n === 1 && !zoneSlug) setTimeout(offerArea, 80);
   }
 
   // Completed steps can be reopened. Both mobile controls follow the open step.
