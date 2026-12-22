@@ -1,5 +1,6 @@
 "use client";
 
+import { deferPanelNavigation, usePanelHistory } from "@/lib/a11y/panel-history";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { BottomSheet } from "@/components/ui/BottomSheet";
@@ -24,6 +25,7 @@ export function ShopSheet({ active, selected, sort, options, categories, apply, 
   const catalogue = useCatalogue();
   const params = useSearchParams();
   const [open, setOpen] = useState(false);
+  usePanelHistory("filter", open, setOpen);
   const [order, setOrder] = useState(sort);
   const [category, setCategory] = useState(active);
   const [brands, setBrands] = useState(selected);
@@ -54,7 +56,7 @@ export function ShopSheet({ active, selected, sort, options, categories, apply, 
     }
     brands.forEach(slug => next.append("brand", slug));
     setOpen(false);
-    apply(next);
+    if (!deferPanelNavigation(() => apply(next))) apply(next);
   }
 
   return <>

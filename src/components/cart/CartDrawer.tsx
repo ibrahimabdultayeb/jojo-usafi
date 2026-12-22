@@ -1,5 +1,6 @@
 "use client";
 
+import { usePanelHistory } from "@/lib/a11y/panel-history";
 import "./cart-drawer.css";
 import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/catalogue/types";
@@ -20,7 +21,7 @@ import { cartQuantityLimit } from "@/lib/cart-lines";
 
 /** Floating layer: `z-60` — a modal surface, above the header and the dock. */
 export function CartDrawer() {
-  const { isOpen, closeCart: close, items, count, subtotal, add, setQuantity, remove } = useCart();
+  const { isOpen, openCart, closeCart: close, items, count, subtotal, add, setQuantity, remove } = useCart();
   const { t, path } = useLocale();
   const { brandsById, products } = useCatalogue();
   const mobile = useMobileNavigation();
@@ -65,6 +66,7 @@ export function CartDrawer() {
     };
   }, [mobile, isOpen, items.length, suggestions.length]);
 
+  usePanelHistory("cart", isOpen, open => open ? openCart() : closeCart());
   function closeCart() {
     setAnnouncement(current => ({ text: "", revision: current.revision + 1 }));
     close();

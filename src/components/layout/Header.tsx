@@ -1,5 +1,6 @@
 "use client";
 
+import { deferPanelNavigation, usePanelHistory } from "@/lib/a11y/panel-history";
 import { useModalScrollLock } from "@/lib/a11y/use-modal-scroll-lock";
 import "./mobile-navigation.css";
 import { useMobileNavigation } from "./useMobileNavigation";
@@ -55,6 +56,8 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   const [searching, startSearch] = useTransition();
   const mobile = useMobileNavigation();
   const sheet = mobile && searchOpen;
+  usePanelHistory("menu", Boolean(menuOpen), setMenuOpen);
+  usePanelHistory("search", sheet, setSearchOpen);
   const swipe = useSwipeClose(() => setSearchOpen(false));
   useModalScrollLock(form, sheet, () => setSearchOpen(false));
   useLayoutEffect(() => {
@@ -163,10 +166,11 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
     event.preventDefault();
     const q = term.trim();
     if (sheet) rememberSearch(q);
-    startSearch(() => {
+    const navigate = () => startSearch(() => {
       router.push(q ? `${path("/shop")}?q=${encodeURIComponent(q)}` : path("/shop"));
       setSearchOpen(false);
     });
+    if (!sheet || !deferPanelNavigation(navigate)) navigate();
   }
 
   return (
