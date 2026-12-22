@@ -157,7 +157,14 @@ test("a refreshed receipt is read-only and sends the matching phone only in a lo
   await page.reload();
   const receipt = page.locator('[data-qa-anchor="checkout-confirmation"]');
   await receipt.waitFor();
+  const heading = receipt.locator("h1");
+  await page.waitForFunction(() => document.activeElement?.matches('[data-qa-anchor="checkout-confirmation"] h1'));
+  assert.deepEqual(await heading.evaluate(el => {
+    const style = getComputedStyle(el);
+    return [style.outlineStyle, style.boxShadow];
+  }), ["none", "none"]);
   const text = await receipt.innerText();
+  assert.equal((text.match(/order received/gi) ?? []).length, 1);
   for (const value of [fixture.phone, fixture.order.orderNumber, "Fixture item"]) assert.ok(text.includes(value));
   await page.locator("#checkout-form").waitFor({ state: "detached" });
   const request = page.waitForRequest(req => req.method() === "POST" &&

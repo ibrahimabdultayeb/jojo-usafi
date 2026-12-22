@@ -54,10 +54,7 @@ export function OrderReceived({ order, name, phone }: Receipt) {
             <Icon name="check" className="h-7 w-7 text-white max-lg:h-10 max-lg:w-10" />
           </span>
 
-          <p className="mt-4 text-xs font-black tracking-widest text-brand-700 uppercase">
-            {t.confirmation.eyebrow}
-          </p>
-          <h1 ref={heading} tabIndex={-1} className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 md:text-4xl">
+          <h1 ref={heading} tabIndex={-1} className="mt-4 font-display text-2xl font-bold tracking-tight text-slate-900 focus:outline-none focus:[box-shadow:none] md:text-4xl">
             {t.confirmation.title}
           </h1>
           <p className="mt-2 wrap-anywhere text-base font-semibold text-slate-900">
