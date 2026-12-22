@@ -25,20 +25,6 @@
     --rs-font: 14px !important;
     --rs-pad: 12px !important;
   }
-  .shop-choice {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 6px 14px;
-    gap: 8px;
-    border: 1px solid #64748b;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
-  }
-  .shop-choice:has(:checked) { background: #dbeafe; color: #1e3a8a; border-color: #1d4ed8; }
-  .shop-choice:focus-within, .shop-shell button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
   .shop-shell .product-tile { scroll-margin-top: 128px; }
 }
 
@@ -63,4 +49,34 @@
   .shop-shell .product-tile { flex-direction: row; }
   .shop-shell .product-tile > a[aria-hidden] { width: 36%; align-self: center; }
   .shop-shell .product-tile > div:last-child { min-width: 0; border-top: 0; border-left: 1px solid #e2e8f0; }
+}
+
+.shop-choice {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  gap: 8px;
+  border: 1px solid #64748b;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.shop-choice:has(:checked) { background: #dbeafe; color: #1e3a8a; border-color: #1d4ed8; }
+.shop-choice:focus-within, .shop-shell button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+
+/* One trigger and one sheet across breakpoints, including an open draft. */
+@media (min-width: 1024px) {
+  .shop-sheet-trigger .glide-select {
+    --gs-chip: 38px;
+    --gs-radius: 12px;
+    --gs-font: 13px;
+    min-width: 108px;
+  }
+  .shop-sheet-trigger .glide-select__trigger { gap: 16px; }
+}
+@media (1024px <= width < 1280px) {
+  .shop-bar { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  .shop-bar [data-qa-anchor="shop-filters"] { grid-column: 1 / -1; }
 }

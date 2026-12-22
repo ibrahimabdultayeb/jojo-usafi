@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { Icon } from "@/components/ui/Icon";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { kitchenProducts } from "@/lib/catalogue/collections";
@@ -37,13 +38,6 @@ export function ShopSheet({ active, selected, sort, options, categories, apply, 
   const count = filtered.filter(p => !brands.length || brands.includes(catalogue.brandsById.get(p.brandId)?.slug ?? "")).length;
   const badge = selected.length + Number(active !== "all") + Number(sort !== "featured");
 
-  useEffect(() => {
-    const wide = matchMedia("(min-width: 1024px)");
-    const close = () => setOpen(false);
-    wide.addEventListener("change", close);
-    return () => wide.removeEventListener("change", close);
-  }, []);
-
   function submit() {
     const next = new URLSearchParams(params);
     for (const key of ["brand", "category", "need", "sort", "page"]) next.delete(key);
@@ -59,15 +53,23 @@ export function ShopSheet({ active, selected, sort, options, categories, apply, 
 
   return <>
     <button type="button" aria-haspopup="dialog" aria-expanded={open} aria-busy={pending}
-      className="flex h-11 shrink-0 items-center gap-1 rounded-full bg-slate-900 px-3 text-sm font-bold text-white lg:hidden"
+      className="shop-sheet-trigger flex min-h-11 shrink-0 items-center gap-1 max-lg:rounded-full max-lg:bg-slate-900 max-lg:px-3 max-lg:text-sm max-lg:font-bold max-lg:text-white"
       onClick={() => {
         setOrder(sort);
         setCategory(active);
         setBrands(selected);
         setOpen(true);
       }}>
-      {t.shop.filters}
-      {badge > 0 && <span className="grid size-5 place-items-center rounded-full bg-white text-xs text-slate-900">{badge}</span>}
+      <span className="lg:hidden">{t.shop.filters}</span>
+      {badge > 0 && <span className="lg:hidden grid size-5 place-items-center rounded-full bg-white text-xs text-slate-900">{badge}</span>}
+      <span className="hidden lg:block">
+        <span className="glide-select">
+          <span className="glide-select__trigger">
+            {t.shop.brand}{selected.length > 0 && ` (${selected.length})`}
+            <Icon name="chevronDown" className="glide-select__chevron" />
+          </span>
+        </span>
+      </span>
     </button>
     <BottomSheet open={open} title={t.shop.filters} closeLabel={t.shop.closeFilters} onClose={() => setOpen(false)}
       footer={<>
