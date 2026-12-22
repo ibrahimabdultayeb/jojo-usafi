@@ -71,6 +71,69 @@ Tab from Shop onto Search. Press Enter, Escape and Tab. Focus goes to EN in the 
 
 [Search focused](2-home-nav/focus-start.png) · [Next Tab after Search](2-home-nav/focus-search.png) · [Next Tab after Cart](2-home-nav/focus-cart.png)
 
+### H6 · A small reverse scroll puts Help where Next was
+**High · usability · M** | Shop By Need, 360×640, 390×664, 390×844 and 430×932, EN and SW, normal motion.
+
+Tap All Categories and advance to Kitchen. Move a finger down 48 px and release. The same slide stays pinned but both arrows jump up 56 px as the dock returns. At 360×640, Next moves from (320, 610) to (320, 554). A hit test at the old center now finds Help. The two bars fit, but a shopper aiming for the next card can leave Home. At 320×568 the arrows move too, with no Help collision at their old centers.
+
+Keep the controls in a stable band above the space the dock can occupy. Check `components/home/need-carousel.css` where the control position follows the live dock height, and `components/layout/MobileDock.tsx` where scroll direction toggles it.
+
+[Before reversing](2-home-nav/direction-down.png) · [After reversing](2-home-nav/direction-up.png)
+
+### H7 · All Categories leaves out Vehicle Care
+**Medium · usability · S** | Hero category row, 320×568, 360×640, 390×664, 390×844 and 430×932, EN and SW.
+
+Swipe the chips to the end to find Vehicle Care. Return to the start and tap All Categories. This jumps to the first of five needs. The six shop categories include vehicle products, but none of those five cards leads to them. The shopper has to go back or open the menu.
+
+Either open the complete category list or label this shortcut Shop By Need in both languages. The link and the five-card selection are in `components/home/Showroom.tsx`, with labels in `components/home/showroom-copy.ts`.
+
+[Chip row](2-home-nav/top.png) · [Five-card destination](2-home-nav/all.png) · [Full menu](2-home-nav/menu.png)
+
+### H8 · A sideways swipe works on the shelf but does nothing on the five needs
+**Medium · usability · M** | Shop By Need, same five sizes as H7, both languages.
+
+Swipe left across the center of a product picture by roughly two thirds of the screen width. The first card remains selected. Tapping Next advances it. The chips, logos and shelf all invite sideways movement, so the identical gesture feels unreliable here. Vertical scrolling still works and a fast flick can move several cards. With reduced motion the arrows and position bars remain available.
+
+In `components/home/NeedCarousel.tsx`, use a deliberate horizontal swipe to advance the same selection as the buttons. Leave vertical movement to the browser. Pair this with H1 so that reaching the shelf does not require stepping through five needs.
+
+[After swiping](2-home-nav/side-swipe.png) · [After tapping Next](2-home-nav/needs.png) · [Shelf after a swipe](2-home-nav/rotate-before.png)
+
+### H9 · How Ordering Works skips straight to the last instruction
+**Medium · usability · M** | Ordering section, 320×568, 360×560, 360×640, 390×844 and 430×932, EN and SW, normal motion.
+
+Scroll until the whole section is comfortable to read. It shows Step 05, Pay On Arrival. The earlier instructions cycle past while the text area is still entering the bottom edge. The first tap target can bring Step 01 back, but Tab from the video skips all five numbers and lands on the closing Shop button. The circles are 44 px wide yet are spans with a click listener. A keyboard shopper cannot operate them.
+
+Start on Step 01 and keep the chosen step until the shopper changes it. The reduced-motion list already makes all five instructions readable. Reuse that list or make the choices named keyboard buttons in `components/home/Showroom.tsx` and `components/home/HomeMotion.tsx`. Check `views/showroom.css` for the hidden step text.
+
+[On arrival](2-home-nav/order-five.png) · [After tapping 1](2-home-nav/order-one.png) · [Next focus after video](2-home-nav/order-tab.png) · [Reduced motion in SW](2-home-nav/order-list.png)
+
+### H10 · The last word of the menu’s delivery message almost disappears
+**Low · design glitch · S** | Menu, 320×568, EN and SW.
+
+Open Menu and wait for it to settle. The last word, “areas” or “Salaam”, sits in the white fade just above EN/SW. There are only 16 px of extra scrolling in this 443 px panel, but the fade is 32 px deep. A short upward drag restores the missing contrast.
+
+Keep the whole sentence outside the fade. Tighten the gap above it or suppress the mask for very small overflows in `components/layout/StaggeredMenu.tsx` and `components/layout/mobile-navigation.css`.
+
+[Menu on opening](2-home-nav/menu-fade.png) · [After 16 px](2-home-nav/menu-scroll.png)
+
+### H11 · The cart cuts through a suggestion heading on short screens
+**Low · design glitch · S** | Cart drawer, 320×568 and 360×560, EN and SW.
+
+Add the first two shelf products and open Cart. An arrow and divider sit across a partly visible “You May Also Need” heading. On 360×560 in SW only a sliver of the letters shows. Scroll the item list about 35 px and the full label appears. The order subtotal and checkout action remain usable.
+
+Show a whole row or a clean scroll cue before the fixed total. Avoid leaving a narrow strip of text above the cue. Inspect the collapsible suggestions and overflow indicator in `components/cart/CartDrawer.tsx` and spacing in `components/cart/cart-drawer.css`.
+
+[Opening state](2-home-nav/cart-cut.png) · [After a small scroll](2-home-nav/cart-clear.png)
+
+### H12 · Small text is concentrated in navigation and product details
+**Low · design glitch · S** | Dock, hero, Surfex and footer, all nine sizes, EN and SW.
+
+Read the dock at the top, then the brand caption, Surfex pack size and footer. Dock labels are 12 px, the hero and brand labels 11 px, the Surfex name 13 px and pack size 12 px. Footer delivery text is 13 px. The dock buttons themselves are at least 64×56 px. The small lettering makes important distinctions harder to scan.
+
+Prioritize 14 px for dock labels, product sizes and delivery copy. Recheck the longest Kiswahili labels at 320 px and keep tap areas intact. See `components/layout/mobile-navigation.css` and `views/showroom.css`.
+
+[Dock](2-home-nav/language-after.png) · [Surfex](2-home-nav/video.png) · [Footer](2-home-nav/footer.png)
+
 const {run,open,wait,log}=require('./base.cjs')
 run(async b=>{
 for(let i=0;i<6;i++){
