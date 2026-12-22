@@ -2,6 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Fragment, type ReactNode } from "react";
 import "@/app/globals.css";
 import "./showroom.css";
+// The general error page (error.tsx -> PageRecovery) is most often seen on a failing
+// connection, so its styles load with every page instead of on demand (audit S6a):
+// requested only when the error happened, they never arrived offline (giant icons, bare text).
+import "@/components/ui/recovery.css";
 
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";

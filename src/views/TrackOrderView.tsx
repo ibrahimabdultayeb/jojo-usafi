@@ -17,6 +17,7 @@ import { formatPrice } from "@/lib/format";
 import { fill } from "@/lib/i18n";
 import { trackOrderAction } from "@/lib/commerce/actions";
 import { emptyTrackState } from "@/lib/commerce/state";
+import { withUnavailableFallback } from "@/lib/commerce/track-lookup";
 import type { OrderState } from "@/lib/domain/orders";
 
 /**
@@ -30,10 +31,18 @@ import type { OrderState } from "@/lib/domain/orders";
  */
 const LAST_ORDER_KEY = "jojo-usafi.last-order.v1";
 
+/**
+ * No connection (audit S6a): in the browser a failed lookup becomes the "could not look
+ * that up just now" answer instead of throwing to the error page, so the form and what was
+ * typed stay. The server render keeps the server action itself, so the form still posts
+ * normally if it is submitted before the page's JavaScript has loaded.
+ */
+const lookUpOrder = typeof window === "undefined" ? trackOrderAction : withUnavailableFallback(trackOrderAction);
+
 export function TrackOrderView() {
   const { t, path, locale } = useLocale();
   const helpHref = useWhatsAppLink(t.support.trackHelpMessage);
-  const [state, formAction, checking] = useActionState(trackOrderAction, emptyTrackState);
+  const [state, formAction, checking] = useActionState(lookUpOrder, emptyTrackState);
   const [orderNumber, setOrderNumber] = useState("");
   const [phone, setPhone] = useState("");
   const order = checking ? null : state.order;
