@@ -18,7 +18,8 @@ import { hasKitchenCollection } from "@/lib/catalogue/collections";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { Spinner } from "@/components/ui/Spinner";
 import { Icon } from "@/components/ui/Icon";
-import { consumeMenuReturn, LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { restoreLanguagePosition } from "./language-position";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Logo } from "@/components/layout/Logo";
 import type { SiteLogo } from "@/lib/site-logo";
 import { StaggeredMenu } from "@/components/layout/StaggeredMenu";
@@ -50,7 +51,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   const form = useRef<HTMLFormElement>(null);
   const [menuOpen, setMenuOpen] = useState<boolean | "language">(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const lastPath = useRef<string | null>(null);
+  const lastPath = useRef(pathname);
   const searchOpener = useRef<HTMLButtonElement | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searching, startSearch] = useTransition();
@@ -72,12 +73,16 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   const [term, setTerm] = useState("");
 
   useEffect(() => {
-    if (lastPath.current === pathname) return;
-    const returning = lastPath.current === null && consumeMenuReturn();
-    lastPath.current = pathname;
-    if (returning) menuButton.current?.focus({ preventScroll: true });
-    setMenuOpen(returning ? "language" : false);
-    setSearchOpen(false);
+    if (lastPath.current !== pathname) {
+      lastPath.current = pathname;
+      setMenuOpen(false);
+      setSearchOpen(false);
+      return;
+    }
+    return restoreLanguagePosition(() => {
+      menuButton.current?.focus({ preventScroll: true });
+      setMenuOpen("language");
+    });
   }, [pathname]);
 
   useEffect(() => {
