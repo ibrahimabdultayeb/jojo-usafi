@@ -55,7 +55,7 @@ export function ShopSheet({ active, selected, sort, options, categories, apply, 
 
   return <>
     <button type="button" aria-haspopup="dialog" aria-expanded={open} aria-busy={pending}
-      className="shop-sheet-trigger flex min-h-11 shrink-0 items-center gap-1 max-lg:rounded-full max-lg:bg-slate-900 max-lg:px-3 max-lg:text-sm max-lg:font-bold max-lg:text-white"
+      className="shop-sheet-trigger flex max-lg:min-h-11 shrink-0 items-center gap-1 max-lg:rounded-full max-lg:bg-slate-900 max-lg:px-3 max-lg:text-sm max-lg:font-bold max-lg:text-white"
       onClick={() => {
         setOrder(sort);
         setCategory(active);
@@ -64,10 +64,12 @@ export function ShopSheet({ active, selected, sort, options, categories, apply, 
       }}>
       <span className="lg:hidden">{t.shop.filters}</span>
       {badge > 0 && <span className="lg:hidden grid size-5 place-items-center rounded-full bg-white text-xs text-slate-900">{badge}</span>}
-      <span className="hidden lg:block">
+      <span className="hidden lg:grid">
         <span className="glide-select">
           <span className="glide-select__trigger">
-            {t.shop.brand}{selected.length > 0 && ` (${selected.length})`}
+            <span className="glide-select__width">
+              <span className="glide-select__label">{t.shop.brand}{selected.length > 0 && ` (${selected.length})`}</span>
+            </span>
             <Icon name="chevronDown" className="glide-select__chevron" />
           </span>
         </span>

@@ -172,7 +172,7 @@ export function ShopControls({ resultsKey, categories, activeCategory, selected,
     })),
   ];
   const chips = selected.map(({ slug, name }) => (
-        <p key={slug} className="mb-3 max-lg:mb-0 max-lg:shrink-0 max-lg:max-w-full">
+        <p key={slug} className="lg:flex max-lg:shrink-0 max-lg:max-w-full">
           <Link href={hrefWith("brand", slug)} scroll={false}
             onNavigate={event => {
               event.preventDefault();
@@ -185,14 +185,13 @@ export function ShopControls({ resultsKey, categories, activeCategory, selected,
         </p>
       ));
   return <>
-  <div ref={bar} className={`shop-bar mb-8 flex flex-col gap-4 border-y border-slate-100 py-5 xl:flex-row xl:items-center xl:justify-between xl:gap-6 ${chips.length ? "max-lg:h-auto! max-lg:flex-wrap! max-lg:gap-y-0!" : ""}`}>
+  <div ref={bar} className={`shop-bar mb-8 flex flex-col gap-4 border-y border-slate-100 py-5 ${chips.length ? "max-lg:h-auto! max-lg:flex-wrap! max-lg:gap-y-0!" : ""}`}>
     {chips.length > 0 && (
-      <div data-qa="shop-context" className="-order-2 flex min-w-0 basis-full gap-2 overflow-x-auto p-1 lg:hidden">
+      <div data-qa="shop-context" className="-order-2 flex min-w-0 basis-full gap-2 overflow-x-auto p-1 lg:flex-wrap lg:overflow-visible lg:p-0">
         {chips}
       </div>
     )}
     <div data-qa-anchor="shop-filters" className="min-w-0 flex-1">
-      {chips.length > 0 && <div className="max-lg:hidden">{chips}</div>}
       <FilterTabs className="shop-filter-tabs" label={t.shop.filterAll} value={feedback?.value ?? active} busy={!!feedback} restoring={restoring}
         locked={sorting} items={filters}
         onChange={selectFilter}
@@ -211,10 +210,10 @@ export function ShopControls({ resultsKey, categories, activeCategory, selected,
           navigate({ href: next.size ? pathname + "?" + next : pathname });
         });
       }} />
-    <div data-qa-anchor="shop-sort" className="shop-sort relative grid w-full shrink-0 grid-cols-1 grid-rows-1 xl:w-auto">
+    <div data-qa-anchor="shop-sort" className="shop-sort relative grid grid-cols-1 grid-rows-1 items-center">
       <GlideSelect animateOptions id="sort" ariaLabel={t.shop.sortLabel} value={optimisticSort} onChange={value => navigate({ href: hrefWith("sort", value), sort: value })}
         options={sortOptions} busy={sorting} disabled={filtering} className="col-start-1 row-start-1 w-full"/>
-      <WidthReserver className="h-12 rounded-xl border border-transparent pr-12 pl-4 text-sm font-bold" variants={sortReserveVariants}/>
+      <WidthReserver className="border border-transparent pr-12 pl-4 text-sm font-bold" variants={sortReserveVariants}/>
     </div>
   </div>
   {retry && <div role="status" className="sticky z-20 -mt-2 mb-3 flex items-center justify-between gap-2 rounded-xl bg-slate-100 px-3 text-sm text-slate-900 top-[var(--shop-feedback-top)] lg:static">

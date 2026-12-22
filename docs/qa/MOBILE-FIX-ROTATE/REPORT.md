@@ -40,3 +40,22 @@ At 768 × 1024, turning to landscape put the 11th Shop item 1,381 pixels above t
 ## Limits and next check
 
 The checks use Chromium touch emulation and simulated disconnection. A physical iPhone, iPad and Android tablet still need a hands-on check with changing browser bars. A network that stops responding while the browser still reports it is online is outside the offline check.
+
+## Shop toolbar alignment
+
+At 1440 px the category strip, Brand and Sort previously centered at 371, 379 and 374 px. The three now align exactly. Selected brands have their own wrapping row. Brand and Sort are 38 px high with a 24 px gap, matching type, corners, border, shadow and chevron position. Sort stayed 237.97 px wide across choices. The 52 px tab strip and selectors share a center line from 1280 px up.
+
+| Widths tested | No brand | One or three brands |
+| --- | --- | --- |
+| 1024, 1180 | Tabs at 371, both selectors at 432 | Tabs at 431, both selectors at 492 |
+| 1280, 1366, 1440, 1920, 2560 | All at 371 | All at 431 |
+
+Centers are CSS pixels from the top. All 168 local Chromium measurements passed in English and Kiswahili with menus closed, [Brand open](toolbar-after-1180-en-1-brand.png), [Sort open](toolbar-after-1280-sw-1-sort.png) and after a sort change. The largest difference within a row was **0 px**. Top and bottom padding were both 20 px inside the borders. No layout change was visible at 390, 768 or 1023 px.
+
+| Local production screenshots | Before | After |
+| --- | --- | --- |
+| 1440, English, no brand | [Before](toolbar-before-1440-en-0-closed.png) | [After](toolbar-after-1440-en-0-closed.png) |
+| 1440, English, three brands | [Before](toolbar-before-1440-en-3-closed.png) | [After](toolbar-after-1440-en-3-closed.png) |
+| 1024, Kiswahili, three brands | [Before](toolbar-before-1024-sw-3-closed.png) | [After](toolbar-after-1024-sw-3-closed.png) |
+
+The build, type check and 1,710 unit tests passed. ESLint reported 13 warnings in unchanged files and no errors. One 744 px Home check changed Kitchen to Washroom during a concurrent run. The unchanged [rotation regression](../../../tests/qa/mobile-rotate.mjs) passed all 28 cases in isolation, and Kitchen kept its link on three further round trips. The local server on port 3402 was stopped.
