@@ -1,0 +1,226 @@
+{
+ "en-360x640-r1": {
+  "offline": {
+   "url": "/track-order",
+   "formKept": true,
+   "typed": [
+    "JU-000008",
+    "0712 884 210"
+   ],
+   "message": "We could not look that up just now. Please try again in a moment.",
+   "tryAgain": "Try Again",
+   "lang": "en",
+   "recoveryStylesLoaded": true,
+   "errorPageShown": false,
+   "errorPageStyled": null,
+   "firstIconWidth": null
+  },
+  "online": {
+   "result": "Order JU-000008",
+   "messageGone": true,
+   "typedKept": [
+    "JU-000008",
+    "0712 884 210"
+   ]
+  },
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "en-360x640-r2": {
+  "offline": {
+   "url": "/track-order",
+   "formKept": true,
+   "typed": [
+    "JU-000008",
+    "0712 884 210"
+   ],
+   "message": "We could not look that up just now. Please try again in a moment.",
+   "tryAgain": "Try Again",
+   "lang": "en",
+   "recoveryStylesLoaded": true,
+   "errorPageShown": false,
+   "errorPageStyled": null,
+   "firstIconWidth": null
+  },
+  "online": {
+   "result": "Order JU-000008",
+   "messageGone": true,
+   "typedKept": [
+    "JU-000008",
+    "0712 884 210"
+   ]
+  },
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "sw-360x640-r1": {
+  "offline": {
+   "url": "/sw/track-order",
+   "formKept": true,
+   "typed": [
+    "JU-000008",
+    "0712 884 210"
+   ],
+   "message": "Hatukuweza kutafuta agizo sasa. Tafadhali jaribu tena baada ya muda mfupi.",
+   "tryAgain": "Jaribu Tena",
+   "lang": "sw-TZ",
+   "recoveryStylesLoaded": true,
+   "errorPageShown": false,
+   "errorPageStyled": null,
+   "firstIconWidth": null
+  },
+  "online": {
+   "result": "Agizo JU-000008",
+   "messageGone": true,
+   "typedKept": [
+    "JU-000008",
+    "0712 884 210"
+   ]
+  },
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "sw-360x640-r2": {
+  "offline": {
+   "url": "/sw/track-order",
+   "formKept": true,
+   "typed": [
+    "JU-000008",
+    "0712 884 210"
+   ],
+   "message": "Hatukuweza kutafuta agizo sasa. Tafadhali jaribu tena baada ya muda mfupi.",
+   "tryAgain": "Jaribu Tena",
+   "lang": "sw-TZ",
+   "recoveryStylesLoaded": true,
+   "errorPageShown": false,
+   "errorPageStyled": null,
+   "firstIconWidth": null
+  },
+  "online": {
+   "result": "Agizo JU-000008",
+   "messageGone": true,
+   "typedKept": [
+    "JU-000008",
+    "0712 884 210"
+   ]
+  },
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "en-390x844-r1": {
+  "offline": {
+   "url": "/track-order",
+   "formKept": true,
+   "typed": [
+    "JU-000008",
+    "0712 884 210"
+   ],
+   "message": "We could not look that up just now. Please try again in a moment.",
+   "tryAgain": "Try Again",
+   "lang": "en",
+   "recoveryStylesLoaded": true,
+   "errorPageShown": false,
+   "errorPageStyled": null,
+   "firstIconWidth": null
+  },
+  "online": {
+   "result": "Order JU-000008",
+   "messageGone": true,
+   "typedKept": [
+    "JU-000008",
+    "0712 884 210"
+   ]
+  },
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "en-390x844-r2": {
+  "offline": {
+   "url": "/track-order",
+   "formKept": true,
+   "typed": [
+    "JU-000008",
+    "0712 884 210"
+   ],
+   "message": "We could not look that up just now. Please try again in a moment.",
+   "tryAgain": "Try Again",
+   "lang": "en",
+   "recoveryStylesLoaded": true,
+   "errorPageShown": false,
+   "errorPageStyled": null,
+   "firstIconWidth": null
+  },
+  "online": {
+   "result": "Order JU-000008",
+   "messageGone": true,
+   "typedKept": [
+    "JU-000008",
+    "0712 884 210"
+   ]
+  },
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "sw-390x844-r1": {
+  "offline": {
+   "url": "/sw/track-order",
+   "formKept": true,
+   "typed": [
+    "JU-000008",
+    "0712 884 210"
+   ],
+   "message": "Hatukuweza kutafuta agizo sasa. Tafadhali jaribu tena baada ya muda mfupi.",
+   "tryAgain": "Jaribu Tena",
+   "lang": "sw-TZ",
+   "recoveryStylesLoaded": true,
+   "errorPageShown": false,
+   "errorPageStyled": null,
+   "firstIconWidth": null
+  },
+  "online": {
+   "result": "Agizo JU-000008",
+   "messageGone": true,
+   "typedKept": [
+    "JU-000008",
+    "0712 884 210"
+   ]
+  },
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "sw-390x844-r2": {
+  "offline": {
+   "url": "/sw/track-order",
+   "formKept": true,
+   "typed": [
+    "JU-000008",
+    "0712 884 210"
+   ],
+   "message": "Hatukuweza kutafuta agizo sasa. Tafadhali jaribu tena baada ya muda mfupi.",
+   "tryAgain": "Jaribu Tena",
+   "lang": "sw-TZ",
+   "recoveryStylesLoaded": true,
+   "errorPageShown": false,
+   "errorPageStyled": null,
+   "firstIconWidth": null
+  },
+  "online": {
+   "result": "Agizo JU-000008",
+   "messageGone": true,
+   "typedKept": [
+    "JU-000008",
+    "0712 884 210"
+   ]
+  },
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ }
+}

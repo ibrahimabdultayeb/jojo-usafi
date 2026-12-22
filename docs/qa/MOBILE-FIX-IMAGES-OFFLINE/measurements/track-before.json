@@ -1,0 +1,210 @@
+{
+ "en-360x640-r1": {
+  "offline": {
+   "url": "/track-order",
+   "formKept": false,
+   "typed": null,
+   "message": null,
+   "tryAgain": null,
+   "lang": "en",
+   "recoveryStylesLoaded": false,
+   "errorPageShown": true,
+   "errorPageStyled": false,
+   "firstIconWidth": 360
+  },
+  "online": null,
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console TypeError: Failed to fetch\n    at M (http://127.0.0.1:3403/_next/static/chunks/1255-aec6edae1dbb2505.js:1:96128)",
+   "pageerror Event",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "en-360x640-r2": {
+  "offline": {
+   "url": "/track-order",
+   "formKept": false,
+   "typed": null,
+   "message": null,
+   "tryAgain": null,
+   "lang": "en",
+   "recoveryStylesLoaded": false,
+   "errorPageShown": true,
+   "errorPageStyled": false,
+   "firstIconWidth": 360
+  },
+  "online": null,
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console TypeError: Failed to fetch\n    at M (http://127.0.0.1:3403/_next/static/chunks/1255-aec6edae1dbb2505.js:1:96128)",
+   "pageerror Event",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "sw-360x640-r1": {
+  "offline": {
+   "url": "/sw/track-order",
+   "formKept": false,
+   "typed": null,
+   "message": null,
+   "tryAgain": null,
+   "lang": "sw-TZ",
+   "recoveryStylesLoaded": false,
+   "errorPageShown": true,
+   "errorPageStyled": false,
+   "firstIconWidth": 360
+  },
+  "online": null,
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console TypeError: Failed to fetch\n    at M (http://127.0.0.1:3403/_next/static/chunks/1255-aec6edae1dbb2505.js:1:96128)",
+   "pageerror Event",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "sw-360x640-r2": {
+  "offline": {
+   "url": "/sw/track-order",
+   "formKept": false,
+   "typed": null,
+   "message": null,
+   "tryAgain": null,
+   "lang": "sw-TZ",
+   "recoveryStylesLoaded": false,
+   "errorPageShown": true,
+   "errorPageStyled": false,
+   "firstIconWidth": 360
+  },
+  "online": null,
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console TypeError: Failed to fetch\n    at M (http://127.0.0.1:3403/_next/static/chunks/1255-aec6edae1dbb2505.js:1:96128)",
+   "pageerror Event",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "en-390x844-r1": {
+  "offline": {
+   "url": "/track-order",
+   "formKept": false,
+   "typed": null,
+   "message": null,
+   "tryAgain": null,
+   "lang": "en",
+   "recoveryStylesLoaded": false,
+   "errorPageShown": true,
+   "errorPageStyled": false,
+   "firstIconWidth": 390
+  },
+  "online": null,
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console TypeError: Failed to fetch\n    at M (http://127.0.0.1:3403/_next/static/chunks/1255-aec6edae1dbb2505.js:1:96128)",
+   "pageerror Event",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "en-390x844-r2": {
+  "offline": {
+   "url": "/track-order",
+   "formKept": false,
+   "typed": null,
+   "message": null,
+   "tryAgain": null,
+   "lang": "en",
+   "recoveryStylesLoaded": false,
+   "errorPageShown": true,
+   "errorPageStyled": false,
+   "firstIconWidth": 390
+  },
+  "online": null,
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console TypeError: Failed to fetch\n    at M (http://127.0.0.1:3403/_next/static/chunks/1255-aec6edae1dbb2505.js:1:96128)",
+   "pageerror Event",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "sw-390x844-r1": {
+  "offline": {
+   "url": "/sw/track-order",
+   "formKept": false,
+   "typed": null,
+   "message": null,
+   "tryAgain": null,
+   "lang": "sw-TZ",
+   "recoveryStylesLoaded": false,
+   "errorPageShown": true,
+   "errorPageStyled": false,
+   "firstIconWidth": 390
+  },
+  "online": null,
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console TypeError: Failed to fetch\n    at M (http://127.0.0.1:3403/_next/static/chunks/1255-aec6edae1dbb2505.js:1:96128)",
+   "pageerror Event",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ "sw-390x844-r2": {
+  "offline": {
+   "url": "/sw/track-order",
+   "formKept": false,
+   "typed": null,
+   "message": null,
+   "tryAgain": null,
+   "lang": "sw-TZ",
+   "recoveryStylesLoaded": false,
+   "errorPageShown": true,
+   "errorPageStyled": false,
+   "firstIconWidth": 390
+  },
+  "online": null,
+  "log": [
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console TypeError: Failed to fetch\n    at M (http://127.0.0.1:3403/_next/static/chunks/1255-aec6edae1dbb2505.js:1:96128)",
+   "pageerror Event",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+   "console Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ }
+}
