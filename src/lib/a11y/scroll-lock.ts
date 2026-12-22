@@ -5,6 +5,7 @@
 type Lock = { surface: HTMLElement };
 const locks: Lock[] = [];
 let restore: (() => void) | undefined;
+let pendingAnchor: { value: string; frame: number } | undefined;
 const pending = new Set<() => void>();
 
 /** A navigation can request a scroll while a sheet is still sliding out. */
@@ -75,7 +76,12 @@ function onKey(event: KeyboardEvent) {
 function freezePage() {
   const root = document.documentElement;
   const style = root.style;
-  const { overflowX, overflowY, overflowAnchor, overscrollBehaviorX, overscrollBehaviorY, paddingRight, scrollbarGutter } = style;
+  const overflowAnchor = pendingAnchor?.value ?? style.overflowAnchor;
+  if (pendingAnchor) {
+    cancelAnimationFrame(pendingAnchor.frame);
+    pendingAnchor = undefined;
+  }
+  const { overflowX, overflowY, overscrollBehaviorX, overscrollBehaviorY, paddingRight, scrollbarGutter } = style;
   const { scrollX, scrollY } = window;
   const url = location.href;
   // Measure before changing overflow. A layout read between hiding a classic
@@ -134,7 +140,14 @@ function freezePage() {
     document.removeEventListener("touchmove", move, { capture: true });
     document.removeEventListener("wheel", onWheel, { capture: true });
     document.removeEventListener("keydown", onKey);
-    Object.assign(style, { overflowX, overflowY, overflowAnchor, overscrollBehaviorX, overscrollBehaviorY, paddingRight, scrollbarGutter });
+    Object.assign(style, { overflowX, overflowY, overscrollBehaviorX, overscrollBehaviorY, paddingRight, scrollbarGutter });
+    // WebKit can apply a late scroll anchor as the scrollbar returns. Restore
+    // scrolling now, but wait for that layout before re-enabling anchoring.
+    const frame = requestAnimationFrame(() => {
+      style.overflowAnchor = overflowAnchor;
+      pendingAnchor = undefined;
+    });
+    pendingAnchor = { value: overflowAnchor, frame };
     // A router may already have moved to a new page or applied a filter.
     if (location.href === url && (window.scrollX !== scrollX || window.scrollY !== scrollY)) {
       window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" });
