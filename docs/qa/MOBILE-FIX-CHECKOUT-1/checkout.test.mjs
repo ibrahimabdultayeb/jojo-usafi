@@ -1,10 +1,12 @@
-// Run with the local Supabase environment and the production server on port 3404.
+// Run with the local Supabase environment and the production server on port 3404 (or JOJO_QA_PORT).
 // node --test docs/qa/MOBILE-FIX-CHECKOUT-1/checkout.test.mjs
 import assert from "node:assert/strict";
 import test from "node:test";
 import { chromium } from "playwright";
 
-const site = "http://127.0.0.1:3404";
+const port = process.env.JOJO_QA_PORT ?? "3404";
+assert.match(port, /^\d{1,5}$/);
+const site = `http://127.0.0.1:${port}`;
 const db = "http://127.0.0.1:54321";
 const action = "[data-checkout-bar] button";
 
@@ -138,6 +140,76 @@ test("Back, Forward, reload and a language change preserve an editable tab draft
   await page.waitForURL("**/cart");
 });
 
+async function panelBack(page, panel) {
+  const url = page.url();
+  await page.waitForFunction(id => history.state?.jojoPanel?.panel === id &&
+    document.documentElement.style.overflow === "hidden", panel);
+  await page.goBack({ waitUntil: "commit" });
+  await page.waitForFunction(() => !history.state?.jojoPanel && !document.querySelector("dialog[open]") &&
+    document.documentElement.style.overflow !== "hidden");
+  assert.equal(page.url(), url);
+}
+
+test("switch language on every step and dismiss Menu and Cart without consuming a step", async t => {
+  const page = await checkout(t, "en");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const name = page.locator("#fullName");
+  const address = page.locator("#address");
+  const payment = page.locator('#step-3 input[value="digital_on_delivery"]');
+  const next = page.locator(action);
+  const fields = [name, address, payment];
+  const checkStep = async step => {
+    await ready(page);
+    await fields[step - 1].waitFor();
+    assert.equal(new URL(page.url()).hash, step === 1 ? "" : "#step-" + step);
+    assert.equal(await name.inputValue(), "Local Checkout");
+    assert.equal(await page.locator("#phone").inputValue(), "0712884210");
+    if (step > 1) assert.equal(await address.inputValue(), "Local test street");
+    if (step === 3) assert.ok(await payment.isChecked());
+  };
+  const translate = async (step, lang, menu = false) => {
+    await fields[step - 1].evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    if (menu) await page.locator("[data-qa-anchor=menu]").first().tap();
+    await page.locator(`[data-language-switch=${menu ? "menu" : "bar"}] [lang=${lang}]:visible`).first().tap();
+    const path = (lang === "sw" ? "/sw" : "") + "/checkout";
+    await page.waitForURL(site + path + (step === 1 ? "" : "#step-" + step));
+    if (menu) await panelBack(page, "menu");
+    await checkStep(step);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(600);
+    const box = await fields[step - 1].boundingBox();
+    const bar = await page.locator("[data-checkout-bar]").boundingBox();
+    assert.ok(box && box.y + box.height > 70 && box.y < bar.y, "Translated step " + step + " " + JSON.stringify(box));
+  };
+
+  await name.fill("Local Checkout");
+  await page.locator("#phone").fill("0712884210");
+  await translate(1, "sw");
+  await next.tap();
+  await page.locator("#zoneSlug-options [role=option]").first().tap();
+  await address.fill("Local test street");
+  await translate(2, "en", true);
+  await page.locator("[data-qa-anchor=cart]").first().tap();
+  await panelBack(page, "cart");
+  await checkStep(2);
+  await next.tap();
+  await payment.tap();
+  await translate(3, "sw");
+
+  for (const step of [2, 1]) {
+    await page.goBack({ waitUntil: "commit" });
+    await page.waitForURL(site + "/sw/checkout" + (step === 2 ? "#step-2" : ""));
+    await checkStep(step);
+  }
+  await page.goBack({ waitUntil: "commit" });
+  await page.waitForURL(site + "/cart");
+  for (const step of [1, 2, 3]) {
+    await page.goForward({ waitUntil: "commit" });
+    await page.waitForURL(site + "/sw/checkout" + (step === 1 ? "" : "#step-" + step));
+    await checkStep(step);
+  }
+});
+
 test("a refreshed receipt is read-only and sends the matching phone only in a lookup POST", async t => {
   const page = await checkout(t, "en");
   const fixture = {
@@ -167,6 +239,17 @@ test("a refreshed receipt is read-only and sends the matching phone only in a lo
   assert.equal((text.match(/order received/gi) ?? []).length, 1);
   for (const value of [fixture.phone, fixture.order.orderNumber, "Fixture item"]) assert.ok(text.includes(value));
   await page.locator("#checkout-form").waitFor({ state: "detached" });
+  await page.locator("[data-language-switch=bar] [lang=sw]:visible").first().tap();
+  await page.waitForURL(site + "/sw/checkout#received");
+  await receipt.waitFor();
+  // As on reload above, wait for the streamed form to leave before opening Menu.
+  assert.equal(await page.locator("#checkout-form:visible").count(), 0);
+  await page.locator("#checkout-form").waitFor({ state: "detached" });
+  await page.locator("[data-qa-anchor=menu]").first().tap();
+  await panelBack(page, "menu");
+  assert.ok((await receipt.innerText()).includes(fixture.order.orderNumber));
+  assert.ok((await receipt.innerText()).includes(fixture.phone));
+  assert.equal(await page.locator("#checkout-form").count(), 0);
   const request = page.waitForRequest(req => req.method() === "POST" &&
     req.url().includes("/track-order") && req.postData()?.includes(fixture.phone));
   await receipt.locator('a[href*="track-order?order="]').tap();

@@ -1,9 +1,10 @@
 "use client";
 
+import { deferPanelNavigation, usePanelHistory } from "@/lib/a11y/panel-history";
 import { useModalScrollLock } from "@/lib/a11y/use-modal-scroll-lock";
 import "./mobile-navigation.css";
 import { useMobileNavigation } from "./useMobileNavigation";
-import { containModal } from "@/lib/a11y/modal-focus";
+import { containModal, focusContent } from "@/lib/a11y/modal-focus";
 import { MobileSearch, rememberSearch } from "./MobileSearch";
 import { useSwipeClose } from "./useSwipeClose";
 import { MobileDock } from "./MobileDock";
@@ -17,7 +18,8 @@ import { hasKitchenCollection } from "@/lib/catalogue/collections";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { Spinner } from "@/components/ui/Spinner";
 import { Icon } from "@/components/ui/Icon";
-import { consumeMenuReturn, LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { restoreLanguagePosition } from "./language-position";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Logo } from "@/components/layout/Logo";
 import type { SiteLogo } from "@/lib/site-logo";
 import { StaggeredMenu } from "@/components/layout/StaggeredMenu";
@@ -49,32 +51,46 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   const form = useRef<HTMLFormElement>(null);
   const [menuOpen, setMenuOpen] = useState<boolean | "language">(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const lastPath = useRef<string | null>(null);
+  const lastPath = useRef(pathname);
   const searchOpener = useRef<HTMLButtonElement | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searching, startSearch] = useTransition();
   const mobile = useMobileNavigation();
   const sheet = mobile && searchOpen;
+  usePanelHistory("menu", Boolean(menuOpen), setMenuOpen);
+  usePanelHistory("search", sheet, setSearchOpen);
   const swipe = useSwipeClose(() => setSearchOpen(false));
   useModalScrollLock(form, sheet, () => setSearchOpen(false));
   useLayoutEffect(() => {
-    if (!sheet || !form.current) return;
-    const restore = containModal(form.current, input.current);
+    const panel = form.current;
+    if (!sheet || !panel) return;
+    const restore = containModal(panel, input.current);
     return () => {
       restore();
-      searchOpener.current?.focus({ preventScroll: true });
+      const opener = searchOpener.current;
       searchOpener.current = null;
+      // React restores the focused input during the commit on tablet layouts
+      // where the same field stays mounted. Leave it before the next paint.
+      queueMicrotask(() => {
+        if (!panel.isConnected || panel.hasAttribute("aria-modal")) return;
+        if (opener?.getClientRects().length) opener.focus({ preventScroll: true });
+        else if (panel.contains(document.activeElement)) focusContent();
+      });
     };
   }, [sheet]);
   const [term, setTerm] = useState("");
 
   useEffect(() => {
-    if (lastPath.current === pathname) return;
-    const returning = lastPath.current === null && consumeMenuReturn();
-    lastPath.current = pathname;
-    if (returning) menuButton.current?.focus({ preventScroll: true });
-    setMenuOpen(returning ? "language" : false);
-    setSearchOpen(false);
+    if (lastPath.current !== pathname) {
+      lastPath.current = pathname;
+      setMenuOpen(false);
+      setSearchOpen(false);
+      return;
+    }
+    return restoreLanguagePosition(() => {
+      menuButton.current?.focus({ preventScroll: true });
+      setMenuOpen("language");
+    });
   }, [pathname]);
 
   useEffect(() => {
@@ -163,10 +179,11 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
     event.preventDefault();
     const q = term.trim();
     if (sheet) rememberSearch(q);
-    startSearch(() => {
+    const navigate = () => startSearch(() => {
       router.push(q ? `${path("/shop")}?q=${encodeURIComponent(q)}` : path("/shop"));
       setSearchOpen(false);
     });
+    if (!sheet || !deferPanelNavigation(navigate)) navigate();
   }
 
   return (

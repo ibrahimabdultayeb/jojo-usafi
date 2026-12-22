@@ -1,6 +1,8 @@
 "use client";
 
+import { deferPanelNavigation } from "@/lib/a11y/panel-history";
 import { ShopReturnLink } from "@/components/shop/ShopReturn";
+import { useRouter } from "next/navigation";
 import NextLink, { useLinkStatus } from "next/link";
 import { useLayoutEffect, useId, type ComponentProps } from "react";
 import { createPortal } from "react-dom";
@@ -26,6 +28,14 @@ function NavigationStatus() {
 
 /** Next owns the pending lifecycle; no click timers or sticky local flags. */
 export default function LoadingLink({ children, className = "", returnToShop, ...props }: ComponentProps<typeof NextLink> & { returnToShop?: boolean }) {
+  const router = useRouter();
   const Link = returnToShop ? ShopReturnLink : NextLink;
-  return <Link {...props} className={`loading-link ${className}`}>{children}<NavigationStatus /></Link>;
+  const { href, onNavigate } = props;
+  return <Link {...props} onNavigate={onNavigate ?? (event => {
+    // Next calls onNavigate only for same-tab, unmodified internal links.
+    if (typeof href === "string" && deferPanelNavigation(() => {
+      const navigate = props.replace ? router.replace : router.push;
+      navigate(href, { scroll: props.scroll });
+    })) event.preventDefault();
+  })} className={`loading-link ${className}`}>{children}<NavigationStatus /></Link>;
 }

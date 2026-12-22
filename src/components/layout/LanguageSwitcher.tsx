@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { deferPanelNavigation } from "@/lib/a11y/panel-history";
+import { rememberLanguagePosition } from "./language-position";
 import { PendingContent } from "@/components/ui/Loader";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/lib/i18n/client";
@@ -23,37 +25,26 @@ import {
  * survives the switch.
  */
 
-const menuKey = "jojo-usafi.menu-locale";
-
-export function consumeMenuReturn() {
-  try {
-    const destination = sessionStorage.getItem(menuKey);
-    sessionStorage.removeItem(menuKey);
-    return destination === location.pathname + location.search;
-  } catch {
-    return false;
-  }
-}
-
 /** Remember the choice, then move to the same page in the chosen language. */
-export function switchLocale(locale: Locale, pathname: string, fromMenu = false) {
+export function switchLocale(locale: Locale, pathname: string, fromMenu?: boolean) {
   try {
     window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
   } catch {
     // A blocked storage quota must never stop the shopper changing language.
   }
-  const destination = localePath(locale, stripLocale(pathname)) + window.location.search;
-  if (fromMenu) {
-    try { sessionStorage.setItem(menuKey, destination); } catch { /* Storage is optional. */ }
-  }
-  // Each language has its own root layout, so this is a full navigation.
-  if (stripLocale(pathname) === "/checkout") {
-    // Changing language keeps the open step without adding a second Back stop.
-    const step = /^#(step-[23]|received)$/.test(location.hash) ? location.hash : "";
-    window.location.replace(destination + step);
-  } else {
-    window.location.assign(destination);
-  }
+  const path = stripLocale(pathname);
+  const checkout = path === "/checkout";
+  const hash = !checkout || /^#(step-[23]|received)$/.test(location.hash) ? location.hash : "";
+  const destination = localePath(locale, path) + location.search + hash;
+  const navigate = () => {
+    // Measure after the menu releases the page. The first-visit chooser
+    // never saves a position.
+    if (fromMenu !== undefined) rememberLanguagePosition(destination, fromMenu);
+    // Checkout already has one history entry per step, including the receipt.
+    if (checkout) window.location.replace(destination);
+    else window.location.assign(destination);
+  };
+  if (!fromMenu || !deferPanelNavigation(navigate)) navigate();
 }
 
 /**

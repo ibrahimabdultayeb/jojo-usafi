@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keeping shoppers in place · Jojo Usafi</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f3f7fc;color:#13325c;font:16px/1.55 system-ui,sans-serif;margin:0}
+main{max-width:800px;margin:auto;padding:clamp(16px,5vw,60px) 16px}
+header{display:flex;align-items:center;gap:14px;color:#415972;font-size:.9rem;font-weight:600}
+img{width:52px;height:52px;object-fit:contain}
+h1{letter-spacing:-.04em;line-height:1.1;font-size:clamp(1.75rem,5vw,2.6rem);margin:32px 0 16px}
+strong{color:#026549}
+p{max-width:68ch;color:#415972}
+h2{font-size:1.15rem;margin-bottom:0}
+table{background:white;width:100%;border-radius:14px;border-spacing:0;overflow:hidden;font-variant-numeric:tabular-nums;margin:24px 0}
+th,td{padding:12px;text-align:center;border-bottom:1px solid #e2ebf6}
+thead{color:white;background:#103967}
+th:first-child{text-align:left}
+td{color:#076449}
+tr:last-child>*{border-bottom:0}
+@media(max-width:520px){table{font-size:.82rem}td,th{padding:10px 5px}}
+</style>
+</head>
+<body><main>
+<header><img src="../../../public/showroom/jojo-usafi.webp" alt="Jojo Usafi">Local storefront tests · 22 December 2026</header>
+<h1>Keeping shoppers in place</h1>
+<p><strong>0 px of background movement</strong> when closing panels with Back. The next Back reached the previous page. Each screen size covers direct visits to Home, filtered Shop and a product page in English and Kiswahili.</p>
+<table>
+<thead><tr><th scope="col">Screen size</th><th scope="col">Chromium</th><th scope="col">WebKit</th></tr></thead>
+<tbody>
+<tr><th scope="row">320 × 568</th><td>6 / 6</td><td>6 / 6</td></tr>
+<tr><th scope="row">390 × 844</th><td>6 / 6</td><td>6 / 6</td></tr>
+<tr><th scope="row">844 × 390</th><td>6 / 6</td><td>6 / 6</td></tr>
+<tr><th scope="row">768 × 1024</th><td>6 / 6</td><td>6 / 6</td></tr>
+<tr><th scope="row">1440 × 900</th><td>6 / 6</td><td>6 / 6</td></tr>
+</tbody>
+</table>
+<h2>What passed</h2>
+<p>Each visit checked the panels available at that screen size. It also tested two language switches, one from the header and one from the menu. The same product or section stayed in view across all 120 switches.</p>
+<p>The menu, cart, phone search, Filter &amp; Sort and photo zoom shared one Back step. The first-visit language prompt kept its existing behaviour. Closing Search or Cart from the phone dock returned keyboard focus to its button.</p>
+<h2>Test limits</h2>
+<p>These checks used Playwright on Windows with a local production build and local Supabase. Physical phones and their hardware Back buttons were not tested.</p>
+</main></body>
+</html>

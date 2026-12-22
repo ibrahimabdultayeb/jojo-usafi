@@ -1,5 +1,6 @@
 "use client";
 
+import { usePanelHistory } from "@/lib/a11y/panel-history";
 import { useModalScrollLock } from "@/lib/a11y/use-modal-scroll-lock";
 import { containModal } from "@/lib/a11y/modal-focus";
 import Image from "next/image";
@@ -26,22 +27,17 @@ export function PhotoZoom({ image, alt }: { image: { src: string; width: number;
   const stage = useRef<HTMLDivElement>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const gesture = useRef({ startDist: 0, startScale: 1, startView: { s: 1, x: 0, y: 0 }, startMid: { x: 0, y: 0 }, lastTap: 0, lastTapAt: { x: 0, y: 0 }, moved: false });
-  const pushed = useRef(false);
 
   const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.hasAttribute("data-showroom-reduced");
 
-  const close = useCallback(() => {
-    setOpen(false);
-    if (pushed.current) { pushed.current = false; window.history.back(); }
-  }, []);
+  const close = useCallback(() => setOpen(false), []);
 
   const present = open && !!image;
-  useModalScrollLock(dialog, present, () => { pushed.current = false; setOpen(false); });
+  usePanelHistory("photo", present, setOpen);
+  useModalScrollLock(dialog, present, close);
   useLayoutEffect(() => {
     if (!present || !dialog.current) return;
     const restore = containModal(dialog.current, closeButton.current);
-    window.history.pushState(window.history.state, "", window.location.href);
-    pushed.current = true;
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { event.stopPropagation(); close(); } };
     window.addEventListener("keydown", onKey, true);
     return () => {

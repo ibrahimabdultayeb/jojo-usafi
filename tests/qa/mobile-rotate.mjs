@@ -1,0 +1,205 @@
+// Read-only storefront regression. Start the local production build on 3402 (or JOJO_QA_PORT) first.
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const port = process.env.JOJO_QA_PORT ?? "3402";
+assert.match(port, /^\d{1,5}$/);
+const origin = `http://127.0.0.1:${port}`;
+assert.equal(process.env.NEXT_PUBLIC_SUPABASE_URL, "http://127.0.0.1:54321");
+const sizes = [[390, 844], [430, 932], [744, 1133], [768, 1024], [820, 1180], [834, 1194], [1024, 1366]];
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+const browser = await chromium.launch();
+const failures = [];
+
+async function check([width, height], locale, reducedMotion) {
+  const id = [width, height, locale, reducedMotion].join(" ");
+  const ctx = await browser.newContext({
+    viewport: { width, height }, hasTouch: true, isMobile: true, reducedMotion, serviceWorkers: "block",
+  });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", err => errors.push(err.message));
+  await ctx.route("**/*", route => {
+    const host = new URL(route.request().url()).origin;
+    if ([origin, "http://127.0.0.1:54321", "http://localhost:54321"].includes(host)) return route.continue();
+    errors.push("Blocked external host " + host);
+    return route.abort();
+  });
+  await page.addInitScript(lang => localStorage.setItem("jojo-usafi.locale.v1", lang), locale);
+  const home = origin + (locale === "sw" ? "/sw" : "");
+  const shop = home + "/shop";
+  page.setDefaultTimeout(6500);
+  const at = async (target, offset) => {
+    await target.evaluate((el, y) => window.scrollBy({ top: el.getBoundingClientRect().top - y, behavior: "instant" }), offset);
+    await pause(550);
+  };
+  const turn = async side => {
+    await page.setViewportSize(side ? { width: height, height: width } : { width, height });
+    await pause(650);
+  };
+  const position = () => page.evaluate(() => scrollY);
+  const visible = async (item, label) => {
+    const rect = await item.boundingBox();
+    const view = page.viewportSize();
+    assert.ok(rect && rect.y + rect.height > 130 && rect.y < view.height - 70 &&
+      rect.x < view.width - 30 && rect.x + rect.width > 30, label + " " + JSON.stringify(rect));
+  };
+  // Do not let the automation library scroll a sticky control into view.
+  const touch = async locator => {
+    const box = await locator.boundingBox();
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+  };
+  const button = page.locator(".shop-sheet-trigger");
+  const sheet = page.locator("dialog[open].bottom-sheet");
+  const brand = sheet.locator("label").filter({ hasText: "Multix" });
+  const submit = sheet.locator("button").last();
+  const tile = page.locator(".product-tile").nth(10);
+  try {
+    await page.goto(shop, { timeout: 30000 });
+    await page.evaluate(() => document.fonts.ready);
+    await pause(500);
+    assert.equal(await page.locator("html").getAttribute("lang"), locale === "sw" ? "sw-TZ" : "en");
+    await button.tap();
+    await brand.tap();
+    assert.deepEqual(await sheet.locator("fieldset").evaluateAll(sets =>
+      sets.map(el => el.querySelector("input").name || el.querySelector("input").type)),
+    ["shop-category", "shop-sort", "checkbox"]);
+    for (const side of [true, false]) {
+      await turn(side);
+      assert.ok(await brand.locator("input").isChecked(), "draft lost");
+      assert.equal(await page.evaluate(() => document.documentElement.style.overflow), "hidden");
+    }
+    await page.keyboard.press("Escape");
+    await sheet.waitFor({ state: "hidden" });
+    await pause(150);
+    assert.notEqual(await page.evaluate(() => document.documentElement.style.overflow), "hidden");
+
+    await at(tile, height * 0.33);
+    const product = await tile.locator(".product-card-title-link").getAttribute("href");
+    for (const side of [true, false]) {
+      await turn(side);
+      await visible(tile, "Shop item");
+      assert.equal(await tile.locator(".product-card-title-link").getAttribute("href"), product);
+    }
+
+    if (width < 1024) {
+      const before = await position();
+      await touch(button);
+      await brand.tap();
+      await submit.tap();
+      await page.waitForURL(/brand=multix/);
+      await pause(860);
+      assert.equal(await position(), 0, "new filter should start at the top");
+      const filtered = await page.evaluate(() => {
+        scrollTo({ top: 320, behavior: "instant" });
+        return scrollY;
+      });
+      await pause(200);
+      await page.goBack();
+      await page.waitForURL(shop);
+      await pause(650);
+      assert.ok(Math.abs(await position() - before) <= 2, "Back " + before + " → " + await position());
+      await page.goForward();
+      await page.waitForURL(/brand=multix/);
+      await pause(650);
+      assert.ok(Math.abs(await position() - filtered) <= 2, "Forward " + filtered + " → " + await position());
+      await page.goBack();
+      await page.waitForURL(shop);
+      await pause(550);
+    }
+
+    const itemY = (await tile.boundingBox()).y;
+    const retry = page.getByRole("button", { name: locale === "sw" ? "Jaribu Tena" : "Try Again", exact: true });
+    await ctx.setOffline(true);
+    if (width === 1024) {
+      await button.tap();
+      await brand.tap();
+      await submit.tap();
+    } else {
+      await touch(page.locator('.shop-bar button[role="radio"]').nth(1));
+    }
+    await retry.waitFor();
+    assert.equal(page.url(), shop);
+    assert.equal(await tile.locator(".product-card-title-link").getAttribute("href"), product);
+    // The inline notice adds height. Verify the shopper still sees the same
+    // product, including browsers that anchor the content automatically.
+    if (width < 1024) {
+      await visible(tile, "offline product");
+      assert.ok(Math.abs((await tile.boundingBox()).y - itemY) <= 52, "offline jump");
+    }
+    await ctx.setOffline(false);
+    await retry.tap();
+    await page.waitForURL(width === 1024 ? /brand=multix/ : /category=|need=/);
+    await retry.waitFor({ state: "hidden" });
+
+    if (width === 768) {
+      await page.goto(shop);
+      await turn(true);
+      // The narrow layout initially renders only 24 items.
+      const deep = page.locator(".product-tile").nth(45);
+      await at(deep, 212);
+      await turn(false);
+      await visible(deep, "item beyond first batch");
+
+      await at(tile, height * 0.33);
+      await page.setViewportSize({ width: height, height: width });
+      // Simulate new input inside the settling period. The delayed
+      // correction must yield, even when the new target is a different row.
+      await page.evaluate(() => {
+        document.body.dispatchEvent(new WheelEvent("wheel", { bubbles: true, deltaY: 150 }));
+        scrollTo({ top: 550, behavior: "instant" });
+      });
+      await pause(500);
+      assert.equal(await position(), 550);
+      await turn(false);
+    }
+
+    await page.goto(home + (locale === "sw" ? "" : "/"), { timeout: 30000 });
+    await page.evaluate(() => document.fonts.ready);
+    await pause(500);
+    await at(page.locator("#shop-by-need"), 65);
+    const kitchen = page.locator(".need-bars button").nth(1);
+    await kitchen.tap();
+    await pause(1100);
+    const current = page.locator('.need-slide[aria-hidden="false"] a').first();
+    const link = await current.getAttribute("href");
+    assert.match(link, /kitchen/);
+    for (const side of [true, false]) {
+      await turn(side);
+      assert.equal(await current.getAttribute("href"), link, "category changed");
+      assert.equal(await kitchen.getAttribute("aria-current"), "true");
+      await visible(current, "Kitchen");
+    }
+    const rail = page.locator(".showroom-shelf-rail");
+    await at(rail, 145);
+    await rail.evaluate(el => el.scrollTo({ left: el.children[2].offsetLeft - el.children[0].offsetLeft, behavior: "instant" }));
+    await pause(350);
+    for (const side of [true, false]) {
+      await turn(side);
+      await visible(rail.locator(":scope > li").nth(2), "Home item");
+    }
+    await at(page.locator("#how-ordering-works"), 105);
+    for (const side of [true, false]) {
+      await turn(side);
+      await visible(page.locator("#how-ordering-works"), "ordering steps");
+    }
+    assert.deepEqual(errors, []);
+    console.log("PASS", id);
+  } catch (err) {
+    failures.push(id);
+    console.error("FAIL", id, err.stack?.split("\n").slice(0, 6).join("\n"), errors);
+  } finally {
+    await ctx.close();
+  }
+}
+
+try {
+  const cases = sizes.flatMap(size => ["en", "sw"].flatMap(lang =>
+    ["no-preference", "reduce"].map(motion => [size, lang, motion])));
+  for (let i = 0; i < cases.length; i += 4) {
+    await Promise.all(cases.slice(i, i + 4).map(args => check(...args)));
+  }
+  assert.deepEqual(failures, []);
+} finally {
+  await browser.close();
+}
