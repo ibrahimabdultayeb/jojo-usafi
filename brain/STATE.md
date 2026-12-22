@@ -405,6 +405,14 @@ Next image optimisation serves ~20 KB WebP from the 600 KB originals. Script: tm
   Live migrations `20261222160000`, `171000`, `180000`, `190000`, `191000`, `192000` applied and recorded (new read functions only).
   Checks: typecheck, eslint src (0 errors), i18n 2,515 keys, 1,694 tests (first run had 2 failures under load, not identified; full
   rerun passed), build. Signed-in admin lists not checked on live. Next: docs/plans/MOBILE-REDESIGN-PLAN.md.
+- Wave 21 LIVE (22 Dec): `dpl_5deD6TkDnHCvnSFV3deSfJkmXrCs`, commit `16cbbfcf`. Star Border glow removed from the hero button and
+  retired (owner rule in [[DESIGN]]).
+- Wave 22 LIVE (22 Dec): `dpl_B285ozaAV3i2HzFvEqUqaTF49NV6`, commit `c5bc7ab8`. Mobile plan Groups 1 and 2 plus hero images: checkout
+  field errors, saved drafts, step-by-step Back, lasting receipt, connection recovery (30 local submissions, 30 orders); Back closes
+  panels first; place kept on language switch, filtering and rotation; Brand filter at 1024px+; hero cut-outs 790 KB to 30-108 KB;
+  Track Order offline. No migrations. Checks: typecheck, eslint src (0 errors), i18n 2,529 keys, 1,739 tests, build. Evidence:
+  docs/qa/MOBILE-FIX-*/. Watch: Shop By Need changed category once on a rotation test, not reproduced. Real phones untested. New SW
+  copy pending native review. Next: owner approval of docs/design/mobile-redesign/ (Group 3).
 - Admin font: owner says the dashboard feels bulky (Archivo 900 figures + Manrope labels). Four-way comparison on real
   screens at docs/design/admin-fonts/index.html (current, Inter, Geist, Plus Jakarta Sans). 22 Dec: OWNER CHOSE PLUS JAKARTA
   SANS (rule recorded in [[DESIGN]]). Frontend is switching the whole admin (evidence: docs/qa/ADMIN-FONT-JAKARTA/).
