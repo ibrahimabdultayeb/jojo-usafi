@@ -1,0 +1,477 @@
+{
+ "home": {
+  "320x568": [
+   {
+    "name": "showroom-hero",
+    "top": 108,
+    "height": 909,
+    "heading": "Household & Personal Care"
+   },
+   {
+    "name": "showroom-brands",
+    "top": 1018,
+    "height": 139,
+    "heading": "The EcoPlus Family Of Brands"
+   },
+   {
+    "name": "showroom-needs",
+    "top": 1157,
+    "height": 1758,
+    "heading": "Shop By Need"
+   },
+   {
+    "name": "showroom-shelf",
+    "top": 2914,
+    "height": 697,
+    "heading": "Featured Products"
+   },
+   {
+    "name": "showroom-surfex",
+    "top": 3611,
+    "height": 724,
+    "heading": "Featured In Action"
+   },
+   {
+    "name": "showroom-ordering",
+    "top": 4335,
+    "height": 416,
+    "heading": "How Ordering Works"
+   },
+   {
+    "name": "showroom-closing",
+    "top": 4751,
+    "height": 562,
+    "heading": "Jojo Usafi"
+   },
+   {
+    "name": "showroom-footer",
+    "top": 5312,
+    "height": 527,
+    "heading": "Household cleaning and personal care essentials,"
+   }
+  ],
+  "390x844": [
+   {
+    "name": "showroom-hero",
+    "top": 104,
+    "height": 984,
+    "heading": "Household & Personal Care"
+   },
+   {
+    "name": "showroom-brands",
+    "top": 1088,
+    "height": 139,
+    "heading": "The EcoPlus Family Of Brands"
+   },
+   {
+    "name": "showroom-needs",
+    "top": 1227,
+    "height": 2641,
+    "heading": "Shop By Need"
+   },
+   {
+    "name": "showroom-shelf",
+    "top": 3867,
+    "height": 669,
+    "heading": "Featured Products"
+   },
+   {
+    "name": "showroom-surfex",
+    "top": 4536,
+    "height": 681,
+    "heading": "Featured In Action"
+   },
+   {
+    "name": "showroom-ordering",
+    "top": 5217,
+    "height": 394,
+    "heading": "How Ordering Works"
+   },
+   {
+    "name": "showroom-closing",
+    "top": 5611,
+    "height": 556,
+    "heading": "Jojo Usafi"
+   },
+   {
+    "name": "showroom-footer",
+    "top": 6167,
+    "height": 527,
+    "heading": "Household cleaning and personal care essentials,"
+   }
+  ],
+  "768x1024": [
+   {
+    "name": "showroom-hero",
+    "top": 110,
+    "height": 869,
+    "heading": "Household & Personal Care"
+   },
+   {
+    "name": "showroom-brands",
+    "top": 979,
+    "height": 139,
+    "heading": "The EcoPlus Family Of Brands"
+   },
+   {
+    "name": "showroom-needs",
+    "top": 1118,
+    "height": 3211,
+    "heading": "Shop By Need"
+   },
+   {
+    "name": "showroom-shelf",
+    "top": 4329,
+    "height": 643,
+    "heading": "Featured Products"
+   },
+   {
+    "name": "showroom-surfex",
+    "top": 4972,
+    "height": 745,
+    "heading": "Featured In Action"
+   },
+   {
+    "name": "showroom-ordering",
+    "top": 5717,
+    "height": 359,
+    "heading": "How Ordering Works"
+   },
+   {
+    "name": "showroom-closing",
+    "top": 6076,
+    "height": 443,
+    "heading": "Jojo Usafi"
+   },
+   {
+    "name": "showroom-footer",
+    "top": 6519,
+    "height": 777,
+    "heading": "Household cleaning and personal care essentials,"
+   }
+  ],
+  "1024x1366": [
+   {
+    "name": "showroom-hero",
+    "top": 116,
+    "height": 600,
+    "heading": "Household & Personal Care"
+   },
+   {
+    "name": "showroom-brands",
+    "top": 680,
+    "height": 153,
+    "heading": "The EcoPlus Family Of Brands"
+   },
+   {
+    "name": "showroom-needs",
+    "top": 833,
+    "height": 3768,
+    "heading": "Shop By Need"
+   },
+   {
+    "name": "showroom-shelf",
+    "top": 4604,
+    "height": 665,
+    "heading": "Featured Products"
+   },
+   {
+    "name": "showroom-surfex",
+    "top": 5234,
+    "height": 1518,
+    "heading": "Featured In Action"
+   },
+   {
+    "name": "showroom-ordering",
+    "top": 6752,
+    "height": 474,
+    "heading": "How Ordering Works"
+   },
+   {
+    "name": "showroom-closing",
+    "top": 7226,
+    "height": 514,
+    "heading": "Jojo Usafi"
+   },
+   {
+    "name": "showroom-footer",
+    "top": 7740,
+    "height": 459,
+    "heading": "Household cleaning and personal care essentials,"
+   }
+  ]
+ },
+ "homePhrases": {
+  "Dar es Salaam": 5,
+  "Shop All Products": 2,
+  "Pay on delivery / pay when it arrives": 2,
+  "eyebrowsWithLine": 0
+ },
+ "homeFirstShelfCard": 4106,
+ "shop": {
+  "320x568": {
+   "cardsShown": 24,
+   "columns": 2,
+   "card": {
+    "w": 138,
+    "h": 344
+   },
+   "photoBox": {
+    "w": 136,
+    "h": 143
+   },
+   "bestSellerBadges": 19,
+   "onlyLeft": 1,
+   "productFillsPhotoBox": {
+    "widthShare": 0.36,
+    "heightShare": 0.56
+   },
+   "productShareOfCardArea": 0.08,
+   "cardInkBox": {
+    "widthShare": 0.87,
+    "heightShare": 0.81
+   }
+  },
+  "390x844": {
+   "cardsShown": 24,
+   "columns": 2,
+   "card": {
+    "w": 173,
+    "h": 351
+   },
+   "photoBox": {
+    "w": 171,
+    "h": 180
+   },
+   "bestSellerBadges": 19,
+   "onlyLeft": 1,
+   "productFillsPhotoBox": {
+    "widthShare": 0.39,
+    "heightShare": 0.6
+   },
+   "productShareOfCardArea": 0.12,
+   "cardInkBox": {
+    "widthShare": 0.88,
+    "heightShare": 0.8
+   }
+  },
+  "768x1024": {
+   "cardsShown": 24,
+   "columns": 2,
+   "card": {
+    "w": 356,
+    "h": 557
+   },
+   "photoBox": {
+    "w": 354,
+    "h": 372
+   },
+   "bestSellerBadges": 19,
+   "onlyLeft": 1,
+   "productFillsPhotoBox": {
+    "widthShare": 0.39,
+    "heightShare": 0.6
+   },
+   "productShareOfCardArea": 0.16,
+   "cardInkBox": {
+    "widthShare": 0.88,
+    "heightShare": 0.88
+   }
+  },
+  "820x1180": {
+   "cardsShown": 24,
+   "columns": 2,
+   "card": {
+    "w": 382,
+    "h": 584
+   },
+   "photoBox": {
+    "w": 380,
+    "h": 399
+   },
+   "bestSellerBadges": 19,
+   "onlyLeft": 1,
+   "productFillsPhotoBox": {
+    "widthShare": 0.39,
+    "heightShare": 0.6
+   },
+   "productShareOfCardArea": 0.16,
+   "cardInkBox": {
+    "widthShare": 0.88,
+    "heightShare": 0.88
+   }
+  },
+  "1024x1366": {
+   "cardsShown": 95,
+   "columns": 4,
+   "card": {
+    "w": 226,
+    "h": 399
+   },
+   "photoBox": {
+    "w": 224,
+    "h": 224
+   },
+   "bestSellerBadges": 20,
+   "onlyLeft": 0,
+   "productFillsPhotoBox": {
+    "widthShare": 0.38,
+    "heightShare": 0.6
+   },
+   "productShareOfCardArea": 0.13,
+   "cardInkBox": {
+    "widthShare": 0.82,
+    "heightShare": 0.79
+   }
+  }
+ },
+ "product": {
+  "320x568": {
+   "photoBox": {
+    "w": 115,
+    "h": 207,
+    "top": 156
+   },
+   "fill": {
+    "widthShare": 0.5,
+    "heightShare": 0.45
+   },
+   "priceShownTimesOnFirstScreen": 3
+  },
+  "390x844": {
+   "photoBox": {
+    "w": 358,
+    "h": 270,
+    "top": 152
+   },
+   "fill": {
+    "widthShare": 0.31,
+    "heightShare": 0.67
+   },
+   "priceShownTimesOnFirstScreen": 3
+  },
+  "844x390": {
+   "photoBox": {
+    "w": 255,
+    "h": 166,
+    "top": 154
+   },
+   "fill": {
+    "widthShare": 0.31,
+    "heightShare": 0.77
+   },
+   "priceShownTimesOnFirstScreen": 3
+  },
+  "768x1024": {
+   "photoBox": {
+    "w": 344,
+    "h": 344,
+    "top": 214
+   },
+   "fill": {
+    "widthShare": 0.39,
+    "heightShare": 0.63
+   },
+   "priceShownTimesOnFirstScreen": 2
+  }
+ },
+ "ctas": [
+  {
+   "page": "/",
+   "label": "Shop All Products",
+   "background": "linear-gradient(115deg, rgb(16, 47, 99), rgb(20, 88, 173))",
+   "radius": "13px",
+   "height": 48,
+   "width": 351,
+   "weight": "750",
+   "size": "14px",
+   "font": "Manrope"
+  },
+  {
+   "page": "/shop",
+   "label": "Filter & Sort",
+   "background": "oklch(0.208 0.042 265.755)",
+   "radius": "3.35544e+07px",
+   "height": 44,
+   "width": 103,
+   "weight": "700",
+   "size": "14px",
+   "font": "Manrope"
+  },
+  {
+   "page": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+   "label": "Add To Cart",
+   "background": "oklch(0.208 0.042 265.755)",
+   "radius": "3.35544e+07px",
+   "height": 56,
+   "width": 160,
+   "weight": "700",
+   "size": "16px",
+   "font": "Archivo"
+  },
+  {
+   "page": "/cart",
+   "label": "Checkout",
+   "background": "linear-gradient(115deg, rgb(16, 47, 99), rgb(20, 88, 173))",
+   "radius": "3.35544e+07px",
+   "height": 56,
+   "width": 316,
+   "weight": "700",
+   "size": "16px",
+   "font": "Archivo"
+  },
+  {
+   "page": "/checkout",
+   "label": "Continue To Delivery",
+   "background": "rgb(30, 95, 208)",
+   "radius": "3.35544e+07px",
+   "height": 48,
+   "width": 227,
+   "weight": "700",
+   "size": "16px",
+   "font": "Archivo"
+  },
+  {
+   "page": "/track-order",
+   "label": "Track Order",
+   "background": "linear-gradient(115deg, rgb(16, 47, 99), rgb(20, 88, 173))",
+   "radius": "3.35544e+07px",
+   "height": 56,
+   "width": 316,
+   "weight": "700",
+   "size": "16px",
+   "font": "Archivo"
+  },
+  {
+   "page": "/contact",
+   "label": "Track Your Order",
+   "background": "oklch(0.208 0.042 265.755)",
+   "radius": "16px",
+   "height": 56,
+   "width": 358,
+   "weight": "700",
+   "size": "16px",
+   "font": "Archivo"
+  },
+  {
+   "page": "/this-page-does-not-exist",
+   "label": "Back To The Shop",
+   "background": "linear-gradient(115deg, rgb(16, 47, 99), rgb(20, 88, 173))",
+   "radius": "10px",
+   "height": 54,
+   "width": 350,
+   "weight": "750",
+   "size": "16px",
+   "font": "Manrope"
+  },
+  {
+   "page": "cart drawer",
+   "label": "Checkout",
+   "background": "linear-gradient(115deg, rgb(16, 47, 99), rgb(20, 88, 173))",
+   "radius": "3.35544e+07px",
+   "height": 44,
+   "weight": "700",
+   "size": "16px"
+  }
+ ]
+}
