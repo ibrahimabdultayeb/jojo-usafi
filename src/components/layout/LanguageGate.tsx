@@ -1,5 +1,6 @@
 "use client";
 
+import { useModalScrollLock } from "@/lib/a11y/use-modal-scroll-lock";
 import Image from "next/image";
 import { createPortal } from "react-dom";
 import { containModal, focusContent } from "@/lib/a11y/modal-focus";
@@ -77,20 +78,11 @@ export function LanguageGate() {
     setOpen(true);
   }, [locale, pathname]);
 
+  useModalScrollLock(dialog, open, () => setOpen(false));
   useLayoutEffect(() => {
     const card = dialog.current;
     const layer = card?.parentElement;
     if (!open || !card || !layer) return;
-
-    // Replace the classic scrollbar gutter with equal page padding. The
-    // backdrop can now cover the full screen without moving the storefront.
-    const root = document.documentElement;
-    const { overflow, paddingRight, scrollbarGutter } = root.style;
-    const width = root.getBoundingClientRect().width;
-    root.style.overflow = "hidden";
-    root.style.scrollbarGutter = "auto";
-    const gutter = root.getBoundingClientRect().width - width;
-    if (gutter > 0) root.style.paddingRight = `${gutter}px`;
 
     const viewport = window.visualViewport;
     function fitViewport() {
@@ -111,7 +103,6 @@ export function LanguageGate() {
       enter.cancel();
       viewport?.removeEventListener("resize", fitViewport);
       viewport?.removeEventListener("scroll", fitViewport);
-      Object.assign(root.style, { overflow, paddingRight, scrollbarGutter });
       restoreFocus();
     };
   }, [open]);

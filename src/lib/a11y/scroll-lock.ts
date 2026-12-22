@@ -1,0 +1,135 @@
+/**
+ * One document lock shared by all modal surfaces. Keep the document in
+ * normal flow so sticky sections and scroll observers retain their position.
+ */
+type Lock = { surface: HTMLElement };
+const locks: Lock[] = [];
+let restore: (() => void) | undefined;
+
+export function isTopModal(surface: HTMLElement) {
+  return locks.at(-1)?.surface === surface;
+}
+
+// A listbox can be portalled outside its owning dialog (e.g. Glide Select).
+// It may consume input, but never acquires a page lock of its own.
+function boundary(target: Element) {
+  const modal = locks.at(-1)?.surface;
+  if (!modal || modal.contains(target)) return modal;
+  const list = target.closest('[role="listbox"][id]');
+  if (list && modal.querySelector(`[aria-controls="${CSS.escape(list.id)}"]`)) return list;
+  return null;
+}
+
+function canScroll(target: EventTarget | null, dx: number, dy: number) {
+  if (!(target instanceof Element)) return false;
+  const limit = boundary(target);
+  if (!limit) return false;
+  const vertical = Math.abs(dy) >= Math.abs(dx);
+  const delta = vertical ? dy : dx;
+  for (let node: Element | null = target; node; node = node.parentElement) {
+    const range = vertical ? node.scrollHeight - node.clientHeight : node.scrollWidth - node.clientWidth;
+    if (range > 0) {
+      const style = getComputedStyle(node);
+      const overflow = vertical ? style.overflowY : style.overflowX;
+      if (overflow === "auto" || overflow === "scroll") {
+        const position = vertical ? node.scrollTop : node.scrollLeft;
+        // Scroll offsets can be fractional even though the range is rounded.
+        if (delta < 0 ? position > 0 : position < range - 0.5) return true;
+      }
+    }
+    if (node === limit) break;
+  }
+  return false;
+}
+
+function onWheel(event: WheelEvent) {
+  if (event.ctrlKey || !event.cancelable) return; // Trackpad pinch.
+  if (!canScroll(event.target, event.deltaX, event.deltaY)) event.preventDefault();
+}
+
+const directions: Record<string, [number, number]> = {
+  ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0],
+  PageUp: [0, -1], PageDown: [0, 1], Home: [0, -1], End: [0, 1], " ": [0, 1],
+};
+
+function onKey(event: KeyboardEvent) {
+  if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+  const direction = directions[event.key];
+  if (!direction) return;
+  const target = event.target;
+  if (target instanceof Element && boundary(target)) {
+    if (target.closest('input, textarea, select, [contenteditable="true"], [role="combobox"]')) return;
+    if (event.key === " " && target.closest('button, [role="button"], summary')) return;
+  }
+  const [dx, dy] = direction;
+  if (!canScroll(target, dx, event.key === " " && event.shiftKey ? -1 : dy)) event.preventDefault();
+}
+
+function freezePage() {
+  const root = document.documentElement;
+  const style = root.style;
+  const { overflowX, overflowY, overscrollBehaviorX, overscrollBehaviorY, paddingRight, scrollbarGutter } = style;
+  const { scrollX, scrollY } = window;
+  const url = location.href;
+  const width = root.getBoundingClientRect().width;
+  const padding = parseFloat(getComputedStyle(root).paddingRight);
+
+  // Cancel an in-flight smooth scroll at its current offset. Never fix the
+  // body or scroll to zero. Lock the actual viewport even with overflow-y:scroll.
+  window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" });
+  style.overflow = "hidden";
+  style.overscrollBehavior = "none";
+  style.scrollbarGutter = "auto";
+  const gutter = root.getBoundingClientRect().width - width;
+  if (gutter > 0) style.paddingRight = `${padding + gutter}px`;
+
+  // Older iOS can pan a locked viewport. Only let a single finger move a
+  // scroller with room in that direction. Leave multi-touch to native zoom.
+  let last: Touch | undefined;
+  const start = (event: TouchEvent) => {
+    last = event.touches.length === 1 ? event.touches[0] : undefined;
+  };
+  const move = (event: TouchEvent) => {
+    const previous = last;
+    start(event);
+    if (!last || !event.cancelable || (window.visualViewport?.scale ?? 1) > 1) return;
+    if (!previous || !canScroll(event.target, previous.clientX - last.clientX, previous.clientY - last.clientY)) {
+      event.preventDefault();
+    }
+  };
+  document.addEventListener("touchstart", start, { capture: true, passive: true });
+  document.addEventListener("touchmove", move, { capture: true, passive: false });
+  document.addEventListener("wheel", onWheel, { capture: true, passive: false });
+  document.addEventListener("keydown", onKey);
+
+  return () => {
+    document.removeEventListener("touchstart", start, true);
+    document.removeEventListener("touchmove", move, true);
+    document.removeEventListener("wheel", onWheel, true);
+    document.removeEventListener("keydown", onKey);
+    Object.assign(style, { overflowX, overflowY, overscrollBehaviorX, overscrollBehaviorY, paddingRight, scrollbarGutter });
+    // A router may already have moved to a new page or applied a filter.
+    if (location.href === url && (window.scrollX !== scrollX || window.scrollY !== scrollY)) {
+      window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" });
+    }
+  };
+}
+
+/** Each owner gets an idempotent release, including out-of-order unmounts. */
+export function lockPageScroll(surface: HTMLElement) {
+  const lock = { surface };
+  restore ??= freezePage();
+  locks.push(lock);
+  return () => {
+    const index = locks.indexOf(lock);
+    if (index < 0) return;
+    locks.splice(index, 1);
+    // React runs layout cleanups before mounting the replacement dialog.
+    // Keep one uninterrupted lock across that commit (menu to search/cart).
+    if (!locks.length) queueMicrotask(() => {
+      if (locks.length) return;
+      restore?.();
+      restore = undefined;
+    });
+  };
+}
