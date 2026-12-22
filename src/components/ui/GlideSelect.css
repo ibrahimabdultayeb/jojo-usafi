@@ -46,6 +46,17 @@
 .glide-select__trigger:not(:disabled):active { transform:scale(.97); }
 .glide-select__width { display:grid; min-width:0; flex:1; grid-template-columns:minmax(0,1fr); overflow:hidden; }
 .glide-select__label { grid-area:1 / 1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; line-height:1.5; }
+.glide-select[data-size=checkout] .glide-select__trigger {
+  min-height:var(--gs-chip);
+  height:auto;
+  padding:8px 16px;
+  font-weight:600;
+}
+.glide-select[data-size=checkout] .glide-select__label {
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.25;
+}
 .glide-select__label[data-empty] { opacity:.6; }
 .glide-select__label[data-swap] { animation:gs-swap 160ms ease; }
 .glide-select__chevron,.glide-select__check { width:15px; height:15px; flex:none; }

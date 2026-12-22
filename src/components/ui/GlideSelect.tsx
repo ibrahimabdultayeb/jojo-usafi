@@ -15,7 +15,7 @@ import "./GlideSelect.css";
 export interface GlideSelectOption { value: string; label: ReactNode; textValue?: string; disabled?: boolean; tag?: string }
 interface Props {
   animateOptions?: boolean;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "checkout";
   radius?: number;
   menuWidth?: number;
   placement?: "top" | "bottom";
@@ -42,6 +42,7 @@ const sizes = {
   sm: { chip: 32, row: 28, font: 12 },
   md: { chip: 38, row: 34, font: 13 },
   lg: { chip: 44, row: 40, font: 14 },
+  checkout: { chip: 56, row: 48, font: 16 },
 };
 const pop = 180;
 const popOut = Math.round(pop * 2 / 3);
@@ -116,8 +117,16 @@ export default function GlideSelect({
       const top = screen?.offsetTop ?? 0;
       const left = screen?.offsetLeft ?? 0;
       const available = Math.min(document.documentElement.clientWidth, screen?.width ?? Infinity);
-      const below = top + (screen?.height ?? window.innerHeight) - rect.bottom - 14;
-      const above = rect.top - top - 14;
+      let bottom = top + (screen?.height ?? window.innerHeight);
+      let ceiling = top;
+      if (size === "checkout") {
+        const bar = document.querySelector("[data-checkout-bar]")?.getBoundingClientRect();
+        const header = document.querySelector("header")?.getBoundingClientRect();
+        if (bar?.height) bottom = Math.min(bottom, bar.top);
+        if (header?.height) ceiling = Math.max(top, header.bottom);
+      }
+      const below = bottom - rect.bottom - 14;
+      const above = rect.top - ceiling - 14;
       const width = Math.min(Math.max(rect.width, menuWidth), available - 24);
       popup.style.width = width + "px";
       // Measure the actual list. Long translated options can wrap onto two lines.

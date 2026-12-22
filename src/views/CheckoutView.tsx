@@ -620,10 +620,10 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   <label htmlFor="zoneSlug" className={label}>
                     {t.checkout.zone} <Required text={t.checkout.required} />
                   </label>
-                  <GlideSelect animateOptions id="zoneSlug" name="zoneSlug" ariaLabel={t.checkout.zone} required value={zoneSlug} {...errorProps("zoneSlug")}
+                  <GlideSelect size="checkout" radius={16} placeholder={t.checkout.zoneChoose} animateOptions id="zoneSlug" name="zoneSlug" ariaLabel={t.checkout.zone} required value={zoneSlug} {...errorProps("zoneSlug")}
                     onChange={value => { clearIfCorrected("zoneSlug", value); setZoneSlug(value); }}
                     className="w-full" disabled={placingOrder} busy={quoting && !!zoneSlug}
-                    options={[{value:"",label:t.checkout.zoneChoose},...zones.map(zone=>({value:zone.slug,label:`${zone.name} — ${zone.freeDelivery ? t.checkout.free : formatPrice(zone.feeTzs)}`}))]}/>
+                    options={zones.map(zone=>({value:zone.slug,label:`${zone.name} — ${zone.freeDelivery ? t.checkout.free : formatPrice(zone.feeTzs)}`}))}/>
                   {fieldError("zoneSlug")}
 
                 </div>
