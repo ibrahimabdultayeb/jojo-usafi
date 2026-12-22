@@ -1,0 +1,6098 @@
+{
+ "captured": "2026-12-22T09:41:24.676Z",
+ "base": "local production build",
+ "product": "multix-multipurpose-detergent-lemon-fresh-5lt",
+ "devices": [
+  {
+   "id": "320x568",
+   "label": "Small phone",
+   "note": "iPhone SE (1st gen) class",
+   "width": 320,
+   "height": 568,
+   "kind": "phone"
+  },
+  {
+   "id": "360x800",
+   "label": "Android phone",
+   "note": "Galaxy A / S class",
+   "width": 360,
+   "height": 800,
+   "kind": "phone"
+  },
+  {
+   "id": "390x844",
+   "label": "iPhone",
+   "note": "iPhone 13 / 14 / 15",
+   "width": 390,
+   "height": 844,
+   "kind": "phone",
+   "sw": true
+  },
+  {
+   "id": "430x932",
+   "label": "Large iPhone",
+   "note": "iPhone Pro Max / Plus",
+   "width": 430,
+   "height": 932,
+   "kind": "phone"
+  },
+  {
+   "id": "844x390",
+   "label": "Phone, landscape",
+   "note": "iPhone 14 turned sideways",
+   "width": 844,
+   "height": 390,
+   "kind": "landscape"
+  },
+  {
+   "id": "768x1024",
+   "label": "iPad mini",
+   "note": "small tablet, portrait",
+   "width": 768,
+   "height": 1024,
+   "kind": "tablet",
+   "sw": true
+  },
+  {
+   "id": "820x1180",
+   "label": "iPad Air",
+   "note": "tablet, portrait",
+   "width": 820,
+   "height": 1180,
+   "kind": "tablet"
+  },
+  {
+   "id": "1024x1366",
+   "label": "iPad Pro 12.9\"",
+   "note": "large tablet, portrait",
+   "width": 1024,
+   "height": 1366,
+   "kind": "tablet"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "label": "Home",
+   "path": "/",
+   "full": true
+  },
+  {
+   "id": "shop",
+   "label": "Shop",
+   "path": "/shop",
+   "full": true
+  },
+  {
+   "id": "category",
+   "label": "Category (Laundry Care)",
+   "path": "/shop?category=laundry-care",
+   "full": true
+  },
+  {
+   "id": "product",
+   "label": "Product",
+   "path": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+   "full": true
+  },
+  {
+   "id": "search",
+   "label": "Search open",
+   "path": "/",
+   "action": "search"
+  },
+  {
+   "id": "menu",
+   "label": "Menu open",
+   "path": "/",
+   "action": "menu"
+  },
+  {
+   "id": "drawer",
+   "label": "Cart drawer",
+   "path": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+   "action": "drawer",
+   "cart": true
+  },
+  {
+   "id": "cart",
+   "label": "Cart",
+   "path": "/cart",
+   "full": true,
+   "cart": true
+  },
+  {
+   "id": "checkout",
+   "label": "Checkout",
+   "path": "/checkout",
+   "full": true,
+   "cart": true
+  },
+  {
+   "id": "track",
+   "label": "Track order",
+   "path": "/track-order",
+   "full": true
+  },
+  {
+   "id": "contact",
+   "label": "Contact",
+   "path": "/contact",
+   "full": true
+  },
+  {
+   "id": "notfound",
+   "label": "404 page",
+   "path": "/this-page-does-not-exist",
+   "full": true
+  }
+ ],
+ "shots": {
+  "390x844_en_home": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 112
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "mobile-dock",
+      "top": 788,
+      "height": 56,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": 545,
+    "productPhotosFullyVisible": 1,
+    "pageHeight": 6694,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 6694,
+    "kb": 149
+   },
+   "pageHeight": 6694,
+   "screens": 7.9,
+   "pendingReveals": 0,
+   "census": {
+    "type": [
+     [
+      "Manrope 12px/800",
+      16
+     ],
+     [
+      "Manrope 14px/700",
+      14
+     ],
+     [
+      "Archivo 13px/700",
+      10
+     ],
+     [
+      "Manrope 14px/900",
+      8
+     ],
+     [
+      "Archivo 15px/700",
+      6
+     ],
+     [
+      "Archivo 17px/800",
+      6
+     ],
+     [
+      "Manrope 12px/700",
+      5
+     ],
+     [
+      "Manrope 14.43px/800",
+      5
+     ],
+     [
+      "Archivo 35.1px/730",
+      5
+     ],
+     [
+      "Manrope 14.43px/650",
+      5
+     ],
+     [
+      "Manrope 15px/800",
+      5
+     ],
+     [
+      "ui-monospace 12px/600",
+      5
+     ],
+     [
+      "Archivo 18px/730",
+      5
+     ],
+     [
+      "Manrope 14px/400",
+      5
+     ],
+     [
+      "Manrope 11px/800",
+      4
+     ],
+     [
+      "Manrope 15px/400",
+      4
+     ],
+     [
+      "Manrope 16px/400",
+      3
+     ],
+     [
+      "Manrope 14px/750",
+      3
+     ],
+     [
+      "Archivo 14px/740",
+      3
+     ],
+     [
+      "Manrope 14px/650",
+      3
+     ],
+     [
+      "Archivo 14px/900",
+      3
+     ],
+     [
+      "Archivo 34px/750",
+      3
+     ],
+     [
+      "Manrope 14px/800",
+      3
+     ],
+     [
+      "Archivo 42.9px/820",
+      2
+     ],
+     [
+      "Archivo 43px/810",
+      2
+     ],
+     [
+      "Archivo 16px/800",
+      2
+     ],
+     [
+      "Manrope 13px/400",
+      2
+     ],
+     [
+      "Archivo 28px/750",
+      1
+     ],
+     [
+      "Archivo 13px/740",
+      1
+     ],
+     [
+      "Manrope 12px/550",
+      1
+     ],
+     [
+      "Manrope 17px/400",
+      1
+     ]
+    ],
+    "fonts": [
+     [
+      "Manrope",
+      87
+     ],
+     [
+      "Archivo",
+      49
+     ],
+     [
+      "ui-monospace",
+      5
+     ]
+    ],
+    "textColours": [
+     [
+      "rgb(10, 27, 61)",
+      32
+     ],
+     [
+      "rgb(255, 255, 255)",
+      24
+     ],
+     [
+      "rgb(92, 110, 140)",
+      15
+     ],
+     [
+      "rgb(30, 95, 208)",
+      6
+     ],
+     [
+      "rgb(16, 54, 101)",
+      6
+     ],
+     [
+      "rgb(67, 112, 165)",
+      6
+     ],
+     [
+      "rgb(30, 58, 138)",
+      6
+     ],
+     [
+      "rgb(232, 238, 246)",
+      5
+     ],
+     [
+      "rgb(34, 53, 92)",
+      5
+     ],
+     [
+      "oklch(0.372 0.044 257.287)",
+      4
+     ],
+     [
+      "rgb(155, 194, 240)",
+      4
+     ],
+     [
+      "rgb(160, 182, 210)",
+      3
+     ],
+     [
+      "rgb(169, 201, 243)",
+      3
+     ],
+     [
+      "rgb(18, 64, 111)",
+      2
+     ],
+     [
+      "rgb(201, 219, 242)",
+      2
+     ],
+     [
+      "rgb(202, 221, 242)",
+      1
+     ],
+     [
+      "oklch(0.208 0.042 265.755)",
+      1
+     ],
+     [
+      "oklch(0.446 0.043 257.281)",
+      1
+     ],
+     [
+      "rgb(29, 78, 216)",
+      1
+     ],
+     [
+      "rgb(23, 49, 79)",
+      1
+     ],
+     [
+      "rgb(122, 234, 255)",
+      1
+     ],
+     [
+      "rgb(196, 245, 255)",
+      1
+     ],
+     [
+      "rgb(255, 198, 79)",
+      1
+     ],
+     [
+      "rgb(255, 207, 128)",
+      1
+     ],
+     [
+      "rgb(255, 228, 136)",
+      1
+     ],
+     [
+      "rgb(255, 241, 185)",
+      1
+     ],
+     [
+      "rgb(224, 207, 255)",
+      1
+     ],
+     [
+      "rgb(233, 223, 255)",
+      1
+     ],
+     [
+      "rgb(255, 186, 218)",
+      1
+     ],
+     [
+      "rgb(255, 218, 236)",
+      1
+     ],
+     [
+      "rgb(143, 182, 232)",
+      1
+     ],
+     [
+      "rgb(185, 219, 255)",
+      1
+     ],
+     [
+      "rgb(195, 215, 240)",
+      1
+     ]
+    ]
+   }
+  },
+  "390x844_sw_home": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 112
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "mobile-dock",
+      "top": 788,
+      "height": 56,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": 545,
+    "productPhotosFullyVisible": 1,
+    "pageHeight": 6813,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 6813,
+    "kb": 157
+   },
+   "pageHeight": 6813,
+   "screens": 8.1,
+   "pendingReveals": 0
+  },
+  "390x844_en_shop": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 89
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "mobile-dock",
+      "top": 788,
+      "height": 56,
+      "width": 390
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 254,
+      "height": 52,
+      "width": 358
+     }
+    ],
+    "firstProductPhotoTop": 351,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 5232,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 5232,
+    "kb": 169
+   },
+   "pageHeight": 5232,
+   "screens": 6.2,
+   "pendingReveals": 0,
+   "census": {
+    "type": [
+     [
+      "Manrope 14px/700",
+      53
+     ],
+     [
+      "Archivo 15px/700",
+      47
+     ],
+     [
+      "Manrope 14px/900",
+      26
+     ],
+     [
+      "Manrope 12px/900",
+      24
+     ],
+     [
+      "Manrope 17px/700",
+      24
+     ],
+     [
+      "Manrope 10px/900",
+      19
+     ],
+     [
+      "Manrope 14px/650",
+      14
+     ],
+     [
+      "Manrope 12px/700",
+      5
+     ],
+     [
+      "Manrope 14px/800",
+      3
+     ],
+     [
+      "Manrope 15px/600",
+      2
+     ],
+     [
+      "Archivo 16px/800",
+      2
+     ],
+     [
+      "Manrope 13px/400",
+      2
+     ],
+     [
+      "Manrope 16px/400",
+      1
+     ],
+     [
+      "Archivo 30px/700",
+      1
+     ],
+     [
+      "Manrope 14px/500",
+      1
+     ],
+     [
+      "Manrope 16px/700",
+      1
+     ],
+     [
+      "Manrope 15px/400",
+      1
+     ]
+    ],
+    "fonts": [
+     [
+      "Manrope",
+      176
+     ],
+     [
+      "Archivo",
+      50
+     ]
+    ],
+    "textColours": [
+     [
+      "oklch(0.208 0.042 265.755)",
+      73
+     ],
+     [
+      "rgb(255, 255, 255)",
+      29
+     ],
+     [
+      "oklch(0.372 0.044 257.287)",
+      28
+     ],
+     [
+      "oklch(0.446 0.043 257.281)",
+      27
+     ],
+     [
+      "rgb(29, 78, 216)",
+      25
+     ],
+     [
+      "rgb(30, 58, 138)",
+      24
+     ],
+     [
+      "rgb(82, 103, 128)",
+      7
+     ],
+     [
+      "rgb(160, 182, 210)",
+      3
+     ],
+     [
+      "rgb(169, 201, 243)",
+      3
+     ],
+     [
+      "oklch(0.473 0.137 46.201)",
+      2
+     ],
+     [
+      "rgb(10, 27, 61)",
+      1
+     ],
+     [
+      "rgb(202, 221, 242)",
+      1
+     ],
+     [
+      "oklch(0.279 0.041 260.031)",
+      1
+     ],
+     [
+      "oklch(0.554 0.046 257.417)",
+      1
+     ],
+     [
+      "rgb(155, 194, 240)",
+      1
+     ]
+    ]
+   }
+  },
+  "390x844_sw_shop": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 93
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "mobile-dock",
+      "top": 788,
+      "height": 56,
+      "width": 390
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 254,
+      "height": 52,
+      "width": 358
+     }
+    ],
+    "firstProductPhotoTop": 351,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 5232,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 5232,
+    "kb": 174
+   },
+   "pageHeight": 5232,
+   "screens": 6.2,
+   "pendingReveals": 0
+  },
+  "390x844_en_category": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 92
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "mobile-dock",
+      "top": 788,
+      "height": 56,
+      "width": 390
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 274,
+      "height": 52,
+      "width": 358
+     }
+    ],
+    "firstProductPhotoTop": 371,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 4098,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 4098,
+    "kb": 121
+   },
+   "pageHeight": 4098,
+   "screens": 4.9,
+   "pendingReveals": 0,
+   "census": {
+    "type": [
+     [
+      "Manrope 14px/700",
+      41
+     ],
+     [
+      "Archivo 15px/700",
+      36
+     ],
+     [
+      "Manrope 14px/900",
+      19
+     ],
+     [
+      "Manrope 12px/900",
+      18
+     ],
+     [
+      "Manrope 17px/700",
+      18
+     ],
+     [
+      "Manrope 14px/650",
+      14
+     ],
+     [
+      "Manrope 12px/700",
+      6
+     ],
+     [
+      "Manrope 10px/900",
+      4
+     ],
+     [
+      "Manrope 15px/600",
+      3
+     ],
+     [
+      "Manrope 14px/800",
+      3
+     ],
+     [
+      "Manrope 16px/400",
+      2
+     ],
+     [
+      "Archivo 16px/800",
+      2
+     ],
+     [
+      "Manrope 13px/400",
+      2
+     ],
+     [
+      "Archivo 30px/700",
+      1
+     ],
+     [
+      "Manrope 14px/500",
+      1
+     ],
+     [
+      "Manrope 15px/400",
+      1
+     ]
+    ],
+    "fonts": [
+     [
+      "Manrope",
+      132
+     ],
+     [
+      "Archivo",
+      39
+     ]
+    ],
+    "textColours": [
+     [
+      "oklch(0.208 0.042 265.755)",
+      58
+     ],
+     [
+      "oklch(0.446 0.043 257.281)",
+      22
+     ],
+     [
+      "oklch(0.372 0.044 257.287)",
+      22
+     ],
+     [
+      "rgb(29, 78, 216)",
+      19
+     ],
+     [
+      "rgb(30, 58, 138)",
+      17
+     ],
+     [
+      "rgb(255, 255, 255)",
+      13
+     ],
+     [
+      "rgb(82, 103, 128)",
+      7
+     ],
+     [
+      "rgb(160, 182, 210)",
+      3
+     ],
+     [
+      "rgb(169, 201, 243)",
+      3
+     ],
+     [
+      "rgb(10, 27, 61)",
+      2
+     ],
+     [
+      "rgb(202, 221, 242)",
+      1
+     ],
+     [
+      "oklch(0.279 0.041 260.031)",
+      1
+     ],
+     [
+      "oklch(0.554 0.046 257.417)",
+      1
+     ],
+     [
+      "oklch(0.473 0.137 46.201)",
+      1
+     ],
+     [
+      "rgb(155, 194, 240)",
+      1
+     ]
+    ]
+   }
+  },
+  "390x844_sw_category": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 94
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "mobile-dock",
+      "top": 788,
+      "height": 56,
+      "width": 390
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 274,
+      "height": 52,
+      "width": 358
+     }
+    ],
+    "firstProductPhotoTop": 371,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 4098,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 4098,
+    "kb": 121
+   },
+   "pageHeight": 4098,
+   "screens": 4.9,
+   "pendingReveals": 0
+  },
+  "390x844_sw_product": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 78
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 779,
+      "height": 65,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": 1377,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2329,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 2329,
+    "kb": 59
+   },
+   "pageHeight": 2329,
+   "screens": 2.8,
+   "pendingReveals": 0
+  },
+  "390x844_en_product": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 75
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 779,
+      "height": 65,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": 1354,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2306,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 2306,
+    "kb": 57
+   },
+   "pageHeight": 2306,
+   "screens": 2.7,
+   "pendingReveals": 0,
+   "census": {
+    "type": [
+     [
+      "Manrope 14px/700",
+      18
+     ],
+     [
+      "Manrope 14px/900",
+      8
+     ],
+     [
+      "Manrope 14px/500",
+      5
+     ],
+     [
+      "Archivo 15px/700",
+      5
+     ],
+     [
+      "Archivo 14px/700",
+      3
+     ],
+     [
+      "Manrope 12px/900",
+      3
+     ],
+     [
+      "Manrope 17px/700",
+      3
+     ],
+     [
+      "Manrope 14px/800",
+      3
+     ],
+     [
+      "Archivo 18px/700",
+      2
+     ],
+     [
+      "Archivo 16px/800",
+      2
+     ],
+     [
+      "Manrope 13px/400",
+      2
+     ],
+     [
+      "Manrope 16px/400",
+      1
+     ],
+     [
+      "Manrope 16px/700",
+      1
+     ],
+     [
+      "Manrope 13px/700",
+      1
+     ],
+     [
+      "Archivo 24px/700",
+      1
+     ],
+     [
+      "Manrope 14px/600",
+      1
+     ],
+     [
+      "Archivo 30px/900",
+      1
+     ],
+     [
+      "Archivo 16px/900",
+      1
+     ],
+     [
+      "Archivo 20px/700",
+      1
+     ],
+     [
+      "Manrope 15px/400",
+      1
+     ],
+     [
+      "Archivo 18px/900",
+      1
+     ],
+     [
+      "Archivo 16px/700",
+      1
+     ]
+    ],
+    "fonts": [
+     [
+      "Manrope",
+      47
+     ],
+     [
+      "Archivo",
+      18
+     ]
+    ],
+    "textColours": [
+     [
+      "oklch(0.208 0.042 265.755)",
+      19
+     ],
+     [
+      "oklch(0.446 0.043 257.281)",
+      13
+     ],
+     [
+      "oklch(0.372 0.044 257.287)",
+      7
+     ],
+     [
+      "rgb(30, 58, 138)",
+      4
+     ],
+     [
+      "rgb(29, 78, 216)",
+      4
+     ],
+     [
+      "oklch(0.129 0.042 264.695)",
+      3
+     ],
+     [
+      "rgb(255, 255, 255)",
+      3
+     ],
+     [
+      "rgb(160, 182, 210)",
+      3
+     ],
+     [
+      "rgb(169, 201, 243)",
+      3
+     ],
+     [
+      "rgb(30, 64, 175)",
+      2
+     ],
+     [
+      "rgb(10, 27, 61)",
+      1
+     ],
+     [
+      "rgb(202, 221, 242)",
+      1
+     ],
+     [
+      "oklch(0.378 0.077 168.94)",
+      1
+     ],
+     [
+      "rgb(155, 194, 240)",
+      1
+     ]
+    ]
+   }
+  },
+  "390x844_sw_search": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 48
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": 545,
+    "productPhotosFullyVisible": 1,
+    "pageHeight": 6813,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "390x844_en_search": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 51
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": 545,
+    "productPhotosFullyVisible": 1,
+    "pageHeight": 6694,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "390x844_en_menu": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 44
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 844,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": 545,
+    "productPhotosFullyVisible": 1,
+    "pageHeight": 6694,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "390x844_sw_menu": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 44
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 844,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": 545,
+    "productPhotosFullyVisible": 1,
+    "pageHeight": 6813,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "390x844_en_drawer": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 63
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 844,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": 1354,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2306,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "390x844_sw_drawer": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 68
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 844,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": 1377,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2329,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "390x844_en_cart": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 80
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 775,
+      "height": 69,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1929,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 1929,
+    "kb": 51
+   },
+   "pageHeight": 1929,
+   "screens": 2.3,
+   "pendingReveals": 0,
+   "census": {
+    "type": [
+     [
+      "Manrope 14px/900",
+      6
+     ],
+     [
+      "Manrope 14px/600",
+      6
+     ],
+     [
+      "Manrope 14px/700",
+      3
+     ],
+     [
+      "Manrope 10px/900",
+      3
+     ],
+     [
+      "Archivo 14px/700",
+      3
+     ],
+     [
+      "Archivo 16px/900",
+      3
+     ],
+     [
+      "Archivo 16px/700",
+      3
+     ],
+     [
+      "Manrope 14px/800",
+      3
+     ],
+     [
+      "Manrope 15px/600",
+      2
+     ],
+     [
+      "Manrope 16px/700",
+      2
+     ],
+     [
+      "Archivo 16px/800",
+      2
+     ],
+     [
+      "Manrope 13px/400",
+      2
+     ],
+     [
+      "Manrope 16px/400",
+      1
+     ],
+     [
+      "Manrope 11px/900",
+      1
+     ],
+     [
+      "Archivo 30px/700",
+      1
+     ],
+     [
+      "Manrope 14px/500",
+      1
+     ],
+     [
+      "Archivo 18px/700",
+      1
+     ],
+     [
+      "Archivo 24px/900",
+      1
+     ],
+     [
+      "Archivo 18px/900",
+      1
+     ],
+     [
+      "Manrope 12px/700",
+      1
+     ],
+     [
+      "Manrope 15px/400",
+      1
+     ]
+    ],
+    "fonts": [
+     [
+      "Manrope",
+      32
+     ],
+     [
+      "Archivo",
+      15
+     ]
+    ],
+    "textColours": [
+     [
+      "oklch(0.208 0.042 265.755)",
+      16
+     ],
+     [
+      "oklch(0.554 0.046 257.417)",
+      6
+     ],
+     [
+      "oklch(0.446 0.043 257.281)",
+      5
+     ],
+     [
+      "rgb(29, 78, 216)",
+      5
+     ],
+     [
+      "rgb(255, 255, 255)",
+      4
+     ],
+     [
+      "rgb(160, 182, 210)",
+      3
+     ],
+     [
+      "rgb(169, 201, 243)",
+      3
+     ],
+     [
+      "oklch(0.279 0.041 260.031)",
+      2
+     ],
+     [
+      "rgb(10, 27, 61)",
+      1
+     ],
+     [
+      "rgb(202, 221, 242)",
+      1
+     ],
+     [
+      "rgb(155, 194, 240)",
+      1
+     ]
+    ]
+   }
+  },
+  "390x844_sw_cart": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 84
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 48,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 775,
+      "height": 69,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1970,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 1965,
+    "kb": 52
+   },
+   "pageHeight": 1965,
+   "screens": 2.3,
+   "pendingReveals": 0
+  },
+  "390x844_en_checkout": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 71
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 775,
+      "height": 69,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2435,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 2435,
+    "kb": 60
+   },
+   "pageHeight": 2435,
+   "screens": 2.9,
+   "pendingReveals": 0,
+   "census": {
+    "type": [
+     [
+      "Manrope 14px/600",
+      18
+     ],
+     [
+      "Manrope 14px/700",
+      10
+     ],
+     [
+      "Manrope 14px/900",
+      10
+     ],
+     [
+      "Archivo 18px/700",
+      4
+     ],
+     [
+      "Manrope 15px/600",
+      3
+     ],
+     [
+      "Manrope 14px/800",
+      3
+     ],
+     [
+      "Manrope 16px/700",
+      2
+     ],
+     [
+      "Archivo 16px/700",
+      2
+     ],
+     [
+      "Archivo 16px/800",
+      2
+     ],
+     [
+      "Manrope 13px/400",
+      2
+     ],
+     [
+      "Manrope 16px/400",
+      1
+     ],
+     [
+      "Manrope 11px/900",
+      1
+     ],
+     [
+      "Archivo 24px/700",
+      1
+     ],
+     [
+      "Manrope 16px/900",
+      1
+     ],
+     [
+      "Archivo 18px/900",
+      1
+     ],
+     [
+      "Manrope 12px/700",
+      1
+     ],
+     [
+      "Manrope 15px/400",
+      1
+     ]
+    ],
+    "fonts": [
+     [
+      "Manrope",
+      53
+     ],
+     [
+      "Archivo",
+      10
+     ]
+    ],
+    "textColours": [
+     [
+      "oklch(0.208 0.042 265.755)",
+      23
+     ],
+     [
+      "oklch(0.446 0.043 257.281)",
+      21
+     ],
+     [
+      "rgb(255, 255, 255)",
+      4
+     ],
+     [
+      "rgb(29, 78, 216)",
+      3
+     ],
+     [
+      "rgb(160, 182, 210)",
+      3
+     ],
+     [
+      "rgb(169, 201, 243)",
+      3
+     ],
+     [
+      "oklch(0.372 0.044 257.287)",
+      2
+     ],
+     [
+      "rgb(10, 27, 61)",
+      1
+     ],
+     [
+      "rgb(202, 221, 242)",
+      1
+     ],
+     [
+      "oklch(0.279 0.041 260.031)",
+      1
+     ],
+     [
+      "rgb(155, 194, 240)",
+      1
+     ]
+    ]
+   }
+  },
+  "390x844_sw_checkout": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 77
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 775,
+      "height": 69,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2435,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 2435,
+    "kb": 63
+   },
+   "pageHeight": 2435,
+   "screens": 2.9,
+   "pendingReveals": 0
+  },
+  "390x844_en_track": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 67
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "mobile-dock",
+      "top": 788,
+      "height": 56,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1807,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 1807,
+    "kb": 44
+   },
+   "pageHeight": 1807,
+   "screens": 2.1,
+   "pendingReveals": 0,
+   "census": {
+    "type": [
+     [
+      "Archivo 14px/700",
+      8
+     ],
+     [
+      "Manrope 14px/500",
+      7
+     ],
+     [
+      "Manrope 12px/700",
+      5
+     ],
+     [
+      "Manrope 14px/700",
+      4
+     ],
+     [
+      "Manrope 14px/800",
+      3
+     ],
+     [
+      "Manrope 14px/900",
+      2
+     ],
+     [
+      "Manrope 15px/600",
+      2
+     ],
+     [
+      "Archivo 16px/800",
+      2
+     ],
+     [
+      "Manrope 13px/400",
+      2
+     ],
+     [
+      "Manrope 16px/400",
+      1
+     ],
+     [
+      "Archivo 30px/700",
+      1
+     ],
+     [
+      "Archivo 16px/700",
+      1
+     ],
+     [
+      "Archivo 18px/700",
+      1
+     ],
+     [
+      "Manrope 14px/600",
+      1
+     ],
+     [
+      "Manrope 15px/400",
+      1
+     ]
+    ],
+    "fonts": [
+     [
+      "Manrope",
+      28
+     ],
+     [
+      "Archivo",
+      13
+     ]
+    ],
+    "textColours": [
+     [
+      "oklch(0.208 0.042 265.755)",
+      9
+     ],
+     [
+      "oklch(0.554 0.046 257.417)",
+      9
+     ],
+     [
+      "oklch(0.372 0.044 257.287)",
+      5
+     ],
+     [
+      "oklch(0.446 0.043 257.281)",
+      4
+     ],
+     [
+      "rgb(160, 182, 210)",
+      3
+     ],
+     [
+      "rgb(169, 201, 243)",
+      3
+     ],
+     [
+      "rgb(29, 78, 216)",
+      2
+     ],
+     [
+      "rgb(255, 255, 255)",
+      2
+     ],
+     [
+      "rgb(10, 27, 61)",
+      1
+     ],
+     [
+      "rgb(202, 221, 242)",
+      1
+     ],
+     [
+      "oklch(0.279 0.041 260.031)",
+      1
+     ],
+     [
+      "rgb(155, 194, 240)",
+      1
+     ]
+    ]
+   }
+  },
+  "390x844_sw_track": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 70
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "mobile-dock",
+      "top": 788,
+      "height": 56,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1805,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 1805,
+    "kb": 45
+   },
+   "pageHeight": 1805,
+   "screens": 2.1,
+   "pendingReveals": 0
+  },
+  "390x844_en_contact": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 65
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "mobile-dock",
+      "top": 788,
+      "height": 56,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1415,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 1415,
+    "kb": 34
+   },
+   "pageHeight": 1415,
+   "screens": 1.7,
+   "pendingReveals": 0,
+   "census": {
+    "type": [
+     [
+      "Manrope 12px/700",
+      5
+     ],
+     [
+      "Archivo 18px/700",
+      4
+     ],
+     [
+      "Manrope 14px/800",
+      3
+     ],
+     [
+      "Manrope 14px/900",
+      2
+     ],
+     [
+      "Manrope 15px/600",
+      2
+     ],
+     [
+      "Archivo 16px/800",
+      2
+     ],
+     [
+      "Manrope 13px/400",
+      2
+     ],
+     [
+      "Manrope 16px/400",
+      1
+     ],
+     [
+      "Manrope 14px/700",
+      1
+     ],
+     [
+      "Archivo 30px/700",
+      1
+     ],
+     [
+      "Manrope 14px/500",
+      1
+     ],
+     [
+      "Archivo 16px/700",
+      1
+     ],
+     [
+      "Manrope 15px/400",
+      1
+     ]
+    ],
+    "fonts": [
+     [
+      "Manrope",
+      18
+     ],
+     [
+      "Archivo",
+      8
+     ]
+    ],
+    "textColours": [
+     [
+      "oklch(0.208 0.042 265.755)",
+      6
+     ],
+     [
+      "oklch(0.372 0.044 257.287)",
+      5
+     ],
+     [
+      "rgb(160, 182, 210)",
+      3
+     ],
+     [
+      "rgb(169, 201, 243)",
+      3
+     ],
+     [
+      "oklch(0.446 0.043 257.281)",
+      2
+     ],
+     [
+      "rgb(255, 255, 255)",
+      2
+     ],
+     [
+      "rgb(10, 27, 61)",
+      1
+     ],
+     [
+      "rgb(202, 221, 242)",
+      1
+     ],
+     [
+      "rgb(29, 78, 216)",
+      1
+     ],
+     [
+      "oklch(0.279 0.041 260.031)",
+      1
+     ],
+     [
+      "rgb(155, 194, 240)",
+      1
+     ]
+    ]
+   }
+  },
+  "390x844_sw_contact": {
+   "status": 200,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 70
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "mobile-dock",
+      "top": 788,
+      "height": 56,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1415,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 1415,
+    "kb": 35
+   },
+   "pageHeight": 1415,
+   "screens": 1.7,
+   "pendingReveals": 0
+  },
+  "390x844_en_notfound": {
+   "status": 404,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 80
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "mobile-dock",
+      "top": 788,
+      "height": 56,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1626,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 1626,
+    "kb": 46
+   },
+   "pageHeight": 1626,
+   "screens": 1.9,
+   "pendingReveals": 0,
+   "census": {
+    "type": [
+     [
+      "Manrope 12px/700",
+      10
+     ],
+     [
+      "Manrope 14px/750",
+      5
+     ],
+     [
+      "Manrope 14px/800",
+      3
+     ],
+     [
+      "Manrope 16px/400",
+      2
+     ],
+     [
+      "Manrope 14px/900",
+      2
+     ],
+     [
+      "Manrope 12px/800",
+      2
+     ],
+     [
+      "Manrope 16px/750",
+      2
+     ],
+     [
+      "Archivo 16px/800",
+      2
+     ],
+     [
+      "Manrope 13px/400",
+      2
+     ],
+     [
+      "Manrope 14px/700",
+      1
+     ],
+     [
+      "Archivo 34px/750",
+      1
+     ],
+     [
+      "Manrope 14px/400",
+      1
+     ],
+     [
+      "Archivo 22px/650",
+      1
+     ],
+     [
+      "Manrope 15px/400",
+      1
+     ]
+    ],
+    "fonts": [
+     [
+      "Manrope",
+      31
+     ],
+     [
+      "Archivo",
+      4
+     ]
+    ],
+    "textColours": [
+     [
+      "rgb(255, 255, 255)",
+      10
+     ],
+     [
+      "rgb(197, 216, 238)",
+      7
+     ],
+     [
+      "oklch(0.372 0.044 257.287)",
+      5
+     ],
+     [
+      "rgb(160, 182, 210)",
+      3
+     ],
+     [
+      "rgb(169, 201, 243)",
+      3
+     ],
+     [
+      "rgb(189, 211, 238)",
+      2
+     ],
+     [
+      "rgb(10, 27, 61)",
+      1
+     ],
+     [
+      "rgb(202, 221, 242)",
+      1
+     ],
+     [
+      "oklch(0.208 0.042 265.755)",
+      1
+     ],
+     [
+      "oklch(0.446 0.043 257.281)",
+      1
+     ],
+     [
+      "rgb(155, 194, 240)",
+      1
+     ]
+    ]
+   }
+  },
+  "390x844_sw_notfound": {
+   "status": 404,
+   "first": {
+    "w": 780,
+    "h": 1688,
+    "kb": 78
+   },
+   "metrics": {
+    "viewport": [
+     390,
+     844
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 390
+     },
+     {
+      "name": "mobile-dock",
+      "top": 788,
+      "height": 56,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1647,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 390,
+    "h": 1647,
+    "kb": 45
+   },
+   "pageHeight": 1647,
+   "screens": 2,
+   "pendingReveals": 0
+  },
+  "320x568_en_home": {
+   "status": 200,
+   "first": {
+    "w": 640,
+    "h": 1136,
+    "kb": 66
+   },
+   "metrics": {
+    "viewport": [
+     320,
+     568
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 48,
+      "height": 60,
+      "width": 320
+     },
+     {
+      "name": "mobile-dock",
+      "top": 512,
+      "height": 56,
+      "width": 320
+     }
+    ],
+    "firstProductPhotoTop": 3175,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 5839,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 320,
+    "h": 5839,
+    "kb": 123
+   },
+   "pageHeight": 5839,
+   "screens": 10.3,
+   "pendingReveals": 0
+  },
+  "360x800_en_home": {
+   "status": 200,
+   "first": {
+    "w": 720,
+    "h": 1600,
+    "kb": 97
+   },
+   "metrics": {
+    "viewport": [
+     360,
+     800
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 48,
+      "height": 60,
+      "width": 360
+     },
+     {
+      "name": "mobile-dock",
+      "top": 744,
+      "height": 56,
+      "width": 360
+     }
+    ],
+    "firstProductPhotoTop": 3993,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 6526,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 360,
+    "h": 6522,
+    "kb": 139
+   },
+   "pageHeight": 6522,
+   "screens": 8.2,
+   "pendingReveals": 0
+  },
+  "430x932_en_home": {
+   "status": 200,
+   "first": {
+    "w": 860,
+    "h": 1864,
+    "kb": 120
+   },
+   "metrics": {
+    "viewport": [
+     430,
+     932
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 430
+     },
+     {
+      "name": "mobile-dock",
+      "top": 876,
+      "height": 56,
+      "width": 430
+     }
+    ],
+    "firstProductPhotoTop": 567,
+    "productPhotosFullyVisible": 1,
+    "pageHeight": 6991,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 430,
+    "h": 6991,
+    "kb": 158
+   },
+   "pageHeight": 6991,
+   "screens": 7.5,
+   "pendingReveals": 0
+  },
+  "320x568_en_shop": {
+   "status": 200,
+   "first": {
+    "w": 640,
+    "h": 1136,
+    "kb": 55
+   },
+   "metrics": {
+    "viewport": [
+     320,
+     568
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 48,
+      "height": 60,
+      "width": 320
+     },
+     {
+      "name": "mobile-dock",
+      "top": 512,
+      "height": 56,
+      "width": 320
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 212,
+      "height": 52,
+      "width": 288
+     }
+    ],
+    "firstProductPhotoTop": 309,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 5174,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 320,
+    "h": 5174,
+    "kb": 151
+   },
+   "pageHeight": 5174,
+   "screens": 9.1,
+   "pendingReveals": 0
+  },
+  "360x800_en_shop": {
+   "status": 200,
+   "first": {
+    "w": 720,
+    "h": 1600,
+    "kb": 85
+   },
+   "metrics": {
+    "viewport": [
+     360,
+     800
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 360
+     },
+     {
+      "name": "mobile-dock",
+      "top": 744,
+      "height": 56,
+      "width": 360
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 208,
+      "height": 52,
+      "width": 328
+     }
+    ],
+    "firstProductPhotoTop": 305,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 4997,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 360,
+    "h": 4997,
+    "kb": 159
+   },
+   "pageHeight": 4997,
+   "screens": 6.2,
+   "pendingReveals": 0
+  },
+  "430x932_en_shop": {
+   "status": 200,
+   "first": {
+    "w": 860,
+    "h": 1864,
+    "kb": 103
+   },
+   "metrics": {
+    "viewport": [
+     430,
+     932
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 430
+     },
+     {
+      "name": "mobile-dock",
+      "top": 876,
+      "height": 56,
+      "width": 430
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 254,
+      "height": 52,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": 351,
+    "productPhotosFullyVisible": 4,
+    "pageHeight": 5353,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 430,
+    "h": 5353,
+    "kb": 179
+   },
+   "pageHeight": 5353,
+   "screens": 5.7,
+   "pendingReveals": 0
+  },
+  "320x568_en_category": {
+   "status": 200,
+   "first": {
+    "w": 640,
+    "h": 1136,
+    "kb": 53
+   },
+   "metrics": {
+    "viewport": [
+     320,
+     568
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 48,
+      "height": 60,
+      "width": 320
+     },
+     {
+      "name": "mobile-dock",
+      "top": 512,
+      "height": 56,
+      "width": 320
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 268,
+      "height": 52,
+      "width": 288
+     }
+    ],
+    "firstProductPhotoTop": 365,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 4005,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 320,
+    "h": 4005,
+    "kb": 105
+   },
+   "pageHeight": 4005,
+   "screens": 7.1,
+   "pendingReveals": 0
+  },
+  "360x800_en_category": {
+   "status": 200,
+   "first": {
+    "w": 720,
+    "h": 1600,
+    "kb": 83
+   },
+   "metrics": {
+    "viewport": [
+     360,
+     800
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 360
+     },
+     {
+      "name": "mobile-dock",
+      "top": 744,
+      "height": 56,
+      "width": 360
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 264,
+      "height": 52,
+      "width": 328
+     }
+    ],
+    "firstProductPhotoTop": 361,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 3947,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 360,
+    "h": 3947,
+    "kb": 113
+   },
+   "pageHeight": 3947,
+   "screens": 4.9,
+   "pendingReveals": 0
+  },
+  "430x932_en_category": {
+   "status": 200,
+   "first": {
+    "w": 860,
+    "h": 1864,
+    "kb": 102
+   },
+   "metrics": {
+    "viewport": [
+     430,
+     932
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 430
+     },
+     {
+      "name": "mobile-dock",
+      "top": 876,
+      "height": 56,
+      "width": 430
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 274,
+      "height": 52,
+      "width": 390
+     }
+    ],
+    "firstProductPhotoTop": 371,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 4250,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 430,
+    "h": 4250,
+    "kb": 127
+   },
+   "pageHeight": 4250,
+   "screens": 4.6,
+   "pendingReveals": 0
+  },
+  "320x568_en_product": {
+   "status": 200,
+   "first": {
+    "w": 640,
+    "h": 1136,
+    "kb": 56
+   },
+   "metrics": {
+    "viewport": [
+     320,
+     568
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 48,
+      "height": 60,
+      "width": 320
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 503,
+      "height": 65,
+      "width": 320
+     }
+    ],
+    "firstProductPhotoTop": 1163,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2103,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 320,
+    "h": 2103,
+    "kb": 48
+   },
+   "pageHeight": 2103,
+   "screens": 3.7,
+   "pendingReveals": 0
+  },
+  "360x800_en_product": {
+   "status": 200,
+   "first": {
+    "w": 720,
+    "h": 1600,
+    "kb": 71
+   },
+   "metrics": {
+    "viewport": [
+     360,
+     800
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 360
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 735,
+      "height": 65,
+      "width": 360
+     }
+    ],
+    "firstProductPhotoTop": 1382,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2321,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 360,
+    "h": 2321,
+    "kb": 56
+   },
+   "pageHeight": 2321,
+   "screens": 2.9,
+   "pendingReveals": 0
+  },
+  "430x932_en_product": {
+   "status": 200,
+   "first": {
+    "w": 860,
+    "h": 1864,
+    "kb": 87
+   },
+   "metrics": {
+    "viewport": [
+     430,
+     932
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 430
+     },
+     {
+      "name": "mobile-dock",
+      "top": 876,
+      "height": 56,
+      "width": 430
+     }
+    ],
+    "firstProductPhotoTop": 1382,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2345,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 430,
+    "h": 2345,
+    "kb": 61
+   },
+   "pageHeight": 2345,
+   "screens": 2.5,
+   "pendingReveals": 0
+  },
+  "320x568_en_search": {
+   "status": 200,
+   "first": {
+    "w": 640,
+    "h": 1136,
+    "kb": 48
+   },
+   "metrics": {
+    "viewport": [
+     320,
+     568
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 48,
+      "height": 60,
+      "width": 320
+     }
+    ],
+    "firstProductPhotoTop": 3175,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 5839,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "360x800_en_search": {
+   "status": 200,
+   "first": {
+    "w": 720,
+    "h": 1600,
+    "kb": 50
+   },
+   "metrics": {
+    "viewport": [
+     360,
+     800
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 360
+     }
+    ],
+    "firstProductPhotoTop": 3988,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 6522,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "430x932_en_search": {
+   "status": 200,
+   "first": {
+    "w": 860,
+    "h": 1864,
+    "kb": 52
+   },
+   "metrics": {
+    "viewport": [
+     430,
+     932
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 430
+     }
+    ],
+    "firstProductPhotoTop": 567,
+    "productPhotosFullyVisible": 1,
+    "pageHeight": 6991,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "320x568_en_menu": {
+   "status": 200,
+   "first": {
+    "w": 640,
+    "h": 1136,
+    "kb": 39
+   },
+   "metrics": {
+    "viewport": [
+     320,
+     568
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 48,
+      "height": 60,
+      "width": 320
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 568,
+      "width": 320
+     }
+    ],
+    "firstProductPhotoTop": 3175,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 5839,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "360x800_en_menu": {
+   "status": 200,
+   "first": {
+    "w": 720,
+    "h": 1600,
+    "kb": 42
+   },
+   "metrics": {
+    "viewport": [
+     360,
+     800
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 360
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 800,
+      "width": 360
+     }
+    ],
+    "firstProductPhotoTop": 3988,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 6522,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "430x932_en_menu": {
+   "status": 200,
+   "first": {
+    "w": 860,
+    "h": 1864,
+    "kb": 45
+   },
+   "metrics": {
+    "viewport": [
+     430,
+     932
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 430
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 932,
+      "width": 430
+     }
+    ],
+    "firstProductPhotoTop": 567,
+    "productPhotosFullyVisible": 1,
+    "pageHeight": 6991,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "320x568_en_drawer": {
+   "status": 200,
+   "first": {
+    "w": 640,
+    "h": 1136,
+    "kb": 46
+   },
+   "metrics": {
+    "viewport": [
+     320,
+     568
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 48,
+      "height": 60,
+      "width": 320
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 568,
+      "width": 320
+     }
+    ],
+    "firstProductPhotoTop": 1163,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2103,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "360x800_en_drawer": {
+   "status": 200,
+   "first": {
+    "w": 720,
+    "h": 1600,
+    "kb": 62
+   },
+   "metrics": {
+    "viewport": [
+     360,
+     800
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 360
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 800,
+      "width": 360
+     }
+    ],
+    "firstProductPhotoTop": 1382,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2321,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "430x932_en_drawer": {
+   "status": 200,
+   "first": {
+    "w": 860,
+    "h": 1864,
+    "kb": 63
+   },
+   "metrics": {
+    "viewport": [
+     430,
+     932
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 430
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 932,
+      "width": 430
+     }
+    ],
+    "firstProductPhotoTop": 1382,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2345,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "320x568_en_cart": {
+   "status": 200,
+   "first": {
+    "w": 640,
+    "h": 1136,
+    "kb": 49
+   },
+   "metrics": {
+    "viewport": [
+     320,
+     568
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 48,
+      "height": 60,
+      "width": 320
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 499,
+      "height": 69,
+      "width": 320
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2129,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 320,
+    "h": 2129,
+    "kb": 48
+   },
+   "pageHeight": 2129,
+   "screens": 3.7,
+   "pendingReveals": 0
+  },
+  "360x800_en_cart": {
+   "status": 200,
+   "first": {
+    "w": 720,
+    "h": 1600,
+    "kb": 76
+   },
+   "metrics": {
+    "viewport": [
+     360,
+     800
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 360
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 731,
+      "height": 69,
+      "width": 360
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1929,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 360,
+    "h": 1929,
+    "kb": 50
+   },
+   "pageHeight": 1929,
+   "screens": 2.4,
+   "pendingReveals": 0
+  },
+  "430x932_en_cart": {
+   "status": 200,
+   "first": {
+    "w": 860,
+    "h": 1864,
+    "kb": 86
+   },
+   "metrics": {
+    "viewport": [
+     430,
+     932
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 430
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 863,
+      "height": 69,
+      "width": 430
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1903,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 430,
+    "h": 1903,
+    "kb": 50
+   },
+   "pageHeight": 1903,
+   "screens": 2,
+   "pendingReveals": 0
+  },
+  "320x568_en_checkout": {
+   "status": 200,
+   "first": {
+    "w": 640,
+    "h": 1136,
+    "kb": 46
+   },
+   "metrics": {
+    "viewport": [
+     320,
+     568
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 48,
+      "height": 60,
+      "width": 320
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 499,
+      "height": 69,
+      "width": 320
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2542,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 320,
+    "h": 2542,
+    "kb": 57
+   },
+   "pageHeight": 2542,
+   "screens": 4.5,
+   "pendingReveals": 0
+  },
+  "360x800_en_checkout": {
+   "status": 200,
+   "first": {
+    "w": 720,
+    "h": 1600,
+    "kb": 66
+   },
+   "metrics": {
+    "viewport": [
+     360,
+     800
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 360
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 731,
+      "height": 69,
+      "width": 360
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2458,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 360,
+    "h": 2458,
+    "kb": 59
+   },
+   "pageHeight": 2458,
+   "screens": 3.1,
+   "pendingReveals": 0
+  },
+  "430x932_en_checkout": {
+   "status": 200,
+   "first": {
+    "w": 860,
+    "h": 1864,
+    "kb": 83
+   },
+   "metrics": {
+    "viewport": [
+     430,
+     932
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 430
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 863,
+      "height": 69,
+      "width": 430
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2391,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 430,
+    "h": 2391,
+    "kb": 58
+   },
+   "pageHeight": 2391,
+   "screens": 2.6,
+   "pendingReveals": 0
+  },
+  "320x568_en_track": {
+   "status": 200,
+   "first": {
+    "w": 640,
+    "h": 1136,
+    "kb": 45
+   },
+   "metrics": {
+    "viewport": [
+     320,
+     568
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 48,
+      "height": 60,
+      "width": 320
+     },
+     {
+      "name": "mobile-dock",
+      "top": 512,
+      "height": 56,
+      "width": 320
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1829,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 320,
+    "h": 1829,
+    "kb": 42
+   },
+   "pageHeight": 1829,
+   "screens": 3.2,
+   "pendingReveals": 0
+  },
+  "360x800_en_track": {
+   "status": 200,
+   "first": {
+    "w": 720,
+    "h": 1600,
+    "kb": 62
+   },
+   "metrics": {
+    "viewport": [
+     360,
+     800
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 360
+     },
+     {
+      "name": "mobile-dock",
+      "top": 744,
+      "height": 56,
+      "width": 360
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1807,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 360,
+    "h": 1807,
+    "kb": 43
+   },
+   "pageHeight": 1807,
+   "screens": 2.3,
+   "pendingReveals": 0
+  },
+  "320x568_en_contact": {
+   "status": 200,
+   "first": {
+    "w": 640,
+    "h": 1136,
+    "kb": 46
+   },
+   "metrics": {
+    "viewport": [
+     320,
+     568
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 48,
+      "height": 60,
+      "width": 320
+     },
+     {
+      "name": "mobile-dock",
+      "top": 512,
+      "height": 56,
+      "width": 320
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1318,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 320,
+    "h": 1318,
+    "kb": 28
+   },
+   "pageHeight": 1318,
+   "screens": 2.3,
+   "pendingReveals": 0
+  },
+  "430x932_en_track": {
+   "status": 200,
+   "first": {
+    "w": 860,
+    "h": 1864,
+    "kb": 78
+   },
+   "metrics": {
+    "viewport": [
+     430,
+     932
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 430
+     },
+     {
+      "name": "mobile-dock",
+      "top": 876,
+      "height": 56,
+      "width": 430
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1769,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 430,
+    "h": 1769,
+    "kb": 45
+   },
+   "pageHeight": 1769,
+   "screens": 1.9,
+   "pendingReveals": 0
+  },
+  "360x800_en_contact": {
+   "status": 200,
+   "first": {
+    "w": 720,
+    "h": 1600,
+    "kb": 62
+   },
+   "metrics": {
+    "viewport": [
+     360,
+     800
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 360
+     },
+     {
+      "name": "mobile-dock",
+      "top": 744,
+      "height": 56,
+      "width": 360
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1371,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 360,
+    "h": 1371,
+    "kb": 32
+   },
+   "pageHeight": 1371,
+   "screens": 1.7,
+   "pendingReveals": 0
+  },
+  "320x568_en_notfound": {
+   "status": 404,
+   "first": {
+    "w": 640,
+    "h": 1136,
+    "kb": 52
+   },
+   "metrics": {
+    "viewport": [
+     320,
+     568
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 48,
+      "height": 60,
+      "width": 320
+     },
+     {
+      "name": "mobile-dock",
+      "top": 512,
+      "height": 56,
+      "width": 320
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1391,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 320,
+    "h": 1391,
+    "kb": 36
+   },
+   "pageHeight": 1391,
+   "screens": 2.4,
+   "pendingReveals": 0
+  },
+  "430x932_en_contact": {
+   "status": 200,
+   "first": {
+    "w": 860,
+    "h": 1864,
+    "kb": 66
+   },
+   "metrics": {
+    "viewport": [
+     430,
+     932
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 430
+     },
+     {
+      "name": "mobile-dock",
+      "top": 876,
+      "height": 56,
+      "width": 430
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1503,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 430,
+    "h": 1503,
+    "kb": 35
+   },
+   "pageHeight": 1503,
+   "screens": 1.6,
+   "pendingReveals": 0
+  },
+  "360x800_en_notfound": {
+   "status": 404,
+   "first": {
+    "w": 720,
+    "h": 1600,
+    "kb": 72
+   },
+   "metrics": {
+    "viewport": [
+     360,
+     800
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 360
+     },
+     {
+      "name": "mobile-dock",
+      "top": 744,
+      "height": 56,
+      "width": 360
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1659,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 360,
+    "h": 1659,
+    "kb": 44
+   },
+   "pageHeight": 1659,
+   "screens": 2.1,
+   "pendingReveals": 0
+  },
+  "430x932_en_notfound": {
+   "status": 404,
+   "first": {
+    "w": 860,
+    "h": 1864,
+    "kb": 83
+   },
+   "metrics": {
+    "viewport": [
+     430,
+     932
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 60,
+      "width": 430
+     },
+     {
+      "name": "mobile-dock",
+      "top": 876,
+      "height": 56,
+      "width": 430
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1702,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 430,
+    "h": 1702,
+    "kb": 47
+   },
+   "pageHeight": 1702,
+   "screens": 1.8,
+   "pendingReveals": 0
+  },
+  "844x390_en_home": {
+   "status": 200,
+   "first": {
+    "w": 1300,
+    "h": 601,
+    "kb": 58
+   },
+   "metrics": {
+    "viewport": [
+     844,
+     390
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 844
+     }
+    ],
+    "firstProductPhotoTop": 369,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 3785,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 844,
+    "h": 3785,
+    "kb": 179
+   },
+   "pageHeight": 3785,
+   "screens": 9.7,
+   "pendingReveals": 0
+  },
+  "768x1024_en_home": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 128
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": 600,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 7296,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 7296,
+    "kb": 233
+   },
+   "pageHeight": 7296,
+   "screens": 7.1,
+   "pendingReveals": 0
+  },
+  "844x390_en_shop": {
+   "status": 200,
+   "first": {
+    "w": 1300,
+    "h": 601,
+    "kb": 44
+   },
+   "metrics": {
+    "viewport": [
+     844,
+     390
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 844
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 264,
+      "height": 52,
+      "width": 804
+     }
+    ],
+    "firstProductPhotoTop": 375,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 3537,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 844,
+    "h": 3537,
+    "kb": 176
+   },
+   "pageHeight": 3537,
+   "screens": 9.1,
+   "pendingReveals": 0
+  },
+  "768x1024_sw_home": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 128
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": 600,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 7369,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 7369,
+    "kb": 240
+   },
+   "pageHeight": 7369,
+   "screens": 7.2,
+   "pendingReveals": 0
+  },
+  "844x390_en_category": {
+   "status": 200,
+   "first": {
+    "w": 1300,
+    "h": 601,
+    "kb": 47
+   },
+   "metrics": {
+    "viewport": [
+     844,
+     390
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 844
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 264,
+      "height": 52,
+      "width": 804
+     }
+    ],
+    "firstProductPhotoTop": 378,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2941,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 844,
+    "h": 2941,
+    "kb": 130
+   },
+   "pageHeight": 2941,
+   "screens": 7.5,
+   "pendingReveals": 0
+  },
+  "768x1024_en_shop": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 81
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 264,
+      "height": 52,
+      "width": 728
+     }
+    ],
+    "firstProductPhotoTop": 361,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 8009,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 8009,
+    "kb": 281
+   },
+   "pageHeight": 8009,
+   "screens": 7.8,
+   "pendingReveals": 0
+  },
+  "768x1024_sw_shop": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 83
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 264,
+      "height": 52,
+      "width": 728
+     }
+    ],
+    "firstProductPhotoTop": 361,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 8009,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 8009,
+    "kb": 286
+   },
+   "pageHeight": 8009,
+   "screens": 7.8,
+   "pendingReveals": 0
+  },
+  "844x390_en_product": {
+   "status": 200,
+   "first": {
+    "w": 1300,
+    "h": 601,
+    "kb": 57
+   },
+   "metrics": {
+    "viewport": [
+     844,
+     390
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 844
+     },
+     {
+      "name": "div.relative.aspect-square",
+      "top": 154,
+      "height": 166,
+      "width": 255
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 325,
+      "height": 65,
+      "width": 844
+     }
+    ],
+    "firstProductPhotoTop": 987,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2327,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 844,
+    "h": 2327,
+    "kb": 86
+   },
+   "pageHeight": 2327,
+   "screens": 6,
+   "pendingReveals": 0
+  },
+  "768x1024_en_category": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 85
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 264,
+      "height": 52,
+      "width": 728
+     }
+    ],
+    "firstProductPhotoTop": 361,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 6295,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 6295,
+    "kb": 205
+   },
+   "pageHeight": 6295,
+   "screens": 6.1,
+   "pendingReveals": 0
+  },
+  "768x1024_sw_category": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 86
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 264,
+      "height": 52,
+      "width": 728
+     }
+    ],
+    "firstProductPhotoTop": 361,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 6295,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 6295,
+    "kb": 206
+   },
+   "pageHeight": 6295,
+   "screens": 6.1,
+   "pendingReveals": 0
+  },
+  "768x1024_en_product": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 85
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     },
+     {
+      "name": "div.relative.aspect-square",
+      "top": 214,
+      "height": 344,
+      "width": 344
+     }
+    ],
+    "firstProductPhotoTop": 1106,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2736,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 2736,
+    "kb": 95
+   },
+   "pageHeight": 2736,
+   "screens": 2.7,
+   "pendingReveals": 0
+  },
+  "768x1024_sw_product": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 88
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     },
+     {
+      "name": "div.relative.aspect-square",
+      "top": 214,
+      "height": 344,
+      "width": 344
+     }
+    ],
+    "firstProductPhotoTop": 1106,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2736,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 2736,
+    "kb": 99
+   },
+   "pageHeight": 2736,
+   "screens": 2.7,
+   "pendingReveals": 0
+  },
+  "844x390_en_search": {
+   "status": 200,
+   "first": {
+    "w": 1300,
+    "h": 601,
+    "kb": 38
+   },
+   "metrics": {
+    "viewport": [
+     844,
+     390
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 844
+     }
+    ],
+    "firstProductPhotoTop": 369,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 3785,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "768x1024_en_search": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 36
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": 600,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 7296,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "768x1024_sw_search": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 34
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": 600,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 7369,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "844x390_en_menu": {
+   "status": 200,
+   "first": {
+    "w": 1300,
+    "h": 601,
+    "kb": 34
+   },
+   "metrics": {
+    "viewport": [
+     844,
+     390
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 844
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 390,
+      "width": 844
+     }
+    ],
+    "firstProductPhotoTop": 369,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 3785,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "768x1024_en_menu": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 54
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 1024,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": 600,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 7296,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "768x1024_sw_menu": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 54
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 1024,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": 600,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 7369,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "844x390_en_drawer": {
+   "status": 200,
+   "first": {
+    "w": 1300,
+    "h": 601,
+    "kb": 39
+   },
+   "metrics": {
+    "viewport": [
+     844,
+     390
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 844
+     },
+     {
+      "name": "div.relative.aspect-square",
+      "top": 154,
+      "height": 166,
+      "width": 255
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 390,
+      "width": 844
+     }
+    ],
+    "firstProductPhotoTop": 987,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2327,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "844x390_en_cart": {
+   "status": 200,
+   "first": {
+    "w": 1300,
+    "h": 601,
+    "kb": 43
+   },
+   "metrics": {
+    "viewport": [
+     844,
+     390
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 844
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 321,
+      "height": 69,
+      "width": 844
+     }
+    ],
+    "firstProductPhotoTop": 336,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2170,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 844,
+    "h": 2170,
+    "kb": 74
+   },
+   "pageHeight": 2170,
+   "screens": 5.6,
+   "pendingReveals": 0
+  },
+  "768x1024_en_drawer": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 54
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     },
+     {
+      "name": "div.relative.aspect-square",
+      "top": 214,
+      "height": 344,
+      "width": 344
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 1024,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": 1106,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2736,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "768x1024_sw_drawer": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 58
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     },
+     {
+      "name": "div.relative.aspect-square",
+      "top": 214,
+      "height": 344,
+      "width": 344
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 1024,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": 1106,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2736,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "844x390_en_checkout": {
+   "status": 200,
+   "first": {
+    "w": 1300,
+    "h": 601,
+    "kb": 41
+   },
+   "metrics": {
+    "viewport": [
+     844,
+     390
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 844
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 321,
+      "height": 69,
+      "width": 844
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2553,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 844,
+    "h": 2553,
+    "kb": 84
+   },
+   "pageHeight": 2553,
+   "screens": 6.5,
+   "pendingReveals": 0
+  },
+  "768x1024_en_cart": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 79
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 955,
+      "height": 69,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": 336,
+    "productPhotosFullyVisible": 3,
+    "pageHeight": 2170,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 2170,
+    "kb": 72
+   },
+   "pageHeight": 2170,
+   "screens": 2.1,
+   "pendingReveals": 0
+  },
+  "768x1024_sw_cart": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 85
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 955,
+      "height": 69,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": 336,
+    "productPhotosFullyVisible": 3,
+    "pageHeight": 2170,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 2170,
+    "kb": 76
+   },
+   "pageHeight": 2170,
+   "screens": 2.1,
+   "pendingReveals": 0
+  },
+  "844x390_en_track": {
+   "status": 200,
+   "first": {
+    "w": 1300,
+    "h": 601,
+    "kb": 35
+   },
+   "metrics": {
+    "viewport": [
+     844,
+     390
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 844
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2037,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 844,
+    "h": 2037,
+    "kb": 66
+   },
+   "pageHeight": 2037,
+   "screens": 5.2,
+   "pendingReveals": 0
+  },
+  "768x1024_en_checkout": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 80
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 955,
+      "height": 69,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2553,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 2553,
+    "kb": 83
+   },
+   "pageHeight": 2553,
+   "screens": 2.5,
+   "pendingReveals": 0
+  },
+  "768x1024_sw_checkout": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 86
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 955,
+      "height": 69,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2553,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 2553,
+    "kb": 88
+   },
+   "pageHeight": 2553,
+   "screens": 2.5,
+   "pendingReveals": 0
+  },
+  "844x390_en_contact": {
+   "status": 200,
+   "first": {
+    "w": 1300,
+    "h": 601,
+    "kb": 36
+   },
+   "metrics": {
+    "viewport": [
+     844,
+     390
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 844
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1585,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 844,
+    "h": 1585,
+    "kb": 49
+   },
+   "pageHeight": 1585,
+   "screens": 4.1,
+   "pendingReveals": 0
+  },
+  "768x1024_en_track": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 75
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2037,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 2037,
+    "kb": 65
+   },
+   "pageHeight": 2037,
+   "screens": 2,
+   "pendingReveals": 0
+  },
+  "768x1024_sw_track": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 77
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2037,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 2037,
+    "kb": 67
+   },
+   "pageHeight": 2037,
+   "screens": 2,
+   "pendingReveals": 0
+  },
+  "844x390_en_notfound": {
+   "status": 404,
+   "first": {
+    "w": 1300,
+    "h": 601,
+    "kb": 44
+   },
+   "metrics": {
+    "viewport": [
+     844,
+     390
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 844
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1745,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 844,
+    "h": 1745,
+    "kb": 63
+   },
+   "pageHeight": 1745,
+   "screens": 4.5,
+   "pendingReveals": 0
+  },
+  "768x1024_en_contact": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 53
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1845,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 1845,
+    "kb": 47
+   },
+   "pageHeight": 1845,
+   "screens": 1.8,
+   "pendingReveals": 0
+  },
+  "768x1024_sw_contact": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 56
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1845,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 1845,
+    "kb": 49
+   },
+   "pageHeight": 1845,
+   "screens": 1.8,
+   "pendingReveals": 0
+  },
+  "768x1024_en_notfound": {
+   "status": 404,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 83
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1845,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 1845,
+    "kb": 63
+   },
+   "pageHeight": 1845,
+   "screens": 1.8,
+   "pendingReveals": 0
+  },
+  "768x1024_sw_notfound": {
+   "status": 404,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 81
+   },
+   "metrics": {
+    "viewport": [
+     768,
+     1024
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 768
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1845,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 768,
+    "h": 1845,
+    "kb": 62
+   },
+   "pageHeight": 1845,
+   "screens": 1.8,
+   "pendingReveals": 0
+  },
+  "820x1180_en_home": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1583,
+    "kb": 140
+   },
+   "metrics": {
+    "viewport": [
+     820,
+     1180
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 820
+     },
+     {
+      "name": "div.need-pin",
+      "top": 1155,
+      "height": 25,
+      "width": 820
+     }
+    ],
+    "firstProductPhotoTop": 615,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 7730,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 820,
+    "h": 7730,
+    "kb": 248
+   },
+   "pageHeight": 7730,
+   "screens": 6.6,
+   "pendingReveals": 0
+  },
+  "1024x1366_en_home": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 98
+   },
+   "metrics": {
+    "viewport": [
+     1024,
+     1366
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 38,
+      "height": 78,
+      "width": 1024
+     },
+     {
+      "name": "div.need-pin",
+      "top": 833,
+      "height": 533,
+      "width": 1024
+     }
+    ],
+    "firstProductPhotoTop": 275,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 8199,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 1024,
+    "h": 8199,
+    "kb": 238
+   },
+   "pageHeight": 8199,
+   "screens": 6,
+   "pendingReveals": 0
+  },
+  "820x1180_en_shop": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1583,
+    "kb": 88
+   },
+   "metrics": {
+    "viewport": [
+     820,
+     1180
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 820
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 264,
+      "height": 52,
+      "width": 780
+     }
+    ],
+    "firstProductPhotoTop": 361,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 8337,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 820,
+    "h": 8337,
+    "kb": 295
+   },
+   "pageHeight": 8337,
+   "screens": 7.1,
+   "pendingReveals": 0
+  },
+  "1024x1366_en_shop": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 113
+   },
+   "metrics": {
+    "viewport": [
+     1024,
+     1366
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 38,
+      "height": 78,
+      "width": 1024
+     }
+    ],
+    "firstProductPhotoTop": 567,
+    "productPhotosFullyVisible": 8,
+    "pageHeight": 11221,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 1024,
+    "h": 11221,
+    "kb": 691
+   },
+   "pageHeight": 11221,
+   "screens": 8.2,
+   "pendingReveals": 0
+  },
+  "820x1180_en_category": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1583,
+    "kb": 91
+   },
+   "metrics": {
+    "viewport": [
+     820,
+     1180
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 820
+     },
+     {
+      "name": "div.shop-bar.mb-8",
+      "top": 264,
+      "height": 52,
+      "width": 780
+     }
+    ],
+    "firstProductPhotoTop": 361,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 6541,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 820,
+    "h": 6541,
+    "kb": 212
+   },
+   "pageHeight": 6541,
+   "screens": 5.5,
+   "pendingReveals": 0
+  },
+  "1024x1366_en_category": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 110
+   },
+   "metrics": {
+    "viewport": [
+     1024,
+     1366
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 38,
+      "height": 78,
+      "width": 1024
+     }
+    ],
+    "firstProductPhotoTop": 567,
+    "productPhotosFullyVisible": 8,
+    "pageHeight": 3153,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 1024,
+    "h": 3153,
+    "kb": 170
+   },
+   "pageHeight": 3153,
+   "screens": 2.3,
+   "pendingReveals": 0
+  },
+  "820x1180_en_product": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1583,
+    "kb": 87
+   },
+   "metrics": {
+    "viewport": [
+     820,
+     1180
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 820
+     },
+     {
+      "name": "div.relative.aspect-square",
+      "top": 214,
+      "height": 370,
+      "width": 370
+     }
+    ],
+    "firstProductPhotoTop": 1106,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2761,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 820,
+    "h": 2761,
+    "kb": 96
+   },
+   "pageHeight": 2761,
+   "screens": 2.3,
+   "pendingReveals": 0
+  },
+  "1024x1366_en_product": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 81
+   },
+   "metrics": {
+    "viewport": [
+     1024,
+     1366
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 38,
+      "height": 78,
+      "width": 1024
+     }
+    ],
+    "firstProductPhotoTop": 1067,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 2414,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 1024,
+    "h": 2414,
+    "kb": 103
+   },
+   "pageHeight": 2414,
+   "screens": 1.8,
+   "pendingReveals": 0
+  },
+  "820x1180_en_search": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1583,
+    "kb": 34
+   },
+   "metrics": {
+    "viewport": [
+     820,
+     1180
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 820
+     },
+     {
+      "name": "div.need-pin",
+      "top": 1155,
+      "height": 25,
+      "width": 820
+     }
+    ],
+    "firstProductPhotoTop": 615,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 7730,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "1024x1366_en_search": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 100
+   },
+   "metrics": {
+    "viewport": [
+     1024,
+     1366
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 38,
+      "height": 78,
+      "width": 1024
+     },
+     {
+      "name": "div.need-pin",
+      "top": 833,
+      "height": 533,
+      "width": 1024
+     }
+    ],
+    "firstProductPhotoTop": 275,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 8199,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "820x1180_en_menu": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1583,
+    "kb": 55
+   },
+   "metrics": {
+    "viewport": [
+     820,
+     1180
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 820
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 1180,
+      "width": 820
+     },
+     {
+      "name": "div.need-pin",
+      "top": 1155,
+      "height": 25,
+      "width": 820
+     }
+    ],
+    "firstProductPhotoTop": 615,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 7730,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "1024x1366_en_menu": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 50
+   },
+   "metrics": {
+    "viewport": [
+     1024,
+     1366
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 38,
+      "height": 78,
+      "width": 1024
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 1366,
+      "width": 1024
+     },
+     {
+      "name": "div.need-pin",
+      "top": 833,
+      "height": 533,
+      "width": 1024
+     }
+    ],
+    "firstProductPhotoTop": 275,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 8199,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "820x1180_en_drawer": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1583,
+    "kb": 54
+   },
+   "metrics": {
+    "viewport": [
+     820,
+     1180
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 820
+     },
+     {
+      "name": "div.relative.aspect-square",
+      "top": 214,
+      "height": 370,
+      "width": 370
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 1180,
+      "width": 820
+     }
+    ],
+    "firstProductPhotoTop": 1106,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2761,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "1024x1366_en_drawer": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 44
+   },
+   "metrics": {
+    "viewport": [
+     1024,
+     1366
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 38,
+      "height": 78,
+      "width": 1024
+     },
+     {
+      "name": "dialog.slide-over",
+      "top": 0,
+      "height": 1366,
+      "width": 1024
+     }
+    ],
+    "firstProductPhotoTop": 1067,
+    "productPhotosFullyVisible": 2,
+    "pageHeight": 2414,
+    "overflowX": 0
+   },
+   "errors": []
+  },
+  "820x1180_en_cart": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1583,
+    "kb": 81
+   },
+   "metrics": {
+    "viewport": [
+     820,
+     1180
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 820
+     }
+    ],
+    "firstProductPhotoTop": 336,
+    "productPhotosFullyVisible": 3,
+    "pageHeight": 2102,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 820,
+    "h": 2102,
+    "kb": 70
+   },
+   "pageHeight": 2102,
+   "screens": 1.8,
+   "pendingReveals": 0
+  },
+  "1024x1366_en_cart": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 60
+   },
+   "metrics": {
+    "viewport": [
+     1024,
+     1366
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 38,
+      "height": 78,
+      "width": 1024
+     },
+     {
+      "name": "aside.rounded-3xl.border",
+      "top": 332,
+      "height": 432,
+      "width": 352
+     }
+    ],
+    "firstProductPhotoTop": 350,
+    "productPhotosFullyVisible": 3,
+    "pageHeight": 1863,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 1024,
+    "h": 1863,
+    "kb": 64
+   },
+   "pageHeight": 1863,
+   "screens": 1.4,
+   "pendingReveals": 0
+  },
+  "820x1180_en_checkout": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1583,
+    "kb": 80
+   },
+   "metrics": {
+    "viewport": [
+     820,
+     1180
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 820
+     },
+     {
+      "name": "div.fixed.inset-x-0",
+      "top": 1111,
+      "height": 69,
+      "width": 820
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2553,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 820,
+    "h": 2553,
+    "kb": 84
+   },
+   "pageHeight": 2553,
+   "screens": 2.2,
+   "pendingReveals": 0
+  },
+  "1024x1366_en_checkout": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 75
+   },
+   "metrics": {
+    "viewport": [
+     1024,
+     1366
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 38,
+      "height": 78,
+      "width": 1024
+     },
+     {
+      "name": "aside.rounded-3xl.border",
+      "top": 314,
+      "height": 497,
+      "width": 352
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2187,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 1024,
+    "h": 2187,
+    "kb": 88
+   },
+   "pageHeight": 2187,
+   "screens": 1.6,
+   "pendingReveals": 0
+  },
+  "820x1180_en_track": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1583,
+    "kb": 77
+   },
+   "metrics": {
+    "viewport": [
+     820,
+     1180
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 820
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2037,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 820,
+    "h": 2037,
+    "kb": 65
+   },
+   "pageHeight": 2037,
+   "screens": 1.7,
+   "pendingReveals": 0
+  },
+  "1024x1366_en_track": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 59
+   },
+   "metrics": {
+    "viewport": [
+     1024,
+     1366
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 38,
+      "height": 78,
+      "width": 1024
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1863,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 1024,
+    "h": 1863,
+    "kb": 65
+   },
+   "pageHeight": 1863,
+   "screens": 1.4,
+   "pendingReveals": 0
+  },
+  "820x1180_en_contact": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1583,
+    "kb": 51
+   },
+   "metrics": {
+    "viewport": [
+     820,
+     1180
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 820
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2001,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 820,
+    "h": 2001,
+    "kb": 49
+   },
+   "pageHeight": 2001,
+   "screens": 1.7,
+   "pendingReveals": 0
+  },
+  "1024x1366_en_contact": {
+   "status": 200,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 68
+   },
+   "metrics": {
+    "viewport": [
+     1024,
+     1366
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 38,
+      "height": 78,
+      "width": 1024
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2131,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 1024,
+    "h": 2131,
+    "kb": 87
+   },
+   "pageHeight": 2131,
+   "screens": 1.6,
+   "pendingReveals": 0
+  },
+  "820x1180_en_notfound": {
+   "status": 404,
+   "first": {
+    "w": 1100,
+    "h": 1583,
+    "kb": 78
+   },
+   "metrics": {
+    "viewport": [
+     820,
+     1180
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 44,
+      "height": 66,
+      "width": 820
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 2001,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 820,
+    "h": 2001,
+    "kb": 64
+   },
+   "pageHeight": 2001,
+   "screens": 1.7,
+   "pendingReveals": 0
+  },
+  "1024x1366_en_notfound": {
+   "status": 404,
+   "first": {
+    "w": 1100,
+    "h": 1467,
+    "kb": 62
+   },
+   "metrics": {
+    "viewport": [
+     1024,
+     1366
+    ],
+    "bars": [
+     {
+      "name": "header.showroom-header.sticky",
+      "top": 38,
+      "height": 78,
+      "width": 1024
+     }
+    ],
+    "firstProductPhotoTop": null,
+    "productPhotosFullyVisible": 0,
+    "pageHeight": 1863,
+    "overflowX": 0
+   },
+   "errors": [],
+   "full": {
+    "w": 1024,
+    "h": 1863,
+    "kb": 66
+   },
+   "pageHeight": 1863,
+   "screens": 1.4,
+   "pendingReveals": 0
+  }
+ }
+}
