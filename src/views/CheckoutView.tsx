@@ -29,6 +29,7 @@ import { checkoutFields, contactFields, deliveryFields, validateFields, type Che
 import { emptyCheckoutState } from "@/lib/commerce/state";
 import type { CartLine, CheckoutZone, Quote } from "@/lib/commerce/checkout";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
+import { deliveryCheckIssue } from "@/lib/commerce/delivery-check";
 import { OrderRecovery } from "@/components/checkout/OrderRecovery";
 import { canRecover, rememberSubmission, submittedTotal, SUBMITTED_KEY } from "@/lib/commerce/checkout-recovery";
 import { OrderReceived } from "@/components/checkout/OrderReceived";
@@ -278,6 +279,17 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   const recovering = attempt && attempt.status !== "correctable";
   const needsQuote = storageReady && hydrated && items.length > 0 && !recovering && !receipt && !state.placed;
   const quoting = needsQuote && !currentQuote;
+  const checkIssue = needsQuote ? deliveryCheckIssue(zoneSlug, currentQuote?.result) : null;
+
+  function retryQuote() {
+    setQuoteAttempt(value => value + 1);
+  }
+
+  useEffect(() => {
+    if (!checkIssue && !quoting) return;
+    window.addEventListener("online", retryQuote);
+    return () => window.removeEventListener("online", retryQuote);
+  }, [checkIssue, quoting]);
 
   function changeDetail(field: keyof typeof details, value: string) {
     clearIfCorrected(field, field === "instructions" ? withDeliveryTime(value, time) : value);
@@ -463,6 +475,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   }
 
   function errorProps(field: CheckoutField) {
+    if (field === "zoneSlug" && checkIssue) return { "aria-describedby": "delivery-check-error" };
     return {
       "aria-invalid": errors[field] ? true : undefined,
       "aria-describedby": errors[field] ? field + "-error" : undefined,
@@ -490,12 +503,16 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
   // Completed steps can be reopened. Both mobile controls follow the open step.
   const actionLabel = placingOrder ? t.checkout.placing
     : step === 1 ? t.checkout.barToDelivery
+    : checkIssue ? t.checkout.tryAgain
+    : quoting && zoneSlug ? t.checkout.checkingPrices
     : !zoneSlug ? (step === 2 ? t.checkout.zoneChoose : t.checkout.chooseAreaBar)
     : step === 2 ? t.checkout.barToPayment : t.checkout.placeOrder;
-  const actionDisabled = placingOrder || (step === 3 && !!zoneSlug && !canOrder);
+  const actionDisabled = placingOrder || (step !== 1 && !!zoneSlug && quoting)
+    || (step === 3 && !!zoneSlug && !checkIssue && !canOrder);
 
   function runStepAction() {
     if (actionDisabled || inFlight.current) return;
+    if (step !== 1 && checkIssue) { retryQuote(); return; }
     if (step !== 3) { advance(step); return; }
     if (!zoneSlug) { validate(deliveryFields); return; }
     if (canOrder) formRef.current?.requestSubmit();
@@ -591,6 +608,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
               runStepAction();
               return;
             }
+            if (checkIssue) { retryQuote(); return; }
             if (inFlight.current || !validate() || !canOrder) return;
             void submit(new FormData(event.currentTarget));
           }}
@@ -742,6 +760,14 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                     className="w-full" disabled={placingOrder} busy={quoting && !!zoneSlug}
                     options={zones.map(zone=>({value:zone.slug,label:`${zone.name} — ${zone.freeDelivery ? t.checkout.free : formatPrice(zone.feeTzs)}`}))}/>
                   {fieldError("zoneSlug")}
+                  {checkIssue && (
+                    <div id="delivery-check-error" role="alert" className="mt-2 text-sm font-semibold text-amber-900">
+                      <p>{t.checkout[checkIssue]}</p>
+                      <button type="button" onClick={retryQuote} className="hidden min-h-11 font-bold underline lg:inline-flex lg:items-center">
+                        {t.checkout.tryAgain}
+                      </button>
+                    </div>
+                  )}
 
                 </div>
 
@@ -809,6 +835,9 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
             </h2>
 
             <div className={`mt-4 space-y-3 ${bodyHide(3)}`}>
+              {step === 3 && checkIssue && (
+                <p role="alert" className="text-sm font-semibold text-amber-900 lg:hidden">{t.checkout[checkIssue]}</p>
+              )}
               <PaymentChoice
                 value="cash_on_delivery"
                 checked={paymentPreference === "cash_on_delivery"}
@@ -913,19 +942,19 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
 
               <div className="mt-3 text-xs max-lg:text-sm font-semibold text-slate-600" aria-live="polite">
                 {quoting && <p className="flex items-center gap-2"><Spinner />{t.checkout.checkingPrices}</p>}
-                {currentQuote && !quote && (
+                {currentQuote && !quote && !checkIssue && (
                   <div className="rounded-xl bg-amber-50 p-3 text-amber-900">
                     <p>{t.checkout.pricesUnavailable}</p>
                     <button
                       type="button"
                       className="inline-flex min-h-11 items-center font-bold underline"
-                      onClick={() => setQuoteAttempt((attempt) => attempt + 1)}
+                      onClick={retryQuote}
                     >
                       {t.checkout.tryAgain}
                     </button>
                   </div>
                 )}
-                {quote && !quote.ok && (
+                {quote && !quote.ok && quote.problems.some(problem => problem.kind !== "zone_unavailable") && (
                   <div className="rounded-xl bg-amber-50 p-3 text-amber-900">
                     <p>{t.checkout.basketProblem}</p>
                     <AnimatedList as="ul" className="mt-2 list-disc space-y-1 pl-5">
@@ -938,7 +967,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                     </Link>
                   </div>
                 )}
-                {quote?.ok && <p>{t.checkout.priceUpdated}</p>}
+                {quote?.ok && !checkIssue && <p>{t.checkout.priceUpdated}</p>}
               </div>
             </>
           )}

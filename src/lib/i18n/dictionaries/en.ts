@@ -2498,6 +2498,8 @@ export const en = {
     placeOrderWithTotal: "Place Order — {total}",
     placing: "Placing your order…",
     checkingPrices: "Checking prices and stock…",
+    checkUnavailable: "We couldn’t check the prices and delivery fee. Try again.",
+    areaUnavailable: "Delivery is unavailable in this area. Choose another area or try again.",
     pricesUnavailable: "We couldn’t check your cart right now.",
     priceUpdated: "Prices below are today's, taken from the shop just now.",
     basketProblem: "We could not complete that order",

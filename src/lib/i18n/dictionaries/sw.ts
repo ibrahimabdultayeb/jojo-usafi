@@ -2510,6 +2510,8 @@ export const sw: Dictionary = {
     placeOrderWithTotal: "Weka Agizo — {total}",
     placing: "Tunaweka agizo lako…",
     checkingPrices: "Tunakagua bei na bidhaa zilizopo…",
+    checkUnavailable: "Hatukuweza kukagua bei na gharama ya usafirishaji. Jaribu tena.",
+    areaUnavailable: "Huduma ya usafirishaji haipatikani katika eneo hili. Chagua eneo lingine au ujaribu tena.",
     pricesUnavailable: "Hatukuweza kukagua kikapu chako kwa sasa.",
     priceUpdated: "Bei zilizo hapa chini ni za leo, zimechukuliwa dukani sasa hivi.",
     basketProblem: "Hatukuweza kukamilisha agizo hilo",
