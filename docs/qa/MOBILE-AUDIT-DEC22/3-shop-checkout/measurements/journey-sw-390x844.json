@@ -1,0 +1,1644 @@
+{
+ "taps": 24,
+ "typedFields": 6,
+ "screens": [
+  {
+   "name": "home + language chooser",
+   "atTap": 0
+  },
+  {
+   "name": "shop filtered",
+   "atTap": 2
+  },
+  {
+   "name": "cart drawer",
+   "atTap": 6
+  },
+  {
+   "name": "checkout step 1",
+   "atTap": 7
+  },
+  {
+   "name": "checkout step 2",
+   "atTap": 17
+  },
+  {
+   "name": "checkout step 3",
+   "atTap": 21
+  },
+  {
+   "name": "order received",
+   "atTap": 23
+  },
+  {
+   "name": "track order",
+   "atTap": 24
+  }
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "name": "home-language-gate",
+   "url": "/sw",
+   "taps": 0
+  },
+  {
+   "n": 2,
+   "name": "home",
+   "url": "/sw",
+   "taps": 1
+  },
+  {
+   "n": 3,
+   "name": "shop-laundry",
+   "url": "/sw/shop?category=laundry-care",
+   "taps": 2
+  },
+  {
+   "n": 4,
+   "name": "card-added-1",
+   "url": "/sw/shop?category=laundry-care",
+   "taps": 3
+  },
+  {
+   "n": 5,
+   "name": "card-added-2",
+   "url": "/sw/shop?category=laundry-care",
+   "taps": 4
+  },
+  {
+   "n": 6,
+   "name": "card-inc",
+   "url": "/sw/shop?category=laundry-care",
+   "taps": 5
+  },
+  {
+   "n": 7,
+   "name": "cart-drawer",
+   "url": "/sw/shop?category=laundry-care",
+   "taps": 6
+  },
+  {
+   "n": 8,
+   "name": "checkout-1",
+   "url": "/sw/checkout",
+   "taps": 7
+  },
+  {
+   "n": 9,
+   "name": "checkout-1-empty-submit",
+   "url": "/sw/checkout",
+   "taps": 8
+  },
+  {
+   "n": 10,
+   "name": "kb-name",
+   "url": "/sw/checkout",
+   "taps": 9
+  },
+  {
+   "n": 11,
+   "name": "kb-phone",
+   "url": "/sw/checkout",
+   "taps": 10
+  },
+  {
+   "n": 12,
+   "name": "kb-email",
+   "url": "/sw/checkout",
+   "taps": 11
+  },
+  {
+   "n": 13,
+   "name": "checkout-1-wrong-submit",
+   "url": "/sw/checkout",
+   "taps": 13
+  },
+  {
+   "n": 14,
+   "name": "checkout-1-filled",
+   "url": "/sw/checkout",
+   "taps": 16
+  },
+  {
+   "n": 15,
+   "name": "checkout-2-auto-area",
+   "url": "/sw/checkout",
+   "taps": 17
+  },
+  {
+   "n": 16,
+   "name": "checkout-2-area-menu",
+   "url": "/sw/checkout",
+   "taps": 17
+  },
+  {
+   "n": 17,
+   "name": "checkout-2-area-chosen",
+   "url": "/sw/checkout",
+   "taps": 18
+  },
+  {
+   "n": 18,
+   "name": "kb-address",
+   "url": "/sw/checkout",
+   "taps": 19
+  },
+  {
+   "n": 19,
+   "name": "checkout-2-filled",
+   "url": "/sw/checkout",
+   "taps": 20
+  },
+  {
+   "n": 20,
+   "name": "checkout-3",
+   "url": "/sw/checkout",
+   "taps": 21
+  },
+  {
+   "n": 21,
+   "name": "checkout-3-digital",
+   "url": "/sw/checkout",
+   "taps": 22
+  },
+  {
+   "n": 22,
+   "name": "order-received",
+   "url": "/sw/checkout",
+   "taps": 23
+  },
+  {
+   "n": 23,
+   "name": "track-from-confirmation",
+   "url": "/sw/track-order?order=JU-000009",
+   "taps": 24
+  }
+ ],
+ "notes": [
+  "Empty submit -> focus/validation: fullName: Please fill out this field.",
+  "Wrong phone/email submit -> email: Please include an '@' in the email address. 'mwanaisha.not-an-email' is missing an '@'.",
+  "Area list opened automatically: true",
+  "Area options: Chagua Eneo Lako | Kariakoo (local) — TSh 4,000 | Masaki (local) — TSh 4,000 | Mikocheni (local) — TSh 4,000 | Upanga (local) — TSh 4,000 | Local QA Review — TSh 4,000",
+  "no time chip found",
+  "Bar before placing: Weka Agizo",
+  "ORDER JU-000009 placed after 23 taps (6 fields typed) and 7 screens"
+ ],
+ "measures": {
+  "shop": {
+   "vw": 390,
+   "vh": 844,
+   "url": "/sw/shop?category=laundry-care",
+   "scrollWidth": 390,
+   "overflowX": 0,
+   "docHeight": 4098,
+   "pastEdge": [],
+   "smallTargets": [
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Fabric Softener Floral Fantasy\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Fabric Softener Floral Fantasy\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Fabric Softener Lavender Dream\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Fabric Softener Lavender Dream\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Fabric Softener Ocean Paradise\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Fabric Softener Ocean Paradise\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Fabric Softener Enchanted Rose\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Fabric Softener Enchanted Rose\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Bleach Regular\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Bleach Regular\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Bleach Colors\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Bleach Colors\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    }
+   ],
+   "smallText": [
+    {
+     "el": "a.loading-link \"Mwanzo\"",
+     "size": 12,
+     "text": "Mwanzo"
+    },
+    {
+     "el": "a.loading-link \"Duka\"",
+     "size": 12,
+     "text": "Duka"
+    },
+    {
+     "el": "button \"Tafuta\"",
+     "size": 12,
+     "text": "Tafuta"
+    },
+    {
+     "el": "button \"Kikapu\"",
+     "size": 12,
+     "text": "Kikapu"
+    },
+    {
+     "el": "a \"Msaada\"",
+     "size": 12,
+     "text": "Msaada"
+    },
+    {
+     "el": "span.grid.size-5.place-items-center \"1\"",
+     "size": 12,
+     "text": "1"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"INAYOUZWA ZAIDI\"",
+     "size": 10,
+     "text": "Inayouzwa Zaidi"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"INAYOUZWA ZAIDI\"",
+     "size": 10,
+     "text": "Inayouzwa Zaidi"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"INAYOUZWA ZAIDI\"",
+     "size": 10,
+     "text": "Inayouzwa Zaidi"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"INAYOUZWA ZAIDI\"",
+     "size": 10,
+     "text": "Inayouzwa Zaidi"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"TASHU\"",
+     "size": 12,
+     "text": "Tashu"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"TASHU\"",
+     "size": 12,
+     "text": "Tashu"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"TASHU\"",
+     "size": 12,
+     "text": "Tashu"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"TASHU\"",
+     "size": 12,
+     "text": "Tashu"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"TASHU\"",
+     "size": 12,
+     "text": "Tashu"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"TASHU\"",
+     "size": 12,
+     "text": "Tashu"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"TASHU\"",
+     "size": 12,
+     "text": "Tashu"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"TASHU\"",
+     "size": 12,
+     "text": "Tashu"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"WIN\"",
+     "size": 12,
+     "text": "Win"
+    }
+   ],
+   "lowContrast": [],
+   "fields": [],
+   "truncated": [],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW\"",
+     "pos": "sticky",
+     "top": 44,
+     "bottom": 104,
+     "h": 60,
+     "w": 390
+    },
+    {
+     "el": "nav.fixed.inset-x-0.bottom-0 \"Menyu kuu\"",
+     "pos": "fixed",
+     "top": 788,
+     "bottom": 844,
+     "h": 56,
+     "w": 390
+    },
+    {
+     "el": "div.shop-bar.mb-8.flex \"Bidhaa Zote Kufulia Jikoni Bafuni Usafi Wa Nyu",
+     "pos": "sticky",
+     "top": 274,
+     "bottom": 326,
+     "h": 52,
+     "w": 358
+    }
+   ],
+   "covered": [
+    "button.rubber-segment__item \"Jikoni\" under button.flex.h-11.shrink-0 \"Chuja Na Panga 1\"",
+    "button.rubber-segment__item \"Bafuni\" under button.flex.h-11.shrink-0 \"Chuja Na Panga 1\""
+   ],
+   "cls": 0,
+   "shifts": [],
+   "lcp": 416,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-A02/primary.webp",
+     "natural": 800,
+     "shown": 171,
+     "complete": true,
+     "loading": "auto"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-A03/primary.webp",
+     "natural": 800,
+     "shown": 171,
+     "complete": true,
+     "loading": "auto"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-B02/primary.webp",
+     "natural": 800,
+     "shown": 171,
+     "complete": true,
+     "loading": "auto"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-B03/primary.webp",
+     "natural": 800,
+     "shown": 171,
+     "complete": true,
+     "loading": "auto"
+    }
+   ]
+  },
+  "cardAdded": {
+   "vw": 390,
+   "vh": 844,
+   "url": "/sw/shop?category=laundry-care",
+   "scrollWidth": 390,
+   "overflowX": 0,
+   "docHeight": 4129,
+   "pastEdge": [],
+   "smallTargets": [
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Fabric Softener Floral Fantasy\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Fabric Softener Floral Fantasy\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Fabric Softener Lavender Dream\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Fabric Softener Lavender Dream\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Fabric Softener Ocean Paradise\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Fabric Softener Ocean Paradise\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Fabric Softener Enchanted Rose\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Fabric Softener Enchanted Rose\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Bleach Regular\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Bleach Regular\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Bleach Colors\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    },
+    {
+     "el": "a.loading-link.product-card-title-link.transition-colors \"Bleach Colors\"",
+     "w": 155,
+     "h": 40,
+     "inline": false
+    }
+   ],
+   "smallText": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"1\"",
+     "size": 11,
+     "text": "1"
+    },
+    {
+     "el": "a.loading-link \"Mwanzo\"",
+     "size": 12,
+     "text": "Mwanzo"
+    },
+    {
+     "el": "a.loading-link \"Duka\"",
+     "size": 12,
+     "text": "Duka"
+    },
+    {
+     "el": "button \"Tafuta\"",
+     "size": 12,
+     "text": "Tafuta"
+    },
+    {
+     "el": "button \"Kikapu 1\"",
+     "size": 12,
+     "text": "Kikapu"
+    },
+    {
+     "el": "span.absolute.top-0.min-w-5 \"1\"",
+     "size": 12,
+     "text": "1"
+    },
+    {
+     "el": "a \"Msaada\"",
+     "size": 12,
+     "text": "Msaada"
+    },
+    {
+     "el": "span.grid.size-5.place-items-center \"1\"",
+     "size": 12,
+     "text": "1"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"INAYOUZWA ZAIDI\"",
+     "size": 10,
+     "text": "Inayouzwa Zaidi"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"INAYOUZWA ZAIDI\"",
+     "size": 10,
+     "text": "Inayouzwa Zaidi"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"INAYOUZWA ZAIDI\"",
+     "size": 10,
+     "text": "Inayouzwa Zaidi"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.rounded-full.whitespace-nowrap.px-2.5 \"INAYOUZWA ZAIDI\"",
+     "size": 10,
+     "text": "Inayouzwa Zaidi"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"OZONE\"",
+     "size": 12,
+     "text": "Ozone"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"TASHU\"",
+     "size": 12,
+     "text": "Tashu"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"TASHU\"",
+     "size": 12,
+     "text": "Tashu"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"TASHU\"",
+     "size": 12,
+     "text": "Tashu"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"TASHU\"",
+     "size": 12,
+     "text": "Tashu"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"TASHU\"",
+     "size": 12,
+     "text": "Tashu"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"TASHU\"",
+     "size": 12,
+     "text": "Tashu"
+    },
+    {
+     "el": "span.shrink-0.font-black.tracking-widest \"TASHU\"",
+     "size": 12,
+     "text": "Tashu"
+    }
+   ],
+   "lowContrast": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"1\"",
+     "ratio": 3.68,
+     "size": 11,
+     "fg": "rgb(255, 255, 255)",
+     "text": "1"
+    }
+   ],
+   "fields": [],
+   "truncated": [],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW 1\"",
+     "pos": "sticky",
+     "top": 44,
+     "bottom": 104,
+     "h": 60,
+     "w": 390
+    },
+    {
+     "el": "nav.fixed.inset-x-0.bottom-0 \"Menyu kuu\"",
+     "pos": "fixed",
+     "top": 788,
+     "bottom": 844,
+     "h": 56,
+     "w": 390
+    },
+    {
+     "el": "div.shop-bar.mb-8.flex \"Bidhaa Zote Kufulia Jikoni Bafuni Usafi Wa Nyu",
+     "pos": "sticky",
+     "top": 274,
+     "bottom": 326,
+     "h": 52,
+     "w": 358
+    },
+    {
+     "el": "button.shop-float.left-4.min-h-11 \"Imeongezwa Kwenye Kikapu · Angalia\"",
+     "pos": "fixed",
+     "top": 732,
+     "bottom": 776,
+     "h": 44,
+     "w": 282
+    }
+   ],
+   "covered": [
+    "button.rubber-segment__item \"Jikoni\" under button.flex.h-11.shrink-0 \"Chuja Na Panga 1\"",
+    "button.rubber-segment__item \"Bafuni\" under button.flex.h-11.shrink-0 \"Chuja Na Panga 1\"",
+    "button.instant-action.flex.h-full \"Punguza idadi ya Ozone Liquid Laundry Detergent Oc\" under button.shop-float.left-4.min-h-11 \"Imeongezwa Kwenye Kikapu ",
+    "button.instant-action.flex.h-full \"Ongeza idadi ya Ozone Liquid Laundry Detergent Oce\" under button.shop-float.left-4.min-h-11 \"Imeongezwa Kwenye Kikapu "
+   ],
+   "cls": 0,
+   "shifts": [],
+   "lcp": 416,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-A02/primary.webp",
+     "natural": 800,
+     "shown": 171,
+     "complete": true,
+     "loading": "auto"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-A03/primary.webp",
+     "natural": 800,
+     "shown": 171,
+     "complete": true,
+     "loading": "auto"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-B02/primary.webp",
+     "natural": 800,
+     "shown": 171,
+     "complete": true,
+     "loading": "auto"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-B03/primary.webp",
+     "natural": 800,
+     "shown": 171,
+     "complete": true,
+     "loading": "auto"
+    }
+   ]
+  },
+  "drawer": {
+   "vw": 390,
+   "vh": 844,
+   "url": "/sw/shop?category=laundry-care",
+   "scrollWidth": 390,
+   "overflowX": 0,
+   "docHeight": 4159,
+   "pastEdge": [],
+   "smallTargets": [],
+   "smallText": [],
+   "lowContrast": [],
+   "fields": [],
+   "truncated": [],
+   "fixed": [
+    {
+     "el": "dialog.slide-over \"Kikapu Chako\"",
+     "pos": "fixed",
+     "top": 0,
+     "bottom": 844,
+     "h": 844,
+     "w": 390
+    },
+    {
+     "el": "div.cart-drawer-header.flex.h-16 \"Kikapu Chako (3) Funga\"",
+     "pos": "sticky",
+     "top": 0,
+     "bottom": 52,
+     "h": 52,
+     "w": 390
+    }
+   ],
+   "covered": [
+    "button.slide-over-backdrop \"Funga Kikapu\" under ul.divide-y.divide-slate-100 \"OZONE Liquid Laundry Detergent"
+   ],
+   "cls": 0.0078,
+   "shifts": [
+    {
+     "value": 0.007820337161546929,
+     "t": 5695,
+     "sources": [
+      "button.shop-float.left-4.min-h-11"
+     ]
+    }
+   ],
+   "lcp": 416,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-A02/primary.webp",
+     "natural": 800,
+     "shown": 171,
+     "complete": true,
+     "loading": "auto"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-A03/primary.webp",
+     "natural": 800,
+     "shown": 171,
+     "complete": true,
+     "loading": "auto"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-B02/primary.webp",
+     "natural": 800,
+     "shown": 171,
+     "complete": true,
+     "loading": "auto"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-B03/primary.webp",
+     "natural": 800,
+     "shown": 171,
+     "complete": true,
+     "loading": "auto"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-C02/primary.webp",
+     "natural": 800,
+     "shown": 171,
+     "complete": true,
+     "loading": "auto"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-C03/primary.webp",
+     "natural": 800,
+     "shown": 171,
+     "complete": true,
+     "loading": "auto"
+    },
+    {
+     "src": "http://127.0.0.1:54321/storage/v1/object/public/product-media/EP05-A02/primary.webp",
+     "natural": 800,
+     "shown": 62,
+     "complete": true,
+     "loading": "lazy"
+    }
+   ]
+  },
+  "checkout1": {
+   "vw": 390,
+   "vh": 844,
+   "url": "/sw/checkout",
+   "scrollWidth": 390,
+   "overflowX": 0,
+   "docHeight": 2385,
+   "pastEdge": [],
+   "smallTargets": [],
+   "smallText": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "size": 11,
+     "text": "3"
+    },
+    {
+     "el": "p.text-xs.font-bold.whitespace-nowrap \"+ Usafirishaji\"",
+     "size": 12,
+     "text": "+ Usafirishaji"
+    },
+    {
+     "el": "span \"© 2026 Jojo Usafi. Haki zote zimehifadhiwa.\"",
+     "size": 13,
+     "text": "© 2026 Jojo Usafi. Haki zote zimehifadhi"
+    },
+    {
+     "el": "span \"Tunafikisha katika maeneo teule ya Dar es Salaam\"",
+     "size": 13,
+     "text": "Tunafikisha katika maeneo teule ya Dar e"
+    }
+   ],
+   "lowContrast": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "ratio": 3.68,
+     "size": 11,
+     "fg": "rgb(255, 255, 255)",
+     "text": "3"
+    }
+   ],
+   "fields": [
+    {
+     "el": "input#fullName.h-14.w-full.rounded-2xl \"Jina lako\"",
+     "type": "text",
+     "inputmode": "",
+     "autocomplete": "name",
+     "font": 16,
+     "h": 56,
+     "w": 316
+    },
+    {
+     "el": "input#phone.h-14.w-full.rounded-2xl \"07XX XXX XXX\"",
+     "type": "tel",
+     "inputmode": "tel",
+     "autocomplete": "tel",
+     "font": 16,
+     "h": 56,
+     "w": 316
+    },
+    {
+     "el": "input#email.h-14.w-full.rounded-2xl \"wewe@mfano.com\"",
+     "type": "email",
+     "inputmode": "",
+     "autocomplete": "email",
+     "font": 16,
+     "h": 56,
+     "w": 316
+    }
+   ],
+   "truncated": [],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW 3\"",
+     "pos": "sticky",
+     "top": 44,
+     "bottom": 104,
+     "h": 60,
+     "w": 390
+    },
+    {
+     "el": "div.fixed.inset-x-0.bottom-0 \"Jumla Ndogo TSh 134,800 + Usafirishaji E",
+     "pos": "fixed",
+     "top": 775,
+     "bottom": 844,
+     "h": 69,
+     "w": 390
+    }
+   ],
+   "covered": [
+    "input.mt-0.5.h-6.w-6 \"on\" under p.text-xs.font-bold.whitespace-nowrap \"+ Usafirishaji\""
+   ],
+   "cls": 0.0078,
+   "shifts": [
+    {
+     "value": 0.007820337161546929,
+     "t": 5695,
+     "sources": [
+      "button.shop-float.left-4.min-h-11"
+     ]
+    }
+   ],
+   "lcp": 416,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    }
+   ]
+  },
+  "checkout2": {
+   "vw": 390,
+   "vh": 844,
+   "url": "/sw/checkout",
+   "scrollWidth": 390,
+   "overflowX": 0,
+   "docHeight": 2393,
+   "pastEdge": [],
+   "smallTargets": [
+    {
+     "el": "button#zoneSlug.glide-select__trigger \"Eneo La Usafirishaji\"",
+     "w": 316,
+     "h": 38,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-0.glide-select__option \"Chagua Eneo Lako\"",
+     "w": 308,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-1.glide-select__option \"Kariakoo (local) — TSh 4,000\"",
+     "w": 308,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-2.glide-select__option \"Masaki (local) — TSh 4,000\"",
+     "w": 308,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-3.glide-select__option \"Mikocheni (local) — TSh 4,000\"",
+     "w": 308,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-4.glide-select__option \"Upanga (local) — TSh 4,000\"",
+     "w": 308,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-5.glide-select__option \"Local QA Review — TSh 4,000\"",
+     "w": 308,
+     "h": 34,
+     "inline": false
+    }
+   ],
+   "smallText": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "size": 11,
+     "text": "3"
+    },
+    {
+     "el": "span.glide-select__label \"Chagua Eneo Lako\"",
+     "size": 13,
+     "text": "Chagua Eneo Lako"
+    },
+    {
+     "el": "p.text-xs.font-bold.whitespace-nowrap \"+ Usafirishaji\"",
+     "size": 12,
+     "text": "+ Usafirishaji"
+    },
+    {
+     "el": "span \"© 2026 Jojo Usafi. Haki zote zimehifadhiwa.\"",
+     "size": 13,
+     "text": "© 2026 Jojo Usafi. Haki zote zimehifadhi"
+    },
+    {
+     "el": "span \"Tunafikisha katika maeneo teule ya Dar es Salaam\"",
+     "size": 13,
+     "text": "Tunafikisha katika maeneo teule ya Dar e"
+    },
+    {
+     "el": "span.glide-select__name \"Chagua Eneo Lako\"",
+     "size": 13,
+     "text": "Chagua Eneo Lako"
+    },
+    {
+     "el": "span.glide-select__name \"Kariakoo (local) — TSh 4,000\"",
+     "size": 13,
+     "text": "Kariakoo (local) — TSh 4,000"
+    },
+    {
+     "el": "span.glide-select__name \"Masaki (local) — TSh 4,000\"",
+     "size": 13,
+     "text": "Masaki (local) — TSh 4,000"
+    },
+    {
+     "el": "span.glide-select__name \"Mikocheni (local) — TSh 4,000\"",
+     "size": 13,
+     "text": "Mikocheni (local) — TSh 4,000"
+    },
+    {
+     "el": "span.glide-select__name \"Upanga (local) — TSh 4,000\"",
+     "size": 13,
+     "text": "Upanga (local) — TSh 4,000"
+    },
+    {
+     "el": "span.glide-select__name \"Local QA Review — TSh 4,000\"",
+     "size": 13,
+     "text": "Local QA Review — TSh 4,000"
+    }
+   ],
+   "lowContrast": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "ratio": 3.68,
+     "size": 11,
+     "fg": "rgb(255, 255, 255)",
+     "text": "3"
+    }
+   ],
+   "fields": [
+    {
+     "el": "textarea#address.w-full.rounded-2xl.border \"Mtaa, jengo, alama iliyo karibu nawe\"",
+     "type": "textarea",
+     "inputmode": "",
+     "autocomplete": "street-address",
+     "font": 16,
+     "h": 106,
+     "w": 316
+    },
+    {
+     "el": "input#instructions.h-14.w-full.rounded-2xl \"Rangi ya geti, ghorofa, muda mzuri wa kupiga simu\"",
+     "type": "text",
+     "inputmode": "",
+     "autocomplete": "",
+     "font": 16,
+     "h": 56,
+     "w": 316
+    }
+   ],
+   "truncated": [
+    "p.truncate.text-sm.font-semibold \"Mwanaisha Abdallah Rajab Mohamed Kassim Al-Hinawy \" 546>173"
+   ],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW 3\"",
+     "pos": "sticky",
+     "top": 0,
+     "bottom": 60,
+     "h": 60,
+     "w": 390
+    },
+    {
+     "el": "div.fixed.inset-x-0.bottom-0 \"Jumla Ndogo TSh 134,800 + Usafirishaji C",
+     "pos": "fixed",
+     "top": 775,
+     "bottom": 844,
+     "h": 69,
+     "w": 390
+    },
+    {
+     "el": "div.glide-select__menu \"Chagua Eneo Lako Kariakoo (local) — TSh 4,000 ",
+     "pos": "fixed",
+     "top": 313,
+     "bottom": 530,
+     "h": 217,
+     "w": 316
+    }
+   ],
+   "covered": [
+    "textarea#address.w-full.rounded-2xl.border \"Mtaa, jengo, alama iliyo karibu nawe\" under span.glide-select__name \"Masaki (local) — TSh 4,000\"",
+    "button.flex.min-h-12.w-full \"Endelea\" under button.flex.min-h-12.min-w-0 \"Chagua Eneo Lako\""
+   ],
+   "cls": 0.0078,
+   "shifts": [
+    {
+     "value": 0.007820337161546929,
+     "t": 5695,
+     "sources": [
+      "button.shop-float.left-4.min-h-11"
+     ]
+    }
+   ],
+   "lcp": 416,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    }
+   ]
+  },
+  "areaMenu": {
+   "vw": 390,
+   "vh": 844,
+   "url": "/sw/checkout",
+   "scrollWidth": 390,
+   "overflowX": 0,
+   "docHeight": 2393,
+   "pastEdge": [],
+   "smallTargets": [
+    {
+     "el": "button#zoneSlug.glide-select__trigger \"Eneo La Usafirishaji\"",
+     "w": 316,
+     "h": 38,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-0.glide-select__option \"Chagua Eneo Lako\"",
+     "w": 308,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-1.glide-select__option \"Kariakoo (local) — TSh 4,000\"",
+     "w": 308,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-2.glide-select__option \"Masaki (local) — TSh 4,000\"",
+     "w": 308,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-3.glide-select__option \"Mikocheni (local) — TSh 4,000\"",
+     "w": 308,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-4.glide-select__option \"Upanga (local) — TSh 4,000\"",
+     "w": 308,
+     "h": 34,
+     "inline": false
+    },
+    {
+     "el": "div#zoneSlug-options-5.glide-select__option \"Local QA Review — TSh 4,000\"",
+     "w": 308,
+     "h": 34,
+     "inline": false
+    }
+   ],
+   "smallText": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "size": 11,
+     "text": "3"
+    },
+    {
+     "el": "span.glide-select__label \"Chagua Eneo Lako\"",
+     "size": 13,
+     "text": "Chagua Eneo Lako"
+    },
+    {
+     "el": "p.text-xs.font-bold.whitespace-nowrap \"+ Usafirishaji\"",
+     "size": 12,
+     "text": "+ Usafirishaji"
+    },
+    {
+     "el": "span \"© 2026 Jojo Usafi. Haki zote zimehifadhiwa.\"",
+     "size": 13,
+     "text": "© 2026 Jojo Usafi. Haki zote zimehifadhi"
+    },
+    {
+     "el": "span \"Tunafikisha katika maeneo teule ya Dar es Salaam\"",
+     "size": 13,
+     "text": "Tunafikisha katika maeneo teule ya Dar e"
+    },
+    {
+     "el": "span.glide-select__name \"Chagua Eneo Lako\"",
+     "size": 13,
+     "text": "Chagua Eneo Lako"
+    },
+    {
+     "el": "span.glide-select__name \"Kariakoo (local) — TSh 4,000\"",
+     "size": 13,
+     "text": "Kariakoo (local) — TSh 4,000"
+    },
+    {
+     "el": "span.glide-select__name \"Masaki (local) — TSh 4,000\"",
+     "size": 13,
+     "text": "Masaki (local) — TSh 4,000"
+    },
+    {
+     "el": "span.glide-select__name \"Mikocheni (local) — TSh 4,000\"",
+     "size": 13,
+     "text": "Mikocheni (local) — TSh 4,000"
+    },
+    {
+     "el": "span.glide-select__name \"Upanga (local) — TSh 4,000\"",
+     "size": 13,
+     "text": "Upanga (local) — TSh 4,000"
+    },
+    {
+     "el": "span.glide-select__name \"Local QA Review — TSh 4,000\"",
+     "size": 13,
+     "text": "Local QA Review — TSh 4,000"
+    }
+   ],
+   "lowContrast": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "ratio": 3.68,
+     "size": 11,
+     "fg": "rgb(255, 255, 255)",
+     "text": "3"
+    }
+   ],
+   "fields": [
+    {
+     "el": "textarea#address.w-full.rounded-2xl.border \"Mtaa, jengo, alama iliyo karibu nawe\"",
+     "type": "textarea",
+     "inputmode": "",
+     "autocomplete": "street-address",
+     "font": 16,
+     "h": 106,
+     "w": 316
+    },
+    {
+     "el": "input#instructions.h-14.w-full.rounded-2xl \"Rangi ya geti, ghorofa, muda mzuri wa kupiga simu\"",
+     "type": "text",
+     "inputmode": "",
+     "autocomplete": "",
+     "font": 16,
+     "h": 56,
+     "w": 316
+    }
+   ],
+   "truncated": [
+    "p.truncate.text-sm.font-semibold \"Mwanaisha Abdallah Rajab Mohamed Kassim Al-Hinawy \" 546>173"
+   ],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW 3\"",
+     "pos": "sticky",
+     "top": 0,
+     "bottom": 60,
+     "h": 60,
+     "w": 390
+    },
+    {
+     "el": "div.fixed.inset-x-0.bottom-0 \"Jumla Ndogo TSh 134,800 + Usafirishaji C",
+     "pos": "fixed",
+     "top": 775,
+     "bottom": 844,
+     "h": 69,
+     "w": 390
+    },
+    {
+     "el": "div.glide-select__menu \"Chagua Eneo Lako Kariakoo (local) — TSh 4,000 ",
+     "pos": "fixed",
+     "top": 313,
+     "bottom": 530,
+     "h": 217,
+     "w": 316
+    }
+   ],
+   "covered": [
+    "textarea#address.w-full.rounded-2xl.border \"Mtaa, jengo, alama iliyo karibu nawe\" under span.glide-select__name \"Masaki (local) — TSh 4,000\"",
+    "button.flex.min-h-12.w-full \"Endelea\" under button.flex.min-h-12.min-w-0 \"Chagua Eneo Lako\""
+   ],
+   "cls": 0.0078,
+   "shifts": [
+    {
+     "value": 0.007820337161546929,
+     "t": 5695,
+     "sources": [
+      "button.shop-float.left-4.min-h-11"
+     ]
+    }
+   ],
+   "lcp": 416,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    }
+   ]
+  },
+  "checkout3": {
+   "vw": 390,
+   "vh": 844,
+   "url": "/sw/checkout",
+   "scrollWidth": 390,
+   "overflowX": 0,
+   "docHeight": 2023,
+   "pastEdge": [],
+   "smallTargets": [],
+   "smallText": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "size": 11,
+     "text": "3"
+    },
+    {
+     "el": "span \"© 2026 Jojo Usafi. Haki zote zimehifadhiwa.\"",
+     "size": 13,
+     "text": "© 2026 Jojo Usafi. Haki zote zimehifadhi"
+    },
+    {
+     "el": "span \"Tunafikisha katika maeneo teule ya Dar es Salaam\"",
+     "size": 13,
+     "text": "Tunafikisha katika maeneo teule ya Dar e"
+    }
+   ],
+   "lowContrast": [
+    {
+     "el": "span.cart-count-feedback.absolute.-top-1 \"3\"",
+     "ratio": 3.68,
+     "size": 11,
+     "fg": "rgb(255, 255, 255)",
+     "text": "3"
+    }
+   ],
+   "fields": [],
+   "truncated": [
+    "p.truncate.text-sm.font-semibold \"Mwanaisha Abdallah Rajab Mohamed Kassim Al-Hinawy \" 546>173",
+    "p.truncate.text-sm.font-semibold \"Kariakoo (local) · Mikocheni B, Mtaa wa Kilimani k\" 1395>173"
+   ],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW 3\"",
+     "pos": "sticky",
+     "top": 0,
+     "bottom": 60,
+     "h": 60,
+     "w": 390
+    },
+    {
+     "el": "div.fixed.inset-x-0.bottom-0 \"Jumla TSh 138,800 Weka Agizo\"",
+     "pos": "fixed",
+     "top": 775,
+     "bottom": 844,
+     "h": 69,
+     "w": 390
+    }
+   ],
+   "covered": [],
+   "cls": 0.0078,
+   "shifts": [
+    {
+     "value": 0.007820337161546929,
+     "t": 5695,
+     "sources": [
+      "button.shop-float.left-4.min-h-11"
+     ]
+    }
+   ],
+   "lcp": 416,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    }
+   ]
+  },
+  "received": {
+   "vw": 390,
+   "vh": 844,
+   "url": "/sw/checkout",
+   "scrollWidth": 390,
+   "overflowX": 0,
+   "docHeight": 2140,
+   "pastEdge": [],
+   "smallTargets": [],
+   "smallText": [
+    {
+     "el": "p.mt-4.text-xs.font-black \"AGIZO LIMEPOKELEWA\"",
+     "size": 12,
+     "text": "Agizo limepokelewa"
+    },
+    {
+     "el": "span \"© 2026 Jojo Usafi. Haki zote zimehifadhiwa.\"",
+     "size": 13,
+     "text": "© 2026 Jojo Usafi. Haki zote zimehifadhi"
+    },
+    {
+     "el": "span \"Tunafikisha katika maeneo teule ya Dar es Salaam\"",
+     "size": 13,
+     "text": "Tunafikisha katika maeneo teule ya Dar e"
+    }
+   ],
+   "lowContrast": [],
+   "fields": [],
+   "truncated": [],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW\"",
+     "pos": "sticky",
+     "top": 44,
+     "bottom": 104,
+     "h": 60,
+     "w": 390
+    }
+   ],
+   "covered": [],
+   "cls": 0.0078,
+   "shifts": [
+    {
+     "value": 0.007820337161546929,
+     "t": 5695,
+     "sources": [
+      "button.shop-float.left-4.min-h-11"
+     ]
+    }
+   ],
+   "lcp": 416,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    }
+   ]
+  },
+  "track": {
+   "vw": 390,
+   "vh": 844,
+   "url": "/sw/track-order?order=JU-000009",
+   "scrollWidth": 390,
+   "overflowX": 0,
+   "docHeight": 1805,
+   "pastEdge": [],
+   "smallTargets": [
+    {
+     "el": "a.loading-link.py-3.font-bold \"Unahitaji Msaada?\"",
+     "w": 125,
+     "h": 43,
+     "inline": true
+    }
+   ],
+   "smallText": [
+    {
+     "el": "a.loading-link \"Mwanzo\"",
+     "size": 12,
+     "text": "Mwanzo"
+    },
+    {
+     "el": "a.loading-link \"Duka\"",
+     "size": 12,
+     "text": "Duka"
+    },
+    {
+     "el": "button \"Tafuta\"",
+     "size": 12,
+     "text": "Tafuta"
+    },
+    {
+     "el": "button \"Kikapu\"",
+     "size": 12,
+     "text": "Kikapu"
+    },
+    {
+     "el": "a \"Msaada\"",
+     "size": 12,
+     "text": "Msaada"
+    },
+    {
+     "el": "span \"© 2026 Jojo Usafi. Haki zote zimehifadhiwa.\"",
+     "size": 13,
+     "text": "© 2026 Jojo Usafi. Haki zote zimehifadhi"
+    },
+    {
+     "el": "span \"Tunafikisha katika maeneo teule ya Dar es Salaam\"",
+     "size": 13,
+     "text": "Tunafikisha katika maeneo teule ya Dar e"
+    }
+   ],
+   "lowContrast": [],
+   "fields": [
+    {
+     "el": "input#order-number.h-14.w-full.rounded-2xl \"JU-000009\"",
+     "type": "text",
+     "inputmode": "text",
+     "autocomplete": "off",
+     "font": 16,
+     "h": 56,
+     "w": 316
+    },
+    {
+     "el": "input#phone.h-14.w-full.rounded-2xl \"07XX XXX XXX\"",
+     "type": "tel",
+     "inputmode": "tel",
+     "autocomplete": "tel",
+     "font": 16,
+     "h": 56,
+     "w": 316
+    }
+   ],
+   "truncated": [],
+   "fixed": [
+    {
+     "el": "header.showroom-header.sticky.top-0 \"EN SW\"",
+     "pos": "sticky",
+     "top": 44,
+     "bottom": 104,
+     "h": 60,
+     "w": 390
+    },
+    {
+     "el": "nav.fixed.inset-x-0.bottom-0 \"Menyu kuu\"",
+     "pos": "fixed",
+     "top": 788,
+     "bottom": 844,
+     "h": 56,
+     "w": 390
+    }
+   ],
+   "covered": [],
+   "cls": 0.0078,
+   "shifts": [
+    {
+     "value": 0.007820337161546929,
+     "t": 5695,
+     "sources": [
+      "button.shop-float.left-4.min-h-11"
+     ]
+    }
+   ],
+   "lcp": 416,
+   "images": [
+    {
+     "src": "/showroom/jojo-usafi.webp",
+     "natural": 170,
+     "shown": 42,
+     "complete": true,
+     "loading": "lazy"
+    }
+   ]
+  }
+ },
+ "order": "JU-000009",
+ "tapsToOrder": 23,
+ "screensToOrder": 7,
+ "log": {
+  "blocked": [],
+  "console": [
+   "[warning] The resource http://127.0.0.1:3403/_next/static/css/4a62a63af4f2f035.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+   "[warning] The resource http://127.0.0.1:3403/_next/static/css/4a62a63af4f2f035.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+  ],
+  "pageErrors": [],
+  "failed": [
+   "net::ERR_ABORTED http://127.0.0.1:3403/sw/shop?category=laundry-care&_rsc=kM0h-9EUholvgo0t",
+   "net::ERR_ABORTED http://127.0.0.1:3403/sw/shop?_rsc=pUr69ZzKpwhA5FYL"
+  ]
+ }
+}

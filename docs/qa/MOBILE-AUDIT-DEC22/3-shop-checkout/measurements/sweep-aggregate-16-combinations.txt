@@ -1,0 +1,110 @@
+cut-off | area-open | p.truncate.text-sm.font-semibold "Asha Juma · 0712 884 210"   [6] en-320x568,sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667
+cut-off | pdp-3sizes | p.truncate.font-display.text-lg "TSh 68,600"   [2] en-320x568,sw-320x568
+cut-off | step3 | p.truncate.text-sm.font-semibold "Asha Juma · 0712 884 210"   [6] en-320x568,sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667
+cut-off | step3 | p.truncate.text-sm.font-semibold "Kariakoo (local) · Mikocheni B, karibu na shule"   [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | area-open | button#zoneSlug.glide-select__trigger "Delivery Area" h38  [8] en-320x568,en-360x560,en-360x640,en-360x800,en-375x667,en-390x844,en-412x915,en-430x932
+small-target | area-open | button#zoneSlug.glide-select__trigger "Eneo La Usafirishaji"…" h38  [8] sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667,sw-390x844,sw-412x915,sw-430x932
+small-target | area-open | div#zoneSlug-options-0.glide-select__option "Chagua Eneo Lako" h34  [8] sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667,sw-390x844,sw-412x915,sw-430x932
+small-target | area-open | div#zoneSlug-options-0.glide-select__option "Choose Your Area" h34  [8] en-320x568,en-360x560,en-360x640,en-360x800,en-375x667,en-390x844,en-412x915,en-430x932
+small-target | area-open | div#zoneSlug-options-1.glide-select__option "Kariakoo (local) — TS…" h34  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | area-open | div#zoneSlug-options-2.glide-select__option "Masaki (local) — TSh …" h34  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | area-open | div#zoneSlug-options-3.glide-select__option "Mikocheni (local) — T…" h34  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | area-open | div#zoneSlug-options-4.glide-select__option "Upanga (local) — TSh …" h34  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | area-open | div#zoneSlug-options-5.glide-select__option "Local QA Review — TSh…" h34  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | category | a.loading-link.product-card-title-link.transition-colors "Acidic Tile & Grout C…" h36  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | category | a.loading-link.product-card-title-link.transition-colors "Drain Flow Liquid" h16  [14] many incl. en-360x560,en-360x640,en-360x800,en-375x667
+small-target | category | a.loading-link.product-card-title-link.transition-colors "Drain Flow Liquid" h36  [2] en-320x568,sw-320x568
+small-target | category | a.loading-link.product-card-title-link.transition-colors "Toilet Cleaner Lavend…" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | category | a.loading-link.product-card-title-link.transition-colors "Toilet Cleaner Lemon …" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | category | a.loading-link.product-card-title-link.transition-colors "Toilet Cleaner Ocean …" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | category | a.loading-link.product-card-title-link.transition-colors "Toilet Cleaner Pine B…" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | pdp-3sizes | a.loading-link.product-card-title-link.transition-colors "Body Lotion" h16  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | pdp-3sizes | a.loading-link.product-card-title-link.transition-colors "Handwash Aloevera" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | pdp-long | a.loading-link.product-card-title-link.transition-colors "Bleach Regular" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | pdp-long | a.loading-link.product-card-title-link.transition-colors "Fabric Softener Flora…" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | pdp-row | a.loading-link.product-card-title-link.transition-colors "Bleach Regular" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | pdp-row | a.loading-link.product-card-title-link.transition-colors "Fabric Softener Flora…" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | pdp-soldout | a.loading-link.product-card-title-link.transition-colors "Body Lotion" h16  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | pdp-soldout | a.loading-link.product-card-title-link.transition-colors "Hand Sanitizer Origin…" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | pdp-soldout | a.loading-link.product-card-title-link.transition-colors "Shower Gel Bubblegum"…" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | sheet | a.loading-link.product-card-title-link.transition-colors "Car Wash Shampoo" h16  [14] many incl. en-360x560,en-360x640,en-360x800,en-375x667
+small-target | sheet | a.loading-link.product-card-title-link.transition-colors "Car Wash Shampoo" h36  [2] en-320x568,sw-320x568
+small-target | sheet | a.loading-link.product-card-title-link.transition-colors "Dishwashing Liquid Le…" h40  [14] many incl. en-360x560,en-360x640,en-360x800,en-375x667
+small-target | sheet | a.loading-link.product-card-title-link.transition-colors "Multipurpose Detergen…" h40  [2] en-430x932,sw-430x932
+small-target | sheet | a.loading-link.product-card-title-link.transition-colors "Shower Gel Aqua Splas…" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | sheet | a.loading-link.product-card-title-link.transition-colors "Shower Gel Bubblegum"…" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | sheet | a.loading-link.product-card-title-link.transition-colors "Shower Gel Limette & …" h40  [14] many incl. en-360x560,en-360x640,en-360x800,en-375x667
+small-target | sheet | a.loading-link.product-card-title-link.transition-colors "Shower Gel Romantic" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | sheet | a.loading-link.product-card-title-link.transition-colors "Toilet Cleaner Pine B…" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | shop | a.loading-link.product-card-title-link.transition-colors "Car Wash Shampoo" h16  [14] many incl. en-360x560,en-360x640,en-360x800,en-375x667
+small-target | shop | a.loading-link.product-card-title-link.transition-colors "Car Wash Shampoo" h36  [2] en-320x568,sw-320x568
+small-target | shop | a.loading-link.product-card-title-link.transition-colors "Dishwashing Liquid Le…" h40  [14] many incl. en-360x560,en-360x640,en-360x800,en-375x667
+small-target | shop | a.loading-link.product-card-title-link.transition-colors "Multipurpose Detergen…" h40  [2] en-430x932,sw-430x932
+small-target | shop | a.loading-link.product-card-title-link.transition-colors "Shower Gel Aqua Splas…" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | shop | a.loading-link.product-card-title-link.transition-colors "Shower Gel Bubblegum"…" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | shop | a.loading-link.product-card-title-link.transition-colors "Shower Gel Limette & …" h40  [14] many incl. en-360x560,en-360x640,en-360x800,en-375x667
+small-target | shop | a.loading-link.product-card-title-link.transition-colors "Shower Gel Romantic" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | shop | a.loading-link.product-card-title-link.transition-colors "Toilet Cleaner Pine B…" h40  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-target | track | a.loading-link.py-3.font-bold "Need Help?" h43  [8] en-320x568,en-360x560,en-360x640,en-360x800,en-375x667,en-390x844,en-412x915,en-430x932
+small-target | track | a.loading-link.py-3.font-bold "Unahitaji Msaada?" h43  [7] sw-360x560,sw-360x640,sw-360x800,sw-375x667,sw-390x844,sw-412x915,sw-430x932
+small-text | 404 | 12px p.recovery-eyebrow "JOJO USAFI"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | area-open | 12px p.text-xs.font-bold.whitespace-nowrap "+ Delivery"  [8] en-320x568,en-360x560,en-360x640,en-360x800,en-375x667,en-390x844,en-412x915,en-430x932
+small-text | area-open | 12px p.text-xs.font-bold.whitespace-nowrap "+ Usafirishaji"  [8] sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667,sw-390x844,sw-412x915,sw-430x932
+small-text | area-open | 13px span.glide-select__label "Chagua Eneo Lako"  [8] sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667,sw-390x844,sw-412x915,sw-430x932
+small-text | area-open | 13px span.glide-select__label "Choose Your Area"  [8] en-320x568,en-360x560,en-360x640,en-360x800,en-375x667,en-390x844,en-412x915,en-430x932
+small-text | area-open | 13px span.glide-select__name "Chagua Eneo Lako"  [8] sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667,sw-390x844,sw-412x915,sw-430x932
+small-text | area-open | 13px span.glide-select__name "Choose Your Area"  [8] en-320x568,en-360x560,en-360x640,en-360x800,en-375x667,en-390x844,en-412x915,en-430x932
+small-text | area-open | 13px span.glide-select__name "Kariakoo (local) — TSh 4,0"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | area-open | 13px span.glide-select__name "Local QA Review — TSh 4,00"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | area-open | 13px span.glide-select__name "Masaki (local) — TSh 4,000"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | area-open | 13px span.glide-select__name "Mikocheni (local) — TSh 4,"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | area-open | 13px span.glide-select__name "Upanga (local) — TSh 4,000"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | brand | 10px span.rounded-full.whitespace-nowrap.px-2.5 "Best Seller"  [8] en-320x568,en-360x560,en-360x640,en-360x800,en-375x667,en-390x844,en-412x915,en-430x932
+small-text | brand | 10px span.rounded-full.whitespace-nowrap.px-2.5 "Inayouzwa Zaidi"  [8] sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667,sw-390x844,sw-412x915,sw-430x932
+small-text | brand | 12px span.grid.size-5.place-items-center "1"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | brand | 12px span.shrink-0.font-black.tracking-widest "Ozone"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | cart | 10px p.font-black.tracking-widest.text-brand-700 "Ozone"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | cart | 10px p.font-black.tracking-widest.text-brand-700 "Softi"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | cart | 10px p.font-black.tracking-widest.text-brand-700 "Zaptic"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | cart | 12px p.text-xs.font-bold.whitespace-nowrap "Bila Ada Ya Usafirishaji"  [8] sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667,sw-390x844,sw-412x915,sw-430x932
+small-text | cart | 12px p.text-xs.font-bold.whitespace-nowrap "Delivery Fee At Checkout"  [8] en-320x568,en-360x560,en-360x640,en-360x800,en-375x667,en-390x844,en-412x915,en-430x932
+small-text | category | 10px span.rounded-full.whitespace-nowrap.px-2.5 "Best Seller"  [8] en-320x568,en-360x560,en-360x640,en-360x800,en-375x667,en-390x844,en-412x915,en-430x932
+small-text | category | 10px span.rounded-full.whitespace-nowrap.px-2.5 "Inayouzwa Zaidi"  [8] sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667,sw-390x844,sw-412x915,sw-430x932
+small-text | category | 12px span.grid.size-5.place-items-center "1"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | category | 12px span.shrink-0.font-black.tracking-widest "Drainex"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | category | 12px span.shrink-0.font-black.tracking-widest "Quack"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | category | 12px span.shrink-0.font-black.tracking-widest "Zero Stain"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | checkout | 12px p.text-xs.font-bold.whitespace-nowrap "+ Delivery"  [8] en-320x568,en-360x560,en-360x640,en-360x800,en-375x667,en-390x844,en-412x915,en-430x932
+small-text | checkout | 12px p.text-xs.font-bold.whitespace-nowrap "+ Usafirishaji"  [8] sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667,sw-390x844,sw-412x915,sw-430x932
+small-text | pdp-3sizes | 12px span.shrink-0.font-black.tracking-widest "Lumira"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | pdp-3sizes | 12px span.shrink-0.font-black.tracking-widest "Softi"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | pdp-3sizes | 13px span.pdp-zoom-label.hidden "Kuza Picha"  [8] sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667,sw-390x844,sw-412x915,sw-430x932
+small-text | pdp-3sizes | 13px span.pdp-zoom-label.hidden "Zoom Photo"  [8] en-320x568,en-360x560,en-360x640,en-360x800,en-375x667,en-390x844,en-412x915,en-430x932
+small-text | pdp-long | 12px span.shrink-0.font-black.tracking-widest "Tashu"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | pdp-long | 12px span.shrink-0.font-black.tracking-widest "Win"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | pdp-long | 13px span.pdp-zoom-label.hidden "Kuza Picha"  [8] sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667,sw-390x844,sw-412x915,sw-430x932
+small-text | pdp-long | 13px span.pdp-zoom-label.hidden "Zoom Photo"  [8] en-320x568,en-360x560,en-360x640,en-360x800,en-375x667,en-390x844,en-412x915,en-430x932
+small-text | pdp-row | 12px span.shrink-0.font-black.tracking-widest "Tashu"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | pdp-row | 12px span.shrink-0.font-black.tracking-widest "Win"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | pdp-row | 13px span.pdp-zoom-label.hidden "Kuza Picha"  [8] sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667,sw-390x844,sw-412x915,sw-430x932
+small-text | pdp-row | 13px span.pdp-zoom-label.hidden "Zoom Photo"  [8] en-320x568,en-360x560,en-360x640,en-360x800,en-375x667,en-390x844,en-412x915,en-430x932
+small-text | pdp-soldout | 10px span.rounded-full.whitespace-nowrap.px-2.5 "Best Seller"  [8] en-320x568,en-360x560,en-360x640,en-360x800,en-375x667,en-390x844,en-412x915,en-430x932
+small-text | pdp-soldout | 10px span.rounded-full.whitespace-nowrap.px-2.5 "Inayouzwa Zaidi"  [8] sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667,sw-390x844,sw-412x915,sw-430x932
+small-text | pdp-soldout | 12px span.shrink-0.font-black.tracking-widest "Bubbles"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | pdp-soldout | 12px span.shrink-0.font-black.tracking-widest "Lumira"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | pdp-soldout | 12px span.shrink-0.font-black.tracking-widest "Satixa"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | pdp-soldout | 13px span.pdp-zoom-label.hidden "Kuza Picha"  [8] sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667,sw-390x844,sw-412x915,sw-430x932
+small-text | pdp-soldout | 13px span.pdp-zoom-label.hidden "Zoom Photo"  [8] en-320x568,en-360x560,en-360x640,en-360x800,en-375x667,en-390x844,en-412x915,en-430x932
+small-text | sheet | 10px span.rounded-full.whitespace-nowrap.px-2.5 "Best Seller"  [8] en-320x568,en-360x560,en-360x640,en-360x800,en-375x667,en-390x844,en-412x915,en-430x932
+small-text | sheet | 10px span.rounded-full.whitespace-nowrap.px-2.5 "Inayouzwa Zaidi"  [8] sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667,sw-390x844,sw-412x915,sw-430x932
+small-text | sheet | 12px span.shrink-0.font-black.tracking-widest "Bubbles"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | sheet | 12px span.shrink-0.font-black.tracking-widest "Multix"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | sheet | 12px span.shrink-0.font-black.tracking-widest "Ozone"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | sheet | 12px span.shrink-0.font-black.tracking-widest "Quack"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | shop | 10px span.rounded-full.whitespace-nowrap.px-2.5 "Best Seller"  [8] en-320x568,en-360x560,en-360x640,en-360x800,en-375x667,en-390x844,en-412x915,en-430x932
+small-text | shop | 10px span.rounded-full.whitespace-nowrap.px-2.5 "Inayouzwa Zaidi"  [8] sw-320x568,sw-360x560,sw-360x640,sw-360x800,sw-375x667,sw-390x844,sw-412x915,sw-430x932
+small-text | shop | 12px span.shrink-0.font-black.tracking-widest "Multix"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | shop | 12px span.shrink-0.font-black.tracking-widest "Ozone"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+small-text | shop | 12px span.shrink-0.font-black.tracking-widest "Quack"  [16] many incl. en-320x568,en-360x560,en-360x640,en-360x800
+
+ERRORS

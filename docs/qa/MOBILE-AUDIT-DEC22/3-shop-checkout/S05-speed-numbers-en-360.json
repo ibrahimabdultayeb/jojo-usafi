@@ -1,0 +1,64 @@
+{
+ "shop": {
+  "firstTextMs": 8132,
+  "canTapMs": 11737,
+  "lcpMs": 4592,
+  "kb": {
+   "document": 41,
+   "script": 384,
+   "stylesheet": 88,
+   "image": 294,
+   "font": 60,
+   "fetch": 107,
+   "other": 0
+  },
+  "totalKb": 974
+ },
+ "filterWaitMs": 4063,
+ "pdp": {
+  "firstTextMs": 895,
+  "canTapMs": 6420,
+  "lcpMs": 2144,
+  "kb": {
+   "document": 28,
+   "script": 353,
+   "stylesheet": 69,
+   "image": 80,
+   "font": 60,
+   "fetch": 51,
+   "other": 0
+  },
+  "totalKb": 642
+ },
+ "cart": {
+  "firstTextMs": 3762,
+  "canTapMs": 5597,
+  "lcpMs": 2776,
+  "kb": {
+   "document": 20,
+   "script": 420,
+   "stylesheet": 74,
+   "image": 36,
+   "font": 60,
+   "fetch": 66,
+   "other": 0
+  },
+  "totalKb": 677
+ },
+ "checkout": {
+  "firstTextMs": 4230,
+  "canTapMs": 5674,
+  "lcpMs": 2944,
+  "kb": {
+   "document": 24,
+   "script": 410,
+   "stylesheet": 72,
+   "image": 10,
+   "font": 60,
+   "fetch": 47,
+   "other": 0
+  },
+  "totalKb": 623
+ },
+ "quoteMs": 879
+}
