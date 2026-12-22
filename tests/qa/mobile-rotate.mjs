@@ -1,8 +1,10 @@
-// Read-only storefront regression. Start the local production build on 3402 first.
+// Read-only storefront regression. Start the local production build on 3402 (or JOJO_QA_PORT) first.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
-const origin = "http://127.0.0.1:3402";
+const port = process.env.JOJO_QA_PORT ?? "3402";
+assert.match(port, /^\d{1,5}$/);
+const origin = `http://127.0.0.1:${port}`;
 assert.equal(process.env.NEXT_PUBLIC_SUPABASE_URL, "http://127.0.0.1:54321");
 const sizes = [[390, 844], [430, 932], [744, 1133], [768, 1024], [820, 1180], [834, 1194], [1024, 1366]];
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
