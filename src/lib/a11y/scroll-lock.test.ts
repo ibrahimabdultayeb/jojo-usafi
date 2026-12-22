@@ -11,7 +11,7 @@ function setup() {
     style, getBoundingClientRect: () => ({ width: style.overflow === "hidden" ? 1200 : 1192 }),
   };
   const doc = Object.assign(new EventTarget(), { documentElement: root });
-  const page = { scrollY: 712, scrollX: 0, scrollTo: vi.fn() };
+  const page = { innerWidth: 1200, scrollY: 712, scrollX: 0, scrollTo: vi.fn() };
   vi.stubGlobal("document", doc);
   vi.stubGlobal("window", page);
   vi.stubGlobal("location", { href: "/shop" });

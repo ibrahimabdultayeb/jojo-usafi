@@ -78,19 +78,19 @@ function freezePage() {
   const { overflowX, overflowY, overflowAnchor, overscrollBehaviorX, overscrollBehaviorY, paddingRight, scrollbarGutter } = style;
   const { scrollX, scrollY } = window;
   const url = location.href;
-  const width = root.getBoundingClientRect().width;
+  // Measure before changing overflow. A layout read between hiding a classic
+  // scrollbar and replacing its space can reflow and re-anchor the page.
+  const gutter = window.innerWidth - root.getBoundingClientRect().width;
   const padding = parseFloat(getComputedStyle(root).paddingRight);
 
-  // Cancel an in-flight smooth scroll at its current offset. Never fix the
-  // body or scroll to zero. Lock the actual viewport even with overflow-y:scroll.
-  window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" });
   // Ignore late layout changes behind the overlay (e.g. Shop's sticky toolbar).
   style.overflowAnchor = "none";
   style.overflow = "hidden";
   style.overscrollBehavior = "none";
   style.scrollbarGutter = "auto";
-  const gutter = root.getBoundingClientRect().width - width;
   if (gutter > 0) style.paddingRight = `${padding + gutter}px`;
+  // Cancel any smooth scroll at the original offset before the next paint.
+  window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" });
 
   // Older iOS can pan a locked viewport. Only let a single finger move a
   // scroller with room in that direction. Leave multi-touch to native zoom.
