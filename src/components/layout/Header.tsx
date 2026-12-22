@@ -89,6 +89,8 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
       input.current?.focus();
     }
     function outside(event: PointerEvent) {
+      // A swipe can start behind the sheet during its entrance.
+      if (sheet) return;
       if (!form.current?.contains(event.target as Node) && !toggle.current?.contains(event.target as Node)) {
         setSearchOpen(false);
       }
@@ -99,7 +101,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
       document.removeEventListener("keydown", shortcut);
       document.removeEventListener("pointerdown", outside);
     };
-  }, []);
+  }, [sheet]);
 
   useEffect(() => {
     if (searchOpen && !mobile) input.current?.focus();
@@ -177,6 +179,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
           <form
             ref={form}
             {...swipe}
+            tabIndex={sheet ? -1 : undefined}
             aria-modal={sheet || undefined}
             aria-label={sheet ? t.header.searchLabel : undefined}
             onSubmit={submitSearch}

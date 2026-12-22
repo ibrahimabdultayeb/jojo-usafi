@@ -1,5 +1,6 @@
 "use client";
 
+import { afterPageUnlock } from "@/lib/a11y/scroll-lock";
 import { ShopSheet } from "./ShopSheet";
 import "./shop.css";
 import { shopCategories } from "./shop-categories";
@@ -169,7 +170,7 @@ export function ShopControls({ categories, activeCategory, selected, kitchen, ki
     <ShopSheet active={active} selected={selected.map(b => b.slug)} sort={activeSort} options={sortOptions}
       categories={[{ value: "all", label: t.shop.filterAll }, ...choices.map(c => ({ value: c.filter + ":" + c.key, label: c.label }))]}
       pending={sorting || filtering} apply={next => {
-        resetPosition();
+        afterPageUnlock(() => { if (bar.current?.isConnected) resetPosition(); });
         setFeedback(null);
         startSort(() => router.push(next.size ? pathname + "?" + next : pathname, { scroll: false }));
       }} />

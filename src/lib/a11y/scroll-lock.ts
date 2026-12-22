@@ -5,6 +5,13 @@
 type Lock = { surface: HTMLElement };
 const locks: Lock[] = [];
 let restore: (() => void) | undefined;
+const pending = new Set<() => void>();
+
+/** A navigation can request a scroll while a sheet is still sliding out. */
+export function afterPageUnlock(action: () => void) {
+  if (restore) pending.add(action);
+  else action();
+}
 
 export function isTopModal(surface: HTMLElement) {
   return locks.at(-1)?.surface === surface;
@@ -68,7 +75,7 @@ function onKey(event: KeyboardEvent) {
 function freezePage() {
   const root = document.documentElement;
   const style = root.style;
-  const { overflowX, overflowY, overscrollBehaviorX, overscrollBehaviorY, paddingRight, scrollbarGutter } = style;
+  const { overflowX, overflowY, overflowAnchor, overscrollBehaviorX, overscrollBehaviorY, paddingRight, scrollbarGutter } = style;
   const { scrollX, scrollY } = window;
   const url = location.href;
   const width = root.getBoundingClientRect().width;
@@ -77,6 +84,8 @@ function freezePage() {
   // Cancel an in-flight smooth scroll at its current offset. Never fix the
   // body or scroll to zero. Lock the actual viewport even with overflow-y:scroll.
   window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" });
+  // Ignore late layout changes behind the overlay (e.g. Shop's sticky toolbar).
+  style.overflowAnchor = "none";
   style.overflow = "hidden";
   style.overscrollBehavior = "none";
   style.scrollbarGutter = "auto";
@@ -97,17 +106,35 @@ function freezePage() {
       event.preventDefault();
     }
   };
+  // Browsers also send a click after a mouse drag on the same backdrop.
+  // Suppress just that click, never a tap or keyboard activation.
+  let press: PointerEvent | undefined;
+  const down = (event: PointerEvent) => { press = event; };
+  const click = (event: MouseEvent) => {
+    const from = press;
+    press = undefined;
+    if (!from || !event.detail || Math.hypot(from.clientX - event.clientX, from.clientY - event.clientY) < 6) return;
+    const surface = locks.at(-1)?.surface;
+    if (surface && event.target instanceof Element && (event.target === surface || !boundary(event.target))) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  };
+  document.addEventListener("pointerdown", down, true);
+  document.addEventListener("click", click, true);
   document.addEventListener("touchstart", start, { capture: true, passive: true });
   document.addEventListener("touchmove", move, { capture: true, passive: false });
   document.addEventListener("wheel", onWheel, { capture: true, passive: false });
   document.addEventListener("keydown", onKey);
 
   return () => {
-    document.removeEventListener("touchstart", start, true);
-    document.removeEventListener("touchmove", move, true);
-    document.removeEventListener("wheel", onWheel, true);
+    document.removeEventListener("pointerdown", down, { capture: true });
+    document.removeEventListener("click", click, { capture: true });
+    document.removeEventListener("touchstart", start, { capture: true });
+    document.removeEventListener("touchmove", move, { capture: true });
+    document.removeEventListener("wheel", onWheel, { capture: true });
     document.removeEventListener("keydown", onKey);
-    Object.assign(style, { overflowX, overflowY, overscrollBehaviorX, overscrollBehaviorY, paddingRight, scrollbarGutter });
+    Object.assign(style, { overflowX, overflowY, overflowAnchor, overscrollBehaviorX, overscrollBehaviorY, paddingRight, scrollbarGutter });
     // A router may already have moved to a new page or applied a filter.
     if (location.href === url && (window.scrollX !== scrollX || window.scrollY !== scrollY)) {
       window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" });
@@ -130,6 +157,9 @@ export function lockPageScroll(surface: HTMLElement) {
       if (locks.length) return;
       restore?.();
       restore = undefined;
+      const actions = Array.from(pending);
+      pending.clear();
+      actions.forEach(action => action());
     });
   };
 }

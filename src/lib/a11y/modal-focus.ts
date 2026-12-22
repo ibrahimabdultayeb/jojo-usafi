@@ -51,9 +51,20 @@ export function containModal(dialog: HTMLElement, initial: HTMLElement | null) {
   });
   observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled"] });
   document.addEventListener("keydown", onKey);
+  // A backdrop or scrollbar drag may blur a control to body without a
+  // corresponding focusin. Keep Escape routed to the modal after the drag.
+  let listening = true;
+  const onBlur = () => queueMicrotask(() => {
+    if (listening && document.activeElement === document.body && dialog.isConnected) {
+      dialog.focus({ preventScroll: true });
+    }
+  });
+  dialog.addEventListener("focusout", onBlur);
   document.addEventListener("focusin", onFocus);
   (initial ?? dialog).focus({ preventScroll: true });
   return () => {
+    listening = false;
+    dialog.removeEventListener("focusout", onBlur);
     observer.disconnect();
     document.removeEventListener("keydown", onKey);
     document.removeEventListener("focusin", onFocus);

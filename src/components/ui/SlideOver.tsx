@@ -27,7 +27,7 @@ export function SlideOver({ open, onClose, label, closeLabel, restoreLanguage = 
   const reduced = restoreLanguage || motion.reduced || motion.systemReduced;
   const present = open || (mounted && !reduced);
 
-  useModalScrollLock(dialogRef, present, onClose);
+  useModalScrollLock(panelRef, present, onClose);
 
   // React Bits StaggeredMenu reveal. Keep the dialog and its focus targets mounted.
   useLayoutEffect(() => {

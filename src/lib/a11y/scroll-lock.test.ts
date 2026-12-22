@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { isTopModal, lockPageScroll } from "./scroll-lock";
+import { afterPageUnlock, isTopModal, lockPageScroll } from "./scroll-lock";
 
 function setup() {
   const initial = {
-    overflowX: "", overflowY: "scroll", overscrollBehaviorX: "", overscrollBehaviorY: "",
+    overflowX: "", overflowY: "scroll", overflowAnchor: "", overscrollBehaviorX: "", overscrollBehaviorY: "",
     paddingRight: "2px", scrollbarGutter: "stable",
   };
   const style = { ...initial, overflow: "", overscrollBehavior: "" };
@@ -16,7 +16,7 @@ function setup() {
   vi.stubGlobal("window", page);
   vi.stubGlobal("location", { href: "/shop" });
   vi.stubGlobal("getComputedStyle", () => style);
-  return { page, style, initial };
+  return { page, style, initial, doc };
 }
 
 afterEach(() => vi.unstubAllGlobals());
@@ -55,5 +55,41 @@ describe("modal page scroll lock", () => {
     await Promise.resolve();
     expect(style).toMatchObject(initial);
     expect(page.scrollTo).toHaveBeenCalledTimes(1);
+  });
+
+  it("defers the Shop reset until both the sheet and a nested dialog have left", async () => {
+    setup();
+    const reset = vi.fn();
+    const sheet = lockPageScroll({} as HTMLElement);
+    const nested = lockPageScroll({} as HTMLElement);
+    afterPageUnlock(reset);
+    nested();
+    await Promise.resolve();
+    expect(reset).not.toHaveBeenCalled();
+    sheet();
+    await Promise.resolve();
+    expect(reset).toHaveBeenCalledTimes(1);
+  });
+
+  it("cancels backdrop swipes and momentum without swallowing pinch zoom", async () => {
+    const { doc } = setup();
+    vi.stubGlobal("Element", class {});
+    const unlock = lockPageScroll({} as HTMLElement);
+    const fire = (type: string, properties: object) => {
+      const event = Object.assign(new Event(type, { cancelable: true }), properties);
+      doc.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    const finger = (clientY: number) => ({ clientY, clientX: 10 });
+    fire("touchstart", { touches: [finger(20)] });
+    expect(fire("touchmove", { touches: [finger(80)] })).toBe(true);
+    expect(fire("touchmove", { touches: [finger(80), finger(100)] })).toBe(false);
+    expect(fire("wheel", { deltaY: -1.25 })).toBe(true);
+    expect(fire("wheel", { ctrlKey: true, deltaY: -1.25 })).toBe(false);
+    expect(fire("keydown", { key: "PageDown" })).toBe(true);
+    unlock();
+    await Promise.resolve();
+    expect(fire("wheel", { deltaY: 8 })).toBe(false);
+    expect(fire("keydown", { key: "PageDown" })).toBe(false);
   });
 });
