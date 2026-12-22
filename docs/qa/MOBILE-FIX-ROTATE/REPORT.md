@@ -28,6 +28,11 @@ Both columns show the same action on local data. The blank offline screenshot re
 
 At 768 × 1024, turning to landscape put the 11th Shop item 1,381 pixels above the screen before the fix. It now sits 185 pixels below the top. At 390 × 844, Back returned to 1,948 pixels down the list, exactly where the sheet opened. It previously went to the top.
 
+- The [regression test](../../../tests/qa/mobile-rotate.mjs) ran against the production build on port 3402 with local Supabase. It covered portrait → landscape → portrait at 390 × 844, 430 × 932, 744 × 1133, 768 × 1024, 820 × 1180, 834 × 1194 and 1024 × 1366. All 28 runs passed across English, Kiswahili, normal motion and reduced motion.
+- Checks covered open drafts, page lock and release, Shop, the Home shelf, Kitchen and its link, ordering steps and offline retry. At 768 × 1024 the test also checked product 46 and cancellation on new input. Back and Forward restored both list positions.
+- A separate check retried Kitchen + lowest price first + Multix together at 768, 1024, 1440 and 1920 pixels. Forward restored 425 pixels on each. In the two desktop screenshot pairs only the new Brand control and its shadow changed pixels.
+- Type checking, translation checks (2,517 keys), 1,694 unit tests and the build (225 pages) passed. ESLint had zero errors and 13 warnings in unchanged files. The local server was stopped after testing.
+
 ## Kiswahili for review
 
 “Hakuna intaneti.” means “No connection.” The retry button reads “Jaribu Tena” (“Try Again”). Both are new Shop entries. The retry wording already appears elsewhere.
