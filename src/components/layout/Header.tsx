@@ -62,8 +62,9 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   const swipe = useSwipeClose(() => setSearchOpen(false));
   useModalScrollLock(form, sheet, () => setSearchOpen(false));
   useLayoutEffect(() => {
-    if (!sheet || !form.current) return;
-    const restore = containModal(form.current, input.current);
+    const panel = form.current;
+    if (!sheet || !panel) return;
+    const restore = containModal(panel, input.current);
     return () => {
       restore();
       const opener = searchOpener.current;
@@ -71,9 +72,9 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
       // React restores the focused input during the commit on tablet layouts
       // where the same field stays mounted. Leave it before the next paint.
       queueMicrotask(() => {
-        if (!form.current || form.current.hasAttribute("aria-modal")) return;
+        if (!panel.isConnected || panel.hasAttribute("aria-modal")) return;
         if (opener?.getClientRects().length) opener.focus({ preventScroll: true });
-        else if (form.current.contains(document.activeElement)) focusContent();
+        else if (panel.contains(document.activeElement)) focusContent();
       });
     };
   }, [sheet]);
