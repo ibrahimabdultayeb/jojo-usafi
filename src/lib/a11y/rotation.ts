@@ -12,17 +12,19 @@ export function keepOnRotation<T>(
   rail?: Element | null,
 ) {
   if (!navigator.maxTouchPoints) return;
-  let width = innerWidth;
+  const viewport = document.documentElement;
+  let width = viewport.clientWidth;
   let anchor = read();
   let frame = 0;
+  let timer = 0;
   let pending = false;
   let restoredY: number | undefined;
 
   const remember = () => {
-    if (pending || width !== innerWidth || frame) return;
+    if (pending || width !== viewport.clientWidth || frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      if (width === innerWidth) anchor = read();
+      if (width === viewport.clientWidth) anchor = read();
     });
   };
   const onScroll = () => {
@@ -31,7 +33,8 @@ export function keepOnRotation<T>(
   };
   const cancel = () => {
     cancelAnimationFrame(frame);
-    frame = 0;
+    clearTimeout(timer);
+    timer = frame = 0;
     pending = false;
   };
   const resume = () => {
@@ -40,21 +43,24 @@ export function keepOnRotation<T>(
     if (pending) cancel();
   };
   const rotate = () => {
-    if (width === innerWidth) return;
-    width = innerWidth;
+    if (width === viewport.clientWidth) return;
+    width = viewport.clientWidth;
     cancel();
     if (!anchor) return remember();
     pending = true;
     prepare?.(anchor);
     afterPageUnlock(() => {
-      if (!pending || frame) return;
-      frame = requestAnimationFrame(() => {
+      if (!pending || timer) return;
+      // A mobile browser can report an intermediate width and old column
+      // heights for several frames while recalculating its viewport.
+      timer = window.setTimeout(() => {
         frame = requestAnimationFrame(() => {
+          width = viewport.clientWidth;
           if (anchor) place(anchor);
           restoredY = scrollY;
           cancel();
         });
-      });
+      }, 120);
     });
   };
   window.addEventListener("scroll", onScroll, { passive: true });

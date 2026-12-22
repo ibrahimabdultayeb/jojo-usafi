@@ -13,11 +13,11 @@ function keepHomePosition(root: HTMLElement) {
   let stop: number | null = null;
   return keepOnRotation(() => {
     if (!scrollY) return null;
-    const middle = innerHeight / 2;
-    const section = sections.find(node => node.getBoundingClientRect().bottom > middle);
+    const readingLine = innerHeight * 0.36;
+    const section = sections.find(node => node.getBoundingClientRect().bottom > readingLine);
     if (!section) return null;
     const rect = section.getBoundingClientRect();
-    const fraction = (middle - rect.top) / rect.height;
+    const fraction = (readingLine - rect.top) / rect.height;
     const card = rail && section.contains(rail)
       ? [...rail.children].find(el => el.getBoundingClientRect().left >= rail.getBoundingClientRect().left - 2)
       : null;
@@ -33,7 +33,7 @@ function keepHomePosition(root: HTMLElement) {
       return;
     }
     const rect = section.getBoundingClientRect();
-    window.scrollBy({ top: rect.top + fraction * rect.height - innerHeight / 2, behavior: "instant" });
+    window.scrollBy({ top: rect.top + fraction * rect.height - innerHeight * 0.36, behavior: "instant" });
   }, ({ section }) => {
     stop = section.id === "shop-by-need" ? needStop(section) : null;
   }, rail);
