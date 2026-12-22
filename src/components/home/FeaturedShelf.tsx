@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "@/components/ui/LoadingLink";
 import { useEffect, useRef, useState } from "react";
 import { AddToCartControl } from "@/components/product/AddToCartControl";
@@ -10,7 +9,8 @@ import type { Product } from "@/lib/catalogue/types";
 import { formatPrice } from "@/lib/format";
 import { localePath, type Locale } from "@/lib/i18n";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
-import { ShowroomLabel, showroomAsset } from "./Showroom";
+import { ShowroomLabel } from "./Showroom";
+import { cutoutImage, shelfSizes } from "./cutout-files";
 import { showroomCopy } from "./showroom-copy";
 import { ShelfScrollbar } from "./ShelfScrollbar";
 
@@ -65,11 +65,16 @@ export function FeaturedShelf({ products, locale }: { products: Product[]; local
           </div>
         </header>
         <ul className="showroom-shelf-rail" ref={rail} tabIndex={0} aria-label={copy.featuredTitle}>
-          {items.map(({ product, brand, image }) => (
+          {items.map(({ product, brand, image }) => {
+            // Sized copies (cutout-files.ts) instead of the full original; same lazy fill image as before.
+            const cutout = cutoutImage(image, shelfSizes(image));
+            return (
             <li className="showroom-shelf-card" key={product.sku}>
               <Link className="showroom-shelf-product" href={localePath(locale, `/product/${product.slug}`)}>
                 <div className="showroom-shelf-image">
-                  <Image src={showroomAsset(image)} fill sizes="(max-width: 639px) 196px, 240px" alt="" />
+                  {/* eslint-disable-next-line @next/next/no-img-element -- image optimisation is off (next.config.ts); next/image would send the full original. */}
+                  <img src={cutout.src} srcSet={cutout.srcSet} sizes={cutout.sizes} alt="" loading="lazy" decoding="async"
+                    style={{ position: "absolute", height: "100%", width: "100%", left: 0, top: 0, right: 0, bottom: 0, color: "transparent" }} />
                 </div>
                 <span>{brand} <small>· {product.packSize}</small></span>
                 <h3>{productName(product)}</h3>
@@ -79,7 +84,8 @@ export function FeaturedShelf({ products, locale }: { products: Product[]; local
                 <AddToCartControl product={product} />
               </div>
             </li>
-          ))}
+            );
+          })}
         </ul>
         <ShelfScrollbar target={rail} reduced={reduced} />
       </div>

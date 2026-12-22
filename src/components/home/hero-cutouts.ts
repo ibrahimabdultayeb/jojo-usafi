@@ -1,13 +1,15 @@
+import { cutoutFile, cutoutImage, cutoutWidths } from "./cutout-files";
+
 /**
- * Sized files for the three Home hero cut-outs (MOBILE-REDESIGN-PLAN item 18, audit H15).
+ * The three Home hero cut-outs (MOBILE-REDESIGN-PLAN item 18, audit H15).
  *
  * The hero used to send every screen the full originals, including the 737 px,
  * 726 KB lossless Multix file for a slot about 67 CSS px wide on a phone, so on 4G
- * the centre bottle painted in pieces. Image optimisation is off in next.config.ts
- * (hosting cost), so `scripts/build-hero-cutouts.mjs` writes plain transparent WebP
- * copies at the widths below and the hero offers them as a srcset.
+ * the centre bottle painted in pieces. The sized files and their widths are shared
+ * with the other cut-out places (cutout-files.ts); this module keeps the hero's
+ * `sizes` rules.
  *
- * `sizes` follows the slot width each bottle actually renders at, measured from the
+ * `sizes` follows the slot each bottle actually renders at, measured from the
  * production build at 26 screen widths (320 to 3440 px, three heights each:
  * docs/qa/MOBILE-FIX-IMAGES-OFFLINE/measurements/hero-slots.json). The slots scale
  * with the showroom canvas and do not depend on screen height:
@@ -26,31 +28,24 @@
  */
 export const heroCutouts = {
   "multix-5l": {
-    widths: [120, 180, 240, 340, 480, 737],
+    widths: cutoutWidths["multix-5l"],
     sizes: "(max-width: 899px) 17.5vw, (max-width: 1199px) 141px, (max-width: 1279px) 172px, (max-width: 1679px) 13.5vw, 226px",
   },
   "ozone-15l": {
-    widths: [72, 108, 144, 200, 298],
+    widths: cutoutWidths["ozone-15l"],
     sizes: "(max-width: 899px) 10vw, (max-width: 1199px) 80px, (max-width: 1279px) 98px, (max-width: 1679px) 7.7vw, 128px",
   },
   "softi-500ml": {
-    widths: [56, 84, 112, 160, 210, 280],
+    widths: cutoutWidths["softi-500ml"],
     sizes: "(max-width: 899px) 7.3vw, (max-width: 1199px) 58px, (max-width: 1279px) 71px, (max-width: 1679px) 5.6vw, 93px",
   },
 } as const;
 
 export type HeroCutoutImage = keyof typeof heroCutouts;
 
-export function heroCutoutFile(image: HeroCutoutImage, width: number): string {
-  return `/showroom/hero/${image}-${width}.webp`;
-}
+export const heroCutoutFile = cutoutFile;
 
-/** src (a mid-size fallback for browsers without srcset), srcSet and sizes for one cut-out. */
+/** src (a mid-size fallback for browsers without srcset), srcSet and sizes for one hero cut-out. */
 export function heroCutoutImage(image: HeroCutoutImage): { src: string; srcSet: string; sizes: string } {
-  const { widths, sizes } = heroCutouts[image];
-  return {
-    src: heroCutoutFile(image, widths[2]),
-    srcSet: widths.map((width) => `${heroCutoutFile(image, width)} ${width}w`).join(", "),
-    sizes,
-  };
+  return cutoutImage(image, heroCutouts[image].sizes);
 }
