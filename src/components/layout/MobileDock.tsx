@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "@/components/ui/LoadingLink";
 import { Icon } from "@/components/ui/Icon";
@@ -11,6 +11,7 @@ import { useWhatsAppLink } from "@/lib/ContactContext";
 import { claimBottomBar } from "./bottom-bar";
 
 export function MobileDock({ onSearch }: { onSearch: (button: HTMLButtonElement) => void }) {
+  const opener = useRef<HTMLButtonElement | null>(null);
   const { count, openCart } = useCart();
   const { t, path } = useLocale();
   const help = useWhatsAppLink(t.support.message);
@@ -24,11 +25,29 @@ export function MobileDock({ onSearch }: { onSearch: (button: HTMLButtonElement)
     const mobile = matchMedia("(max-width: 1023.98px)");
     let away = false;
     let last = scrollY;
+    let frame = 0;
+    let restoring = false;
+    // Native dialog focus restoration runs while the dock is still hidden.
+    // Wait for both the cover and the on-screen keyboard to disappear.
+    function returnFocus() {
+      const button = opener.current;
+      if (!button || root.hasAttribute("data-bottom-bar-covered")) return;
+      if (visualViewport && innerHeight - visualViewport.height > 120) return;
+      if (!button.isConnected || !button.getClientRects().length) return;
+      restoring = false;
+      opener.current = null;
+      button.focus({ preventScroll: true });
+    }
     function syncCover() {
       const covered = mobile.matches && !!document.querySelector(
         'dialog[open], [role="dialog"][aria-modal="true"], .showroom-header-search[data-open]'
       );
+      const wasCovered = root.hasAttribute("data-bottom-bar-covered");
       root.toggleAttribute("data-bottom-bar-covered", covered);
+      if (wasCovered && !covered && opener.current) {
+        restoring = true;
+        sync();
+      }
     }
     function sync() {
       const typing = document.activeElement?.matches("input, textarea, [contenteditable=true]");
@@ -36,6 +55,10 @@ export function MobileDock({ onSearch }: { onSearch: (button: HTMLButtonElement)
       const focused = document.activeElement?.closest('[data-qa="mobile-dock"]') && document.activeElement.matches(":focus-visible");
       if (eligible && phone.matches && (!away || focused) && !typing && !keyboard) {
         release ??= claimBottomBar("dock", 56);
+        if (restoring) {
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(returnFocus);
+        }
       } else {
         release?.();
         release = undefined;
@@ -68,6 +91,8 @@ export function MobileDock({ onSearch }: { onSearch: (button: HTMLButtonElement)
     window.addEventListener("scroll", scroll, { passive: true });
     return () => {
       observer.disconnect();
+      cancelAnimationFrame(frame);
+      opener.current = null;
       mobile.removeEventListener("change", observe);
       phone.removeEventListener("change", sync);
       document.removeEventListener("focusin", sync);
@@ -88,10 +113,10 @@ export function MobileDock({ onSearch }: { onSearch: (button: HTMLButtonElement)
       <Link href={path("/shop")} aria-current={here === "/shop" || here.startsWith("/product/") ? "page" : undefined}>
         <Icon name="store" className="size-6" />{t.mobileNav.shop}
       </Link>
-      <button type="button" onClick={event => onSearch(event.currentTarget)} aria-haspopup="dialog">
+      <button type="button" onClick={event => { opener.current = event.currentTarget; onSearch(event.currentTarget); }} aria-haspopup="dialog">
         <Icon name="search" className="size-6" />{t.mobileNav.search}
       </button>
-      <button type="button" onClick={openCart} aria-haspopup="dialog">
+      <button type="button" onClick={event => { opener.current = event.currentTarget; openCart(); }} aria-haspopup="dialog">
         <Icon name="cart" className="size-6" />{t.mobileNav.cart}
         {count > 0 && <span className="absolute top-0 left-[55%] min-w-5 rounded-full bg-brand-700 px-1 text-white">{count}</span>}
       </button>

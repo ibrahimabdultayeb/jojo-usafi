@@ -4,7 +4,7 @@ import { deferPanelNavigation, usePanelHistory } from "@/lib/a11y/panel-history"
 import { useModalScrollLock } from "@/lib/a11y/use-modal-scroll-lock";
 import "./mobile-navigation.css";
 import { useMobileNavigation } from "./useMobileNavigation";
-import { containModal } from "@/lib/a11y/modal-focus";
+import { containModal, focusContent } from "@/lib/a11y/modal-focus";
 import { MobileSearch, rememberSearch } from "./MobileSearch";
 import { useSwipeClose } from "./useSwipeClose";
 import { MobileDock } from "./MobileDock";
@@ -66,8 +66,15 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
     const restore = containModal(form.current, input.current);
     return () => {
       restore();
-      searchOpener.current?.focus({ preventScroll: true });
+      const opener = searchOpener.current;
       searchOpener.current = null;
+      // React restores the focused input during the commit on tablet layouts
+      // where the same field stays mounted. Leave it before the next paint.
+      queueMicrotask(() => {
+        if (!form.current || form.current.hasAttribute("aria-modal")) return;
+        if (opener?.getClientRects().length) opener.focus({ preventScroll: true });
+        else if (form.current.contains(document.activeElement)) focusContent();
+      });
     };
   }, [sheet]);
   const [term, setTerm] = useState("");
