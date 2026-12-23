@@ -1,6 +1,7 @@
 import type { StorefrontDictionary } from "@/lib/i18n/dictionaries/storefront-en";
 import { LocaleProvider } from "@/lib/i18n/client";
 import { earlyAddScript } from "@/components/product/early-add";
+import { linkRecoveryScript } from "@/lib/a11y/link-recovery";
 import type { Metadata, Viewport } from "next";
 import { Fragment, type ReactNode } from "react";
 import "@/app/globals.css";
@@ -96,7 +97,7 @@ export async function StorefrontLayout({
           <CartProvider><StorefrontEvents /><StorefrontNavigation>
             {/* Keep the capture listener ahead of every Add button, but inside the providers.
                 A sibling before the lazy locale provider can shift useId paths on a hydration retry. */}
-            <script dangerouslySetInnerHTML={{ __html: earlyAddScript }} />
+            <script dangerouslySetInnerHTML={{ __html: earlyAddScript + linkRecoveryScript }} />
             <a
               href="#main"
               className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-70 focus:rounded-full focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-slate-900 focus:shadow-xl"

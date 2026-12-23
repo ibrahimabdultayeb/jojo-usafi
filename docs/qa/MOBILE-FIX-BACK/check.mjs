@@ -52,10 +52,22 @@ const sample = page => page.evaluate(() => ({
   page: history.state?.testPage, next: history.state?.__NA,
 }));
 
+// With a classic scrollbar WebKit may keep it visible to preserve breakpoints.
+// Both locks suspend scroll anchoring. checkPanel also challenges the lock
+// with real wheel and keyboard input and asserts the page has not moved.
+function panelActive(id) {
+  const root = document.documentElement;
+  if (history.state?.jojoPanel?.panel !== id || root.style.overflowAnchor !== "none") return false;
+  if (root.style.overflowY === "hidden") return true;
+  const gutter = innerWidth - root.getBoundingClientRect().width;
+  return gutter > 0 && matchMedia(`(max-width: ${innerWidth - gutter / 2}px)`).matches;
+}
+
 async function back(page) {
   await page.goBack({ waitUntil: "commit" });
   await page.waitForFunction(selector => !document.querySelector(selector) &&
-    document.documentElement.style.overflowY !== "hidden" && !history.state?.jojoPanel, overlays);
+    document.documentElement.style.overflowY !== "hidden" && document.documentElement.style.overflowAnchor !== "none" &&
+    !history.state?.jojoPanel, overlays);
   await page.waitForTimeout(80);
 }
 
@@ -147,7 +159,7 @@ async function checkDock(page) {
     await page.waitForFunction(() => history.state?.jojoPanel);
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => !history.state?.jojoPanel &&
-      document.documentElement.style.overflowY !== "hidden");
+      document.documentElement.style.overflowY !== "hidden" && document.documentElement.style.overflowAnchor !== "none");
     await page.waitForTimeout(240);
     assert.ok(await button.evaluate(el => document.activeElement === el), "Dock lost focus");
   }
@@ -158,8 +170,7 @@ async function checkPanel(page, panel, first) {
   const depth = await page.evaluate(() => history.length);
   // Keep the underlying scroll position, even for a trigger above the viewport.
   await openAtOffset(page, panel);
-  await page.waitForFunction(id => history.state?.jojoPanel?.panel === id &&
-    document.documentElement.style.overflowY === "hidden", panel);
+  await page.waitForFunction(panelActive, panel);
   if (panel === "search") {
     const draft = page.locator("form[aria-modal] input");
     await draft.fill("multix");
@@ -216,8 +227,7 @@ async function checkResultsBack(page, locale) {
 
 async function checkHistory(page, locale) {
   const prefix = locale === "sw" ? "/sw" : "";
-  const active = id => page.waitForFunction(panel => history.state?.jojoPanel?.panel === panel &&
-    document.documentElement.style.overflowY === "hidden", id);
+  const active = id => page.waitForFunction(panelActive, id);
   await openAtOffset(page, "menu");
   await active("menu");
   const depth = await page.evaluate(() => history.length);
