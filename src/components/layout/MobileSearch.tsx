@@ -1,5 +1,7 @@
 import Link from "@/components/ui/LoadingLink";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
+import type { useShelf } from "@/lib/catalogue/use-shelf";
+import { ShelfProgress } from "@/components/ui/ShelfProgress";
 import { searchProducts } from "@/lib/catalogue/format";
 import { fill } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
@@ -23,16 +25,24 @@ export function rememberSearch(query: string) {
 }
 
 const chip = "inline-flex min-h-11 max-w-full items-center rounded-full border border-slate-200 px-4 text-sm font-bold [overflow-wrap:anywhere]";
-export function MobileSearch({ query, categories, choose, close }: {
+export function MobileSearch({ query, search, categories, choose, close }: {
+  search: ReturnType<typeof useShelf>;
   query: string;
   categories: { key: string; label: string; href: string }[];
   choose: (term: string) => void;
   close: () => void;
 }) {
   const { t, path } = useLocale();
-  const { products, brandsById, categories: all } = useCatalogue();
+  const { products } = search;
+  const { brandsById, categories: all } = useCatalogue();
   const [recent, setRecent] = useState(historyTerms);
   const words = t.mobileNav;
+  if (search.status !== "ready") return (
+    <div className="mobile-results">
+      <ShelfProgress status={search.status} retry={search.retry} />
+      {!query && <NavCategories links={categories} close={close} />}
+    </div>
+  );
   const families = groupFamilies(query ? searchProducts([...products], query, brandsById, all) : [...products]);
   const rows = query ? families.slice(0, 8) : families.filter(family => family.bestSeller).slice(0, 4);
   function terms(list: string[]) {

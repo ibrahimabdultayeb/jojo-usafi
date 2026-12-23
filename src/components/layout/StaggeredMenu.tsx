@@ -5,7 +5,6 @@ import { ArrowSwap } from "@/components/ui/ArrowSwap";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
 import { orderCategories } from "@/lib/catalogue/category-order";
-import { hasKitchenCollection } from "@/lib/catalogue/collections";
 import { showroomCopy } from "@/components/home/showroom-copy";
 import Link from "@/components/ui/LoadingLink";
 import { SlideOver } from "@/components/ui/SlideOver";
@@ -56,11 +55,10 @@ export function StaggeredMenu({ mobile, onSearch, onLanguage, open, onClose, cat
   }, [mobile, open]);
   const helpHref = useWhatsAppLink(t.support.orderHelpMessage);
 
-  const { categories, brands, products } = useCatalogue();
+  const { categories, kitchenAvailable } = useCatalogue();
   const links = categories
-    .filter(c => c.slug !== "vehicle-care" || products.some(p => p.categoryId === c.id))
     .map(c => ({ key: c.slug, label: categoryLabel(c, locale), query: "category=" + c.slug }));
-  if (hasKitchenCollection({ products, brands })) {
+  if (kitchenAvailable) {
     links.push({ key: "kitchen", label: showroomCopy(locale).categories[1][0], query: "need=kitchen" });
   }
 

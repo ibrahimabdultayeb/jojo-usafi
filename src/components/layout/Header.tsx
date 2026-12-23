@@ -15,7 +15,8 @@ import { Suspense, useEffect, useLayoutEffect, useRef, useState, useTransition, 
 import Link from "@/components/ui/LoadingLink";
 import { fullProductNameWith, searchProducts } from "@/lib/catalogue/format";
 import { shopCategories } from "@/components/shop/shop-categories";
-import { hasKitchenCollection } from "@/lib/catalogue/collections";
+import { useShelf } from "@/lib/catalogue/use-shelf";
+import { ShelfProgress } from "@/components/ui/ShelfProgress";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { Spinner } from "@/components/ui/Spinner";
 import { Icon } from "@/components/ui/Icon";
@@ -158,13 +159,14 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   }, [searchOpen]);
 
   const query = term.trim();
+  const search = useShelf(searchOpen ? "mode=search" : null);
   const links = !searchOpen ? [] : query && !mobile
-    ? searchProducts([...catalogue.products], query, catalogue.brandsById, catalogue.categories)
+    ? searchProducts(search.products, query, catalogue.brandsById, catalogue.categories)
       .slice(0, 8).map(product => ({
         key: product.sku, label: fullProductNameWith(product, catalogue.brandsById.get(product.brandId)),
         href: path(`/product/${product.slug}`),
       }))
-    : shopCategories(catalogue.categories, locale, hasKitchenCollection(catalogue), categoryOrder)
+    : shopCategories(catalogue.categories, locale, catalogue.kitchenAvailable, categoryOrder)
       .map(({ key, label, filter }) => ({ key, label, href: path("/shop") + "?" + filter + "=" + encodeURIComponent(key) }));
 
   function dismiss() {
@@ -275,11 +277,14 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
             {sheet ? (
               <div className="nav-search-surface">
                 {searchFields}
-                <MobileSearch key={query} query={query} categories={links} close={dismiss}
+                <MobileSearch key={query} search={search} query={query} categories={links} close={dismiss}
                   choose={value => { setTerm(value); input.current?.focus(); }} />
               </div>
             ) : <>
               {searchFields}
+              {searchOpen && query && search.status !== "ready" && (
+                <div className="search-categories"><ShelfProgress status={search.status} retry={search.retry} /></div>
+              )}
               {links.length > 0 && (
                 <nav className="search-categories" aria-label={query ? t.header.searchLabel : t.header.shopByCategory}>
                   {!query && <p className="px-3 py-2 text-xs font-bold text-slate-600">{t.header.shopByCategory}</p>}

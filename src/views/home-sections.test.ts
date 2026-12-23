@@ -1,3 +1,7 @@
+import * as curated from "@/components/home/curated-products";
+import * as shopAddress from "@/lib/catalogue/shop-address";
+import * as shelfRequests from "@/lib/catalogue/shelf-request";
+import * as shelfData from "@/lib/catalogue/shelf";
 import { shopCategories } from "@/components/shop/shop-categories";
 import { orderCategories } from "@/lib/catalogue/category-order";
 import { categoryLabel } from "@/lib/catalogue/category-labels";
@@ -75,6 +79,7 @@ const showroom = loadSource("src/components/home/Showroom.tsx", {
   "./LogoLoop": { LogoLoop: () => React.createElement("section", { className: "showroom-brands" }) },
 });
 const shelf = loadSource("src/components/home/FeaturedShelf.tsx", {
+  "./curated-products": curated,
   ...common, "./Showroom": showroom, "./cutout-files": cutoutFiles,
   "@/components/product/AddToCartControl": { AddToCartControl: () => null },
   "./ShelfScrollbar": { ShelfScrollbar: () => null },
@@ -107,6 +112,7 @@ async function home(content: SiteContent, catalogue: ReturnType<typeof catalogue
   const view = loadSource("src/views/HomeView.tsx", {
     "@/components/home/HomeMotion": { HomeMotion: leaf("main") },
     "@/components/home/FeaturedShelf": shelf,
+    "@/components/home/curated-products": curated,
     "@/components/home/Showroom": showroom,
     "@/components/home/SurfexStory": surfexStory,
     "@/lib/catalogue/format": { productName },
@@ -210,6 +216,9 @@ describe.each(["en", "sw"] as const)("Kitchen visibility %s", locale => {
       expect(homepage.includes("<p>Chap Chap</p>")).toBe(available);
 
       const view = loadSource("src/views/ShopView.tsx", {
+        "@/lib/catalogue/shop-address": shopAddress,
+        "@/lib/catalogue/shelf-request": shelfRequests,
+        "@/lib/catalogue/shelf": shelfData,
         "@/lib/analytics/StorefrontEvents": { SearchMeasured: () => null },
         "@/lib/analytics/search": { searchLabel: () => null },
         "@/lib/site-content": { getSiteContent: async () => resolveContent(null, locale) },
