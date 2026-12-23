@@ -127,6 +127,20 @@ async function home(content: SiteContent, catalogue: ReturnType<typeof catalogue
 }
 const sections = (html: string) => [...html.matchAll(/<(?:section|p) class="showroom-(hero|promo|brands|needs|shelf|surfex|ordering|closing)(?:\s|")/g)].map(m => m[1]);
 describe.each(["en", "sw"] as const)("homepage contract %s", locale => {
+  it("keeps the owner's heading, description and localised button on the stand", async () => {
+    const content = {
+      ...resolveContent(null, locale),
+      heroHeading: "Heading ".repeat(12).trim(),
+      heroSub: "Description ".repeat(20).trim(),
+      heroCtaLabel: "My button",
+      heroCtaHref: "/shop?need=kitchen",
+    };
+    const html = await home(content, catalogueFor(catalogues.cases[0]), locale);
+    expect(html).toContain(content.heroHeading);
+    expect(html).toContain(content.heroSub);
+    expect(html).toContain(`class="shop-btn" href="${localePath(locale, content.heroCtaHref)}">My button`);
+  });
+
   for (const test of settings.cases) it(test.id + " section order", async () => {
     const content = resolveContent(test.row === null ? null : { ...settings.baseRow, ...test.over }, locale);
     const html = await home(content, catalogueFor(catalogues.cases[0]), locale);
