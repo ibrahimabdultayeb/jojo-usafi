@@ -7,7 +7,7 @@ import { MobileDisclosure } from "@/components/ui/MobileDisclosure";
 import { AlertIcon, Price } from "@/components/support/SupportParts";
 
 import Link from "@/components/ui/LoadingLink";
-import { useActionState, useEffect, useRef, useState, type ReactNode } from "react";
+import { useActionState, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { PendingContent } from "@/components/ui/Loader";
 import { useFormStatus } from "react-dom";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -20,6 +20,7 @@ import { LAST_ORDER_KEY, RECEIPT_KEY, trackFromTab } from "@/lib/commerce/checko
 import { emptyTrackState } from "@/lib/commerce/state";
 import { withUnavailableFallback } from "@/lib/commerce/track-lookup";
 import { trackStages, type StageMark } from "@/lib/commerce/track-stages";
+import { firstTrackField, trackFieldErrors, type TrackErrors } from "@/lib/commerce/track-fields";
 import type { OrderState } from "@/lib/domain/orders";
 import "./support-pages.css";
 
@@ -47,6 +48,16 @@ import "./support-pages.css";
  */
 const lookUpOrder = typeof window === "undefined" ? trackOrderAction : withUnavailableFallback(trackOrderAction);
 
+/** Focus a field and bring it to the middle of the screen (clear of the header and bottom bar). */
+function focusField(id: string) {
+  requestAnimationFrame(() => {
+    const input = document.getElementById(id);
+    input?.focus({ preventScroll: true });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    input?.scrollIntoView({ block: "center", behavior: reduced ? "instant" : "smooth" });
+  });
+}
+
 export function TrackOrderView() {
   const { t, path, locale } = useLocale();
   const helpHref = useWhatsAppLink(t.support.trackHelpMessage);
@@ -63,6 +74,25 @@ export function TrackOrderView() {
   // result it was reopened for means the next lookup's result hides the form again.
   const [reopenedFor, setReopenedFor] = useState<typeof state | null>(null);
   const formOpen = !order || reopenedFor === state;
+  // Field messages, as the report form and checkout: the page's own checks on submit (the server's
+  // rules, `track-fields.ts`), shown under each field in the page's language with focus on the first,
+  // instead of the browser's pop-up in the browser's language. A server "invalid phone" answer also
+  // lands under the phone field, until the phone is edited.
+  const [fieldErrors, setFieldErrors] = useState<TrackErrors>({});
+  const [phoneEditedAfter, setPhoneEditedAfter] = useState<typeof state | null>(null);
+  const invalidPhoneText = t.track.invalidPhone;
+  const serverPhone = phoneInvalid && phoneEditedAfter !== state;
+  const orderMessage = fieldErrors.orderNumber ? t.issue.orderRequired : null;
+  const phoneMessage = fieldErrors.phone === "required" ? t.issue.phoneRequired
+    : fieldErrors.phone === "phone" || serverPhone ? invalidPhoneText : null;
+  function check(event: FormEvent<HTMLFormElement>) {
+    const errors = trackFieldErrors({ orderNumber, phone });
+    setFieldErrors(errors);
+    const first = firstTrackField(errors);
+    if (!first) return; // the lookup goes ahead as before
+    event.preventDefault(); // React then does not run the form's action
+    focusField(first === "orderNumber" ? "order-number" : "phone");
+  }
   // Keep lookup details in this tab only, including on larger screens.
   const [saved, setSaved] = useState<{ order: string; phone: string } | null>(null);
   const [autoCheck, setAutoCheck] = useState(false);
@@ -102,12 +132,14 @@ export function TrackOrderView() {
   }
   useEffect(() => {
     if (state.order) resultRef.current?.focus();
+    // The server's "not a Tanzanian number" is shown under the phone field: go there.
+    else if (state.error === invalidPhoneText) focusField("phone");
     // Phones: a failed lookup must not sit hidden behind the dock.
     else if (state.error && window.matchMedia("(max-width: 1023.98px)").matches) {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       errorRef.current?.scrollIntoView({ block: "nearest", behavior: reduced ? "instant" : "smooth" });
     }
-  }, [state]);
+  }, [state, invalidPhoneText]);
   function trackAnother() {
     setReopenedFor(state);
     // After the form is back on screen: straight to the first field, with its text selected.
@@ -138,7 +170,11 @@ export function TrackOrderView() {
   const [resultBefore = "", resultAfter = ""] = t.track.resultTitle.split("{order}");
 
   const field =
-    "sp-input h-14 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 text-base font-semibold placeholder:text-slate-600 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100 user-invalid:border-red-500 user-invalid:bg-red-50";
+    "sp-input h-14 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 text-base font-semibold placeholder:text-slate-600 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100 user-invalid:border-red-500 user-invalid:bg-red-50 aria-invalid:border-red-600 aria-invalid:ring-1 aria-invalid:ring-red-600";
+  // Under its field, as checkout ("mt-1.5 text-sm font-bold text-red-700") and the report form.
+  const fieldMessage = (id: string, text: string | null) => text
+    ? <p id={id} className="sp-msg mt-1.5 text-sm font-bold text-red-700"><AlertIcon className="lg:hidden" />{text}</p>
+    : null;
 
   return (
     <div className="sp-page shell py-8 md:py-14">
@@ -177,6 +213,8 @@ export function TrackOrderView() {
         <form
           ref={formRef}
           action={formAction}
+          noValidate
+          onSubmit={check}
           className={`sp-form mt-8 space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:p-7 ${formOpen ? "" : "sp-off"}`}
         >
           <input type="hidden" name="locale" value={locale} />
@@ -189,14 +227,19 @@ export function TrackOrderView() {
               name="orderNumber"
               value={orderNumber}
               maxLength={40} disabled={checking}
-              onChange={(event) => setOrderNumber(event.target.value)}
+              onChange={(event) => {
+                setOrderNumber(event.target.value);
+                if (fieldErrors.orderNumber) setFieldErrors(current => ({ ...current, orderNumber: undefined }));
+              }}
               required
               inputMode="text"
               autoComplete="off"
               placeholder={t.track.orderNumberPlaceholder}
-              aria-describedby="track-order-help"
+              aria-invalid={orderMessage ? true : undefined}
+              aria-describedby={orderMessage ? "track-order-error track-order-help" : "track-order-help"}
               className={field}
             />
+            {fieldMessage("track-order-error", orderMessage)}
             <p id="track-order-help" className="sp-help mt-1.5 text-sm font-medium text-slate-600 lg:hidden">
               {t.track.orderNumberHelp}
             </p>
@@ -208,12 +251,16 @@ export function TrackOrderView() {
             </label>
             <input
               id="phone"
-              aria-invalid={phoneInvalid || undefined}
-              aria-describedby={phoneInvalid ? "track-phone-help track-error" : "track-phone-help"}
+              aria-invalid={phoneMessage ? true : undefined}
+              aria-describedby={phoneMessage ? "track-phone-error track-phone-help" : "track-phone-help"}
               name="phone"
               value={phone}
               maxLength={32} disabled={checking}
-              onChange={(event) => setPhone(event.target.value)}
+              onChange={(event) => {
+                setPhone(event.target.value);
+                setPhoneEditedAfter(state);
+                if (fieldErrors.phone) setFieldErrors(current => ({ ...current, phone: undefined }));
+              }}
               required
               type="tel"
               inputMode="tel"
@@ -221,12 +268,14 @@ export function TrackOrderView() {
               placeholder={t.track.phonePlaceholder}
               className={field}
             />
+            {fieldMessage("track-phone-error", phoneMessage)}
             <p id="track-phone-help" className="sp-help mt-1.5 text-xs max-lg:text-sm font-medium text-slate-600">{t.track.phoneHelp}</p>
           </div>
 
           <TrackButton label={t.track.submit} checking={t.track.checking} />
 
-          {!checking && state.error && (
+          {/* Not found and offline (the lookup's own answers). A bad phone is shown under its field. */}
+          {!checking && state.error && !phoneInvalid && (
             <div
               ref={errorRef}
               className="sp-alert fade-in scroll-mb-[calc(var(--bottom-bar-h,0px)+env(safe-area-inset-bottom)+16px)] rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-900"
@@ -241,7 +290,7 @@ export function TrackOrderView() {
                   </button>
                 ) : (
                   <button type="button" onClick={() => {
-                    const target = document.getElementById(phoneInvalid ? "phone" : "order-number") as HTMLInputElement | null;
+                    const target = document.getElementById("order-number") as HTMLInputElement | null;
                     target?.focus();
                     target?.select();
                   }} className="sp-btn sp-btn-second">
