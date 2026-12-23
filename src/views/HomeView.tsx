@@ -39,7 +39,7 @@ export async function HomeView({ locale }: { locale: Locale }) {
       {content.sections.featured && (
         <FeaturedShelf locale={locale} products={products} />
       )}
-      {content.sections.featured && surfex && <SurfexStory locale={locale} slug={surfex.slug} name={[brands.find((brand) => brand.id === surfex.brandId)?.name, productName(surfex)].filter(Boolean).join(" ")} packSize={surfex.packSize} />}
+      {content.sections.featured && surfex && <SurfexStory product={surfex} locale={locale} slug={surfex.slug} name={[brands.find((brand) => brand.id === surfex.brandId)?.name, productName(surfex)].filter(Boolean).join(" ")} packSize={surfex.packSize} />}
       {content.sections.howItWorks && <OrderingJourney locale={locale} />}
       {content.sections.deliveryBanner && <ClosingShowroom locale={locale} />}
     </HomeMotion>

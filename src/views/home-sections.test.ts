@@ -82,6 +82,8 @@ const shelf = loadSource("src/components/home/FeaturedShelf.tsx", {
 });
 const surfexStory = loadSource("src/components/home/SurfexStory.tsx", {
   ...common, "./Showroom": showroom,
+  "@/components/product/AddToCartControl": { AddToCartControl: () => null },
+  "@/components/product/Price": { Price: () => null },
   "@/components/layout/ShowroomMotion": { useShowroomMotion: () => ({ reduced: true }) },
 });
 
