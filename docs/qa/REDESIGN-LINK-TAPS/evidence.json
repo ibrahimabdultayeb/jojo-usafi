@@ -1,0 +1,1808 @@
+{
+  "builds": {
+    "old": "f4bfd2d2",
+    "pre": "413fa9fa",
+    "main": "8ca5a194",
+    "journey": "ea49dad6"
+  },
+  "groups": {
+    "old": {
+      "attempts": 120,
+      "invalidBeforeTap": 1,
+      "delivered": 119,
+      "actionErrors": 0,
+      "dead": 0,
+      "arrived": 119,
+      "tile": 59,
+      "checkout": 60,
+      "cpuWorkersOn": 59,
+      "idleMs": {
+        "3000": 40,
+        "4500": 39,
+        "6000": 40
+      },
+      "defaultPreventedAtCapture": 0,
+      "defaultPreventedAtBubble": 119,
+      "nextCalls": 119,
+      "onePush": 119,
+      "clickToPushMs": {
+        "median": 356,
+        "p95": 3911,
+        "max": 7021
+      },
+      "maxTapToURLPollMs": 13892,
+      "requestsAfterAction": 108,
+      "tracesPendingAtPoll": 5,
+      "failuresAfterAction": 0,
+      "postTapErrors": 0,
+      "priorPageErrors": 13,
+      "priorConsoleErrors": 10,
+      "priorRequestFailures": 6
+    },
+    "pre": {
+      "attempts": 120,
+      "invalidBeforeTap": 3,
+      "delivered": 117,
+      "actionErrors": 0,
+      "dead": 0,
+      "arrived": 117,
+      "tile": 58,
+      "checkout": 59,
+      "cpuWorkersOn": 57,
+      "idleMs": {
+        "3000": 38,
+        "4500": 40,
+        "6000": 39
+      },
+      "defaultPreventedAtCapture": 0,
+      "defaultPreventedAtBubble": 117,
+      "nextCalls": 117,
+      "onePush": 117,
+      "clickToPushMs": {
+        "median": 383,
+        "p95": 3062,
+        "max": 7910
+      },
+      "maxTapToURLPollMs": 13779,
+      "requestsAfterAction": 63,
+      "tracesPendingAtPoll": 0,
+      "failuresAfterAction": 0,
+      "postTapErrors": 0,
+      "priorPageErrors": 1,
+      "priorConsoleErrors": 0,
+      "priorRequestFailures": 0
+    },
+    "main": {
+      "attempts": 120,
+      "invalidBeforeTap": 0,
+      "delivered": 120,
+      "actionErrors": 0,
+      "dead": 0,
+      "arrived": 120,
+      "tile": 60,
+      "checkout": 60,
+      "cpuWorkersOn": 60,
+      "idleMs": {
+        "3000": 40,
+        "4500": 40,
+        "6000": 40
+      },
+      "defaultPreventedAtCapture": 0,
+      "defaultPreventedAtBubble": 120,
+      "nextCalls": 120,
+      "onePush": 120,
+      "clickToPushMs": {
+        "median": 261,
+        "p95": 2428,
+        "max": 6632
+      },
+      "maxTapToURLPollMs": 9402,
+      "requestsAfterAction": 180,
+      "tracesPendingAtPoll": 0,
+      "failuresAfterAction": 0,
+      "postTapErrors": 0,
+      "priorPageErrors": 8,
+      "priorConsoleErrors": 3,
+      "priorRequestFailures": 0
+    },
+    "trace-main": {
+      "attempts": 24,
+      "invalidBeforeTap": 0,
+      "delivered": 24,
+      "actionErrors": 0,
+      "dead": 0,
+      "arrived": 24,
+      "tile": 12,
+      "checkout": 12,
+      "cpuWorkersOn": 12,
+      "idleMs": {
+        "3000": 8,
+        "4500": 8,
+        "6000": 8
+      },
+      "defaultPreventedAtCapture": 0,
+      "defaultPreventedAtBubble": 24,
+      "nextCalls": 24,
+      "onePush": 24,
+      "clickToPushMs": {
+        "median": 782,
+        "p95": 1560,
+        "max": 1691
+      },
+      "maxTapToURLPollMs": 2599,
+      "requestsAfterAction": 36,
+      "tracesPendingAtPoll": 0,
+      "failuresAfterAction": 0,
+      "postTapErrors": 0,
+      "priorPageErrors": 3,
+      "priorConsoleErrors": 0,
+      "priorRequestFailures": 0
+    },
+    "trace-long": {
+      "attempts": 24,
+      "invalidBeforeTap": 0,
+      "delivered": 24,
+      "actionErrors": 0,
+      "dead": 0,
+      "arrived": 24,
+      "tile": 12,
+      "checkout": 12,
+      "cpuWorkersOn": 12,
+      "idleMs": {
+        "3000": 8,
+        "4500": 8,
+        "6000": 8
+      },
+      "defaultPreventedAtCapture": 0,
+      "defaultPreventedAtBubble": 24,
+      "nextCalls": 24,
+      "onePush": 24,
+      "clickToPushMs": {
+        "median": 374,
+        "p95": 897,
+        "max": 1236
+      },
+      "maxTapToURLPollMs": 1964,
+      "requestsAfterAction": 36,
+      "tracesPendingAtPoll": 0,
+      "failuresAfterAction": 0,
+      "postTapErrors": 0,
+      "priorPageErrors": 7,
+      "priorConsoleErrors": 1,
+      "priorRequestFailures": 0
+    },
+    "cold": {
+      "attempts": 24,
+      "invalidBeforeTap": 0,
+      "delivered": 24,
+      "actionErrors": 0,
+      "dead": 0,
+      "arrived": 24,
+      "tile": 12,
+      "checkout": 12,
+      "cpuWorkersOn": 12,
+      "idleMs": {
+        "3000": 8,
+        "4500": 8,
+        "6000": 8
+      },
+      "defaultPreventedAtCapture": 0,
+      "defaultPreventedAtBubble": 24,
+      "nextCalls": 24,
+      "onePush": 24,
+      "clickToPushMs": {
+        "median": 743,
+        "p95": 1526,
+        "max": 3276
+      },
+      "maxTapToURLPollMs": 5225,
+      "requestsAfterAction": 24,
+      "tracesPendingAtPoll": 0,
+      "failuresAfterAction": 0,
+      "postTapErrors": 0,
+      "priorPageErrors": 1,
+      "priorConsoleErrors": 1,
+      "priorRequestFailures": 0
+    },
+    "chromium": {
+      "attempts": 12,
+      "invalidBeforeTap": 0,
+      "delivered": 12,
+      "actionErrors": 0,
+      "dead": 0,
+      "arrived": 12,
+      "tile": 6,
+      "checkout": 6,
+      "cpuWorkersOn": 0,
+      "idleMs": {
+        "3000": 4,
+        "4500": 4,
+        "6000": 4
+      },
+      "defaultPreventedAtCapture": 0,
+      "defaultPreventedAtBubble": 12,
+      "nextCalls": 12,
+      "onePush": 12,
+      "clickToPushMs": {
+        "median": 47,
+        "p95": 219,
+        "max": 219
+      },
+      "maxTapToURLPollMs": 360,
+      "requestsAfterAction": 18,
+      "tracesPendingAtPoll": 0,
+      "failuresAfterAction": 3,
+      "postTapErrors": 0,
+      "priorPageErrors": 0,
+      "priorConsoleErrors": 0,
+      "priorRequestFailures": 2
+    },
+    "earlytap": {
+      "attempts": 12,
+      "invalidBeforeTap": 0,
+      "delivered": 12,
+      "actionErrors": 0,
+      "dead": 0,
+      "arrived": 12,
+      "tile": 6,
+      "checkout": 6,
+      "cpuWorkersOn": 0,
+      "idleMs": {
+        "300": 4,
+        "600": 4,
+        "1000": 4
+      },
+      "defaultPreventedAtCapture": 0,
+      "defaultPreventedAtBubble": 12,
+      "nextCalls": 12,
+      "onePush": 12,
+      "clickToPushMs": {
+        "median": 182,
+        "p95": 305,
+        "max": 305
+      },
+      "maxTapToURLPollMs": 830,
+      "requestsAfterAction": 18,
+      "tracesPendingAtPoll": 0,
+      "failuresAfterAction": 0,
+      "postTapErrors": 0,
+      "priorPageErrors": 0,
+      "priorConsoleErrors": 0,
+      "priorRequestFailures": 0
+    }
+  },
+  "markers": {
+    "react": 72,
+    "router": 72,
+    "onNavigate": 36,
+    "deferred": 0,
+    "notDeferred": 36,
+    "returnLink": 0,
+    "overlay": 36,
+    "pending": 36,
+    "earlyMatches": 0
+  },
+  "original": {
+    "original": "webkit tap after 5000ms: {\"tile\":\" 0.3s 0.3s 0.3s 0.5s 0.5s 0.8s\",\"checkout\":\" 0.3s 0.3s 0.3s 0.3s 0.5s 0.5s\"}",
+    "exact3": "webkit tap after 3000ms: {\"tile\":\" 0.3s 0.3s 0.3s 0.3s 0.5s 0.5s\",\"checkout\":\" 0.3s 0.3s 0.3s 0.3s 0.3s 0.3s\"}",
+    "exact6": "pageerror [object Event]\nwebkit tap after 6000ms: {\"tile\":\" 0.5s 0.8s 0.8s 6.6s 1.6s 0.5s\",\"checkout\":\" 0.3s 1.3s 0.8s 5.3s 0.3s 0.3s\"}",
+    "prior3000": "webkit tap after 3000ms: {\"tile\":\" 0.3s 0.3s 0.3s 0.3s 0.3s 0.5s\",\"checkout\":\" 0.3s 0.3s 0.3s 0.3s 0.5s 0.3s\"}",
+    "prior3500": "webkit tap after 3500ms: {\"tile\":\" 0.5s 0.3s 0.3s 0.3s 0.5s 0.3s\",\"checkout\":\" 0.3s 0.3s 0.3s 0.3s 0.3s 0.3s\"}",
+    "prior5000": "webkit tap after 5000ms: {\"tile\":\" 0.3s 0.3s 0.3s 0.5s 0.5s 0.3s\",\"checkout\":\" 0.3s 0.3s 0.3s 0.3s 0.3s 0.3s\"}",
+    "prior5500": "webkit tap after 5500ms: {\"tile\":\" 0.3s 0.3s 0.3s 0.3s 0.3s 0.3s\",\"checkout\":\" 0.3s 0.3s 0.3s 0.3s 0.3s 0.3s\"}",
+    "prior6000": "webkit tap after 6000ms: {\"tile\":\" 0.3s 0.3s 0.3s 0.3s 0.3s 0.3s\",\"checkout\":\" 0.3s 0.3s 0.3s 0.3s 0.3s 0.3s\"}"
+  },
+  "invalidBeforeTap": [
+    {
+      "key": "pre",
+      "lane": 1,
+      "i": 57,
+      "load": 10,
+      "idle": 3000,
+      "kind": "tile",
+      "mode": "tap",
+      "invalid": "locator.scrollIntoViewIfNeeded: Timeout 7071.985999999975ms exceeded."
+    },
+    {
+      "key": "pre",
+      "lane": 0,
+      "i": 57,
+      "load": 10,
+      "idle": 3000,
+      "kind": "checkout",
+      "mode": "tap",
+      "invalid": "locator.scrollIntoViewIfNeeded: Timeout 1674.9270000000251ms exceeded."
+    },
+    {
+      "key": "old",
+      "lane": 0,
+      "i": 58,
+      "load": 10,
+      "idle": 4500,
+      "kind": "tile",
+      "mode": "tap",
+      "invalid": "locator.scrollIntoViewIfNeeded: Timeout 6418.10500000004ms exceeded."
+    },
+    {
+      "key": "pre",
+      "lane": 1,
+      "i": 59,
+      "load": 10,
+      "idle": 6000,
+      "kind": "tile",
+      "mode": "tap",
+      "invalid": "locator.scrollIntoViewIfNeeded: Timeout 6711.584000000032ms exceeded."
+    }
+  ],
+  "examples": [
+    {
+      "kind": "tile",
+      "href": "/shop?category=laundry-care",
+      "eventsMsFromTapStart": [
+        [
+          485,
+          "pointerdown",
+          "capture",
+          "A",
+          "/shop?category=laundry-care",
+          false,
+          true,
+          0,
+          1,
+          0
+        ],
+        [
+          508,
+          "pointerdown",
+          "bubble",
+          "A",
+          "/shop?category=laundry-care",
+          false,
+          true,
+          0,
+          1,
+          0
+        ],
+        [
+          508,
+          "touchstart",
+          "capture",
+          "A",
+          "/shop?category=laundry-care",
+          false,
+          true,
+          null,
+          0,
+          0
+        ],
+        [
+          515,
+          "touchstart",
+          "bubble",
+          "A",
+          "/shop?category=laundry-care",
+          false,
+          true,
+          null,
+          0,
+          0
+        ],
+        [
+          545,
+          "pointerup",
+          "capture",
+          "A",
+          "/shop?category=laundry-care",
+          false,
+          true,
+          0,
+          1,
+          0
+        ],
+        [
+          546,
+          "pointerup",
+          "bubble",
+          "A",
+          "/shop?category=laundry-care",
+          false,
+          true,
+          0,
+          1,
+          0
+        ],
+        [
+          546,
+          "touchend",
+          "capture",
+          "A",
+          "/shop?category=laundry-care",
+          false,
+          true,
+          null,
+          0,
+          0
+        ],
+        [
+          548,
+          "touchend",
+          "bubble",
+          "A",
+          "/shop?category=laundry-care",
+          false,
+          true,
+          null,
+          0,
+          0
+        ],
+        [
+          564,
+          "mousedown",
+          "capture",
+          "A",
+          "/shop?category=laundry-care",
+          false,
+          true,
+          0,
+          1,
+          1
+        ],
+        [
+          568,
+          "mousedown",
+          "bubble",
+          "A",
+          "/shop?category=laundry-care",
+          false,
+          true,
+          0,
+          1,
+          1
+        ],
+        [
+          590,
+          "mouseup",
+          "capture",
+          "A",
+          "/shop?category=laundry-care",
+          false,
+          true,
+          0,
+          1,
+          1
+        ],
+        [
+          602,
+          "mouseup",
+          "bubble",
+          "A",
+          "/shop?category=laundry-care",
+          false,
+          true,
+          0,
+          1,
+          1
+        ],
+        [
+          602,
+          "click",
+          "capture",
+          "A",
+          "/shop?category=laundry-care",
+          false,
+          true,
+          0,
+          1,
+          1
+        ],
+        [
+          603,
+          "earlyAdd",
+          true,
+          false,
+          false
+        ],
+        [
+          617,
+          "React.onClick",
+          "/shop?category=laundry-care",
+          false,
+          1,
+          true
+        ],
+        [
+          618,
+          "preventDefault",
+          "click",
+          true,
+          [
+            "preventDefault@/_next/static/chunks/4bd1b696-7e449e826346e301.js:1:21032",
+            "@/_next/static/chunks/2619-04bc32f026a0d946.js:1:4080",
+            "onClick@/_next/static/chunks/2619-04bc32f026a0d946.js:1:4358",
+            "i8@/_next/static/chunks/4bd1b696-7e449e826346e301.js:1:135426",
+            "@/_next/static/chunks/4bd1b696-7e449e826346e301.js:1:141513"
+          ]
+        ],
+        [
+          618,
+          "Next.onNavigate?",
+          false
+        ],
+        [
+          618,
+          "dispatchNavigateAction",
+          "/shop?category=laundry-care"
+        ],
+        [
+          657,
+          "click",
+          "bubble",
+          "A",
+          "/shop?category=laundry-care",
+          true,
+          true,
+          0,
+          1,
+          1
+        ],
+        [
+          687,
+          "settled",
+          true,
+          true,
+          true,
+          false
+        ],
+        [
+          743,
+          "request",
+          3,
+          "/shop?category=laundry-care&",
+          "fetch"
+        ],
+        [
+          893,
+          "response",
+          3,
+          200
+        ],
+        [
+          983,
+          "requestfinished",
+          3,
+          null
+        ],
+        [
+          1696,
+          "pushState",
+          "/shop?category=laundry-care"
+        ],
+        [
+          1702,
+          "url",
+          "/shop?category=laundry-care"
+        ]
+      ]
+    },
+    {
+      "kind": "checkout",
+      "href": "/checkout",
+      "eventsMsFromTapStart": [
+        [
+          160,
+          "pointerdown",
+          "capture",
+          "SPAN",
+          "/checkout",
+          false,
+          true,
+          0,
+          1,
+          0
+        ],
+        [
+          162,
+          "prefetch",
+          null,
+          true,
+          false
+        ],
+        [
+          164,
+          "pointerdown",
+          "bubble",
+          "SPAN",
+          "/checkout",
+          false,
+          true,
+          0,
+          1,
+          0
+        ],
+        [
+          164,
+          "touchstart",
+          "capture",
+          "SPAN",
+          "/checkout",
+          false,
+          true,
+          null,
+          0,
+          0
+        ],
+        [
+          166,
+          "touchstart",
+          "bubble",
+          "SPAN",
+          "/checkout",
+          false,
+          true,
+          null,
+          0,
+          0
+        ],
+        [
+          174,
+          "pointerup",
+          "capture",
+          "SPAN",
+          "/checkout",
+          false,
+          true,
+          0,
+          1,
+          0
+        ],
+        [
+          181,
+          "pointerup",
+          "bubble",
+          "SPAN",
+          "/checkout",
+          false,
+          true,
+          0,
+          1,
+          0
+        ],
+        [
+          182,
+          "touchend",
+          "capture",
+          "SPAN",
+          "/checkout",
+          false,
+          true,
+          null,
+          0,
+          0
+        ],
+        [
+          188,
+          "touchend",
+          "bubble",
+          "SPAN",
+          "/checkout",
+          false,
+          true,
+          null,
+          0,
+          0
+        ],
+        [
+          202,
+          "mousedown",
+          "capture",
+          "SPAN",
+          "/checkout",
+          false,
+          true,
+          0,
+          1,
+          1
+        ],
+        [
+          203,
+          "mousedown",
+          "bubble",
+          "SPAN",
+          "/checkout",
+          false,
+          true,
+          0,
+          1,
+          1
+        ],
+        [
+          215,
+          "mouseup",
+          "capture",
+          "SPAN",
+          "/checkout",
+          false,
+          true,
+          0,
+          1,
+          1
+        ],
+        [
+          221,
+          "mouseup",
+          "bubble",
+          "SPAN",
+          "/checkout",
+          false,
+          true,
+          0,
+          1,
+          1
+        ],
+        [
+          222,
+          "click",
+          "capture",
+          "SPAN",
+          "/checkout",
+          false,
+          true,
+          0,
+          1,
+          1
+        ],
+        [
+          222,
+          "earlyAdd",
+          true,
+          false,
+          false
+        ],
+        [
+          224,
+          "React.onClick",
+          "/checkout",
+          false,
+          1,
+          true
+        ],
+        [
+          234,
+          "preventDefault",
+          "click",
+          true,
+          [
+            "preventDefault@/_next/static/chunks/4bd1b696-7e449e826346e301.js:1:21032",
+            "@/_next/static/chunks/2619-04bc32f026a0d946.js:1:4080",
+            "onClick@/_next/static/chunks/2619-04bc32f026a0d946.js:1:4358",
+            "i8@/_next/static/chunks/4bd1b696-7e449e826346e301.js:1:135426",
+            "@/_next/static/chunks/4bd1b696-7e449e826346e301.js:1:141513"
+          ]
+        ],
+        [
+          234,
+          "Next.onNavigate?",
+          true
+        ],
+        [
+          234,
+          "deferPanelNavigation",
+          false
+        ],
+        [
+          235,
+          "onNavigate.prevented",
+          false
+        ],
+        [
+          235,
+          "dispatchNavigateAction",
+          "/checkout"
+        ],
+        [
+          272,
+          "pending",
+          true
+        ],
+        [
+          320,
+          "overlay",
+          true
+        ],
+        [
+          331,
+          "click",
+          "bubble",
+          "SPAN",
+          "/checkout",
+          true,
+          true,
+          0,
+          1,
+          1
+        ],
+        [
+          421,
+          "request",
+          2,
+          "/checkout?",
+          "fetch"
+        ],
+        [
+          425,
+          "request",
+          3,
+          "/checkout?",
+          "1"
+        ],
+        [
+          382,
+          "settled",
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          543,
+          "response",
+          2,
+          200
+        ],
+        [
+          543,
+          "requestfinished",
+          2,
+          null
+        ],
+        [
+          607,
+          "response",
+          3,
+          200
+        ],
+        [
+          607,
+          "requestfinished",
+          3,
+          null
+        ],
+        [
+          1084,
+          "pushState",
+          "/checkout"
+        ],
+        [
+          1098,
+          "url",
+          "/checkout"
+        ],
+        [
+          1127,
+          "pending",
+          false
+        ]
+      ]
+    }
+  ],
+  "positive": [
+    {
+      "panel": true,
+      "events": [
+        [
+          "earlyAdd",
+          true,
+          false,
+          true
+        ],
+        [
+          "React.onClick",
+          "/shop",
+          false,
+          1,
+          true
+        ],
+        [
+          "Next.onNavigate?",
+          true
+        ],
+        [
+          "deferPanelNavigation",
+          true
+        ],
+        [
+          "onNavigate.prevented",
+          true
+        ],
+        [
+          "panel-resume",
+          "/shop"
+        ]
+      ]
+    },
+    "Back OK /",
+    {
+      "panel": false,
+      "events": [
+        [
+          "earlyAdd",
+          true,
+          false,
+          false
+        ],
+        [
+          "React.onClick",
+          "/shop",
+          false,
+          1,
+          true
+        ],
+        [
+          "Next.onNavigate?",
+          true
+        ],
+        [
+          "ShopReturnLink"
+        ],
+        [
+          "onNavigate.prevented",
+          false
+        ],
+        [
+          "dispatchNavigateAction",
+          "/shop"
+        ],
+        [
+          "pending",
+          true
+        ],
+        [
+          "overlay",
+          true
+        ]
+      ]
+    },
+    "Back OK /product/multix-multipurpose-detergent-lemon-fresh-5lt"
+  ],
+  "injected": [
+    {
+      "path": "/checkout",
+      "action": "delay",
+      "events": [
+        [
+          439,
+          "prefetch",
+          null,
+          true,
+          false
+        ],
+        [
+          466,
+          "earlyAdd",
+          true,
+          false,
+          false
+        ],
+        [
+          472,
+          "React.onClick",
+          "/checkout",
+          false,
+          1,
+          true
+        ],
+        [
+          472,
+          "Next.onNavigate?",
+          true
+        ],
+        [
+          472,
+          "deferPanelNavigation",
+          false
+        ],
+        [
+          473,
+          "onNavigate.prevented",
+          false
+        ],
+        [
+          473,
+          "dispatchNavigateAction",
+          "/checkout"
+        ],
+        [
+          485,
+          "pending",
+          true
+        ],
+        [
+          507,
+          "overlay",
+          true
+        ],
+        [
+          510,
+          "click-end",
+          true
+        ],
+        [
+          519,
+          "flight",
+          false
+        ],
+        [
+          520,
+          "flight",
+          true
+        ],
+        [
+          21380,
+          "at-limit",
+          "/cart",
+          1
+        ],
+        [
+          21381,
+          "released",
+          false
+        ],
+        [
+          21381,
+          "released",
+          true
+        ],
+        [
+          27424,
+          "push",
+          "/checkout"
+        ],
+        [
+          27435,
+          "url",
+          "/checkout"
+        ],
+        [
+          27446,
+          "pending",
+          false
+        ],
+        [
+          27690,
+          "overlay",
+          false
+        ]
+      ],
+      "arrived": true,
+      "steps": 1
+    },
+    {
+      "path": "/shop",
+      "action": "delay",
+      "events": [
+        [
+          1185,
+          "earlyAdd",
+          true,
+          false,
+          false
+        ],
+        [
+          1190,
+          "React.onClick",
+          "/shop?category=laundry-care",
+          false,
+          1,
+          true
+        ],
+        [
+          1191,
+          "Next.onNavigate?",
+          false
+        ],
+        [
+          1191,
+          "dispatchNavigateAction",
+          "/shop?category=laundry-care"
+        ],
+        [
+          1221,
+          "click-end",
+          true
+        ],
+        [
+          1240,
+          "flight",
+          false
+        ],
+        [
+          22411,
+          "at-limit",
+          "/",
+          0
+        ],
+        [
+          22412,
+          "released",
+          false
+        ],
+        [
+          28995,
+          "push",
+          "/shop?category=laundry-care"
+        ],
+        [
+          29014,
+          "url",
+          "/shop"
+        ]
+      ],
+      "arrived": true,
+      "steps": 1
+    },
+    {
+      "path": "/shop",
+      "action": "abort",
+      "events": [
+        [
+          1495,
+          "earlyAdd",
+          true,
+          false,
+          false
+        ],
+        [
+          1498,
+          "React.onClick",
+          "/shop?category=laundry-care",
+          false,
+          1,
+          true
+        ],
+        [
+          1498,
+          "Next.onNavigate?",
+          false
+        ],
+        [
+          1498,
+          "dispatchNavigateAction",
+          "/shop?category=laundry-care"
+        ],
+        [
+          1516,
+          "click-end",
+          true
+        ],
+        [
+          1566,
+          "flight",
+          false
+        ],
+        [
+          1644,
+          "document",
+          "/shop"
+        ],
+        [
+          2474,
+          "url",
+          "/shop"
+        ]
+      ],
+      "arrived": true,
+      "steps": 1
+    },
+    {
+      "path": "/checkout",
+      "action": "abort",
+      "events": [
+        [
+          1508,
+          "prefetch",
+          false,
+          false,
+          false
+        ],
+        [
+          1520,
+          "prefetch",
+          false,
+          false,
+          false
+        ],
+        [
+          4944,
+          "prefetch",
+          null,
+          true,
+          false
+        ],
+        [
+          4988,
+          "earlyAdd",
+          true,
+          false,
+          false
+        ],
+        [
+          4992,
+          "React.onClick",
+          "/checkout",
+          false,
+          1,
+          true
+        ],
+        [
+          4992,
+          "Next.onNavigate?",
+          true
+        ],
+        [
+          4992,
+          "deferPanelNavigation",
+          false
+        ],
+        [
+          4992,
+          "onNavigate.prevented",
+          false
+        ],
+        [
+          4992,
+          "dispatchNavigateAction",
+          "/checkout"
+        ],
+        [
+          5028,
+          "pending",
+          true
+        ],
+        [
+          5142,
+          "overlay",
+          true
+        ],
+        [
+          5143,
+          "click-end",
+          true
+        ],
+        [
+          5201,
+          "flight",
+          false
+        ],
+        [
+          5203,
+          "flight",
+          true
+        ],
+        [
+          5309,
+          "document",
+          "/checkout"
+        ],
+        [
+          5417,
+          "url",
+          "/checkout"
+        ]
+      ],
+      "arrived": true,
+      "steps": 1
+    }
+  ],
+  "fields": [
+    "build",
+    "index",
+    "lane",
+    "link",
+    "idleMs",
+    "addedWorkersThisRound",
+    "clickMs",
+    "historyPushMs",
+    "urlPollMs",
+    "pendingAtPoll"
+  ],
+  "regression": {
+    "originalBack": {
+      "passed": 11,
+      "staleDraft": 48,
+      "direct": 1
+    },
+    "changedExpectationBack": {
+      "chromium": 30,
+      "webkit": 30
+    },
+    "early": 24,
+    "hydration": [
+      "en 390px Shop hydration and 390px motion change passed",
+      "sw 1440px Shop hydration and 820px motion change passed"
+    ],
+    "scroll": [
+      "chromium en passed",
+      "chromium sw passed",
+      "webkit en passed",
+      "webkit sw passed"
+    ],
+    "drawers": 12
+  },
+  "serverAllSessions": {
+    "app": {
+      "keepAlive": [
+        "5000"
+      ],
+      "flightStarts": 533,
+      "flightFinishes": 533,
+      "flightStatusCodes": [
+        "200"
+      ],
+      "lastLoggedFinishToClose5to7Seconds": 490
+    },
+    "before": {
+      "keepAlive": [
+        "5000"
+      ],
+      "flightStarts": 238,
+      "flightFinishes": 238,
+      "flightStatusCodes": [
+        "200"
+      ],
+      "lastLoggedFinishToClose5to7Seconds": 172
+    },
+    "release": {
+      "keepAlive": [
+        "5000"
+      ],
+      "flightStarts": 279,
+      "flightFinishes": 279,
+      "flightStatusCodes": [
+        "200"
+      ],
+      "lastLoggedFinishToClose5to7Seconds": 163
+    },
+    "keep": {
+      "keepAlive": [
+        "65000"
+      ],
+      "flightStarts": 48,
+      "flightFinishes": 48,
+      "flightStatusCodes": [
+        "200"
+      ],
+      "lastLoggedFinishToClose5to7Seconds": 1
+    }
+  },
+  "pendingAtURLPoll": [
+    [
+      "old",
+      4,
+      0,
+      [
+        [
+          "/product/ozone-liquid-laundry-detergent-ocean-breeze-5lt?",
+          "1"
+        ],
+        [
+          "/product/ozone-liquid-laundry-detergent-white-breeze-5lt?",
+          "1"
+        ],
+        [
+          "/product/ozone-liquid-laundry-detergent-white-breeze-1500ml?",
+          "1"
+        ]
+      ]
+    ],
+    [
+      "old",
+      17,
+      1,
+      [
+        [
+          "/product/ozone-liquid-laundry-detergent-ocean-breeze-5lt?",
+          "1"
+        ],
+        [
+          "/product/ozone-liquid-laundry-detergent-white-breeze-5lt?",
+          "1"
+        ],
+        [
+          "/product/ozone-liquid-laundry-detergent-white-breeze-1500ml?",
+          "1"
+        ]
+      ]
+    ],
+    [
+      "old",
+      24,
+      0,
+      [
+        [
+          "/shop?",
+          "1"
+        ]
+      ]
+    ],
+    [
+      "old",
+      27,
+      1,
+      [
+        [
+          "/shop?brand=quack&",
+          "1"
+        ]
+      ]
+    ],
+    [
+      "old",
+      32,
+      0,
+      [
+        [
+          "/shop?brand=quack&",
+          "1"
+        ]
+      ]
+    ]
+  ],
+  "trials": [
+    ["old",0,0,"tile",3000,0,176,495,690,0],
+    ["old",0,1,"checkout",3000,0,146,346,415,0],
+    ["old",1,0,"checkout",4500,0,116,284,377,0],
+    ["old",1,1,"tile",4500,0,231,462,496,0],
+    ["old",2,0,"tile",6000,0,189,546,706,0],
+    ["old",2,1,"checkout",6000,0,140,309,400,0],
+    ["old",3,0,"checkout",3000,0,130,300,393,0],
+    ["old",3,1,"tile",3000,0,224,552,751,0],
+    ["old",4,0,"tile",4500,0,165,453,679,3],
+    ["old",4,1,"checkout",4500,0,119,287,382,0],
+    ["old",5,0,"checkout",6000,0,115,287,390,0],
+    ["old",5,1,"tile",6000,0,172,433,694,0],
+    ["old",6,0,"tile",4500,10,231,740,755,0],
+    ["old",6,1,"checkout",4500,10,146,363,420,0],
+    ["old",7,1,"tile",6000,10,236,690,759,0],
+    ["old",7,0,"checkout",6000,10,167,475,702,0],
+    ["old",8,1,"checkout",3000,10,136,378,405,0],
+    ["old",8,0,"tile",3000,10,317,862,1110,0],
+    ["old",9,1,"tile",4500,10,231,720,758,0],
+    ["old",9,0,"checkout",4500,10,136,407,660,0],
+    ["old",10,1,"checkout",6000,10,147,388,685,0],
+    ["old",10,0,"tile",6000,10,331,924,1151,0],
+    ["old",11,1,"tile",3000,10,222,327,492,0],
+    ["old",11,0,"checkout",3000,10,135,342,401,0],
+    ["old",12,1,"checkout",6000,0,137,342,403,0],
+    ["old",12,0,"tile",6000,0,178,565,703,0],
+    ["old",13,0,"checkout",3000,0,127,330,393,0],
+    ["old",13,1,"tile",3000,0,191,570,713,0],
+    ["old",14,1,"checkout",4500,0,143,310,404,0],
+    ["old",14,0,"tile",4500,0,169,551,684,0],
+    ["old",15,1,"tile",6000,0,166,558,686,0],
+    ["old",15,0,"checkout",6000,0,142,341,408,0],
+    ["old",16,1,"checkout",3000,0,149,359,412,0],
+    ["old",16,0,"tile",3000,0,193,549,716,0],
+    ["old",17,1,"tile",4500,0,163,481,690,3],
+    ["old",17,0,"checkout",4500,0,145,349,421,0],
+    ["old",18,1,"checkout",3000,10,144,387,410,0],
+    ["old",18,0,"tile",3000,10,457,1145,1297,0],
+    ["old",19,1,"tile",4500,10,262,689,794,0],
+    ["old",19,0,"checkout",4500,10,147,554,731,0],
+    ["old",20,1,"checkout",6000,10,193,433,468,0],
+    ["old",20,0,"tile",6000,10,743,1800,1886,0],
+    ["old",21,1,"tile",3000,10,624,1050,1108,0],
+    ["old",21,0,"checkout",3000,10,171,488,741,0],
+    ["old",22,1,"checkout",4500,10,151,392,434,0],
+    ["old",22,0,"tile",4500,10,695,1797,1829,0],
+    ["old",23,1,"tile",6000,10,349,848,876,0],
+    ["old",23,0,"checkout",6000,10,176,573,751,0],
+    ["old",24,1,"checkout",4500,0,156,404,429,0],
+    ["old",24,0,"tile",4500,0,230,643,759,1],
+    ["old",25,1,"tile",6000,0,198,582,716,0],
+    ["old",25,0,"checkout",6000,0,171,350,437,0],
+    ["old",26,1,"checkout",3000,0,138,313,405,0],
+    ["old",26,0,"tile",3000,0,267,751,792,0],
+    ["old",27,1,"tile",4500,0,191,694,724,1],
+    ["old",27,0,"checkout",4500,0,215,558,923,0],
+    ["old",28,1,"checkout",6000,0,172,372,441,0],
+    ["old",28,0,"tile",6000,0,671,1788,1889,0],
+    ["old",29,1,"tile",3000,0,357,933,979,0],
+    ["old",29,0,"checkout",3000,0,204,580,791,0],
+    ["old",30,1,"checkout",6000,10,136,412,451,0],
+    ["old",31,1,"tile",3000,10,733,1529,1589,0],
+    ["old",30,0,"tile",6000,10,2361,7358,7496,0],
+    ["old",31,0,"checkout",3000,10,272,951,1103,0],
+    ["old",32,1,"checkout",4500,10,357,610,736,0],
+    ["old",33,1,"tile",6000,10,546,1310,1348,0],
+    ["old",32,0,"tile",4500,10,1348,1827,2199,1],
+    ["old",34,1,"checkout",3000,10,167,368,442,0],
+    ["old",33,0,"checkout",6000,10,233,797,833,0],
+    ["old",35,1,"tile",4500,10,563,1180,1377,0],
+    ["old",34,0,"tile",3000,10,830,2249,2303,0],
+    ["old",35,0,"checkout",4500,10,204,605,762,0],
+    ["old",36,1,"checkout",3000,0,127,297,392,0],
+    ["old",36,0,"tile",3000,0,203,591,719,0],
+    ["old",37,0,"checkout",4500,0,138,305,402,0],
+    ["old",37,1,"tile",4500,0,217,568,730,0],
+    ["old",38,0,"tile",6000,0,176,498,688,0],
+    ["old",38,1,"checkout",6000,0,127,297,391,0],
+    ["old",39,0,"checkout",3000,0,131,302,386,0],
+    ["old",39,1,"tile",3000,0,179,538,694,0],
+    ["old",40,0,"tile",4500,0,190,548,708,0],
+    ["old",40,1,"checkout",4500,0,137,284,400,0],
+    ["old",41,0,"checkout",6000,0,162,363,421,0],
+    ["old",41,1,"tile",6000,0,197,610,712,0],
+    ["old",42,1,"checkout",4500,10,164,373,444,0],
+    ["old",42,0,"tile",4500,10,355,936,1148,0],
+    ["old",43,1,"tile",6000,10,278,734,807,0],
+    ["old",43,0,"checkout",6000,10,197,460,498,0],
+    ["old",44,1,"checkout",3000,10,151,506,684,0],
+    ["old",44,0,"tile",3000,10,351,959,1127,0],
+    ["old",45,1,"tile",4500,10,242,705,772,0],
+    ["old",45,0,"checkout",4500,10,143,379,413,0],
+    ["old",46,1,"checkout",6000,10,135,374,415,0],
+    ["old",46,0,"tile",6000,10,343,484,631,0],
+    ["old",47,1,"tile",3000,10,301,757,828,0],
+    ["old",47,0,"checkout",3000,10,165,427,446,0],
+    ["old",48,1,"checkout",6000,0,170,486,708,0],
+    ["old",48,0,"tile",6000,0,335,992,1136,0],
+    ["old",49,1,"tile",3000,0,201,536,726,0],
+    ["old",49,0,"checkout",3000,0,169,413,434,0],
+    ["old",50,1,"checkout",4500,0,142,345,412,0],
+    ["old",50,0,"tile",4500,0,347,763,861,0],
+    ["old",51,1,"tile",6000,0,215,736,750,0],
+    ["old",51,0,"checkout",6000,0,195,368,458,0],
+    ["old",52,1,"checkout",3000,0,130,375,414,0],
+    ["old",52,0,"tile",3000,0,410,601,686,0],
+    ["old",53,1,"tile",4500,0,319,1010,1147,0],
+    ["old",53,0,"checkout",4500,0,304,925,1121,0],
+    ["old",54,1,"checkout",3000,10,166,568,718,0],
+    ["old",54,0,"tile",3000,10,525,2509,2606,0],
+    ["old",55,1,"tile",4500,10,294,1171,1372,0],
+    ["old",55,0,"checkout",4500,10,231,781,816,0],
+    ["old",56,1,"checkout",6000,10,164,681,706,0],
+    ["old",57,1,"tile",3000,10,1428,6601,6668,0],
+    ["old",56,0,"tile",6000,10,6719,13740,13892,0],
+    ["old",58,1,"checkout",4500,10,1391,5302,5446,0],
+    ["old",57,0,"checkout",3000,10,1436,6645,6888,0],
+    ["old",59,1,"tile",6000,10,2163,6365,6483,0],
+    ["old",59,0,"checkout",6000,10,966,1730,1926,0],
+    ["pre",0,0,"tile",3000,0,149,393,408,0],
+    ["pre",0,1,"checkout",3000,0,137,347,406,0],
+    ["pre",1,0,"checkout",4500,0,127,300,388,0],
+    ["pre",1,1,"tile",4500,0,151,433,659,0],
+    ["pre",2,0,"tile",6000,0,181,420,436,0],
+    ["pre",2,1,"checkout",6000,0,159,293,427,0],
+    ["pre",3,0,"checkout",3000,0,142,279,402,0],
+    ["pre",3,1,"tile",3000,0,186,481,698,0],
+    ["pre",4,0,"tile",4500,0,164,393,417,0],
+    ["pre",4,1,"checkout",4500,0,120,287,387,0],
+    ["pre",5,0,"checkout",6000,0,112,254,374,0],
+    ["pre",5,1,"tile",6000,0,149,410,671,0],
+    ["pre",6,0,"tile",4500,10,205,644,754,0],
+    ["pre",6,1,"checkout",4500,10,145,328,413,0],
+    ["pre",7,0,"checkout",6000,10,170,376,445,0],
+    ["pre",7,1,"tile",6000,10,257,706,782,0],
+    ["pre",8,0,"tile",3000,10,222,616,740,0],
+    ["pre",8,1,"checkout",3000,10,165,389,446,0],
+    ["pre",9,1,"tile",4500,10,255,723,769,0],
+    ["pre",9,0,"checkout",4500,10,184,460,715,0],
+    ["pre",10,0,"tile",6000,10,274,821,1054,0],
+    ["pre",10,1,"checkout",6000,10,178,458,711,0],
+    ["pre",11,0,"checkout",3000,10,138,349,408,0],
+    ["pre",11,1,"tile",3000,10,252,665,770,0],
+    ["pre",12,1,"checkout",6000,0,145,286,405,0],
+    ["pre",12,0,"tile",6000,0,201,511,715,0],
+    ["pre",13,1,"tile",3000,0,138,406,644,0],
+    ["pre",13,0,"checkout",3000,0,131,300,394,0],
+    ["pre",14,1,"checkout",4500,0,131,297,399,0],
+    ["pre",14,0,"tile",4500,0,179,441,698,0],
+    ["pre",15,1,"tile",6000,0,132,374,388,0],
+    ["pre",15,0,"checkout",6000,0,147,286,410,0],
+    ["pre",16,1,"checkout",3000,0,129,294,397,0],
+    ["pre",16,0,"tile",3000,0,188,436,444,0],
+    ["pre",17,1,"tile",4500,0,148,454,665,0],
+    ["pre",17,0,"checkout",4500,0,120,259,381,0],
+    ["pre",18,1,"checkout",3000,10,180,483,504,0],
+    ["pre",18,0,"tile",3000,10,389,903,917,0],
+    ["pre",19,1,"tile",4500,10,390,1092,1176,0],
+    ["pre",19,0,"checkout",4500,10,223,606,816,0],
+    ["pre",20,1,"checkout",6000,10,192,510,781,0],
+    ["pre",20,0,"tile",6000,10,1108,2342,2500,0],
+    ["pre",21,1,"tile",3000,10,317,1030,1107,0],
+    ["pre",21,0,"checkout",3000,10,216,644,787,0],
+    ["pre",22,1,"checkout",4500,10,437,835,1043,0],
+    ["pre",22,0,"tile",4500,10,606,1807,1975,0],
+    ["pre",23,1,"tile",6000,10,422,1375,1511,0],
+    ["pre",23,0,"checkout",6000,10,229,686,830,0],
+    ["pre",24,1,"checkout",4500,0,163,340,443,0],
+    ["pre",24,0,"tile",4500,0,233,782,825,0],
+    ["pre",25,1,"tile",6000,0,219,686,752,0],
+    ["pre",25,0,"checkout",6000,0,193,378,494,0],
+    ["pre",26,1,"checkout",3000,0,158,369,420,0],
+    ["pre",26,0,"tile",3000,0,233,568,744,0],
+    ["pre",27,1,"tile",4500,0,437,1631,1857,0],
+    ["pre",27,0,"checkout",4500,0,350,740,990,0],
+    ["pre",28,1,"checkout",6000,0,316,1061,1199,0],
+    ["pre",28,0,"tile",6000,0,466,1926,2124,0],
+    ["pre",29,0,"checkout",3000,0,271,692,852,0],
+    ["pre",29,1,"tile",3000,0,335,1693,1954,0],
+    ["pre",30,1,"checkout",6000,10,2589,5651,5695,0],
+    ["pre",30,0,"tile",6000,10,1522,6330,6542,0],
+    ["pre",31,0,"checkout",3000,10,412,1035,1174,0],
+    ["pre",31,1,"tile",3000,10,703,3109,3203,0],
+    ["pre",32,1,"checkout",4500,10,609,1276,1383,0],
+    ["pre",32,0,"tile",4500,10,777,4336,4577,0],
+    ["pre",33,0,"checkout",6000,10,251,705,870,0],
+    ["pre",33,1,"tile",6000,10,490,1939,2146,0],
+    ["pre",34,1,"checkout",3000,10,415,853,1004,0],
+    ["pre",34,0,"tile",3000,10,439,1459,1509,0],
+    ["pre",35,1,"tile",4500,10,490,1287,1364,0],
+    ["pre",35,0,"checkout",4500,10,178,476,748,0],
+    ["pre",36,1,"checkout",3000,0,131,298,401,0],
+    ["pre",36,0,"tile",3000,0,208,495,723,0],
+    ["pre",37,0,"checkout",4500,0,146,315,413,0],
+    ["pre",37,1,"tile",4500,0,215,637,742,0],
+    ["pre",38,1,"checkout",6000,0,147,356,414,0],
+    ["pre",38,0,"tile",6000,0,251,630,766,0],
+    ["pre",39,1,"tile",3000,0,182,521,699,0],
+    ["pre",39,0,"checkout",3000,0,165,337,440,0],
+    ["pre",40,1,"checkout",4500,0,129,312,401,0],
+    ["pre",40,0,"tile",4500,0,201,516,729,0],
+    ["pre",41,0,"checkout",6000,0,135,314,401,0],
+    ["pre",41,1,"tile",6000,0,217,540,735,0],
+    ["pre",42,1,"checkout",4500,10,195,616,758,0],
+    ["pre",42,0,"tile",4500,10,311,1288,1377,0],
+    ["pre",43,1,"tile",6000,10,318,894,1108,0],
+    ["pre",43,0,"checkout",6000,10,152,393,423,0],
+    ["pre",44,1,"checkout",3000,10,192,482,509,0],
+    ["pre",44,0,"tile",3000,10,413,1042,1225,0],
+    ["pre",45,1,"tile",4500,10,285,825,1065,0],
+    ["pre",45,0,"checkout",4500,10,187,440,472,0],
+    ["pre",46,1,"checkout",6000,10,164,445,458,0],
+    ["pre",46,0,"tile",6000,10,385,1154,1199,0],
+    ["pre",47,1,"tile",3000,10,311,860,1102,0],
+    ["pre",47,0,"checkout",3000,10,162,496,746,0],
+    ["pre",48,1,"checkout",6000,0,153,590,693,0],
+    ["pre",48,0,"tile",6000,0,270,851,1061,0],
+    ["pre",49,1,"tile",3000,0,192,613,703,0],
+    ["pre",49,0,"checkout",3000,0,207,443,488,0],
+    ["pre",50,1,"checkout",4500,0,158,450,701,0],
+    ["pre",50,0,"tile",4500,0,214,625,731,0],
+    ["pre",51,1,"tile",6000,0,222,524,747,0],
+    ["pre",51,0,"checkout",6000,0,157,339,432,0],
+    ["pre",52,1,"checkout",3000,0,208,579,749,0],
+    ["pre",52,0,"tile",3000,0,433,1060,1227,0],
+    ["pre",53,0,"checkout",4500,0,225,752,792,0],
+    ["pre",53,1,"tile",4500,0,373,1261,1454,0],
+    ["pre",54,1,"checkout",3000,10,275,1005,1196,0],
+    ["pre",54,0,"tile",3000,10,500,1646,1857,0],
+    ["pre",55,1,"tile",4500,10,366,1242,1453,0],
+    ["pre",55,0,"checkout",4500,10,259,738,921,0],
+    ["pre",56,1,"checkout",6000,10,185,1379,1625,0],
+    ["pre",56,0,"tile",6000,10,1723,9633,9669,0],
+    ["pre",58,1,"checkout",4500,10,1478,7378,7446,0],
+    ["pre",58,0,"tile",4500,10,8421,13516,13779,0],
+    ["pre",59,0,"checkout",6000,10,239,927,1101,0],
+    ["main",0,0,"tile",3000,0,137,348,395,0],
+    ["main",0,1,"checkout",3000,0,151,300,423,0],
+    ["main",1,0,"checkout",4500,0,127,256,393,0],
+    ["main",1,1,"tile",4500,0,149,315,407,0],
+    ["main",2,0,"tile",6000,0,189,337,451,0],
+    ["main",2,1,"checkout",6000,0,132,267,404,0],
+    ["main",3,0,"checkout",3000,0,133,239,394,0],
+    ["main",3,1,"tile",3000,0,189,360,447,0],
+    ["main",4,0,"tile",4500,0,117,287,373,0],
+    ["main",4,1,"checkout",4500,0,130,241,393,0],
+    ["main",5,0,"checkout",6000,0,124,237,386,0],
+    ["main",5,1,"tile",6000,0,115,280,371,0],
+    ["main",6,1,"checkout",4500,10,132,297,402,0],
+    ["main",6,0,"tile",4500,10,244,550,759,0],
+    ["main",7,1,"tile",6000,10,205,433,465,0],
+    ["main",7,0,"checkout",6000,10,140,346,420,0],
+    ["main",8,1,"checkout",3000,10,136,331,420,0],
+    ["main",8,0,"tile",3000,10,219,522,733,0],
+    ["main",9,1,"tile",4500,10,264,554,794,0],
+    ["main",9,0,"checkout",4500,10,135,343,405,0],
+    ["main",10,1,"checkout",6000,10,136,298,420,0],
+    ["main",10,0,"tile",6000,10,247,584,779,0],
+    ["main",11,1,"tile",3000,10,224,499,761,0],
+    ["main",11,0,"checkout",3000,10,139,296,408,0],
+    ["main",12,1,"checkout",6000,0,131,285,393,0],
+    ["main",12,0,"tile",6000,0,184,417,447,0],
+    ["main",13,0,"checkout",3000,0,120,227,393,0],
+    ["main",13,1,"tile",3000,0,125,317,380,0],
+    ["main",14,1,"checkout",4500,0,129,254,403,0],
+    ["main",14,0,"tile",4500,0,165,325,429,0],
+    ["main",15,0,"checkout",6000,0,128,241,390,0],
+    ["main",15,1,"tile",6000,0,119,313,387,0],
+    ["main",16,1,"checkout",3000,0,115,273,377,0],
+    ["main",16,0,"tile",3000,0,166,330,421,0],
+    ["main",17,1,"tile",4500,0,122,290,380,0],
+    ["main",17,0,"checkout",4500,0,100,256,376,0],
+    ["main",18,1,"checkout",3000,10,136,317,424,0],
+    ["main",18,0,"tile",3000,10,315,815,845,0],
+    ["main",19,1,"tile",4500,10,269,567,781,0],
+    ["main",19,0,"checkout",4500,10,200,585,792,0],
+    ["main",20,1,"checkout",6000,10,137,299,417,0],
+    ["main",21,1,"tile",3000,10,350,867,897,0],
+    ["main",20,0,"tile",6000,10,896,2057,2245,0],
+    ["main",21,0,"checkout",3000,10,176,542,734,0],
+    ["main",22,1,"checkout",4500,10,228,434,517,0],
+    ["main",22,0,"tile",4500,10,502,1351,1580,0],
+    ["main",23,1,"tile",6000,10,272,617,793,0],
+    ["main",23,0,"checkout",6000,10,198,538,558,0],
+    ["main",24,0,"tile",4500,0,167,452,696,0],
+    ["main",24,1,"checkout",4500,0,163,343,437,0],
+    ["main",25,0,"checkout",6000,0,124,267,393,0],
+    ["main",25,1,"tile",6000,0,250,460,530,0],
+    ["main",26,0,"tile",3000,0,238,650,762,0],
+    ["main",26,1,"checkout",3000,0,167,335,443,0],
+    ["main",27,0,"checkout",4500,0,128,315,395,0],
+    ["main",27,1,"tile",4500,0,322,754,841,0],
+    ["main",28,1,"checkout",6000,0,215,585,846,0],
+    ["main",28,0,"tile",6000,0,426,1575,1804,0],
+    ["main",29,1,"tile",3000,0,323,819,852,0],
+    ["main",29,0,"checkout",3000,0,272,982,1159,0],
+    ["main",30,1,"checkout",6000,10,146,412,481,0],
+    ["main",31,1,"tile",3000,10,378,1281,1466,0],
+    ["main",30,0,"tile",6000,10,2631,5059,5235,0],
+    ["main",32,1,"checkout",4500,10,267,547,563,0],
+    ["main",31,0,"checkout",3000,10,448,1488,1718,0],
+    ["main",33,1,"tile",6000,10,361,900,1169,0],
+    ["main",34,1,"checkout",3000,10,183,473,486,0],
+    ["main",32,0,"tile",4500,10,1302,2657,3240,0],
+    ["main",35,1,"tile",4500,10,333,815,887,0],
+    ["main",33,0,"checkout",6000,10,307,960,1185,0],
+    ["main",34,0,"tile",3000,10,398,1139,1229,0],
+    ["main",35,0,"checkout",4500,10,208,786,823,0],
+    ["main",36,1,"checkout",3000,0,151,283,418,0],
+    ["main",36,0,"tile",3000,0,186,354,446,0],
+    ["main",37,0,"checkout",4500,0,134,299,402,0],
+    ["main",37,1,"tile",4500,0,209,405,471,0],
+    ["main",38,0,"tile",6000,0,172,374,431,0],
+    ["main",38,1,"checkout",6000,0,136,299,411,0],
+    ["main",39,0,"checkout",3000,0,130,250,400,0],
+    ["main",39,1,"tile",3000,0,207,376,465,0],
+    ["main",40,0,"tile",4500,0,197,419,463,0],
+    ["main",40,1,"checkout",4500,0,145,305,424,0],
+    ["main",41,0,"checkout",6000,0,131,299,404,0],
+    ["main",41,1,"tile",6000,0,286,580,807,0],
+    ["main",42,1,"checkout",4500,10,139,333,421,0],
+    ["main",42,0,"tile",4500,10,294,858,1072,0],
+    ["main",43,1,"tile",6000,10,294,611,817,0],
+    ["main",43,0,"checkout",6000,10,165,418,447,0],
+    ["main",44,1,"checkout",3000,10,150,341,445,0],
+    ["main",44,0,"tile",3000,10,304,767,843,0],
+    ["main",45,1,"tile",4500,10,246,548,774,0],
+    ["main",45,0,"checkout",4500,10,153,431,695,0],
+    ["main",46,1,"checkout",6000,10,134,285,420,0],
+    ["main",46,0,"tile",6000,10,250,691,781,0],
+    ["main",47,1,"tile",3000,10,265,597,788,0],
+    ["main",47,0,"checkout",3000,10,161,467,701,0],
+    ["main",48,1,"checkout",6000,0,134,404,657,0],
+    ["main",48,0,"tile",6000,0,282,769,807,0],
+    ["main",49,1,"tile",3000,0,188,432,462,0],
+    ["main",49,0,"checkout",3000,0,164,387,436,0],
+    ["main",50,1,"checkout",4500,0,132,285,404,0],
+    ["main",50,0,"tile",4500,0,300,543,568,0],
+    ["main",51,1,"tile",6000,0,182,488,717,0],
+    ["main",51,0,"checkout",6000,0,153,419,428,0],
+    ["main",52,1,"checkout",3000,0,135,297,416,0],
+    ["main",52,0,"tile",3000,0,221,644,766,0],
+    ["main",53,0,"checkout",4500,0,233,1180,1303,0],
+    ["main",53,1,"tile",4500,0,279,704,809,0],
+    ["main",54,1,"checkout",3000,10,165,481,699,0],
+    ["main",54,0,"tile",3000,10,483,970,1037,0],
+    ["main",55,1,"tile",4500,10,323,736,844,0],
+    ["main",55,0,"checkout",4500,10,186,737,747,0],
+    ["main",56,1,"checkout",6000,10,158,419,448,0],
+    ["main",57,1,"tile",3000,10,573,6304,6552,0],
+    ["main",56,0,"tile",6000,10,2529,9161,9402,0],
+    ["main",58,1,"checkout",4500,10,446,4645,4928,0],
+    ["main",57,0,"checkout",3000,10,1865,8410,8781,0],
+    ["main",59,1,"tile",6000,10,545,6430,6615,0],
+    ["main",58,0,"tile",4500,10,2553,9133,9216,0],
+    ["main",59,0,"checkout",6000,10,286,987,1150,0]
+  ]
+}
