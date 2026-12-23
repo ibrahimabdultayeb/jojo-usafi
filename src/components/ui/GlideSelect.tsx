@@ -3,6 +3,7 @@
 // Adapted from React Bits Glide Select by David Haz. See THIRD_PARTY_NOTICES.md.
 // Keeps the corner pop and gliding highlight; adds form validation, scrollable
 // options and a viewport-positioned portal so menus cannot be clipped by cards.
+import { lockPageScroll } from "@/lib/a11y/scroll-lock";
 import { afterFontsReady } from "@/components/ui/afterFontsReady";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
@@ -18,6 +19,7 @@ interface Props {
   size?: "sm" | "md" | "lg" | "checkout" | "shop";
   radius?: number;
   menuWidth?: number;
+  menuBounds?: () => { bars: NodeListOf<HTMLElement>; top: number; bottom: number };
   placement?: "top" | "bottom";
   align?: "left" | "right";
   rememberPosition?: boolean;
@@ -51,7 +53,7 @@ const popOut = Math.round(pop * 2 / 3);
 export default function GlideSelect({
   animateOptions, options, value, onChange, ariaLabel, id, name, required, disabled, busy,
   placeholder = "Select…", className = "", "aria-describedby": describedBy, "aria-invalid": fieldInvalid,
-  size = "md", radius = 12, menuWidth = 176, placement = "bottom", align = "left",
+  size = "md", radius = 12, menuWidth = 176, menuBounds, placement = "bottom", align = "left",
   rememberPosition = true, showTags = true,
 }: Props) {
   const { chip, row, font } = sizes[size];
@@ -105,6 +107,13 @@ export default function GlideSelect({
     if (option.value !== value) { restoreAfterBusy.current = true; setSwapped(true); onChange(option.value); }
   }
 
+  // Shop paging opens directly over the page. Keep the list scrollable
+  // and the grid still for the entire pop, including the closing frames.
+  const present = phase !== "closed";
+  useLayoutEffect(() => {
+    if (size === "shop" && present && menu.current) return lockPageScroll(menu.current);
+  }, [present, size]);
+
   useLayoutEffect(() => {
     if (phase === "closed") return;
     const button = trigger.current;
@@ -126,6 +135,11 @@ export default function GlideSelect({
         if (bar?.height) bottom = Math.min(bottom, bar.top);
         if (header?.height) ceiling = Math.max(top, header.bottom);
       }
+      if (menuBounds) {
+        const bounds = menuBounds();
+        ceiling = Math.max(ceiling, bounds.top);
+        bottom = Math.min(bottom, bounds.bottom);
+      }
       const below = bottom - rect.bottom - 14;
       const above = rect.top - ceiling - 14;
       const width = Math.min(Math.max(rect.width, menuWidth), available - 24);
@@ -133,12 +147,16 @@ export default function GlideSelect({
       // Measure the actual list. Long translated options can wrap onto two lines.
       const desired = Math.min(320, viewport.scrollHeight + 8);
       const onTop = placement === "top" ? above >= desired || above > below : below < desired && above > below;
-      const height = Math.min(desired, Math.max(0, onTop ? above : below));
+      // A short landscape viewport may have less than one row on either
+      // side. Allow the menu to cover the chip before losing the last row.
+      const minimum = menuBounds ? Math.min(row + 8, bottom - ceiling - 16) : 0;
+      const height = Math.min(desired, Math.max(0, minimum, onTop ? above : below));
       const x = align === "right" ? rect.right - width : rect.left;
       popup.dataset.side = onTop ? "top" : "bottom";
       popup.style.transformOrigin = (onTop ? "bottom " : "top ") + align;
       popup.style.left = Math.max(left + 12, Math.min(x, left + available - width - 12)) + "px";
-      popup.style.top = (onTop ? rect.top - height - 6 : rect.bottom + 6) + "px";
+      const y = onTop ? rect.top - height - 6 : rect.bottom + 6;
+      popup.style.top = (menuBounds ? Math.max(ceiling + 8, Math.min(y, bottom - height - 8)) : y) + "px";
       popup.style.maxHeight = height + "px";
     };
     const styles = getComputedStyle(button);
@@ -154,6 +172,7 @@ export default function GlideSelect({
     window.visualViewport?.addEventListener("scroll", place);
     const observer = new ResizeObserver(place);
     observer.observe(button);
+    menuBounds?.().bars.forEach(bar => observer.observe(bar));
     observer.observe(viewport);
     const stop = afterFontsReady(place);
     return () => {
@@ -164,7 +183,7 @@ export default function GlideSelect({
       stop();
       observer.disconnect();
     };
-  }, [phase, optionsKey, size, placement, align, menuWidth]);
+  }, [phase, optionsKey, size, placement, align, menuWidth, menuBounds, row]);
 
   useLayoutEffect(() => {
     if (phase !== "open") return;
