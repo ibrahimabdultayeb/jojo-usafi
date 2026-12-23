@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ComponentType } from "react";
 import { ArrowSwap } from "./ArrowSwap";
 import { NeedMotif, type NeedTheme } from "@/components/home/NeedMotif";
 import { shopCategories } from "@/components/shop/shop-categories";
@@ -71,24 +71,26 @@ export function categoryTileLinks(
   }));
 }
 
-export function CategoryTile({ category, label, href, size = "regular", onNavigate }: {
+export function CategoryTile({ category, label, href, size = "regular", onNavigate, linkComponent: TileLink = Link }: {
   /** Category slug, or "kitchen" for the Kitchen collection. */
   category: string;
   label: string;
   href: string;
   size?: CategoryTileSize;
+  /** Panels can supply LoadingLink. The default has no storefront providers. */
+  linkComponent?: ComponentType<ComponentProps<typeof Link>>;
   /** Called when the link navigates in the page (for example to close the menu). */
   onNavigate?: ComponentProps<typeof Link>["onNavigate"];
 }) {
   const theme = categoryTheme(category);
   return (
-    <Link href={href} onNavigate={onNavigate} className={styles.tile} data-size={size} data-theme={theme}
+    <TileLink href={href} onNavigate={onNavigate} className={styles.tile} data-size={size} data-theme={theme}
       data-category-tile="">
       <span className={styles.art} aria-hidden="true">
         <NeedMotif theme={theme} viewBox={CATEGORY_TILE_CROPS[theme]} className={styles.motif} />
       </span>
       <ArrowSwap size={size === "compact" ? 16 : 20} className={styles.arrow} />
       <span className={styles.label}>{label}</span>
-    </Link>
+    </TileLink>
   );
 }

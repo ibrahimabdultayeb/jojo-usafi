@@ -17,10 +17,10 @@ import { useWhatsAppLink } from "@/lib/ContactContext";
  *   hidden, so the button returns to the bottom corner.
  */
 export function SupportButton() {
-  const { count, hydrated } = useCart();
+  const { count, storageReady } = useCart();
   const { t } = useLocale();
   const href = useWhatsAppLink(t.support.message);
-  const liftedByDock = hydrated && count > 0;
+  const liftedByDock = storageReady && count > 0;
 
   if (!href) return null;
 

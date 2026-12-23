@@ -7,7 +7,7 @@ import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
 import Image from "next/image";
 import { AddToCartControl } from "@/components/product/AddToCartControl";
 import { Price } from "@/components/product/Price";
-import type { Product } from "@/lib/catalogue/types";
+import { displayProduct, type CardPack } from "@/lib/catalogue/shelf";
 import { Icon } from "@/components/ui/Icon";
 import { localePath, type Locale } from "@/lib/i18n";
 import { ShowroomLabel, showroomAsset } from "./Showroom";
@@ -18,7 +18,7 @@ import { SurfexPlayer } from "./SurfexPlayer";
 const demonstration = { src: "/showroom/surfex-demo.mp4", hasAudio: false };
 
 export function SurfexStory({ locale, slug, name, packSize, product }: {
-  locale: Locale; slug: string; name?: string; packSize?: string; product?: Product;
+  locale: Locale; slug: string; name?: string; packSize?: string; product?: CardPack;
 }) {
   const copy = showroomCopy(locale);
   const mobile = useMobileNavigation();
@@ -119,7 +119,7 @@ export function SurfexStory({ locale, slug, name, packSize, product }: {
               </Link>
               <div>
                 <Price amount={product.price} />
-                <AddToCartControl product={product} />
+                <AddToCartControl product={displayProduct(product)} />
               </div>
             </div>
           )}

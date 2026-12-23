@@ -1,3 +1,5 @@
+import * as shelfData from "@/lib/catalogue/shelf";
+import * as curated from "@/components/home/curated-products";
 /**
  * TZS-LABEL guard. Owner, 2026-12-23: "instead of TSh, use TZS" (brain/DESIGN.md).
  *
@@ -187,6 +189,8 @@ const productCard = loadSource("src/components/product/ProductCard.tsx", {
 });
 
 const featuredShelf = loadSource("src/components/home/FeaturedShelf.tsx", {
+  "./curated-products": curated,
+  "@/lib/catalogue/shelf": shelfData,
   "@/components/product/FamilyCard": { FamilyCard: nothing },
   "@/lib/catalogue/families": { groupFamilies },
   react: React,

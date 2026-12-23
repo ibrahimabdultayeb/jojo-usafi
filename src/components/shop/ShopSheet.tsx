@@ -1,19 +1,19 @@
 "use client";
 
 import { deferPanelNavigation, usePanelHistory } from "@/lib/a11y/panel-history";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
-import { kitchenProducts } from "@/lib/catalogue/collections";
-import { searchProducts } from "@/lib/catalogue/format";
+import type { ShopCounts } from "@/lib/catalogue/shelf-request";
 import { fill } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 
 type Option = { value: string; label: string };
 
-export function ShopSheet({ active, selected, sort, options, categories, apply, pending }: {
+export function ShopSheet({ counts, active, selected, sort, options, categories, apply, pending }: {
+  counts: ShopCounts;
   active: string;
   selected: string[];
   sort: string;
@@ -30,14 +30,8 @@ export function ShopSheet({ active, selected, sort, options, categories, apply, 
   const [order, setOrder] = useState(sort);
   const [category, setCategory] = useState(active);
   const [brands, setBrands] = useState(selected);
-  const query = params.get("q")?.trim() ?? "";
-  const matches = useMemo(() => open
-    ? searchProducts([...catalogue.products], query, catalogue.brandsById, catalogue.categories)
-    : [], [open, catalogue, query]);
-  const filtered = category === "need:kitchen" ? kitchenProducts(matches, catalogue.brands)
-    : category === "all" ? matches : matches.filter(p =>
-      p.categoryId === catalogue.categories.find(c => "category:" + c.slug === category)?.id);
-  const count = filtered.filter(p => !brands.length || brands.includes(catalogue.brandsById.get(p.brandId)?.slug ?? "")).length;
+  const count = Object.entries(counts[category] ?? {}).reduce((sum, [brand, n]) =>
+    !brands.length || brands.includes(brand) ? sum + n : sum, 0);
   const badge = selected.length + Number(active !== "all") + Number(sort !== "featured");
 
   function submit() {
@@ -100,7 +94,7 @@ export function ShopSheet({ active, selected, sort, options, categories, apply, 
       </fieldset>
       <fieldset className="mt-4 flex flex-wrap gap-2">
         <legend className="mb-2 font-bold">{t.shop.brand}</legend>
-        {catalogue.brands.filter(b => catalogue.products.some(p => p.brandId === b.id)).map(b =>
+        {catalogue.brands.map(b =>
           <label key={b.slug} className="shop-choice">
             <input type="checkbox" className="size-4 accent-brand-700" checked={brands.includes(b.slug)}
               onChange={event => setBrands(event.target.checked ? [...brands, b.slug] : brands.filter(slug => slug !== b.slug))} />

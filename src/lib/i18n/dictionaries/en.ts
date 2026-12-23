@@ -2301,6 +2301,8 @@ export const en = {
       previousPage: "Previous page", nextPage: "Next page", top: "Pages, top", bottom: "Pages, bottom",
       results: "Results", more: "More Products", loading: "Loading products…",
     },
+    shelfSlow: "Products are taking longer than usual to load.",
+    shelfFailed: "Couldn’t load products. Check your connection.",
     offline: "No connection.",
     retry: "Try Again",
     filters: "Filter & Sort",

@@ -1,4 +1,6 @@
 import { HomeMotion } from "@/components/home/HomeMotion";
+import { cardPack } from "@/lib/catalogue/shelf";
+import { curatedSizes } from "@/components/home/curated-products";
 import { FeaturedShelf } from "@/components/home/FeaturedShelf";
 import { BrandMarquee, ClosingShowroom, OrderingJourney, ShopByNeed, ShowroomHero } from "@/components/home/Showroom";
 import { SurfexStory } from "@/components/home/SurfexStory";
@@ -37,9 +39,9 @@ export async function HomeView({ locale }: { locale: Locale }) {
         <ShopByNeed locale={locale} categories={categories} order={content.categoryOrder} kitchenAvailable={kitchenAvailable} />
       )}
       {content.sections.featured && (
-        <FeaturedShelf locale={locale} products={products} />
+        <FeaturedShelf locale={locale} products={curatedSizes(products).map(cardPack)} />
       )}
-      {content.sections.featured && surfex && <SurfexStory product={surfex} locale={locale} slug={surfex.slug} name={[brands.find((brand) => brand.id === surfex.brandId)?.name, productName(surfex)].filter(Boolean).join(" ")} packSize={surfex.packSize} />}
+      {content.sections.featured && surfex && <SurfexStory product={cardPack(surfex)} locale={locale} slug={surfex.slug} name={[brands.find((brand) => brand.id === surfex.brandId)?.name, productName(surfex)].filter(Boolean).join(" ")} packSize={surfex.packSize} />}
       {content.sections.howItWorks && <OrderingJourney locale={locale} />}
       {content.sections.deliveryBanner && <ClosingShowroom locale={locale} />}
     </HomeMotion>

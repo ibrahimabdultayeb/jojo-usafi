@@ -2,6 +2,7 @@
 
 import { afterPageUnlock } from "@/lib/a11y/scroll-lock";
 import { useShopPosition } from "./ShopReturn";
+import type { ShopCounts } from "@/lib/catalogue/shelf-request";
 import { ShopSheet } from "./ShopSheet";
 import "./shop.css";
 import { shopCategories } from "./shop-categories";
@@ -19,6 +20,7 @@ import { useLocale } from "@/lib/i18n/client";
 type FilterChange = { href: string; filter?: string; sort?: string };
 
 interface ShopControlsProps {
+  counts: ShopCounts;
   resultsKey: string;
   categories: Category[];
   activeCategory?: string;
@@ -30,7 +32,7 @@ interface ShopControlsProps {
 }
 
 // All-products and sort labels reserve their widest translation; categories use canonical localized names.
-export function ShopControls({ resultsKey, categories, activeCategory, selected, kitchen, kitchenAvailable, activeSort, categoryOrder }: ShopControlsProps) {
+export function ShopControls({ counts, resultsKey, categories, activeCategory, selected, kitchen, kitchenAvailable, activeSort, categoryOrder }: ShopControlsProps) {
   const router = useRouter();
   const [sorting, startSort] = useTransition();
   const [filtering, startFilter] = useTransition();
@@ -186,6 +188,7 @@ export function ShopControls({ resultsKey, categories, activeCategory, selected,
       ));
   return <>
   <div ref={bar} className={`shop-bar mb-8 flex flex-col gap-4 border-y border-slate-100 py-5 ${chips.length ? "max-lg:h-auto! max-lg:flex-wrap! max-lg:gap-y-0!" : ""}`}>
+    <BackToTop />
     {chips.length > 0 && (
       <div data-qa="shop-context" className="-order-2 flex min-w-0 basis-full gap-2 overflow-x-auto p-1 lg:flex-wrap lg:overflow-visible lg:p-0">
         {chips}
@@ -200,7 +203,7 @@ export function ShopControls({ resultsKey, categories, activeCategory, selected,
         }}
       />
     </div>
-    <ShopSheet active={active} selected={selected.map(b => b.slug)} sort={activeSort} options={sortOptions}
+    <ShopSheet counts={counts} active={active} selected={selected.map(b => b.slug)} sort={activeSort} options={sortOptions}
       categories={[{ value: "all", label: t.shop.filterAll }, ...choices.map(c => ({ value: c.filter + ":" + c.key, label: c.label }))]}
       pending={sorting || filtering} apply={next => {
         // Replacing the results can move the viewport even with scroll: false.
@@ -231,4 +234,32 @@ export function ShopControls({ resultsKey, categories, activeCategory, selected,
     </div>)}
   </div>}
   </>;
+}
+
+// Own this button inside the toolbar. A portal from the grid can otherwise
+// insert a child before the separately streamed toolbar has hydrated.
+function BackToTop() {
+  const { t } = useLocale();
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const narrow = matchMedia("(width < 1024px)");
+    const update = () => setShow(narrow.matches && scrollY >= innerHeight * 2);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  if (!show) return null;
+  return <button type="button" aria-label={t.shop.top}
+    className="-order-1 grid size-11 shrink-0 place-items-center rounded-full bg-slate-900 text-white shadow-lg"
+    onClick={() => {
+      document.querySelector<HTMLElement>(".shop-shell h1")?.focus({ preventScroll: true });
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.hasAttribute("data-showroom-reduced");
+      window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
+    }}>
+    <svg aria-hidden width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12l7-7 7 7M12 5v15" /></svg>
+  </button>;
 }

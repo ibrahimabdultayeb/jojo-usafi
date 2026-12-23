@@ -9,21 +9,15 @@ import { Suspense } from "react";
 import { ShopGrid } from "@/components/shop/ShopGrid";
 import { ShopControls } from "@/components/shop/ShopControls";
 import { Icon } from "@/components/ui/Icon";
-import {
-  getCatalogue,
-  searchProducts,
-  sortProducts,
-  type SortKey,
-} from "@/lib/catalogue/queries";
-import { hasKitchenCollection, kitchenProducts } from "@/lib/catalogue/collections";
+import { getCatalogue } from "@/lib/catalogue/queries";
+import { readShopQuery, shopParams } from "@/lib/catalogue/shop-address";
+import { shopCounts, shopPacks } from "@/lib/catalogue/shelf-request";
+import { SKU_BATCH } from "@/lib/catalogue/shelf";
+import { hasKitchenCollection } from "@/lib/catalogue/collections";
 import { fill, getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { showroomCopy } from "@/components/home/showroom-copy";
 
 export type ShopSearchParams = Promise<Record<string, string | string[] | undefined>>;
-
-function first(value: string | string[] | undefined): string | undefined {
-  return Array.isArray(value) ? value[0] : value;
-}
 
 interface ShopViewProps {
   locale: Locale;
@@ -32,27 +26,21 @@ interface ShopViewProps {
 
 export async function ShopView({ locale, searchParams }: ShopViewProps) {
   const t = getDictionary(locale);
-  const params = await searchParams;
-  const content = await getSiteContent(locale);
-  const categorySlug = first(params.category);
-  const brandSlugs = [params.brand ?? []].flat();
-  const kitchen = first(params.need) === "kitchen" && !categorySlug;
-  const query = first(params.q)?.trim() ?? "";
-  const sort = (first(params.sort) ?? "featured") as SortKey;
-
-  const { categories, brands, products: allProducts } = await getCatalogue();
+  const [params, content, catalogue] = await Promise.all([searchParams, getSiteContent(locale), getCatalogue()]);
+  const filters = readShopQuery(shopParams(params));
+  const { category: categorySlug, brand: brandSlugs, search: query, sort } = filters;
+  const kitchen = filters.need === "kitchen";
+  const { categories, brands } = catalogue;
   const category = categorySlug ? categories.find((c) => c.slug === categorySlug) : undefined;
   const selected = brands.filter(b => brandSlugs.includes(b.slug));
   const brand = selected.length === 1 ? selected[0] : undefined;
 
-  let list = allProducts;
-  if (category) list = list.filter((p) => p.categoryId === category.id);
-  if (selected.length) list = list.filter(p => selected.some(b => b.id === p.brandId));
-  if (kitchen) list = kitchenProducts(list, brands);
-  // Stable relevance ranking breaks ties in featured order. Explicit sorts take priority.
-  if (sort === "featured") list = sortProducts(list, sort);
-  list = searchProducts(list, query, new Map(brands.map(b => [b.id, b])), categories);
-  if (sort !== "featured") list = sortProducts(list, sort);
+  const list = shopPacks(catalogue, filters);
+  const continuation = new URLSearchParams({ mode: "shop", offset: String(SKU_BATCH), sort });
+  if (category) continuation.set("category", category.slug);
+  if (kitchen) continuation.set("need", "kitchen");
+  if (query) continuation.set("q", query);
+  for (const item of selected) continuation.append("brand", item.slug);
 
   const heading = (category ? categoryLabel(category, locale) : undefined) ?? brand?.name ?? (kitchen ? showroomCopy(locale).categories[1][0] : t.shop.allProducts);
   const blurb =
@@ -80,8 +68,8 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
       </header>
 
       <Suspense fallback={<div className="mb-8 h-24 border-y border-slate-100" />}>
-        <ShopControls resultsKey={JSON.stringify([categorySlug, kitchen, brandSlugs, query, sort])}
-          categoryOrder={content.categoryOrder} categories={categories} activeCategory={categorySlug} selected={selected} kitchen={kitchen} kitchenAvailable={hasKitchenCollection({ products: allProducts, brands })} activeSort={sort} />
+        <ShopControls counts={shopCounts(catalogue, query)} resultsKey={JSON.stringify([categorySlug, kitchen, brandSlugs, query, sort])}
+          categoryOrder={content.categoryOrder} categories={categories} activeCategory={categorySlug} selected={selected} kitchen={kitchen} kitchenAvailable={hasKitchenCollection(catalogue)} activeSort={sort} />
       </Suspense>
 
       {query && (
@@ -103,7 +91,10 @@ export async function ShopView({ locale, searchParams }: ShopViewProps) {
       </h2>
 
       {list.length > 0 ? (
-        <ShopResults><ShopGrid products={list} locale={locale} /></ShopResults>
+        <ShopResults>
+          <ShopGrid key={continuation.toString()} continuation={continuation.toString()}
+            products={list.slice(0, SKU_BATCH)} total={list.length} locale={locale} />
+        </ShopResults>
       ) : (
         <div className="flex flex-col items-center gap-4 rounded-3xl border border-dashed border-slate-200 px-6 py-16 text-center max-lg:px-4 max-lg:py-7 max-lg:gap-3">
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-slate-600">
