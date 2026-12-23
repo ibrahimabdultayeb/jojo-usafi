@@ -1,234 +1,143 @@
 "use client";
 
-import { afterPageUnlock } from "@/lib/a11y/scroll-lock";
-import { useShopPosition } from "./ShopReturn";
-import { ShopSheet } from "./ShopSheet";
-import "./shop.css";
-import { shopCategories } from "./shop-categories";
+import { useEffect, useLayoutEffect, useOptimistic, useRef, useState, useTransition, type MouseEvent, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useRef, useCallback, useEffect, useOptimistic, useState, useTransition } from "react";
-import GlideSelect from "@/components/ui/GlideSelect";
 import { FilterTabs } from "@/components/ui/FilterTabs";
-import { StableText, WidthReserver } from "@/components/ui/StableText";
-import type { Category } from "@/lib/catalogue/types";
-import Link from "@/components/ui/LoadingLink";
 import { Icon } from "@/components/ui/Icon";
-import { fill, localeVariants } from "@/lib/i18n";
+import { countMatches, type ShopFacets } from "@/lib/catalogue/shop-facets";
+import { shopHref, type ShopQuery } from "@/lib/catalogue/shop-address";
+import { fill } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
+import { ShopSheet, toggleBrand, type Option, type Selection } from "./ShopSheet";
+import { useShopPosition } from "./ShopReturn";
+import { ShopPlaceholder } from "./ShopPlaceholder";
+import { OfflineAction } from "./paging/layout";
+import type { Position } from "./paging/Controls";
+import "./shop.css";
 
-type FilterChange = { href: string; filter?: string; sort?: string };
+type Props = Selection & {
+  categories: Option[];
+  brands: Option[];
+  facets: ShopFacets;
+  search: string;
+  position: Position;
+  children: ReactNode;
+};
 
-interface ShopControlsProps {
-  resultsKey: string;
-  categories: Category[];
-  activeCategory?: string;
-  selected: { slug: string; name: string }[];
-  kitchen: boolean;
-  kitchenAvailable: boolean;
-  activeSort: string;
-  categoryOrder?: readonly string[] | null;
+function categoryChange(active: string): ShopQuery {
+  const [key, slug] = active.split(":");
+  return { category: key === "category" ? slug : undefined, need: key === "need" ? slug : undefined, brand: [] };
 }
 
-// All-products and sort labels reserve their widest translation; categories use canonical localized names.
-export function ShopControls({ resultsKey, categories, activeCategory, selected, kitchen, kitchenAvailable, activeSort, categoryOrder }: ShopControlsProps) {
+export function ShopControls({ active, categories, selected, brands, facets, sort, search, position, children }: Props) {
+  const { t } = useLocale();
   const router = useRouter();
-  const [sorting, startSort] = useTransition();
-  const [filtering, startFilter] = useTransition();
-  // The router can finish before the first paint. Keep visual feedback local
-  // so a fast response never delays results or prevents another selection.
-  const [feedback, setFeedback] = useState<{ value: string; elapsed: boolean } | null>(null);
-  const restoring = !!feedback?.elapsed && !filtering;
-  useEffect(() => {
-    if (!feedback) return;
-    if (restoring) {
-      const timer = window.setTimeout(() => setFeedback(current => current === feedback ? null : current), 140);
-      return () => window.clearTimeout(timer);
-    }
-    if (feedback.elapsed) return; // Still waiting for the request.
-    let timer: number;
-    const frame = requestAnimationFrame(() => {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        document.documentElement.hasAttribute("data-showroom-reduced");
-      // Allow the 120ms entry fade, then a full second at full opacity.
-      timer = window.setTimeout(() => {
-        setFeedback(current => current === feedback ? { ...feedback, elapsed: true } : current);
-      }, reduced ? 1000 : 1120);
-    });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.clearTimeout(timer);
-    };
-  }, [feedback, restoring]);
-
-  const active = kitchen ? "need:kitchen" : activeCategory ? `category:${activeCategory}` : "all";
-  const [optimisticSort, setOptimisticSort] = useOptimistic(activeSort);
-  const pathname = usePathname();
+  const path = usePathname();
   const params = useSearchParams();
-  const { locale, t } = useLocale();
-
-  const bar = useRef<HTMLDivElement>(null);
-  useEffect(() => {
+  const [pending, start] = useTransition();
+  const [loading, setLoading] = useState(false);
+  const [retry, setRetry] = useState<(() => void) | null>(null);
+  const [current, choose] = useOptimistic(active);
+  const shell = useRef<HTMLDivElement>(null);
+  useShopPosition(JSON.stringify([active, selected, sort, search]), position.page, pending);
+  useLayoutEffect(() => {
     const header = document.querySelector<HTMLElement>(".showroom-header");
-    const toolbar = bar.current;
-    if (!header || !toolbar) return;
-    const measure = () => {
-      toolbar.style.setProperty("--shop-top", header.offsetHeight + "px");
-      toolbar.parentElement?.style.setProperty("--shop-feedback-top", header.offsetHeight + toolbar.offsetHeight + "px");
-    };
+    const root = shell.current;
+    if (!header || !root) return;
+    const measure = () => root.style.setProperty("--shop-top", header.offsetHeight + "px");
     const observer = new ResizeObserver(measure);
     measure();
     observer.observe(header);
-    observer.observe(toolbar);
     return () => observer.disconnect();
   }, []);
+  useEffect(() => {
+    const clear = () => setRetry(null);
+    window.addEventListener("popstate", clear);
+    return () => window.removeEventListener("popstate", clear);
+  }, []);
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(pending), pending ? 300 : 0);
+    return () => clearTimeout(timer);
+  }, [pending]);
 
-  const sortOptions = [
+  const options = [
     { value: "featured", label: t.shop.sortFeatured },
     { value: "price-asc", label: t.shop.sortPriceAsc },
     { value: "price-desc", label: t.shop.sortPriceDesc },
     { value: "name", label: t.shop.sortName },
-  ];
+  ] as const;
+  const choices = [{ value: "all", label: t.shop.filterAll }, ...categories];
+  const heading = search ? t.shop.resultsFor + " “" + search + "”"
+    : categories.find(c => c.value === active)?.label ??
+      (selected.length === 1 ? brands.find(b => selected.includes(b.value))?.label : null) ?? t.shop.allProducts;
+  const href = (change: ShopQuery) => shopHref(path, new URLSearchParams(params.toString()), position,
+    params.has("per") ? undefined : position.perPage, change);
 
-  const hrefWith = useCallback(
-    (key: string, value?: string) => {
-      const next = new URLSearchParams(params.toString());
-      next.delete("page");
-      if (key === "category" || key === "need") {
-        next.delete("category");
-        next.delete("need");
-        next.delete("brand");
-        if (!value) next.delete("q");
-      }
-      if (key === "brand" && value) next.delete("brand", value);
-      else if (value) next.set(key, value);
-      else next.delete(key);
-      const qs = next.toString();
-      return qs ? `${pathname}?${qs}` : pathname;
-    },
-    [params, pathname],
-  );
-
-  // Every sort label in every language. The widest of them sizes the control.
-  const sortReserveVariants = [
-    ...localeVariants((d) => d.shop.sortFeatured),
-    ...localeVariants((d) => d.shop.sortPriceAsc),
-    ...localeVariants((d) => d.shop.sortPriceDesc),
-    ...localeVariants((d) => d.shop.sortName),
-  ];
-
-  const [retry, setRetry] = useState<FilterChange | null>(null);
-  useEffect(() => {
-    const clear = () => {
-      setRetry(null);
-      setFeedback(null);
-    };
-    window.addEventListener("popstate", clear);
-    return () => window.removeEventListener("popstate", clear);
-  }, []);
-  function navigate(change: FilterChange) {
-    // Next falls back to a full document navigation when an offline route
-    // request fails. Keep both the current results and the intended URL.
+  function navigate(change: ShopQuery, category = active) {
     if (!navigator.onLine) {
-      setRetry(change);
+      setRetry(() => () => navigate(change, category));
       return;
     }
-    const { href, filter, sort } = change;
-    setFeedback(filter ? { value: filter, elapsed: false } : null);
-    const start = filter ? startFilter : startSort;
     start(() => {
-      // Remove the retry notice with the new results. Removing it earlier
-      // lets scroll anchoring overwrite the saved position of the old list.
       setRetry(null);
-      if (sort) setOptimisticSort(sort);
-      router.push(href, { scroll: false });
+      choose(category);
+      router.push(href(change), { scroll: false });
     });
   }
-
-  function selectFilter(value: string) {
-    const [key, slug] = value.split(":");
-    navigate({ href: hrefWith(key === "need" ? "need" : "category", slug), filter: value });
+  function link(change: ShopQuery, category = active) {
+    return { href: href(change), onClick(event: MouseEvent<HTMLAnchorElement>) {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      navigate(change, category);
+    } };
   }
-
-  const [loading, setLoading] = useState(false);
-  useShopPosition(resultsKey, loading);
-  const pending = filtering || sorting;
-  const shownAt = useRef(0);
-  useEffect(() => {
-    if (!matchMedia("(max-width: 1023.98px)").matches) return;
-    if (loading === pending) return;
-    const delay = pending ? 300 : Math.max(0, 400 - (performance.now() - shownAt.current));
-    const timer = setTimeout(() => {
-      if (pending) shownAt.current = performance.now();
-      setLoading(pending);
-    }, delay);
-    return () => clearTimeout(timer);
-  }, [pending, loading]);
-
-  const choices = shopCategories(categories, locale, kitchenAvailable, categoryOrder);
-  const filters = [
-    {value:"all",label:<StableText pick={d=>d.shop.filterAll}>{t.shop.filterAll}</StableText>},
-    ...choices.map(({ key, label, filter }) => ({
-      value: filter + ":" + key, label,
-    })),
-  ];
-  const chips = selected.map(({ slug, name }) => (
-        <p key={slug} className="lg:flex max-lg:shrink-0 max-lg:max-w-full">
-          <Link href={hrefWith("brand", slug)} scroll={false}
-            onNavigate={event => {
-              event.preventDefault();
-              navigate({ href: hrefWith("brand", slug) });
-            }} aria-label={fill(t.shop.removeBrand, { brand: name })}
-            className="inline-flex min-h-11 max-lg:max-w-full max-lg:[overflow-wrap:anywhere] items-center gap-2 rounded-full bg-brand-50 px-4 text-sm font-bold text-brand-900 ring-1 ring-brand-300 transition-colors hover:bg-brand-100">
-            {fill(t.shop.brandChip, { brand: name })}
-            <Icon name="close" className="h-3.5 w-3.5" />
-          </Link>
-        </p>
-      ));
-  return <>
-  <div ref={bar} className={`shop-bar mb-8 flex flex-col gap-4 border-y border-slate-100 py-5 ${chips.length ? "max-lg:h-auto! max-lg:flex-wrap! max-lg:gap-y-0!" : ""}`}>
-    {chips.length > 0 && (
-      <div data-qa="shop-context" className="-order-2 flex min-w-0 basis-full gap-2 overflow-x-auto p-1 lg:flex-wrap lg:overflow-visible lg:p-0">
-        {chips}
+  const count = position.total;
+  return <div className="shop-shell" ref={shell}>
+    <header className="shop-title">
+      <h1 tabIndex={-1} title={heading} className="font-display">{heading}</h1>
+      <span aria-live="polite">{fill(count === 1 ? t.shop.countOne : t.shop.countMany, { count })}</span>
+      {search && <a {...link({ search: "" })} aria-label={t.header.clearSearch}>
+        <Icon name="close" width={20} height={20} />
+      </a>}
+    </header>
+    <div className="shop-bar">
+      <nav aria-label={t.shop.category}>
+        {choices.map(c => <a key={c.value} {...link(categoryChange(c.value), c.value)}
+          aria-current={current === c.value ? "page" : undefined}>{c.label}</a>)}
+      </nav>
+      <FilterTabs className="shop-filter-tabs" label={t.shop.category} items={choices} value={current}
+        busy={pending && current !== active} onChange={next => navigate(categoryChange(next), next)} />
+      <ShopSheet value={{ active, selected, sort }} options={[...options]} categories={choices}
+        brands={brands} facets={facets} apply={draft => navigate({
+          ...categoryChange(draft.active), sort: draft.sort, brand: draft.selected,
+        }, draft.active)} />
+    </div>
+    {retry && <div role="status" className="shop-offline">
+      {t.shop.offline}
+      <button type="button" className="shop-btn shop-btn-third" onClick={() => {
+        if (navigator.onLine) { setRetry(null); retry(); }
+      }}>{t.shop.retry}</button>
+    </div>}
+    <div className="shop-layout">
+      <aside className="shop-side">
+        <h2>{t.shop.sortLabel}</h2>
+        {options.map(item => <a key={item.value} {...link({ sort: item.value })}
+          aria-current={item.value === sort || undefined}>{item.label}</a>)}
+        <h2>{t.shop.brand}</h2>
+        {brands.map(({ value, label }) => {
+          const n = countMatches(facets, active, [value]);
+          const checked = selected.includes(value);
+          if (!n && !checked) return null;
+          return <a key={value} data-brand={value} {...link({ brand: toggleBrand(selected, value) })}
+            aria-current={checked || undefined} aria-label={fill(checked ? t.shop.removeBrand : t.shop.brandChip, { brand: label })}>
+            {label}<span>{n}</span>
+          </a>;
+        })}
+      </aside>
+      <div className="shop-results" aria-busy={pending}>
+        {pending && loading && <ShopPlaceholder />}
+        <OfflineAction.Provider value={action => setRetry(() => action)}>{children}</OfflineAction.Provider>
       </div>
-    )}
-    <div data-qa-anchor="shop-filters" className="min-w-0 flex-1">
-      <FilterTabs className="shop-filter-tabs" label={t.shop.filterAll} value={feedback?.value ?? active} busy={!!feedback} restoring={restoring}
-        locked={sorting} items={filters}
-        onChange={selectFilter}
-        onReselect={value => {
-          if (value === "all" && params.has("q")) selectFilter(value);
-        }}
-      />
     </div>
-    <ShopSheet active={active} selected={selected.map(b => b.slug)} sort={activeSort} options={sortOptions}
-      categories={[{ value: "all", label: t.shop.filterAll }, ...choices.map(c => ({ value: c.filter + ":" + c.key, label: c.label }))]}
-      pending={sorting || filtering} apply={next => {
-        // Replacing the results can move the viewport even with scroll: false.
-        // Keep the current page intact until the closing sheet has left.
-        afterPageUnlock(() => {
-          if (!bar.current?.isConnected) return;
-          navigate({ href: next.size ? pathname + "?" + next : pathname });
-        });
-      }} />
-    <div data-qa-anchor="shop-sort" className="shop-sort relative grid grid-cols-1 grid-rows-1 items-center">
-      <GlideSelect animateOptions id="sort" ariaLabel={t.shop.sortLabel} value={optimisticSort} onChange={value => navigate({ href: hrefWith("sort", value), sort: value })}
-        options={sortOptions} busy={sorting} disabled={filtering} className="col-start-1 row-start-1 w-full"/>
-      <WidthReserver className="border border-transparent pr-12 pl-4 text-sm font-bold" variants={sortReserveVariants}/>
-    </div>
-  </div>
-  {retry && <div role="status" className="sticky z-20 -mt-2 mb-3 flex items-center justify-between gap-2 rounded-xl bg-slate-100 px-3 text-sm text-slate-900 top-[var(--shop-feedback-top)] lg:static">
-    {t.shop.offline}
-    <button type="button" className="min-h-11 shrink-0 font-bold text-brand-800 underline" onClick={() => navigate(retry)}>
-      {t.shop.retry}
-    </button>
-  </div>}
-  {loading && <div role="status" className="shop-loading grid grid-cols-2 gap-3 lg:hidden">
-    <span className="sr-only">{t.common.loading}</span>
-    {[0, 1, 2, 3].map(index => <div key={index} className="rounded-2xl border border-slate-200 bg-white p-3">
-      <div className="aspect-square rounded-xl bg-slate-100" />
-      <div className="mt-3 h-4 rounded bg-slate-200" />
-      <div className="mt-2 h-4 w-2/3 rounded bg-slate-200" />
-    </div>)}
-  </div>}
-  </>;
+  </div>;
 }

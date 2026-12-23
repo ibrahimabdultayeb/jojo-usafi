@@ -2304,6 +2304,8 @@ export const sw: Dictionary = {
   },
 
   shop: {
+    filter: "Chuja",
+    allBrands: "Onyesha Chapa Zote",
     paging: {
       of: "kati ya", page: "Ukurasa", perPage: "Bidhaa Kwa Ukurasa", perRow: "Bidhaa Kwa Mstari",
       pageSize: "{n} kwa ukurasa", rowSize: "{n} kwa mstari", prev: "Iliyotangulia", next: "Inayofuata",
@@ -2337,7 +2339,7 @@ export const sw: Dictionary = {
     sortName: "Kialfabeti (A–Z)",
     countOne: "Bidhaa {count}",
     countMany: "Bidhaa {count}",
-    resultsFor: "Matokeo ya utafutaji wa",
+    resultsFor: "Matokeo Ya",
     clearResults: "Futa",
     matching: "zinazolingana na",
     emptyTitle: "Hakuna Kitu Hapa Bado",

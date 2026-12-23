@@ -2,6 +2,7 @@ import { createContext, useContext, useSyncExternalStore } from "react";
 import type { CardDensity } from "@/components/product/family-card";
 import type { Rows } from "./preferences";
 
+export const OfflineAction = createContext<((action: () => void) => void) | null>(null);
 export const GridRows = createContext<Rows>({ phone: 2, tablet: 3, laptop: 4 });
 const width = () => window.innerWidth;
 const serverWidth = () => 0;

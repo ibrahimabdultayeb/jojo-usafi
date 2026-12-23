@@ -2295,6 +2295,8 @@ export const en = {
   },
 
   shop: {
+    filter: "Filter",
+    allBrands: "Show All Brands",
     paging: {
       of: "of", page: "Page", perPage: "Products Per Page", perRow: "Products Per Row",
       pageSize: "{n} per page", rowSize: "{n} per row", prev: "Previous", next: "Next",
@@ -2328,7 +2330,7 @@ export const en = {
     sortName: "Alphabetical (A–Z)",
     countOne: "{count} Product",
     countMany: "{count} Products",
-    resultsFor: "Showing results for",
+    resultsFor: "Results For",
     clearResults: "Clear",
     matching: "matching",
     emptyTitle: "Nothing Here Yet",

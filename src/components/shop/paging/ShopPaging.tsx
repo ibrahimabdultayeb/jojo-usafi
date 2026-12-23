@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
+import { useContext, useLayoutEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SectionLoader } from "@/components/ui/Loader";
 import { getDictionary, type Locale } from "@/lib/i18n";
@@ -8,6 +8,9 @@ import { fitPageSize, shopHref, type PerPage, type ShopQuery } from "@/lib/catal
 import { bands, laptopQuery, remember, type Preferences } from "./preferences";
 import { PageSize, Pager, Range, RowPicker, type Position } from "./Controls";
 import { ResultsTransition } from "./ResultsTransition";
+import { afterPageUnlock } from "@/lib/a11y/scroll-lock";
+import { OfflineAction } from "./layout";
+import { useReadingPlace } from "./rotation";
 import { shopViewport } from "./viewport";
 import styles from "./paging.module.css";
 
@@ -27,6 +30,8 @@ export function ShopPaging({ locale, position, preferences, children }: {
   const top = useRef<HTMLDivElement>(null);
   const landing = useRef<"top" | "bottom" | null>(null);
   const { page, pages, from, to, total, perPage } = position;
+  const offline = useContext(OfflineAction);
+  const reading = useReadingPlace(top, from, perPage);
   // Back/forward can restore a server slice from before a density change.
   // Keep its columns compatible until the next request uses the saved choice.
   const rows = useMemo(() => {
@@ -53,18 +58,23 @@ export function ShopPaging({ locale, position, preferences, children }: {
       const stored = remember("wide", media.matches ? "1" : "0");
       const size = fitPageSize(preferences.automatic ? per : perPage, media.matches && rows.laptop === 5);
       if (size !== perPage) {
-        if (stored) router.refresh();
-        else {
-          const query = new URLSearchParams(location.search);
-          query.set("per", String(size));
-          router.replace(path + "?" + query, { scroll: false });
-        }
+        const query = new URLSearchParams(location.search);
+        const index = reading.current?.index ?? Math.max(0, from - 1);
+        const target = Math.floor(index / size) + 1;
+        if (!stored || query.has("per")) query.set("per", String(size));
+        if (target > 1) query.set("page", String(target));
+        else query.delete("page");
+        const url = path + (query.size ? "?" + query : "");
+        if (url === path + location.search) router.refresh();
+        else router.replace(url, { scroll: false });
       }
     }
     sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, [path, preferences.automatic, perPage, rows.laptop, router]);
+    let live = true;
+    const resize = () => afterPageUnlock(() => requestAnimationFrame(() => { if (live) sync(); }));
+    media.addEventListener("change", resize);
+    return () => { live = false; media.removeEventListener("change", resize); };
+  }, [path, preferences.automatic, perPage, rows.laptop, router, from, reading]);
 
   useLayoutEffect(() => {
     if (pending || !landing.current) return;
@@ -85,10 +95,12 @@ export function ShopPaging({ locale, position, preferences, children }: {
   }, [page, pending]);
 
   function go(url: string, bottom: boolean) {
+    if (!navigator.onLine && offline) return offline(() => go(url, bottom));
     landing.current = bottom ? "bottom" : "top";
     start(() => router.push(url, { scroll: false }));
   }
   function resize(n: PerPage) {
+    if (!navigator.onLine && offline) return offline(() => resize(n));
     const saved = remember("per", String(fitPageSize(n, false)));
     const url = shopHref(path, current, position, saved ? defaultPer : undefined, { perPage: n });
     start(() => {
@@ -97,8 +109,9 @@ export function ShopPaging({ locale, position, preferences, children }: {
     });
   }
   function changeRows(next: typeof rows) {
-    remember("rows", bands.map(band => next[band]).join(""));
     const size = fitPageSize(perPage, matchMedia(laptopQuery).matches && next.laptop === 5);
+    if (size !== perPage && !navigator.onLine && offline) return offline(() => changeRows(next));
+    remember("rows", bands.map(band => next[band]).join(""));
     if (size === perPage) return setRows(next);
     // Commit new columns and their server slice together, including on slow connections.
     const url = href({ perPage: size });
@@ -113,7 +126,7 @@ export function ShopPaging({ locale, position, preferences, children }: {
   return <section className={styles.results} aria-label={t.results}
     data-default={preferences.automatic || rows.laptop === 5 ? preferences.defaultPer : undefined}>
     <div className={styles.sizing}><SectionLoader label={t.loading} /></div>
-    <div className={styles.tools} ref={top} tabIndex={-1} role="group" aria-label={summary}>
+    {!!total && <div className={styles.tools} ref={top} tabIndex={-1} role="group" aria-label={summary}>
       <span role="status" aria-atomic="true">
         <span className="sr-only">{pending ? t.loading : summary}</span>
         <span aria-hidden="true"><Range position={position} t={t} pending={pending} /></span>
@@ -121,7 +134,7 @@ export function ShopPaging({ locale, position, preferences, children }: {
       <PageSize position={position} t={t} onChange={resize} />
       <RowPicker rows={rows} t={t} onChange={changeRows} />
       <Pager compact {...pager} />
-    </div>
+    </div>}
     <div aria-busy={pending}>
       <ResultsTransition rows={rows} page={page} perPage={perPage} filterKey={filters.toString()}>
         {children}
