@@ -426,6 +426,11 @@ Next image optimisation serves ~20 KB WebP from the 600 KB originals. Script: tm
   Released before: the final full journey rerun, the native Kiswahili review and a real iPhone test. Known and being fixed: Home can
   jump when a panel closes with a classic scrollbar; search can close itself just above 1024px; heading half hidden after Next on
   phones in WebKit. Roll back to Wave 24 (`dpl_BJ1SWoZcByVzPbkyPRWmtHZmV8pD`) if needed.
+- Wave 26 LIVE (23 Dec): `dpl_9HVQzuRKFgQQpK2prqxq5KqybYMX`, commit `ac233f48` (app code = `4f597f65`). The three known faults above,
+  tablet turns on Shop, and cut-off product types on narrow cards. No migrations. 1,948 tests; final journey run on this exact code:
+  no must-fix items (docs/qa/REDESIGN-JOURNEY/REPORT.md). OPEN: link taps sometimes do nothing in Playwright WebKit, also on the live
+  site (2 of 130 Cart to Checkout on Wave 25); cause unknown, a safety net is being built (docs/qa/REDESIGN-LINK-TAPS/). Real iPhone
+  and native Kiswahili review still outstanding.
 - Admin font: owner says the dashboard feels bulky (Archivo 900 figures + Manrope labels). Four-way comparison on real
   screens at docs/design/admin-fonts/index.html (current, Inter, Geist, Plus Jakarta Sans). 22 Dec: OWNER CHOSE PLUS JAKARTA
   SANS (rule recorded in [[DESIGN]]). Frontend is switching the whole admin (evidence: docs/qa/ADMIN-FONT-JAKARTA/).
