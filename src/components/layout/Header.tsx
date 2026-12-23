@@ -11,7 +11,7 @@ import { useSwipeClose } from "./useSwipeClose";
 import { MobileDock } from "./MobileDock";
 import { AnimatedList } from "@/components/ui/AnimatedList";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, useTransition, type FormEvent } from "react";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useOptimistic, useRef, useState, useTransition, type FormEvent } from "react";
 import Link from "@/components/ui/LoadingLink";
 import { fullProductNameWith, searchProducts } from "@/lib/catalogue/format";
 import { shopCategories } from "@/components/shop/shop-categories";
@@ -66,12 +66,13 @@ function HeaderContent({ categoryOrder, logo = null, pathname, resultsTerm }: He
   const [languageOpen, setLanguageOpen] = useState(false);
   usePanelHistory("language", languageOpen, setLanguageOpen);
   // An empty draft is a live edit. Closing discards it and reveals the route's value.
-  const [draft, setTerm] = useState<string | null>(null);
+  const [draft, setDraft] = useState<string | null>(null);
   const searchOpen = draft !== null;
-  const term = draft ?? resultsTerm;
+  const [displayedTerm, setPendingTerm] = useOptimistic(resultsTerm);
+  const term = draft ?? displayedTerm;
   const setSearchOpen = useCallback((open: boolean) => {
-    setTerm(current => open ? current ?? resultsTerm : null);
-  }, [resultsTerm]);
+    setDraft(current => open ? current ?? displayedTerm : null);
+  }, [displayedTerm]);
   const [searching, startSearch] = useTransition();
   const mobile = useMobileNavigation();
   const checkout = stripLocale(pathname) === "/checkout";
@@ -124,7 +125,7 @@ function HeaderContent({ categoryOrder, logo = null, pathname, resultsTerm }: He
     if (lastPath.current !== pathname) {
       lastPath.current = pathname;
       setMenuOpen(false);
-      setTerm(null);
+      setDraft(null);
       return;
     }
     return restoreLanguagePosition(() => {
@@ -209,11 +210,15 @@ function HeaderContent({ categoryOrder, logo = null, pathname, resultsTerm }: He
   }
 
   function clearSearch() {
-    setTerm("");
-    if (!sheet && stripLocale(pathname) === "/shop" && new URLSearchParams(window.location.search).has("q")) {
+    if (!sheet && resultsTerm) {
       dismiss();
-      startSearch(() => router.push(path("/shop"), { scroll: false }));
+      // Keep the old URL from refilling the input while the results refresh.
+      startSearch(() => {
+        setPendingTerm("");
+        router.push(path("/shop"), { scroll: false });
+      });
     } else {
+      setDraft("");
       input.current?.focus();
     }
   }
@@ -236,7 +241,7 @@ function HeaderContent({ categoryOrder, logo = null, pathname, resultsTerm }: He
         ref={input} value={term} type="search" enterKeyHint="search"
         onFocus={() => setSearchOpen(true)}
         onClick={() => setSearchOpen(true)}
-        onChange={event => setTerm(event.target.value)}
+        onChange={event => setDraft(event.target.value)}
         placeholder={t.header.searchPlaceholder}
         aria-label={t.header.searchLabel}
         aria-keyshortcuts="/"
@@ -310,7 +315,7 @@ function HeaderContent({ categoryOrder, logo = null, pathname, resultsTerm }: He
               <div className="nav-search-surface">
                 {searchFields}
                 <MobileSearch key={query} search={search} query={query} categories={links} close={dismiss}
-                  choose={value => { setTerm(value); input.current?.focus(); }} />
+                  choose={value => { setDraft(value); input.current?.focus(); }} />
               </div>
             ) : <>
               {searchFields}
