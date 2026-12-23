@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright";
 
-const BASE = process.env.SUPPORT_BASE ?? "http://[::1]:3403";
+const BASE = process.env.SUPPORT_BASE ?? "http://[::1]:3407";
 const DB = "http://127.0.0.1:54321";
 const [lang = "en", size = "390x844"] = process.argv.slice(2);
 const [W, H] = size.split("x").map(Number);

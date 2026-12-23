@@ -1,6 +1,6 @@
 // REDESIGN-SUPPORT-PAGES: screenshots and measurements of the real Track Order and Contact pages.
 //
-// LOCAL ONLY: every request that is not the local build (127.0.0.1:3403) or the local Supabase
+// LOCAL ONLY: every request that is not the local build ([::1]:3407) or the local Supabase
 // (127.0.0.1:54321) is aborted, and page-view beacons (/api/events) are dropped. Lookups use the
 // LOCAL DEMO orders (read-only `stable` function). "Offline" fails only the lookup request, so the
 // page's own no-connection answer shows. The report form is never sent (only empty submits).
@@ -14,9 +14,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright";
 
-// [::1]: on 23 Dec another worker's dev server was bound to 127.0.0.1:3403; this build listens on
-// all addresses, so the IPv6 loopback reaches it and never the other server. Override with SUPPORT_BASE.
-const BASE = process.env.SUPPORT_BASE ?? "http://[::1]:3403";
+// Port 3407 (3403 belongs to another worker). [::1]: this build listens on all addresses, and the
+// IPv6 loopback can never reach another worker's 127.0.0.1-only server. Override with SUPPORT_BASE.
+const BASE = process.env.SUPPORT_BASE ?? "http://[::1]:3407";
 const DB = "http://127.0.0.1:54321";
 assert.equal((process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, ""), DB, "Run . ./scripts/dev/Use-LocalSupabase.ps1 first");
 
@@ -83,7 +83,8 @@ async function lookUp(page, [number, phone]) {
   await button.evaluate(el => el.scrollIntoView({ block: "center" }));
   await wait(300);
   await button.click();
-  await page.waitForFunction(() => document.querySelector("[data-qa-anchor=track-result]") || document.querySelector("#track-error"), null, { timeout: 20000 });
+  // A result, a lookup answer (not found / offline), or the page's own field message (bad phone).
+  await page.waitForFunction(() => document.querySelector("[data-qa-anchor=track-result], #track-error, #track-phone-error, #track-order-error"), null, { timeout: 20000 });
   await wait(700);
 }
 
@@ -164,6 +165,13 @@ try {
     for (const state of ["new", "out_for_delivery", "completed", "cancelled", "delivery_failed"]) {
       if (W === 390 || W === 1440) await run(`track-state-${state}`, async page => { await go(page, path(lang, "/track-order")); await lookUp(page, ORDERS[state]); });
     }
+    // Empty send: our messages under each field (page language), focus on the first; no lookup.
+    await run("track-empty", async page => {
+      await go(page, path(lang, "/track-order"));
+      const button = page.locator("form button[type=submit]").first();
+      await button.evaluate(el => el.scrollIntoView({ block: "center" })); await wait(200);
+      await button.click(); await wait(600);
+    });
     await run("track-notfound", async page => { await go(page, path(lang, "/track-order")); await lookUp(page, ["JU-999999", "0700 000 007"]); });
     await run("track-wrongphone", async page => { await go(page, path(lang, "/track-order")); await lookUp(page, [ORDERS.preparing[0], "0700 000 001"]); });
     await run("track-badphone", async page => { await go(page, path(lang, "/track-order")); await lookUp(page, [ORDERS.preparing[0], "12345"]); });
