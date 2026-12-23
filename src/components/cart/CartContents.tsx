@@ -4,7 +4,6 @@ import { useState } from "react";
 import type { Product } from "@/lib/catalogue/types";
 
 import Link from "@/components/ui/LoadingLink";
-import { useMobileNavigation } from "@/components/layout/useMobileNavigation";
 import { NavPrice } from "@/components/layout/NavPrice";
 import { Icon } from "@/components/ui/Icon";
 import { ProductPhoto } from "@/components/product/ProductPhoto";
@@ -16,11 +15,10 @@ import { fill } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 import { cartQuantityLimit } from "@/lib/cart-lines";
 
-export default function CartContents({ closeCart }: { closeCart: () => void }) {
+export default function CartContents({ closeCart, mobile }: { closeCart: () => void; mobile: boolean }) {
   const { items, subtotal, add, setQuantity, remove } = useCartControls();
   const { t, path } = useLocale();
   const { brandsById } = useCatalogue();
-  const mobile = useMobileNavigation();
   const [announcement, setAnnouncement] = useState({ text: "", revision: 0 });
 
   function change(product: Product, next: number, update: () => void) {

@@ -74,7 +74,7 @@ export function CartDrawer() {
           </button>
         </div>
 
-    {Contents ? <Contents closeCart={closeCart} /> : failed ? (
+    {Contents ? <Contents closeCart={closeCart} mobile={mobile} /> : failed ? (
       <div className="p-5" role="alert">
         <p>{t.recovery.body}</p>
         <button className="shop-btn" onClick={load}>{t.recovery.retry}</button>
