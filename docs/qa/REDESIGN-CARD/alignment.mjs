@@ -25,10 +25,12 @@ function measure({ columns, stress }) {
     i.remove();
     return y;
   };
+  root.style.transition = "none";
   root.style.width = innerWidth >= 1024 ? "calc(min(100%,1320px) - 256px)" : "100%";
   root.style.maxWidth = "none";
   for (const [density, count] of Object.entries(columns)) {
     const grid = document.querySelector("[data-grid=" + density + "]");
+    grid.style.transition = "none";
     grid.style.gridTemplateColumns = "repeat(" + count + ",minmax(0,1fr))";
     grid.style.gap = innerWidth < 600 ? "10px" : "16px";
     const nodes = [...grid.children];

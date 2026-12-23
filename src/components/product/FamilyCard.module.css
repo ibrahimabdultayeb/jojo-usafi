@@ -21,7 +21,7 @@
 .photo {
   flex: none;
   display: flex;
-  height: clamp(98px, 63cqw, 184px);
+  height: clamp(98px, 62.5cqw, 184px);
   border-radius: inherit;
   overflow: hidden;
 }
@@ -182,6 +182,8 @@
 .card[data-density=list] .details { --price-size: 15px; font-size: 11px; }
 
 @container (width < 290px) {
+  .card[data-density=list] .picker [role=combobox] { padding-inline: 2px 14px; }
+  .card[data-density=list] .picker [role=combobox] svg { right: 2px; }
   .card[data-density=list] .details[data-pair] .sizes:has(button) { display: none; }
   .card[data-density=list] .details[data-pair] .picker { display: block; }
 }

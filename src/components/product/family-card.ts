@@ -59,13 +59,13 @@ export function cardImageSizes(density: CardDensity, scale: number, priority: bo
   const size = (height: string) => `calc(${height} * ${ratio})`;
   const sizes = density === "list" ? size("133px") : density === "compact" ? [
     // Shop uses five columns on laptops, four on tablets and three on phones.
-    `(min-width: 1024px) ${size("clamp(98px, (min(100vw, 1320px) - 360px) * .126, 184px)")}`,
-    `(min-width: 600px) ${size("clamp(98px, (100vw - 88px) * .1575, 184px)")}`,
+    `(min-width: 1024px) ${size("clamp(98px, (min(100vw, 1320px) - 360px) * .125, 184px)")}`,
+    `(min-width: 600px) ${size("clamp(98px, (100vw - 88px) * .15625, 184px)")}`,
     size("59px"),
   ].join(", ") : [
     `(min-width: 1024px) ${size("clamp(98px, (min(100vw, 1320px) - 328px) * .21, 184px)")}`,
     `(min-width: 600px) ${size("184px")}`,
-    size("clamp(98px, (100vw - 50px) * .315, 184px)"),
+    size("clamp(98px, (100vw - 50px) * .3125, 184px)"),
   ].join(", ");
   return priority ? sizes : `auto, ${sizes}`;
 }
