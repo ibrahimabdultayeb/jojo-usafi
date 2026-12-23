@@ -10,6 +10,7 @@ import { fill, getDictionary, localePath, type Locale } from "@/lib/i18n";
 import Link from "@/components/ui/LoadingLink";
 import { getCheckoutZones } from "@/lib/commerce/checkout";
 import { getContact, whatsappHref } from "@/lib/contact";
+import { formatPhoneE164 } from "@/lib/domain/phone";
 import "./support-pages.css";
 
 /**
@@ -46,7 +47,8 @@ export async function ContactView({ locale }: { locale: Locale }) {
       title: t.contact.callTitle,
       body: t.contact.callBody,
       action: {
-        label: reach.phone,
+        // Readable ("+255 712 884 210"); the link keeps the plain number.
+        label: formatPhoneE164(reach.phone.replace(/\s/g, "")),
         href: `tel:${reach.phone.replace(/\s/g, "")}`,
         external: false,
       },

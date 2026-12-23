@@ -208,6 +208,6 @@ try {
   }
 } finally {
   await browser.close();
-  writeFileSync(join(OUT, `results-${LANGS.join("")}-${SIZES.length}.json`), JSON.stringify(results, null, 1));
+  writeFileSync(join(OUT, `results-${LANGS.join("")}-${SIZES.map(s => s.join("x")).join("_")}${ONLY ? "-" + [...ONLY].join("_") : ""}.json`), JSON.stringify(results, null, 1));
   console.log("results ->", OUT);
 }

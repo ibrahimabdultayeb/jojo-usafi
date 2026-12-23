@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { fill, getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { whatsappHref } from "@/lib/contact-links";
+import { formatPhoneE164 } from "@/lib/domain/phone";
 import { formatAmount } from "@/lib/format";
 import { site } from "@/lib/site";
 import type { Contact } from "@/lib/contact";
@@ -33,7 +34,7 @@ const unset: Contact = {
   placeholder: { whatsapp: true, phone: true, email: true, address: true },
 };
 const set: Contact = {
-  ...unset, whatsappNumber: "255700100200", phone: "+255 700 100 200", email: "test@example.test",
+  ...unset, whatsappNumber: "255700100200", phone: "+255700100200", email: "test@example.test",
   placeholder: { whatsapp: false, phone: false, email: false, address: true },
 };
 
@@ -51,6 +52,7 @@ async function render(contact: Contact, locale: Locale) {
     "@/components/ui/LoadingLink": { default: ({ children, href, className }: { children: React.ReactNode; href: string; className?: string }) => React.createElement("a", { href, className }, children) },
     "@/lib/commerce/checkout": { getCheckoutZones: async () => [{ slug: "sinza", name: "Sinza", feeTzs: 4000, freeDelivery: false }] },
     "@/lib/contact": { getContact: async () => contact, whatsappHref },
+    "@/lib/domain/phone": { formatPhoneE164 },
     "./support-pages.css": {},
   });
   return renderToStaticMarkup(await view.ContactView({ locale }) as React.ReactElement);
@@ -72,6 +74,8 @@ describe.each(["en", "sw"] as const)("Contact (%s), redesign below 1024 px", loc
     const list = phoneList(await render(set, locale));
     expect(list).toContain("https://wa.me/255700100200");
     expect(list).toContain('href="tel:+255700100200"');
+    expect(list).toContain("+255 700 100 200"); // shown readable
+    expect(list).not.toContain(">+255700100200<");
     expect(list).toContain('href="mailto:test@example.test"');
     expect(list).not.toContain(t.contact.pendingTitle);
     // One list style: every way to reach the shop is a row.

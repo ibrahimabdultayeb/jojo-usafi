@@ -134,6 +134,8 @@ export function TrackOrderView() {
   const statusLabel = order ? t.orderStatus[order.state as OrderState] ?? order.state : "";
   const statusBad = order?.state === "cancelled" || order?.state === "delivery_failed";
   const help = helpHref ?? path("/contact");
+  // "Order {order}" / "Agizo {order}": the words around the number, so phones can show the number alone.
+  const [resultBefore = "", resultAfter = ""] = t.track.resultTitle.split("{order}");
 
   const field =
     "sp-input h-14 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 text-base font-semibold placeholder:text-slate-600 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100 user-invalid:border-red-500 user-invalid:bg-red-50";
@@ -258,8 +260,9 @@ export function TrackOrderView() {
             className={`sp-card sp-enter fade-in mt-8 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:p-7 ${formOpen ? "sp-off" : ""}`}
           >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
+              {/* Phones and tablets show just the number, as the mockup; "Order" stays for screen readers. */}
               <h2 id="track-result-title" className="sp-h2 font-display text-xl font-bold text-slate-900">
-                {fill(t.track.resultTitle, { order: order.order_number })}
+                <span className="max-lg:sr-only">{resultBefore}</span>{order.order_number}<span className="max-lg:sr-only">{resultAfter}</span>
               </h2>
               <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-black tracking-wide text-brand-700 uppercase max-lg:hidden">
                 {statusLabel}

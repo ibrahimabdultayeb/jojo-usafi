@@ -1,0 +1,97 @@
+[
+ {
+  "name": "Track: Tab reaches the order number field",
+  "ok": true,
+  "detail": "1 Tab presses from the top"
+ },
+ {
+  "name": "Track: next Tab is the phone field",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Track: Enter submits; focus moves to the result",
+  "ok": true,
+  "detail": "section|Agizo JU-900251LinaandaliwaHali: LinaandaliwaAgizo"
+ },
+ {
+  "name": "Track: Track Another Order is reachable by Tab",
+  "ok": true,
+  "detail": "1 Tab presses"
+ },
+ {
+  "name": "Track: Enter on it brings the form back with the order number field focused, typed details kept",
+  "ok": true,
+  "detail": "input#order-number|orderNumber"
+ },
+ {
+  "name": "Track: What The Stages Mean opens with Enter",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Track: and closes with Space",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Contact: Tab reaches the Report fold",
+  "ok": true,
+  "detail": "2 Tab presses"
+ },
+ {
+  "name": "Contact: Enter opens it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Contact: empty Send moves focus to the first field, marked invalid, its message linked",
+  "ok": true,
+  "detail": "orderNumber → \"Weka namba ya agizo lako.\""
+ },
+ {
+  "name": "Contact: one visible message per field (4)",
+  "ok": true,
+  "detail": "4"
+ },
+ {
+  "name": "Contact: the What Went Wrong? pills work with Tab and arrow keys",
+  "ok": true,
+  "detail": "chosen wrong_item"
+ },
+ {
+  "name": "Contact: choosing clears that field's message",
+  "ok": true,
+  "detail": "3 left"
+ },
+ {
+  "name": "#report link, tap 1: the form opens and is on screen, focus on its fold",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"focus\":true,\"formTop\":331,\"vh\":844,\"hash\":\"#report\"}"
+ },
+ {
+  "name": "#report link, tap 2: the form opens and is on screen, focus on its fold",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"focus\":true,\"formTop\":331,\"vh\":844,\"hash\":\"#report\"}"
+ },
+ {
+  "name": "#report from another page: open and on screen",
+  "ok": true,
+  "detail": "{\"expanded\":\"true\",\"top\":234,\"vh\":844}"
+ },
+ {
+  "name": "#returns via the footer's client-side link: open and on screen",
+  "ok": true,
+  "detail": "{\"clientSide\":true,\"expanded\":\"true\",\"top\":166,\"vh\":844}"
+ },
+ {
+  "name": "Reduced motion: the fold opens with no movement",
+  "ok": true,
+  "detail": "{\"animation\":\"1e-05s\",\"chevron\":\"1e-05s\"}"
+ },
+ {
+  "name": "Normal motion: the fold fades up (260 ms)",
+  "ok": true,
+  "detail": "{\"animation\":\"0.26s\",\"chevron\":\"0.15s\"}"
+ }
+]
