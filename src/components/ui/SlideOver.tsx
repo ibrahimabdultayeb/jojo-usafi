@@ -31,7 +31,7 @@ export function SlideOver({ open, onClose, label, closeLabel, restoreLanguage = 
 
   // React Bits StaggeredMenu reveal. Keep the dialog and its focus targets mounted.
   useLayoutEffect(() => {
-    if (!present || reduced || !panelRef.current || matchMedia("(width < 1024px)").matches) return;
+    if (!present || reduced || !panelRef.current) return;
     const context = gsap.context(() => {
       gsap.from("[data-drawer-item]", {
         y: 26, opacity: 0, duration: 0.54, stagger: index => Math.min(index, 6) * 0.08,

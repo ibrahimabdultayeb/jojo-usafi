@@ -89,19 +89,19 @@ export function StaggeredMenu({ mobile, onSearch, open, onClose, categoryOrder, 
         style={mobile ? { scrollPaddingBottom: 40 } : undefined}
         className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-6 py-5 sm:px-8 data-more:[mask-image:linear-gradient(to_bottom,#000_calc(100%-32px),transparent)]" aria-label={t.a11y.mainNav}>
         {mobile ? <>
-          <button type="button" className="flex h-12 w-full items-center gap-3 rounded-xl border border-slate-300 bg-slate-50 px-4 text-base text-slate-700"
+          <button data-drawer-item type="button" className="flex h-12 w-full items-center gap-3 rounded-xl border border-slate-300 bg-slate-50 px-4 text-base text-slate-700"
             onClick={() => { onClose(); onSearch(); }}>
             <Icon name="search" className="size-5" />{t.header.searchLabel}
           </button>
           <div className="menu-tiles">
-            <Link href={path("/track-order")} onClick={onClose}><Icon name="truck" />{t.nav.track}</Link>
-            <button type="button" onClick={() => { onClose(); openCart(); }}>
+            <Link data-drawer-item href={path("/track-order")} onClick={onClose}><Icon name="truck" />{t.nav.track}</Link>
+            <button data-drawer-item type="button" onClick={() => { onClose(); openCart(); }}>
               <Icon name="cart" />{t.mobileNav.cart} ({count})
             </button>
-            {helpHref ? <a href={helpHref} target="_blank" rel="noopener noreferrer">
+            {helpHref ? <a data-drawer-item href={helpHref} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon className="size-5" />{t.mobileNav.chat}
-            </a> : <Link href={path("/contact")} onClick={onClose}><Icon name="message" />{t.nav.contact}</Link>}
-            <Link href={path("/shop")} onClick={onClose}><Icon name="store" />{t.nav.shop}</Link>
+            </a> : <Link data-drawer-item href={path("/contact")} onClick={onClose}><Icon name="message" />{t.nav.contact}</Link>}
+            <Link data-drawer-item href={path("/shop")} onClick={onClose}><Icon name="store" />{t.nav.shop}</Link>
           </div>
         </> : <ul className="space-y-1">
           {nav.map((item, index) => (
@@ -139,7 +139,7 @@ export function StaggeredMenu({ mobile, onSearch, open, onClose, categoryOrder, 
           </AnimatedList>
         </div>
 
-        {mobile ? <p className="mt-4 text-center font-medium text-slate-600">{t.announcements[0]}</p> :
+        {mobile ? <p data-drawer-item className="mt-4 text-center font-medium text-slate-600">{t.announcements[0]}</p> :
         <div data-drawer-item className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#234f94] px-4 py-3">
           <span className="text-[11px] font-black tracking-widest text-white uppercase">
             {t.language.current}

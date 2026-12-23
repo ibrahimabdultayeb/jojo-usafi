@@ -94,6 +94,8 @@
 
 @media (max-width: 1023.98px) {
   .jojo-storefront .slide-over { height: 100dvh; }
+  /* Keep the dimming without filtering the page on every frame. */
+  .jojo-storefront .slide-over-backdrop { backdrop-filter: none; }
   .jojo-storefront .slide-over .slide-over-panel {
     padding-top: env(safe-area-inset-top);
     padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
@@ -125,7 +127,8 @@
   .slide-over-panel nav a:active { background: #dbeafe; border-radius: 10px; color: #163f7d; }
 }
 @media (max-width: 767.98px), (max-width: 1023.98px) and (max-height: 500px) {
-  .jojo-storefront .slide-over { --drawer-width: 100%; }
+  /* The panel and both colour layers share the desktop transforms. */
+  .jojo-storefront .slide-over { --drawer-width: calc(100% - 44px); }
 }
 @media (max-width: 1023.98px) and (hover: none) {
   .jojo-storefront .slide-over:not([data-instant]) .drawer-link:hover { translate: none; }
@@ -292,15 +295,14 @@
   }
 }
 
-@media (width < 1024px) {
-  .jojo-storefront .slide-over .drawer-layer { display: none; }
-  .jojo-storefront .slide-over[data-layered] .slide-over-panel {
-    transform: translateY(102%);
-    transition: transform 280ms cubic-bezier(.32,.72,0,1);
-  }
-  .jojo-storefront .slide-over[data-layered][data-entered] .slide-over-panel {
-    transform: translateY(0);
-  }
+@media (width < 380px) {
+  .slide-over-panel:has(> nav) > div:first-child,
+  .jojo-storefront .slide-over-panel > nav,
+  .slide-over-panel nav + div { padding-inline: 10px; }
+  .slide-over-panel .showroom-logo > span { font-size: 16px; }
+  .slide-over-panel nav .menu-tiles > * { gap: 4px; padding-inline: 6px; }
+  .slide-over-panel nav .animated-list { grid-template-columns: 1fr; }
+  .cart-drawer-items + .cart-drawer-summary > a { text-align: center; line-height: 1.2; }
 }
 /* Language switch in progress: the chosen language looks selected at once and keeps
    its label; the language being left looks unselected (R2 polish, menu + language). */
