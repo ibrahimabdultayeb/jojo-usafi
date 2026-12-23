@@ -1,0 +1,513 @@
+{
+ "summary": {
+  "base": "http://127.0.0.1:3403",
+  "database": "http://127.0.0.1:54321",
+  "minutes": 1.5,
+  "runs": 6,
+  "screens": 102,
+  "orders": {
+   "before": 342,
+   "after": 348,
+   "placedBySuite": 6,
+   "createdBySuiteShoppers": 6,
+   "createdByAnyone": 6,
+   "notConfirmed": [],
+   "numbers": [
+    {
+     "order": "JU-000081",
+     "run": "chromium 320x568 journey"
+    },
+    {
+     "order": "JU-000082",
+     "run": "chromium 360x800 journey"
+    },
+    {
+     "order": "JU-000083",
+     "run": "chromium 390x844 journey"
+    },
+    {
+     "order": "JU-000084",
+     "run": "webkit 320x568 journey"
+    },
+    {
+     "order": "JU-000085",
+     "run": "webkit 360x800 journey"
+    },
+    {
+     "order": "JU-000086",
+     "run": "webkit 390x844 journey"
+    }
+   ]
+  },
+  "styles": {
+   "mainButtons": {
+    "rgb(243, 246, 250) · 44px · 400 16px Manrope": "home \"Search products...\" (320x568 chromium)",
+    "rgb(30, 95, 208) · 52px · 600 16px Manrope": "home \"Shop All Products\" (320x568 chromium)",
+    "oklch(0.208 0.042 265.755) · 44px · 700 14px Manrope": "shop by category \"Filter & Sort1Brand\" (320x568 chromium)",
+    "oklch(0.929 0.013 255.508) · 44px · 700 14px Manrope": "shop by category \"Out Of Stock\" (320x568 chromium)",
+    "oklch(0.208 0.042 265.755) · 48px · 700 16px Manrope": "shop, filtered \"Show More Products (71 Left)\" (320x568 chromium)",
+    "rgb(234, 241, 253) · 80px · 600 14px Manrope": "menu \"Kufulia\" (360x800 chromium)",
+    "rgb(30, 95, 208) · 50px · 600 16px Manrope": "cart drawer \"Checkout\" (360x800 chromium)",
+    "oklch(0.208 0.042 265.755005) · 44px · 700 14px Manrope": "shop by category \"Chuja Na Panga1Chapa\" (320x568 webkit)",
+    "oklch(0.929 0.013 255.507996) · 44px · 700 14px Manrope": "shop by category \"Haipatikani\" (320x568 webkit)",
+    "oklch(0.208 0.042 265.755005) · 48px · 700 16px Manrope": "shop, filtered \"Onyesha Zaidi (Zimebaki 71)\" (320x568 webkit)"
+   },
+   "prices": {
+    "Archivo 800": "home \"TZS 34,000\" (320x568 chromium)",
+    "Manrope 700": "shop by category \"TZS 38,400\" (320x568 chromium)"
+   }
+  }
+ },
+ "findings": [
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "shop, products per row",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop?category=laundry-care"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "shop page 2",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop?category=laundry-care"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "shop, products per row",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop?category=laundry-care"
+  },
+  {
+   "browser": "chromium",
+   "size": "360x800",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "shop, products per row",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop?category=laundry-care"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "shop page 2",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop?category=laundry-care"
+  },
+  {
+   "browser": "chromium",
+   "size": "360x800",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "shop page 2",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop?category=laundry-care"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "card size changed",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "card size changed",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop"
+  },
+  {
+   "browser": "chromium",
+   "size": "360x800",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "card size changed",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop"
+  },
+  {
+   "browser": "chromium",
+   "size": "360x800",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "product in the other language",
+   "check": "clipped text",
+   "detail": "span \"Search products...\" (…)",
+   "severity": "fail",
+   "url": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+   "shot": "004-chromium-360x800-en-product-in-the-other-language.jpg"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "search results",
+   "check": "clipped text",
+   "detail": "strong.block.truncate \"Chap Chap Lemon Fresh\" (…); strong.block.truncate \"Chap Chap Lime Fresh\" (…); strong.block.truncate \"Chap Chap Orange Fresh\" (…); strong.block.truncate \"Chap Chap Blue Fresh\" (…)",
+   "severity": "fail",
+   "url": "/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+   "shot": "005-chromium-320x568-sw-search-results.jpg"
+  },
+  {
+   "browser": "chromium",
+   "size": "360x800",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "search results",
+   "check": "clipped text",
+   "detail": "strong.block.truncate \"Chap Chap Lemon Fresh\" (…); strong.block.truncate \"Chap Chap Orange Fresh\" (…)",
+   "severity": "fail",
+   "url": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+   "shot": "006-chromium-360x800-en-search-results.jpg"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "search results",
+   "check": "clipped text",
+   "detail": "strong.block.truncate \"Chap Chap Lemon Fresh\" (…); strong.block.truncate \"Chap Chap Orange Fresh\" (…)",
+   "severity": "fail",
+   "url": "/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+   "shot": "007-chromium-390x844-sw-search-results.jpg"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "checkout, delivery",
+   "check": "clipped text",
+   "detail": "span.truncate \"Journey Shopper\" (…)",
+   "severity": "fail",
+   "url": "/sw/checkout#step-2",
+   "shot": "010-chromium-320x568-sw-checkout-delivery.jpg"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "checkout, delivery",
+   "check": "layout shift",
+   "detail": "0.037 (div.mt-4, div, p.mt-1.5)",
+   "severity": "warn",
+   "url": "/sw/checkout#step-2",
+   "shot": "010-chromium-320x568-sw-checkout-delivery.jpg"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "checkout, payment",
+   "check": "clipped text",
+   "detail": "span.truncate \"Journey Shopper\" (…); p.truncate \"Kariakoo (local) · Journey test street\" (…)",
+   "severity": "fail",
+   "url": "/sw/checkout#step-3",
+   "shot": "011-chromium-320x568-sw-checkout-payment.jpg"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "checkout, payment",
+   "check": "clipped text",
+   "detail": "p.truncate \"Kariakoo (local) · Journey test street\" (…)",
+   "severity": "fail",
+   "url": "/sw/checkout#step-3",
+   "shot": "012-chromium-390x844-sw-checkout-payment.jpg"
+  },
+  {
+   "browser": "webkit",
+   "size": "360x800",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "home",
+   "check": "clipped text",
+   "detail": "span \"Search products...\" (…)",
+   "severity": "fail",
+   "url": "/",
+   "shot": "016-webkit-360x800-en-home.jpg"
+  },
+  {
+   "browser": "webkit",
+   "size": "320x568",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "shop, products per row",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop?category=laundry-care"
+  },
+  {
+   "browser": "webkit",
+   "size": "320x568",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "shop page 2",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop?category=laundry-care"
+  },
+  {
+   "browser": "webkit",
+   "size": "360x800",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "shop by category",
+   "check": "clipped text",
+   "detail": "span \"Search products...\" (…)",
+   "severity": "fail",
+   "url": "/shop?category=laundry-care",
+   "shot": "018-webkit-360x800-en-shop-by-category.jpg"
+  },
+  {
+   "browser": "webkit",
+   "size": "360x800",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "shop, products per row",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop?category=laundry-care"
+  },
+  {
+   "browser": "webkit",
+   "size": "360x800",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "shop page 2",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop?category=laundry-care"
+  },
+  {
+   "browser": "webkit",
+   "size": "390x844",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "shop, products per row",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop?category=laundry-care"
+  },
+  {
+   "browser": "webkit",
+   "size": "390x844",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "shop page 2",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop?category=laundry-care"
+  },
+  {
+   "browser": "webkit",
+   "size": "360x800",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "shop, filtered",
+   "check": "clipped text",
+   "detail": "span \"Search products...\" (…)",
+   "severity": "fail",
+   "url": "/shop",
+   "shot": "020-webkit-360x800-en-shop-filtered.jpg"
+  },
+  {
+   "browser": "webkit",
+   "size": "320x568",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "card size changed",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop"
+  },
+  {
+   "browser": "webkit",
+   "size": "360x800",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "card added",
+   "check": "clipped text",
+   "detail": "span \"Search products...\" (…)",
+   "severity": "fail",
+   "url": "/shop",
+   "shot": "021-webkit-360x800-en-card-added.jpg"
+  },
+  {
+   "browser": "webkit",
+   "size": "360x800",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "card size changed",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop"
+  },
+  {
+   "browser": "webkit",
+   "size": "390x844",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "card size changed",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop"
+  },
+  {
+   "browser": "webkit",
+   "size": "360x800",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "product",
+   "check": "clipped text",
+   "detail": "span \"Search products...\" (…)",
+   "severity": "fail",
+   "url": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+   "shot": "022-webkit-360x800-en-product.jpg"
+  },
+  {
+   "browser": "webkit",
+   "size": "360x800",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "product added",
+   "check": "clipped text",
+   "detail": "span \"Search products...\" (…)",
+   "severity": "fail",
+   "url": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+   "shot": "024-webkit-360x800-en-product-added.jpg"
+  },
+  {
+   "browser": "webkit",
+   "size": "320x568",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "search results",
+   "check": "clipped text",
+   "detail": "strong.block.truncate \"Chap Chap Lemon Fresh\" (…); strong.block.truncate \"Chap Chap Lime Fresh\" (…); strong.block.truncate \"Chap Chap Orange Fresh\" (…); strong.block.truncate \"Chap Chap Blue Fresh\" (…)",
+   "severity": "fail",
+   "url": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+   "shot": "025-webkit-320x568-en-search-results.jpg"
+  },
+  {
+   "browser": "webkit",
+   "size": "360x800",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "search results",
+   "check": "clipped text",
+   "detail": "strong.block.truncate \"Chap Chap Lemon Fresh\" (…); strong.block.truncate \"Chap Chap Orange Fresh\" (…)",
+   "severity": "fail",
+   "url": "/sw/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+   "shot": "026-webkit-360x800-sw-search-results.jpg"
+  },
+  {
+   "browser": "webkit",
+   "size": "390x844",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "search results",
+   "check": "clipped text",
+   "detail": "strong.block.truncate \"Chap Chap Lemon Fresh\" (…); strong.block.truncate \"Chap Chap Orange Fresh\" (…)",
+   "severity": "fail",
+   "url": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+   "shot": "027-webkit-390x844-en-search-results.jpg"
+  },
+  {
+   "browser": "webkit",
+   "size": "320x568",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "checkout, delivery",
+   "check": "clipped text",
+   "detail": "span.truncate \"Journey Shopper\" (…)",
+   "severity": "fail",
+   "url": "/checkout#step-2",
+   "shot": "029-webkit-320x568-en-checkout-delivery.jpg"
+  },
+  {
+   "browser": "webkit",
+   "size": "320x568",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "checkout, payment",
+   "check": "clipped text",
+   "detail": "span.truncate \"Journey Shopper\" (…); p.truncate \"Kariakoo (local) · Journey test street\" (…)",
+   "severity": "fail",
+   "url": "/checkout#step-3",
+   "shot": "031-webkit-320x568-en-checkout-payment.jpg"
+  },
+  {
+   "browser": "webkit",
+   "size": "360x800",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "checkout, payment",
+   "check": "clipped text",
+   "detail": "p.truncate \"Kariakoo (local) · Journey test street\" (…)",
+   "severity": "fail",
+   "url": "/sw/checkout#step-3",
+   "shot": "032-webkit-360x800-sw-checkout-payment.jpg"
+  },
+  {
+   "browser": "webkit",
+   "size": "390x844",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "checkout, payment",
+   "check": "clipped text",
+   "detail": "p.truncate \"Kariakoo (local) · Journey test street\" (…)",
+   "severity": "fail",
+   "url": "/checkout#step-3",
+   "shot": "033-webkit-390x844-en-checkout-payment.jpg"
+  }
+ ]
+}

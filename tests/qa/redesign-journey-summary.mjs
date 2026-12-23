@@ -8,7 +8,6 @@ import path from "node:path";
 
 const files = process.argv.slice(2);
 const runs = files.map(f => ({ file: f, data: JSON.parse(readFileSync(f, "utf8")) }));
-const covered = runs.map(r => new Set(r.data.findings.map(f => `${f.browser}|${f.size}|${f.scenario}`)));
 // Every pair a later run actually ran (even when it found nothing) replaces the earlier result.
 const reran = runs.map(r => new Set((r.data.summary?.ranPairs ?? [...new Set(r.data.findings.map(f => `${f.browser}|${f.size}|${f.scenario}`))])));
 const findings = [];

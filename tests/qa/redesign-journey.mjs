@@ -740,7 +740,6 @@ async function stockStates(run) {
   });
 }
 async function fullCart(run) {
-  const { page } = run;
   await step(run, "a full cart", async () => {
     await run.goto("/cart");
     await run.screen("full cart", { shot: true });
@@ -868,6 +867,7 @@ for (const o of unseen) findings.push({ browser: "-", size: "-", lang: "-", scen
 const summary = {
   base: BASE, database: DB, minutes: +((Date.now() - started) / 60000).toFixed(1),
   runs: jobs.length, screens: stepLog.length,
+  ranPairs: jobs.map(j => `${j.browser}|${j.size.join("x")}|${j.scenario}`),
   orders: { before: ordersBefore, after: ordersAfter, placedBySuite: placed.length, createdBySuiteShoppers: ours.length, createdByAnyone: ordersAfter - ordersBefore, notConfirmed: unseen.map(o => o.order_number), numbers: placed },
   styles: { mainButtons: Object.fromEntries(styleSeen.buttons), prices: Object.fromEntries(styleSeen.prices) },
 };
