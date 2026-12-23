@@ -1,0 +1,49 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { gzipSync } from "node:zlib";
+
+const phase = process.argv[2];
+assert.ok(["before","after"].includes(phase));
+const root = new URL("./",import.meta.url);
+const data = fs.readFileSync(new URL(phase+".jsonl",root),"utf8").trim().split("\n").map(JSON.parse);
+const manifest = JSON.parse(fs.readFileSync(".next/app-build-manifest.json","utf8")).pages;
+const routes = {home:"(browse)/page",shop:"(browse)/shop/page",product:"product/[slug]/page",cart:"(browse)/cart/page",checkout:"(browse)/checkout/page"};
+function stats(values) {
+  const ordered = values.toSorted((a,b)=>a-b);
+  const mid = ordered.length >> 1;
+  return { median: (ordered[mid] + ordered[(ordered.length-1)>>1])/2, min: ordered[0], max: ordered.at(-1) };
+}
+const output = {};
+for (const [name,segment] of Object.entries(routes)) {
+  for (const lang of ["en","sw"]) {
+    const prefix = lang === "en" ? "/(en)" : "/(sw)/sw";
+    const route = prefix+"/"+segment;
+    const matching = Object.keys(manifest).filter(k => {
+      if (k === route || k === "/global-error") return true;
+      const parent = k.slice(0,k.lastIndexOf("/"));
+      return route.startsWith(parent+"/") && /\/(layout|error|loading|not-found)$/.test(k);
+    });
+    assert.ok(matching.includes(route),route);
+    const initial = new Set(matching.flatMap(k=>manifest[k]).filter(x=>x.endsWith(".js")));
+    const byUrl = file => [...initial].some(x=>decodeURIComponent(file)===x.replace("static/chunks/",""));
+    for (const row of data.filter(r=>r.name===name && r.lang===lang)) {
+      // A route can reference a deduplicated EN/SW entry with an identical body.
+      row.routeBytes = row.chunks.filter(([f])=>byUrl(f)).reduce((a,[,b])=>a+b,0);
+      row.outsideRouteBytes = row.scriptBytes-row.routeBytes;
+    }
+    output[lang+" "+name] = {entries:matching,required:[...initial].map(file=>[file.replace("static/chunks/",""),gzipSync(fs.readFileSync(".next/"+file)).length])};
+  }
+}
+const summary = [];
+for (const engine of ["chromium","webkit"]) for (const name of Object.keys(routes)) {
+  const rows=data.filter(r=>r.engine===engine&&r.name===name);
+  if (!rows.length) continue;
+  const entry={engine,name,runs:rows.length};
+  for(const key of ["actionMs","earlyBytes","scriptBytes","routeBytes","outsideRouteBytes","rscRequests","blockingMs","longestMs","cls"]) {
+    const known=rows.map(r=>r[key]).filter(x=>typeof x==="number");
+    if(known.length) entry[key]=stats(known);
+  }
+  summary.push(entry);
+  console.log(engine,name,rows.length,entry.actionMs,Math.round(entry.earlyBytes.median/1024));
+}
+fs.writeFileSync(new URL(phase+"-summary.json",root),JSON.stringify({summary,routes:output},null,2)+"\n");
