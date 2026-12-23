@@ -16,11 +16,17 @@ try {
         origin, localStorage: [{ name: "jojo-usafi.locale.v1", value: lang }],
       }] },
     });
-    await context.route("**/*", route => {
+    // Let React start while the locale provider's chunk is still in flight.
+    let delayed = false;
+    await context.route("**/*", async route => {
       const request = route.request();
       const url = new URL(request.url());
       if (url.origin === origin && url.pathname === "/api/events") return route.fulfill({ status: 204 });
       if (![origin, database].includes(url.origin) || request.method() !== "GET") return route.abort();
+      if (request.resourceType() === "script" && /\/layout[.-]/.test(url.pathname)) {
+        delayed = true;
+        await new Promise(resolve => setTimeout(resolve, 1500));
+      }
       return route.continue();
     });
     const page = await context.newPage();
@@ -32,10 +38,21 @@ try {
     const response = await page.goto(origin + (lang === "en" ? "/shop" : "/sw/shop"));
     assert.equal(response.status(), 200);
     const group = page.locator(".shop-filter-tabs .rubber-segment");
+    assert.ok(delayed, "Expected a storefront layout chunk");
     await group.waitFor({ state: "attached" });
     await page.waitForFunction(() => document.documentElement.hasAttribute("data-showroom-reduced"));
     assert.deepEqual(problems, []);
-    await page.waitForFunction(() => document.querySelector(".shop-filter-tabs .rubber-segment")?.dataset.reduced === "true", null, { timeout: 5000 });
+    await page.waitForFunction(() =>
+      document.querySelector(".shop-filter-tabs .rubber-segment")?.dataset.reduced === "true", null, { timeout: 5000 });
+    // IDs can look internally consistent even when the server and React disagree.
+    // Compare with the mounted props in this browser-only check (React 19).
+    const ids = await page.locator(".showroom-footer-group h2 > button").evaluateAll(buttons =>
+      buttons.map(button => {
+        const key = Object.keys(button).find(name => name.startsWith("__reactProps"));
+        const dom = button.getAttribute("aria-controls");
+        return [dom, button[key]?.["aria-controls"], !!document.getElementById(dom)];
+      }));
+    assert.ok(ids.length > 0 && ids.every(([dom, react, linked]) => linked && dom === react), JSON.stringify(ids));
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.waitForFunction(() => !document.documentElement.hasAttribute("data-showroom-reduced"));
     assert.equal(await group.getAttribute("data-reduced"), null);
