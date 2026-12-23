@@ -7,7 +7,7 @@ import { FamilyCard } from "@/components/product/FamilyCard";
 import { groupFamilies } from "@/lib/catalogue/families";
 import { Icon } from "@/components/ui/Icon";
 import { productName } from "@/lib/catalogue/format";
-import type { Product } from "@/lib/catalogue/types";
+import { displayProduct, type CardPack } from "@/lib/catalogue/shelf";
 import { formatPrice } from "@/lib/format";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { useShowroomMotion } from "@/components/layout/ShowroomMotion";
@@ -18,15 +18,16 @@ import { ShelfScrollbar } from "./ShelfScrollbar";
 
 import { curatedProducts } from "./curated-products";
 
-export function FeaturedShelf({ products, locale }: { products: Product[]; locale: Locale }) {
+export function FeaturedShelf({ products, locale }: { products: CardPack[]; locale: Locale }) {
   const copy = showroomCopy(locale);
   const rail = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
   const { reduced } = useShowroomMotion();
   const items = useMemo(() => {
-    const families = groupFamilies(products);
+    const sizes = products.map(displayProduct);
+    const families = groupFamilies(sizes);
     return curatedProducts.flatMap(([sku, brand, image]) => {
-      const product = products.find(candidate => candidate.sku === sku);
+      const product = sizes.find(candidate => candidate.sku === sku);
       const family = families.find(item => item.id === (product?.familyId || sku));
       return product && family ? [{ product, brand, image, family }] : [];
     });

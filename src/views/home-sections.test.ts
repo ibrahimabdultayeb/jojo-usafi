@@ -78,7 +78,9 @@ const showroom = loadSource("src/components/home/Showroom.tsx", {
 });
 const shelf = loadSource("src/components/home/FeaturedShelf.tsx", {
   "./curated-products": curated,
-  "@/components/product/FamilyCard": { FamilyCard: ({ initialSku }: { initialSku: string }) => React.createElement("article", { "data-sku": initialSku }) },
+  "@/lib/catalogue/shelf": shelfData,
+  "@/components/product/FamilyCard": { FamilyCard: ({ initialSku, family }: { initialSku: string; family: ReturnType<typeof groupFamilies>[number] }) =>
+    React.createElement("article", { "data-sku": initialSku, "data-sizes": family.sizes.map(size => size.sku).join(",") }) },
   "@/lib/catalogue/families": { groupFamilies },
   ...common, "./Showroom": showroom, "./cutout-files": cutoutFiles,
   "@/components/product/AddToCartControl": { AddToCartControl: () => null },
@@ -87,6 +89,7 @@ const shelf = loadSource("src/components/home/FeaturedShelf.tsx", {
 });
 const surfexStory = loadSource("src/components/home/SurfexStory.tsx", {
   ...common, "./Showroom": showroom,
+  "@/lib/catalogue/shelf": shelfData,
   "@/components/product/AddToCartControl": { AddToCartControl: () => null },
   "@/components/product/Price": { Price: () => null },
   "@/components/layout/ShowroomMotion": { useShowroomMotion: () => ({ reduced: true }) },
@@ -122,6 +125,7 @@ async function home(content: SiteContent, catalogue: ReturnType<typeof catalogue
     "@/components/home/HomeMotion": { HomeMotion: leaf("main") },
     "@/components/home/FeaturedShelf": shelf,
     "@/components/home/curated-products": curated,
+    "@/lib/catalogue/shelf": shelfData,
     "@/components/home/Showroom": showroom,
     "@/components/home/SurfexStory": surfexStory,
     "@/lib/catalogue/format": { productName },
@@ -145,6 +149,26 @@ describe.each(["en", "sw"] as const)("homepage contract %s", locale => {
     expect(html).toContain(content.heroHeading);
     expect(html).toContain(content.heroSub);
     expect(html).toContain(`class="shop-btn" href="${localePath(locale, content.heroCtaHref)}">My button`);
+  });
+
+  it("offers every size of each chosen family, with no unrelated packs", async () => {
+    const catalogue = catalogueFor(catalogues.cases[0]);
+    const seed = catalogue.products.find(p => p.sku === "EP01-A02")!;
+    const opening = { ...seed, familyId: "chosen", sizeRank: 2 };
+    const smaller = { ...opening, sku: "TEST-SMALL", sizeRank: 1, inStock: false };
+    const single = { ...opening, sku: "EP05-A03", familyId: "" };
+    const other = { ...single, sku: "TEST-OTHER" };
+    catalogue.products = [opening, other, smaller, single];
+    expect(curated.curatedSizes(catalogue.products)).toEqual([opening, smaller, single]);
+    expect(curated.curatedSizes([other, smaller])).toEqual([]);
+    const html = await home(resolveContent(null, locale), catalogue, locale);
+    expect(html).toContain('data-sku="EP01-A02" data-sizes="TEST-SMALL,EP01-A02"');
+    expect(html).toContain('data-sku="EP05-A03" data-sizes="EP05-A03"');
+    const pack = shelfData.cardPack({ ...opening, description: "not shown" });
+    expect(pack).not.toHaveProperty("description");
+    expect(pack).not.toHaveProperty("supplierId");
+    expect(pack.image).not.toHaveProperty("source");
+    expect(shelfData.displayProduct(pack)).toMatchObject({ price: seed.price, stockQty: seed.stockQty });
   });
 
   for (const test of settings.cases) it(test.id + " section order", async () => {

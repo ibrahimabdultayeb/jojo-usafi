@@ -66,7 +66,8 @@ export function FamilyCard({
   const product = selectedSize(family, sku);
   const { main, type } = cardName(brandName, product);
   const name = [main, type, product.packSize].filter(Boolean).join(" ");
-  const { hydrated } = useCart();
+  // This card already has its sizes. Other saved cart lines may still be loading.
+  const { hydrated } = useCart(product);
   const compact = density === "compact";
   const note = cardNote(product, t);
   const tag = compact && note.kind === "low" ? fill(t.product.leftShort, { count: product.stockQty }) : note.text;
