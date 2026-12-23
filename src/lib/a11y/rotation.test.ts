@@ -80,6 +80,27 @@ describe("tablet rotation", () => {
     p.stop?.();
   });
 
+  it("corrects late snap drift and releases the rail on a new touch", () => {
+    const p = setup();
+    p.rail.scrollLeft = 346;
+    p.read.mockReturnValue("Kitchen");
+    p.rail.dispatchEvent(new Event("scroll"));
+    p.resize(1133);
+    p.settle();
+    p.place.mockClear();
+    p.rail.scrollLeft = 692;
+    p.read.mockReturnValue("Washroom");
+    p.rail.dispatchEvent(new Event("scroll"));
+    p.settle();
+    expect(p.place.mock.calls).toEqual([["Kitchen"]]);
+    p.dispatch("touchstart");
+    p.rail.scrollLeft = 0;
+    p.rail.dispatchEvent(new Event("scroll"));
+    p.settle();
+    expect(p.place).toHaveBeenCalledTimes(1);
+    p.stop?.();
+  });
+
   it.each(["wheel", "pointerdown", "touchstart", "touchmove", "keydown"])(
     "yields to %s before the second paint or a late layout change", type => {
       const p = setup();

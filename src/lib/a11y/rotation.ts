@@ -19,6 +19,7 @@ export function keepOnRotation<T>(
   let pending = false;
   let restoredY: number | undefined;
   let layoutHeight = 0;
+  let restoredLeft: (number | undefined)[] = [];
   const observer = new ResizeObserver(() => {
     // A breakpoint commit or a late font can change the grid after resize.
     if (restoredY !== undefined && document.body.offsetHeight !== layoutHeight) schedule();
@@ -44,6 +45,16 @@ export function keepOnRotation<T>(
     anchor = read();
   }
 
+  function onRailScroll() {
+    // Native snap can finish later than the resize and move another card
+    // into view. The first input releases this protection before a new drag.
+    if (restoredY === scrollY && rails.some((rail, i) => rail?.scrollLeft !== restoredLeft[i])) {
+      schedule();
+    } else {
+      remember();
+    }
+  }
+
   function resume() {
     if (viewport.style.overflow === "hidden") return;
     // Input can arrive after layout changed but before resize was dispatched.
@@ -66,6 +77,7 @@ export function keepOnRotation<T>(
         if (anchor === null) return;
         place(anchor);
         restoredY = scrollY;
+        restoredLeft = rails.map(rail => rail?.scrollLeft);
         layoutHeight = document.body.offsetHeight;
         pending = false;
         observer.observe(document.body);
@@ -89,14 +101,14 @@ export function keepOnRotation<T>(
   }
 
   window.addEventListener("scroll", remember, { passive: true });
-  rails.forEach(rail => rail?.addEventListener("scroll", remember, { passive: true }));
+  rails.forEach(rail => rail?.addEventListener("scroll", onRailScroll, { passive: true }));
   window.addEventListener("resize", rotate);
   const inputs = ["pointerdown", "wheel", "keydown", "touchstart", "touchmove"];
   inputs.forEach(type => window.addEventListener(type, resume, { capture: true, passive: true }));
   return () => {
     release();
     window.removeEventListener("scroll", remember);
-    rails.forEach(rail => rail?.removeEventListener("scroll", remember));
+    rails.forEach(rail => rail?.removeEventListener("scroll", onRailScroll));
     window.removeEventListener("resize", rotate);
     inputs.forEach(type => window.removeEventListener(type, resume, true));
   };
