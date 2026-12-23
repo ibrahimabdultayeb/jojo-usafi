@@ -161,3 +161,184 @@
 @media (width >= 1024px) {
   .cart-continue.shop-btn { display: none; }
 }
+
+/* The hook exists only while the form owns the page. A keyboard-opened
+   search can still use the shared header. No global state survives navigation. */
+@media (width < 1024px) {
+  .jojo-storefront:has(.checkout-header) :is(.showroom-utility, .showroom-header:not(:has([data-open]))) {
+    display: none;
+  }
+  html:has(.checkout-header):has(#zoneSlug-options) { overflow: hidden; }
+  .checkout-page.shell {
+    padding: 0 0 calc(var(--bottom-bar-h, 0px) + env(safe-area-inset-bottom) + 16px);
+    min-height: 100svh;
+  }
+  .checkout-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: 56px;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    padding-inline: var(--shop-gutter);
+    background: var(--shop-card);
+    border-bottom: 1px solid var(--shop-line);
+  }
+  .checkout-header h1 {
+    text-align: center;
+    font: 600 var(--shop-text-body)/1.2 var(--font-inter);
+    letter-spacing: normal;
+  }
+  .checkout-header :is(a, button) {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--shop-page);
+  }
+  .checkout-progress {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-block: 16px;
+    padding: 12px var(--shop-gutter) 8px;
+    border-bottom: 1px solid var(--shop-line);
+    background: var(--shop-card);
+    color: var(--shop-muted);
+    font: 600 var(--shop-text-small)/1.2 var(--font-inter);
+  }
+  .checkout-progress li::before {
+    content: "";
+    display: block;
+    margin-bottom: 6px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--shop-line);
+  }
+  .checkout-progress [data-reached=true] { color: var(--shop-ink); }
+  .checkout-progress [data-reached=true]::before { background: var(--shop-blue); }
+  .checkout-layout { gap: 0; margin: 0; }
+  .checkout-layout form > [data-step] {
+    background: var(--shop-card);
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+    padding: 16px var(--shop-gutter);
+    box-shadow: none;
+    scroll-margin-top: 136px;
+  }
+  .checkout-layout [data-step][data-active=false] { padding-block: 0; }
+  .checkout-done { padding-block: 12px; border-bottom: 1px solid var(--shop-line); }
+  .checkout-done h2 {
+    color: var(--shop-muted);
+    font: 600 var(--shop-text-small)/1.3 var(--font-inter);
+    letter-spacing: normal;
+  }
+  .purchase-check {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e4f4e9;
+    color: #157b38;
+  }
+  .checkout-layout :is(label[for], p.mb-1\.5) {
+    font: 600 var(--shop-text-small)/1.3 var(--font-inter);
+    color: var(--shop-ink);
+  }
+  .checkout-layout :is(label[for], p.mb-1\.5) > span,
+  .checkout-remember span span, .checkout-layout #step-1 p:not([role]) {
+    color: var(--shop-muted);
+    font-weight: 400;
+  }
+  .checkout-layout :is(input[autocomplete], #instructions, textarea) {
+    display: block;
+    border-radius: 12px;
+    background: var(--shop-card);
+    color: var(--shop-ink);
+    font: 400 var(--shop-text-body)/1.4 var(--font-inter);
+    padding: 12px 14px;
+    height: 52px;
+  }
+  .checkout-layout textarea { height: 88px; }
+  .checkout-layout :is(input, textarea)::placeholder { color: var(--shop-muted); }
+  .checkout-layout :is(input, textarea):focus-visible { box-shadow: 0 0 0 3px var(--shop-tint); }
+  .checkout-layout #zoneSlug { border-radius: 12px; }
+  .checkout-layout [role=radiogroup] button {
+    border-width: 1px;
+    border-radius: 24px;
+    font-weight: 600;
+    justify-content: center;
+  }
+  .checkout-layout [role=radiogroup] button:is([aria-expanded=true], [aria-checked=true]) {
+    color: var(--shop-blue);
+    background: var(--shop-tint);
+    border-color: var(--shop-blue);
+  }
+  .checkout-payment {
+    align-items: center;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+  }
+  .checkout-payment > span:last-of-type { flex: 1; }
+  .checkout-payment > span:last-of-type > span:first-child {
+    font-size: var(--shop-text-body);
+    font-weight: 600;
+    color: var(--shop-ink);
+  }
+  .checkout-payment > span:last-of-type > span:last-child {
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--shop-muted);
+  }
+  .checkout-summary { border-radius: 0; padding: 0 var(--shop-gutter) 16px; }
+  .checkout-summary > p:last-child { padding: 0; background: none; color: var(--shop-muted); }
+  .purchase-items { margin-top: 4px; padding: 0; border: none; }
+  .purchase-items li {
+    margin: 0;
+    padding-block: 10px;
+    min-height: 56px;
+    align-items: center;
+    border-bottom: 1px solid var(--shop-line);
+    font-size: var(--shop-text-body);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .purchase-items li > span { color: var(--shop-ink); }
+  .purchase-size {
+    display: block;
+    font: 400 var(--shop-text-small)/1.4 var(--font-inter);
+    color: var(--shop-muted);
+  }
+  .purchase-items + dl > div:last-child .purchase-price { font-size: var(--shop-text-section); }
+  .checkout-language { text-align: center; margin-top: 16px; }
+}
+@media (width < 768px) {
+  .checkout-summary[data-review=false] { display: none; }
+}
+@media (768px <= width < 1024px) {
+  .checkout-layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    padding-inline: var(--shop-gutter);
+  }
+  .checkout-layout form, .checkout-summary {
+    background: var(--shop-card);
+    border-radius: var(--shop-radius);
+    padding: 0 16px;
+  }
+  .checkout-layout form > [data-step] { padding-inline: 0; }
+  .checkout-summary { padding-block: 16px; }
+  .checkout-summary .purchase-items li { font-size: var(--shop-text-small); }
+}
+@media (width < 360px) {
+  .checkout-progress { grid-template-columns: 1.2fr 1.3fr 1fr; }
+}
+@media (height < 540px) and (width < 1024px) {
+  .checkout-layout form > [data-step] { scroll-margin-top: 64px; }
+}

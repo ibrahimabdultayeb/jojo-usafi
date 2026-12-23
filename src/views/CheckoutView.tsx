@@ -1,5 +1,8 @@
 "use client";
 
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { ArrowSwap } from "@/components/ui/ArrowSwap";
+import { PriceText } from "@/components/checkout/PriceText";
 import { KeepFieldVisible } from "@/components/checkout/KeepFieldVisible";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { TimeWheel } from "@/components/ui/TimeWheel";
@@ -401,7 +404,6 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     [zoneName, details.address].filter(Boolean).join(" · "),
     paymentPreference === "digital_on_delivery" ? t.checkout.paymentDigital : t.checkout.paymentCash,
   ];
-  const doneCount = done.filter(Boolean).length;
   const bodyHide = (n: number) => (step === n ? "" : "min-[2px]:max-lg:hidden");
 
   function moveTo(n: CheckoutStep) {
@@ -511,7 +513,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     if (n === 1 && !zoneSlug) setTimeout(offerArea, 80);
   }
 
-  // Completed steps can be reopened. Both mobile controls follow the open step.
+  // Completed steps can be reopened. The bottom action follows the open step.
   const actionLabel = placingOrder ? t.checkout.placing
     : step === 1 ? t.checkout.barToDelivery
     : checkIssue ? t.checkout.tryAgain
@@ -541,73 +543,68 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
     setDetails((previous) => ({ ...previous, fullName: "", phone: "", email: "", address: "" }));
   }
 
-  function stepHeader(n: 1 | 2 | 3) {
-    const finished = done[n - 1] && step !== n;
-    const open = step === n;
+  function stepHeader(n: CheckoutStep) {
+    if (step === n) {
+      return <h2 className="lg:hidden">{n === 3 ? t.checkout.payment : stepTitle[n - 1]}</h2>;
+    }
+    if (!done[n - 1] || n > step) return null;
     return (
-      <div className="flex min-h-12 items-center gap-3 lg:hidden">
-        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-black ${finished ? "bg-brand-600 text-white" : open ? "bg-slate-900 text-white" : "bg-slate-200 text-slate-700"}`}>
-          {finished ? <Icon name="check" className="h-4 w-4" /> : n}
-        </span>
+      <div className="checkout-done flex items-center gap-3 lg:hidden">
+        <span className="purchase-check"><Icon name="check" className="size-4" /></span>
         <div className="min-w-0 flex-1">
-          <p className="font-display text-lg font-bold text-slate-900">{stepTitle[n - 1]}</p>
-          {finished && summaries[n - 1] && <p className="truncate text-sm font-semibold text-slate-600">{summaries[n - 1]}</p>}
+          <h2>{stepTitle[n - 1]}</h2>
+          <p className="truncate" title={summaries[n - 1]}>{summaries[n - 1]}</p>
         </div>
-        {finished && (
-          <button type="button" onClick={() => goStep(n)} aria-label={`${t.checkout.stepEdit}: ${stepTitle[n - 1]}`}
-            className="min-h-11 min-w-11 px-2 text-base font-bold text-brand-700 underline">
-            {t.checkout.stepEdit}
-          </button>
-        )}
-      </div>
-    );
-  }
-
-  function continueButton(n: 1 | 2) {
-    if (step !== n) return null;
-    return (
-      <div className="lg:hidden">
-        <button type="button" onClick={runStepAction} disabled={actionDisabled}
-          className="flex min-h-12 w-full items-center justify-center rounded-full border-2 border-slate-900 bg-white px-6 font-display text-base font-bold text-slate-900">
-          {actionLabel}
+        <button type="button" onClick={() => goStep(n)} aria-label={`${t.checkout.stepEdit}: ${stepTitle[n - 1]}`}
+          className="shop-btn shop-btn-third min-w-11">
+          {t.checkout.stepEdit}
         </button>
       </div>
     );
   }
 
   return (
-    <div className="shell py-8 md:py-12 max-lg:pb-[calc(var(--bottom-bar-h,0px)+env(safe-area-inset-bottom)+16px)]">
+    <div className="shell purchase-page checkout-page py-8 md:py-12" data-checkout-step={step}>
       <KeepFieldVisible checkoutStep={{ step, open: openFocusedStep }} />
+      <header className="checkout-header lg:hidden">
+        {step === 1 ? (
+          <Link href={path("/cart")} aria-label={t.checkout.breadcrumbCart}>
+            <ArrowSwap size={22} horizontal className="rotate-180" />
+          </Link>
+        ) : (
+          <button type="button" onClick={() => goStep(step === 3 ? 2 : 1)} aria-label={stepTitle[step - 2]}>
+            <ArrowSwap size={22} horizontal className="rotate-180" />
+          </button>
+        )}
+        <h1>{t.checkout.title}</h1>
+        <Link href={path("/contact")} aria-label={t.mobileNav.help}>
+          <Icon name="message" className="size-5" />
+        </Link>
+      </header>
       <Breadcrumbs label={t.a11y.breadcrumb} links={[
         { href: path("/"), label: t.shop.breadcrumbHome },
         { href: path("/cart"), label: t.checkout.breadcrumbCart },
       ]} current={t.checkout.breadcrumbCheckout} />
 
-      <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 md:text-4xl">
+      <h1 className="max-lg:hidden font-display text-2xl font-bold tracking-tight text-slate-900 md:text-4xl">
         {t.checkout.title}
       </h1>
-      <p className="mt-1.5 text-sm font-semibold text-slate-600 md:text-base">
+      <p className="max-lg:hidden mt-1.5 text-sm font-semibold text-slate-600 md:text-base">
         {t.checkout.subtitle}
       </p>
 
-      <div className="mt-4 lg:hidden" role="group" aria-label={t.checkout.stepsProgress}>
-        <div className="h-1 overflow-hidden rounded-full bg-slate-200">
-          <div className="h-full rounded-full bg-brand-600 transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${Math.round((doneCount / 3) * 100)}%` }} />
-        </div>
-        <ol className="mt-2 flex justify-between gap-2 text-sm font-bold text-slate-600">
-          {stepTitle.map((title, index) => (
-            <li key={title} aria-current={step === index + 1 ? "step" : undefined} className={step === index + 1 ? "text-slate-900" : ""}>
-              {index + 1} {title}
-            </li>
-          ))}
-        </ol>
-      </div>
-
+      <ol className="checkout-progress lg:hidden" aria-label={t.checkout.stepsProgress}>
+        {stepTitle.map((title, index) => (
+          <li key={title} aria-current={step === index + 1 ? "step" : undefined} data-reached={index < step}>
+            {index + 1} {title}
+          </li>
+        ))}
+      </ol>
 
       {storageError && <p role="alert" className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-900">{t.checkout.attempt.storageUnavailable}</p>}
       {newOrderChosen && <p role="status" className="mt-6 rounded-2xl bg-blue-50 p-4">{t.checkout.attempt.newOrderReady}</p>}
 
-      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+      <div className="checkout-layout mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         <form
           ref={formRef}
           id="checkout-form"
@@ -655,7 +652,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
           )}
 
           {/* ---------------------------------------------------- contact */}
-          <section id="step-1" data-step="1" className="scroll-mt-20 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section id="step-1" data-step="1" data-active={step === 1} className="scroll-mt-20 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
             {stepHeader(1)}
             <h2 className="max-lg:hidden font-display text-lg font-bold text-slate-900">
               {t.checkout.yourDetails}
@@ -725,32 +722,32 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   placeholder={t.checkout.emailPlaceholder}
                 />
                 {fieldError("email")}
-                <p className="mt-1.5 text-xs max-lg:text-sm font-semibold text-slate-600">
+                <p className="mt-1.5 text-xs max-lg:hidden font-semibold text-slate-600">
                   {t.checkout.emailHelp}
                 </p>
               </div>
 
             </div>
             <div className={`mt-4 space-y-4 lg:hidden ${bodyHide(1)}`}>
-              <div className="rounded-2xl bg-slate-50 p-3 lg:hidden">
-                <label className="flex min-h-11 items-start gap-3 text-base font-bold text-slate-900">
+              <div className="checkout-remember lg:hidden">
+                <label className="flex min-h-11 items-start gap-3 text-base font-semibold">
                   <input type="checkbox" checked={remember} onChange={(event) => toggleRemember(event.target.checked)} disabled={placingOrder}
                     className="mt-0.5 h-6 w-6 shrink-0 accent-brand-600" />
-                  {t.checkout.rememberLabel}
+                  <span>{t.checkout.rememberLabel}
+                    <span className="block text-sm font-normal">{t.checkout.rememberHint}</span>
+                  </span>
                 </label>
-                <p className="mt-1 pl-9 text-sm font-semibold text-slate-600">{t.checkout.rememberHint}</p>
                 {prefilled && (
                   <button type="button" onClick={forgetDetails} className="mt-1 ml-9 min-h-11 text-base font-bold text-brand-700 underline">
                     {t.checkout.forgetDetails}
                   </button>
                 )}
               </div>
-              {continueButton(1)}
             </div>
           </section>
 
           {/* --------------------------------------------------- delivery */}
-          <section id="step-2" data-step="2" className="scroll-mt-20 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section id="step-2" data-step="2" data-active={step === 2} className="scroll-mt-20 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
             {stepHeader(2)}
             <h2 className="max-lg:hidden font-display text-lg font-bold text-slate-900">
               {t.checkout.delivery}
@@ -835,11 +832,10 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                 </div>
               </div>
             )}
-            <div className={`mt-4 lg:hidden ${bodyHide(2)}`}>{continueButton(2)}</div>
           </section>
 
           {/* ---------------------------------------------------- payment */}
-          <section id="step-3" data-step="3" className="scroll-mt-20 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+          <section id="step-3" data-step="3" data-active={step === 3} className="scroll-mt-20 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
             {stepHeader(3)}
             <h2 className="max-lg:hidden font-display text-lg font-bold text-slate-900">
               {t.checkout.payment}
@@ -881,7 +877,8 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
         </form>
 
         {/* ---------------------------------------------------- summary */}
-        <aside className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-28">
+        <aside data-review={step === 3 || !!checkIssue || !!(currentQuote && !quote?.ok)}
+          className="purchase-panel checkout-summary rounded-3xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-28">
           <h2 className="font-display text-lg font-bold text-slate-900">
             {t.checkout.orderSummary}
           </h2>
@@ -898,7 +895,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
             </p>
           ) : (
             <>
-              <AnimatedList as="ul" className="mt-4 space-y-2.5 border-b border-slate-100 pb-4">
+              <AnimatedList as="ul" className="purchase-items mt-4 space-y-2.5 border-b border-slate-100 pb-4">
                 {items.map(({ product, quantity }) => {
                   // The quote's figure, not the cart's — they can differ, and
                   // when they do the shop's number is the true one.
@@ -909,9 +906,9 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                   return (
                     <li key={product.sku} className="flex justify-between gap-3 text-sm">
                       <span className="min-w-0 font-semibold text-slate-600">
-                        <span className="text-slate-900">{quantity}×</span>{" "}
+                        <span className="max-lg:hidden text-slate-900">{quantity}×</span>{" "}
                         {productName(product)}{" "}
-                        <span className="text-slate-600">{product.packSize}</span>
+                        <span className="purchase-size text-slate-600">{product.packSize}<span className="lg:hidden"> × {quantity}</span></span>
                         {short && (
                           <span className="mt-0.5 block text-xs max-lg:text-sm font-bold text-amber-700">
                             {priced!.available === 0
@@ -921,7 +918,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                         )}
                       </span>
                       <span className="shrink-0 font-black whitespace-nowrap text-slate-900">
-                        {lineTotal === null ? "—" : formatPrice(lineTotal)}
+                        {lineTotal === null ? "—" : <PriceText value={formatPrice(lineTotal)} />}
                       </span>
                     </li>
                   );
@@ -946,7 +943,7 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
                 <div className="flex justify-between gap-3 border-t border-slate-100 pt-2.5 text-base">
                   <dt className="font-bold text-slate-900">{t.checkout.total}</dt>
                   <dd className="font-black whitespace-nowrap text-slate-900">
-                    {canOrder && quote ? formatPrice(quote.total_tzs) : "—"}
+                    {canOrder && quote ? <PriceText value={formatPrice(quote.total_tzs)} /> : "—"}
                   </dd>
                 </div>
               </dl>
@@ -989,6 +986,9 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
           </p>
         </aside>
       </div>
+      <div className="checkout-language lg:hidden">
+        <LanguageSwitcher className="inline-flex" />
+      </div>
       <CheckoutBar
         visible={hydrated && items.length > 0}
         {...(canOrder && quote
@@ -1013,7 +1013,7 @@ function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-3 font-semibold text-slate-600">
       <dt>{label}</dt>
-      <dd className="text-right font-black whitespace-nowrap text-slate-900 max-lg:min-w-0 max-lg:whitespace-normal">{value}</dd>
+      <dd className="text-right font-black whitespace-nowrap text-slate-900 max-lg:min-w-0 max-lg:whitespace-normal"><PriceText value={value} /></dd>
     </div>
   );
 }
@@ -1034,7 +1034,7 @@ function PaymentChoice({
   onSelect: (value: string) => void;
 }) {
   return (
-    <label className="relative flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 p-4 transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-brand-500/25 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50">
+    <label className="checkout-payment relative flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 p-4 transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-brand-500/25 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50">
       {/*
         The input covers the whole card rather than sitting inside it. What a
         thumb has to hit on a 390px phone is then the 56px card, not the 20px
@@ -1062,6 +1062,7 @@ function PaymentChoice({
         <span className="block text-sm font-bold text-slate-900">{title}</span>
         <span className="mt-0.5 block text-xs max-lg:text-sm font-semibold text-slate-600">{note}</span>
       </span>
+      <Icon name={value === "cash_on_delivery" ? "wallet" : "phone"} className="size-5 shrink-0 lg:hidden" />
     </label>
   );
 }

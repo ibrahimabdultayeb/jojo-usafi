@@ -3,6 +3,12 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import type { CheckoutStep } from "@/lib/commerce/checkout-draft";
 
+/** The site header remains mounted when the narrow checkout header takes its place. */
+export function visibleHeader() {
+  const slim = document.querySelector<HTMLElement>(".checkout-header");
+  return slim?.offsetHeight ? slim : document.querySelector("header");
+}
+
 /**
  * Phones and tablets only: when a form field gets focus (the on-screen keyboard
  * opens) or the visible area changes while it is focused, scroll the field, with
@@ -31,7 +37,7 @@ export function KeepFieldVisible({ checkoutStep }: {
       if (!el || !phone.matches) return;
       const area = vv ? { top: vv.offsetTop, height: vv.height } : { top: 0, height: window.innerHeight };
       // The sticky header must not cover the field.
-      const header = document.querySelector("header");
+      const header = visibleHeader();
       const headerStyle = header ? getComputedStyle(header) : null;
       const covered = header && headerStyle && (headerStyle.position === "fixed" || headerStyle.position === "sticky")
         ? Math.max(0, header.getBoundingClientRect().bottom - area.top) : 0;
@@ -74,7 +80,7 @@ export function KeepFieldVisible({ checkoutStep }: {
       if (!section) return;
       const active = focused && section.contains(focused) && focused.getClientRects().length ? focused : null;
       const target = active?.closest("label") ?? active ?? section;
-      const header = document.querySelector("header")?.getBoundingClientRect();
+      const header = visibleHeader()?.getBoundingClientRect();
       const bar = document.querySelector("[data-checkout-bar]")?.getBoundingClientRect();
       const top = Math.max(header?.bottom ?? 0, vv?.offsetTop ?? 0) + 12;
       const bottom = Math.min(bar?.height ? bar.top : innerHeight, (vv?.offsetTop ?? 0) + (vv?.height ?? innerHeight)) - 12;
