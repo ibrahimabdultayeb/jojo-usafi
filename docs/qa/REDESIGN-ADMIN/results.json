@@ -1,0 +1,508 @@
+{
+  "code": "ea49dad6",
+  "reference": "413fa9fa",
+  "localOnly": true,
+  "engine": "Playwright Chromium",
+  "coverage": "Each role on each route at 390, 820 and 1440 CSS px in en and sw. Loaded includes permission and sample states. See REPORT.md for role and section details.",
+  "comparison": "All 1440 px combinations plus 13 selected 390 px routes in sw for owner and order staff. Matched status, language, heading presence for details or heading text elsewhere, error markers, retry text, overflow and unresolved copy.",
+  "visits": 432,
+  "referenceMatches": 170,
+  "byRoute": {
+    "overview": {
+      "owner": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "manager": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      }
+    },
+    "orders": {
+      "owner": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 3
+      },
+      "manager": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 3
+      }
+    },
+    "order": {
+      "owner": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "manager": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      }
+    },
+    "issues": {
+      "owner": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 3
+      },
+      "manager": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 3
+      }
+    },
+    "products": {
+      "owner": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 3
+      },
+      "manager": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 3
+      }
+    },
+    "edit": {
+      "owner": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "manager": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      }
+    },
+    "costs": {
+      "owner": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 3
+      },
+      "manager": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 3
+      }
+    },
+    "stock": {
+      "owner": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 3
+      },
+      "manager": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 3
+      }
+    },
+    "customers": {
+      "owner": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 3
+      },
+      "manager": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 3
+      }
+    },
+    "customer": {
+      "owner": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "manager": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      }
+    },
+    "more": {
+      "owner": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "manager": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      }
+    },
+    "zones": {
+      "owner": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "manager": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      }
+    },
+    "staff": {
+      "owner": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "manager": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      }
+    },
+    "activity": {
+      "owner": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 3
+      },
+      "manager": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 3
+      }
+    },
+    "analytics": {
+      "owner": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "manager": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      }
+    },
+    "progress": {
+      "owner": {
+        "visits": 6,
+        "state": "partial",
+        "refMatches": 3
+      },
+      "manager": {
+        "visits": 6,
+        "state": "partial",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "partial",
+        "refMatches": 3
+      }
+    },
+    "regular": {
+      "owner": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 3
+      },
+      "manager": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 3
+      }
+    },
+    "reorder": {
+      "owner": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 3
+      },
+      "manager": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "503",
+        "refMatches": 3
+      }
+    },
+    "journey": {
+      "owner": {
+        "visits": 6,
+        "state": "partial",
+        "refMatches": 3
+      },
+      "manager": {
+        "visits": 6,
+        "state": "partial",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "partial",
+        "refMatches": 3
+      }
+    },
+    "media": {
+      "owner": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "manager": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      }
+    },
+    "website": {
+      "owner": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "manager": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      }
+    },
+    "sync": {
+      "owner": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "manager": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      }
+    },
+    "settings": {
+      "owner": {
+        "visits": 6,
+        "state": "partial",
+        "refMatches": 3
+      },
+      "manager": {
+        "visits": 6,
+        "state": "partial",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "partial",
+        "refMatches": 3
+      }
+    },
+    "kit": {
+      "owner": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 3
+      },
+      "manager": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 2
+      },
+      "order_staff": {
+        "visits": 6,
+        "state": "loaded",
+        "refMatches": 3
+      }
+    }
+  },
+  "retry503": [
+    "orders",
+    "products",
+    "stock",
+    "customers",
+    "activity",
+    "issues",
+    "regular",
+    "reorder"
+  ],
+  "isolatedListControls": {
+    "checks": 48,
+    "role": "owner",
+    "routes": [
+      "orders",
+      "products",
+      "stock",
+      "customers",
+      "activity",
+      "issues",
+      "regular",
+      "reorder"
+    ],
+    "scope": "Browser-only records responses. List and empty states, paging, search, sort and filter. No database verification."
+  },
+  "staffFadeDurationAndDelayMs": {
+    "normal": [
+      [
+        440,
+        0
+      ],
+      [
+        416,
+        24
+      ],
+      [
+        392,
+        48
+      ],
+      [
+        440,
+        0
+      ],
+      [
+        416,
+        24
+      ],
+      [
+        392,
+        48
+      ],
+      [
+        368,
+        72
+      ]
+    ],
+    "reduced": [
+      [
+        120,
+        0
+      ],
+      [
+        120,
+        0
+      ],
+      [
+        120,
+        0
+      ],
+      [
+        120,
+        0
+      ],
+      [
+        120,
+        0
+      ],
+      [
+        120,
+        0
+      ],
+      [
+        120,
+        0
+      ]
+    ]
+  },
+  "safeguards": "No session material or customer identifiers recorded. Sync controls limited to local language switching."
+}
