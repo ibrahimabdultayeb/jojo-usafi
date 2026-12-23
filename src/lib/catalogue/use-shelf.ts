@@ -5,7 +5,7 @@ import { displayProduct, SKU_BATCH, type ShelfPage } from "./shelf";
 import type { Product } from "./types";
 
 export type ShelfStatus = "ready" | "loading" | "slow" | "offline" | "failed";
-type Result = { key: string; status: ShelfStatus; products: Product[]; complete: boolean };
+type Result = { key: string; status: ShelfStatus; products: Product[] };
 const empty: Product[] = [];
 
 export function skuRequest(skus: readonly string[], mode: "packs" | "suggestions" = "packs") {
@@ -25,33 +25,29 @@ async function page(params: URLSearchParams, signal: AbortSignal) {
   return { products: data.products.map(displayProduct), more: data.more };
 }
 
-async function load(key: string, target: number, previous: Product[], signal: AbortSignal) {
+async function load(key: string, signal: AbortSignal) {
   const params = new URLSearchParams(key);
+  const products: Product[] = [];
   if (params.get("mode") === "packs") {
     const skus = params.getAll("sku");
-    const products: Product[] = [];
     // Publish the entire saved cart atomically, including on retry.
     for (let i = 0; i < skus.length; i += SKU_BATCH) {
       const batch = new URLSearchParams(skuRequest(skus.slice(i, i + SKU_BATCH))!);
       products.push(...(await page(batch, signal)).products);
     }
-    return { products, complete: true };
+    return products;
   }
   const offset = Number(params.get("offset"));
-  const products = previous.slice();
-  let more = true;
-  while (more && products.length < target) {
+  for (;;) {
     params.set("offset", String(offset + products.length));
     const result = await page(params, signal);
     products.push(...result.products);
-    more = result.more;
+    if (!result.more) return products;
   }
-  return { products, complete: !more };
 }
 
-/** A key is a request for a shelf, never a keystroke. The search panel
- * filters its first response locally. Shop retains earlier batches. */
-export function useShelf(key: string | null, target = Infinity) {
+/** Load a whole shelf for a request key. Search then filters it locally. */
+export function useShelf(key: string | null) {
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<Result>();
   const loaded = useRef<Result | undefined>(undefined);
@@ -61,24 +57,23 @@ export function useShelf(key: string | null, target = Infinity) {
       setResult(undefined);
       return;
     }
-    const previous = loaded.current?.key === key ? loaded.current : undefined;
-    if (previous && (previous.complete || previous.products.length >= target)) {
-      setResult(previous);
+    // Reuse a finished request if an intervening lookup was interrupted.
+    if (loaded.current?.key === key) {
+      setResult(loaded.current);
       return;
     }
-    const products = previous?.products ?? empty;
     const controller = new AbortController();
     let active = true;
     function progress(status: ShelfStatus) {
-      if (active && key) setResult({ key, status, products, complete: false });
+      if (active && key) setResult({ key, status, products: empty });
     }
     progress("loading");
     const slow = setTimeout(() => progress("slow"), 1000);
     const timeout = setTimeout(() => controller.abort(), 15000);
     function retryOnline() { setAttempt(n => n + 1); }
-    load(key, target, products, controller.signal).then(data => {
+    load(key, controller.signal).then(products => {
       if (!active) return;
-      loaded.current = { key, ...data, status: "ready" };
+      loaded.current = { key, products, status: "ready" };
       setResult(loaded.current);
     }).catch(() => {
       if (!active) return;
@@ -92,11 +87,10 @@ export function useShelf(key: string | null, target = Infinity) {
       controller.abort();
       window.removeEventListener("online", retryOnline);
     };
-  }, [key, target, attempt]);
+  }, [key, attempt]);
 
   const current = result?.key === key ? result : undefined;
-  const ready = !key || current?.complete || (current && current.products.length >= target);
-  const status: ShelfStatus = ready ? "ready" : current?.status === "ready" ? "loading" : current?.status ?? "loading";
+  const status: ShelfStatus = key ? current?.status ?? "loading" : "ready";
   const retry = useCallback(() => setAttempt(n => n + 1), []);
   return { status, products: current?.products ?? empty, retry };
 }
