@@ -1,0 +1,345 @@
+{
+  "date": "2026-12-23T14:13:41.087Z",
+  "card": "redesigned compact FamilyCard (setup 3e8c87bd)",
+  "url": "http://127.0.0.1:3407/dev/family-card?lang=sw&stock=1",
+  "widths": [
+    360,
+    375,
+    390,
+    430
+  ],
+  "counts": "1-19",
+  "candidates": {
+    "{count} tu": {
+      "pass": true,
+      "widths": {
+        "360": {
+          "cardWidth": 104,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 29,
+          "widestCount": 10,
+          "clearOfBottle": 17.9,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "375": {
+          "cardWidth": 109,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 29,
+          "widestCount": 10,
+          "clearOfBottle": 20.4,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "390": {
+          "cardWidth": 114,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 29,
+          "widestCount": 10,
+          "clearOfBottle": 22.9,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "430": {
+          "cardWidth": 127.3,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 29,
+          "widestCount": 10,
+          "clearOfBottle": 29.6,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        }
+      }
+    },
+    "Zipo {count}": {
+      "pass": true,
+      "widths": {
+        "360": {
+          "cardWidth": 104,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 39.9,
+          "widestCount": 10,
+          "clearOfBottle": 12.5,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "375": {
+          "cardWidth": 109,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 39.9,
+          "widestCount": 10,
+          "clearOfBottle": 15,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "390": {
+          "cardWidth": 114,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 39.9,
+          "widestCount": 10,
+          "clearOfBottle": 17.5,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "430": {
+          "cardWidth": 127.3,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 39.9,
+          "widestCount": 10,
+          "clearOfBottle": 24.1,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        }
+      }
+    },
+    "Imeisha": {
+      "pass": true,
+      "widths": {
+        "360": {
+          "cardWidth": 104,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 43.2,
+          "widestCount": 0,
+          "clearOfBottle": 10.8,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "375": {
+          "cardWidth": 109,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 43.2,
+          "widestCount": 0,
+          "clearOfBottle": 13.3,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "390": {
+          "cardWidth": 114,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 43.2,
+          "widestCount": 0,
+          "clearOfBottle": 15.8,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "430": {
+          "cardWidth": 127.3,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 43.2,
+          "widestCount": 0,
+          "clearOfBottle": 22.5,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        }
+      }
+    },
+    "Zimebaki {count}": {
+      "pass": false,
+      "widths": {
+        "360": {
+          "cardWidth": 104,
+          "photoHeight": 59,
+          "failures": 3648,
+          "firstFailures": [
+            "EP01-A06 1 wraps",
+            "EP01-A06 1 text overflows its pill",
+            "EP01-A06 2 wraps",
+            "EP01-A06 1 wraps",
+            "EP01-A06 1 text overflows its pill",
+            "EP01-A06 2 wraps"
+          ],
+          "widestTag": 46,
+          "widestCount": 1,
+          "clearOfBottle": 9.4,
+          "clearOfQuantityBar": 100,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "375": {
+          "cardWidth": 109,
+          "photoHeight": 59,
+          "failures": 3648,
+          "firstFailures": [
+            "EP01-A06 1 wraps",
+            "EP01-A06 1 text overflows its pill",
+            "EP01-A06 2 wraps",
+            "EP01-A06 1 wraps",
+            "EP01-A06 1 text overflows its pill",
+            "EP01-A06 2 wraps"
+          ],
+          "widestTag": 46,
+          "widestCount": 1,
+          "clearOfBottle": 11.9,
+          "clearOfQuantityBar": 100,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "390": {
+          "cardWidth": 114,
+          "photoHeight": 59,
+          "failures": 1824,
+          "firstFailures": [
+            "EP01-A06 1 wraps",
+            "EP01-A06 2 wraps",
+            "EP01-A06 3 wraps",
+            "EP01-A06 1 wraps",
+            "EP01-A06 2 wraps",
+            "EP01-A06 3 wraps"
+          ],
+          "widestTag": 47.9,
+          "widestCount": 1,
+          "clearOfBottle": 13.5,
+          "clearOfQuantityBar": 100,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "430": {
+          "cardWidth": 127.3,
+          "photoHeight": 59,
+          "failures": 1824,
+          "firstFailures": [
+            "EP01-A06 1 wraps",
+            "EP01-A06 2 wraps",
+            "EP01-A06 3 wraps",
+            "EP01-A06 1 wraps",
+            "EP01-A06 2 wraps",
+            "EP01-A06 3 wraps"
+          ],
+          "widestTag": 53.5,
+          "widestCount": 1,
+          "clearOfBottle": 17.4,
+          "clearOfQuantityBar": 100,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        }
+      }
+    },
+    "Ni {count} tu": {
+      "pass": true,
+      "widths": {
+        "360": {
+          "cardWidth": 104,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 40.7,
+          "widestCount": 10,
+          "clearOfBottle": 12.1,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "375": {
+          "cardWidth": 109,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 40.7,
+          "widestCount": 10,
+          "clearOfBottle": 14.6,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "390": {
+          "cardWidth": 114,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 40.7,
+          "widestCount": 10,
+          "clearOfBottle": 17.1,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        },
+        "430": {
+          "cardWidth": 127.3,
+          "photoHeight": 59,
+          "failures": 0,
+          "firstFailures": [],
+          "widestTag": 40.7,
+          "widestCount": 10,
+          "clearOfBottle": 23.7,
+          "clearOfQuantityBar": 112,
+          "packNarrowerBy": "0%",
+          "states": "bar closed and open"
+        }
+      }
+    }
+  },
+  "real": {
+    "360": {
+      "total": 3,
+      "wrong": [],
+      "counts": [
+        3,
+        4,
+        6
+      ]
+    },
+    "375": {
+      "total": 3,
+      "wrong": [],
+      "counts": [
+        3,
+        4,
+        6
+      ]
+    },
+    "390": {
+      "total": 3,
+      "wrong": [],
+      "counts": [
+        3,
+        4,
+        6
+      ]
+    },
+    "430": {
+      "total": 3,
+      "wrong": [],
+      "counts": [
+        3,
+        4,
+        6
+      ]
+    }
+  }
+}

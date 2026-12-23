@@ -1,0 +1,515 @@
+{
+  "date": "2026-12-23T11:46:30.496Z",
+  "url": "http://127.0.0.1:3407/dev/family-card?lang=sw&stock=1",
+  "widths": [
+    360,
+    375,
+    390,
+    430
+  ],
+  "counts": "1-19",
+  "candidates": {
+    "Zipo {count}": {
+      "pass": true,
+      "widths": {
+        "360": {
+          "cardWidth": 104,
+          "widestTag": 41.8,
+          "widestCount": 10,
+          "spareBeforePlusButton": 10.2,
+          "spareBeforeBlueCircle": 14.2,
+          "clearOfBottle": 15.1,
+          "spareBeforeOpenControl": 14.2,
+          "tagReturnsAt": "415ms, 17.9px clear",
+          "failures": 0,
+          "firstFailures": []
+        },
+        "375": {
+          "cardWidth": 109,
+          "widestTag": 41.8,
+          "widestCount": 10,
+          "spareBeforePlusButton": 15.2,
+          "spareBeforeBlueCircle": 19.2,
+          "clearOfBottle": 15.4,
+          "spareBeforeOpenControl": 19.2,
+          "tagReturnsAt": "421ms, 23.3px clear",
+          "failures": 0,
+          "firstFailures": []
+        },
+        "390": {
+          "cardWidth": 114,
+          "widestTag": 41.8,
+          "widestCount": 10,
+          "spareBeforePlusButton": 16.2,
+          "spareBeforeBlueCircle": 20.2,
+          "clearOfBottle": 15.6,
+          "spareBeforeOpenControl": 20.2,
+          "tagReturnsAt": "419ms, 24.1px clear",
+          "failures": 0,
+          "firstFailures": []
+        },
+        "430": {
+          "cardWidth": 127.3,
+          "widestTag": 41.8,
+          "widestCount": 10,
+          "spareBeforePlusButton": 29.5,
+          "spareBeforeBlueCircle": 33.5,
+          "clearOfBottle": 16.3,
+          "spareBeforeOpenControl": 33.5,
+          "tagReturnsAt": "399ms, 38.2px clear",
+          "failures": 0,
+          "firstFailures": []
+        }
+      }
+    },
+    "Zimebaki {count}": {
+      "pass": false,
+      "widths": {
+        "360": {
+          "cardWidth": 104,
+          "widestTag": 52,
+          "widestCount": 1,
+          "spareBeforePlusButton": -12.7,
+          "spareBeforeBlueCircle": -8.7,
+          "clearOfBottle": 15.1,
+          "spareBeforeOpenControl": -1.5,
+          "tagReturnsAt": "461ms, 2.3px clear",
+          "failures": 1825,
+          "firstFailures": [
+            "EP01-A06 1 text overflows its pill",
+            "EP01-A06 1 touches the plus",
+            "EP01-A06 2 text overflows its pill",
+            "EP01-A06 2 touches the plus"
+          ]
+        },
+        "375": {
+          "cardWidth": 109,
+          "widestTag": 57,
+          "widestCount": 1,
+          "spareBeforePlusButton": -7.7,
+          "spareBeforeBlueCircle": -3.7,
+          "clearOfBottle": 15.4,
+          "spareBeforeOpenControl": 3.5,
+          "tagReturnsAt": "415ms, 7.6px clear",
+          "failures": 1728,
+          "firstFailures": [
+            "EP01-A06 2 text overflows its pill",
+            "EP01-A06 2 touches the plus",
+            "EP01-A06 3 text overflows its pill",
+            "EP01-A06 3 touches the plus"
+          ]
+        },
+        "390": {
+          "cardWidth": 114,
+          "widestTag": 62,
+          "widestCount": 10,
+          "spareBeforePlusButton": -6.7,
+          "spareBeforeBlueCircle": -2.7,
+          "clearOfBottle": 15.6,
+          "spareBeforeOpenControl": -2.7,
+          "tagReturnsAt": "349ms, 1.1px clear",
+          "failures": 1345,
+          "firstFailures": [
+            "EP01-A06 1 touches the plus",
+            "EP01-A06 2 touches the plus",
+            "EP01-A06 3 touches the plus",
+            "EP01-A06 4 touches the plus"
+          ]
+        },
+        "430": {
+          "cardWidth": 127.3,
+          "widestTag": 66.8,
+          "widestCount": 10,
+          "spareBeforePlusButton": 4.6,
+          "spareBeforeBlueCircle": 8.6,
+          "clearOfBottle": 16.3,
+          "spareBeforeOpenControl": 8.6,
+          "tagReturnsAt": "348ms, 13.3px clear",
+          "failures": 0,
+          "firstFailures": []
+        }
+      }
+    },
+    "Zimebaki {count} tu": {
+      "pass": false,
+      "widths": {
+        "360": {
+          "cardWidth": 104,
+          "widestTag": 52,
+          "widestCount": 1,
+          "spareBeforePlusButton": -26.3,
+          "spareBeforeBlueCircle": -22.3,
+          "clearOfBottle": 15.1,
+          "spareBeforeOpenControl": -15,
+          "tagReturnsAt": "280ms, -11.3px clear",
+          "failures": 1825,
+          "firstFailures": [
+            "EP01-A06 1 text overflows its pill",
+            "EP01-A06 1 touches the plus",
+            "EP01-A06 2 text overflows its pill",
+            "EP01-A06 2 touches the plus"
+          ]
+        },
+        "375": {
+          "cardWidth": 109,
+          "widestTag": 57,
+          "widestCount": 1,
+          "spareBeforePlusButton": -21.3,
+          "spareBeforeBlueCircle": -17.3,
+          "clearOfBottle": 15.4,
+          "spareBeforeOpenControl": -10,
+          "tagReturnsAt": "347ms, -6px clear",
+          "failures": 1825,
+          "firstFailures": [
+            "EP01-A06 1 text overflows its pill",
+            "EP01-A06 1 touches the plus",
+            "EP01-A06 2 text overflows its pill",
+            "EP01-A06 2 touches the plus"
+          ]
+        },
+        "390": {
+          "cardWidth": 114,
+          "widestTag": 62,
+          "widestCount": 1,
+          "spareBeforePlusButton": -20.3,
+          "spareBeforeBlueCircle": -16.3,
+          "clearOfBottle": 15.6,
+          "spareBeforeOpenControl": -9,
+          "tagReturnsAt": "266ms, -5.2px clear",
+          "failures": 1825,
+          "firstFailures": [
+            "EP01-A06 1 text overflows its pill",
+            "EP01-A06 1 touches the plus",
+            "EP01-A06 2 text overflows its pill",
+            "EP01-A06 2 touches the plus"
+          ]
+        },
+        "430": {
+          "cardWidth": 127.3,
+          "widestTag": 75.3,
+          "widestCount": 6,
+          "spareBeforePlusButton": -7,
+          "spareBeforeBlueCircle": -3,
+          "clearOfBottle": 16.3,
+          "spareBeforeOpenControl": 0,
+          "tagReturnsAt": "351ms, 4.7px clear",
+          "failures": 1392,
+          "firstFailures": [
+            "EP01-A06 1 touches the plus",
+            "EP01-A06 2 touches the plus",
+            "EP01-A06 3 touches the plus",
+            "EP01-A06 4 touches the plus"
+          ]
+        }
+      }
+    },
+    "Zipo {count} tu": {
+      "pass": false,
+      "widths": {
+        "360": {
+          "cardWidth": 104,
+          "widestTag": 52,
+          "widestCount": 10,
+          "spareBeforePlusButton": -1.4,
+          "spareBeforeBlueCircle": 2.6,
+          "clearOfBottle": 15.1,
+          "spareBeforeOpenControl": 2.6,
+          "tagReturnsAt": "382ms, 6.3px clear",
+          "failures": 728,
+          "firstFailures": [
+            "EP01-A06 10 text overflows its pill",
+            "EP01-A06 10 touches the plus",
+            "EP01-A06 12 text overflows its pill",
+            "EP01-A06 12 touches the plus"
+          ]
+        },
+        "375": {
+          "cardWidth": 109,
+          "widestTag": 55.4,
+          "widestCount": 10,
+          "spareBeforePlusButton": 1.6,
+          "spareBeforeBlueCircle": 5.6,
+          "clearOfBottle": 15.4,
+          "spareBeforeOpenControl": 5.6,
+          "tagReturnsAt": "382ms, 9.7px clear",
+          "failures": 0,
+          "firstFailures": []
+        },
+        "390": {
+          "cardWidth": 114,
+          "widestTag": 55.4,
+          "widestCount": 10,
+          "spareBeforePlusButton": 2.6,
+          "spareBeforeBlueCircle": 6.6,
+          "clearOfBottle": 15.6,
+          "spareBeforeOpenControl": 6.6,
+          "tagReturnsAt": "265ms, 10.5px clear",
+          "failures": 0,
+          "firstFailures": []
+        },
+        "430": {
+          "cardWidth": 127.3,
+          "widestTag": 55.4,
+          "widestCount": 10,
+          "spareBeforePlusButton": 16,
+          "spareBeforeBlueCircle": 20,
+          "clearOfBottle": 16.3,
+          "spareBeforeOpenControl": 20,
+          "tagReturnsAt": "350ms, 24.6px clear",
+          "failures": 0,
+          "firstFailures": []
+        }
+      }
+    },
+    "{count} tu": {
+      "pass": true,
+      "widths": {
+        "360": {
+          "cardWidth": 104,
+          "widestTag": 29.5,
+          "widestCount": 10,
+          "spareBeforePlusButton": 22.5,
+          "spareBeforeBlueCircle": 26.5,
+          "clearOfBottle": 15.1,
+          "spareBeforeOpenControl": 26.5,
+          "tagReturnsAt": "380ms, 30.2px clear",
+          "failures": 0,
+          "firstFailures": []
+        },
+        "375": {
+          "cardWidth": 109,
+          "widestTag": 29.5,
+          "widestCount": 10,
+          "spareBeforePlusButton": 27.5,
+          "spareBeforeBlueCircle": 31.5,
+          "clearOfBottle": 15.4,
+          "spareBeforeOpenControl": 31.5,
+          "tagReturnsAt": "415ms, 35.5px clear",
+          "failures": 0,
+          "firstFailures": []
+        },
+        "390": {
+          "cardWidth": 114,
+          "widestTag": 29.5,
+          "widestCount": 10,
+          "spareBeforePlusButton": 28.5,
+          "spareBeforeBlueCircle": 32.5,
+          "clearOfBottle": 15.6,
+          "spareBeforeOpenControl": 32.5,
+          "tagReturnsAt": "365ms, 36.3px clear",
+          "failures": 0,
+          "firstFailures": []
+        },
+        "430": {
+          "cardWidth": 127.3,
+          "widestTag": 29.5,
+          "widestCount": 10,
+          "spareBeforePlusButton": 41.8,
+          "spareBeforeBlueCircle": 45.8,
+          "clearOfBottle": 16.3,
+          "spareBeforeOpenControl": 45.8,
+          "tagReturnsAt": "382ms, 50.5px clear",
+          "failures": 0,
+          "firstFailures": []
+        }
+      }
+    },
+    "Baki {count}": {
+      "pass": true,
+      "widths": {
+        "360": {
+          "cardWidth": 104,
+          "widestTag": 40,
+          "widestCount": 10,
+          "spareBeforePlusButton": 12,
+          "spareBeforeBlueCircle": 16,
+          "clearOfBottle": 15.1,
+          "spareBeforeOpenControl": 16,
+          "tagReturnsAt": "267ms, 19.7px clear",
+          "failures": 0,
+          "firstFailures": []
+        },
+        "375": {
+          "cardWidth": 109,
+          "widestTag": 40,
+          "widestCount": 10,
+          "spareBeforePlusButton": 17,
+          "spareBeforeBlueCircle": 21,
+          "clearOfBottle": 15.4,
+          "spareBeforeOpenControl": 21,
+          "tagReturnsAt": "348ms, 25px clear",
+          "failures": 0,
+          "firstFailures": []
+        },
+        "390": {
+          "cardWidth": 114,
+          "widestTag": 40,
+          "widestCount": 10,
+          "spareBeforePlusButton": 18,
+          "spareBeforeBlueCircle": 22,
+          "clearOfBottle": 15.6,
+          "spareBeforeOpenControl": 22,
+          "tagReturnsAt": "349ms, 25.8px clear",
+          "failures": 0,
+          "firstFailures": []
+        },
+        "430": {
+          "cardWidth": 127.3,
+          "widestTag": 40,
+          "widestCount": 10,
+          "spareBeforePlusButton": 31.3,
+          "spareBeforeBlueCircle": 35.3,
+          "clearOfBottle": 16.3,
+          "spareBeforeOpenControl": 35.3,
+          "tagReturnsAt": "281ms, 40px clear",
+          "failures": 0,
+          "firstFailures": []
+        }
+      }
+    },
+    "{count} left": {
+      "pass": true,
+      "widths": {
+        "360": {
+          "cardWidth": 104,
+          "widestTag": 36.1,
+          "widestCount": 10,
+          "spareBeforePlusButton": 15.9,
+          "spareBeforeBlueCircle": 19.9,
+          "clearOfBottle": 15.1,
+          "spareBeforeOpenControl": 19.9,
+          "tagReturnsAt": "249ms, 23.6px clear",
+          "failures": 0,
+          "firstFailures": []
+        },
+        "375": {
+          "cardWidth": 109,
+          "widestTag": 36.1,
+          "widestCount": 10,
+          "spareBeforePlusButton": 20.9,
+          "spareBeforeBlueCircle": 24.9,
+          "clearOfBottle": 15.4,
+          "spareBeforeOpenControl": 24.9,
+          "tagReturnsAt": "266ms, 29px clear",
+          "failures": 0,
+          "firstFailures": []
+        },
+        "390": {
+          "cardWidth": 114,
+          "widestTag": 36.1,
+          "widestCount": 10,
+          "spareBeforePlusButton": 21.9,
+          "spareBeforeBlueCircle": 25.9,
+          "clearOfBottle": 15.6,
+          "spareBeforeOpenControl": 25.9,
+          "tagReturnsAt": "265ms, 29.8px clear",
+          "failures": 0,
+          "firstFailures": []
+        },
+        "430": {
+          "cardWidth": 127.3,
+          "widestTag": 36.1,
+          "widestCount": 10,
+          "spareBeforePlusButton": 35.3,
+          "spareBeforeBlueCircle": 39.3,
+          "clearOfBottle": 16.3,
+          "spareBeforeOpenControl": 39.3,
+          "tagReturnsAt": "331ms, 43.9px clear",
+          "failures": 0,
+          "firstFailures": []
+        }
+      }
+    },
+    "Ni {count} tu": {
+      "pass": true,
+      "widths": {
+        "360": {
+          "cardWidth": 104,
+          "widestTag": 42.3,
+          "widestCount": 10,
+          "spareBeforePlusButton": 9.7,
+          "spareBeforeBlueCircle": 13.7,
+          "clearOfBottle": 15.1,
+          "spareBeforeOpenControl": 13.7,
+          "tagReturnsAt": "417ms, 17.4px clear",
+          "failures": 0,
+          "firstFailures": []
+        },
+        "375": {
+          "cardWidth": 109,
+          "widestTag": 42.3,
+          "widestCount": 10,
+          "spareBeforePlusButton": 14.7,
+          "spareBeforeBlueCircle": 18.7,
+          "clearOfBottle": 15.4,
+          "spareBeforeOpenControl": 18.7,
+          "tagReturnsAt": "382ms, 22.7px clear",
+          "failures": 0,
+          "firstFailures": []
+        },
+        "390": {
+          "cardWidth": 114,
+          "widestTag": 42.3,
+          "widestCount": 10,
+          "spareBeforePlusButton": 15.7,
+          "spareBeforeBlueCircle": 19.7,
+          "clearOfBottle": 15.6,
+          "spareBeforeOpenControl": 19.7,
+          "tagReturnsAt": "381ms, 23.5px clear",
+          "failures": 0,
+          "firstFailures": []
+        },
+        "430": {
+          "cardWidth": 127.3,
+          "widestTag": 42.3,
+          "widestCount": 10,
+          "spareBeforePlusButton": 29,
+          "spareBeforeBlueCircle": 33,
+          "clearOfBottle": 16.3,
+          "spareBeforeOpenControl": 33,
+          "tagReturnsAt": "398ms, 37.7px clear",
+          "failures": 0,
+          "firstFailures": []
+        }
+      }
+    }
+  },
+  "real": {
+    "360": {
+      "total": 3,
+      "wrong": [],
+      "counts": [
+        3,
+        4,
+        6
+      ]
+    },
+    "375": {
+      "total": 3,
+      "wrong": [],
+      "counts": [
+        3,
+        4,
+        6
+      ]
+    },
+    "390": {
+      "total": 3,
+      "wrong": [],
+      "counts": [
+        3,
+        4,
+        6
+      ]
+    },
+    "430": {
+      "total": 3,
+      "wrong": [],
+      "counts": [
+        3,
+        4,
+        6
+      ]
+    }
+  }
+}

@@ -202,7 +202,7 @@ export const words: StorefrontDictionary = {
     brand: "Chapa",
     originalPrice: "Bei Ya Awali",
     quantity: "Idadi",
-    leftShort: "Zipo {count}",
+    leftShort: "{count} tu",
     onlyLeft: "Zimebaki {count} tu",
     qtyDecrease: "Punguza Idadi",
     qtyIncrease: "Ongeza Idadi",

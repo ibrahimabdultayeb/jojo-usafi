@@ -1,0 +1,293 @@
+{
+ "summary": {
+  "base": "http://127.0.0.1:3403",
+  "database": "http://127.0.0.1:54321",
+  "minutes": 1.6,
+  "runs": 7,
+  "screens": 108,
+  "orders": {
+   "before": 336,
+   "after": 342,
+   "placedBySuite": 6,
+   "createdBySuiteShoppers": 6,
+   "createdByAnyone": 6,
+   "notConfirmed": [],
+   "numbers": [
+    {
+     "order": "JU-000075",
+     "run": "chromium 1920x1080 journey"
+    },
+    {
+     "order": "JU-000076",
+     "run": "chromium 1440x900 journey"
+    },
+    {
+     "order": "JU-000077",
+     "run": "chromium 1024x768 journey"
+    },
+    {
+     "order": "JU-000078",
+     "run": "webkit 1440x900 journey"
+    },
+    {
+     "order": "JU-000079",
+     "run": "webkit 1920x1080 journey"
+    },
+    {
+     "order": "JU-000080",
+     "run": "webkit 1024x768 journey"
+    }
+   ]
+  },
+  "styles": {
+   "mainButtons": {
+    "oklch(0.929 0.013 255.508) · 44px · 700 14px Manrope": "shop by category \"Haipatikani\" (1440x900 chromium)",
+    "oklch(0.208 0.042 265.755) · 56px · 700 16px Archivo": "product \"Add To CartView Cart\" (1024x768 chromium)",
+    "rgb(30, 95, 208) · 56px · 700 16px Archivo": "product from search \"Weka KikapuniOna Kikapu\" (1024x768 chromium)",
+    "oklab(0.969593 -0.0024935 -0.0141174) · 56px · 600 16px Manrope": "checkout, delivery \"Kariakoo (local) — TZS 4,000Ma\" (1920x1080 chromium)",
+    "oklab(0.987089 -0.00103222 -0.00598101) · 56px · 600 16px Manrope": "checkout, delivery \"Kariakoo (local) — TZS 4,000Ma\" (1440x900 chromium)",
+    "oklab(0.993991 -0.00045579 -0.00277146) · 56px · 600 16px Manrope": "checkout, payment \"Kariakoo (local) — TZS 4,000Ma\" (1440x900 chromium)",
+    "oklch(0.208 0.042 265.755) · 56px · 700 16px Manrope": "order received \"Fuatilia Agizo HiliFuatilia Ag\" (1920x1080 chromium)",
+    "rgb(243, 246, 250) · 44px · 400 16px Manrope": "home \"Tafuta bidhaa…\" (1024x768 webkit)",
+    "rgb(30, 95, 208) · 52px · 600 16px Manrope": "home \"Nunua Bidhaa Zote\" (1024x768 webkit)",
+    "oklch(0.208 0.042 265.755005) · 44px · 700 14px Manrope": "shop by category \"Chuja Na Panga1Chapa\" (1024x768 webkit)",
+    "oklch(0.929 0.013 255.507996) · 44px · 700 14px Manrope": "shop by category \"Haipatikani\" (1024x768 webkit)",
+    "oklch(0.208 0.042 265.755005) · 48px · 700 16px Manrope": "shop, filtered \"Onyesha Zaidi (Zimebaki 71)\" (1024x768 webkit)",
+    "oklch(0.208 0.042 265.755005) · 56px · 700 16px Archivo": "product \"Add To CartView Cart\" (1440x900 webkit)",
+    "oklch(0.208 0.042 265.755005) · 56px · 700 16px Manrope": "order received \"Fuatilia Agizo HiliFuatilia Ag\" (1440x900 webkit)",
+    "rgb(30, 95, 208) · 50px · 600 16px Manrope": "cart \"Checkout\" (1024x768 webkit)",
+    "rgb(24, 79, 176) · 50px · 600 16px Manrope": "checkout, phone mistake \"Continue To Delivery\" (1024x768 webkit)"
+   },
+   "prices": {
+    "Archivo 900": "home \"TZS 34,000\" (1440x900 chromium)",
+    "Manrope 900": "shop by category \"TZS 38,400\" (1440x900 chromium)",
+    "Manrope 700": "product \"TZS 34,000\" (1024x768 chromium)",
+    "Manrope 600": "cart \"TZS 34,000\" (1440x900 chromium)",
+    "Archivo 800": "home \"TZS 34,000\" (1024x768 webkit)"
+   }
+  }
+ },
+ "findings": [
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "home",
+   "check": "layout shift",
+   "detail": "0.029 (form.showroom-header-search, #text, #text)",
+   "severity": "warn",
+   "url": "/"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "shop, products per row",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop?category=laundry-care"
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "shop, products per row",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop?category=laundry-care"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "shop, products per row",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop?category=laundry-care"
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "shop page 2",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop?category=laundry-care"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "shop page 2",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop?category=laundry-care"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "shop page 2",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop?category=laundry-care"
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "card size changed",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "card size changed",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "card size changed",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop"
+  },
+  {
+   "browser": "webkit",
+   "size": "1024x768",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "shop, products per row",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop?category=laundry-care"
+  },
+  {
+   "browser": "webkit",
+   "size": "1024x768",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "shop page 2",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop?category=laundry-care"
+  },
+  {
+   "browser": "webkit",
+   "size": "1440x900",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "shop, products per row",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop?category=laundry-care"
+  },
+  {
+   "browser": "webkit",
+   "size": "1440x900",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "shop page 2",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop?category=laundry-care"
+  },
+  {
+   "browser": "webkit",
+   "size": "1024x768",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "card size changed",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop"
+  },
+  {
+   "browser": "webkit",
+   "size": "1920x1080",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "shop, products per row",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop?category=laundry-care"
+  },
+  {
+   "browser": "webkit",
+   "size": "1920x1080",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "shop page 2",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop?category=laundry-care"
+  },
+  {
+   "browser": "webkit",
+   "size": "1440x900",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "card size changed",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/shop"
+  },
+  {
+   "browser": "webkit",
+   "size": "1920x1080",
+   "lang": "sw",
+   "scenario": "journey",
+   "screen": "card size changed",
+   "check": "waiting for the new Shop page",
+   "detail": "this /shop has no paging, per-row choice or size chips on cards yet",
+   "severity": "pending",
+   "url": "/sw/shop"
+  },
+  {
+   "browser": "webkit",
+   "size": "1024x768",
+   "lang": "en",
+   "scenario": "journey",
+   "screen": "search and add",
+   "check": "step failed",
+   "detail": "locator.waitFor: Timeout 12000ms exceeded.",
+   "severity": "fail",
+   "url": "/product/multix-multipurpose-detergent-lemon-fresh-5lt",
+   "shot": "001-webkit-1024x768-en-FAILED-search-and-add.jpg"
+  }
+ ]
+}

@@ -103,13 +103,15 @@ export function PdpAddBar({ target, price, packSize, quantity, soldOut, hydrated
       className={`pdp-bar fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_18px_rgb(10_27_61/0.08)] transition-[transform,visibility] duration-[240ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none sm:hidden ${show ? "visible translate-y-0" : "invisible translate-y-[110%]"}`}
     >
       <div className="shell flex items-center gap-3" style={{ height: BAR_HEIGHT }}>
+        {/* Names are never cut: on narrow phones the name may take a second line, and the
+            in-cart note steps aside (the button already says View Cart). */}
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="truncate text-sm font-semibold text-slate-900">{[name, packSize].filter(Boolean).join(" · ")}</p>
+          <p className="text-sm leading-[1.2] font-semibold text-slate-900">{[name, packSize].filter(Boolean).join(" · ")}</p>
           <p className="pdp-bar-price mt-1 flex items-baseline gap-2 whitespace-nowrap">
             <span className="font-display text-base font-extrabold text-[#0a1b3d]">
               <span className="mr-0.5 font-sans text-xs font-semibold text-[#52637f]">{site.currency}</span>{formatAmount(price)}
             </span>
-            {note && <span data-kind={soldOut ? "out" : "cart"} className="truncate text-xs font-semibold">{note}</span>}
+            {note && <span data-kind={soldOut ? "out" : "cart"} className={`text-xs font-semibold ${soldOut ? "" : "max-[389.98px]:hidden"}`}>{note}</span>}
           </p>
         </div>
         <button
