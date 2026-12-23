@@ -1,0 +1,55 @@
+# Approved animations
+
+The owner's chosen animations. See [[DESIGN]] for the wider visual rules.
+
+**Read this before building or mocking up anything that opens, changes, loads, counts, slides or
+responds to a tap. If the situation is listed, use that animation. Never use a plain browser
+control, a new effect or a lookalike in its place.** This covers the shop, the admin and every
+mockup, on phones, tablets and PCs. When the owner approves or rejects an animation, update this
+note in the same piece of work.
+
+## Chosen by the owner
+
+| When | Use | Where it lives | Key details |
+|---|---|---|---|
+| Any dropdown | React Bits [Glide Select](https://reactbits.dev/micro/glide-select) | `src/components/ui/GlideSelect.tsx` | Opens from its corner in 180ms, closes in 120ms; the highlight glides between rows in 220ms; tick on the chosen row. No plain `<select>` on screen, ever. |
+| Add to cart on a product card | The plus that opens into − 1 + | `AddToCartControl` in `src/components/product/AddToCartControl.tsx` | One pill that never unmounts; 300ms `cubic-bezier(0.34,1.45,0.64,1)`; bin at quantity 1; opens leftwards. Every device. |
+| Add to cart on the product page | The quantity and button gliding widths together | `AddToCartButton`, same file | 380ms `cubic-bezier(0.32,0.72,0,1)`; nothing below moves. |
+| Changing size on the product page | Smooth photo cross-fade and gentle scroll | `src/components/product/variant-switch.ts` | Loader in the centre while a photo loads; never snaps to the top. |
+| Menu and cart opening | The layered side drawer from the right | `src/components/ui/SlideOver.tsx`, `src/components/layout/StaggeredMenu.tsx` | Blue and green layers, then the panel, then items one after another. Same on phones, tablets and PC. |
+| Arrows on links and category tiles | Arrow swap | `src/components/ui/ArrowSwap.tsx` | One forward pass, 620ms, small hover area, never replays on leaving. Once on tap on phones. |
+| Shop By Need on PC | The scroll-driven slides with drawn backgrounds | `src/components/home/NeedCarousel.tsx`, `NeedMotif.tsx` | "I love the animation." Do not change on PC. On phones and tablets: a swipe row that never holds the scroll. |
+| Brand logos | React Bits [Logo Loop](https://reactbits.dev/animations/logo-loop) | `src/components/ui/LogoLoop.tsx` | One continuous track, pauses on hover, no playback button. |
+| Hero bottles on PC | The round button that grows into "View Product" | `src/components/home/Showroom.tsx` | PC only. No arrow circles on phones or tablets. |
+| Shop paging | Rolling numbers, sliding page, gliding page pill, cards moving to new places | `src/components/shop/paging/` (being built) | Requested 23 December 2026: "all of this should be animated". |
+| Filters and either/or choices | React Bits [Rubber Segment](https://reactbits.dev/micro/rubber-segment) | `src/components/ui/RubberSegment.tsx`; admin `kit/Segment.tsx` | The admin must use it. Dropdowns stay dropdowns. |
+| Lists in the admin | React Bits [Animated List](https://reactbits.dev/components/animated-list) | `src/components/ui/AnimatedList.tsx` | Scale and fade in on scroll, gradient edges, arrow keys. |
+| Admin date range | React Bits [Trim Range](https://reactbits.dev/micro/trim-range) | `src/components/admin/charts/TrimRange.tsx` | Always visible, dates written out. |
+| Admin charts | Everything animates when any filter changes | `src/components/admin/charts/` | Bars morph, axes glide, numbers roll, rows slide. Nothing pops in. |
+| Page and button loading | React Bits [Lattice Loader](https://reactbits.dev/micro/lattice-loader) | `src/components/ui/LatticeLoader.tsx`, `Loader.tsx` | Centred; the button never changes size. |
+| Admin sidebar menu | React Bits [Branched Menu](https://reactbits.dev/micro/branched-menu) | Admin sidebar | Opening and closing moves things sideways only. |
+
+## Already in use, follow for consistency
+
+- Language pop-up: 200ms fade with a slight scale, always centred (`LanguageGate.tsx`).
+- Filter & Sort on phones: `src/components/ui/BottomSheet.tsx`.
+- Admin controls in `src/components/admin/kit/`: Hold Button, Fuse Button, Swipe Toast, Squish
+  Switch, Jelly Radio, Spring Check, Scrub Field, Status Mark and Counter, all from React Bits.
+
+## Rejected, never use
+
+- **Star Border**, or any light, glow or star travelling around a button.
+- Large white arrow circles over the bottles on phones and tablets.
+- Animations that replay when the pointer leaves, or trigger from a large hover area.
+- Bottom sheets for the menu or cart.
+- Sections that hold the scroll on phones and tablets.
+- A separate playback control for the logo loop.
+- Anything that pops in from nowhere, or makes unrelated content jump.
+
+## Always
+
+- Smooth and unhurried; animate position and opacity, not layout, wherever possible.
+- The page behind an open pop-up never scrolls.
+- People who turn off motion get an instant change or a short fade.
+- Check the movement frame by frame, not only the start and end pictures.
+- React Bits parts are adapted copies: credit them in `THIRD_PARTY_NOTICES.md`.
