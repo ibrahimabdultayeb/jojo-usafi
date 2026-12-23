@@ -26,8 +26,11 @@ html.app {
 }
 html.app::-webkit-scrollbar { display: none; }
 html.app.locked, html.app.locked body { overflow: hidden; }
+html.app { --maxw: 1180px; }
 @media (min-width: 600px) { html.app { --head: 64px; --pad: 24px; } }
 @media (min-width: 1000px) { html.app { --pad: 32px; } }
+/* Laptops: content keeps a centred maximum width; the bars span the screen but align with it. */
+@media (min-width: 1280px) { html.app { --maxw: 1320px; --gutter: max(var(--pad), (100vw - var(--maxw)) / 2 + var(--pad)); } }
 html.app * { box-sizing: border-box; }
 html.app body { margin: 0; background: var(--page); color: var(--ink); font: 400 16px/1.45 var(--sans); -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
 /* Resets carry zero specificity, so every designed class wins over them. */
@@ -103,6 +106,7 @@ html[data-head="hidden"] .hdr { transform: translateY(-100%); }
   .hlink { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; font: 600 14px/1 var(--sans); color: var(--text); }
 }
 @media (max-width: 999px) { .hlink { display: none; } }
+@media (min-width: 1280px) { .hdr { padding-inline: var(--gutter); } .catnav { padding-inline: calc(var(--gutter) - 12px); } }
 
 /* ---------- Dock (phones only) ---------- */
 .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: repeat(5, 1fr); height: var(--dock); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgb(10 27 61 / 6%); }
@@ -118,15 +122,18 @@ html.has-dock .page { padding-bottom: calc(var(--dock) + 24px); }
 @media (min-width: 600px) { html.has-dock .page { padding-bottom: 32px; } }
 
 /* ---------- Sections ---------- */
-.wrap { padding-inline: var(--pad); max-width: 1180px; margin-inline: auto; }
+.wrap { padding-inline: var(--pad); max-width: var(--maxw); margin-inline: auto; }
 .sec { padding-block: 24px 8px; }
 .sec-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .sec-h .tlink { flex: none; font-size: 14px; }
 .sec-k { display: block; margin-bottom: 4px; color: var(--muted); font: 600 14px/1.3 var(--sans); }
 
 /* ---------- Hero (approved scene: panorama + separate cut-outs) ---------- */
-.hero { position: relative; overflow: hidden; height: var(--hero-h); background: #c9d9ea; isolation: isolate; }
-.hero-canvas { position: absolute; left: var(--cx); top: var(--cy); width: var(--cw); aspect-ratio: 3 / 1; }
+/* The canvas is the 3:1 panorama; cut-outs and price tags sit on its pedestals by percentage,
+   exactly as on the live site. The stage is a size container, so every position is in cqw of it. */
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.hero-stage { position: relative; container-type: inline-size; overflow: hidden; }
+.hero-canvas { position: absolute; left: var(--cx); top: var(--cy, auto); bottom: var(--cb, auto); width: var(--cw); aspect-ratio: 3 / 1; }
 .hero-canvas > img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .stand { position: absolute; z-index: 2; transform: translate(-50%, -100%); }
 .stand img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 8px rgb(10 26 46 / 22%)); }
@@ -135,27 +142,47 @@ html.has-dock .page { padding-bottom: calc(var(--dock) + 24px); }
 .stand-multix { left: 62.5%; top: 64.15%; width: 7.83%; height: 37.6%; }
 .stand-ozone { left: 74.85%; top: 70.4%; width: 4.45%; height: 30.9%; }
 .stand-softi { left: 52.05%; top: 76.1%; width: 3.24%; height: 22.9%; }
-.cue { position: absolute; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: rgb(255 255 255 / 94%); color: var(--blue); box-shadow: 0 4px 14px rgb(10 27 61 / 16%); transform: translate(-50%, -50%); transition: transform var(--fast) var(--ease); }
-.cue:active { transform: translate(-50%, -50%) scale(.94); }
-.hero-copy { position: relative; z-index: 4; padding: 18px var(--pad) 0; max-width: 560px; }
-.hero-copy .h-hero span { color: var(--blue); display: block; }
-.hero-copy .tlink { margin-top: 4px; }
+/* Price tag on the pedestal front, like a gallery plinth label. */
+.ptag { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 3px; height: 22px; padding: 0 8px; border-radius: 999px; background: rgb(255 255 255 / 86%); color: var(--ink); font: 800 14px/1 var(--display); letter-spacing: -.01em; white-space: nowrap; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 70%), 0 3px 10px rgb(10 27 61 / 18%); transform: translate(-50%, -50%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.ptag .cur { font: 600 12px/1 var(--sans); color: var(--muted); letter-spacing: 0; }
+.ptag::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); }
+.hero-copy { position: relative; z-index: 4; }
+.eyebrow { display: flex; align-items: center; gap: 10px; color: #123e8f; font: 600 12px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.eyebrow::before { content: ""; flex: none; width: 24px; height: 2px; border-radius: 2px; background: var(--blue); }
+.hero-copy .h-hero { margin-top: 8px; }
+.hero-copy .h-hero span { display: block; color: var(--blue); }
 .hero-lede { display: none; }
-/* The canvas is the 3:1 panorama; cut-outs sit on its pedestals by percentage,
-   exactly as on the live site. Phones: stand to the right, headline over the wall. */
-html.app { --cw: 231vw; --cx: -80.3vw; --cy: 0px; --hero-h: 69.3vw; }
-@media (max-width: 359px) { .h-hero { font-size: 26px; } .hero-copy .tlink { font-size: 14px; } }
+.hero-copy .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 16px; }
+.btn-hero { min-height: 52px; padding: 0 22px 0 24px; box-shadow: 0 10px 24px -8px rgb(30 95 208 / 60%); }
+.hero-alt { display: none; }
+@media (max-width: 359px) { .h-hero { font-size: 26px; } .eyebrow { display: none; } .hero-copy .h-hero { margin-top: 0; } }
+
+/* Chosen after comparing two tries (review/hero-try1-showroom-wall.jpg and
+   review/hero-try2-framed-stage.jpg): "Showroom wall". On phones the wall continues up behind
+   the copy and the whole stand stands below it, so the headline never meets a bottle or the arch. */
+.hero { background: linear-gradient(180deg, #f4f8fc 0%, #dde8f2 46%, #9db6ca 100%); }
+.hero .hero-copy { padding: 20px var(--pad) 12px; }
+.hero-stage { height: 72vw; }
+.hero-canvas { --cw: 250cqw; --cx: -107.5cqw; --cy: -5.5cqw; -webkit-mask-image: linear-gradient(#0000 6%, #000 14%); mask-image: linear-gradient(#0000 6%, #000 14%); }
+
 @media (min-width: 600px) {
-  html.app { --cw: 180vw; --cx: -40.5vw; --cy: calc(88px - 15.93vw); --hero-h: calc(88px + 38.07vw); }
-  .hero-copy { padding: 48px var(--pad) 0; max-width: 46%; }
-  .hero-lede { display: block; margin-top: 14px; color: #17314f; font-size: 16px; }
-  .hero-copy .actions { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; margin-top: 20px; }
+  .hero-lede { display: block; max-width: 440px; margin-top: 12px; color: #17314f; font-size: 16px; }
+  .hero-alt { display: inline-flex; }
+  .hero-copy .actions { margin-top: 20px; }
+  /* Tablets: the full scene behind; the copy over the plain wall on the left, washed lighter.
+     The stage is anchored to the bottom, so extra copy only adds wall above it. */
+  .hero { min-height: 48vw; background: linear-gradient(180deg, #eef4f9 0%, #a9c0d4 100%); }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgb(244 248 252 / 74%) 0%, rgb(244 248 252 / 42%) 34%, rgb(244 248 252 / 0%) 52%); pointer-events: none; }
+  .hero .hero-copy { padding: 40px var(--pad) 32px; max-width: 48%; }
+  .hero-stage { position: absolute; inset: 0; height: auto; margin: 0; }
+  .hero-canvas { --cw: 150cqw; --cx: -21.5cqw; --cy: auto; --cb: -2cqw; -webkit-mask-image: linear-gradient(#0000 0%, #000 8%); mask-image: linear-gradient(#0000 0%, #000 8%); }
 }
 @media (min-width: 1000px) {
-  html.app { --cw: 150vw; --cx: -19.75vw; --cy: calc(96px - 13.28vw); --hero-h: calc(96px + 29.7vw); }
-  .hero-copy { padding-top: 64px; max-width: 46%; }
+  .hero { min-height: calc(96px + 31vw); }
+  .hero .hero-copy { padding-top: 64px; max-width: 46%; }
+  .hero-canvas { --cx: -19.75cqw; --cb: -5.5cqw; }
 }
-.hero-b .h-hero { font-size: 26px; }
+@media (min-width: 1280px) { .hero .hero-copy { margin-left: max(0px, (100vw - var(--maxw)) / 2); } }
 .stand-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px var(--pad) 4px; background: #fff; border-bottom: 1px solid var(--line); }
 .stand-strip .sk { display: block; grid-column: 1 / -1; color: var(--muted); font: 600 14px/1.2 var(--sans); }
 .mini { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -299,7 +326,7 @@ html[data-head="hidden"] .stb { top: 0; }
 .shop-layout { display: block; }
 .side { display: none; }
 @media (min-width: 1000px) {
-  .shop-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 24px; padding-inline: var(--pad); max-width: 1180px; margin: 0 auto; }
+  .shop-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 24px; padding-inline: var(--pad); max-width: var(--maxw); margin: 0 auto; }
   .shop-layout .wrap { padding-inline: 0; }
   .side { display: block; position: sticky; top: calc(var(--head) + 64px); align-self: start; padding-top: 12px; }
   .side h3 { margin: 16px 0 6px; font: 600 14px/1.2 var(--sans); color: var(--muted); }
@@ -435,7 +462,7 @@ html[data-head="hidden"] .stb { top: 0; }
 .pbar .btn { flex: none; }
 html.has-dock .pbar { bottom: var(--dock); }
 @media (min-width: 600px) {
-  .pdp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 8px var(--pad) 0; max-width: 1180px; margin: 0 auto; }
+  .pdp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 8px var(--pad) 0; max-width: var(--maxw); margin: 0 auto; }
   .pdp .gal { position: sticky; top: calc(var(--head) + 16px); align-self: start; border-radius: 20px; overflow: hidden; }
   .gal-slide { height: 400px; }
   .thumbs { display: flex; gap: 8px; padding: 0 12px 12px; }
@@ -509,7 +536,7 @@ textarea.inp { height: 88px; padding: 12px 14px; resize: none; }
 .done-step .ic-c { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--green-bg); color: var(--green); flex: none; }
 .form { padding: 16px var(--pad) 8px; background: #fff; }
 .form h2 { margin-bottom: 14px; }
-.co-layout { display: block; max-width: 1180px; margin: 0 auto; }
+.co-layout { display: block; max-width: var(--maxw); margin: 0 auto; }
 @media (min-width: 1000px) { .co-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; padding: 16px var(--pad); } .co-layout .form, .co-layout .done-step { border-radius: 16px; } .co-layout .done-step { margin-bottom: 12px; border-bottom: 0; } .co-layout aside { position: sticky; top: calc(var(--head) + 16px); } }
 .co-aside { display: none; }
 @media (min-width: 1000px) { .co-aside { display: block; } }
@@ -546,7 +573,7 @@ html.reduce .loop { animation: none; overflow-x: auto; width: auto; }
 html.reduce .logos { overflow-x: auto; }
 html.reduce .lang-card { transform: none; }
 html.reduce .badge.pop, html.reduce .swap { animation: fade 120ms both; }
-html.reduce .btn:active, html.reduce .ibtn-p:active, html.reduce .tile:active, html.reduce .cue:active { transform: none; }
+html.reduce .btn:active, html.reduce .ibtn-p:active, html.reduce .tile:active { transform: none; }
 @media (prefers-reduced-motion: reduce) { html.app:not(.motion-on) { scroll-behavior: auto; } }
 
 </style>
@@ -908,18 +935,23 @@ if (document.documentElement.classList.contains("app")) {
   }
 
   /* ---------- Home ---------- */
+  /* Hero: the approved scene (panorama + separate cut-outs on its pedestals) with the copy kept
+     clear of every bottle and the arch. The cut-outs are the links; no arrow circles.
+     Price tags sit on the pedestal fronts (Version A only: Version B lists the prices below). */
   function hero(b) {
-    const stand = [["softi", "EP09-A07", "softi-500ml.webp", 53.9, 55], ["multix", "EP01-A02", "multix-5l.webp", 66.6, 29.5], ["ozone", "EP05-A03", "ozone-15l.webp", 72.2, 42.5]];
+    // [key, sku, cut-out, pedestal-front centre x %, y % of the panorama]
+    const stand = [["softi", "EP09-A07", "softi-500ml.webp", 52.1, 82.4], ["multix", "EP01-A02", "multix-5l.webp", 62.5, 75], ["ozone", "EP05-A03", "ozone-15l.webp", 74.9, 77.6]];
     return `<section class="hero ${b ? "hero-b" : ""}" aria-labelledby="hero-t">
-      <div class="hero-canvas" aria-hidden="false"><img class="bg" src="assets/s/showroom-panorama.webp" alt="" fetchpriority="high">
-        ${stand.map(([k, sku, img]) => { const { f, s } = bySku.get(sku); return `<a class="stand stand-${k}" href="#/p/${f.id}?s=${sku}" aria-label="${t("viewProduct")} · ${esc(full(f))} · ${s.size}"><img src="assets/s/${img}" alt=""></a>`; }).join("")}
-        ${stand.map(([k, sku, , x, y]) => { const { f } = bySku.get(sku); return `<a class="cue" style="left:${x}%;top:${y}%" href="#/p/${f.id}?s=${sku}" tabindex="-1" aria-hidden="true">${I("arrowUpRight", "ic-s")}</a>`; }).join("")}
-      </div>
       <div class="hero-copy">
-        <h1 class="h-hero" id="hero-t">${t("heroLines")[0]}<span>${t("heroLines")[1]}</span></h1>
+        <p class="eyebrow">${t("heroLabel")}</p>
+        <h1 class="h-hero" id="hero-t">${t("heroLines")[0]} <span>${t("heroLines")[1]}</span></h1>
         <p class="hero-lede">${t("heroBody")}</p>
-        <div class="actions">${isPhone() ? `<a class="tlink" href="#/shop">${t("shopAll")}${I("arrowRight", "ic-s")}</a>` : `<a class="btn btn-p" href="#/shop">${t("shopAll")}${I("arrowRight", "ic-s")}</a><a class="tlink" href="#categories">${t("byCategory")}${I("arrowUpRight", "ic-s")}</a>`}</div>
-      </div></section>`;
+        <div class="actions"><a class="btn btn-p btn-hero" href="#/shop">${t("shopAll")}${I("arrowRight", "ic-s")}</a><a class="tlink hero-alt" href="#categories">${t("byCategory")}${I("arrowUpRight", "ic-s")}</a></div>
+      </div>
+      <div class="hero-stage"><div class="hero-canvas"><img class="bg" src="assets/s/showroom-panorama.webp" alt="" fetchpriority="high">
+        ${stand.map(([k, sku, img]) => { const { f, s } = bySku.get(sku); return `<a class="stand stand-${k}" href="#/p/${f.id}?s=${sku}" aria-label="${t("viewProduct")} · ${esc(full(f))} · ${s.size} · TZS ${fmt(s.price)}"><img src="assets/s/${img}" alt=""></a>`; }).join("")}
+        ${b ? "" : stand.map(([k, sku, , x, y]) => { const { f, s } = bySku.get(sku); return `<a class="ptag ptag-${k}" style="left:${x}%;top:${y}%" href="#/p/${f.id}?s=${sku}" tabindex="-1" aria-hidden="true"><span class="cur">TZS</span>${fmt(s.price)}</a>`; }).join("")}
+      </div></div></section>`;
   }
   function standStrip() {
     return `<section class="stand-strip" aria-label="${t("onStand")}"><span class="sk">${t("onStand")}</span>${D.stand.map(sku => { const { f, s } = bySku.get(sku); return `<div class="mini"><span class="nm">${esc(f.brandName)} · ${s.size}</span><div class="row">${P(s.price)}<button class="btn btn-p" data-act="add" data-sku="${sku}" aria-label="${esc(t("addAria", { name: `${full(f)} ${s.size}` }))}">${I("plus", "ic-s")}${t("add")}</button></div></div>`; }).join("")}</section>`;

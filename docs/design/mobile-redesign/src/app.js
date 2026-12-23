@@ -144,18 +144,23 @@
   }
 
   /* ---------- Home ---------- */
+  /* Hero: the approved scene (panorama + separate cut-outs on its pedestals) with the copy kept
+     clear of every bottle and the arch. The cut-outs are the links; no arrow circles.
+     Price tags sit on the pedestal fronts (Version A only: Version B lists the prices below). */
   function hero(b) {
-    const stand = [["softi", "EP09-A07", "softi-500ml.webp", 53.9, 55], ["multix", "EP01-A02", "multix-5l.webp", 66.6, 29.5], ["ozone", "EP05-A03", "ozone-15l.webp", 72.2, 42.5]];
+    // [key, sku, cut-out, pedestal-front centre x %, y % of the panorama]
+    const stand = [["softi", "EP09-A07", "softi-500ml.webp", 52.1, 82.4], ["multix", "EP01-A02", "multix-5l.webp", 62.5, 75], ["ozone", "EP05-A03", "ozone-15l.webp", 74.9, 77.6]];
     return `<section class="hero ${b ? "hero-b" : ""}" aria-labelledby="hero-t">
-      <div class="hero-canvas" aria-hidden="false"><img class="bg" src="assets/s/showroom-panorama.webp" alt="" fetchpriority="high">
-        ${stand.map(([k, sku, img]) => { const { f, s } = bySku.get(sku); return `<a class="stand stand-${k}" href="#/p/${f.id}?s=${sku}" aria-label="${t("viewProduct")} · ${esc(full(f))} · ${s.size}"><img src="assets/s/${img}" alt=""></a>`; }).join("")}
-        ${stand.map(([k, sku, , x, y]) => { const { f } = bySku.get(sku); return `<a class="cue" style="left:${x}%;top:${y}%" href="#/p/${f.id}?s=${sku}" tabindex="-1" aria-hidden="true">${I("arrowUpRight", "ic-s")}</a>`; }).join("")}
-      </div>
       <div class="hero-copy">
-        <h1 class="h-hero" id="hero-t">${t("heroLines")[0]}<span>${t("heroLines")[1]}</span></h1>
+        <p class="eyebrow">${t("heroLabel")}</p>
+        <h1 class="h-hero" id="hero-t">${t("heroLines")[0]} <span>${t("heroLines")[1]}</span></h1>
         <p class="hero-lede">${t("heroBody")}</p>
-        <div class="actions">${isPhone() ? `<a class="tlink" href="#/shop">${t("shopAll")}${I("arrowRight", "ic-s")}</a>` : `<a class="btn btn-p" href="#/shop">${t("shopAll")}${I("arrowRight", "ic-s")}</a><a class="tlink" href="#categories">${t("byCategory")}${I("arrowUpRight", "ic-s")}</a>`}</div>
-      </div></section>`;
+        <div class="actions"><a class="btn btn-p btn-hero" href="#/shop">${t("shopAll")}${I("arrowRight", "ic-s")}</a><a class="tlink hero-alt" href="#categories">${t("byCategory")}${I("arrowUpRight", "ic-s")}</a></div>
+      </div>
+      <div class="hero-stage"><div class="hero-canvas"><img class="bg" src="assets/s/showroom-panorama.webp" alt="" fetchpriority="high">
+        ${stand.map(([k, sku, img]) => { const { f, s } = bySku.get(sku); return `<a class="stand stand-${k}" href="#/p/${f.id}?s=${sku}" aria-label="${t("viewProduct")} · ${esc(full(f))} · ${s.size} · TZS ${fmt(s.price)}"><img src="assets/s/${img}" alt=""></a>`; }).join("")}
+        ${b ? "" : stand.map(([k, sku, , x, y]) => { const { f, s } = bySku.get(sku); return `<a class="ptag ptag-${k}" style="left:${x}%;top:${y}%" href="#/p/${f.id}?s=${sku}" tabindex="-1" aria-hidden="true"><span class="cur">TZS</span>${fmt(s.price)}</a>`; }).join("")}
+      </div></div></section>`;
   }
   function standStrip() {
     return `<section class="stand-strip" aria-label="${t("onStand")}"><span class="sk">${t("onStand")}</span>${D.stand.map(sku => { const { f, s } = bySku.get(sku); return `<div class="mini"><span class="nm">${esc(f.brandName)} · ${s.size}</span><div class="row">${P(s.price)}<button class="btn btn-p" data-act="add" data-sku="${sku}" aria-label="${esc(t("addAria", { name: `${full(f)} ${s.size}` }))}">${I("plus", "ic-s")}${t("add")}</button></div></div>`; }).join("")}</section>`;

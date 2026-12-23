@@ -103,6 +103,22 @@ for (const size of sizes) {
             if (x > 1 && y > 1) overlaps.push(`text "${tx.textContent.trim().slice(0, 16)}" under ${btn.className || btn.tagName} (${Math.round(x)}x${Math.round(y)})`);
           }
         }
+        // Hero: the copy keeps 8px clear of every bottle, price tag, the arch and the ribbed panel.
+        const heroHits = [];
+        const canvas = document.querySelector(".hero-canvas");
+        if (canvas && visible(canvas) && !overlay) {
+          const c = canvas.getBoundingClientRect();
+          const R = (x1, y1, x2, y2) => ({ left: c.left + c.width * x1, top: c.top + c.height * y1, right: c.left + c.width * x2, bottom: c.top + c.height * y2 });
+          const scene = [["arch", R(.533, .15, .672, .75)], ["ribbed panel", R(.656, .08, .772, .72)], ...[...document.querySelectorAll(".stand img, .ptag")].map(el => [el.closest(".stand")?.className.split(" ")[1] || el.className.split(" ")[1], el.getBoundingClientRect()])];
+          const boxes = [];
+          for (const el of document.querySelectorAll(".hero-copy :is(h1, .eyebrow, .hero-lede)")) if (visible(el)) { const rg = document.createRange(); rg.selectNodeContents(el); for (const r of rg.getClientRects()) boxes.push([el.tagName.toLowerCase(), r]); }
+          for (const el of document.querySelectorAll(".hero-copy .actions > *")) if (visible(el)) boxes.push([el.className.split(" ").pop(), el.getBoundingClientRect()]);
+          for (const [n, r] of boxes) for (const [sn, s] of scene) {
+            const x = Math.min(r.right + 8, s.right) - Math.max(r.left - 8, s.left), y = Math.min(r.bottom + 8, s.bottom) - Math.max(r.top - 8, s.top);
+            if (x > 0 && y > 0) heroHits.push(`hero ${n} within 8px of ${sn}`);
+          }
+        }
+        overlaps.push(...new Set(heroHits));
         const fontset = {};
         for (const el of scope.querySelectorAll("*")) {
           if (!visible(el)) continue;
