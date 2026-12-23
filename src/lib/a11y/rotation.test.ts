@@ -167,6 +167,18 @@ describe("tablet rotation", () => {
     p.stop?.();
   });
 
+  it("keeps the shelf when the screen starts turning before the orientation label flips", () => {
+    const p = setup({ width: 1024, height: 768 });
+    p.read.mockReturnValue("Wrong section");
+    p.resize(1016, 1004); // Already across the grid breakpoint, still landscape.
+    p.rail.dispatchEvent(new Event("scroll"));
+    p.resize(786, 1014);
+    p.resize(768, 1024);
+    p.settle();
+    expect(p.place.mock.calls).toEqual([["Laundry"]]);
+    p.stop?.();
+  });
+
   it("handles a quick round trip with only the final resize event", () => {
     const p = setup();
     p.layout(1133, 744);

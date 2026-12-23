@@ -23,8 +23,9 @@ export function keepOnRotation<T>(
 ) {
   if (!navigator.maxTouchPoints && !matchMedia("(any-pointer: coarse)").matches) return;
   const viewport = document.documentElement;
+  const { screen } = window;
   let wide = landscape();
-  let screenWidth = window.screen.width;
+  let { width, height } = screen;
   let anchor = read();
   let frame = 0;
   let pending = false;
@@ -37,10 +38,18 @@ export function keepOnRotation<T>(
   });
 
   function changed() {
-    // A staged turn can cross Shop's page-size breakpoint after the first
-    // resize. Follow those steps only while protecting an actual turn.
+    // A staged turn can cross the grid breakpoint before the orientation
+    // label flips. Look for opposing changes to the two screen dimensions.
+    // A browser resize changes the window, zoom scales both axes together.
     return wide !== landscape() ||
-      ((pending || restoredY !== undefined) && screenWidth !== window.screen.width);
+      (screen.width > width && screen.height < height) ||
+      (screen.width < width && screen.height > height);
+  }
+
+  function sampleScreen() {
+    wide = landscape();
+    width = screen.width;
+    height = screen.height;
   }
 
   function release() {
@@ -82,8 +91,7 @@ export function keepOnRotation<T>(
     // Input can arrive after layout changed but before resize was dispatched.
     if (changed() || pending || restoredY !== undefined) {
       release();
-      wide = landscape();
-      screenWidth = window.screen.width;
+      sampleScreen();
       anchor = read();
     }
   }
@@ -116,8 +124,7 @@ export function keepOnRotation<T>(
 
   function rotate() {
     if (!changed()) return;
-    wide = landscape();
-    screenWidth = window.screen.width;
+    sampleScreen();
     release();
     if (anchor === null) return;
     prepare?.(anchor);
@@ -127,7 +134,7 @@ export function keepOnRotation<T>(
   window.addEventListener("scroll", remember, { passive: true });
   rails.forEach(rail => rail?.addEventListener("scroll", onRailScroll, { passive: true }));
   window.addEventListener("resize", rotate);
-  window.screen.orientation?.addEventListener("change", rotate);
+  screen.orientation?.addEventListener("change", rotate);
   window.addEventListener("orientationchange", rotate);
   const inputs = ["pointerdown", "wheel", "keydown", "touchstart", "touchmove"];
   inputs.forEach(type => window.addEventListener(type, resume, { capture: true, passive: true }));
@@ -136,7 +143,7 @@ export function keepOnRotation<T>(
     window.removeEventListener("scroll", remember);
     rails.forEach(rail => rail?.removeEventListener("scroll", onRailScroll));
     window.removeEventListener("resize", rotate);
-    window.screen.orientation?.removeEventListener("change", rotate);
+    screen.orientation?.removeEventListener("change", rotate);
     window.removeEventListener("orientationchange", rotate);
     inputs.forEach(type => window.removeEventListener(type, resume, true));
   };
