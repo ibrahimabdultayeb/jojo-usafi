@@ -419,6 +419,13 @@ Next image optimisation serves ~20 KB WebP from the 600 KB originals. Script: tm
   drawer; no arrow circles on the phone hero (docs/qa/OWNER-DEC23-MOTION/). No migrations. Checks: typecheck, eslint src (0 errors),
   i18n, 1,804 tests, build. Watch: one WebKit 320 SW language switch lost the shelf position, not reproduced. Real phones untested.
   Still a mockup awaiting approval: category patterns, new hero, shop paging and grid density (docs/design/mobile-redesign/).
+- Wave 25 LIVE (23 Dec, owner: "push whatever is ready live"): `dpl_3WnQr856DXL6p8A57gT3eRWcknwT`, commit `9918e594`. The phone and
+  tablet redesign plus the new Shop on laptops: Home, Shop with paging and products per row, new product card, product page, cart,
+  checkout, receipt, Track Order, Contact, menu and search, faster start-up. No migrations. Checks: typecheck, eslint src (0 errors),
+  i18n, 1,941 tests, build, live phone-size smoke in Chromium and WebKit, EN and SW, up to Checkout (no order placed), no runtime errors.
+  Released before: the final full journey rerun, the native Kiswahili review and a real iPhone test. Known and being fixed: Home can
+  jump when a panel closes with a classic scrollbar; search can close itself just above 1024px; heading half hidden after Next on
+  phones in WebKit. Roll back to Wave 24 (`dpl_BJ1SWoZcByVzPbkyPRWmtHZmV8pD`) if needed.
 - Admin font: owner says the dashboard feels bulky (Archivo 900 figures + Manrope labels). Four-way comparison on real
   screens at docs/design/admin-fonts/index.html (current, Inter, Geist, Plus Jakarta Sans). 22 Dec: OWNER CHOSE PLUS JAKARTA
   SANS (rule recorded in [[DESIGN]]). Frontend is switching the whole admin (evidence: docs/qa/ADMIN-FONT-JAKARTA/).
