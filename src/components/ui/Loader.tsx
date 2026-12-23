@@ -1,11 +1,11 @@
 import type { CSSProperties, ReactNode } from "react";
 import "./LatticeLoader.css";
-import { latticeStepMs, orbitCells, orbitSteps } from "./lattice-orbit";
+import { orbitStepMs, orbitCells, orbitSteps } from "./lattice-orbit";
 
 const orbit = <span className="lattice-loader__layer lattice-loader__run">
   {orbitCells.map((unit, index) => <span key={index} className="lattice-loader__cell"
     data-hole={unit === null ? "" : undefined}
-    style={unit === null ? undefined : { animationDelay: unit * latticeStepMs + "ms" }} />)}
+    style={unit === null ? undefined : { animationDelay: unit * orbitStepMs + "ms" }} />)}
 </span>;
 
 /** All progress uses the same 3x3 Lattice orbit, at three fixed sizes. */
@@ -16,7 +16,7 @@ export function InlineLoader({ size = "small", className = "" }: {
   return <span aria-hidden="true" className={`action-spinner ${className}`}>
     <span className="lattice-loader" data-shape="square" data-status="working"
       style={{ "--ll-cell": cell + "px", "--ll-gap": size === "large" ? "4px" : "2px",
-        "--ll-cycle": orbitSteps * latticeStepMs + "ms" } as CSSProperties}>
+        "--ll-cycle": orbitSteps * orbitStepMs + "ms" } as CSSProperties}>
       <span className="lattice-loader__grid">{orbit}</span>
     </span>
   </span>;
