@@ -15,7 +15,8 @@ import { Suspense, useEffect, useLayoutEffect, useRef, useState, useTransition, 
 import Link from "@/components/ui/LoadingLink";
 import { fullProductNameWith, searchProducts } from "@/lib/catalogue/format";
 import { shopCategories } from "@/components/shop/shop-categories";
-import { hasKitchenCollection } from "@/lib/catalogue/collections";
+import { useShelf } from "@/lib/catalogue/use-shelf";
+import { ShelfProgress } from "@/components/ui/ShelfProgress";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { Spinner } from "@/components/ui/Spinner";
 import { Icon } from "@/components/ui/Icon";
@@ -45,7 +46,7 @@ function SearchTermSync({ onChange }: { onChange: (term: string) => void }) {
 export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly string[] | null; logo?: SiteLogo | null }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { count, openCart, hydrated, isOpen } = useCart();
+  const { count, openCart, storageReady: hydrated, isOpen } = useCart();
   const { t, path, locale } = useLocale();
   const catalogue = useCatalogue();
   const input = useRef<HTMLInputElement>(null);
@@ -65,7 +66,28 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   useHeaderScroll(pathname, checkout);
   const sheet = mobile && searchOpen;
   usePanelHistory("menu", Boolean(menuOpen), setMenuOpen);
-  usePanelHistory("search", sheet, setSearchOpen);
+  // The search sheet normally unmounts synchronously. A tapped tile needs
+  // a paint for ArrowSwap to start. Release history, focus and the lock now,
+  // leaving the inert sheet mounted until the browser starts the arrow.
+  const [paintTap, setPaintTap] = useState(false);
+  usePanelHistory("search", sheet, next => {
+    setPaintTap(!next && !!form.current?.querySelector("[data-category-tile] [data-playing]"));
+    setSearchOpen(next);
+  });
+  useLayoutEffect(() => {
+    if (!paintTap) return;
+    const arrow = form.current?.querySelector("[data-category-tile] [data-playing]");
+    const finish = () => setPaintTap(false);
+    // Chromium can dispatch animationstart several frames after the click.
+    // Bound cleanup if the arrow disappears or motion is disabled mid-tap.
+    const timeout = window.setTimeout(finish, 160);
+    arrow?.addEventListener("animationstart", finish, { once: true });
+    return () => {
+      clearTimeout(timeout);
+      arrow?.removeEventListener("animationstart", finish);
+    };
+  }, [paintTap]);
+  const showSearch = searchOpen || paintTap;
   const swipe = useSwipeClose(() => setSearchOpen(false));
   useModalScrollLock(form, sheet, () => setSearchOpen(false));
   useLayoutEffect(() => {
@@ -158,13 +180,14 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   }, [searchOpen]);
 
   const query = term.trim();
-  const links = !searchOpen ? [] : query && !mobile
-    ? searchProducts([...catalogue.products], query, catalogue.brandsById, catalogue.categories)
+  const search = useShelf(showSearch ? "mode=search" : null);
+  const links = !showSearch ? [] : query && !mobile
+    ? searchProducts(search.products, query, catalogue.brandsById, catalogue.categories)
       .slice(0, 8).map(product => ({
         key: product.sku, label: fullProductNameWith(product, catalogue.brandsById.get(product.brandId)),
         href: path(`/product/${product.slug}`),
       }))
-    : shopCategories(catalogue.categories, locale, hasKitchenCollection(catalogue), categoryOrder)
+    : shopCategories(catalogue.categories, locale, catalogue.kitchenAvailable, categoryOrder)
       .map(({ key, label, filter }) => ({ key, label, href: path("/shop") + "?" + filter + "=" + encodeURIComponent(key) }));
 
   function dismiss() {
@@ -245,7 +268,8 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
             onClick={event => { if (sheet && event.target === event.currentTarget) dismiss(); }}
             data-qa-anchor="search"
             className="showroom-header-search"
-            data-open={searchOpen || undefined}
+            inert={paintTap}
+            data-open={showSearch || undefined}
             role={sheet ? "dialog" : "search"} aria-busy={searching}
             onBlur={event => {
               if (sheet) return;
@@ -261,7 +285,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
               if (event.defaultPrevented || event.nativeEvent.isComposing) return;
               event.preventDefault();
               setSearchOpen(true);
-              const links = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(sheet ? ".mobile-results a, .mobile-results button:enabled" : "a"));
+              const links = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(sheet ? ".mobile-results a, .mobile-results button:enabled:not([inert] *)" : "a"));
               if (sheet) {
                 const index = links.indexOf(event.target as HTMLElement);
                 const step = event.key === "ArrowDown" ? 1 : -1;
@@ -272,14 +296,17 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
               (event.key === "ArrowDown" ? links[0] : links.at(-1))?.focus();
             }}
           >
-            {sheet ? (
+            {sheet || paintTap ? (
               <div className="nav-search-surface">
                 {searchFields}
-                <MobileSearch key={query} query={query} categories={links} close={dismiss}
+                <MobileSearch key={query} search={search} query={query} categories={links} close={dismiss}
                   choose={value => { setTerm(value); input.current?.focus(); }} />
               </div>
             ) : <>
               {searchFields}
+              {searchOpen && query && search.status !== "ready" && (
+                <div className="search-categories"><ShelfProgress status={search.status} retry={search.retry} /></div>
+              )}
               {links.length > 0 && (
                 <nav className="search-categories" aria-label={query ? t.header.searchLabel : t.header.shopByCategory}>
                   {!query && <p className="px-3 py-2 text-xs font-bold text-slate-600">{t.header.shopByCategory}</p>}

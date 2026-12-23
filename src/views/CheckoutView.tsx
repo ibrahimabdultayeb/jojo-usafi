@@ -13,7 +13,8 @@ import Link from "@/components/ui/LoadingLink";
 import { useEffect, useMemo, useRef, useState } from "react";
 import GlideSelect from "@/components/ui/GlideSelect";
 import { Spinner } from "@/components/ui/Spinner";
-import { PendingContent, SectionLoader } from "@/components/ui/Loader";
+import { PendingContent } from "@/components/ui/Loader";
+import { CartNotice } from "@/components/cart/CartNotice";
 import { Icon } from "@/components/ui/Icon";
 import { track } from "@/lib/analytics/tracker";
 import { useCart } from "@/lib/cart";
@@ -882,14 +883,14 @@ export function CheckoutView({ zones }: CheckoutViewProps) {
         </form>
 
         {/* ---------------------------------------------------- summary */}
-        <aside data-review={step === 3 || !!checkIssue || !!(currentQuote && !quote?.ok)}
+        <aside data-review={!hydrated || step === 3 || !!checkIssue || !!(currentQuote && !quote?.ok)}
           className="purchase-panel checkout-summary rounded-3xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-28">
           <h2 className="font-display text-lg font-bold text-slate-900">
             {t.checkout.orderSummary}
           </h2>
 
           {!hydrated ? (
-            <SectionLoader label={t.common.loading} />
+            <CartNotice />
           ) : items.length === 0 ? (
             <p className="mt-3 text-sm font-medium text-slate-600">
               {t.checkout.emptyCart}{" "}

@@ -2315,6 +2315,8 @@ export const sw: Dictionary = {
       previousPage: "Ukurasa uliotangulia", nextPage: "Ukurasa unaofuata", top: "Kurasa, juu", bottom: "Kurasa, chini",
       results: "Matokeo", more: "Bidhaa Zaidi", loading: "Inapakia bidhaa…",
     },
+    shelfSlow: "Bidhaa zinachukua muda mrefu kuliko kawaida kupakia.",
+    shelfFailed: "Imeshindikana kupakia bidhaa. Kagua mtandao wako.",
     offline: "Hakuna intaneti.",
     retry: "Jaribu Tena",
     filters: "Chuja Na Panga",

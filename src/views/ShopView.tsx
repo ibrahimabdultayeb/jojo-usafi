@@ -11,6 +11,7 @@ import { searchLabel } from "@/lib/analytics/search";
 import { hasKitchenCollection } from "@/lib/catalogue/collections";
 import { groupFamilies } from "@/lib/catalogue/families";
 import { getCatalogue } from "@/lib/catalogue/queries";
+import { cardPack } from "@/lib/catalogue/shelf";
 import type { ShopParams } from "@/lib/catalogue/shop-address";
 import { shopIndexing } from "@/lib/catalogue/shop-indexing";
 import { shopPage } from "@/lib/catalogue/shop-page";
@@ -56,7 +57,8 @@ export async function ShopView({ locale, searchParams }: Props) {
       sort={query.sort} search={query.search} facets={facets} position={position}>
       <ShopResults>
         <ShopPaging locale={locale} preferences={preferences} position={position}>
-          <ShopGrid families={families} showBadges={result.bestSellerEnd === null} />
+          <ShopGrid families={families.map(f => ({ ...f, sizes: f.sizes.map(cardPack) }))}
+            showBadges={result.bestSellerEnd === null} />
         </ShopPaging>
       </ShopResults>
     </ShopControls>

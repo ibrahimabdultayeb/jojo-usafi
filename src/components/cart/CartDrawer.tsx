@@ -11,6 +11,7 @@ import { NavPrice } from "@/components/layout/NavPrice";
 import { SlideOver } from "@/components/ui/SlideOver";
 import { Icon } from "@/components/ui/Icon";
 import { ProductPhoto } from "@/components/product/ProductPhoto";
+import { ShelfProgress } from "@/components/ui/ShelfProgress";
 import { useCart } from "@/lib/cart";
 import { fullProductNameWith, productName } from "@/lib/catalogue/format";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
@@ -21,7 +22,7 @@ import { cartQuantityLimit } from "@/lib/cart-lines";
 
 /** Floating layer: `z-60` — a modal surface, above the header and the dock. */
 export function CartDrawer() {
-  const { isOpen, openCart, closeCart: close, items, count, subtotal, add, setQuantity, remove } = useCart();
+  const { isOpen, openCart, closeCart: close, items, count, subtotal, hydrated, status, retry, add, setQuantity, remove } = useCart();
   const { t, path } = useLocale();
   const { brandsById } = useCatalogue();
   const mobile = useMobileNavigation();
@@ -60,7 +61,11 @@ export function CartDrawer() {
           </button>
         </div>
 
-        {items.length === 0 ? (
+        {!hydrated ? (
+          <div data-drawer-item className="flex flex-1 flex-col justify-center">
+            <ShelfProgress status={status} retry={retry} label={t.cart.loading} />
+          </div>
+        ) : items.length === 0 ? (
           <div data-drawer-item className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
             <span className="flex h-20 w-20 items-center justify-center rounded-full bg-slate-100 text-slate-400">
               <Icon name="cart" className="h-8 w-8" />
@@ -166,7 +171,7 @@ export function CartDrawer() {
           </div>
         )}
 
-        {items.length > 0 && (mobile ? (
+        {hydrated && items.length > 0 && (mobile ? (
           <div data-drawer-item className="cart-drawer-summary">
             <div className="flex justify-between gap-2">
               <span>{t.cart.subtotal}</span>

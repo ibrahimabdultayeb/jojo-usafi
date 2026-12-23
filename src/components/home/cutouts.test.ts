@@ -36,7 +36,7 @@ const NON_PRODUCT_ART = new Set(["showroom-panorama"]);
 
 const byFile = new Map(CUTOUTS.map((cutout) => [cutout.file as string, cutout]));
 
-const featuredShelf = read("src/components/home/FeaturedShelf.tsx");
+const featuredShelf = read("src/components/home/FeaturedShelf.tsx") + read("src/components/home/curated-products.ts");
 const showroom = read("src/components/home/Showroom.tsx");
 const surfexStory = read("src/components/home/SurfexStory.tsx");
 const catalogue = JSON.parse(read("src/lib/catalogue/generated/catalogue.json")) as {

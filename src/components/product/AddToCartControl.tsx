@@ -1,5 +1,7 @@
 "use client";
 
+import { useProductVisit } from "@/lib/analytics/StorefrontEvents";
+
 import "./mobile-card.css";
 import styles from "./CardStepper.module.css";
 import { useCallback, useId, useRef, useState, type MouseEvent, type RefObject } from "react";
@@ -74,7 +76,7 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
   noteId?: string;
   onAdd?: () => void;
 }) {
-  const { quantityOf, add, setQuantity, hydrated } = useCart();
+  const { quantityOf, add, setQuantity, hydrated } = useCart(product);
   const { sku } = product;
   const quantity = hydrated ? quantityOf(sku) : 0;
   const limit = cartQuantityLimit(product);
@@ -132,7 +134,8 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
 
 /** Full-width variant for the product detail page. */
 export function AddToCartButton({ product }: { product: Product }) {
-  const { quantityOf, add, setQuantity, openCart, hydrated } = useCart();
+  useProductVisit(product);
+  const { quantityOf, add, setQuantity, openCart, hydrated } = useCart(product);
   const { t } = useLocale();
   const quantity = hydrated ? quantityOf(product.sku) : 0;
   const [requested, setRequested] = useState(1);

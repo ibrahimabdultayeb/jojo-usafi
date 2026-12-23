@@ -40,7 +40,7 @@
   }
   .cart-pack strong:not(.nav-price) { color: var(--shop-ink); font-weight: 600; }
   .cart-adjust { margin: 4px 0 0 76px; gap: 4px; }
-  .cart-photo { position: absolute; width: 64px; height: 72px; }
+  .cart-pack > .cart-photo { position: absolute; width: 64px; height: 72px; }
   .cart-pack > span:last-child { grid-column: 2; }
   .cart-adjust > div > div { height: 44px; background: var(--shop-page); border: none; }
   .cart-adjust button { color: var(--shop-ink); }
