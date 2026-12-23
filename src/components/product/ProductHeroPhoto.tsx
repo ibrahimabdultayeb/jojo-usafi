@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { InlineLoader } from "@/components/ui/Loader";
 import { peekVariantSwitch, setCurrentHero, type HeroPic } from "./variant-switch";
@@ -53,8 +53,25 @@ export function ProductHeroPhoto({ image, alt, fit, soldOutLabel, missingLabel, 
     setStack([...stack.slice(0, -1), target]);
   }
 
+  // After a tapped size the gentle scroll is bringing the photo back into view: the new
+  // photo waits until at least half of it is visible (at most 0.9s), then cross-fades, so
+  // the fade is seen rather than finishing off screen. Once shown, it stays shown.
+  const root = useRef<HTMLDivElement>(null);
+  const [revealed, setRevealed] = useState(false);
+  const layered = stack.length > 1;
+  useEffect(() => {
+    if (revealed || !layered) return;
+    const el = root.current;
+    if (!el) { setRevealed(true); return; }
+    const observer = new IntersectionObserver(([entry]) => { if (entry.intersectionRatio >= 0.5) setRevealed(true); }, { threshold: [0, 0.5] });
+    observer.observe(el);
+    const cap = setTimeout(() => setRevealed(true), 900);
+    return () => { observer.disconnect(); clearTimeout(cap); };
+  }, [revealed, layered]);
+
   const newest = stack[stack.length - 1];
   const newestLoaded = !!newest && (stack.length === 1 || loaded.has(newest.src));
+  const newestShown = newestLoaded && (stack.length === 1 || revealed);
   const markLoaded = useCallback((src: string) => setLoaded(prev => (prev.has(src) ? prev : new Set(prev).add(src))), []);
   const markFailed = useCallback((src: string) => { markLoaded(src); setFailed(prev => (prev.has(src) ? prev : new Set(prev).add(src))); }, [markLoaded]);
 
@@ -68,11 +85,11 @@ export function ProductHeroPhoto({ image, alt, fit, soldOutLabel, missingLabel, 
 
   // Once the newest photo is fully visible, drop the ones beneath it (it stays mounted).
   useEffect(() => {
-    if (stack.length < 2 || !newestLoaded) return;
+    if (stack.length < 2 || !newestShown) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.hasAttribute("data-showroom-reduced");
     const timer = setTimeout(() => { setStack(current => current.slice(-1)); setSlow(false); }, reduced ? 60 : 360);
     return () => clearTimeout(timer);
-  }, [stack.length, newestLoaded]);
+  }, [stack.length, newestShown]);
 
   const layer = "pdp-pack absolute inset-0 h-full w-full object-contain p-6 md:p-10";
   const sizes = "(min-width: 1024px) 560px, (min-width: 640px) 46vw, 100vw";
@@ -80,10 +97,10 @@ export function ProductHeroPhoto({ image, alt, fit, soldOutLabel, missingLabel, 
   const hasImage = !!target;
   useEffect(() => { if (missing && hasImage) onFail?.(); }, [missing, hasImage, onFail]);
   return (
-    <div data-pdp="hero" className={`relative aspect-square w-full overflow-hidden bg-white ${className}`}>
+    <div ref={root} data-pdp="hero" className={`relative aspect-square w-full overflow-hidden bg-white ${className}`}>
       {stack.length === 0 && <div aria-hidden className="absolute inset-0 bg-slate-100" />}
       {stack.map((pic, index) => {
-        const visible = index === 0 || loaded.has(pic.src);
+        const visible = index === 0 || (loaded.has(pic.src) && revealed);
         return (
           <Image key={pic.src} src={pic.src} alt={pic.alt} width={pic.width} height={pic.height}
             sizes={sizes} quality={90} priority

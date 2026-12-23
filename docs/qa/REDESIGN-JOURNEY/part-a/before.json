@@ -1,0 +1,72 @@
+[
+ {
+  "case": "phone 390, tapped far below",
+  "glide": "165-765ms 420->36px",
+  "fade": "131-348ms",
+  "photoOnScreenDuringFade": 0,
+  "biggestStep": 71,
+  "endY": 36,
+  "endUrl": "-5lt",
+  "pass": false
+ },
+ {
+  "case": "phone 320, tapped far below",
+  "glide": "152-801ms 520->36px",
+  "fade": "117-334ms",
+  "photoOnScreenDuringFade": 0,
+  "biggestStep": 82,
+  "endY": 36,
+  "endUrl": "-5lt",
+  "pass": false
+ },
+ {
+  "case": "phone 430, tapped far below",
+  "glide": "151-768ms 440->36px",
+  "fade": "118-334ms",
+  "photoOnScreenDuringFade": 0,
+  "biggestStep": 75,
+  "endY": 36,
+  "endUrl": "-5lt",
+  "pass": false
+ },
+ {
+  "case": "tablet 820, scrolled (photo is sticky)",
+  "glide": "488-685ms 220->36px",
+  "fade": "123-336ms",
+  "photoOnScreenDuringFade": 1,
+  "biggestStep": 51,
+  "endY": 36,
+  "endUrl": "-5lt",
+  "pass": true
+ },
+ {
+  "case": "laptop 1440, photo in view (today's case)",
+  "glide": "none",
+  "fade": "130-346ms",
+  "photoOnScreenDuringFade": 0.91,
+  "biggestStep": 0,
+  "endY": 0,
+  "endUrl": "-5lt",
+  "pass": true
+ },
+ {
+  "case": "laptop 1440, scrolled to the chips",
+  "glide": "120-654ms 380->122px",
+  "fade": "87-303ms",
+  "photoOnScreenDuringFade": 0.67,
+  "biggestStep": 52,
+  "endY": 122,
+  "endUrl": "-5lt",
+  "pass": true
+ },
+ {
+  "case": "phone 390, reduced motion",
+  "glide": "110-110ms 420->36px",
+  "fade": "instant",
+  "photoOnScreenDuringFade": null,
+  "biggestStep": 384,
+  "endY": 36,
+  "endUrl": "-5lt",
+  "pass": true
+ }
+]
