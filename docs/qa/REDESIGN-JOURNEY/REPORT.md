@@ -1,8 +1,28 @@
 # Redesign journey · 23 December 2026
 
-## Verdict (final run on the release candidate)
+## Verdict (final run on the release candidate `4f597f65`)
 
-*In progress: the final run is under way, and this verdict is written last.*
+**Ready to release, after one 10-minute check on a real iPhone.** No must-fix items were found in the code.
+
+**Must-fix items: none.**
+- The previous must-fix ("1500…" on the size button) is resolved: 0 cut at every size, per-row choice, language and browser.
+- Chromium had no failures in the full run.
+- WebKit had no failures once its journeys could finish (on a fresh server: 8 of 8 journeys clean, 0 dead taps).
+- Panels and landing: 526 of 526 (WebKit) and 518 of 518 (Chromium).
+- 3,183 cards met every card rule; 102 of 102 quantity-bar hand tests were clean.
+- All 23 local orders are accounted for, and each offline test made exactly one.
+
+**The one check before go-live: link taps in Safari on an iPhone.**
+- In the test WebKit, 16 link taps did nothing during the full run (View Cart in the drawer, Contact in the menu, a Home category tile, Checkout on the cart page; phone and tablet sizes only).
+- The same probe gives the same result on the previous round's code (8 of 48), and **0 of 36** on a fresh rebuild of this release. So it is not caused by this release, but it is still unexplained.
+- **On a real iPhone:** open Home, wait 5 seconds, tap a category tile; in the Cart, wait 5 seconds, tap Checkout; open the menu and tap Contact. Repeat each about 5 times.
+- If any tap does nothing on the device, treat it as a must-fix and hold the release. If all work, release.
+
+**Minor items (do not block release):**
+1. **Laptop pages keep the old look** in places: navy "Track This Order" and laptop "Add To Cart", the navy laptop cart-drawer Checkout, and laptop product and cart prices in Manrope instead of Archivo (`OrderReceived.tsx`, cart view, laptop product page).
+2. **Small layout shift on laptop Home in Kiswahili** (0.03, under the 0.1 limit) at 1024 and 1920 (`src/components/home/Showroom.tsx`).
+3. **Turning an iPad across 1024 with search open ends the search**, as it becomes the laptop field. This is existing design.
+4. **Reminder:** the local database has a test announcement, "PROOF DRAFT — Free delivery mxtrh21l". Make sure the live announcement setting is not test text.
 
 ## Final run on the release candidate
 
@@ -45,7 +65,16 @@ No dependency changes since the last round. One production build on 127.0.0.1:34
 - the compact card's product type is no longer cut at 360 in Kiswahili.
 
 ### 2. Panels and landing (`check-fixes.mjs`) and the size-button sweep
-(pending)
+
+| Check | WebKit | Chromium |
+|---|---|---|
+| [`check-fixes.mjs`](tools/check-fixes.mjs): panels (search, menu, cart at 9 sizes; locked, no jump or flip, close, Back, turning) and page-2 landing (title whole, range and products visible, focus moved, no ring after a tap, ring for the keyboard, Back, turning), EN and SW | **526 / 526** | **518 / 518** |
+| WebKit 768: turning on page 2 while reading near the top (the case that failed on every build last round) | **passes**, reading at 300px and at 420px (52 / 52 each, EN and SW) | – |
+| [Size-button sweep](tools/probe-size-label.mjs): 29 size × per-row settings × EN and SW, exact width | **0 cut** | **0 cut** |
+
+QA's rotation rewrite fixed the WebKit 768 turn. Frontend's card fix removed every "1500…".
+
+Evidence: [`check-fixes-webkit-panels-landing.json`](evidence-final/check-fixes-webkit-panels-landing.json) · [`chromium`](evidence-final/check-fixes-chromium-panels-landing.json) · [`768 run`](evidence-final/check-fixes-webkit-768-read-at-420.json) · [`size-button-sweep-webkit.json`](evidence-final/size-button-sweep-webkit.json) · [`chromium`](evidence-final/size-button-sweep-chromium.json)
 
 ### 3. WebKit link taps
 
@@ -75,13 +104,56 @@ In every dead tap the app's link handler never took the click (`prevented=false`
 The seven cut-short WebKit journeys (320, 360, 390, 430, 844×390, 768, 820), plus 1024, were re-run on the fresh server. **All 8 completed with 0 dead taps and 0 failures**: 207 screens, every link confirmed by its address, checkout through Order Received, Track Order and Contact at every phone and tablet size. 1,046 cards were measured and 29 of 29 hand tests were clean.
 
 ### 4. Local orders
-(pending)
+
+**23 local orders, JU-000226 to JU-000248, all placed by the suite's own shoppers** (21 "Journey Shopper", 2 "Offline Shopper"). No other order appeared, and nothing was placed anywhere but the local database ([`orders.txt`](evidence-final/orders.txt)).
+
+| Run | Local orders | Confirmed on screen | Saved without Order Received |
+|---|---|---|---|
+| Full suite | 487 → 502: 15 | 15 | none |
+| WebKit re-run on a fresh server | 502 → 510: 8 | 8 | none |
+
+Fewer than the 22 of a complete run, because the dead taps stopped seven WebKit journeys before checkout. Their re-run placed those orders.
+
+**Each offline test made exactly one order:** JU-000234 (Chromium) and JU-000238 (WebKit), counted by the offline shopper's name.
 
 ### 5. As a shopper: the pictures
-(pending)
+
+I looked through the run's pictures (phone and laptop, both languages, both browsers), plus a tablet set taken with [`tablet-pictures.mjs`](tools/tablet-pictures.mjs) at 820 and 768. Everything a shopper reads is whole and in place:
+
+- **Phone:**
+  - page 2 lands cleanly: title whole, "13 – 24 of 48", no box ([picture](evidence-final/pictures/phone-page-2-landing-390-en-webkit.jpg));
+  - the receipt lists "Multix …", "Chap Chap …" and "Bubbles …" with their brands ([picture](evidence-final/pictures/phone-receipt-with-brands-390-sw-webkit.jpg));
+  - a sold-out size says so and its Add is grey ([picture](evidence-final/pictures/phone-sold-out-card-390-en-webkit.jpg));
+  - losing the connection while ordering shows a clear message and Try Again ([picture](evidence-final/pictures/phone-offline-order-390-en-webkit.jpg)).
+- **Tablet:**
+  - Shop at the default 3 per row shows "1500ML" in full ([picture](evidence-final/pictures/tablet-shop-820-sw-webkit.jpg));
+  - the product page and cart are tidy ([product](evidence-final/pictures/tablet-product-820-en-chromium.jpg) · [cart](evidence-final/pictures/tablet-cart-768-en-webkit.jpg)).
+- **Laptop:** at the default 4 per row, every size button reads "1500ML" ([picture](evidence-final/pictures/laptop-shop-4-per-row-1440-sw-webkit.jpg)). The cart drawer and the full cart look right.
+
+**Not faults:**
+- WebKit on Windows draws white button labels lighter than Chromium (same colours and weights).
+- "Lipa ukipokea — pay when it arrives" in English is the site's deliberate bilingual tagline (in the English dictionary).
+- The "PROOF DRAFT — Free delivery mxtrh21l" banner is test data in the **local** database, not code.
 
 ### Checks
-(pending)
+
+| Check | Result |
+|---|---|
+| `npm run build` (local Supabase) | pass |
+| `npm run typecheck` | pass |
+| `npx eslint src` | 0 errors, 0 warnings |
+| `npm run i18n:check` | pass, 2,560 keys in sync |
+| `npx vitest run` | 1,948 / 1,948 in 180 files |
+
+**Builds:**
+- The full suite ran on one build of `4f597f65`.
+- To test whether the dead taps came from this release's code, I built the previous round's code temporarily, then rebuilt `4f597f65` unchanged.
+- The WebKit re-run, `check-fixes`, the sweep and the tablet pictures ran on that rebuild.
+
+**Housekeeping:**
+- No application code changed in this round; only the suite (two test fixes, section 1) and the report and tools.
+- Raw run folders stay in the ignored `logs/`. Committed evidence is in [`evidence-final/`](evidence-final/).
+- Port 3403 stopped, 3000 untouched; no push, deploy or migration.
 
 ---
 
