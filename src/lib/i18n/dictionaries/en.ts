@@ -2345,6 +2345,7 @@ export const en = {
     brand: "Brand",
     originalPrice: "Original Price",
     quantity: "Quantity",
+    leftShort: "{count} left",
     onlyLeft: "Only {count} left",
     qtyDecrease: "Decrease Quantity",
     qtyIncrease: "Increase Quantity",
