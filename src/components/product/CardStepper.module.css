@@ -8,6 +8,8 @@
   touch-action: manipulation;
 }
 
+:global(.showroom-shelf-price) .slot, :global(.tile-actions) .slot { width: 100%; }
+
 .pill {
   position: relative;
   height: 100%;

@@ -38,6 +38,7 @@
   font: 600 10px/12px var(--font-inter, Manrope), sans-serif;
   pointer-events: none;
 }
+.tag[data-note=empty] { min-width: min(60px, 50%); overflow-wrap: anywhere; }
 .tag:empty { display: none; }
 .tag[data-note=low] { background: #fff1d6; color: #8a5200; }
 .tag[data-note=out] { background: var(--shop-page); color: var(--shop-muted); }
@@ -192,6 +193,7 @@
   .tag { margin: 4px 0 0 3px; padding-inline: 3px; }
 }
 @container (width < 140px) {
+  .card[data-density=compact] .tag[data-note=empty] { display: none; }
   .card[data-density=compact] .photo { height: 59px; }
   .card[data-density=regular] .name { font-size: 12px; }
   .card[data-density=compact] .body { padding: 1px 4px 2px; }

@@ -16,6 +16,7 @@
   word-spacing: var(--currency-spacing, normal);
 }
 
+:global(.surfex-buy) .price { --price-currency: 10px; --currency-spacing: -1px; }
 .price[data-size="medium"] { font-size: var(--shop-text-section); }
 .price[data-size="large"] { font-size: var(--shop-text-title); }
 .price[data-size="large"] .currency { font-size: var(--shop-text-small); }

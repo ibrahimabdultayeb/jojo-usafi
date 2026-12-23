@@ -96,7 +96,7 @@ async function film(p) {
     },open);
     console.log("motion",open,JSON.stringify(transitions));
     assert.ok(transitions.some(([prop,d])=>prop==="transform" && d===300));
-    assert.ok(transitions.some(([prop,d,t])=>prop==="opacity" && t===(open?100:0)));
+    assert.ok(transitions.some(([prop,,t])=>prop==="opacity" && t===(open?100:0)));
     const positions=[];
     for (const [i,time] of times.entries()) {
       const pos = await pill.evaluate((el,time)=>{
