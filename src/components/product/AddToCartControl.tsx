@@ -32,7 +32,7 @@ function useControlFeedback(name: string, template: string, quantity: number) {
       element.focus({ preventScroll: true });
     }
   }, []);
-  function change(event: MouseEvent<HTMLButtonElement>, next: number, update: () => void, atLimit = false) {
+  function change(event: Pick<MouseEvent<HTMLButtonElement>, "currentTarget">, next: number, update: () => void, atLimit = false) {
     restore.current = (quantity === 0 || next === 0 || atLimit) && document.activeElement === event.currentTarget;
     update();
     setAnnouncement(current => ({ name, text: fill(template, { name, count: next }), revision: current.revision + 1 }));
@@ -40,13 +40,13 @@ function useControlFeedback(name: string, template: string, quantity: number) {
   return { focusControl, change, status: <span className="sr-only left-0 top-0" role="status" aria-live="polite" aria-atomic="true"><span key={announcement.revision}>{announcement.name === name && announcement.text}</span></span> };
 }
 
-function usePendingAdd(sku: string, hydrated: boolean, add: (sku: string, quantity: number) => void) {
+function usePendingAdd(hydrated: boolean, apply: (button: HTMLButtonElement, amount: number) => void) {
   const button = useRef<HTMLButtonElement>(null);
   useLayoutEffect(() => {
-    if (!hydrated) return;
+    if (!hydrated || !button.current) return;
     const amount = takePendingAdds(button.current);
-    if (amount) add(sku, amount);
-  }, [sku, hydrated, add]);
+    if (amount) apply(button.current, amount);
+  }, [hydrated, apply]);
   return button;
 }
 
@@ -87,7 +87,6 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
 }) {
   const { quantityOf, add, setQuantity, hydrated } = useCart();
   const { sku } = product;
-  const pendingAdd = usePendingAdd(sku, hydrated, add);
   const quantity = hydrated ? quantityOf(sku) : 0;
   const limit = cartQuantityLimit(product);
   const open = quantity > 0;
@@ -96,6 +95,16 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
   // Hydration, size changes and other instances of this SKU update silently.
   const [motion, setMotion] = useState<{ sku: string; open: boolean } | null>(null);
   if (motion && (motion.sku !== sku || motion.open !== open)) setMotion(null);
+
+  const pendingAdd = usePendingAdd(hydrated, (button, amount) => {
+    if (atLimit) return;
+    const next = Math.min(limit, quantity + amount);
+    if (!open) setMotion({ sku, open: true });
+    feedback.change({ currentTarget: button }, next, () => {
+      add(sku, next - quantity);
+      onAdd?.();
+    }, next === limit);
+  });
 
   function change(event: MouseEvent<HTMLButtonElement>, delta: -1 | 1) {
     if (!hydrated || (delta > 0 ? atLimit : !open)) return;
@@ -149,7 +158,6 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
 export function AddToCartButton({ product }: { product: Product }) {
   const { quantityOf, add, setQuantity, openCart, hydrated } = useCart();
   const { t } = useLocale();
-  const pendingAdd = usePendingAdd(product.sku, hydrated, add);
   const quantity = hydrated ? quantityOf(product.sku) : 0;
   const [requested, setRequested] = useState(1);
   const limit = cartQuantityLimit(product);
@@ -169,6 +177,10 @@ export function AddToCartButton({ product }: { product: Product }) {
   const brand = useBrand(product.brandId);
   const name = fullProductNameWith(product, brand);
   const feedback = useControlFeedback(name, t.product.quantityStatus, quantity);
+  const pendingAdd = usePendingAdd(hydrated, (button, amount) => {
+    const next = Math.min(limit, quantity + amount);
+    if (next > quantity) feedback.change({ currentTarget: button }, next, () => add(product.sku, next - quantity));
+  });
   const rowRef = useRef<HTMLElement | null>(null);
 
   if (!product.inStock) {

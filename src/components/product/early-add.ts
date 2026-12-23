@@ -12,11 +12,11 @@ export const earlyAddScript = `(() => {
   }, true);
 })();`;
 
-export function takePendingAdds(button: HTMLButtonElement | null) {
+export function takePendingAdds(button: HTMLButtonElement) {
   const pending = (window as Window & {
     jojoPendingAdds?: WeakMap<HTMLButtonElement, number>;
   }).jojoPendingAdds;
-  const amount = button && pending?.get(button);
-  if (amount) pending?.delete(button!);
+  const amount = pending?.get(button);
+  if (amount) pending?.delete(button);
   return amount || 0;
 }
