@@ -46,6 +46,7 @@ async function open(browser, engine, width, lang, sku, reduce = false) {
     await get("#fullName").waitFor();
     await page.waitForFunction(() => sessionStorage.getItem("jojo-usafi.checkout-draft.v1"));
     await page.evaluate(() => document.fonts.ready);
+    await page.waitForLoadState("networkidle");
   };
   return { ctx, page, get, press, action, go };
 }
@@ -132,7 +133,7 @@ async function run(engine, width, lang) {
     const corrected = await emailY();
     await page.waitForTimeout(150);
     const shift = await page.evaluate(() => window.shifts.reduce((a, b) => a + b, 0));
-    if (width === 320 && lang === "sw") {
+    if (stepped) {
       if (engine === "chromium") assert.equal(shift, 0);
       assert.equal(before, invalid);
       assert.equal(corrected, invalid);

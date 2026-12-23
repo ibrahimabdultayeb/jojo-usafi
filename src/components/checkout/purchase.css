@@ -245,8 +245,12 @@
   }
   .checkout-layout [data-step][data-active=false] { padding-block: 0; }
   /* The phone error replaces the hint without moving the fields below. */
-  .checkout-phone-message { display: grid; }
-  .checkout-phone-message > p { grid-area: 1 / 1; }
+  .checkout-phone-message {
+    display: grid;
+    /* Keep the shorter English hint and longer example on two readable lines. */
+    max-inline-size: 22rem;
+  }
+  .checkout-phone-message > p { grid-area: 1 / 1; text-wrap: balance; }
   .checkout-done {
     padding-block: 6px 12px;
     border-bottom: 1px solid var(--shop-line);
