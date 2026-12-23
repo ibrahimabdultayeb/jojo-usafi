@@ -11,7 +11,7 @@ import { PendingContent } from "@/components/ui/Loader";
 import { Spinner } from "@/components/ui/Spinner";
 import { Icon } from "@/components/ui/Icon";
 import { cartQuantityLimit } from "@/lib/cart-lines";
-import { useCart } from "@/lib/cart";
+import { useCartControls } from "@/lib/cart";
 import { fullProductNameWith } from "@/lib/catalogue/format";
 import { useBrand } from "@/lib/catalogue/CatalogueContext";
 import type { Product } from "@/lib/catalogue/types";
@@ -88,7 +88,7 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
   noteId?: string;
   onAdd?: () => void;
 }) {
-  const { quantityOf, add, setQuantity, hydrated: cartReady } = useCart();
+  const { quantityOf, add, setQuantity, hydrated: cartReady } = useCartControls();
   // A lower card can hydrate after the root has already restored the cart.
   // Match that card's server snapshot until React finishes attaching it.
   const attached = useSyncExternalStore(subscribeToMount, mounted, serverMount);
@@ -163,7 +163,7 @@ export function CardStepper({ product, name, t, className, noteId, onAdd }: {
 
 /** Full-width variant for the product detail page. */
 export function AddToCartButton({ product }: { product: Product }) {
-  const { quantityOf, add, setQuantity, openCart, hydrated } = useCart();
+  const { quantityOf, add, setQuantity, openCart, hydrated } = useCartControls();
   const { t } = useLocale();
   const quantity = hydrated ? quantityOf(product.sku) : 0;
   const [requested, setRequested] = useState(1);

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useId, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import Link from "@/components/ui/LoadingLink";
-import { useCart } from "@/lib/cart";
+import { useCartControls } from "@/lib/cart";
 import { cartQuantityLimit } from "@/lib/cart-lines";
 import type { ProductFamily } from "@/lib/catalogue/families";
 import { BADGE_LABELS } from "@/lib/catalogue/labels";
@@ -64,7 +64,7 @@ export function FamilyCard({
   const product = selectedSize(family, sku);
   const { main, type } = cardName(brandName, product);
   const name = [main, type, product.packSize].filter(Boolean).join(" ");
-  const { hydrated } = useCart();
+  const { hydrated } = useCartControls();
   const compact = density === "compact";
   const note = cardNote(product, t);
   const tag = compact && note.kind === "low" ? fill(t.product.leftShort, { count: product.stockQty }) : note.text;

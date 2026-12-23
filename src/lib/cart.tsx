@@ -40,6 +40,8 @@ interface CartValue {
   clear: () => void;
 }
 
+type CartControls = Omit<CartValue, "isOpen">;
+const ControlsContext = createContext<CartControls | null>(null);
 const CartContext = createContext<CartValue | null>(null);
 
 function readStored(): CartLine[] {
@@ -116,7 +118,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setLines((current) => current.filter((l) => l.sku !== sku));
   }, []);
 
-  const value = useMemo<CartValue>(() => {
+  const controls = useMemo<CartControls>(() => {
     const items: CartItem[] = lines.flatMap((line) => {
       const product = productsBySku.get(line.sku);
       if (!product) return [];
@@ -129,7 +131,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
       count: items.reduce((sum, i) => sum + i.quantity, 0),
       subtotal: items.reduce((sum, i) => sum + i.lineTotal, 0),
       hydrated,
-      isOpen,
       openCart: () => setIsOpen(true),
       closeCart: () => setIsOpen(false),
       quantityOf: (sku: string) => lines.find((l) => l.sku === sku)?.quantity ?? 0,
@@ -139,9 +140,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
       // Clearing after a successful order is not a shopper removing items.
       clear: () => { previous.current = null; setLines([]); },
     };
-  }, [lines, hydrated, isOpen, add, setQuantity, remove, productsBySku]);
+  }, [lines, hydrated, add, setQuantity, remove, productsBySku]);
+  const value = useMemo(() => ({ ...controls, isOpen }), [controls, isOpen]);
 
-  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+  return <CartContext.Provider value={value}>
+    <ControlsContext.Provider value={controls}>{children}</ControlsContext.Provider>
+  </CartContext.Provider>;
+}
+
+/** Product controls keep their subscription when only the drawer visibility changes. */
+export function useCartControls(): CartControls {
+  const controls = useContext(ControlsContext);
+  if (!controls) throw new Error("useCartControls must be used inside a CartProvider");
+  return controls;
 }
 
 export function useCart(): CartValue {

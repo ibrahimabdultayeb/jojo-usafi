@@ -8,7 +8,7 @@ import { useMobileNavigation } from "@/components/layout/useMobileNavigation";
 import { NavPrice } from "@/components/layout/NavPrice";
 import { Icon } from "@/components/ui/Icon";
 import { ProductPhoto } from "@/components/product/ProductPhoto";
-import { useCart } from "@/lib/cart";
+import { useCartControls } from "@/lib/cart";
 import { fullProductNameWith, productName } from "@/lib/catalogue/format";
 import { useCatalogue } from "@/lib/catalogue/CatalogueContext";
 import { formatPrice } from "@/lib/format";
@@ -17,7 +17,7 @@ import { useLocale } from "@/lib/i18n/client";
 import { cartQuantityLimit } from "@/lib/cart-lines";
 
 export default function CartContents({ closeCart }: { closeCart: () => void }) {
-  const { items, subtotal, add, setQuantity, remove } = useCart();
+  const { items, subtotal, add, setQuantity, remove } = useCartControls();
   const { t, path } = useLocale();
   const { brandsById } = useCatalogue();
   const mobile = useMobileNavigation();
