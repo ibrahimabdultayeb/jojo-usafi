@@ -13,9 +13,9 @@ import { useCardDensity } from "./paging/layout";
 function rememberSize(family: ProductFamily, sku: string) {
   try {
     const key = "jojo_shop_sizes=";
-    if (!/^[A-Za-z0-9_-]+$/.test(sku)) return;
+    if (!/^[A-Z0-9][A-Z0-9._-]{1,47}$/.test(sku)) return;
     const saved = document.cookie.split("; ").find(row => row.startsWith(key))?.slice(key.length).split("|") ?? [];
-    const choices = saved.filter(value => /^[A-Za-z0-9_-]+$/.test(value) && !family.sizes.some(size => size.sku === value));
+    const choices = saved.filter(value => /^[A-Z0-9][A-Z0-9._-]{1,47}$/.test(value) && !family.sizes.some(size => size.sku === value));
     choices.push(sku);
     document.cookie = key + choices.slice(-64).join("|") + "; Path=/; SameSite=Lax";
   } catch { /* Sorting falls back to opening sizes when cookies are blocked. */ }

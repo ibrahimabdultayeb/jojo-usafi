@@ -83,7 +83,7 @@ export function ShopPaging({ locale, position, preferences, children }: {
       node.focus({ preventScroll: true });
     }
     const y = node.getBoundingClientRect().top;
-    const ceiling = shopViewport().top;
+    const ceiling = shopViewport().landing;
     if (landing.current === "bottom" || y < ceiling) {
       // Keep the existing scroll margin and page padding, but never land
       // behind a sticky bar, even after filters wrap onto a second line.
