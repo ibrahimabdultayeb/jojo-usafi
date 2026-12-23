@@ -3,6 +3,7 @@
 import { deferPanelNavigation, usePanelHistory } from "@/lib/a11y/panel-history";
 import { useModalScrollLock } from "@/lib/a11y/use-modal-scroll-lock";
 import "./mobile-navigation.css";
+import { useHeaderScroll } from "./useHeaderScroll";
 import { useMobileNavigation } from "./useMobileNavigation";
 import { containModal, focusContent } from "@/lib/a11y/modal-focus";
 import { MobileSearch, rememberSearch } from "./MobileSearch";
@@ -56,6 +57,8 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   const [searchOpen, setSearchOpen] = useState(false);
   const [searching, startSearch] = useTransition();
   const mobile = useMobileNavigation();
+  const checkout = stripLocale(pathname) === "/checkout";
+  useHeaderScroll(pathname, checkout);
   const sheet = mobile && searchOpen;
   usePanelHistory("menu", Boolean(menuOpen), setMenuOpen);
   usePanelHistory("search", sheet, setSearchOpen);
@@ -189,10 +192,16 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   return (
     <>
       <Suspense fallback={null}><SearchTermSync onChange={setTerm} /></Suspense>
-      <header className="showroom-header sticky top-0 z-40 w-full">
+      <header data-compact={!checkout || undefined} className="showroom-header sticky top-0 z-40 w-full">
         <div className="showroom-wrap showroom-header-row flex items-center">
           <Logo logo={logo} />
 
+          {!checkout && <button type="button" className="nav-search-trigger" aria-label={t.header.searchLabel}
+            data-qa-anchor="search-toggle" aria-haspopup="dialog" aria-expanded={sheet}
+            onClick={event => { searchOpener.current = event.currentTarget; setSearchOpen(true); }}>
+            <Icon name="search" className="size-5 shrink-0" />
+            <span dir="auto">{term || t.header.searchPlaceholder}</span>
+          </button>}
           <form
             ref={form}
             {...swipe}
@@ -272,12 +281,12 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
             )}
           </form>
 
-          <div className="flex-1 md:hidden" />
+          {checkout && <div className="flex-1 md:hidden" />}
 
           <div className="showroom-header-actions flex shrink-0 items-center gap-1 sm:gap-2">
             <LanguageSwitcher className="showroom-language inline-flex" anchor="language" />
 
-            <button
+            {checkout && <button
               type="button"
               ref={toggle}
               onClick={event => { searchOpener.current = event.currentTarget; setSearchOpen(v => !v); }}
@@ -287,7 +296,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
               className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200 md:hidden"
             >
               <Icon name={searchOpen ? "close" : "search"} className="h-5 w-5" />
-            </button>
+            </button>}
 
             <button
               type="button"
