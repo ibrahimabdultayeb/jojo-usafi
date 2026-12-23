@@ -33,7 +33,9 @@ const STR = {
     filters: "Filter & Sort", filter: "Filter", category: "Category", brand: "Brand", sortLabel: "Sort Products",
     sorts: { best: "Best Sellers First", low: "Price: Low To High", high: "Price: High To Low", az: "Alphabetical (A–Z)" },
     showMany: "Show {count} Products", showOne: "Show {count} Product", clear: "Clear", allBrands: "Show All Brands", // allBrands new
-    countMany: "{count} Products", countOne: "{count} Product", more: "Show More Products ({count} Left)",
+    countMany: "{count} Products", countOne: "{count} Product",
+    rangeOf: "{from}–{to} of {total}", perPage: "Products Per Page", nPerPage: "{n} per page", perRow: "Products Per Row", nPerRow: "{n} per row", // new (paging)
+    pages: "Pages", page: "Page {n}", prevPage: "Previous", nextPage: "Next", prevPageAria: "Previous page", nextPageAria: "Next page", // new (paging)
     bestSellers: "Best Sellers", moreProducts: "More Products", bestSeller: "Best Seller",
     resultsFor: "Results For “{q}”", // new (S20)
     emptyTitle: "No Match For “{q}”", emptyBody: "We could not find a product for that. Try another search, or browse the full shelf.", emptyCta: "Browse All Products",
@@ -107,7 +109,9 @@ const STR = {
     filters: "Chuja Na Panga", filter: "Chuja", category: "Kategoria", brand: "Chapa", sortLabel: "Panga Bidhaa", // filter new
     sorts: { best: "Zinazouzwa Zaidi Kwanza", low: "Bei: Chini Kwenda Juu", high: "Bei: Juu Kwenda Chini", az: "Kialfabeti (A–Z)" },
     showMany: "Onyesha Bidhaa {count}", showOne: "Onyesha Bidhaa {count}", clear: "Futa", allBrands: "Onyesha Chapa Zote", // allBrands new
-    countMany: "Bidhaa {count}", countOne: "Bidhaa {count}", more: "Onyesha Zaidi (Zimebaki {count})",
+    countMany: "Bidhaa {count}", countOne: "Bidhaa {count}",
+    rangeOf: "{from}–{to} kati ya {total}", perPage: "Bidhaa Kwa Ukurasa", nPerPage: "{n} kwa ukurasa", perRow: "Bidhaa Kwa Mstari", nPerRow: "{n} kwa mstari", // new (paging)
+    pages: "Kurasa", page: "Ukurasa {n}", prevPage: "Iliyotangulia", nextPage: "Inayofuata", prevPageAria: "Ukurasa uliotangulia", nextPageAria: "Ukurasa unaofuata", // new (paging)
     bestSellers: "Zinazouzwa Zaidi", moreProducts: "Bidhaa Zaidi", bestSeller: "Inayouzwa Zaidi",
     resultsFor: "Matokeo Ya “{q}”", // new
     emptyTitle: "Hakuna Matokeo Ya “{q}”", emptyBody: "Hatukupata bidhaa kwa hilo. Jaribu utafutaji mwingine, au vinjari rafu nzima.", emptyCta: "Vinjari Bidhaa Zote",

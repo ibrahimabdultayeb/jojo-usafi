@@ -40,6 +40,7 @@ for (const size of sizes) {
       const [, screen, sel, down] = /^([a-zA-Z0-9]+)(?:@([^~]+))?(?:~(-?\d+))?$/.exec(shot) || [];
       await page.evaluate(m => window.postMessage(m, "*"), { jojo: "cmd", screen, top });
       await page.waitForTimeout(500);
+      if (opt("dens")) { await page.evaluate(hi => { const b = [...document.querySelectorAll(".ptools [data-act=dens]")]; (hi === "hi" ? b.at(-1) : hi === "lo" ? b[0] : b[1])?.click(); }, opt("dens")); await page.waitForTimeout(350); }
       if (sel) await page.evaluate(([s, d]) => { const el = document.querySelector(s); if (el) { const y = el.getBoundingClientRect().top + scrollY - (innerWidth < 600 ? 8 : 120); scrollTo({ top: y + d, behavior: "instant" }); } }, [sel, +(down || 0)]);
       else if (down) await page.evaluate(d => scrollTo({ top: d, behavior: "instant" }), +down);
       await page.waitForTimeout(250);
@@ -60,7 +61,7 @@ for (const [shot, list] of sheets) {
   await sheetPage.waitForTimeout(100);
   const s = await sheetPage.evaluate(() => ({ w: document.body.scrollWidth + 20, h: document.body.scrollHeight + 20 }));
   await sheetPage.setViewportSize({ width: Math.min(s.w, 6000), height: Math.min(s.h, 4000) });
-  const file = path.join(out, `sheet_${shot.replace(/[^a-z0-9]+/gi, "-")}${top === "b" ? "_B" : ""}.jpg`);
+  const file = path.join(out, `sheet_${shot.replace(/[^a-z0-9]+/gi, "-")}${top === "b" ? "_B" : ""}${opt("dens") ? "_" + opt("dens") : ""}.jpg`);
   await sheetPage.screenshot({ path: file, type: "jpeg", quality: 80 });
   console.log(file);
 }

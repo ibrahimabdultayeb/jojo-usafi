@@ -19,11 +19,12 @@ const url = pathToFileURL(path.resolve(here, "../index.html")).href + "?app";
 const args = process.argv.slice(2);
 const out = args.find(a => !a.startsWith("--")) || path.join(os.tmpdir(), "jojo-mock");
 const only = (args.find(a => a.startsWith("--only=")) || "").slice(7).split(",").filter(Boolean);
-const sizes = ((args.find(a => a.startsWith("--sizes=")) || "").slice(8) || "320x568,360x800,390x844,430x932,820x1180,1180x820").split(",");
+const sizes = ((args.find(a => a.startsWith("--sizes=")) || "").slice(8) || "320x568,360x800,390x844,430x932,820x1180,1180x820,1440x900").split(",");
 const langs = ((args.find(a => a.startsWith("--langs=")) || "").slice(8) || "en,sw").split(",");
 const extraCss = (args.find(a => a.startsWith("--css=")) || "").slice(6); // e.g. to prove a check catches a known fault
 fs.mkdirSync(out, { recursive: true });
-const SCREENS = ["home", "shop", "filter", "product", "search", "menu", "drawer", "cart", "checkout1", "checkout2", "checkout3", "order", "track", "contact", "homeB", "lang"].filter(s => !only.length || only.includes(s));
+// shopPage2: the second page; shopLo / shopHi: the fewest and most products per row for the screen.
+const SCREENS = ["home", "shop", "shopPage2", "shopLo", "shopHi", "filter", "product", "search", "menu", "drawer", "cart", "checkout1", "checkout2", "checkout3", "order", "track", "contact", "homeB", "lang"].filter(s => !only.length || only.includes(s));
 
 const browser = await chromium.launch();
 const report = [];
@@ -31,7 +32,8 @@ const fonts = new Map();
 for (const size of sizes) {
   const [w, h] = size.split("x").map(Number);
   for (const lang of langs) {
-    const context = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, userAgent: w >= 600 ? devices["iPad Pro 11"].userAgent : devices["iPhone 14 Pro"].userAgent });
+    const laptop = w >= 1280;
+    const context = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: !laptop, hasTouch: !laptop, userAgent: laptop ? undefined : w >= 600 ? devices["iPad Pro 11"].userAgent : devices["iPhone 14 Pro"].userAgent });
     await context.addInitScript(([l]) => { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: l, cart: [], top: "a", reduce: true })); }, [lang]);
     const page = await context.newPage();
     const errors = [];
@@ -40,9 +42,11 @@ for (const size of sizes) {
     if (extraCss) await page.addStyleTag({ content: extraCss });
     await page.waitForTimeout(500);
     for (const screen of SCREENS) {
-      const cmd = screen === "homeB" ? { jojo: "cmd", top: "b", screen: "home" } : screen === "lang" ? { jojo: "cmd", screen: "menu" } : { jojo: "cmd", top: "a", screen };
+      const cmd = screen === "homeB" ? { jojo: "cmd", top: "b", screen: "home" } : screen === "lang" ? { jojo: "cmd", screen: "menu" } : screen.startsWith("shop") ? { jojo: "cmd", top: "a", screen: "shop" } : { jojo: "cmd", top: "a", screen };
       await page.evaluate(m => window.postMessage(m, "*"), cmd);
       await page.waitForTimeout(450);
+      if (screen === "shopPage2") { await page.evaluate(() => document.querySelector('.pager [data-p="2"]')?.click()); await page.waitForTimeout(350); }
+      if (screen === "shopLo" || screen === "shopHi") { await page.evaluate(hi => { const b = [...document.querySelectorAll(".ptools [data-act=dens]")]; (hi ? b.at(-1) : b[0])?.click(); scrollTo({ top: 0, behavior: "instant" }); }, screen === "shopHi"); await page.waitForTimeout(350); }
       if (screen === "lang") { await page.click("[data-ov='lang']"); await page.waitForTimeout(350); }
       await page.evaluate(() => Promise.all([...document.images].filter(i => !i.complete && i.loading !== "lazy").map(i => new Promise(r => { i.onload = i.onerror = r; }))));
       await page.waitForTimeout(150);
@@ -66,10 +70,10 @@ for (const size of sizes) {
         for (const el of scope.querySelectorAll("b, span, p, h1, h2, h3, a, button, label")) {
           if (!visible(el) || inScroller(el) || !el.textContent.trim() || el.closest(".mclip")) continue;
           const cs = getComputedStyle(el);
-          if (cs.textOverflow === "ellipsis" || el.closest(".pc-name, .note, .srow, .mini .nm, .pbar, .abar, .hsearch")) continue;
+          if (cs.textOverflow === "ellipsis" || el.closest(".note, .srow, .mini .nm, .pbar, .abar, .hsearch")) continue;
           if (el.scrollWidth > el.clientWidth + 1 && cs.overflow !== "visible") clipped.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} "${el.textContent.trim().slice(0, 30)}"`);
         }
-        const targets = [...scope.querySelectorAll("a[href], button, input, textarea, [role=radio], [role=checkbox]")].filter(el => visible(el) && !el.closest("[aria-hidden=true]") && !el.disabled);
+        const targets = [...scope.querySelectorAll("a[href], button, input, select, textarea, [role=radio], [role=checkbox]")].filter(el => visible(el) && !el.closest("[aria-hidden=true]") && !el.disabled);
         const small = [];
         const rects = [];
         const CHROME = ".dock, .abar, .pbar, .hdr, .stb, .catnav, .prog";
@@ -107,6 +111,24 @@ for (const size of sizes) {
             const r = tx.getBoundingClientRect();
             const x = Math.min(r.right, b.right) - Math.max(r.left, b.left), y = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
             if (x > 1 && y > 1) overlaps.push(`text "${tx.textContent.trim().slice(0, 16)}" under ${btn.className || btn.tagName} (${Math.round(x)}x${Math.round(y)})`);
+          }
+        }
+        // Shop toolbar: the range text must not touch any control beside it.
+        for (const bar of scope.querySelectorAll(".ptools")) {
+          const rg = document.createRange(); const rangeEl = bar.querySelector(".range"); if (!rangeEl || !visible(bar)) continue;
+          rg.selectNodeContents(rangeEl);
+          for (const r of rg.getClientRects()) for (const c of bar.querySelectorAll("button, select")) {
+            const b = c.getBoundingClientRect(), x = Math.min(r.right, b.right) - Math.max(r.left, b.left), y = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
+            if (x > -2 && y > 0) overlaps.push(`range text touches ${c.tagName.toLowerCase()}.${c.className || c.dataset.act} (${Math.round(x)}px)`);
+          }
+        }
+        // Product cards: names, sizes, prices, notes and Add stay whole inside their card.
+        for (const pc of scope.querySelectorAll(".pc")) {
+          if (!visible(pc)) continue; const cr = pc.getBoundingClientRect();
+          for (const el of pc.querySelectorAll(".pc-name b, .pc-name span, .pc-name .psz, .price, .note, .chip > span, .buy .ibtn")) {
+            if (getComputedStyle(el).display === "none") continue; const r = el.getBoundingClientRect(); if (!r.width) continue;
+            if (el.closest(".sizes") && el.closest(".sizes").scrollWidth > el.closest(".sizes").clientWidth) continue; // size chips may swipe
+            if (r.left < cr.left - .5 || r.right > cr.right + .5 || el.scrollWidth > el.clientWidth + 1) clipped.push(`card ${pc.dataset.card}: ${el.className || el.tagName} "${el.textContent.trim().slice(0, 20)}" not whole`);
           }
         }
         // Hero: the copy keeps 8px clear of every bottle, price tag, the arch and the ribbed panel.

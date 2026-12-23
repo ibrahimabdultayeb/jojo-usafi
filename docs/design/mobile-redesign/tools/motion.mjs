@@ -181,6 +181,66 @@ if (want("drawer")) {
   }
 }
 
+if (want("paging")) {
+  const range = page => page.evaluate(() => document.querySelector(".ptools .range")?.textContent.replace(/\s+/g, " ").trim());
+  const clickAt = async (page, sel) => { const b = await page.locator(sel).first().boundingBox(); await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); };
+  for (const [w, h, lang] of [[390, 844, "en"], [1440, 900, "sw"]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, ...(w < 1280 ? { isMobile: true, hasTouch: true, userAgent: devices["iPhone 14 Pro"].userAgent } : {}) });
+    await ctx.addInitScript(l => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("jojo-mockup", JSON.stringify({ lang: l, cart: [], top: "a", reduce: false })); sessionStorage.setItem("seeded", "1"); } }, lang);
+    const page = await ctx.newPage();
+    const errors = []; page.on("pageerror", e => errors.push(String(e)));
+    await page.goto(url + "#/shop"); await page.waitForTimeout(700);
+    const of = lang === "en" ? "of" : "kati ya";
+    ok(`${w}: the range reads 1–12 ${of} 48 with 12 per page`, (await range(page)) === `1–12 ${of} 48`, await range(page));
+    // Next page from the compact pager at the top: frames of the cross-slide, roll and glide.
+    await clickAt(page, ".pmini [data-step='1']");
+    await freeze(page, "[data-results]");
+    const frames = [];
+    for (const ms of [0, 90, 180, 280, 400, 560, 760]) { await seek(page, ms); frames.push({ label: `${ms} ms`, buf: await page.screenshot({ scale: "css" }) }); }
+    await finish(page); await page.waitForTimeout(100);
+    await strip(frames, `paging-next-${w}.jpg`, `Next page at ${w}x${h} (${lang.toUpperCase()}): the old cards slide out left as the new ones slide in from the right, the numbers roll, the page pill glides`, w < 600 ? 190 : 360);
+    ok(`${w}: next page reads 13–24 ${of} 48`, (await range(page)) === `13–24 ${of} 48`, await range(page));
+    ok(`${w}: the address keeps the page (page=2)`, /page=2/.test(await page.evaluate(() => location.hash)));
+    // The bottom pager: jump to page 4, back up to the top of the results.
+    await page.evaluate(() => document.querySelector(".pager").scrollIntoView({ block: "center", behavior: "instant" })); await page.waitForTimeout(150);
+    await clickAt(page, '.pager [data-p="4"]'); await page.waitForTimeout(900);
+    const top = await page.evaluate(() => document.querySelector(".ptools").getBoundingClientRect().top);
+    ok(`${w}: the bottom pager goes to 37–48 and brings the top of the results into view`, (await range(page)) === `37–48 ${of} 48` && top > 0 && top < 260, `${await range(page)}, toolbar at ${Math.round(top)}px`);
+    ok(`${w}: the page pill sits on page 4`, await page.evaluate(() => { const g = document.querySelector(".pg-nums .glide"), on = document.querySelector('.pg-nums [aria-current="page"]'); return on?.textContent === "4" && Math.abs(g.getBoundingClientRect().left - on.getBoundingClientRect().left) < 1; }));
+    // Per page 24 keeps the first product in view: from 37–48 to 25–48.
+    await page.selectOption("[data-per]", "24"); await page.waitForTimeout(700);
+    ok(`${w}: 24 per page keeps the first product (25–48 ${of} 48)`, (await range(page)) === `25–48 ${of} 48`, await range(page));
+    // Density: frames of the reflow.
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); await page.waitForTimeout(200);
+    const last = await page.evaluate(() => { const b = [...document.querySelectorAll(".ptools [data-act=dens]")]; return b.length; });
+    await clickAt(page, `.ptools [data-act=dens] >> nth=${last - 1}`);
+    await freeze(page, "[data-results]");
+    const rf = [];
+    for (const ms of [0, 120, 240, 360, 479]) { await seek(page, ms); rf.push({ label: `${ms} ms`, buf: await page.screenshot({ scale: "css" }) }); }
+    await finish(page); await page.waitForTimeout(100);
+    await strip(rf, `paging-density-${w}.jpg`, `Products per row at ${w}x${h}: the cards move from where they were to their new places`, w < 600 ? 190 : 360);
+    const cols = await page.evaluate(() => getComputedStyle(document.querySelector("[data-grid]")).gridTemplateColumns.split(" ").length);
+    ok(`${w}: the most-per-row choice gives ${w < 600 ? 3 : 5} columns`, cols === (w < 600 ? 3 : 5), `${cols} columns`);
+    // Remembered after a reload.
+    await page.reload(); await page.waitForTimeout(700);
+    const kept = await page.evaluate(() => ({ per: document.querySelector("[data-per]").value, cols: getComputedStyle(document.querySelector("[data-grid]")).gridTemplateColumns.split(" ").length }));
+    ok(`${w}: per page and per row are remembered after a reload`, kept.per === "24" && kept.cols === (w < 600 ? 3 : 5), JSON.stringify(kept));
+    // Filtering returns to page 1.
+    await clickAt(page, ".pmini [data-step='1']"); await page.waitForTimeout(700);
+    const p2 = await range(page);
+    await page.evaluate(() => (document.querySelector(".stb [data-act=sort], .side [data-act=sort][data-s=az]") || document.querySelector(".stb [data-c=laundry-care]"))?.click()); await page.waitForTimeout(600);
+    ok(`${w}: changing the order or category returns to page 1`, /^1–/.test(await range(page)) && /^25–/.test(p2), `${p2} -> ${await range(page)}`);
+    // Reduced motion: a page change is a quick fade, with no sliding copy of the old cards.
+    await page.evaluate(() => window.postMessage({ jojo: "cmd", reduce: true }, "*")); await page.waitForTimeout(400);
+    await page.evaluate(() => window.postMessage({ jojo: "cmd", screen: "shop" }, "*")); await page.waitForTimeout(500);
+    await clickAt(page, ".pmini [data-step='1']");
+    const rm = await page.evaluate(() => ({ ghost: !!document.querySelector(".grid.ghost"), anims: document.getAnimations().filter(a => a.effect?.target?.closest?.("[data-results]")).map(a => a.effect.getComputedTiming().duration) }));
+    ok(`${w}: reduced motion: page change is a quick fade (no slide)`, !rm.ghost && rm.anims.length > 0 && rm.anims.every(d => d <= 160), JSON.stringify(rm));
+    ok(`${w}: no page errors while paging`, errors.length === 0, errors.join("; "));
+    await ctx.close();
+  }
+}
+
 await browser.close();
 for (const r of results) console.log(r.join("  "));
 console.log(`${results.filter(r => r[0] === "PASS").length}/${results.length} passed. Frames: ${out}`);

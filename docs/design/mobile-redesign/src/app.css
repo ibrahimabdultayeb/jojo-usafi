@@ -98,7 +98,7 @@ html[data-head="hidden"] .hdr { transform: translateY(-100%); }
   .hlink { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; font: 600 14px/1 var(--sans); color: var(--text); }
 }
 @media (max-width: 999px) { .hlink { display: none; } }
-@media (min-width: 1280px) { .hdr { padding-inline: var(--gutter); } .catnav { padding-inline: calc(var(--gutter) - 12px); } }
+@media (min-width: 1280px) { html.app :is(.hdr, .ptitle, .blurb, .prog) { padding-inline: var(--gutter); } html.app .catnav { padding-inline: calc(var(--gutter) - 12px); } html.app .back { padding-left: var(--gutter); } }
 
 /* ---------- Dock (phones only) ---------- */
 .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: repeat(5, 1fr); height: var(--dock); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgb(10 27 61 / 6%); }
@@ -183,18 +183,51 @@ html.has-dock .page { padding-bottom: calc(var(--dock) + 24px); }
 .mini .btn { min-height: 44px; padding: 0 8px; font-size: 14px; gap: 4px; }
 
 /* ---------- Product card (one card per product, sizes inside) ---------- */
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@media (min-width: 600px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
-@media (min-width: 1000px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.pc { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--card); border-radius: 16px; box-shadow: 0 1px 2px rgb(10 27 61 / 6%), 0 2px 12px rgb(10 27 61 / 5%); overflow: hidden; }
-.pc-photo { position: relative; display: flex; align-items: flex-end; justify-content: center; height: var(--ph, 136px); padding: 8px 8px 2px; background: #fff; }
+/* Columns come from the chosen density (--cols): phones 1-3, tablets 2-4, laptops 3-5. */
+.grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; }
+.grid.d3 { gap: 8px; }
+@media (min-width: 600px) { .grid, .grid.d3 { gap: 16px; } }
+@media (min-width: 1280px) { .grid, .grid.d3 { gap: 20px; } }
+/* Each card sizes itself from its own width (container units), so every density is designed. */
+.pc { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--card); border-radius: 16px; box-shadow: 0 1px 2px rgb(10 27 61 / 6%), 0 2px 12px rgb(10 27 61 / 5%); overflow: hidden; container-type: inline-size; }
+.rail > li > .pc { height: 100%; }
+.pc-photo { position: relative; display: flex; align-items: flex-end; justify-content: center; height: clamp(112px, 80cqw, 240px); padding: 8px 8px 2px; background: #fff; }
 .pc-photo img { height: 100%; width: auto; max-width: 100%; object-fit: contain; transition: opacity var(--fast); }
-.pc-photo .tag { position: absolute; top: 8px; left: 8px; }
+.pc-photo .tag { position: absolute; top: 8px; left: 8px; max-width: calc(100% - 16px); }
 .pc-body { display: flex; flex-direction: column; flex: 1; padding: 8px 10px 8px; border-top: 1px solid #f0f3f8; }
+@media (min-width: 600px) { .pc-body { padding: 10px 12px 12px; } }
 .pc-name { display: block; min-height: 44px; padding-block: 3px; }
-.pc-name b, .pc-name span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; line-height: 19px; }
+/* Names wrap rather than being cut off; sizes, price and Add sit at the bottom so rows still line up. */
+.pc-name b, .pc-name span, .pc-name .psz { display: block; font-size: 14px; line-height: 19px; overflow-wrap: anywhere; }
 .pc-name b { font-weight: 600; color: var(--ink); }
 .pc-name span { color: var(--muted); }
+.pc-name .psz { display: none; font-style: normal; color: var(--muted); }
+.pc .sizes { margin-top: auto; padding-top: 2px; }
+.addtx { display: none; }
+/* Three per row on a phone (cards ~90-127px): its own compact layout. Name in full, the chosen
+   size as a line (the other sizes are on the product page), price above a full-width Add. */
+@container (max-width: 132px) {
+  .pc-photo { height: 92px; padding: 6px 4px 0; }
+  .pc-photo .tag { top: 4px; left: 4px; max-width: calc(100% - 8px); height: auto; min-height: 20px; padding: 2px 6px; white-space: normal; line-height: 1.2; }
+  .pc-body { padding: 6px 7px 8px; }
+  .pc-name { min-height: 0; padding-block: 2px 6px; }
+  .pc-name span { display: none; }
+  .pc-name .psz { display: block; }
+  .pc .sizes { display: none; }
+  .pc .buy { flex-direction: column; align-items: stretch; gap: 6px; margin-top: auto; }
+  .pc .buy .pr { min-height: 0; }
+  .pc .pr .price .cur { display: block; margin: 0 0 2px; }
+  .pc .note { white-space: normal; }
+  .pc .note:empty { display: block; height: 14px; } /* the stock-note slot is kept, so prices line up */
+  .pc .buy .ibtn { display: flex; gap: 4px; width: 100%; border-radius: 999px; font: 600 14px/1 var(--sans); }
+  .pc .buy .ibtn .ic { width: 20px; height: 20px; }
+  .pc .addtx { display: inline; }
+}
+/* One per row on a phone: a list row, photo beside the details. */
+.grid.d1 .pc { flex-direction: row; }
+.grid.d1 .pc-photo { flex: none; width: 112px; height: auto; min-height: 164px; align-items: center; padding: 10px 6px; }
+.grid.d1 .pc-photo img { height: 140px; }
+.grid.d1 .pc-body { min-width: 0; border-top: 0; border-left: 1px solid #f0f3f8; padding: 10px 12px; }
 .sizes { display: flex; gap: 6px; margin-top: 2px; overflow-x: auto; scrollbar-width: none; }
 .sizes::-webkit-scrollbar { display: none; }
 .chip { flex: none; display: inline-flex; align-items: center; min-width: 44px; height: 44px; padding: 6px 0; }
@@ -212,8 +245,6 @@ html.has-dock .page { padding-bottom: calc(var(--dock) + 24px); }
 .swap { animation: swap 200ms var(--ease); }
 @keyframes swap { from { opacity: .2; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 @media (max-width: 359px) { .pc .pr .price .cur { display: block; margin: 0 0 2px; } .pc .buy { gap: 4px; } }
-@media (min-width: 600px) { .pc { --ph: 176px; } .pc-body { padding: 10px 12px 12px; } }
-@media (min-width: 1000px) { .pc { --ph: 168px; } }
 
 /* ---------- Rails (Curated Shelf etc.) ---------- */
 .rail { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); padding: 4px var(--pad) 12px; margin: 0; list-style: none; scrollbar-width: none; overscroll-behavior-x: contain; }
@@ -333,7 +364,54 @@ html[data-head="hidden"] .stb { top: 0; }
 .gsplit { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 8px 0 -2px; color: var(--muted); font: 600 14px/1.2 var(--sans); }
 .gsplit::after { content: ""; flex: 1; height: 1px; background: var(--line-2); }
 .gsplit:first-child { margin-top: 0; }
-.more { display: flex; justify-content: center; padding: 20px 0 4px; }
+/* ---------- Paging: range, per page, per row, pagers ---------- */
+/* width: 100% matters: cards size themselves from their own width, so they add nothing to the
+   column's natural width; without it the centred column would shrink to the toolbar's width. */
+.results { position: relative; width: 100%; padding-top: 4px; overflow-x: clip; overflow-clip-margin: 16px; }
+.results > .grid[data-grid] { position: relative; z-index: 1; }
+.results > .grid.ghost { z-index: 0; pointer-events: none; }
+/* Phones: range + compact pager, then per page + per row. Tablets and laptops: one row. */
+.ptools { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "range mini" "per dens"; align-items: center; gap: 8px 12px; margin-bottom: 14px; }
+.ptools:not(:has(.pmini)) { grid-template-areas: "range range" "per dens"; }
+.ptools .range { grid-area: range; }
+.ptools .perpage { grid-area: per; justify-self: start; }
+.ptools .seg { grid-area: dens; justify-self: end; }
+.ptools .pmini { grid-area: mini; }
+@media (min-width: 600px) { .ptools { display: flex; flex-wrap: wrap; gap: 8px 12px; } .ptools .range { margin-right: auto; } }
+.range { display: flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 16px; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.range b { margin: 0 .12em; color: var(--ink); font-weight: 600; }
+.range b:first-child { margin-left: 0; }
+.range:focus { outline: 0; }
+.perpage { position: relative; display: inline-flex; align-items: center; }
+.perpage select { -webkit-appearance: none; appearance: none; height: 44px; padding: 0 36px 0 14px; border-radius: 999px; border: 0; box-shadow: inset 0 0 0 1px var(--line-2); background: #fff; font: 600 14px/1 var(--sans); color: var(--ink); cursor: pointer; }
+.perpage select:focus-visible { outline: 3px solid #8fb2f0; outline-offset: 2px; }
+.perpage .ic-s { position: absolute; right: 12px; z-index: 1; color: var(--muted); pointer-events: none; }
+/* Segmented choice with a gliding highlight (also used for the page numbers). */
+.seg { position: relative; display: inline-flex; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-2); }
+.seg button { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: #5d6c85; transition: color 200ms; }
+.seg button[aria-pressed="true"] { color: var(--blue); }
+.glide { position: absolute; left: 0; top: 4px; bottom: 4px; width: 44px; border-radius: 999px; background: var(--tint); box-shadow: inset 0 0 0 1.5px var(--blue); pointer-events: none; }
+.glide[hidden] { display: none; }
+.pmini { display: inline-flex; align-items: center; gap: 2px; }
+.pm-t { min-width: 40px; text-align: center; color: var(--muted); font: 600 14px/1 var(--sans); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pm-t b { color: var(--ink); font-weight: 600; }
+@media (max-width: 429px) { .pm-w { display: none; } }
+.pmini .ibtn[disabled], .pg-step[disabled] { color: #8a97ad; cursor: not-allowed; opacity: .6; }
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 24px 0 4px; }
+.pg-step { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 44px; height: 44px; padding: 0 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-2); font: 600 14px/1 var(--sans); color: var(--ink); }
+.pg-nums { position: relative; display: inline-flex; gap: 4px; }
+.pg-nums button { position: relative; z-index: 1; width: 44px; height: 44px; border-radius: 999px; font: 600 16px/1 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; transition: color 200ms; }
+.pg-nums button[aria-current="page"] { color: #fff; }
+.pg-nums .glide { top: 0; bottom: 0; background: var(--blue); box-shadow: 0 6px 14px -6px rgb(30 95 208 / 70%); }
+.pg-gap { display: grid; place-items: center; width: 20px; color: var(--muted); }
+.pg-sum { flex-basis: 100%; text-align: center; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.pg-sum b { margin: 0 .12em; color: var(--ink); font-weight: 600; }
+@media (max-width: 599px) { .pg-txt { display: none; } .pg-step { width: 44px; padding: 0; } }
+/* Rolling numbers: the old value leaves as the new one arrives; clipped to the number's own box. */
+[data-roll] { display: inline-block; position: relative; }
+[data-roll].rolling { -webkit-clip-path: inset(0 -6px); clip-path: inset(0 -6px); }
+[data-roll] > span { display: inline-block; }
+[data-roll] > .r-old { position: absolute; left: 0; top: 0; }
 .qchip { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 6px 0 14px; border-radius: 999px; background: var(--tint); color: #123e8f; font: 600 14px/1 var(--sans); }
 .shop-layout { display: block; }
 .side { display: none; }
