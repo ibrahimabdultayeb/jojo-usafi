@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import raw from "./generated/catalogue.json";
 import type { Catalogue } from "./types";
-import { readShelf, readShelfRequest, shopPacks } from "./shelf-request";
+import { readShelf, readShelfRequest, shopCounts, shopPacks } from "./shelf-request";
 import { displayProduct, SKU_BATCH } from "./shelf";
 
 const catalogue = raw as Catalogue;
@@ -34,6 +34,20 @@ describe("public shelf", () => {
     const sorted = shopPacks({ ...catalogue, products: visible }, { sort: "price-asc" });
     const next = readShelf(catalogue, parse("mode=shop&sort=price-asc&offset=24")!);
     expect(next.products.map(p => p.sku)).toEqual(sorted.slice(SKU_BATCH, 2 * SKU_BATCH).map(p => p.sku));
+  });
+
+  it("matches the grid when counting filtered brands and kitchen packs", () => {
+    const stock = { ...catalogue, products: visible };
+    for (const search of ["", "multix"]) {
+      const counts = shopCounts(stock, search);
+      for (const [key, group] of Object.entries(counts)) {
+        const [field, slug] = key.split(":");
+        for (const [brand, count] of Object.entries(group)) {
+          const list = shopPacks(stock, { search, brand: [brand], [field]: slug });
+          expect(count).toBe(list.length);
+        }
+      }
+    }
   });
 
   it("limits suggestions and excludes saved families", () => {

@@ -1,18 +1,17 @@
 "use client";
 
-import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { replacePageUrl } from "@/lib/a11y/panel-history";
 import { keepOnRotation } from "@/lib/a11y/rotation";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import type { Product } from "@/lib/catalogue/types";
 import { fill, type Locale } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
-
 import { SKU_BATCH as batch } from "@/lib/catalogue/shelf";
 import { useShelf } from "@/lib/catalogue/use-shelf";
 import { ShelfProgress } from "@/components/ui/ShelfProgress";
+
 const desktop = () => matchMedia("(min-width: 1024px)").matches;
 function subscribe(update: () => void) {
   const query = matchMedia("(min-width: 1024px)");
@@ -38,7 +37,6 @@ export function ShopGrid({ products: initial, total, continuation, locale }: {
   const left = total - limit;
   const grid = useRef<HTMLDivElement>(null);
   const nextFocus = useRef<number | null>(null);
-  const [toolbar, setToolbar] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     const list = grid.current?.querySelector('[data-qa="product-grid"]');
@@ -69,27 +67,13 @@ export function ShopGrid({ products: initial, total, continuation, locale }: {
   }, [products]);
 
   useEffect(() => {
-    if (wide) return;
-    const update = () => setToolbar(scrollY >= innerHeight * 2
-      ? grid.current?.closest(".shop-shell")?.querySelector<HTMLElement>(".shop-bar") ?? null
-      : null);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, [wide]);
-
-  useEffect(() => {
     if (nextFocus.current === null || products.length <= nextFocus.current) return;
     grid.current?.querySelectorAll<HTMLElement>(".product-card-title-link")[nextFocus.current]?.focus({ preventScroll: true });
     nextFocus.current = null;
   }, [limit, products.length]);
 
   return <div ref={grid}>
-    <ProductGrid products={products.slice(0, limit)} locale={locale} priorityCount={6} shop />
+    <ProductGrid products={products.slice(0, limit)} locale={locale} priorityCount={2} shop />
     <ShelfProgress status={extra.status} retry={extra.retry} />
     {left > 0 && extra.status === "ready" && <button type="button" className="mt-6 min-h-12 w-full rounded-full bg-slate-900 px-3 font-bold text-white lg:hidden"
       onClick={() => {
@@ -98,14 +82,5 @@ export function ShopGrid({ products: initial, total, continuation, locale }: {
         nextFocus.current = limit;
         history.replaceState({ shopEntry: history.state?.shopEntry }, "", url);
       }}>{fill(t.shop.more, { count: left })}</button>}
-    {toolbar && !wide && createPortal(<button type="button" aria-label={t.shop.top}
-      className="-order-1 grid size-11 shrink-0 place-items-center rounded-full bg-slate-900 text-white shadow-lg"
-      onClick={() => {
-        document.querySelector<HTMLElement>(".shop-shell h1")?.focus({ preventScroll: true });
-        const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.hasAttribute("data-showroom-reduced");
-        window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
-      }}>
-      <svg aria-hidden width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12l7-7 7 7M12 5v15" /></svg>
-    </button>, toolbar)}
   </div>;
 }

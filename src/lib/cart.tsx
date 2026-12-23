@@ -83,7 +83,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!storageReady) return;
+    // A price lookup is not a cart edit. Avoid a second storage write when
+    // details arrive, including if another tab has changed storage meanwhile.
+    if (!storageReady || previous.current === lines) return;
     // Compare committed state, never run side effects in React state updaters.
     if (previous.current) {
       const delta = new Map(previous.current.map(l => [l.sku, -l.quantity]));
