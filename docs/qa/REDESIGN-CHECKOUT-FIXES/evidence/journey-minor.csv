@@ -1,0 +1,45 @@
+engine,width,height,locale,reduced_motion,shop_control,focused_when_open,escape_closed,focus_returned,animation_frames,hint_lines,next_gap_px,order,placed,stored,refreshed,replayed,tracked
+chromium,1024,768,en,false,card,true,true,true,open 0.18s / closing 0.12s,1,16,JU-000208,true,true,true,true,true
+chromium,1024,768,sw,false,card,true,true,true,open 0.18s / closing 0.12s,1,16,JU-000209,true,true,true,true,true
+chromium,1440,900,en,false,card,true,true,true,open 0.18s / closing 0.12s,1,16,JU-000210,true,true,true,true,true
+chromium,1440,900,sw,false,card,true,true,true,open 0.18s / closing 0.12s,1,16,JU-000211,true,true,true,true,true
+chromium,320,568,en,false,card,true,true,true,open 0.18s / closing 0.12s,1,16,JU-000198,true,true,true,true,true
+chromium,320,568,sw,false,card,true,true,true,open 0.18s / closing 0.12s,2,16,JU-000199,true,true,true,true,true
+chromium,390,844,en,false,card,true,true,true,open 0.18s / closing 0.12s,1,16,JU-000200,true,true,true,true,true
+chromium,390,844,sw,false,card,true,true,true,open 0.18s / closing 0.12s,1,16,JU-000201,true,true,true,true,true
+chromium,768,1024,en,true,card,true,true,true,open 1e-05s,1,16,JU-000202,true,true,true,true,true
+chromium,768,1024,sw,true,card,true,true,true,open 1e-05s,1,16,JU-000203,true,true,true,true,true
+chromium,820,1180,en,false,card,true,true,true,open 0.18s / closing 0.12s,1,16,JU-000204,true,true,true,true,true
+chromium,820,1180,sw,false,card,true,true,true,open 0.18s / closing 0.12s,1,16,JU-000205,true,true,true,true,true
+chromium,844,390,en,false,page size,true,true,true,open 0.18s / closing 0.12s,1,16,JU-000206,true,true,true,true,true
+chromium,844,390,sw,false,page size,true,true,true,open 0.18s / closing 0.12s,1,16,JU-000207,true,true,true,true,true
+webkit,1024,768,en,false,card,false,true,true,open 0.18s / closing 0.12s,1,16,JU-000222,true,true,true,true,true
+webkit,1024,768,sw,false,card,false,true,true,open 0.18s / closing 0.12s,1,16,JU-000225,true,true,true,true,true
+webkit,1440,900,en,false,card,false,true,true,open 0.18s / closing 0.12s,1,16,JU-000224,true,true,true,true,true
+webkit,1440,900,sw,false,card,false,true,true,open 0.18s / closing 0.12s,1,16,JU-000223,true,true,true,true,true
+webkit,320,568,en,false,card,false,true,true,open 0.18s / closing 0.12s,1,16,JU-000212,true,true,true,true,true
+webkit,320,568,sw,false,card,false,true,true,open 0.18s / closing 0.12s,2,16,JU-000213,true,true,true,true,true
+webkit,390,844,en,false,card,false,true,true,open 0.18s / closing 0.12s,1,16,JU-000214,true,true,true,true,true
+webkit,390,844,sw,false,card,false,true,true,open 0.18s / closing 0.12s,1,16,JU-000215,true,true,true,true,true
+webkit,768,1024,en,true,card,false,true,true,open 0.00001s,1,16,JU-000217,true,true,true,true,true
+webkit,768,1024,sw,true,card,false,true,true,open 0.00001s,1,16,JU-000216,true,true,true,true,true
+webkit,820,1180,en,false,card,false,true,true,open 0.18s / closing 0.12s,1,16,JU-000218,true,true,true,true,true
+webkit,820,1180,sw,false,card,false,true,true,open 0.18s / closing 0.12s,1,16,JU-000219,true,true,true,true,true
+webkit,844,390,en,false,page size,false,true,true,open 0.18s / closing 0.12s,1,16,JU-000220,true,true,true,true,true
+webkit,844,390,sw,false,page size,false,true,true,open 0.18s / closing 0.12s,1,16,JU-000221,true,true,true,true,true
+chromium,1920,1080,en,false,card,true,true,true,open 0.18s / closing 0.12s,1,16,,,,,,
+chromium,1920,1080,sw,false,card,true,true,true,open 0.18s / closing 0.12s,1,16,,,,,,
+chromium,3440,1440,en,false,card,true,true,true,open 0.18s / closing 0.12s,1,16,,,,,,
+chromium,3440,1440,sw,false,card,true,true,true,open 0.18s / closing 0.12s,1,16,,,,,,
+chromium,360,800,en,false,card,true,true,true,open 0.18s / closing 0.12s,1,16,,,,,,
+chromium,360,800,sw,false,card,true,true,true,open 0.18s / closing 0.12s,1,16,,,,,,
+chromium,430,932,en,false,card,true,true,true,open 0.18s / closing 0.12s,1,16,,,,,,
+chromium,430,932,sw,false,card,true,true,true,open 0.18s / closing 0.12s,1,16,,,,,,
+webkit,1920,1080,en,false,card,false,true,true,open 0.18s / closing 0.12s,1,16,,,,,,
+webkit,1920,1080,sw,false,card,false,true,true,open 0.18s / closing 0.12s,1,16,,,,,,
+webkit,3440,1440,en,false,card,false,true,true,open 0.18s / closing 0.12s,1,16,,,,,,
+webkit,3440,1440,sw,false,card,false,true,true,open 0.18s / closing 0.12s,1,16,,,,,,
+webkit,360,800,en,false,card,false,true,true,open 0.18s / closing 0.12s,1,16,,,,,,
+webkit,360,800,sw,false,card,false,true,true,open 0.18s / closing 0.12s,1,16,,,,,,
+webkit,430,932,en,false,card,false,true,true,open 0.18s / closing 0.12s,1,16,,,,,,
+webkit,430,932,sw,false,card,false,true,true,open 0.18s / closing 0.12s,1,16,,,,,,

@@ -94,3 +94,40 @@ After merging setup `79968908` in `e1842253`, the [earlier form flash](../REDESI
 - **576/576 views** across 192 cases, each checked cold, on refresh and on browser Back. Both pages, 0/1/20 lines, 320/390/820/1440px, EN/SW, Chromium/WebKit, normal and 700ms delayed scripts. No incorrect empty or filled view, and 0px movement of the main region. The 1440px Kiswahili empty screenshots matched pixel for pixel.
 - **40/40 additional checks** at 390px covered blocked or corrupt storage, failed lookups with a tap on Retry, and tab fixtures for Order Received and offline recovery. Both fixtures appeared directly after loading with product lookup blocked. The fixtures never submitted an order.
 - Passed typecheck, ESLint on src and the new test, i18n (2,560 keys), Vitest (1,939), build and 32/32 checkout tests without orders. Local Supabase only. Port 3406 stopped. No push or deployment.
+
+## Delivery notes, order names and Escape · 23 December 2026
+
+I reproduced [Journey findings 1–3](../REDESIGN-JOURNEY/REPORT.md#minor-ranked) after merging setup at `8ca5a194`. The fixes are on `granular/jojo-qa-902893` through `0ab2faaa`.
+
+**Delivery.** At 320px the Kiswahili example needed 367px inside a 258px space. Checkout now displays the full example below the input and associates it with the field for screen readers. It stays there while typing. The wording and translation keys are unchanged.
+
+| Language | Text shown under the field |
+|---|---|
+| Kiswahili | Rangi ya geti, ghorofa, muda mzuri wa kupiga simu |
+| English | Gate colour, floor, best time to call |
+
+**Order Received and Track Order.** Both responses omitted the brand even though the order lines held it. After successful placement, replay or order-and-phone verification, the server reads just SKU, brand and variant from that order. It matches by SKU and keeps the labels in the tab receipt. The two views wrap the full name beside the price. Older tab receipts still open with their original text. If the extra read fails, the confirmed order still appears with the names returned by the original request.
+
+**Sharing.** The receipt's WhatsApp links refer to the order number. Track Order offers a general help message. None lists products. I checked both dictionaries and tested the receipt share link with a local fixture because WhatsApp was disabled on the local storefront. No message was sent.
+
+**Escape.** GlideSelect handles Escape only while the list is open. A native dialog now hosts its own list so the browser can receive clicks on its options. At 1024px in Windows WebKit, hiding the scrollbar temporarily changes the layout width from 1016px to 1024px and hides the trigger. If the first focus attempt fails, GlideSelect retries on the frame after scroll unlock, provided focus hasn't moved. The underlying Shop layout switch remains outside this change.
+
+### Pictures from the local runs
+
+| Case | Before | After |
+|---|---|---|
+| Delivery, Kiswahili, Chromium at 320px | ![Cut example](evidence/before-hint-320-sw.jpg) | ![Whole example under the input](evidence/after-hint-320-sw.jpg) |
+| Receipt, same size | ![Missing brands](evidence/before-receipt-320-sw.jpg) | ![Multix and Chap Chap on the receipt](evidence/after-receipt-320-sw.jpg) |
+| Tracking, same size | ![Names without brands](evidence/before-tracking-320-sw.jpg) | ![Branded lines on Track Order](evidence/after-tracking-320-sw.jpg) |
+| Size list after Escape, English, WebKit at 1440px | ![List stayed open](evidence/before-escape-1440-en.jpg) | ![List closed and button focused](evidence/after-escape-1440-en.jpg) |
+
+Additional views include [English delivery](evidence/after-hint-390-en.jpg), [landscape Kiswahili](evidence/after-hint-844-sw.jpg), [a recovered receipt](evidence/recovered-390-en.jpg) and [a refreshed receipt](evidence/refreshed-1440-en.jpg).
+
+### Verification and handoff
+
+- **28/28 guest checkout journeys** in Chromium and WebKit, English and Kiswahili, at 320×568, 390×844, 768×1024, 820×1180, 844×390, 1024×768 and 1440×900. [Results by case](evidence/journey-minor.csv). Playwright ran on Windows. Mac Safari and physical phones were not tested.
+- Each journey placed a two-brand order on local Supabase, refreshed the receipt, then restored the original pending attempt in the test tab. The server returned `replayed: true` and the database still held one order for that test shopper. The tests checked both names, the saved brands, the order number and Track Order. A separate 320px tab fixture tested wrapping with a 120-character word.
+- **16/16 extra checks** at 360, 430, 1920 and 3440px covered the hint and Escape without placing orders. Across all 44 cases, typing and leaving the field moved the next control by 0px. The gap below the example stayed at 16px. The tests used touch on narrow screens, keyboard navigation, and reduced motion at 768px.
+- **8/8 nested checks** using a real GlideSelect inside test-only sheet and native dialog wrappers at 390 and 1440px. The first Escape closed the list and focused its button. The second closed the parent and returned focus to the opener. Normal motion retained 180ms opening, 120ms closing and a 220ms highlight transition.
+- **Project checks passed** at `0ab2faaa` with `npm run typecheck`, `npx eslint src`, `npm run i18n:check` (2,560 keys), `npx vitest run` (1,941 tests across 180 files) and `npm run build` (228 pages). One earlier Vitest run matched the digits `255` inside a random session ID in `src/lib/analytics/tracker.test.ts:139`. The full rerun passed with no change to analytics.
+- **Local data only.** The final 28 orders were JU-000198–225. Including reproduction and intermediate checks, 62 labelled QA orders remain in local Supabase. Port 3406 stopped and 3000 stayed running. No migration, push or deployment. The next useful check is a mouse and Escape smoke test on Mac Safari after integration.
