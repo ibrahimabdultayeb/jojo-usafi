@@ -22,8 +22,16 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sho
   const other = shopParams(params);
   other.set("lang", locale === "sw" ? "en" : "sw");
   const [{ query, preferences }, catalogue] = await Promise.all([shopRequest(params), getCatalogue()]);
+  const shelf = groupFamilies(catalogue.products);
+  // Layout stress case only. Repeat the local cards in memory, never write catalogue rows.
+  const sample = params.fixture === "long" && shelf.length
+    ? Array.from({ length: 201 }, (_, index) => {
+      const original = shelf[index % shelf.length];
+      return { ...original, id: "sample-" + index, sizes: original.sizes.map(size => ({ ...size })) };
+    })
+    : shelf;
   const { families, bestSellerEnd, total, page, pages, from, to, perPage } =
-    shopPage(groupFamilies(catalogue.products), catalogue, query);
+    shopPage(sample, catalogue, query);
   const brands = new Map(catalogue.brands.map(b => [b.id, b.name]));
 
   return <main lang={locale} className={styles.sample}>
