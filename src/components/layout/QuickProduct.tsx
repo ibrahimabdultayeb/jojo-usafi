@@ -10,6 +10,9 @@ import { NavPrice } from "./NavPrice";
 import { fill } from "@/lib/i18n";
 import { useLocale } from "@/lib/i18n/client";
 
+// The catalogue keeps scents in the product name. Preserve unknown names whole.
+const typeAndScent = /^(Multipurpose Detergent|Dishwashing Liquid|Floor Disinfectant|Toilet Cleaner|Liquid Laundry Detergent|Fabric Softener|Bleach|Handwash|Shower Gel|Hand Sanitizer)\s+(.+)$/;
+
 export function QuickProduct({ product, visit, added }: {
   product: Product;
   visit: () => void;
@@ -20,16 +23,17 @@ export function QuickProduct({ product, visit, added }: {
   const { add, quantityOf } = useCart();
   const brand = brandsById.get(product.brandId);
   const name = fullProductNameWith(product, brand);
+  const parts = product.variant ? null : typeAndScent.exec(product.family);
   const count = quantityOf(product.sku);
   const limit = cartQuantityLimit(product);
   const full = count >= limit;
   return (
     <div className="quick-product">
       <Link href={path("/product/" + product.slug)} onClick={visit}>
-        <span className="h-14 w-12 shrink-0"><ProductPhoto product={product} alt="" size="thumb" /></span>
+        <span className="nav-photo h-14 w-12 shrink-0"><ProductPhoto product={product} alt="" size="thumb" /></span>
         <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-          <strong>{brand?.name} {product.variant}</strong>
-          <span className="block">{product.family} · {product.packSize}</span>
+          <strong className="block truncate">{brand?.name} {parts?.[2] ?? product.variant}</strong>
+          <span className="block">{parts?.[1] ?? product.family} · {product.packSize}</span>
           <span aria-live="polite" className={count ? "block" : "sr-only"}>
             {count > 0 && <strong key={count} data-qa="in-cart" className="cart-count-feedback">
               {fill(t.mobileNav.inCart, { count })}

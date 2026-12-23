@@ -195,6 +195,33 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
     if (!sheet || !deferPanelNavigation(navigate)) navigate();
   }
 
+  const searchFields = <>
+    <div className="search-pill">
+      <Icon name="search" className="size-5 shrink-0 text-slate-600" />
+      <input
+        ref={input} value={term} type="search" enterKeyHint="search"
+        onFocus={() => setSearchOpen(true)}
+        onClick={() => setSearchOpen(true)}
+        onChange={event => { setTerm(event.target.value); setSearchOpen(true); }}
+        placeholder={t.header.searchPlaceholder}
+        aria-label={t.header.searchLabel}
+        aria-keyshortcuts="/"
+        className="min-w-0 flex-1 text-base placeholder:text-slate-600 md:text-sm"
+      />
+      {searching ? <Spinner /> : term ? (
+        <button type="button" aria-label={t.header.clearSearch}
+          onClick={clearSearch}
+          className="grid size-9 place-items-center rounded-full hover:bg-slate-100">
+          <Icon name="close" className="size-4" />
+        </button>
+      ) : <kbd aria-hidden="true" className="mr-2 hidden rounded-md border border-slate-300 bg-white px-2 text-sm text-slate-600 md:block">/</kbd>}
+    </div>
+    <button type="button" onClick={dismiss} aria-label={t.header.closeDrawer}
+      className="grid size-11 shrink-0 place-items-center rounded-full bg-slate-100 md:hidden">
+      <Icon name="close" className="size-5" />
+    </button>
+  </>;
+
   return (
     <>
       <Suspense fallback={null}><SearchTermSync onChange={setTerm} /></Suspense>
@@ -215,6 +242,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
             aria-modal={sheet || undefined}
             aria-label={sheet ? t.header.searchLabel : undefined}
             onSubmit={submitSearch}
+            onClick={event => { if (sheet && event.target === event.currentTarget) dismiss(); }}
             data-qa-anchor="search"
             className="showroom-header-search"
             data-open={searchOpen || undefined}
@@ -244,47 +272,29 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
               (event.key === "ArrowDown" ? links[0] : links.at(-1))?.focus();
             }}
           >
-            <div className="search-pill">
-              <Icon name="search" className="size-5 shrink-0 text-slate-600" />
-              <input
-                ref={input} value={term} type="search" enterKeyHint="search"
-                onFocus={() => setSearchOpen(true)}
-                onClick={() => setSearchOpen(true)}
-                onChange={event => { setTerm(event.target.value); setSearchOpen(true); }}
-                placeholder={t.header.searchPlaceholder}
-                aria-label={t.header.searchLabel}
-                aria-keyshortcuts="/"
-                className="min-w-0 flex-1 text-base placeholder:text-slate-600 md:text-sm"
-              />
-              {searching ? <Spinner /> : term ? (
-                <button type="button" aria-label={t.header.clearSearch}
-                  onClick={clearSearch}
-                  className="grid size-9 place-items-center rounded-full hover:bg-slate-100">
-                  <Icon name="close" className="size-4" />
-                </button>
-              ) : <kbd aria-hidden="true" className="mr-2 hidden rounded-md border border-slate-300 bg-white px-2 text-sm text-slate-600 md:block">/</kbd>}
-            </div>
-            <button type="button" onClick={dismiss} aria-label={t.header.closeDrawer}
-              className="grid size-11 shrink-0 place-items-center rounded-full bg-slate-100 md:hidden">
-              <Icon name="close" className="size-5" />
-            </button>
             {sheet ? (
-              <MobileSearch key={query} query={query} categories={links} close={dismiss}
-                choose={value => { setTerm(value); input.current?.focus(); }} />
-            ) : links.length > 0 && (
-              <nav className="search-categories" aria-label={query ? t.header.searchLabel : t.header.shopByCategory}>
-                {!query && <p className="px-3 py-2 text-xs font-bold text-slate-600">{t.header.shopByCategory}</p>}
-                <AnimatedList stationary navigation fade="self" className="max-h-[calc(100dvh-215px)] overflow-y-auto overscroll-contain">
-                  {links.map(({ key, href, label }) => (
-                    <Link key={key} href={href}
-                      onClick={() => setSearchOpen(false)}
-                      className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold hover:bg-blue-50 focus:bg-blue-50 focus-visible:-outline-offset-2">
-                      {label}
-                    </Link>
-                  ))}
-                </AnimatedList>
-              </nav>
-            )}
+              <div className="nav-search-surface">
+                {searchFields}
+                <MobileSearch key={query} query={query} categories={links} close={dismiss}
+                  choose={value => { setTerm(value); input.current?.focus(); }} />
+              </div>
+            ) : <>
+              {searchFields}
+              {links.length > 0 && (
+                <nav className="search-categories" aria-label={query ? t.header.searchLabel : t.header.shopByCategory}>
+                  {!query && <p className="px-3 py-2 text-xs font-bold text-slate-600">{t.header.shopByCategory}</p>}
+                  <AnimatedList stationary navigation fade="self" className="max-h-[calc(100dvh-215px)] overflow-y-auto overscroll-contain">
+                    {links.map(({ key, href, label }) => (
+                      <Link key={key} href={href}
+                        onClick={() => setSearchOpen(false)}
+                        className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold hover:bg-blue-50 focus:bg-blue-50 focus-visible:-outline-offset-2">
+                        {label}
+                      </Link>
+                    ))}
+                  </AnimatedList>
+                </nav>
+              )}
+            </>}
           </form>
 
           {checkout && <div className="flex-1 md:hidden" />}
