@@ -78,7 +78,8 @@ describe("product page on phones and tablets (redesign approved 23 Dec 2026)", (
   });
 
   it("'Goes Well With' uses FamilyCard below 1024px (regular, swipe row); laptops keep today's cards", () => {
-    const view = read("src/views/ProductView.tsx");
+    expect(read("src/views/ProductView.tsx")).toContain("<PdpRelated groups={related}");
+    const view = read("src/components/product/PdpRelated.tsx");
     expect(view).toContain('<ul data-pdp="rail" aria-label={t.product.goesWith} className="lg:hidden">');
     expect(view).toContain('density="regular"');
     expect(view).toMatch(/<div className="max-lg:hidden">\s*<ProductGrid products=\{related\}/);
