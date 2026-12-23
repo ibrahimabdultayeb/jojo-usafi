@@ -87,9 +87,12 @@ export default function GlideSelect({
     drag.current = null;
     typed.current = { text: "", at: 0 };
     clearTimeout(closeTimer.current);
-    setPhase(immediate ? "closed" : "closing");
-    if (!immediate) closeTimer.current = setTimeout(() => setPhase("closed"), popOut + 20);
-  }, [phase]);
+    // Both the system and storefront motion preferences disable the pop.
+    // Release the page lock immediately when there is no exit to play.
+    const instant = immediate || (size === "shop" && menu.current && getComputedStyle(menu.current).animationName === "none");
+    setPhase(instant ? "closed" : "closing");
+    if (!instant) closeTimer.current = setTimeout(() => setPhase("closed"), popOut + 20);
+  }, [phase, size]);
   function open(last = false) {
     if (blocked || !options.length) return;
     clearTimeout(closeTimer.current);
@@ -192,12 +195,17 @@ export default function GlideSelect({
     const pill = viewport?.querySelector<HTMLElement>(".glide-select__pill");
     if (!viewport || !pill) return;
     if (!option) { pill.style.opacity = "0"; return; }
+    let previousHeight = viewport.clientHeight;
     const align = () => {
       pill.style.transitionDuration = pill.style.opacity === "1" ? "" : "0ms, 150ms";
       pill.style.transform = `translateY(${option.offsetTop}px)`;
       pill.style.height = `${option.offsetHeight}px`;
       pill.style.opacity = "1";
-      if (!revealActive.current) return;
+      // A wrapping filter bar can shrink an open list. Keep keyboard focus
+      // in view without fighting ordinary touch scrolling or hover.
+      const shrank = viewport.clientHeight < previousHeight;
+      previousHeight = viewport.clientHeight;
+      if (!revealActive.current && !(menuBounds && shrank)) return;
       revealActive.current = false;
       if (option.offsetTop < viewport.scrollTop) viewport.scrollTop = option.offsetTop;
       else if (option.offsetTop + option.offsetHeight > viewport.scrollTop + viewport.clientHeight) viewport.scrollTop = option.offsetTop + option.offsetHeight - viewport.clientHeight;
@@ -207,7 +215,7 @@ export default function GlideSelect({
     const observer = new ResizeObserver(align);
     observer.observe(viewport);
     return () => { stop(); observer.disconnect(); };
-  }, [active, phase, optionsKey]);
+  }, [active, phase, optionsKey, menuBounds]);
 
   useEffect(() => {
     if (phase === "closed") return;
