@@ -152,14 +152,14 @@ describe("median times: ≥ 10 orders each; real when ≥ 20% and ≥ 10 minutes
   });
 });
 
-describe("average money: ≥ 10 completed orders each; real when ≥ 10% and ≥ TSh 1,000", () => {
-  it("TSh 10,000 → 11,500 is Better", () => {
+describe("average money: ≥ 10 completed orders each; real when ≥ 10% and ≥ TZS 1,000", () => {
+  it("TZS 10,000 → 11,500 is Better", () => {
     expect(verdict(aov, avg(10_000), avg(11_500))).toBe("better");
   });
-  it("TSh 5,000 → 5,800 is Same: +16% but under TSh 1,000", () => {
+  it("TZS 5,000 → 5,800 is Same: +16% but under TZS 1,000", () => {
     expect(verdict(aov, avg(5_000), avg(5_800))).toBe("same");
   });
-  it("TSh 20,000 → 21,500 is Same: TSh 1,500 but only +7.5%", () => {
+  it("TZS 20,000 → 21,500 is Same: TZS 1,500 but only +7.5%", () => {
     expect(verdict(aov, avg(20_000), avg(21_500))).toBe("same");
   });
   it("under 10 completed orders is Too early", () => {
@@ -168,7 +168,7 @@ describe("average money: ≥ 10 completed orders each; real when ≥ 10% and ≥
 });
 
 describe("money totals: ≥ 10 completed orders each; real when ≥ 15%", () => {
-  it("TSh 1,000,000 → 1,150,000 (+15%) is Better; → 1,140,000 is Same", () => {
+  it("TZS 1,000,000 → 1,150,000 (+15%) is Better; → 1,140,000 is Same", () => {
     expect(verdict(sales, money(1_000_000), money(1_150_000))).toBe("better");
     expect(verdict(sales, money(1_000_000), money(1_140_000))).toBe("same");
   });

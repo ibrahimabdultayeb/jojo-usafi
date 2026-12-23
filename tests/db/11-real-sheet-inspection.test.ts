@@ -59,7 +59,7 @@ function readOnly(gateway: SheetGateway): SheetGateway {
 }
 
 const line = (text = "") => console.log(text);
-const money = (n: number) => `TSh ${n.toLocaleString("en-TZ")}`;
+const money = (n: number) => `TZS ${n.toLocaleString("en-TZ")}`;
 
 describe.skipIf(!shouldRun)("the real Product Master, read only", () => {
   it("is pointed at the spreadsheet and tab we intend", () => {

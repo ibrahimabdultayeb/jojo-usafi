@@ -143,7 +143,7 @@ describe("personal data stays null", () => {
   const emails = ["juma@gmail.com", "asha.mushi@yahoo.com", "soap+name@example.test", "sabuni juma@gmail.com", "info@jojousafi.co.tz"];
   const mixed = [
     "juma 0712345678", "soap 0712345678", "sabuni 0712 345 678", "handwash for Asha", "dawa ya mbu kwa Juma",
-    "sabuni 255 712 345 678", "0712345678 handwash", "lita 5 0712 345 678", "order JU-00012", "TSh 50000", "soap 50000",
+    "sabuni 255 712 345 678", "0712345678 handwash", "lita 5 0712 345 678", "order JU-00012", "TSh 50000", "TZS 50000", "soap 50000",
     "https://wa.me/255712345678", "delivery Sinza", "zzzzzz", "ap06nothingmatches", "qa02-no-such-product-xyz", "NO-MATCH-FIXTURE",
   ];
 

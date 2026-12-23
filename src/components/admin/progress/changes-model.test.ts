@@ -55,7 +55,7 @@ describe("sales break-down: product sales = completed orders × average order", 
     expect(s.change).toBeCloseTo(0.38);
     expect(s.parts.map(p => p.key)).toEqual(["orders", "average"]);
     expect(s.parts[0].change).toBeCloseTo(0.2); // 20 → 24 orders
-    expect(s.parts[1].change).toBeCloseTo(0.15); // TSh 20,000 → 23,000 a order
+    expect(s.parts[1].change).toBeCloseTo(0.15); // TZS 20,000 → 23,000 a order
     expect(s.parts[0].share).toBeCloseTo(Math.log(1.2) / (Math.log(1.2) + Math.log(1.15)));
     expect(s.parts[0].share + s.parts[1].share).toBeCloseTo(1);
     expect((1 + s.parts[0].change) * (1 + s.parts[1].change)).toBeCloseTo(1 + s.change); // an exact identity

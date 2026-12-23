@@ -161,9 +161,9 @@ async function createOne(
   }
   if (fields.priceTzs < IMPLAUSIBLE_PRICE_TZS) {
     // The same judgement the catalogue build makes, and for the same reason:
-    // EP01-A01 at TSh 128 is not a bargain, it is a typo nobody has confirmed.
+    // EP01-A01 at TZS 128 is not a bargain, it is a typo nobody has confirmed.
     return refuse(
-      `TSh ${fields.priceTzs} is too low to be a real retail price. It is reported rather than guessed at.`,
+      `TZS ${fields.priceTzs} is too low to be a real retail price. It is reported rather than guessed at.`,
     );
   }
   if (fields.offerPriceTzs !== null && fields.offerPriceTzs >= fields.priceTzs) {

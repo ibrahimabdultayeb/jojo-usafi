@@ -68,7 +68,7 @@ export function parseCustomerAddress(input: unknown): Result<CustomerAddressInpu
 
 /**
  * The phone number IS the customer. Two checkouts with the same number are the
- * same person, however they typed it, which is what makes "6 orders, TSh
+ * same person, however they typed it, which is what makes "6 orders, TZS
  * 284,500" on a customer card true rather than a guess.
  */
 export function customerKey(phone: string): Result<string> {

@@ -169,7 +169,7 @@ export interface FieldConflict {
 /**
  * Both sides changed the same field since they last agreed. This is never
  * resolved automatically: last-write-wins on a price is how a product ends up
- * costing TSh 400 instead of TSh 40,000.
+ * costing TZS 400 instead of TZS 40,000.
  */
 export function detectConflicts(
   incoming: Record<string, unknown>,

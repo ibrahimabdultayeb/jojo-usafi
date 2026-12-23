@@ -57,7 +57,7 @@ it("shows completed sales before tracking and never emits a money value for Orde
   expect(render(before)).toContain("76,543");
   const counts = render(before,"order_staff");
   expect(counts).toContain("Completed orders");
-  expect(counts).not.toMatch(/76,543|TSh|Average order value/);
+  expect(counts).not.toMatch(/76,543|TZS|TSh|Average order value/);
   expect(counts).toMatch(/#sources">Not tracked yet<\/a>/);
   expect(render(before)).toMatch(/#funnel">Not tracked yet<\/a>/);
 });

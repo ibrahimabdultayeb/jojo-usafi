@@ -16,7 +16,7 @@ describe("storefront label casing (SF-LABELS)", () => {
     expect(labelCase("Price & size")).toBe("Price & Size");
     expect(labelCase("Delivery & payment")).toBe("Delivery & Payment");
     expect(labelCase("Area in Dar es Salaam")).toBe("Area In Dar es Salaam");
-    expect(labelCase("Pay on delivery · 5L TSh EcoPlus M-Pesa")).toBe("Pay On Delivery · 5L TSh EcoPlus M-Pesa");
+    expect(labelCase("Pay on delivery · 5L TZS EcoPlus M-Pesa")).toBe("Pay On Delivery · 5L TZS EcoPlus M-Pesa");
     expect(labelCase("Details (up to 1,000 characters)")).toBe("Details (Up To 1,000 Characters)");
   });
 

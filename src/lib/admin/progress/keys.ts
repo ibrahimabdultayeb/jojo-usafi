@@ -5,7 +5,7 @@
  *
  * Reason and note values are RAW, never pre-formatted text:
  *   {value} {typical} {previous}  the metric's own unit: a count, a rate as a
- *                                 0–1 fraction, minutes, or whole TSh
+ *                                 0–1 fraction, minutes, or whole TZS
  *   {count} {needed}              plain counts
  *   {date}                        a shop date, "YYYY-MM-DD"
  *   {duration}                    minutes

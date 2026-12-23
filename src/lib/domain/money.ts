@@ -3,7 +3,7 @@
  *
  * Every amount in Jojo Usafi is an INTEGER number of Tanzanian shillings.
  * There are no cents in TZS pricing here, and floating point would eventually
- * put "TSh 33,999.999999" on an order. The database enforces the same thing:
+ * put "TZS 33,999.999999" on an order. The database enforces the same thing:
  * every money column is `integer` and constrained non-negative.
  *
  * Display lives in `src/lib/format.ts` (`formatPrice`). This module owns
@@ -40,8 +40,9 @@ export function parseMoneyTzs(value: unknown): Result<MoneyTzs> {
 }
 
 /**
- * Read an amount a human typed: "34,000", " 34000 ", "TSh 34,000".
- * Rejects decimals rather than rounding them, because silently turning 34000.5
+ * Read an amount a human typed: "34,000", " 34000 ", "TZS 34,000", "TSh 34,000".
+ * The shop now WRITES only TZS, but people (and old notes) still type "TSh", so
+ * both prefixes stay accepted in any capitalisation. Rejects decimals rather than rounding them, because silently turning 34000.5
  * into 34001 is how a price becomes wrong.
  */
 export function parseMoneyInput(input: string): Result<MoneyTzs> {

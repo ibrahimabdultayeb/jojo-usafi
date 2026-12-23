@@ -320,15 +320,18 @@ describe("H — a price that is not a price", () => {
     expect(plan.issues[0].problem).toContain("not a price");
   });
 
-  it("reads a price a person actually typed", () => {
-    const plan = planSync(
-      makeInput({
-        rows: [sheetRow({ "PRICE TZS": "TSh 36,000" })],
-        base: new Map([["EP01-A02", DB_FIELDS]]),
-      }),
-    );
-    expect(plan.toDatabase[0].changes).toEqual({ priceTzs: 36000 });
-  });
+  // The shop writes TZS now, but older Sheet cells (and habits) say "TSh". Both must keep reading.
+  for (const typed of ["TSh 36,000", "TZS 36,000", "tzs 36000", "Tsh36,000"]) {
+    it(`reads a price a person actually typed: "${typed}"`, () => {
+      const plan = planSync(
+        makeInput({
+          rows: [sheetRow({ "PRICE TZS": typed })],
+          base: new Map([["EP01-A02", DB_FIELDS]]),
+        }),
+      );
+      expect(plan.toDatabase[0].changes).toEqual({ priceTzs: 36000 });
+    });
+  }
 
   it("refuses an offer price that is not below the price", () => {
     const plan = planSync(

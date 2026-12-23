@@ -289,8 +289,16 @@ if (storageImages.length > 0) {
   bad("no Supabase Storage images on the shop page");
 }
 
-if (/TSh|Tsh/.test(String(shop.body))) ok("prices are rendered in TSh");
-else bad("no TSh price found on the shop page");
+// Owner, 2026-12-23: money is written TZS, never "TSh". Test the words a person
+// reads: drop scripts (JSON-LD carries the ISO code "TZS" regardless) and tags
+// (the card styles the label and the amount in separate spans).
+const shopText = String(shop.body)
+  .replace(/<script[\s\S]*?<\/script>/gi, " ")
+  .replace(/<[^>]+>/g, " ")
+  .replace(/&nbsp;|&#160;/g, " ");
+if (/\bTZS\s+\d[\d,]*/.test(shopText)) ok("prices are rendered in TZS");
+else bad("no TZS price found on the shop page");
+if (/\bT[Ss][Hh]s?\b/.test(shopText)) bad("the shop page still writes money as TSh");
 
 /* ------------------------------------------------- 8. both languages */
 
