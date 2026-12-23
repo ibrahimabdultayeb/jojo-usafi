@@ -103,7 +103,15 @@ function instrument({ locale, load }) {
         image.removeAttribute("srcset");
         image.loading = "eager";
         image.src = src.href;
-        assets = Promise.all([font.load(), image.decode()]).then(() => trace("loaded"));
+        // A picture can switch sources at the breakpoint, invalidating an
+        // in-flight decode. Decode the ultimately selected image after resize.
+        const source = image.closest("picture")?.querySelector("source");
+        if (source) {
+          const small = new URL(source.srcset, location.href);
+          small.searchParams.set("rotationTest", turns);
+          source.srcset = small.href;
+        }
+        assets = { font: font.load(), image };
       }
       if (scenario === "swipe") {
         // Last sample of an in-flight drag. Turn before scrollend, with the
@@ -122,7 +130,13 @@ function instrument({ locale, load }) {
       return info();
     },
     async finish(expectedWidth) {
-      if (assets) { await assets; assets = undefined; }
+      if (assets) {
+        await assets.font;
+        await frame();
+        await assets.image.decode();
+        trace("loaded");
+        assets = undefined;
+      }
       // Wait for geometry and active state to stop changing, independently
       // of the expected answer. A wrong but stationary item still fails.
       // A single overloaded frame can exceed 260ms before resize fires.
