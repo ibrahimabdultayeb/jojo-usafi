@@ -1,5 +1,41 @@
 # Redesign journey · 23 December 2026
 
+## Verdict (final run on the release candidate)
+
+*In progress: the final run is under way, and this verdict is written last.*
+
+## Final run on the release candidate
+
+**Version tested:** `setup/granular-workspace-2026-12-09`, merged as a fast-forward to **`4f597f65`** (`4f597f652a1d61f00300262c736b972bfe885eda`, "Record compact title regression, 360px comparisons and local results"). It includes:
+- the lock and landing fixes;
+- QA's rotation rewrite;
+- Frontend's card size and name/type fixes;
+- brand names on receipts;
+- the delivery hint;
+- the Escape fix.
+
+No dependency changes since the last round. One production build on 127.0.0.1:3403 against the local Supabase. Port 3000 untouched; no live site, push, deploy or migration.
+
+### 1. Full journey suite
+(pending)
+
+### 2. Panels and landing (`check-fixes.mjs`) and the size-button sweep
+(pending)
+
+### 3. WebKit link taps
+(pending)
+
+### 4. Local orders
+(pending)
+
+### 5. As a shopper: the pictures
+(pending)
+
+### Checks
+(pending)
+
+---
+
 ## Fixes round: header search at 1024px and the Shop page-2 landing
 
 `setup/granular-workspace-2026-12-09` merged first (fast-forward to `8ca5a194`, with QA's Cart/Checkout loading fixes). Local only: production builds on 127.0.0.1:3403 against the local Supabase; 3000 untouched; no push, deploy or migration. **No orders were placed this round** (the checks do not check out).
