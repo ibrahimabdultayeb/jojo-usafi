@@ -66,7 +66,28 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   useHeaderScroll(pathname, checkout);
   const sheet = mobile && searchOpen;
   usePanelHistory("menu", Boolean(menuOpen), setMenuOpen);
-  usePanelHistory("search", sheet, setSearchOpen);
+  // The search sheet normally unmounts synchronously. A tapped tile needs
+  // a paint for ArrowSwap to start. Release history, focus and the lock now,
+  // leaving the inert sheet mounted until the browser starts the arrow.
+  const [paintTap, setPaintTap] = useState(false);
+  usePanelHistory("search", sheet, next => {
+    setPaintTap(!next && !!form.current?.querySelector("[data-category-tile] [data-playing]"));
+    setSearchOpen(next);
+  });
+  useLayoutEffect(() => {
+    if (!paintTap) return;
+    const arrow = form.current?.querySelector("[data-category-tile] [data-playing]");
+    const finish = () => setPaintTap(false);
+    // Chromium can dispatch animationstart several frames after the click.
+    // Bound cleanup if the arrow disappears or motion is disabled mid-tap.
+    const timeout = window.setTimeout(finish, 160);
+    arrow?.addEventListener("animationstart", finish, { once: true });
+    return () => {
+      clearTimeout(timeout);
+      arrow?.removeEventListener("animationstart", finish);
+    };
+  }, [paintTap]);
+  const showSearch = searchOpen || paintTap;
   const swipe = useSwipeClose(() => setSearchOpen(false));
   useModalScrollLock(form, sheet, () => setSearchOpen(false));
   useLayoutEffect(() => {
@@ -159,8 +180,8 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
   }, [searchOpen]);
 
   const query = term.trim();
-  const search = useShelf(searchOpen ? "mode=search" : null);
-  const links = !searchOpen ? [] : query && !mobile
+  const search = useShelf(showSearch ? "mode=search" : null);
+  const links = !showSearch ? [] : query && !mobile
     ? searchProducts(search.products, query, catalogue.brandsById, catalogue.categories)
       .slice(0, 8).map(product => ({
         key: product.sku, label: fullProductNameWith(product, catalogue.brandsById.get(product.brandId)),
@@ -247,7 +268,8 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
             onClick={event => { if (sheet && event.target === event.currentTarget) dismiss(); }}
             data-qa-anchor="search"
             className="showroom-header-search"
-            data-open={searchOpen || undefined}
+            inert={paintTap}
+            data-open={showSearch || undefined}
             role={sheet ? "dialog" : "search"} aria-busy={searching}
             onBlur={event => {
               if (sheet) return;
@@ -274,7 +296,7 @@ export function Header({ categoryOrder, logo = null }: { categoryOrder: readonly
               (event.key === "ArrowDown" ? links[0] : links.at(-1))?.focus();
             }}
           >
-            {sheet ? (
+            {sheet || paintTap ? (
               <div className="nav-search-surface">
                 {searchFields}
                 <MobileSearch key={query} search={search} query={query} categories={links} close={dismiss}
