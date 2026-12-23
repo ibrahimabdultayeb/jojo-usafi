@@ -17,7 +17,9 @@
 
 The final full run with the exact "…" measure did not complete. I stopped its first launch after 4 journeys because its measure rounded and raised false alarms ("Search products..." needed 118.4px in a box I read as 118px). The corrected relaunch ended when my session paused. As you asked, I have not run it again; it waits for the must-fix and the Cart/Checkout changes. Raw run folders are not committed. The grouped findings and run totals are in [`evidence-combined/findings-grouped.txt`](evidence-combined/findings-grouped.txt) and [`runs.json`](evidence-combined/runs.json).
 
-**Local orders, all accounted for** ([`tools/orders-since.mjs`](tools/orders-since.mjs)). Today's work created **43 orders, JU-000119 to JU-000161**: 36 by "Journey Shopper" and 7 by "Offline Shopper", the suite's own shoppers. No other order appeared during these runs. (JU-000087–118 are the checkout worker's, from before.)
+**Local orders, all accounted for** ([`tools/orders-since.mjs`](tools/orders-since.mjs)). Today's work created **44 orders, JU-000119 to JU-000162**: 37 by "Journey Shopper" and 7 by "Offline Shopper", the suite's own shoppers. No other order appeared during these runs. (JU-000087–118 are the checkout worker's, from before. JU-000163 is another worker's, from port 3404.)
+
+> **Correction (fixes round):** I first reported 43 orders. The relaunched final run had not ended: a terminal glitch showed nothing when I checked. It went on to place JU-000162 at 16:46 UTC, confirmed on screen by its 320px journey. After I stopped the server, its remaining steps failed harmlessly. I found it and stopped it at the start of the next round, together with its browsers. It also wrote 15 failure pictures, which Granular's automatic commit `97fbc57f` saved into `combined-final/`. They are removed in the fixes round.
 
 | Orders | From | Confirmed on screen |
 |---|---|---|
@@ -25,6 +27,7 @@ The final full run with the exact "…" measure did not complete. I stopped its 
 | JU-000130–151 | full suite | 22 of 22; none saved without Order Received |
 | JU-000152–157 | re-run | 6 of 6 |
 | JU-000158–161 | the stopped final run: one per journey that finished before I stopped it | that run's end-of-run count was cut short |
+| JU-000162 | the relaunched final run (see the correction) | yes, by its 320px journey |
 
 Each offline test made exactly one order after reconnecting.
 

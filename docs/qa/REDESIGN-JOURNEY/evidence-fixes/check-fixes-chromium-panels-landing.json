@@ -1,0 +1,4151 @@
+{
+ "when": "2026-12-23T17:36:03.954Z",
+ "passed": 514,
+ "failed": 4,
+ "results": [
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "search: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "540 → 540"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "search: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "search: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "540 → 540"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "search: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "search: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "search: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "search: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "search: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "search: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "search: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "en",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "en",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "en",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "en",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "en",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "en",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "en",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "en",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "en",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "en",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "en",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "en",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "en",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "en",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "en",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "en",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844→844x390",
+   "lang": "en",
+   "what": "turn with menu open: still open",
+   "ok": true,
+   "detail": "still open"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844→844x390",
+   "lang": "en",
+   "what": "turn with menu open: page right afterwards",
+   "ok": true,
+   "detail": "html style \"\", scroll 400 → 413, phone/tablet rule true (window < 1024)"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844→844x390",
+   "lang": "en",
+   "what": "turn with menu open: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844→844x390",
+   "lang": "en",
+   "what": "turn with search open: still open",
+   "ok": true,
+   "detail": "still open"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844→844x390",
+   "lang": "en",
+   "what": "turn with search open: page right afterwards",
+   "ok": true,
+   "detail": "html style \"\", scroll 0 → 0, phone/tablet rule true (window < 1024)"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844→844x390",
+   "lang": "en",
+   "what": "turn with search open: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180→1180x820",
+   "lang": "en",
+   "what": "turn with menu open: still open",
+   "ok": true,
+   "detail": "still open"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180→1180x820",
+   "lang": "en",
+   "what": "turn with menu open: page right afterwards",
+   "ok": true,
+   "detail": "html style \"\", scroll 400 → 269, phone/tablet rule false (window ≥ 1024)"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180→1180x820",
+   "lang": "en",
+   "what": "turn with menu open: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180→1180x820",
+   "lang": "en",
+   "what": "turn across 1024 with search open (existing design: becomes the laptop field)",
+   "ok": true,
+   "detail": "closed, as designed for laptop widths"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180→1180x820",
+   "lang": "en",
+   "what": "turn with search open: page right afterwards",
+   "ok": true,
+   "detail": "html style \"\", scroll 400 → 269, phone/tablet rule false (window ≥ 1024)"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180→1180x820",
+   "lang": "en",
+   "what": "turn with search open: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768→768x1024",
+   "lang": "en",
+   "what": "turn with menu open: still open",
+   "ok": true,
+   "detail": "still open"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768→768x1024",
+   "lang": "en",
+   "what": "turn with menu open: page right afterwards",
+   "ok": true,
+   "detail": "html style \"\", scroll 400 → 400, phone/tablet rule true (window < 1024)"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768→768x1024",
+   "lang": "en",
+   "what": "turn with menu open: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768→768x1024",
+   "lang": "en",
+   "what": "turn across 1024 with search open (existing design: becomes the laptop field)",
+   "ok": true,
+   "detail": "still open"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768→768x1024",
+   "lang": "en",
+   "what": "turn with search open: page right afterwards",
+   "ok": true,
+   "detail": "html style \"\", scroll 340 → 340, phone/tablet rule true (window < 1024)"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768→768x1024",
+   "lang": "en",
+   "what": "turn with search open: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 56–106px"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 of 48. Page 1 of 4."
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "turning the screen on page 2 keeps the page",
+   "ok": true,
+   "detail": "13–24 of 48. Page 2 of 4. · same first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "en",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 56–106px"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 of 48. Page 1 of 4."
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "turning the screen on page 2 keeps the page",
+   "ok": true,
+   "detail": "13–24 of 48. Page 2 of 4. · same first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "en",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "430x932",
+   "lang": "en",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 56–106px"
+  },
+  {
+   "browser": "chromium",
+   "size": "430x932",
+   "lang": "en",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "430x932",
+   "lang": "en",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "430x932",
+   "lang": "en",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "430x932",
+   "lang": "en",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "430x932",
+   "lang": "en",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 of 48. Page 1 of 4."
+  },
+  {
+   "browser": "chromium",
+   "size": "430x932",
+   "lang": "en",
+   "what": "turning the screen on page 2 keeps the page",
+   "ok": true,
+   "detail": "13–24 of 48. Page 2 of 4. · same first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "430x932",
+   "lang": "en",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 64–114px"
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 of 48. Page 1 of 4."
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "turning the screen on page 2 keeps the page",
+   "ok": true,
+   "detail": "13–24 of 48. Page 2 of 4. · same first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "en",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 64–114px"
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 of 48. Page 1 of 4."
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "turning the screen on page 2 keeps the page",
+   "ok": false,
+   "detail": "1–12 of 48. Page 1 of 4. · same first product false"
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "en",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 64–114px"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 of 48. Page 1 of 4."
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "turning the screen on page 2 keeps the page",
+   "ok": false,
+   "detail": "1–12 of 48. Page 1 of 4. · same first product false"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "en",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 142–192px"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–24 of 48. Page 1 of 2."
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "en",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 142–192px"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–24 of 48. Page 1 of 2."
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "en",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 142–192px"
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–24 of 48. Page 1 of 2."
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "en",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768 keyboard",
+   "lang": "en",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 142–192px"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768 keyboard",
+   "lang": "en",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768 keyboard",
+   "lang": "en",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768 keyboard",
+   "lang": "en",
+   "what": "landing: focus ring shown for keyboard",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768 keyboard",
+   "lang": "en",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–24 of 48. Page 1 of 2."
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768 keyboard",
+   "lang": "en",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900 keyboard",
+   "lang": "en",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 142–192px"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900 keyboard",
+   "lang": "en",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900 keyboard",
+   "lang": "en",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900 keyboard",
+   "lang": "en",
+   "what": "landing: focus ring shown for keyboard",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900 keyboard",
+   "lang": "en",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–24 of 48. Page 1 of 2."
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900 keyboard",
+   "lang": "en",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844 keyboard",
+   "lang": "en",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 56–106px"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844 keyboard",
+   "lang": "en",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844 keyboard",
+   "lang": "en",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844 keyboard",
+   "lang": "en",
+   "what": "landing: focus ring shown for keyboard",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844 keyboard",
+   "lang": "en",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 of 48. Page 1 of 4."
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844 keyboard",
+   "lang": "en",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "search: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "540 → 540"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "search: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "search: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "540 → 540"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "search: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "search: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "search: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "search: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "search: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "search: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "search: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "sw",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "sw",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "sw",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "sw",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "sw",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "sw",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "sw",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "sw",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "sw",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "sw",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "sw",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "sw",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "sw",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "sw",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "sw",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1030x768",
+   "lang": "sw",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "search: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "search: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "search: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "search: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "menu: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "menu: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "menu: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "menu: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "menu: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "menu: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "cart: stays open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "cart: nothing jumps, no breakpoint flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "cart: page behind stays put (wheel, keys)",
+   "ok": true,
+   "detail": "600 → 600"
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "cart: closing restores the page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "cart: Back closes it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "cart: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844→844x390",
+   "lang": "sw",
+   "what": "turn with menu open: still open",
+   "ok": true,
+   "detail": "still open"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844→844x390",
+   "lang": "sw",
+   "what": "turn with menu open: page right afterwards",
+   "ok": true,
+   "detail": "html style \"\", scroll 400 → 413, phone/tablet rule true (window < 1024)"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844→844x390",
+   "lang": "sw",
+   "what": "turn with menu open: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844→844x390",
+   "lang": "sw",
+   "what": "turn with search open: still open",
+   "ok": true,
+   "detail": "still open"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844→844x390",
+   "lang": "sw",
+   "what": "turn with search open: page right afterwards",
+   "ok": true,
+   "detail": "html style \"\", scroll 0 → 0, phone/tablet rule true (window < 1024)"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844→844x390",
+   "lang": "sw",
+   "what": "turn with search open: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180→1180x820",
+   "lang": "sw",
+   "what": "turn with menu open: still open",
+   "ok": true,
+   "detail": "still open"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180→1180x820",
+   "lang": "sw",
+   "what": "turn with menu open: page right afterwards",
+   "ok": true,
+   "detail": "html style \"\", scroll 400 → 269, phone/tablet rule false (window ≥ 1024)"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180→1180x820",
+   "lang": "sw",
+   "what": "turn with menu open: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180→1180x820",
+   "lang": "sw",
+   "what": "turn across 1024 with search open (existing design: becomes the laptop field)",
+   "ok": true,
+   "detail": "closed, as designed for laptop widths"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180→1180x820",
+   "lang": "sw",
+   "what": "turn with search open: page right afterwards",
+   "ok": true,
+   "detail": "html style \"\", scroll 400 → 269, phone/tablet rule false (window ≥ 1024)"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180→1180x820",
+   "lang": "sw",
+   "what": "turn with search open: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768→768x1024",
+   "lang": "sw",
+   "what": "turn with menu open: still open",
+   "ok": true,
+   "detail": "still open"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768→768x1024",
+   "lang": "sw",
+   "what": "turn with menu open: page right afterwards",
+   "ok": true,
+   "detail": "html style \"\", scroll 400 → 400, phone/tablet rule true (window < 1024)"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768→768x1024",
+   "lang": "sw",
+   "what": "turn with menu open: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768→768x1024",
+   "lang": "sw",
+   "what": "turn across 1024 with search open (existing design: becomes the laptop field)",
+   "ok": true,
+   "detail": "still open"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768→768x1024",
+   "lang": "sw",
+   "what": "turn with search open: page right afterwards",
+   "ok": true,
+   "detail": "html style \"\", scroll 340 → 340, phone/tablet rule true (window < 1024)"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768→768x1024",
+   "lang": "sw",
+   "what": "turn with search open: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 56–106px"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 kati ya 48. Ukurasa 1 kati ya 4."
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "turning the screen on page 2 keeps the page",
+   "ok": true,
+   "detail": "13–24 kati ya 48. Ukurasa 2 kati ya 4. · same first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "320x568",
+   "lang": "sw",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 56–106px"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 kati ya 48. Ukurasa 1 kati ya 4."
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "turning the screen on page 2 keeps the page",
+   "ok": true,
+   "detail": "13–24 kati ya 48. Ukurasa 2 kati ya 4. · same first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844",
+   "lang": "sw",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "430x932",
+   "lang": "sw",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 56–106px"
+  },
+  {
+   "browser": "chromium",
+   "size": "430x932",
+   "lang": "sw",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "430x932",
+   "lang": "sw",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "430x932",
+   "lang": "sw",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "430x932",
+   "lang": "sw",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "430x932",
+   "lang": "sw",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 kati ya 48. Ukurasa 1 kati ya 4."
+  },
+  {
+   "browser": "chromium",
+   "size": "430x932",
+   "lang": "sw",
+   "what": "turning the screen on page 2 keeps the page",
+   "ok": true,
+   "detail": "13–24 kati ya 48. Ukurasa 2 kati ya 4. · same first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "430x932",
+   "lang": "sw",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 64–114px"
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 kati ya 48. Ukurasa 1 kati ya 4."
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "turning the screen on page 2 keeps the page",
+   "ok": true,
+   "detail": "13–24 kati ya 48. Ukurasa 2 kati ya 4. · same first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "844x390",
+   "lang": "sw",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 64–114px"
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 kati ya 48. Ukurasa 1 kati ya 4."
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "turning the screen on page 2 keeps the page",
+   "ok": false,
+   "detail": "1–12 kati ya 48. Ukurasa 1 kati ya 4. · same first product false"
+  },
+  {
+   "browser": "chromium",
+   "size": "768x1024",
+   "lang": "sw",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 64–114px"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 kati ya 48. Ukurasa 1 kati ya 4."
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "turning the screen on page 2 keeps the page",
+   "ok": false,
+   "detail": "1–12 kati ya 48. Ukurasa 1 kati ya 4. · same first product false"
+  },
+  {
+   "browser": "chromium",
+   "size": "820x1180",
+   "lang": "sw",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 142–192px"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–24 kati ya 48. Ukurasa 1 kati ya 2."
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768",
+   "lang": "sw",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 142–192px"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–24 kati ya 48. Ukurasa 1 kati ya 2."
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900",
+   "lang": "sw",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 142–192px"
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "landing: no focus ring after a tap/click",
+   "ok": true,
+   "detail": "ring false"
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "landing: a key press brings the ring back",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–24 kati ya 48. Ukurasa 1 kati ya 2."
+  },
+  {
+   "browser": "chromium",
+   "size": "1920x1080",
+   "lang": "sw",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768 keyboard",
+   "lang": "sw",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 142–192px"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768 keyboard",
+   "lang": "sw",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768 keyboard",
+   "lang": "sw",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768 keyboard",
+   "lang": "sw",
+   "what": "landing: focus ring shown for keyboard",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768 keyboard",
+   "lang": "sw",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–24 kati ya 48. Ukurasa 1 kati ya 2."
+  },
+  {
+   "browser": "chromium",
+   "size": "1024x768 keyboard",
+   "lang": "sw",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900 keyboard",
+   "lang": "sw",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 142–192px"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900 keyboard",
+   "lang": "sw",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900 keyboard",
+   "lang": "sw",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900 keyboard",
+   "lang": "sw",
+   "what": "landing: focus ring shown for keyboard",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900 keyboard",
+   "lang": "sw",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–24 kati ya 48. Ukurasa 1 kati ya 2."
+  },
+  {
+   "browser": "chromium",
+   "size": "1440x900 keyboard",
+   "lang": "sw",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844 keyboard",
+   "lang": "sw",
+   "what": "landing: title whole, nothing over it",
+   "ok": true,
+   "detail": "title at 56–106px"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844 keyboard",
+   "lang": "sw",
+   "what": "landing: range row and new products on screen",
+   "ok": true,
+   "detail": "row true, first product true"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844 keyboard",
+   "lang": "sw",
+   "what": "landing: focus moved to the results row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844 keyboard",
+   "lang": "sw",
+   "what": "landing: focus ring shown for keyboard",
+   "ok": true,
+   "detail": "ring true"
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844 keyboard",
+   "lang": "sw",
+   "what": "Back returns to page 1",
+   "ok": true,
+   "detail": "1–12 kati ya 48. Ukurasa 1 kati ya 4."
+  },
+  {
+   "browser": "chromium",
+   "size": "390x844 keyboard",
+   "lang": "sw",
+   "what": "landing: no page errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

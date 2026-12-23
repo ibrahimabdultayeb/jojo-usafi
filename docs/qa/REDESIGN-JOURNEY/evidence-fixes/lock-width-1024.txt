@@ -1,0 +1,72 @@
+﻿chromium 1024x768 {
+ "supportsGutter": true,
+ "none": {
+  "inner": 1024,
+  "client": 1024,
+  "mobileRule": false,
+  "mediaEqualsClient": true,
+  "trigger": false,
+  "logo": 24,
+  "firstCard": 288,
+  "cartButton": 892,
+  "fixedOverlayWidth": 1016
+ },
+ "todaysLock": {
+  "inner": 1024,
+  "client": 1024,
+  "mobileRule": false,
+  "mediaEqualsClient": true,
+  "trigger": false,
+  "logo": 24,
+  "firstCard": 288,
+  "cartButton": 892,
+  "fixedOverlayWidth": 1024
+ },
+ "keepGutter": {
+  "inner": 1024,
+  "client": 1024,
+  "mobileRule": false,
+  "mediaEqualsClient": true,
+  "trigger": false,
+  "logo": 24,
+  "firstCard": 288,
+  "cartButton": 892,
+  "fixedOverlayWidth": 1016
+ }
+}
+webkit 1024x768 {
+ "supportsGutter": true,
+ "none": {
+  "inner": 1024,
+  "client": 1016,
+  "mobileRule": true,
+  "mediaEqualsClient": true,
+  "trigger": true,
+  "logo": 24,
+  "firstCard": 24,
+  "cartButton": 896,
+  "fixedOverlayWidth": 1016
+ },
+ "todaysLock": {
+  "inner": 1024,
+  "client": 1024,
+  "mobileRule": false,
+  "mediaEqualsClient": true,
+  "trigger": false,
+  "logo": 24,
+  "firstCard": 288,
+  "cartButton": 892,
+  "fixedOverlayWidth": 1024
+ },
+ "keepGutter": {
+  "inner": 1024,
+  "client": 1024,
+  "mobileRule": false,
+  "mediaEqualsClient": true,
+  "trigger": false,
+  "logo": 24,
+  "firstCard": 288,
+  "cartButton": 900,
+  "fixedOverlayWidth": 1024
+ }
+}

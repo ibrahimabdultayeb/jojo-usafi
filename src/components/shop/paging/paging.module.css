@@ -34,6 +34,9 @@
   scroll-margin-top: var(--shop-results-offset, 12px);
 }
 .tools:focus { outline: none; }
+/* Landed by a tap or click: focus still moves for screen readers, but no ring.
+   WebKit counts script focus after a tap as visible. A key press brings it back. */
+.tools[data-pointer]:focus-visible { outline: none; box-shadow: none; }
 .tools > [role="status"] { display: flex; margin-right: auto; }
 .tools > * { flex: none; }
 .range {

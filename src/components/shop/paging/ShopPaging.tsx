@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, useLayoutEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SectionLoader } from "@/components/ui/Loader";
 import type { Locale } from "@/lib/i18n";
@@ -14,6 +14,33 @@ import { OfflineAction } from "./layout";
 import { useReadingPlace } from "./rotation";
 import { shopViewport } from "./viewport";
 import styles from "./paging.module.css";
+
+/** After landing, never leave the page title sliced by, or showing through,
+ * a sticky bar (the frosted header, and on laptops the category row above it).
+ * Show it whole instead, as long as the results row stays on screen. */
+function revealTitle(row: HTMLElement) {
+  const title = row.closest(".shop-shell")?.querySelector<HTMLElement>(".shop-title");
+  if (!title?.offsetHeight) return;
+  const start = window.scrollY;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const box = title.getBoundingClientRect();
+    if (box.bottom <= 0) return; // already scrolled fully off the screen
+    let cover = 0;
+    for (const bar of shopViewport().bars) {
+      const style = getComputedStyle(bar);
+      if (bar.dataset.qa === "mobile-dock" || bar.contains(title) || style.visibility === "hidden"
+        || (style.position !== "sticky" && style.position !== "fixed")) continue;
+      const rect = bar.getBoundingClientRect();
+      // A hidden phone header slides back when paging upwards: use its resting place.
+      const top = bar.classList.contains("showroom-header") ? parseFloat(style.top) || 0 : rect.top;
+      if (rect.height && top + rect.height > box.top + 0.5 && top < box.bottom) cover = Math.max(cover, top + rect.height);
+    }
+    if (!cover) break;
+    window.scrollBy({ top: box.top - cover - 8, behavior: "instant" });
+  }
+  const { bottom } = row.getBoundingClientRect();
+  if (bottom > Math.min(innerHeight, shopViewport().bottom)) window.scrollTo({ top: start, behavior: "instant" });
+}
 
 export function ShopPaging({ locale, position, preferences, children }: {
   locale: Locale;
@@ -77,10 +104,26 @@ export function ShopPaging({ locale, position, preferences, children }: {
     return () => { live = false; media.removeEventListener("change", resize); };
   }, [path, preferences.automatic, perPage, rows.laptop, router, from, reading]);
 
+  // Landing moves focus to the results row so screen readers announce the
+  // new range. Its ring is for keyboard use only: WebKit also draws it when
+  // script moves focus after a tap.
+  const pointer = useRef(false);
+  useEffect(() => {
+    const press = () => { pointer.current = true; };
+    const key = (event: KeyboardEvent) => { if (!event.metaKey && !event.ctrlKey && !event.altKey) pointer.current = false; };
+    window.addEventListener("pointerdown", press, { capture: true, passive: true });
+    window.addEventListener("keydown", key, true);
+    return () => {
+      window.removeEventListener("pointerdown", press, true);
+      window.removeEventListener("keydown", key, true);
+    };
+  }, []);
+
   useLayoutEffect(() => {
     if (pending || !landing.current) return;
     const node = top.current!;
     if (landing.current === "bottom" || document.activeElement?.getAttribute("aria-disabled") === "true") {
+      node.toggleAttribute("data-pointer", pointer.current);
       node.focus({ preventScroll: true });
     }
     const y = node.getBoundingClientRect().top;
@@ -92,6 +135,7 @@ export function ShopPaging({ locale, position, preferences, children }: {
       const margin = parseFloat(getComputedStyle(node).scrollMarginTop) || 0;
       window.scrollBy({ top: y - Math.max(ceiling + 12, padding + margin), behavior: "instant" });
     }
+    revealTitle(node);
     landing.current = null;
   }, [page, pending]);
 
@@ -127,7 +171,9 @@ export function ShopPaging({ locale, position, preferences, children }: {
   return <section className={styles.results} aria-label={t.results}
     data-default={preferences.automatic || rows.laptop === 5 ? preferences.defaultPer : undefined}>
     <div className={styles.sizing}><SectionLoader label={t.loading} /></div>
-    {!!total && <div className={styles.tools} ref={top} tabIndex={-1} role="group" aria-label={summary}>
+    {!!total && <div className={styles.tools} ref={top} tabIndex={-1} role="group" aria-label={summary}
+      onBlur={event => event.currentTarget.removeAttribute("data-pointer")}
+      onKeyDown={event => event.currentTarget.removeAttribute("data-pointer")}>
       <span role="status" aria-atomic="true">
         <span className="sr-only">{pending ? t.loading : summary}</span>
         <span aria-hidden="true"><Range position={position} t={t} pending={pending} /></span>
