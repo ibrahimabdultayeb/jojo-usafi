@@ -43,11 +43,9 @@ function cardTitle(product: Product, name: string) {
 interface ProductCardProps {
   product: Product;
   locale: Locale;
-  /** Eager-load the first row of images so the shelf paints without a flash. */
-  priority?: boolean;
 }
 
-export function ProductCard({ product, locale, priority = false }: ProductCardProps) {
+export function ProductCard({ product, locale }: ProductCardProps) {
   const { t } = useLocale(locale);
   const brand = useBrand(product.brandId);
   const badge = product.badges[0];
@@ -85,7 +83,6 @@ export function ProductCard({ product, locale, priority = false }: ProductCardPr
           product={product}
           alt={alt}
           size="card" className="tile-photo"
-          priority={priority}
           soldOutLabel={product.inStock ? undefined : t.product.soldOut}
           badgeInset={Boolean(badge)}
         />

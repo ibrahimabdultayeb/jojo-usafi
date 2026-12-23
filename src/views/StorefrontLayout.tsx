@@ -89,12 +89,14 @@ export async function StorefrontLayout({
   return (
     <html lang={localeTag[locale]}>
       <body className="jojo-storefront min-h-screen antialiased selection:bg-brand-100">
-        <script dangerouslySetInnerHTML={{ __html: earlyAddScript }} />
         <LocaleProvider locale={locale} words={words}>
         <ShowroomMotion>
           <CatalogueProvider catalogue={navigation}>
           <ContactProvider contact={contact}>
           <CartProvider><StorefrontEvents /><StorefrontNavigation>
+            {/* Keep the capture listener ahead of every Add button, but inside the providers.
+                A sibling before the lazy locale provider can shift useId paths on a hydration retry. */}
+            <script dangerouslySetInnerHTML={{ __html: earlyAddScript }} />
             <a
               href="#main"
               className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-70 focus:rounded-full focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-slate-900 focus:shadow-xl"

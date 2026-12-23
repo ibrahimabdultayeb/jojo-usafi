@@ -31,7 +31,7 @@ export async function phone(browser,lang,n) {
 }
 
 const selectors = {
-  shop:'.product-tile [data-open=false] > button[aria-busy=false]:enabled',
+  shop:'[data-shop-grid]:not([inert] *) > [data-family] [data-open=false] > button[aria-busy=false]:enabled',
   home:'.showroom-shelf-card [data-open=false] > button[aria-busy=false]:enabled',
   product:'.pdp-add-row > button[aria-busy=false]:enabled',
   cart:'[data-checkout-bar] a, main a[href$="/checkout"]',
