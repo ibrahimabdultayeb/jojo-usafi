@@ -1,0 +1,242 @@
+[
+  {
+    "lang": "en",
+    "run": 1,
+    "textMs": 769,
+    "readyMs": 5184,
+    "addedMs": 5387,
+    "totalKiB": 793,
+    "bytes": {
+      "document": 27757,
+      "image": 154077,
+      "stylesheet": 103733,
+      "script": 437574,
+      "font": 61776,
+      "fetch": 27214
+    },
+    "cls": 0.0011206961737738716,
+    "blocking": 531,
+    "photos": 4,
+    "rsc": 2
+  },
+  {
+    "lang": "sw",
+    "run": 1,
+    "textMs": 635,
+    "readyMs": 4882,
+    "addedMs": 5119,
+    "totalKiB": 796,
+    "bytes": {
+      "document": 29043,
+      "image": 154077,
+      "stylesheet": 103733,
+      "script": 437581,
+      "font": 61776,
+      "fetch": 28583
+    },
+    "cls": 0.0012447819179958767,
+    "blocking": 499,
+    "photos": 4,
+    "rsc": 2
+  },
+  {
+    "lang": "en",
+    "run": 2,
+    "textMs": 673,
+    "readyMs": 4907,
+    "addedMs": 5112,
+    "totalKiB": 793,
+    "bytes": {
+      "document": 27757,
+      "image": 154077,
+      "stylesheet": 103733,
+      "script": 437574,
+      "font": 61776,
+      "fetch": 27214
+    },
+    "cls": 0.0011206961737738716,
+    "blocking": 413,
+    "photos": 4,
+    "rsc": 2
+  },
+  {
+    "lang": "sw",
+    "run": 2,
+    "textMs": 633,
+    "readyMs": 4887,
+    "addedMs": 5178,
+    "totalKiB": 796,
+    "bytes": {
+      "document": 29043,
+      "image": 154077,
+      "stylesheet": 103733,
+      "script": 437581,
+      "font": 61776,
+      "fetch": 28583
+    },
+    "cls": 0.0012447819179958767,
+    "blocking": 441,
+    "photos": 4,
+    "rsc": 2
+  },
+  {
+    "lang": "en",
+    "run": 3,
+    "textMs": 692,
+    "readyMs": 4969,
+    "addedMs": 5334,
+    "totalKiB": 793,
+    "bytes": {
+      "document": 27757,
+      "image": 154077,
+      "stylesheet": 103733,
+      "script": 437574,
+      "font": 61776,
+      "fetch": 27214
+    },
+    "cls": 0.0011206961737738716,
+    "blocking": 610,
+    "photos": 4,
+    "rsc": 2
+  },
+  {
+    "lang": "sw",
+    "run": 3,
+    "textMs": 800,
+    "readyMs": 5268,
+    "addedMs": 5768,
+    "totalKiB": 796,
+    "bytes": {
+      "document": 29043,
+      "image": 154077,
+      "stylesheet": 103733,
+      "script": 437581,
+      "font": 61776,
+      "fetch": 28583
+    },
+    "cls": 0.0012447819179958767,
+    "blocking": 703,
+    "photos": 4,
+    "rsc": 2
+  },
+  {
+    "lang": "en",
+    "run": 4,
+    "textMs": 776,
+    "readyMs": 5281,
+    "addedMs": 5738,
+    "totalKiB": 793,
+    "bytes": {
+      "document": 27757,
+      "image": 154077,
+      "stylesheet": 103733,
+      "script": 437574,
+      "font": 61776,
+      "fetch": 27214
+    },
+    "cls": 0.0011206961737738716,
+    "blocking": 889,
+    "photos": 4,
+    "rsc": 2
+  },
+  {
+    "lang": "sw",
+    "run": 4,
+    "textMs": 781,
+    "readyMs": 5380,
+    "addedMs": 5762,
+    "totalKiB": 796,
+    "bytes": {
+      "document": 29043,
+      "image": 154077,
+      "stylesheet": 103733,
+      "script": 437581,
+      "font": 61776,
+      "fetch": 28583
+    },
+    "cls": 0.0012447819179958767,
+    "blocking": 1123,
+    "photos": 4,
+    "rsc": 2
+  },
+  {
+    "lang": "en",
+    "run": 5,
+    "textMs": 695,
+    "readyMs": 4914,
+    "addedMs": 5171,
+    "totalKiB": 793,
+    "bytes": {
+      "document": 27757,
+      "image": 154077,
+      "stylesheet": 103733,
+      "script": 437574,
+      "font": 61776,
+      "fetch": 27214
+    },
+    "cls": 0.0011206961737738716,
+    "blocking": 472,
+    "photos": 4,
+    "rsc": 2
+  },
+  {
+    "lang": "sw",
+    "run": 5,
+    "textMs": 965,
+    "readyMs": 5324,
+    "addedMs": 5744,
+    "totalKiB": 796,
+    "bytes": {
+      "document": 29043,
+      "image": 154077,
+      "stylesheet": 103733,
+      "script": 437581,
+      "font": 61776,
+      "fetch": 28583
+    },
+    "cls": 0.0012447819179958767,
+    "blocking": 813,
+    "photos": 4,
+    "rsc": 2
+  },
+  {
+    "lang": "en",
+    "run": 6,
+    "textMs": 688,
+    "readyMs": 4857,
+    "addedMs": 5194,
+    "totalKiB": 793,
+    "bytes": {
+      "document": 27757,
+      "image": 154077,
+      "stylesheet": 103733,
+      "script": 437574,
+      "font": 61776,
+      "fetch": 27214
+    },
+    "cls": 0.0011206961737738716,
+    "blocking": 467,
+    "photos": 4,
+    "rsc": 2
+  },
+  {
+    "lang": "sw",
+    "run": 6,
+    "textMs": 670,
+    "readyMs": 4772,
+    "addedMs": 5077,
+    "totalKiB": 796,
+    "bytes": {
+      "document": 29043,
+      "image": 154077,
+      "stylesheet": 103733,
+      "script": 437581,
+      "font": 61776,
+      "fetch": 28583
+    },
+    "cls": 0.0012447819179958767,
+    "blocking": 415,
+    "photos": 4,
+    "rsc": 2
+  }
+]
