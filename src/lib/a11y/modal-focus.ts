@@ -54,11 +54,16 @@ export function containModal(dialog: HTMLElement, initial: HTMLElement | null) {
   // A backdrop or scrollbar drag may blur a control to body without a
   // corresponding focusin. Keep Escape routed to the modal after the drag.
   let listening = true;
-  const onBlur = () => queueMicrotask(() => {
-    if (listening && document.activeElement === document.body && dialog.isConnected) {
-      dialog.focus({ preventScroll: true });
-    }
-  });
+  const onBlur = (event: FocusEvent) => {
+    // During Tab navigation the body can briefly be active before the next
+    // control gets focus. Do not interrupt a move within the modal.
+    if (event.relatedTarget instanceof Node && dialog.contains(event.relatedTarget)) return;
+    queueMicrotask(() => {
+      if (listening && document.activeElement === document.body && dialog.isConnected) {
+        dialog.focus({ preventScroll: true });
+      }
+    });
+  };
   dialog.addEventListener("focusout", onBlur);
   document.addEventListener("focusin", onFocus);
   (initial ?? dialog).focus({ preventScroll: true });

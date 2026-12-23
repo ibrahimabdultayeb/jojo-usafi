@@ -234,7 +234,9 @@
 :root[data-showroom-reduced] *, :root[data-showroom-reduced] *::before, :root[data-showroom-reduced] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 
 /* Shared modal presence: the page stays inert until the exit has finished. */
-.slide-over { --drawer-width: 29rem; position: fixed; inset: 0; width: 100vw; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: transparent; color: #0f172a; }
+/* A focused offscreen control can scroll an overflow:hidden dialog in WebKit,
+   cancelling the panel's visible travel. Only the inner lists should scroll. */
+.slide-over { --drawer-width: 29rem; position: fixed; inset: 0; width: 100vw; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: clip; background: transparent; color: #0f172a; }
 .slide-over::backdrop { background: transparent; }
 .slide-over-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: rgb(15 23 42 / 40%); backdrop-filter: blur(4px); opacity: 0; transition: opacity 320ms ease-in; }
 .slide-over-panel { position: absolute; inset-block: 0; right: 0; display: flex; flex-direction: column; width: 100%; max-width: var(--drawer-width); background: #fff; box-shadow: -12px 0 48px rgb(10 27 61 / 18%); transform: translateX(105%); transition: transform 420ms cubic-bezier(.4,0,1,1); }
