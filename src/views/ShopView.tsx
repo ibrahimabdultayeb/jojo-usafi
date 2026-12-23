@@ -22,8 +22,8 @@ export type ShopSearchParams = Promise<ShopParams>;
 type Props = { locale: Locale; searchParams: ShopSearchParams };
 
 const readPage = cache(async (params: ShopParams) => {
-  const [catalogue, { preferences, query }] = await Promise.all([getCatalogue(), shopRequest(params)]);
-  const result = shopPage(groupFamilies(catalogue.products), catalogue, query);
+  const [catalogue, { preferences, query, picked }] = await Promise.all([getCatalogue(), shopRequest(params)]);
+  const result = shopPage(groupFamilies(catalogue.products), catalogue, query, picked);
   return { result, preferences, query, catalogue };
 });
 

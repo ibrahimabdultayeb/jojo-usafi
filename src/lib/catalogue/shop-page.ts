@@ -9,16 +9,17 @@ type Filters = { brands: readonly Brand[]; categories: readonly Category[] };
 
 /** Run on the server, before passing cards to the client. Facets omit their own
  * constraint, e.g. a brand count still respects search and category/Kitchen. */
-export function shopPage(families: readonly ProductFamily[], { brands, categories }: Filters, query: ShopQuery = {}) {
+export function shopPage(families: readonly ProductFamily[], { brands, categories }: Filters, query: ShopQuery = {}, picked: readonly string[] = []) {
   const { page = 1, perPage = 12, sort = "featured", search = "" } = query;
   const category = categories.find(c => c.slug === query.category);
   const kitchen = !query.category && query.need === "kitchen";
   const selected = new Set(brands.filter(b => query.brand?.includes(b.slug)).map(b => b.id));
   const byBrand = new Map(brands.map(b => [b.id, b]));
+  const choices = new Set(picked);
   const owner = new Map<Product, ProductFamily>();
   for (const family of families) {
     // Preserve the usual opening size on equal search scores.
-    const opening = family.sizes.find(p => p.sku === family.defaultSku);
+    const opening = family.sizes.find(p => choices.has(p.sku)) ?? family.sizes.find(p => p.sku === family.defaultSku);
     if (opening) owner.set(opening, family);
     for (const size of family.sizes) owner.set(size, family);
   }
