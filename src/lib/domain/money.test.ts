@@ -34,6 +34,12 @@ describe("money", () => {
     expect(unwrap(parseMoneyInput("TZS 34,000"))).toBe(34000);
   });
 
+  it("still accepts both TZS and the older TSh, in any capitalisation", () => {
+    for (const typed of ["TZS 34,000", "tzs34000", "Tzs 34 000", "TSh 34,000", "Tsh34,000", "TSH 34000", "tsh 34,000"]) {
+      expect(unwrap(parseMoneyInput(typed)), typed).toBe(34000);
+    }
+  });
+
   it("refuses a decimal rather than rounding it", () => {
     const parsed = parseMoneyInput("34000.50");
     expect(parsed.ok).toBe(false);

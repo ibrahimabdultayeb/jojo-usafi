@@ -33,6 +33,23 @@ describe("product page on phones", () => {
     expect(read("src/components/product/PhotoZoom.tsx")).toContain("lg:hidden");
   });
 
+  it("a size price never splits TZS from its amount, and never inside the number (TZS-LABEL)", () => {
+    const view = read("src/views/ProductView.tsx");
+    expect(view).toContain('<span className="pdp-size-currency">{site.currency}</span> <span>{formatAmount(size.price)}</span>');
+    const css = read("src/components/product/pdp-mobile.css");
+    expect(css).toContain(".pdp-size-price > span { white-space: nowrap; }");
+    expect(css).toMatch(/\.pdp-size-price \{[^}]*flex-wrap: wrap/);
+  });
+
+  it("under 390px the in-cart bar gives the total the room: Add width and the short View Cart label (TZS-LABEL)", () => {
+    const bar = read("src/components/product/PdpAddBar.tsx");
+    expect(bar).toContain("max-[389.98px]:w-[9.5rem]");
+    expect(bar).toContain("text-lg font-black text-slate-950 max-[359.98px]:text-base");
+    expect(bar).toContain('<span className="min-[390px]:hidden">{t.product.viewCart}</span>');
+    expect(bar).toContain('<span className="max-[389.98px]:hidden">{fill(t.cart.viewCartWithCount, { items })}</span>');
+    for (const locale of ["en", "sw"] as const) expect(getDictionary(locale).product.viewCart.length).toBeGreaterThan(1);
+  });
+
   it("new labels exist in English and Kiswahili", () => {
     for (const locale of ["en", "sw"] as const) {
       const product = getDictionary(locale).product;

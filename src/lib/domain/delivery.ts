@@ -6,7 +6,7 @@
  * checkout, on the order snapshot and in the WhatsApp message — rather than
  * requiring a zero to be typed in several places.
  *
- * TSh 4,000 is the approved starting fee for a NEW zone. It is a default, not a
+ * TZS 4,000 is the approved starting fee for a NEW zone. It is a default, not a
  * price: every zone is edited in the admin dashboard, and the same default is
  * the column default on `delivery_zones.fee_tzs`.
  */

@@ -67,6 +67,15 @@
     padding-inline: 2px;
     align-items: center;
   }
+
+  /* Size prices (TZS-LABEL): the unit and the amount never split from each other, and
+     never inside the number. A slightly smaller unit, as in the main price above, keeps
+     five-digit prices on one line in a third of a 320px screen; a longer amount breaks
+     cleanly between unit and number, centred like the rest of the chip. */
+  .pdp-size-price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.25em; }
+  .pdp-size-price > span { white-space: nowrap; }
+  .pdp-size-currency { font-size: 0.8em; }
+  .pdp-price fieldset > div:has(> a:nth-child(3)) .pdp-size-price { justify-content: center; }
 }
 
 @media (max-width: 639.98px) and (max-height: 740px) {

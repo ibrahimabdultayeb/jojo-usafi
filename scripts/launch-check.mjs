@@ -176,9 +176,9 @@ const { data: blocked } = await requireRead(db
 if (!blocked) {
   warn("EP01-A01", "not in this catalogue");
 } else if (blocked.price_tzs < 1000) {
-  block("EP01-A01", `still priced at TSh ${blocked.price_tzs} — a price nobody has confirmed`);
+  block("EP01-A01", `still priced at TZS ${blocked.price_tzs} — a price nobody has confirmed`);
 } else {
-  pass("EP01-A01", `priced at TSh ${blocked.price_tzs.toLocaleString("en-TZ")}`);
+  pass("EP01-A01", `priced at TZS ${blocked.price_tzs.toLocaleString("en-TZ")}`);
 }
 
 const { data: orphanAssets } = await requireRead(db

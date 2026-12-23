@@ -206,7 +206,7 @@ describe("a photograph does not publish a product on its own", () => {
     /*
      * THE ONE THAT MATTERS.
      *
-     * EP01-A01 is priced at TSh 128 — a figure nobody has confirmed and which is
+     * EP01-A01 is priced at TZS 128 — a figure nobody has confirmed and which is
      * almost certainly missing three zeros. It is held back, and a photograph
      * must not become a way around that.
      *

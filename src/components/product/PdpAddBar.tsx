@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent, type RefObject } from "react";
+import { useEffect, useState, type CSSProperties, type MouseEvent, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { useBottomBarSlot } from "@/components/layout/bottom-bar";
 import { useCart } from "@/lib/cart";
@@ -82,22 +82,28 @@ export function PdpAddBar({ target, price, packSize, quantity, count, inCart, so
     >
       <div className="shell flex items-center gap-3" style={{ height: BAR_HEIGHT }}>
         <div className="min-w-0 flex-1 leading-tight" aria-live="polite">
-          <p className="truncate font-display text-lg font-black text-slate-950">{line1}</p>
+          {/* 16px under 360px: "TZS 1,730,000" then fits beside the 9.5rem button at 320. */}
+          <p className="truncate font-display text-lg font-black text-slate-950 max-[359.98px]:text-base">{line1}</p>
           <p className="truncate text-sm font-bold text-slate-600">{line2}</p>
         </div>
         <button
           type="button"
           disabled={soldOut ? true : disabled || !hydrated}
           onClick={event => (inCart ? onView() : onAdd(event))}
-          style={{ width: soldOut ? "9.5rem" : inCart ? "12rem" : "9.5rem" }}
-          className={`instant-action relative h-12 shrink-0 overflow-hidden rounded-full font-display text-base font-bold whitespace-nowrap shadow-md ${glide} ${soldOut ? "bg-slate-200 text-slate-900" : "bg-slate-900 text-white hover:bg-brand-600"}`}
+          // Under 390px the in-cart button keeps the Add width and says only "View Cart": the
+          // count is already on line 2, and the total (TZS, up to seven digits) needs the room.
+          style={{ "--pdp-bar-btn": soldOut ? "9.5rem" : inCart ? "12rem" : "9.5rem" } as CSSProperties}
+          className={`instant-action relative h-12 w-(--pdp-bar-btn) max-[389.98px]:w-[9.5rem] shrink-0 overflow-hidden rounded-full font-display text-base font-bold whitespace-nowrap shadow-md ${glide} ${soldOut ? "bg-slate-200 text-slate-900" : "bg-slate-900 text-white hover:bg-brand-600"}`}
         >
           {soldOut ? (
             <span className={`${fade} opacity-100`}>{t.product.outOfStock}</span>
           ) : (
             <>
               <span aria-hidden={inCart} className={`${fade} ${inCart ? "opacity-0" : "opacity-100"}`}>{t.product.addToCart}</span>
-              <span aria-hidden={!inCart} className={`${fade} text-sm ${inCart ? "opacity-100" : "opacity-0"}`}>{fill(t.cart.viewCartWithCount, { items })}</span>
+              <span aria-hidden={!inCart} className={`${fade} text-sm ${inCart ? "opacity-100" : "opacity-0"}`}>
+                <span className="max-[389.98px]:hidden">{fill(t.cart.viewCartWithCount, { items })}</span>
+                <span className="min-[390px]:hidden">{t.product.viewCart}</span>
+              </span>
             </>
           )}
         </button>

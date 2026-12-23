@@ -202,8 +202,8 @@ export async function ProductView({ locale, slug }: { locale: Locale; slug: stri
                           <span className="font-display text-sm font-bold text-slate-900">
                             {size.packSize}
                           </span>
-                          <span className="text-xs font-bold text-slate-600 max-lg:text-sm">
-                            {site.currency} {formatAmount(size.price)}
+                          <span className="pdp-size-price text-xs font-bold text-slate-600 max-lg:text-sm">
+                            <span className="pdp-size-currency">{site.currency}</span> <span>{formatAmount(size.price)}</span>
                           </span>
                           {!size.inStock && (
                             <span className="mt-1 text-xs font-bold text-slate-700 max-lg:text-sm">

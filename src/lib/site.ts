@@ -11,7 +11,12 @@
 
 export const site = {
   name: "Jojo Usafi",
-  currency: "TSh",
+  /**
+   * The label printed before every storefront amount. Owner, 2026-12-23: money is
+   * written TZS, never "TSh" (brain/DESIGN.md). The admin's CURRENCY_LABEL matches.
+   * Parsers still ACCEPT "TSh" in typed input and Sheet cells; nothing prints it.
+   */
+  currency: "TZS",
 
   /**
    * Absolute base for canonical and hreflang URLs. No production domain has

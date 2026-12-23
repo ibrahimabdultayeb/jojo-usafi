@@ -16,9 +16,9 @@ export type Sample =
   | { kind: "rate"; hits: number; total: number }
   /** A median duration in minutes over `n` orders (null when n is 0). */
   | { kind: "medianTime"; minutes: number | null; n: number }
-  /** An average in whole TSh over `n` completed orders (null when n is 0). */
+  /** An average in whole TZS over `n` completed orders (null when n is 0). */
   | { kind: "averageMoney"; tzs: number | null; n: number }
-  /** A money total in whole TSh from `n` completed orders. */
+  /** A money total in whole TZS from `n` completed orders. */
   | { kind: "moneyTotal"; tzs: number; n: number };
 
 export const RULES = {

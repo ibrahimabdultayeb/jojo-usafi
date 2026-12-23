@@ -231,7 +231,7 @@ describe("customers and delivery zones", () => {
     expect(error.message).toContain("delivery_zones_free_is_free");
   });
 
-  it("defaults a new zone's fee to the approved TSh 4,000", async () => {
+  it("defaults a new zone's fee to the approved TZS 4,000", async () => {
     const created = await db
       .from("delivery_zones")
       .insert({ slug: NAMES.slug("zone-default"), name: `ZZ${NAMES.token} Default Fee` })
