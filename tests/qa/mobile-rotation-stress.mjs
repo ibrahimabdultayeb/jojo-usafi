@@ -125,15 +125,17 @@ function instrument({ locale, load }) {
       if (assets) { await assets; assets = undefined; }
       // Wait for geometry and active state to stop changing, independently
       // of the expected answer. A wrong but stationary item still fails.
+      // A single overloaded frame can exceed 260ms before resize fires.
       const start = performance.now();
-      let same = start, previous = "", result;
+      let same = start, previous = "", result, stableFrames = 0;
       do {
         await frame();
         result = info();
         const key = JSON.stringify(result);
+        stableFrames = key === previous ? stableFrames + 1 : 0;
         if (key !== previous) { same = performance.now(); previous = key; }
-        if (performance.now() - start > 12000) throw Error("no stable geometry at " + expectedWidth + " " + previous);
-      } while (result.w !== expectedWidth || performance.now() - start < 260 || performance.now() - same < 110);
+        if (performance.now() - start > 30000) throw Error("no stable geometry at " + expectedWidth + " " + previous);
+      } while (result.w !== expectedWidth || stableFrames < 3 || performance.now() - start < 260 || performance.now() - same < 110);
       if (!result.visible || result.id !== identity || !result.dot) return { result, log };
       return null;
     },
