@@ -11,12 +11,3 @@ export function ShopPlaceholder() {
     <div aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <div key={i}><i /><i /><i /></div>)}</div>
   </div>;
 }
-
-export function ShopLoading() {
-  return <div className="shop-shell">
-    <div className="shop-layout">
-      <div className="shop-side" />
-      <ShopPlaceholder />
-    </div>
-  </div>;
-}
