@@ -405,7 +405,7 @@ export const words: StorefrontDictionary = {
   },
   track: {
     invalidPhone: "Weka namba ya simu ya Tanzania, kwa mfano 0712 884 210.",
-    unavailable: "Hatukuweza kutafuta agizo sasa. Tafadhali jaribu tena baada ya muda mfupi.",
+    unavailable: shared.track.unavailable,
     eyebrow: "Ufuatiliaji wa agizo",
     title: "Fuatilia Agizo Lako",
     subtitle: "Weka namba ya agizo na namba ya simu uliyotumia kuagiza.",

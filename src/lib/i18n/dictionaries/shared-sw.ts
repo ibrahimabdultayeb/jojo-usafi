@@ -18,6 +18,9 @@ export const shared = {
     sortPriceDesc: "Bei: Juu Kwenda Chini",
     sortName: "Kialfabeti (A–Z)",
   },
+  track: {
+    unavailable: "Hatukuweza kutafuta agizo sasa. Tafadhali jaribu tena baada ya muda mfupi.",
+  },
   notFound: {
   "title": "Ukurasa haukupatikana",
   "body": "Huenda kiungo kimebadilika. Tukusaidie kupata unachohitaji.",

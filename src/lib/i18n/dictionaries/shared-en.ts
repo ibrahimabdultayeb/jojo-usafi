@@ -18,6 +18,9 @@ export const shared = {
     sortPriceDesc: "Price: High To Low",
     sortName: "Alphabetical (A–Z)",
   },
+  track: {
+    unavailable: "We could not look that up just now. Please try again in a moment.",
+  },
   notFound: {
   "title": "We couldn’t find that page",
   "body": "The link may have changed. Let’s help you find what you need.",

@@ -399,7 +399,7 @@ export const words = {
   },
   track: {
     invalidPhone: "Enter a Tanzanian mobile number, for example 0712 884 210.",
-    unavailable: "We could not look that up just now. Please try again in a moment.",
+    unavailable: shared.track.unavailable,
     eyebrow: "Order tracking",
     title: "Track Your Order",
     subtitle: "Enter your order number and the phone number you ordered with.",

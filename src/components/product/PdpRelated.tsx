@@ -2,14 +2,15 @@
 
 import type { RelatedFamily } from "@/lib/catalogue/product-selection";
 import { displayProduct } from "@/lib/catalogue/shelf";
-import { getDictionary, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
+import { useLocale } from "@/lib/i18n/client";
 import { FamilyCard } from "./FamilyCard";
 import { selectedSize } from "./family-card";
 import { ProductGrid } from "./ProductGrid";
 
 /** Share one copy of each suggested pack across both responsive layouts. */
 export function PdpRelated({ groups, locale }: { groups: RelatedFamily[]; locale: Locale }) {
-  const t = getDictionary(locale);
+  const { t } = useLocale(locale);
   const families = groups.map(({ sizes, ...group }) => ({ ...group, sizes: sizes.map(displayProduct) }));
   const related = families.map(family => selectedSize(family));
   return (
