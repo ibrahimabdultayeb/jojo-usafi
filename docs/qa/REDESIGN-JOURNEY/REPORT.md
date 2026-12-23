@@ -2,10 +2,31 @@
 
 ## Combined version
 
-*Run in progress — sections fill in as results arrive.*
+`setup/granular-workspace-2026-12-09` merged first (fast-forward to `ea49dad6`): the new Shop with paging and products per row, the redesigned card, the rotation fix, start-up and hydration work, header search fixes, checkout fixes and the old-Shop cleanup. Local only: a production build on 127.0.0.1:3403 against the local Supabase, stopped at the end; port 3000 untouched; no push, deploy or migration.
+
+**In short:** the combined version is clean almost everywhere, and my earlier findings 1–6 are fixed (7 mostly). There is **one must-fix:** on tablets and laptops the card's size button shows "1500…" instead of "1500ML". The minor items are listed below. Two WebKit behaviours need a real iPhone to confirm. The Cart/Checkout loading-state changes are still to come, and the final run waits for them and the must-fix.
 
 ### What was run
-(pending)
+
+| Run | What | Result |
+|---|---|---|
+| Full suite | All 10 sizes × Chromium and WebKit, both languages (every journey switches language midway), every extra scenario. 47 runs, 593 screens, 21 min | 3,218 product cards measured; 73 quantity bars tested by hand |
+| Re-run after suite fixes | 844×390 and 1024×768 journeys, offline, reduced motion, both browsers. 10 runs, 111 screens | 600 cards; 15 of 15 hand tests clean |
+| Size-button sweep ([tool](tools/probe-size-label.mjs)) | Every size × every per-row choice (29 combinations) × both languages × both browsers, exact width measure | The must-fix below |
+| Recheck of findings 1–7 ([tool](tools/recheck-evidence.mjs)) | Each at the size, language and browser where it was first seen | 1–6 fixed, 7 mostly |
+
+The final full run with the exact "…" measure did not complete. I stopped its first launch after 4 journeys because its measure rounded and raised false alarms ("Search products..." needed 118.4px in a box I read as 118px). The corrected relaunch ended when my session paused. As you asked, I have not run it again; it waits for the must-fix and the Cart/Checkout changes. Raw run folders are not committed. The grouped findings and run totals are in [`evidence-combined/findings-grouped.txt`](evidence-combined/findings-grouped.txt) and [`runs.json`](evidence-combined/runs.json).
+
+**Local orders, all accounted for** ([`tools/orders-since.mjs`](tools/orders-since.mjs)). Today's work created **43 orders, JU-000119 to JU-000161**: 36 by "Journey Shopper" and 7 by "Offline Shopper", the suite's own shoppers. No other order appeared during these runs. (JU-000087–118 are the checkout worker's, from before.)
+
+| Orders | From | Confirmed on screen |
+|---|---|---|
+| JU-000119–129 | trials while adapting the suite | yes (each trial's own count matched) |
+| JU-000130–151 | full suite | 22 of 22; none saved without Order Received |
+| JU-000152–157 | re-run | 6 of 6 |
+| JU-000158–161 | the stopped final run: one per journey that finished before I stopped it | that run's end-of-run count was cut short |
+
+Each offline test made exactly one order after reconnecting.
 
 ### The new Shop and product card in the suite
 The 60 "pending" checks now run for real, and more were added. In every journey:
@@ -22,7 +43,8 @@ The 60 "pending" checks now run for real, and more were added. In every journey:
 3. *Chips, or one size button:*
    - never both;
    - chips must fit without scrolling and without cutting a label;
-   - the size picker must be the Glide Select button.
+   - the size picker must be the Glide Select button;
+   - the size button shows the whole size, measured exactly (added during this round; see the must-fix).
 4. *Full-width quantity bar:* the bar spans the card's inner width, sits below the price, is 44px tall and stays inside the card.
 5. *Rows line up:* cards in a row have the same height, price row and bar position (within 1px).
 
@@ -58,31 +80,168 @@ Earlier item 8 (laptop pages keep the old navy buttons and other price styles) w
 
 ### Must fix before release
 
-**1. The size button cuts the pack size to "1500…" on tablets and laptops** (the owner's card rule: the size must be readable; DESIGN.md: never cut important business information).
+**1. The card's size button shows "1500…" instead of "1500ML" on tablets and laptops.**
+This breaks the owner's card rule (one size button opening Glide Select must show the size) and DESIGN.md ("do not truncate important business information"). The pack size is what a shopper chooses by.
 
-- **Steps:** open Shop. On any card with three sizes (the Ozone, Krystal and other 1500ML families), read the size button next to the price. It shows "1500…" instead of "1500ML".
-- **Where:** 7 of the 8 size buttons on the page, in both languages and both browsers, at every tablet and laptop size. This includes the default views: 3 per row on tablets, 4 per row on laptops.
-  - Also cut: 2 per row on tablets; 3 per row on laptops; 2 and 3 per row on a landscape phone (844×390).
-  - Fine: all phone sizes; 5 per row on laptops; 4 per row on tablets.
-- **Why:** "1500ML" needs **42.19px** and the label gets **42.00px**, so the browser adds "…". The overflow is 0.2px: invisible to the eye in the layout, but enough to cut the text.
-- **File:** `src/components/product/FamilyCard.module.css`. Cards 210px and wider set the size text to 12px, while `.details .picker` stays at `flex: 0 1 68px` (68px minus 26px padding leaves 42px). One more pixel for the button, or no "…" on this label, would fix it. Not changed here (not the product page).
-- **Pictures:** [laptop 1440, Chromium](evidence-combined/size-button-before-1440x900-en-chromium.jpg) · [same in WebKit](evidence-combined/size-button-before-1440x900-en-webkit.jpg) · full sweep: [`size-button-sweep-chromium.json`](evidence-combined/size-button-sweep-chromium.json), [`size-button-sweep-webkit.json`](evidence-combined/size-button-sweep-webkit.json) (by [`tools/probe-size-label.mjs`](tools/probe-size-label.mjs)).
+- **Steps:**
+  1. Open Shop (`/shop` or `/sw/shop`) on a tablet or laptop, at the default products per row.
+  2. Find a card with three sizes, which uses the size button instead of chips: for example Ozone Ocean Breeze or Ozone White Breeze.
+  3. Read the button beside the price: it says **"1500…"**.
+  Opening it shows "1500ML" in the list, but the closed button never does.
+- **Sizes:** every tablet and laptop size: 768×1024, 820×1180, 1024×768, 1440×900, 1920×1080, and a landscape phone (844×390).
+
+  | Products per row | Phones | Tablets and landscape phone | Laptops |
+  |---|---|---|---|
+  | 1 | fine | – | – |
+  | 2 | fine | **cut** | – |
+  | 3 | fine | **cut (tablet default)** | **cut** |
+  | 4 | – | fine | **cut (laptop default)** |
+  | 5 | – | – | fine |
+
+  Phones (320–430 wide) are never affected: their cards are narrower, so a smaller type size is used. In test WebKit at exactly 1024 wide, 4 and 5 per row are also cut, because that window gets the tablet layout (scrollbar note below).
+- **Browsers and languages:** Chromium and WebKit, English and Kiswahili, identically.
+- **How often:** every time, on every load, deterministically. The sweep found 7 of the 8 size buttons on the page cut at each affected setting, in both languages. The 8th opens on a different size whose label fits. Three separate measurements on different runs gave the same numbers.
+- **Cause:**
+  - Cards 210px and wider set the size text to 12px semi-bold Manrope with −0.025em letter spacing. In that type, "1500ML" is **42.19px** wide.
+  - The size button is `flex: 0 1 68px`, with 6px padding on the left and 20px on the right (the chevron). That leaves exactly **42.00px** for the label.
+  - The label has `text-overflow: ellipsis`, so the browser swaps the last 0.19px for "…".
+  - The card review measured row alignment and 44px targets, but not whether this label fits. My first full run also missed it: its "…" check rounded to whole pixels. I caught it by looking at the pictures.
+- **File:** `src/components/product/FamilyCard.module.css`: `.details .picker { flex: 0 1 68px; … }` and `.picker [role=combobox] { padding: 0 20px 0 6px; … }`, used at `@container (min-width: 210px)`, where `.details` sets `font-size: 12px`. Giving the button one or two more pixels, or a slightly tighter padding at that width, would fix it. It must then be rechecked for "size and price in one row" with the widest price. Not changed here: it is not the product page.
+- **Real Safari, or only the test browser?** **Real Safari too, and Chrome, Edge and Android tablets.**
+  - The label is drawn in Manrope, the site's own downloaded font, which both browsers load ([`probe-label-font.mjs`](tools/probe-label-font.mjs)). Its glyph widths are the same on every device, so the text width does not depend on the platform.
+  - Both engines measure exactly the same 42.19px against 42.00px, and both visibly show "1500…". Even the fallback system font, used before Manrope loads, is wider (44.03px before the letter spacing).
+  - The shortfall (0.19px) is about 12 times the smallest step a browser lays text out in (1/64px). Rounding differences on a Mac or iPad cannot close it.
+  - iPads use these widths (768–1180) and so get the tablet default, 3 per row: cut.
+- **Pictures:**
+  - [laptop 1440, Chromium](evidence-combined/size-button-before-1440x900-en-chromium.jpg)
+  - [same in WebKit](evidence-combined/size-button-before-1440x900-en-webkit.jpg)
+  - [whole laptop page with two cut buttons](evidence-combined/escape-size-list-1440x900-en-chromium.jpg)
+  - full sweep: [`size-button-sweep-chromium.json`](evidence-combined/size-button-sweep-chromium.json), [`size-button-sweep-webkit.json`](evidence-combined/size-button-sweep-webkit.json)
 
 ![The size button reads "1500…" on the default laptop Shop](evidence-combined/size-button-before-1440x900-en-chromium.jpg)
 
-My first full run missed this. Its "…" check compared whole-pixel widths, so a 0.2px overflow rounded away; WebKit also reports the already-cut width. I found it by looking at the pictures. The suite now measures a free copy of the text against the exact box, and has a card rule for it ("size button cuts the size"); the final run below uses both.
+**The suite now catches this:**
+- its "…" check measures a free copy of the text against the exact (fractional) box;
+- a new card rule, "size button cuts the size", flags it on every card.
 
-### Minor
-(pending)
+In the four journeys the corrected suite completed before I stopped it, both flagged this at 768 and 844×390. To verify a fix quickly, without a full run: `node docs/qa/REDESIGN-JOURNEY/tools/probe-size-label.mjs chromium sweep` (and `webkit sweep`), against a local build on 3403. Every row should read 0 cut.
+
+### Minor (ranked)
+
+None of these is on the product page, so none was changed here.
+
+| # | Problem | Steps · sizes · language · browser | File | Picture |
+|---|---|---|---|---|
+| 1 | **Kiswahili delivery-notes hint is cut** ("Rangi ya geti, ghorofa, muda mzuri wa kupiga…": "simu" is lost). It needs 367px; the field has 258–328px. | Checkout → Delivery, look at "Maelezo Ya Usafirishaji". 320, 360, 390, 768, 820, 844×390 · SW only · Chromium and WebKit · every time | `src/lib/i18n/dictionaries/storefront-sw.ts:354` (`notesPlaceholder`); the field is in `src/views/CheckoutView.tsx`. A shorter hint, or the hint as help text under the field, would fix it. | [320 SW](evidence-combined/placeholder-cut-320x568-sw-chromium.jpg) · [390 SW](evidence-combined/placeholder-cut-390x844-sw-chromium.jpg) |
+| 2 | **Order Received lists items without their brand:** "Multipurpose Detergent Lemon Fresh" where the cart said "Multix Multipurpose Detergent Lemon Fresh". With several brands of the same product type, a shopper cannot tell which they bought. Already like this in my earlier run (not listed then). | Place any order. Every size · both languages · both browsers | `src/components/checkout/OrderReceived.tsx` ("What You Ordered" uses the product name without the brand) | [390 SW](evidence-combined/order-received-no-brand-390x844-sw-chromium.jpg) |
+| 3 | **Safari on a Mac: Escape does not close a card's size list.** Safari does not focus a button that is clicked, so the key never reaches it. | Laptop Shop, click a size button, press Escape: the list stays open. Chromium closes it. 1024, 1440, 1920 · EN and SW · WebKit · every time. Phones and tablets have no Escape key; recorded only as a warning there. | `src/components/ui/GlideSelect.tsx:251–255` (Escape is handled only by the trigger's own key handler). Listening on the open list or on the document while open would fix it. | [WebKit: still open](evidence-combined/escape-size-list-1440x900-en-webkit.jpg) · [Chromium: closed](evidence-combined/escape-size-list-1440x900-en-chromium.jpg) |
+| 4 | **Header search opens and closes at once** for a window width just above 1024px with a classic scrollbar. Opening search locks the page, which hides the scrollbar. In WebKit the page then counts as 1024 wide instead of 1016, so the "phone/tablet" rule switches off. The search stops being a sheet and closes about 20ms after opening. | Click the search box on any page. WebKit at 1024×768 (in tests it measures 1016): 10 of 10 tries in EN and SW, and the journey's search step failed there in both runs. Chromium at the same width opens normally: it counts the scrollbar in both states. | `src/lib/a11y/scroll-lock.ts` (hides the scrollbar), `src/components/layout/useMobileNavigation.ts` and `Header.tsx` (`sheet = mobile && searchOpen`). Keeping `mobile` fixed while the search is open, or a stable scrollbar gutter while locked, would fix it. | [nothing opened](evidence-combined/search-did-not-open-1024x768-sw-webkit.jpg) · [`probe-search-1024.mjs`](tools/probe-search-1024.mjs) records the open, close and widths |
+| 5 | **Small layout shift on laptop Home, Kiswahili only** (0.031–0.032, under the 0.1 limit; my earlier 1024 EN shift from the search form is gone). | Load `/sw` at 1024×768 (category links and text) or 1920×1080 (hero overlay text) · SW · Chromium measures it | `src/components/home/Showroom.tsx`, `src/views/showroom.css` | [`findings-grouped.txt`](evidence-combined/findings-grouped.txt) |
+| 6 | **Laptop pages keep the old style** (earlier item 8, unchanged, out of scope then): navy "Track This Order" and laptop "Add To Cart"; laptop product and cart prices in Manrope 600–900 instead of Archivo 800. | 1024, 1440, 1920 · both languages · both browsers | `src/components/checkout/OrderReceived.tsx`, the cart view, the laptop product page | style inventory in [`runs.json`](evidence-combined/runs.json) |
+
+**Real Safari or test browser, for the WebKit items:**
+- **#3 is real Safari behaviour:** macOS Safari does not focus buttons on click. It matters to keyboard users with a mouse on a Mac.
+- **#4 affects real Safari on a Mac** only when macOS is set to always show scroll bars (or a mouse is plugged in with the "automatic" setting), and only for a window 1024–1039px wide. iPhones and iPads use overlay scrollbars and are not affected.
+
+**Test-platform notes, not site faults:**
+- WebKit on Windows gives a 1024px window the tablet layout, because it counts the classic scrollbar. That is why the per-row choices there were 2–4.
+- WebKit cancels the browser's own page change when the app's router takes over ("canceled by policy check"). The suite now confirms each tap by the address it reaches.
+- The banner "PROOF DRAFT — Free delivery mxtrh21l" on laptops is test data another worker left in the shared local database. It is not site code.
 
 ### To check on a real iPhone
-(pending)
+
+I could not tell from the test browser whether these happen on a real device.
+
+**A. Occasionally a link tap leads nowhere in WebKit after the page has sat still.** This would be must-fix if it happens on a real iPhone.
+
+| How | Result |
+|---|---|
+| Probe ([`probe-webkit-links.mjs`](tools/probe-webkit-links.mjs)), phone 390, page left still 3–6s, then a tap on a Home category tile or on Checkout in the cart | **6 of 60 taps never navigated** (waited 20s): two rounds of 3/12, then three rounds of 0/12 |
+| Same, after 0.3–1s | 0 of 24 |
+| Chromium | 0 of 12 |
+| The suite (every WebKit link tap confirmed by its address, 30 WebKit runs) | 0 |
+
+In a dead tap, the browser delivers a normal click, but the app's link handler never takes it, and WebKit does not follow the link either. A working tap arrives in 0.3s. Pressing Enter on the same link always worked.
+
+It came and went with machine load, while other workers were running. So I lean towards a quirk of WebKit on Windows, but I cannot rule out the merged start-up and hydration work.
+
+**On an iPhone:** open Home, wait 5 seconds, tap a category tile. Then in the Cart, wait 5 seconds, tap Checkout. Repeat each 10 times.
+
+**B. After Next on Shop page 2 (phone, WebKit):**
+- the page lands with the big page title half-hidden behind the header, showing as a faint "Bidhaa Zote";
+- a blue focus box appears around the "13–24 of 48" row.
+
+Chromium lands cleanly. It is cosmetic. Whether real Safari shows the focus box after a tap depends on its focus-visible rules, which this build may not match. File: `src/components/shop/paging/ShopPaging.tsx` (moves focus to the results row on landing).
+
+Pictures: [WebKit](evidence-combined/shop-page-2-title-3s-390x844-sw-webkit.jpg) · [Chromium](evidence-combined/shop-page-2-390x844-en-chromium.jpg)
 
 ### Clean everywhere it was checked
-(pending)
 
-### Checks
-(pending)
+**The new Shop:**
+- every per-row choice shows that many cards in the first row (10 sizes, both browsers);
+- the default page size is right: 12 on phones and tablets, 24 on laptops;
+- products per page uses the Glide Select (never a native select) and shows exactly that many cards;
+- Next moves the range on (13–24 or 25–48), shows new products and lands at them;
+- the filter sheet (phones and tablets) and sidebar brands (laptops) narrow the results.
+
+[Per-page list](evidence-combined/per-page-open-390x844-sw-webkit.jpg) · [filter sheet](evidence-combined/filter-sheet-390x844-sw-webkit.jpg) · [laptop, 5 per row](evidence-combined/shop-5-per-row-1440x900-en-chromium.jpg)
+
+**The product card** (3,818 card appearances measured; apart from the must-fix, no failure on any card):
+- the photo is never covered;
+- size and price always sit in one row, side by side, inside the card;
+- chips or the size button, never both; chips always fit;
+- the quantity bar is full width, below the price, 44px, inside the card;
+- cards in a row line up within 1px.
+
+**Quantity bar by hand:** 81 valid tests, all clean. The full run's 7 failures were all at 844×390, where the suite tapped a bar hidden under the dock; after the fix the re-run gave 15 of 15. In every test:
+- two taps on the same point gave 1 then 2;
+- a new size started at 0;
+- each size remembered its own quantity (checked against the saved cart);
+- the card, bar, photo and the page below moved 0px in every sampled frame, through 0, 1, 2 and back to 0.
+
+A sold-out size chosen on a card says "Sold Out" and its Add is disabled.
+
+[List card at 1](evidence-combined/card-at-1-list-390x844-en-chromium.jpg) · [two across](evidence-combined/card-at-1-regular-390x844-en-chromium.jpg) · [three across with the size button](evidence-combined/card-at-1-compact-picker-390x844-en-chromium.jpg) · [sold out](evidence-combined/card-sold-out-size-390x844-en-chromium.jpg)
+
+**Everywhere else:**
+- one bottom bar; no sideways scroll; no "TSh"; no visible native select;
+- no tap target under 44px; no old search in the header; no clipped text except the items above;
+- the page behind every pop-up stays locked; Back closes the menu and zoom;
+- refresh keeps the Shop page, the per-row choice, the cart and checkout details;
+- the first-visit language pop-up works; reduced motion is respected; the keyboard reaches cards, the cart drawer and sizes;
+- a full cart (16 lines) works at 320, 390 and 1440;
+- each connection loss while ordering made exactly one order;
+- no site console errors.
+
+**My product page:** all of its screens were clean at every size, in both languages and both browsers, so nothing needed fixing there this time.
+
+**Suite faults found and fixed while running** (all in `tests/qa/redesign-journey.mjs`):
+- **The new Shop:** the per-page number was read twice ("2424"); the filter needed the new sheet and sidebar; the size test picked a family whose other sizes were sold out; the sold-out check needed to choose the sold-out size first.
+- **Tap targets:** a card's photo and name are one target (same page, at most 6px apart).
+- **Dropdowns:** the per-page button holds a number beside a chevron, so it is not meant to be centred; a Glide Select must be seen to close.
+- **Bars and screens:** on a landscape phone the bar is brought clear of the dock before tapping.
+- **Offline and paging:** the browser's own "connection lost" messages while offline are ignored, and the offline order is counted by its own shopper; page 2 is allowed to arrive before the suite leaves it.
+- **Measurements:** link taps are confirmed by address; "…" is measured exactly.
+
+### Checks (combined version)
+
+| Check | Result |
+|---|---|
+| `npm run typecheck` | pass |
+| `npx eslint src` | 0 errors, 0 warnings |
+| `npm run i18n:check` | pass, 2,560 keys, English and Kiswahili in sync |
+| `npx vitest run` | 1,939 / 1,939 in 180 files |
+| `npm run build` (local Supabase) | pass, 228 pages |
+
+My server on 3403 is stopped; 3000 was not touched. Nothing in `src` was changed in this round.
+
+**Suite usage is as in Part B below.** Two additions:
+- the summary tool also lists "info" lines (a card kind not on that screen, e.g. no chip cards at 320);
+- the result totals now include cards measured, hand tests and any dead link taps.
+
+**For the short rerun after the Cart/Checkout loading-state changes and the size-button fix:**
+1. Run the size sweep (one command per browser).
+2. Then run the full suite: `node tests/qa/redesign-journey.mjs --workers=4`, about 25 minutes.
 
 ---
 
