@@ -1,0 +1,945 @@
+{
+  "entries": [
+    {
+      "path": "/shop",
+      "kind": "document",
+      "start": 769,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 30203,
+      "end": 1087
+    },
+    {
+      "path": "/storage/v1/object/public/product-media/EP01-A06/primary.webp",
+      "kind": "image",
+      "start": 964,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 22652,
+      "end": 1791
+    },
+    {
+      "path": "/storage/v1/object/public/product-media/EP01-B06/primary.webp",
+      "kind": "image",
+      "start": 964,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 23694,
+      "end": 1806
+    },
+    {
+      "path": "/_next/static/css/e69ef7753403b72e.css",
+      "kind": "stylesheet",
+      "start": 980,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 37072,
+      "end": 2007
+    },
+    {
+      "path": "/_next/static/css/0fd291bf63d9a532.css",
+      "kind": "stylesheet",
+      "start": 981,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 1735,
+      "end": 1255
+    },
+    {
+      "path": "/_next/static/css/c1a5ada5c2613947.css",
+      "kind": "stylesheet",
+      "start": 982,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 1839,
+      "end": 1256
+    },
+    {
+      "path": "/_next/static/css/7bd8433225f88832.css",
+      "kind": "stylesheet",
+      "start": 982,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 2859,
+      "end": 1271
+    },
+    {
+      "path": "/_next/static/css/9d5b6b3dfca52463.css",
+      "kind": "stylesheet",
+      "start": 983,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 4322,
+      "end": 1316
+    },
+    {
+      "path": "/_next/static/css/65af2daffe8ae883.css",
+      "kind": "stylesheet",
+      "start": 983,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 2685,
+      "end": 1331
+    },
+    {
+      "path": "/_next/static/css/d6042f06be1298b1.css",
+      "kind": "stylesheet",
+      "start": 983,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 1781,
+      "end": 1469
+    },
+    {
+      "path": "/_next/static/css/0c9a7691de3043c4.css",
+      "kind": "stylesheet",
+      "start": 983,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 5386,
+      "end": 1592
+    },
+    {
+      "path": "/_next/static/css/ff26e21552e5d715.css",
+      "kind": "stylesheet",
+      "start": 983,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 2460,
+      "end": 1500
+    },
+    {
+      "path": "/_next/static/css/e99e41da0e8aac5c.css",
+      "kind": "stylesheet",
+      "start": 984,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 10811,
+      "end": 1821
+    },
+    {
+      "path": "/_next/static/css/69dacf73a84ee963.css",
+      "kind": "stylesheet",
+      "start": 984,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 5200,
+      "end": 1668
+    },
+    {
+      "path": "/_next/static/css/7a614b2d43338d3e.css",
+      "kind": "stylesheet",
+      "start": 984,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 3053,
+      "end": 1760
+    },
+    {
+      "path": "/_next/static/css/9062e74f886177f2.css",
+      "kind": "stylesheet",
+      "start": 984,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 10430,
+      "end": 1915
+    },
+    {
+      "path": "/_next/static/css/d816c3671d619455.css",
+      "kind": "stylesheet",
+      "start": 984,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 3966,
+      "end": 1868
+    },
+    {
+      "path": "/_next/static/chunks/webpack-cd3bd4062ad83913.js",
+      "kind": "script",
+      "start": 984,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 3230,
+      "end": 1915
+    },
+    {
+      "path": "/_next/static/chunks/4bd1b696-7e449e826346e301.js",
+      "kind": "script",
+      "start": 984,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 55553,
+      "end": 3392
+    },
+    {
+      "path": "/_next/static/chunks/1255-aec6edae1dbb2505.js",
+      "kind": "script",
+      "start": 984,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 47362,
+      "end": 3362
+    },
+    {
+      "path": "/_next/static/chunks/main-app-665dc1abc4cb2fac.js",
+      "kind": "script",
+      "start": 985,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 1598,
+      "end": 2067
+    },
+    {
+      "path": "/_next/static/chunks/2619-04bc32f026a0d946.js",
+      "kind": "script",
+      "start": 985,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 4526,
+      "end": 2176
+    },
+    {
+      "path": "/_next/static/chunks/3220-67093ef90a5e6da5.js",
+      "kind": "script",
+      "start": 988,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 74025,
+      "end": 5063
+    },
+    {
+      "path": "/_next/static/chunks/1741-95e42a7b7b9dfec3.js",
+      "kind": "script",
+      "start": 988,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 7017,
+      "end": 2322
+    },
+    {
+      "path": "/_next/static/chunks/app/global-error-507476dbde27c11f.js",
+      "kind": "script",
+      "start": 989,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 3422,
+      "end": 2316
+    },
+    {
+      "path": "/_next/static/chunks/c15bf2b0-bfa95b308e62c6cc.js",
+      "kind": "script",
+      "start": 989,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 20912,
+      "end": 2883
+    },
+    {
+      "path": "/_next/static/chunks/611-d285fd5ae4f43e49.js",
+      "kind": "script",
+      "start": 990,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 53115,
+      "end": 4972
+    },
+    {
+      "path": "/_next/static/chunks/1356-c5fff29c2aaeabba.js",
+      "kind": "script",
+      "start": 990,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 6388,
+      "end": 2699
+    },
+    {
+      "path": "/_next/static/chunks/121-9b9c324a4e713fb2.js",
+      "kind": "script",
+      "start": 991,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 9563,
+      "end": 4146
+    },
+    {
+      "path": "/_next/static/chunks/7822-51e9459fb6207293.js",
+      "kind": "script",
+      "start": 991,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 5876,
+      "end": 4563
+    },
+    {
+      "path": "/_next/static/chunks/8117-167aec20fff2c4be.js",
+      "kind": "script",
+      "start": 991,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 4963,
+      "end": 4607
+    },
+    {
+      "path": "/_next/static/chunks/3229-457d0ade387e1514.js",
+      "kind": "script",
+      "start": 992,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 6901,
+      "end": 5008
+    },
+    {
+      "path": "/_next/static/chunks/7226-53656c6598215add.js",
+      "kind": "script",
+      "start": 992,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 6014,
+      "end": 5003
+    },
+    {
+      "path": "/_next/static/chunks/293-057b0172c93b7f68.js",
+      "kind": "script",
+      "start": 993,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 19385,
+      "end": 5479
+    },
+    {
+      "path": "/_next/static/chunks/app/(en)/layout-dde2bcbc11274b49.js",
+      "kind": "script",
+      "start": 993,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 1300,
+      "end": 4977
+    },
+    {
+      "path": "/_next/static/chunks/7890-64617048e0118d6d.js",
+      "kind": "script",
+      "start": 993,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 8945,
+      "end": 5479
+    },
+    {
+      "path": "/_next/static/chunks/2244-fbea4bc3a43c5c16.js",
+      "kind": "script",
+      "start": 994,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 6639,
+      "end": 5433
+    },
+    {
+      "path": "/_next/static/chunks/6375-d4655a5263dbab53.js",
+      "kind": "script",
+      "start": 995,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 5115,
+      "end": 5389
+    },
+    {
+      "path": "/_next/static/chunks/8967-1f1c4a6d05981eb2.js",
+      "kind": "script",
+      "start": 996,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 8213,
+      "end": 5510
+    },
+    {
+      "path": "/_next/static/chunks/751-9b2e9fc1da832636.js",
+      "kind": "script",
+      "start": 996,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 8657,
+      "end": 5525
+    },
+    {
+      "path": "/_next/static/chunks/app/(en)/shop/page-1fff25c5e4da041f.js",
+      "kind": "script",
+      "start": 997,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 1287,
+      "end": 5570
+    },
+    {
+      "path": "/_next/static/chunks/8826-c7cfbcaa68d12cbf.js",
+      "kind": "script",
+      "start": 997,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 3343,
+      "end": 5617
+    },
+    {
+      "path": "/_next/static/chunks/app/(en)/error-2e8de6507eb4e568.js",
+      "kind": "script",
+      "start": 998,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 1438,
+      "end": 5648
+    },
+    {
+      "path": "/_next/static/chunks/app/(en)/not-found-6526b9985139d619.js",
+      "kind": "script",
+      "start": 999,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 2406,
+      "end": 5662
+    },
+    {
+      "path": "/_next/static/chunks/2581-e716b53d29d27679.js",
+      "kind": "script",
+      "start": 999,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 16905,
+      "end": 5769
+    },
+    {
+      "path": "/_next/static/chunks/app/(en)/(browse)/page-bcc8988880a44002.js",
+      "kind": "script",
+      "start": 999,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 1264,
+      "end": 5693
+    },
+    {
+      "path": "/showroom/archivo.woff2",
+      "kind": "font",
+      "start": 2101,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 35934,
+      "end": 4759
+    },
+    {
+      "path": "/showroom/manrope.woff2",
+      "kind": "font",
+      "start": 2101,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 25842,
+      "end": 4531
+    },
+    {
+      "path": "/showroom/jojo-usafi.webp",
+      "kind": "image",
+      "start": 2635,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 9915,
+      "end": 4131
+    },
+    {
+      "path": "/storage/v1/object/public/product-media/EP01-C02/primary.webp",
+      "kind": "image",
+      "start": 2635,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 35908,
+      "end": 4682
+    },
+    {
+      "path": "/storage/v1/object/public/product-media/EP04-D02/primary.webp",
+      "kind": "image",
+      "start": 2635,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 30654,
+      "end": 4469
+    },
+    {
+      "path": "/storage/v1/object/public/product-media/EP05-A03/primary.webp",
+      "kind": "image",
+      "start": 2635,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 26518,
+      "end": 4285
+    },
+    {
+      "path": "/storage/v1/object/public/product-media/EP05-B03/primary.webp",
+      "kind": "image",
+      "start": 2635,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 25206,
+      "end": 4208
+    },
+    {
+      "path": "/storage/v1/object/public/product-media/EP10-A05/primary.webp",
+      "kind": "image",
+      "start": 2635,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 18604,
+      "end": 3947
+    },
+    {
+      "path": "/storage/v1/object/public/product-media/EP10-B05/primary.webp",
+      "kind": "image",
+      "start": 2635,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 19858,
+      "end": 4254
+    },
+    {
+      "path": "/storage/v1/object/public/product-media/EP10-C05/primary.webp",
+      "kind": "image",
+      "start": 2635,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 23480,
+      "end": 5144
+    },
+    {
+      "path": "/storage/v1/object/public/product-media/EP10-D05/primary.webp",
+      "kind": "image",
+      "start": 2635,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 21422,
+      "end": 5309
+    },
+    {
+      "path": "/storage/v1/object/public/product-media/EP16-A02/primary.webp",
+      "kind": "image",
+      "start": 2635,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 29348,
+      "end": 5524
+    },
+    {
+      "path": "/storage/v1/object/public/product-media/EP01-D06/primary.webp",
+      "kind": "image",
+      "start": 2636,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 23554,
+      "end": 5433
+    },
+    {
+      "path": "/api/shelf",
+      "kind": "fetch",
+      "start": 6710,
+      "priority": "High",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 1674,
+      "end": 6892
+    },
+    {
+      "path": "/",
+      "kind": "fetch",
+      "start": 6780,
+      "priority": "Low",
+      "rsc": true,
+      "prefetch": true,
+      "bytes": 14915,
+      "end": 7089
+    },
+    {
+      "path": "/contact",
+      "kind": "fetch",
+      "start": 6782,
+      "priority": "Low",
+      "rsc": true,
+      "prefetch": true,
+      "bytes": 10593,
+      "end": 7074
+    },
+    {
+      "path": "/_next/static/chunks/app/(en)/(browse)/loading-2b5e887478d07579.js",
+      "kind": "script",
+      "start": 7184,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 2550,
+      "end": 7426
+    },
+    {
+      "path": "/_next/static/css/7e0534e093d351df.css",
+      "kind": "stylesheet",
+      "start": 7188,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 3615,
+      "end": 7456
+    },
+    {
+      "path": "/_next/static/chunks/9705-4e484e8c33629d8e.js",
+      "kind": "script",
+      "start": 7193,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 26897,
+      "end": 7701
+    },
+    {
+      "path": "/_next/static/chunks/7368-0beceeeb446bbf38.js",
+      "kind": "script",
+      "start": 7195,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 4971,
+      "end": 7487
+    },
+    {
+      "path": "/_next/static/chunks/8320-c2591168155fa7de.js",
+      "kind": "script",
+      "start": 7197,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 3807,
+      "end": 7472
+    },
+    {
+      "path": "/_next/static/chunks/app/(en)/(browse)/contact/page-1c7cfeae08c9fa9b.js",
+      "kind": "script",
+      "start": 7201,
+      "priority": "Low",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 1253,
+      "end": 7396
+    },
+    {
+      "path": "/_next/static/css/ca9d883b204c0ea9.css",
+      "kind": "stylesheet",
+      "start": 7234,
+      "priority": "VeryHigh",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 5062,
+      "end": 7609
+    },
+    {
+      "path": "/showroom/cutouts/multix-5l-180.webp",
+      "kind": "image",
+      "start": 7238,
+      "priority": "High",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 13946,
+      "end": 7792
+    },
+    {
+      "path": "/showroom/cutouts/ozone-15l-108.webp",
+      "kind": "image",
+      "start": 7241,
+      "priority": "High",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 10029,
+      "end": 7776
+    },
+    {
+      "path": "/showroom/cutouts/softi-500ml-84.webp",
+      "kind": "image",
+      "start": 7244,
+      "priority": "High",
+      "rsc": false,
+      "prefetch": false,
+      "bytes": 7279,
+      "end": 7746
+    }
+  ],
+  "shifts": [
+    [
+      4741,
+      0.0002621718512641059,
+      [
+        "BUTTON.rubber-segment__item",
+        "SPAN.",
+        "B.paging_roll__nPpcs",
+        "SPAN."
+      ]
+    ],
+    [
+      4887,
+      0.0008629862467447916,
+      [
+        "BUTTON.nav-search-trigger",
+        "undefined.undefined",
+        "undefined.undefined",
+        "undefined.undefined",
+        "undefined.undefined"
+      ]
+    ]
+  ],
+  "long": [
+    [
+      2044,
+      592
+    ],
+    [
+      3397,
+      231
+    ],
+    [
+      4785,
+      116
+    ],
+    [
+      5487,
+      187
+    ],
+    [
+      6256,
+      77
+    ],
+    [
+      6351,
+      365
+    ],
+    [
+      7025,
+      136
+    ]
+  ],
+  "photos": [
+    {
+      "sku": "EP01-A06",
+      "top": 224,
+      "src": "/storage/v1/object/public/product-media/EP01-A06/primary.webp",
+      "original": [
+        800,
+        800
+      ],
+      "css": [
+        127,
+        127
+      ]
+    },
+    {
+      "sku": "EP01-B06",
+      "top": 224,
+      "src": "/storage/v1/object/public/product-media/EP01-B06/primary.webp",
+      "original": [
+        800,
+        800
+      ],
+      "css": [
+        127,
+        127
+      ]
+    },
+    {
+      "sku": "EP01-C02",
+      "top": 526,
+      "src": "/storage/v1/object/public/product-media/EP01-C02/primary.webp",
+      "original": [
+        800,
+        800
+      ],
+      "css": [
+        121,
+        121
+      ]
+    },
+    {
+      "sku": "EP04-D02",
+      "top": 526,
+      "src": "/storage/v1/object/public/product-media/EP04-D02/primary.webp",
+      "original": [
+        800,
+        800
+      ],
+      "css": [
+        121,
+        121
+      ]
+    },
+    {
+      "sku": "EP05-A03",
+      "top": 828,
+      "src": "/storage/v1/object/public/product-media/EP05-A03/primary.webp",
+      "original": [
+        800,
+        800
+      ],
+      "css": [
+        124,
+        124
+      ]
+    },
+    {
+      "sku": "EP05-B03",
+      "top": 828,
+      "src": "/storage/v1/object/public/product-media/EP05-B03/primary.webp",
+      "original": [
+        800,
+        800
+      ],
+      "css": [
+        124,
+        124
+      ]
+    },
+    {
+      "sku": "EP10-A05",
+      "top": 1131,
+      "src": "/storage/v1/object/public/product-media/EP10-A05/primary.webp",
+      "original": [
+        800,
+        800
+      ],
+      "css": [
+        127,
+        127
+      ]
+    },
+    {
+      "sku": "EP10-B05",
+      "top": 1131,
+      "src": "/storage/v1/object/public/product-media/EP10-B05/primary.webp",
+      "original": [
+        800,
+        800
+      ],
+      "css": [
+        126,
+        126
+      ]
+    },
+    {
+      "sku": "EP10-C05",
+      "top": 1418,
+      "src": "/storage/v1/object/public/product-media/EP10-C05/primary.webp",
+      "original": [
+        800,
+        800
+      ],
+      "css": [
+        127,
+        127
+      ]
+    },
+    {
+      "sku": "EP10-D05",
+      "top": 1418,
+      "src": "/storage/v1/object/public/product-media/EP10-D05/primary.webp",
+      "original": [
+        800,
+        800
+      ],
+      "css": [
+        127,
+        127
+      ]
+    },
+    {
+      "sku": "EP16-A02",
+      "top": 1720,
+      "src": "/storage/v1/object/public/product-media/EP16-A02/primary.webp",
+      "original": [
+        800,
+        800
+      ],
+      "css": [
+        121,
+        121
+      ]
+    },
+    {
+      "sku": "EP01-D06",
+      "top": 1720,
+      "src": "/storage/v1/object/public/product-media/EP01-D06/primary.webp",
+      "original": [
+        800,
+        800
+      ],
+      "css": [
+        127,
+        127
+      ]
+    }
+  ],
+  "cart": [
+    {
+      "sku": "EP20-A09",
+      "quantity": 1
+    },
+    {
+      "sku": "EP01-A06",
+      "quantity": 1
+    }
+  ]
+}
