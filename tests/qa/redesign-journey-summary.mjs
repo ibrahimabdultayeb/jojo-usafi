@@ -27,7 +27,7 @@ for (const f of findings) {
   if (!g.shot && f.shot) { g.shot = f.shot; g.from = f.from; }
   groups.set(key, g);
 }
-const order = { fail: 0, warn: 1, pending: 2 };
+const order = { fail: 0, warn: 1, pending: 2, info: 3 };
 const rows = [...groups.values()].sort((a, b) => order[a.severity] - order[b.severity] || b.count - a.count);
 for (const g of rows) {
   console.log([g.severity, g.check, g.screen, `x${g.count}`, [...g.sizes].join(" "), [...g.langs].join("/"), [...g.browsers].join("/"), g.detail.slice(0, 160), g.shot ? path.join(g.from, "shots", g.shot) : ""].join(" | "));

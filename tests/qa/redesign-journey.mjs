@@ -17,6 +17,13 @@
  * to any other host is blocked. Analytics posts are answered locally. Orders are placed on
  * the LOCAL database only and counted before and after.
  *
+ * The Shop (combined version): every products-per-row choice, products per page (Glide Select),
+ * next page and the filter; every product card on those screens is measured against the owner's
+ * card rules (photo never covered, size and price in one row, chips or one size button opening
+ * Glide Select, full-width quantity bar below the price, rows aligned), and on each screen one
+ * card's quantity bar is used by hand: 0 → 1 → 2 at the same point, change size, quantity
+ * remembered per size, back to 0, sampled every frame for any change in height.
+ *
  * Reuses: the checkout steps of docs/qa/REDESIGN-CHECKOUT/checkout.test.mjs, the panel
  * selectors of docs/qa/REDESIGN-NAV/check.mjs, the paging hooks of docs/qa/REDESIGN-PAGING,
  * and the ink-centring measure of docs/qa/REDESIGN-PRODUCT/tools/centring.mjs.
@@ -131,6 +138,15 @@ function audit(opts) {
   }
 
   // 4. Clipped text (cut by overflow or "…"), ignoring screen-reader-only text and scroll rows.
+  // An "…" can come from an overflow too small for scrollWidth to show (0.2px), and WebKit reports
+  // the cut width; so measure a free copy of the text in the same font against the box.
+  const naturalWidth = el => {
+    const cs = getComputedStyle(el), copy = document.createElement("span");
+    Object.assign(copy.style, { position: "absolute", visibility: "hidden", whiteSpace: "nowrap", font: cs.font, letterSpacing: cs.letterSpacing, fontFeatureSettings: cs.fontFeatureSettings, fontVariantNumeric: cs.fontVariantNumeric, textTransform: cs.textTransform });
+    copy.textContent = el.textContent; document.body.append(copy);
+    const w = copy.getBoundingClientRect().width; copy.remove();
+    return w;
+  };
   const clipped = [];
   for (const el of document.querySelectorAll("body *")) {
     if (clipped.length >= 4) break;
@@ -141,7 +157,10 @@ function audit(opts) {
     if (cs.clip !== "auto" || cs.clipPath.includes("inset(50%)")) continue;
     const hidX = ["hidden", "clip"].includes(cs.overflowX), hidY = ["hidden", "clip"].includes(cs.overflowY);
     const cutX = hidX && el.scrollWidth > el.clientWidth + 1, cutY = hidY && el.scrollHeight > el.clientHeight + 2;
-    const ellipsis = cs.textOverflow === "ellipsis" && el.scrollWidth > el.clientWidth + 1;
+    // The exact (fractional) inner width: clientWidth is rounded to whole pixels.
+    const room = r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth);
+    const ellipsis = cs.textOverflow === "ellipsis" && (el.scrollWidth > el.clientWidth + 1
+      || (el.children.length === 0 && cs.whiteSpace.includes("nowrap") && naturalWidth(el) > room + 0.01));
     if (cutX || cutY || ellipsis || (cs.webkitLineClamp !== "none" && el.scrollHeight > el.clientHeight + 2)) clipped.push(`${name(el)}${ellipsis ? " (…)" : ""}`);
   }
   if (clipped.length) add("clipped text", clipped.join("; "));
@@ -161,6 +180,18 @@ function audit(opts) {
         const w = Math.max(...all.map(b => b.right)) - Math.min(...all.map(b => b.left)), h = Math.max(...all.map(b => b.bottom)) - Math.min(...all.map(b => b.top));
         if (w >= 43.5 && h >= 43.5) continue;
       }
+      // A link right beside a link to the same page (a card's photo and its name, at most 6px
+      // apart, so a tap in between does nothing rather than something else) is one target.
+      if (el.tagName === "A") {
+        const href = el.getAttribute("href");
+        const near = b => b.left <= r.right + 6 && b.right >= r.left - 6 && b.top <= r.bottom + 6 && b.bottom >= r.top - 6;
+        const twins = [...document.querySelectorAll("a[href]")].filter(a => a !== el && a.getAttribute("href") === href && getComputedStyle(a).visibility !== "hidden").map(a => a.getBoundingClientRect()).filter(near);
+        if (twins.length) {
+          const all = [r, ...twins];
+          const w = Math.max(...all.map(b => b.right)) - Math.min(...all.map(b => b.left)), h = Math.max(...all.map(b => b.bottom)) - Math.min(...all.map(b => b.top));
+          if (w >= 43.5 && h >= 43.5) continue;
+        }
+      }
       const p = el.parentElement;
       if (el.tagName === "A" && p && getComputedStyle(el).display === "inline" && (p.textContent.trim().length > el.textContent.trim().length + 20)) continue; // a link inside a sentence
       // A control's own label (e.g. a checkbox inside a tappable row) is part of its target.
@@ -179,7 +210,7 @@ function audit(opts) {
   const offCentre = [];
   for (const el of document.querySelectorAll("button, a[href], [role=button]")) {
     if (offCentre.length >= 5) break;
-    if (!vis(el)) continue;
+    if (!vis(el) || el.getAttribute("role") === "combobox") continue; // a value beside a chevron is not centred by design
     const R = el.getBoundingClientRect();
     if (R.width > 120 || R.height > 90 || R.top < 0 || R.bottom > H) continue;
     const cs = getComputedStyle(el);
@@ -215,6 +246,26 @@ function audit(opts) {
   // 8. Never "TSh".
   const tsh = document.body.innerText.match(/.{0,20}\bTSh\b.{0,20}/i);
   if (tsh) add('"TSh" on screen', tsh[0].trim());
+
+  // 9. The closed header search shows only the query behind the Shop results on screen.
+  const q = (new URLSearchParams(location.search).get("q") ?? "").trim();
+  for (const input of document.querySelectorAll("header input[type=search]")) {
+    if (!vis(input) || document.activeElement === input || input.closest("[aria-modal=true], dialog[open], form[data-open]")) continue;
+    if (input.value.trim() && input.value.trim() !== q) add("old search left in the header", `"${input.value.trim()}" on ${location.pathname}`);
+  }
+
+  // 10. Placeholders fit their field (no "…" cut).
+  const cut = [];
+  for (const input of document.querySelectorAll("input[placeholder], textarea[placeholder]")) {
+    if (!vis(input) || input.value || !input.placeholder) continue;
+    const cs = getComputedStyle(input), ps = getComputedStyle(input, "::placeholder");
+    ctx.font = `${ps.fontStyle || cs.fontStyle} ${ps.fontWeight || cs.fontWeight} ${ps.fontSize || cs.fontSize} ${ps.fontFamily || cs.fontFamily}`;
+    if ("letterSpacing" in ctx) ctx.letterSpacing = (ps.letterSpacing || cs.letterSpacing) === "normal" ? "0px" : (ps.letterSpacing || cs.letterSpacing);
+    const room = input.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const need = ctx.measureText(input.placeholder).width;
+    if (input.tagName === "INPUT" && need > room + 0.5) cut.push(`"${input.placeholder}" needs ${need.toFixed(0)}px, has ${room.toFixed(0)}px`);
+  }
+  if (cut.length) add("placeholder cut", cut.slice(0, 2).join("; "));
 
   // 11. Layout shift since this screen began (Chromium; WebKit has no layout-shift API).
   if (Array.isArray(window.__cls)) {
@@ -284,12 +335,30 @@ async function openRun({ browser, size, lang = "en", scenario, reduce = false, f
     const where = msg.location()?.url ?? "";
     if (where && !where.startsWith(BASE) && !where.startsWith(DB)) return; // blocked outside requests
     if (/Failed to load resource/.test(msg.text()) && /net::ERR_FAILED|ERR_BLOCKED/.test(msg.text())) return;
+    // The browser's own report of the connection the offline scenario cut on purpose.
+    if (/ERR_INTERNET_DISCONNECTED|network connection was lost|Could not connect to the server|WebKit encountered an internal error/i.test(msg.text()) && run.offline) return;
     // The test machine ran out of sockets (several browsers at once): not the site.
     if (/ERR_NO_BUFFER_SPACE|ERR_INSUFFICIENT_RESOURCES/.test(msg.text())) return note(run, run.current, "test machine", msg.text().slice(0, 120), "warn");
     note(run, run.current, "console error", msg.text().slice(0, 200));
   });
   page.on("pageerror", e => note(run, run.current, "console error", `uncaught: ${e.message.slice(0, 200)}`));
   run.tap = async locator => { const l = typeof locator === "string" ? page.locator(locator).first() : locator; await l.scrollIntoViewIfNeeded(); if (touch) await l.tap(); else await l.click(); };
+  // Tap a link and wait for the page it leads to. WebKit sometimes cancels the browser's own
+  // navigation when the app's router takes over ("canceled by policy check"), so watch the
+  // address instead of the navigation. A tap that leads nowhere is recorded, then tried once more.
+  run.tapTo = async (locator, want, label) => {
+    const at = () => want.test(page.url());
+    const href = await locator.getAttribute("href").catch(() => null);
+    await run.tap(locator);
+    await page.waitForFunction(re => new RegExp(re).test(location.href), want.source, { timeout: 8000 }).catch(() => {});
+    if (!at()) {
+      note(run, run.current, "link tap did nothing", `${label ?? "link"} (${href}) still on ${page.url().replace(BASE, "")} 8s after the tap; tapped again`, "warn");
+      tally.deadTaps.push(`${run.browser} ${run.size} ${label ?? href}`);
+      await run.tap(locator).catch(() => {});
+      await page.waitForFunction(re => new RegExp(re).test(location.href), want.source, { timeout: 12000 });
+    }
+    await run.settle();
+  };
   run.goto = async p => { await page.goto(BASE + (run.lang === "sw" && !p.startsWith("/sw") ? "/sw" : "") + p, { waitUntil: "domcontentloaded" }); await run.settle(); };
   run.settle = async () => {
     await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
@@ -316,6 +385,12 @@ async function screen(run, name, { end, shot }) {
     await page.waitForTimeout(650); // let a page bar hand the bottom slot back (240ms slide)
   }
   for (const f of result.findings) note(run, name, f.check, f.detail, f.severity);
+  const listOpen = await page.locator("[role=listbox]").filter({ visible: true }).count().catch(() => 0);
+  if (!result.modal && !listOpen && (await page.locator(FAMILY).count().catch(() => 0))) {
+    const before = findings.length;
+    await checkCards(run, name);
+    result.findings.push(...findings.slice(before)); // so the screenshot below is taken and linked
+  }
   for (const b of result.buttons) if (!styleSeen.buttons.has(b.sig)) styleSeen.buttons.set(b.sig, `${name} "${b.label}" (${run.size} ${run.browser})`);
   for (const p of result.prices) if (!styleSeen.prices.has(p.sig)) styleSeen.prices.set(p.sig, `${name} "${p.label}" (${run.size} ${run.browser})`);
   const failing = result.findings.filter(f => f.severity === "fail");
@@ -356,7 +431,9 @@ async function step(run, name, fn) {
     if (TRACE) console.log(`  [${run.browser} ${run.size}] ${name}: ` + await run.page.evaluate(() => `${location.pathname}${location.search} y=${Math.round(scrollY)} slot=${document.documentElement.getAttribute("data-bottom-bar")} open=${[...document.querySelectorAll("dialog[open], [aria-modal=true], .slide-over-panel[data-settled]")].map(d => d.getAttribute("aria-label") || d.className.toString().split(" ")[0]).join(",") || "none"}`).catch(e => e.message));
   }
   catch (e) {
-    note(run, name, "step failed", e.message.split("\n")[0].slice(0, 220));
+    // Keep Playwright's reason (e.g. which element intercepts the tap), not just "Timeout".
+    const why = e.message.split("\n").filter(l => /intercepts pointer events|not stable|not visible|outside of the viewport|detached/.test(l)).at(-1)?.trim();
+    note(run, name, "step failed", (e.message.split("\n")[0].slice(0, 200) + (why ? ` · ${why.slice(0, 160)}` : "")));
     const file = `${String(++shotCount).padStart(3, "0")}-${run.browser}-${run.size}-${run.lang}-FAILED-${name.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}.jpg`.slice(0, 120);
     await run.page.screenshot({ path: path.join(OUT, "shots", file), type: "jpeg", quality: 70 }).catch(() => {});
     findings.at(-1).shot = file;
@@ -366,10 +443,10 @@ async function step(run, name, fn) {
 
 // ---------------------------------------------------------------- shared moves
 const visible = (run, selector) => run.page.locator(selector).filter({ visible: true }).first();
-/** The new Shop page (paging, per-row choice, one card per product) is not merged everywhere yet. */
+/** The new Shop page (paging, per-row choice, one card per product). Merged: missing is a failure. */
 async function newShop(run, name) {
-  const yes = (await run.page.locator("[data-shop-grid], [role=group]:has([data-band])").count()) > 0;
-  if (!yes) note(run, name, "waiting for the new Shop page", "this /shop has no paging, per-row choice or size chips on cards yet", "pending");
+  const yes = (await run.page.locator("[role=group]:has([data-band])").count()) > 0 && (await run.page.locator(FAMILY).count()) > 0;
+  if (!yes) note(run, name, "new Shop page missing", "no per-row choice or product cards on this /shop");
   return yes;
 }
 async function openPanel(run, anchor) {
@@ -400,13 +477,12 @@ async function switchLanguage(run, to) {
   } else {
     await run.tap(visible(run, `header [lang="${to}"]`));
   }
-  await page.waitForURL(u => (to === "sw") === u.pathname.startsWith("/sw"), { timeout: 10000 });
+  await page.waitForFunction(sw => sw === location.pathname.startsWith("/sw"), to === "sw", { timeout: 12000 });
   run.lang = to;
   await run.settle();
   // Switching from the menu brings the menu back open in the new language (by design).
   if (await page.locator(".slide-over-panel[data-settled], dialog[open]").count()) await closePanel(run);
 }
-const cards = "[data-shop-grid] article, [data-qa=product-grid] article, section article";
 async function checkoutAction(run) {
   const bar = run.page.locator("[data-checkout-bar] button").filter({ visible: true });
   if (await bar.count()) return bar.first();
@@ -417,6 +493,406 @@ async function readyCheckout(run) {
   await run.settle();
 }
 
+// ---------------------------------------------------------------- the Shop and its product cards
+// The owner's card rules (brain/DESIGN.md, docs/qa/REDESIGN-CARD): nothing covers the photo; size
+// and price share one row; size chips, or one size button opening Glide Select when chips do not
+// fit; a full-width quantity bar below the price that keeps its height at 0, 1 and more; and the
+// quantity is remembered per size.
+const FAMILY = "article[data-family]";
+const tally = { cards: 0, handTests: [], deadTaps: [] };
+const PLUS = "button[aria-busy]:not([role])";
+
+/** In the page: every product card on screen, measured against the card rules. */
+function cardFacts() {
+  const H = innerHeight;
+  const vis = el => {
+    if (!el?.isConnected) return false;
+    for (let e = el; e && e !== document.documentElement; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (cs.display === "none" || cs.visibility === "hidden" || +cs.opacity < 0.05) return false;
+    }
+    const r = el.getBoundingClientRect();
+    return r.width > 1 && r.height > 1;
+  };
+  const name = el => `${el.tagName.toLowerCase()}${(el.getAttribute("aria-label") || el.textContent || "").trim() ? ` "${(el.getAttribute("aria-label") || el.textContent).trim().replace(/\s+/g, " ").slice(0, 30)}"` : ""}`;
+  // The ink of the text, not the 44px line boxes around it.
+  const textBox = el => {
+    const rs = [];
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode());) {
+      if (!n.textContent.trim() || !vis(n.parentElement) || n.parentElement.getBoundingClientRect().width <= 1.5) continue;
+      const range = document.createRange(); range.selectNodeContents(n);
+      rs.push(...[...range.getClientRects()].filter(r => r.width > 0.5));
+    }
+    if (!rs.length) return null;
+    return { left: Math.min(...rs.map(r => r.left)), right: Math.max(...rs.map(r => r.right)), top: Math.min(...rs.map(r => r.top)), bottom: Math.max(...rs.map(r => r.bottom)) };
+  };
+  const overlap = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+  const out = [], rows = [];
+  let standby = 0;
+  for (const a of document.querySelectorAll("article[data-family]")) {
+    const r = a.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > H || !vis(a)) continue;
+    const fail = (check, detail, severity = "fail") => out.push({ sku: a.dataset.sku, density: a.dataset.density, check, detail, severity });
+    const photo = a.querySelector(":scope > a"), frame = photo?.lastElementChild;
+    const plus = a.querySelector("button[aria-busy]:not([role])"), pill = plus?.parentElement, slot = pill?.parentElement;
+    const amount = a.querySelector("[aria-live=polite]"), details = amount?.parentElement, body = details?.parentElement;
+    if (!photo || !frame || !plus || !amount) { fail("card parts", "photo, price or quantity bar missing"); continue; }
+    const P = photo.getBoundingClientRect(), S = slot.getBoundingClientRect(), D = details.getBoundingClientRect();
+    rows.push({ top: r.top, h: r.height, slot: S.top - r.top, details: D.top - r.top, density: a.dataset.density, sku: a.dataset.sku });
+
+    // 1. Nothing covers the photo: no card part over it, and what a tap meets on it is the photo.
+    for (const [label, el] of [["quantity bar", slot], ["size and price", details], ["name", a.querySelector(":scope > div > a")]]) {
+      if (el && overlap(P, el.getBoundingClientRect()) > 1) fail("card: photo covered", `${label} overlaps the photo by ${Math.round(overlap(P, el.getBoundingClientRect()))}px²`);
+    }
+    const F = frame.getBoundingClientRect();
+    const covered = new Set();
+    for (let i = 1; i < 5; i++) for (let j = 1; j < 5; j++) {
+      const x = F.left + F.width * i / 5, y = F.top + F.height * j / 5;
+      if (y < 0 || y >= H) continue;
+      const hit = document.elementFromPoint(x, y);
+      if (!hit || photo.contains(hit)) continue;
+      let chrome = false; // the header, dock or Shop bar passing over a scrolled card is page chrome
+      for (let e = hit; e; e = e.parentElement) { const p = getComputedStyle(e).position; if (p === "fixed" || p === "sticky") { chrome = !a.contains(e); break; } }
+      if (!chrome) covered.add(name(hit));
+    }
+    if (covered.size) fail("card: photo covered", [...covered].slice(0, 2).join(", "));
+    const img = frame.querySelector("img"), tag = photo.firstElementChild;
+    if (img && tag && vis(tag)) {
+      const I = img.getBoundingClientRect(), clip = { left: Math.max(I.left, F.left), right: Math.min(I.right, F.right), top: Math.max(I.top, F.top), bottom: Math.min(I.bottom, F.bottom) };
+      const T = tag.getBoundingClientRect();
+      if (overlap(clip, T) > 0.25 * T.width * T.height) fail("card: label over the photo", `"${tag.textContent.trim()}" covers ${Math.round(100 * overlap(clip, T) / (T.width * T.height))}% of its box over the pack`, "warn");
+    }
+
+    // 2. Size control: chips, or one size button (Glide Select) when they do not fit. Never both.
+    const group = details.querySelector("[role=group]");
+    const linkChips = group ? group.querySelectorAll("a").length : 0;
+    if (linkChips) { standby++; continue; } // not activated yet (far from the screen): server links
+    const chips = group && vis(group) ? group : null;
+    const picker = [...details.querySelectorAll("[role=combobox]")].find(vis) ?? null;
+    const single = !group && !picker && details.firstElementChild !== amount ? details.firstElementChild : null;
+    if (chips && picker) fail("card: size control", "chips and the size button both shown");
+    const size = chips ?? picker ?? single;
+    if (!size) { fail("card: size control", "no size shown"); continue; }
+    if (chips) {
+      if (chips.scrollWidth > chips.clientWidth + 1) fail("card: size chips do not fit", `${chips.scrollWidth}px of chips in ${chips.clientWidth}px (they scroll instead of using the size button)`);
+      for (const c of chips.querySelectorAll("span")) if (c.scrollWidth > c.clientWidth + 1) fail("card: size chips do not fit", `"${c.textContent}" cut inside its chip`);
+    }
+    if (picker && picker.tagName !== "BUTTON") fail("card: size control", "size picker is not the Glide Select button");
+    // The size button shows the whole size ("1500ML", never "1500…"), measured exactly.
+    const label = picker && [...picker.querySelectorAll(".glide-select__label")].find(vis);
+    if (label) {
+      const cs = getComputedStyle(label), copy = document.createElement("span");
+      Object.assign(copy.style, { position: "absolute", visibility: "hidden", whiteSpace: "nowrap", font: cs.font, letterSpacing: cs.letterSpacing });
+      copy.textContent = label.textContent; document.body.append(copy);
+      const need = copy.getBoundingClientRect().width; copy.remove();
+      const room = label.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (need > room + 0.01) fail("card: size button cuts the size", `"${label.textContent.trim()}" needs ${need.toFixed(2)}px, has ${room.toFixed(2)}px (shows "…")`);
+    }
+
+    // 3. Size and price in one row, side by side, inside the card.
+    const sb = textBox(size), pb = textBox(amount);
+    if (!sb || !pb) fail("card: size and price", "size or price text not found");
+    else {
+      const dy = (sb.top + sb.bottom) / 2 - ((pb.top + pb.bottom) / 2);
+      if (Math.abs(dy) > 4) fail("card: size and price not in one row", `${a.dataset.density}: centres ${dy.toFixed(1)}px apart`);
+      if (sb.right > pb.left + 0.5) fail("card: size and price overlap", `size ends ${(sb.right - pb.left).toFixed(1)}px into the price`);
+      if (pb.right > r.right + 0.5 || sb.left < r.left - 0.5) fail("card: size or price outside the card", `${Math.max(pb.right - r.right, r.left - sb.left).toFixed(1)}px`);
+    }
+
+    // 4. A full-width quantity bar, below the price, 44px tall.
+    const cs = getComputedStyle(body), B = body.getBoundingClientRect();
+    const left = B.left + parseFloat(cs.paddingLeft), width = body.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (S.width < width - 1 || Math.abs(S.left - left) > 1) fail("card: quantity bar not full width", `${S.width.toFixed(1)}px of ${width.toFixed(1)}px`);
+    if (S.top < D.bottom - 1 || (pb && S.top < pb.bottom)) fail("card: quantity bar not below the price", `bar top ${Math.round(S.top - r.top)}px, price row ends ${Math.round(D.bottom - r.top)}px`);
+    if (Math.abs(S.height - 44) > 0.5) fail("card: quantity bar height", `${S.height.toFixed(1)}px (44px expected)`);
+    if (S.bottom > r.bottom + 0.5) fail("card: quantity bar outside the card", `${(S.bottom - r.bottom).toFixed(1)}px below`);
+  }
+  // 5. Cards in one row line up: same height, price row and bar.
+  const groups = [];
+  for (const c of rows) { const g = groups.find(g => Math.abs(g[0].top - c.top) < 1); if (g) g.push(c); else groups.push([c]); }
+  for (const g of groups) {
+    if (g.length < 2) continue;
+    for (const k of ["h", "details", "slot"]) {
+      const spread = Math.max(...g.map(c => c[k])) - Math.min(...g.map(c => c[k]));
+      if (spread > 1) out.push({ sku: g.map(c => c.sku).join("/"), density: g[0].density, check: "card: row not aligned", detail: `${{ h: "card heights", details: "size and price rows", slot: "quantity bars" }[k]} differ by ${spread.toFixed(1)}px across ${g.length} cards`, severity: "fail" });
+    }
+  }
+  return { out, cards: rows.length, standby };
+}
+
+/** Check the cards on screen now and record findings (once per screen and check). */
+async function checkCards(run, screenName) {
+  const res = await run.page.evaluate(cardFacts).catch(e => ({ out: [{ check: "card audit failed", detail: e.message.slice(0, 120), severity: "fail" }], cards: 0 }));
+  const byCheck = new Map();
+  for (const f of res.out) { const list = byCheck.get(f.check) ?? []; list.push(f); byCheck.set(f.check, list); }
+  for (const [check, list] of byCheck) note(run, screenName, check, list.slice(0, 3).map(f => `${f.density} ${f.sku}: ${f.detail}`).join("; ") + (list.length > 3 ? ` (+${list.length - 3} more)` : ""), list[0].severity);
+  tally.cards += res.cards;
+  return res;
+}
+/** Scroll the whole result list, checking every card (each activates as it nears the screen). */
+async function scanCards(run, screenName) {
+  const { page } = run;
+  const y0 = await page.evaluate(() => scrollY);
+  const H = page.viewportSize().height;
+  const end = await page.evaluate(sel => { const all = document.querySelectorAll(sel); return all.length ? all[all.length - 1].getBoundingClientRect().bottom + scrollY : 0; }, FAMILY);
+  const before = findings.length;
+  let checked = 0;
+  for (let y = 0; y < end; y += Math.round(H * 0.7)) {
+    await page.evaluate(y => window.scrollTo({ top: y, behavior: "instant" }), y);
+    await page.waitForTimeout(300);
+    checked += (await checkCards(run, screenName)).cards;
+  }
+  // One finding per check for the whole scan.
+  const added = findings.splice(before);
+  const merged = new Map();
+  for (const f of added) { const m = merged.get(f.check); if (m) m.detail = m.detail.length < 400 && !m.detail.includes(f.detail) ? m.detail + "; " + f.detail : m.detail; else merged.set(f.check, { ...f }); }
+  findings.push(...merged.values());
+  await page.evaluate(y => window.scrollTo({ top: y, behavior: "instant" }), y0);
+  return checked;
+}
+
+async function shopState(page) {
+  return page.evaluate(sel => {
+    const tools = document.querySelector("section > [role=group][aria-label]");
+    const [from, to, total, pageNo, pages] = (tools?.getAttribute("aria-label").match(/\d+/g) ?? []).map(Number);
+    const per = Number(document.querySelector("section > [role=group] [role=combobox]")?.getAttribute("aria-label").match(/\d+/g)?.at(-1));
+    const cards = [...document.querySelectorAll(sel)];
+    const first = cards[0]?.getBoundingClientRect();
+    const perRow = first ? cards.filter(c => Math.abs(c.getBoundingClientRect().top - first.top) < 1).length : 0;
+    return { from, to, total, page: pageNo, pages, per, cards: cards.length, perRow, first: cards[0]?.dataset.family, firstTop: first?.top ?? null, H: innerHeight, laptop: matchMedia("(min-width: 1024px)").matches };
+  }, FAMILY);
+}
+async function waitShop(run) {
+  await run.page.waitForFunction(() => !document.querySelector('.shop-results[aria-busy="true"], section [aria-busy="true"]:not(button)'), null, { timeout: 10000 }).catch(() => {});
+  await run.settle();
+  await run.page.waitForTimeout(650); // cards enter in up to 520ms + 300ms delay; grid moves 480ms
+}
+const rowButtons = run => run.page.locator("[role=group] [data-band] button").filter({ visible: true });
+
+async function cardSnapshot(page, fam) {
+  return page.evaluate(fam => {
+    const a = document.querySelector(`article[data-family="${fam}"]`);
+    const plus = a.querySelector("button[aria-busy]:not([role])"), pill = plus.parentElement, slot = pill.parentElement;
+    const r = a.getBoundingClientRect(), s = slot.getBoundingClientRect(), p = a.firstElementChild.getBoundingClientRect();
+    const count = pill.querySelector("span[aria-hidden=true]")?.textContent.trim();
+    let lines = []; try { lines = JSON.parse(localStorage.getItem("jojo-usafi.cart.v1") || "[]"); } catch { /* empty */ }
+    const stored = (Array.isArray(lines) ? lines : lines.lines ?? []).filter(l => l.sku === a.dataset.sku).reduce((n, l) => n + l.quantity, 0);
+    const after = document.querySelector("footer")?.getBoundingClientRect().top ?? 0;
+    return { sku: a.dataset.sku, density: a.dataset.density, open: pill.dataset.open === "true", shown: pill.dataset.open === "true" ? Number(count) : 0, stored, h: r.height, slotTop: s.top - r.top, slotH: s.height, photoH: p.height, below: after - r.top };
+  }, fam);
+}
+/** Sample the card every frame while it animates (height, bar position, bar height, photo). */
+async function sampleCard(page, fam, ms = 800) {
+  await page.evaluate(({ fam, ms }) => {
+    const a = document.querySelector(`article[data-family="${fam}"]`);
+    const s = window.__cardSamples = [];
+    const t0 = performance.now();
+    const tick = () => {
+      const r = a.getBoundingClientRect(), b = a.querySelector("button[aria-busy]:not([role])").parentElement.parentElement.getBoundingClientRect();
+      s.push([r.height, b.top - r.top, b.height, a.firstElementChild.getBoundingClientRect().height]);
+      if (performance.now() - t0 < ms) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, { fam, ms });
+}
+const sampled = page => page.evaluate(() => {
+  const s = window.__cardSamples ?? [];
+  const spread = i => s.length ? Math.max(...s.map(x => x[i])) - Math.min(...s.map(x => x[i])) : 0;
+  return { frames: s.length, h: spread(0), bar: spread(1), barH: spread(2), photo: spread(3) };
+});
+async function tapPoint(run, box) {
+  const x = box.x + box.width / 2, y = box.y + box.height / 2;
+  if (run.touch) await run.page.touchscreen.tap(x, y); else await run.page.mouse.click(x, y);
+}
+const centreOn = (page, fam) => page.evaluate(fam => document.querySelector(`article[data-family="${fam}"]`).scrollIntoView({ block: "center", behavior: "instant" }), fam);
+const sizeLabel = card => card.evaluate(a =>
+  a.querySelector("[role=group] button[aria-pressed=true]")?.getAttribute("aria-label").split(" · ")[0]
+  ?? a.querySelector("[role=combobox]")?.getAttribute("aria-label").split(" · ").at(-1) ?? null);
+
+/** Choose a size on a card (a chip, or the size button and its Glide Select list). Returns the label chosen. */
+async function chooseSize(run, card, want, avoid) {
+  const { page } = run;
+  const chips = card.locator("[role=group] button").filter({ visible: true });
+  if (await chips.count()) {
+    for (let i = 0; i < await chips.count(); i++) {
+      const label = (await chips.nth(i).getAttribute("aria-label")) ?? "";
+      const [pack, out] = label.split(" · ");
+      if ((want && pack !== want) || (!want && (pack === avoid || out))) continue;
+      await run.tap(chips.nth(i));
+      await page.waitForTimeout(350);
+      return pack;
+    }
+    return null;
+  }
+  const picker = card.locator("[role=combobox]").filter({ visible: true }).first();
+  if (!(await picker.count())) return null;
+  await run.tap(picker);
+  const list = page.locator("[role=listbox]").filter({ visible: true }).first();
+  await list.waitFor({ timeout: 4000 });
+  await page.waitForTimeout(450); // 180ms opening and the 380ms row entrance
+  const options = list.locator("[role=option]");
+  for (let i = 0; i < await options.count(); i++) {
+    const pack = (await options.nth(i).locator(".glide-select__name").innerText()).trim();
+    const out = await options.nth(i).locator(".glide-select__tag").count();
+    if ((want && pack !== want) || (!want && (pack === avoid || out))) continue;
+    await run.tap(options.nth(i));
+    await page.waitForTimeout(450);
+    return pack;
+  }
+  await closeList(run, "size list");
+  return null;
+}
+
+/** A card of this kind ("chips" or "picker") with two sizes and nothing of it in the cart yet. */
+async function pickCard(run, kind, skip = []) {
+  const { page } = run;
+  const fams = (await page.locator(FAMILY).evaluateAll(as => as.map(a => a.dataset.family))).filter(f => !skip.includes(f));
+  const judge = fam => page.evaluate(({ fam, kind }) => {
+      const a = document.querySelector(`article[data-family="${fam}"]`);
+      const note = a.querySelector(":scope > a > span")?.dataset.note;
+      if (note === "low" || note === "out") return "skip";
+      const group = a.querySelector("[role=group]");
+      if (group?.querySelector("a")) return "standby";
+      const vis = el => el && el.getBoundingClientRect().width > 1 && getComputedStyle(el).display !== "none" && el.closest("[role=group], .glide-select") && getComputedStyle(el.closest("[role=group], .glide-select")).display !== "none";
+      const chips = [...(group?.querySelectorAll("button") ?? [])];
+      const chipsShown = chips.length > 1 && vis(chips[0]);
+      const picker = a.querySelector("[role=combobox]");
+      const pickerShown = !chipsShown && picker && vis(picker);
+      if (kind === "chips" && (!chipsShown || chips.some(c => / · /.test(c.getAttribute("aria-label"))))) return "skip";
+      if (kind === "picker" && !pickerShown) return "skip";
+      let lines = []; try { lines = JSON.parse(localStorage.getItem("jojo-usafi.cart.v1") || "[]"); } catch { /* empty */ }
+      return lines.some?.(l => l.sku === a.dataset.sku) ? "skip" : "ok";
+    }, { fam, kind });
+  for (const fam of fams) {
+    let verdict = await judge(fam);
+    if (verdict === "standby") { // far from the screen: bring it near so it activates, then look again
+      await centreOn(page, fam);
+      await page.waitForTimeout(450);
+      verdict = await judge(fam);
+    }
+    if (verdict === "ok") return fam;
+  }
+  return null;
+}
+
+/** The quantity bar by hand: 0 → 1 → 2 at the same point, change size, remembered per size, back to 0. */
+/** Close an open Glide Select list with Escape, as a keyboard user would, and make sure it closed. */
+async function closeList(run, label) {
+  const open = () => run.page.locator("[role=listbox]").filter({ visible: true }).count();
+  await run.page.keyboard.press("Escape");
+  await run.page.waitForFunction(() => ![...document.querySelectorAll("[role=listbox]")].some(l => l.getBoundingClientRect().height > 1), null, { timeout: 1500 }).catch(() => {});
+  if (await open()) {
+    const focus = await run.page.evaluate(() => `${document.activeElement?.tagName} ${document.activeElement?.getAttribute("role") ?? ""}`);
+    // Phones and tablets rarely have an Escape key; on a laptop it matters.
+    note(run, run.current, "Escape did not close the list", `${label} opened by ${run.touch ? "tap" : "click"} stayed open (focus on ${focus})`, run.touch ? "warn" : "fail");
+    await run.page.mouse.click(2, Math.round(run.page.viewportSize().height / 2)); // a tap beside it, like a shopper would
+    await run.page.waitForTimeout(400);
+  }
+  await run.page.waitForTimeout(250);
+}
+
+/** The other sizes of a card that can be bought (chips read directly; the size list is opened and closed). */
+async function otherSizes(run, card, current) {
+  const chips = card.locator("[role=group] button").filter({ visible: true });
+  if (await chips.count()) return (await chips.evaluateAll(bs => bs.map(b => b.getAttribute("aria-label").split(" · ")))).filter(([p, out]) => p !== current && !out).map(([p]) => p);
+  const picker = card.locator("[role=combobox]").filter({ visible: true }).first();
+  if (!(await picker.count())) return [];
+  await run.tap(picker);
+  const list = run.page.locator("[role=listbox]").filter({ visible: true }).first();
+  await list.waitFor({ timeout: 4000 });
+  await run.page.waitForTimeout(450);
+  const packs = await list.locator("[role=option]").evaluateAll(os => os.filter(o => !o.querySelector(".glide-select__tag")).map(o => o.querySelector(".glide-select__name").textContent.trim()));
+  await closeList(run, "size list");
+  return packs.filter(p => p !== current);
+}
+
+async function cardQuantity(run, kind, screenName) {
+  const { page } = run;
+  let fam = null, card = null;
+  const tried = [];
+  for (let k = 0; k < 6 && !fam; k++) {
+    const f = await pickCard(run, kind, tried);
+    if (!f) break;
+    tried.push(f);
+    const c = page.locator(`article[data-family="${f}"]`);
+    await centreOn(page, f);
+    await page.waitForTimeout(400);
+    if ((await otherSizes(run, c, await sizeLabel(c))).length) { fam = f; card = c; }
+  }
+  // Narrow cards use the size button instead of chips by design, so a missing kind is information.
+  if (!fam) { note(run, screenName, "card kind not on this screen", `no ${kind} card with two sizes in stock here`, "info"); return false; }
+  // Bring the card's bar (not the whole card) to the middle: on a landscape phone a centred
+  // card's bar sits behind the bottom dock, where a shopper would scroll a little first.
+  await page.evaluate(fam => document.querySelector(`article[data-family="${fam}"] button[aria-busy]:not([role])`).parentElement.parentElement.scrollIntoView({ block: "center", behavior: "instant" }), fam);
+  await page.waitForTimeout(350);
+  const clear = await page.evaluate(fam => {
+    const slot = document.querySelector(`article[data-family="${fam}"] button[aria-busy]:not([role])`).parentElement.parentElement, r = slot.getBoundingClientRect();
+    return slot.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+  }, fam);
+  if (!clear) note(run, screenName, "card check skipped", "the quantity bar is under page chrome even when scrolled to the middle", "warn");
+  const slot = card.locator(PLUS).locator("xpath=../..");
+  const minus = card.locator(PLUS).locator("xpath=preceding-sibling::div[1]//button");
+  const s0 = await cardSnapshot(page, fam);
+  const A = await sizeLabel(card);
+  const issues = [];
+  const same = (label, s) => {
+    if (Math.abs(s.h - s0.h) > 0.5 || Math.abs(s.slotTop - s0.slotTop) > 0.5 || Math.abs(s.slotH - s0.slotH) > 0.5 || Math.abs(s.photoH - s0.photoH) > 0.5)
+      issues.push(`${label}: card ${s0.h.toFixed(1)} → ${s.h.toFixed(1)}px, bar at ${s0.slotTop.toFixed(1)} → ${s.slotTop.toFixed(1)}px, bar ${s0.slotH} → ${s.slotH}px`);
+    if (Math.abs(s.below - s0.below) > 0.5) issues.push(`${label}: the page below moved ${(s.below - s0.below).toFixed(1)}px`);
+  };
+  const expect = (label, s, n) => { if (s.shown !== n || s.stored !== n) issues.push(`${label}: bar shows ${s.shown}, cart holds ${s.stored}, expected ${n}`); };
+  const motion = async (label, act) => {
+    await sampleCard(page, fam);
+    await act();
+    await page.waitForTimeout(850);
+    const m = await sampled(page);
+    if (m.h > 0.5 || m.bar > 0.5 || m.barH > 0.5 || m.photo > 0.5) issues.push(`${label}, during the motion (${m.frames} frames): card ${m.h.toFixed(1)}px, bar ${m.bar.toFixed(1)}px, bar height ${m.barH.toFixed(1)}px, photo ${m.photo.toFixed(1)}px`);
+  };
+  let s, B = null;
+  try {
+    // The same point twice: the plus stays under the thumb for repeated adds.
+    const point = await slot.boundingBox();
+    await motion("0 → 1", () => tapPoint(run, point));
+    s = await cardSnapshot(page, fam); expect("first tap", s, 1); same("at 1", s);
+    if (s.shown !== 1) throw Error(`the first tap on the bar did not add (bar shows ${s.shown}, cart ${s.stored})`);
+    if (run.size === "390x844") await run.screen(`card at 1 (${s.density}, ${kind})`, { end: false, shot: true });
+    await motion("1 → 2", () => tapPoint(run, point));
+    s = await cardSnapshot(page, fam); expect("second tap at the same point", s, 2); same("at 2", s);
+    B = await chooseSize(run, card, null, A);
+    if (!B) issues.push(`could not choose a second size after ${A}`);
+    else {
+      s = await cardSnapshot(page, fam);
+      if (s.sku === s0.sku) issues.push(`choosing ${B} did not change the card's size`);
+      expect(`${B} chosen`, s, 0); same(`${B} chosen`, s);
+      const again = await slot.boundingBox();
+      await motion(`0 → 1 on ${B}`, () => tapPoint(run, again));
+      s = await cardSnapshot(page, fam); expect(`${B} added`, s, 1); same(`${B} at 1`, s);
+      if (run.size === "390x844") await run.screen(`card size changed (${s.density}, ${kind})`, { end: false, shot: true });
+      await chooseSize(run, card, A);
+      s = await cardSnapshot(page, fam); expect(`back to ${A} (remembered)`, s, 2); same(`back to ${A}`, s);
+      await chooseSize(run, card, B);
+      s = await cardSnapshot(page, fam); expect(`back to ${B} (remembered)`, s, 1);
+      await motion(`1 → 0 on ${B}`, () => run.tap(minus.first()));
+      s = await cardSnapshot(page, fam); expect(`${B} removed`, s, 0); same(`${B} back at 0`, s);
+      await chooseSize(run, card, A);
+    }
+    // Leave the cart as it was: 2 → 1 → 0.
+    await run.tap(minus.first()); await page.waitForTimeout(450);
+    await motion("1 → 0", () => run.tap(minus.first()));
+    s = await cardSnapshot(page, fam); expect(`${A} removed`, s, 0); same(`${A} back at 0`, s);
+  } catch (e) {
+    issues.push(`stopped: ${e.message.split("\n")[0].slice(0, 160)}`);
+    const shot = `${String(++shotCount).padStart(3, "0")}-${run.browser}-${run.size}-${run.lang}-card-${kind}-stopped.jpg`;
+    await page.screenshot({ path: path.join(OUT, "shots", shot), type: "jpeg", quality: 70 }).catch(() => {});
+    issues.push(`picture ${shot}`);
+  } finally {
+    for (const i of issues) note(run, screenName, "card quantity", `${s0.density} ${kind} ${s0.sku} (${A}${B ? "/" + B : ""}): ${i}`);
+    tally.handTests.push(`${run.browser} ${run.size} ${run.lang} ${s0.density} ${kind} ${s0.sku}${issues.length ? " ✗" : " ✓"}`);
+  }
+  return true;
+}
+
 // ---------------------------------------------------------------- the shopper's journey
 async function journey(run) {
   const { page } = run;
@@ -425,56 +901,125 @@ async function journey(run) {
     // Phones and tablets: the category tiles. Laptop Home (unchanged by design) has category links instead.
     const tiles = page.locator("[data-category-tile]").filter({ visible: true });
     const tile = (await tiles.count()) ? tiles.first() : page.locator('main a[href*="/shop?category="], header a[href*="/shop?category="]').filter({ visible: true }).first();
-    await run.tap(tile);
-    await page.waitForURL(/\/shop/);
-    await run.settle();
+    await run.tapTo(tile, /\/shop/, "category tile");
     await run.screen("shop by category", { shot: run.size === "390x844" });
   });
   await step(run, "products per row", async () => {
-    if (!/\/shop/.test(page.url())) await run.goto("/shop");
+    // Every choice this screen offers: the columns, every card on the page against the card
+    // rules, and the quantity bar by hand on one card each time. Then back to the default.
+    await run.goto("/shop");
     if (!(await newShop(run, "shop, products per row"))) return;
-    const density = page.locator("[role=group]:has([data-band]) button").filter({ visible: true });
-    if (!(await density.count())) throw Error("no products-per-row control");
-    await run.tap(density.first());
-    await page.waitForTimeout(700);
-    await run.screen("shop, products per row");
+    const buttons = rowButtons(run);
+    const n = await buttons.count();
+    if (n < 2) throw Error(`products-per-row control offers ${n} choice(s)`);
+    const labels = await buttons.evaluateAll(bs => bs.map(b => Number(b.getAttribute("aria-label").match(/\d+/)[0])));
+    const start = await buttons.evaluateAll(bs => bs.findIndex(b => b.getAttribute("aria-pressed") === "true"));
+    const want = run.size.startsWith("320") ? [1, 2] : Number(run.size.split("x")[0]) >= 1024 ? [3, 4, 5] : Number(run.size.split("x")[0]) >= 600 ? [2, 3, 4] : [1, 2, 3];
+    if (labels.join() !== want.join()) note(run, "shop, products per row", "per-row choices", `offers ${labels.join(", ")}; expected ${want.join(", ")}`, "warn");
+    for (const i of [...labels.keys()].filter(i => i !== start).concat(start)) {
+      if ((await rowButtons(run).nth(i).getAttribute("aria-pressed")) !== "true") await run.tap(rowButtons(run).nth(i));
+      await waitShop(run);
+      const st = await shopState(page);
+      const name = `shop, ${labels[i]} per row`;
+      if (st.perRow !== Math.min(labels[i], st.cards)) note(run, name, "products per row", `chose ${labels[i]} per row, the first row shows ${st.perRow}`);
+      if (st.cards !== st.to - st.from + 1) note(run, name, "cards do not match the range", `${st.cards} cards for ${st.from}–${st.to}`);
+      if ((await rowButtons(run).nth(i).getAttribute("aria-pressed")) !== "true") note(run, name, "per-row choice not shown as chosen", `${labels[i]}`);
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      await run.screen(name, { shot: run.size === "390x844" || run.size === "1440x900" || run.size === "320x568" });
+      await scanCards(run, name);
+      if (i !== start) await cardQuantity(run, (await pickCard(run, "chips")) ? "chips" : "picker", name);
+    }
+    const st = await shopState(page);
+    const def = st.laptop ? 24 : 12;
+    if (st.per !== def) note(run, "shop, default", "default products per page", `${st.per} per page; the owner set ${def} on ${st.laptop ? "laptops" : "phones and tablets"}`);
+  });
+  await step(run, "products per page", async () => {
+    const trigger = page.locator("section > [role=group] [role=combobox]").filter({ visible: true }).first();
+    const before = await shopState(page);
+    const choose = async pick => {
+      await run.tap(trigger);
+      const list = page.locator("[role=listbox]").filter({ visible: true }).first();
+      await list.waitFor({ timeout: 4000 });
+      await page.waitForTimeout(450);
+      // Each row holds a short number and the wording ("24" + "24 per page"): read the number once.
+      const values = await list.locator("[role=option]").evaluateAll(os => os.map(o => ({ n: Number((o.querySelector(".glide-select__name span") ?? o).textContent.match(/\d+/)?.[0]), selected: o.getAttribute("aria-selected") === "true" })));
+      const target = pick(values);
+      return { values, target, go: async () => { await run.tap(list.locator("[role=option]").nth(target)); await waitShop(run); } };
+    };
+    const open = await choose(vs => { const at = vs.findIndex(v => v.selected); return at + 1 < vs.length ? at + 1 : at - 1; });
+    await run.screen("per-page choice open", { end: false, shot: run.size === "390x844" });
+    const chosen = open.values[open.target].n;
+    await open.go();
+    const st = await shopState(page);
+    const name = `shop, ${chosen} per page`;
+    if (st.per !== chosen) note(run, name, "products per page", `chose ${chosen}, the page says ${st.per}`);
+    if (st.cards !== Math.min(chosen, st.total)) note(run, name, "products per page", `chose ${chosen}, ${st.cards} products shown of ${st.total}`);
+    await run.screen(name);
+    const back = await choose(vs => vs.findIndex(v => v.n === before.per));
+    if (back.target < 0) { await page.keyboard.press("Escape"); throw Error(`${before.per} is not offered any more: ${back.values.map(v => v.n).join(", ")}`); }
+    await back.go();
+    if ((await shopState(page)).per !== before.per) note(run, "shop, per page restored", "products per page", `could not return to ${before.per}`);
   });
   await step(run, "next page", async () => {
     if (!(await newShop(run, "shop page 2"))) return;
-    const next = page.locator('section nav [rel="next"]').filter({ visible: true }).first();
-    if (!(await next.count())) { await run.goto("/shop"); }
-    await run.tap(page.locator('section nav [rel="next"]').filter({ visible: true }).first());
+    const next = () => page.locator('section nav [rel="next"]:not([aria-disabled])').filter({ visible: true }).first();
+    if (!(await next().count())) await run.goto("/shop");
+    const before = await shopState(page);
+    await run.tap(next());
     await page.waitForURL(/page=2/);
-    await run.settle();
-    await run.screen("shop page 2");
+    await waitShop(run);
+    const after = await shopState(page);
+    if (after.page !== 2 || after.from !== before.to + 1) note(run, "shop page 2", "next page shows the wrong products", `${before.from}–${before.to} → ${after.from}–${after.to} (page ${after.page})`);
+    if (after.first === before.first) note(run, "shop page 2", "next page shows the same products", "first card unchanged");
+    if (after.cards !== after.to - after.from + 1) note(run, "shop page 2", "cards do not match the range", `${after.cards} cards for ${after.from}–${after.to}`);
+    // The shopper lands where the new products start, not somewhere further down.
+    if (after.firstTop === null || after.firstTop > after.H - 60 || after.firstTop < -200) note(run, "shop page 2", "next page lands away from its first products", `first product at ${Math.round(after.firstTop)}px on a ${after.H}px screen`);
+    await run.screen("shop page 2", { shot: run.size === "390x844" });
   });
   await step(run, "filter", async () => {
-    await run.tap(page.locator("[data-qa-anchor=shop-filters] button, [data-qa-anchor=shop-filters] a").filter({ visible: true }).first());
-    await page.waitForTimeout(600);
-    const sheet = page.locator("dialog[open], [aria-modal=true]").filter({ visible: true }).first();
-    if (await sheet.count()) {
-      await run.screen("filter sheet", { end: false });
+    // Phones and tablets: Filter opens a sheet (choose a brand, then "Show N"). Laptops: the
+    // sidebar's brand links.
+    const before = await shopState(page);
+    const trigger = page.locator("button.shop-sheet-trigger").filter({ visible: true });
+    if (await trigger.count()) {
+      await run.tap(trigger.first());
+      const sheet = page.locator("dialog[open], [aria-modal=true]").filter({ visible: true }).first();
+      await sheet.waitFor();
+      await sheet.locator("label:has(input[type=checkbox])").first().waitFor({ timeout: 8000 });
+      await page.waitForTimeout(400);
+      await run.screen("filter sheet", { end: false, shot: run.size === "390x844" });
       await behindLocked(run, "filter sheet");
-      const option = sheet.locator('input[type=checkbox], input[type=radio], [role=option], [role=radio], [aria-pressed="false"]').filter({ visible: true });
-      if (await option.count()) await run.tap(option.nth(Math.min(1, (await option.count()) - 1)));
-      const apply = sheet.locator("button").filter({ hasText: /\d/ }).filter({ visible: true }).last();
-      await run.tap((await apply.count()) ? apply : sheet.locator("button[type=submit]").first());
+      await run.tap(sheet.locator("label:has(input[type=checkbox])").filter({ visible: true }).first());
+      await page.waitForTimeout(300);
+      await run.tap(sheet.locator("button").filter({ hasText: /\d/ }).filter({ visible: true }).last());
+    } else {
+      await run.tap(page.locator(".shop-side a[data-brand]").filter({ visible: true }).first());
     }
-    await run.settle();
+    await page.waitForURL(/brand=/, { timeout: 10000 });
+    await waitShop(run);
+    const after = await shopState(page);
+    if (!(after.total < before.total) && !(after.first !== before.first)) note(run, "shop, filtered", "filter changed nothing", `${before.total} → ${after.total} products`);
     await run.screen("shop, filtered");
   });
   await step(run, "add from a card", async () => {
-    if (!(await page.locator(cards).count())) await run.goto("/shop");
-    const add = page.locator(cards).locator("button[aria-busy]").filter({ visible: true }).first();
+    if (!(await page.locator(FAMILY).count())) await run.goto("/shop");
+    const add = page.locator(FAMILY).locator(`${PLUS}[aria-busy=false]:enabled`).filter({ visible: true }).first();
+    const fam = await add.locator("xpath=ancestor::article[1]").getAttribute("data-family");
     await run.tap(add);
     await page.waitForTimeout(700);
+    const s = await cardSnapshot(page, fam);
+    if (s.shown !== 1 || s.stored !== 1) note(run, "card added", "card quantity", `after one tap the bar shows ${s.shown} and the cart holds ${s.stored}`);
     await run.screen("card added");
   });
   await step(run, "change size on a card", async () => {
-    if (!(await newShop(run, "card size changed"))) return;
-    const card = page.locator(cards).filter({ has: page.locator("button[aria-pressed=false]") }).first();
-    await run.tap(card.locator("button[aria-pressed=false]").first());
-    await page.waitForTimeout(500);
+    // Both kinds of size control at the default products per row.
+    if (!(await newShop(run, "card size changed"))) await run.goto("/shop");
+    let ran = 0;
+    for (const kind of ["chips", "picker"]) {
+      if (!(await pickCard(run, kind)) && !/\/shop$/.test(new URL(page.url()).pathname + new URL(page.url()).search)) await run.goto("/shop");
+      if (await cardQuantity(run, kind, `card size and quantity (${kind})`)) ran++;
+    }
+    if (!ran) throw Error("no card with two sizes to change");
     await run.screen("card size changed", { end: false });
   });
   await step(run, "product page", async () => {
@@ -516,9 +1061,7 @@ async function journey(run) {
       await page.waitForTimeout(600);
       await closePanel(run);
     } else {
-      await run.tap(page.locator('header a[href*="/product/"], [role=listbox] a[href*="/product/"], [role=option] a[href*="/product/"]').filter({ visible: true }).first());
-      await page.waitForURL(/\/product\//);
-      await run.settle();
+      await run.tapTo(page.locator('header a[href*="/product/"], [role=listbox] a[href*="/product/"], [role=option] a[href*="/product/"]').filter({ visible: true }).first(), /\/product\//, "search suggestion");
       if ((await page.locator(".pdp-add-row").getAttribute("data-in-cart")) !== "true") await run.tap(page.locator(".pdp-add-row > button"));
       await page.waitForTimeout(600);
       await run.screen("product from search", { end: false });
@@ -528,14 +1071,12 @@ async function journey(run) {
     await openPanel(run, "cart");
     await run.screen("cart drawer", { end: false });
     await behindLocked(run, "cart drawer");
-    await run.tap(page.locator('.slide-over-panel a[href$="/cart"]').filter({ visible: true }).first());
-    await page.waitForURL(/\/cart$/);
-    await run.settle();
+    await run.tapTo(page.locator('.slide-over-panel a[href$="/cart"]').filter({ visible: true }).first(), /\/cart$/, "View Cart in the drawer");
     await run.screen("cart", { shot: run.size === "390x844" });
   });
   await step(run, "checkout with a mistake", async () => {
     const go = page.locator('[data-checkout-bar] a, main a[href$="/checkout"]').filter({ visible: true }).first();
-    await run.tap(go);
+    await run.tapTo(go, /\/checkout/, "Checkout on the cart page");
     await readyCheckout(run);
     await page.fill("#fullName", "Journey Shopper");
     await page.fill("#phone", "0712");
@@ -571,9 +1112,7 @@ async function journey(run) {
     await run.screen("order received", { shot: run.size === "390x844" });
   });
   await step(run, "track order", async () => {
-    await run.tap(page.locator('a[href*="/track-order?order="]').filter({ visible: true }).first());
-    await page.waitForURL(/track-order/);
-    await run.settle();
+    await run.tapTo(page.locator('a[href*="/track-order?order="]').filter({ visible: true }).first(), /track-order/, "Track My Order");
     // The result may already show (checkout remembered the phone); otherwise give the phone.
     const result = page.locator('[data-qa-anchor="track-result"]');
     if (!(await result.filter({ visible: true }).count())) {
@@ -587,10 +1126,8 @@ async function journey(run) {
   await step(run, "contact", async () => {
     if (run.touch || (await page.locator('[data-qa-anchor="menu"]').filter({ visible: true }).count())) {
       await openPanel(run, "menu");
-      await run.tap(page.locator('.slide-over-panel a[href$="/contact"]').filter({ visible: true }).first());
-    } else await run.tap(page.locator('a[href$="/contact"]').filter({ visible: true }).first());
-    await page.waitForURL(/\/contact/);
-    await run.settle();
+      await run.tapTo(page.locator('.slide-over-panel a[href$="/contact"]').filter({ visible: true }).first(), /\/contact/, "Contact in the menu");
+    } else await run.tapTo(page.locator('a[href$="/contact"]').filter({ visible: true }).first(), /\/contact/, "Contact");
     await run.screen("contact", { shot: run.size === "390x844" });
   });
 }
@@ -682,6 +1219,7 @@ async function offline(run) {
   const { page, ctx } = run;
   await step(run, "connection lost on the shop", async () => {
     await run.goto("/shop");
+    run.offline = true;
     await ctx.setOffline(true);
     await run.tap(page.locator('section nav [rel="next"]').filter({ visible: true }).first()).catch(() => {});
     await page.waitForTimeout(2000);
@@ -694,7 +1232,8 @@ async function offline(run) {
     await run.screen("shop back online");
   });
   await step(run, "connection lost while placing an order", async () => {
-    const start = await countOrders();
+    // Count only this shopper's orders: other journeys place orders on the shared local database meanwhile.
+    const since = new Date(Date.now() - 1000).toISOString();
     await run.goto("/checkout"); await readyCheckout(run);
     await page.fill("#fullName", "Offline Shopper"); await page.fill("#phone", PHONE);
     await run.tap(await checkoutAction(run)); await page.waitForTimeout(600);
@@ -713,8 +1252,9 @@ async function offline(run) {
     if (!(await page.locator('[data-qa-anchor="order-number"]').count()) && (await recover.count())) await run.tap(recover.first());
     await page.locator('[data-qa-anchor="order-number"]').waitFor({ timeout: 20000 });
     placed.push({ order: (await page.locator('[data-qa-anchor="order-number"]').innerText()).trim(), run: `${run.browser} ${run.size} offline` });
-    const added = (await countOrders()) - start;
-    if (added !== 1) note(run, "offline order", "order count after reconnecting", `${added} orders created (expected exactly 1)`);
+    await page.waitForTimeout(1500);
+    const mine = (await suiteOrders(since)).filter(o => o.customer_name === "Offline Shopper");
+    if (mine.length !== 1) note(run, "offline order", "order count after reconnecting", `${mine.length} orders by the offline shopper (expected exactly 1): ${mine.map(o => o.order_number).join(", ")}`);
     await run.screen("order received after reconnecting");
   });
 }
@@ -736,6 +1276,35 @@ async function stockStates(run) {
   });
   await step(run, "stock on shop cards", async () => {
     await run.goto("/shop?q=ozone");
+    // Cards open on a size in stock. Choose the sold-out size (marked in the chips or the size
+    // list): the card must say so and its Add must be disabled.
+    const { page } = run;
+    let checked = false;
+    for (const fam of await page.locator(FAMILY).evaluateAll(as => as.map(a => a.dataset.family))) {
+      const card = page.locator(`article[data-family="${fam}"]`);
+      await centreOn(page, fam); await page.waitForTimeout(400);
+      let pack = null;
+      const chips = card.locator("[role=group] button").filter({ visible: true });
+      if (await chips.count()) {
+        const out = (await chips.evaluateAll(bs => bs.map(b => b.getAttribute("aria-label")))).find(l => l.includes(" · "));
+        if (out) pack = await chooseSize(run, card, out.split(" · ")[0]);
+      } else if (await card.locator("[role=combobox]").filter({ visible: true }).count()) {
+        await run.tap(card.locator("[role=combobox]").filter({ visible: true }).first());
+        const list = page.locator("[role=listbox]").filter({ visible: true }).first();
+        await list.waitFor({ timeout: 4000 }); await page.waitForTimeout(450);
+        const out = list.locator("[role=option]").filter({ has: page.locator(".glide-select__tag") });
+        if (await out.count()) { pack = (await out.first().locator(".glide-select__name").innerText()).trim(); await run.tap(out.first()); await page.waitForTimeout(450); }
+        else await closeList(run, "size list");
+      }
+      if (!pack) continue;
+      const state = await card.evaluate(a => ({ sku: a.dataset.sku, note: a.querySelector(":scope > a > span")?.dataset.note, tag: a.querySelector(":scope > a > span")?.textContent.trim(), disabled: a.querySelector("button[aria-busy]:not([role])").disabled }));
+      if (!state.disabled) note(run, "shop with sold-out sizes", "sold-out size can be added from a card", `${state.sku} (${pack})`);
+      if (state.note !== "out") note(run, "shop with sold-out sizes", "sold-out size not marked on the card", `${state.sku} (${pack}) shows "${state.tag}"`);
+      await run.screen("card on a sold-out size", { end: false, shot: true });
+      checked = true;
+      break;
+    }
+    if (!checked) note(run, "shop with sold-out sizes", "sold-out size not found on any card", "no Ozone card offers a sold-out size", "warn");
     await run.screen("shop with sold-out sizes");
   });
 }
@@ -763,6 +1332,7 @@ async function reducedMotion(run) {
   await step(run, "reduced motion", async () => {
     await run.goto("/"); await long("home"); await run.screen("home, reduced motion", { end: false });
     await run.goto("/shop"); await run.tap(page.locator('section nav [rel="next"]').filter({ visible: true }).first()).catch(() => {}); await long("shop paging");
+    await page.waitForFunction(() => /page=2/.test(location.search), null, { timeout: 10000 }).catch(() => {}); await waitShop(run); // let page 2 arrive before leaving
     await run.goto(`/product/${PRODUCT}-750ml`); await run.tap(page.locator(".pdp-chip").last()).catch(() => {}); await long("size change");
     if (await page.locator('[data-qa-anchor="menu"]').filter({ visible: true }).count()) { await run.tap(visible(run, '[data-qa-anchor="menu"]')); await page.waitForTimeout(120); await long("menu opening"); await closePanel(run); }
   });
@@ -867,6 +1437,8 @@ for (const o of unseen) findings.push({ browser: "-", size: "-", lang: "-", scen
 const summary = {
   base: BASE, database: DB, minutes: +((Date.now() - started) / 60000).toFixed(1),
   runs: jobs.length, screens: stepLog.length,
+  deadTaps: tally.deadTaps,
+  cards: { measured: tally.cards, handTests: tally.handTests.length, handTestsPassed: tally.handTests.filter(t => t.endsWith("✓")).length, list: tally.handTests },
   ranPairs: jobs.map(j => `${j.browser}|${j.size.join("x")}|${j.scenario}`),
   orders: { before: ordersBefore, after: ordersAfter, placedBySuite: placed.length, createdBySuiteShoppers: ours.length, createdByAnyone: ordersAfter - ordersBefore, notConfirmed: unseen.map(o => o.order_number), numbers: placed },
   styles: { mainButtons: Object.fromEntries(styleSeen.buttons), prices: Object.fromEntries(styleSeen.prices) },
@@ -876,6 +1448,7 @@ const byCheck = {};
 for (const f of findings) byCheck[`${f.severity} · ${f.check}`] = (byCheck[`${f.severity} · ${f.check}`] ?? 0) + 1;
 console.log(`\n${summary.runs} runs, ${summary.screens} screens in ${summary.minutes} min.`);
 console.log(`Local orders: ${ordersBefore} -> ${ordersAfter}; by this suite's shoppers: ${ours.length}; confirmed on screen: ${placed.length}.`);
+console.log(`Product cards measured: ${tally.cards}; quantity bars tested by hand: ${tally.handTests.length} (${summary.cards.handTestsPassed} clean).`);
 console.table(byCheck);
 if (unseen.length) console.log(`WARNING: ${unseen.length} order(s) were saved without the suite seeing Order Received: ${unseen.map(o => o.order_number).join(", ")}`);
 if (ordersAfter - ordersBefore !== ours.length) console.log(`Note: ${ordersAfter - ordersBefore - ours.length} other local order(s) appeared meanwhile (another worker on the shared local database).`);

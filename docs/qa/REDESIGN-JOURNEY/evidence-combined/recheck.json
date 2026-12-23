@@ -1,0 +1,86 @@
+{
+ "1 search names chromium 320x568 sw": {
+  "names": [
+   "Chap Chap Lemon Fresh",
+   "TZS 11,200",
+   "Chap Chap Lime Fresh",
+   "TZS 8,600",
+   "Chap Chap Orange Fresh",
+   "TZS 9,600",
+   "Chap Chap Blue Fresh",
+   "TZS 9,000"
+  ],
+  "cut": []
+ },
+ "1 search names webkit 390x844 en": {
+  "names": [
+   "Chap Chap Lemon Fresh",
+   "TZS 11,200",
+   "Chap Chap Lime Fresh",
+   "TZS 8,600",
+   "Chap Chap Orange Fresh",
+   "TZS 9,600",
+   "Chap Chap Blue Fresh",
+   "TZS 9,000"
+  ],
+  "cut": []
+ },
+ "2+4 header search chromium 768x1024 en": {
+  "clear": {
+   "w": 44,
+   "h": 44
+  },
+  "trigger": {
+   "w": 329.3,
+   "h": 44
+  },
+  "triggerText": "chap chap",
+  "header on /cart": [
+   ""
+  ],
+  "header on /checkout": [
+   ""
+  ]
+ },
+ "2+4 header search webkit 844x390 sw": {
+  "clear": {
+   "w": 405.4,
+   "h": 44
+  },
+  "trigger": {
+   "w": 405.4,
+   "h": 44
+  },
+  "triggerText": "chap chap",
+  "header on /cart": [
+   ""
+  ],
+  "header on /checkout": [
+   ""
+  ]
+ },
+ "3 checkout summary chromium 320x568 sw": {
+  "cut": []
+ },
+ "3 checkout summary webkit 320x568 sw": {
+  "cut": []
+ },
+ "5 placeholder chromium 360x800 en": {
+  "text": "Search products...",
+  "scroll": 118,
+  "client": 118
+ },
+ "5 placeholder webkit 360x800 en": {
+  "text": "Search products...",
+  "scroll": 118,
+  "client": 118
+ },
+ "page 2 title webkit 390x844 sw": {
+  "titleTop": 31,
+  "titleBottom": 60.890625,
+  "headerBottom": 56,
+  "headerBackground": "rgba(255, 255, 255, 0.96)",
+  "topElementAtTitle": "",
+  "scrollY": 41
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "labels before webkit": [
+  "1500ML 42.2/42.0px font 12px Manrope",
+  "1500ML 42.2/42.0px font 12px Manrope"
+ ],
+ "escape webkit 1440x900 en": {
+  "listOpen": true,
+  "focus": "MAIN "
+ },
+ "labels after webkit": [
+  "1500ML 42.2/42.0px font 12px Manrope",
+  "1500ML 42.2/42.0px font 12px Manrope"
+ ],
+ "labels before chromium": [
+  "1500ML 42.2/42.0px font 12px Manrope",
+  "1500ML 42.2/42.0px font 12px Manrope"
+ ],
+ "escape chromium 1440x900 en": {
+  "listOpen": false,
+  "focus": "BUTTON combobox"
+ },
+ "labels after chromium": [
+  "1500ML 42.2/42.0px font 12px Manrope",
+  "1500ML 42.2/42.0px font 12px Manrope"
+ ]
+}
