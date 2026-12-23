@@ -32,13 +32,26 @@ export function SlideOver({ open, onClose, label, closeLabel, restoreLanguage = 
   // React Bits StaggeredMenu reveal. Keep the dialog and its focus targets mounted.
   useLayoutEffect(() => {
     if (!present || reduced || !panelRef.current) return;
-    const context = gsap.context(() => {
-      gsap.from("[data-drawer-item]", {
-        y: 26, opacity: 0, duration: 0.54, stagger: index => Math.min(index, 6) * 0.08,
-        delay: 0.37, ease: "power4.out", clearProps: "transform,opacity",
+    const panel = panelRef.current;
+    const started = performance.now();
+    const reveal = (items: Element[], offset: number) => gsap.from(items, {
+      y: 26, opacity: 0, duration: 0.54, stagger: index => Math.min(offset + index, 6) * 0.08,
+      delay: 0.37, ease: "power4.out", clearProps: "transform,opacity",
+    });
+    const first = Array.from(panel.querySelectorAll("[data-drawer-item]"));
+    const context = gsap.context(() => { reveal(first, 0); }, panel);
+    // When a cold cart chunk arrives during entry, join the existing stagger
+    // at its current time. The native dialog, focus target and layers persist.
+    const observer = new MutationObserver(() => {
+      if (panel.querySelector("[data-loading-cart]")) return;
+      observer.disconnect();
+      const added = Array.from(panel.querySelectorAll("[data-drawer-item]")).filter(el => !first.includes(el));
+      if (added.length) context.add(() => {
+        reveal(added, first.length).totalTime((performance.now() - started) / 1000);
       });
-    }, panelRef);
-    return () => context.revert();
+    });
+    if (panel.querySelector("[data-loading-cart]")) observer.observe(panel, { childList: true, subtree: true });
+    return () => { observer.disconnect(); context.revert(); };
   }, [present, reduced]);
 
   useLayoutEffect(() => {
