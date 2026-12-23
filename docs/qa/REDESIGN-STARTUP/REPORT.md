@@ -97,6 +97,39 @@ The first six Shop cards hydrate with the shelf. Later server-rendered cards hav
 
 The shared menu/cart dialog, close control, history, focus, scroll lock and sliding layers remain available at open. Pointer approach, touch or focus starts loading the original GSAP reveal. The cart body loads on cart intent. The header and late rows share one GSAP clock with the original 370 ms lead-in, 26 px travel, 540 ms ease and 80 ms stagger capped at the seventh item. An opening can show the loader, and a failed body download offers Retry and a full Cart link. A stalled reveal releases hidden links after 1.39 s. Closed language choosers skip their modal effects. Default shared links prefetch on user intent. Explicit prefetch settings continue to work.
 
+## First drawer opening
+
+A fresh touch-enabled Chromium context opened each panel on Shop at 360 × 640, 150 ms latency, 1.6 Mbps and 4× CPU. The panel had never opened. The test waited for an enabled product control, fonts and 700 ms, then sent a real touchscreen tap. Native dialog open time starts at pointerdown. The frame window starts when the dialog opens and covers at least 800 ms. Transition fps samples the moving panel separately. These are main-thread animation-frame readings on an emulated phone.
+
+| Language | Cart lines | First panel | Tap to native dialog, ms | Full window, fps | Panel transition, fps | Longest frame, ms |
+|---|---:|---|---:|---:|---:|---:|
+| EN | 0 | menu | 344 | 54.3 | 56 | 66.7 |
+| EN | 0 | cart | 311 | 56.2 | 56.1 | 50 |
+| EN | 20 | menu | 296 | 58.6 | 58.7 | 33.4 |
+| EN | 20 | cart | 431 | 22.4 | 21.3 | 333.4 |
+| SW | 0 | menu | 477 | 55.5 | 56.1 | 66.7 |
+| SW | 0 | cart | 375 | 51.7 | 52.2 | 116.7 |
+| SW | 20 | menu | 472 | 54 | 54.8 | 83.3 |
+| SW | 20 | cart | 379 | 14.9 | 13.3 | 416.6 |
+
+The first menu and empty cart cleared 50 fps in each language. The cold 20-line cart reached 22.4 fps in English and 14.9 fps in Kiswahili. It renders real photos, quantity controls and links for the saved lines during the entrance. Passing the existing mobile breakpoint avoids a second render of the whole list. Batching the GSAP item updates avoids reading each row's transform. Further deferral of offscreen rows needs a design for immediate keyboard access, focus when removing an item, scrollbar extent, and reversed or interrupted entrances. The cart body offers a loader on first open. Each of the four delayed and failed chunk cases showed Retry and a localized full-cart link, recovered the correct line count and released the scroll lock after Back.
+
+The separate 390 px Home pacing test used its existing two-line cart and 4× CPU. First menu and cart transitions measured 57 and 53 fps. Across six openings they ranged from 53 to 60 fps. The longest first-cart frame was 116.7 ms.
+
+## Time to a saved Shop Add
+
+In a separate instrumented English empty-cart run, Add markup appeared at 2.42 s, the last script completed at 4.08 s, the control enabled at 5.27 s and the saved quantity was observed at 5.55 s. Instrumentation changes timing. The release comparison uses all eight uninstrumented cold runs. This diagnostic leaves about 1.19 s between the last script and the enabled control. The route still hydrates its toolbar and 24-card first batch and restores cart state. The V8 profile in [profile-shop.json](profile-shop.json) includes React and webpack execution plus browser program and idle time. These samples cannot assign every blocking millisecond to a component.
+
+The remaining gap to the Shop target is 0.92 s. The local Next runtime, current-route hydration and stock-checked restoration still precede a saved update. The Shop and layout owners can now measure the first shelf and filter boundaries together on the combined payload and family grid.
+
+## Layout and early taps
+
+The zero-shift gate remains open. Typical Shop shift was small (median 0.0027 before and 0.0029 after). Checkout had the same 0.0476 median in both eight-run datasets. A separate 20-line diagnostic recorded 0.1884 on Checkout as the main region moved twice and 0.0753 on Cart as the cart photo links moved. The mobile header's search opener also shifted on multiple routes. [Attribution with previous and current rectangles](layout.json)
+
+Two actual touchscreen taps were sent to a busy Add while all external scripts were held. The test checked the queued count first, released the scripts, then required the exact SKU quantity and total saved cart to increase by two. All 24 combinations passed across Home, Shop and Product, EN/SW, empty/20-line carts and Chromium/WebKit. An initial WebKit Home run used screen coordinates taken before the shelf settled. The final test hit-tests the live control before each tap. [Early-input test](early-input.mjs)
+
+Both full dictionaries deep-equal the baseline wording. For all ten route/language combinations, the active customer copy appeared in the document and the opposite dictionary and staff-catalogue markers were absent from the document and all observed and manifest scripts. Small bilingual display labels remain intentional. [Bundle verification](bundles.mjs)
+
 ## Handoff to the route owners
 
 | Owner | Recommended next change | What to verify |

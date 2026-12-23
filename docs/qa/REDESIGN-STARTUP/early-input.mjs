@@ -41,10 +41,9 @@ for (const engine of [chromium, webkit]) {
         await button.waitFor({state:"attached"});
         const sku=await button.getAttribute("data-pending-add");
         await button.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
-        const box=await button.boundingBox();
-        assert.ok(box);
-        // Two physical taps while ALL external scripts are held.
-        for(let i=0;i<2;i++) await p.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);
+        // A streamed shelf can still move while its fonts and images arrive.
+        // Hit-test each physical tap against the button, with all external scripts held.
+        for(let i=0;i<2;i++) await button.tap({ timeout: 12000 });
         assert.equal(await button.evaluate(el=>window.jojoPendingAdds.get(el)),2);
         const expected=(lines && seeds.includes(sku)?1:0)+2;
         release();
